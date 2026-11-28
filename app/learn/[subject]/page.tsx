@@ -39,7 +39,7 @@ import { ctitle, cblurb } from "@/lib/content-i18n";
 import { proofLabelKey } from "@/lib/proof";
 import { conceptStanding, demonstratedLabelKey } from "@/lib/learner-model";
 import { decideOne, decisionContextFrom } from "@/lib/decision";
-import { coverageOf, courseGaps, specForProfile } from "@/lib/specifications";
+import { coverageOf, courseGaps, resolveCourse, specForProfile } from "@/lib/specifications";
 import { dimensionFor } from "@/lib/evidence-view";
 import { bandKey } from "@/components/dims";
 import { SubjectTheoryMap } from "@/components/subject-theory-map";
@@ -67,7 +67,12 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
 
   // THE COURSE IN FORCE, resolved WITH the subject. Null until the course is
   // complete: a recommendation must never rest on a course nobody chose.
-  const active = p && gaps.length === 0 ? specForProfile(p, subject) : null;
+  // Only a MAPPED curriculum may be counted as the learner's course. A valid
+  // non-qualification stage has no gaps and no qualification; naming the
+  // country's first qualification there would be the GCSE Foundation defect.
+  const active = p && gaps.length === 0 && resolveCourse(p, subject).mapped
+    ? specForProfile(p, subject)
+    : null;
   const inCourse = active ? coverageOf(active).filter((c) => c.subject === subject) : null;
   const listed = inCourse ?? all;
 

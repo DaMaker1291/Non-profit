@@ -1,0 +1,38 @@
+# Learner data and secrets: never upload these.
+.openmind-data
+.env
+.env.*
+!.env.example
+
+# Local build caches and test artefacts (the build runs on Vercel).
+.next
+.next-dev
+.next-prod
+.verify
+.visual
+.visual-selftest-*
+.benchmark
+.static-build
+.ui-preview
+dist
+*.log
+
+# Large local artefacts that are not application inputs. These accumulated in
+# the working tree (screenshots, generated audits, a stray absolute-path build
+# cache) and pushed the CLI upload past Vercel's limit; the app never reads them
+# at build or runtime.
+reports
+screenshots
+audit
+docs
+pilot-readiness
+.cloud-attachments
+.visual
+.ui-preview
+.static-build
+.verify
+.wrangler
+.freebuff
+.next-test
+Users
+playtest-home.png

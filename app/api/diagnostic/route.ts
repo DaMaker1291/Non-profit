@@ -122,9 +122,11 @@ export async function POST(req: Request): Promise<NextResponse> {
         if (!course.ok) {
           return {
             courseIncomplete: true as const,
+            reason: course.reason,
             subject: body.subject,
             missing: course.missing,
             spec: course.resolution.spec?.id ?? null,
+            stage: course.resolution.stage?.id ?? null,
           };
         }
 

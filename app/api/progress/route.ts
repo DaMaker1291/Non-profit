@@ -223,6 +223,11 @@ export async function POST(req: Request): Promise<NextResponse> {
             refusal: {
               error: "course_incomplete" as const,
               courseIncomplete: true as const,
+              // WHY it cannot serve: a question the learner still has to answer
+              // (`incomplete`) or a pathway OpenMind has not authored yet
+              // (`curriculum_not_authored`). The remedies are different, so the
+              // surface must not have to guess from an empty `missing` list.
+              reason: course.reason,
               missing: course.missing,
               subject: conceptForCourse.subject,
             },

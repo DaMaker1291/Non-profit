@@ -24,11 +24,12 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openmind-ew2i.onr
  * WHAT A SEARCH RESULT SEES.
  *
  * The title and description are written for the query a learner actually types
- * ("free learning app", "maths practice", "GSCE revision") while staying true to
- * the product: it IS free, it IS a learning app, and the practice IS graded by
- * the server. No keyword is claimed that the app cannot show when the result is
- * clicked — a page that ranks for a promise it does not keep costs the next click
- * as well as this one.
+ * ("free learning app", "maths practice", "WAEC maths") while staying true to
+ * the product: it IS free, it IS a learning app, and practice is marked clearly —
+ * on the device in an offline lesson, and synced to the learner's record when a
+ * connection returns. No keyword is claimed that the app cannot show when the
+ * result is clicked — a page that ranks for a promise it does not keep costs the
+ * next click as well as this one.
  *
  * `metadataBase` is what turns every relative URL in this object into the absolute
  * one Open Graph requires; without it the build warns and the tags ship relative,
@@ -37,11 +38,11 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openmind-ew2i.onr
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "OpenMind — a free learning app for maths, science and computing",
+    default: "OpenMind — free lessons that work without a signal",
     template: "%s · OpenMind",
   },
   description:
-    "A free learning app for maths, physics, chemistry, biology and computing: a real diagnostic, unlimited server-graded practice, misconception tracking and a tutor that explains the next step — in 15 languages, on any phone.",
+    "Free maths, science and computing lessons for low-cost phones. Save one subject, learn without a signal, and get answers marked on the device. 15 languages.",
   applicationName: "OpenMind",
   keywords: [
     "learning app",
@@ -49,6 +50,9 @@ export const metadata: Metadata = {
     "maths practice",
     "science revision",
     "GCSE maths",
+    "WAEC maths",
+    "KCSE maths",
+    "CBSE maths",
     "A-level physics",
     "adaptive learning",
     "open source education",
@@ -61,18 +65,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "OpenMind",
-    title: "OpenMind — a free learning app for maths, science and computing",
+    title: "OpenMind — free lessons that work without a signal",
     description:
-      "Real diagnostic questions, unlimited server-graded practice and a tutor that explains the next step. Free, open source, 15 languages, any phone.",
+      "Save one subject, learn without a signal on a low-cost phone, and get answers marked on the device. Free, open source, 15 languages.",
     url: SITE_URL,
     locale: "en_GB",
     images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "OpenMind" }],
   },
   twitter: {
     card: "summary",
-    title: "OpenMind — a free learning app for maths, science and computing",
+    title: "OpenMind — free lessons that work without a signal",
     description:
-      "Real diagnostic questions, unlimited server-graded practice and a tutor that explains the next step. Free and open source.",
+      "Free lessons that keep working without a signal on a low-cost phone. Answers are marked on the device. 15 languages.",
     images: ["/icons/icon-512.png"],
   },
   /**
@@ -188,7 +192,7 @@ const STRUCTURED_DATA = JSON.stringify({
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: "OpenMind",
-      description: "A free learning app for maths, science and computing, with server-graded practice in 15 languages.",
+      description: "Free maths, science and computing lessons that work without a signal on a low-cost phone, marked on the device in 15 languages.",
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
@@ -209,7 +213,7 @@ const STRUCTURED_DATA = JSON.stringify({
       offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
       featureList: [
         "Adaptive diagnostic",
-        "Server-graded practice with marking explanations",
+        "Practice marked on device or server, with explanations",
         "Misconception tracking",
         "Works offline and on low-bandwidth connections",
       ],

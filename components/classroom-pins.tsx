@@ -41,6 +41,11 @@ export function ClassroomPins({ cls, me }: { cls: ClassRoster; me: string }) {
   const [issued, setIssued] = useState<Issued[]>([]);
   const [notice, setNotice] = useState("");
   const [err, setErr] = useState("");
+  // A PIN IS ONLY USEFUL IF THE LEARNER CAN PRACTISE. A class that declares
+  // only a subject has no course to serve, so the server refuses to mint and
+  // this panel says why BEFORE the teacher types forty names. The course is
+  // chosen in the class header above, not here: one owner for that decision.
+  const canProvision = Boolean(cls.subject && cls.specificationId);
 
   // The learners who already have a classroom credential, by id — the roster's
   // own answer, not a second list the page keeps. The ones THIS panel just
@@ -71,7 +76,13 @@ export function ClassroomPins({ cls, me }: { cls: ClassRoster; me: string }) {
       // The store's own reason when there is one (a class whose teacher account
       // could not be resolved, a refused write), never a generic sentence over a
       // specific refusal.
-      setErr(e instanceof ApiError && e.code ? e.code : t("common.error"));
+      setErr(
+        e instanceof ApiError && e.code === "course_required"
+          ? t("teach.errCourseRequired")
+          : e instanceof ApiError && e.code
+            ? e.code
+            : t("common.error"),
+      );
     } finally {
       setBusy(false);
     }
@@ -95,6 +106,11 @@ export function ClassroomPins({ cls, me }: { cls: ClassRoster; me: string }) {
         <strong>{t("teach.pinsTitle")}</strong>
       </summary>
       <p className="small muted" style={{ margin: "8px 0" }}>{t("teach.pinsLead")}</p>
+      {!canProvision && (
+        <p className="note" role="status" style={{ marginBottom: 8 }}>
+          {t("teach.errCourseRequired")}
+        </p>
+      )}
 
       <label className="field" style={{ maxWidth: 420 }}>
         <span>{t("teach.pinsNames")}</span>
@@ -106,7 +122,7 @@ export function ClassroomPins({ cls, me }: { cls: ClassRoster; me: string }) {
         />
       </label>
       <div className="actions tight">
-        <button className="btn small" type="button" onClick={() => void enrol()} disabled={busy || !names.trim()}>
+        <button className="btn small" type="button" onClick={() => void enrol()} disabled={busy || !names.trim() || !canProvision}>
           {busy ? t("teach.pinsWorking") : t("teach.pinsIssue")}
         </button>
       </div>
@@ -122,7 +138,7 @@ export function ClassroomPins({ cls, me }: { cls: ClassRoster; me: string }) {
                 key={l.id}
                 className="btn ghost small"
                 type="button"
-                disabled={busy}
+                disabled={busy || !canProvision}
                 onClick={() => void send([{ id: l.id, handle: l.handle }], t("teach.pinsOnce"))}
               >
                 {l.handle} · {t("teach.pinsNew")}

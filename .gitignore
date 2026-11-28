@@ -78,3 +78,5 @@ reports/.pilot-verify/
 # project source; the attachment cache contains imported conversation files.
 .cloud-attachments/
 /NON PROFIT/
+.vercel
+.env*

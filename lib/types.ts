@@ -93,6 +93,53 @@ void _boardIdsCover;
 /** Learning style preference the student finds most effective. */
 export type LearningStyle = "visual" | "auditory" | "kinesthetic" | "reading-writing";
 
+/** HOW A LEARNER WANTS TO BE TAUGHT, declared by the learner.
+ *
+ *  This is NOT chronological age, a school year, a curriculum stage, a
+ *  qualification or a mastery level, and it is never derived from `birthYear`.
+ *  An adult studying foundational mathematics and a child who has already
+ *  mastered it can share a knowledge state while needing different teaching;
+ *  conflating the two is the defect this field exists to prevent.
+ *
+ *  `general` is deliberately absent: it is the honest state of a lesson that
+ *  has no declared audience, not an instructional stage a learner can choose.
+ *  The list is the one runtime owner; the profile API, the settings screen and
+ *  the lesson selector all validate against it. */
+export const INSTRUCTIONAL_STAGE_IDS = [
+  "early-childhood",
+  "early-primary",
+  "upper-primary",
+  "lower-secondary",
+  "upper-secondary",
+  "higher-education",
+  "adult-foundational",
+  "adult-advanced",
+  "vocational",
+] as const;
+export type InstructionalStageId = (typeof INSTRUCTIONAL_STAGE_IDS)[number];
+
+/** The audience a lesson was written for. `general` means a base lesson with
+ *  no validated instructional stage — not "suitable for everyone". */
+export type LessonAudience = "general" | InstructionalStageId;
+
+export function isInstructionalStageId(value: unknown): value is InstructionalStageId {
+  return typeof value === "string" && (INSTRUCTIONAL_STAGE_IDS as readonly string[]).includes(value);
+}
+
+/** Dictionary keys for the stage names. Kept beside the ids so a new stage
+ *  cannot be added without the type system demanding a label for it. */
+export const INSTRUCTIONAL_STAGE_LABEL_KEYS: Record<InstructionalStageId, string> = {
+  "early-childhood": "stage.earlyChildhood",
+  "early-primary": "stage.earlyPrimary",
+  "upper-primary": "stage.upperPrimary",
+  "lower-secondary": "stage.lowerSecondary",
+  "upper-secondary": "stage.upperSecondary",
+  "higher-education": "stage.higherEducation",
+  "adult-foundational": "stage.adultFoundational",
+  "adult-advanced": "stage.adultAdvanced",
+  "vocational": "stage.vocational",
+};
+
 export type AccountRole = "student" | "teacher" | "org";
 
 /** A node in the Knowledge Genome: one teachable atomic concept. */
@@ -627,6 +674,12 @@ export interface StudentProfile {
    *  a saved profile exists to avoid; it is NOT a second course selector. */
   region?: string;
   birthYear: number | null;
+  /** SELF-DECLARED instructional stage (lib/types.ts#INSTRUCTIONAL_STAGE_IDS).
+   *  Absent means the learner has not declared one; it does NOT mean a stage was
+   *  inferred. Never set from `birthYear`, `grade`, a curriculum stage, a
+   *  qualification or mastery — the profile API only writes what the learner
+   *  explicitly sends, and `null` clears it. */
+  instructionalStage?: InstructionalStageId;
   language: string; // interface language (menus, buttons) — BCP-47-ish tag
   /** Language explanations are taught in. Defaults to `language`. */
   teachingLang?: string;

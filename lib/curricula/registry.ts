@@ -115,6 +115,60 @@ export interface PathwayQualification {
   specIds: string[];
 }
 
+/**
+ * A STAGE OF A PATHWAY — the layer between a programme and its years.
+ *
+ * A stage groups consecutive school years under one curriculum framework, and
+ * it MAY end in a qualification. `qualificationIds: []` is a first-class,
+ * intentional state: Key Stage 3, Cameroon's Forms 1–3 and Guatemala's ciclo
+ * básico are real education that does not end in an award, and a model that
+ * requires every year to belong to a qualification cannot represent them at
+ * all. Those learners were previously answered with somebody else's course —
+ * a Year 8 pupil with GCSE Foundation — which is the defect this layer exists
+ * to remove.
+ *
+ * WHAT A STAGE DOES NOT CLAIM. It is a structural record: these years form
+ * this stage, under this framework, ending in these qualifications (or none).
+ * It says nothing about whether OpenMind has authored teaching content for the
+ * stage. A valid pathway and a mapped curriculum are different facts, and
+ * `resolveCourse` reports them separately (`status: "unmapped"`).
+ *
+ * OBJECTIVES ARE NOT HERE YET. Learning objectives are per subject and stage,
+ * and the two mapped courses in this repository do not have objective records
+ * either. Adding an empty `objectives` field would be a placeholder pretending
+ * to be a model; the objectives-as-records slice owns that field.
+ */
+export interface CurriculumStage {
+  id: string;
+  /** The curriculum framework this stage belongs to, in the system's own words
+   *  ("National Curriculum", "Currículo Nacional Base"). */
+  framework: string;
+  /** The stage's own name ("Key Stage 3", "Lower secondary", "Ciclo básico"). */
+  name: string;
+  /** Labels from the pathway's own `schoolYears`. Every label must exist, no
+   *  year may sit in two stages, and the gate asserts both. */
+  schoolYears: string[];
+  /** The qualifications that END this stage. EMPTY is deliberate: the stage
+   *  does not lead to an award, and the gate refuses to let a qualification in
+   *  the same pathway cover one of its years (that would be a stage pretending
+   *  to be preparation for an examination the system does not set). */
+  qualificationIds: string[];
+  /** The specifications those qualification records resolve to, derived from
+   *  the pathway when a route is built. Not authored by hand: a stage names a
+   *  qualification, and the pathway owns which specification that qualification
+   *  is. The resolver filters these by SUBJECT, because a qualification can end
+   *  a stage while teaching only some subjects — Guatemala's Graduandos is
+   *  mathematics-only, so 4º diversificado physics is a valid stage with no
+   *  qualification, not an invalid pathway. */
+  specIds?: string[];
+  /** Authoritative references for the STRUCTURE above. Required by the gate
+   *  for a researched stage, because "Key Stage 3 has these years" is a claim
+   *  about a ministry's system and must be readable from the record. */
+  sourceUrls: string[];
+  recordReview: ReviewStatus;
+  notes?: string;
+}
+
 export interface CurriculumPathway {
   id: string;
   /** The country the pathway belongs to, or "INT" for a programme that is
@@ -132,6 +186,12 @@ export interface CurriculumPathway {
    *  teaching language, and the learner's own choices stand. */
   language?: string;
   schoolYears: SchoolYear[];
+  /** OPTIONAL STAGES. A pathway may declare some, all or none of its years as
+   *  curriculum stages. Partial coverage is deliberate in this slice: the
+   *  non-qualification stages are modelled here, while years already served by
+   *  a qualification keep the existing qualification rule unchanged. A stage
+   *  never replaces a qualification route it does not cover. */
+  stages?: CurriculumStage[];
   qualifications: PathwayQualification[];
   /** Every specification this pathway can lead to. Reachability is asserted:
    *  a specification no pathway lists is a course nobody can choose. */
@@ -263,6 +323,13 @@ export const CM_ANGLOPHONE: CurriculumPathway = {
   // GCE Advanced Level. Every year of both cycles is offered: a Form 2 learner
   // is working towards the O Level and must be able to say so.
   schoolYears: years("Form 1", "Form 2", "Form 3", "Form 4", "Form 5", "Lower Sixth", "Upper Sixth"),
+  stages: [
+    // FORMS 1–3 ARE THE LOWER-SECONDARY CYCLE. The GCE Ordinary Level is sat at
+    // the end of Form 5, so a Form 1 learner is not an O-Level candidate — and
+    // the gate previously said they had no course at all, which was the truth
+    // about the data model rather than about their school.
+    { id: "cm-lower-secondary", framework: "National curriculum (Anglophone subsystem)", name: "Lower secondary", schoolYears: ["Form 1", "Form 2", "Form 3"], qualificationIds: [], sourceUrls: [CAMEROON_SOURCES.anglophone], recordReview: "researched", notes: "The first three years of the Anglophone first cycle. The GCE Ordinary Level ends Form 5; no public examination ends Form 3." },
+  ],
   qualifications: [
     { id: "gce-o", name: "GCE Ordinary Level", stage: "End of Form 5", specIds: ["cm-gce-o"] },
     { id: "gce-a", name: "GCE Advanced Level", stage: "End of Upper Sixth", specIds: ["cm-gce-a"] },
@@ -321,6 +388,8 @@ interface NationalRoute {
   boards: BoardRef[];
   specs: string[];
   entry: string[];
+  /** Non-qualification (or qualification-bearing) stages of this route. */
+  stages?: CurriculumStage[];
   /** Where the system's structure was read from, where a reference is on file.
    *  Empty for the routes that predate the registry. */
   sources?: string[];
@@ -363,7 +432,14 @@ const NATIONAL_ROUTES: NationalRoute[] = [
   { code: "MX", system: "Mexico · Secundaria", grades: ["1º", "2º", "3º"], entry: ["fractions", "integers", "linear-equations"], specs: ["mx-sep"], boards: [{ id: "mexican", name: "SEP / ENP", exams: ["ENP"] }] },
   // The DfE's GCSE subject content is on file and its concepts are mapped in
   // lib/curricula/mappings.ts. "researched" is the structural claim only.
-  { code: "GB", system: "United Kingdom · Secondary", grades: ["Year 7", "Year 8", "Year 9", "Year 10", "Year 11", "Year 12", "Year 13"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["uk-gcse", "uk-alevel"], sources: ["https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives"], recordReview: "researched", qualifications: [
+  { code: "GB", system: "United Kingdom · Secondary", grades: ["Year 7", "Year 8", "Year 9", "Year 10", "Year 11", "Year 12", "Year 13"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["uk-gcse", "uk-alevel"], sources: ["https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives"], recordReview: "researched", stages: [
+    // KEY STAGE 3 IS NOT A GCSE COURSE. It is three years of the National
+    // Curriculum ending in no public examination, and the only honest
+    // qualification for a Year 8 learner is NONE. Before this record the course
+    // gate answered Year 7–9 with GCSE Foundation, because a qualification's
+    // first tier was the only thing it knew how to say.
+    { id: "gb-ks3", framework: "National Curriculum", name: "Key Stage 3", schoolYears: ["Year 7", "Year 8", "Year 9"], qualificationIds: [], sourceUrls: ["https://www.gov.uk/national-curriculum"], recordReview: "researched", notes: "Key Stage 3 is the lower-secondary stage of the English National Curriculum. It ends without a qualification; GCSE is a separate stage over Years 10–11." },
+  ], qualifications: [
     { id: "gcse", name: "GCSE", stage: "End of Year 11", specIds: ["uk-gcse"] },
     { id: "a-level", name: "A-Level", stage: "End of Year 13", specIds: ["uk-alevel"] },
   ], boards: [
@@ -470,7 +546,21 @@ const ADDED_ROUTES: NationalRoute[] = [
   // because the first version of it claimed the wrong thing and a comment that
   // accuses a citation of being somebody else's is one an author might delete the
   // citation over.
-  { code: "GT", system: "Guatemala · Básico / Diversificado", grades: ["1º básico", "2º básico", "3º básico", "4º diversificado", "5º diversificado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["gt-diversificado"], sources: ["https://www.mineduc.gob.gt/", "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"], recordReview: "researched", qualifications: [{ id: "diversificado", name: "Evaluación Graduandos — Matemática", stage: "End of 5º diversificado", specIds: ["gt-diversificado"] }], boards: [{ id: "guatemalan", name: "Ministerio de Educación (MINEDUC), DIGEDUCA", exams: ["Evaluación Graduandos"] }] },
+  { code: "GT", system: "Guatemala · Básico / Diversificado", grades: ["1º básico", "2º básico", "3º básico", "4º diversificado", "5º diversificado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["gt-diversificado"], sources: ["https://www.mineduc.gob.gt/", "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"], recordReview: "researched", stages: [
+    // EL CICLO BÁSICO IS A STAGE, NOT A FAILED QUALIFICATION. It is the three
+    // years before diversificado and it ends in no national award; the
+    // Graduandos assessment belongs to the diversificado stage above it. The
+    // five-year route used to be read as one qualification because the model
+    // had nowhere else to put the first three years.
+    { id: "gt-ciclo-basico", framework: "Currículo Nacional Base", name: "Ciclo básico", schoolYears: ["1º básico", "2º básico", "3º básico"], qualificationIds: [], sourceUrls: ["https://www.mineduc.gob.gt/"], recordReview: "researched", notes: "The ciclo básico of Guatemalan lower secondary. No public examination ends it; the Evaluación Graduandos belongs to 5º diversificado." },
+    // DIVERSIFICADO IS A QUALIFICATION-BEARING STAGE FOR MATHEMATICS ONLY.
+    // Its exit assessment is the Graduandos, which examines mathematics; there
+    // is no national physics, chemistry, biology or computing qualification at
+    // this stage. Listing the qualification here is true, and the resolver reads
+    // the QUALIFICATION'S OWN subject coverage: maths resolves the Graduandos,
+    // while physics is a valid diversificado year with no authored curriculum.
+    { id: "gt-diversificado", framework: "Currículo Nacional Base", name: "Diversificado", schoolYears: ["4º diversificado", "5º diversificado"], qualificationIds: ["diversificado"], sourceUrls: ["https://www.mineduc.gob.gt/", "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"], recordReview: "researched", notes: "The two-year diversificado stage. The Evaluación Graduandos is mathematics-only, so OpenMind has no qualification for physics, chemistry, biology or computing at this stage." },
+  ], qualifications: [{ id: "diversificado", name: "Evaluación Graduandos — Matemática", stage: "End of 5º diversificado", specIds: ["gt-diversificado"] }], boards: [{ id: "guatemalan", name: "Ministerio de Educación (MINEDUC), DIGEDUCA", exams: ["Evaluación Graduandos"] }] },
   { code: "HN", system: "Honduras · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["hn-bachillerato"], sources: ["https://se.gob.hn/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["hn-bachillerato"] }], boards: [{ id: "honduran", name: "Secretaría de Educación (Honduras)", exams: ["Bachillerato"] }] },
   { code: "NI", system: "Nicaragua · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ni-bachillerato"], sources: ["https://www.mined.gob.ni/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["ni-bachillerato"] }], boards: [{ id: "nicaraguan", name: "Ministerio de Educación (Nicaragua)", exams: ["Bachillerato"] }] },
   { code: "SV", system: "El Salvador · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sv-bachillerato"], sources: ["https://www.mined.gob.sv/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["sv-bachillerato"] }], boards: [{ id: "salvadoran", name: "Ministerio de Educación (El Salvador)", exams: ["Bachillerato"] }] },
@@ -484,6 +574,19 @@ function pathwayFromRoute(route: NationalRoute): CurriculumPathway {
     name: route.system,
     pathwayType: "national",
     schoolYears: years(...route.grades),
+    // STAGES ARE COPIED, NOT INVENTED. A route with no stage record keeps none,
+    // and its years continue to resolve through the qualification rule exactly
+    // as before — which is why adding stages to three pathways changes no other
+    // pathway's behaviour.
+    // The specification side of each stage is DERIVED from the qualifications
+    // the stage names. A stage cannot invent a course, and a qualification that
+    // teaches only some subjects (Guatemala's Graduandos) leaves the others
+    // unmapped rather than pretending they are covered.
+    stages: (route.stages ?? []).map((stage) => ({
+      ...stage,
+      specIds: stage.qualificationIds.flatMap((qid) =>
+        (route.qualifications ?? []).find((q) => q.id === qid)?.specIds ?? []),
+    })),
     // EMPTY ON PURPOSE for an inherited route. The learner-facing name of a
     // qualification is owned by the specification itself (lib/specifications.ts),
     // and copying it here would be a second owner of one string. A pathway that

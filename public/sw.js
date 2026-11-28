@@ -12,7 +12,7 @@
 // remain cacheable.
 // When nothing is cached (first visit, then offline), navigations fall back
 // to the cached /offline plan — never a bare network error, never a throw.
-const CACHE = "openmind-v3";
+const CACHE = "openmind-v4";
 const FALLBACKS = ["/offline", "/offline/study", "/"];
 
 /** Paths whose response may contain answers, a roster or a learner's record. */
@@ -42,6 +42,55 @@ function mayStore(response) {
   const control = (response.headers.get("cache-control") || "").toLowerCase();
   return !control.includes("no-store") && !control.includes("private");
 }
+
+/**
+ * CACHE A PAGE *AND THE FILES IT NEEDS TO RENDER*.
+ *
+ * Caching `/offline` as HTML alone is not an offline app: the page's JavaScript
+ * chunks are separate requests, and on a first visit the worker is not yet
+ * controlling the page, so those requests never pass through the fetch handler.
+ * A learner who saves a pack, closes the browser and comes back with no signal
+ * would get the cached shell and a blank screen. The one-tap save asks this
+ * worker to warm the same three fallbacks it serves, and this reads each page's
+ * own script and stylesheet URLs so the shell is complete.
+ *
+ * Only same-origin `/_next/static/` files are fetched. No API response, no
+ * learner record and no page behind a private route is cached here; those
+ * rules are unchanged.
+ */
+async function warmPage(cache, path) {
+  try {
+    const res = await fetch(path, { cache: "reload" });
+    if (!res.ok) return;
+    const html = await res.clone().text();
+    await cache.put(path, res);
+    const assets = new Set();
+    for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const raw = match[1];
+      if (!raw.startsWith("/_next/static/")) continue;
+      try {
+        const url = new URL(raw, self.location.origin);
+        if (url.origin === self.location.origin) assets.add(url.href);
+      } catch { /* a malformed attribute is not a reason to fail the shell */ }
+    }
+    await Promise.all([...assets].map(async (url) => {
+      try {
+        const asset = await fetch(url, { cache: "reload" });
+        if (asset.ok && mayStore(asset)) await cache.put(url, asset.clone());
+      } catch { /* one missing chunk must not stop the rest */ }
+    }));
+  } catch { /* first install may be offline; the next run fills it in */ }
+}
+
+async function warmShell() {
+  const cache = await caches.open(CACHE);
+  for (const path of FALLBACKS) await warmPage(cache, path);
+}
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type !== "cache-shell") return;
+  event.waitUntil(warmShell());
+});
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

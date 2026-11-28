@@ -916,6 +916,18 @@ ok(tBadCourse.status === 400 && tBadCourse.body?.error === "unknown_spec",
   `a course that means nothing is refused by name (${tBadCourse.status} ${tBadCourse.body?.error})`);
 ok(tNoTier.status === 400 && tNoTier.body?.error === "tier_required",
   "…and a tiered qualification with NO tier is refused by name, never stored at levels[0]");
+// A SUBJECT-ONLY CLASS IS A REAL CLASS, BUT IT IS NOT A COURSE. Provisioning it
+// used to succeed and hand out PINs whose every practice request answered 409;
+// the refusal now happens before any credential exists, and names the field.
+const tSubjectOnly = await mkClass("Whole subject only", null);
+const tProvisionNoCourse = await post("/api/classes", {
+  id: tAccount.id, action: "provision", clsId: tSubjectOnly.body?.cls?.id,
+  learners: [{ handle: "KioskNoCourse" }],
+});
+show("provision without a course", `${tProvisionNoCourse.status} ${tProvisionNoCourse.body?.error}`);
+ok(tProvisionNoCourse.status === 400 && tProvisionNoCourse.body?.error === "course_required" &&
+  tProvisionNoCourse.body?.learners === undefined,
+  "and a subject-only class refuses provisioning by name before a PIN exists");
 ok(tOrphan.status === 400 && tOrphan.body?.error === "course_without_subject",
   "and a course with no subject to be a course of is refused rather than stored (it is not a maths class)");
 ok(tMismatch.status === 400 && tMismatch.body?.error === "spec_does_not_teach_physics",

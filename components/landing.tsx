@@ -21,8 +21,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
-import { useAppState, useI18n, useProfile } from "@/lib/client";
+import { LanguagePicker, useAppState, useI18n, useProfile } from "@/lib/client";
 import { SUBJECT_LABELS } from "@/lib/subjects";
+import { fill } from "@/lib/i18n";
 import type { SubjectId } from "@/lib/types";
 
 /** How deep the practice goes, per subject, as measured by the server. */
@@ -34,6 +35,14 @@ export interface SubjectLevel {
 export interface LandingProof {
   concepts: number;
   courses: number;
+  /** Plans a reviewer could be shown, not every plan key: the registry also
+   *  carries generated supplemental coverage. */
+  authoredLessons: number;
+  /** Every plan object, so the page can name the difference rather than hide it. */
+  planKeys: number;
+  stageVariants: number;
+  educatorReviewed: number;
+  learnerTested: number;
 }
 
 const SUBJECTS: { href: string; label: string; id: SubjectId }[] = [
@@ -47,10 +56,12 @@ const SUBJECTS: { href: string; label: string; id: SubjectId }[] = [
 export function Landing({
   subjectLevel,
   bandMax,
+  qualifications,
   proof: measured,
 }: {
   subjectLevel: Record<string, SubjectLevel>;
   bandMax: number;
+  qualifications: { id: string; name: string }[];
   proof: LandingProof;
 }) {
   const { t } = useI18n();
@@ -103,6 +114,13 @@ export function Landing({
         <p className="eyebrow"><span className="no">◉</span> OpenMind</p>
         <h1>{t("home.tagline")}</h1>
         <p className="lead">{t("home.sub")}</p>
+        {/* The first decision a learner in a second language makes is which
+            language they can read. It was a small control in the corner; here
+            it is beside the promise, with the full language names. */}
+        <label className="small muted" style={{ display: "inline-flex", alignItems: "center", gap: 8, margin: "0 0 12px" }}>
+          <span>{t("common.language")}</span>
+          <LanguagePicker />
+        </label>
 
         {/* One primary action per audience, and they are different people: the
             learner starts (or resumes), the teacher has their own platform. */}
@@ -144,6 +162,10 @@ export function Landing({
               </li>
             ))}
           </ol>
+          <p className="small muted" style={{ margin: "10px 0 0" }}>
+            Start with one short lesson. Answer a few questions, see what your answers
+            prove, then get the next thing to do.
+          </p>
         </aside>
       </div>
 
@@ -158,6 +180,25 @@ export function Landing({
           </div>
         ))}
       </dl>
+
+      {/* WHAT IS VALIDATED, BESIDE WHAT EXISTS. The proof strip above counts
+          entries in the knowledge map, the subject list and the specification
+          registry; none of those is a reviewed lesson. A visitor is entitled to
+          the difference before they trust a number, so the four counts that
+          decide what a teacher may rely on are printed here from the same
+          registry the lesson page and the curriculum gate read. */}
+      <section className="section-block" aria-labelledby="home-validation">
+        <h2 className="eyebrow" id="home-validation">{t("home.validation")}</h2>
+        <dl className="proof-strip">
+          <div><dt>{measured.authoredLessons}</dt><dd>{t("home.authoredLessons")}</dd></div>
+          <div><dt>{measured.stageVariants}</dt><dd>{t("home.stageVariants")}</dd></div>
+          <div><dt>{measured.educatorReviewed}</dt><dd>{t("home.educatorReviewed")}</dd></div>
+          <div><dt>{measured.learnerTested}</dt><dd>{t("home.learnerTested")}</dd></div>
+        </dl>
+        <p className="small muted" style={{ marginTop: 10 }}>
+          {fill(t("home.validationNote"), { plans: measured.planKeys })}
+        </p>
+      </section>
 
       {/* WHAT YOU GET, as five cards rather than five rows: a visitor should be
           able to find their own reason to be here at a glance. */}
@@ -203,6 +244,24 @@ export function Landing({
             })}
           </tbody>
         </table>
+        <p className="small muted" style={{ marginTop: 8 }}>
+          Each number is the deepest practice level that subject reaches; {bandMax} is
+          the deepest level in the whole curriculum. It is not a score out of five.
+        </p>
+        {/* THE COURSES THE PRODUCT ACTUALLY HAS, NAMED. The SEO copy used to
+            point only at GCSE and A-level, which made a student in Lagos,
+            Nairobi or Delhi read the page and conclude it was not for them.
+            These names come from the specification registry, so the page
+            cannot name a qualification the curriculum gate does not serve. */}
+        <p className="small" style={{ marginTop: 14 }}>
+          <b>{t("curr.course")}:</b>{" "}
+          {qualifications.map((q, i) => (
+            <span key={q.id}>
+              {i > 0 && <span className="muted" aria-hidden="true"> · </span>}
+              <Link href="/curriculum">{q.name}</Link>
+            </span>
+          ))}
+        </p>
       </section>
 
       {/* UNKNOWN IS NOT ZERO, ON THE FRONT PAGE. The last thing a visitor reads
@@ -221,6 +280,7 @@ export function Landing({
 
       <p className="small muted">
         <Link href="/help">{t("nav.help")} →</Link>
+        {" · "}<Link href="/print">Printable worksheets →</Link>
         {" · "}<Link href="/about">{t("about.title")} →</Link>
       </p>
     </main>

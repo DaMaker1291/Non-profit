@@ -102,7 +102,12 @@ ok(Boolean(teacher1.cookie), "sign-up returns a session cookie");
 const createdCls = await call("/api/classes", {
   method: "POST",
   cookie: teacher1.cookie,
-  body: { action: "create", name: `Kiosk audit ${stamp}`, subject: "maths" },
+  // A KIOSK CLASS MUST DECLARE A COURSE: provisioning refuses a subject-only
+  // class now, because every PIN it minted bought a 409 at the practice door.
+  body: {
+    action: "create", name: `Kiosk audit ${stamp}`, subject: "maths",
+    specificationId: "uk-gcse", levelId: "higher", yearGroup: "Year 11",
+  },
 });
 ok(createdCls.status === 200, "a teacher account creates a class", `status ${createdCls.status} ${JSON.stringify(createdCls.body).slice(0, 160)}`);
 const clsId = createdCls.body?.cls?.id;

@@ -27,8 +27,8 @@
 import type { BoardId, Concept, StageId, SubjectCourse, SubjectId } from "./types";
 import { CONCEPTS, bySubject } from "./genome";
 import { SUBJECT_IDS } from "./subjects";
-import { INDEPENDENT_ROUTE, curriculumFor, routeForPathwayId } from "./curriculum";
-import { nationalRouteCodes, pathwayChoiceRequired, pathwayForCountry, pathwayForSpec } from "./curricula/registry";
+import { INDEPENDENT_ROUTE, curriculumFor, routeForPathwayId, stageForYear } from "./curriculum";
+import { nationalRouteCodes, pathwayChoiceRequired, pathwayForCountry, pathwayForSpec, type CurriculumStage } from "./curricula/registry";
 
 /** Generic tier name keys (lvl.*), translated in every dictionary. The
  *  country-specific name ("Form 4", "Class 10") is data, not translation. */
@@ -445,8 +445,9 @@ const CM_BAC: Specification = {
 // equivalence between qualifications: a Matura is not "our A-Level", it is a
 // course whose practice sits in that band, and no grade is converted anywhere.
 
-/** [tier id, tier kind, the school's own name for it, stage window, difficulty] */
-type NationalLevel = [string, TierId, string, StageWindow, number];
+/** [tier id, tier kind, the school's own name for it, stage window, difficulty,
+ *  declared school years (optional)] */
+type NationalLevel = [string, TierId, string, StageWindow, number, string[]?];
 
 interface NationalCourse {
   id: string;
@@ -550,7 +551,7 @@ const NATIONAL_COURSES: NationalCourse[] = [
   // for and covers the area it can honestly teach. The precedent is the Digital
   // SAT, which is the same situation (two areas) and also declares maths alone.
   // Lectura is NOT faked into a subject: it is simply absent, which is the truth.
-  { id: "gt-diversificado", country: "GT", board: "guatemalan", name: "Evaluación Graduandos — Matemática", coverage: { maths: [0, 4] }, levels: [senior("5-diversificado", "5º diversificado", [0, 3], 0.56)] },
+  { id: "gt-diversificado", country: "GT", board: "guatemalan", name: "Evaluación Graduandos — Matemática", coverage: { maths: [0, 4] }, levels: [["5-diversificado", "higher", "5º diversificado", [0, 3], 0.56, ["4º diversificado", "5º diversificado"]]] },
   { id: "hn-bachillerato", country: "HN", board: "honduran", name: "Bachillerato (Honduras)", coverage: COV_SECONDARY, levels: [senior("11-grado", "11º grado", [0, 3], 0.56)] },
   { id: "ni-bachillerato", country: "NI", board: "nicaraguan", name: "Bachillerato (Nicaragua)", coverage: COV_SECONDARY, levels: [senior("11-grado", "11º grado", [0, 3], 0.56)] },
   { id: "sv-bachillerato", country: "SV", board: "salvadoran", name: "Bachillerato (El Salvador)", coverage: COV_SECONDARY, levels: [senior("11-grado", "11º grado", [0, 3], 0.56)] },
@@ -582,7 +583,10 @@ export const SPECIFICATIONS: Specification[] = [
     board: c.board,
     name: c.name,
     coverage: c.coverage,
-    levels: c.levels.map(([id, tier, name, stages, difficulty]) => ({ id, tier, name, stages, difficulty })),
+    levels: c.levels.map(([id, tier, name, stages, difficulty, schoolYears]) => ({
+      id, tier, name, stages, difficulty,
+      ...(schoolYears ? { schoolYears } : {}),
+    })),
   })),
 ];
 // ── The two counts, kept apart on purpose ────────────────
@@ -831,6 +835,31 @@ export function classYearOptions(
   return course.ok ? yearOptionsOf(course) : [];
 }
 
+/** MAY THIS CLASS MINT LEARNER CREDENTIALS? Null when it may; the refusal name
+ *  when it may not.
+ *
+ *  A SUBJECT-ONLY CLASS IS A REAL CLASS, but it is not a course. Provisioning
+ *  it used to succeed and hand out PINs whose every practice request answered
+ *  409 `course_incomplete` — credentials that cannot open the product. The
+ *  honest answer is to refuse the minting and name the missing declaration,
+ *  not to invent a tier band so that "whole subject" can serve: the band would
+ *  be a silent default, which is the defect this whole gate exists to remove.
+ *
+ *  The same function is the server's pre-mint check and the console's reason,
+ *  so the two cannot disagree about what is missing. */
+export function classProvisionRefusal(
+  subject: SubjectId | null | undefined,
+  specificationId: string | null | undefined,
+  levelId: string | null | undefined,
+  yearGroup: string | null | undefined,
+): string | null {
+  if (!subject || !specificationId) return "course_required";
+  const course = classCourseFor(subject, specificationId, levelId);
+  if (!course.ok) return course.error;
+  if (!yearGroup) return "grade_required";
+  return classYearRefusal(course, yearGroup);
+}
+
 /** MERGE A CLASS-COURSE WRITE, and make the tier follow the course.
  *
  *  Clearing a course used to leave `levelId` on the record, because only the
@@ -890,8 +919,13 @@ export function specsFor(country: string | undefined, pathwayId?: string): Speci
   // course nobody can choose, which the gate asserts.
   const pathway = pathwayForCountry(country, pathwayId);
   if (pathway) {
-    const scoped = SPECIFICATIONS.filter((s) => pathway.specificationIds.includes(s.id));
-    if (scoped.length > 0) return scoped;
+    // THE PATHWAY'S OWN LIST IS AUTHORITATIVE, INCLUDING WHEN IT IS EMPTY. A
+    // pathway whose stages all end without a qualification leads to no
+    // specification, and falling through to the country's courses would hand
+    // the learner a qualification the system does not offer — the exact
+    // substitution this registry exists to prevent. An empty list is answered
+    // as empty; `specOptionsFor` then offers the explicit independent course.
+    return SPECIFICATIONS.filter((s) => pathway.specificationIds.includes(s.id));
   }
   // "XX" IS NOT A COUNTRY, and it is not treated as one here. The independent
   // specification carries `country: "XX"` so that it has a code, and a learner
@@ -1178,6 +1212,14 @@ export interface CourseSummary {
   tierConfirmed: boolean;
   /** Canonical → local vocabulary this board substitutes. */
   terms: Array<{ from: string; to: string }>;
+  /** True when a qualification curriculum is mapped for this subject and year.
+   *  False for a valid non-qualification stage that OpenMind has not authored
+   *  yet: the pathway is real, the teaching content is not. */
+  mapped: boolean;
+  /** The curriculum stage the year sits in, in the system's own words ("" when
+   *  the pathway does not model stages). Separate from `tier`: a stage is what
+   *  programme the learner follows, a tier is what examination depth they sit. */
+  stage: string;
 }
 
 export function courseSummaryFor(profile: CourseFields, subject?: SubjectId): CourseSummary {
@@ -1187,18 +1229,26 @@ export function courseSummaryFor(profile: CourseFields, subject?: SubjectId): Co
   // exactly one course; the resolution needs one, so the single-course answer is
   // used in that case (the same rule `courseForSubject` applies).
   const resolved = subject ? resolveCourse(profile, subject) : null;
+  // A VALID STAGE WITH NO MAPPED CURRICULUM IS NOT A QUALIFICATION. The
+  // display resolver below still has a deterministic fallback (it must name
+  // SOMETHING for a countdown), but this summary is what a surface states about
+  // the learner, so it says stage + no qualification rather than dressing the
+  // fallback as a course. `mapped: false` is the field a caller checks.
+  const unmappedStage = resolved && !resolved.mapped ? resolved.stage : null;
   return {
-    specificationId: active.spec.id,
+    specificationId: unmappedStage ? "" : active.spec.id,
     country: active.spec.country,
     board: active.spec.board,
-    qualification: active.spec.name,
-    tier: active.level.name,
+    qualification: unmappedStage ? "" : active.spec.name,
+    tier: unmappedStage ? unmappedStage.name : active.level.name,
     tierKey: active.level.tier,
-    levelId: active.level.id,
-    difficulty: active.level.difficulty,
+    levelId: unmappedStage ? "" : active.level.id,
+    difficulty: unmappedStage ? 0 : active.level.difficulty,
     year: resolved?.year ?? profile.grade ?? "",
     tierConfirmed: resolved ? resolved.source !== "fallback" : true,
-    terms: termsFor(active.spec.board),
+    terms: unmappedStage ? [] : termsFor(active.spec.board),
+    mapped: resolved ? resolved.mapped : true,
+    stage: resolved?.stage?.name ?? "",
   };
 }
 
@@ -1235,12 +1285,24 @@ export type CourseField = "country" | "pathway" | "grade" | "spec" | "specLevel"
  *              saying why: `chosen` (the record), `year` (the qualification
  *              declares that this year sits that tier), `single` (the
  *              qualification offers one tier for this subject, so there is
- *              nothing to answer) or `fallback` (a real choice is unanswered —
+ *              nothing to answer), `stage` (a non-qualification stage supplies
+ *              no tier at all) or `fallback` (a real choice is unanswered —
  *              which is REPORTED as a gap, never presented as the learner's
  *              course).
  *
+ *    STAGE     `stage` — the curriculum stage the declared year sits in, when
+ *              the pathway models stages. A stage MAY declare no qualification.
+ *
+ *    MAPPING   `mapped` — whether OpenMind has a qualification curriculum for
+ *              this subject and year. A valid pathway with no authored
+ *              curriculum is `complete: true, mapped: false, status:
+ *              "unmapped"`: there is nothing more for the learner to answer,
+ *              and nothing may be served. That is different from an INVALID
+ *              pathway (`complete: false` with a named gap).
+ *
  *  `complete` is false while a real choice is unanswered, so an incomplete
- *  selection cannot be read downstream as a confirmed curriculum.
+ *  selection cannot be read downstream as a confirmed curriculum. `complete`
+ *  does not mean `mapped`: the two questions are deliberately separate.
  */
 export interface CourseResolution {
   /** The qualification the record names, when it names one that teaches this
@@ -1259,11 +1321,36 @@ export interface CourseResolution {
    *  Distinct from "no tier chosen": there is nothing to choose, because the
    *  course does not cover the year. */
   yearCovered: boolean;
-  /** The tier serving uses, and why — see the doc comment above. */
-  effective: SpecLevel;
-  source: "chosen" | "year" | "single" | "fallback";
+  /** The tier serving uses, and why — see the doc comment above. Null when no
+   *  qualification is resolved (a non-qualification stage, or no course at
+   *  all); a caller must not manufacture one. */
+  effective: SpecLevel | null;
+  source: "chosen" | "year" | "single" | "fallback" | "stage";
+  /** The curriculum stage the declared year sits in, or null when the pathway
+   *  does not model stages. */
+  stage: CurriculumStage | null;
+  /** Is a curriculum mapped for this subject and year? False is a statement
+   *  about authored content, never about whether the pathway is valid. */
+  mapped: boolean;
+  /** `unmapped` is a COMPLETE declaration with no authored curriculum. */
+  status: "complete" | "incomplete" | "unmapped";
   gaps: CourseField[];
   complete: boolean;
+}
+
+/** THE SPECIFICATIONS THAT END THIS STAGE FOR THIS SUBJECT.
+ *
+ *  Empty is a first-class answer: the stage may end in no award, or its award
+ *  may not teach this subject (Guatemala's Graduandos is mathematics-only).
+ *  That makes the subject row a VALID PATHWAY WITH NO MAPPED CURRICULUM, not an
+ *  incomplete course asking the learner to choose a qualification the system
+ *  does not set. The stage's `specIds` are derived from its qualifications by
+ *  `routeForPathway`; this function only applies the qualification's own
+ *  subject coverage, which is the same data every picker reads. */
+export function stageSpecsFor(stage: CurriculumStage, subject: SubjectId): Specification[] {
+  return (stage.specIds ?? [])
+    .map((id) => specById(id))
+    .filter((spec): spec is Specification => Boolean(spec && coversSubject(spec, subject)));
 }
 
 export function resolveCourse(profile: CourseFields, subject: SubjectId): CourseResolution {
@@ -1306,6 +1393,38 @@ export function resolveCourse(profile: CourseFields, subject: SubjectId): Course
       routeForPathwayId(c.country, c.pathway) ??
       curriculumFor(c.country) ?? INDEPENDENT_ROUTE
     : null;
+  // ── A CURRICULUM STAGE THAT DOES NOT LEAD TO A QUALIFICATION ─────────
+  //
+  // Key Stage 3, Cameroon's Forms 1–3 and Guatemala's ciclo básico are real
+  // education that ends in no award. When the learner's year sits in such a
+  // stage and they have not named a qualification, there is nothing left to
+  // choose: the pathway is complete and the curriculum is UNMAPPED. Returning
+  // early here is what stops the rest of this function from falling through to
+  // a qualification's first tier — a Year 8 pupil is not GCSE Foundation.
+  //
+  // An EXPLICIT qualification is still honoured, and still checked against its
+  // own declared years below: a learner who names a GCSE for Year 8 gets the
+  // qualification gap, not a silent stage. The stage only answers the question
+  // the learner did not answer.
+  const stage = stageForYear(route, c.grade);
+  const stageSpecs = stage ? stageSpecsFor(stage, subject) : [];
+  if (stage && stageSpecs.length === 0 && !c.spec) {
+    return {
+      spec: null,
+      year: c.grade ?? "",
+      years: route?.grades ?? [],
+      tiers: [],
+      tier: null,
+      yearCovered: true,
+      effective: null,
+      source: "stage",
+      stage,
+      mapped: false,
+      status: "unmapped",
+      gaps: [],
+      complete: true,
+    };
+  }
   const out: CourseField[] = [];
   if (!route) out.push("country");
   // WHICH EDUCATION SYSTEM — asked only where the answer is genuinely open.
@@ -1321,9 +1440,16 @@ export function resolveCourse(profile: CourseFields, subject: SubjectId): Course
   // registry exists to remove, so the gap is named and the step asks.
   if (pathwayChoiceRequired(c.country) && !pathwayForCountry(c.country, c.pathway)) out.push("pathway");
   if (route && !route.grades.includes(c.grade ?? "")) out.push("grade");
+  // A STAGE WITH EXACTLY ONE QUALIFICATION FOR THIS SUBJECT HAS NOTHING TO
+  // CHOOSE. It supplies that qualification the same way a one-tier course
+  // supplies its tier; the learner still may not be served until the year is
+  // covered. A stage with several leaves the choice to the learner, and an
+  // explicit record always wins.
+  const chosenSpecId = c.spec ??
+    (stage && stageSpecs.length === 1 ? stageSpecs[0].id : undefined);
   // A qualification that does not contain the subject is not this subject's
   // course, whatever else it gets right.
-  const spec = specById(c.spec) ?? null;
+  const spec = specById(chosenSpecId) ?? null;
   const covered = spec ? coversSubject(spec, subject) : false;
   if (!covered) out.push("spec");
   // THE TIER LIST COMES FROM THE QUALIFICATION AND THE SUBJECT — not from the
@@ -1351,7 +1477,7 @@ export function resolveCourse(profile: CourseFields, subject: SubjectId): Course
   // for this subject and asking would be asking a question the exam does not put.
   if (!yearCovered) out.push("spec");
   else if (tiers.length > 1 && !answered) out.push("specLevel");
-  const effective = answered ?? tiers[0] ?? spec?.levels[0] ?? INDEPENDENT.levels[0];
+  const effective = answered ?? tiers[0] ?? spec?.levels[0] ?? null;
   const source: CourseResolution["source"] = stored
     ? "chosen"
     : byYear ? "year" : "single";
@@ -1362,6 +1488,12 @@ export function resolveCourse(profile: CourseFields, subject: SubjectId): Course
     tiers,
     tier: stored,
     yearCovered,
+    // A curriculum is mapped only when a qualification that teaches THIS
+    // subject also covers THIS year. A qualification that does not cover the
+    // year is not a curriculum for it, and must not be presented as one.
+    mapped: Boolean(covered && spec && yearCovered),
+    status: out.length > 0 ? "incomplete" : "complete",
+    stage,
     effective,
     source: tiers.length > 1 && !answered ? "fallback" : source,
     gaps: out,
@@ -1394,7 +1526,16 @@ export function courseGaps(profile: CourseFields, subject: SubjectId): CourseFie
  *  any later serving surface — gets the same answer. */
 export type ServingCourse =
   | { ok: true; active: ActiveSpec; resolution: CourseResolution }
-  | { ok: false; missing: CourseField[]; resolution: CourseResolution };
+  | {
+      ok: false;
+      /** `incomplete` = the learner still has a question to answer;
+       *  `curriculum_not_authored` = the pathway is complete, but OpenMind has
+       *  no teaching content for it yet. Two different remedies: ask the
+       *  learner, or author the curriculum. */
+      reason: "incomplete" | "curriculum_not_authored";
+      missing: CourseField[];
+      resolution: CourseResolution;
+    };
 
 /** A COURSE NAMED EXPLICITLY IN A REQUEST, validated rather than trusted.
  *
@@ -1431,15 +1572,24 @@ export function explicitCourse(
 
 export function servingCourseFor(profile: CourseFields, subject: SubjectId): ServingCourse {
   const resolution = resolveCourse(profile, subject);
-  if (!resolution.complete || !resolution.spec) {
+  if (!resolution.complete) {
     return {
       ok: false,
+      reason: "incomplete",
       // `resolveCourse` names every gap. The fallback is for a caller holding a
       // malformed record the resolver could not classify: silence there would be
       // a silent course again, so it is reported as the missing qualification.
       missing: resolution.gaps.length > 0 ? resolution.gaps : ["spec"],
       resolution,
     };
+  }
+  // A COMPLETE PATHWAY IS NOT A MAPPED CURRICULUM. A non-qualification stage
+  // resolves with no spec and no tier; serving it would either invent a course
+  // or pitch at somebody else's. It is refused by a DIFFERENT reason, so the
+  // surface can say "we have recorded your stage and not yet authored it"
+  // instead of asking the learner to answer a field that no longer exists.
+  if (!resolution.mapped || !resolution.spec || !resolution.effective) {
+    return { ok: false, reason: "curriculum_not_authored", missing: [], resolution };
   }
   return {
     ok: true,

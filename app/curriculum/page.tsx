@@ -18,7 +18,7 @@ import { useRouter } from "next/navigation";
 import { safeReturnPath } from "@/lib/app-state";
 import { loadLocalProfileId, useI18n, useProfile } from "@/lib/client";
 import * as api from "@/lib/api/client";
-import { curriculumFor, routeForPathwayId, INDEPENDENT_ROUTE } from "@/lib/curriculum";
+import { curriculumFor, routeForPathwayId, stageForYear, INDEPENDENT_ROUTE } from "@/lib/curriculum";
 import {
   defaultPathwayFor, initialPathwayFor, mappingReviewKey, nationalPathwaysFor, pathwayChoices, pathwayForCountry, pathwayForSpec,
 } from "@/lib/curricula/registry";
@@ -39,6 +39,7 @@ import {
   tiersForSubject,
   tierForYear,
   specForProfile,
+  stageSpecsFor,
   specById,
   specOptionsFor,
   termsFor,
@@ -138,6 +139,18 @@ export default function CurriculumPage() {
     routeForPathwayId(country, pathway) ??
     curriculumFor(country) ??
     INDEPENDENT_ROUTE;
+  // ── THE STAGE THE YEAR SITS IN, AND WHETHER IT CARRIES A QUALIFICATION ──
+  // A declared stage with `qualificationIds: []` is a complete answer on its
+  // own: Key Stage 3 is not an unfinished GCSE. The screen must not demand a
+  // qualification the learner's system does not set, and Save must not write
+  // one. This is read from the stage data, never inferred from the year name.
+  const courseStage = stageForYear(route, grade);
+  // SUBJECT-AWARE: a stage can end in a qualification that teaches only some
+  // subjects. Guatemala's Graduandos is mathematics-only, so 4º diversificado
+  // physics is still a stage with no qualification, while maths shows the
+  // assessment. The qualification's own coverage decides; the stage does not
+  // claim a course it does not have.
+  const stageOnly = Boolean(courseStage && stageSpecsFor(courseStage, subject).length === 0);
   // Only the qualifications that actually contain THIS subject — offering a
   // maths-only paper as a Biology course would be a choice that cannot be saved —
   // AND only those the chosen education system leads to.
@@ -179,8 +192,11 @@ export default function CurriculumPage() {
   // saying "still to choose: qualification" above a box that already showed it,
   // and Save stayed dead. Null until touched (or a stored course), so the empty
   // option is a prompt and picking the fallback is a real choice.
-  const needsSpec = !specId && !hasStoredSpec;
-  const chosenSpec = specId
+  const needsSpec = !stageOnly && !specId && !hasStoredSpec;
+  // A NON-QUALIFICATION STAGE HAS NO QUALIFICATION TO SHOW, including one left
+  // on the profile from a different year. Showing it would make the screen
+  // disagree with the stage it just resolved.
+  const chosenSpec = stageOnly ? null : specId
     ? (specById(specId) ?? baseChoices[0] ?? null)
     : hasStoredSpec ? (specById(storedCourse!.spec!) ?? null) : null;
   // ── YEAR AND TIER ARE TWO ANSWERS, AND THE LISTS COME FROM DIFFERENT PLACES ─
@@ -208,14 +224,23 @@ export default function CurriculumPage() {
   // group", with nothing on this screen having asked. Named in the same sentence
   // as the other gaps, in the order a learner answers them.
   const needsGrade = route.grades.length > 0 && !route.grades.includes(grade);
-  const missingField: "spec" | "specLevel" | "grade" = !chosenSpec ? "spec" : needsLevel ? "specLevel" : "grade";
-  const canSave = Boolean(chosenSpec) && !needsLevel && !needsGrade;
+  // A STAGE THAT ENDS IN NO QUALIFICATION ASKS ONLY FOR THE YEAR. Its missing
+  // field is the year, never a qualification or a tier it does not have.
+  const missingField: "spec" | "specLevel" | "grade" = stageOnly
+    ? "grade"
+    : !chosenSpec ? "spec" : needsLevel ? "specLevel" : "grade";
+  const canSave = stageOnly
+    ? Boolean(grade) && route.grades.includes(grade)
+    : Boolean(chosenSpec) && !needsLevel && !needsGrade;
   // The "Continue" door is only true after BOTH halves exist: a saved course or
   // a complete record already on the profile. Rendering it while the page says
   // "Still to choose: Qualification" sent the learner to a diagnostic that the
   // course guard immediately bounced back — a loop with a button on it.
   const completeCourse = profile ? !incompleteSubjects(profile).some((x) => x.subject === subject) : false;
-  const canContinue = completeCourse || (saved && canSave);
+  // A RECORDED STAGE WITHOUT AN AUTHORED CURRICULUM IS NOT A DOOR TO PRACTICE.
+  // The route would refuse with `curriculum_not_authored`; showing Continue
+  // would be a button that walks the learner into that refusal.
+  const canContinue = !stageOnly && (completeCourse || (saved && canSave));
   // ── THE SELECTION IS THE COURSE, IN BOTH HALVES ─────────────────────────
   //
   // This page chooses two things — WHICH qualification, at WHICH tier — and both
@@ -246,7 +271,7 @@ export default function CurriculumPage() {
   // The mapping the ACTIVE COURSE has, if one has been written — the evidence under
   // the status sentence above, and the only thing allowed to put a document's name
   // beside a course. Read AFTER `active`, because it is derived from it.
-  const mapping = mappingForSpec(active.spec.id);
+  const mapping = stageOnly ? null : mappingForSpec(active.spec.id);
   // A PICKER MUST NEVER HIDE THE COURSE IN FORCE. A learner whose stored
   // qualification belongs to a pathway the select is not scoping to — a UK
   // learner on Cambridge IGCSE, which the live store holds — would otherwise see
@@ -332,19 +357,39 @@ export default function CurriculumPage() {
     setSaveError(null);
     let fresh: ProfileState;
     try {
-      fresh = await api.saveProfile({
-        subjectCourses: { [subject]: { spec: active.spec.id, specLevel: active.level.id } },
-        // Sent only when the learner actually chose one: an untouched select must
-        // not write anything back, and `country` is validated as an ISO code
-        // server-side (a blank one is simply ignored, never stored).
-        ...(countryId ? { country: countryId } : {}),
-        ...(grade ? { grade } : {}),
-        // Changing the system server-side drops a course that belonged to the
-        // old one, which is why the course is saved in the SAME request: the
-        // learner ends this save with a course that belongs to the system they
-        // chose.
-        ...(declaredPathway ? { pathway: declaredPathway } : {}),
-      }, id);
+      if (stageOnly) {
+        // THE STAGE IS THE ANSWER. Save the year (and the system it belongs
+        // to), and clear a qualification left over from a different stage: a
+        // GCSE on a Year 8 record is exactly the "pretending" this model
+        // removes. `spec: null` is the server's documented clear; the client's
+        // SubjectCourse type does not spell a nullable field, so the patch is
+        // typed at the call boundary rather than widening that shared type.
+        const stagePatch = {
+          ...(countryId ? { country: countryId } : {}),
+          ...(grade ? { grade } : {}),
+          ...(declaredPathway ? { pathway: declaredPathway } : {}),
+          // ALWAYS CLEAR THIS SUBJECT'S COURSE. A stale qualification may be a
+          // per-subject entry OR the legacy flat field; sending the clear
+          // unconditionally reaches both, and costs nothing when there is no
+          // course to remove.
+          subjectCourses: { [subject]: { spec: null } },
+        } as unknown as Parameters<typeof api.saveProfile>[0];
+        fresh = await api.saveProfile(stagePatch, id);
+      } else {
+        fresh = await api.saveProfile({
+          subjectCourses: { [subject]: { spec: active.spec.id, specLevel: active.level.id } },
+          // Sent only when the learner actually chose one: an untouched select must
+          // not write anything back, and `country` is validated as an ISO code
+          // server-side (a blank one is simply ignored, never stored).
+          ...(countryId ? { country: countryId } : {}),
+          ...(grade ? { grade } : {}),
+          // Changing the system server-side drops a course that belonged to the
+          // old one, which is why the course is saved in the SAME request: the
+          // learner ends this save with a course that belongs to the system they
+          // chose.
+          ...(declaredPathway ? { pathway: declaredPathway } : {}),
+        }, id);
+      }
     } catch (e) {
       // Refused writes leave the selection alone: clearing it would look like a
       // save that did not happen, which is the one thing this screen must not do.
@@ -526,6 +571,7 @@ export default function CurriculumPage() {
         <p className="small" style={{ marginTop: 10 }}>
           <strong>{t(SUBJECT_LABELS[subject])}</strong>
         </p>
+        {!stageOnly && (<>
         <div className="rowline" style={{ marginTop: 10, display: "block" }}>
           <label className="small muted" htmlFor="curr-spec">{t("curr.course")}</label>
           <select
@@ -577,6 +623,20 @@ export default function CurriculumPage() {
           </select>
           )}
         </div>
+        </>)}
+        {/* A STAGE THAT ENDS IN NO QUALIFICATION SAYS SO, instead of drawing
+            an empty qualification select and a dead Save. The stage's own name
+            and framework come from the record; the sentence says the two
+            separate facts — pathway recorded, curriculum not yet authored. */}
+        {stageOnly && courseStage && (
+          <div className="card soft" style={{ padding: 14, marginTop: 12 }}>
+            <p className="small muted" style={{ margin: 0 }}>{t("curr.stage")}</p>
+            <p className="small" style={{ margin: "2px 0 0" }}>
+              <strong>{courseStage.name}</strong> · {courseStage.framework}
+            </p>
+            <p className="small muted" style={{ margin: "6px 0 0" }}>{t("curr.stageUnmapped")}</p>
+          </div>
+        )}
         <div className="actions" style={{ marginTop: 12 }}>
           <button className="btn" onClick={save} disabled={!canSave}>{saved ? t("curr.saved") : t("curr.save")}</button>
         </div>

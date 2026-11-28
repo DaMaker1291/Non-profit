@@ -12,6 +12,13 @@ import SpeakButton from "@/components/speak-button";
 import { CLAIM_COUNTS, claim } from "@/lib/claims";
 import WorkedExample from "@/components/worked-example";
 
+// A deployment has to be able to say who is responsible for it and how it is
+// paid for. Neither fact can be invented by this repository, so both are
+// declared by the operator at build time and printed only when present. An
+// absent value is shown as absent — never filled with a plausible organisation.
+const OPERATOR = (process.env.NEXT_PUBLIC_OPENMIND_OPERATOR ?? "").trim();
+const FUNDING = (process.env.NEXT_PUBLIC_OPENMIND_FUNDING ?? "").trim();
+
 export default function About() {
   const { t, lang } = useI18n();
   return (
@@ -47,6 +54,25 @@ export default function About() {
         </div>
       </div>
 
+      <section className="card" style={{ marginTop: 20 }} aria-labelledby="who-runs-this">
+        <p className="eyebrow" id="who-runs-this">Who runs this</p>
+        <p className="small" style={{ margin: "0 0 6px" }}>
+          <b>Operator:</b>{" "}
+          {OPERATOR || "not named for this copy yet"}.
+        </p>
+        <p className="small" style={{ margin: 0 }}>
+          <b>Funding:</b>{" "}
+          {FUNDING || "no funding statement is published for this copy yet"}.
+        </p>
+        <p className="small muted" style={{ margin: "10px 0 0" }}>
+          OpenMind is open source, so anyone can run a copy. This section names the
+          organisation responsible for the copy you are using; if it is empty, that
+          copy has not published the answer yet.
+        </p>
+        <p className="small" style={{ margin: "10px 0 0" }}>
+          <Link href="/help">Ask a question or report a problem →</Link>
+        </p>
+      </section>
 
       {/* The evidence for the claim above, for a reader who wants to check it
           rather than believe it: one decision composed by the real engine over

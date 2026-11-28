@@ -32,7 +32,7 @@ import { ensureSecret, rememberOnDevice, writeProfileId, writeSecret } from "./i
 import { readKioskSession } from "../kiosk-session";
 import type {
   Assignment, AssignmentMemberProgress, AssignmentMonitor, ClassMemberEvidence,
-  ClassroomSessionView, ClassRoster, ConceptProgress, DiagnosticResult, PathStep, ProfileState,
+  ClassroomSessionView, ClassRoster, ConceptProgress, DiagnosticResult, InstructionalStageId, PathStep, ProfileState,
   PublicAccount, Question, StudyPack, StudyRoom, SubjectCourse, SubjectId, WorkedExampleView,
 } from "../types";
 import type { MatchResult } from "../matcher";
@@ -288,6 +288,9 @@ export interface ProfileInit {
    *  country and a language (the anonymous practice path does exactly that),
    *  and enrolment fills the rest in as the learner answers. */
   birthYear?: number | null;
+  /** Self-declared teaching context, never inferred from `birthYear`. `null`
+   *  clears a declaration the learner no longer wants. */
+  instructionalStage?: InstructionalStageId | null;
   goal?: string;
   intent?: string;
   subjects?: SubjectId[];
@@ -1205,7 +1208,21 @@ export function classroomStreamUrl(clsId: string): string {
 export const EVIDENCE_DOOR = "/api/evidence";
 
 export interface OfflinePackList {
-  concepts: { id: string; title: string; subject: string | null; review: string }[];
+  concepts: {
+    id: string;
+    title: string;
+    subject: string | null;
+    review: string;
+    language?: string;
+    requestedLanguage?: string;
+    teachingTranslated?: boolean;
+    questionLanguage?: string;
+    complete?: boolean;
+    /** Exact UTF-8 bytes of the JSON pack the download returns. Present so a
+     *  learner sees the data cost before tapping, rather than after. */
+    bytes?: number;
+  }[];
+  requestedLanguage?: string;
   rights?: string;
 }
 

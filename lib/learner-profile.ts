@@ -47,6 +47,41 @@ export function newProfileState(id: string, init: Partial<StudentProfile> = {}):
   };
 }
 
+/** KEEP THE FLAT COURSE FIELDS IN STEP WITH THE FIRST SUBJECT'S COURSE.
+ *
+ *  The flat fields are a legacy mirror for readers that genuinely have one
+ *  course in hand. They must follow the first subject's entry, but they must
+ *  NOT be cleared by an unrelated save: a profile that predates per-subject
+ *  courses has a flat course and no entries, and changing a preference would
+ *  otherwise erase a real choice.
+ *
+ *  `firstTouched` is true when the request wrote (or cleared) the first
+ *  subject's entry, or changed the subject list. Only then may an absent entry
+ *  clear the mirror — that is what makes "I cleared the course" mean the flat
+ *  field is gone too, instead of the old course surviving behind an empty
+ *  per-subject table and resolving as the learner's qualification again.
+ */
+export function syncFlatCourse(profile: StudentProfile, firstTouched: boolean): void {
+  const first = profile.subjects[0];
+  const firstCourse = first ? profile.subjectCourses?.[first] : undefined;
+  if (!firstCourse) {
+    if (!firstTouched) return;
+    delete profile.spec;
+    delete profile.specLevel;
+    delete profile.board;
+    delete profile.exam;
+    delete profile.examDate;
+    return;
+  }
+  if (firstCourse.spec) profile.spec = firstCourse.spec;
+  if (firstCourse.specLevel) profile.specLevel = firstCourse.specLevel;
+  if (firstCourse.board) profile.board = firstCourse.board;
+  if (firstCourse.exam) profile.exam = firstCourse.exam;
+  // Only a field the entry actually declares is mirrored. Writing absence back
+  // would clear a learner's exam date because they set a tier.
+  if (firstCourse.examDate) profile.examDate = firstCourse.examDate;
+}
+
 /* * Strip transient server-only state before a profile crosses the wire: live
  *  diagnostic sessions (keys containing ":session"), pending practice
  *  questions, whose answer keys must never reach the client, and the open

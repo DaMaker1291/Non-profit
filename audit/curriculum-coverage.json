@@ -12,11 +12,40 @@
     "pathsWithNoSource": 18,
     "reviewedMappings": 0,
     "verifiedPathways": 0,
+    "curriculumStages": 4,
+    "stagesWithoutQualification": 3,
+    "stageYears": 11,
+    "validUnmappedPathwayRows": 53,
+    "mappedCurriculumRows": 2067,
+    "authoredLessonConcepts": 24,
+    "educatorValidatedConcepts": 0,
+    "lessonPlans": 136,
+    "authoredBaseLessons": 24,
+    "supplementalLessonPlans": 112,
+    "generalAudienceLessonPlans": 136,
+    "stageSpecificBaseLessonPlans": 0,
+    "stageSpecificLessonVariants": 0,
+    "stageSpecificEducatorReviewedVariants": 0,
+    "stageSpecificLearnerTestedVariants": 0,
     "mappingsOnFile": 2,
     "mappedSpecifications": 2,
     "mappingsWithReviewer": 0,
-    "conceptsMapped": 77,
+    "conceptsMapped": 78,
     "mappingsVerifiedAgainstDocument": 1
+  },
+  "lessonAudience": {
+    "planObjects": 136,
+    "authoredBaseConcepts": 24,
+    "authoredBasePlans": 24,
+    "supplementalPlans": 112,
+    "generalAudiencePlans": 136,
+    "stageSpecificBasePlans": 0,
+    "stageSpecificVariants": 0,
+    "educatorReviewedPlans": 0,
+    "learnerTestedPlans": 0,
+    "stageSpecificEducatorReviewedVariants": 0,
+    "stageSpecificLearnerTestedVariants": 0,
+    "variantOnlyConcepts": 0
   },
   "countries": [
     {
@@ -36,6 +65,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "us-core",
             "us-sat",
@@ -71,6 +101,9 @@
             "Year 12",
             "Year 13"
           ],
+          "stages": [
+            "gb-ks3"
+          ],
           "specificationIds": [
             "uk-gcse",
             "uk-alevel"
@@ -105,6 +138,7 @@
             "5th Year",
             "6th Year"
           ],
+          "stages": [],
           "specificationIds": [
             "ie-junior"
           ],
@@ -134,6 +168,7 @@
             "Class 11",
             "Class 12"
           ],
+          "stages": [],
           "specificationIds": [
             "in-cbse",
             "in-icse"
@@ -168,6 +203,7 @@
             "SSS 2",
             "SSS 3"
           ],
+          "stages": [],
           "specificationIds": [
             "ng-waec"
           ],
@@ -196,6 +232,7 @@
             "Form 3",
             "Form 4"
           ],
+          "stages": [],
           "specificationIds": [
             "ke-kcse"
           ],
@@ -225,6 +262,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "za-nsc"
           ],
@@ -255,6 +293,7 @@
             "SHS 2",
             "SHS 3"
           ],
+          "stages": [],
           "specificationIds": [
             "gh-wassce"
           ],
@@ -283,6 +322,7 @@
             "Form 3",
             "Form 4"
           ],
+          "stages": [],
           "specificationIds": [
             "tz-csee"
           ],
@@ -311,6 +351,7 @@
             "S3",
             "S4"
           ],
+          "stages": [],
           "specificationIds": [
             "ug-uce"
           ],
@@ -339,6 +380,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "et-esslce"
           ],
@@ -369,6 +411,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "eg-thanaweya"
           ],
@@ -401,6 +444,7 @@
             "1re année Bac",
             "2e année Bac"
           ],
+          "stages": [],
           "specificationIds": [
             "ma-college",
             "ma-bac"
@@ -434,6 +478,7 @@
             "Class 9",
             "Class 10"
           ],
+          "stages": [],
           "specificationIds": [
             "pk-matric"
           ],
@@ -463,6 +508,7 @@
             "Class 9",
             "Class 10"
           ],
+          "stages": [],
           "specificationIds": [
             "bd-ssc"
           ],
@@ -493,6 +539,7 @@
             "SMA 11",
             "SMA 12"
           ],
+          "stages": [],
           "specificationIds": [
             "id-merdeka"
           ],
@@ -523,6 +570,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "ph-deped"
           ],
@@ -554,6 +602,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "vn-thpt"
           ],
@@ -587,6 +636,7 @@
             "2º médio",
             "3º médio"
           ],
+          "stages": [],
           "specificationIds": [
             "br-enem"
           ],
@@ -614,6 +664,7 @@
             "2º",
             "3º"
           ],
+          "stages": [],
           "specificationIds": [
             "mx-sep"
           ],
@@ -644,6 +695,7 @@
             "Grade 10",
             "Grade 11"
           ],
+          "stages": [],
           "specificationIds": [
             "co-saber-11"
           ],
@@ -676,6 +728,7 @@
             "5º año",
             "6º año"
           ],
+          "stages": [],
           "specificationIds": [
             "ar-secundaria"
           ],
@@ -707,6 +760,7 @@
             "4º secundaria",
             "5º secundaria"
           ],
+          "stages": [],
           "specificationIds": [
             "pe-secundaria"
           ],
@@ -739,6 +793,7 @@
             "1º Bachillerato",
             "2º Bachillerato"
           ],
+          "stages": [],
           "specificationIds": [
             "es-eso",
             "es-bachillerato"
@@ -774,6 +829,7 @@
             "1re",
             "Terminale"
           ],
+          "stages": [],
           "specificationIds": [
             "fr-college",
             "fr-bac"
@@ -810,6 +866,7 @@
             "Klasse 11",
             "Klasse 12"
           ],
+          "stages": [],
           "specificationIds": [
             "de-msa",
             "de-abi"
@@ -846,6 +903,7 @@
             "4ª superiore",
             "5ª superiore"
           ],
+          "stages": [],
           "specificationIds": [
             "it-media",
             "it-maturita"
@@ -880,6 +938,7 @@
             "Liceum 3",
             "Liceum 4"
           ],
+          "stages": [],
           "specificationIds": [
             "pl-osmoklasisty",
             "pl-matura"
@@ -916,6 +975,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "tr-yks"
           ],
@@ -948,6 +1008,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "ir-konkur"
           ],
@@ -980,6 +1041,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "af-baccalaureate"
           ],
@@ -1012,6 +1074,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "cn-gaokao"
           ],
@@ -1044,6 +1107,7 @@
             "High School 2",
             "High School 3"
           ],
+          "stages": [],
           "specificationIds": [
             "jp-nyushi"
           ],
@@ -1076,6 +1140,7 @@
             "High 2",
             "High 3"
           ],
+          "stages": [],
           "specificationIds": [
             "kr-csat"
           ],
@@ -1108,6 +1173,7 @@
             "Year 11",
             "Year 12"
           ],
+          "stages": [],
           "specificationIds": [
             "au-acara"
           ],
@@ -1138,6 +1204,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "ca-provincial"
           ],
@@ -1168,6 +1235,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "ua-nmt"
           ],
@@ -1200,6 +1268,7 @@
             "S5",
             "S6"
           ],
+          "stages": [],
           "specificationIds": [
             "rw-o-level",
             "rw-a-level"
@@ -1233,6 +1302,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "zm-school-certificate"
           ],
@@ -1265,6 +1335,7 @@
             "Lower Sixth",
             "Upper Sixth"
           ],
+          "stages": [],
           "specificationIds": [
             "zw-o-level",
             "zw-a-level"
@@ -1297,6 +1368,7 @@
             "Form 3",
             "Form 4"
           ],
+          "stages": [],
           "specificationIds": [
             "mw-msce"
           ],
@@ -1330,6 +1402,7 @@
             "1re",
             "Terminale"
           ],
+          "stages": [],
           "specificationIds": [
             "ml-bac"
           ],
@@ -1363,6 +1436,7 @@
             "1re",
             "Terminale"
           ],
+          "stages": [],
           "specificationIds": [
             "sn-bac"
           ],
@@ -1396,6 +1470,7 @@
             "1re",
             "Terminale"
           ],
+          "stages": [],
           "specificationIds": [
             "ci-bac"
           ],
@@ -1429,6 +1504,9 @@
             "Lower Sixth",
             "Upper Sixth"
           ],
+          "stages": [
+            "cm-lower-secondary"
+          ],
           "specificationIds": [
             "cm-gce-o",
             "cm-gce-a"
@@ -1451,6 +1529,7 @@
             "1re",
             "Terminale"
           ],
+          "stages": [],
           "specificationIds": [
             "cm-bepc",
             "cm-probatoire",
@@ -1490,6 +1569,7 @@
             "1re",
             "Terminale"
           ],
+          "stages": [],
           "specificationIds": [
             "ne-bac"
           ],
@@ -1523,6 +1603,7 @@
             "1re",
             "Terminale"
           ],
+          "stages": [],
           "specificationIds": [
             "bf-bac"
           ],
@@ -1553,6 +1634,7 @@
             "Form 3",
             "Form 4"
           ],
+          "stages": [],
           "specificationIds": [
             "so-form-4"
           ],
@@ -1582,6 +1664,7 @@
             "Secondary 2",
             "Secondary 3"
           ],
+          "stages": [],
           "specificationIds": [
             "sd-school-certificate"
           ],
@@ -1614,6 +1697,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "ye-general-secondary"
           ],
@@ -1646,6 +1730,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "iq-preparatory"
           ],
@@ -1678,6 +1763,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "sy-baccalaureate"
           ],
@@ -1710,6 +1796,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "jo-tawjihi"
           ],
@@ -1742,6 +1829,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "lb-baccalaureate"
           ],
@@ -1773,6 +1861,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "np-see",
             "np-neb"
@@ -1809,6 +1898,7 @@
             "Grade 12",
             "Grade 13"
           ],
+          "stages": [],
           "specificationIds": [
             "lk-o-level",
             "lk-a-level"
@@ -1841,6 +1931,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "mm-matriculation"
           ],
@@ -1873,6 +1964,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "kh-baccalaureate"
           ],
@@ -1906,6 +1998,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "la-upper-secondary"
           ],
@@ -1939,6 +2032,7 @@
             "Grade 11",
             "Grade 12"
           ],
+          "stages": [],
           "specificationIds": [
             "mn-eesh"
           ],
@@ -1970,6 +2064,7 @@
             "Grade 10",
             "Grade 11"
           ],
+          "stages": [],
           "specificationIds": [
             "kz-unt"
           ],
@@ -2003,6 +2098,7 @@
             "Grade 10",
             "Grade 11"
           ],
+          "stages": [],
           "specificationIds": [
             "uz-entrance"
           ],
@@ -2037,6 +2133,7 @@
             "Rhéto",
             "Philo"
           ],
+          "stages": [],
           "specificationIds": [
             "ht-bac"
           ],
@@ -2069,6 +2166,7 @@
             "5º de secundaria",
             "6º de secundaria"
           ],
+          "stages": [],
           "specificationIds": [
             "bo-bachillerato"
           ],
@@ -2101,6 +2199,7 @@
             "2º bachillerato",
             "3º bachillerato"
           ],
+          "stages": [],
           "specificationIds": [
             "ec-bachillerato"
           ],
@@ -2131,6 +2230,10 @@
             "3º básico",
             "4º diversificado",
             "5º diversificado"
+          ],
+          "stages": [
+            "gt-ciclo-basico",
+            "gt-diversificado"
           ],
           "specificationIds": [
             "gt-diversificado"
@@ -2164,6 +2267,7 @@
             "10º grado",
             "11º grado"
           ],
+          "stages": [],
           "specificationIds": [
             "hn-bachillerato"
           ],
@@ -2195,6 +2299,7 @@
             "10º grado",
             "11º grado"
           ],
+          "stages": [],
           "specificationIds": [
             "ni-bachillerato"
           ],
@@ -2226,6 +2331,7 @@
             "10º grado",
             "11º grado"
           ],
+          "stages": [],
           "specificationIds": [
             "sv-bachillerato"
           ],
@@ -2258,6 +2364,7 @@
             "5º de secundaria",
             "6º de secundaria"
           ],
+          "stages": [],
           "specificationIds": [
             "do-bachillerato"
           ],
@@ -4634,6 +4741,7 @@
       "countryCode": "KE",
       "pathwayType": "national",
       "years": 4,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "ke-kcse"
@@ -4647,6 +4755,7 @@
       "countryCode": "IN",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [
         "CBSE Class X (AISSE)",
         "ICSE Class 10 (CISCE)"
@@ -4666,6 +4775,7 @@
       "countryCode": "PH",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "ph-deped"
@@ -4679,6 +4789,7 @@
       "countryCode": "BD",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "bd-ssc"
@@ -4692,6 +4803,7 @@
       "countryCode": "NG",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "ng-waec"
@@ -4705,6 +4817,7 @@
       "countryCode": "GH",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "gh-wassce"
@@ -4718,6 +4831,7 @@
       "countryCode": "TZ",
       "pathwayType": "national",
       "years": 4,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "tz-csee"
@@ -4731,6 +4845,7 @@
       "countryCode": "UG",
       "pathwayType": "national",
       "years": 4,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "ug-uce"
@@ -4744,6 +4859,7 @@
       "countryCode": "PK",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "pk-matric"
@@ -4757,6 +4873,7 @@
       "countryCode": "ID",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "id-merdeka"
@@ -4770,6 +4887,7 @@
       "countryCode": "BR",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "br-enem"
@@ -4783,6 +4901,7 @@
       "countryCode": "MX",
       "pathwayType": "national",
       "years": 3,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "mx-sep"
@@ -4796,6 +4915,9 @@
       "countryCode": "GB",
       "pathwayType": "national",
       "years": 7,
+      "stages": [
+        "gb-ks3"
+      ],
       "qualifications": [
         "GCSE",
         "A-Level"
@@ -4815,6 +4937,7 @@
       "countryCode": "IE",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "ie-junior"
@@ -4828,6 +4951,7 @@
       "countryCode": "US",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "us-core",
@@ -4843,6 +4967,7 @@
       "countryCode": "CA",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "ca-provincial"
@@ -4856,6 +4981,7 @@
       "countryCode": "AU",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "au-acara"
@@ -4869,6 +4995,7 @@
       "countryCode": "ZA",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [],
       "specificationIds": [
         "za-nsc"
@@ -4882,6 +5009,7 @@
       "countryCode": "ET",
       "pathwayType": "national",
       "years": 4,
+      "stages": [],
       "qualifications": [
         "Ethiopian School Leaving Certificate (ESSLCE)"
       ],
@@ -4899,6 +5027,7 @@
       "countryCode": "EG",
       "pathwayType": "national",
       "years": 4,
+      "stages": [],
       "qualifications": [
         "Thanaweya Amma (General Secondary Certificate)"
       ],
@@ -4916,6 +5045,7 @@
       "countryCode": "MA",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Brevet (3e année collège)",
         "Baccalauréat marocain"
@@ -4935,6 +5065,7 @@
       "countryCode": "RW",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Ordinary Level",
         "Advanced Level"
@@ -4954,6 +5085,7 @@
       "countryCode": "ZM",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [
         "School Certificate"
       ],
@@ -4971,6 +5103,7 @@
       "countryCode": "ZW",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "ZIMSEC Ordinary Level",
         "ZIMSEC Advanced Level"
@@ -4990,6 +5123,7 @@
       "countryCode": "MW",
       "pathwayType": "national",
       "years": 4,
+      "stages": [],
       "qualifications": [
         "Malawi School Certificate of Education (MSCE)"
       ],
@@ -5007,6 +5141,7 @@
       "countryCode": "ML",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "Diplôme d'Études Fondamentales (DEF)",
         "Baccalauréat malien"
@@ -5025,6 +5160,7 @@
       "countryCode": "SN",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "Brevet de Fin d'Études Moyennes (BFEM)",
         "Baccalauréat sénégalais"
@@ -5043,6 +5179,7 @@
       "countryCode": "CI",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "BEPC",
         "Baccalauréat ivoirien"
@@ -5061,6 +5198,7 @@
       "countryCode": "NE",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "BEPC",
         "Baccalauréat nigérien"
@@ -5079,6 +5217,7 @@
       "countryCode": "BF",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "BEPC",
         "Baccalauréat burkinabè"
@@ -5097,6 +5236,7 @@
       "countryCode": "SO",
       "pathwayType": "national",
       "years": 4,
+      "stages": [],
       "qualifications": [
         "Form 4 National Examination"
       ],
@@ -5114,6 +5254,7 @@
       "countryCode": "SD",
       "pathwayType": "national",
       "years": 3,
+      "stages": [],
       "qualifications": [
         "Sudan School Certificate"
       ],
@@ -5131,6 +5272,7 @@
       "countryCode": "VN",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "THPT Quốc gia"
       ],
@@ -5148,6 +5290,7 @@
       "countryCode": "TR",
       "pathwayType": "national",
       "years": 8,
+      "stages": [],
       "qualifications": [
         "LGS (Liseye Geçiş Sınavı)",
         "YKS (TYT / AYT)"
@@ -5166,6 +5309,7 @@
       "countryCode": "IR",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Konkur"
       ],
@@ -5183,6 +5327,7 @@
       "countryCode": "AF",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Baccalaureate"
       ],
@@ -5200,6 +5345,7 @@
       "countryCode": "CN",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Zhongkao",
         "Gaokao"
@@ -5218,6 +5364,7 @@
       "countryCode": "JP",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Daigaku Nyushi"
       ],
@@ -5235,6 +5382,7 @@
       "countryCode": "KR",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Suneung (CSAT)"
       ],
@@ -5252,6 +5400,7 @@
       "countryCode": "YE",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "General Secondary Certificate"
       ],
@@ -5269,6 +5418,7 @@
       "countryCode": "IQ",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Sixth Preparatory Certificate"
       ],
@@ -5286,6 +5436,7 @@
       "countryCode": "SY",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Al-Shahada Al-Thanawiyya"
       ],
@@ -5303,6 +5454,7 @@
       "countryCode": "JO",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Tawjihi"
       ],
@@ -5320,6 +5472,7 @@
       "countryCode": "LB",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Lebanese Baccalaureate"
       ],
@@ -5337,6 +5490,7 @@
       "countryCode": "NP",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [
         "Secondary Education Examination (SEE)",
         "NEB Grade 12"
@@ -5356,6 +5510,7 @@
       "countryCode": "LK",
       "pathwayType": "national",
       "years": 8,
+      "stages": [],
       "qualifications": [
         "GCE Ordinary Level",
         "GCE Advanced Level"
@@ -5375,6 +5530,7 @@
       "countryCode": "MM",
       "pathwayType": "national",
       "years": 4,
+      "stages": [],
       "qualifications": [
         "Matriculation Examination"
       ],
@@ -5392,6 +5548,7 @@
       "countryCode": "KH",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Baccalauréat"
       ],
@@ -5409,6 +5566,7 @@
       "countryCode": "LA",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "Upper Secondary Completion"
       ],
@@ -5426,6 +5584,7 @@
       "countryCode": "MN",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "ЭЕШ (University Entrance Examination)"
       ],
@@ -5443,6 +5602,7 @@
       "countryCode": "KZ",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [
         "ҰБТ (Unified National Testing)"
       ],
@@ -5460,6 +5620,7 @@
       "countryCode": "UZ",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "University entrance examinations"
       ],
@@ -5477,6 +5638,7 @@
       "countryCode": "ES",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Educación Secundaria Obligatoria (ESO)",
         "Bachillerato (EBAU)"
@@ -5496,6 +5658,7 @@
       "countryCode": "FR",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "Diplôme national du brevet",
         "Baccalauréat"
@@ -5515,6 +5678,7 @@
       "countryCode": "DE",
       "pathwayType": "national",
       "years": 8,
+      "stages": [],
       "qualifications": [
         "Mittlerer Schulabschluss",
         "Abitur"
@@ -5534,6 +5698,7 @@
       "countryCode": "IT",
       "pathwayType": "national",
       "years": 8,
+      "stages": [],
       "qualifications": [
         "Licenza media",
         "Esame di Stato (Maturità)"
@@ -5553,6 +5718,7 @@
       "countryCode": "PL",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Egzamin ósmoklasisty",
         "Matura"
@@ -5572,6 +5738,7 @@
       "countryCode": "UA",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "НМТ (National Multi-subject Test)"
       ],
@@ -5589,6 +5756,7 @@
       "countryCode": "CO",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Saber 11"
       ],
@@ -5606,6 +5774,7 @@
       "countryCode": "AR",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Título de Bachiller"
       ],
@@ -5623,6 +5792,7 @@
       "countryCode": "PE",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [
         "Certificado de Educación Secundaria"
       ],
@@ -5640,6 +5810,7 @@
       "countryCode": "HT",
       "pathwayType": "national",
       "years": 8,
+      "stages": [],
       "qualifications": [
         "Baccalauréat (Haïti)"
       ],
@@ -5657,6 +5828,7 @@
       "countryCode": "BO",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Bachillerato"
       ],
@@ -5674,6 +5846,7 @@
       "countryCode": "EC",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Bachillerato"
       ],
@@ -5691,6 +5864,10 @@
       "countryCode": "GT",
       "pathwayType": "national",
       "years": 5,
+      "stages": [
+        "gt-ciclo-basico",
+        "gt-diversificado"
+      ],
       "qualifications": [
         "Evaluación Graduandos — Matemática"
       ],
@@ -5709,6 +5886,7 @@
       "countryCode": "HN",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [
         "Bachillerato"
       ],
@@ -5726,6 +5904,7 @@
       "countryCode": "NI",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [
         "Bachillerato"
       ],
@@ -5743,6 +5922,7 @@
       "countryCode": "SV",
       "pathwayType": "national",
       "years": 5,
+      "stages": [],
       "qualifications": [
         "Bachillerato"
       ],
@@ -5760,6 +5940,7 @@
       "countryCode": "DO",
       "pathwayType": "national",
       "years": 6,
+      "stages": [],
       "qualifications": [
         "Bachillerato"
       ],
@@ -5777,6 +5958,9 @@
       "countryCode": "CM",
       "pathwayType": "national",
       "years": 7,
+      "stages": [
+        "cm-lower-secondary"
+      ],
       "qualifications": [
         "GCE Ordinary Level",
         "GCE Advanced Level"
@@ -5796,6 +5980,7 @@
       "countryCode": "CM",
       "pathwayType": "national",
       "years": 7,
+      "stages": [],
       "qualifications": [
         "BEPC",
         "Probatoire",
@@ -5817,6 +6002,7 @@
       "countryCode": "INT",
       "pathwayType": "international",
       "years": 4,
+      "stages": [],
       "qualifications": [
         "Cambridge IGCSE",
         "International Baccalaureate"
@@ -5834,6 +6020,7 @@
       "countryCode": "XX",
       "pathwayType": "independent",
       "years": 3,
+      "stages": [],
       "qualifications": [
         "Independent skills pathway"
       ],
@@ -5845,6 +6032,108 @@
       "sourceUrls": []
     }
   ],
+  "stages": [
+    {
+      "pathwayId": "gb-national",
+      "id": "gb-ks3",
+      "framework": "National Curriculum",
+      "name": "Key Stage 3",
+      "schoolYears": [
+        "Year 7",
+        "Year 8",
+        "Year 9"
+      ],
+      "qualificationIds": [],
+      "validPathway": true,
+      "mappedCurriculum": [],
+      "mappedConcepts": 0,
+      "authoredLessonConcepts": 0,
+      "educatorValidatedConcepts": 0,
+      "validRows": 15,
+      "unmappedRows": 15,
+      "mappedRows": 0,
+      "recordReview": "researched",
+      "sourceUrls": [
+        "https://www.gov.uk/national-curriculum"
+      ]
+    },
+    {
+      "pathwayId": "gt-national",
+      "id": "gt-ciclo-basico",
+      "framework": "Currículo Nacional Base",
+      "name": "Ciclo básico",
+      "schoolYears": [
+        "1º básico",
+        "2º básico",
+        "3º básico"
+      ],
+      "qualificationIds": [],
+      "validPathway": true,
+      "mappedCurriculum": [],
+      "mappedConcepts": 0,
+      "authoredLessonConcepts": 0,
+      "educatorValidatedConcepts": 0,
+      "validRows": 15,
+      "unmappedRows": 15,
+      "mappedRows": 0,
+      "recordReview": "researched",
+      "sourceUrls": [
+        "https://www.mineduc.gob.gt/"
+      ]
+    },
+    {
+      "pathwayId": "gt-national",
+      "id": "gt-diversificado",
+      "framework": "Currículo Nacional Base",
+      "name": "Diversificado",
+      "schoolYears": [
+        "4º diversificado",
+        "5º diversificado"
+      ],
+      "qualificationIds": [
+        "diversificado"
+      ],
+      "validPathway": true,
+      "mappedCurriculum": [
+        "gt-diversificado"
+      ],
+      "mappedConcepts": 49,
+      "authoredLessonConcepts": 14,
+      "educatorValidatedConcepts": 0,
+      "validRows": 10,
+      "unmappedRows": 8,
+      "mappedRows": 2,
+      "recordReview": "researched",
+      "sourceUrls": [
+        "https://www.mineduc.gob.gt/",
+        "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"
+      ]
+    },
+    {
+      "pathwayId": "cm-anglophone-general-secondary",
+      "id": "cm-lower-secondary",
+      "framework": "National curriculum (Anglophone subsystem)",
+      "name": "Lower secondary",
+      "schoolYears": [
+        "Form 1",
+        "Form 2",
+        "Form 3"
+      ],
+      "qualificationIds": [],
+      "validPathway": true,
+      "mappedCurriculum": [],
+      "mappedConcepts": 0,
+      "authoredLessonConcepts": 0,
+      "educatorValidatedConcepts": 0,
+      "validRows": 15,
+      "unmappedRows": 15,
+      "mappedRows": 0,
+      "recordReview": "researched",
+      "sourceUrls": [
+        "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en"
+      ]
+    }
+  ],
   "mappings": [
     {
       "specId": "uk-gcse",
@@ -5853,8 +6142,8 @@
       "publisher": "Department for Education (England)",
       "published": "2013-11-01",
       "verification": "document",
-      "conceptsMapped": 56,
-      "courseConcepts": 130,
+      "conceptsMapped": 57,
+      "courseConcepts": 131,
       "reviewer": null,
       "reviewedAt": null
     },
@@ -5866,31 +6155,10 @@
       "published": "2025-26 session",
       "verification": "portal",
       "conceptsMapped": 21,
-      "courseConcepts": 131,
+      "courseConcepts": 132,
       "reviewer": null,
       "reviewedAt": null
     }
   ],
-  "problems": [
-    "gt-national · 1º básico · physics: still missing grade",
-    "gt-national · 2º básico · physics: still missing grade",
-    "gt-national · 3º básico · physics: still missing grade",
-    "gt-national · 4º diversificado · physics: still missing grade",
-    "gt-national · 5º diversificado · physics: still missing grade",
-    "gt-national · 1º básico · chemistry: still missing grade",
-    "gt-national · 2º básico · chemistry: still missing grade",
-    "gt-national · 3º básico · chemistry: still missing grade",
-    "gt-national · 4º diversificado · chemistry: still missing grade",
-    "gt-national · 5º diversificado · chemistry: still missing grade",
-    "gt-national · 1º básico · biology: still missing grade",
-    "gt-national · 2º básico · biology: still missing grade",
-    "gt-national · 3º básico · biology: still missing grade",
-    "gt-national · 4º diversificado · biology: still missing grade",
-    "gt-national · 5º diversificado · biology: still missing grade",
-    "gt-national · 1º básico · computing: still missing grade",
-    "gt-national · 2º básico · computing: still missing grade",
-    "gt-national · 3º básico · computing: still missing grade",
-    "gt-national · 4º diversificado · computing: still missing grade",
-    "gt-national · 5º diversificado · computing: still missing grade"
-  ]
+  "problems": []
 }

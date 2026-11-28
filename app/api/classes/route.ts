@@ -24,7 +24,7 @@ import {
 } from "@/lib/server/store";
 import { liveRoster, memberEvidence, memberRoster, resolveMembers } from "@/lib/server/class-view";
 import { SUBJECT_IDS } from "@/lib/subjects";
-import { applyClassCoursePatch, classCourseFor, classYearRefusal } from "@/lib/specifications";
+import { applyClassCoursePatch, classCourseFor, classProvisionRefusal, classYearRefusal } from "@/lib/specifications";
 import { classroomDeclared, normalizeClassroom } from "@/lib/classroom-context";
 import { getConcept } from "@/lib/genome";
 import { normalizeClassLevels } from "@/lib/right-level-serve";
@@ -722,24 +722,18 @@ export async function POST(req: Request): Promise<NextResponse> {
         // holding a course with no tier produced PINs for learners whose every
         // practice request would be refused. The teacher is told which field is
         // missing BEFORE any credential is issued.
-        const classCourse = classCourseFor(existing.subject, existing.specificationId ?? null, existing.levelId ?? null);
-        if (existing.specificationId && !classCourse.ok) {
-          return NextResponse.json({ error: classCourse.error }, { status: 400 });
-        }
-        // AND THE YEAR MUST BE ONE THE COURSE SERVES. `grade_required` is only
-        // the absence; a present-but-foreign year ("Year 9" on a GCSE) would
-        // mint a learner the same way and fail on their first practice.
-        const classYear = classYearRefusal(classCourse, existing.yearGroup);
-        if (existing.specificationId && classYear) {
-          return NextResponse.json({ error: classYear }, { status: 400 });
-        }
-        // A COURSE ALSO NEEDS A YEAR. The strict resolver asks for one on every
-        // course-bound record (a GCSE course is Years 10–11, not "unspecified"),
-        // so minting a learner with no year would produce another credential
-        // that cannot practise. The class already carries the teacher's answer.
-        if (existing.specificationId && !existing.yearGroup) {
-          return NextResponse.json({ error: "grade_required" }, { status: 400 });
-        }
+        // A SUBJECT-ONLY CLASS HAS NO COURSE TO SERVE, so it cannot mint
+        // credentials: every PIN would buy a 409 the moment the learner tried
+        // to practise. The refusal names the declaration to finish, and it runs
+        // before the first profile or PIN is created. A course with no tier, or
+        // a year the course does not serve, is refused here for the same reason.
+        const mintRefusal = classProvisionRefusal(
+          existing.subject,
+          existing.specificationId ?? null,
+          existing.levelId ?? null,
+          existing.yearGroup,
+        );
+        if (mintRefusal) return NextResponse.json({ error: mintRefusal }, { status: 400 });
         const named = Array.isArray(body.learners)
           ? body.learners.map((l) => ({
               handle: typeof l?.handle === "string" ? l.handle.trim().slice(0, 24) : "",

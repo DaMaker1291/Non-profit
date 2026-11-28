@@ -12,7 +12,6 @@ import PaperAnalysisPanel, { type PaperAnalysisShape } from "@/components/paper-
 import PromptText from "@/components/prompt-text";
 import GraphPlot from "@/components/graph-plot";
 import TableAnswer, { type TableView } from "@/components/table-answer";
-import { specForProfile } from "@/lib/specifications";
 import MathText from "@/components/math-text";
 import { subjectLabel } from "@/lib/subjects";
 import type { BoardId, FigureSpec, NumericTolerance, ProfileState, ResponseKind, SubjectId } from "@/lib/types";
@@ -153,11 +152,6 @@ export default function PapersPage() {
     setFlagged(empty.flagged);
     setCurrent(empty.current);
   }, []);
-
-  const active = useMemo(
-    () => specForProfile(profile?.profile ?? {}),
-    [profile],
-  );
 
   /** Who the paper is FOR. Papers are recorded as independent evidence, so the
    *  sitting has to be attributable to a real learner — but only the IDENTIFIER

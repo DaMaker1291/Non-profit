@@ -55,7 +55,8 @@ import LessonView from "@/components/content-platform/lesson-view";
 import { lessonDocumentFor } from "@/lib/content-platform/flagships";
 import RepairCard from "@/components/repair-card";
 import { repairFor } from "@/lib/repair";
-import { planFor, ideaRouteFor, teachingLanguages, sectionsFor } from "@/lib/lesson-plans";
+import { lessonVariantFor, planFor, ideaRouteFor, teachingLanguages, sectionsFor } from "@/lib/lesson-plans";
+import { INSTRUCTIONAL_STAGE_LABEL_KEYS } from "@/lib/types";
 import { videoFor, videoScopeKey } from "@/lib/lesson-media";
 import { recommendResources } from "@/lib/exact-resources";
 // THE AUTHORED LESSON, WHERE ONE EXISTS.
@@ -126,7 +127,17 @@ export default function ConceptPage() {
   // have changed nothing.
   const { state, set: setState } = useProfile();
   const teachLang = state?.profile.teachingLang ?? lang;
-  const plan = planFor(conceptId, teachLang);
+  /** THE LESSON FOR THE LEARNER'S DECLARED INSTRUCTIONAL STAGE, where an
+   *  educator actually wrote one. `lessonVariantFor` never relabels the base
+   *  lesson as the requested stage: today no stage-specific variant exists, so
+   *  every learner reads the general base lesson and the notice below says so. */
+  const declaredStage = state?.profile.instructionalStage;
+  const lessonChoice = lessonVariantFor(conceptId, declaredStage, teachLang);
+  const plan = lessonChoice?.plan ?? null;
+  const lessonAudienceKey = lessonChoice && lessonChoice.audience !== "general"
+    ? INSTRUCTIONAL_STAGE_LABEL_KEYS[lessonChoice.audience]
+    : null;
+  const declaredStageKey = declaredStage ? INSTRUCTIONAL_STAGE_LABEL_KEYS[declaredStage] : null;
   // WHICH MODEL THIS CONCEPT SHOWS, in one place: the plan may declare its own,
   // and a concept whose research is done may carry one without an authored plan
   // (`MODEL_BY_CONCEPT`). A concept with neither renders nothing.
@@ -846,6 +857,27 @@ export default function ConceptPage() {
           </p>
         )}
       </section>
+
+      {/* THE AUDIENCE IS STATED BEFORE THE TEACHING, IN THE LEARNER'S LANGUAGE.
+          "General" here means a base lesson with no validated instructional
+          stage, not a lesson suitable for every age. A stage-specific variant
+          is named as such; no variant exists today, so a learner who declared
+          a stage is told that the general lesson is being shown rather than
+          being left to infer a fit that has never been reviewed. */}
+      {plan && lessonChoice && (
+        <p
+          className="small muted"
+          data-lesson-audience={lessonChoice.audience}
+          data-lesson-audience-matched={lessonChoice.matched ? "true" : "false"}
+          style={{ margin: "0 0 18px" }}
+        >
+          {lessonAudienceKey
+            ? fill(t("stage.variantNote"), { stage: t(lessonAudienceKey) })
+            : declaredStageKey
+              ? fill(t("stage.generalNote"), { stage: t(declaredStageKey) })
+              : t("stage.generalNoteUndeclared")}
+        </p>
+      )}
 
       {assignedDue !== null && (
         <p className="small" style={{ marginTop: -6, marginBottom: 14 }}>

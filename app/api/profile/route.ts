@@ -16,7 +16,8 @@ import { activeStorage } from "@/lib/server/storage-file";
 // this is the one place that turns the refusal into the answer a learner reads.
 import { storeWriteRefusal } from "@/lib/server/write-refusal";
 import { accountFromRequest, newProfileId } from "@/lib/server/auth";
-import { DATA_PREFERENCES, isBoardId, type ProfileState, type StudentProfile, type SubjectCourse, type SubjectId } from "@/lib/types";
+import { syncFlatCourse } from "@/lib/learner-profile";
+import { DATA_PREFERENCES, isBoardId, isInstructionalStageId, type ProfileState, type StudentProfile, type SubjectCourse, type SubjectId } from "@/lib/types";
 import { coversSubject, incompleteSubjects, specById, specsFor } from "@/lib/specifications";
 import { pathwayForCountry } from "@/lib/curricula/registry";
 import { COUNTRIES, LANG_CODES } from "@/lib/i18n";
@@ -56,8 +57,13 @@ function courseEntry(
   const entry: SubjectCourse = { ...(current ?? {}) };
 
   if (body.spec === null) {
-    delete entry.spec;
-    delete entry.specLevel;
+    // A COURSE WITH NO QUALIFICATION IS NOT A COURSE. This used to return the
+    // current entry with only `spec`/`specLevel` removed — an empty object the
+    // merge then stored — so a legacy flat course on the profile survived the
+    // clear and resolved as the learner's course again. Returning null deletes
+    // the entry, and `syncFlatCourse` clears the flat mirror when this was the
+    // first subject.
+    return { entry: null };
   } else if (typeof body.spec === "string") {
     const spec = specById(body.spec);
     // Either the id means nothing, or it is a real qualification this subject
@@ -315,6 +321,22 @@ export async function POST(req: Request): Promise<NextResponse> {
       else delete p.school;
     }
     if (typeof body.birthYear === "number" && body.birthYear > 1900 && body.birthYear <= new Date().getFullYear()) p.birthYear = body.birthYear;
+    // THE INSTRUCTIONAL STAGE IS DECLARED, NEVER INFERRED. `birthYear`, `grade`,
+    // the curriculum stage and mastery are deliberately not consulted: an adult
+    // studying fractions and a child who has mastered them share a knowledge
+    // state, not a teaching context. `null` (or an explicit clear) removes the
+    // declaration, so "not declared" is a real state rather than a stale guess.
+    if (body.instructionalStage === null) {
+      delete p.instructionalStage;
+    } else if (typeof body.instructionalStage === "string") {
+      if (!isInstructionalStageId(body.instructionalStage)) {
+        return NextResponse.json(
+          { error: "unknown_instructional_stage", field: "instructionalStage" },
+          { status: 400 },
+        );
+      }
+      p.instructionalStage = body.instructionalStage;
+    }
     if (typeof body.language === "string" && body.language.length <= 8) {
       p.language = body.language;
       // ── A CHOSEN LANGUAGE CARRIES THE OTHER ROLES, UNTIL IT IS SPLIT ──────
@@ -463,16 +485,18 @@ export async function POST(req: Request): Promise<NextResponse> {
     // single-course legacy screen) must not read a course the learner never
     // chose. Readers with a subject must use specForProfile(profile, subject).
     const first = p.subjects[0];
-    const firstCourse = first ? p.subjectCourses?.[first] : undefined;
-    if (firstCourse) {
-      if (firstCourse.spec) p.spec = firstCourse.spec;
-      if (firstCourse.specLevel) p.specLevel = firstCourse.specLevel;
-      if (firstCourse.board) p.board = firstCourse.board;
-      if (firstCourse.exam) p.exam = firstCourse.exam;
-      // Only a field the entry actually declares is mirrored. Writing absence
-      // back would clear a learner's exam date because they set a tier.
-      if (firstCourse.examDate) p.examDate = firstCourse.examDate;
-    }
+    // The mirror may be cleared only when this request touched the first
+    // subject's course or changed the subject list. A legacy flat course with
+    // no per-subject entries must survive an unrelated preference save.
+    const firstTouched =
+      body.subjectCourses === null ||
+      (Array.isArray(body.subjects) && body.subjects.length > 0) ||
+      (body.subjectCourses !== undefined &&
+        typeof body.subjectCourses === "object" &&
+        !Array.isArray(body.subjectCourses) &&
+        Boolean(first) &&
+        Object.prototype.hasOwnProperty.call(body.subjectCourses, first));
+    syncFlatCourse(p, firstTouched);
     // ── WHAT A PROFILE CANNOT BE FINISHED WITHOUT ───────────────────────────
     //
     // The completion stamp used to be writable on an empty profile: a client

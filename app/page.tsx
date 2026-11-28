@@ -37,6 +37,7 @@ import { CONCEPTS, bySubject } from "@/lib/genome";
 import { SPECIFICATIONS } from "@/lib/specifications";
 import { bankDepth, hasGenerator } from "@/lib/questions";
 import { difficultyBandFor } from "@/lib/question-bank";
+import { lessonAudienceCounts } from "@/lib/lesson-plans";
 import type { SubjectId } from "@/lib/types";
 
 /** The subjects on the coverage table, in the order it shows them. The rows' LABELS
@@ -64,12 +65,38 @@ const BAND_MAX = difficultyBandFor(
   bankDepth(CONCEPTS.filter((c) => hasGenerator(c.id)).map((c) => c.id)),
 );
 
+/** THE SAME LEDGER THE LESSON PAGE AND THE CURRICULUM GATE READ. 136 plan keys
+ *  are not 136 reviewed lessons; the homepage must print both facts. */
+const LESSONS = lessonAudienceCounts();
+
+/** The qualifications a learner is most likely to be sitting in the countries
+ *  this release is aimed at. The NAMES come from the specification registry —
+ *  this list only chooses which of the real courses to show first. */
+const HOME_QUALIFICATION_IDS = [
+  "ng-waec", "gh-wassce", "ke-kcse", "in-cbse", "ug-uce", "za-nsc",
+  "uk-gcse", "uk-alevel",
+] as const;
+
+const QUALIFICATIONS = HOME_QUALIFICATION_IDS.flatMap((id) => {
+  const spec = SPECIFICATIONS.find((s) => s.id === id);
+  return spec ? [{ id: spec.id, name: spec.name }] : [];
+});
+
 export default function Home() {
   return (
     <Landing
       subjectLevel={SUBJECT_LEVEL}
       bandMax={BAND_MAX}
-      proof={{ concepts: CONCEPTS.length, courses: SPECIFICATIONS.length }}
+      qualifications={QUALIFICATIONS}
+      proof={{
+        concepts: CONCEPTS.length,
+        courses: SPECIFICATIONS.length,
+        authoredLessons: LESSONS.authoredBaseConcepts,
+        planKeys: LESSONS.planObjects,
+        stageVariants: LESSONS.stageSpecificVariants,
+        educatorReviewed: LESSONS.educatorReviewedPlans,
+        learnerTested: LESSONS.learnerTestedPlans,
+      }}
     />
   );
 }

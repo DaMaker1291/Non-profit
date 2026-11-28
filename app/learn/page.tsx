@@ -26,7 +26,7 @@ import { useI18n, useProfile } from "@/lib/client";
 import { bySubject } from "@/lib/genome";
 import { fill } from "@/lib/i18n";
 import { levelLabel } from "@/lib/content-i18n";
-import { courseGaps, coverageOf, specForProfile } from "@/lib/specifications";
+import { courseGaps, coverageOf, resolveCourse, specForProfile } from "@/lib/specifications";
 import { SUBJECT_IDS, SUBJECT_LABELS } from "@/lib/subjects";
 import { FIELD_LABEL } from "@/components/course-first";
 import type { SubjectId } from "@/lib/types";
@@ -62,7 +62,14 @@ export default function LearnIndexPage() {
     // resolves deterministically inside specForProfile (country → first
     // listing), and a coverage count from a qualification nobody chose is
     // exactly the claim the gate exists to prevent.
-    const active = profile && gaps.length === 0 ? specForProfile(profile, subject) : null;
+    // A COMPLETE PATHWAY IS NOT A MAPPED CURRICULUM. A Key Stage 3 learner has
+    // no gap to answer and no qualification; `specForProfile` would still name
+    // the country's first qualification (GCSE Foundation), and the row would
+    // then count its concepts as their course. `resolveCourse.mapped` is the
+    // fact that separates the two.
+    const active = profile && gaps.length === 0 && resolveCourse(profile, subject).mapped
+      ? specForProfile(profile, subject)
+      : null;
     const inCourse = active ? coverageOf(active).filter((c) => c.subject === subject).length : null;
     // THE number this row counts, and therefore the number the header counts.
     // A course the learner has chosen gives the concepts in THAT course; a

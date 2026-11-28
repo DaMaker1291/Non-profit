@@ -70,6 +70,22 @@ export async function GET(req: Request): Promise<NextResponse> {
 
   // ?list=1 — what papers exist for this qualification.
   if (searchParams.get("list") === "1") {
+    // A VALID STAGE WITH NO AUTHORED CURRICULUM HAS NO PAPERS TO OFFER. The
+    // display resolver would name the country's first qualification and this
+    // list would then offer its papers — the GCSE Foundation answer for a Key
+    // Stage 3 learner. An empty list is the truth: the pathway is recorded and
+    // the teaching content is not authored yet.
+    const listCourse = profile ? servingCourseFor(profile.profile, subject) : null;
+    if (listCourse && !listCourse.ok && listCourse.reason === "curriculum_not_authored") {
+      return NextResponse.json({
+        qualification: "",
+        level: listCourse.resolution.stage?.name ?? "",
+        stage: listCourse.resolution.stage?.id ?? null,
+        unmapped: true,
+        papers: [],
+        ai: aiStatus(),
+      });
+    }
     // THE LEARNER'S OWN BOARD COMES FIRST, and every row says which board it is.
     // Two GCSE maths papers (AQA and Edexcel) carry the same published name, so
     // an unordered list of them read as the same paper listed twice — and an AQA
@@ -158,7 +174,7 @@ export async function GET(req: Request): Promise<NextResponse> {
     const course = servingCourseFor(profile.profile, subject);
     if (!course.ok) {
       return NextResponse.json(
-        { error: "course_incomplete", courseIncomplete: true, missing: course.missing, subject },
+        { error: "course_incomplete", courseIncomplete: true, reason: course.reason, missing: course.missing, subject },
         { status: 409 },
       );
     }

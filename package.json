@@ -131,6 +131,8 @@
     "data:repair-classes": "node scripts/repair-class-identities.mjs",
     "disk-headroom": "node scripts/disk-headroom.mjs",
     "db:migrate": "node scripts/migrate.mjs up",
+    "migrate:curriculum-stages": "node scripts/migrate-curriculum-stages.mjs",
+    "migrate:curriculum-stages:apply": "node scripts/migrate-curriculum-stages.mjs --apply",
     "db:status": "node scripts/migrate.mjs status",
     "db:down": "node scripts/migrate.mjs down",
     "db:verify": "node scripts/migrate.mjs verify",

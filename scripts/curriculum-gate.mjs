@@ -37,6 +37,7 @@ const R = require("../.verify/curricula/registry.js");
 const C = require("../.verify/curriculum.js");
 const S = require("../.verify/specifications.js");
 const G = require("../.verify/genome.js");
+const T = require("../.verify/types.js");
 const { COUNTRIES } = require("../.verify/i18n.js");
 
 const REPORT_PATH = "audit/curriculum-coverage.json";
@@ -64,6 +65,10 @@ ok(unlisted.length === 0, `offered but unclassified: ${unlisted.join(", ")}`);
 const pathwayIds = new Set();
 for (const pw of R.allPathways()) {
   const where = `pathway ${pw.id}`;
+  // A pathway may legitimately lead to NO qualification when every stage it
+  // declares ends without one. That is a model state, not a hole: the years are
+  // still real school years, and the learner can declare them.
+  const stageOnly = (pw.stages ?? []).length > 0 && pw.stages.every((s) => s.qualificationIds.length === 0);
   if (pathwayIds.has(pw.id)) fail(`${where}: duplicate id`);
   pathwayIds.add(pw.id);
   if (!pw.id.startsWith(pw.pathwayType === "national" ? pw.countryCode.toLowerCase() + "-" : "int-")) {
@@ -105,7 +110,7 @@ for (const pw of R.allPathways()) {
     // between structuring a system from its ministry's pages and inheriting a
     // list from production.
     if (R.reviewAtLeast(pw.recordReview, "researched")) {
-      if (pw.qualifications.length === 0) fail(`${where}: a researched national system that names no examination`);
+      if (pw.qualifications.length === 0 && !stageOnly) fail(`${where}: a researched national system that names no examination`);
       for (const q of pw.qualifications) {
         if (!q.name || !q.stage) fail(`${where}: qualification ${q.id} is missing its own name or stage`);
       }
@@ -116,7 +121,7 @@ for (const pw of R.allPathways()) {
     }
   }
 
-  if (pw.specificationIds.length === 0) fail(`${where}: leads to no qualification at all`);
+  if (pw.specificationIds.length === 0 && !stageOnly) fail(`${where}: leads to no qualification at all`);
   for (const id of pw.specificationIds) {
     const spec = S.specById(id);
     if (!spec) fail(`${where}: unknown specification ${id}`);
@@ -218,29 +223,261 @@ for (const code of R.RESEARCHED_CODES) {
   }
 }
 
+// ── 5b. EVERY DECLARED STAGE IS WELL FORMED ───────────────────────
+// A stage is a structural claim, so its years must exist, no year may sit in two
+// stages, and a stage that declares NO qualification may not overlap a year a
+// qualification in the same pathway already declares. The last rule is what
+// stops "no qualification" from becoming a way to hide a missing course: if a
+// real qualification covers the year, the stage is wrong, not the course.
+const stageIds = new Set();
+const stageCounts = new Map();
+const LP = require("../.verify/lesson-plans.js");
+// A KEY IN LESSON_PLANS IS NOT AN AUTHORED LESSON. The merged map carries a
+// generated fallback plan for every concept (`provenance: "supplemental"`), so
+// counting its keys would report 136 authored lessons and hide the real number.
+// The generated fallback is the ONLY thing that labels itself supplemental;
+// every other plan was written (the older authored plans predate the field and
+// carry no provenance, which is not a claim to be generated).
+const authoredConcepts = new Set(Object.entries(LP.LESSON_PLANS)
+  .filter(([, plan]) => plan.provenance !== "supplemental")
+  .map(([id]) => id));
+const educatorValidatedConcepts = new Set(Object.entries(LP.LESSON_PLANS)
+  .filter(([, plan]) => plan.review === "subject-reviewed")
+  .map(([id]) => id));
+// THE AUDIENCE LEDGER IS READ FROM THE PLAN REGISTRY, NOT RE-DERIVED HERE.
+// `lessonAudienceCounts()` owns the distinction between an authored base
+// lesson, a generated supplemental plan and a stage-specific variant; a second
+// count in this file is how the screen and the gate start disagreeing.
+const lessonAudience = LP.lessonAudienceCounts();
+ok(lessonAudience.authoredBaseConcepts === authoredConcepts.size,
+  `the lesson registry reports ${authoredConcepts.size} authored concepts to the gate and ${lessonAudience.authoredBaseConcepts} to the audience ledger`);
+ok(lessonAudience.generalAudiencePlans + lessonAudience.stageSpecificBasePlans === lessonAudience.planObjects,
+  "every lesson plan has exactly one audience state (general base or a declared stage)");
+ok(lessonAudience.variantOnlyConcepts === 0,
+  `every stage-specific variant has a base lesson (${lessonAudience.variantOnlyConcepts} variant-only concepts)`);
+// A VARIANT IS A WHOLE LESSON, AND ITS KEY AND ITS OWN AUDIENCE MUST AGREE.
+// The selector only serves a variant whose `audience` matches the requested
+// stage; a mismatched key would be a card nobody reaches, or a base lesson
+// relabelled as teaching it never was.
+for (const [key, plan] of Object.entries(LP.LESSON_VARIANTS ?? {})) {
+  const at = key.lastIndexOf("@");
+  const conceptId = at > 0 ? key.slice(0, at) : "";
+  const audience = at > 0 ? key.slice(at + 1) : "";
+  ok(T.isInstructionalStageId(audience), `${key}: variant key does not name a declared instructional stage`);
+  ok(Boolean(LP.LESSON_PLANS[conceptId]), `${key}: no base lesson exists for this concept`);
+  ok(plan.conceptId === conceptId, `${key}: variant teaches “${plan.conceptId}”, not the concept in its key`);
+  ok(plan.audience === audience, `${key}: variant declares audience “${plan.audience ?? "general"}”`);
+  ok(plan.provenance !== "supplemental", `${key}: a generated supplemental plan cannot be a stage-specific variant`);
+  ok(Boolean(plan.objective && plan.intuition && plan.idea?.length), `${key}: variant is not a complete lesson`);
+}
+// NO STAGE-SPECIFIC VARIANT MAY CLAIM A REVIEW OR A LEARNER TRIAL THAT NOBODY
+// HAS RECORDED. The counts are allowed to be non-zero only when the evidence
+// exists; today every lesson is a general base lesson and both are zero.
+ok(lessonAudience.stageSpecificEducatorReviewedVariants === 0,
+  `no stage-specific variant claims educator review without a signed record (${lessonAudience.stageSpecificEducatorReviewedVariants})`);
+ok(lessonAudience.stageSpecificLearnerTestedVariants === 0,
+  `no stage-specific variant claims learner testing without evidence (${lessonAudience.stageSpecificLearnerTestedVariants})`);
+for (const pw of R.allPathways()) {
+  const years = new Set(pw.schoolYears.map((y) => y.label));
+  const seenYears = new Map();
+  // The route carries the spec ids each stage's qualifications resolve to. The
+  // raw pathway record names qualifications only, so derive the same mapping
+  // here rather than duplicating it by hand.
+  const routeStageById = new Map(C.routeForPathway(pw).stages.map((s) => [s.id, s]));
+  for (const stage of pw.stages ?? []) {
+    const where = `stage ${stage.id} (${pw.id})`;
+    const enrichedStage = routeStageById.get(stage.id) ?? stage;
+    if (stageIds.has(stage.id)) fail(`${where}: duplicate stage id`);
+    stageIds.add(stage.id);
+    if (!stage.name) fail(`${where}: has no name`);
+    if (!stage.framework) fail(`${where}: names no curriculum framework`);
+    if (stage.schoolYears.length === 0) fail(`${where}: covers no school year`);
+    for (const y of stage.schoolYears) {
+      if (!years.has(y)) fail(`${where}: declares “${y}”, which the pathway does not offer`);
+      if (seenYears.has(y)) fail(`${where}: “${y}” is also in stage ${seenYears.get(y)}`);
+      seenYears.set(y, stage.id);
+    }
+    for (const qid of stage.qualificationIds) {
+      if (!pw.qualifications.some((q) => q.id === qid)) {
+        fail(`${where}: names qualification “${qid}”, which the pathway does not declare`);
+      }
+    }
+    if (stage.sourceUrls.some((u) => !/^https:\/\//.test(u))) fail(`${where}: a source that is not an https reference`);
+    if (R.reviewAtLeast(stage.recordReview, "researched") && stage.sourceUrls.length === 0) {
+      fail(`${where}: claims recordReview "${stage.recordReview}" with no source`);
+    }
+
+    const mappedSpecIds = [...new Set(SUBJECTS.flatMap((subject) =>
+      S.stageSpecsFor(enrichedStage, subject).map((spec) => spec.id)))];
+    const mappedConcepts = [...new Set(mappedSpecIds.flatMap((id) => {
+      const spec = S.specById(id);
+      return spec ? [...S.courseConceptIds(spec)] : [];
+    }))];
+
+    if (stage.qualificationIds.length === 0) {
+      // A STAGE WITH NO QUALIFICATION MUST CARRY A SOURCE FOR THAT STRUCTURE.
+      // "These years end in no award" is as much a claim about a school system
+      // as "these years end in the GCE", and the record has to show where it
+      // was read.
+      if (stage.sourceUrls.length === 0) {
+        fail(`${where}: declares no qualification but carries no source for that structure`);
+      }
+    }
+    // AND NO QUALIFICATION MAY SECRETLY COVER A SUBJECT THE STAGE DOES NOT
+    // QUALIFY. Checked per subject: a qualification-bearing stage can qualify
+    // maths and leave physics alone (Guatemala's diversificado), and another
+    // qualification in the pathway must not then quietly fill that gap.
+    for (const subject of SUBJECTS) {
+      if (S.stageSpecsFor(enrichedStage, subject).length > 0) continue;
+      for (const specId of pw.specificationIds) {
+        const spec = S.specById(specId);
+        if (!spec || !S.coversSubject(spec, subject)) continue;
+        const specYears = [...new Set(spec.levels.flatMap((l) => l.schoolYears ?? []))];
+        // A QUALIFICATION THAT DECLARES NO YEAR IS TREATED BY THE RESOLVER AS
+        // COVERING THE WHOLE PATHWAY. A stage saying a year has no qualification
+        // for this subject therefore contradicts it; one of the two is wrong.
+        if (specYears.length === 0) {
+          fail(`${where}: has no ${subject} qualification, but ${spec.id} declares no school years either — the two cannot both be true`);
+          continue;
+        }
+        for (const y of stage.schoolYears) {
+          if (specYears.includes(y)) {
+            fail(`${where}: says “${y}” has no ${subject} qualification, but ${spec.id} declares that year for it`);
+          }
+        }
+      }
+    }
+
+    stageCounts.set(stage.id, {
+      pathwayId: pw.id,
+      id: stage.id,
+      framework: stage.framework,
+      name: stage.name,
+      schoolYears: [...stage.schoolYears],
+      qualificationIds: [...stage.qualificationIds],
+      validPathway: true,
+      mappedCurriculum: mappedSpecIds,
+      mappedConcepts: mappedConcepts.length,
+      authoredLessonConcepts: mappedConcepts.filter((id) => authoredConcepts.has(id)).length,
+      educatorValidatedConcepts: mappedConcepts.filter((id) => educatorValidatedConcepts.has(id)).length,
+      validRows: 0,
+      unmappedRows: 0,
+      mappedRows: 0,
+      recordReview: stage.recordReview,
+      sourceUrls: [...stage.sourceUrls],
+    });
+  }
+}
+
 // ── 6. EVERY YEAR OF EVERY PATHWAY IS DECLARABLE, WITH A COURSE THAT FITS IT ─
 // The failure this catches is a pathway whose years and whose qualifications
 // disagree — a year the course gate would then refuse, which on the wizard means
 // a disabled `Next` with nothing left on the screen to change.
+let validUnmappedRows = 0;
+let mappedCurriculumRows = 0;
 for (const pw of R.allPathways()) {
   const code = pw.pathwayType === "national" ? pw.countryCode : "FR";
+  const route = C.routeForPathway(pw);
   for (const subject of SUBJECTS) {
     const options = S.specOptionsFor(code, subject, pw.id);
-    const spec = options.find((s) => pw.specificationIds.includes(s.id)) ?? options[0];
-    if (!spec) { fail(`${pw.id}: offers no course for ${subject}`); continue; }
-    const level = spec.levels[0];
+    const offered = options.filter((s) => pw.specificationIds.includes(s.id));
+    const pool = offered.length > 0 ? offered : options;
+    if (pool.length === 0) { fail(`${pw.id}: offers no course for ${subject}`); continue; }
     for (const year of pw.schoolYears) {
-      const gaps = S.courseGaps(
-        {
+      // ── A DECLARED STAGE THAT ENDS IN NO QUALIFICATION ───────────────
+      // The pathway is VALID; whether a curriculum is authored for it is a
+      // different fact, and this gate must not conflate the two. The resolver
+      // is asserted to agree: complete declaration, mapped false, no invented
+      // specification. If a stage is declared but the resolver still answers
+      // with a qualification, that is a failure — the stage is decoration.
+      const stage = C.stageForYear(route, year.label);
+      const countedStage = stage ? stageCounts.get(stage.id) : undefined;
+      if (countedStage) countedStage.validRows += 1;
+      const stageSpecs = stage ? S.stageSpecsFor(stage, subject) : [];
+      if (stage && stageSpecs.length === 0) {
+        const r = S.resolveCourse({
           country: code,
           pathway: pw.id,
           grade: year.label,
           subjects: [subject],
-          subjectCourses: { [subject]: { spec: spec.id, specLevel: level.id } },
-        },
-        subject,
-      );
-      if (gaps.length > 0) fail(`${pw.id} · ${year.label} · ${subject}: still missing ${gaps.join("+")}`);
+        }, subject);
+        ok(r.complete && r.status === "unmapped" && r.mapped === false && r.spec === null &&
+          r.stage?.id === stage.id && r.gaps.length === 0,
+          `${pw.id} · ${year.label} · ${subject}: stage ${stage.id} does not resolve as a complete, unmapped pathway ` +
+          `(${JSON.stringify({ complete: r.complete, status: r.status, mapped: r.mapped, spec: r.spec?.id ?? null, stage: r.stage?.id ?? null, gaps: r.gaps })})`);
+        validUnmappedRows += 1;
+        if (countedStage) countedStage.unmappedRows += 1;
+        continue;
+      }
+      const stageSpecIds = stageSpecs.length > 0 ? new Set(stageSpecs.map((s) => s.id)) : null;
+      // WHICH QUALIFICATION DECLARES THIS YEAR — not "the first level of the
+      // first specification". That read tested every year against ONE level
+      // (for England, GCSE Foundation), so a Year 12 learner on A-Level and a
+      // Diploma candidate in Year 12 were reported as having no course while
+      // the qualification that declares those years sat unread beside it. It
+      // made the gate's own sentence false in the direction that matters: a
+      // real hole and a check artefact looked identical.
+      //
+      // A level COVERS a year only by declaring it in `schoolYears`. A
+      // qualification that declares no years at all ties none to a level —
+      // US Common Core, the SAT, CAPS — so its first level remains the
+      // serving answer, which is the one case the old read was right about.
+      const declaring = [];
+      for (const spec of pool) {
+        // A qualification-bearing stage answers only with its OWN award. A
+        // different qualification in the same pathway may cover the year, but
+        // it is not what this stage ends in, so it cannot stand in for it.
+        if (stageSpecIds && !stageSpecIds.has(spec.id)) continue;
+        const tiers = S.tiersForSubject(spec, subject);
+        const level = tiers.find((l) => l.schoolYears?.includes(year.label));
+        if (level) declaring.push({ spec, level });
+        // AN UNTIERED SUBJECT HAS NO TIER TO DECLARE A YEAR. GCSE Computing
+        // declares `computing: []`, so `tiersForSubject` is empty and there is
+        // no level to read `schoolYears` from — but the qualification covers
+        // the subject and every year in it. `resolveCourse` serves that case
+        // from `spec.levels[0]`, and this gate must read it the same way or it
+        // reports a course the product accepts as missing.
+        else if (tiers.length === 0 && S.coversSubject(spec, subject)) {
+          // The qualification's OWN year window still applies: GCSE Computing
+          // is untiered but it is not a Year 7 course. Where the qualification
+          // declares years on any of its subjects, those are its years; where
+          // it declares none at all (US Common Core, the SAT), every year the
+          // pathway offers is served by its first level.
+          const specYears = [...new Set(spec.levels.flatMap((l) => l.schoolYears ?? []))];
+          if (specYears.length === 0 || specYears.includes(year.label)) {
+            declaring.push({ spec, level: spec.levels[0] });
+          }
+        }
+        else if (tiers.length > 0 && tiers.every((l) => !l.schoolYears || l.schoolYears.length === 0)) {
+          declaring.push({ spec, level: tiers[0] });
+        }
+      }
+      if (declaring.length === 0) {
+        fail(`${pw.id} · ${year.label} · ${subject}: no offered qualification covers this year`);
+        continue;
+      }
+      // One complete course proves the year is declarable; only when NONE is
+      // complete does the year fail, and the shortest gap list is the reason.
+      const attempts = declaring.map(({ spec, level }) => ({
+        gaps: S.courseGaps(
+          {
+            country: code,
+            pathway: pw.id,
+            grade: year.label,
+            subjects: [subject],
+            subjectCourses: { [subject]: { spec: spec.id, specLevel: level.id } },
+          },
+          subject,
+        ),
+        spec: spec.id,
+      }));
+      if (!attempts.some((a) => a.gaps.length === 0)) {
+        const best = attempts.reduce((a, b) => (b.gaps.length < a.gaps.length ? b : a));
+        fail(`${pw.id} · ${year.label} · ${subject}: ${best.spec} still missing ${best.gaps.join("+")}`);
+      } else {
+        mappedCurriculumRows += 1;
+        if (countedStage) countedStage.mappedRows += 1;
+      }
     }
   }
 }
@@ -265,6 +502,7 @@ const countries = COUNTRIES.map(({ code, name }) => {
       id: p.id,
       name: p.name,
       years: p.schoolYears.map((y) => y.label),
+      stages: (p.stages ?? []).map((s) => s.id),
       specificationIds: p.specificationIds,
       recordReview: p.recordReview,
       mappingReview: p.mappingReview,
@@ -282,6 +520,7 @@ const pathways = R.allPathways().map((p) => ({
   countryCode: p.countryCode,
   pathwayType: p.pathwayType,
   years: p.schoolYears.length,
+  stages: (p.stages ?? []).map((s) => s.id),
   qualifications: p.qualifications.map((q) => q.name),
   specificationIds: p.specificationIds,
   recordReview: p.recordReview,
@@ -301,6 +540,28 @@ const counts = {
   pathsWithNoSource: R.allPathways().filter((p) => p.sourceUrls.length === 0).length,
   reviewedMappings: R.allPathways().filter((p) => R.reviewAtLeast(p.mappingReview, "reviewed")).length,
   verifiedPathways: R.allPathways().filter((p) => p.recordReview === "verified").length,
+  // ── THE FOUR DIFFERENT FACTS, COUNTED SEPARATELY ──────────────────
+  // A valid pathway is not a mapped curriculum; a mapped curriculum is not an
+  // authored lesson; an authored lesson is not educator-validated content.
+  curriculumStages: stageCounts.size,
+  stagesWithoutQualification: [...stageCounts.values()].filter((s) => s.qualificationIds.length === 0).length,
+  stageYears: [...stageCounts.values()].reduce((n, s) => n + s.schoolYears.length, 0),
+  validUnmappedPathwayRows: validUnmappedRows,
+  mappedCurriculumRows,
+  authoredLessonConcepts: authoredConcepts.size,
+  educatorValidatedConcepts: educatorValidatedConcepts.size,
+  // ── THE LESSON-AUDIENCE LEDGER ─────────────────────────────────────
+  // "136 lesson plans" is not "136 validated lessons". The base lessons are
+  // general audience and unreviewed; stage-specific variants and their reviews
+  // are counted separately so the report cannot be read as coverage it is not.
+  lessonPlans: lessonAudience.planObjects,
+  authoredBaseLessons: lessonAudience.authoredBaseConcepts,
+  supplementalLessonPlans: lessonAudience.supplementalPlans,
+  generalAudienceLessonPlans: lessonAudience.generalAudiencePlans,
+  stageSpecificBaseLessonPlans: lessonAudience.stageSpecificBasePlans,
+  stageSpecificLessonVariants: lessonAudience.stageSpecificVariants,
+  stageSpecificEducatorReviewedVariants: lessonAudience.stageSpecificEducatorReviewedVariants,
+  stageSpecificLearnerTestedVariants: lessonAudience.stageSpecificLearnerTestedVariants,
 };
 
 // ── 3. The mappings: the half a ministry can actually audit ─────────────────
@@ -382,7 +643,16 @@ counts.mappingsWithReviewer = mappings.filter((m) => M.mappingIsReviewed(m)).len
 counts.conceptsMapped = mappings.reduce((n, m) => n + m.entries.length, 0);
 counts.mappingsVerifiedAgainstDocument = mappings.filter((m) => m.source.verification === "document").length;
 
-const report = { generatedBy: "scripts/curriculum-gate.mjs", counts, countries, pathways, mappings: mappingRows, problems };
+const report = {
+  generatedBy: "scripts/curriculum-gate.mjs",
+  counts,
+  lessonAudience,
+  countries,
+  pathways,
+  stages: [...stageCounts.values()],
+  mappings: mappingRows,
+  problems,
+};
 fs.mkdirSync("audit", { recursive: true });
 fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + "\n");
 

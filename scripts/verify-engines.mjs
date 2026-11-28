@@ -29,6 +29,7 @@ const questions = require("../.verify/questions.js");
 const transferMod = require("../.verify/transfer.js");
 const diag = require("../.verify/diagnostic.js");
 const progress = require("../.verify/progress.js");
+const learnerProfile = require("../.verify/learner-profile.js");
 // The one verdict rule and its vocabulary: what an answer PROVED (§10, §14),
 // shared by the live model, the ledger projection, the grade a learner is shown
 // and the surfaces that name a verdict.
@@ -100,14 +101,19 @@ const isThenable = (v) =>
   v !== null && (typeof v === "object" || typeof v === "function") && typeof v.then === "function";
 
 let pass = 0, fail = 0;
-function ok(cond, msg) {
+/** `planted` marks an assertion the harness EXPECTS to refuse, used only by the
+ *  self-test below. It still increments `fail`, so the self-test can prove the
+ *  refusal was counted, but it is printed as PLANTED rather than FAIL: a green
+ *  run must never contain a line a reader could mistake for a real failure. */
+function ok(cond, msg, planted = false) {
   if (isThenable(cond)) {
     fail++;
-    console.error("  ✗ FAIL:", `${msg} — the assertion was given a Promise instead of a boolean, so the value was never checked (await it)`);
+    console.error(planted ? "  ✓ PLANTED (refused as expected):" : "  ✗ FAIL:",
+      `${msg} — the assertion was given a Promise instead of a boolean, so the value was never checked (await it)`);
     return;
   }
   if (cond) { pass++; }
-  else { fail++; console.error("  ✗ FAIL:", msg); }
+  else { fail++; console.error(planted ? "  ✓ PLANTED (refused as expected):" : "  ✗ FAIL:", msg); }
 }
 
 // ── A partial mark is evidence, and it survives the path that rebuilds it ────
@@ -369,10 +375,10 @@ function ok(cond, msg) {
 {
   console.log("▸ the harness cannot be fooled by a Promise");
   const plantedFail = fail;
-  console.log("  (planting three deliberately-failing assertions below — they are removed from this run's totals)");
-  ok(Promise.resolve(true), "planted: a bare resolved Promise");
-  ok(new Promise(() => {}), "planted: a bare pending Promise");
-  ok(Promise.resolve([]).length === 0, "planted: a comparison against an un-awaited call");
+  console.log("  (planting three assertions that MUST be refused; each is logged as PLANTED, not as this run's failure)");
+  ok(Promise.resolve(true), "planted: a bare resolved Promise", true);
+  ok(new Promise(() => {}), "planted: a bare pending Promise", true);
+  ok(Promise.resolve([]).length === 0, "planted: a comparison against an un-awaited call", true);
   const caught = fail - plantedFail;
   fail = plantedFail; // the planted cases are not this run's failures
   ok(caught === 3, `all three planted shapes were counted as FAILURES (${caught} of 3)`);
@@ -11307,9 +11313,9 @@ console.log("▸ AI explains, never records");
     "and a refused save names the server's reason on screen instead of doing nothing");
   ok(curSrc.includes('<option value="" disabled>{t("onb.pickLevel")}</option>'),
     "and an unchosen tier says so, rather than painting the first tier as the learner's own answer");
-  ok(/const canSave = Boolean\(chosenSpec\) && !needsLevel && !needsGrade;/.test(curSrc) &&
+  ok(/const canSave = stageOnly\s*\?\s*Boolean\(grade\) && route\.grades\.includes\(grade\)\s*:\s*Boolean\(chosenSpec\) && !needsLevel && !needsGrade;/.test(curSrc) &&
     /if \(!id \|\| !canSave\) return;/.test(curSrc),
-    "and a course the learner never chose cannot be saved, even though the page resolves one to display");
+    "and a course the learner never chose cannot be saved, even though the page resolves one to display — while a non-qualification stage is saved by its year alone");
   // THE YEAR GROUP IS PART OF THE COURSE, the gate that sends learners here says
   // so (`courseGaps` → "grade"), so Save waits for it too. It did not: a learner
   // could answer the qualification and the tier, read "Saved ✓", and be told
@@ -11321,10 +11327,10 @@ console.log("▸ AI explains, never records");
   // other half: both selects were driven by the RESOLVED course, so when the
   // fallback already equalled the course the learner wanted, choosing it fired
   // no `change` at all — Save stayed dead under a box that already showed it.
-  ok(/const needsSpec = !specId && !hasStoredSpec;/.test(curSrc) &&
+  ok(/const needsSpec = !stageOnly && !specId && !hasStoredSpec;/.test(curSrc) &&
      /value=\{needsSpec \? "" : active\.spec\.id\}/.test(curSrc) &&
      curSrc.includes('{needsSpec && <option value="" disabled>{t("onb.pickSpec")}</option>}'),
-    "and the qualification control opens empty when nothing is chosen, so picking the fallback is a real choice");
+    "and the qualification control opens empty when nothing is chosen, so picking the fallback is a real choice — and a stage that ends in no qualification has no control to open");
   // A STORED QUALIFICATION WITHOUT A TIER IS HALF AN ANSWER, NOT NO ANSWER.
   // Requiring both halves made the learner who had chosen GCSE but not its tier
   // open the page to an empty qualification select and "Still to choose:
@@ -12586,6 +12592,27 @@ console.log("▸ One course per subject");
     "a profile with no per-subject courses keeps its flat course (legacy shape)");
   ok(S.specForProfile(legacy, "maths").level.id === "higher",
     "and keeps the tier it chose");
+  // ... and the WRITE path keeps that mirror in step. Clearing a course must
+  // not leave the flat fields behind: with no per-subject entries left,
+  // `courseForSubject` falls back to those fields and the old qualification
+  // resolves again — the exact shape a saved KS3 stage would hit.
+  const flatLegacy = { subjects: ["maths"], spec: "uk-gcse", specLevel: "foundation", board: "aqa", exam: "gcse" };
+  learnerProfile.syncFlatCourse(flatLegacy, false);
+  ok(flatLegacy.spec === "uk-gcse" && flatLegacy.specLevel === "foundation",
+    "an unrelated save keeps a legacy flat course (no silent erasure)");
+  learnerProfile.syncFlatCourse(flatLegacy, true);
+  ok(flatLegacy.spec === undefined && flatLegacy.specLevel === undefined &&
+     flatLegacy.board === undefined && flatLegacy.exam === undefined,
+    "clearing the first subject's course clears the legacy flat mirror");
+  const mirrored = { subjects: ["maths"], subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher", board: "aqa" } } };
+  learnerProfile.syncFlatCourse(mirrored, false);
+  ok(mirrored.spec === "uk-gcse" && mirrored.specLevel === "higher" && mirrored.board === "aqa",
+    "the flat mirror follows the first subject's course");
+  const stageClearRoute = fs.readFileSync("app/api/profile/route.ts", "utf8");
+  ok(/if \(body\.spec === null\) \{[\s\S]*?return \{ entry: null \}/.test(stageClearRoute),
+    "the profile write deletes a course when its qualification is cleared");
+  ok(/syncFlatCourse\(p, firstTouched\)/.test(stageClearRoute),
+    "and clears the flat mirror only when the first subject was touched");
   // The learner's OWN subject still resolves through its entry.
   ok(S.specForProfile(twoSubjects, "maths").spec.id === "uk-gcse" &&
      S.specForProfile(twoSubjects, "maths").level.id === "foundation",
@@ -16863,6 +16890,148 @@ console.log("▸ Every door that costs money or CPU names its bound");
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// ▸ Age, curriculum and knowledge are three different things
+//
+// The defect this pins is the one the universal-model audit found: the product
+// could imply a teaching stage from a birth year, a year group, a curriculum
+// stage or a mastery score, and it had no honest way to say that a lesson was
+// written for nobody in particular. The correction is structural: the stage is
+// SELF-DECLARED, the lesson declares its own audience, and the selector refuses
+// to relabel a general lesson as a stage-specific one that no educator wrote.
+//
+// Five claims, each measured rather than asserted in prose:
+//   1. the stage list is explicit, validated at the profile door, and separate
+//      from birthYear/grade/course/mastery;
+//   2. every lesson is honestly `general` today, and no stage variant exists;
+//   3. the selector serves the base lesson for a declared stage instead of
+//      inventing a variant, and says whether the audience actually matched;
+//   4. the counts distinguish authored base lessons from the 136 plan keys and
+//      from supplemental coverage;
+//   5. the screen and the dictionaries can state all of it in fifteen languages.
+{
+  console.log("▸ Age, curriculum and knowledge are three different things");
+  const plans = require("../.verify/lesson-plans.js");
+  const T = require("../.verify/types.js");
+  const litp = require("../.verify/i18n.js");
+  const profileRoute = fs.readFileSync("app/api/profile/route.ts", "utf8");
+  const access = fs.readFileSync("app/access/page.tsx", "utf8");
+  const lessonPage = fs.readFileSync("app/learn/[subject]/[concept]/page.tsx", "utf8");
+
+  // 1 · THE STAGE IS AN EXPLICIT, VALIDATED LIST — AND `general` IS NOT ONE.
+  const stageIds = T.INSTRUCTIONAL_STAGE_IDS;
+  ok(stageIds.length === 9,
+    `nine instructional stages are declared, including adult and vocational learning (${stageIds.length})`);
+  ok(stageIds.includes("early-childhood") && stageIds.includes("adult-foundational") &&
+     stageIds.includes("adult-advanced") && stageIds.includes("vocational"),
+    "the list spans early childhood through adult and vocational learning");
+  ok(T.isInstructionalStageId("early-primary") &&
+     !T.isInstructionalStageId("general") &&
+     !T.isInstructionalStageId("primary") &&
+     !T.isInstructionalStageId("year-7") &&
+     !T.isInstructionalStageId(null) &&
+     !T.isInstructionalStageId(7),
+    "only the declared ids are stages; general, a school year, a bare age and a non-string are refused");
+  ok(Object.keys(T.INSTRUCTIONAL_STAGE_LABEL_KEYS).length === stageIds.length &&
+     stageIds.every((id) => Boolean(T.INSTRUCTIONAL_STAGE_LABEL_KEYS[id])),
+    "every stage has a dictionary key, so a new id cannot be added without a label");
+
+  // 2 · THE PROFILE DOOR WRITES ONLY WHAT THE LEARNER SENT, AND CAN CLEAR IT.
+  ok(/p\.instructionalStage = body\.instructionalStage/.test(profileRoute) &&
+     /unknown_instructional_stage/.test(profileRoute) &&
+     /field: "instructionalStage"/.test(profileRoute),
+    "the profile door validates the declared stage by name and refuses an unknown one rather than storing it");
+  ok(/body\.instructionalStage === null[\s\S]{0,300}delete p\.instructionalStage/.test(profileRoute),
+    "sending null clears the declaration, so \"not declared\" is a real state");
+  ok(!/instructionalStage\s*=\s*[^;]*(birthYear|grade|specLevel|mastery)/.test(profileRoute),
+    "the stage is never assigned from birth year, grade, course tier or mastery");
+  const learnerProfileSrc = fs.readFileSync("lib/learner-profile.ts", "utf8");
+  ok(!/instructionalStage/.test(learnerProfileSrc),
+    "creating a profile never derives an instructional stage");
+  ok(/instructionalStage: instructionalStage \|\| null/.test(access),
+    "the settings screen saves the learner's choice, and saves an empty choice as an explicit clear");
+  ok(/INSTRUCTIONAL_STAGE_IDS\.map/.test(access) && /stage\.notDeclared/.test(access),
+    "the screen offers every declared stage plus an honest \"not declared\" option");
+
+  // 3 · EVERY LESSON IS GENERAL TODAY, AND THE SELECTOR DOES NOT INVENT ONE.
+  const counts = plans.lessonAudienceCounts();
+  const authored = Object.values(plans.LESSON_PLANS).filter((p) => p.provenance !== "supplemental");
+  ok(counts.authoredBaseConcepts === new Set(authored.map((p) => p.conceptId)).size,
+    "the audience ledger counts distinct authored concepts, not plan objects");
+  ok(counts.authoredBaseConcepts === 24,
+    `24 concepts have a base lesson a reviewer could be shown — not the ${counts.planObjects} plan keys (${counts.authoredBaseConcepts})`);
+  ok(counts.generalAudiencePlans === counts.planObjects && counts.stageSpecificBasePlans === 0,
+    `every base lesson is declared general, because none has been validated for a stage (${counts.generalAudiencePlans} of ${counts.planObjects})`);
+  ok(Object.values(plans.LESSON_PLANS).every((p) => plans.audienceOf(p) === "general"),
+    "no plan claims a stage-specific audience without a separately authored variant");
+  ok(counts.stageSpecificVariants === 0,
+    `no stage-specific lesson variant exists (${counts.stageSpecificVariants})`);
+  ok(counts.stageSpecificEducatorReviewedVariants === 0 && counts.stageSpecificLearnerTestedVariants === 0,
+    "and none claims an educator review or a learner trial that never happened");
+  ok(counts.educatorReviewedPlans === 0 && counts.learnerTestedPlans === 0,
+    `no lesson plan claims an educator review or a learner trial (${counts.educatorReviewedPlans} / ${counts.learnerTestedPlans})`);
+  ok(Object.keys(plans.LESSON_VARIANTS).length === 0,
+    "the variant registry is empty, so there is nothing to serve and nothing to count as coverage");
+  const base = plans.lessonVariantFor("fractions");
+  ok(base && base.audience === "general" && base.variant === false && base.matched === false,
+    "a learner who declared no stage reads the general base lesson and is not told it matched a stage");
+  const declared = plans.lessonVariantFor("fractions", "early-primary");
+  ok(declared && declared.audience === "general" && declared.variant === false && declared.matched === false,
+    "a declared stage with no variant is served the general base lesson, NOT relabelled as early-primary");
+  ok(plans.lessonVariantFor("not-a-concept", "early-primary") === null,
+    "an unknown concept answers null rather than drawing an empty stage variant");
+
+  // 4 · THE PAGE USES THE SELECTOR AND STATES THE AUDIENCE BEFORE THE TEACHING.
+  ok(/lessonVariantFor\(conceptId, declaredStage, teachLang\)/.test(lessonPage),
+    "the lesson is selected for the declared stage and the chosen teaching language");
+  ok(/data-lesson-audience=\{lessonChoice\.audience\}/.test(lessonPage) &&
+     /data-lesson-audience-matched=\{lessonChoice\.matched \? "true" : "false"\}/.test(lessonPage),
+    "the page exposes the real audience and whether it matched, so a screen test can read the fact rather than the styling");
+  ok(lessonPage.indexOf("data-lesson-audience") < lessonPage.indexOf("plan-objective"),
+    "the audience notice comes before the first teaching section");
+  ok(/stage\.generalNoteUndeclared/.test(lessonPage) && /stage\.generalNote/.test(lessonPage) && /stage\.variantNote/.test(lessonPage),
+    "the screen can say all three true states: general without a declaration, general against a declared stage, and a real stage-specific lesson");
+
+  // 4b · THE HOMEPAGE PRINTS THE VALIDATION LEDGER, NOT ONLY THE REGISTRY SIZE.
+  const home = fs.readFileSync("app/page.tsx", "utf8");
+  const landing = fs.readFileSync("components/landing.tsx", "utf8");
+  ok(/lessonAudienceCounts\(\)/.test(home) && /authoredLessons: LESSONS\.authoredBaseConcepts/.test(home) &&
+     /educatorReviewed: LESSONS\.educatorReviewedPlans/.test(home),
+    "the homepage reads the same audience ledger as the lesson page and the curriculum gate");
+  ok(/home\.validationNote/.test(landing) && /fill\(t\("home\.validationNote"\), \{ plans: measured\.planKeys \}\)/.test(landing),
+    "and prints how many plan keys are generated coverage rather than letting 136 read as 136 reviewed lessons");
+  ok(landing.indexOf("home.validation") < landing.indexOf("{contents.map("),
+    "the validation ledger is above the feature cards, so a visitor meets it before the sales copy");
+
+  // 5 · THE SETTINGS AND THE LESSON NOTICE EXIST IN EVERY DICTIONARY, IN WORDS.
+  const STAGE_KEYS = [
+    "stage.title", "stage.help", "stage.notDeclared",
+    "stage.earlyChildhood", "stage.earlyPrimary", "stage.upperPrimary",
+    "stage.lowerSecondary", "stage.upperSecondary", "stage.higherEducation",
+    "stage.adultFoundational", "stage.adultAdvanced", "stage.vocational",
+    "stage.generalNote", "stage.generalNoteUndeclared", "stage.variantNote",
+  ];
+  for (const key of STAGE_KEYS) {
+    const missing = litp.LANG_CODES.filter((c) => !litp.DICTS[c] || !litp.DICTS[c][key]);
+    ok(missing.length === 0, `${key} is authored in all ${litp.LANG_CODES.length} languages (missing: ${missing.join(",") || "none"})`);
+    const english = litp.LANG_CODES.filter((c) => c !== "en" && litp.DICTS[c][key] === litp.DICTS.en[key]);
+    ok(english.length === 0, `${key} is not the English sentence in a translation (${english.join(",") || "none"})`);
+  }
+  ok(litp.DICTS.en["stage.generalNote"].includes("{stage}") &&
+     litp.DICTS.en["stage.variantNote"].includes("{stage}"),
+    "the two audience sentences name the stage they are talking about rather than saying \"this stage\"");
+  const VALIDATION_KEYS = [
+    "home.validation", "home.authoredLessons", "home.stageVariants",
+    "home.educatorReviewed", "home.learnerTested", "home.validationNote",
+  ];
+  for (const key of VALIDATION_KEYS) {
+    const missing = litp.LANG_CODES.filter((c) => !litp.DICTS[c] || !litp.DICTS[c][key]);
+    ok(missing.length === 0, `${key} is authored in all ${litp.LANG_CODES.length} languages (missing: ${missing.join(",") || "none"})`);
+    const english = litp.LANG_CODES.filter((c) => c !== "en" && litp.DICTS[c][key] === litp.DICTS.en[key]);
+    ok(english.length === 0, `${key} is not the English sentence in a translation (${english.join(",") || "none"})`);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // ▸ The lesson says which language it is teaching in
 //
 // The defect: a learner chose Urdu — or Bengali, or Japanese — and got
@@ -16902,7 +17071,7 @@ console.log("▸ Every door that costs money or CPU names its bound");
   ok(/import \{[^}]*namesNatively[^}]*\} from "@\/lib\/content-i18n"/.test(lp),
     "the lesson page asks the content layer which language it is in, rather than keeping a second list of its own");
   ok(/const teachLang = state\?\.profile\.teachingLang \?\? lang/.test(lp) &&
-     /planFor\(conceptId, teachLang\)/.test(lp),
+     /lessonVariantFor\(conceptId, declaredStage, teachLang\)/.test(lp),
     "the lesson is resolved in the learner's chosen teaching language, not the interface language");
   ok(/\{teachLang !== "en" && \(/.test(lp) && /taughtHere/.test(lp) &&
      /"lq\.teachNoteLesson"/.test(lp) &&
@@ -19703,6 +19872,25 @@ console.log("▸ The Number checkpoint uses unseen items and never ships their k
   ok(specs.classYearOptions("maths", null, null).length === 0,
     "a class with no course gets no invented year list");
 
+  // ── A SUBJECT-ONLY CLASS CANNOT MINT CREDENTIALS ─────────────────────
+  // Provisioning it used to succeed and hand out PINs whose every practice
+  // request answered 409 course_incomplete. The refusal names the declaration
+  // to finish; nothing is served at an invented band.
+  ok(specs.classProvisionRefusal("maths", null, null, null) === "course_required",
+    "a class that declares only a subject refuses provisioning: a subject is not a course");
+  ok(specs.classProvisionRefusal(null, "uk-gcse", "higher", "Year 11") === "course_required",
+    "and a class with no subject has nothing to be a course of");
+  ok(specs.classProvisionRefusal("maths", "uk-gcse", null, "Year 11") === "tier_required",
+    "a tiered course with no tier refuses before a PIN is minted");
+  ok(specs.classProvisionRefusal("maths", "uk-gcse", "higher", null) === "grade_required",
+    "a course-bound class with no year refuses before a PIN is minted");
+  ok(specs.classProvisionRefusal("maths", "uk-gcse", "higher", "Year 9") === "grade_not_in_course",
+    "and a year the course does not serve is refused, not inherited");
+  ok(specs.classProvisionRefusal("maths", "uk-gcse", "higher", "Year 11") === null,
+    "a complete course and year may provision");
+  ok(specs.classProvisionRefusal("computing", "uk-gcse", null, "Year 11") === null,
+    "an untiered course needs no tier and may provision");
+
   // The message itself: authored in every dictionary, and it carries the list.
   const i18nSrc = fs.readFileSync("lib/i18n.ts", "utf8");
   const yearStrings = [...i18nSrc.matchAll(/"teach\.errYear": "((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
@@ -19710,6 +19898,9 @@ console.log("▸ The Number checkpoint uses unseen items and never ships their k
     `the year message is authored in all 15 dictionaries and carries the accepted years (${yearStrings.length})`);
   ok(new Set(yearStrings).size === 15,
     "and it is translated, not the English sentence in fifteen places");
+  const provisionStrings = [...i18nSrc.matchAll(/"teach\.errCourseRequired": "((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+  ok(provisionStrings.length === 15 && new Set(provisionStrings).size === 15,
+    `the provisioning refusal is authored and translated in all 15 dictionaries (${provisionStrings.length})`);
 
   // Every personalised serving path reads that one resolver.
   const servingSources = {
@@ -19731,10 +19922,17 @@ console.log("▸ The Number checkpoint uses unseen items and never ships their k
   const classesGate = fs.readFileSync("app/api/classes/route.ts", "utf8");
   ok(classesGate.includes("A LEARNER MUST NOT BE MINTED INTO A COURSE THAT CANNOT SERVE THEM"),
     "provisioning refuses an unresolved class course before a PIN is minted");
-  ok(classesGate.includes('"grade_required"') && classesGate.includes("state.profile.grade = existing.yearGroup"),
+  ok(classesGate.includes("state.profile.grade = existing.yearGroup") &&
+    fs.readFileSync("lib/specifications.ts", "utf8").includes('"grade_required"'),
     "and it inherits the class's declared YEAR, because a course-bound learner with no year is refused too");
-  ok(classesGate.includes("classYearRefusal(classCourse, existing.yearGroup)"),
-    "provisioning also refuses a PRESENT year the course does not serve, not only a missing one");
+  ok(classesGate.includes("classProvisionRefusal("),
+    "provisioning resolves course, tier and year through ONE refusal — including a present year the course does not serve");
+  ok(classesGate.includes("const mintRefusal = classProvisionRefusal(") &&
+    classesGate.indexOf("const mintRefusal") < classesGate.indexOf("mintKioskPin()"),
+    "the refusal is resolved before the first PIN is minted");
+  const pinsSrc = fs.readFileSync("components/classroom-pins.tsx", "utf8");
+  ok(pinsSrc.includes("canProvision") && pinsSrc.includes('t("teach.errCourseRequired")'),
+    "the console says a course is required before the teacher types names, and disables the button");
   // The refusal is only actionable if the console can answer it after creation.
   const teacherSrc = fs.readFileSync("app/teacher/page.tsx", "utf8");
   ok(/function ClassYear\(/.test(teacherSrc) && /action: "update", id: meId\(\), clsId: cls\.id, yearGroup/.test(teacherSrc),
@@ -19754,6 +19952,58 @@ console.log("▸ The Number checkpoint uses unseen items and never ships their k
   ok(classesGate.indexOf("if (!merged.ok)") > 0 &&
     classesGate.indexOf("if (!merged.ok)") < classesGate.indexOf("cls.yearGroup = classText(body.yearGroup"),
     "course/year refusals run before any assignment, because the store persists a mutator's writes even when it returns an error");
+
+  // ── A CURRICULUM STAGE THAT ENDS IN NO QUALIFICATION ─────────────────
+  // The acceptance cases, asserted at the resolver rather than through a page:
+  // the pathway is complete, no qualification is invented, and serving refuses
+  // for the right reason. `gb()` and `specs` are this block's own.
+  const stageCase = (profile, subject, stageId) => {
+    const r = specs.resolveCourse(profile, subject);
+    ok(r.complete && r.status === "unmapped" && r.mapped === false && r.spec === null &&
+      r.stage?.id === stageId && r.gaps.length === 0 && r.effective === null,
+      `${profile.country} ${profile.grade}: a declared non-qualification stage resolves as complete and unmapped ` +
+      `(${JSON.stringify({ complete: r.complete, status: r.status, mapped: r.mapped, spec: r.spec?.id ?? null, stage: r.stage?.id ?? null, gaps: r.gaps })})`);
+    const s = specs.servingCourseFor(profile, subject);
+    ok(!s.ok && s.reason === "curriculum_not_authored" && s.missing.length === 0,
+      `${profile.country} ${profile.grade}: serving refuses with curriculum_not_authored, not an invented course or a missing field`);
+  };
+  stageCase({ country: "GB", grade: "Year 8", subjects: ["maths"] }, "maths", "gb-ks3");
+  stageCase({ country: "GB", grade: "Year 9", subjects: ["maths"] }, "maths", "gb-ks3");
+  stageCase({ country: "CM", pathway: "cm-anglophone-general-secondary", grade: "Form 1", subjects: ["maths"] }, "maths", "cm-lower-secondary");
+  stageCase({ country: "CM", pathway: "cm-anglophone-general-secondary", grade: "Form 3", subjects: ["maths"] }, "maths", "cm-lower-secondary");
+  stageCase({ country: "GT", grade: "2º básico", subjects: ["maths"] }, "maths", "gt-ciclo-basico");
+  // THE DIVERSIFICADO STAGE IS SUBJECT-AWARE. Its Graduandos assessment is
+  // mathematics-only, so maths keeps that qualification while physics is a
+  // valid stage with no authored curriculum — not an incomplete pathway asking
+  // for a course the system does not set.
+  const gtDiversificadoMaths = specs.resolveCourse(
+    { country: "GT", grade: "4º diversificado", subjects: ["maths"] }, "maths");
+  ok(gtDiversificadoMaths.complete && gtDiversificadoMaths.mapped &&
+     gtDiversificadoMaths.spec?.id === "gt-diversificado" &&
+     gtDiversificadoMaths.effective?.id === "5-diversificado" &&
+     gtDiversificadoMaths.stage?.id === "gt-diversificado",
+    "Guatemala 4º diversificado maths keeps the Graduandos qualification — the stage does not replace a course that teaches it");
+  ok(specs.stageSpecsFor(gtDiversificadoMaths.stage, "maths").some((s) => s.id === "gt-diversificado") &&
+     specs.stageSpecsFor(gtDiversificadoMaths.stage, "physics").length === 0,
+    "the stage's qualifications are filtered by subject: maths has the Graduandos, physics has none");
+  stageCase({ country: "GT", grade: "4º diversificado", subjects: ["physics"] }, "physics", "gt-diversificado");
+  stageCase({ country: "GT", grade: "5º diversificado", subjects: ["physics"] }, "physics", "gt-diversificado");
+
+  // The existing qualification route is UNCHANGED. Year 11 Higher resolves the
+  // same specification and the same tier it always did; Year 11 with no tier is
+  // still refused for the tier, not waved through because a stage exists.
+  const year11 = specs.servingCourseFor(gb("Year 11", { specLevel: "higher" }), "maths");
+  ok(year11.ok && year11.resolution.stage === null && year11.active.spec.id === "uk-gcse" && year11.active.level.id === "higher",
+    "England Year 11 GCSE Higher is untouched by the stage model: same qualification, same tier, no stage");
+  const year11NoTier = specs.servingCourseFor(gb("Year 11"), "maths");
+  ok(!year11NoTier.ok && year11NoTier.reason === "incomplete" && year11NoTier.missing.includes("specLevel"),
+    "England Year 11 with no tier is still refused for the tier, not served at Foundation");
+  // An explicit GCSE on a Key Stage 3 year is still refused BY ITS OWN YEARS:
+  // the stage answers the question the learner did not answer, and never
+  // overrides a qualification they did name.
+  const year8Gcse = specs.servingCourseFor(gb("Year 8"), "maths");
+  ok(!year8Gcse.ok && year8Gcse.reason === "incomplete" && year8Gcse.missing.includes("spec") && year8Gcse.resolution.stage?.id === "gb-ks3",
+    "England Year 8 WITH an explicit GCSE is refused as outside that qualification's years, not silently placed in KS3");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

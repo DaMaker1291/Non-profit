@@ -15,6 +15,7 @@ import { queueLength } from "@/lib/sync-queue";
 import { isContinuityMode, setContinuityMode } from "@/lib/curriculum";
 import { RESOURCE_OPTIONS } from "@/lib/resources";
 import { CULTURES, cultureLabel } from "@/lib/culture";
+import { INSTRUCTIONAL_STAGE_IDS, INSTRUCTIONAL_STAGE_LABEL_KEYS, type InstructionalStageId } from "@/lib/types";
 
 export default function AccessPage() {
   const { prefs, set } = useAccess();
@@ -34,6 +35,13 @@ export default function AccessPage() {
   const [secondaryLang, setSecondaryLang] = useState(state?.profile.secondaryLang ?? "");
   const [bilingualTerms, setBilingualTerms] = useState(state?.profile.bilingualTerms === true);
   const [dataPreference, setDataPreference] = useState(state?.profile.dataPreference ?? "balanced");
+  // SELF-DECLARED, AND SEPARATE FROM AGE, YEAR, COURSE AND MASTERY. This is a
+  // teaching preference, so it belongs with the other preferences rather than
+  // in onboarding; it is never seeded from the birth year. The empty string is
+  // the honest "not declared" state, saved as `null` so the API clears it.
+  const [instructionalStage, setInstructionalStage] = useState<InstructionalStageId | "">(
+    state?.profile.instructionalStage ?? "",
+  );
   // THE SETTING EXAMPLES ARE SET IN. Enrolment used to ask this beside the year
   // group, which made a sign-up carry one more question than it needed; the
   // answer is a preference about how the teaching reads, so it lives with the
@@ -73,6 +81,7 @@ export default function AccessPage() {
       setSecondaryLang(state.profile.secondaryLang ?? "");
       setBilingualTerms(state.profile.bilingualTerms === true);
       setDataPreference(state.profile.dataPreference ?? "balanced");
+      setInstructionalStage(state.profile.instructionalStage ?? "");
     }
   }, [state]);
 
@@ -100,6 +109,7 @@ export default function AccessPage() {
         secondaryLang,
         bilingualTerms,
         dataPreference,
+        instructionalStage: instructionalStage || null,
       }, id);
       // Adopt the saved profile so the lesson page sees the new teaching
       // language immediately, rather than after the next full reload.
@@ -172,6 +182,23 @@ export default function AccessPage() {
           <button className={`btn small ${explainLen === "full" ? "" : "ghost"}`} onClick={choose(() => setExplainLen("full"))}>{t("acc.fullExplain")}</button>
           <button className={`btn small ${explainLen === "short" ? "" : "ghost"}`} onClick={choose(() => setExplainLen("short"))}>{t("acc.shortExplain")}</button>
         </div>
+      </section>
+
+      <section className="card" style={{ marginBottom: 16 }}>
+        <p className="eyebrow" style={{ margin: 0 }}>{t("stage.title")}</p>
+        <p className="small muted">{t("stage.help")}</p>
+        <label className="field" style={{ maxWidth: 380, marginTop: 8 }}>
+          <span>{t("stage.title")}</span>
+          <select
+            value={instructionalStage}
+            onChange={(e) => choose(() => setInstructionalStage(e.target.value as InstructionalStageId | ""))}
+          >
+            <option value="">{t("stage.notDeclared")}</option>
+            {INSTRUCTIONAL_STAGE_IDS.map((id) => (
+              <option key={id} value={id}>{t(INSTRUCTIONAL_STAGE_LABEL_KEYS[id])}</option>
+            ))}
+          </select>
+        </label>
       </section>
 
       <section className="card" style={{ marginBottom: 16 }}>

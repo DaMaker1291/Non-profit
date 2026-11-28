@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useI18n, loadLocalProfileId, useProfile } from "@/lib/client";
 import { localeFor } from "@/lib/i18n";
 import DownloadPack from "@/components/download-pack";
+import OfflineStarterPack from "@/components/offline-starter-pack";
 
 interface Snap {
   at: number;
@@ -36,16 +37,24 @@ export default function OfflinePage() {
     <main className="container narrow" style={{ paddingTop: 40 }}>
       <p className="eyebrow">{t("off.eyebrow")}</p>
       <h1>{t("off.title")}</h1>
-      {/* The pack download lives HERE, not on Home: it is the thing that makes
-          this page useful with no connection, and Home is for today's work. */}
-      <div style={{ margin: "0 0 18px", display: "flex", gap: 8, flexWrap: "wrap" }}>
+      {/* THE ONE ACTION THIS PAGE WAS MISSING. A learner who opens /offline on
+          the only bit of Wi-Fi they get should be able to spend it here, not
+          be sent to another screen to build a plan first. The subject pack is
+          stored by the same local reader the offline lesson uses. */}
+      <OfflineStarterPack />
+
+      {/* The day-plan download stays beside it: a learner who already has a
+          plan may want the JSON file, and the snapshot it writes fills in the
+          rest of this page. It is secondary now — the pack above is the thing
+          that makes the first visit useful. */}
+      <div style={{ margin: "0 0 18px", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
         <DownloadPack />
-        <Link href="/offline/study" className="btn ghost">Download an offline lesson →</Link>
+        <Link href="/offline/study" className="btn ghost">Choose a different lesson →</Link>
       </div>
       {!snap && (
         <>
           <p className="lead">{t("off.noPlan")}</p>
-          <Link href="/dashboard" className="btn">{t("off.getPlan")} →</Link>
+          <Link href="/dashboard" className="btn ghost">{t("off.getPlan")} →</Link>
         </>
       )}
       {snap && (

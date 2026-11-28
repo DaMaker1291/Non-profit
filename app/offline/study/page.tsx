@@ -33,7 +33,7 @@ import { offlineAssessmentEvent, type OfflineMark } from "@/lib/offline-assessme
 import type { AssessmentItem } from "@/lib/lesson-contract";
 import type { Question } from "@/lib/types";
 
-interface ListedConcept { id: string; title: string; subject: string | null; review: string }
+interface ListedConcept { id: string; title: string; subject: string | null; review: string; bytes?: number }
 
 export default function OfflineStudyPage() {
   const [learnerId, setLearnerId] = useState<string | null>(null);
@@ -285,8 +285,11 @@ export default function OfflineStudyPage() {
     return (
       <main className="container narrow page" style={{ paddingTop: 40 }}>
         <h1>Offline lesson</h1>
-        <p className="lead">Sign in first, then download a lesson for offline use.</p>
-        <Link href="/onboarding?mode=signin" className="btn">Sign in →</Link>
+        <p className="lead">
+          Start a profile first — it is free and you do not need an account — then
+          download a lesson here. After that it opens with no connection.
+        </p>
+        <Link href="/onboarding" className="btn">Start learning →</Link>
       </main>
     );
   }
@@ -308,7 +311,14 @@ export default function OfflineStudyPage() {
           <label htmlFor="offline-concept" className="eyebrow">Lesson</label>
           <select id="offline-concept" value={conceptId} onChange={(e) => setConceptId(e.target.value)} style={{ width: "100%", margin: "6px 0 10px" }}>
             <option value="">Choose a lesson…</option>
-            {concepts.map((c) => <option key={c.id} value={c.id}>{c.title} · {c.review.replace(/-/g, " ")}</option>)}
+            {concepts.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.title} · {c.review.replace(/-/g, " ")}
+                {typeof c.bytes === "number" && c.bytes > 0
+                  ? ` · ${c.bytes < 1024 * 1024 ? `${Math.max(1, Math.round(c.bytes / 1024))} KB` : `${(c.bytes / (1024 * 1024)).toFixed(1)} MB`}`
+                  : ""}
+              </option>
+            ))}
           </select>
           <button className="btn" disabled={busy || !conceptId || !online} onClick={() => void download(conceptId)}>
             {busy ? "Downloading…" : "Download lesson"}

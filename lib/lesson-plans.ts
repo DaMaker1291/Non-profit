@@ -44,7 +44,7 @@
 // must say so on the screen, not just in a document.
 // ─────────────────────────────────────────────────────────────────────────────
 import { CONCEPTS } from "./genome";
-import type { FigureSpec } from "./types";
+import type { FigureSpec, InstructionalStageId, LessonAudience } from "./types";
 import { completeLanguages, translatedPlanFor } from "./lesson-plans-intl";
 import { SUPPLEMENTAL_LESSON_PLANS } from "./lesson-plans-supplemental";
 import type { InteractiveModelId } from "./interactive-models";
@@ -128,6 +128,13 @@ export interface LessonPlan {
    *  candidates; supplemental plans cover the rest of the genome from the
    *  concept's own teaching note and are never presented as pilot-reviewed. */
   readonly provenance?: "pilot" | "authored" | "supplemental";
+  /** THE INSTRUCTIONAL STAGE THIS LESSON WAS AUTHORED FOR.
+   *
+   *  Absent means `general`: a base lesson, not validated for any particular
+   *  stage. That is the truthful default for every lesson in this registry, not
+   *  a claim that it suits every age. A stage-specific lesson is a SEPARATE
+   *  complete plan in `LESSON_VARIANTS`, never a relabelled base. */
+  readonly audience?: LessonAudience;
   /** THE WORDS THE LESSON USES, defined where they are first needed. A learner
    *  who meets "limiting factor" in a paragraph and nowhere else has to infer
    *  it from context; a short glossary is the difference between reading and
@@ -1925,6 +1932,21 @@ export const LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
   ...PILOT_LESSON_PLANS,
 };
 
+/** STAGE-SPECIFIC LESSON VARIANTS, keyed `${conceptId}@${instructionalStage}`.
+ *
+ *  EMPTY ON PURPOSE. No educator has authored or reviewed a stage-specific
+ *  version of any lesson, so there is nothing to serve and nothing to count.
+ *  The registry exists so an authored variant has ONE place to live and the
+ *  lesson page has ONE selector; it is not a template generator and must never
+ *  be filled with restatements of the base lesson. A complete variant declares
+ *  its own `audience` naming the same stage as its key; `npm run verify`
+ *  refuses a mismatch, a key for an unknown stage, or a variant for a concept
+ *  that has no base lesson.
+ *
+ *  Until a variant exists, every learner reads the honest general base lesson
+ *  and the page says so. */
+export const LESSON_VARIANTS: Readonly<Record<string, LessonPlan>> = {};
+
 /** The plans that belong to the review packs, not the supplemental coverage. */
 export function pilotPlanIds(): string[] {
   return Object.keys(PILOT_LESSON_PLANS);
@@ -1947,6 +1969,96 @@ export function planFor(conceptId: string, lang?: string): LessonPlan | null {
   if (!base) return null;
   if (!lang || lang === "en") return base;
   return translatedPlanFor(conceptId, lang, base) ?? base;
+}
+
+/** The audience a plan declares, with the absent field read as `general`. */
+export function audienceOf(plan: LessonPlan): LessonAudience {
+  return plan.audience ?? "general";
+}
+
+/** ONE LESSON, CHOSEN FOR A DECLARED STAGE — WITHOUT INVENTING ONE.
+ *
+ *  A variant is served only when a complete plan exists under
+ *  `${conceptId}@${stage}` AND its own `audience` names that stage. Otherwise
+ *  the base lesson is served with its real audience, so the page can tell the
+ *  learner whether they are reading the general lesson or a stage-specific
+ *  one. There is no fallback that relabels the base as the requested stage.
+ *
+ *  `stage` being absent is a valid state: the learner has not declared an
+ *  instructional stage, so the base lesson is the only honest answer. */
+export interface LessonChoice {
+  readonly plan: LessonPlan;
+  readonly audience: LessonAudience;
+  /** True only when the plan's own audience is the learner's declared stage. */
+  readonly matched: boolean;
+  /** True only for a separately authored variant, never for a relabelled base. */
+  readonly variant: boolean;
+}
+
+export function lessonVariantFor(
+  conceptId: string,
+  stage?: InstructionalStageId | null,
+  lang?: string,
+): LessonChoice | null {
+  if (stage) {
+    const variant = LESSON_VARIANTS[`${conceptId}@${stage}`];
+    if (variant && variant.conceptId === conceptId && audienceOf(variant) === stage) {
+      return { plan: variant, audience: stage, matched: true, variant: true };
+    }
+  }
+  const base = planFor(conceptId, lang);
+  if (!base) return null;
+  const audience = audienceOf(base);
+  return { plan: base, audience, matched: stage != null && audience === stage, variant: false };
+}
+
+/** THE HONEST LESSON-AUDIENCE LEDGER, in one place so the curriculum gate, the
+ *  homepage and the review documents cannot disagree about what exists. */
+export interface LessonAudienceCounts {
+  /** Every plan object in the registry, including supplemental coverage. */
+  readonly planObjects: number;
+  /** Distinct concepts with a plan that is NOT supplemental: the authored base
+   *  lessons a reviewer could be shown. This is the number `OPENMIND_SCOPE.json`
+   *  must not inflate into "136 authored lessons". */
+  readonly authoredBaseConcepts: number;
+  readonly authoredBasePlans: number;
+  readonly supplementalPlans: number;
+  readonly generalAudiencePlans: number;
+  readonly stageSpecificBasePlans: number;
+  readonly stageSpecificVariants: number;
+  readonly educatorReviewedPlans: number;
+  readonly learnerTestedPlans: number;
+  readonly stageSpecificEducatorReviewedVariants: number;
+  readonly stageSpecificLearnerTestedVariants: number;
+  readonly variantOnlyConcepts: number;
+}
+
+export function lessonAudienceCounts(): LessonAudienceCounts {
+  const plans = Object.values(LESSON_PLANS);
+  const variants = Object.values(LESSON_VARIANTS);
+  const authored = plans.filter((p) => p.provenance !== "supplemental");
+  const baseConcepts = new Set(authored.map((p) => p.conceptId));
+  const variantConcepts = new Set(variants.map((v) => v.conceptId));
+  return {
+    planObjects: plans.length,
+    authoredBaseConcepts: baseConcepts.size,
+    authoredBasePlans: authored.length,
+    supplementalPlans: plans.length - authored.length,
+    generalAudiencePlans: plans.filter((p) => audienceOf(p) === "general").length,
+    stageSpecificBasePlans: plans.filter((p) => audienceOf(p) !== "general").length,
+    stageSpecificVariants: variants.length,
+    educatorReviewedPlans: plans.filter(
+      (p) => p.review === "educator_reviewed" || p.review === "subject-reviewed" || p.review === "published",
+    ).length,
+    learnerTestedPlans: plans.filter((p) => p.review === "learner_tested" || p.review === "published").length,
+    stageSpecificEducatorReviewedVariants: variants.filter(
+      (v) => v.review === "educator_reviewed" || v.review === "subject-reviewed" || v.review === "published",
+    ).length,
+    stageSpecificLearnerTestedVariants: variants.filter(
+      (v) => v.review === "learner_tested" || v.review === "published",
+    ).length,
+    variantOnlyConcepts: [...variantConcepts].filter((id) => !baseConcepts.has(id)).length,
+  };
 }
 
 /** THE SECTIONS EVERY LESSON RENDERS.

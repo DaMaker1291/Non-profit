@@ -68,6 +68,25 @@ export const DEPLOYMENT_PROFILES: readonly DeploymentProfile[] = Object.freeze([
     learnerDevices: 0,
     syncFrequency: "opportunistic",
   },
+  // The public service this repository's own deployment runs as. It exists so a
+  // site that serves learners directly is not reported as "Default (undeclared
+  // site)": that label belongs to a copy nobody has configured, and a public
+  // deployment using it makes every operator view read like a demo. Unlike the
+  // school profiles, the learners are on their own devices and the service is
+  // online, so sync can be opportunistic and storage stays a normal phone-sized
+  // budget; the language list is the interface languages the build actually
+  // ships, not a claim about reviewed teaching translations.
+  {
+    id: "public_service",
+    label: "Public online service — learners on their own phones",
+    connectivity: "online",
+    deviceMode: "personal",
+    maxDeviceStorageBytes: 200_000_000,
+    languages: ["en", "es", "fr", "pt", "ar", "sw", "hi", "id", "tl", "ur", "fa", "de", "ja", "zh", "bn"],
+    teacherDevices: 0,
+    learnerDevices: 0,
+    syncFrequency: "opportunistic",
+  },
   {
     id: "rural_school",
     label: "Rural school — intermittent power and signal",

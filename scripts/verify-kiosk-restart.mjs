@@ -285,7 +285,11 @@ try {
   const created = await call("/api/classes", {
     method: "POST",
     cookie: teacher.cookie,
-    body: { action: "create", name: `Restart drill ${stamp}`, subject: "maths" },
+    // A COURSE IS REQUIRED BEFORE ANY PIN IS MINTED (see classProvisionRefusal).
+    body: {
+      action: "create", name: `Restart drill ${stamp}`, subject: "maths",
+      specificationId: "uk-gcse", levelId: "higher", yearGroup: "Year 11",
+    },
   });
   ok(created.status === 200, "the class is created", `status ${created.status}`);
   cls = created.body?.cls;

@@ -8,7 +8,7 @@ import { planFor, teachingLanguages } from "@/lib/lesson-plans";
 import { languageProfile } from "@/lib/language-profile";
 import { AUTHORED_LESSONS, authoredLessonFor } from "@/lib/lessons/authored";
 import { offlineAssessmentItems } from "@/lib/offline-assessment";
-import type { OfflinePlan } from "@/lib/offline-pack";
+import type { OfflinePack } from "@/lib/offline-pack";
 
 export const dynamic = "force-dynamic";
 
@@ -36,9 +36,11 @@ const OFFLINE_IDS: readonly string[] = Array.from(new Set([
   ...AUTHORED_LESSONS.map((l) => l.conceptId),
 ]));
 
+type Me = NonNullable<Awaited<ReturnType<typeof authorisedProfile>>>;
+
 /** A compact offline plan from the authored contract. It is deliberately a
  *  translation of the same fields the printed sheet uses, not a new summary. */
-function authoredOfflinePlan(conceptId: string): OfflinePlan | null {
+function authoredOfflinePlan(conceptId: string): OfflinePack["plan"] | null {
   const l = authoredLessonFor(conceptId, "en");
   if (!l) return null;
   return {
@@ -56,53 +58,45 @@ function authoredOfflinePlan(conceptId: string): OfflinePlan | null {
   };
 }
 
-export async function GET(req: Request): Promise<NextResponse> {
-  const url = new URL(req.url);
-  const me = await authorisedProfile(req, url.searchParams.get("id"), url.searchParams.get("secret"));
-  if (!me) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+/**
+ * ONE PACK BUILDER, TWO DOORS.
+ *
+ * The list used to describe only the lesson's id and title, so the one-tap
+ * save control had no honest size to print before a learner spent data on it.
+ * Building the same object here lets the list report the exact JSON bytes that
+ * the download will store, and lets the download return exactly what was
+ * measured. Nothing about the pack's rights, language fallback or review state
+ * is relaxed by going through this function.
+ */
+function buildPack(me: Me, conceptId: string): OfflinePack | null {
+  if (!OFFLINE_IDS.includes(conceptId)) return null;
 
-  const learnerLanguage = languageProfile(me.profile);
-  const requestedLanguage = learnerLanguage.teaching;
-  const requestedTranslated = (id: string) => teachingLanguages(id).includes(requestedLanguage);
-  const packLanguage = (id: string) => requestedTranslated(id) ? requestedLanguage : "en";
-
-  if (url.searchParams.get("list") === "1") {
-    return NextResponse.json({
-      concepts: OFFLINE_IDS
-        .filter((id) => planFor(id) !== null || authoredLessonFor(id) !== null)
-        .map((id) => {
-          const c = getConcept(id);
-          const status = lessonStatus(id);
-          const language = packLanguage(id);
-          return {
-            id,
-            title: c?.title ?? id,
-            subject: c?.subject ?? null,
-            review: status.state,
-            language,
-            requestedLanguage,
-            teachingTranslated: language === requestedLanguage,
-            questionLanguage: "en",
-            complete: language === requestedLanguage && requestedLanguage === "en",
-          };
-        }),
-      requestedLanguage,
-      rights: "OpenMind-authored lessons, MIT-licensed; no third-party text is packaged.",
-    });
-  }
-
-  const conceptId = url.searchParams.get("concept") ?? "";
-  if (!OFFLINE_IDS.includes(conceptId)) {
-    return NextResponse.json({ error: "not an offline lesson" }, { status: 400 });
-  }
+  const requestedLanguage = languageProfile(me.profile).teaching;
   // A pack is labelled with the language its teaching is ACTUALLY in. When a
   // complete translation does not exist, `planFor` falls back to English; the
   // pack says so rather than relabelling English text as the learner's language.
-  const language = packLanguage(conceptId);
+  const language = teachingLanguages(conceptId).includes(requestedLanguage) ? requestedLanguage : "en";
   const teachingTranslated = language === requestedLanguage;
   const questionsTranslated = requestedLanguage === "en";
-  const plan = planFor(conceptId, language) ?? authoredOfflinePlan(conceptId);
-  if (!plan) return NextResponse.json({ error: "no complete lesson" }, { status: 404 });
+  const rawPlan = planFor(conceptId, language) ?? authoredOfflinePlan(conceptId);
+  if (!rawPlan) return null;
+  // Normalise the two plan shapes (a generated LessonPlan and an authored one)
+  // to the exact offline payload. This is the original route's translation,
+  // kept in one place now that the list measures the same object.
+  const plan: OfflinePack["plan"] = {
+    objective: rawPlan.objective,
+    intuition: rawPlan.intuition,
+    idea: [...rawPlan.idea],
+    traps: rawPlan.traps.map((t) => ({ move: t.move, why: t.why })),
+    usedFor: rawPlan.usedFor,
+    figure: rawPlan.figure ?? null,
+    workedExamples: (rawPlan.workedExamples ?? []).map((w) => ({
+      prompt: w.prompt,
+      steps: [...w.steps],
+      answer: w.answer,
+    })),
+  };
+
   const authored = authoredLessonFor(conceptId, "en");
   const assessments = authored ? offlineAssessmentItems(authored) : [];
   const concept = getConcept(conceptId);
@@ -110,7 +104,7 @@ export async function GET(req: Request): Promise<NextResponse> {
     .map((i) => generateQuestion(conceptId, `offline:${me.profile.id}:${conceptId}:${i}`))
     .filter((q): q is NonNullable<typeof q> => q !== null);
 
-  return NextResponse.json({
+  return {
     packId: newId("opack"),
     conceptId,
     title: concept?.title ?? conceptId,
@@ -118,7 +112,6 @@ export async function GET(req: Request): Promise<NextResponse> {
     language,
     requestedLanguage,
     questionLanguage: "en",
-    assessmentLanguage: "en",
     teachingTranslated,
     questionsTranslated,
     complete: teachingTranslated && questionsTranslated,
@@ -129,16 +122,52 @@ export async function GET(req: Request): Promise<NextResponse> {
     },
     review: lessonStatus(conceptId).state,
     issuedAt: Date.now(),
-    plan: {
-      objective: plan.objective,
-      intuition: plan.intuition,
-      idea: plan.idea,
-      traps: plan.traps,
-      usedFor: plan.usedFor,
-      figure: plan.figure ?? null,
-      workedExamples: plan.workedExamples ?? [],
-    },
+    plan,
     questions,
     assessments,
-  });
+  };
+}
+
+export async function GET(req: Request): Promise<NextResponse> {
+  const url = new URL(req.url);
+  const me = await authorisedProfile(req, url.searchParams.get("id"), url.searchParams.get("secret"));
+  if (!me) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
+  const requestedLanguage = languageProfile(me.profile).teaching;
+
+  if (url.searchParams.get("list") === "1") {
+    const concepts = OFFLINE_IDS.flatMap((id) => {
+      const pack = buildPack(me, id);
+      if (!pack) return [];
+      return [{
+        id,
+        title: pack.title,
+        subject: pack.subject,
+        review: pack.review,
+        language: pack.language,
+        requestedLanguage: pack.requestedLanguage,
+        teachingTranslated: pack.teachingTranslated,
+        questionLanguage: pack.questionLanguage,
+        complete: pack.complete,
+        // Exact UTF-8 bytes of the JSON the download returns. The control prints
+        // this before the learner taps, so a "2 MB" promise is measured, not guessed.
+        bytes: Buffer.byteLength(JSON.stringify(pack), "utf8"),
+      }];
+    });
+    return NextResponse.json({
+      concepts,
+      requestedLanguage,
+      rights: "OpenMind-authored lessons, MIT-licensed; no third-party text is packaged.",
+    });
+  }
+
+  const conceptId = url.searchParams.get("concept") ?? "";
+  const pack = buildPack(me, conceptId);
+  if (!pack) {
+    if (!OFFLINE_IDS.includes(conceptId)) {
+      return NextResponse.json({ error: "not an offline lesson" }, { status: 400 });
+    }
+    return NextResponse.json({ error: "no complete lesson" }, { status: 404 });
+  }
+  return NextResponse.json(pack);
 }
