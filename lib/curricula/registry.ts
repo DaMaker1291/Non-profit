@@ -217,8 +217,15 @@ export interface CountryCurriculum {
    *  country with two systems and no default can answer no question about years
    *  or qualifications until they have. */
   nationalPathways: CurriculumPathway[];
-  /** Programmes offered in this country that are not its national curriculum. */
+  /** Programmes offered in this country that are not its national curriculum.
+   *  Every record starts with `DEFAULT_INTERNATIONAL_PATHWAY_IDS`, so the full
+   *  list is available to every learner; a country does not have to opt in. */
   internationalPathwayIds: string[];
+  /** Ask which system BEFORE preselecting anything, even where the country has
+   *  only one national pathway. The UAE sets this: its MOE course is the
+   *  national system, but most private-school pupils follow an international
+   *  programme, so defaulting to MOE would be wrong for the majority. */
+  systemChoiceRequired?: boolean;
   /** The pathway a learner is placed on WITHOUT choosing one, or null when no
    *  defensible default exists (a country with two national systems: choosing
    *  one for the learner is the defect this file exists to remove). */
@@ -269,6 +276,179 @@ export const INTERNATIONAL_PATHWAY: CurriculumPathway = {
   entryConcepts: ["fractions", "algebra-expressions", "linear-equations"],
 };
 
+// ── International programmes, available in every country ────────────────────
+//
+// A learner can be in a British, American, Indian, Pakistani, French, German,
+// Canadian or Filipino school almost anywhere. These pathways are therefore
+// SHARED, not owned by one country: every country record lists all of them, so
+// the course picker offers the programme the learner's school actually follows
+// instead of only the Cambridge/IB default. Each reuses the qualifications
+// OpenMind already maps for that programme at home; listing it makes no new
+// concept claim. The years are the secondary years those qualifications
+// declare — a Year 3 British pupil is not modelled here and is not claimed to
+// be.
+//
+// A country whose OWN national route teaches the same course does not list the
+// duplicate (see `pathwayChoices`): a UK learner has the UK route, not a second
+// "British" entry beside it.
+
+const BRITISH_PATHWAY: CurriculumPathway = {
+  id: "int-british",
+  countryCode: "INT",
+  name: "British · GCSE / A-Level",
+  pathwayType: "international",
+  schoolYears: years("Year 7", "Year 8", "Year 9", "Year 10", "Year 11", "Year 12", "Year 13"),
+  stages: [
+    { id: "int-british-ks3", framework: "English National Curriculum", name: "Key Stage 3", schoolYears: ["Year 7", "Year 8", "Year 9"], qualificationIds: [], sourceUrls: ["https://www.gov.uk/national-curriculum"], recordReview: "researched", notes: "Key Stage 3 ends in no public examination, so OpenMind has no qualification to offer for those three years; GCSE is a separate stage over Years 10–11." },
+  ],
+  qualifications: [
+    { id: "gcse", name: "GCSE", stage: "End of Year 11", specIds: ["uk-gcse"] },
+    { id: "a-level", name: "A-Level", stage: "End of Year 13", specIds: ["uk-alevel"] },
+  ],
+  specificationIds: ["uk-gcse", "uk-alevel"],
+  boards: [
+    { id: "aqa", name: "AQA", exams: ["GCSE", "A-Level"] },
+    { id: "edexcel", name: "Pearson Edexcel", exams: ["GCSE", "A-Level"] },
+  ],
+  sourceUrls: ["https://www.gov.uk/national-curriculum"],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "algebra-expressions", "linear-equations"],
+};
+
+const AMERICAN_PATHWAY: CurriculumPathway = {
+  id: "int-american",
+  countryCode: "INT",
+  name: "American · High School Diploma / AP",
+  pathwayType: "international",
+  schoolYears: years("Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"),
+  qualifications: [
+    { id: "diploma", name: "High School Diploma", stage: "End of Grade 12", specIds: ["us-core"] },
+    { id: "ap", name: "Advanced Placement (AP)", stage: "Grades 11–12", specIds: ["us-ap"] },
+  ],
+  specificationIds: ["us-core", "us-ap"],
+  boards: [
+    { id: "commoncore", name: "Common Core State Standards", exams: ["State assessments"] },
+    { id: "collegeboard", name: "College Board", exams: ["SAT", "AP"] },
+  ],
+  sourceUrls: ["https://www.corestandards.org/", "https://apstudents.collegeboard.org/"],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "algebra-expressions", "linear-equations"],
+};
+
+const INDIAN_PATHWAY: CurriculumPathway = {
+  id: "int-indian",
+  countryCode: "INT",
+  name: "Indian · CBSE / ICSE",
+  pathwayType: "international",
+  schoolYears: years("Class 8", "Class 9", "Class 10", "Class 11", "Class 12"),
+  qualifications: [
+    { id: "cbse-10", name: "CBSE Class X (AISSE)", stage: "End of Class 10", specIds: ["in-cbse"] },
+    { id: "cbse-12", name: "CBSE Class XII (AISSCE)", stage: "End of Class 12", specIds: ["in-cbse"] },
+    { id: "icse-10", name: "ICSE Class 10 (CISCE)", stage: "End of Class 10", specIds: ["in-icse"] },
+    { id: "isc-12", name: "ISC Class 12 (CISCE)", stage: "End of Class 12", specIds: ["in-icse"] },
+  ],
+  specificationIds: ["in-cbse", "in-icse"],
+  boards: [
+    { id: "cbse", name: "Central Board of Secondary Education (CBSE)", exams: ["AISSE Class 10", "AISSCE Class 12"] },
+    { id: "icse", name: "Indian Certificate of Secondary Education (ICSE)", exams: ["ICSE Class 10", "ISC Class 12"] },
+  ],
+  sourceUrls: ["https://cbseacademic.nic.in/", "https://cisce.org/"],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "linear-equations", "triangles"],
+};
+
+const PAKISTANI_PATHWAY: CurriculumPathway = {
+  id: "int-pakistani",
+  countryCode: "INT",
+  name: "Pakistani · Matric / Intermediate",
+  pathwayType: "international",
+  schoolYears: years("Class 8", "Class 9", "Class 10", "Class 11", "Class 12"),
+  qualifications: [
+    { id: "matric", name: "Matric (Class 9–10)", stage: "End of Class 10", specIds: ["pk-matric"] },
+    { id: "inter", name: "Intermediate (Class 11–12)", stage: "End of Class 12", specIds: ["pk-matric"] },
+  ],
+  specificationIds: ["pk-matric"],
+  boards: [{ id: "matric", name: "Matriculation boards (Pakistan)", exams: ["Matric", "Intermediate"] }],
+  sourceUrls: ["https://www.fbise.edu.pk/"],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "percentages", "linear-equations"],
+};
+
+const FRENCH_PATHWAY: CurriculumPathway = {
+  id: "int-french",
+  countryCode: "INT",
+  name: "French · Brevet / Baccalauréat",
+  pathwayType: "international",
+  schoolYears: years("6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"),
+  qualifications: [
+    { id: "brevet", name: "Diplôme national du brevet", stage: "End of 3e", specIds: ["fr-college"] },
+    { id: "bac", name: "Baccalauréat", stage: "End of Terminale", specIds: ["fr-bac"] },
+  ],
+  specificationIds: ["fr-college", "fr-bac"],
+  boards: [{ id: "french", name: "Ministère de l'Éducation nationale (France)", exams: ["Brevet", "Baccalauréat"] }],
+  sourceUrls: ["https://www.education.gouv.fr/"],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "linear-equations", "algebra-expressions"],
+};
+
+const GERMAN_PATHWAY: CurriculumPathway = {
+  id: "int-german",
+  countryCode: "INT",
+  name: "German · MSA / Abitur",
+  pathwayType: "international",
+  schoolYears: years("Klasse 5", "Klasse 6", "Klasse 7", "Klasse 8", "Klasse 9", "Klasse 10", "Klasse 11", "Klasse 12"),
+  qualifications: [
+    { id: "msa", name: "Mittlerer Schulabschluss", stage: "End of Klasse 10", specIds: ["de-msa"] },
+    { id: "abitur", name: "Abitur", stage: "End of Klasse 12", specIds: ["de-abi"] },
+  ],
+  specificationIds: ["de-msa", "de-abi"],
+  boards: [{ id: "german", name: "Kultusministerkonferenz (KMK)", exams: ["Mittlerer Schulabschluss", "Abitur"] }],
+  sourceUrls: ["https://www.kmk.org/"],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "linear-equations", "quadratics"],
+};
+
+const CANADIAN_PATHWAY: CurriculumPathway = {
+  id: "int-canadian",
+  countryCode: "INT",
+  name: "Canadian · Provincial diploma",
+  pathwayType: "international",
+  schoolYears: years("Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"),
+  qualifications: [
+    { id: "diploma", name: "Provincial diploma", stage: "End of Grade 12", specIds: ["ca-provincial"] },
+  ],
+  specificationIds: ["ca-provincial"],
+  boards: [{ id: "canadian", name: "Provincial curriculum", exams: ["Provincial diploma exams"] }],
+  sourceUrls: ["https://www.cmec.ca/"],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "algebra-expressions", "linear-equations"],
+};
+
+const FILIPINO_PATHWAY: CurriculumPathway = {
+  id: "int-filipino",
+  countryCode: "INT",
+  name: "Filipino · K-12",
+  pathwayType: "international",
+  schoolYears: years("Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"),
+  qualifications: [
+    { id: "jhs", name: "Junior High School", stage: "End of Grade 10", specIds: ["ph-deped"] },
+    { id: "shs", name: "Senior High School", stage: "End of Grade 12", specIds: ["ph-deped"] },
+  ],
+  specificationIds: ["ph-deped"],
+  boards: [{ id: "philippine", name: "DepEd K-12", exams: ["DepEd National Assessments"] }],
+  sourceUrls: ["https://www.deped.gov.ph/"],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "integers", "linear-equations"],
+};
+
 export const INDEPENDENT_PATHWAY: CurriculumPathway = {
   id: "int-independent",
   countryCode: "XX",
@@ -291,7 +471,22 @@ export const INDEPENDENT_PATHWAY: CurriculumPathway = {
     "is the only pathway whose years are OpenMind's own vocabulary.",
 };
 
-export const SHARED_PATHWAYS: CurriculumPathway[] = [INTERNATIONAL_PATHWAY, INDEPENDENT_PATHWAY];
+/** The international programmes a learner can follow in any country. Listed
+ *  before the Cambridge/IB programme so a picker leads with a named system
+ *  (British, American, Indian, …) rather than the old catch-all. */
+export const INTERNATIONAL_PATHWAYS: CurriculumPathway[] = [
+  BRITISH_PATHWAY, AMERICAN_PATHWAY, INDIAN_PATHWAY, PAKISTANI_PATHWAY,
+  FRENCH_PATHWAY, GERMAN_PATHWAY, CANADIAN_PATHWAY, FILIPINO_PATHWAY,
+  INTERNATIONAL_PATHWAY,
+];
+
+export const SHARED_PATHWAYS: CurriculumPathway[] = [...INTERNATIONAL_PATHWAYS, INDEPENDENT_PATHWAY];
+
+/** The ids every country record starts with: all the international programmes
+ *  plus the independent skills pathway. A country adds its own national routes
+ *  in front rather than opting out of a programme; `pathwayChoices` then drops
+ *  an international programme whose course the national route already teaches. */
+export const DEFAULT_INTERNATIONAL_PATHWAY_IDS: string[] = SHARED_PATHWAYS.map((p) => p.id);
 
 // ── Cameroon: the reference case ────────────────────────────────────────────
 //
@@ -366,6 +561,71 @@ export const CM_FRANCOPHONE: CurriculumPathway = {
   recordReview: "researched",
   mappingReview: "mapped",
   entryConcepts: ["fractions", "algebra-expressions", "linear-equations"],
+};
+
+// ── THE UNITED ARAB EMIRATES: ONE NATIONAL SYSTEM, MANY PRIVATE CURRICULA ──
+//
+// The UAE runs a Ministry of Education curriculum in government schools and in
+// the private schools that adopt it, and licenses private schools to teach a
+// range of international programmes beside it. That is why the country cannot
+// be one pathway: a pupil at a British school in Dubai does not sit the MOE
+// Grade 12 certificate, and a pupil at an Indian school does not sit A-Levels.
+// Offering one of them as "the UAE curriculum" would repeat the defect this
+// registry exists to remove — answering "what does school look like here?"
+// with a programme most of the country does not follow.
+//
+// WHAT IS MODELLED. The MOE system (KG 1 to Grade 12, Cycles 1–3, and the
+// General and Advanced Cycle 3 streams that replaced the older stream set in
+// 2025–2026), plus the international programmes private schools are licensed
+// to teach and that OpenMind already has a course for: British, American, IB,
+// Indian (CBSE and ICSE), Pakistani, French, German, Canadian and Filipino.
+// SABIS, Australian, Chinese, Japanese and Russian curricula are licensed in
+// Dubai too, but no UAE-specific pathway is recorded for them here; the note
+// says so rather than resolving them to somebody else's course.
+//
+// WHAT IS NOT CLAIMED. The structure — cycles, streams and the programmes
+// licensed in private schools — is read from the UAE Government portal, the
+// Ministry's 2025 stream announcement, KHDA's curriculum guidance and ADEK's
+// curriculum policy, which is why every record here is `researched`. The
+// concept mapping is OpenMind's own stage-window mapping and stays `mapped`:
+// no subject specialist has read it against a UAE syllabus, and no emirate
+// regulator has endorsed it.
+const AE_SOURCES = {
+  stages:
+    "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
+  curricula:
+    "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
+  streams:
+    "https://www.moe.gov.ae/En/MediaCenter/News/Pages/MoE-announces-updated-educational-streams-for-Cycle-3-students-starting-from-Academic-Year-2025%E2%80%932026.aspx",
+  khda: "https://web.khda.gov.ae/en/Educational-Consultation-for-Parents",
+};
+
+export const AE_MOE: CurriculumPathway = {
+  id: "ae-moe",
+  countryCode: "AE",
+  name: "UAE · Ministry of Education (MOE)",
+  pathwayType: "national",
+  language: "ar",
+  schoolYears: years(
+    "KG 1", "KG 2", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5",
+    "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12",
+  ),
+  qualifications: [
+    { id: "grade-12", name: "Grade 12 · General Secondary Education Certificate", stage: "End of Grade 12", specIds: ["ae-moe"] },
+  ],
+  specificationIds: ["ae-moe"],
+  boards: [{ id: "moe", name: "UAE Ministry of Education", exams: ["Grade 12 General Secondary Education Certificate"] }],
+  sourceUrls: [AE_SOURCES.stages, AE_SOURCES.curricula, AE_SOURCES.streams, AE_SOURCES.khda],
+  recordReview: "researched",
+  mappingReview: "mapped",
+  entryConcepts: ["fractions", "linear-equations", "quadratics"],
+  notes:
+    "Cycle 1 is Grades 1–4, Cycle 2 Grades 5–8 and Cycle 3 Grades 9–12. From " +
+    "2025–2026 Cycle 3 runs the General and Advanced streams; admission to the " +
+    "Elite stream closed with the 2025–2026 cohort and the Professional/Applied " +
+    "stream is being restructured, so neither is offered as a tier. Arabic is " +
+    "the main language of instruction, with English taught as a second language " +
+    "and used for some technical and science subjects.",
 };
 
 // ── The countries already in production ─────────────────────────────────────
@@ -622,7 +882,7 @@ const CURRICULA: Record<string, CountryCurriculum> = {
       {
         countryCode: r.code,
         nationalPathways: [pathwayFromRoute(r)],
-        internationalPathwayIds: ["int-international", "int-independent"],
+        internationalPathwayIds: DEFAULT_INTERNATIONAL_PATHWAY_IDS,
         defaultPathwayId: `${r.code.toLowerCase()}-national`,
       } satisfies CountryCurriculum,
     ]),
@@ -633,7 +893,7 @@ const CURRICULA: Record<string, CountryCurriculum> = {
   CM: {
     countryCode: "CM",
     nationalPathways: [CM_ANGLOPHONE, CM_FRANCOPHONE],
-    internationalPathwayIds: ["int-international", "int-independent"],
+    internationalPathwayIds: DEFAULT_INTERNATIONAL_PATHWAY_IDS,
     defaultPathwayId: null,
     notes:
       "Two general secondary systems run side by side, and neither is a fallback " +
@@ -641,12 +901,35 @@ const CURRICULA: Record<string, CountryCurriculum> = {
       "Francophone system in the BEPC, Probatoire and Baccalauréat. Technical and " +
       "vocational routes are not modelled here.",
   },
+  // THE UNITED ARAB EMIRATES: the MOE curriculum is the national system, and
+  // the private-school programmes sit beside it rather than replacing it. The
+  // record's `defaultPathwayId` is the national course for readers that need a
+  // display route, but the course screen does NOT preselect it: which system
+  // the learner follows is a question they answer first. Most private-school
+  // pupils are on British, American, IB or Indian courses, so defaulting to
+  // MOE would be wrong for the majority of the country's learners.
+  AE: {
+    countryCode: "AE",
+    nationalPathways: [AE_MOE],
+    internationalPathwayIds: DEFAULT_INTERNATIONAL_PATHWAY_IDS,
+    systemChoiceRequired: true,
+    defaultPathwayId: "ae-moe",
+    notes:
+      "The MOE curriculum is the national system; private schools are licensed " +
+      "by the emirate regulators (KHDA in Dubai, ADEK in Abu Dhabi) to teach the " +
+      "shared international programmes. SABIS, Australian, Chinese, Japanese " +
+      "and Russian curricula are also licensed in Dubai, but no pathway is " +
+      "recorded for them, so they are named here rather than mapped onto " +
+      "somebody else's course. A school may be registered for two curricula " +
+      "(for example UK and IB); the learner chooses the one their class " +
+      "actually follows.",
+  },
   // International: the programme is the route. `defaultPathwayId` is the
   // international pathway so this code keeps meaning what it always did.
   INT: {
     countryCode: "INT",
     nationalPathways: [],
-    internationalPathwayIds: ["int-international", "int-independent"],
+    internationalPathwayIds: DEFAULT_INTERNATIONAL_PATHWAY_IDS,
     defaultPathwayId: "int-international",
   },
   // "Prefer not to say": no national pathway, no default — the same state an
@@ -655,7 +938,7 @@ const CURRICULA: Record<string, CountryCurriculum> = {
   XX: {
     countryCode: "XX",
     nationalPathways: [],
-    internationalPathwayIds: ["int-international", "int-independent"],
+    internationalPathwayIds: DEFAULT_INTERNATIONAL_PATHWAY_IDS,
     defaultPathwayId: null,
   },
 };
@@ -685,15 +968,17 @@ const UNRESEARCHED_COUNTRIES: string[] = [
   "SA", "RS", "SC", "SL", "SG", "SX", "SK", "SI",
   "SB", "GS", "SS", "SR", "SJ", "SE", "CH", "TW",
   "TJ", "TH", "TL", "TG", "TK", "TO", "TT", "TN",
-  "TM", "TC", "TV", "AE", "UM", "UY", "VU", "VE",
+  "TM", "TC", "TV", "UM", "UY", "VU", "VE",
   "VG", "VI", "WF", "EH",
 ];
 
 export const UNRESEARCHED_CODES: string[] = [...UNRESEARCHED_COUNTRIES];
-export const SHARED_PATHWAY_IDS: string[] = SHARED_PATHWAYS.map((p) => p.id);
 
 const ALL_PATHWAYS: CurriculumPathway[] = [
   ...Object.values(CURRICULA).flatMap((c) => c.nationalPathways),
+  // The national routes plus the shared international programmes and the
+  // independent pathway. The international entries are defined once, so every
+  // country can offer all of them without a country-specific copy.
   ...SHARED_PATHWAYS,
 ];
 
@@ -715,19 +1000,43 @@ export function countryRecord(code: string | undefined | null): CountryCurriculu
 }
 
 /** Every pathway a learner in this country may choose, in the order a picker
- *  should offer them: the country's own systems first, then the international
- *  programmes, then the independent pathway. A country with no record still gets
- *  the last three — never an empty list, because `specsFor` must never leave a
- *  learner with no course. */
+ *  should offer them: the country's own systems first, then every international
+ *  programme it does not already teach as its own course, then the independent
+ *  pathway. A country with no record still gets all the international
+ *  programmes and the independent pathway — never an empty list, because
+ *  `specsFor` must never leave a learner with no course.
+ *
+ *  THE FULL INTERNATIONAL LIST IS THE DEFAULT, NOT A COUNTRY-BY-COUNTRY
+ *  OPT-IN. A learner in Nigeria may be in a British, American, Indian, French
+ *  or IB school, and before this the picker offered only the Cambridge/IB
+ *  programme. The "every country lists every programme" check in
+ *  `verify:curriculum-truth` pins it.
+ *
+ *  A COUNTRY'S OWN SYSTEM IS NOT LISTED TWICE. When an international pathway's
+ *  specifications are all already in the national route (the British programme
+ *  for the UK, American for the US, Indian for India), the national entry is the
+ *  same course under the country's own name, so the duplicate is dropped. Every
+ *  other programme remains. */
 export function pathwayChoices(code: string | undefined | null): CurriculumPathway[] {
   const rec = countryRecord(code);
-  const ints = (rec?.internationalPathwayIds ?? ["int-international", "int-independent"])
+  const national = rec?.nationalPathways ?? [];
+  const nationalSpecs = new Set(national.flatMap((p) => p.specificationIds));
+  const offered = (rec?.internationalPathwayIds ?? DEFAULT_INTERNATIONAL_PATHWAY_IDS)
     .map((id) => pathwayById(id))
     .filter((p): p is CurriculumPathway => Boolean(p));
-  if (!rec) return ints.length ? ints : [INDEPENDENT_PATHWAY];
-  const shared = ints.filter((p) => p.countryCode !== rec.countryCode);
-  return [...rec.nationalPathways, ...shared.filter((p) => p.pathwayType === "international"),
-    ...shared.filter((p) => p.pathwayType === "independent")];
+  // A programme whose every course the country's own route already teaches adds
+  // nothing, so it is dropped rather than offered twice under two names.
+  const international = offered.filter((p) =>
+    p.pathwayType === "international" && !p.specificationIds.every((id) => nationalSpecs.has(id)));
+  return [...national, ...international, ...offered.filter((p) => p.pathwayType === "independent")];
+}
+
+/** The international programmes this country's picker offers, after the
+ *  duplicate of its own course is removed. This is the list the availability
+ *  sentence and the coverage report print, and it is non-empty for every
+ *  country. */
+export function internationalPathwaysFor(code: string | undefined | null): CurriculumPathway[] {
+  return pathwayChoices(code).filter((p) => p.pathwayType === "international");
 }
 
 /** WHICH PATHWAY OFFERS THIS QUALIFICATION — the one owner of "does this course
@@ -776,39 +1085,52 @@ export function nationalRouteCodes(): string[] {
     .map((c) => c.countryCode);
 }
 
-/** Does this choice genuinely need to be asked for? True when the country has
- *  two or more national systems (Cameroon), and false when one system settles it
- *  or when the international/independent pathways are the honest default. */
+/** The country's own system is not settled: two national systems (Cameroon),
+ *  or a record that says its national course is not the majority route (the
+ *  UAE). One owner of that rule, so its readers below cannot disagree. */
+function systemChoiceOpen(rec: CountryCurriculum): boolean {
+  return rec.systemChoiceRequired === true || rec.nationalPathways.length > 1;
+}
+
+/** Does this choice genuinely need to be asked for? True when the country runs
+ *  more than one school system — two national systems (Cameroon), or a country
+ *  whose own course is not the majority route and whose record says to ask
+ *  (the UAE). False where one national system settles it: the international
+ *  programmes are still listed on /curriculum, but they are not forced in front
+ *  of every learner. */
 export function pathwayChoiceRequired(code: string | undefined | null): boolean {
   const rec = countryRecord(code);
-  return Boolean(rec && rec.nationalPathways.length > 1);
+  return Boolean(rec && systemChoiceOpen(rec));
 }
 
 /** Should a learner in this country be ASKED which education system they follow?
  *  True where the answer is not already settled by the country — none recorded,
- *  or more than one for the country to run. A country with exactly one recorded
- *  national system is not asked: a screen offering a UK learner the choice of
- *  "the UK system" is a question with one answer, and the international
- *  programmes stay reachable from /curriculum (the screen whose job is changing
- *  a course) rather than being a step in every enrolment. */
+ *  two national systems, or an explicit `systemChoiceRequired` (the UAE). A
+ *  country with exactly one national system is not asked at enrolment; the full
+ *  international list stays reachable from /curriculum, the screen whose job is
+ *  changing a course. */
 export function pathwayQuestionNeeded(code: string | undefined | null): boolean {
   const rec = countryRecord(code);
   if (!rec) return true; // unresearched: the honest offer is the explicit choice
-  return rec.nationalPathways.length !== 1;
+  return rec.nationalPathways.length === 0 || systemChoiceOpen(rec);
 }
 
 /** The pathway a select should be SHOWING before the learner touches it.
  *
  *  The country's own system when it has exactly one — so the field is filled and
  *  `Next` is not waiting on a question nobody asked. NOTHING when the country
- *  has more than one (that is the question) and nothing when it has none: for an
- *  unresearched country the international and independent courses are ALL
- *  offered, and preselecting the skills pathway there would narrow a learner's
- *  choices to one before they had said anything. */
+ *  has more than one school system (that is the question) and nothing when it
+ *  has none: for an unresearched country the international and independent
+ *  courses are ALL offered, and preselecting the skills pathway there would
+ *  narrow a learner's choices to one before they had said anything. The UAE is
+ *  the case this rule was extended for: most private-school pupils are on
+ *  British, American, IB or Indian courses, so preselecting the MOE course
+ *  would be wrong for the majority. Its record says so explicitly with
+ *  `systemChoiceRequired`, rather than relying on the international list — that
+ *  list is now the same for every country. */
 export function initialPathwayFor(code: string | undefined | null): string {
-  const rec = countryRecord(code);
-  if (!rec || rec.nationalPathways.length !== 1) return "";
-  return rec.defaultPathwayId ?? "";
+  if (pathwayQuestionNeeded(code)) return "";
+  return countryRecord(code)?.defaultPathwayId ?? "";
 }
 
 /** A country's own systems. Empty for an unresearched country, which is how a

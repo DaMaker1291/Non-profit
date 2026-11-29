@@ -75,6 +75,11 @@ const LESSONS = lessonAudienceCounts();
 const HOME_QUALIFICATION_IDS = [
   "ng-waec", "gh-wassce", "ke-kcse", "in-cbse", "ug-uce", "za-nsc",
   "uk-gcse", "uk-alevel",
+  // The UAE is not one curriculum. Its national course is named here beside
+  // the international ones the same page already lists; /curriculum carries
+  // the British, American, IB, Indian, French, German, Canadian and Filipino
+  // pathways a private school there may follow.
+  "ae-moe",
 ] as const;
 
 const QUALIFICATIONS = HOME_QUALIFICATION_IDS.flatMap((id) => {

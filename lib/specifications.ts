@@ -258,6 +258,43 @@ const IN_ICSE: Specification = {
   ],
 };
 
+// ── THE UNITED ARAB EMIRATES' NATIONAL CURRICULUM ─────────────────────────
+//
+// The UAE does not have one school system, and this entry is deliberately only
+// the NATIONAL half of it. The Ministry of Education curriculum is taught in
+// government schools and in the private schools that adopt it; private schools
+// are also licensed to teach British, American, IB, Indian, French, German,
+// Canadian, Filipino and other programmes. Those are separate PATHWAYS in
+// lib/curricula/registry.ts#AE, each leading to the course that already maps
+// it — a British school in Dubai sits IGCSE/A-Level, not this certificate,
+// and a pupil at an Indian school sits CBSE or ICSE. Listing this national
+// course alone for "United Arab Emirates" would answer a third of the country
+// with the curriculum of the other two thirds.
+//
+// THE STREAMS ARE PART OF THE NATIONAL COURSE. Cycle 3 (Grades 9–12) runs a
+// General and an Advanced stream from 2025–2026. Their depth is the difference
+// between a broad foundation and the mathematics and sciences a learner needs
+// for medicine, engineering or advanced sciences, so they are two tiers with
+// the same school years rather than one averaged band. The Elite stream closed
+// to new admissions with the 2025–2026 cohort and the Professional/Applied
+// stream is being restructured, so neither is offered here as a tier: a picker
+// may not present a route the Ministry has stopped admitting learners to.
+//
+// The coverage windows are OpenMind's mapping onto its own genome, not a
+// syllabus transcription, and the mapping is unreviewed. That is the same
+// claim every other specification makes; the registry records it.
+const AE_MOE: Specification = {
+  id: "ae-moe", country: "AE", board: "moe", name: "MOE curriculum (UAE)",
+  coverage: { maths: [0, 4], physics: [1, 3], chemistry: [0, 3], biology: [0, 3], computing: [0, 3] },
+  levels: [
+    { id: "kg", tier: "primary", name: "KG 1–KG 2", stages: [0, 1], difficulty: 0.3, schoolYears: ["KG 1", "KG 2"] },
+    { id: "cycle1", tier: "junior", name: "Cycle 1 · Grades 1–4", stages: [0, 1], difficulty: 0.4, schoolYears: ["Grade 1", "Grade 2", "Grade 3", "Grade 4"] },
+    { id: "cycle2", tier: "foundation", name: "Cycle 2 · Grades 5–8", stages: [0, 2], difficulty: 0.55, schoolYears: ["Grade 5", "Grade 6", "Grade 7", "Grade 8"] },
+    { id: "cycle3-general", tier: "higher", name: "Cycle 3 · General", stages: [0, 3], difficulty: 0.65, schoolYears: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"] },
+    { id: "cycle3-advanced", tier: "higher", name: "Cycle 3 · Advanced", stages: [0, 4], difficulty: 0.8, schoolYears: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"] },
+  ],
+};
+
 const PK: Specification = {
   id: "pk-matric", country: "PK", board: "matric", name: "Matric / Intermediate (Pakistan)",
   coverage: { maths: [0, 4], physics: [1, 3], chemistry: [0, 3], biology: [0, 3], computing: [0, 3] },
@@ -570,7 +607,7 @@ const INDEPENDENT: Specification = {
 
 export const SPECIFICATIONS: Specification[] = [
   UK, UK_ALEVEL, IGCSE, IB, US_CORE, SAT, US_AP, CA, ZA, AU, IE,
-  IN_CBSE, IN_ICSE, PK, BD, KE, TZ, UG, NG, GH, PH, ID, BR, MX, INDEPENDENT,
+  IN_CBSE, IN_ICSE, AE_MOE, PK, BD, KE, TZ, UG, NG, GH, PH, ID, BR, MX, INDEPENDENT,
   // Cameroon's two systems (§7). Both are national courses; neither is a
   // fallback for the other, and the learner's pathway (lib/curricula/registry)
   // is what decides which set their qualification picker offers.
@@ -591,7 +628,7 @@ export const SPECIFICATIONS: Specification[] = [
 ];
 // ── The two counts, kept apart on purpose ────────────────
 //
-// `SPECIFICATIONS.length` counts COURSES (91); it is not a country count and
+// `SPECIFICATIONS.length` counts COURSES (92); it is not a country count and
 // never was. The curriculum page printed it beside a dictionary string that said
 // "courses from 20 countries", so that line was wrong twice over: the sentence
 // counted the international (`INT`) and independent (`XX`) pseudo-countries as
@@ -1429,15 +1466,17 @@ export function resolveCourse(profile: CourseFields, subject: SubjectId): Course
   if (!route) out.push("country");
   // WHICH EDUCATION SYSTEM — asked only where the answer is genuinely open.
   //
-  // A country with one national system (or none) needs no question: its years and
+  // A country with one school system (or none) needs no question: its years and
   // its qualifications are what they are, and asking a UK learner to confirm they
   // follow the UK system would be a step with one real answer. Cameroon has two
-  // systems running side by side, and until the learner says which one they
-  // follow, NOTHING downstream is answerable: the years they can declare differ
-  // (Form 1–5 + Lower/Upper Sixth vs 6e–Terminale), the qualifications differ
-  // (GCE O/A Level vs BEPC/Probatoire/Baccalauréat) and the depth band differs.
-  // Guessing one of the two would be the country-as-curriculum defect this
-  // registry exists to remove, so the gap is named and the step asks.
+  // national systems running side by side, and the UAE runs its MOE curriculum
+  // beside the international programmes private schools are licensed to teach
+  // (British, American, IB, Indian, Pakistani, French, German, Canadian,
+  // Filipino). In both, until the learner says which one they follow, NOTHING
+  // downstream is answerable: the years they can declare differ, the
+  // qualifications differ and the depth band differs. Guessing one would be the
+  // country-as-curriculum defect this registry exists to remove, so the gap is
+  // named and the step asks.
   if (pathwayChoiceRequired(c.country) && !pathwayForCountry(c.country, c.pathway)) out.push("pathway");
   if (route && !route.grades.includes(c.grade ?? "")) out.push("grade");
   // A STAGE WITH EXACTLY ONE QUALIFICATION FOR THIS SUBJECT HAS NOTHING TO

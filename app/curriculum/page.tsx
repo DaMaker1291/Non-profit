@@ -20,7 +20,7 @@ import { loadLocalProfileId, useI18n, useProfile } from "@/lib/client";
 import * as api from "@/lib/api/client";
 import { curriculumFor, routeForPathwayId, stageForYear, INDEPENDENT_ROUTE } from "@/lib/curriculum";
 import {
-  defaultPathwayFor, initialPathwayFor, mappingReviewKey, nationalPathwaysFor, pathwayChoices, pathwayForCountry, pathwayForSpec,
+  defaultPathwayFor, initialPathwayFor, mappingReviewKey, nationalPathwaysFor, pathwayChoiceRequired, pathwayChoices, pathwayForCountry, pathwayForSpec,
 } from "@/lib/curricula/registry";
 import { mappingCitation, mappingForSpec } from "@/lib/curricula/mappings";
 // THE NAME OF A MISSING PART OF A COURSE HAS ONE OWNER. Home's card, and this
@@ -224,14 +224,24 @@ export default function CurriculumPage() {
   // group", with nothing on this screen having asked. Named in the same sentence
   // as the other gaps, in the order a learner answers them.
   const needsGrade = route.grades.length > 0 && !route.grades.includes(grade);
+  // WHICH SCHOOL SYSTEM — THE FIRST QUESTION IN A MULTI-SYSTEM COUNTRY.
+  //
+  // The UAE runs its MOE curriculum beside nine international programmes, and
+  // most private-school pupils are on British, American, IB or Indian courses.
+  // `initialPathwayFor` therefore returns nothing for the UAE and the select
+  // shows its prompt; this is the matching gate. Without it a learner could
+  // answer the MOE qualification and year and Save would write a course with no
+  // declared system, which is the silent default this page exists to stop.
+  const needsPathway = pathwayChoiceRequired(country) && !pathwayForCountry(country, pathway);
   // A STAGE THAT ENDS IN NO QUALIFICATION ASKS ONLY FOR THE YEAR. Its missing
   // field is the year, never a qualification or a tier it does not have.
-  const missingField: "spec" | "specLevel" | "grade" = stageOnly
+  const missingField: "pathway" | "spec" | "specLevel" | "grade" = stageOnly
     ? "grade"
+    : needsPathway ? "pathway"
     : !chosenSpec ? "spec" : needsLevel ? "specLevel" : "grade";
   const canSave = stageOnly
     ? Boolean(grade) && route.grades.includes(grade)
-    : Boolean(chosenSpec) && !needsLevel && !needsGrade;
+    : !needsPathway && Boolean(chosenSpec) && !needsLevel && !needsGrade;
   // The "Continue" door is only true after BOTH halves exist: a saved course or
   // a complete record already on the profile. Rendering it while the page says
   // "Still to choose: Qualification" sent the learner to a diagnostic that the

@@ -6,7 +6,7 @@
 // are not the same fact and they never were:
 //
 //   1. COUNTRY AVAILABILITY      the learner can name their country (251)
-//   2. NATIONAL PATHWAY          a recorded education system for it (70 of them)
+//   2. NATIONAL PATHWAY          a recorded education system for it (71 of them)
 //   3. CURRICULUM RESEARCH       a syllabus document is on file for that system
 //   4. MAPPING                   OpenMind concepts are mapped to that syllabus
 //   5. EDUCATOR REVIEW           a qualified person has checked the mapping
@@ -17,7 +17,7 @@
 // six as separate fields, and `sentence` is the one line a screen may print
 // without implying the rest.
 //
-// WHY 70 COUNTRIES HOLD 71 PATHWAYS: Cameroon runs two systems — Anglophone and
+// WHY 71 COUNTRIES HOLD 72 PATHWAYS: Cameroon runs two systems — Anglophone and
 // Francophone — so one country holds two national pathways. That is the whole
 // reconciliation, and `curriculumCoverage` states it from the data rather than
 // from a comment, so it cannot drift.
@@ -28,7 +28,7 @@
 // `offersForeignNational` is the assertion a test runs against every choice.
 // ─────────────────────────────────────────────────────────────────────────────
 import { WORLD_COUNTRIES } from "../world-countries";
-import { allPathways, countryRecord, nationalRouteCodes, pathwayChoices } from "./registry";
+import { allPathways, countryRecord, internationalPathwaysFor, nationalRouteCodes, pathwayChoices } from "./registry";
 
 export type ResearchStatus = "recorded" | "not-recorded";
 export type MappingStatus = "mapped" | "not-mapped";
@@ -44,6 +44,12 @@ export interface CountryAvailability {
   /** What a learner there CAN take when the national route is absent (and, for
    *  a country that has one, what is offered beside it). */
   fallback: { pathwayIds: string[]; what: string };
+  /** The international programmes a learner there can choose, after the
+   *  duplicate of the country's own course is dropped. The same full list is
+   *  offered in every country (a British, American, Indian or IB school can be
+   *  anywhere), so a coverage sentence cannot say "one national curriculum" and
+   *  stop there. */
+  international: { available: boolean; pathwayIds: string[] };
   curriculumResearch: ResearchStatus;
   mapping: MappingStatus;
   educatorReview: NotYetDone;
@@ -68,6 +74,8 @@ export function countryAvailability(code: string): CountryAvailability {
   const nationalIds = record?.nationalPathways.map((p) => p.id) ?? [];
   const offered = pathwayChoices(code);
   const fallbackIds = offered.filter((p) => p.pathwayType !== "national").map((p) => p.id);
+  const international = internationalPathwaysFor(code);
+  const internationalNames = international.map((p) => p.name).join("; ");
   const available = nationalIds.length > 0;
   const name = countryName(code);
   return {
@@ -75,6 +83,7 @@ export function countryAvailability(code: string): CountryAvailability {
     name,
     national: { available, pathwayIds: nationalIds },
     fallback: { pathwayIds: fallbackIds, what: FALLBACK_WHAT },
+    international: { available: international.length > 0, pathwayIds: international.map((p) => p.id) },
     curriculumResearch: available ? "recorded" : "not-recorded",
     // A national route existing is not a reviewed mapping. Every mapping is
     // unreviewed, in every country, and the field says so rather than the
@@ -84,8 +93,8 @@ export function countryAvailability(code: string): CountryAvailability {
     classroomValidation: "none",
     substitutesAnotherCountrysCurriculum: false,
     sentence: available
-      ? `National curriculum recorded for ${name}. Courses there are mapped to it; no curriculum specialist has reviewed the mapping.`
-      : `No national curriculum is recorded for ${name}. The courses offered are ${FALLBACK_WHAT} — not a mapping of ${name}'s curriculum, and nothing here claims to be.`,
+      ? `National curriculum recorded for ${name}. International programmes are also available to choose: ${internationalNames}. Courses are mapped to them; no curriculum specialist has reviewed the mapping.`
+      : `No national curriculum is recorded for ${name}. The courses offered are ${internationalNames}, and the independent skills pathway — not a mapping of ${name}'s curriculum, and nothing here claims to be.`,
   };
 }
 

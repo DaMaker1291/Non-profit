@@ -1,8 +1,8 @@
 {
   "schema": "openmind.scope/1",
   "status": "frozen",
-  "decidedAt": "2026-11-22",
-  "why": "Breadth was growing faster than evidence. No lesson has been reviewed by an educator, no curriculum has been reviewed by a local educator, and there is no foundational literacy content. Until one programme has been taught in one context and assessed with real pupils, adding countries, qualifications, concepts, subjects or languages makes the product look more capable without making it more useful. The N4 factors/prime-factorisation concept is a recorded exception requested for the AQA Number pilot: it completes an already-mapped specification objective rather than adding a new subject or market, and it is counted here so the freeze stays reviewable.",
+  "decidedAt": "2026-11-29",
+  "why": "Breadth was growing faster than evidence. No lesson has been reviewed by an educator, no curriculum has been reviewed by a local educator, and there is no foundational literacy content. Until one programme has been taught in one context and assessed with real pupils, adding countries, qualifications, concepts, subjects or languages makes the product look more capable without making it more useful. The N4 factors/prime-factorisation concept is a recorded exception requested for the AQA Number pilot: it completes an already-mapped specification objective rather than adding a new subject or market, and it is counted here so the freeze stays reviewable. On 2026-11-29 the UAE's MOE route and the eight shared international programmes (British, American, Indian, Pakistani, French, German, Canadian, Filipino) were recorded as a deliberate country-coverage decision: one national course and eight pathways that reuse the specifications each programme already had. They add no concept, subject, interface language or lesson, every mapping remains unreviewed, and the freeze on those four counts is unchanged.",
   "programme": {
     "context": null,
     "learners": null,
@@ -14,8 +14,8 @@
   "frozen": {
     "concepts": 136,
     "subjects": 5,
-    "specifications": 91,
-    "pathways": 73,
+    "specifications": 92,
+    "pathways": 82,
     "interfaceLanguages": 15,
     "authoredLessons": 136
   },

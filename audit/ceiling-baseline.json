@@ -318,6 +318,41 @@
       "belowTarget": 0,
       "servedMedian": 0.882805882031098
     },
+    "ae-moe|cycle3-advanced|maths": {
+      "declared": 0.8,
+      "concepts": 56,
+      "median": 0.9175567463948391,
+      "belowTarget": 1,
+      "servedMedian": 0.8557033532089553
+    },
+    "ae-moe|cycle3-advanced|physics": {
+      "declared": 0.8,
+      "concepts": 18,
+      "median": 0.9530840203980915,
+      "belowTarget": 0,
+      "servedMedian": 0.9006135045946576
+    },
+    "ae-moe|cycle3-advanced|chemistry": {
+      "declared": 0.8,
+      "concepts": 15,
+      "median": 0.9556780987791718,
+      "belowTarget": 0,
+      "servedMedian": 0.9036096844263375
+    },
+    "ae-moe|cycle3-advanced|biology": {
+      "declared": 0.8,
+      "concepts": 16,
+      "median": 0.9552912648185157,
+      "belowTarget": 0,
+      "servedMedian": 0.9046466435794719
+    },
+    "ae-moe|cycle3-advanced|computing": {
+      "declared": 0.8,
+      "concepts": 18,
+      "median": 0.9533456578291952,
+      "belowTarget": 0,
+      "servedMedian": 0.8845890498347581
+    },
     "pk-matric|inter|maths": {
       "declared": 0.75,
       "concepts": 55,

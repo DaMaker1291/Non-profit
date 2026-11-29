@@ -45,6 +45,11 @@ export type BoardId =
   | "japanese" | "korean" | "yemeni" | "iraqi" | "syrian"
   | "jordanian" | "lebanese" | "nepali" | "srilankan" | "myanmar"
   | "cambodian" | "lao" | "mongolian" | "kazakh" | "uzbek"
+  // The United Arab Emirates' Ministry of Education. One id, because it is the
+  // country's national awarding authority and not an emirate regulator: KHDA
+  // and ADEK license and inspect private schools, they do not award the MOE
+  // Grade 12 certificate.
+  | "moe"
   // Europe
   | "spanish" | "french" | "german" | "italian" | "polish" | "ukrainian"
   // Americas
@@ -73,6 +78,7 @@ export const BOARD_IDS: BoardId[] = [
   "japanese", "korean", "yemeni", "iraqi", "syrian",
   "jordanian", "lebanese", "nepali", "srilankan", "myanmar",
   "cambodian", "lao", "mongolian", "kazakh", "uzbek",
+  "moe",
   // Europe
   "spanish", "french", "german", "italian", "polish", "ukrainian",
   // Americas

@@ -2,7 +2,7 @@
   "generatedBy": "scripts/exam-coverage.mjs",
   "note": "A concept is not an objective. Coverage is reported only for the references an audit actually inventories; a partial inventory is never extrapolated to the whole specification. A lesson file is not a teaching sequence, a teaching sequence is not an assessment, and one assessment item is not complete assessment coverage. The assessment stage separates items existing, some published requirements covered, and all requirements covered.",
   "catalogue": {
-    "specifications": 91,
+    "specifications": 92,
     "mappingsOnFile": 2,
     "mappedSpecifications": 2,
     "reviewedMappings": 0,
@@ -243,6 +243,24 @@
           "computing"
         ],
         "concepts": 132,
+        "mappedSubject": null,
+        "mappingConcepts": 0,
+        "mappingReviewer": null,
+        "objectiveAudit": null
+      },
+      {
+        "id": "ae-moe",
+        "name": "MOE curriculum (UAE)",
+        "country": "AE",
+        "board": "moe",
+        "subjects": [
+          "maths",
+          "physics",
+          "chemistry",
+          "biology",
+          "computing"
+        ],
+        "concepts": 131,
         "mappedSubject": null,
         "mappingConcepts": 0,
         "mappingReviewer": null,

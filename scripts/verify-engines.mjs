@@ -11313,9 +11313,18 @@ console.log("▸ AI explains, never records");
     "and a refused save names the server's reason on screen instead of doing nothing");
   ok(curSrc.includes('<option value="" disabled>{t("onb.pickLevel")}</option>'),
     "and an unchosen tier says so, rather than painting the first tier as the learner's own answer");
-  ok(/const canSave = stageOnly\s*\?\s*Boolean\(grade\) && route\.grades\.includes\(grade\)\s*:\s*Boolean\(chosenSpec\) && !needsLevel && !needsGrade;/.test(curSrc) &&
+  ok(/const canSave = stageOnly\s*\?\s*Boolean\(grade\) && route\.grades\.includes\(grade\)\s*:\s*!needsPathway && Boolean\(chosenSpec\) && !needsLevel && !needsGrade;/.test(curSrc) &&
     /if \(!id \|\| !canSave\) return;/.test(curSrc),
     "and a course the learner never chose cannot be saved, even though the page resolves one to display — while a non-qualification stage is saved by its year alone");
+  // THE UAE'S FIRST QUESTION IS WHICH SCHOOL SYSTEM. `pathwayChoiceRequired` is
+  // true for a country with hosted international programmes as well as for one
+  // with two national systems, so Save must wait for that answer before it waits
+  // for a qualification. Without it a UAE learner could choose the MOE course and
+  // a year and write a course with no system declared — the silent default the
+  // country record exists to stop.
+  ok(/const needsPathway = pathwayChoiceRequired\(country\) && !pathwayForCountry\(country, pathway\);/.test(curSrc) &&
+    /needsPathway \? "pathway"/.test(curSrc),
+    "and a multi-system country asks which school system before a course can be saved");
   // THE YEAR GROUP IS PART OF THE COURSE, the gate that sends learners here says
   // so (`courseGaps` → "grade"), so Save waits for it too. It did not: a learner
   // could answer the qualification and the tier, read "Saved ✓", and be told

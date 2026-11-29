@@ -223,6 +223,26 @@ for (const code of R.RESEARCHED_CODES) {
   }
 }
 
+// ── 5c. A COUNTRY THAT MUST ASK, BESIDE ITS NATIONAL ROUTE ────────────────
+// The UAE records one national pathway, but most of its private-school pupils
+// follow a shared international programme, so its record sets
+// `systemChoiceRequired`. The rule is the same as for Cameroon: the choice is
+// required and no pathway is preselected. The international list itself is now
+// the same for every country and is not what makes a country multi-system —
+// this flag is.
+for (const code of R.RESEARCHED_CODES) {
+  const rec = R.countryRecord(code);
+  if (!rec) continue;
+  if (!rec.systemChoiceRequired && rec.nationalPathways.length < 2) continue;
+  if (!R.pathwayChoiceRequired(code)) {
+    fail(`${code}: its record requires a system choice but pathwayChoiceRequired is false`);
+  }
+  const preselected = R.initialPathwayFor(code);
+  if (preselected !== "") {
+    fail(`${code}: preselects “${preselected}” although the learner has a school system to choose`);
+  }
+}
+
 // ── 5b. EVERY DECLARED STAGE IS WELL FORMED ───────────────────────
 // A stage is a structural claim, so its years must exist, no year may sit in two
 // stages, and a stage that declares NO qualification may not overlap a year a
@@ -492,6 +512,7 @@ const countries = COUNTRIES.map(({ code, name }) => {
   const rec = R.countryRecord(code);
   const national = rec?.nationalPathways ?? [];
   const offered = S.specsFor(code);
+  const international = R.internationalPathwaysFor(code);
   const sources = national.flatMap((p) => p.sourceUrls);
   const review = national.map((p) => p.recordReview);
   return {
@@ -508,6 +529,13 @@ const countries = COUNTRIES.map(({ code, name }) => {
       mappingReview: p.mappingReview,
       sourceUrls: p.sourceUrls,
     })),
+    // Every international programme the learner can choose here. The list is
+    // the same in every country; an entry is omitted only when the national
+    // route above already teaches exactly the same course (the British pathway
+    // in the UK, American in the US, Indian in India, …). The full records are
+    // in the top-level `pathways` array, so this stays a compact id list rather
+    // than repeating nine objects 251 times.
+    internationalPathwayIds: international.map((p) => p.id),
     // What a learner in this country is offered WITHOUT choosing a pathway.
     offeredCourses: offered.map((s) => s.id),
     recordReview: review.length > 0 ? review.sort((a, b) => R.REVIEW_ORDER.indexOf(b) - R.REVIEW_ORDER.indexOf(a))[0] : "unmapped",
@@ -533,6 +561,10 @@ const counts = {
   countriesWithNationalRoute: nationalCodes.length,
   countriesUnmapped: COUNTRIES.filter((c) => (R.countryRecord(c.code)?.nationalPathways ?? []).length === 0).length,
   nationalPathways: R.allPathways().filter((p) => p.pathwayType === "national").length,
+  // The shared international programmes every country offers. Kept separate
+  // from `nationalPathways` so a summary cannot report "one system" for a
+  // country where a learner may be in a British, American, Indian or IB school.
+  internationalPathways: R.allPathways().filter((p) => p.pathwayType === "international").length,
   specifications: S.SPECIFICATIONS.length,
   nationalSpecifications: S.SPECIFICATIONS.filter((s) => isNationalSpec(s.id)).length,
   internationalSpecifications: S.SPECIFICATIONS.filter((s) => s.id === "int-igcse" || s.id === "int-ib").length,
