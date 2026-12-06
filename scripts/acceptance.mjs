@@ -934,7 +934,7 @@ ok(tMismatch.status === 400 && tMismatch.body?.error === "spec_does_not_teach_ph
   `and a real qualification the subject is not part of is refused, with the subject named (${tMismatch.body?.error})`);
 // Set later, cleared later: a class that already exists is not stuck with what
 // it was created with, and "no qualification" stays a real choice.
-const tSetLater = await post("/api/classes", { id: tAccount.id, action: "update", clsId: tNoPaper.body?.cls?.id, specificationId: "uk-alevel" });
+const tSetLater = await post("/api/classes", { id: tAccount.id, action: "update", clsId: tNoPaper.body?.cls?.id, specificationId: "uk-alevel", levelId: "as" });
 const afterSet = (await threeOf()).find((c) => c.id === tNoPaper.body?.cls?.id);
 const tCleared = await post("/api/classes", { id: tAccount.id, action: "update", clsId: tNoPaper.body?.cls?.id, specificationId: null });
 const afterClear = (await threeOf()).find((c) => c.id === tNoPaper.body?.cls?.id);

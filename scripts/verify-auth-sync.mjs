@@ -249,6 +249,7 @@ async function main() {
   check(teacherReady.status === 200, "the teacher profile is complete");
   const clsRes = await call("/api/classes", json({
     id: teacher.id, action: "create", name: "Auth Sync Class", subject: "maths", specificationId: "uk-gcse",
+    levelId: "foundation", yearGroup: "Year 10",
   }, { Cookie: teacher.cookie }));
   const cls = clsRes.body?.cls;
   check(clsRes.status === 200 && !!cls?.joinCode, `the teacher owns a class with a join code (${cls?.joinCode ?? clsRes.status})`);

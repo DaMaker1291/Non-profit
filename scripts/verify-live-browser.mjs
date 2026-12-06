@@ -135,7 +135,10 @@ try {
   section("A teacher, a class and two pupils, all with real accounts");
   const teacher = await account("teacher", "live_teacher");
   check((await patch(teacher, { onboarded: true, handle: "live_teacher", country: "GB", language: "en" })).status === 200, "teacher profile complete");
-  const clsRes = await call("/api/classes", json({ action: "create", name: "Live Class", subject: "maths", specificationId: "uk-gcse" }, teacher.cookie));
+  const clsRes = await call("/api/classes", json({
+    action: "create", name: "Live Class", subject: "maths", specificationId: "uk-gcse",
+    levelId: "foundation", yearGroup: "Year 10",
+  }, teacher.cookie));
   const cls = clsRes.body?.cls;
   check(clsRes.status === 200 && !!cls?.joinCode, "the class exists with a join code");
   const pupils = [];

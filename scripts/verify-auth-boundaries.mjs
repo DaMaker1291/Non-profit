@@ -99,6 +99,7 @@ try {
   });
   const clsRes = await call("/api/classes", json({
     action: "create", name: "Auth Boundary Class", subject: "maths", specificationId: "uk-gcse",
+    levelId: "foundation", yearGroup: "Year 10",
   }, teacher.cookie));
   const cls = clsRes.body?.cls;
   check(clsRes.status === 200 && !!cls?.id, "the first teacher owns a class");

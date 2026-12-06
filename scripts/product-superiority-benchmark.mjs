@@ -616,7 +616,7 @@ if (serverUp) {
     const teacher = await newProfile({ handle: "bench_teacher", country: "GB", subjects: ["maths"] });
     const tid = teacher.body?.profile?.id;
     if (tid) createdProfiles.push(tid);
-    const cls = await post("/api/classes", { id: tid, action: "create", name: `bench_class_${stamp}`, subject: "physics", specificationId: "uk-gcse", language: "en" });
+    const cls = await post("/api/classes", { id: tid, action: "create", name: `bench_class_${stamp}`, subject: "physics", specificationId: "uk-gcse", levelId: "foundation", yearGroup: "Year 10", language: "en" });
     const clsId = cls.body?.cls?.id ?? null;
     if (clsId) createdClasses.push(clsId);
     check("TEACHER", "class-declares-subject-and-qualification", "P1",

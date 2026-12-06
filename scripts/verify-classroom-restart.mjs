@@ -197,6 +197,7 @@ try {
 
   const made = await call("/api/classes", json({
     action: "create", name: "Restart drill class", subject: "maths", specificationId: "uk-gcse",
+    levelId: "foundation", yearGroup: "Year 10",
   }, teacher.cookie));
   cls = made.body?.cls;
   check(made.status === 200 && !!cls?.id && !!cls?.joinCode, `the teacher creates the class (${cls?.joinCode ?? made.status})`);
