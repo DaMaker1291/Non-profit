@@ -25,7 +25,7 @@ const { BEGINNER_PATHWAY, beginnerPathProgress, nextBeginnerStep } = require("..
 const { CONCEPTS } = require("../.verify/genome.js");
 const { AUTHORED_BY_CONCEPT } = require("../.verify/lessons/authored/index.js");
 const { clientAssessmentView } = require("../.verify/lesson-assessment.js");
-const { publicViewerKind, courseIsReady } = require("../.verify/app-state.js");
+const { publicViewerKind, publicRecordAction, courseIsReady } = require("../.verify/app-state.js");
 const { PUBLIC_LESSON_IDS } = require("../.verify/public-lessons.js");
 const {
   PUBLIC_PROGRESS_KEY,
@@ -145,15 +145,16 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
   ok(assessment.includes("{canMark &&"), "the check control is rendered for an anonymous learner");
   ok(assessment.includes("{!canMark && <SelfCheck"), "the model answer is withheld while the item is markable");
   ok(assessment.includes("Try another marked question"), "a marked retry is offered as a fresh item");
-  ok(assessment.includes("Create an account to keep this record"), "the anonymous result says how to preserve it");
+  ok(publicRecordAction("guest")?.label.includes("Create an account to keep this record"),
+    "the anonymous result says how to preserve it");
   ok(assessment.includes("useProfile") && assessment.includes("viewer?.profile?.id"),
     "a signed-in visitor's public answer is recorded on their account, not a second anonymous profile");
   ok(assessment.includes("waitingForAccount") && assessment.includes("!accountReady"),
     "marking waits for both the profile and the session probe instead of guessing while either loads");
-  ok(assessment.includes("publicViewerKind") && assessment.includes("anonymousProfile") && assessment.includes("needsSetup") && assessment.includes("needsCourse"),
-    "a guest is not treated as a half-finished account in the record link, and one predicate decides setup, course and record");
-  ok(assessment.includes("needsSetup") && assessment.includes("/onboarding?return=/progress") && assessment.includes("/curriculum?return=/progress"),
-    "the record link names the step the guard will accept: setup, course, or the record itself");
+  ok(assessment.includes("publicViewerKind") && assessment.includes("publicRecordAction") && assessment.includes("recordAction"),
+    "one predicate decides the viewer and one table decides the record action");
+  ok(!assessment.includes("needsSetup") && !assessment.includes("needsCourse"),
+    "the assessment no longer forwards separate setup/course booleans that can disagree with the action");
   // A named device profile is still a guest. Reading the handle let a learner
   // who had chosen a name and a course look signed in, so the page claimed
   // work was on an account and linked to /progress (which redirects a guest to
@@ -167,8 +168,8 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
       `${file} derives the viewer from one predicate, so a named guest is not told their work is on an account`);
   }
   const cta = text("components/public-lesson-account-cta.tsx");
-  ok(cta.includes("publicViewerKind") && cta.includes("/curriculum?return=/progress") && cta.includes("/onboarding?return=/progress"),
-    "the saved-record link offers setup or course work when the account needs it");
+  ok(cta.includes("publicViewerKind") && cta.includes("publicRecordAction"),
+    "the saved-record header renders the same action table as the assessment link");
 
   const raw = AUTHORED_BY_CONCEPT["place-value"];
   const rawKeyed = raw.assessment.find((item) => item.check?.accepted?.length);
@@ -247,6 +248,20 @@ console.log("\n▸ The record link names the step the route guard will accept");
     "a teacher without a learner course can already open /progress, so is offered the record");
   ok(at({ account: { role: "org" }, profile: noCourse }) === "ready",
     "a school account gets the same exempt /progress door as a teacher");
+
+  // THE ACTION, not just the state: route and words change together.
+  const action = (kind) => publicRecordAction(kind);
+  ok(action("checking") === null, "no link is offered while the identity is still being checked");
+  ok(action("guest")?.href === "/onboarding" && /Create an account/.test(action("guest")?.label ?? ""),
+    "a guest is offered an account at onboarding");
+  ok(action("setup")?.href === "/onboarding?return=/progress" && /Finish setting up/.test(action("setup")?.label ?? ""),
+    "an incomplete account is offered the setup screen and returned to its record");
+  ok(action("course")?.href === "/curriculum?return=/progress" && /Choose a course/.test(action("course")?.label ?? ""),
+    "a course-less student is offered course selection and returned to the record");
+  ok(action("ready")?.href === "/progress" && /See it in My Evidence/.test(action("ready")?.label ?? ""),
+    "a ready account is offered the record itself");
+  ok(action("guest")?.ctaLabel === "Save marked work in an account" && action("ready")?.ctaLabel === "See your saved record",
+    "the header uses the short labels from the same action table");
 }
 
 console.log("\n▸ Device progress is defensive and does not invent a sync");

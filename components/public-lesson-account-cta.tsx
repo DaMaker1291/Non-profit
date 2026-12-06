@@ -5,7 +5,7 @@
 // profile created by a previous marked answer, which is a guest, not an account.
 import Link from "next/link";
 import { useAccount, useProfile } from "@/lib/client";
-import { publicViewerKind } from "@/lib/app-state";
+import { publicRecordAction, publicViewerKind } from "@/lib/app-state";
 
 export default function PublicLessonAccountCta() {
   const { state: viewer, loading } = useProfile();
@@ -14,31 +14,13 @@ export default function PublicLessonAccountCta() {
   // already open /progress. One predicate owns that distinction; this surface
   // only chooses the sentence and the route.
   const kind = publicViewerKind({ accountReady, account: session.account, profile: viewer, profileLoading: loading });
-  if (kind === "checking") return null;
-  if (kind === "guest") {
-    return (
-      <Link className="btn ghost small" href="/onboarding">
-        Save marked work in an account
-      </Link>
-    );
-  }
-  if (kind === "setup") {
-    return (
-      <Link className="btn ghost small" href="/onboarding?return=/progress">
-        Finish setting up your record
-      </Link>
-    );
-  }
-  if (kind === "course") {
-    return (
-      <Link className="btn ghost small" href="/curriculum?return=/progress">
-        Choose a course to see your record
-      </Link>
-    );
-  }
+  const action = publicRecordAction(kind);
+  // Checking has no action yet; every settled state uses the one table that
+  // owns both the route and the words.
+  if (!action) return null;
   return (
-    <Link className="btn ghost small" href="/progress">
-      See your saved record
+    <Link className="btn ghost small" href={action.href}>
+      {action.ctaLabel}
     </Link>
   );
 }

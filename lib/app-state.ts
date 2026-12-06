@@ -93,6 +93,36 @@ export function courseIsReady(profile: ProfileState | null | undefined): boolean
  *  they do not re-derive it. */
 export type PublicViewerKind = "checking" | "guest" | "setup" | "course" | "ready";
 
+export interface PublicRecordAction {
+  readonly href: string;
+  /** The sentence beside a marked answer. */
+  readonly label: string;
+  /** The shorter label for the public-lesson header button. */
+  readonly ctaLabel: string;
+}
+
+/** THE ACTION A VIEWER MAY TAKE, and the words for it, in one place.
+ *
+ *  The state predicate was unified but its three consumers still chose their
+ *  own route and sentence, which is how the wrong-link class returns. This is
+ *  the only table: no decision means no action (`null` while checking), a guest
+ *  creates an account, an incomplete account finishes setup, a course-less
+ *  student chooses a course, and everyone else opens the record. */
+export function publicRecordAction(kind: PublicViewerKind): PublicRecordAction | null {
+  switch (kind) {
+    case "guest":
+      return { href: "/onboarding", label: "Create an account to keep this record →", ctaLabel: "Save marked work in an account" };
+    case "setup":
+      return { href: "/onboarding?return=/progress", label: "Finish setting up to see this record →", ctaLabel: "Finish setting up your record" };
+    case "course":
+      return { href: "/curriculum?return=/progress", label: "Choose a course to see this record →", ctaLabel: "Choose a course to see your record" };
+    case "ready":
+      return { href: "/progress", label: "See it in My Evidence →", ctaLabel: "See your saved record" };
+    default:
+      return null;
+  }
+}
+
 export function publicViewerKind(input: {
   accountReady: boolean;
   account: { role?: string } | null | undefined;
