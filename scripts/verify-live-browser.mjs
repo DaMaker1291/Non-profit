@@ -99,6 +99,15 @@ async function finishTeacher(p) {
 }
 
 async function finishPupil(p) {
+  // THE ONBOARDING SURFACE ARRIVES AFTER THE SIGN-IN WAIT RESOLVES. Asking for
+  // Next immediately read a blank page, skipped the step and then failed
+  // "nothing clickable for the pupil finish button" while the form was still
+  // rendering. Wait for whichever step this pupil gets, then act on it.
+  await p.waitFor(
+    `return !!${prefixedButton("Next")} || !!${prefixedButton("Start learning")};`,
+    "the pupil's onboarding step",
+    20000,
+  );
   if (await p.evaluate(`return !!${prefixedButton("Next")};`)) {
     await p.clickExpr(prefixedButton("Next"), "the pupil Next button");
     await p.waitFor(`return document.querySelectorAll("main input[type=checkbox]").length > 0;`, "the subjects step", 20000);
