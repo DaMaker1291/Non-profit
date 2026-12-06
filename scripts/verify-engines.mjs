@@ -7398,7 +7398,7 @@ console.log("\n▸ Where the learner is allowed to be");
   // session. The index must not be advanced by a sign-in any more.
   const resumeWiring = fs.readFileSync("app/onboarding/page.tsx", "utf8");
   ok(/import \{[^}]*returningLearnerDestination[^}]*\} from "@\/lib\/app-state";/.test(resumeWiring) &&
-    resumeWiring.includes("setResumeStep(destination.step)") &&
+    resumeWiring.includes("placeOn(destination.step)") &&
     /router\.replace\(destination\.route\)/.test(resumeWiring),
     "the wizard reads that decision on both doors (submit and arrival) instead of counting a sign-in as a step");
   // RECORDING A PLACEMENT IS NOT PLACING THE LEARNER. The submit door used to
@@ -7406,12 +7406,15 @@ console.log("\n▸ Where the learner is allowed to be");
   // account step the moment the session arrives, the held index then showed the
   // NAME screen while the decision said "subjects". Asserted by name so that
   // regression cannot come back as a passing walk.
-  const placement = resumeWiring.slice(resumeWiring.indexOf("AND THE INDEX MOVES WITH IT"));
+  const placement = resumeWiring.slice(resumeWiring.indexOf("PLACE THIS SESSION ON THE STEP"));
   ok(placement.length > 0 &&
-    /const afterSignIn = signedIn \? steps : steps\.filter/.test(placement) &&
-    /const at = afterSignIn\.indexOf\(destination\.step\)/.test(placement) &&
+    /const list = signedIn \? steps : steps\.filter/.test(placement) &&
+    /const at = list\.indexOf\(owed\)/.test(placement) &&
+    /setResumeStep\(owed\)/.test(placement) &&
     /if \(at >= 0\) setStep\(at\)/.test(placement.slice(0, 1200)),
-    "and the owed step is PLACED on the submit door too — the index is read from the list the page will have after the session arrives");
+    "and the owed step is PLACED, not merely recorded — the index is read from the list the page will have after the session arrives");
+  ok((resumeWiring.match(/placeOn\(destination\.step\)/g) ?? []).length === 2,
+    "and BOTH doors place it through that one helper, so the submit and arrival paths cannot drift apart");
   ok(/A SIGN-IN HAS NO STEP OF ITS OWN/.test(resumeWiring),
     "and its submit handler says why it no longer advances the step index after a sign-in");
   ok(/A SETTLED LATCH IS NOT A DECISION/.test(resumeWiring) &&

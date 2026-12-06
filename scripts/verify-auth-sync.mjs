@@ -206,11 +206,15 @@ async function landOnDashboard(p, who) {
     wizard: !!document.querySelector(".wizard-progress"),
     boxes: document.querySelectorAll("main input[type=checkbox]").length,
     heading: (document.querySelector("main h1")?.innerText || "").trim(),
+    text: (document.querySelector("main")?.innerText || "").trim().length,
   };`);
   check(view.email === false, `${who} is not asked for credentials twice`);
   check(view.wizard === false && view.boxes === 0,
     `${who} is NOT put through onboarding again (no wizard, no subject checklist)`);
-  check(view.heading.length > 0, `${who} reaches a rendered Home ("${view.heading.slice(0, 60)}")`);
+  // A REAL PAGE, not merely an <h1> (which the wait above already required):
+  // a shell with a heading and nothing in it would satisfy the URL and nothing
+  // else. The heading is printed as the trace.
+  check(view.text > 40, `${who} reaches a rendered Home ("${view.heading.slice(0, 60)}", ${view.text} chars)`);
 }
 
 /** The course screen is where an enrolled learner with no qualification belongs. */
@@ -220,12 +224,16 @@ async function landOnCourse(p, who) {
     `${who} to land on the course screen`,
     30000,
   );
+  // THE COURSE SCREEN'S OWN SUBJECT EDITOR, not merely "a page". Changing what
+  // they study is an explicit Save on that screen, which is what makes "a
+  // completed learner can change subjects without replaying the wizard" true. A
+  // `.wizard-progress` cannot exist on this route, so asserting its absence
+  // proved nothing.
   const view = await p.evaluate(`return {
-    wizard: !!document.querySelector(".wizard-progress"),
+    editor: !!document.querySelector("#subjects"),
     heading: (document.querySelector("main h1")?.innerText || "").trim(),
   };`);
-  check(view.wizard === false, `${who} is not sent back through onboarding`);
-  check(view.heading.length > 0, `${who} reaches the course screen ("${view.heading.slice(0, 60)}")`);
+  check(view.editor, `${who} lands on the course screen with its explicit subject editor ("${view.heading.slice(0, 60)}")`);
 }
 
 /** CASE A — walk only the step the record still owes. */
@@ -538,8 +546,10 @@ async function main() {
     };`);
     check(resumeView.email === false, "the credentials step is not shown again — one sign-in, not two");
     check(resumeView.text === false, "the name step is not re-asked: the record already carries the name");
-    check(resumeView.boxes > 0 && resumeView.start,
-      "it resumes on the step that is actually unfinished (subjects → Start learning)");
+    // `start` is the LAST step's own control; the earlier step offers Next. The
+    // checkbox count is already guaranteed by the wait above.
+    check(resumeView.start,
+      "it resumes on the LAST step, whose button finishes setup (Start learning)");
     check(resumeView.ticked === 1, "the subject already chosen is ticked, so resuming does not reset their answer");
     check(resumeView.tickedLabels.length === 1 && /physics/i.test(resumeView.tickedLabels[0]),
       `the ticked subject is the one the record holds (${resumeView.tickedLabels.join(", ") || "none"})`);

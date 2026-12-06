@@ -416,16 +416,8 @@ function OnboardingFlow() {
         // failed sign-in, so nothing is reported as one.
         return false;
       }
-      // AND THE INDEX MOVES WITH IT. `steps` is derived from `signedIn`, so the
-      // session this call just opened REMOVES the account step — the owed step's
-      // index has to be read from the list the page will have AFTER that, not
-      // advanced in the list it had before. Recording the placement without
-      // placing it is how an unfinished learner was left on "About you" while
-      // the decision said "subjects".
-      const afterSignIn = signedIn ? steps : steps.filter((s) => s !== "account");
-      const at = afterSignIn.indexOf(destination.step);
-      setResumeStep(destination.step);
-      if (at >= 0) setStep(at);
+      // AND THE INDEX MOVES WITH IT, through the helper both doors share.
+      placeOn(destination.step);
       // Carry this device's anonymous work into the account if it can — using
       // the claim captured BEFORE sign-in replaced it.
       if (claim && guestHere && !guestClaimed.current) {
@@ -485,6 +477,20 @@ function OnboardingFlow() {
     : learnerSteps;
   const current = steps[Math.min(step, steps.length - 1)];
 
+  /** PLACE THIS SESSION ON THE STEP THE DECISION OWES — the record and the
+   *  index together, computed from the list the page will have once the session
+   *  is in. `steps` is derived from `signedIn`, so a session arriving REMOVES
+   *  the account step: the owed index belongs to the list AFTER that, not to
+   *  the one the form was holding. BOTH DOORS call this, because a second copy
+   *  of the arithmetic is how the submit door came to record the placement
+   *  without moving the wizard. */
+  const placeOn = (owed: EnrolmentStep) => {
+    const list = signedIn ? steps : steps.filter((s) => s !== "account");
+    const at = list.indexOf(owed);
+    setResumeStep(owed);
+    if (at >= 0) setStep(at);
+  };
+
   // ── THE SIGN-IN DECISION, FOR A LEARNER WHO ARRIVES ALREADY SIGNED IN ────
   // The form's own submit path takes the same decision in `authenticateSession`
   // (where the login response carries the record). This is the other door: a
@@ -521,9 +527,7 @@ function OnboardingFlow() {
       wanted: returnTarget(params, ""),
     });
     if (destination.kind === "onboarding") {
-      const at = steps.indexOf(destination.step);
-      if (at >= 0) setStep(at);
-      setResumeStep(destination.step);
+      placeOn(destination.step);
       settleResume();
       return;
     }

@@ -218,15 +218,28 @@ async function main() {
       `[...document.querySelectorAll("main button")].find(b => (b.textContent || "").trim() === "Sign in")`,
       "the Sign in button",
     );
-    await p.waitFor(`return !document.querySelector("main input[type=email]") && !!document.querySelector("main input[type=text]");`, "the teacher profile step after login", 25000);
+    // A COMPLETED TEACHER DOES NOT SEE THE WIZARD ANY MORE. This fixture's
+    // profile is completed before the walk starts (the same write the form would
+    // perform), so the sign-in decision sends them straight to their console —
+    // waiting only for the name field timed out on the CORRECT landing. Wait for
+    // whichever landing this teacher gets and walk the step only if the product
+    // actually left them in setup.
+    await p.waitFor(
+      `return location.pathname === "/teacher" || ` +
+        `(!document.querySelector("main input[type=email]") && !!document.querySelector("main input[type=text]"));`,
+      "the teacher profile step or the console after login",
+      30000,
+    );
     const loginAfter = requests.filter((u) => { try { return new URL(u).pathname === "/api/auth/login"; } catch { return false; } }).length;
     check(loginAfter > loginBefore, "the normal sign-in interface submitted the login request");
-    const teacherName = await p.valueOf(`document.querySelector("main input[type=text]")`);
-    if (!teacherName) await p.typeInto(`document.querySelector("main input[type=text]")`, "uiw_teacher", "the teacher display name");
-    await p.clickExpr(
-      `[...document.querySelectorAll("main button")].find(b => /^Teacher/.test((b.textContent || "").trim()))`,
-      "the teacher finish button",
-    );
+    if ((await p.evaluate(`return location.pathname`)) !== "/teacher") {
+      const teacherName = await p.valueOf(`document.querySelector("main input[type=text]")`);
+      if (!teacherName) await p.typeInto(`document.querySelector("main input[type=text]")`, "uiw_teacher", "the teacher display name");
+      await p.clickExpr(
+        `[...document.querySelectorAll("main button")].find(b => /^Teacher/.test((b.textContent || "").trim()))`,
+        "the teacher finish button",
+      );
+    }
     await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console after signing in", 30000);
     check(true, "the teacher reaches their own console through the normal interface");
     // THE INDEX RENDERS A CARD; THE CLASS ITSELF OPENS ON A HASH. The walk used
