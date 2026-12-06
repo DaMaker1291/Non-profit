@@ -57,18 +57,15 @@ export function AssessmentBlock({
   // anonymous profile for someone who is signed in would split their record.
   const { state: viewer, loading: viewerLoading } = useProfile();
   const activeLearnerId = learnerId ?? viewer?.profile?.id ?? null;
-  const waitingForAccount = anonymous && !learnerId && viewerLoading;
-  // A signed-in ACCOUNT that has not finished enrolment cannot open /progress:
-  // the route guard sends it to setup. Say that instead of linking to a page
-  // that immediately moves the learner somewhere else. A lazy anonymous profile
-  // is not an account and must keep the "create an account" link: treating it as
-  // a half-finished sign-up told a guest to finish setting up a record they never
-  // started.
   // THE SESSION DECIDES WHETHER THERE IS AN ACCOUNT. A local profile can have a
   // name and a course and still be a guest; calling that an account sent the
   // learner to /progress (which redirects to course setup) and told them their
   // marked work was stored somewhere it was not.
   const { session, ready: accountReady } = useAccount();
+  // Marking waits for BOTH probes: a profile that has loaded while the session
+  // probe is still answering would classify as a guest and show the create-
+  // account link to a signed-in learner after their answer was recorded.
+  const waitingForAccount = anonymous && !learnerId && (viewerLoading || !accountReady);
   const viewerKind = publicViewerKind({ accountReady, account: session.account, profile: viewer, profileLoading: viewerLoading });
   const isAnonymousProfile = viewerKind === "guest" || viewerKind === "checking";
   // One predicate owns where the record link may send this viewer: finish

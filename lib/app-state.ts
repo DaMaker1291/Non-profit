@@ -107,8 +107,10 @@ export function publicViewerKind(input: {
   if (typeof input.profile.profile.onboardedAt !== "number") return "setup";
   // A teacher's `/progress` is open without a learner course (MET.onboarded
   // exempts them); sending them to /curriculum for a record they can already
-  // open is the same wrong-link defect in a different role.
-  const teacher = input.account.role === "teacher" || input.account.role === "org";
+  // open is the same wrong-link defect in a different role. This is the guard's
+  // own rule (`lib/client.tsx`: any account that is not a student teaches), so
+  // the helper cannot disagree with the door it is naming.
+  const teacher = input.account.role !== "student";
   if (teacher || courseIsReady(input.profile)) return "ready";
   return "course";
 }

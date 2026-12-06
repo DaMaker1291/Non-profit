@@ -148,7 +148,8 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
   ok(assessment.includes("Create an account to keep this record"), "the anonymous result says how to preserve it");
   ok(assessment.includes("useProfile") && assessment.includes("viewer?.profile?.id"),
     "a signed-in visitor's public answer is recorded on their account, not a second anonymous profile");
-  ok(assessment.includes("waitingForAccount"), "marking waits for the account probe instead of guessing while the profile loads");
+  ok(assessment.includes("waitingForAccount") && assessment.includes("!accountReady"),
+    "marking waits for both the profile and the session probe instead of guessing while either loads");
   ok(assessment.includes("publicViewerKind") && assessment.includes("anonymousProfile") && assessment.includes("needsSetup") && assessment.includes("needsCourse"),
     "a guest is not treated as a half-finished account in the record link, and one predicate decides setup, course and record");
   ok(assessment.includes("needsSetup") && assessment.includes("/onboarding?return=/progress") && assessment.includes("/curriculum?return=/progress"),
