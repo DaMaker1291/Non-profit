@@ -166,14 +166,17 @@ async function finishTeacher(p) {
 }
 
 async function finishPupil(p) {
-  // A COMPLETED FIXTURE BELONGS ON HOME. Sign-in can render onboarding for a
-  // moment while the profile probe resolves, and the route guard then moves an
-  // enrolled pupil to /dashboard. Give that redirect time to happen before
-  // treating the onboarding surface as the destination; the previous immediate
-  // read made this walk depend on which render won the race.
-  await p
-    .waitFor(`return location.pathname !== "/onboarding";`, "the pupil's home", 8000)
-    .catch(() => {});
+  // WAIT FOR A SCREEN, NOT A CLOCK. A completed fixture belongs on Home, but
+  // sign-in can render onboarding while the profile probe resolves. Wait until
+  // EITHER the guard has moved the pupil or an onboarding control has actually
+  // rendered, then assert which one happened. The previous fixed sleep let the
+  // onboarding surface win and never exercised the Home branch.
+  const next = prefixedButton("Next");
+  await p.waitFor(
+    `return location.pathname !== "/onboarding" || !!${next} || document.querySelectorAll("main input[type=checkbox]").length > 0 || !!${prefixedButton("Start learning")};`,
+    "the pupil's landing screen",
+    30000,
+  );
   const landed = await p.evaluate(`return location.pathname;`);
   if (landed !== "/onboarding") {
     // "Not onboarding" is not the claim. A diagnostic, an error page or a stale
@@ -182,7 +185,6 @@ async function finishPupil(p) {
     check(landed === "/dashboard", "the returning pupil lands on their dashboard");
     return;
   }
-  const next = prefixedButton("Next");
   const atNameStep = await p.evaluate(`return !!${next};`);
   if (atNameStep) {
     check(true, "the signed-in pupil reaches the profile step");
