@@ -34,7 +34,7 @@
 // Run with the dev server up:   npm run verify:ui:teacher
 // Optional env: UI_WALK_BASE (default http://127.0.0.1:4173), CHROME_BIN.
 // ─────────────────────────────────────────────────────────────────────────────
-import { pageFor, launchChrome } from "./browser.mjs";
+import { finishTeacherIfShown, pageFor, launchChrome } from "./browser.mjs";
 
 const BASE = process.env.UI_WALK_BASE ?? "http://127.0.0.1:4173";
 const PORT = 9333 + Math.floor(Math.random() * 400);
@@ -224,23 +224,11 @@ async function main() {
     // waiting only for the name field timed out on the CORRECT landing. Wait for
     // whichever landing this teacher gets and walk the step only if the product
     // actually left them in setup.
-    await p.waitFor(
-      `return location.pathname === "/teacher" || ` +
-        `(!document.querySelector("main input[type=email]") && !!document.querySelector("main input[type=text]"));`,
-      "the teacher profile step or the console after login",
-      30000,
-    );
+    // ONE LANDING RULE, in scripts/browser.mjs — this walk used to keep its own
+    // copy of the predicate, which is the shape that left two other walks stale.
+    await finishTeacherIfShown(p, "uiw_teacher");
     const loginAfter = requests.filter((u) => { try { return new URL(u).pathname === "/api/auth/login"; } catch { return false; } }).length;
     check(loginAfter > loginBefore, "the normal sign-in interface submitted the login request");
-    if ((await p.evaluate(`return location.pathname`)) !== "/teacher") {
-      const teacherName = await p.valueOf(`document.querySelector("main input[type=text]")`);
-      if (!teacherName) await p.typeInto(`document.querySelector("main input[type=text]")`, "uiw_teacher", "the teacher display name");
-      await p.clickExpr(
-        `[...document.querySelectorAll("main button")].find(b => /^Teacher/.test((b.textContent || "").trim()))`,
-        "the teacher finish button",
-      );
-    }
-    await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console after signing in", 30000);
     // THE URL IS NOT THE CONSOLE. This was `check(true, …)` after a wait for the
     // path — a trace dressed as an assertion. The console has to have RENDERED
     // its own work: the create-a-class control is what a teacher comes here to

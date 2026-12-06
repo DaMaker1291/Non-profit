@@ -34,7 +34,7 @@
 //   npm run verify:auth-sync
 // Optional env: AUTH_SYNC_BASE (default http://127.0.0.1:4173), CHROME_BIN.
 // ─────────────────────────────────────────────────────────────────────────────
-import { launchChrome, pageFor } from "./browser.mjs";
+import { finishTeacherIfShown, launchChrome, pageFor } from "./browser.mjs";
 
 const BASE = process.env.AUTH_SYNC_BASE ?? "http://127.0.0.1:4173";
 // ── THIS WALK WRITES LEARNER RECORDS, SO IT MAY NOT RUN ON PRODUCTION ─────
@@ -163,31 +163,6 @@ async function signIn(p, requests, account, role = "") {
   const after = requests.filter(isLogin).length;
   check(after > before, "the normal sign-in interface submitted /api/auth/login");
   check(after - before === 1, "one press produced one login request");
-}
-
-async function finishTeacher(p) {
-  // THE LANDING IS A RENDER, NOT A URL. The sign-in wait above is allowed to
-  // resolve the moment the pathname leaves /onboarding, and this helper used to
-  // read the display-name input in that gap: it found nothing, tried to type
-  // into nothing, and failed with "nothing clickable for the teacher display
-  // name" while the console was already arriving. The fixture teacher is
-  // onboarded, so the console is the expected landing; only a genuinely new
-  // teacher sees the name/Teacher step.
-  await p.waitFor(
-    `return location.pathname === "/teacher" || !!document.querySelector("main input[type=text]") || !!${prefixedButton("Teacher")};`,
-    "the teacher's landing step",
-    30000,
-  );
-  if ((await p.evaluate(`return location.pathname`)) !== "/teacher") {
-    const name = await p.valueOf(`document.querySelector("main input[type=text]")`);
-    if (!name) {
-      await p.waitFor(`return !!document.querySelector("main input[type=text]");`, "the teacher display name field", 15000);
-      await p.typeInto(`document.querySelector("main input[type=text]")`, "authsync_teacher", "the teacher display name");
-    }
-    await p.clickExpr(prefixedButton("Teacher"), "the teacher finish button");
-  }
-  await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console", 30000);
-  check(true, "the teacher reached the class console through the interface");
 }
 
 /** CASE B — a learner whose setup is complete lands on Home, not in the wizard.
@@ -359,7 +334,11 @@ async function main() {
     section("The teacher signs in through the normal form");
     teacherBrowser = await open(PORT_TEACHER);
     await signIn(teacherBrowser.p, teacherBrowser.requests, teacher, "teacher");
-    await finishTeacher(teacherBrowser.p);
+    // THE LANDING IS A RENDER, NOT A URL, and it is ONE rule for every walk
+    // (scripts/browser.mjs#finishTeacherIfShown): a completed teacher lands on
+    // the console, a new one sees the name step. This file kept a looser second
+    // copy, which is how a walk comes to accept a page another one refuses.
+    await finishTeacherIfShown(teacherBrowser.p, "authsync_teacher");
     await teacherBrowser.p.waitFor(`return (document.body.innerText || "").includes("Auth Sync Class");`, "the teacher's class", 25000);
     check(true, "the teacher's own class is visible in the console");
     await teacherBrowser.p.goto(`${BASE}/teacher`);
