@@ -39,7 +39,11 @@ export const FIELD_LABEL: Record<CourseField, string> = {
   pathway: "onb.pathway",
   grade: "onb.grade",
   spec: "onb.spec",
-  specLevel: "onb.level",
+  // The same word the course screen prints over the control (`curr.level` is
+  // "Tier"). It used to be `onb.level` ("Level"), so the gap sentence named a
+  // field by a name the screen beside it did not use. Both keys already exist
+  // in all fifteen dictionaries; this is a label choice, not a new string.
+  specLevel: "curr.level",
 };
 
 /**

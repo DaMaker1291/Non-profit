@@ -10,7 +10,10 @@
 //      derivable as CSS classes / html attributes.
 //   2. Speech — read-aloud through the device's own speech engine. Free,
 //      offline, no model to download: the same trick the pack uses to teach
-//      without a server. Voice is mapped from the UI language.
+//      without a server. The voice is mapped from the language of the TEXT,
+//      which is not always the interface language: a lesson can be English
+//      while the buttons are Urdu, and an Urdu voice reading English produces
+//      sounds rather than words.
 //   3. Derivation — how the rest of the app reads the preferences (a tiny
 //      React hook in access-provider.tsx wraps this for components).
 // ─────────────────────────────────────────────────────────────────────────────

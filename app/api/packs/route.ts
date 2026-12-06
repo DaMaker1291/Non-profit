@@ -3,14 +3,22 @@ import { NextResponse } from "next/server";
 // read and wrote a JSON file no other backend could see.
 import { activeStorage } from "@/lib/server/storage-file";
 import { storeWriteRefusal } from "@/lib/server/write-refusal";
+// THE CAPABILITY, NOT THE ID. This route used to accept any existing profile id
+// as proof of identity, so a known id could publish packs attributed to that
+// learner and could inflate any pack's `helpful` count without limit. A profile
+// id is not a credential (lib/server/capability.ts) — the same rule every other
+// learner door follows applies here, and the smoke test already sends it.
+import { authorisedProfile } from "@/lib/server/auth";
+import { learnerLimitKey, pace } from "@/lib/server/limits";
+import { PACK_WRITE_PER_LEARNER } from "@/lib/server/rate-limit";
 import { getConcept } from "@/lib/genome";
 import type { StudyPack } from "@/lib/types";
 
 const MAX_BODY = 2000;
 
-interface CreateBody { id: string; conceptId: string; title: string; body: string; language?: string }
-interface ForkBody { id: string; packId: string; language?: string; title?: string; body?: string }
-interface HelpfulBody { id: string; packId: string }
+interface CreateBody { id: string; conceptId: string; title: string; body: string; language?: string; secret?: string }
+interface ForkBody { id: string; packId: string; language?: string; title?: string; body?: string; secret?: string }
+interface HelpfulBody { id: string; packId: string; secret?: string }
 
 type Payload =
   | (CreateBody & { action: "create" })
@@ -23,8 +31,16 @@ async function handle(req: Request): Promise<NextResponse> {
     if (!payload?.id || !payload?.action) {
       return NextResponse.json({ error: "bad request" }, { status: 400 });
     }
-    const profile = await activeStorage().getProfile(payload.id);
-    if (!profile) return NextResponse.json({ error: "not found" }, { status: 404 });
+    // 401, not 404: a caller cannot tell "wrong secret" from "no such learner",
+    // which is the same answer every other learner door gives.
+    const profile = await authorisedProfile(req, payload.id, payload.secret ?? null);
+    if (!profile) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
+    // Every action here writes, and a pack is public content held for every
+    // learner on the deployment, so the write is bounded by the learner whose
+    // capability was just proved — an unforgeable key.
+    const gate = await pace(learnerLimitKey("pack", profile.profile.id), PACK_WRITE_PER_LEARNER);
+    if (gate) return gate;
 
     if (payload.action === "create") {
       const { conceptId, title, body: text } = payload;

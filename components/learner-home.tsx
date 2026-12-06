@@ -35,7 +35,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret } from "@/lib/client";
+import { useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret, useRecordedRevision } from "@/lib/client";
 import { hasRecordedWork, loadLedger, type LedgerFetch } from "@/lib/evidence-view";
 import { pathFor, sessionState } from "@/lib/api/client";
 import { COUNTRIES, dueLabel, fill } from "@/lib/i18n";
@@ -62,6 +62,10 @@ const DAY = 24 * 60 * 60 * 1000;
 export default function LearnerHome() {
   const { t, lang } = useI18n();
   const { state } = useProfile();
+  // A confirmed recorded answer re-reads the ledger this page cites and the
+  // open session it offers to resume. The profile itself arrives through the
+  // shared provider, from the same signal — no local counter, no second model.
+  const recorded = useRecordedRevision();
   const [paths, setPaths] = useState<Record<string, PathStep[]>>({});
   // An unfinished session is the most concrete "continue where you left off"
   // there is, so Home asks the session API rather than guessing.
@@ -79,10 +83,16 @@ export default function LearnerHome() {
     if (!pid) return;
     const secret = loadLocalProfileSecret() ?? "";
     loadLedger(pid).then((l) => setLedger(l));
+    // A SESSION IS NOT BEGIN UNTIL AN ANSWER IS IN IT. The concept page opens a
+    // server session on mount, so merely VIEWING a lesson used to put
+    // "Unfinished session: 0 of 5" on Home — a resume prompt for work that
+    // never began, competing with the one canonical action. "0 of 5" also read
+    // like a score. One recorded answer is the point at which there is
+    // something to continue.
     sessionState(pid)
-      .then((j) => { if (j.session && !j.session.complete) setOpenSession(j.session); })
+      .then((j) => { if (j.session && !j.session.complete && j.session.asked > 0) setOpenSession(j.session); })
       .catch(() => { /* no open session is the normal case */ });
-  }, []);
+  }, [recorded]);
 
   // State-derived navigation used to live here, in a check this page did for
   // itself. It now happens once, centrally, in the route guard — so Home can
@@ -472,9 +482,19 @@ function TodayPlan({
     tt: t,
     title: (id) => ctitle(lang, id),
   }).slice(1);
-  const diagnosed = Object.keys(state.diagnostics ?? {}).length > 0;
+  // A CHECK IN PROGRESS IS NOT A FINISHED CHECK. The partial result written
+  // after every answer used to tick this line while the card above said
+  // "continue your starting-point check".
+  const diagnosed = diagnosedSubjects(state, true).length > 0;
+  // A sitting in progress is not a tick, but it is also not erased: once there
+  // is other work, the card recommends the work and this line keeps the check
+  // reachable as an OPTIONAL action.
+  const inProgress = [...new Set(Object.entries(state.diagnostics ?? {})
+    .filter(([, d]) => d.completed === false)
+    .map(([key]) => key.split(":")[0]))];
+  const showResume = inProgress.length > 0 && hasRecordedWork(state);
   const subjectOf = (id: string) => getConcept(id)?.subject ?? "maths";
-  if (!diagnosed && steps.length === 0 && due.length === 0) return null;
+  if (!diagnosed && !showResume && steps.length === 0 && due.length === 0) return null;
 
   return (
     <section className="card soft home-panel">
@@ -489,11 +509,20 @@ function TodayPlan({
                   keys named the same subject once per sitting — see
                   lib/app-state.ts#diagnosedSubjects, which owns the question. */}
               <span className="muted">
-                {" · "}{diagnosedSubjects(state).map((s) => t(`subj.${s}`)).join(" · ")}
+                {" · "}{diagnosedSubjects(state, true).map((s) => t(`subj.${s}`)).join(" · ")}
               </span>
             </span>
           </li>
         )}
+        {showResume && inProgress.map((s) => (
+          <li key={`resume-${s}`}>
+            <span className="tick next" aria-hidden="true">→</span>
+            <span className="small">
+              <Link href={`/diagnostic/${s}`}>{t("next.title.resume")}</Link>
+              <span className="muted"> · {t("state.resume")}</span>
+            </span>
+          </li>
+        ))}
         {steps.map((s, i) => (
           <li key={`${s.kind}-${i}`}>
             <span className={`tick ${i === 0 ? "next" : "todo"}`} aria-hidden="true">{i === 0 ? "→" : "○"}</span>

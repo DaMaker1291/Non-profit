@@ -23,6 +23,7 @@
 
 import { forgetLearner, readRoster, rememberLearner, findLearner, touchLearner } from "../device-roster";
 import { clearKioskSession } from "../kiosk-session";
+import { clearLessonAttempts } from "../lesson-attempt-cache";
 import type { RosterLearner } from "../device-roster";
 
 export const PROFILE_ID_KEY = "openmind:profileId";
@@ -228,5 +229,6 @@ export function forgetDeviceLearner(id: string): void {
   const store = storage();
   if (!store) return;
   forgetLearner(store, id);
+  clearLessonAttempts(id);
   if (store.getItem(PROFILE_ID_KEY) === id) clearIdentity();
 }

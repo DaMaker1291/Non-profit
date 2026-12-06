@@ -768,7 +768,7 @@ export function certaintyTally(s: DiagnosticSession): { stated: number; unsure: 
   return t;
 }
 
-export function buildResult(s: DiagnosticSession): DiagnosticResult {
+export function buildResult(s: DiagnosticSession, completed = false): DiagnosticResult {
   const probedScores = s.concepts.filter((c) => c.asked > 0);
   const scores: ConceptScore[] = probedScores.map((c) => ({
     conceptId: c.conceptId,
@@ -794,6 +794,7 @@ export function buildResult(s: DiagnosticSession): DiagnosticResult {
   const misconceptions = detectMisconceptions(s.wrongTags);
   return {
     startedAt: s.startedAt,
+    completed,
     answered: s.concepts.reduce((n, c) => n + c.asked, 0),
     asked: s.concepts.reduce((n, c) => n + c.asked, 0),
     scores: all,

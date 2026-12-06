@@ -1166,6 +1166,26 @@ ul.items .meta { font-size: var(--t0-82); color: var(--text-muted); white-space:
   .next { padding: 1.15rem; }
 }
 
+/* The app's phone type sizes for a lesson's drawing, ported here because the
+   twin is a shipped surface too: its SVG type is set in viewBox units, and a
+   340–380-unit figure in a 262-px card renders 9–10-unit labels at 6–8 px.
+   Per-kind for the same reason as the app: a blanket 15 units collides inside
+   drawings whose lines are 17 units apart. */
+@media (max-width: 520px) {
+  .lesson-figure[data-figure="number-line"] svg text,
+  .lesson-figure[data-figure="axes"] svg text,
+  .lesson-figure[data-figure="energy-profile"] svg text { font-size: 15px; }
+  .lesson-figure[data-figure="circle"] svg text,
+  .lesson-figure[data-figure="wave"] svg text { font-size: 12.5px; }
+  .lesson-figure[data-figure="flow"] svg text,
+  .lesson-figure[data-figure="hierarchy"] svg text { font-size: 13.5px; }
+  .lesson-figure[data-figure="chem"] svg text,
+  .lesson-figure[data-figure="atom"] svg text,
+  .lesson-figure[data-figure="cell"] svg text,
+  .lesson-figure[data-figure="particles"] svg text { font-size: 14px; }
+  .lesson-figure[data-figure="axes"] [data-axis-title] { display: none; }
+}
+
 /* ── Print: the exercise sheet, without the chrome ──────────────────────── */
 
 @media print {

@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CONCEPTS_BY_ID } from "@/lib/genome";
 import { AUTHORED_LESSONS } from "@/lib/lessons/authored";
 import { listLessonImprovementTasks, listLessonReviews } from "@/lib/server/lesson-review-store";
 import { taskAppliesToLesson } from "@/lib/validation/review";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Improvement queue — OpenMind",
+export const metadata = pageMetadata({
+  title: "Improvement queue",
   description: "Human review findings and the corrections they require.",
-};
+  path: "/lesson-review",
+  noIndex: true,
+});
 
 export default async function ImprovementQueuePage() {
   const [tasks, reviews] = await Promise.all([

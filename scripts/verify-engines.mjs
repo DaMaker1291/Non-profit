@@ -15,6 +15,7 @@ import http from "node:http";
 // The compile step is SHARED with `npm run content-check`: one mirror for the
 // whole pipeline, the content graph included (see scripts/compile-engines.mjs).
 import { compileEngines, ENGINE_SOURCES } from "./compile-engines.mjs";
+import { contiguousNumbers, allowsTransitionYearGap } from "./year-sequence.mjs";
 
 compileEngines();
 
@@ -4065,6 +4066,26 @@ console.log("▸ The serve has one owner");
   ok(d2 !== null && (d2.mode === "transfer" ? d2.source === "transfer" : d2.mode === "independent"),
     `a staged transfer is transfer when the serve found a second surface, and honest otherwise (${transferServe.ok ? transferServe.served.reframed : "no draw"} → ${d2 && d2.mode}/${d2 && d2.source})`);
 
+  // A DIRECT DRAW IS NOT TRANSFER, even though the transfer request stages it.
+  // `trig-ratios` has no second surface, so an `intent: "transfer"` serve returns
+  // a harder draw on the SAME form and records a `direct` surface. The first cut
+  // of `answerDisposition` tested for the presence of a surface rather than a
+  // DIFFERENT one, and credited that draw as transfer (measured by the e2e suite
+  // on `trig-ratios`: `transfer.asked` rose for a same-surface answer).
+  const directState = store.newProfileState("attribution-direct", {
+    country: "GB", subjects: ["maths"],
+    subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+    spec: "uk-gcse", specLevel: "higher",
+  });
+  const directServe = operations.servePractice({ state: directState, conceptId: "trig-ratios", seed: "attrib-4", intent: "transfer" });
+  ok(directServe.ok && directServe.served.transferable === false && directServe.served.reframed === false,
+    "a concept with no second surface says so and is not called re-framed");
+  const d4 = directServe.ok
+    ? operations.answerDisposition(directState, "trig-ratios", directServe.served.question.id)
+    : null;
+  ok(d4 !== null && d4.mode === "independent" && d4.source === "practice",
+    `and a direct re-draw earns PRACTICE, not transfer (${d4 && d4.mode}/${d4 && d4.source})`);
+
   // AND A STAGED DUE REVIEW IS RETRIEVAL, whoever asks.
   const reviewer = store.newProfileState("attribution-review", {
     country: "GB", subjects: ["maths"],
@@ -4569,7 +4590,16 @@ console.log("▸ The evidence contract");
   // deadline can change the wording without silently reordering the work.
   {
     const s = fresh({ examDate: dayStr(4), timePerDay: 20, exam: "GCSE" });
-    for (let i = 0; i < 4; i++) recordAnswer(s, CONCEPT, `p${i}`, 0, true, "", [], { mode: "independent" });
+    for (let i = 0; i < 4; i++) {
+      recordAnswer(s, CONCEPT, `p${i}`, 0, true, "", [], { mode: "independent" });
+      // PIN THE RECORD TO THE TEST'S DAY. `recordAnswer` stamps lastSeen with
+      // the real clock, so the review interval was being measured against
+      // today's date while `decideNext` was asked about a fixed day: at NOW the
+      // answers were overdue (RETRIEVE won), 30 days earlier they were still in
+      // the future (TRANSFER won), and a test about urgency looked like a
+      // ranking defect. The ladder block below already pins this field.
+      s.progress[CONCEPT].lastSeen = NOW;
+    }
     const a = JSON.stringify(decideNext(s, 4, undefined, undefined, NOW));
     const b = JSON.stringify(decideNext(s, 4, undefined, undefined, NOW));
     ok(a === b, "the decision is a pure function of the model and the day");
@@ -7094,8 +7124,8 @@ console.log("\n▸ Where the learner is allowed to be");
     "an unanswered session probe is BOOTING, and a signed-out learner is not");
   ok(appState.accessFor("/papers") === "onboarded" && appState.accessFor("/papers/aqa/biology") === "onboarded",
     "a route's access applies down the tree, not just at its root");
-  ok(appState.accessFor("/dashboard") === "diagnosed" && appState.accessFor("/solve") === "public",
-    "Home is for a measured learner; the wedge is public");
+  ok(appState.accessFor("/dashboard") === "onboarded" && appState.accessFor("/solve") === "public",
+    "Home needs a course, not a completed diagnostic; the wedge is public");
   ok(appState.accessFor("/a-page-nobody-classified") === "public",
     "an unclassified page renders: a wrong redirect loses a learner, a missing gate does not");
 
@@ -7131,9 +7161,13 @@ console.log("\n▸ Where the learner is allowed to be");
   const unenrolledPapers = appState.resolveRoute(L.unenrolled, "/papers");
   ok(unenrolledPapers.to === "/onboarding?return=%2Fpapers",
     `an un-enrolled learner is sent to enrolment AND back to /papers (got ${unenrolledPapers.to})`);
+  // HOME OPENS BEFORE THE DIAGNOSTIC FINISHES. The gate used to redirect this
+  // learner into a baseline sitting, so the one screen that answers "what should
+  // I do now?" was unreachable until a sitting was completed. The screen itself
+  // handles the unmeasured learner: its decision card is the diagnostic.
   const freshDashboard = appState.resolveRoute(L.fresh, "/dashboard");
-  ok(freshDashboard.to === "/diagnostic/maths?return=%2Fdashboard",
-    `a never-measured learner is sent to be measured, then back to Home (got ${freshDashboard.to})`);
+  ok(freshDashboard.action === "allow",
+    `a learner with a course can open Home before being measured (got ${freshDashboard.action})`);
   // ── AND A COURSE COMES BEFORE THE MEASUREMENT ────────────────────────────
   // The diagnostic samples the learner's own course, so a baseline sat before
   // one was chosen measures the fallback syllabus and every recommendation is
@@ -7168,10 +7202,11 @@ console.log("\n▸ Where the learner is allowed to be");
     `NOTHING routes a teacher into a diagnostic, whichever page they ask for (${teacherGated.join(", ") || "none"})`);
   ok(appState.resolveRoute(L.teacher, "/dashboard").action === "allow",
     "and their own Home is simply allowed, because it is theirs to open");
-  // The learner rule is untouched: subtracting the teacher must not have widened
-  // the gate for anybody else.
-  ok(appState.resolveRoute(L.fresh, "/dashboard").action === "redirect",
-    "while an unmeasured LEARNER is still sent to be measured");
+  // The teacher subtraction does not widen any OTHER rule. `/dashboard` is now
+  // `onboarded` for everyone by design — the diagnostic is a recommendation on
+  // Home, not a route gate — and every other learner gate is unchanged.
+  ok(appState.resolveRoute(L.fresh, "/dashboard").action === "allow",
+    "while an unmeasured LEARNER reaches Home, where the diagnostic is the first recommendation");
 
   // ── A TEACHER'S HALF OF THE PRODUCT IS NOT THE LEARNER'S ──────────────────
   // The role reached the GUARD (asserted above) and stopped there. Everything
@@ -7297,8 +7332,8 @@ console.log("\n▸ Where the learner is allowed to be");
   ok(learnerSettled.length === 0,
     `nor is any learner settled onto a page the guard will refuse (${learnerSettled.slice(0, 4).map((x) => `${x.path}→${x.to}`).join(", ") || "none"})`);
   // The learner rules are untouched by the teacher case being subtracted.
-  ok(settle({ isTeacher: false, guest: false, wanted: "/dashboard", already: false, subject: "maths", courseComplete: true }) === "/diagnostic/maths?return=%2Fdashboard",
-    "a never-measured learner with a course is sent to the baseline diagnostic, then back to what they asked for");
+  ok(settle({ isTeacher: false, guest: false, wanted: "/dashboard", already: false, subject: "maths", courseComplete: true }) === "/dashboard",
+    "a never-measured learner with a course lands on Home, where the baseline diagnostic is the first recommendation");
   ok(settle({ isTeacher: false, guest: false, wanted: "/dashboard", already: true, subject: "maths", courseComplete: true }) === "/dashboard",
     "and one who already has a diagnostic goes straight to their ticket");
   ok(settle({ isTeacher: false, guest: true, wanted: "", already: false, subject: "physics", courseComplete: true }) === "/diagnostic/physics",
@@ -10969,8 +11004,8 @@ console.log("▸ AI explains, never records");
   // this matcher tolerates modifiers and still refuses a second primary button.
   ok(primaryCta(nextStep) === 1,
     `the next-step card renders exactly one primary CTA (${primaryCta(nextStep)})`);
-  ok(nextStep.includes("decideOne(") && nextStep.includes("decisionContextFrom(state, ledger)"),
-    "the next-step card asks the ONE door for exactly the top of the ranking, over the ledger it actually has");
+  ok(nextStep.includes("canonicalNext(state, ledger") && nextStep.includes("placement"),
+    "the next-step card asks the ONE canonical action, over the ledger it actually has, and distinguishes an unmeasured learner");
   ok(dash.includes("decide(") && dash.includes("max: 4") && dash.includes(".slice(1)"),
     "the plan queue takes the REST of the ranking minus the presented action — nothing shown twice");
   ok(!dash.includes("<NextStep") || !dash.slice(dash.indexOf("<NextStep")).includes('className="btn"'),
@@ -11010,7 +11045,7 @@ console.log("▸ AI explains, never records");
   ];
   const usingDoor = surfaces.filter((f) => {
     const src = fs.readFileSync(f, "utf8");
-    return src.includes('"@/lib/decision"') || src.includes('"@/lib/server/decision"') || src.includes('"@/lib/session"');
+    return src.includes('"@/lib/decision"') || src.includes('"@/lib/server/decision"') || src.includes('"@/lib/session"') || src.includes('"@/lib/next-action"');
   });
   ok(usingDoor.length === surfaces.length,
     `every surface that recommends work reaches the decision door (${usingDoor.length}/${surfaces.length}: ${surfaces.filter((f) => !usingDoor.includes(f)).join(", ") || "all"})`);
@@ -11314,7 +11349,7 @@ console.log("▸ AI explains, never records");
   ok(curSrc.includes('<option value="" disabled>{t("onb.pickLevel")}</option>'),
     "and an unchosen tier says so, rather than painting the first tier as the learner's own answer");
   ok(/const canSave = stageOnly\s*\?\s*Boolean\(grade\) && route\.grades\.includes\(grade\)\s*:\s*!needsPathway && Boolean\(chosenSpec\) && !needsLevel && !needsGrade;/.test(curSrc) &&
-    /if \(!id \|\| !canSave\) return;/.test(curSrc),
+    /if \(!id \|\| !canSave(?: \|\| saveBusy)?\) return;/.test(curSrc),
     "and a course the learner never chose cannot be saved, even though the page resolves one to display — while a non-qualification stage is saved by its year alone");
   // THE UAE'S FIRST QUESTION IS WHICH SCHOOL SYSTEM. `pathwayChoiceRequired` is
   // true for a country with hosted international programmes as well as for one
@@ -11356,8 +11391,8 @@ console.log("▸ AI explains, never records");
   const profileDoor = fs.readFileSync("app/api/profile/route.ts", "utf8");
   ok(!/levels\[0\]\.id/.test(profileDoor) && /delete entry\.specLevel/.test(profileDoor) && /delete p\.specLevel/.test(profileDoor),
     "choosing a qualification without a tier leaves the tier absent, never silently defaults it to Foundation");
-  ok(/disabled=\{!canSave\}/.test(curSrc) && curSrc.includes('fill(t("onb.needFields")'),
-    "the button is disabled by that same gate and the screen names what it is waiting for");
+  ok(/disabled=\{!canSave(?: \|\| saveBusy)?\}/.test(curSrc) && curSrc.includes('fill(t("onb.needFields")'),
+    "the button is disabled by that same gate (and while a save is in flight) and the screen names what it is waiting for");
   ok(curSrc.includes('tierForYear(chosenSpec, profile?.grade ?? "", subject)') && curSrc.includes('t("onb.grade")'),
     "and the year group is asked beside the course, so the gap card that sends a learner here can be closed");
 
@@ -11477,7 +11512,7 @@ console.log("▸ Learn shows the learner's own curriculum, with a status per top
   // ── ONE STATUS PER TOPIC ───────────────────────────────────────────���─────
   ok(page.includes("dimensionFor(\"recalled\"") && page.includes("askedOf") && page.includes("correctOf"),
     "a topic's status is rolled up from the learner's own answers in it");
-  ok(/import \{ dimensionFor \} from "@\/lib\/evidence-view"/.test(page)
+  ok(/import \{ dimensionFor(?:, [^}]*)? \} from "@\/lib\/evidence-view"/.test(page)
     && /import \{ bandKey \} from "@\/components\/dims"/.test(page),
     "through the shared band function and the shared band word - a topic is banded like a concept, not by its own rule");
   ok(!/0\.7|>= *0\.[0-9]/.test(code),
@@ -12457,37 +12492,38 @@ console.log("▸ Enrolment hands over a learner the guard will actually admit");
   ok(owner.includes('withReturn("/dashboard", wanted)'),
     "an already-measured learner keeps their ticket through Home too");
 
-  // The loop is a property of the CONTRACT, so it is asserted as one: for every
-  // path the contract calls `diagnosed`, a learner who has just enrolled and not
-  // yet been measured must not be routed there. This is the check that would have
-  // caught it without a browser, and it cannot go stale as pages are added.
+  // MEASUREMENT IS A RECOMMENDATION, NOT A ROUTE GATE (2026-11 correction).
+  // `/dashboard` used to be `diagnosed`, so a learner who had chosen a course
+  // could not open their own Home until they finished a baseline sitting.
+  // There is now no `diagnosed` route at all: Home is `onboarded`, and the
+  // DIAGNOSTIC is what the Home decision offers an unmeasured learner. Both
+  // halves are asserted, so removing the gate cannot quietly remove the
+  // measurement it used to force.
   const { ACCESS_RULES, accessFor: accessForRule, resolveRoute, deriveLifecycle } =
     require("../.verify/app-state.js");
   // A COMPLETE COURSE, because a baseline diagnostic is a measurement OF a
-  // course: the learner who reaches this sweep has chosen one, and the redirect
-  // this asserts is the diagnostic's, not /curriculum's.
+  // course: the learner who reaches this sweep has chosen one.
+  const unmeasuredProfile = {
+    profile: {
+      id: "p", subjects: ["maths"], onboardedAt: 1, country: "GB", grade: "Year 11",
+      subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+    },
+    progress: {}, diagnostics: {},
+  };
   const enrolledNotMeasured = deriveLifecycle({
     auth: "signed_out",
     profileStatus: "complete",
-    profile: {
-      profile: {
-        id: "p", subjects: ["maths"], onboardedAt: 1, country: "GB", grade: "Year 11",
-        subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
-      },
-      progress: {}, diagnostics: {},
-    },
+    profile: unmeasuredProfile,
   });
-  const bounced = ACCESS_RULES
-    .filter((r) => r.requirement === "diagnosed")
-    .map((r) => [r.path, resolveRoute(enrolledNotMeasured, r.path)]);
-  ok(bounced.length > 0, "the contract really does gate at least one page on measurement");
-  ok(bounced.every(([, d]) => d.action === "redirect" && d.to.startsWith("/diagnostic/")),
-    "an enrolled-but-unmeasured learner is refused every diagnosed-gated page, and every refusal names the diagnostic");
-  // The property that closes the loop: none of those refusals points back at the
-  // page that would re-arm them. Onboarding is public, so a redirect to it can
-  // never come from here.
-  ok(bounced.every(([path, d]) => d.to !== path),
-    "and no refusal points back at the page that made the request");
+  const measurementGated = ACCESS_RULES.filter((r) => r.requirement === "diagnosed");
+  ok(measurementGated.length === 0,
+    "no route is gated on a completed diagnostic; Home opens as soon as the course exists");
+  const { decideOne, decisionContextFrom } = require("../.verify/decision.js");
+  const homeDecision = decideOne(decisionContextFrom(unmeasuredProfile, null), {});
+  ok(homeDecision?.href === "/diagnostic/maths",
+    `the Home decision still offers the baseline diagnostic first (got ${homeDecision?.href})`);
+  ok(resolveRoute(enrolledNotMeasured, "/dashboard").action === "allow",
+    "and the guard admits the learner to Home while that recommendation stands");
   ok(accessForRule("/onboarding") === "public",
     "onboarding itself stays public, so a redirect to it can never re-arm the loop");
   }
@@ -12709,8 +12745,7 @@ console.log("▸ The years a learner can declare");
       phases.get(phase).push(n);
     }
     for (const [phase, nums] of phases) {
-      const sorted = [...nums].sort((a, b) => a - b);
-      if (sorted[sorted.length - 1] - sorted[0] + 1 !== sorted.length) {
+      if (!contiguousNumbers(nums) && !allowsTransitionYearGap(route.grades, nums, phase)) {
         holed++;
         ok(false, `${route.system}: the “${phase}” years skip one (${nums.join(", ")})`);
       }
@@ -12719,6 +12754,13 @@ console.log("▸ The years a learner can declare");
   ok(routes >= 20, `every offered country's route was checked (${routes} routes)`);
   ok(holed === 0, "and none of them skips a year of a phase it names");
   ok(dupes === 0, "nor lists one twice");
+  const ieLabels = ["1st Year", "2nd Year", "3rd Year", "Transition Year", "5th Year", "6th Year"];
+  ok(contiguousNumbers([1, 2, 3, 4, 5, 6]), "the year-sequence rule accepts a complete run");
+  ok(!contiguousNumbers([1, 2, 3, 5, 6]), "and rejects a real hole");
+  ok(allowsTransitionYearGap(ieLabels, [1, 2, 3, 5, 6], "year"), "and accepts Ireland's optional Transition Year between Third and Fifth");
+  ok(!allowsTransitionYearGap(ieLabels, [1, 2, 3, 4, 6], "year"), "but not a missing Sixth Year");
+  ok(!allowsTransitionYearGap(["Year 1", "Year 2", "Year 3", "Year 5"], [1, 2, 3, 5], "year"), "and not a route with no Transition Year");
+  ok(!allowsTransitionYearGap(["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Year 1", "Year 2", "Year 3", "Transition Year", "Year 5"], [1, 2, 3, 5, 6], "grade"), "and not a gap in a different phase from the Transition Year");
   // The case that was measured live: a UK Year 8 pupil, and the gate downstream.
   const gb = C.curriculumFor("GB");
   ok(gb.grades.includes("Year 8"), `a UK learner can declare Year 8 (${gb.grades.join(", ")})`);
@@ -13069,9 +13111,11 @@ console.log("▸ A country can run more than one education system");
       if (!byPhase.has(phase)) byPhase.set(phase, []);
       byPhase.get(phase).push(n);
     }
+    const labels = pw.schoolYears.map((y) => y.label);
     for (const [phase, nums] of byPhase) {
-      const sorted = [...nums].sort((a, b) => a - b);
-      if (sorted[sorted.length - 1] - sorted[0] + 1 !== sorted.length) problems.push(`${pw.id}: the “${phase}” years skip one (${nums.join(", ")})`);
+      if (!contiguousNumbers(nums) && !allowsTransitionYearGap(labels, nums, phase)) {
+        problems.push(`${pw.id}: the “${phase}” years skip one (${nums.join(", ")})`);
+      }
     }
   }
   // Every specification must be reachable from a pathway, or it is a course
@@ -16684,6 +16728,50 @@ console.log("▸ Every door that costs money or CPU names its bound");
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// ▸ Guided practice does not tell a wrong attempt it was right
+//
+// The browser found the defect the module checks could not: every typed attempt
+// revealed BOTH authored paragraphs, so a learner who wrote 999 was told they
+// had named the column first and a learner who wrote 700 was told they had not.
+// The component now compares safely comparable answers and shows both prose
+// paragraphs only as conditional self-check. These assertions pin the three
+// outcomes and the prose case that must never become a verdict.
+{
+  console.log("▸ Guided practice does not tell a wrong attempt it was right");
+  const { compareAttempt } = require("../.verify/attempt-feedback.js");
+  const component = fs.readFileSync("components/attempt-first.tsx", "utf8");
+  ok(compareAttempt("6,000 + 5", "6,000 + 5") === "match",
+    "an exactly typed answer is a match");
+  ok(compareAttempt("6", "6.0") === "match",
+    "the same number written differently is a match");
+  ok(compareAttempt("7", "6") === "mismatch",
+    "a different pure number is a mismatch, which earns only the repair");
+  ok(compareAttempt("999", "6") === "mismatch",
+    "999 is not told it matched 6");
+  ok(compareAttempt("5 marks per hour", "5") === "unknowable",
+    "a number carrying a unit is conditional self-check, never a claimed match");
+  ok(compareAttempt("5%", "5") === "unknowable",
+    "5% does not match the plain number 5: the unit changes the answer");
+  ok(compareAttempt("5 cm", "5") === "unknowable",
+    "5 cm does not match the plain number 5 either");
+  ok(compareAttempt("I guessed 5", "5") === "unknowable",
+    "a number inside a guess is not an answer");
+  ok(compareAttempt("five", "5") === "match",
+    "an authored number written as an English word is a match");
+  ok(compareAttempt("six", "5") === "mismatch",
+    "a different English number is a mismatch");
+  ok(compareAttempt("1, 2", "12") === "unknowable",
+    "a list of two numbers is not silently read as the single number 12");
+  ok(compareAttempt("y = 5 × 3 + 48 = 63", "63") === "unknowable",
+    "a draft with several numbers is conditional self-check, not a guessed verdict");
+  ok(compareAttempt("999", "Seven hundred, because it sits in the hundreds column") === "unknowable",
+    "a worded answer cannot be called wrong from a different wording; the component must show conditional self-check");
+  ok(compareAttempt("7", "Seven hundred, because it sits in the hundreds column") === "unknowable",
+    "only the number 7 is not accepted as the full prose answer either");
+  ok(component.includes("compareAttempt(") && component.includes("ifRightLabel") && component.includes("ifNotLabel"),
+    "the guided-practice component uses the comparison and the conditional headings, rather than showing both as verdicts");
+}
+
 // ▸ A lesson is a sequence, not a paragraph
 //
 // The defect this pins is the one the owner reported twice: a concept's teaching
@@ -17670,20 +17758,20 @@ console.log("▸ Every door that costs money or CPU names its bound");
 
   // THE PARABOLA IS DRAWN FROM ITS OWN COEFFICIENTS, AND ITS CROSSINGS ARE ITS
   // ROOTS. "A sketch is a check on the algebra" is the plan's own last idea, so
-  // the sketch has to be the algebra: a curve drawn anywhere but at (2, 0) and
-  // (3, 0) would be a picture contradicting the paragraph printed beside it, and
+  // the sketch has to be the algebra: a curve drawn anywhere but at (−2, 0) and
+  // (−3, 0) would be a picture contradicting the paragraph printed beside it, and
   // every caption-only check would pass.
   {
     const q = rp.planFor("quadratics")?.figure?.spec;
-    ok(q && q.kind === "axes" && q.curve && q.curve.a === 1 && q.curve.b === -5 && q.curve.c === 6,
-      "the quadratics picture is the quadratic its plan solves (x² − 5x + 6), not a neighbouring curve");
+    ok(q && q.kind === "axes" && q.curve && q.curve.a === 1 && q.curve.b === 5 && q.curve.c === 6,
+      "the quadratics picture is the quadratic its plan solves (x² + 5x + 6), not a neighbouring curve");
     const lay = q ? figs.parabolaLayout({ ...q.curve, xMin: q.xMin, xMax: q.xMax, yMin: q.yMin, yMax: q.yMax }) : null;
     const pts = lay ? lay.runs.flat() : [];
     const f = (x) => q.curve.a * x * x + q.curve.b * x + q.curve.c;
     const offCurve = pts.filter(([x, y]) => Math.abs(f(x) - y) > 1e-9);
     ok(pts.length > 100 && offCurve.length === 0,
-      `every drawn point lies on y = x² − 5x + 6 (${pts.length} points sampled, ${offCurve.length} off the curve)`);
-    ok(lay.roots.length === 2 && lay.roots[0] === 2 && lay.roots[1] === 3,
+      `every drawn point lies on y = x² + 5x + 6 (${pts.length} points sampled, ${offCurve.length} off the curve)`);
+    ok(lay.roots.length === 2 && lay.roots[0] === -3 && lay.roots[1] === -2,
       `and the roots it computes are the pair the plan factorises to (${lay.roots.join(", ")})`);
     const marks = (q.points ?? []).map((p) => p.at);
     ok(marks.length === 2 && marks.every(([x, y]) => lay.roots.includes(x) && y === 0 && Math.abs(f(x)) < 1e-12),
@@ -17814,18 +17902,260 @@ console.log("▸ Every door that costs money or CPU names its bound");
   // unlooked-at.
   {
     const walkSrc = fs.readFileSync("scripts/lesson-walk.mjs", "utf8");
+    const authored = require("../.verify/lessons/authored/index.js");
+    const authoredSubjects = new Map(authored.AUTHORED_LESSONS.map((lesson) => [lesson.conceptId, lesson.subject]));
+    // THE FIGURE THE PAGE ACTUALLY DISPLAYS. A plan's drawing is suppressed when
+    // the authored lesson already has a representation figure (`fractions` is the
+    // clear case: its plan carries a pie, its authored lesson carries a bar). The
+    // walk measures the displayed figure, so the expected kind must be the
+    // authored one whenever it exists; comparing it to the suppressed plan figure
+    // would demand a drawing the product deliberately does not render.
+    const authoredFigureKind = (id) => {
+      const lesson = authored.AUTHORED_LESSONS.find((entry) => entry.conceptId === id);
+      return lesson?.representations.find((block) => block.figure)?.figure?.spec?.kind ?? null;
+    };
+    // Only the FIGURED block is a lesson list. `GAP_ASSESSMENTS` further down
+    // is a table of [concept, subject, answer] and a whole-file regex reads
+    // those as rows too: "cybersecurity" then looks like a planned lesson with
+    // subject "hashing". Scope the parse to the declaration whose contents this
+    // assertion is actually about.
+    const figuredAt = walkSrc.indexOf("const FIGURED = [");
+    const figuredEnd = figuredAt === -1 ? -1 : walkSrc.indexOf("\n];", figuredAt);
+    const figuredSrc = figuredAt !== -1 && figuredEnd !== -1 ? walkSrc.slice(figuredAt, figuredEnd) : "";
     const rows = new Map();
-    for (const m of walkSrc.matchAll(/^\s*\["([a-z0-9-]+)", (null|"[a-z-]+")\]/gm)) {
-      rows.set(m[1], m[2] === "null" ? null : m[2].slice(1, -1));
+    for (const m of figuredSrc.matchAll(/^\s*\["([a-z0-9-]+)", (null|"[a-z-]+")(?:, "([a-z]+)")?\]/gm)) {
+      rows.set(m[1], { figure: m[2] === "null" ? null : m[2].slice(1, -1), subject: m[3] ?? "maths" });
     }
     const missing = planned.filter((id) => !rows.has(id));
     const extra = [...rows.keys()].filter((id) => !planned.includes(id));
     const mismatched = planned
       .filter((id) => rows.has(id))
-      .filter((id) => (rp.planFor(id).figure?.spec.kind ?? null) !== rows.get(id))
-      .map((id) => `${id}: walk says ${rows.get(id)}, plan says ${rp.planFor(id).figure?.spec.kind ?? null}`);
-    ok(missing.length === 0 && extra.length === 0 && mismatched.length === 0,
-      `every authored plan is measured by the browser walk, with the figure its own plan declares (${planned.length} plans; missing: ${missing.join(", ") || "none"}; not planned: ${extra.join(", ") || "none"}; mismatched: ${mismatched.join("; ") || "none"})`);
+      .filter((id) => (authoredFigureKind(id) ?? rp.planFor(id).figure?.spec.kind ?? null) !== rows.get(id).figure)
+      .map((id) => `${id}: walk says ${rows.get(id).figure}, page displays ${authoredFigureKind(id) ?? rp.planFor(id).figure?.spec.kind ?? null}`);
+    // THE WALK'S URL MUST BE THE LESSON'S OWN SUBJECT. The first run opened the
+    // four science plans under /learn/maths and reported each real page as
+    // "Concept not found" — the walk could not distinguish a broken lesson from
+    // its own wrong route, and it stopped before measuring any science figure.
+    const wrongSubject = [...rows.keys()]
+      .filter((id) => authoredSubjects.has(id) && rows.get(id).subject !== authoredSubjects.get(id))
+      .map((id) => `${id}: walk says ${rows.get(id).subject}, lesson is ${authoredSubjects.get(id)}`);
+    ok(missing.length === 0 && extra.length === 0 && mismatched.length === 0 && wrongSubject.length === 0,
+      `every authored plan is measured by the browser walk at its own subject, with the figure its page displays (${planned.length} plans; missing: ${missing.join(", ") || "none"}; not planned: ${extra.join(", ") || "none"}; mismatched: ${mismatched.join("; ") || "none"}; wrong subject: ${wrongSubject.join("; ") || "none"})`);
+
+    // THE FLOW CATALOGUE AND THE BROWSER LIST ARE ONE CLAIM, NOT TWO.
+    // `LESSON_FIGURES` can hold a flow entry that never reaches a plan (the
+    // photosynthesis overlay was silently ignored because that plan already had
+    // an axes figure), while the walk's hand-written list can omit one and still
+    // report 32/32. Both are data beside the data, so compare them to the plan
+    // that actually renders: a flow figure must be the plan's figure and must be
+    // walked.
+    const flowAt = walkSrc.indexOf("const FLOW_FIGURED = [");
+    const flowEnd = flowAt === -1 ? -1 : walkSrc.indexOf("\n];", flowAt);
+    const flowSrc = flowAt !== -1 && flowEnd !== -1 ? walkSrc.slice(flowAt, flowEnd) : "";
+    const moreAt = walkSrc.indexOf("const MORE_FIGURED = [");
+    const moreEnd = moreAt === -1 ? -1 : walkSrc.indexOf("\n];", moreAt);
+    const moreSrc = moreAt !== -1 && moreEnd !== -1 ? walkSrc.slice(moreAt, moreEnd) : "";
+    const flowed = [...flowSrc.matchAll(/\["([a-z0-9-]+)", "(computing|biology)"\]/g)].map((m) => m[1]);
+    const mored = [...moreSrc.matchAll(/\["([a-z0-9-]+)", "([a-z-]+)"\]/g)]
+      .filter((m) => m[2] === "flow")
+      .map((m) => m[1]);
+    const walkedFlow = [...new Set([...flowed, ...mored])].sort();
+    const supplemental = require("../.verify/lesson-plans-supplemental.js");
+    const cataloguedFlow = Object.entries(supplemental.LESSON_FIGURES)
+      .filter(([, figure]) => figure.spec.kind === "flow")
+      .map(([id]) => id)
+      .sort();
+    const undisplayedFlow = cataloguedFlow.filter((id) => rp.planFor(id)?.figure?.spec.kind !== "flow");
+    const unwalkedFlow = cataloguedFlow.filter((id) => !walkedFlow.includes(id));
+    const ghostFlow = walkedFlow.filter((id) => !cataloguedFlow.includes(id));
+    ok(cataloguedFlow.length > 0 && undisplayedFlow.length === 0 && unwalkedFlow.length === 0 && ghostFlow.length === 0,
+      `every flow figure in the catalogue is displayed and walked (${cataloguedFlow.length} catalogued, ${walkedFlow.length} walked; undisplayed: ${undisplayedFlow.join(", ") || "none"}; unwalked: ${unwalkedFlow.join(", ") || "none"}; ghost: ${ghostFlow.join(", ") || "none"})`);
+
+    // EVERY CATALOGUED FIGURE IS A KIND THE RENDERER KNOWS, CARRIES A REAL
+    // CAPTION, AND IS THE FIGURE ITS PLAN ACTUALLY DISPLAYS. The older gate
+    // above checked only pilot plans; this covers the 35 supplemental maths and
+    // science entries as well, so a caption or kind cannot rot outside the
+    // pilot set.
+    const cataloguedFigures = Object.entries(supplemental.LESSON_FIGURES);
+    const badCatalogued = cataloguedFigures.filter(([, figure]) => {
+      const words = String(figure.caption).split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).length;
+      return !figs.FIGURE_KINDS.includes(figure.spec.kind) || words < 25;
+    }).map(([id]) => id);
+    const undisplayedFigures = cataloguedFigures
+      .filter(([id, figure]) => rp.planFor(id)?.figure?.spec.kind !== figure.spec.kind)
+      .map(([id]) => id);
+    ok(badCatalogued.length === 0 && undisplayedFigures.length === 0,
+      `every catalogued figure is a known, captioned kind and is the figure its plan displays (${cataloguedFigures.length} figures; bad: ${badCatalogued.join(", ") || "none"}; undisplayed: ${undisplayedFigures.join(", ") || "none"})`);
+
+    // A FIGURE THAT DRAWS THE WRONG RELATIONSHIP PASSES EVERY LABEL CHECK.
+    // These four were caught in review: a truth table with two Fs, a triangle
+    // whose labelled hypotenuse was not the hypotenuse, a circle with one
+    // diagonal while the caption claimed both, and a base conversion that
+    // skipped the division producing its leading digit. Assert the content,
+    // not only the geometry.
+    const truthBad = [];
+    const truthTable = supplemental.LESSON_FIGURES["logic-maths"]?.spec;
+    if (!truthTable || truthTable.kind !== "rectangle" || truthTable.cellLabels?.join(",") !== "T,T,F,T") {
+      truthBad.push("logic-maths truth table is not T,T,F,T");
+    }
+    const identity = supplemental.LESSON_FIGURES["trig-identity"]?.spec;
+    const identityLines = identity?.kind === "axes" ? identity.lines : [];
+    const legAt = (label) => identityLines.find((line) => line.label === label);
+    const cos = legAt("cos θ");
+    const sin = legAt("sin θ");
+    const hyp = legAt("1");
+    const length = (line) => line ? Math.hypot(line.to[0] - line.from[0], line.to[1] - line.from[1]) : 0;
+    const identitySides = [length(cos), length(sin), length(hyp)];
+    if (!cos || !sin || !hyp || Math.abs(identitySides[0] ** 2 + identitySides[1] ** 2 - identitySides[2] ** 2) > 1e-9) {
+      truthBad.push("trig-identity legs do not square to its hypotenuse");
+    }
+    const cyclic = supplemental.LESSON_FIGURES["circle-geometry-adv"];
+    const cyclicChords = cyclic?.spec.kind === "circle" ? cyclic.spec.chords.map((chord) => chord.join("-")) : [];
+    if (!cyclicChords.includes("0-2") || !cyclicChords.includes("1-3")) truthBad.push("circle-geometry-adv does not draw both diagonals");
+    if (/tangent/i.test(cyclic?.caption || "")) truthBad.push("circle-geometry-adv caption claims a tangent it does not draw");
+    const bases = supplemental.LESSON_FIGURES["number-bases"]?.spec;
+    const repeat = bases?.kind === "flow" ? bases.nodes.find((node) => node.id === "repeat") : null;
+    if (!repeat?.detail?.includes("1 ÷ 2 = 0 r 1")) truthBad.push("number-bases does not show the division that produces its leading 1");
+    const bounds = supplemental.LESSON_FIGURES["bounds"]?.spec;
+    const boundPoints = bounds?.kind === "axes" ? bounds.points : [];
+    const lower = boundPoints.find((point) => point.at[0] === 4.5);
+    const upper = boundPoints.find((point) => point.at[0] === 5.5);
+    if (!lower || lower.open || !upper?.open) truthBad.push("bounds does not mark the included lower and excluded upper endpoint");
+    const angleSpec = supplemental.LESSON_FIGURES["angles-lines"]?.spec;
+    const angleLine = angleSpec?.kind === "axes" ? angleSpec.lines.find((line) => line.label === "transversal") : null;
+    const drawnAngle = angleLine ? Math.round(Math.atan2(angleLine.to[1] - angleLine.from[1], angleLine.to[0] - angleLine.from[0]) * 180 / Math.PI) : 0;
+    const angleLabels = angleSpec?.kind === "axes" ? angleSpec.points.map((point) => point.label) : [];
+    if (drawnAngle !== 45 || angleLabels.join(",") !== "45°,45°") truthBad.push(`angles-lines draws ${drawnAngle}° but labels ${angleLabels.join(",") || "nothing"}`);
+    const light = supplemental.LESSON_FIGURES["light-optics"]?.spec;
+    const lightLines = light?.kind === "axes" ? light.lines : [];
+    if (!lightLines.some((line) => line.label === "boundary")) truthBad.push("light-optics does not draw the boundary its caption names");
+    if (!/boundary/i.test(supplemental.LESSON_FIGURES["light-optics"]?.caption || "")) truthBad.push("light-optics caption does not name its boundary");
+    const bearing = supplemental.LESSON_FIGURES["bearings"]?.spec;
+    const north = bearing?.kind === "axes" ? bearing.lines.find((line) => line.label === "N") : null;
+    if (!north || north.from[0] !== 1 || north.from[1] !== 1) truthBad.push("bearings' north arrow is not attached to the start point");
+    const magnet = supplemental.LESSON_FIGURES["magnetism"];
+    if (/spacing shows/i.test(magnet?.caption || "")) truthBad.push("magnetism claims line spacing shows strength without spacing the lines");
+    const theoremCircle = supplemental.LESSON_FIGURES["circle-theorems"]?.spec;
+    const theoremAngles = theoremCircle?.kind === "circle" ? theoremCircle.angles ?? [] : [];
+    if (theoremAngles.length !== 2 || theoremAngles.map((angle) => angle.label).join(",") !== "2θ,θ") {
+      truthBad.push("circle-theorems does not mark the central and circumference angles");
+    }
+    const sineRule = supplemental.LESSON_FIGURES["trig-rule"]?.spec;
+    if (sineRule?.kind === "axes" && sineRule.lines.some((line) => line.labelAt !== "middle")) {
+      truthBad.push("trig-rule prints a side label at a vertex instead of on the side");
+    }
+    ok(truthBad.length === 0, `the figure content says what its caption says (${truthBad.join("; ") || "eleven reviewed figures"})`);
+
+    // A BACK EDGE MUST NOT TRAVEL THROUGH A NODE, whichever column it leaves.
+    // The old layout always used the left margin, which is why moving `found`
+    // was needed to fix `algorithms-search`; the next flow would have had the
+    // same defect. The layout now tries both margins and rejects a route that
+    // crosses a node, and every authored flow is measured here so a new one
+    // cannot choose the same wrong lane. Detail lines are checked too: the node
+    // height counts them and the renderer used to print only the raw string.
+    const flowGeometryBad = [];
+    for (const [id, figure] of Object.entries(supplemental.LESSON_FIGURES)) {
+      if (figure.spec.kind !== "flow") continue;
+      const layout = figs.flowLayout(figure.spec);
+      for (const node of layout.nodes) {
+        if (node.detail && node.detailLines.length === 0) flowGeometryBad.push(`${id}:${node.id} detail has no lines`);
+        if (node.detailLines.length > 0 && node.h < 22 + node.lines.length * 13 + node.detailLines.length * 13) {
+          flowGeometryBad.push(`${id}:${node.id} height does not fit its lines`);
+        }
+      }
+      for (const edge of layout.edges) {
+        const from = layout.nodes.find((node) => node.id === edge.from);
+        const to = layout.nodes.find((node) => node.id === edge.to);
+        if (!from || !to) continue;
+        const nums = [...edge.path.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+        const points = [];
+        for (let i = 0; i + 1 < nums.length; i += 2) points.push([nums[i], nums[i + 1]]);
+        const first = points[0];
+        const last = points[points.length - 1];
+        if (to.row === from.row) {
+          // A SIDE-BY-SIDE BRANCH MUST BE HORIZONTAL. `loops` used to draw the
+          // `no` edge from the bottom of the decision up to the top of its
+          // neighbour, which looked like progress backward in the loop.
+          if (points.some((point) => Math.abs(point[1] - first[1]) > 0.01)) {
+            flowGeometryBad.push(`${id}:${edge.from}->${edge.to} same-row edge moves vertically`);
+          }
+          if (Math.sign(last[0] - first[0]) !== Math.sign(to.x - from.x)) {
+            flowGeometryBad.push(`${id}:${edge.from}->${edge.to} same-row edge points the wrong way`);
+          }
+        } else if (to.y > from.y && last[1] <= first[1]) {
+          flowGeometryBad.push(`${id}:${edge.from}->${edge.to} downward edge does not go down`);
+        } else if (to.y < from.y && last[1] >= first[1]) {
+          flowGeometryBad.push(`${id}:${edge.from}->${edge.to} back edge does not go back up`);
+        }
+        for (let i = 0; i + 3 < nums.length; i += 2) {
+          const [ax, ay, bx, by] = [nums[i], nums[i + 1], nums[i + 2], nums[i + 3]];
+          for (const node of layout.nodes) {
+            if (node === from || node === to) continue;
+            // Touching a boundary is not crossing through the box: a diagonal
+            // branch legitimately leaves a row and skims the next box's top
+            // edge. Only an interior overlap would put a line through a label.
+            const minX = Math.min(ax, bx), maxX = Math.max(ax, bx);
+            const minY = Math.min(ay, by), maxY = Math.max(ay, by);
+            if (maxX > node.x && minX < node.x + node.w && maxY > node.y && minY < node.y + node.h) {
+              flowGeometryBad.push(`${id}:${edge.from}->${edge.to} crosses ${node.id}`);
+            }
+          }
+        }
+      }
+    }
+    ok(flowGeometryBad.length === 0,
+      `every flow edge points the right way, avoids every node and fits its detail lines (${flowGeometryBad.length ? flowGeometryBad.slice(0, 5).join("; ") : "32 flows clean"})`);
+
+    // THE FOUR SHAPES WHOSE GEOMETRY IS THE CLAIM.
+    // A distribution whose tallest bar is not the largest count, a hierarchy
+    // whose connectors do not reach their branches, a circle whose points drift
+    // off the rim and a wave whose amplitude is not the one it reports are all
+    // drawings that look plausible in a screenshot and teach the wrong fact.
+    const dist = figs.distributionLayout({
+      kind: "distribution",
+      bins: [{ label: "a", count: 1 }, { label: "b", count: 4 }, { label: "c", count: 0, highlight: true }],
+      markers: [{ at: 0.5, label: "mean" }],
+    });
+    ok(Math.abs(dist.bars[1].h - dist.bars[0].h * 4) < 0.01 && dist.bars[2].h === 0,
+      "a distribution's bar heights are its counts, and an empty bin is a zero-height bar rather than a missing one");
+    ok(dist.markers[0].x > dist.bars[0].x && dist.markers[0].x < dist.bars[1].x,
+      "and a marker is placed in bar-index space between the bins it describes");
+
+    const hier = figs.hierarchyLayout({
+      kind: "hierarchy", root: "whole",
+      branches: [{ label: "one", detail: "first part" }, { label: "two" }, { label: "three" }],
+      outcome: "what the parts produce",
+    });
+    ok(hier.connectors.length === 6,
+      `a hierarchy draws one connector from the whole to each part and one from each part to the outcome (${hier.connectors.length})`);
+    ok(hier.branches.every((branch, i) => i === 0 || branch.x > hier.branches[i - 1].x + hier.branches[i - 1].w),
+      "the branches are side by side rather than stacked like steps");
+    ok(hier.connectors.every((line) => line.y1 <= line.y2 && Number.isFinite(line.x1) && Number.isFinite(line.y2)),
+      "every hierarchy connector actually runs from its parent down to its child");
+
+    const circ = figs.circleLayout({
+      kind: "circle",
+      points: [{ angle: 0, label: "A" }, { angle: 90, label: "B" }, { angle: 180, label: "C" }],
+      chords: [[0, 1], [1, 2]], radii: [0],
+    });
+    ok(circ.points.every((point) => Math.abs(Math.hypot(point.x - circ.cx, point.y - circ.cy) - circ.r) < 0.01),
+      "every named point on a circle sits on the rim, not near it");
+    ok(circ.chords.length === 2 && circ.radii.length === 1 && circ.radii[0].x1 === circ.cx,
+      "chords join two rim points and a radius starts at the centre");
+
+    const wave = figs.waveLayout({ kind: "wave", cycles: 2, amplitude: 40, markers: [{ at: 0.5, label: "halfway" }], spans: [{ from: 0.125, to: 0.625, label: "one wavelength" }] });
+    const ys = [...wave.paths[0].d.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => Number(m[0])).filter((_, i) => i % 2 === 1);
+    ok(Math.abs(Math.min(...ys) - (wave.mid - wave.amplitude)) < 0.5 && Math.abs(Math.max(...ys) - (wave.mid + wave.amplitude)) < 0.5,
+      "a wave's drawn peaks and troughs are its stated amplitude either side of the middle");
+    ok(wave.markers[0].x === wave.left + (wave.right - wave.left) / 2,
+      "and a wave marker lands at the fraction of the axis it names");
+    ok(wave.spans.length === 1 && wave.spans[0].x2 > wave.spans[0].x1 && wave.spans[0].x2 - wave.spans[0].x1 === (wave.right - wave.left) / 2,
+      "a wavelength span is drawn between the two peaks it names, not as a single tick");
+
+    const staticSrc = fs.readFileSync("docs/app.js", "utf8");
+    const staticMissing = ["distribution", "hierarchy", "circle", "wave"].filter((kind) => !staticSrc.includes(`function ${kind}Svg`));
+    ok(staticMissing.length === 0,
+      `the static twin draws the same four shapes (missing: ${staticMissing.join(",") || "none"})`);
 
     // AND EVERY AUTHORED LESSON, not only every plan. The FIGURED list was
     // treated as the whole browser set, but it measures plan drawings; a lesson
@@ -17835,15 +18165,20 @@ console.log("▸ Every door that costs money or CPU names its bound");
     // lessons were never loaded. This assertion makes the contract list the
     // denominator it claims to be: a new authored lesson with no walk row fails
     // here, naming the lesson, before a browser report can call the subset complete.
-    const authored = require("../.verify/lessons/authored/index.js");
     const authoredIds = authored.AUTHORED_LESSONS.map((lesson) => lesson.conceptId).sort();
-    const contractRows = new Set(
-      [...walkSrc.matchAll(/^\s*\{ concept: "([a-z0-9-]+)", subject: "[a-z]+" \},/gm)].map((m) => m[1]),
-    );
-    const unwalkedAuthored = authoredIds.filter((id) => !contractRows.has(id));
-    const ungovernedRows = [...contractRows].filter((id) => !authoredIds.includes(id));
-    ok(unwalkedAuthored.length === 0 && ungovernedRows.length === 0,
-      `every authored lesson is in the browser walk's contract (${authoredIds.length} authored; missing: ${unwalkedAuthored.join(", ") || "none"}; not authored: ${ungovernedRows.join(", ") || "none"})`);
+    const walkContractList = [...walkSrc.matchAll(/^\s*\{ concept: "([a-z0-9-]+)", subject: "([a-z]+)" \},/gm)];
+    const walkContractRows = new Set(walkContractList.map((m) => m[1]));
+    const unwalkedAuthored = authoredIds.filter((id) => !walkContractRows.has(id));
+    const ungovernedRows = [...walkContractRows].filter((id) => !authoredIds.includes(id));
+    // AND THE SUBJECT IT OPENS. The walk's route is /learn/<subject>/<concept>; a
+    // row with the right concept and the wrong subject opens a 404, which once
+    // read as "Concept not found" and cost a run before anyone suspected the
+    // list. Names alone cannot catch that.
+    const wrongWalkSubject = walkContractList
+      .filter((m) => authoredSubjects.has(m[1]) && authoredSubjects.get(m[1]) !== m[2])
+      .map((m) => `${m[1]}: walk says ${m[2]}, lesson is ${authoredSubjects.get(m[1])}`);
+    ok(unwalkedAuthored.length === 0 && ungovernedRows.length === 0 && wrongWalkSubject.length === 0,
+      `every authored lesson is in the browser walk's contract at its own subject (${authoredIds.length} authored; missing: ${unwalkedAuthored.join(", ") || "none"}; not authored: ${ungovernedRows.join(", ") || "none"}; wrong subject: ${wrongWalkSubject.join("; ") || "none"})`);
   }
   // THE PICTURE AND THE PARAGRAPH MUST AGREE about the example they teach.
   const negFig = rp.planFor("negatives").figure;
@@ -17978,23 +18313,39 @@ console.log("▸ Every door that costs money or CPU names its bound");
 
   // 6 · THE LESSON ACTUALLY RENDERS IT, WITH ITS CAPTION.
   const figPage = fs.readFileSync("app/learn/[subject]/[concept]/page.tsx", "utf8");
-  ok(/import \{ FigureGraphic \} from "@\/components\/question-figure"/.test(figPage),
-    "the concept page draws figures with the one renderer the question surfaces use");
-  ok(/\{plan\?\.figure && \(/.test(figPage) && /<FigureGraphic spec=\{plan\.figure\.spec\} \/>/.test(figPage),
-    "the figure is conditional and drawn from the plan's own spec");
+  const figPublic = fs.readFileSync("app/concepts/[concept]/page.tsx", "utf8");
+  const figBlock = fs.readFileSync("components/lesson-plan-figure.tsx", "utf8");
+  ok(/import \{ LessonPlanFigure \} from "@\/components\/lesson-plan-figure"/.test(figPage) &&
+    /import \{ LessonPlanFigure \} from "@\/components\/lesson-plan-figure"/.test(figPublic),
+    "both lesson routes use the one shared plan-figure block");
+  ok(figPage.includes("block.figure?.spec.kind === plan.figure?.spec.kind") &&
+    /<LessonPlanFigure spec=\{plan\.figure\.spec\} caption=\{plan\.figure\.caption\} \/>/.test(figPage),
+    "the interactive figure yields only to an authored drawing of the SAME kind, and uses the plan's own spec");
+  ok(figPublic.includes("block.figure?.spec.kind === plan.figure?.spec.kind") &&
+    /<LessonPlanFigure spec=\{plan\.figure\.spec\} caption=\{plan\.figure\.caption\} \/>/.test(figPublic),
+    "the public figure yields only to an authored drawing of the same kind, and uses the same spec");
   // A FIGURE INSIDE A FIGURE. The lesson already has a `<figure>` of its own
   // (with a figcaption that is part of the teaching), so using the question's
   // WRAPPED component here produced `figure > figure` — the caption belonging to
   // the outer one and the inner one holding nothing of its own.
-  ok(!/QuestionFigure/.test(figPage),
-    "and it uses the bare graphic, not the question's wrapper — a figure inside a figure leaves its caption belonging to neither");
-  ok(/<figcaption[^>]*>\{plan\.figure\.caption\}<\/figcaption>/.test(figPage),
+  ok(!/QuestionFigure/.test(figBlock),
+    "and the shared block uses the bare graphic, not the question's wrapper");
+  ok(/import \{ FigureGraphic \} from "@\/components\/question-figure"/.test(figBlock) && /<FigureGraphic spec=\{spec\} \/>/.test(figBlock),
+    "it draws with the one renderer the question surfaces use, from the plan's spec");
+  ok(/<figcaption[^>]*>\{caption\}<\/figcaption>/.test(figBlock),
     "and the caption is on the screen, because the SVG itself is aria-hidden");
   const figCss = fs.readFileSync("app/globals.css", "utf8");
   ok(/\.lesson-figure \{/.test(figCss) && /\.lesson-figure svg \{/.test(figCss),
     "the lesson figure has its own reading-width frame and a fluid svg rule");
-  ok(/if \(spec\.curve\)/.test(svgSrc) && /parabolaLayout/.test(svgSrc) && /if \(spec\.gradient\)/.test(svgSrc) && /gradientLayout/.test(svgSrc),
-    "the renderer draws both new fields, from the computed layouts rather than from a hand-written path that could disagree with its own numbers");
+  // THE ARITHMETIC MOVED TO ONE OWNER (`lib/figures.ts#axesLayout`), so the
+  // claim follows it: the renderer must call the layout, and the layout must
+  // build the curve and gradient from parabolaLayout/gradientLayout rather than
+  // from a hand-written path that could disagree with its own numbers.
+  const figuresSrc = fs.readFileSync("lib/figures.ts", "utf8");
+  ok(/const L = axesLayout\(spec\)/.test(svgSrc) && /export function axesLayout/.test(figuresSrc) &&
+     /if \(spec\.curve\)/.test(figuresSrc) && /parabolaLayout/.test(figuresSrc) &&
+     /if \(spec\.gradient\)/.test(figuresSrc) && /gradientLayout/.test(figuresSrc),
+    "the renderer draws a curve and a gradient through axesLayout, which computes them from parabolaLayout/gradientLayout rather than from a hand-written path");
   ok(/export function FigureGraphic/.test(svgSrc) && /<figure className="qfigure" data-figure=\{spec\.kind\}>/.test(svgSrc),
     "one drawing, two wrappers: the question keeps its own frame and the lesson supplies its own");
 
@@ -18848,6 +19199,57 @@ console.log("▸ Authored lessons meet the lesson contract");
     `the catalogue counts authored lessons from the contract, not from plans (${catalogue.totals.authored})`);
   ok(catalogue.concepts.every((c) => c.lesson !== null || c.status === "outline" || c.status === "metadata_only"),
     "and every concept without an authored lesson is reported as outline or metadata_only");
+  // AND EVERY AUTHORED LESSON HAS A PUBLIC DOOR. The public hub is drawn from
+  // the authored registry, not from plan provenance: a plan is a teaching note,
+  // while an authored lesson is the thing a no-account learner can read. A
+  // hand-picked page list is how this shrank to 24 concepts once; comparing the
+  // two registries here is what stops the next edit doing it silently.
+  const publicDoor = require("../.verify/public-lessons.js");
+  ok(publicDoor.PUBLIC_LESSON_IDS.length === lessons.length,
+    `every authored lesson has a public page (${publicDoor.PUBLIC_LESSON_IDS.length} of ${lessons.length})`);
+  ok(publicDoor.publicLessons().length === lessons.length,
+    `and the hub lists every one of them, in teaching order (${publicDoor.publicLessons().length})`);
+  ok(publicDoor.hasPublicLesson("quadratics") && publicDoor.hasPublicLesson("place-value"),
+    "the door includes a fully authored concept that had no hand-written plan");
+  const publicPath = publicDoor.publicLessonPath("place-value");
+  ok(publicPath?.next?.id === "addition" && publicPath?.previous === null && publicPath?.route === true,
+    `the public path starts at place value and continues to addition (${publicPath?.next?.id ?? "none"})`);
+  const routeStep = publicDoor.publicLessonPath("averages");
+  ok(routeStep?.next?.id === "forces-basics" && routeStep?.route === true,
+    `a route lesson's next step is the route's next step, not the subject's genome order (${routeStep?.next?.id ?? "none"})`);
+
+  // A PUBLIC LESSON IS THE WHOLE LESSON. The public page used to render only
+  // `AuthoredLessonReading` — objectives, prior check, representations,
+  // misconceptions, practice and assessment — while the introduction,
+  // explanation and worked examples lived in /learn. Every content gate passed
+  // because the registry has them; a learner got a fragment. These pins are
+  // deliberately source-level: the page is a server component and the suite has
+  // no DOM, but a missing block is exactly what a future edit would remove.
+  const publicPageSource = fs.readFileSync("app/concepts/[concept]/page.tsx", "utf8");
+  const teachingSource = fs.readFileSync("components/authored-lesson-teaching.tsx", "utf8");
+  ok(/learnerId=\{null\}[\s\S]{0,80}?complete/.test(publicPageSource) &&
+    teachingSource.includes("introduction.hook") &&
+    teachingSource.includes("explanation.map") &&
+    teachingSource.includes("workedExamples.map") &&
+    teachingSource.includes("accessibility.map"),
+    "the public lesson renders the complete authored teaching, not only the second half");
+
+  // THE CODE RUNNER MUST BE FRAMEABLE BY ITS OWN ORIGIN, AND NOTHING ELSE MAY
+  // BE. The global DENY policy silently blocked `public/code-runner.html`, so
+  // every code lab answered "the Python runtime has not loaded" — a shipped
+  // subject area with a dead control. The exception is one document and stays
+  // same-origin; every other route keeps DENY.
+  const nextConfigSource = fs.readFileSync("next.config.mjs", "utf8");
+  const codeLabSource = fs.readFileSync("components/code-lab.tsx", "utf8");
+  ok(codeLabSource.includes('src="/code-runner.html"') &&
+    nextConfigSource.includes('source: "/code-runner.html"') &&
+    nextConfigSource.includes('value: "SAMEORIGIN"') &&
+    nextConfigSource.includes("frame-ancestors 'self'"),
+    "the sandboxed code runner may be framed by this origin, so its labs run");
+  ok(nextConfigSource.includes('value: "DENY"') &&
+    nextConfigSource.includes("frame-ancestors 'none'"),
+    "every other route still refuses framing");
+
   const nonzero = catalogue.totals.byStatus;
   ok((nonzero.published ?? 0) === 0 && (nonzero.learner_tested ?? 0) === 0 && (nonzero.educator_reviewed ?? 0) === 0,
     `no concept is claimed as reviewed, tested or published (${JSON.stringify({ published: nonzero.published ?? 0, learner_tested: nonzero.learner_tested ?? 0, educator_reviewed: nonzero.educator_reviewed ?? 0 })})`);
@@ -19529,8 +19931,8 @@ console.log("▸ The Number checkpoint uses unseen items and never ships their k
     const wrong = teaching.predictionVerdict(sample, wrongId);
     ok(right.correct && !wrong.correct,
       "the prediction's marked answer is the only id that comes back correct");
-    ok(/tempting answer/.test(wrong.sentence) && /built to show/.test(right.sentence),
-      "a wrong prediction is named as the tempting answer and then taught, not just marked wrong");
+    ok(/common trap|tempting answer/.test(wrong.sentence) && /You predicted what the model shows/.test(right.sentence),
+      "a wrong prediction is named as the trap it is and then taught in learner-centred words, not just marked wrong");
     ok(choiceFrames.length >= 5 && describeFrames.length >= 2,
       `not every prediction is a multiple choice: ${choiceFrames.length} choice frames and ${describeFrames.length} describe frames, because some subjects need the learner's own words`);
     ok(describeFrames.every((t) => teaching.predictionVerdict(t, "anything") === null),
@@ -20013,6 +20415,30 @@ console.log("▸ The Number checkpoint uses unseen items and never ships their k
   const year8Gcse = specs.servingCourseFor(gb("Year 8"), "maths");
   ok(!year8Gcse.ok && year8Gcse.reason === "incomplete" && year8Gcse.missing.includes("spec") && year8Gcse.resolution.stage?.id === "gb-ks3",
     "England Year 8 WITH an explicit GCSE is refused as outside that qualification's years, not silently placed in KS3");
+}
+
+console.log("▸ A guest may practise without inventing a course");
+{
+  // The wedge's profile has no course because it never claimed one. The
+  // serving door exempts exactly that state, and nothing else: an enrolled
+  // learner, a named qualification, or even an empty course entry re-enters the
+  // ordinary gate. This is the narrow shape that keeps the public `/try` link
+  // working without serving a fallback tier to somebody who chose one.
+  const lp = require("../.verify/learner-profile.js");
+  const base = {
+    id: "prof_guest", handle: "anon", country: "XX", language: "en",
+    birthYear: null, subjects: ["maths"], createdAt: 0,
+  };
+  ok(lp.isGuestPracticeProfile(base),
+    "a course-less anonymous practice profile is a guest, not an unfinished course");
+  ok(!lp.isGuestPracticeProfile({ ...base, onboardedAt: 1 }),
+    "once the guest enrols, the ordinary serving gate applies");
+  ok(!lp.isGuestPracticeProfile({ ...base, spec: "uk-gcse" }),
+    "a named qualification is never exempt, even on a profile called anon");
+  ok(!lp.isGuestPracticeProfile({ ...base, subjectCourses: { maths: { spec: "uk-gcse" } } }),
+    "a per-subject course is never exempt, even when its tier is missing");
+  ok(!lp.isGuestPracticeProfile({ ...base, handle: "student" }),
+    "a learner who did not come through the anonymous path is not exempt");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

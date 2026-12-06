@@ -10,7 +10,10 @@ import {
 import { activeStorage } from "@/lib/server/storage-file";
 import { mintProfileSecret, newProfileState, publicProfileState } from "@/lib/server/store";
 import type { ProfileState, SubjectId } from "@/lib/types";
-import { hit, SIGNUP_PER_ADDRESS } from "@/lib/server/rate-limit";
+import {
+  hit, PROFILE_CREATE_PER_PROCESS, PROFILE_CREATE_PROCESS_KEY, SIGNUP_PER_ADDRESS,
+} from "@/lib/server/rate-limit";
+import { secretEquals } from "@/lib/server/capability";
 import { ingressFor } from "@/lib/server/client-address";
 import { tooManyAttempts, untrustedIngress } from "@/lib/server/limits";
 import { readBody, sessionTokenFor, str, withSession } from "../_shared";
@@ -83,8 +86,12 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (claim && typeof claim.profileId === "string") {
     const candidate = await storage.getProfile(claim.profileId);
     // A profile with no secret yet binds the first one presented; otherwise the
-    // presented secret must match — a profile id alone is never enough.
-    const proven = candidate && (!candidate.secret || candidate.secret === claim.secret);
+    // presented secret must match — a profile id alone is never enough. Compared
+    // in constant time, like every other credential comparison in the app.
+    const presented = typeof claim.secret === "string" ? claim.secret : "";
+    const proven = candidate
+      ? !candidate.secret || (presented.length > 0 && secretEquals(candidate.secret, presented))
+      : false;
     // PROVEN IS NOT THE SAME AS UNCLAIMED. A device that holds a session always
     // holds the profile's secret, so the test above passes for a profile another
     // account already owns: the second account was bound to the first's learner
@@ -97,6 +104,13 @@ export async function POST(req: Request): Promise<NextResponse> {
   // 2. Otherwise a brand-new learner profile is created alongside the account,
   //    so an account is never a login with nowhere to put the learning.
   if (!state) {
+    // A NEW PROFILE IS CREATED HERE TOO, so sign-up spends the SAME process
+    // budget as POST /api/profile. Without this the bound is decorative: an
+    // attacker who fills the anonymous door simply moves to this one, and each
+    // sign-up also rewrites the whole profiles file. The claimed-profile branch
+    // above adopts an existing record and creates nothing, so it is not counted.
+    const createGate = hit(PROFILE_CREATE_PROCESS_KEY, PROFILE_CREATE_PER_PROCESS);
+    if (!createGate.allowed) return tooManyAttempts(createGate.retryAfterSec);
     const language = str(body.language).slice(0, 8) || "en";
     const country = /^[A-Z]{2}$/.test(str(body.country)) ? str(body.country) : "XX";
     const subjects = Array.isArray(body.subjects)

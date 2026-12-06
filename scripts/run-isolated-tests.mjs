@@ -38,6 +38,7 @@ import {
   diffFingerprints,
   fingerprint,
 } from "./test-isolation.mjs";
+import { restoreGenerated, snapshotGenerated } from "./generated-files.mjs";
 
 const SUITES = {
   e2e: { script: "scripts/e2e-api.mjs", label: "API end-to-end" },
@@ -59,8 +60,28 @@ if (unknown.length > 0) {
 
 const DIST = path.join(REPO, ".next-test");
 const DIST_COMPLETE = path.join(DIST, ".openmind-run-complete");
+// next dev rewrites the TRACKED next-env.d.ts to name this run's dist types.
+// Snapshot before it starts, stop the server, then put the tree back: a test
+// runner must not leave the checkout pointing at a cache it later discards.
+const generatedBefore = snapshotGenerated(REPO);
+let generatedRestored = false;
+const restoreGeneratedFiles = () => {
+  if (generatedRestored) return true;
+  const { restoredAll, changed } = restoreGenerated(generatedBefore, REPO);
+  generatedRestored = true;
+  if (changed.length > 0) console.log(`  generated files: restored ${changed.join(", ")}`);
+  if (!restoredAll) console.error("  generated files: COULD NOT RESTORE the tree it found");
+  return restoredAll;
+};
 // Only ever the runner's own cache directory, resolved inside the repository.
 if (path.dirname(DIST) !== REPO || path.basename(DIST) !== ".next-test") throw new Error("refusing to delete an unexpected path");
+// NEXT_DIST_DIR IS A DIRECTORY NAME, NOT A PATH. next.config.mjs hands it to
+// Next's `distDir`, and Next JOINS it to the project root: an absolute value
+// became `<repo>/Users/.../NON PROFIT/.next-test`, a second 511 MB cache the
+// runner never cleaned up because it was looking at the one it thought it
+// created. Pass the relative name the config documents.
+const DIST_NAME = path.relative(REPO, DIST);
+if (DIST_NAME !== ".next-test") throw new Error(`unexpected dist directory name: ${DIST_NAME}`);
 
 // A DEV BUILD CACHE KILLED MID-WRITE IS THE "Loading…" FAILURE.
 // Measured: a run ended by the command timeout left `.next-test` half-written; the
@@ -105,7 +126,7 @@ const env = {
   UI_WALK_BASE: base,
   LESSON_WALK_BASE: base,
   OPENMIND_TEST_CONTENT_APPROVALS: "1", // fixture approvals: test processes only
-  NEXT_DIST_DIR: DIST,
+  NEXT_DIST_DIR: DIST_NAME,
   NODE_ENV: "development",
 };
 // A dev server must not inherit a production build's phase from the shell.
@@ -150,6 +171,30 @@ const stop = async () => {
   }
 };
 
+// ONE SHUTDOWN OWNER. Normal completion, a failed readiness gate, Ctrl-C, a
+// runner restart's SIGTERM and an unexpected exception all stop the server,
+// close the log, restore the tracked generated files and then exit. Leaving
+// next-env.d.ts pointing at `.next-test` after the cache is gone is the exact
+// dangling diff this runner used to create.
+let ending = false;
+const endRun = async (code, afterStop = null) => {
+  if (ending) return;
+  ending = true;
+  await stop();
+  log.end();
+  let finalCode = code;
+  if (afterStop) {
+    try {
+      finalCode = afterStop() ?? code;
+    } catch (error) {
+      console.error(`\n  shutdown check failed: ${error?.stack ?? error}`);
+      finalCode = 1;
+    }
+  }
+  const generatedOk = restoreGeneratedFiles();
+  process.exit(generatedOk ? finalCode : 3);
+};
+
 const tail = (n = 25) => {
   try {
     log.end();
@@ -163,10 +208,18 @@ const tail = (n = 25) => {
 const fail = async (message) => {
   console.error(`\nISOLATED RUN FAILED — ${message}\n`);
   console.error(tail());
-  await stop();
-  console.error(`\n  server log: ${logPath}`);
-  process.exit(1);
+  await endRun(1, () => console.error(`\n  server log: ${logPath}`));
 };
+
+const interrupted = (label, error = null) => {
+  console.error(`\nISOLATED RUN INTERRUPTED — ${label}`);
+  if (error) console.error(error?.stack ?? String(error));
+  void endRun(1);
+};
+process.once("SIGINT", () => interrupted("SIGINT"));
+process.once("SIGTERM", () => interrupted("SIGTERM"));
+process.once("uncaughtException", (error) => interrupted("uncaught exception", error));
+process.once("unhandledRejection", (error) => interrupted("unhandled rejection", error));
 
 // ── READINESS: a real 200 from /api/ready, bounded ──────────────────────────
 const deadline = Date.now() + 240_000;
@@ -233,41 +286,41 @@ for (const name of names) {
   if (code !== 0) break; // do not spend the next suite's minutes on a broken target
 }
 
-// ── STOP, THEN MEASURE ─────────────────────────────────────────────────────
-await stop();
-log.end();
-// Record that this cache was left in a complete state, so the next run may reuse
-// it. A run killed before this line is treated as dirty and discarded next time.
-try {
-  fs.mkdirSync(DIST, { recursive: true });
-  fs.writeFileSync(DIST_COMPLETE, `${new Date().toISOString()} ${runId}\n`);
-} catch {
-  // a cache we cannot mark is still a cache we can discard next time
-}
+// ── STOP, THEN MEASURE, THEN EXIT THROUGH THE ONE OWNER ────────────────────
+await endRun(0, () => {
+  // Record that this cache was left in a complete state, so the next run may
+  // reuse it. A run killed before this line is discarded next time.
+  try {
+    fs.mkdirSync(DIST, { recursive: true });
+    fs.writeFileSync(DIST_COMPLETE, `${new Date().toISOString()} ${runId}\n`);
+  } catch {
+    // a cache we cannot mark is still a cache we can discard next time
+  }
 
-const liveAfter = fingerprint(LIVE_STORE);
-const drift = diffFingerprints(liveBefore, liveAfter);
-const failures = results.filter((r) => r.code !== 0);
+  const liveAfter = fingerprint(LIVE_STORE);
+  const drift = diffFingerprints(liveBefore, liveAfter);
+  const failures = results.filter((r) => r.code !== 0);
 
-console.log("\n════ ISOLATED RUN SUMMARY ════");
-for (const r of results) console.log(`  ${r.code === 0 ? "✓" : "✗"} ${r.name.padEnd(7)} exit ${r.code}  (${r.seconds}s)`);
-const skipped = names.filter((n) => !results.some((r) => r.name === n));
-if (skipped.length > 0) console.log(`  · not run: ${skipped.join(", ")}`);
-console.log(`  live store: ${drift.length === 0 ? "unchanged" : `${drift.length} FILE(S) CHANGED`} (${Object.keys(liveAfter).length} files)`);
-for (const change of drift.slice(0, 20)) console.log(`      ${change.change.padEnd(9)} ${change.path}`);
+  console.log("\n════ ISOLATED RUN SUMMARY ════");
+  for (const r of results) console.log(`  ${r.code === 0 ? "✓" : "✗"} ${r.name.padEnd(7)} exit ${r.code}  (${r.seconds}s)`);
+  const skipped = names.filter((n) => !results.some((r) => r.name === n));
+  if (skipped.length > 0) console.log(`  · not run: ${skipped.join(", ")}`);
+  console.log(`  live store: ${drift.length === 0 ? "unchanged" : `${drift.length} FILE(S) CHANGED`} (${Object.keys(liveAfter).length} files)`);
+  for (const change of drift.slice(0, 20)) console.log(`      ${change.change.padEnd(9)} ${change.path}`);
 
-if (!keep) {
-  fs.rmSync(scratch, { recursive: true, force: true });
-  console.log(`  scratch store: discarded`);
-} else {
-  console.log(`  scratch store: kept at ${scratch}`);
-  console.log(`  server log:    ${logPath}`);
-}
+  if (!keep) {
+    fs.rmSync(scratch, { recursive: true, force: true });
+    console.log(`  scratch store: discarded`);
+  } else {
+    console.log(`  scratch store: kept at ${scratch}`);
+    console.log(`  server log:    ${logPath}`);
+  }
 
-if (drift.length > 0) {
-  console.error("\n  THE LIVE STORE CHANGED DURING AN ISOLATED RUN.");
-  console.error("  This is a data-integrity incident: preserve the store, run");
-  console.error("  `node scripts/reconcile-e2e-incident.mjs` against the backup, and report it.");
-  process.exit(3);
-}
-process.exit(failures.length > 0 ? 1 : 0);
+  if (drift.length > 0) {
+    console.error("\n  THE LIVE STORE CHANGED DURING AN ISOLATED RUN.");
+    console.error("  This is a data-integrity incident: preserve the store, run");
+    console.error("  `node scripts/reconcile-e2e-incident.mjs` against the backup, and report it.");
+    return 3;
+  }
+  return failures.length > 0 ? 1 : 0;
+});

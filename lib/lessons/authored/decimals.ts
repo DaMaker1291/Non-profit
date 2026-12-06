@@ -66,7 +66,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Two sprinters' times are printed as 10.9 seconds and 10.45 seconds. The second number has more digits, and the runner who recorded it won: 10.45 seconds is the faster time, because 45 hundredths is less than 9 tenths.",
+      "Two sprinters' times are printed as 10.9 seconds and 10.45 seconds. The time with more digits, 10.45, is the faster one: 45 hundredths is less than 9 tenths. Counting the digits would have told you the opposite.",
     why:
       "A decimal is not a whole number with a decoration on the end. It is the same row of columns place value already gave you, continued past the ones, and the point only marks where the ones column stops. Once that is clear, comparing decimals is comparing columns, and multiplying them is counting columns.",
   },
@@ -76,7 +76,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       heading: "The point marks where the ones end",
       paragraphs: [
         "Everything to the left of the point counts wholes: ones, tens, hundreds, each column ten times the one on its right. Everything to the right continues the same pattern in the other direction, so the first column past the point counts tenths, the next counts hundredths, and each is a tenth of the column to its left. A decimal number is therefore one row of columns, not two numbers joined by a dot.",
-        "That is why 0.3 is read as three tenths rather than as zero point three. The digit 3 sits in the tenths column, so it counts three of them, and three tenths is the same amount as the fraction three over ten. The digit has not changed its meaning from whole numbers: it is still a count. What changed is the size of the thing being counted.",
+        "That is why 0.3 can be read as three tenths, not just as “zero point three”: the name should say which column the digit occupies. The digit 3 sits in the tenths column, so it counts three of them, and three tenths is the same amount as the fraction three over ten. The digit has not changed its meaning from whole numbers: it is still a count. What changed is the size of the thing being counted.",
       ],
     },
     {
@@ -125,6 +125,23 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       notation: "0.09 — 0.10",
       caption:
         "Nine hundredths is to the left of ten hundredths. The digits 9 and 1 are misleading; the tenths column, 0 against 1, decides it.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: 0.08,
+          max: 0.11,
+          ticks: [
+            { value: 0.08, label: "0.08" },
+            { value: 0.11, label: "0.11" },
+          ],
+          marks: [
+            { value: 0.09, label: "0.09" },
+            { value: 0.10, label: "0.10" },
+          ],
+        },
+        caption:
+          "Nine hundredths sits one hundredth to the left of ten hundredths. The scale shows how small that gap is, even though 9 and 1 look far apart.",
+      },
     },
     {
       id: "r3",

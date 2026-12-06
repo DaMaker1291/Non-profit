@@ -51,22 +51,37 @@ export default function CodeLab({
   useEffect(() => {
     function onMessage(event: MessageEvent<RunnerMessage>) {
       if (event.source !== frame.current?.contentWindow) return;
+      // The sandbox deliberately omits allow-same-origin, so the frame has an
+      // OPAQUE origin and the browser reports it as "null". A message claiming
+      // the application's origin did not come from this sandbox; ignore it
+      // rather than treat it as a result. (The source check above is the primary
+      // boundary; this keeps the origin contract explicit and testable.)
+      if (event.origin !== "null") return;
       const data = event.data;
       if (!data || typeof data !== "object") return;
-      if (data.type === "ready") { setReady(true); return; }
+      if (data.type === "ready") {
+        setReady(true);
+        // A recreated frame is usable again; do not leave the previous timeout
+        // message on screen as if the new runner had failed too.
+        setStatus((current) => (current === "timeout" || current === "unavailable" ? "idle" : current));
+        setError((current) => (/ran for more than/.test(current) ? "" : current));
+        return;
+      }
       if (data.type === "error") {
         setReady(false);
         setStatus("unavailable");
-        setError(data.error);
+        setError(String(data.error ?? "The sandboxed runtime failed.").slice(0, 2000));
         return;
       }
       if (data.type === "result") {
         if (timer.current) window.clearTimeout(timer.current);
         timer.current = null;
-        const actual = normalizeOutput(data.stdout);
-        setStdout(data.stdout);
-        setStderr(data.stderr);
-        setError(data.error ?? "");
+        const stdout = String(data.stdout ?? "").slice(0, 30000);
+        const stderr = String(data.stderr ?? "").slice(0, 30000);
+        const actual = normalizeOutput(stdout);
+        setStdout(stdout);
+        setStderr(stderr);
+        setError(String(data.error ?? "").slice(0, 2000));
         setChecks(tests.map((test) => ({ name: test.name, pass: !data.error && actual === normalizeOutput(test.expectedStdout) })));
         setStatus("result");
       }
@@ -74,6 +89,12 @@ export default function CodeLab({
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [tests]);
+
+  // Greet every frame from an effect, not only from onLoad: this runs after the
+  // message listener above is attached, so the reply cannot be missed.
+  useEffect(() => {
+    frame.current?.contentWindow?.postMessage({ type: "ping" }, "*");
+  }, [generation]);
 
   useEffect(() => {
     const unavailable = window.setTimeout(() => {
@@ -154,6 +175,13 @@ export default function CodeLab({
         title="Sandboxed Python runner"
         src="/code-runner.html"
         sandbox="allow-scripts"
+        referrerPolicy="no-referrer"
+        // A one-shot ready message can race the parent's ref after a recreated
+        // frame. The load event asks the new frame to announce itself again.
+        onLoad={() => {
+          setReady(false);
+          frame.current?.contentWindow?.postMessage({ type: "ping" }, "*");
+        }}
         style={{ display: "none" }}
       />
       {(stdout || stderr || error) && (

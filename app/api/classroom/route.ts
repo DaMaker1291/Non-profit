@@ -73,7 +73,7 @@ export async function GET(req: Request): Promise<NextResponse> {
     }
 
     const availableConcepts = access.canControl && access.cls.subject
-      ? assignableConcepts(access.cls.subject, access.cls.specificationId ?? null).map((id) => ({
+      ? assignableConcepts(access.cls.subject, access.cls.specificationId ?? null, access.cls.levelId ?? null).map((id) => ({
         id,
         title: getConcept(id)?.title ?? id,
       }))
@@ -258,7 +258,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
     if (body.action === "publish") {
       if (!access.cls.subject) return json({ error: "class has no course" }, { status: 400 });
-      const allowed = assignableConcepts(access.cls.subject, access.cls.specificationId ?? null);
+      const allowed = assignableConcepts(access.cls.subject, access.cls.specificationId ?? null, access.cls.levelId ?? null);
       if (!body.conceptId || !allowed.includes(body.conceptId)) {
         return json({ error: "not yet approved for a live class" }, { status: 400 });
       }

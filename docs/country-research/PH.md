@@ -5,7 +5,7 @@ status: INITIAL_RESEARCH
 income_group: lower-middle
 routes: 1
 specs: ph-deped
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Philippines (PH)
@@ -16,10 +16,20 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-The registry records **Philippines · JHS/SHS**, Grades 7–12, under DepEd. The
-current MATATAG curriculum, the Alternative Learning System (ALS), madrasah
-education and technical-vocational routes are not fully modelled. Disaster
-interruption is a recurring feature of schooling and is not modelled at all.
+Registry record: **Philippines · JHS/SHS**.
+
+- School years: Grade 7, Grade 8, Grade 9, Grade 10, Grade 11, Grade 12
+- Qualification(s): Junior High School Certificate; Senior High School Diploma
+- Awarding body/bodies: Department of Education (DepEd)
+- OpenMind specification(s): ph-deped
+- Registry structural review: `researched`
+- Registry concept-mapping review: `mapped`
+
+JHS covers Grades 7–10 and SHS Grades 11–12. The National Achievement Test is an exit assessment, not a graduation requirement.
+
+The year list is the registry's structural record. It does not establish the
+actual age range, phase boundaries, vocational routes, non-formal routes or
+regional systems in this country.
 
 ## 2. Curriculum
 
@@ -28,8 +38,7 @@ been reviewed. The registry's mapping remains `mapped`.
 
 ## 3. Examinations
 
-The registry records DepEd national assessments. Current assessment formats,
-senior-high tracks and ALS equivalency have not been reviewed.
+Registry record only: Junior High School Certificate; Senior High School Diploma. Awarding body/bodies: Department of Education (DepEd). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 

@@ -14,8 +14,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Educator review — OpenMind",
+  title: "Educator review",
   description: "Review an authored lesson against subject accuracy, curriculum, teaching, examples, assessment and accessibility.",
+  robots: { index: false, follow: false },
 };
 
 export default async function LessonReviewPage({

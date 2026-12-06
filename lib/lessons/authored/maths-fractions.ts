@@ -115,18 +115,79 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       kind: "maths.area-model",
       body:
         "Two identical bars. The top bar is cut into four equal parts with three shaded; the bottom is cut into eight equal parts with six shaded. The shaded area is the same, which is what three quarters equals six eighths means.",
-      notation: "bar A: 4 parts, 3 shaded | bar B: 8 parts, 6 shaded",
+      notation: "3/4 = 6/8",
       caption:
         "Cutting every quarter in half doubles the number of pieces and halves each piece, so the shaded amount does not move. This is why multiplying top and bottom by the same number never changes the value.",
+      figure: {
+        spec: {
+          kind: "bar",
+          rows: [
+            {
+              parts: [
+                { label: "1/4", units: 1, shade: true },
+                { label: "1/4", units: 1, shade: true },
+                { label: "1/4", units: 1, shade: true },
+                { label: "1/4", units: 1 },
+              ],
+              totalLabel: "4 parts · 3 shaded = 3/4",
+            },
+            {
+              // No repeated 1/8 labels: eight of them at phone width are a
+              // grey row, and the tick cuts already show the count. The total
+              // label names what the bar is.
+              parts: [
+                { label: "", units: 1, shade: true },
+                { label: "", units: 1, shade: true },
+                { label: "", units: 1, shade: true },
+                { label: "", units: 1, shade: true },
+                { label: "", units: 1, shade: true },
+                { label: "", units: 1, shade: true },
+                { label: "", units: 1 },
+                { label: "", units: 1 },
+              ],
+              totalLabel: "8 parts · 6 shaded = 6/8",
+            },
+          ],
+        },
+        caption:
+          "The top bar has three of its four quarters shaded. Cutting every quarter in half gives the bottom bar: six of eight equal pieces shaded, the same amount in twice as many pieces.",
+      },
     },
     {
       id: "r3",
       kind: "maths.number-line",
       body:
         "A line from zero to one with halves marked, then quarters, then eighths. Three quarters sits three quarters of the way along; five eighths sits just past the halfway mark.",
-      notation: "0 — 1/8 — 1/4 — 3/8 — 1/2 — 5/8 — 3/4 — 7/8 — 1",
       caption:
         "Position is size. Five eighths is past one half because five is more than half of eight, and that comparison needs no common denominator.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: 0,
+          max: 1,
+          ticks: [
+            { value: 0, label: "0" },
+            { value: 0.125, label: "1/8" },
+            { value: 0.25, label: "1/4" },
+            { value: 0.375, label: "3/8" },
+            { value: 0.5, label: "1/2" },
+            { value: 0.625, label: "5/8" },
+            { value: 0.75, label: "3/4" },
+            { value: 0.875, label: "7/8" },
+            { value: 1, label: "1" },
+          ],
+          marks: [
+            // ONE MARK, NOT TWO. A mark above the axis is wider than the tick
+            // label below it, and at this scale the 5/8 and 3/4 marks printed
+            // over each other as `5/83/4 = 6/8`. Five eighths already has a
+            // tick label; the mark is reserved for the equivalence the figure
+            // exists to show.
+            { value: 0.75, label: "3/4 = 6/8", tone: "accent" },
+          ],
+        },
+        caption:
+          "Three quarters and six eighths land on the same point, because cutting each quarter in half doubles the count without changing the amount. Five eighths is to the left of that point and to the right of one half.",
+      },
     },
   ],
 

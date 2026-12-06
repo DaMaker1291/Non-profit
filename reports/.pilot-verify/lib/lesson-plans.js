@@ -1,8 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LESSON_PLANS = void 0;
+exports.LESSON_VARIANTS = exports.LESSON_PLANS = void 0;
 exports.pilotPlanIds = pilotPlanIds;
 exports.planFor = planFor;
+exports.audienceOf = audienceOf;
+exports.lessonVariantFor = lessonVariantFor;
+exports.lessonAudienceCounts = lessonAudienceCounts;
 exports.sectionsFor = sectionsFor;
 exports.ideaRouteFor = ideaRouteFor;
 exports.teachingLanguages = teachingLanguages;
@@ -114,7 +117,7 @@ const PILOT_LESSON_PLANS = {
         idea: [
             "Read the point as the word \"and\": 0.45 is 4 tenths and 5 hundredths, which is 45/100. Everything to the right of the point is a fraction whose denominator is a power of ten, and each step further right divides the value by ten again — tenths, then hundredths, then thousandths. A digit's position is doing exactly the work it does in 452, where the 4 means 400, except now it continues into amounts smaller than one.",
             "Comparing decimals is decided column by column, not by how long the number is. Write them with the same number of places — 0.5 becomes 0.50 — and compare from the left: the tenths decide it, and only if they tie do you look at the hundredths. That is why 0.09 is smaller than 0.1 despite 9 being bigger than 1: 0.09 has no tenths at all, and 0.1 has one.",
-            "To add or subtract, put the points in a line — one number under the other with the points in the same column — fill any gaps with zeros, and add the columns exactly as you would whole numbers. 0.3 + 0.4 is three tenths plus four tenths: seven tenths, 0.7. The point is not written in because it was moved; it stays in the column it started in, which is why lining it up is the whole method.",
+            "To add or subtract, put the points in a line — one number under the other with the points in the same column — fill any gaps with zeros, and add the columns exactly as you would whole numbers. 0.3 + 0.4 is three tenths plus four tenths: seven tenths, 0.7. The point stays in its column while you add; lining the points up is what makes each column mean tenths, hundredths or thousandths.",
             "Multiplying needs a different routine, because the columns no longer have to match. Multiply the digits as if the points were not there, then count the decimal places in BOTH factors and put that many back into the answer: 3 × 2 = 6, and 0.3 and 0.2 have one place each, so the answer needs two — 0.06. That count is not a trick; tenths times tenths really is hundredths, which is the same fact as 1/10 × 1/10 = 1/100.",
             "A decimal is one quantity written in another notation, so converting costs nothing: 0.45 = 45/100 = 45%. The same number can be a price, a length, a probability or a percentage, and none of those changes its size. What does change is the precision a written decimal claims — 2.4 said to one decimal place means \"between 2.35 and 2.45\" — which is why rounding is a decision about which column matters rather than a tidy-up.",
             "Multiplying or dividing by ten shifts the digits, not the quantity: 0.45 × 10 = 4.5 and 0.45 ÷ 10 = 0.045, with the point moving one place each time because every digit has moved one column. That is the one legitimate use of \"move the point\", and saying the operation out loud — \"divide by ten\" — keeps it attached to something true.",
@@ -436,7 +439,7 @@ const PILOT_LESSON_PLANS = {
     "place-value": {
         conceptId: "place-value",
         objective: "Read and write any number by what each digit is actually worth, and explain what multiplying or dividing by ten does to it.",
-        intuition: "A bus goes past with the number 45 on the front. A price tag reads £45. Same two digits, and one of them is nine times bigger than the other number's twin. The digits did not change; their POSITION did. That is the whole idea, and it is why 405 and 45 are not the same amount of anything.",
+        intuition: "A bus goes past with the number 45 on the front. A price tag reads £45. The digits are the same, but each digit's value comes from its column, not from its shape: move the 4 one place to the left and it is worth ten times as much. That is why 405 and 45 are not the same amount of anything.",
         idea: [
             "Every column is ten times the column on its right. So 452 is not \"four, five, two\": it is 4 hundreds + 5 tens + 2 ones = 400 + 50 + 2. The digit 4 is worth 400 here, 40 in 45, and 4 in 4 — the same symbol, three different amounts.",
             "Zero is a placeholder, not decoration. 405 has no tens, and the zero is what holds the hundreds column in its place. Drop it and you have written 45, a different number. This is also why you cannot \"cancel\" a zero off the end of a number unless you are dividing by ten.",
@@ -795,12 +798,12 @@ const PILOT_LESSON_PLANS = {
         objective: "Solve a quadratic equation by factorising, and know from the equation itself when to reach for the formula instead.",
         intuition: "A ball thrown upwards is at 6 metres on the way up and again on the way down. \"When is it 6 metres high?\" has two answers, and that is not a quirk of the ball — it is what a quadratic equation is: the same value reached twice, before and after the turning point. A quadratic can have two solutions, one, or none, and the equation itself tells you which.",
         idea: [
-            "Put it in standard form first: everything on one side, zero on the other. x² − 5x = −6 becomes x² − 5x + 6 = 0. Factorising only works against zero, because the whole method rests on a product being zero — so this rearrangement is the first step, not tidying up.",
-            "Factorising is a search with two clues: two numbers that multiply to the constant (+6) and add to the coefficient of x (−5). Here −2 and −3, so (x − 2)(x − 3) = 0. Check by expanding — that is the one habit that catches a wrong pair before it becomes a wrong answer.",
-            "The zero product rule finishes it: if two things multiply to zero, at least one of them is zero. So x − 2 = 0 or x − 3 = 0, giving x = 2 or x = 3. Both are solutions; the equation is satisfied by either, not by both at once.",
+            "Put it in standard form first: everything on one side, zero on the other. x² + 5x = −6 becomes x² + 5x + 6 = 0. Factorising only works against zero, because the whole method rests on a product being zero — so this rearrangement is the first step, not tidying up.",
+            "Factorising is a search with two clues: two numbers that multiply to the constant (+6) and add to the coefficient of x (+5). Here +2 and +3, so (x + 2)(x + 3) = 0. Check by expanding — that is the one habit that catches a wrong pair before it becomes a wrong answer.",
+            "The zero product rule finishes it: if two things multiply to zero, at least one of them is zero. So x + 2 = 0 or x + 3 = 0, giving x = −2 or x = −3. Both are solutions; the equation is satisfied by either, not by both at once.",
             "When no pair of whole numbers fits, the formula does the same job without guessing: x = (−b ± √(b² − 4ac)) ÷ 2a, with a, b and c read off standard form INCLUDING their signs. It is not a different method — it is the same equation solved by completing the square once and for all, which is why it never fails.",
             "The discriminant b² − 4ac decides how many answers to expect before you compute anything: positive gives two real roots, zero gives one repeated root (the curve just touches the axis), negative gives none (the curve never reaches it). Negative is an answer about the curve, not a mistake in the arithmetic.",
-            "The two roots are where the parabola crosses the x-axis, and the turning point sits exactly halfway between them. So a sketch is a check on the algebra: if your answers are 2 and 3, the curve must cross at 2 and 3 and turn at 2.5 — an answer of 2 and 8 for a curve whose sketch crosses close together means the factorising went wrong.",
+            "The two roots are where the parabola crosses the x-axis, and the turning point sits exactly halfway between them. So a sketch is a check on the algebra: if your answers are −2 and −3, the curve must cross at −2 and −3 and turn at −2.5 — an answer of 2 and 8 for a curve whose sketch crosses close together means the factorising went wrong.",
         ],
         traps: [
             {
@@ -808,8 +811,8 @@ const PILOT_LESSON_PLANS = {
                 why: "Dividing by x throws away the case x = 0, and x = 0 really is a solution. Move everything to one side and factorise instead: x² − 3x = 0, so x(x − 3) = 0, giving x = 0 or x = 3. Do not divide by a variable unless you have first checked that it cannot be zero; factorise it out instead.",
             },
             {
-                move: "Reading (x − 2)(x − 3) = 0 as x = −2 or x = −3.",
-                why: "Each bracket is set to zero and solved, which reverses its sign: x − 2 = 0 gives x = +2. Substituting back settles it in seconds — putting x = 2 into the original makes the first bracket zero, which is exactly what the equation claims.",
+                move: "Reading (x + 2)(x + 3) = 0 as x = +2 or x = +3.",
+                why: "Each bracket is set to zero and solved, which reverses its sign: x + 2 = 0 gives x = −2. Substituting back settles it in seconds — putting x = −2 into the original makes the first bracket zero, which is exactly what the equation claims.",
             },
             {
                 move: "Using the formula with c taken as positive from 2x² + 3x − 5.",
@@ -824,18 +827,18 @@ const PILOT_LESSON_PLANS = {
         review: "unreviewed",
         // THE CROSSINGS ARE THE ROOTS, DRAWN. The plan's last idea says a sketch is a
         // check on the algebra; this is that sketch, computed from the same
-        // coefficients the plan solves (x² − 5x + 6), with the axis of symmetry
+        // coefficients the plan solves (x² + 5x + 6), with the axis of symmetry
         // dashed in. A pair of answers that does not sit either side of that line
         // cannot be the roots of this curve.
         figure: {
             spec: {
                 kind: "axes",
-                xMin: -1, xMax: 6, yMin: -2, yMax: 8,
-                curve: { a: 1, b: -5, c: 6 },
-                points: [{ at: [2, 0] }, { at: [3, 0] }],
-                lines: [{ from: [2.5, -2], to: [2.5, 8], dashed: true }],
+                xMin: -6, xMax: 1, yMin: -2, yMax: 8,
+                curve: { a: 1, b: 5, c: 6 },
+                points: [{ at: [-2, 0] }, { at: [-3, 0] }],
+                lines: [{ from: [-2.5, -2], to: [-2.5, 8], dashed: true }],
             },
-            caption: "y = x² − 5x + 6 drawn from its own coefficients: it crosses the horizontal axis at 2 and 3, the two roots the factorising gives, and it turns on the dashed line exactly halfway between them. A pair of answers with no such crossing is a pair the algebra got wrong.",
+            caption: "y = x² + 5x + 6 drawn from its own coefficients: it crosses the horizontal axis at −2 and −3, the two roots the factorising gives, and it turns on the dashed line exactly halfway between them. A pair of answers with no such crossing is a pair the algebra got wrong.",
         },
     },
     surds: {
@@ -1100,6 +1103,8 @@ const PILOT_LESSON_PLANS = {
                 xMax: 10,
                 yMin: 0,
                 yMax: 8,
+                xLabel: "light intensity",
+                yLabel: "rate of photosynthesis",
                 points: [
                     { at: [0, 0] },
                     { at: [2, 3] },
@@ -1600,11 +1605,35 @@ const CHEMISTRY_AUTHORED_PLANS = {
 // they were live. Found by reading the registry (`place-value` reported
 // `provenance: "supplemental"`) rather than by trusting the file diff. The
 // generated plan is the FALLBACK; it is never allowed to shadow taught content.
-exports.LESSON_PLANS = {
+const BASE_LESSON_PLANS = {
     ...lesson_plans_supplemental_1.SUPPLEMENTAL_LESSON_PLANS,
     ...CHEMISTRY_AUTHORED_PLANS,
     ...PILOT_LESSON_PLANS,
 };
+/** THE FIGURE OVERLAY. A plan owns its prose and its traps; a figure is a
+ *  separate representation of the same idea and may be added without rewriting
+ *  the lesson it belongs to. A plan that already carries a figure keeps it; one
+ *  that does not receives the concept's entry from LESSON_FIGURES. A concept
+ *  with no entry stays figure-free, which is the honest answer rather than a
+ *  decorative diagram. */
+exports.LESSON_PLANS = Object.fromEntries(Object.entries(BASE_LESSON_PLANS).map(([id, plan]) => [
+    id,
+    !plan.figure && lesson_plans_supplemental_1.LESSON_FIGURES[id] ? { ...plan, figure: lesson_plans_supplemental_1.LESSON_FIGURES[id] } : plan,
+]));
+/** STAGE-SPECIFIC LESSON VARIANTS, keyed `${conceptId}@${instructionalStage}`.
+ *
+ *  EMPTY ON PURPOSE. No educator has authored or reviewed a stage-specific
+ *  version of any lesson, so there is nothing to serve and nothing to count.
+ *  The registry exists so an authored variant has ONE place to live and the
+ *  lesson page has ONE selector; it is not a template generator and must never
+ *  be filled with restatements of the base lesson. A complete variant declares
+ *  its own `audience` naming the same stage as its key; `npm run verify`
+ *  refuses a mismatch, a key for an unknown stage, or a variant for a concept
+ *  that has no base lesson.
+ *
+ *  Until a variant exists, every learner reads the honest general base lesson
+ *  and the page says so. */
+exports.LESSON_VARIANTS = {};
 /** The plans that belong to the review packs, not the supplemental coverage. */
 function pilotPlanIds() {
     return Object.keys(PILOT_LESSON_PLANS);
@@ -1628,6 +1657,44 @@ function planFor(conceptId, lang) {
     if (!lang || lang === "en")
         return base;
     return (0, lesson_plans_intl_1.translatedPlanFor)(conceptId, lang, base) ?? base;
+}
+/** The audience a plan declares, with the absent field read as `general`. */
+function audienceOf(plan) {
+    return plan.audience ?? "general";
+}
+function lessonVariantFor(conceptId, stage, lang) {
+    if (stage) {
+        const variant = exports.LESSON_VARIANTS[`${conceptId}@${stage}`];
+        if (variant && variant.conceptId === conceptId && audienceOf(variant) === stage) {
+            return { plan: variant, audience: stage, matched: true, variant: true };
+        }
+    }
+    const base = planFor(conceptId, lang);
+    if (!base)
+        return null;
+    const audience = audienceOf(base);
+    return { plan: base, audience, matched: stage != null && audience === stage, variant: false };
+}
+function lessonAudienceCounts() {
+    const plans = Object.values(exports.LESSON_PLANS);
+    const variants = Object.values(exports.LESSON_VARIANTS);
+    const authored = plans.filter((p) => p.provenance !== "supplemental");
+    const baseConcepts = new Set(authored.map((p) => p.conceptId));
+    const variantConcepts = new Set(variants.map((v) => v.conceptId));
+    return {
+        planObjects: plans.length,
+        authoredBaseConcepts: baseConcepts.size,
+        authoredBasePlans: authored.length,
+        supplementalPlans: plans.length - authored.length,
+        generalAudiencePlans: plans.filter((p) => audienceOf(p) === "general").length,
+        stageSpecificBasePlans: plans.filter((p) => audienceOf(p) !== "general").length,
+        stageSpecificVariants: variants.length,
+        educatorReviewedPlans: plans.filter((p) => p.review === "educator_reviewed" || p.review === "subject-reviewed" || p.review === "published").length,
+        learnerTestedPlans: plans.filter((p) => p.review === "learner_tested" || p.review === "published").length,
+        stageSpecificEducatorReviewedVariants: variants.filter((v) => v.review === "educator_reviewed" || v.review === "subject-reviewed" || v.review === "published").length,
+        stageSpecificLearnerTestedVariants: variants.filter((v) => v.review === "learner_tested" || v.review === "published").length,
+        variantOnlyConcepts: [...variantConcepts].filter((id) => !baseConcepts.has(id)).length,
+    };
 }
 /** THE SECTIONS EVERY LESSON RENDERS.
  *

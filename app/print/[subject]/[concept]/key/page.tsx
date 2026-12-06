@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -10,6 +11,17 @@ import { AnswerKeySheet } from "@/components/print-sheet";
 import { PrintButton } from "@/components/print-button";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ subject: string; concept: string }> },
+): Promise<Metadata> {
+  const { concept } = await params;
+  const meta = getConcept(concept);
+  return {
+    title: meta ? `${meta.title} — teacher answer key` : "Teacher answer key",
+    robots: { index: false, follow: false },
+  };
+}
 
 /** The teacher's marking copy. The key is never rendered on the pupil route, so
  *  a browser that has the worksheet has not been sent the answers. */

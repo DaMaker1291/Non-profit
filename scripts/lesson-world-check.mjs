@@ -132,9 +132,12 @@ const page = fs.readFileSync(path.join("app", "learn", "[subject]", "[concept]",
 const twin = fs.readFileSync(path.join("docs", "app.js"), "utf8");
 for (const [where, source] of [["React lesson", page], ["offline twin", twin]]) {
   if (!source.includes("headingKey")) failures.push(`${where}: section headings are not translated`);
-  if (!source.includes("videoScopeKey")) failures.push(`${where}: video scope is not translated`);
-  if (!source.includes("lesson.videoCaptionsUnknown")) failures.push(`${where}: video caption status is not translated`);
-  if (!source.includes("lesson.videoOpen")) failures.push(`${where}: video-open note is not translated`);
+}
+if (/videoScopeKey|lesson-video|videoFor\(plan\)/.test(page)) {
+  failures.push("React lesson: an external video surface survived");
+}
+if (/lessonVideoHtml\(plan\)\s*\+/.test(twin)) {
+  failures.push("offline twin: an external video surface survived");
 }
 const mapComponent = fs.readFileSync(path.join("components", "lesson-map.tsx"), "utf8");
 if (!mapComponent.includes("lesson.mapAfter")) failures.push("the React learning map caption is not translated");
@@ -151,7 +154,7 @@ if (failures.length) {
 
 console.log(
   `✓ ${lessonLanguagePairs} lesson-language pairs: ${CONCEPTS.length} lessons × ${languages.length} interface languages, ` +
-    `each with a map, at least two translated section headings and no raw key; video cards are exact-concept only. ` +
+    `each with a map, at least two translated section headings and no raw key; the learner and offline renderers have no external source card. ` +
     `All ${COUNTRIES.length} country choices resolve to ${offeredCourseCount} offered course slots across ` +
     `${S.SPECIFICATIONS.length} specifications (${nationalRoutes} researched national routes); ` +
     `${universalCourseCountries}/${COUNTRIES.length} offer the universal course covering all ${CONCEPTS.length} concepts; ` +

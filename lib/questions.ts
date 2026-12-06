@@ -507,19 +507,25 @@ const MATHS_GENS: Record<string, RawGen> = {
       };
     }
     if (kind === 5) {
-      const n = r.pick([24, 36, 40] as const);
-      const factors = n === 24 ? "2 × 2 × 2 × 3" : n === 36 ? "2 × 2 × 3 × 3" : "2 × 2 × 2 × 5";
+      // FACTORISING A NUMBER WHOSE PRIMES ARE NOT ALL SMALL. 24, 36 and 40 can
+      // be broken down by recognition; 84 and 90 need the method (divide by 2
+      // until it stops, then 3, then 5 or 7) and leave a larger prime at the end,
+      // which is what makes this the band-3 draw. The distractors still hold a
+      // COMPOSITE factor, so the item keeps testing "is the breakdown finished?"
+      // rather than turning into arithmetic only.
+      const n = r.pick([60, 84, 90] as const);
+      const factors = n === 60 ? "2 × 2 × 3 × 5" : n === 84 ? "2 × 2 × 3 × 7" : "2 × 3 × 3 × 5";
       return {
         prompt: `Which of these is the prime factorisation of ${n}?`,
         correct: factors,
-        wrongs: n === 24
-          ? ["2 × 2 × 6", "3 × 8", "2 × 12"]
-          : n === 36
-            ? ["2 × 2 × 9", "3 × 12", "4 × 9"]
-            : ["2 × 2 × 10", "4 × 10", "5 × 8"],
+        wrongs: n === 60
+          ? ["2 × 2 × 15", "3 × 20", "4 × 15"]
+          : n === 84
+            ? ["2 × 2 × 21", "3 × 28", "4 × 21"]
+            : ["2 × 3 × 15", "3 × 30", "5 × 18"],
         tags: [],
-        explanation: `Every factor in a prime factorisation must be prime. ${n} = ${factors}; the other options still contain a composite number such as 6, 9, 10 or 12, so the breakdown is not finished.`,
-        difficulty: 0.42,
+        explanation: `Every factor in a prime factorisation must be prime. ${n} = ${factors}; the other options still contain a composite number such as 15, 18, 20 or 21, so the breakdown is not finished.`,
+        difficulty: 0.52,
       };
     }
     return directionItem();

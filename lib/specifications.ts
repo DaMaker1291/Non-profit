@@ -299,7 +299,6 @@ const PK: Specification = {
   id: "pk-matric", country: "PK", board: "matric", name: "Matric / Intermediate (Pakistan)",
   coverage: { maths: [0, 4], physics: [1, 3], chemistry: [0, 3], biology: [0, 3], computing: [0, 3] },
   levels: [
-    { id: "class6-8", tier: "junior", name: "Class 6–8", stages: [0, 1], difficulty: 0.35 },
     { id: "matric", tier: "foundation", name: "Class 9–10 (Matric)", stages: [0, 3], difficulty: 0.55 },
     { id: "inter", tier: "advanced", name: "Class 11–12 (Inter)", stages: [0, 4], difficulty: 0.75 },
   ],
@@ -309,7 +308,7 @@ const BD: Specification = {
   id: "bd-ssc", country: "BD", board: "bangladeshi", name: "SSC / HSC (Bangladesh)",
   coverage: { maths: [0, 4], physics: [1, 3], chemistry: [0, 3], biology: [0, 3], computing: [0, 3] },
   levels: [
-    { id: "jsc", tier: "junior", name: "Class 6–8 (JSC)", stages: [0, 2], difficulty: 0.4 },
+    { id: "jsc", tier: "junior", name: "Class 6–8", stages: [0, 2], difficulty: 0.4 },
     { id: "ssc", tier: "foundation", name: "Class 9–10 (SSC)", stages: [0, 3], difficulty: 0.55 },
     { id: "hsc", tier: "advanced", name: "Class 11–12 (HSC)", stages: [0, 4], difficulty: 0.78 },
   ],
@@ -319,7 +318,7 @@ const KE: Specification = {
   id: "ke-kcse", country: "KE", board: "kenyan", name: "KCSE (Kenya)",
   coverage: { maths: [0, 4], physics: [1, 3], chemistry: [0, 3], biology: [0, 3], computing: [0, 3] },
   levels: [
-    { id: "junior", tier: "junior", name: "Grade 7–9", stages: [0, 2], difficulty: 0.4, schoolYears: ["Form 1", "Form 2"] },
+    { id: "junior", tier: "junior", name: "Form 1–2", stages: [0, 2], difficulty: 0.4, schoolYears: ["Form 1", "Form 2"] },
     { id: "form3", tier: "foundation", name: "Form 3", stages: [0, 3], difficulty: 0.55, schoolYears: ["Form 3"] },
     { id: "form4", tier: "higher", name: "Form 4 (KCSE)", stages: [0, 4], difficulty: 0.7, schoolYears: ["Form 4"], include: ["trig-rule", "completing-square", "surds"] },
   ],
@@ -491,7 +490,7 @@ interface NationalCourse {
   country: string;
   board: BoardId;
   /** The qualification's own name, in the system's own words. Data, never
-   *  translated: an Ethiopian sits the ESSLCE in every interface language. */
+   *  translated: an Ethiopian sits the EGSECE in every interface language. */
   name: string;
   coverage: Partial<Record<SubjectId, StageWindow>>;
   levels: NationalLevel[];
@@ -518,7 +517,10 @@ const final = (id: string, name: string, stages: StageWindow = [0, 4], difficult
 
 const NATIONAL_COURSES: NationalCourse[] = [
   // ── Africa ────────────────────────────────────────────────────────────────
-  { id: "et-esslce", country: "ET", board: "ethiopian", name: "Ethiopian School Leaving Certificate (ESSLCE)", coverage: COV_SECONDARY, levels: [middle("grade-10", "Grade 10", [0, 3], 0.48), final("grade-12", "Grade 12", [0, 4], 0.7)] },
+  // `et-esslce` is a LEGACY INTERNAL id, kept so stored mappings and audit
+  // floors keep resolving; the official award named by the 2024/25 ESAA is the
+  // Ethiopian General Secondary Education Certificate Examination (EGSECE).
+  { id: "et-esslce", country: "ET", board: "ethiopian", name: "Ethiopian General Secondary Education Certificate Examination (EGSECE)", coverage: COV_SECONDARY, levels: [middle("grade-10", "Grade 10", [0, 3], 0.48), final("grade-12", "Grade 12", [0, 4], 0.7)] },
   { id: "eg-thanaweya", country: "EG", board: "egyptian", name: "Thanaweya Amma (General Secondary Certificate)", coverage: COV_SECONDARY, levels: [middle("grade-11", "Grade 11", [0, 3], 0.5), final("grade-12", "Grade 12", [0, 3], 0.68)] },
   { id: "ma-college", country: "MA", board: "moroccan", name: "Brevet (3e année collège)", coverage: COV_LOWER, levels: [middle("3ac", "3AC", [0, 2], 0.45)] },
   { id: "ma-bac", country: "MA", board: "moroccan", name: "Baccalauréat marocain", coverage: COV_UPPER, levels: [senior("1bac", "1re année Bac", [0, 4], 0.68), final("2bac", "2e année Bac", [0, 4], 0.8)] },

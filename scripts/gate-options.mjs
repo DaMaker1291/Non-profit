@@ -130,21 +130,10 @@ const REPAIRED = {
   // 95% → 63%: at the four-option floor (see above), so it is held here rather
   // than claimed as repaired.
   cells: 0.67,
-};
-
-// ── Repairs that did NOT hold, with the measured reason ─────────────────────
-// Both were rewritten, both were measured at family level as repaired, and both
-// fail at the served level — so they are recorded as backlog rather than
-// claimed as fixed. The instrument is what changed the verdict, and writing this
-// down is the point of the exercise: a text-length cue was replaced by a DIGIT
-// cue, because the multi-clause distractor each fix wrote contains no numeral
-// while the key quotes one.
-// `hormones` was on this list and has been removed: it is now repaired rather
-// than attempted (82.5% → 35.0% at the serve; 21.5% on held-out seeds, with no
-// strategy above 22.5%). Removing it here is the record of that change — the
-// note is not allowed to keep describing a defect that no longer exists.
-const ATTEMPTED = {
-  "gravity-fields": "served row is the field-strength item; its key is the only option containing a number (digit strategy 88.3%)",
+  // 88.3% digits → 30.8% best of eight after the 2026-12 pass: every option
+  // now carries a figure, the key's length rank varies via a shuffled
+  // distractor pool, and the key no longer starts with a bare magnitude.
+  "gravity-fields": 0.36,
 };
 
 // Every cue a learner can read off an option set without knowing the subject.
@@ -327,15 +316,6 @@ const repairedRows = Object.keys(REPAIRED).filter((id) => per[id]);
 if (repairedRows.length) {
   console.log("\nrepaired and asserted absolutely (verified at the SERVED level):");
   for (const id of repairedRows) console.log(`  ${id.padEnd(23)}${(100 * per[id].best).toFixed(1).padStart(6)}%  (ceiling ${(100 * REPAIRED[id]).toFixed(0)}%)`);
-}
-const attemptedRows = Object.keys(ATTEMPTED).filter((id) => per[id]);
-if (attemptedRows.length) {
-  console.log("\nREWRITTEN BUT NOT FIXED — measured at the served level, recorded as backlog:");
-  for (const id of attemptedRows) {
-    const c = per[id];
-    console.log(`  ${id.padEnd(23)}${(100 * c.best).toFixed(1).padStart(6)}%  (longest ${(100 * c.longest).toFixed(1)}% · shortest ${(100 * c.shortest).toFixed(1)}% · middles ${(100 * c.middles).toFixed(1)}% · digits ${(100 * c.digits).toFixed(1)}%)`);
-    console.log(`      ${ATTEMPTED[id]}`);
-  }
 }
 // ── THE PUBLISHED REPORT MUST AGREE WITH THIS RUN ───────────────────────────────
 // docs/ASSESSMENT_VALIDITY.md is prose: nothing generated it and, until this

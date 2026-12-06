@@ -52,15 +52,16 @@
 // when the truth is "we have not looked" or "we lost the record of it".
 // ─────────────────────────────────────────────────────────────────────────────
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.hasRecordedWork = void 0;
 exports.decisionContext = decisionContext;
 exports.decisionContextFrom = decisionContextFrom;
-exports.hasRecordedWork = hasRecordedWork;
 exports.decide = decide;
 exports.decideOne = decideOne;
 exports.citationGaps = citationGaps;
 exports.basisViolations = basisViolations;
 const evidence_1 = require("./evidence");
 const next_engine_1 = require("./next-engine");
+const learner_work_1 = require("./learner-work");
 /**
  * Assemble a context. Pure and total, so the SERVER (`decisionContextFor`) and
  * the CLIENT (a ledger fetch plus the profile it already has) build the same
@@ -96,10 +97,11 @@ function decisionContextFrom(model, ledger, projectionVersion = evidence_1.PROJE
 /** Does the model hold work — an answer, an independence attempt, a transfer
  *  attempt — that an empty ledger would have to be lying about? The question
  *  `unrecorded` answers, asked of the MODEL because the ledger is the thing
- *  that is missing. */
-function hasRecordedWork(model) {
-    return Object.values(model.progress ?? {}).some((p) => (p.attempts ?? 0) > 0 || (p.independent?.asked ?? 0) > 0 || (p.transfer?.asked ?? 0) > 0);
-}
+ *  that is missing. It has ONE owner now: lib/learner-work, re-exported here so
+ *  every existing door keeps its import and there is one rule to be wrong
+ *  about. */
+var learner_work_2 = require("./learner-work");
+Object.defineProperty(exports, "hasRecordedWork", { enumerable: true, get: function () { return learner_work_2.hasRecordedWork; } });
 /**
  * THE DOOR. Every learner-facing surface that asks "what next?" comes through
  * here, so the same learner and the same ledger always yield the same action —
@@ -125,7 +127,7 @@ function basisOf(ctx, a) {
     if (a.evidenceIds.length > 0)
         return "cited";
     if (ctx.events.length === 0)
-        return hasRecordedWork(ctx.model) ? "unrecorded" : "no_evidence";
+        return (0, learner_work_1.hasRecordedWork)(ctx.model) ? "unrecorded" : "no_evidence";
     return "unattributed";
 }
 /** The top of the ranking — what most surfaces actually present. */
@@ -158,7 +160,7 @@ function citationGaps(ctx, actions) {
  */
 function basisViolations(ctx, actions) {
     const hasEvidence = ctx.events.length > 0;
-    const hasWork = hasRecordedWork(ctx.model);
+    const hasWork = (0, learner_work_1.hasRecordedWork)(ctx.model);
     const out = [];
     for (const a of actions) {
         // The claim and the ledger that would license it, in both directions.

@@ -7,6 +7,7 @@ import * as api from "@/lib/api/client";
 import { ApiError } from "@/lib/api/client";
 import AttachAccount from "@/components/attach-account";
 import DeviceLearners from "@/components/device-learners";
+import { clearLessonAttempts } from "@/lib/lesson-attempt-cache";
 import type { ProfileState } from "@/lib/types";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -530,6 +531,9 @@ export default function AccountPage() {
                         // The confirmation word is part of the OPERATION, so no
                         // caller can erase a learner without meaning to.
                         await api.eraseProfile(pid);
+                        // The server record is gone; the device's cached copy of
+                        // this learner's answers and feedback must go with it.
+                        clearLessonAttempts(pid);
                         // The record is gone; the session is too. A sign-out
                         // lands the learner on a fresh Home — nothing of the
                         // old profile is left on this device to read.

@@ -20,7 +20,7 @@ import { storeWriteRefusal } from "@/lib/server/write-refusal";
 // `secret` is irrelevant here rather than special-cased.
 import { canAdminister, teacherCaller, teacherOfClass } from "@/lib/server/authority";
 import { resolveMembers } from "@/lib/server/class-view";
-import { assignableConcepts, deriveAssignmentProgress, monitorFor } from "@/lib/server/assignment-view";
+import { assignableConcepts, curriculumConcepts, deriveAssignmentProgress, monitorFor } from "@/lib/server/assignment-view";
 import { readEvidence } from "@/lib/server/evidence";
 import {
   deriveClassNeeds,
@@ -84,7 +84,13 @@ async function deriveNeeds(
   subjects: SubjectId[] | null,
 ): Promise<{ needs: ClassNeed[]; curriculum: string[] }> {
   if (!cls.subject) return { needs: [], curriculum: [] };
-  const curriculum = assignableConcepts(cls.subject, cls.specificationId ?? null);
+  // THE CLASS'S COURSE INCLUDES ITS TIER. A GCSE class that chose Higher has a
+  // different concept set from Foundation, and the strict resolver refuses a
+  // tiered course with no tier. Omitting `levelId` here did not widen the
+  // curriculum: it made `classCourseFor` answer `tier_required`, so the class's
+  // curriculum was empty and every evidence-backed finding disappeared from the
+  // teacher's panel. The tier is part of the same declaration as the course.
+  const curriculum = assignableConcepts(cls.subject, cls.specificationId ?? null, cls.levelId ?? null);
   const members = await Promise.all((await resolveMembers(cls)).map(async (m) => ({
     handle: m.handle,
     learnerId: m.state.profile.id,
@@ -146,7 +152,24 @@ export async function GET(req: Request): Promise<NextResponse> {
     const { needs } = await deriveNeeds(cls, null);
     const records = (await listForClass(clsId))
       .filter((r) => r.status === "proposed" || r.status === "assigned" || r.status === "resolved");
-    return NextResponse.json({ needs, records });
+    // ── AN EMPTY PANEL MUST NAME THE RIGHT REASON ────────────────────────
+    //
+    // Findings are derived from the ASSIGNABLE curriculum, because a finding a
+    // teacher cannot turn into work is a dead end. When every concept in the
+    // class's course is still waiting for educator review, that filter is empty
+    // and the panel used to say "No patterns yet. Needs appear here as the class
+    // records answers." That is false for a class that has recorded plenty. The
+    // gate travels with the response so the panel can say what is actually true.
+    const declared = cls.subject
+      ? curriculumConcepts(cls.subject, cls.specificationId ?? null, cls.levelId ?? null)
+      : [];
+    const assignable = cls.subject
+      ? assignableConcepts(cls.subject, cls.specificationId ?? null, cls.levelId ?? null)
+      : [];
+    const reviewGate = declared.length > 0 && assignable.length === 0
+      ? { awaitingReview: declared.length }
+      : null;
+    return NextResponse.json({ needs, records, reviewGate });
   }
 
   // No class named: the strongest needs across every class the caller OWNS.
@@ -294,7 +317,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         // concept — the finding names one idea, and the record must not
         // quietly widen it.
         if (!cls.subject) return NextResponse.json({ error: "declare this class's subject first" }, { status: 400 });
-        const allowed = assignableConcepts(cls.subject, cls.specificationId ?? null);
+        const allowed = assignableConcepts(cls.subject, cls.specificationId ?? null, cls.levelId ?? null);
         // THE TEACHER'S EDIT IS HONOURED. The proposal pre-populates the
         // finding's concept and the builder may change it (or add practice
         // beside it) before anything is set — so the assignment carries what

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import LessonView from "@/components/content-platform/lesson-view";
 import { allLessonDocuments } from "@/lib/content-platform/flagships";
@@ -9,12 +8,15 @@ import {
   contentPlatformSummary,
 } from "@/lib/content-platform/capability";
 import { listContentReviews } from "@/lib/server/content-review-store";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Content Platform 1.0 — OpenMind",
+export const metadata = pageMetadata({
+  title: "Content platform — reviewed lessons",
   description:
     "The typed lesson contract, rights-aware resource records, capability matrix and three lesson drafts built for the OpenMind content platform.",
-};
+  path: "/content",
+  noIndex: true,
+});
 
 // The page reads the append-only review records, so it must be rendered per
 // request rather than baked at build time. A status page that showed a cached
@@ -123,7 +125,7 @@ export default async function ContentPlatformPage() {
             {doc.curriculum.objective} · {doc.estimatedMinutes} minutes · {doc.blocks.length} blocks ·{" "}
             {doc.assessments.length} assessments
           </p>
-          <LessonView doc={doc} />
+          <LessonView doc={doc} showSources />
         </article>
       ))}
     </main>

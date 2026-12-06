@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: mx-sep
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Mexico (MX)
@@ -22,11 +22,13 @@ updated: 2026-11-13
 Registry record: **Mexico · Secundaria**.
 
 - School years: 1º, 2º, 3º
-- Qualification(s): No qualification recorded
-- Awarding body/bodies: SEP / ENP
+- Qualification(s): Certificado de Educación Secundaria
+- Awarding body/bodies: Secretaría de Educación Pública (SEP) / state education authorities
 - OpenMind specification(s): mx-sep
-- Registry structural review: `mapped`
+- Registry structural review: `researched`
 - Registry concept-mapping review: `mapped`
+
+Secundaria 1º–3º is the final phase of basic education. ENP is upper-secondary/preparatoria, not this route; the qualification is the Certificado de Educación Secundaria.
 
 The year list is the registry's structural record. It does not establish the
 actual age range, phase boundaries, vocational routes, non-formal routes or
@@ -38,8 +40,7 @@ Not yet collected. A ministry homepage is not a subject syllabus.
 
 ## 3. Examinations
 
-Registry record only: No qualification recorded. Examination format, papers, tiers and practical
-requirements have not been reviewed.
+Registry record only: Certificado de Educación Secundaria. Awarding body/bodies: Secretaría de Educación Pública (SEP) / state education authorities. Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 
@@ -135,6 +136,6 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- No country-specific source has been collected. The only record is the OpenMind curriculum registry.
+- No country-specific research source has been collected. The registry's structural sources are listed in [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md); they are not subject-level research and do not establish a reviewed concept mapping.
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

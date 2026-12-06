@@ -15,6 +15,8 @@ import { UPLOAD_PER_LEARNER } from "@/lib/server/rate-limit";
 import { analysePersonalPaper, mayStorePersonalPaper, personalPaperEvidence, validatePersonalPaper, type PersonalPaper } from "@/lib/personal-paper";
 import { rightsFor, type ContentAction } from "@/lib/content-rights";
 import { getConcept } from "@/lib/genome";
+import { curriculumConcepts } from "@/lib/server/assignment-view";
+import { servingCourseFor } from "@/lib/specifications";
 import { answerEvidence, type EvidenceEvent } from "@/lib/evidence";
 import { commitAndProjectIn } from "@/lib/server/projection";
 import type { SubjectId } from "@/lib/types";
@@ -129,6 +131,39 @@ export async function POST(req: Request): Promise<NextResponse> {
         const { error, ...rest } = check;
         return NextResponse.json({ error, ...rest }, { status: 400 });
       }
+      // ── A PERSONAL PAPER IS EVIDENCE, SO IT OBEYS THE LEARNER'S COURSE ──
+      //
+      // `specId` on the upload is the learner's own label; it is not authority
+      // over which concepts count as this learner's course evidence. The old
+      // door recorded the client's concept list verbatim, so a GCSE Foundation
+      // learner could import `surds` and `calculus-diff` — Higher-only ideas —
+      // as past-paper evidence. Each concept is resolved against the course for
+      // ITS OWN subject, and an out-of-course idea is refused by name before
+      // the paper is stored or the ledger is touched.
+      const courseForConcept = new Map<string, { spec: string; level: string }>();
+      for (const q of check.paper.questions) {
+        if (courseForConcept.has(q.conceptId)) continue;
+        const subject = getConcept(q.conceptId)?.subject;
+        if (!subject) return NextResponse.json({ error: "bad_concept", conceptId: q.conceptId }, { status: 400 });
+        const course = servingCourseFor(owner.profile, subject);
+        if (!course.ok) {
+          return NextResponse.json(
+            { error: "course_incomplete", courseIncomplete: true, reason: course.reason, missing: course.missing, subject },
+            { status: 409 },
+          );
+        }
+        const allowed = curriculumConcepts(subject, course.active.spec.id, course.active.level.id);
+        if (!allowed.includes(q.conceptId)) {
+          return NextResponse.json(
+            {
+              error: "concept_not_in_course", conceptId: q.conceptId, subject,
+              course: { spec: course.active.spec.id, level: course.active.level.id },
+            },
+            { status: 409 },
+          );
+        }
+        courseForConcept.set(q.conceptId, { spec: course.active.spec.id, level: course.active.level.id });
+      }
       const paper: PersonalPaper = {
         id: newId("pp"), owner: body.id, origin: "user_provided",
         createdAt: Date.now(), ...check.paper,
@@ -162,7 +197,10 @@ export async function POST(req: Request): Promise<NextResponse> {
             source: "past_paper",
             subject: getConcept(e.conceptId)?.subject ?? null,
             conceptId: e.conceptId,
-            specificationId: state.profile.spec ?? null,
+            // The course that JUSTIFIED this concept, not the profile's global
+            // label: a maths paper on a multi-subject record must not inherit a
+            // physics qualification's id.
+            specificationId: courseForConcept.get(e.conceptId)?.spec ?? null,
             questionId: e.questionId,
             correct: e.correct,
             chosen: e.correct ? 0 : 1,

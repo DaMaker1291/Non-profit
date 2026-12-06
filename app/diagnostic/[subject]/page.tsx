@@ -13,6 +13,7 @@ import { ctitle, mcName, mcCoaching } from "@/lib/content-i18n";
 import PromptText from "@/components/prompt-text";
 import MathText from "@/components/math-text";
 import CourseFirst from "@/components/course-first";
+import { markDiagnosticFinished, markDiagnosticStarted } from "@/lib/diagnostic-progress";
 import type { CourseField } from "@/lib/specifications";
 import { fill } from "@/lib/i18n";
 import type { DiagnosticResult, SubjectId } from "@/lib/types";
@@ -45,6 +46,10 @@ export default function DiagnosticPage() {
   const [done, setDone] = useState<DiagnosticResult | null>(null);
   /** True when this mount picked up a sitting that was already in progress. */
   const [resumed, setResumed] = useState(false);
+  /** A fresh sitting opens on an explanation, not on question 01. The learner
+   *  is told what this is, that it adapts and that they can leave before they
+   *  are asked to commit. A resumed sitting skips it: they have already met it. */
+  const [intro, setIntro] = useState(false);
   /** How long the whole sitting will be, from the server's forward simulation
    *  (`plannedQuestions`). Zero until it arrives, so the counter degrades to a
    *  bare number rather than to a total the app invented. */
@@ -100,10 +105,22 @@ export default function DiagnosticPage() {
     if (body.resumed && asked > 0) {
       setN(asked + 1);
       setResumed(true);
+      setIntro(false);
+      // A local hint for Home's wording only. The sitting itself is stored
+      // server-side and resumes without this marker.
+      markDiagnosticStarted(subject);
     } else {
       setN(1);
+      setIntro(true);
     }
   }, [id, subject, lang, t]);
+
+  /** The learner pressed Start on the explanation. Only now is there a sitting
+   *  to leave unfinished; opening the page and walking away is not one. */
+  function begin() {
+    markDiagnosticStarted(subject);
+    setIntro(false);
+  }
 
   useEffect(() => { void start(); }, [start]);
 
@@ -217,6 +234,7 @@ export default function DiagnosticPage() {
         const fresh = await fetchProfile(id);
         if (fresh) setLearner(fresh);
       }
+      markDiagnosticFinished(subject);
       setDone(body.result ?? null);
     } finally {
       busy.current = false;
@@ -478,11 +496,16 @@ export default function DiagnosticPage() {
           sitting: the server resumes the same kind of sitting, and the notice
           below says so when they come back. */}
       <div className="rowline" style={{ marginBottom: 6 }}>
+        {/* BEFORE THE SITTING BEGINS THERE IS NOTHING TO COUNT. The intro card
+            explains what this is; a counter reading "Question 1 of about 16 ·
+            Quadratic equations" underneath it announced the first question and
+            its topic before the learner had agreed to start, which is the same
+            mismatch the card exists to prevent. */}
         <span className="grow small muted" role="status" aria-live="polite">
-          {estimate > 0 ? fill(t("diag.progress"), { n, m: estimate }) : String(n)}
-          {q?.conceptId ? ` · ${ctitle(lang, q.conceptId)}` : ""}
+          {!intro && (estimate > 0 ? fill(t("diag.progress"), { n, m: estimate }) : String(n))}
+          {!intro && q?.conceptId ? ` · ${ctitle(lang, q.conceptId)}` : ""}
         </span>
-        <Link href={`/learn/${subject}`} className="small muted">{t("diag.leave")}</Link>
+        <Link href="/dashboard" className="small muted">{t("diag.leave")}</Link>
       </div>
       {/* HOW FAR THROUGH, AS A BAR. The counter above says "question 3 of about
           16", which a learner has to read and divide; a sitting is a bounded
@@ -490,19 +513,11 @@ export default function DiagnosticPage() {
           device the subject page uses for the same idea (`.coverage-bar`), so
           "how much of this is done" looks the same everywhere. Decorative to a
           screen reader — the counter beside it is already announced. */}
-      {estimate > 0 && (
+      {!intro && estimate > 0 && (
         <div className="coverage-bar" aria-hidden="true" style={{ margin: "0 0 10px" }}>
           <span style={{ width: `${Math.min(100, Math.round((Math.min(n, estimate) / estimate) * 100))}%` }} />
         </div>
       )}
-      {/* It measures a starting point; it is not a grade. One line, already
-          authored in every dictionary, shown on the FIRST question of a fresh
-          sitting only — a resumed sitting is past being introduced to itself,
-          and a reassurance repeated under every question is noise. */}
-      {!resumed && n === 1 && (
-        <p className="small muted" style={{ margin: "0 0 8px" }}>{t("state.needsDiagnostic")}</p>
-      )}
-
       {/* A resumed sitting SAYS SO. Reloading mid-diagnostic used to serve a
           different question 01 labelled "01", and the only honest reading of
           that was "the app threw my work away". One line, using a key that is
@@ -522,7 +537,34 @@ export default function DiagnosticPage() {
 
       {!q && !err && <p className="muted">{t("common.loading")}</p>}
 
-      {q && (
+      {/* BEFORE THE FIRST QUESTION: WHAT THIS IS, AND THE WAY OUT. The tester
+          pressed "Start learning" expecting a lesson and met sixteen adaptive
+          questions with no explanation. The check is still here — it is useful
+          evidence — but it now says what it measures, that it adapts, and that
+          leaving keeps the place. */}
+      {intro && q && !err && (
+        <section className="card">
+          <p className="eyebrow" style={{ margin: 0 }}>{t("next.title.startPoint")}</p>
+          {/* The page lead above already says what the questions are for; this
+              card adds only what the learner does not yet know — why we ask
+              before recommending, that it adapts, and that leaving is safe. */}
+          <p className="reading" style={{ margin: "10px 0 6px" }}>{t("state.needsDiagnostic")}</p>
+          <p className="reading small muted" style={{ margin: "0 0 6px" }}>{t("diag.intro")}</p>
+          {estimate > 0 && (
+            <p className="small mono" style={{ margin: "0 0 10px" }}>
+              {estimate} {t("diag.q1").toLowerCase()}
+            </p>
+          )}
+          <div className="actions">
+            <button type="button" className="btn" onClick={begin}>
+              {t("next.ctaStart")} →
+            </button>
+            <Link href={`/learn/${subject}`} className="btn ghost">{t("nav.subjects")}</Link>
+          </div>
+        </section>
+      )}
+
+      {q && !intro && (
         <div className="exercise">
           <p className="qnum mono">{String(n).padStart(2, "0")}.</p>
           <div className="qtext"><PromptText text={q.prompt} figure={q.figure} /></div>
@@ -533,6 +575,7 @@ export default function DiagnosticPage() {
           {!certainty && !graded && (
             <div className="actions" role="group" aria-label={t("diag.certaintyAsk")} data-certainty>
               <span className="small muted" style={{ flexBasis: "100%" }}>{t("diag.certaintyAsk")}</span>
+              <span className="small muted" style={{ flexBasis: "100%" }}>{t("diag.certaintyWhy")}</span>
               <button className="btn ghost small" onClick={() => setCertainty("sure")}>{t("diag.sure")}</button>
               <button className="btn ghost small" onClick={() => setCertainty("unsure")}>{t("diag.unsure")}</button>
               <button className="btn ghost small" onClick={skip}>{t("diag.dontKnow")}</button>

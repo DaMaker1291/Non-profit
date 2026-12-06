@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { MasteryBar, useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret } from "@/lib/client";
+import { MasteryBar, useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret, useRecordedRevision } from "@/lib/client";
 import { bySubject, getConcept } from "@/lib/genome";
 import { ctitle } from "@/lib/content-i18n";
 import { conceptKnowledge, loadLedgerState, type LedgerLoad } from "@/lib/evidence-view";
@@ -27,6 +27,7 @@ import type { SubjectId } from "@/lib/types";
 export default function MindPage() {
   const { t, lang } = useI18n();
   const { state, loading } = useProfile();
+  const recorded = useRecordedRevision();
   // Three outcomes, not two: loading, ready, FAILED. A dropped connection must
   // not read as "this learner has demonstrated nothing" (and must not spin
   // forever either) — so the state is named and all three are rendered.
@@ -44,7 +45,7 @@ export default function MindPage() {
     setLedger({ status: "loading" });
     loadLedgerState(pid).then((r) => { if (alive) setLedger(r.status === "ready" ? { status: "ready", ledger: r.ledger } : { status: "failed" }); });
     return () => { alive = false; };
-  }, [tries]);
+  }, [tries, recorded]);
   const ready = ledger.status === "ready" ? ledger.ledger : null;
   const retry = () => setTries((n) => n + 1);
 

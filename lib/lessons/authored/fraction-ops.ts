@@ -141,6 +141,26 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
       notation: "2/3 ÷ 1/6 = 4",
       caption:
         "Counting the sixths up to two thirds gives four, which is the division answered as a question about fit rather than about flipping.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: 0,
+          max: 1,
+          ticks: [
+            { value: 0, label: "0" },
+            { value: 1 / 6, label: "1/6" },
+            { value: 2 / 6, label: "2/6" },
+            { value: 3 / 6, label: "3/6" },
+            { value: 4 / 6, label: "4/6" },
+            { value: 5 / 6, label: "5/6" },
+            { value: 1, label: "1" },
+          ],
+          marks: [{ value: 2 / 3, label: "2/3" }],
+          jump: { from: 0, to: 2 / 3, label: "four sixths" },
+        },
+        caption:
+          "The arrow counts sixths from 0 to 2/3, and four of them fit exactly: the mark at 2/3 lands on the fourth tick. That count is the division 2/3 ÷ 1/6, answered by measuring the distance rather than by flipping the second fraction.",
+      },
     },
   ],
 

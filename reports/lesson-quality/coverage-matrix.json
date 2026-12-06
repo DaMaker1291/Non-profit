@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-13T23:13:32.471Z",
-  "scope": "All 135 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
+  "generatedAt": "2026-12-06T11:55:07.823Z",
+  "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-11-13T00:01:33.117Z",
+    "at": "2026-12-05T20:11:57.812Z",
     "command": "npm run verify:lesson",
-    "passed": 1424,
+    "passed": 3099,
     "failed": 0,
-    "authoredLessons": 135,
-    "authoredCatalogue": 135,
+    "authoredLessons": 136,
+    "authoredCatalogue": 136,
     "allAuthoredPainted": true,
     "widths": [
       1280,
@@ -43,7 +43,7 @@
   },
   "codeBrowserRun": {
     "generatedBy": "scripts/code-lab-check.mjs",
-    "at": "2026-11-12T23:31:09.111Z",
+    "at": "2026-12-05T22:32:58.300Z",
     "lessons": [
       {
         "concept": "lists-arrays",
@@ -157,24 +157,24 @@
     "note": "Every authored code item had its own editor, sandbox and runner exercised. lists-arrays additionally had a real edit, reset and repaired pass. A passed stdout check is practice feedback, not a recorded mark."
   },
   "summary": {
-    "authoredLessons": 135,
-    "assessmentItems": 451,
-    "serverMarkedItems": 267,
-    "serverMarkedShare": "267/451 (59.2%)",
-    "serverMarkedLessons": 135,
+    "authoredLessons": 136,
+    "assessmentItems": 469,
+    "serverMarkedItems": 281,
+    "serverMarkedShare": "281/469 (59.9%)",
+    "serverMarkedLessons": 136,
     "lessonsWithoutServerMarkedAssessment": 0,
-    "keyedShortItems": 255,
+    "keyedShortItems": 259,
     "unkeyedShortItems": 18,
-    "constructedItems": 148,
-    "structuredItems": 6,
+    "constructedItems": 152,
+    "structuredItems": 16,
     "codeItems": 18,
     "gapFillItems": 1,
     "matchingItems": 2,
     "orderingItems": 1,
     "diagramItems": 2,
-    "figureLessons": 4,
-    "figureBlocks": 5,
-    "browserPageRendered": 135
+    "figureLessons": 19,
+    "figureBlocks": 21,
+    "browserPageRendered": 136
   },
   "formats": [
     {
@@ -182,12 +182,12 @@
       "label": "Short answer — deterministic key",
       "implemented": "yes",
       "integrated": {
-        "lessons": 132,
-        "items": 255
+        "lessons": 133,
+        "items": 259
       },
       "serverMarked": {
-        "lessons": 132,
-        "items": 255
+        "lessons": 133,
+        "items": 259
       },
       "browserVerified": {
         "status": "yes",
@@ -220,8 +220,8 @@
       "label": "Constructed response — self-marked against criteria",
       "implemented": "yes",
       "integrated": {
-        "lessons": 117,
-        "items": 148
+        "lessons": 118,
+        "items": 152
       },
       "serverMarked": {
         "lessons": 0,
@@ -229,7 +229,7 @@
       },
       "browserVerified": {
         "status": "render-only",
-        "lessons": 117,
+        "lessons": 118,
         "detail": "the authored-contract loop paints the item; the one unscored reflection is labelled",
         "evidence": "scripts/lesson-walk.mjs"
       }
@@ -239,13 +239,13 @@
       "label": "Structured response — numeric parts",
       "implemented": "yes",
       "integrated": {
-        "lessons": 4,
-        "items": 6,
-        "parts": 13
+        "lessons": 8,
+        "items": 16,
+        "parts": 35
       },
       "serverMarked": {
-        "lessons": 4,
-        "items": 6
+        "lessons": 8,
+        "items": 16
       },
       "browserVerified": {
         "status": "yes",
@@ -469,119 +469,119 @@
       "id": "objective",
       "label": "Explicit objective",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the objective card"
     },
     {
       "id": "introduction",
       "label": "Narrative hook and rationale",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the introduction"
     },
     {
       "id": "prior-check",
       "label": "Prerequisite activation check",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the check disclosure"
     },
     {
       "id": "explanation",
       "label": "Written explanation",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the explanation sections"
     },
     {
       "id": "representation",
       "label": "Subject-specific representation block",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render at least one representation"
     },
     {
       "id": "worked-example",
       "label": "Worked example with reasons",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the authored worked examples"
     },
     {
       "id": "faded-worked-example",
       "label": "Faded worked example (we do)",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "lesson-walk presses “Show the first step” on the 21 figured pilot lessons"
     },
     {
       "id": "misconception-contrast",
       "label": "Misconception + correction + contrast",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the misconception section"
     },
     {
       "id": "guided-practice",
       "label": "Guided practice with hints",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render at least one guided item and its hint"
     },
     {
       "id": "independent-assessment",
       "label": "Independent assessment",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the assessment block"
     },
     {
       "id": "transfer",
       "label": "Transfer challenge",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the transfer section"
     },
     {
       "id": "spaced-retrieval",
       "label": "Spaced retrieval",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the retrieval section"
     },
     {
       "id": "retrieval-all-intervals",
       "label": "Retrieval at next-day, week-later and month-later",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "the retrieval stamp is rendered; the interval content is a module check"
     },
     {
       "id": "summary",
       "label": "Lesson summary",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "all authored pages render the summary"
     },
     {
       "id": "accessibility",
       "label": "Accessibility alternatives",
       "implemented": "yes",
-      "integratedLessons": 135,
+      "integratedLessons": 136,
       "browserVerified": "the alternatives are populated; no screen-reader session was run"
     },
     {
       "id": "drawn-figure",
       "label": "Authored block figure",
       "implemented": "yes",
-      "integratedLessons": 4,
+      "integratedLessons": 19,
       "browserVerified": "lesson-walk measures the ratio bar, probability Venn/tree and scatter figures"
     },
     {
       "id": "interactive-model",
       "label": "Interactive fraction model",
       "implemented": "yes",
-      "integratedLessons": 1,
+      "integratedLessons": 0,
       "browserVerified": "not browser-verified: the component has no interaction test in the walk"
     },
     {
@@ -4239,11 +4239,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -4262,7 +4262,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -4309,11 +4309,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -4332,7 +4332,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -5219,11 +5219,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -5242,7 +5242,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
@@ -5432,16 +5432,16 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
         "constructed": true,
-        "structured": false,
+        "structured": true,
         "code": false,
         "diagram": false,
         "gapFill": false,
@@ -5453,16 +5453,17 @@
       },
       "formatCodes": [
         "S",
-        "C"
+        "C",
+        "X"
       ],
-      "figureBlocks": 0,
-      "assessmentItems": 2,
+      "figureBlocks": 1,
+      "assessmentItems": 7,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 1,
-        "structured": 0,
-        "structuredParts": 0,
+        "constructed": 3,
+        "structured": 3,
+        "structuredParts": 6,
         "code": 0,
         "diagram": 0,
         "gapFill": 0,
@@ -5473,7 +5474,8 @@
         "simulation": 0
       },
       "serverCodes": [
-        "S"
+        "S",
+        "X"
       ],
       "serverMarked": true,
       "browserCodes": [
@@ -5551,10 +5553,10 @@
       ]
     },
     {
-      "conceptId": "financial-maths",
+      "conceptId": "factors-primes",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "pilot",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -5581,6 +5583,78 @@
         "shortKeyed": true,
         "shortUnkeyed": false,
         "constructed": true,
+        "structured": true,
+        "code": false,
+        "diagram": false,
+        "gapFill": false,
+        "matching": false,
+        "ordering": false,
+        "venn": false,
+        "tree": false,
+        "simulation": false
+      },
+      "formatCodes": [
+        "S",
+        "C",
+        "X"
+      ],
+      "figureBlocks": 0,
+      "assessmentItems": 7,
+      "itemCounts": {
+        "shortKeyed": 3,
+        "shortUnkeyed": 0,
+        "constructed": 1,
+        "structured": 3,
+        "structuredParts": 6,
+        "code": 0,
+        "diagram": 0,
+        "gapFill": 0,
+        "matching": 0,
+        "ordering": 0,
+        "venn": 0,
+        "tree": 0,
+        "simulation": 0
+      },
+      "serverCodes": [
+        "S",
+        "X"
+      ],
+      "serverMarked": true,
+      "browserCodes": [
+        "page"
+      ]
+    },
+    {
+      "conceptId": "financial-maths",
+      "subject": "maths",
+      "status": "draft",
+      "planProvenance": "supplemental",
+      "planReview": "unreviewed",
+      "methods": {
+        "objective": true,
+        "introduction": true,
+        "prior-check": true,
+        "explanation": true,
+        "representation": true,
+        "worked-example": true,
+        "faded-worked-example": true,
+        "misconception-contrast": true,
+        "guided-practice": true,
+        "independent-assessment": true,
+        "transfer": true,
+        "spaced-retrieval": true,
+        "retrieval-all-intervals": true,
+        "summary": true,
+        "accessibility": true,
+        "drawn-figure": true,
+        "interactive-model": false,
+        "interactive-probability": false
+      },
+      "methodCount": 16,
+      "formats": {
+        "shortKeyed": true,
+        "shortUnkeyed": false,
+        "constructed": true,
         "structured": false,
         "code": false,
         "diagram": false,
@@ -5595,7 +5669,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -5642,16 +5716,16 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
         "constructed": true,
-        "structured": false,
+        "structured": true,
         "code": false,
         "diagram": false,
         "gapFill": false,
@@ -5663,16 +5737,17 @@
       },
       "formatCodes": [
         "S",
-        "C"
+        "C",
+        "X"
       ],
-      "figureBlocks": 0,
-      "assessmentItems": 2,
+      "figureBlocks": 1,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
         "constructed": 1,
-        "structured": 0,
-        "structuredParts": 0,
+        "structured": 2,
+        "structuredParts": 6,
         "code": 0,
         "diagram": 0,
         "gapFill": 0,
@@ -5683,7 +5758,8 @@
         "simulation": 0
       },
       "serverCodes": [
-        "S"
+        "S",
+        "X"
       ],
       "serverMarked": true,
       "browserCodes": [
@@ -5712,8 +5788,8 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
-        "interactive-model": true,
+        "drawn-figure": true,
+        "interactive-model": false,
         "interactive-probability": false
       },
       "methodCount": 16,
@@ -5736,7 +5812,7 @@
         "C",
         "D"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 2,
       "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 1,
@@ -5785,11 +5861,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -5808,7 +5884,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -6695,16 +6771,16 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
         "constructed": true,
-        "structured": false,
+        "structured": true,
         "code": false,
         "diagram": false,
         "gapFill": false,
@@ -6716,16 +6792,17 @@
       },
       "formatCodes": [
         "S",
-        "C"
+        "C",
+        "X"
       ],
-      "figureBlocks": 0,
-      "assessmentItems": 2,
+      "figureBlocks": 1,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 1,
-        "structured": 0,
-        "structuredParts": 0,
+        "constructed": 2,
+        "structured": 2,
+        "structuredParts": 4,
         "code": 0,
         "diagram": 0,
         "gapFill": 0,
@@ -6736,7 +6813,8 @@
         "simulation": 0
       },
       "serverCodes": [
-        "S"
+        "S",
+        "X"
       ],
       "serverMarked": true,
       "browserCodes": [
@@ -6905,11 +6983,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -6928,7 +7006,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 2,
       "itemCounts": {
         "shortKeyed": 1,
@@ -6975,11 +7053,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -6998,7 +7076,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 2,
       "itemCounts": {
         "shortKeyed": 1,
@@ -7264,11 +7342,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -7287,7 +7365,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -7686,11 +7764,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -7709,7 +7787,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 2,
       "itemCounts": {
         "shortKeyed": 1,
@@ -7900,11 +7978,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -7923,7 +8001,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -8603,11 +8681,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -8626,7 +8704,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -10146,10 +10224,10 @@
       "electricity-circuits"
     ],
     "unkeyedShortAnswerItems": 18,
-    "constructedResponseItems": 148,
-    "constructedResponseLessons": 117,
-    "structuredItems": 6,
-    "structuredLessons": 4,
+    "constructedResponseItems": 152,
+    "constructedResponseLessons": 118,
+    "structuredItems": 16,
+    "structuredLessons": 8,
     "codeItems": 18,
     "gapFillItems": 1,
     "matchingItems": 2,
@@ -10175,11 +10253,11 @@
       "what-is-code"
     ],
     "diagramItems": 2,
-    "figureLessons": 4,
-    "figureBlocks": 5,
-    "interactiveFractionLessons": 1,
+    "figureLessons": 19,
+    "figureBlocks": 21,
+    "interactiveFractionLessons": 0,
     "interactiveProbabilityLessons": 2,
-    "allThreeRetrievalIntervals": 135,
+    "allThreeRetrievalIntervals": 136,
     "lessonsMissingAnInterval": 0,
     "educatorReviewed": 0,
     "learnerTested": 0

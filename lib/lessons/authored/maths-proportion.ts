@@ -111,6 +111,25 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       notation: "x: 2, 4, 6   ·   y: 7, 14, 21   ·   y/x = 3.5 every time   ·   y = 3.5x",
       caption:
         "The table shows the quotient is 3.5 for every pair, which is the evidence for direct proportion. The graph would rise steadily and pass through the origin; a line with a fixed starting charge would rise but miss the origin.",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "kilograms",
+          yLabel: "cost (£)",
+          xMin: 0,
+          xMax: 7,
+          yMin: 0,
+          yMax: 24,
+          points: [
+            { x: 2, y: 7 },
+            { x: 4, y: 14 },
+            { x: 6, y: 21 },
+          ],
+          line: { gradient: 3.5, intercept: 0 },
+        },
+        caption:
+          "The three pairs lie on one straight line through the origin: 2 kg costs £7, 4 kg costs £14 and 6 kg costs £21. Its gradient is 3.5, the same quotient every row of the table gives, and passing through the origin is what makes the relationship proportional.",
+      },
     },
     {
       id: "r3",

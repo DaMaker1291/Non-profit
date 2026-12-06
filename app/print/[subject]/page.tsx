@@ -1,11 +1,27 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AUTHORED_LESSONS } from "@/lib/lessons/authored";
 import { getConcept } from "@/lib/genome";
 import { SUBJECT_IDS } from "@/lib/subjects";
 import { PrintButton } from "@/components/print-button";
+import { pageMetadata } from "@/lib/seo";
 
 const NAMES: Record<string, string> = { maths: "Mathematics", physics: "Physics", chemistry: "Chemistry", biology: "Biology", computing: "Computing" };
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ subject: string }> },
+): Promise<Metadata> {
+  const { subject } = await params;
+  const name = NAMES[subject];
+  if (!name) return { title: "Subject not found", robots: { index: false, follow: false } };
+
+  return pageMetadata({
+    title: `${name} — printable worksheets`,
+    description: `Printable pupil worksheets for ${name}, each lesson starting on a new sheet. Teacher answer keys are separate and require a teacher account.`,
+    path: `/print/${subject}`,
+  });
+}
 
 export default async function PrintableSubjectPage({ params }: { params: Promise<{ subject: string }> }) {
   const { subject } = await params;

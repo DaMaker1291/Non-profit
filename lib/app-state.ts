@@ -95,9 +95,17 @@ const SUBJECTS = ["maths", "physics", "chemistry", "biology", "computing"];
  * Order is first appearance in the record, so a learner's own list is stable
  * rather than dependent on the key order of a map.
  */
-export function diagnosedSubjects(state: ProfileState | null | undefined): string[] {
+export function diagnosedSubjects(
+  state: ProfileState | null | undefined,
+  /** Only runs that FINISHED. A sitting writes a partial result after every
+   *  answer (so a crash cannot lose it), and "a run exists" is not "the check
+   *  is done" — Home ticked "Diagnostic" for a learner who had answered one
+   *  question and left. */
+  completedOnly = false,
+): string[] {
   const out: string[] = [];
-  for (const key of Object.keys(state?.diagnostics ?? {})) {
+  for (const [key, result] of Object.entries(state?.diagnostics ?? {})) {
+    if (completedOnly && result?.completed === false) continue;
     const subject = key.split(":")[0];
     if (subject && !out.includes(subject)) out.push(subject);
   }
@@ -355,6 +363,16 @@ const ACCESS: Record<string, AccessRequirement> = {
   // breadth door for a visitor who has not enrolled. Classifying it explicitly
   // keeps "public" a decision rather than a default.
   "/subjects": "public",
+  // The public lesson pages are teaching CONTENT with no learner record: they
+  // are the door a search result or a shared link opens, and gating them would
+  // hide the teaching from exactly the people it was written for. Explicit here
+  // because the default for an unclassified directory is `public`, and an access
+  // hole is precisely a page that inherited that default by accident.
+  "/concepts": "public",
+  // The beginner route is public teaching too. It is a static, account-free
+  // sequence of real lessons; classifying it here keeps its public status a
+  // decision rather than an inherited default.
+  "/start": "public",
   "/rooms": "public",
   "/hub": "public",
   "/teacher": "public",
@@ -424,10 +442,16 @@ const ACCESS: Record<string, AccessRequirement> = {
   "/projects": "onboarded",
   "/mistakes": "onboarded",
 
-  // Home is for a learner the system has MEASURED. A mastery dashboard of
-  // zeros for someone who has never been diagnosed is the exact failure this
-  // contract exists to prevent.
-  "/dashboard": "diagnosed",
+  // HOME IS REACHABLE BEFORE THE DIAGNOSTIC. This was `diagnosed`, which turned
+  // the one screen that answers "what should I do now?" into a hard redirect
+  // into an unfinished baseline sitting: a learner who had enrolled, chosen a
+  // course and answered questions could not reach their own Home until they
+  // finished a diagnostic, and the redirect discarded the Home they asked for.
+  // The screen itself already handles an unmeasured learner correctly — its
+  // decision card is "find your starting point" — so the gate only needs the
+  // course. A mastery dashboard of zeros is still not shown to a stranger:
+  // `onboarded` means enrolled AND holding a course.
+  "/dashboard": "onboarded",
 };
 
 /** Longest-prefix match, with `/` exact. Returns `public` for anything unknown. */

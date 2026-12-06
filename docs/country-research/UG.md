@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: ug-uce
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Uganda (UG)
@@ -19,14 +19,16 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-Registry record: **Uganda · Secondary**.
+Registry record: **Uganda · Lower Secondary (S1–S4)**.
 
 - School years: S1, S2, S3, S4
-- Qualification(s): No qualification recorded
+- Qualification(s): UCE
 - Awarding body/bodies: Uganda National Examinations Board (UNEB)
 - OpenMind specification(s): ug-uce
-- Registry structural review: `mapped`
+- Registry structural review: `researched`
 - Registry concept-mapping review: `mapped`
+
+S1–S4 is lower secondary, ending in UCE; S5–S6 (UACE) are not modelled. PLE is a primary examination and is not part of this route.
 
 The year list is the registry's structural record. It does not establish the
 actual age range, phase boundaries, vocational routes, non-formal routes or
@@ -38,8 +40,7 @@ Not yet collected. A ministry homepage is not a subject syllabus.
 
 ## 3. Examinations
 
-Registry record only: No qualification recorded. Examination format, papers, tiers and practical
-requirements have not been reviewed.
+Registry record only: UCE. Awarding body/bodies: Uganda National Examinations Board (UNEB). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 
@@ -135,6 +136,6 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- No country-specific source has been collected. The only record is the OpenMind curriculum registry.
+- No country-specific research source has been collected. The registry's structural sources are listed in [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md); they are not subject-level research and do not establish a reviewed concept mapping.
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

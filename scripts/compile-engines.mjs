@@ -41,6 +41,9 @@ export const ENGINE_SOURCES = [
   // The demand ladder, on its own so the question SERVE and the diagnostic
   // REPORT read one definition rather than two that agree by luck.
   "lib/skills.ts",
+  // THE GUIDED-PRACTICE COMPARISON. Pure, and compiled with the engines so the
+  // suite can pin the line between a safe verdict and an honest conditional.
+  "lib/attempt-feedback.ts",
   "lib/questions.ts",
   "lib/questions-deep.ts",
   // The per-SUBJECT depth layers: a subject with no depth family of its own
@@ -122,6 +125,10 @@ export const ENGINE_SOURCES = [
   // real sequence, and be longer than the prose paragraph it replaces. A plan
   // table that no test compiles is a table nobody has checked.
   "lib/lesson-plans.ts",
+  // THE SECOND EXPLANATION. Compiled with the plans because the public lesson
+  // page and the source gate must read the same URL table: a source the page
+  // shows and a source the gate checks cannot be two different lists.
+  "lib/teaching-sources.ts",
   "lib/lesson-plans-intl.ts",
   "lib/lesson-plans-lens.ts",
   "lib/lesson-plans-maths.ts",
@@ -130,6 +137,15 @@ export const ENGINE_SOURCES = [
   "lib/lesson-plans-supplemental.ts",
   "lib/lesson-map.ts",
   "lib/theory-map.ts",
+  // The public door's one owner. It is compiled here so `verify` can compare it
+  // with the authored registry rather than trusting a hand-picked list in a page.
+  "lib/public-lessons.ts",
+  // The beginner route and its device-local reading checkpoints. Compiled with
+  // the public door because `scripts/public-learning-check.mjs` checks the
+  // sequence against the authored registry, and drives corrupt-storage handling
+  // on the REAL storage module rather than a second copy in the test.
+  "lib/beginner-pathway.ts",
+  "lib/public-progress.ts",
   "lib/lesson-media.ts",
   // EXACT-CONCEPT RESOURCES. The recommender and the pilot eligibility list are
   // compiled with the lessons because the multilingual gate asserts the served
@@ -205,6 +221,7 @@ export const ENGINE_SOURCES = [
   // The profile's own shape (a new learner state, and the wire-stripping rule)
   // is pure, so it lives outside the fs-bound store and both builds share it.
   "lib/learner-profile.ts",
+  "lib/learner-work.ts",
   "lib/learner-model.ts",
   "lib/foundations.ts",
   // The append-and-project path, with its storage injected: the server uses the
@@ -237,6 +254,18 @@ export const ENGINE_SOURCES = [
   // scripts/verify-engines.mjs so neither caller can quietly re-derive it.
   "lib/operations.ts",
   "lib/next-engine.ts",
+  // THE ONE CANONICAL NEXT ACTION. Home and My Evidence render this module's
+  // answer; compiling it here is what lets the usability-test regression assert
+  // that an unplaced learner is offered a starting-point check rather than a
+  // concept nobody's evidence supports.
+  "lib/next-action.ts",
+  // How long a lesson is likely to take, measured from its own text. Pure, and
+  // asserted so an "about N minutes" label cannot drift into invented precision.
+  "lib/lesson-timing.ts",
+  // The studio's words in the lesson's language. The storyboard imports it, and
+  // the suite asserts that a Spanish studio never falls back to English chrome.
+  "lib/lesson-studio-i18n.ts",
+  "lib/lesson-storyboard.ts",
   "lib/session.ts",
   // THE MOTIVATIONAL FOLD (lib/momentum.ts). Compiled with the engines because
   // what it claims is a FACT ABOUT THE RECORD — which days hold an answer, and

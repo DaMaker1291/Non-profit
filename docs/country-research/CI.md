@@ -135,6 +135,7 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- Registry structural source (not subject-level evidence): https://www.men-deco.org/
+- Registry structural source (not subject-level evidence): https://www.education.gouv.ci/index.php/Reseaux/enseignement
+- Registry curriculum source: https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

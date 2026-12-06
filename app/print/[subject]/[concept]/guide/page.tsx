@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -10,6 +11,17 @@ import { TeacherGuideSheet } from "@/components/teacher-guide-sheet";
 import { PrintButton } from "@/components/print-button";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ subject: string; concept: string }> },
+): Promise<Metadata> {
+  const { concept } = await params;
+  const meta = getConcept(concept);
+  return {
+    title: meta ? `${meta.title} — teacher guide` : "Teacher guide",
+    robots: { index: false, follow: false },
+  };
+}
 
 /** The teacher's run sheet. It is teacher-only because it names expected answers
  *  to the prior and guided questions; assessment answers remain in the separate

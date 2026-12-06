@@ -14,6 +14,7 @@ import {
 import { LANGS, isRtl, langMeta, translator } from "./i18n";
 import { clearKioskSession } from "./kiosk-session";
 import { clearOfflineLearner } from "./offline-pack";
+import { RECORDED_EVENT } from "./recorded-work";
 
 // ── Identity on this device ─────────────────────────────────────────────────
 // One event, one meaning: "the learner identity stored on this device changed".
@@ -497,6 +498,41 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // ── RECORDED WORK REACHES THE APP AT ONCE ────────────────────────────────
+  //
+  // The usability test's P0: a lesson check said "recorded", and My Evidence
+  // still said "Nothing recorded yet" until a hard reload — because this
+  // provider fetched the learner once at boot and nothing told it the record
+  // had moved. A confirmed recorded write now re-reads the SAME profile from
+  // the SAME door; it does not apply a local delta or keep a second copy. That
+  // is what makes Home, the lesson and My Evidence agree, and what makes a
+  // refresh show the same numbers rather than different ones.
+  //
+  // Debounced: a structured item records once, but a burst (a diagnostic's
+  // closing write, several tabs) should not become a request per event.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let alive = true;
+    const onRecorded = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        const id = loadLocalProfileId();
+        if (!id) return;
+        fetchProfile(id).then((fresh) => {
+          if (!alive || !fresh) return;
+          setProfile(fresh);
+          setProfileStatus(profileStatusOf(fresh));
+        });
+      }, 120);
+    };
+    window.addEventListener(RECORDED_EVENT, onRecorded);
+    return () => {
+      alive = false;
+      if (timer) clearTimeout(timer);
+      window.removeEventListener(RECORDED_EVENT, onRecorded);
+    };
+  }, []);
+
   // The ACCOUNT's role reaches the lifecycle, so the guard can tell a teacher
   // from a learner: a teacher is never moved into a baseline diagnostic (see
   // `MET.diagnosed` in lib/app-state.ts). An `org` (school) account sets work
@@ -647,6 +683,24 @@ async function probeProfile(id: string): Promise<{ state: ProfileState | null; g
   }
   if (r.data.secret && loadSecret() !== r.data.secret) writeSecret(r.data.secret);
   return { state: r.data, gone: false, refused: false };
+}
+
+/**
+ * A counter that moves whenever the server confirms recorded work.
+ *
+ * A surface whose PURPOSE is evidence (My Evidence, the lesson's knowledge
+ * panel) already holds a ledger; this tells it to re-read that ledger instead
+ * of waiting for a mount that may never come. It is a signal, not state: the
+ * record itself is still the server's.
+ */
+export function useRecordedRevision(): number {
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    const on = () => setRevision((n) => n + 1);
+    window.addEventListener(RECORDED_EVENT, on);
+    return () => window.removeEventListener(RECORDED_EVENT, on);
+  }, []);
+  return revision;
 }
 
 export function useProfile(): {

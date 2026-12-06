@@ -4,15 +4,20 @@ import { notFound } from "next/navigation";
 import { CBSE_X_PILOT, lessonStatus, pilotConcept } from "@/lib/pilot";
 import { pilotMappingFor } from "@/lib/pilot-mappings";
 import { pilotRightsFor } from "@/lib/pilot-rights";
+import { pageMetadata } from "@/lib/seo";
 import { FigureGraphic } from "@/components/question-figure";
 
 export async function generateMetadata({ params }: { params: Promise<{ concept: string }> }): Promise<Metadata> {
   const { concept } = await params;
   const c = pilotConcept(concept);
-  return {
-    title: c ? `${c.title} — pilot review — OpenMind` : "Pilot lesson — OpenMind",
-    description: c ? `Teacher preview of the ${c.title} lesson in the CBSE Class 10 pilot candidate.` : undefined,
-  };
+  if (!c) return { title: "Pilot lesson", robots: { index: false, follow: false } };
+
+  return pageMetadata({
+    title: `${c.title} — pilot review`,
+    description: `Teacher preview of the ${c.title} lesson in the CBSE Class 10 pilot candidate.`,
+    path: `/pilot/${c.id}`,
+    noIndex: true,
+  });
 }
 
 export default async function PilotLessonPage({ params }: { params: Promise<{ concept: string }> }) {

@@ -143,6 +143,21 @@ export const MATHS_ALGEBRA_EXPAND: AuthoredLesson = {
       notation: "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "The four areas are x², 2x, 3x and 6. The middle coefficient 5 is the sum of the two cross coefficients, not a separate number chosen to make the answer look tidy.",
+      figure: {
+        spec: {
+          kind: "rectangle",
+          widthParts: [
+            { units: 1, label: "x" },
+            { units: 3, label: "3" },
+          ],
+          heightParts: [
+            { units: 1, label: "x" },
+            { units: 2, label: "2" },
+          ],
+        },
+        caption:
+          "Width x + 3 and height x + 2. The four cells are x², 3x, 2x and 6; the two cross terms are different sizes here, and adding them is what produces the middle term 5x.",
+      },
     },
     {
       id: "r3",

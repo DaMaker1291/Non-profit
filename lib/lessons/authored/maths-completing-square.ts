@@ -113,10 +113,26 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "The patio is a square of side x with two 3-by-x strips attached. The missing corner is 3 by 3, so its area is 9. The marked corner in the plan's figure is the piece that turns the notched shape into a square.",
+        "The patio is a square of side x with two 3-by-x strips attached. The missing corner is 3 by 3, so its area is 9. The marked corner below is the piece that turns the notched shape into a square.",
       notation: "x² + 6x + 9 = (x + 3)²",
       caption:
         "The x² square and the two 3x strips account for x² + 6x. The marked 9 is the corner that closes the square, so the completed square has side x + 3 and area (x + 3)².",
+      figure: {
+        spec: {
+          kind: "rectangle",
+          widthParts: [
+            { units: 1, label: "x" },
+            { units: 3, label: "3" },
+          ],
+          heightParts: [
+            { units: 1, label: "x" },
+            { units: 3, label: "3" },
+          ],
+          emphasis: ["9"],
+        },
+        caption:
+          "The x² square and the two 3x strips are the notched shape. Only the 3-by-3 corner, drawn filled, is missing; adding its 9 completes a square of side x + 3.",
+      },
     },
     {
       id: "r2",

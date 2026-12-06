@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { AuthoredLesson } from "@/lib/lesson-contract";
 import { AssessmentBlock } from "./authored-assessment";
+import { AuthoredLessonTeaching } from "./authored-lesson-teaching";
 import { LessonFigure } from "./lesson-figure";
+import { lessonScope, lessonSections } from "@/lib/lesson-timing";
+import { clientAssessmentView } from "@/lib/lesson-assessment";
 import AttemptFirst from "./attempt-first";
 
 // THE AUTHORED LESSON, RENDERED.
@@ -28,15 +31,67 @@ import AttemptFirst from "./attempt-first";
 export function AuthoredLessonReading({
   lesson,
   learnerId = null,
+  anonymous = false,
+  complete = false,
+  showObjectives = true,
 }: {
   lesson: AuthoredLesson;
   /** Present when someone is signed in on this device. Without it an assessment
    *  can be read but not recorded, and the item says so rather than pretending
    *  a measurement happened. */
   learnerId?: string | null;
+  /** TRUE only on the public lesson page. The assessment lazily creates the
+   *  same anonymous profile `/try` uses on the first submission, so a visitor
+   *  gets a real server-marked verdict instead of a reveal-only model answer. */
+  anonymous?: boolean;
+  /** TRUE only on the public lesson page. The interactive page renders the
+   *  introduction, explanation and worked examples beside its own live worked
+   *  example and learning map, so it must not render them a second time here. A
+   *  public reader has none of that scaffolding, and without this flag the page
+   *  opened on objectives and closed on an assessment — a fragment, not the
+   *  lesson the hub promised. */
+  complete?: boolean;
+  /** FALSE on the interactive lesson page, which already states the plan's
+   *  objective above this component. Rendering the authored objectives there
+   *  too printed "By the end you can" twice — the repetition the usability test
+   *  named. The public lesson keeps them: it has no plan header. */
+  showObjectives?: boolean;
 }) {
+  const scope = lessonScope(lesson);
+  const sections = lessonSections(lesson, complete, showObjectives);
   return (
-    <div className="authored-lesson" data-contract={lesson.contract}>
+    <div className="authored-lesson" data-contract={lesson.contract} lang="en" dir="ltr">
+      {/* ONE OVERVIEW, BEFORE THE WORK. Time is measured from the lesson's own
+          text and rounded to five minutes, so it is a planning aid rather than
+          invented precision. Review status is one compact line here; the full
+          provenance stays in About this lesson at the end. */}
+      <section className="card soft" aria-label="Lesson overview" style={{ marginBottom: 18 }}>
+        <p className="eyebrow" style={{ margin: 0 }}>Lesson overview</p>
+        <p className="small" style={{ margin: "8px 0 4px" }}>
+          <strong>About {scope.minutes} minutes</strong>{" "}
+          <span className="muted">(approximate) · {sections.length} sections</span>
+        </p>
+        <p className="small muted" style={{ margin: 0 }}>
+          {statusLabel(lesson.declaredStatus)} ·{" "}
+          {lesson.reviews.length === 0
+            ? "no subject-teacher review yet"
+            : `${lesson.reviews.length} subject-teacher review${lesson.reviews.length === 1 ? "" : "s"}`}
+        </p>
+        {sections.length > 3 && (
+          <details style={{ marginTop: 8 }}>
+            <summary className="small">Contents</summary>
+            <nav aria-label="Lesson sections">
+              <ol className="small" style={{ margin: "6px 0 0", paddingInlineStart: 18 }}>
+                {sections.map((section) => (
+                  <li key={section.id} style={{ marginTop: 4 }}>
+                    <a href={`#${section.id}`}>{section.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </details>
+        )}
+      </section>
       {/* The same lesson in the forms a low-resource classroom can actually
           use. Print is answer-free; the teacher-led route is the one that
           carries answer notes, so it asks for a teaching account. */}
@@ -44,8 +99,8 @@ export function AuthoredLessonReading({
         <Link className="btn secondary" href={`/print/${lesson.subject}/${lesson.conceptId}`}>Printable worksheet</Link>
         <Link className="btn ghost" href={`/teach/${lesson.subject}/${lesson.conceptId}`}>Teacher-led / group mode</Link>
       </nav>
-      {lesson.objectives.length > 0 && (
-        <section className="card" style={{ marginBottom: 18 }} aria-label="Lesson objectives">
+      {showObjectives && lesson.objectives.length > 0 && (
+        <section id="lesson-objectives" className="card" style={{ marginBottom: 18 }} aria-label="Lesson objectives">
           <p className="eyebrow" style={{ margin: 0 }}>By the end you can</p>
           <ul className="reading" style={{ marginTop: 10, marginBottom: 0 }}>
             {lesson.objectives.map((objective) => (
@@ -56,7 +111,7 @@ export function AuthoredLessonReading({
       )}
 
       {lesson.priorKnowledge.check.length > 0 && (
-        <section className="card" style={{ marginBottom: 18 }} aria-label="Before you start">
+        <section id="lesson-prior" className="card" style={{ marginBottom: 18 }} aria-label="Before you start">
           <p className="eyebrow" style={{ margin: 0 }}>Before you start</p>
           <p className="reading lesson-text" style={{ marginTop: 10 }}>
             These are the ideas this lesson builds on. If an answer feels uncertain, that is the
@@ -73,13 +128,15 @@ export function AuthoredLessonReading({
         </section>
       )}
 
+      {complete && <AuthoredLessonTeaching lesson={lesson} />}
+
       {/* NOT `lesson-figure`. That class is the PLAN's drawing and the browser
           walk measures it (`figure.lesson-figure`): reusing it here made a
           lesson whose plan declares no picture report one, which is the walk
           correctly refusing a claim it could not verify. A representation block
           in the authored contract is a different thing, and says so. */}
       {lesson.representations.length > 0 && (
-        <section className="card" style={{ marginBottom: 18 }} aria-label="Representations">
+        <section id="lesson-representations" className="card" style={{ marginBottom: 18 }} aria-label="Representations">
           <p className="eyebrow" style={{ margin: 0 }}>What the idea looks like</p>
           {lesson.representations.map((block) => (
             <figure key={block.id} className="authored-block" data-block={block.kind}>
@@ -99,7 +156,7 @@ export function AuthoredLessonReading({
       )}
 
       {lesson.misconceptions.length > 0 && (
-        <section className="card soft" style={{ marginBottom: 18 }} aria-label="Common misconceptions">
+        <section id="lesson-misconceptions" className="card soft" style={{ marginBottom: 18 }} aria-label="Common misconceptions">
           <p className="eyebrow" style={{ margin: 0 }}><span className="no">!</span> The wrong move, and why it fails</p>
           {lesson.misconceptions.map((misconception) => (
             <div key={misconception.id} style={{ marginTop: 14 }}>
@@ -115,7 +172,7 @@ export function AuthoredLessonReading({
       )}
 
       {lesson.guidedPractice.length > 0 && (
-        <section className="card" style={{ marginBottom: 18 }} aria-label="Guided practice">
+        <section id="lesson-guided" className="card" style={{ marginBottom: 18 }} aria-label="Guided practice">
           <p className="eyebrow" style={{ margin: 0 }}>Let&rsquo;s do these together</p>
           {lesson.guidedPractice.map((item, index) => (
             <div key={item.id} style={{ marginTop: 14 }}>
@@ -139,10 +196,15 @@ export function AuthoredLessonReading({
       {/* The assessment is ANSWERED here, not only disclosed — see
           components/authored-assessment.tsx for why a gradable item and a
           constructed response are handled differently. */}
-      <AssessmentBlock lesson={lesson} learnerId={learnerId} />
+      <div id="lesson-assessment">
+        {/* THE SERVER PRODUCES THE BROWSER'S VIEW. Passing the authored lesson
+            itself put every deterministic key and model answer in the RSC
+            payload, where a disclosure cannot hide it. */}
+        <AssessmentBlock lesson={clientAssessmentView(lesson)} learnerId={learnerId} anonymous={anonymous} />
+      </div>
 
       {lesson.transfer.length > 0 && (
-        <section className="card" style={{ marginBottom: 18 }} aria-label="Transfer challenge">
+        <section id="lesson-transfer" className="card" style={{ marginBottom: 18 }} aria-label="Transfer challenge">
           <p className="eyebrow" style={{ margin: 0 }}>Somewhere else</p>
           {lesson.transfer.map((item) => (
             <div key={item.id} style={{ marginTop: 10 }}>
@@ -161,7 +223,7 @@ export function AuthoredLessonReading({
       )}
 
       {lesson.retrieval.length > 0 && (
-        <section className="card" style={{ marginBottom: 18 }} aria-label="Retrieval and revision">
+        <section id="lesson-retrieval" className="card" style={{ marginBottom: 18 }} aria-label="Retrieval and revision">
           <p className="eyebrow" style={{ margin: 0 }}>Come back to these</p>
           <p className="reading small muted" style={{ marginTop: 8 }}>
             Retrieval works because it is spaced. These are worth answering again later, not now.
@@ -177,7 +239,7 @@ export function AuthoredLessonReading({
       )}
 
       {lesson.summary.length > 0 && (
-        <section className="card soft" style={{ marginBottom: 18 }} aria-label="Lesson summary">
+        <section id="lesson-summary" className="card soft" style={{ marginBottom: 18 }} aria-label="Lesson summary">
           <p className="eyebrow" style={{ margin: 0 }}>Three things to keep</p>
           <ul className="reading" style={{ marginTop: 10, marginBottom: 0 }}>
             {lesson.summary.map((line) => <li key={line}>{line}</li>)}
@@ -186,7 +248,7 @@ export function AuthoredLessonReading({
       )}
 
       {/* THE HONEST FOOTER. Status, authorship and what was not reproduced. */}
-      <section className="card" style={{ marginBottom: 18 }} aria-label="About this lesson">
+      <section id="lesson-about" className="card" style={{ marginBottom: 18 }} aria-label="About this lesson">
         <p className="eyebrow" style={{ margin: 0 }}>About this lesson</p>
         <p className="reading small muted" style={{ marginTop: 8 }}>
           Version {lesson.version} · status: {statusLabel(lesson.declaredStatus)} ·{" "}
@@ -198,14 +260,17 @@ export function AuthoredLessonReading({
             ? "not yet tested with learners"
             : `${lesson.learnerTesting.length} learner-testing record${lesson.learnerTesting.length === 1 ? "" : "s"}`}
         </p>
-        <p className="reading small muted" style={{ marginTop: 6 }}>
-          Written by {lesson.authors.map((a) => `${a.author} (${a.method.replace(/-/g, " ")})`).join(", ")}.
-          {" "}
-          {lesson.provenance
-            .filter((entry) => entry.basis !== "openmind-authored")
-            .map((entry) => `${entry.attribution} No text reproduced.`)
-            .join(" ")}
-        </p>
+        <details style={{ marginTop: 6 }}>
+          <summary className="reading small">Provenance and authorship</summary>
+          <p className="reading small muted" style={{ marginTop: 6 }}>
+            Written by {lesson.authors.map((a) => `${a.author} (${a.method.replace(/-/g, " ")})`).join(", ")}.
+            {" "}
+            {lesson.provenance
+              .filter((entry) => entry.basis !== "openmind-authored")
+              .map((entry) => `${entry.attribution} No text reproduced.`)
+              .join(" ")}
+          </p>
+        </details>
       </section>
     </div>
   );

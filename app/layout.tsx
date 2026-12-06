@@ -7,18 +7,18 @@ import { OfflineBar } from "@/components/offline-bar";
 import { KioskBar } from "@/components/kiosk-bar";
 import { Footer } from "@/components/footer-note";
 import { RouteGuard } from "@/components/route-guard";
+import { siteOrigin } from "@/lib/server/seo";
 
 /**
  * THE PUBLIC ORIGIN, in one place.
  *
- * Canonical URLs, Open Graph images, the sitemap and the robots file must all
- * name the SAME origin, or a crawler is told two different things about one page
- * and indexes neither well. `NEXT_PUBLIC_SITE_URL` is the operator's declaration
- * (Render sets it, a self-host sets its own); the fallback is the deployment this
- * repository is published at, so a clone that sets nothing still emits absolute
- * URLs rather than relative ones — which Open Graph refuses.
+ * `lib/server/seo.ts` owns the resolution order (`OPENMIND_PUBLIC_URL`, then
+ * `NEXT_PUBLIC_SITE_URL`, then the published fallback), and the sitemap and
+ * robots route already read it. The layout must read the same function: with
+ * both variables set, two readers that disagree publish one host in the
+ * canonical and another in the sitemap.
  */
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openmind-ew2i.onrender.com").replace(/\/+$/, "");
+const SITE_URL = siteOrigin();
 
 /**
  * WHAT A SEARCH RESULT SEES.
@@ -61,7 +61,6 @@ export const metadata: Metadata = {
   authors: [{ name: "OpenMind" }],
   creator: "OpenMind",
   publisher: "OpenMind",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "OpenMind",
@@ -70,14 +69,12 @@ export const metadata: Metadata = {
       "Save one subject, learn without a signal on a low-cost phone, and get answers marked on the device. Free, open source, 15 languages.",
     url: SITE_URL,
     locale: "en_GB",
-    images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "OpenMind" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "OpenMind — free lessons that work without a signal",
     description:
       "Free lessons that keep working without a signal on a low-cost phone. Answers are marked on the device. 15 languages.",
-    images: ["/icons/icon-512.png"],
   },
   /**
    * INDEXING IS ALLOWED, WITH THE PRIVATE DOORS NAMED. `robots.ts` carries the
@@ -210,6 +207,7 @@ const STRUCTURED_DATA = JSON.stringify({
       applicationCategory: "EducationalApplication",
       operatingSystem: "Any",
       url: `${SITE_URL}/`,
+      isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
       featureList: [
         "Adaptive diagnostic",

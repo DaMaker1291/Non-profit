@@ -10,9 +10,14 @@ whole of this document, and it exists because the simpler model was wrong in pro
 > Germany who had never seen a British syllabus was enrolled in one, and told nothing.
 
 The current picker is deliberately **complete**: 251 choices (every ISO 3166-1 entry, plus
-Kosovo and an explicit “other” choice). **70** have a recorded national route; the other
-**181** are offered the international programmes and the independent skills pathway, with
+Kosovo and an explicit “other” choice). **71** have a recorded national route; the other
+**180** are offered the international programmes and the independent skills pathway, with
 the limitation stated. Complete choice is not a claim of complete national coverage.
+
+> The current all-choice counts are generated in
+> [`country-research/COUNTRY_COVERAGE_LEDGER.md`](country-research/COUNTRY_COVERAGE_LEDGER.md)
+> (`npm run country:ledger`). This page explains the model; if a number here differs, the
+> ledger and `audit/curriculum-coverage.json` are authoritative.
 
 The registry is `lib/curricula/registry.ts`; the routes are derived from it
 (`lib/curriculum.ts`), the courses are derived from the pathway (`lib/specifications.ts`),
@@ -40,7 +45,7 @@ Country  ─┬─ national pathway A ── years · qualifications · boards �
 
 A pathway carries the years **in the system's own name** ("Form 5", "3e", "Year 8"), the
 examinations it leads to, the awarding bodies, the specifications those qualifications map
-onto, and the sources the structure was read from.
+onto, and the sources the structure should be read from; a source on file is not proof that it was read.
 
 ### Year and tier are two different answers
 
@@ -81,9 +86,9 @@ examination tier"*.
 
 | Label | Means | Presently |
 |---|---|---|
-| `unmapped` | no national pathway recorded | 181 choices (all offered the international/independent fallback) |
-| `mapped` | the record exists and is in production; **citations not on file** | 16 inherited national routes + the international and independent pathways |
-| `researched` | ≥1 authoritative source for the structure | 55 national routes |
+| `unmapped` | no national pathway recorded | 180 choices (all offered the international/independent fallback) |
+| `mapped` | the record exists and may cite a source, but it is not a single national year/qualification structure | 2 country-level national routes (US, Canada) + the international and independent pathways |
+| `researched` | at least one authoritative source on file; the label does not prove a structural read | 70 national pathways |
 | `reviewed` | a subject specialist has read the mapping onto the genome | **none** |
 | `verified` | reviewed, released, with a learner-facing coverage statement | **none** |
 
@@ -150,11 +155,11 @@ difficulty target and whether stage-0 arithmetic is in scope) — not an examina
 | | Count |
 |---|---|
 | Country choices offered in enrolment | **251** (every ISO 3166-1 entry, plus Kosovo and an explicit “other” choice) |
-| With a recorded national route | **70** |
-| Without one (offered the international programmes and the skills pathway) | **181** |
-| National pathways | **71** (Cameroon runs two) |
-| Specifications | **91** — 88 national, 2 international, 1 independent |
-| Pathways with no structural source on file | **18** — 16 inherited national routes, plus the international and independent routes |
+| With a recorded national route | **71** |
+| Without one (offered the international programmes and the skills pathway) | **180** |
+| National pathways | **72** (Cameroon runs two) |
+| Specifications | **92** — 89 national, 2 international, 1 independent |
+| Pathways with no structural source on file | **2** — the international and independent routes |
 | Mappings reviewed by a subject specialist | **0** |
 
 **Cameroon**, the reference case: 2 pathways · 7 years each (Form 1 → Upper Sixth; 6e →
@@ -195,11 +200,14 @@ reviewed by a qualified person**, so no mapping is `verified` and the app does n
 
 ## Known limits
 
-- The syllabus mappings are OpenMind's own reading of a published document. Two of thirty
+- The syllabus mappings are OpenMind's own reading of a published document. Two of 92
   specifications have one, and neither has been reviewed by a subject specialist — the code
   keeps that distinction rather than blurring it (`mappingsWithReviewer: 0`).
-- Twenty pathways have no structural citation on file. They are the routes that predate the
-  registry; the report names them every run rather than hiding the gap.
+- Two pathways have no structural citation on file: the international and independent routes.
+  The two country-level national routes (US, Canada) carry a source but remain `mapped`:
+  neither describes one national year list. The other 14 inherited routes have been read and
+  are `researched`; the report names the two country-level routes every run rather than hiding
+  the distinction.
 - A qualification's learner-facing **name** is owned by the specification
   (`lib/specifications.ts`), not by the pathway, so an inherited pathway lists specification
   ids. A `researched` pathway must name its own examinations; the gate enforces exactly that.

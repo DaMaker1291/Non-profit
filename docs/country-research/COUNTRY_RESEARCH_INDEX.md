@@ -1,8 +1,12 @@
 # Country research index
 
 > Generated from `scripts/country-research.mjs`. **A route is not a reviewed
-> curriculum.** 70 national routes are listed; 57 remain
+> curriculum.** 71 national routes are listed; 58 remain
 > `NOT_RESEARCHED` and contain only the registry's structural record.
+
+The all-choice view is [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md):
+251 choices, including the 180 with no
+national route. It is generated and checked separately.
 
 The review ladder is deliberately separate from the curriculum registry's
 `mapped / researched / reviewed / verified` vocabulary. A country can be
@@ -21,7 +25,7 @@ lesson.
 
 | Status | Routes |
 |---|---:|
-| `NOT_RESEARCHED` | 57 |
+| `NOT_RESEARCHED` | 58 |
 | `INITIAL_RESEARCH` | 13 |
 | `SOURCES_COLLECTED` | 0 |
 | `STRUCTURAL_REVIEWED` | 0 |
@@ -36,6 +40,7 @@ lesson.
 
 | Code | Country | Income group | Routes | Specifications | Research status | Profile |
 |---|---|---|---:|---|---|---|
+| AE | United Arab Emirates | unknown | 1 | ae-moe | `NOT_RESEARCHED` | [AE.md](AE.md) |
 | AF | Afghanistan | unknown | 1 | af-baccalaureate | `NOT_RESEARCHED` | [AF.md](AF.md) |
 | AR | Argentina | unknown | 1 | ar-secundaria | `NOT_RESEARCHED` | [AR.md](AR.md) |
 | AU | Australia | unknown | 1 | au-acara | `NOT_RESEARCHED` | [AU.md](AU.md) |

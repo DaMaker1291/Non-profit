@@ -1,10 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import CodeLab from "@/components/code-lab";
 import GraphPlot from "@/components/graph-plot";
 import TableAnswer, { type TableView } from "@/components/table-answer";
 import * as api from "@/lib/api/client";
+import { useProfile } from "@/lib/client";
+import { ensureAnonProfile } from "@/lib/anon-practice";
+import { newSubmissionId } from "@/lib/sync-queue";
+import { readStoredAttempt, writeStoredAttempt } from "@/lib/lesson-attempt-cache";
 import { isGradable } from "@/lib/lesson-assessment";
 import type { AuthoredLesson, AssessmentItem, DiagramAssessment } from "@/lib/lesson-contract";
 import type { TableSpec } from "@/lib/structured-items";
@@ -25,35 +30,86 @@ import type { TableSpec } from "@/lib/structured-items";
 //                the standing proof that scoring words by vocabulary produces a
 //                number that means nothing.
 //
-// Nothing here is recorded unless the learner is signed in on this device
-// (`learnerId` present). A visitor reading a lesson gets the item and the
-// criteria, and no claim is made that anything was measured.
+// ANONYMOUS MARKING IS REAL MARKING. On the public lesson page there is no
+// signed-in profile, but the server still needs a learner to attach a verdict
+// to. `anonymous` makes the assessment create the same lazy anonymous profile
+// `/try` uses on first submission; the key is never sent with the item, and the
+// model answer is not rendered until the server has answered. A constructed
+// response remains self-marked against criteria, with no invented score.
 
 export function AssessmentBlock({
   lesson,
   learnerId,
+  anonymous = false,
 }: {
   lesson: AuthoredLesson;
   learnerId: string | null;
+  /** Create/use this device's anonymous profile on first submission. */
+  anonymous?: boolean;
 }) {
+  // THE PUBLIC PAGE IS ALSO A SIGNED-IN PAGE. It is served with
+  // `learnerId={null}` because it is statically generated, but a learner may
+  // already have an account on this device. The shared profile context is the
+  // same one the rest of the app uses, so a signed-in answer is recorded on
+  // their real record rather than in a second anonymous one. While that profile
+  // is still loading, submission is held rather than guessed: creating an
+  // anonymous profile for someone who is signed in would split their record.
+  const { state: viewer, loading: viewerLoading } = useProfile();
+  const activeLearnerId = learnerId ?? viewer?.profile?.id ?? null;
+  const waitingForAccount = anonymous && !learnerId && viewerLoading;
+  // A signed-in ACCOUNT that has not finished enrolment cannot open /progress:
+  // the route guard sends it to setup. Say that instead of linking to a page
+  // that immediately moves the learner somewhere else. A lazy anonymous profile
+  // is not an account and must keep the "create an account" link: treating it as
+  // a half-finished sign-up told a guest to finish setting up a record they never
+  // started.
+  const isAnonymousProfile = viewer?.profile?.handle === "anon";
+  const isAccount = Boolean(viewer?.profile?.id) && !isAnonymousProfile;
+  const needsSetup = isAccount && typeof viewer?.profile?.onboardedAt !== "number";
   if (lesson.assessment.length === 0) return null;
+  const hasGradable = lesson.assessment.some((item) => isGradable(item));
   return (
     <section className="card" style={{ marginBottom: 18 }} aria-label="Independent assessment">
       <p className="eyebrow" style={{ margin: 0 }}>
         On your own
       </p>
       <p className="reading small muted" style={{ marginTop: 8 }}>
-        Answer before you open anything. Where the item can be marked, the answer goes to your
-        record; where it cannot, the marking notes are what a teacher would look for, and checking
-        your own work against them is the assessment.
+        {activeLearnerId ? (
+          <>
+            Answer before you open anything. Where the item can be marked, the answer goes to your
+            record; where it cannot, the marking notes are what a teacher would look for, and checking
+            your own work against them is the assessment.
+          </>
+        ) : anonymous ? (
+          <>
+            No account is needed. {hasGradable ? "Graded items are marked by the server against a private anonymous profile on this device, and your marked answers can be brought into an account at sign-up. " : ""}
+            Constructed responses are checked against the criteria below; they are not scored
+            automatically, and no model score is invented from your words. A graded item's model
+            answer is not shown until the server has marked your attempt. A constructed response is
+            not scored: write it first, then open the model answer and criteria to judge your
+            reasoning.
+          </>
+        ) : (
+          <>
+            Nothing here is marked or recorded. Work the item, then open the model answer and
+            marking to check it. For a marked question, use the free <Link href={`/try/${lesson.conceptId}`}>Try a marked question</Link> page.
+          </>
+        )}
       </p>
+      {waitingForAccount && (
+        <p className="small muted" role="status">Checking this device&apos;s account before marking…</p>
+      )}
       {lesson.assessment.map((item, index) => (
         <AssessmentRow
           key={item.id}
           lesson={lesson}
           item={item}
           index={index}
-          learnerId={learnerId}
+          learnerId={activeLearnerId}
+          needsSetup={needsSetup}
+          anonymousProfile={isAnonymousProfile}
+          anonymous={anonymous}
+          waitingForAccount={waitingForAccount}
         />
       ))}
     </section>
@@ -62,23 +118,98 @@ export function AssessmentBlock({
 
 type Verdict = api.LessonCheckResult | null;
 
+/**
+ * The no-account version of a marked item's notes: the model answer and the
+ * criteria, behind a disclosure. The learner works the real controls above and
+ * then opens this. It is the same disclosure the non-gradable branch has always
+ * used, kept in one place so a new item kind cannot grow a second copy.
+ */
+function RecordLink({ learnerId, needsSetup = false, anonymousProfile = false }: {
+  learnerId: string | null;
+  needsSetup?: boolean;
+  anonymousProfile?: boolean;
+}) {
+  if (!learnerId || anonymousProfile) {
+    return <Link className="small" href="/onboarding">Create an account to keep this record →</Link>;
+  }
+  return needsSetup ? (
+    <Link className="small" href="/onboarding?return=/progress">
+      Finish setting up to see this record →
+    </Link>
+  ) : (
+    <Link className="small" href="/progress">See it in My Evidence →</Link>
+  );
+}
+
+function SelfCheck({ item }: { item: AssessmentItem }) {
+  return (
+    <details className="authored-answer" style={{ marginTop: 8 }}>
+      <summary className="reading small">Compare with the model answer and criteria</summary>
+      <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
+        {item.modelAnswer}
+      </p>
+      <ul className="reading small muted" style={{ marginTop: 6 }}>
+        {item.marking.map((criterion) => (
+          <li key={criterion}>{criterion}</li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+/** Resolve the learner this submission belongs to. A signed-in profile wins;
+ *  otherwise the public lesson creates the SAME lazy anonymous profile `/try`
+ *  uses. That creation happens on the first submission, never on render, so a
+ *  reader who only reads causes no writes. */
+async function learnerForSubmission(learnerId: string | null, anonymous: boolean): Promise<string | null> {
+  if (learnerId) return learnerId;
+  if (!anonymous) return null;
+  return ensureAnonProfile("en");
+}
+
 function AssessmentRow({
   lesson,
   item,
   index,
   learnerId,
+  needsSetup = false,
+  anonymousProfile = false,
+  anonymous = false,
+  waitingForAccount = false,
 }: {
   lesson: AuthoredLesson;
   item: AssessmentItem;
   index: number;
   learnerId: string | null;
+  needsSetup?: boolean;
+  anonymousProfile?: boolean;
+  anonymous?: boolean;
+  waitingForAccount?: boolean;
 }) {
   const [answer, setAnswer] = useState("");
   const [verdict, setVerdict] = useState<Verdict>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // ONE TOKEN PER ATTEMPT. A retry after a dropped response reuses this id, so
+  // the ledger recognises the first write instead of recording the same work
+  // twice. It is minted on the first submit, not on mount, so an item the
+  // learner never tried leaves no id behind.
+  const submission = useRef<string | null>(null);
   const gradable = isGradable(item);
+  const canMark = Boolean(learnerId) || anonymous;
   const codeLab = item.kind === "code" ? item.code : undefined;
+
+  // Restore the settled result after a reload. The item is one recorded
+  // attempt, so a blank enabled box over a recorded answer would invite a
+  // second submission that the server would correctly refuse — but the learner
+  // would have had to make it to find that out.
+  useEffect(() => {
+    if (!learnerId || !gradable) return;
+    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
+    if (!saved) return;
+    if (typeof saved.answer === "string") setAnswer(saved.answer);
+    setVerdict(saved.verdict);
+  }, [learnerId, lesson.conceptId, item.id, gradable]);
 
   // A gap-fill, matching, ordering or diagram item has one answer per authored
   // point. Its controls are deliberately ordinary inputs and buttons: dragging
@@ -90,6 +221,10 @@ function AssessmentRow({
         item={item}
         index={index}
         learnerId={learnerId}
+        needsSetup={needsSetup}
+        anonymousProfile={anonymousProfile}
+        anonymous={anonymous}
+        waitingForAccount={waitingForAccount}
       />
     );
   }
@@ -103,28 +238,42 @@ function AssessmentRow({
         item={item}
         index={index}
         learnerId={learnerId}
+        needsSetup={needsSetup}
+        anonymousProfile={anonymousProfile}
+        anonymous={anonymous}
+        waitingForAccount={waitingForAccount}
         structured={item.structured}
       />
     );
   }
 
   async function submit(): Promise<void> {
-    if (!learnerId || answer.trim() === "") return;
+    if (!canMark || waitingForAccount || answer.trim() === "") return;
     setBusy(true);
     setError(null);
     try {
+      const id = await learnerForSubmission(learnerId, anonymous);
+      if (!id) {
+        setError("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
+        return;
+      }
       const r = await api.lessonCheck({
-        id: learnerId,
+        id,
         conceptId: lesson.conceptId,
         itemId: item.id,
         answer,
+        submissionId: (submission.current ??= newSubmissionId()),
       });
       setVerdict(r);
+      writeStoredAttempt(id, lesson.conceptId, item.id, { answer, verdict: r });
     } catch {
       // A refusal is a real answer: the item may have lost its key, or the store
       // may be refusing writes. Saying "could not be marked" is the truth; a
       // fabricated verdict would be worse than no verdict.
-      setError("This answer could not be marked just now. Your writing is still above — check it against the notes below.");
+      // On the error branch there IS no verdict block, so "check it against the
+      // notes below" told the learner to look at something the page had not
+      // drawn. Say what is true: nothing was recorded, and the writing is kept.
+      setError("This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.");
     } finally {
       setBusy(false);
     }
@@ -162,41 +311,49 @@ function AssessmentRow({
               onKeyDown={(e) => {
                 if (e.key === "Enter") void submit();
               }}
-              disabled={busy || !learnerId}
+              // ONE RECORDED ATTEMPT PER ITEM. Once the server has answered,
+              // editing the box would look like a second submission while the
+              // first is the one in the evidence record. Practice is where a
+              // learner tries again.
+              disabled={busy || !!verdict || waitingForAccount}
               style={{ flex: "1 1 220px" }}
             />
-            <button
-              type="button"
-              className="btn"
-              onClick={() => void submit()}
-              disabled={busy || !learnerId || answer.trim() === ""}
-            >
-              {busy ? "Checking…" : "Check"}
-            </button>
+            {canMark && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => void submit()}
+                disabled={busy || waitingForAccount || answer.trim() === "" || !!verdict}
+              >
+                {busy ? "Checking…" : verdict ? "Answered" : "Check"}
+              </button>
+            )}
           </div>
-          {!learnerId && (
-            <p className="reading small muted" style={{ marginTop: 6 }}>
-              Sign in to have this marked and recorded. You can still write it and check it against
-              the notes.
-            </p>
-          )}
+          {!canMark && <SelfCheck item={item} />}
           {error && (
             <p className="reading small" style={{ marginTop: 6 }}>
               {error}
             </p>
           )}
           {verdict && (
-            <div style={{ marginTop: 10 }}>
+            <div style={{ marginTop: 10 }} role="status" aria-live="polite" data-assessment-verdict="1">
               <p className="reading" style={{ margin: 0 }}>
                 <strong className={verdict.correct ? "yes" : "no"}>
-                  {verdict.correct ? "Correct" : "Not yet"}
-                </strong>{" "}
+                  {verdict.duplicate ? "Already recorded" : verdict.correct ? "Correct" : "Not yet"}
+                </strong>{" — "}
                 <span className="small muted">
-                  {verdict.correct
-                    ? "recorded on this concept as an independent answer"
-                    : "recorded too — a wrong first attempt is evidence, not a failure"}
+                  {verdict.duplicate
+                    ? "this attempt was not counted twice"
+                    : verdict.correct
+                      ? "recorded on this concept as an independent answer"
+                      : "recorded as a wrong first attempt; evidence, not a failure"}
                 </span>
               </p>
+              <div className="actions" style={{ marginTop: 6 }}>
+                <RecordLink learnerId={learnerId} needsSetup={needsSetup} anonymousProfile={anonymousProfile} />
+                <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
+                {!verdict.correct && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
+              </div>
               <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
                 {verdict.modelAnswer}
               </p>
@@ -217,8 +374,21 @@ function AssessmentRow({
               invented from your words.
             </p>
           )}
+          <label
+            className="reading small"
+            htmlFor={`${lesson.conceptId}-${item.id}-notes`}
+            style={{ display: "block", marginTop: 8 }}
+          >
+            Your answer <span className="muted">(not marked)</span>
+          </label>
+          <textarea
+            id={`${lesson.conceptId}-${item.id}-notes`}
+            className="input"
+            rows={3}
+            style={{ marginTop: 6, width: "100%" }}
+          />
           <details className="authored-answer" style={{ marginTop: 8 }}>
-            <summary className="reading small">Model answer and marking</summary>
+            <summary className="reading small">Compare with the model answer and criteria</summary>
             {codeLab && (
             <p className="reading small muted" style={{ marginTop: 6 }}>
               The checks run in the sandboxed browser lab. Passing them is useful practice
@@ -253,11 +423,19 @@ function InteractionAssessment({
   item,
   index,
   learnerId,
+  needsSetup = false,
+  anonymousProfile = false,
+  anonymous = false,
+  waitingForAccount = false,
 }: {
   lesson: AuthoredLesson;
   item: AssessmentItem;
   index: number;
   learnerId: string | null;
+  needsSetup?: boolean;
+  anonymousProfile?: boolean;
+  anonymous?: boolean;
+  waitingForAccount?: boolean;
 }) {
   const gapSpec = item.gaps;
   const matching = item.matching;
@@ -277,6 +455,24 @@ function InteractionAssessment({
   const [verdict, setVerdict] = useState<api.LessonCheckResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const submission = useRef<string | null>(null);
+  const canMark = Boolean(learnerId) || anonymous;
+
+  useEffect(() => {
+    if (!learnerId) return;
+    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
+    if (!saved || !Array.isArray(saved.answers)) return;
+    if (gapSpec) {
+      setGapAnswers(Object.fromEntries(gapSpec.gaps.map((gap, i) => [gap.id, saved.answers![i] ?? ""])));
+    } else if (matching) {
+      setMatchAnswers(Object.fromEntries(matching.left.map((left, i) => [left.id, saved.answers![i] ?? ""])));
+    } else if (ordering) {
+      setOrder(saved.answers);
+    } else if (diagram) {
+      setLabelAnswers(Object.fromEntries(diagram.labels.map((label, i) => [label.id, saved.answers![i] ?? ""])));
+    }
+    setVerdict(saved.verdict);
+  }, [learnerId, lesson.conceptId, item.id, gapSpec, matching, ordering, diagram]);
 
   const answers = gapSpec
     ? gapSpec.gaps.map((gap) => gapAnswers[gap.id] ?? "")
@@ -290,18 +486,26 @@ function InteractionAssessment({
   const started = answers.some((answer) => answer.trim() !== "");
 
   async function submit(): Promise<void> {
-    if (!learnerId || !started) return;
+    if (!canMark || waitingForAccount || !started) return;
     setBusy(true);
     setError(null);
     try {
-      setVerdict(await api.lessonCheck({
-        id: learnerId,
+      const id = await learnerForSubmission(learnerId, anonymous);
+      if (!id) {
+        setError("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
+        return;
+      }
+      const r = await api.lessonCheck({
+        id,
         conceptId: lesson.conceptId,
         itemId: item.id,
         answers,
-      }));
+        submissionId: (submission.current ??= newSubmissionId()),
+      });
+      setVerdict(r);
+      writeStoredAttempt(id, lesson.conceptId, item.id, { answers, verdict: r });
     } catch {
-      setError("This response could not be marked just now. Your answers are still above — check them against the notes below.");
+      setError("This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.");
     } finally {
       setBusy(false);
     }
@@ -338,7 +542,7 @@ function InteractionAssessment({
                   value={gapAnswers[gap.id] ?? ""}
                   onFocus={() => setFocusedGap(gap.id)}
                   onChange={(e) => setGapAnswers((prev) => ({ ...prev, [gap.id]: e.target.value }))}
-                  disabled={busy || !learnerId}
+                  disabled={busy || !!verdict || waitingForAccount}
                   inputMode={gap.numeric ? "decimal" : "text"}
                   size={gap.size ?? 14}
                   style={{ margin: "0 4px", maxWidth: "100%" }}
@@ -357,7 +561,7 @@ function InteractionAssessment({
                     if (!focusedGap) return;
                     setGapAnswers((prev) => ({ ...prev, [focusedGap]: word }));
                   }}
-                  disabled={busy || !learnerId || !focusedGap}
+                  disabled={busy || !!verdict || waitingForAccount || !focusedGap}
                 >
                   {word}
                 </button>
@@ -387,7 +591,7 @@ function InteractionAssessment({
                 data-match={left.id}
                 value={matchAnswers[left.id] ?? ""}
                 onChange={(e) => setMatchAnswers((prev) => ({ ...prev, [left.id]: e.target.value }))}
-                disabled={busy || !learnerId}
+                disabled={busy || !!verdict || waitingForAccount}
                 style={{ flex: "1 1 180px", minWidth: 0 }}
               >
                 <option value="">Choose…</option>
@@ -411,7 +615,7 @@ function InteractionAssessment({
                   type="button"
                   className="btn ghost small"
                   aria-label={`Move ${entry?.text ?? id} earlier`}
-                  disabled={busy || !learnerId || position === 0}
+                  disabled={busy || !!verdict || waitingForAccount || position === 0}
                   onClick={() => setOrder((prev) => {
                     const next = [...prev];
                     [next[position - 1], next[position]] = [next[position], next[position - 1]];
@@ -424,7 +628,7 @@ function InteractionAssessment({
                   type="button"
                   className="btn ghost small"
                   aria-label={`Move ${entry?.text ?? id} later`}
-                  disabled={busy || !learnerId || position === order.length - 1}
+                  disabled={busy || !!verdict || waitingForAccount || position === order.length - 1}
                   onClick={() => setOrder((prev) => {
                     const next = [...prev];
                     [next[position], next[position + 1]] = [next[position + 1], next[position]];
@@ -446,29 +650,27 @@ function InteractionAssessment({
           diagram={diagram}
           answers={labelAnswers}
           onChange={(labelId, targetId) => setLabelAnswers((prev) => ({ ...prev, [labelId]: targetId }))}
-          disabled={busy || !learnerId}
+          disabled={busy || !!verdict || waitingForAccount}
         />
       )}
 
-      <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
-        <button
-          type="button"
-          className="btn"
-          data-interaction-submit="1"
-          onClick={() => void submit()}
-          disabled={busy || !learnerId || !started}
-        >
-          {busy ? "Checking…" : "Check all parts"}
-        </button>
-      </div>
-      {!learnerId && (
-        <p className="reading small muted" style={{ marginTop: 6 }}>
-          Sign in to have the parts marked and recorded. You can still complete them and check the notes below.
-        </p>
+      {canMark && (
+        <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="btn"
+            data-interaction-submit="1"
+            onClick={() => void submit()}
+            disabled={busy || waitingForAccount || !started || !!verdict}
+          >
+            {busy ? "Checking…" : verdict ? "Recorded" : "Check all parts"}
+          </button>
+        </div>
       )}
+      {!canMark && <SelfCheck item={item} />}
       {error && <p className="reading small" style={{ marginTop: 6 }}>{error}</p>}
       {verdict && (
-        <div style={{ marginTop: 12 }} data-interaction-verdict="1">
+        <div style={{ marginTop: 12 }} data-interaction-verdict="1" role="status" aria-live="polite">
           <p className="reading" style={{ margin: 0 }}>
             <strong
               className={verdict.correct ? "yes" : "no"}
@@ -477,11 +679,18 @@ function InteractionAssessment({
               {verdict.awarded ?? 0} / {verdict.marks ?? answers.length}
             </strong>{" "}
             <span className="small muted">
-              {verdict.correct
-                ? "full marks — recorded on this concept as an independent answer"
-                : "partial credit recorded — every point keeps the mark it earned"}
+              {verdict.duplicate
+                ? "already recorded — this attempt was not counted twice"
+                : verdict.correct
+                  ? "full marks — recorded on this concept as an independent answer"
+                  : "partial credit recorded — every point keeps the mark it earned"}
             </span>
           </p>
+          <div className="actions" style={{ marginTop: 6 }}>
+            <RecordLink learnerId={learnerId} needsSetup={needsSetup} anonymousProfile={anonymousProfile} />
+            <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
+            {!verdict.correct && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
+          </div>
           {verdict.parts?.map((part) => (
             <div key={part.partId} data-interaction-result={part.partId} style={{ marginTop: 8 }}>
               <ul className="reading small muted" style={{ marginTop: 4 }}>
@@ -588,7 +797,7 @@ function tableView(table: TableSpec): TableView {
       label: row.label,
       cells: row.cells.map((cell) => ({
         given: cell.given,
-        editable: cell.answer !== undefined,
+        editable: cell.editable ?? cell.answer !== undefined,
         unit: cell.unit,
       })),
     })),
@@ -600,12 +809,20 @@ function StructuredAssessment({
   item,
   index,
   learnerId,
+  needsSetup = false,
+  anonymousProfile = false,
+  anonymous = false,
+  waitingForAccount = false,
   structured,
 }: {
   lesson: AuthoredLesson;
   item: AssessmentItem;
   index: number;
   learnerId: string | null;
+  needsSetup?: boolean;
+  anonymousProfile?: boolean;
+  anonymous?: boolean;
+  waitingForAccount?: boolean;
   structured: NonNullable<AssessmentItem["structured"]>;
 }) {
   const [given, setGiven] = useState<Record<string, string>>(() =>
@@ -617,25 +834,52 @@ function StructuredAssessment({
   const [verdict, setVerdict] = useState<Verdict>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const submission = useRef<string | null>(null);
+  const canMark = Boolean(learnerId) || anonymous;
+
+  useEffect(() => {
+    if (!learnerId) return;
+    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
+    if (!saved) return;
+    if (Array.isArray(saved.answers)) {
+      setGiven(Object.fromEntries(structured.parts.map((part, i) => [part.id, saved.answers![i] ?? ""])));
+    }
+    if (Array.isArray(saved.working)) {
+      setWorking(Object.fromEntries(structured.parts.map((part, i) => [part.id, saved.working![i] ?? ""])));
+    }
+    setVerdict(saved.verdict);
+  }, [learnerId, lesson.conceptId, item.id, structured.parts]);
+
   const started = structured.parts.some(
     (part) => (given[part.id] ?? "").trim() !== "" || (working[part.id] ?? "").trim() !== "",
   );
 
   async function submit(): Promise<void> {
-    if (!learnerId || !started) return;
+    if (!canMark || waitingForAccount || !started) return;
     setBusy(true);
     setError(null);
     try {
+      const id = await learnerForSubmission(learnerId, anonymous);
+      if (!id) {
+        setError("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
+        return;
+      }
       const r = await api.lessonCheck({
-        id: learnerId,
+        id,
         conceptId: lesson.conceptId,
         itemId: item.id,
         answers: structured.parts.map((part) => given[part.id] ?? ""),
         working: structured.parts.map((part) => working[part.id] ?? ""),
+        submissionId: (submission.current ??= newSubmissionId()),
       });
       setVerdict(r);
+      writeStoredAttempt(id, lesson.conceptId, item.id, {
+        answers: structured.parts.map((part) => given[part.id] ?? ""),
+        working: structured.parts.map((part) => working[part.id] ?? ""),
+        verdict: r,
+      });
     } catch {
-      setError("These parts could not be marked just now. Your answers are still above — check them against the marking notes below.");
+      setError("These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.");
     } finally {
       setBusy(false);
     }
@@ -695,6 +939,7 @@ function StructuredAssessment({
                 value={given[part.id] ?? ""}
                 onChange={(next) => setGiven((prev) => ({ ...prev, [part.id]: next }))}
                 label={`${item.prompt} (${part.id})`}
+                disabled={busy || !!verdict || waitingForAccount}
               />
             </div>
           ) : part.response === "table" && part.table ? (
@@ -704,6 +949,7 @@ function StructuredAssessment({
                 value={given[part.id] ?? ""}
                 onChange={(next) => setGiven((prev) => ({ ...prev, [part.id]: next }))}
                 label={`${item.prompt} (${part.id})`}
+                disabled={busy || !!verdict || waitingForAccount}
               />
             </div>
           ) : (
@@ -713,7 +959,7 @@ function StructuredAssessment({
               data-structured-answer={part.id}
               value={given[part.id] ?? ""}
               onChange={(e) => setGiven((prev) => ({ ...prev, [part.id]: e.target.value }))}
-              disabled={busy || !learnerId}
+              disabled={busy || !!verdict || waitingForAccount}
               inputMode={part.response === "number" || part.response === undefined ? "decimal" : "text"}
               placeholder={part.response === "graph" ? "0,1 2,5" : part.response === "readoff" ? "value of y" : undefined}
               style={{ marginTop: 6, width: "100%" }}
@@ -734,7 +980,7 @@ function StructuredAssessment({
                 data-structured-working={part.id}
                 value={working[part.id] ?? ""}
                 onChange={(e) => setWorking((prev) => ({ ...prev, [part.id]: e.target.value }))}
-                disabled={busy || !learnerId}
+                disabled={busy || !!verdict || waitingForAccount}
                 style={{ marginTop: 6, width: "100%" }}
               />
             </>
@@ -742,23 +988,20 @@ function StructuredAssessment({
         </div>
       ))}
 
-      <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
-        <button
-          type="button"
-          className="btn"
-          data-structured-submit="1"
-          onClick={() => void submit()}
-          disabled={busy || !learnerId || !started}
-        >
-          {busy ? "Checking…" : "Check all parts"}
-        </button>
-      </div>
-      {!learnerId && (
-        <p className="reading small muted" style={{ marginTop: 6 }}>
-          Sign in to have the parts marked and recorded. You can still write them and check them
-          against the notes.
-        </p>
+      {canMark && (
+        <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="btn"
+            data-structured-submit="1"
+            onClick={() => void submit()}
+            disabled={busy || waitingForAccount || !started || !!verdict}
+          >
+            {busy ? "Checking…" : verdict ? "Recorded" : "Check all parts"}
+          </button>
+        </div>
       )}
+      {!canMark && <SelfCheck item={item} />}
       {error && (
         <p className="reading small" style={{ marginTop: 6 }}>
           {error}
@@ -766,7 +1009,7 @@ function StructuredAssessment({
       )}
 
       {verdict && (
-        <div style={{ marginTop: 12 }} data-structured-verdict="1">
+        <div style={{ marginTop: 12 }} data-structured-verdict="1" role="status" aria-live="polite">
           <p className="reading" style={{ margin: 0 }}>
             <strong
               className={awarded === marks ? "yes" : "no"}
@@ -775,11 +1018,18 @@ function StructuredAssessment({
               {awarded} / {marks}
             </strong>{" "}
             <span className="small muted">
-              {awarded === marks
-                ? "full marks — recorded on this concept as an independent answer"
-                : "partial credit recorded — every part keeps the marks it earned"}
+              {verdict.duplicate
+                ? "already recorded — this attempt was not counted twice"
+                : awarded === marks
+                  ? "full marks — recorded on this concept as an independent answer"
+                  : "partial credit recorded — every part keeps the marks it earned"}
             </span>
           </p>
+          <div className="actions" style={{ marginTop: 6 }}>
+            <RecordLink learnerId={learnerId} needsSetup={needsSetup} anonymousProfile={anonymousProfile} />
+            <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
+            {awarded !== marks && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
+          </div>
           {verdict.parts?.map((part) => (
             <div key={part.partId} data-structured-result={part.partId} style={{ marginTop: 8 }}>
               <p className="reading small" style={{ margin: 0 }}>

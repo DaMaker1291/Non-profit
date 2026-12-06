@@ -5,7 +5,7 @@ Nothing in this file is generated against held-out or scrubbed content: it is th
 
 - **Course:** GCSE (GB · aqa), tiers Foundation tier and Higher tier
 - **Concepts:** 21 — computed from the genome's prerequisite graph, anchored on `surds`, `completing-square`, `fractions`, `factors-primes`, `fraction-ops`, `percentages`, `place-value`, `addition`, `subtraction`, `multiplication`, `division`
-- **Items:** 224 draws at fixed seeds, reproducible one by one
+- **Items:** 228 draws at fixed seeds, reproducible one by one
 - **Already verified by machine:** 3 of 21 have their answer re-derived from the prompt (`npm run verify:q`); the other 18 are structurally checked only, which is precisely what a human is here to add
 - **Human-reviewed:** 0. This pack does not review anything; it is what a reviewer reads, and their answers are recorded per concept.
 
@@ -57,7 +57,7 @@ No learner names, no class data, no individual results. The pack is content only
 | 9 | Subtraction (`subtraction`) | 0 | foundation, higher | 12 | structure only | 1 |
 | 10 | Algebraic expressions (`algebra-expressions`) | 1 | foundation, higher | 12 | structure only | 1 |
 | 11 | Coordinates & graphs (`coordinates`) | 1 | foundation, higher | 12 | structure only | 1 |
-| 12 | Factors, multiples & primes (`factors-primes`) | 1 | foundation, higher | 4 | structure only | 1 |
+| 12 | Factors, multiples & primes (`factors-primes`) | 1 | foundation, higher | 8 | structure only | 1 |
 | 13 | Fraction arithmetic (`fraction-ops`) | 1 | foundation, higher | 12 | structure only | 1 |
 | 14 | Index laws (`indices-intro`) | 1 | foundation, higher | 10 | structure only | 1 |
 | 15 | Linear equations (`linear-equations`) | 1 | foundation, higher | 12 | structure only | 1 |
@@ -68,7 +68,7 @@ No learner names, no class data, no individual results. The pack is content only
 | 20 | Quadratic equations (`quadratics`) | 3 | foundation, higher | 11 | structure only | 1 |
 | 21 | Surds (`surds`) | 3 | higher | 6 | answer re-derived | 1 |
 
-Total: **224 items across 21 concepts** (19 reachable in Foundation, 21 in Higher).
+Total: **228 items across 21 concepts** (19 reachable in Foundation, 21 in Higher).
 
 ## The items
 
@@ -1697,7 +1697,7 @@ D. (26, 48)
 
 ### 12. Factors, multiples & primes `factors-primes`
 
-Stage 1 · foundation + higher tier · concept ceiling 0.75 · prereqs `multiplication`, `division`
+Stage 1 · foundation + higher tier · concept ceiling 0.88 · prereqs `multiplication`, `division`
 
 *What it teaches:* A factor divides a number exactly; a multiple is the number times a whole number. 36 has factor pairs 1×36, 2×18, 3×12, 4×9 and 6×6. Break 36 into primes: 2×2×3×3 = 2²×3². The HCF of 24 and 36 uses the shared primes 2²×3 = 12; the LCM uses every prime at its highest power, 2³×3² = 72.
 
@@ -1716,44 +1716,90 @@ D. 9 is a multiple of 36, because 36 is larger than 9.
 - Difficulty as served: 0.44 (tier target 0.45)
 - Reproduce it: `pilot:factors-primes:foundation:0` at the foundation target
 
-**2. A school has 60 red pens and 84 blue pens.
+**2. Which of these is the prime factorisation of 90?**
+
+A. 3 × 30
+**B. 2 × 3 × 3 × 5** ✓ key
+C. 2 × 3 × 15
+D. 5 × 18
+
+- Explanation given: Every factor in a prime factorisation must be prime. 90 = 2 × 3 × 3 × 5; the other options still contain a composite number such as 15, 18, 20 or 21, so the breakdown is not finished.
+- Difficulty as served: 0.52 (tier target 0.45)
+- Reproduce it: `pilot:factors-primes:foundation:1` at the foundation target
+
+**3. Which of these is the prime factorisation of 84?**
+
+A. 2 × 2 × 21
+B. 4 × 21
+**C. 2 × 2 × 3 × 7** ✓ key
+D. 3 × 28
+
+- Explanation given: Every factor in a prime factorisation must be prime. 84 = 2 × 2 × 3 × 7; the other options still contain a composite number such as 15, 18, 20 or 21, so the breakdown is not finished.
+- Difficulty as served: 0.52 (tier target 0.45)
+- Reproduce it: `pilot:factors-primes:foundation:2` at the foundation target
+
+**4. Which of these is the prime factorisation of 60?**
+
+A. 3 × 20
+**B. 2 × 2 × 3 × 5** ✓ key
+C. 4 × 15
+D. 2 × 2 × 15
+
+- Explanation given: Every factor in a prime factorisation must be prime. 60 = 2 × 2 × 3 × 5; the other options still contain a composite number such as 15, 18, 20 or 21, so the breakdown is not finished.
+- Difficulty as served: 0.52 (tier target 0.45)
+- Reproduce it: `pilot:factors-primes:foundation:5` at the foundation target
+
+**5. A school has 36 red pens and 48 blue pens.
 The pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.
 What is the greatest possible number of pens in each box?**
 
-A. 144
+A. 84
 B. 24
 **C. 12** ✓ key
 D. 6
 
-- Explanation given: The number in each box must divide BOTH 60 and 84, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 144 and 5040 are sums and products, not common factors at all — the answer must divide each colour exactly.
-- Difficulty as served: 0.66 (tier target 0.65)
+- Explanation given: The number in each box must divide BOTH 36 and 48, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 84 and 1728 are sums and products, not common factors at all — the answer must divide each colour exactly.
+- Difficulty as served: 0.68 (tier target 0.65)
 - Reproduce it: `pilot:factors-primes:higher:0` at the higher target
 
-**3. A school has 48 red pens and 60 blue pens.
+**6. A school has 24 red pens and 36 blue pens.
 The pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.
 What is the greatest possible number of pens in each box?**
 
 A. 24
-B. 108
+B. 60
 C. 6
 **D. 12** ✓ key
 
-- Explanation given: The number in each box must divide BOTH 48 and 60, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 108 and 2880 are sums and products, not common factors at all — the answer must divide each colour exactly.
-- Difficulty as served: 0.66 (tier target 0.65)
+- Explanation given: The number in each box must divide BOTH 24 and 36, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 60 and 864 are sums and products, not common factors at all — the answer must divide each colour exactly.
+- Difficulty as served: 0.67 (tier target 0.65)
 - Reproduce it: `pilot:factors-primes:higher:1` at the higher target
 
-**4. A school has 24 red pens and 36 blue pens.
+**7. A school has 60 red pens and 84 blue pens.
 The pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.
 What is the greatest possible number of pens in each box?**
 
-**A. 12** ✓ key
-B. 6
-C. 24
-D. 60
+A. 24
+B. 144
+C. 6
+**D. 12** ✓ key
 
-- Explanation given: The number in each box must divide BOTH 24 and 36, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 60 and 864 are sums and products, not common factors at all — the answer must divide each colour exactly.
+- Explanation given: The number in each box must divide BOTH 60 and 84, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 144 and 5040 are sums and products, not common factors at all — the answer must divide each colour exactly.
 - Difficulty as served: 0.67 (tier target 0.65)
-- Reproduce it: `pilot:factors-primes:higher:2` at the higher target
+- Reproduce it: `pilot:factors-primes:higher:4` at the higher target
+
+**8. A school has 48 red pens and 60 blue pens.
+The pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.
+What is the greatest possible number of pens in each box?**
+
+A. 108
+**B. 12** ✓ key
+C. 24
+D. 6
+
+- Explanation given: The number in each box must divide BOTH 48 and 60, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 108 and 2880 are sums and products, not common factors at all — the answer must divide each colour exactly.
+- Difficulty as served: 0.67 (tier target 0.65)
+- Reproduce it: `pilot:factors-primes:higher:5` at the higher target
 
 
 ### 13. Fraction arithmetic `fraction-ops`
@@ -1960,11 +2006,11 @@ D. 65
 After 10 folds, the thickness is how many times the thickness with no folds?**
 
 A. 100
-B. 512
-C. 20
+B. 20
+C. 2048
 **D. 1024** ✓ key
 
-- Explanation given: Each fold DOUBLES the thickness, so after 10 folds it has doubled 10 times: 2^10 = 1024 times. That is exponential: 10 lots of 2 (20) is a straight line and 10² (100) is a square, and both grow far more slowly than doubling.
+- Explanation given: Each fold DOUBLES the thickness, so after 10 folds it has doubled 10 times: 2^10 = 1024 times. That is exponential: 10 lots of 2 (20) is a straight line and 10² (100) is a square, and both grow far more slowly than doubling. One fold too many would be 2^11 = 2048, not 1024.
 - Difficulty as served: 0.76 (tier target 0.65)
 - Reproduce it: `pilot:indices-intro:higher:0` at the higher target
 
@@ -1974,12 +2020,12 @@ C. 20
 · 2 folds: 0.8 mm
 After 7 folds, the thickness is how many times the thickness with no folds?**
 
-A. 64
+A. 14
 **B. 128** ✓ key
-C. 14
+C. 256
 D. 49
 
-- Explanation given: Each fold DOUBLES the thickness, so after 7 folds it has doubled 7 times: 2^7 = 128 times. That is exponential: 7 lots of 2 (14) is a straight line and 7² (49) is a square, and both grow far more slowly than doubling.
+- Explanation given: Each fold DOUBLES the thickness, so after 7 folds it has doubled 7 times: 2^7 = 128 times. That is exponential: 7 lots of 2 (14) is a straight line and 7² (49) is a square, and both grow far more slowly than doubling. One fold too many would be 2^8 = 256, not 128.
 - Difficulty as served: 0.75 (tier target 0.65)
 - Reproduce it: `pilot:indices-intro:higher:1` at the higher target
 
@@ -1989,12 +2035,12 @@ D. 49
 · 2 folds: 2 mm
 After 10 folds, the thickness is how many times the thickness with no folds?**
 
-A. 20
+A. 2048
 **B. 1024** ✓ key
 C. 100
-D. 512
+D. 20
 
-- Explanation given: Each fold DOUBLES the thickness, so after 10 folds it has doubled 10 times: 2^10 = 1024 times. That is exponential: 10 lots of 2 (20) is a straight line and 10² (100) is a square, and both grow far more slowly than doubling.
+- Explanation given: Each fold DOUBLES the thickness, so after 10 folds it has doubled 10 times: 2^10 = 1024 times. That is exponential: 10 lots of 2 (20) is a straight line and 10² (100) is a square, and both grow far more slowly than doubling. One fold too many would be 2^11 = 2048, not 1024.
 - Difficulty as served: 0.75 (tier target 0.65)
 - Reproduce it: `pilot:indices-intro:higher:2` at the higher target
 
@@ -2004,12 +2050,12 @@ D. 512
 · 2 folds: 0.4 mm
 After 9 folds, the thickness is how many times the thickness with no folds?**
 
-A. 256
+A. 18
 B. 81
 **C. 512** ✓ key
-D. 18
+D. 1024
 
-- Explanation given: Each fold DOUBLES the thickness, so after 9 folds it has doubled 9 times: 2^9 = 512 times. That is exponential: 9 lots of 2 (18) is a straight line and 9² (81) is a square, and both grow far more slowly than doubling.
+- Explanation given: Each fold DOUBLES the thickness, so after 9 folds it has doubled 9 times: 2^9 = 512 times. That is exponential: 9 lots of 2 (18) is a straight line and 9² (81) is a square, and both grow far more slowly than doubling. One fold too many would be 2^10 = 1024, not 512.
 - Difficulty as served: 0.78 (tier target 0.65)
 - Reproduce it: `pilot:indices-intro:higher:3` at the higher target
 
@@ -2020,11 +2066,11 @@ D. 18
 After 8 folds, the thickness is how many times the thickness with no folds?**
 
 **A. 256** ✓ key
-B. 128
-C. 16
+B. 16
+C. 512
 D. 64
 
-- Explanation given: Each fold DOUBLES the thickness, so after 8 folds it has doubled 8 times: 2^8 = 256 times. That is exponential: 8 lots of 2 (16) is a straight line and 8² (64) is a square, and both grow far more slowly than doubling.
+- Explanation given: Each fold DOUBLES the thickness, so after 8 folds it has doubled 8 times: 2^8 = 256 times. That is exponential: 8 lots of 2 (16) is a straight line and 8² (64) is a square, and both grow far more slowly than doubling. One fold too many would be 2^9 = 512, not 256.
 - Difficulty as served: 0.75 (tier target 0.65)
 - Reproduce it: `pilot:indices-intro:higher:4` at the higher target
 
@@ -2036,10 +2082,10 @@ After 6 folds, the thickness is how many times the thickness with no folds?**
 
 **A. 64** ✓ key
 B. 36
-C. 32
-D. 12
+C. 12
+D. 128
 
-- Explanation given: Each fold DOUBLES the thickness, so after 6 folds it has doubled 6 times: 2^6 = 64 times. That is exponential: 6 lots of 2 (12) is a straight line and 6² (36) is a square, and both grow far more slowly than doubling.
+- Explanation given: Each fold DOUBLES the thickness, so after 6 folds it has doubled 6 times: 2^6 = 64 times. That is exponential: 6 lots of 2 (12) is a straight line and 6² (36) is a square, and both grow far more slowly than doubling. One fold too many would be 2^7 = 128, not 64.
 - Difficulty as served: 0.75 (tier target 0.65)
 - Reproduce it: `pilot:indices-intro:higher:5` at the higher target
 
@@ -2659,7 +2705,7 @@ D. Minimum 8 when x = -3
 
 Stage 3 · foundation + higher tier · concept ceiling 0.92 · prereqs `algebra-expand`, `straight-lines`
 
-*What it teaches:* Quadratics can have two, one, or no real solutions — visible as where the parabola cuts the x-axis. Solve by factorising (x² − 5x + 6 = 0 → (x−2)(x−3) = 0 → x = 2 or 3), by completing the square, or by the quadratic formula x = (−b ± √(b² − 4ac)) / 2a. The discriminant b² − 4ac tells you how many solutions exist before you solve.
+*What it teaches:* Quadratics can have two, one, or no real solutions — visible as where the parabola cuts the x-axis. Solve by factorising (x² + 5x + 6 = 0 → (x+2)(x+3) = 0 → x = −2 or −3), by completing the square, or by the quadratic formula x = (−b ± √(b² − 4ac)) / 2a. The discriminant b² − 4ac tells you how many solutions exist before you solve.
 
 **Misconceptions this concept is meant to probe:**
 

@@ -46,6 +46,10 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { GENERATED, snapshotGenerated, restoreGenerated } from "./generated-files.mjs";
+// The ONE owner of "is this a scratch store?": the end-to-end suite refuses a
+// directory it did not create (no marker, inside the repo, or the live store),
+// so the gate must hand it a store from the same owner rather than a bare mkdtemp.
+import { createScratchStore } from "./test-isolation.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
@@ -369,7 +373,7 @@ if (prodUp) {
 
 // ── 5. End-to-end against a development server ──────────────────────────────
 section("5 · HTTP end-to-end (development server, for the reveal hook)");
-const devData = fs.mkdtempSync(path.join(os.tmpdir(), "om-devcheck-"));
+const devData = createScratchStore("devcheck").dir;
 const devLog = path.join(devData, "server.log");
 const devChild = startServer(
   "npx", ["next", "dev", "-p", String(DEV_PORT)],
@@ -379,13 +383,21 @@ const devChild = startServer(
     // has approved a lesson. This is the same test-only fixture the browser
     // walks use; PILOT_APPROVALS itself stays empty.
     OPENMIND_TEST_CONTENT_APPROVALS: "1",
+    // The server must accept the scratch store it was handed (and the suite
+    // must be able to prove over HTTP that it did): the two-key test mode.
+    OPENMIND_TEST_SCRATCH: "1",
   },
   devLog,
 );
 const devUp = await waitFor(`${DEV_BASE}/`, 90, devChild);
 record("development server starts", devUp, devUp ? DEV_BASE : `see ${devLog}`);
 if (devUp) {
-  const e2eOk = runScript("e2e", { OPENMIND_BASE: DEV_BASE, OPENMIND_DATA_DIR: devData });
+  // The suite owns its port and store explicitly (`scripts/test-isolation.mjs`),
+  // and refuses to run without them. `OPENMIND_BASE` must name that same port.
+  const e2eOk = runScript("e2e", {
+    OPENMIND_BASE: DEV_BASE, OPENMIND_DATA_DIR: devData,
+    OPENMIND_TEST_SCRATCH: "1", OPENMIND_TEST_PORT: String(DEV_PORT),
+  });
   record("end-to-end suite", e2eOk, "npm run e2e");
 } else {
   record("end-to-end suite", false, "skipped — the development server did not start");

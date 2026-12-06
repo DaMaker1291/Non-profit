@@ -6,6 +6,9 @@ import {
 // port, because on Postgres the file store holds none.
 import { activeStorage } from "@/lib/server/storage-file";
 import { publicProfileState } from "@/lib/server/store";
+// The ONE credential comparison (lib/server/capability.ts) — a `===` here would
+// be a second, weaker copy of a rule this module already centralises.
+import { secretEquals } from "@/lib/server/capability";
 import { readBody, str } from "../_shared";
 // Adopting this device's guest profile onto the account writes to that profile
 // (it mints its capability secret if it has none), so a store that cannot keep
@@ -37,7 +40,12 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const candidate = await activeStorage().getProfile(profileId);
   if (!candidate) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  const proven = !candidate.secret || candidate.secret === str(body.secret);
+  // Same rule as sign-up, compared the same way: a profile that already bound a
+  // secret needs that secret (constant-time — the central guard's `secretEquals`),
+  // and a legacy profile that never bound one is claimed by the first secret
+  // presented. An empty string is never a credential.
+  const presented = str(body.secret);
+  const proven = !candidate.secret || (presented.length > 0 && secretEquals(candidate.secret, presented));
   if (!proven) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   // Someone else's learner is not this device's guest work. Without this, a

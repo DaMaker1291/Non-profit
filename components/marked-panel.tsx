@@ -30,6 +30,7 @@
 
 import { useState } from "react";
 import MathText from "@/components/math-text";
+import SpeakButton from "@/components/speak-button";
 import { MISCONCEPTIONS_BY_ID } from "@/lib/misconceptions";
 import { mcName, mcCoaching } from "@/lib/content-i18n";
 import { proofLabelKey, proofSentenceKey, type ProofVerdict } from "@/lib/proof";
@@ -113,7 +114,13 @@ export default function MarkedPanel({
         whyShown ? (
           <>
             <span className="why-title">{explainLabel}</span>
-            <MathText text={explanation} />
+            {/* THE EXPLANATION IS THE TEACHING, SO IT CAN BE HEARD. A learner who
+                reads slowly in English was being told why their answer was
+                wrong in the one form they could not use; the reasoning is
+                English, so it is read with an English voice whichever
+                interface language the page is in. */}
+            <SpeakButton text={explanation} lang="en" />
+            <div lang="en" dir="ltr"><MathText text={explanation} /></div>
           </>
         ) : (
           <button type="button" className="linkish" onClick={() => setShowWhy(true)}>

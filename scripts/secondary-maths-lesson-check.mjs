@@ -272,6 +272,62 @@ check(2 ** 2 - 3 === 1 && (-2) ** 2 - 3 === 1, "functions: retrieval x1 has two 
 check((10 - 1) / 3 === 3 && 3 * 3 + 1 === 10, "functions: retrieval x2 inverse returns 3 from 10");
 check(2 ** 2 === 4 && (-2) ** 2 === 4, "functions: retrieval x3 shows x² is not one-to-one on all reals");
 
+// ── The two explanations that were prose-only now carry their drawings ─────
+const functionGraph = functions.representations.find((block) => block.figure?.spec.kind === "vertical-line")?.figure;
+check(!!functionGraph, "functions: the vertical-line explanation carries a drawing");
+check(lessonFigures.LESSON_FIGURE_KINDS.includes("vertical-line"),
+  "functions: the authored-figure union declares the vertical-line kind");
+if (functionGraph) {
+  const layout = lessonFigures.verticalLineLayout(functionGraph.spec);
+  const [fn, relation] = layout.panels;
+  check(fn.crossings.length === 1 && close(fn.crossings[0].y, 1),
+    "functions: the probe x = 1 crosses y = x² once, at y = 1");
+  check(relation.crossings.length === 2 &&
+    close(relation.crossings[0].y, -1) && close(relation.crossings[1].y, 1),
+    "functions: the same probe crosses x = y² twice, at y = −1 and y = 1");
+  check(/once · a function/.test(fn.result.text) && /twice · not a function/.test(relation.result.text),
+    "functions: each panel's verdict is computed from its crossings, not authored beside it");
+  check(fn.probe.x1 === fn.probe.x2 && relation.probe.x1 === relation.probe.x2 &&
+    fn.probe.label === "x = 1" && relation.probe.label === "x = 1",
+    "functions: both panels draw the SAME vertical test line at x = 1");
+  check(fn.probe.labelAnchor === "start" && relation.probe.labelAnchor === "start",
+    "functions: the x = 1 label sits to the right of its line, inside both frames");
+  const edgeProbe = lessonFigures.verticalLineLayout({ kind: "vertical-line", probe: 2 });
+  check(edgeProbe.panels[0].probe.labelAnchor === "end" &&
+    edgeProbe.panels.every((panel) => panel.probe.labelX <= panel.plot.x + panel.plot.w),
+    "functions: an accepted right-edge probe anchors its label inward, not past the frame");
+  check([fn, relation].every((panel) => panel.crossings.every((point) =>
+    point.cx >= panel.plot.x && point.cx <= panel.plot.x + panel.plot.w &&
+    point.cy >= panel.plot.y && point.cy <= panel.plot.y + panel.plot.h)),
+    "functions: every crossing is inside its drawn plot");
+}
+
+const trigTriangle = trig.representations.find((block) => block.figure?.spec.kind === "right-triangle")?.figure;
+check(!!trigTriangle, "trig-ratios: the side-naming explanation carries a labelled triangle");
+check(lessonFigures.LESSON_FIGURE_KINDS.includes("right-triangle"),
+  "trig-ratios: the authored-figure union declares the right-triangle kind");
+if (trigTriangle) {
+  const layout = lessonFigures.rightTriangleLessonLayout(trigTriangle.spec);
+  check(layout.vertices.a.x < layout.vertices.b.x,
+    "trig-ratios: the drawing marks the left-hand acute angle");
+  check(layout.sides.adjacent.label === "adjacent" &&
+    layout.sides.opposite.label === "opposite" &&
+    layout.sides.hypotenuse.label === "hypotenuse",
+    "trig-ratios: all three sides carry their names, not just lengths");
+  check(layout.sides.adjacent.y1 === layout.sides.adjacent.y2 &&
+    layout.sides.opposite.x1 === layout.sides.opposite.x2,
+    "trig-ratios: adjacent is the horizontal leg and opposite is the vertical leg");
+  const hyp = Math.hypot(
+    layout.vertices.c.x - layout.vertices.a.x,
+    layout.vertices.c.y - layout.vertices.a.y,
+  );
+  check(hyp > Math.hypot(layout.vertices.b.x - layout.vertices.a.x, 0) &&
+    hyp > Math.hypot(0, layout.vertices.c.y - layout.vertices.b.y),
+    "trig-ratios: the labelled hypotenuse is longer than either leg");
+  check(layout.rightAngle.includes("L") && layout.angleArc.includes("A 30 30"),
+    "trig-ratios: the right angle and the chosen angle are both marked");
+}
+
 // ── Trigonometry: ratio choice, rearrangement, inverse trig and mode ─────────
 check(trig.conceptId === "trig-ratios", "trig-ratios: filed under its genome id");
 check(trig.contract === "openmind.lesson/1.0", "trig-ratios: current contract");

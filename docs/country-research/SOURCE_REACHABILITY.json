@@ -1,0 +1,4361 @@
+{
+  "version": 1,
+  "probedAt": "2026-12-05T19:02:14.798Z",
+  "method": "HTTP GET, redirect follow, 2 attempts, 20s timeout, 6 concurrent, browser user-agent; 2xx/3xx = answered",
+  "sourceOfTruth": "lib/curricula/registry.ts",
+  "summary": {
+    "urls": 137,
+    "answered": 108,
+    "blocked": 29,
+    "blockedReadDirectly": 26,
+    "routes": 71,
+    "pathways": 72,
+    "sourcedPaths": 68,
+    "researchedPaths": 62,
+    "mappedPaths": 10,
+    "readablePaths": 68,
+    "unsourcedRoutes": 4,
+    "readableRoutes": 67,
+    "blockedRoutes": 0,
+    "researchedWithoutReadableSource": 0
+  },
+  "unsourced": [
+    {
+      "code": "IR",
+      "name": "Iran",
+      "pathwayIds": [
+        "ir-national"
+      ]
+    },
+    {
+      "code": "SO",
+      "name": "Somalia",
+      "pathwayIds": [
+        "so-national"
+      ]
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "pathwayIds": [
+        "ua-national"
+      ]
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "pathwayIds": [
+        "ye-national"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "pathwayIds": [
+        "ae-moe"
+      ],
+      "pathways": [
+        {
+          "id": "ae-moe",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
+        "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
+        "https://www.moe.gov.ae/en/guides/Pages/guide-to-academic-certificate-equivalency-for-private-schools2024-2025.aspx"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "AF",
+      "name": "Afghanistan",
+      "pathwayIds": [
+        "af-national"
+      ],
+      "pathways": [
+        {
+          "id": "af-national",
+          "recordReview": "mapped",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://moe.gov.af/index.php/en/node/450",
+        "https://moe.gov.af/sites/default/files/2021-04/MoE%20ENGLISH%20Annual%20Progress%20Report1399-2020.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "pathwayIds": [
+        "ar-national"
+      ],
+      "pathways": [
+        {
+          "id": "ar-national",
+          "recordReview": "mapped",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.argentina.gob.ar/sites/default/files/evaluacion_educacion_secundaria_argentina_2019.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "pathwayIds": [
+        "au-national"
+      ],
+      "pathways": [
+        {
+          "id": "au-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://www.acaca.edu.au/education/senior-secondary-certificates/",
+        "https://www.acara.edu.au/curriculum/senior-secondary",
+        "https://www.australiancurriculum.edu.au/curriculum-information/understand-this-learning-area/mathematics"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "pathwayIds": [
+        "bd-national"
+      ],
+      "pathways": [
+        {
+          "id": "bd-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://nctb.cloud/teachers/curriculum/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nctb/2024/12/3ce5065b7a324aee99b1a6343ae31303.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "BF",
+      "name": "Burkina Faso",
+      "pathwayIds": [
+        "bf-national"
+      ],
+      "pathways": [
+        {
+          "id": "bf-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://fasoeducation.bf/espace-eleves/secondaire/secondaire-general/cours-terminale-generale.html",
+        "https://www.fasoeducation.bf/espace_enseignants/reforme_curriculaire/curricula_postprimaire/eps/curricula_eps_3e.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "pathwayIds": [
+        "bo-national"
+      ],
+      "pathways": [
+        {
+          "id": "bo-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.minedu.gob.bo/files/documentos-normativos/VER/2023/resoluciones/RM_0912-2023000001.pdf",
+        "https://www.minedu.gob.bo/files/publicaciones/minedu/ABC_de_la_Currcula_2023_compressed.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "pathwayIds": [
+        "br-national"
+      ],
+      "pathways": [
+        {
+          "id": "br-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inep-lanca-sistema-que-emite-certificado-de-conclusao-do-ensino-medio",
+        "https://www.gov.br/mec/pt-br/cne/base-nacional-comum-curricular-bncc",
+        "https://www.gov.br/mec/pt-br/cne/bncc-2013-ensino-medio"
+      ],
+      "sourceCount": 3,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "pathwayIds": [
+        "ca-national"
+      ],
+      "pathways": [
+        {
+          "id": "ca-national",
+          "recordReview": "mapped",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://cmec.ca/769/Updated_Student_Transfer_Guide.html",
+        "https://www.cmec.ca/299/Education_in_Canada__An_Overview.html"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "CI",
+      "name": "Côte d'Ivoire",
+      "pathwayIds": [
+        "ci-national"
+      ],
+      "pathways": [
+        {
+          "id": "ci-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/",
+        "https://www.education.gouv.ci/index.php/Reseaux/enseignement"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "pathwayIds": [
+        "cm-anglophone-general-secondary",
+        "cm-francophone-general-secondary"
+      ],
+      "pathways": [
+        {
+          "id": "cm-anglophone-general-secondary",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        },
+        {
+          "id": "cm-francophone-general-secondary",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en",
+        "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
+        "https://www.minesec.gov.cm/web/index.php/fr/systeme-educatif/offre-de-formation/sous-systeme-francophone"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "pathwayIds": [
+        "cn-national"
+      ],
+      "pathways": [
+        {
+          "id": "cn-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html",
+        "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "pathwayIds": [
+        "co-national"
+      ],
+      "pathways": [
+        {
+          "id": "co-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.mineducacion.gov.co/portal/micrositios-preescolar-basica-y-media/Evaluacion/Evaluacion-de-estudiantes/397384:Pruebas-saber"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "pathwayIds": [
+        "de-national"
+      ],
+      "pathways": [
+        {
+          "id": "de-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/bildungsstandards.html",
+        "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/bildungswege-und-schulabschluesse/gymnasiale-oberstufe-und-abitur.html"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "pathwayIds": [
+        "do-national"
+      ],
+      "pathways": [
+        {
+          "id": "do-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://ministeriodeeducacion.gob.do/sobre-nosotros/areas-institucionales/direccion-general-de-curriculo/diseno-curricular"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "pathwayIds": [
+        "ec-national"
+      ],
+      "pathways": [
+        {
+          "id": "ec-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://educacion.gob.ec/bachillerato-general/"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "pathwayIds": [
+        "eg-national"
+      ],
+      "pathways": [
+        {
+          "id": "eg-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://moe.gov.eg/en/examination-paper-for-general-education-general-secondary-stage/"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "pathwayIds": [
+        "es-national"
+      ],
+      "pathways": [
+        {
+          "id": "es-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://educagob.educacionfpydeportes.gob.es/ensenanzas/bachillerato/informacion-general/organizacion.html",
+        "https://educagob.educacionfpydeportes.gob.es/ensenanzas/secundaria/informacion-general/organizacion.html",
+        "https://www.educacionfpydeportes.gob.es/biblioteca-central/blog/2024/julio/nueva-prueba-acceso-universidad.html"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "pathwayIds": [
+        "et-national"
+      ],
+      "pathways": [
+        {
+          "id": "et-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://moe.gov.et/resources/files/335/download",
+        "https://moe.gov.et/storage/Books/Curriculum%20Framework%20for%20Ethiopian%20Education%20(KG%20%E2%80%93%20Grade%2012).pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "pathwayIds": [
+        "fr-national"
+      ],
+      "pathways": [
+        {
+          "id": "fr-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.education.gouv.fr/les-programmes-du-college-3203",
+        "https://www.education.gouv.fr/les-programmes-du-lycee-general-et-technologique-9812"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "pathwayIds": [
+        "gb-national"
+      ],
+      "pathways": [
+        {
+          "id": "gb-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics",
+        "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+        "https://www.gov.uk/national-curriculum"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "pathwayIds": [
+        "gh-national"
+      ],
+      "pathways": [
+        {
+          "id": "gh-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://nacca.gov.gh/secondary-education-curriculum",
+        "https://waecgh.org/home/bece-school/",
+        "https://waecgh.org/home/wassce-school/"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "pathwayIds": [
+        "gt-national"
+      ],
+      "pathways": [
+        {
+          "id": "gt-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb",
+        "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "pathwayIds": [
+        "hn-national"
+      ],
+      "pathways": [
+        {
+          "id": "hn-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.se.gob.hn/media/files/basica/cnb.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "HT",
+      "name": "Haiti",
+      "pathwayIds": [
+        "ht-national"
+      ],
+      "pathways": [
+        {
+          "id": "ht-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://docs.haitidocs.org/menfp-2024-cadre-orientation-curriculaire.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "pathwayIds": [
+        "id-national"
+      ],
+      "pathways": [
+        {
+          "id": "id-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://kurikulum.kemendikdasmen.go.id/file/paparan_kurikulum.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "pathwayIds": [
+        "ie-national"
+      ],
+      "pathways": [
+        {
+          "id": "ie-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.curriculumonline.ie/junior-cycle",
+        "https://www.curriculumonline.ie/senior-cycle"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "pathwayIds": [
+        "in-national"
+      ],
+      "pathways": [
+        {
+          "id": "in-national",
+          "recordReview": "researched",
+          "sourceCount": 6,
+          "readableSources": 5
+        }
+      ],
+      "sources": [
+        "https://cbseacademic.nic.in/curriculum_2026.html",
+        "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf",
+        "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Curriculum_SrSec_2025-26.pdf",
+        "https://cisce.org/icse-publications/",
+        "https://cisce.org/wp-content/uploads/2026/11/ICSE-Year-2027-Examination-Timetable-and-Instructions-to-Candidates.pdf",
+        "https://cisce.org/wp-content/uploads/2026/11/ISC-Year-2027-Examination_Timetable-and-Instructions-to-Candidates.pdf"
+      ],
+      "sourceCount": 6,
+      "readableSources": 5,
+      "status": "readable"
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "pathwayIds": [
+        "iq-national"
+      ],
+      "pathways": [
+        {
+          "id": "iq-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://unesdoc.unesco.org/ark:/48223/pf0000219551",
+        "https://ur.gov.iq/index/show-eservice/50532/10034/cat"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "pathwayIds": [
+        "ir-national"
+      ],
+      "pathways": [
+        {
+          "id": "ir-national",
+          "recordReview": "mapped",
+          "sourceCount": 0,
+          "readableSources": 0
+        }
+      ],
+      "sources": [],
+      "sourceCount": 0,
+      "readableSources": 0,
+      "status": "unsourced"
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "pathwayIds": [
+        "it-national"
+      ],
+      "pathways": [
+        {
+          "id": "it-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.mim.gov.it/esame-di-stato-secondo-ciclo",
+        "https://www.mim.gov.it/scuola-secondaria-di-primo-grado"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "pathwayIds": [
+        "jo-national"
+      ],
+      "pathways": [
+        {
+          "id": "jo-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://moe.gov.jo/ar/node/17072",
+        "https://moe.gov.jo/en/Education-System-in-Jordan"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "pathwayIds": [
+        "jp-national"
+      ],
+      "pathways": [
+        {
+          "id": "jp-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://www.dnc.ac.jp/kyotsu/",
+        "https://www.mext.go.jp/en/policy/education/elsec/title02/detail02/1373859.htm",
+        "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/1373912.html"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "pathwayIds": [
+        "ke-national"
+      ],
+      "pathways": [
+        {
+          "id": "ke-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.knec.ac.ke/services/school-exams/k-c-s-e/",
+        "https://www.knec.ac.ke/wp-content/uploads/2026/06/GUIDELINES-ON-ADMINISTRATION-OF-THE-2026-KCSE-QUALIFYING-TEST.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "pathwayIds": [
+        "kh-national"
+      ],
+      "pathways": [
+        {
+          "id": "kh-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://moeys.gov.kh/storage/uploads/documents/65bcc1a4d6ae8.pdf",
+        "https://oer.moeys.gov.kh/2015/10/curricula-upper-secondary-education.html"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "pathwayIds": [
+        "kr-national"
+      ],
+      "pathways": [
+        {
+          "id": "kr-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404&opType=N&s=moe&statusYN=W",
+        "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105756&lev=0&m=020402&s=moe"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "pathwayIds": [
+        "kz-national"
+      ],
+      "pathways": [
+        {
+          "id": "kz-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.gov.kz/article/128171?lang=en",
+        "https://www.gov.kz/org/kdso/documents/details/348275?lang=ru"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "pathwayIds": [
+        "la-national"
+      ],
+      "pathways": [
+        {
+          "id": "la-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://deqa.edu.la/en/portfolio/lnc_upper_secondary/"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "pathwayIds": [
+        "lb-national"
+      ],
+      "pathways": [
+        {
+          "id": "lb-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.crdp.org/sites/default/files/2021-09/National%20Student%20Learning%20Assessment%20Framework%20%28NSLAF%29.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "pathwayIds": [
+        "lk-national"
+      ],
+      "pathways": [
+        {
+          "id": "lk-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://moe.gov.lk/wp-content/uploads/2026/10/Revised-National-Curriculum-Framework-for-General-Education-in-Sri-Lanka-English.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "pathwayIds": [
+        "ma-national"
+      ],
+      "pathways": [
+        {
+          "id": "ma-national",
+          "recordReview": "mapped",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.men.gov.ma/fr/%C3%A9ducation-nationale",
+        "https://www.men.gov.ma/fr/documents-officiels"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "ML",
+      "name": "Mali",
+      "pathwayIds": [
+        "ml-national"
+      ],
+      "pathways": [
+        {
+          "id": "ml-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://dg-enseignementsup.ml/wp-content/uploads/2022/09/mali-prodec2_2019-2028-2.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar",
+      "pathwayIds": [
+        "mm-national"
+      ],
+      "pathways": [
+        {
+          "id": "mm-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.moe.gov.mm/en/content/national-qualifications-framework-nqf",
+        "https://www.moe.gov.mm/sites/default/files/29122020_Basic_Education_Draft_NESP_2021-2030.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "pathwayIds": [
+        "mn-national"
+      ],
+      "pathways": [
+        {
+          "id": "mn-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://eec.mn/pages/esh-2026-manual",
+        "https://moe.gov.mn/curriculum-buren-dund",
+        "https://moe.gov.mn/curriculum-suuri"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "MW",
+      "name": "Malawi",
+      "pathwayIds": [
+        "mw-national"
+      ],
+      "pathways": [
+        {
+          "id": "mw-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://mie.edu.mw/download/curriculum-and-assessment-framework-for-schools-and-colleges-in-malawi-july-2025/"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "pathwayIds": [
+        "mx-national"
+      ],
+      "pathways": [
+        {
+          "id": "mx-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://dgair.sep.gob.mx/ce/certificados_certificaciones",
+        "https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%206-2025.pdf",
+        "https://www.gob.mx/sep/acciones-y-programas/secundaria-programas-de-estudio"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "NE",
+      "name": "Niger",
+      "pathwayIds": [
+        "ne-national"
+      ],
+      "pathways": [
+        {
+          "id": "ne-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://portail.education.gouv.ne/wp-content/uploads/2026/10/Document-de-Programmation-pluriannuelle-des-depenses-DPPD-2023-2025.pdf",
+        "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~1.PDF",
+        "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~2.PDF"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "pathwayIds": [
+        "ng-national"
+      ],
+      "pathways": [
+        {
+          "id": "ng-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://nerdc.gov.ng/content_manager/new_senior_curriculum_home.html",
+        "https://waecnigeria.org/node/102",
+        "https://www.nerdc.gov.ng/content_manager/curriculum.html"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "pathwayIds": [
+        "ni-national"
+      ],
+      "pathways": [
+        {
+          "id": "ni-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.mined.gob.ni/educacion-secundaria"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "pathwayIds": [
+        "np-national"
+      ],
+      "pathways": [
+        {
+          "id": "np-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://moecdc.gov.np/content/199/secondary-education-course-2079-class-9-10-part/",
+        "https://moecdc.gov.np/content/421/secondary-education-course--2078-grade-11-and",
+        "https://neb.gov.np/neb-notice-file/Notices-202610011512454018.pdf"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "pathwayIds": [
+        "pe-national"
+      ],
+      "pathways": [
+        {
+          "id": "pe-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.gob.pe/institucion/minedu/informes-publicaciones/6791708-programa-curricular-de-educacion-secundaria",
+        "https://www.minedu.gob.pe/curriculo"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "pathwayIds": [
+        "ph-national"
+      ],
+      "pathways": [
+        {
+          "id": "ph-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.deped.gov.ph/wp-content/uploads/2019/08/DO_s2019_021.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "pathwayIds": [
+        "pk-national"
+      ],
+      "pathways": [
+        {
+          "id": "pk-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.fbise.edu.pk/Syllabus/Scheme-of-Studies-SSC.pdf",
+        "https://www.fbise.edu.pk/syllabus.php"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "pathwayIds": [
+        "pl-national"
+      ],
+      "pathways": [
+        {
+          "id": "pl-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/o-egzaminie/",
+        "https://cke.gov.pl/egzamin-osmoklasisty/o-egzaminie"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "pathwayIds": [
+        "rw-national"
+      ],
+      "pathways": [
+        {
+          "id": "rw-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Ressources/Assessment_Standards_and_Guidelines/2025-2026_End_of_Term_II_Assessment_Standards_P1_-_S6_GE_PE_TSS/O_L_AS_Term_II_2025-2026_V2_Signed.pdf"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "SD",
+      "name": "Sudan",
+      "pathwayIds": [
+        "sd-national"
+      ],
+      "pathways": [
+        {
+          "id": "sd-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://gmoe.gov.sd/?page_id=134"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "pathwayIds": [
+        "sn-national"
+      ],
+      "pathways": [
+        {
+          "id": "sn-national",
+          "recordReview": "researched",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://education.sn/posts/message-du-ministre-de-leducation-nationale-du-senegal-aux-candidats-du-bfem",
+        "https://officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf",
+        "https://www.education.sn/organisation/direction-de-lenseignement-moyen-secondaire-general-demsg"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "SO",
+      "name": "Somalia",
+      "pathwayIds": [
+        "so-national"
+      ],
+      "pathways": [
+        {
+          "id": "so-national",
+          "recordReview": "mapped",
+          "sourceCount": 0,
+          "readableSources": 0
+        }
+      ],
+      "sources": [],
+      "sourceCount": 0,
+      "readableSources": 0,
+      "status": "unsourced"
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "pathwayIds": [
+        "sv-national"
+      ],
+      "pathways": [
+        {
+          "id": "sv-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www.mined.gob.sv/programas-de-estudio"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "pathwayIds": [
+        "sy-national"
+      ],
+      "pathways": [
+        {
+          "id": "sy-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://curricula.moed.gov.sy/classes/",
+        "https://moed.gov.sy/decisions/237"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "pathwayIds": [
+        "tr-national"
+      ],
+      "pathways": [
+        {
+          "id": "tr-national",
+          "recordReview": "researched",
+          "sourceCount": 5,
+          "readableSources": 5
+        }
+      ],
+      "sources": [
+        "https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik%20%285-8%29%20D%C3%96P.pdf",
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_08/6a72dd74c263a920303943_lgs_2026_yerlestirme_raporu_kamuoyu_0508.pdf",
+        "https://tut.meb.gov.tr/meb_iys_dosyalar/2025_03/07084037_mebortaogretimkurumlariyonetmeligi.pdf",
+        "https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim",
+        "https://www.osym.gov.tr/SinavGrubu/Index/2"
+      ],
+      "sourceCount": 5,
+      "readableSources": 5,
+      "status": "readable"
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "pathwayIds": [
+        "tz-national"
+      ],
+      "pathways": [
+        {
+          "id": "tz-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.necta.go.tz/pages/csee",
+        "https://www.tie.go.tz/uploads/documents/sw-1727256902-MATHEMATICS%20SYLLABUS%20-%20O%20level%20final.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "pathwayIds": [
+        "ua-national"
+      ],
+      "pathways": [
+        {
+          "id": "ua-national",
+          "recordReview": "mapped",
+          "sourceCount": 0,
+          "readableSources": 0
+        }
+      ],
+      "sources": [],
+      "sourceCount": 0,
+      "readableSources": 0,
+      "status": "unsourced"
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "pathwayIds": [
+        "ug-national"
+      ],
+      "pathways": [
+        {
+          "id": "ug-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://ncdc.go.ug/wp-content/uploads/2024/03/Curriculum_Framework.pdf",
+        "https://uneb.ac.ug/abridged-curricula-from-ncdc-lower-secondary/"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "pathwayIds": [
+        "us-national"
+      ],
+      "pathways": [
+        {
+          "id": "us-national",
+          "recordReview": "mapped",
+          "sourceCount": 3,
+          "readableSources": 3
+        }
+      ],
+      "sources": [
+        "https://apstudents.collegeboard.org/courses/ap-calculus-ab",
+        "https://satsuite.collegeboard.org/sat/whats-on-the-test",
+        "https://www.corestandards.org/Math/"
+      ],
+      "sourceCount": 3,
+      "readableSources": 3,
+      "status": "readable"
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "pathwayIds": [
+        "uz-national"
+      ],
+      "pathways": [
+        {
+          "id": "uz-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://api-portal.gov.uz/uploads/9/2025/04/16/dbdbf4af-e05f-82e0-27b1-db3c23c88c6a_media_.pdf",
+        "https://api-portal.gov.uz/uploads/9/2026/04/16/86b4035d-0e4e-a916-90bf-150813039b2a_media_.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "pathwayIds": [
+        "vn-national"
+      ],
+      "pathways": [
+        {
+          "id": "vn-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://moet.gov.vn/upload/2007219/20250814/ddba4a78cfcdd6c1f6f6715b19777b51chuong-trinh-tong-the-ctgdpt-2018.pdf",
+        "https://vqa.moet.gov.vn/uploads/news/2024_12/final-quy-che-thi-tot-nghiep-thpt.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "pathwayIds": [
+        "ye-national"
+      ],
+      "pathways": [
+        {
+          "id": "ye-national",
+          "recordReview": "mapped",
+          "sourceCount": 0,
+          "readableSources": 0
+        }
+      ],
+      "sources": [],
+      "sourceCount": 0,
+      "readableSources": 0,
+      "status": "unsourced"
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "pathwayIds": [
+        "za-national"
+      ],
+      "pathways": [
+        {
+          "id": "za-national",
+          "recordReview": "researched",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFET.aspx",
+        "https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICS%20_%20GR%2010-12%20_%20Web_1133.pdf"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "pathwayIds": [
+        "zm-national"
+      ],
+      "pathways": [
+        {
+          "id": "zm-national",
+          "recordReview": "mapped",
+          "sourceCount": 2,
+          "readableSources": 2
+        }
+      ],
+      "sources": [
+        "https://library.cdcrepository.info/general-resource.php?id=1",
+        "https://www.exams-council.org.zm/grade-12/"
+      ],
+      "sourceCount": 2,
+      "readableSources": 2,
+      "status": "readable"
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "pathwayIds": [
+        "zw-national"
+      ],
+      "pathways": [
+        {
+          "id": "zw-national",
+          "recordReview": "researched",
+          "sourceCount": 1,
+          "readableSources": 1
+        }
+      ],
+      "sources": [
+        "https://www5.zimsec.co.zw/syllabi/"
+      ],
+      "sourceCount": 1,
+      "readableSources": 1,
+      "status": "readable"
+    }
+  ],
+  "urls": [
+    {
+      "url": "https://api-portal.gov.uz/uploads/9/2025/04/16/dbdbf4af-e05f-82e0-27b1-db3c23c88c6a_media_.pdf",
+      "countryCodes": [
+        "UZ"
+      ],
+      "pathwayIds": [
+        "uz-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://api-portal.gov.uz/uploads/9/2026/04/16/86b4035d-0e4e-a916-90bf-150813039b2a_media_.pdf",
+      "countryCodes": [
+        "UZ"
+      ],
+      "pathwayIds": [
+        "uz-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://apstudents.collegeboard.org/courses/ap-calculus-ab",
+      "countryCodes": [
+        "US"
+      ],
+      "pathwayIds": [
+        "us-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://cbseacademic.nic.in/curriculum_2026.html",
+      "countryCodes": [
+        "IN"
+      ],
+      "pathwayIds": [
+        "in-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf",
+      "countryCodes": [
+        "IN"
+      ],
+      "pathwayIds": [
+        "in-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Curriculum_SrSec_2025-26.pdf",
+      "countryCodes": [
+        "IN"
+      ],
+      "pathwayIds": [
+        "in-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://cisce.org/icse-publications/",
+      "countryCodes": [
+        "IN"
+      ],
+      "pathwayIds": [
+        "in-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": true,
+      "readEvidence": "read_url returned CISCE's ICSE publications page (2026-12-05)."
+    },
+    {
+      "url": "https://cisce.org/wp-content/uploads/2026/11/ICSE-Year-2027-Examination-Timetable-and-Instructions-to-Candidates.pdf",
+      "countryCodes": [
+        "IN"
+      ],
+      "pathwayIds": [
+        "in-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the ICSE 2027 examination timetable and instructions PDF (2026-12-05)."
+    },
+    {
+      "url": "https://cisce.org/wp-content/uploads/2026/11/ISC-Year-2027-Examination_Timetable-and-Instructions-to-Candidates.pdf",
+      "countryCodes": [
+        "IN"
+      ],
+      "pathwayIds": [
+        "in-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/o-egzaminie/",
+      "countryCodes": [
+        "PL"
+      ],
+      "pathwayIds": [
+        "pl-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://cke.gov.pl/egzamin-osmoklasisty/o-egzaminie",
+      "countryCodes": [
+        "PL"
+      ],
+      "pathwayIds": [
+        "pl-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://cmec.ca/769/Updated_Student_Transfer_Guide.html",
+      "countryCodes": [
+        "CA"
+      ],
+      "pathwayIds": [
+        "ca-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://curricula.moed.gov.sy/classes/",
+      "countryCodes": [
+        "SY"
+      ],
+      "pathwayIds": [
+        "sy-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (CERT_HAS_EXPIRED)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the Syrian classes/curriculum page despite the expired certificate in the HTTP probe (2026-12-05)."
+    },
+    {
+      "url": "https://deqa.edu.la/en/portfolio/lnc_upper_secondary/",
+      "countryCodes": [
+        "LA"
+      ],
+      "pathwayIds": [
+        "la-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://dg-enseignementsup.ml/wp-content/uploads/2022/09/mali-prodec2_2019-2028-2.pdf",
+      "countryCodes": [
+        "ML"
+      ],
+      "pathwayIds": [
+        "ml-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://dgair.sep.gob.mx/ce/certificados_certificaciones",
+      "countryCodes": [
+        "MX"
+      ],
+      "pathwayIds": [
+        "mx-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb",
+      "countryCodes": [
+        "GT"
+      ],
+      "pathwayIds": [
+        "gt-national"
+      ],
+      "surfaces": [
+        "route",
+        "stage"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb/",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/",
+      "countryCodes": [
+        "GT"
+      ],
+      "pathwayIds": [
+        "gt-national"
+      ],
+      "surfaces": [
+        "route",
+        "stage"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://docs.haitidocs.org/menfp-2024-cadre-orientation-curriculaire.pdf",
+      "countryCodes": [
+        "HT"
+      ],
+      "pathwayIds": [
+        "ht-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/",
+      "countryCodes": [
+        "CI"
+      ],
+      "pathwayIds": [
+        "ci-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the DPFC secondary programme library page (2026-12-05)."
+    },
+    {
+      "url": "https://educacion.gob.ec/bachillerato-general/",
+      "countryCodes": [
+        "EC"
+      ],
+      "pathwayIds": [
+        "ec-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Ecuador's Bachillerato General page (2026-12-05)."
+    },
+    {
+      "url": "https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%206-2025.pdf",
+      "countryCodes": [
+        "MX"
+      ],
+      "pathwayIds": [
+        "mx-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://educagob.educacionfpydeportes.gob.es/ensenanzas/bachillerato/informacion-general/organizacion.html",
+      "countryCodes": [
+        "ES"
+      ],
+      "pathwayIds": [
+        "es-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html;charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://educagob.educacionfpydeportes.gob.es/ensenanzas/secundaria/informacion-general/organizacion.html",
+      "countryCodes": [
+        "ES"
+      ],
+      "pathwayIds": [
+        "es-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html;charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://education.sn/posts/message-du-ministre-de-leducation-nationale-du-senegal-aux-candidats-du-bfem",
+      "countryCodes": [
+        "SN"
+      ],
+      "pathwayIds": [
+        "sn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://eec.mn/pages/esh-2026-manual",
+      "countryCodes": [
+        "MN"
+      ],
+      "pathwayIds": [
+        "mn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://fasoeducation.bf/espace-eleves/secondaire/secondaire-general/cours-terminale-generale.html",
+      "countryCodes": [
+        "BF"
+      ],
+      "pathwayIds": [
+        "bf-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://gmoe.gov.sd/?page_id=134",
+      "countryCodes": [
+        "SD"
+      ],
+      "pathwayIds": [
+        "sd-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://kurikulum.kemendikdasmen.go.id/file/paparan_kurikulum.pdf",
+      "countryCodes": [
+        "ID"
+      ],
+      "pathwayIds": [
+        "id-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the Kurikulum Merdeka presentation and its national applicability (2026-12-05)."
+    },
+    {
+      "url": "https://library.cdcrepository.info/general-resource.php?id=1",
+      "countryCodes": [
+        "ZM"
+      ],
+      "pathwayIds": [
+        "zm-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://mie.edu.mw/download/curriculum-and-assessment-framework-for-schools-and-colleges-in-malawi-july-2025/",
+      "countryCodes": [
+        "MW"
+      ],
+      "pathwayIds": [
+        "mw-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://ministeriodeeducacion.gob.do/sobre-nosotros/areas-institucionales/direccion-general-de-curriculo/diseno-curricular",
+      "countryCodes": [
+        "DO"
+      ],
+      "pathwayIds": [
+        "do-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 522,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the Dominican Republic's curriculum-design page and its secondary curriculum download (2026-12-05)."
+    },
+    {
+      "url": "https://moe.gov.af/index.php/en/node/450",
+      "countryCodes": [
+        "AF"
+      ],
+      "pathwayIds": [
+        "af-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://moe.gov.af/sites/default/files/2021-04/MoE%20ENGLISH%20Annual%20Progress%20Report1399-2020.pdf",
+      "countryCodes": [
+        "AF"
+      ],
+      "pathwayIds": [
+        "af-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://moe.gov.eg/en/examination-paper-for-general-education-general-secondary-stage/",
+      "countryCodes": [
+        "EG"
+      ],
+      "pathwayIds": [
+        "eg-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Egypt's general-secondary examination-paper specifications page (2026-12-05)."
+    },
+    {
+      "url": "https://moe.gov.et/resources/files/335/download",
+      "countryCodes": [
+        "ET"
+      ],
+      "pathwayIds": [
+        "et-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the ministry resource file; it is an EMIS report, not a curriculum document (2026-12-05)."
+    },
+    {
+      "url": "https://moe.gov.et/storage/Books/Curriculum%20Framework%20for%20Ethiopian%20Education%20(KG%20%E2%80%93%20Grade%2012).pdf",
+      "countryCodes": [
+        "ET"
+      ],
+      "pathwayIds": [
+        "et-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the Ethiopian Curriculum Framework covering KG to Grade 12 (2026-12-05)."
+    },
+    {
+      "url": "https://moe.gov.jo/ar/node/17072",
+      "countryCodes": [
+        "JO"
+      ],
+      "pathwayIds": [
+        "jo-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the Arabic education-system node (2026-12-05)."
+    },
+    {
+      "url": "https://moe.gov.jo/en/Education-System-in-Jordan",
+      "countryCodes": [
+        "JO"
+      ],
+      "pathwayIds": [
+        "jo-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Jordan's education-system page and its philosophy of education (2026-12-05)."
+    },
+    {
+      "url": "https://moe.gov.lk/wp-content/uploads/2026/10/Revised-National-Curriculum-Framework-for-General-Education-in-Sri-Lanka-English.pdf",
+      "countryCodes": [
+        "LK"
+      ],
+      "pathwayIds": [
+        "lk-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Sri Lanka's revised National Curriculum Framework (2026-12-05)."
+    },
+    {
+      "url": "https://moe.gov.mn/curriculum-buren-dund",
+      "countryCodes": [
+        "MN"
+      ],
+      "pathwayIds": [
+        "mn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://moe.gov.mn/curriculum-suuri",
+      "countryCodes": [
+        "MN"
+      ],
+      "pathwayIds": [
+        "mn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://moecdc.gov.np/content/199/secondary-education-course-2079-class-9-10-part/",
+      "countryCodes": [
+        "NP"
+      ],
+      "pathwayIds": [
+        "np-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 2,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://moecdc.gov.np/content/421/secondary-education-course--2078-grade-11-and",
+      "countryCodes": [
+        "NP"
+      ],
+      "pathwayIds": [
+        "np-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://moecdc.gov.np/content/421/secondary-education-course--2078-grade-11-and/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://moed.gov.sy/decisions/237",
+      "countryCodes": [
+        "SY"
+      ],
+      "pathwayIds": [
+        "sy-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://moet.gov.vn/upload/2007219/20250814/ddba4a78cfcdd6c1f6f6715b19777b51chuong-trinh-tong-the-ctgdpt-2018.pdf",
+      "countryCodes": [
+        "VN"
+      ],
+      "pathwayIds": [
+        "vn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://moeys.gov.kh/storage/uploads/documents/65bcc1a4d6ae8.pdf",
+      "countryCodes": [
+        "KH"
+      ],
+      "pathwayIds": [
+        "kh-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik%20%285-8%29%20D%C3%96P.pdf",
+      "countryCodes": [
+        "TR"
+      ],
+      "pathwayIds": [
+        "tr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://nacca.gov.gh/secondary-education-curriculum",
+      "countryCodes": [
+        "GH"
+      ],
+      "pathwayIds": [
+        "gh-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the NaCCA secondary-education curriculum page (2026-12-05)."
+    },
+    {
+      "url": "https://ncdc.go.ug/wp-content/uploads/2024/03/Curriculum_Framework.pdf",
+      "countryCodes": [
+        "UG"
+      ],
+      "pathwayIds": [
+        "ug-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://nctb.cloud/teachers/curriculum/",
+      "countryCodes": [
+        "BD"
+      ],
+      "pathwayIds": [
+        "bd-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://neb.gov.np/neb-notice-file/Notices-202610011512454018.pdf",
+      "countryCodes": [
+        "NP"
+      ],
+      "pathwayIds": [
+        "np-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://nerdc.gov.ng/content_manager/new_senior_curriculum_home.html",
+      "countryCodes": [
+        "NG"
+      ],
+      "pathwayIds": [
+        "ng-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nctb/2024/12/3ce5065b7a324aee99b1a6343ae31303.pdf",
+      "countryCodes": [
+        "BD"
+      ],
+      "pathwayIds": [
+        "bd-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_08/6a72dd74c263a920303943_lgs_2026_yerlestirme_raporu_kamuoyu_0508.pdf",
+      "countryCodes": [
+        "TR"
+      ],
+      "pathwayIds": [
+        "tr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://oer.moeys.gov.kh/2015/10/curricula-upper-secondary-education.html",
+      "countryCodes": [
+        "KH"
+      ],
+      "pathwayIds": [
+        "kh-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf",
+      "countryCodes": [
+        "SN"
+      ],
+      "pathwayIds": [
+        "sn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://portail.education.gouv.ne/wp-content/uploads/2026/10/Document-de-Programmation-pluriannuelle-des-depenses-DPPD-2023-2025.pdf",
+      "countryCodes": [
+        "NE"
+      ],
+      "pathwayIds": [
+        "ne-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~1.PDF",
+      "countryCodes": [
+        "NE"
+      ],
+      "pathwayIds": [
+        "ne-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~2.PDF",
+      "countryCodes": [
+        "NE"
+      ],
+      "pathwayIds": [
+        "ne-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test",
+      "countryCodes": [
+        "US"
+      ],
+      "pathwayIds": [
+        "us-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://tut.meb.gov.tr/meb_iys_dosyalar/2025_03/07084037_mebortaogretimkurumlariyonetmeligi.pdf",
+      "countryCodes": [
+        "TR"
+      ],
+      "pathwayIds": [
+        "tr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim",
+      "countryCodes": [
+        "TR"
+      ],
+      "pathwayIds": [
+        "tr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
+      "countryCodes": [
+        "AE"
+      ],
+      "pathwayIds": [
+        "ae-moe"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
+      "countryCodes": [
+        "AE"
+      ],
+      "pathwayIds": [
+        "ae-moe"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://uneb.ac.ug/abridged-curricula-from-ncdc-lower-secondary/",
+      "countryCodes": [
+        "UG"
+      ],
+      "pathwayIds": [
+        "ug-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://unesdoc.unesco.org/ark:/48223/pf0000219551",
+      "countryCodes": [
+        "IQ"
+      ],
+      "pathwayIds": [
+        "iq-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://ur.gov.iq/index/show-eservice/50532/10034/cat",
+      "countryCodes": [
+        "IQ"
+      ],
+      "pathwayIds": [
+        "iq-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://vqa.moet.gov.vn/uploads/news/2024_12/final-quy-che-thi-tot-nghiep-thpt.pdf",
+      "countryCodes": [
+        "VN"
+      ],
+      "pathwayIds": [
+        "vn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://waecgh.org/home/bece-school/",
+      "countryCodes": [
+        "GH"
+      ],
+      "pathwayIds": [
+        "gh-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://waecgh.org/home/wassce-school/",
+      "countryCodes": [
+        "GH"
+      ],
+      "pathwayIds": [
+        "gh-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://waecnigeria.org/node/102",
+      "countryCodes": [
+        "NG"
+      ],
+      "pathwayIds": [
+        "ng-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.acaca.edu.au/education/senior-secondary-certificates/",
+      "countryCodes": [
+        "AU"
+      ],
+      "pathwayIds": [
+        "au-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.acara.edu.au/curriculum/senior-secondary",
+      "countryCodes": [
+        "AU"
+      ],
+      "pathwayIds": [
+        "au-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.argentina.gob.ar/sites/default/files/evaluacion_educacion_secundaria_argentina_2019.pdf",
+      "countryCodes": [
+        "AR"
+      ],
+      "pathwayIds": [
+        "ar-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.australiancurriculum.edu.au/curriculum-information/understand-this-learning-area/mathematics",
+      "countryCodes": [
+        "AU"
+      ],
+      "pathwayIds": [
+        "au-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://www.australiancurriculum.edu.au/curriculum-information/understand-this-learning-area/mathematics/",
+      "contentType": "text/html;charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.cmec.ca/299/Education_in_Canada__An_Overview.html",
+      "countryCodes": [
+        "CA"
+      ],
+      "pathwayIds": [
+        "ca-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.corestandards.org/Math/",
+      "countryCodes": [
+        "US"
+      ],
+      "pathwayIds": [
+        "us-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://corestandards.org/mathematics-standards/",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.crdp.org/sites/default/files/2021-09/National%20Student%20Learning%20Assessment%20Framework%20%28NSLAF%29.pdf",
+      "countryCodes": [
+        "LB"
+      ],
+      "pathwayIds": [
+        "lb-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.curriculumonline.ie/junior-cycle",
+      "countryCodes": [
+        "IE"
+      ],
+      "pathwayIds": [
+        "ie-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://www.curriculumonline.ie/junior-cycle/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.curriculumonline.ie/senior-cycle",
+      "countryCodes": [
+        "IE"
+      ],
+      "pathwayIds": [
+        "ie-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://www.curriculumonline.ie/senior-cycle/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.deped.gov.ph/wp-content/uploads/2019/08/DO_s2019_021.pdf",
+      "countryCodes": [
+        "PH"
+      ],
+      "pathwayIds": [
+        "ph-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the DepEd Order 021 policy text for the K to 12 programme (2026-12-05)."
+    },
+    {
+      "url": "https://www.dnc.ac.jp/kyotsu/",
+      "countryCodes": [
+        "JP"
+      ],
+      "pathwayIds": [
+        "jp-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.educacionfpydeportes.gob.es/biblioteca-central/blog/2024/julio/nueva-prueba-acceso-universidad.html",
+      "countryCodes": [
+        "ES"
+      ],
+      "pathwayIds": [
+        "es-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html;charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.education.gouv.ci/index.php/Reseaux/enseignement",
+      "countryCodes": [
+        "CI"
+      ],
+      "pathwayIds": [
+        "ci-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.education.gouv.fr/les-programmes-du-college-3203",
+      "countryCodes": [
+        "FR"
+      ],
+      "pathwayIds": [
+        "fr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": true,
+      "readEvidence": "read_url returned France's collège programmes page (2026-12-05)."
+    },
+    {
+      "url": "https://www.education.gouv.fr/les-programmes-du-lycee-general-et-technologique-9812",
+      "countryCodes": [
+        "FR"
+      ],
+      "pathwayIds": [
+        "fr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": true,
+      "readEvidence": "read_url returned France's lycée général et technologique programmes page (2026-12-05)."
+    },
+    {
+      "url": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFET.aspx",
+      "countryCodes": [
+        "ZA"
+      ],
+      "pathwayIds": [
+        "za-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICS%20_%20GR%2010-12%20_%20Web_1133.pdf",
+      "countryCodes": [
+        "ZA"
+      ],
+      "pathwayIds": [
+        "za-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.education.sn/organisation/direction-de-lenseignement-moyen-secondaire-general-demsg",
+      "countryCodes": [
+        "SN"
+      ],
+      "pathwayIds": [
+        "sn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.exams-council.org.zm/grade-12/",
+      "countryCodes": [
+        "ZM"
+      ],
+      "pathwayIds": [
+        "zm-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.fasoeducation.bf/espace_enseignants/reforme_curriculaire/curricula_postprimaire/eps/curricula_eps_3e.pdf",
+      "countryCodes": [
+        "BF"
+      ],
+      "pathwayIds": [
+        "bf-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.fbise.edu.pk/Syllabus/Scheme-of-Studies-SSC.pdf",
+      "countryCodes": [
+        "PK"
+      ],
+      "pathwayIds": [
+        "pk-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.fbise.edu.pk/syllabus.php",
+      "countryCodes": [
+        "PK"
+      ],
+      "pathwayIds": [
+        "pk-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gob.mx/sep/acciones-y-programas/secundaria-programas-de-estudio",
+      "countryCodes": [
+        "MX"
+      ],
+      "pathwayIds": [
+        "mx-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gob.pe/institucion/minedu/informes-publicaciones/6791708-programa-curricular-de-educacion-secundaria",
+      "countryCodes": [
+        "PE"
+      ],
+      "pathwayIds": [
+        "pe-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inep-lanca-sistema-que-emite-certificado-de-conclusao-do-ensino-medio",
+      "countryCodes": [
+        "BR"
+      ],
+      "pathwayIds": [
+        "br-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html;charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gov.br/mec/pt-br/cne/base-nacional-comum-curricular-bncc",
+      "countryCodes": [
+        "BR"
+      ],
+      "pathwayIds": [
+        "br-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 429,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gov.br/mec/pt-br/cne/bncc-2013-ensino-medio",
+      "countryCodes": [
+        "BR"
+      ],
+      "pathwayIds": [
+        "br-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 429,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gov.kz/article/128171?lang=en",
+      "countryCodes": [
+        "KZ"
+      ],
+      "pathwayIds": [
+        "kz-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gov.kz/org/kdso/documents/details/348275?lang=ru",
+      "countryCodes": [
+        "KZ"
+      ],
+      "pathwayIds": [
+        "kz-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics",
+      "countryCodes": [
+        "GB"
+      ],
+      "pathwayIds": [
+        "gb-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+      "countryCodes": [
+        "GB"
+      ],
+      "pathwayIds": [
+        "gb-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.gov.uk/national-curriculum",
+      "countryCodes": [
+        "GB"
+      ],
+      "pathwayIds": [
+        "gb-national"
+      ],
+      "surfaces": [
+        "stage"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/bildungsstandards.html",
+      "countryCodes": [
+        "DE"
+      ],
+      "pathwayIds": [
+        "de-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/bildungswege-und-schulabschluesse/gymnasiale-oberstufe-und-abitur.html",
+      "countryCodes": [
+        "DE"
+      ],
+      "pathwayIds": [
+        "de-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.knec.ac.ke/services/school-exams/k-c-s-e/",
+      "countryCodes": [
+        "KE"
+      ],
+      "pathwayIds": [
+        "ke-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the KNEC K-C-S-E page with its secondary-examination description (2026-12-05)."
+    },
+    {
+      "url": "https://www.knec.ac.ke/wp-content/uploads/2026/06/GUIDELINES-ON-ADMINISTRATION-OF-THE-2026-KCSE-QUALIFYING-TEST.pdf",
+      "countryCodes": [
+        "KE"
+      ],
+      "pathwayIds": [
+        "ke-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned the 2026 KCSE qualifying-test guidelines PDF (2026-12-05)."
+    },
+    {
+      "url": "https://www.men.gov.ma/fr/%C3%A9ducation-nationale",
+      "countryCodes": [
+        "MA"
+      ],
+      "pathwayIds": [
+        "ma-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Morocco's national-education page, which supports the cycle structure but not a secondary subject syllabus (2026-12-05)."
+    },
+    {
+      "url": "https://www.men.gov.ma/fr/documents-officiels",
+      "countryCodes": [
+        "MA"
+      ],
+      "pathwayIds": [
+        "ma-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Morocco's official-documents library; no standalone secondary syllabus was readable there (2026-12-05)."
+    },
+    {
+      "url": "https://www.mext.go.jp/en/policy/education/elsec/title02/detail02/1373859.htm",
+      "countryCodes": [
+        "JP"
+      ],
+      "pathwayIds": [
+        "jp-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/1373912.html",
+      "countryCodes": [
+        "JP"
+      ],
+      "pathwayIds": [
+        "jp-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.mim.gov.it/esame-di-stato-secondo-ciclo",
+      "countryCodes": [
+        "IT"
+      ],
+      "pathwayIds": [
+        "it-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://www.mim.gov.it/web/guest/esame-di-stato-secondo-ciclo",
+      "contentType": "text/html;charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.mim.gov.it/scuola-secondaria-di-primo-grado",
+      "countryCodes": [
+        "IT"
+      ],
+      "pathwayIds": [
+        "it-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://www.mim.gov.it/web/guest/scuola-secondaria-di-primo-grado",
+      "contentType": "text/html;charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.mined.gob.ni/educacion-secundaria",
+      "countryCodes": [
+        "NI"
+      ],
+      "pathwayIds": [
+        "ni-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://www.mined.gob.ni/educacion-secundaria/",
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.mined.gob.sv/programas-de-estudio",
+      "countryCodes": [
+        "SV"
+      ],
+      "pathwayIds": [
+        "sv-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": 403,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": true,
+      "readEvidence": "read_url returned El Salvador's study-programmes library (2026-12-05)."
+    },
+    {
+      "url": "https://www.minedu.gob.bo/files/documentos-normativos/VER/2023/resoluciones/RM_0912-2023000001.pdf",
+      "countryCodes": [
+        "BO"
+      ],
+      "pathwayIds": [
+        "bo-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.minedu.gob.bo/files/publicaciones/minedu/ABC_de_la_Currcula_2023_compressed.pdf",
+      "countryCodes": [
+        "BO"
+      ],
+      "pathwayIds": [
+        "bo-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.minedu.gob.pe/curriculo",
+      "countryCodes": [
+        "PE"
+      ],
+      "pathwayIds": [
+        "pe-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "https://www.gob.pe/institucion/minedu/campa%C3%B1as/106784-curriculo-nacional-de-la-educacion-basica",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.mineducacion.gov.co/portal/micrositios-preescolar-basica-y-media/Evaluacion/Evaluacion-de-estudiantes/397384:Pruebas-saber",
+      "countryCodes": [
+        "CO"
+      ],
+      "pathwayIds": [
+        "co-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Colombia's Saber 11 assessment page (2026-12-05)."
+    },
+    {
+      "url": "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en",
+      "countryCodes": [
+        "CM"
+      ],
+      "pathwayIds": [
+        "cm-anglophone-general-secondary"
+      ],
+      "surfaces": [
+        "route",
+        "stage"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "AbortError: This operation was aborted",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Cameroon's English sub-system training-offer page (2026-12-05)."
+    },
+    {
+      "url": "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
+      "countryCodes": [
+        "CM"
+      ],
+      "pathwayIds": [
+        "cm-anglophone-general-secondary",
+        "cm-francophone-general-secondary"
+      ],
+      "surfaces": [
+        "route",
+        "stage"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "AbortError: This operation was aborted",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Cameroon's syllabus page (2026-12-05)."
+    },
+    {
+      "url": "https://www.minesec.gov.cm/web/index.php/fr/systeme-educatif/offre-de-formation/sous-systeme-francophone",
+      "countryCodes": [
+        "CM"
+      ],
+      "pathwayIds": [
+        "cm-francophone-general-secondary"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "AbortError: This operation was aborted",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Cameroon's francophone sub-system training-offer page (2026-12-05)."
+    },
+    {
+      "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404&opType=N&s=moe&statusYN=W",
+      "countryCodes": [
+        "KR"
+      ],
+      "pathwayIds": [
+        "kr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html;charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105756&lev=0&m=020402&s=moe",
+      "countryCodes": [
+        "KR"
+      ],
+      "pathwayIds": [
+        "kr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html;charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.moe.gov.ae/en/guides/Pages/guide-to-academic-certificate-equivalency-for-private-schools2024-2025.aspx",
+      "countryCodes": [
+        "AE"
+      ],
+      "pathwayIds": [
+        "ae-moe"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html",
+      "countryCodes": [
+        "CN"
+      ],
+      "pathwayIds": [
+        "cn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html",
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
+      "countryCodes": [
+        "CN"
+      ],
+      "pathwayIds": [
+        "cn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.moe.gov.mm/en/content/national-qualifications-framework-nqf",
+      "countryCodes": [
+        "MM"
+      ],
+      "pathwayIds": [
+        "mm-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.moe.gov.mm/sites/default/files/29122020_Basic_Education_Draft_NESP_2021-2030.pdf",
+      "countryCodes": [
+        "MM"
+      ],
+      "pathwayIds": [
+        "mm-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.necta.go.tz/pages/csee",
+      "countryCodes": [
+        "TZ"
+      ],
+      "pathwayIds": [
+        "tz-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.nerdc.gov.ng/content_manager/curriculum.html",
+      "countryCodes": [
+        "NG"
+      ],
+      "pathwayIds": [
+        "ng-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Ressources/Assessment_Standards_and_Guidelines/2025-2026_End_of_Term_II_Assessment_Standards_P1_-_S6_GE_PE_TSS/O_L_AS_Term_II_2025-2026_V2_Signed.pdf",
+      "countryCodes": [
+        "RW"
+      ],
+      "pathwayIds": [
+        "rw-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.osym.gov.tr/SinavGrubu/Index/2",
+      "countryCodes": [
+        "TR"
+      ],
+      "pathwayIds": [
+        "tr-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www.se.gob.hn/media/files/basica/cnb.pdf",
+      "countryCodes": [
+        "HN"
+      ],
+      "pathwayIds": [
+        "hn-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "blocked",
+      "httpStatus": null,
+      "finalUrl": null,
+      "contentType": null,
+      "error": "TypeError: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+      "attempts": 2,
+      "readDirectly": true,
+      "readEvidence": "read_url returned Honduras's Currículo Nacional Básico (2026-12-05)."
+    },
+    {
+      "url": "https://www.tie.go.tz/uploads/documents/sw-1727256902-MATHEMATICS%20SYLLABUS%20-%20O%20level%20final.pdf",
+      "countryCodes": [
+        "TZ"
+      ],
+      "pathwayIds": [
+        "tz-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "application/pdf",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    },
+    {
+      "url": "https://www5.zimsec.co.zw/syllabi/",
+      "countryCodes": [
+        "ZW"
+      ],
+      "pathwayIds": [
+        "zw-national"
+      ],
+      "surfaces": [
+        "route"
+      ],
+      "status": "answered",
+      "httpStatus": 200,
+      "finalUrl": null,
+      "contentType": "text/html; charset=UTF-8",
+      "error": null,
+      "attempts": 1,
+      "readDirectly": false,
+      "readEvidence": null
+    }
+  ]
+}

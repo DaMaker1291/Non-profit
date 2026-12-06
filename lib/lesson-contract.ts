@@ -299,6 +299,11 @@ export interface AssessmentItem {
    *
    *  `accepted` lists equivalent spellings, not alternative answers. */
   readonly check?: { readonly accepted: readonly string[] };
+  /** CLIENT VIEW ONLY. True when the server holds a key for this item. The
+   *  public renderer strips `check`, the model answer and every structured key
+   *  before the item is serialised to the browser, and this flag is what keeps
+   *  the item rendering as a marked control without carrying the key with it. */
+  readonly markable?: boolean;
   /** A runnable exercise attached to a code assessment. Its checks are
    *  browser-side practice evidence, not a hidden server test; the marking
    *  criteria remain the record of what the learner can explain. */

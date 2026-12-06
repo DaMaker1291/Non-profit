@@ -126,6 +126,23 @@ const ES: AuthoredLesson = {
       notation: "3.040 — 3.400",
       caption:
         "En 3.040 la cifra de las centenas es 0; en 3.400 es 4. La columna más alta que cambia decide qué número es mayor, y aquí es la de las centenas.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: 3000,
+          max: 3500,
+          ticks: [
+            { value: 3000, label: "3.000" },
+            { value: 3500, label: "3.500" },
+          ],
+          marks: [
+            { value: 3040, label: "3.040" },
+            { value: 3400, label: "3.400" },
+          ],
+        },
+        caption:
+          "3.040 está justo después de 3.000; 3.400 queda cuatrocientos más a la derecha. La columna de las centenas decide la distancia, no el número de cifras.",
+      },
     },
   ],
 
@@ -470,6 +487,23 @@ const FR: AuthoredLesson = {
       notation: "3 040 — 3 400",
       caption:
         "Dans 3 040 le chiffre des centaines est 0 ; dans 3 400 c'est 4. La colonne la plus haute qui change décide lequel est le plus grand, et ici c'est celle des centaines.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: 3000,
+          max: 3500,
+          ticks: [
+            { value: 3000, label: "3 000" },
+            { value: 3500, label: "3 500" },
+          ],
+          marks: [
+            { value: 3040, label: "3 040" },
+            { value: 3400, label: "3 400" },
+          ],
+        },
+        caption:
+          "3 040 se place juste après 3 000 ; 3 400 est quatre cents plus à droite. La colonne des centaines décide de l'écart, pas le nombre de chiffres.",
+      },
     },
   ],
 

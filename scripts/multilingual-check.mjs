@@ -84,7 +84,7 @@ for (const r of external) {
 const toolsSource = read("components/lesson-study-tools.tsx");
 ok(!/studyResourcesFor|page_search_query|results\?search_query/.test(toolsSource), "lesson tools still contain provider-search routes");
 ok(!/studyResourcesFor/.test(read("lib/lesson-resources.ts")), "the old search function survived in the compatibility module");
-ok(/recommendResources/.test(read("app/learn/[subject]/[concept]/page.tsx")), "the lesson page does not call the recommender");
+ok(!/recommendResources|videoFor\(plan\)|lesson-video/.test(read("app/learn/[subject]/[concept]/page.tsx")), "the lesson page still sends learners to an external source");
 ok(!/autoPlay|<video|youtube\.com\/embed|<iframe/i.test(read("app/learn/[subject]/[concept]/page.tsx")), "the lesson page autoplays or embeds a third-party player");
 
 // 4. The recommendation decisions, driven.

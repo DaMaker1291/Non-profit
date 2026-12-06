@@ -45,6 +45,11 @@ export const FIGURE_KINDS = [
   "atom",
   "energy-profile",
   "chem",
+  "flow",
+  "distribution",
+  "hierarchy",
+  "circle",
+  "wave",
 ] as const;
 
 export type FigureKind = (typeof FIGURE_KINDS)[number];
@@ -521,7 +526,7 @@ export function rectangleLayout(spec: RectangleSpec): RectangleLayout {
   const cells: RectangleLayout["cells"] = [];
   spec.heightParts.forEach((hp, r) => {
     spec.widthParts.forEach((wp, c) => {
-      const label = areaTerm(hp.label, wp.label);
+      const label = spec.cellLabels?.[r * spec.widthParts.length + c] ?? areaTerm(hp.label, wp.label);
       cells.push({
         x: colX[c],
         y: rowY[r],
@@ -709,6 +714,247 @@ export function gradientLayout(g: { from: [number, number]; to: [number, number]
     rise,
     runLabel: `run ${num(Math.abs(run))}`,
     riseLabel: `rise ${num(Math.abs(rise))}`,
+  };
+}
+
+// ── a coordinate grid ───────────────────────────────────────────────────────
+//
+// ONE OWNER FOR THE AXES ARITHMETIC. The React renderer and the curriculum gate
+// both draw/validate this figure, and before this layout they each computed the
+// same pixel positions: a change to the frame or the label guard would have made
+// the gate vouch for a drawing nobody rendered. Every number the renderer needs
+// is returned here — grid, axes, ticks, titles, curve runs, clipped lines with
+// their end labels, the rise/run triangle and the points — so the 100× build
+// exercises the same function that paints the page.
+
+export const AXES_SIDE = 340;
+export const AXES_PAD = 30;
+
+export type AxesAnchor = "start" | "middle" | "end";
+export interface AxesLineLayout {
+  x1: number; y1: number; x2: number; y2: number;
+  dashed: boolean;
+  arrow: string | null;
+  label: { x: number; y: number; anchor: AxesAnchor; text: string } | null;
+}
+export interface AxesLayout {
+  width: number;
+  height: number;
+  grid: { x1: number; y1: number; x2: number; y2: number }[];
+  axes: { x1: number; y1: number; x2: number; y2: number }[];
+  ticks: { x: number; y: number; value: number; side: "x" | "y" }[];
+  titles: {
+    x: { x: number; y: number; text: string } | null;
+    y: { x: number; y: number; text: string } | null;
+  };
+  curve: { area: string | null; runs: string[] } | null;
+  lines: AxesLineLayout[];
+  gradient: {
+    path: string;
+    rightAngle: string;
+    run: { x: number; y: number; text: string };
+    rise: { x: number; y: number; anchor: AxesAnchor; text: string };
+  } | null;
+  points: { cx: number; cy: number; open: boolean; label: { x: number; y: number; text: string } | null }[];
+}
+
+function axScale(v: number, lo: number, hi: number, a: number, b: number): number {
+  if (hi === lo) return (a + b) / 2;
+  return a + ((v - lo) / (hi - lo)) * (b - a);
+}
+
+/** Liang–Barsky clip against the declared domain, so a line that leaves the
+ *  frame stops at the frame instead of being drawn over the tick labels. */
+function axClip(
+  x1: number, y1: number, x2: number, y2: number,
+  xMin: number, xMax: number, yMin: number, yMax: number,
+): [number, number, number, number] | null {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  let t0 = 0;
+  let t1 = 1;
+  const p = [-dx, dx, -dy, dy];
+  const q = [x1 - xMin, xMax - x1, y1 - yMin, yMax - y1];
+  for (let i = 0; i < 4; i++) {
+    if (p[i] === 0) {
+      if (q[i] < 0) return null;
+      continue;
+    }
+    const r = q[i] / p[i];
+    if (p[i] < 0) {
+      if (r > t1) return null;
+      if (r > t0) t0 = r;
+    } else {
+      if (r < t0) return null;
+      if (r < t1) t1 = r;
+    }
+  }
+  return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy];
+}
+
+export function axesLayout(spec: Extract<FigureSpec, { kind: "axes" }>): AxesLayout {
+  const { xMin, xMax, yMin, yMax, xLabel, yLabel } = spec;
+  const X = (v: number) => axScale(v, xMin, xMax, AXES_PAD, AXES_SIDE - AXES_PAD);
+  const Y = (v: number) => AXES_SIDE - AXES_PAD - axScale(v, yMin, yMax, 0, AXES_SIDE - AXES_PAD * 2);
+  const span = Math.max(xMax - xMin, yMax - yMin);
+  const labelEvery = span <= 14 ? 1 : Math.ceil(span / 12);
+
+  const grid: AxesLayout["grid"] = [];
+  for (let v = Math.ceil(xMin); v <= Math.floor(xMax); v++) {
+    grid.push({ x1: X(v), y1: Y(yMin), x2: X(v), y2: Y(yMax) });
+  }
+  for (let v = Math.ceil(yMin); v <= Math.floor(yMax); v++) {
+    grid.push({ x1: X(xMin), y1: Y(v), x2: X(xMax), y2: Y(v) });
+  }
+
+  const axes: AxesLayout["axes"] = [];
+  if (yMin <= 0 && yMax >= 0) axes.push({ x1: X(xMin), y1: Y(0), x2: X(xMax), y2: Y(0) });
+  if (xMin <= 0 && xMax >= 0) axes.push({ x1: X(0), y1: Y(yMin), x2: X(0), y2: Y(yMax) });
+
+  const ticks: AxesLayout["ticks"] = [];
+  for (let v = Math.ceil(xMin); v <= Math.floor(xMax); v++) {
+    if (v === 0 || v % labelEvery !== 0) continue;
+    ticks.push({ x: X(v), y: Y(yMin) + 15, value: v, side: "x" });
+  }
+  for (let v = Math.ceil(yMin); v <= Math.floor(yMax); v++) {
+    if (v === 0 || v % labelEvery !== 0) continue;
+    ticks.push({ x: X(xMin) - 7, y: Y(v) + 4, value: v, side: "y" });
+  }
+
+  const titles: AxesLayout["titles"] = {
+    x: xLabel ? { x: (X(xMin) + X(xMax)) / 2, y: AXES_SIDE + 6, text: xLabel } : null,
+    y: yLabel ? { x: 10, y: AXES_SIDE / 2, text: yLabel } : null,
+  };
+
+  let curve: AxesLayout["curve"] = null;
+  if (spec.curve) {
+    const drawn = parabolaLayout({ ...spec.curve, xMin, xMax, yMin, yMax });
+    const runs = drawn.runs.map((run) =>
+      run.map(([x, y], j) => `${j === 0 ? "M" : "L"} ${X(x).toFixed(2)} ${Y(y).toFixed(2)}`).join(" "),
+    );
+    let area: string | null = null;
+    if (spec.shadeUnderCurve) {
+      const points = drawn.runs.flat();
+      if (points.length > 1) {
+        area = [
+          `M ${X(points[0][0]).toFixed(2)} ${Y(yMin).toFixed(2)}`,
+          ...points.map(([x, y]) => `L ${X(x).toFixed(2)} ${Y(y).toFixed(2)}`),
+          `L ${X(points[points.length - 1][0]).toFixed(2)} ${Y(yMin).toFixed(2)}`,
+          "Z",
+        ].join(" ");
+      }
+    }
+    curve = { area, runs };
+  }
+
+  const lines: AxesLineLayout[] = [];
+  for (const l of spec.lines ?? []) {
+    const clipped = axClip(l.from[0], l.from[1], l.to[0], l.to[1], xMin, xMax, yMin, yMax);
+    if (!clipped) continue;
+    const x1 = X(clipped[0]);
+    const y1 = Y(clipped[1]);
+    const x2 = X(clipped[2]);
+    const y2 = Y(clipped[3]);
+    let arrow: string | null = null;
+    if (l.arrow) {
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      const size = 8;
+      const back = angle + Math.PI;
+      const lx = x2 + Math.cos(back + 0.4) * size;
+      const ly = y2 + Math.sin(back + 0.4) * size;
+      const rx = x2 + Math.cos(back - 0.4) * size;
+      const ry = y2 + Math.sin(back - 0.4) * size;
+      arrow = `${x2},${y2} ${lx},${ly} ${rx},${ry}`;
+    }
+    let label: AxesLineLayout["label"] = null;
+    if (l.label) {
+      const at = l.labelAt ?? "end";
+      const lx = at === "start" ? x1 : at === "middle" ? (x1 + x2) / 2 : x2;
+      const ly = at === "start" ? y1 : at === "middle" ? (y1 + y2) / 2 : y2;
+      // A label at a line's end is still a box and can leave the frame: anchor
+      // the end labels inward by their half-width (55 units at 15 px), and keep
+      // the baseline at 20 so the ascenders clear the top edge.
+      const anchor: AxesAnchor = lx < 55 ? "start" : lx > AXES_SIDE - 55 ? "end" : "middle";
+      label = { x: Math.min(AXES_SIDE - 2, Math.max(2, lx)), y: Math.max(20, ly - 8), anchor, text: l.label };
+    }
+    lines.push({ x1, y1, x2, y2, dashed: !!l.dashed, arrow, label });
+  }
+
+  let gradient: AxesLayout["gradient"] = null;
+  if (spec.gradient) {
+    const tri = gradientLayout(spec.gradient);
+    const [x0, y0] = tri.from;
+    const [x1, y1] = tri.corner;
+    const [x2, y2] = tri.to;
+    const arm = 8;
+    const sx = x1 >= x0 ? -arm : arm;
+    const sy = y1 >= y2 ? arm : -arm;
+    gradient = {
+      path: `M ${X(x0)} ${Y(y0)} L ${X(x1)} ${Y(y1)} L ${X(x2)} ${Y(y2)}`,
+      rightAngle: `M ${X(x1) + sx} ${Y(y1)} L ${X(x1) + sx} ${Y(y1) + sy} L ${X(x1)} ${Y(y1) + sy}`,
+      run: { x: (X(x0) + X(x1)) / 2, y: Y(y1) - 7, text: tri.runLabel },
+      rise: { x: X(x1) + (x1 >= x0 ? 7 : -7), y: (Y(y1) + Y(y2)) / 2 + 4, anchor: x1 >= x0 ? "start" : "end", text: tri.riseLabel },
+    };
+  }
+
+  const points: AxesLayout["points"] = (spec.points ?? []).map((p) => ({
+    cx: X(p.at[0]),
+    cy: Y(p.at[1]),
+    open: !!p.open,
+    label: p.label ? { x: X(p.at[0]) + 10, y: Y(p.at[1]) - 9, text: p.label } : null,
+  }));
+
+  return {
+    width: AXES_SIDE,
+    height: AXES_SIDE + (xLabel ? 14 : 0),
+    grid,
+    axes,
+    ticks,
+    titles,
+    curve,
+    lines,
+    gradient,
+    points,
+  };
+}
+
+// ── a right-angled triangle, drawn to scale from its own legs ───────────────
+export const RT_W = 340;
+export const RT_H = 250;
+export const RT_PAD = 42;
+export interface RightTriangleLayout {
+  width: number;
+  height: number;
+  originX: number;
+  baseY: number;
+  bx: number;
+  cy: number;
+  w: number;
+  h: number;
+  hypotenuse: number;
+}
+
+export function rightTriangleLayout(spec: { legA: number; legB: number }): RightTriangleLayout {
+  // Keep the legs' OWN ratio: a 3–4 triangle must not be drawn as an equilateral
+  // one, or the picture teaches the wrong shape.
+  const maxW = RT_W - RT_PAD * 2;
+  const maxH = RT_H - RT_PAD * 2;
+  const ratio = spec.legA > 0 && spec.legB > 0 ? spec.legB / spec.legA : 0.75;
+  let w = maxW;
+  let h = w * ratio;
+  if (h > maxH) { h = maxH; w = ratio > 0 ? h / ratio : maxW; }
+  const originX = RT_PAD;
+  const baseY = RT_H - RT_PAD;
+  return {
+    width: RT_W,
+    height: RT_H,
+    originX,
+    baseY,
+    bx: originX + w,
+    cy: baseY - h,
+    w,
+    h,
+    hypotenuse: Math.round(Math.hypot(spec.legA, spec.legB) * 1000) / 1000,
   };
 }
 
@@ -1325,6 +1571,485 @@ export function chemLayout(spec: Extract<FigureSpec, { kind: "chem" }>): ChemLay
                       : spec.variant === "flame" ? flameShapes()
                         : organicShapes();
   return { width: CHEM_W, height: CHEM_H, shapes };
+}
+
+// ── flow (a process or a branch) ────────────────────────────────────────────
+//
+// Computing and biology teach an ORDER: a packet is addressed, routed and
+// reassembled; blood goes body → right heart → lungs → left heart → body; an
+// enzyme either fits its substrate or it does not. A paragraph can list those
+// steps, but a list does not show which step follows which, and it cannot show
+// a loop at all.
+//
+// The geometry is deliberately a small, vertical grid rather than a general
+// graph layout. Two columns fit a 320-px phone, a back edge is routed around
+// the left margin so it cannot be mistaken for the next step, and every box
+// grows to contain its own wrapped label. A node is never clipped and a label
+// is never dropped: the drawing has to be readable before it can teach.
+
+export const FLOW_W = 340;
+const FLOW_PAD = 10;
+const FLOW_GAP = 26;
+const FLOW_NODE_PAD = 11;
+
+export interface FlowNodeLayout {
+  id: string;
+  label: string;
+  detail?: string;
+  kind: "start" | "process" | "decision" | "end";
+  row: number;
+  col: 0 | 1;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  lines: string[];
+  /** The detail, already wrapped to the node's width. Rendering only the raw
+   *  string put a long aside outside a 150-px column; the node height counted
+   *  these lines, so the layout and the picture disagreed. */
+  detailLines: string[];
+}
+
+export interface FlowEdgeLayout {
+  from: string;
+  to: string;
+  label?: string;
+  path: string;
+  labelX: number;
+  labelY: number;
+  arrow: string;
+}
+
+export interface FlowLayout {
+  width: number;
+  height: number;
+  nodes: FlowNodeLayout[];
+  edges: FlowEdgeLayout[];
+}
+
+/** Break a label into lines that fit the box. The 6.4-px estimate is for the
+ *  10.5-px sans face the renderer uses; a short word is never split, because a
+ *  broken word is harder to read than a slightly wide line. */
+function flowLines(text: string, maxChars: number): string[] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length <= maxChars || current === "") {
+      current = next;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.length ? lines : [""];
+}
+
+/** Does an axis-aligned segment pass through a node's box? Back edges are
+ *  routed with this rather than trusting a lane: moving `found` and `discard`
+ *  made the current picture clean, but the next flow with a back edge from the
+ *  right column would have crossed the left one exactly as this one did. */
+function flowSegmentHitsNode(
+  x1: number, y1: number, x2: number, y2: number,
+  node: { x: number; y: number; w: number; h: number },
+  pad = 2,
+): boolean {
+  const minX = Math.min(x1, x2) - pad;
+  const maxX = Math.max(x1, x2) + pad;
+  const minY = Math.min(y1, y2) - pad;
+  const maxY = Math.max(y1, y2) + pad;
+  return maxX >= node.x && minX <= node.x + node.w && maxY >= node.y && minY <= node.y + node.h;
+}
+
+function flowArrow(x: number, y: number, angle: number): string {
+  const size = 7;
+  const back = angle + Math.PI;
+  const left = { x: x + Math.cos(back + 0.42) * size, y: y + Math.sin(back + 0.42) * size };
+  const right = { x: x + Math.cos(back - 0.42) * size, y: y + Math.sin(back - 0.42) * size };
+  return `${x},${y} ${left.x},${left.y} ${right.x},${right.y}`;
+}
+
+export function flowLayout(spec: Extract<FigureSpec, { kind: "flow" }>): FlowLayout {
+  if (!Array.isArray(spec.nodes) || spec.nodes.length < 2) {
+    throw new Error("flow figure needs at least two nodes");
+  }
+  const ids = new Set<string>();
+  for (const node of spec.nodes) {
+    if (!node.id.trim()) throw new Error("flow node needs an id");
+    if (ids.has(node.id)) throw new Error(`duplicate flow node id: ${node.id}`);
+    ids.add(node.id);
+  }
+
+  const usesColumn = spec.nodes.some((node) => (node.col ?? 0) === 1);
+  const nodeW = usesColumn ? 150 : 260;
+  const xFor = (col: 0 | 1): number =>
+    usesColumn ? (col === 0 ? FLOW_PAD : FLOW_W - FLOW_PAD - nodeW) : (FLOW_W - nodeW) / 2;
+  const maxChars = usesColumn ? 23 : 41;
+
+  const prepared = spec.nodes.map((node, index) => {
+    const row = node.row ?? index;
+    if (!Number.isInteger(row) || row < 0) throw new Error(`flow node ${node.id} has an invalid row`);
+    const lines = flowLines(node.label, maxChars);
+    const detailLines = node.detail ? flowLines(node.detail, maxChars + 2) : [];
+    // THE PITCH IS THE PHONE'S TYPE SIZE. Lines set 13 units apart collided as
+    // soon as the narrow-screen rule made the type legible (13.5 units in a
+    // 231-px card), because a wrapped line's box is taller than 13. Seventeen
+    // units leaves room for the type the phone actually renders without
+    // changing the labels a wide page shows.
+    const height = Math.max(44, FLOW_NODE_PAD * 2 + lines.length * 17 + detailLines.length * 17 + 6);
+    return {
+      id: node.id,
+      label: node.label,
+      ...(node.detail ? { detail: node.detail } : {}),
+      kind: node.kind ?? "process",
+      row,
+      col: node.col ?? 0,
+      x: xFor(node.col ?? 0),
+      y: 0,
+      w: nodeW,
+      h: height,
+      lines,
+      detailLines,
+    };
+  });
+
+  // Row heights come from the boxes in that row, so a two-line label pushes
+  // only its own row down. The top of the next row is computed after every
+  // node in the current one has a height.
+  const rows = [...new Set(prepared.map((node) => node.row))].sort((a, b) => a - b);
+  let cursor = FLOW_PAD;
+  for (const row of rows) {
+    const inRow = prepared.filter((node) => node.row === row);
+    const height = Math.max(...inRow.map((node) => node.h));
+    for (const node of inRow) {
+      node.y = cursor;
+      node.h = height;
+    }
+    cursor += height + FLOW_GAP;
+  }
+
+  const byId = new Map(prepared.map((node) => [node.id, node]));
+  const edges: FlowEdgeLayout[] = spec.edges.map((edge) => {
+    const from = byId.get(edge.from);
+    const to = byId.get(edge.to);
+    if (!from || !to) throw new Error(`flow edge names a missing node: ${edge.from} → ${edge.to}`);
+    if (from.id === to.id) throw new Error("a flow edge cannot point at its own node");
+
+    let path: string;
+    let labelX: number;
+    let labelY: number;
+    let arrow: string;
+
+    if (to.row === from.row && to.col !== from.col) {
+      // A SIDE-BY-SIDE BRANCH: the target is on the same row, so a downward
+      // path would leave the source's bottom and climb into the target's top.
+      // `loops` did exactly that ("more items?" to "stop and show total"). Draw
+      // the edge horizontally between the facing sides instead.
+      const rightward = to.x > from.x;
+      const sx = rightward ? from.x + from.w : from.x;
+      const sy = from.y + from.h / 2;
+      const tx = rightward ? to.x : to.x + to.w;
+      const ty = to.y + to.h / 2;
+      path = `M ${sx} ${sy} L ${tx} ${ty}`;
+      labelX = (sx + tx) / 2;
+      labelY = sy - 6;
+      arrow = flowArrow(tx, ty, rightward ? 0 : Math.PI);
+    } else if (to.y < from.y) {
+      // A BACK EDGE: travel up an outside margin so it cannot be mistaken for
+      // the next step in the column. The side is CHOSEN, not assumed: the first
+      // version always left from the left edge, so a back edge out of the right
+      // column crossed the node in the left one. Try each margin, reject a route
+      // whose horizontal runs pass through any other node, and fall back to the
+      // target's own side only when both are blocked.
+      const sy = from.y + from.h / 2;
+      const ty = to.y + to.h / 2;
+      const left = {
+        path: `M ${from.x} ${sy} L 4 ${sy} L 4 ${ty} L ${to.x} ${ty}`,
+        lane: 4,
+        labelX: 12,
+        arrow: flowArrow(to.x, ty, 0),
+        side: "left" as const,
+        segments: [
+          [from.x, sy, 4, sy],
+          [4, sy, 4, ty],
+          [4, ty, to.x, ty],
+        ] as const,
+      };
+      const rightLane = FLOW_W - 4;
+      const right = {
+        path: `M ${from.x + from.w} ${sy} L ${rightLane} ${sy} L ${rightLane} ${ty} L ${to.x + to.w} ${ty}`,
+        lane: rightLane,
+        labelX: rightLane - 8,
+        arrow: flowArrow(to.x + to.w, ty, Math.PI),
+        side: "right" as const,
+        segments: [
+          [from.x + from.w, sy, rightLane, sy],
+          [rightLane, sy, rightLane, ty],
+          [rightLane, ty, to.x + to.w, ty],
+        ] as const,
+      };
+      const clear = (candidate: { segments: readonly (readonly [number, number, number, number])[] }) => candidate.segments.every(([ax, ay, bx, by]) =>
+        prepared.every((node) => node === from || node === to || !flowSegmentHitsNode(ax, ay, bx, by, node)));
+      const chosen = clear(left) ? left : clear(right) ? right : to.col === 0 ? left : right;
+      path = chosen.path;
+      labelX = chosen.labelX;
+      labelY = (sy + ty) / 2;
+      arrow = chosen.arrow;
+    } else {
+      const sx = from.x + from.w / 2;
+      const sy = from.y + from.h;
+      const tx = to.x + to.w / 2;
+      const ty = to.y;
+      path = `M ${sx} ${sy} L ${tx} ${ty}`;
+      labelX = (sx + tx) / 2;
+      labelY = (sy + ty) / 2 - 4;
+      arrow = flowArrow(tx, ty, Math.atan2(ty - sy, tx - sx));
+    }
+
+    return edge.label
+      ? { from: edge.from, to: edge.to, label: edge.label, path, labelX, labelY, arrow }
+      : { from: edge.from, to: edge.to, path, labelX, labelY, arrow };
+  });
+
+  const lastRow = prepared.reduce((max, node) => Math.max(max, node.row), 0);
+  const lastY = prepared
+    .filter((node) => node.row === lastRow)
+    .reduce((max, node) => Math.max(max, node.y + node.h), 0);
+
+  return {
+    width: FLOW_W,
+    height: lastY + FLOW_PAD,
+    nodes: prepared,
+    edges,
+  };
+}
+
+// ── distribution ───────────────────────────────────────────────────────────
+
+export const DIST_W = 340;
+export const DIST_H = 220;
+
+export interface DistributionLayout {
+  width: number;
+  height: number;
+  baselineY: number;
+  plotTop: number;
+  bars: { x: number; y: number; w: number; h: number; label: string; count: number; highlight: boolean }[];
+  markers: { x: number; label: string; tone: "accent" | "muted" }[];
+  xLabel?: string;
+  yLabel?: string;
+}
+
+/** Bars are counts in named bins, and the markers are where a mean or median
+ *  sits in BAR-INDEX space. A distribution is a shape; a list of values is not. */
+export function distributionLayout(spec: Extract<FigureSpec, { kind: "distribution" }>): DistributionLayout {
+  if (!Array.isArray(spec.bins) || spec.bins.length < 2) throw new Error("distribution needs at least two bins");
+  if (spec.bins.some((bin) => !Number.isFinite(bin.count) || bin.count < 0)) throw new Error("distribution bin counts must be non-negative");
+  const n = spec.bins.length;
+  const pad = 34;
+  const gap = 8;
+  const baselineY = DIST_H - 40;
+  const plotTop = 28;
+  const plotW = DIST_W - pad * 2;
+  const step = plotW / n;
+  const w = Math.max(10, step - gap);
+  const max = Math.max(1, ...spec.bins.map((bin) => bin.count));
+  const bars = spec.bins.map((bin, i) => {
+    const h = (bin.count / max) * (baselineY - plotTop);
+    return {
+      x: pad + i * step + gap / 2,
+      y: baselineY - h,
+      w,
+      h,
+      label: bin.label,
+      count: bin.count,
+      highlight: Boolean(bin.highlight),
+    };
+  });
+  const markers = (spec.markers ?? []).map((marker) => {
+    if (!Number.isFinite(marker.at) || marker.at < 0 || marker.at > n - 1) {
+      throw new Error(`distribution marker is outside the bins: ${marker.at}`);
+    }
+    return {
+      x: pad + (marker.at + 0.5) * step,
+      label: marker.label,
+      tone: marker.tone ?? "muted",
+    };
+  });
+  return { width: DIST_W, height: DIST_H, baselineY, plotTop, bars, markers, xLabel: spec.xLabel, yLabel: spec.yLabel };
+}
+
+// ── hierarchy ──────────────────────────────────────────────────────────────
+
+export const HIER_W = 340;
+
+export interface HierarchyLayout {
+  width: number;
+  height: number;
+  root: { x: number; y: number; w: number; h: number; lines: string[]; detailLines: string[] };
+  branches: { x: number; y: number; w: number; h: number; lines: string[]; detailLines: string[] }[];
+  outcome: { x: number; y: number; w: number; h: number; lines: string[]; detailLines: string[] };
+  connectors: { x1: number; y1: number; x2: number; y2: number }[];
+}
+
+export function hierarchyLayout(spec: Extract<FigureSpec, { kind: "hierarchy" }>): HierarchyLayout {
+  if (!Array.isArray(spec.branches) || spec.branches.length < 2 || spec.branches.length > 3) {
+    throw new Error("hierarchy needs two or three branches");
+  }
+  const pad = 12;
+  const gap = 10;
+  const rootW = 220;
+  const rootH = 40;
+  const branchY = 76;
+  const branchH = 92;
+  const outcomeY = branchY + branchH + 28;
+  const outcomeH = 44;
+  const branchW = (HIER_W - pad * 2 - gap * (spec.branches.length - 1)) / spec.branches.length;
+  const root = { x: (HIER_W - rootW) / 2, y: 12, w: rootW, h: rootH, lines: flowLines(spec.root, 30), detailLines: [] as string[] };
+  const branches = spec.branches.map((branch, i) => ({
+    x: pad + i * (branchW + gap),
+    y: branchY,
+    w: branchW,
+    h: branchH,
+    lines: flowLines(branch.label, 13),
+    detailLines: branch.detail ? flowLines(branch.detail, 16) : [],
+  }));
+  const outcomeW = 250;
+  const outcome = { x: (HIER_W - outcomeW) / 2, y: outcomeY, w: outcomeW, h: outcomeH, lines: flowLines(spec.outcome, 32), detailLines: [] as string[] };
+  const connectors = [];
+  for (const branch of branches) {
+    connectors.push({ x1: root.x + root.w / 2, y1: root.y + root.h, x2: branch.x + branch.w / 2, y2: branch.y });
+    connectors.push({ x1: branch.x + branch.w / 2, y1: branch.y + branch.h, x2: outcome.x + outcome.w / 2, y2: outcome.y });
+  }
+  return { width: HIER_W, height: outcomeY + outcomeH + 12, root, branches, outcome, connectors };
+}
+
+// ── circle ─────────────────────────────────────────────────────────────────
+
+export const CIRCLE_W = 340;
+export const CIRCLE_H = 280;
+export const CIRCLE_R = 100;
+
+export interface CircleLayout {
+  width: number;
+  height: number;
+  cx: number;
+  cy: number;
+  r: number;
+  points: { x: number; y: number; label?: string; labelX: number; labelY: number; tone: "accent" | "muted" }[];
+  chords: { x1: number; y1: number; x2: number; y2: number }[];
+  radii: { x1: number; y1: number; x2: number; y2: number }[];
+  angleMarks: { d: string; labelX: number; labelY: number; label?: string }[];
+  centerLabel?: string;
+  radiusLabel?: string;
+}
+
+export function circleLayout(spec: Extract<FigureSpec, { kind: "circle" }>): CircleLayout {
+  const cx = CIRCLE_W / 2;
+  const cy = CIRCLE_H / 2;
+  const r = CIRCLE_R;
+  const points = spec.points.map((point) => {
+    const angle = (point.angle * Math.PI) / 180;
+    const x = cx + Math.cos(angle) * r;
+    const y = cy - Math.sin(angle) * r;
+    return {
+      x,
+      y,
+      label: point.label,
+      labelX: cx + Math.cos(angle) * (r + 19),
+      labelY: cy - Math.sin(angle) * (r + 19) + 4,
+      tone: point.tone ?? "accent" as const,
+    };
+  });
+  const chords = (spec.chords ?? []).map(([a, b]) => {
+    if (!points[a] || !points[b]) throw new Error(`circle chord names a missing point: ${a}-${b}`);
+    return { x1: points[a].x, y1: points[a].y, x2: points[b].x, y2: points[b].y };
+  });
+  const radii = (spec.radii ?? []).map((index) => {
+    if (!points[index]) throw new Error(`circle radius names a missing point: ${index}`);
+    return { x1: cx, y1: cy, x2: points[index].x, y2: points[index].y };
+  });
+  const angleMarks = (spec.angles ?? []).map((mark) => {
+    const origin = mark.at === "center" ? { x: cx, y: cy } : points[mark.at];
+    if (!origin) throw new Error(`circle angle names a missing point: ${mark.at}`);
+    if (!points[mark.from] || !points[mark.to]) throw new Error(`circle angle names a missing ray: ${mark.from}-${mark.to}`);
+    const a0 = Math.atan2(points[mark.from].y - origin.y, points[mark.from].x - origin.x);
+    const a1 = Math.atan2(points[mark.to].y - origin.y, points[mark.to].x - origin.x);
+    let delta = a1 - a0;
+    while (delta > Math.PI) delta -= Math.PI * 2;
+    while (delta < -Math.PI) delta += Math.PI * 2;
+    const radius = Math.max(18, Math.min(60, mark.radius ?? 26));
+    const sx = origin.x + Math.cos(a0) * radius;
+    const sy = origin.y + Math.sin(a0) * radius;
+    const ex = origin.x + Math.cos(a0 + delta) * radius;
+    const ey = origin.y + Math.sin(a0 + delta) * radius;
+    const mid = a0 + delta / 2;
+    return {
+      d: `M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${radius} ${radius} 0 0 ${delta > 0 ? 1 : 0} ${ex.toFixed(2)} ${ey.toFixed(2)}`,
+      labelX: origin.x + Math.cos(mid) * (radius + 12),
+      labelY: origin.y + Math.sin(mid) * (radius + 12) + 4,
+      label: mark.label,
+    };
+  });
+  return { width: CIRCLE_W, height: CIRCLE_H, cx, cy, r, points, chords, radii, angleMarks, centerLabel: spec.centerLabel, radiusLabel: spec.radiusLabel };
+}
+
+// ── wave ───────────────────────────────────────────────────────────────────
+
+export const WAVE_W = 340;
+export const WAVE_H = 220;
+
+export interface WaveLayout {
+  width: number;
+  height: number;
+  left: number;
+  right: number;
+  mid: number;
+  amplitude: number;
+  paths: { d: string; label?: string; dashed?: boolean }[];
+  markers: { x: number; y1: number; y2: number; labelY: number; label: string }[];
+  spans: { x1: number; x2: number; y: number; label: string }[];
+  xLabel?: string;
+  yLabel?: string;
+}
+
+export function waveLayout(spec: Extract<FigureSpec, { kind: "wave" }>): WaveLayout {
+  if (!Number.isFinite(spec.cycles) || spec.cycles <= 0) throw new Error("wave needs a positive cycle count");
+  const left = 28;
+  const right = WAVE_W - 18;
+  const mid = 108;
+  const amplitude = Math.max(8, Math.min(70, spec.amplitude ?? 50));
+  const pathFor = (cycles: number, amp: number) => {
+    const steps = 160;
+    let d = "";
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const x = left + t * (right - left);
+      const y = mid - Math.sin(t * cycles * Math.PI * 2) * amp;
+      d += `${i === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)} `;
+    }
+    return d.trim();
+  };
+  const paths: WaveLayout["paths"] = [{ d: pathFor(spec.cycles, amplitude) }];
+  if (spec.second) paths.push({ d: pathFor(spec.second.cycles, Math.max(8, Math.min(70, spec.second.amplitude ?? amplitude))), label: spec.second.label, dashed: true });
+  const markers = (spec.markers ?? []).map((marker, index) => {
+    if (!Number.isFinite(marker.at) || marker.at < 0 || marker.at > 1) throw new Error(`wave marker is outside the axis: ${marker.at}`);
+    return { x: left + marker.at * (right - left), y1: mid - amplitude - 8, y2: mid + amplitude + 8, labelY: mid - amplitude - 14 - (index % 2) * 14, label: marker.label };
+  });
+  const spans = (spec.spans ?? []).map((span) => {
+    if (!Number.isFinite(span.from) || !Number.isFinite(span.to) || span.from < 0 || span.to > 1 || span.to <= span.from) {
+      throw new Error(`wave span is outside the axis: ${span.from}-${span.to}`);
+    }
+    return {
+      x1: left + span.from * (right - left),
+      x2: left + span.to * (right - left),
+      y: Math.max(16, mid - amplitude - 22),
+      label: span.label,
+    };
+  });
+  return { width: WAVE_W, height: WAVE_H, left, right, mid, amplitude, paths, markers, spans, xLabel: spec.xLabel, yLabel: spec.yLabel };
 }
 
 export function atomLayout(spec: Extract<FigureSpec, { kind: "atom" }>): AtomLayout {

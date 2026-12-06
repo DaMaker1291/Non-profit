@@ -268,39 +268,10 @@ export function recentAnswers(events: readonly EvidenceEvent[], n = 12): AnswerS
     .slice(0, n);
 }
 
-/** Has this learner actually done any work here yet?
- *
- *  THE DIVERGENCE THIS ENDS, MEASURED IN THE SHIPPED PRODUCTS. Two surfaces ask
- *  this question every time Home renders, because it is the difference between
- *  "Welcome back" and a first hello — and they were asking it about two
- *  different facts:
- *
- *    docs/app.js                   recentAnswers(events, 5).length === 0
- *    components/learner-home.tsx   Object.keys(state.progress).length === 0
- *
- *  Those are not the same fact, and they can disagree. `progress` keeps an
- *  entry for every concept the projection has SEEN, and the React page says so
- *  itself: it counts `measured` as `attempts > 0` separately from the entries it
- *  already holds, which is only a distinction if a zero-attempt entry exists. So
- *  the same learner, on the same record, could be greeted as a returning one on
- *  one surface and as a new one on the other — and neither surface was wrong
- *  about its own fact.
- *
- *  A rule that a learner READS belongs in the shared layer for exactly this
- *  reason: there is then one fact to be right or wrong about. Both surfaces call
- *  this, on the model they already hold, so neither has to load anything to
- *  answer it and the greeting cannot depend on which request landed first.
- *
- *  The fact chosen is the model's own: a concept carries `attempts` only once an
- *  answer has been folded into it. A profile is NOT work — setup creates one, and
- *  a learner who has just finished setup has nothing to come back TO. */
-export function hasRecordedWork(
-  state: { progress?: Record<string, { attempts?: number } | undefined> } | null | undefined,
-): boolean {
-  const progress = state?.progress;
-  if (!progress) return false;
-  return Object.values(progress).some((p) => (p?.attempts ?? 0) > 0);
-}
+/** Has this learner actually done any work here yet? The rule and the measured
+ *  divergence it ends live in lib/learner-work; this re-export keeps every
+ *  surface's existing import while giving the question ONE owner. */
+export { hasRecordedWork } from "./learner-work";
 
 /**
  * ONE concept's own answers, newest first: the trail a concept page shows.

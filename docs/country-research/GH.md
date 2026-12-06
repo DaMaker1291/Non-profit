@@ -5,7 +5,7 @@ status: INITIAL_RESEARCH
 income_group: lower-middle
 routes: 1
 specs: gh-wassce
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Ghana (GH)
@@ -17,9 +17,20 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-The registry records **Ghana · JHS/SHS**, JHS 1–3 and SHS 1–3, with BECE and
-WASSCE under the Ghana Education Service. Primary, kindergarten, technical and
-vocational, and non-formal routes are not fully modelled.
+Registry record: **Ghana · JHS (basic) / SHS (secondary)**.
+
+- School years: JHS 1, JHS 2, JHS 3, SHS 1, SHS 2, SHS 3
+- Qualification(s): BECE; WASSCE
+- Awarding body/bodies: NaCCA (curriculum) / WAEC (BECE, WASSCE)
+- OpenMind specification(s): gh-wassce
+- Registry structural review: `researched`
+- Registry concept-mapping review: `mapped`
+
+JHS is basic education and SHS is secondary. NaCCA sets the curriculum; WAEC administers BECE and WASSCE. Primary, kindergarten, technical and vocational routes are not fully modelled.
+
+The year list is the registry's structural record. It does not establish the
+actual age range, phase boundaries, vocational routes, non-formal routes or
+regional systems in this country.
 
 ## 2. Curriculum
 
@@ -28,8 +39,7 @@ have not been reviewed. The registry's mapping remains `mapped`.
 
 ## 3. Examinations
 
-BECE and WASSCE are recorded. Their formats, practical papers, school-based
-assessment and subject combinations have not been reviewed.
+Registry record only: BECE; WASSCE. Awarding body/bodies: NaCCA (curriculum) / WAEC (BECE, WASSCE). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 

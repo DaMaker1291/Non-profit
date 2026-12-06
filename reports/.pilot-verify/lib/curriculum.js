@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CONTINUITY_CORE = exports.INDEPENDENT_ROUTE = void 0;
 exports.routeForPathway = routeForPathway;
+exports.stageForYear = stageForYear;
 exports.routeForPathwayId = routeForPathwayId;
 exports.curriculumFor = curriculumFor;
 exports.boardName = boardName;
@@ -42,7 +43,30 @@ function routeForPathway(pathway) {
         grades: pathway.schoolYears.map((y) => y.label),
         entry: pathway.entryConcepts ?? [],
         boards: pathway.boards,
+        // The specification side of each stage is DERIVED from the qualifications
+        // the stage names, so the resolver never has to guess which course ends it.
+        // A qualification can teach only some subjects; that is resolved per
+        // subject by `stageSpecsFor`, not assumed here.
+        stages: (pathway.stages ?? []).map((stage) => ({
+            ...stage,
+            specIds: stage.qualificationIds.flatMap((qid) => pathway.qualifications.find((q) => q.id === qid)?.specIds ?? []),
+        })),
     };
+}
+/**
+ * WHICH CURRICULUM STAGE A SCHOOL YEAR SITS IN, from the pathway's own stage
+ * records — never by parsing the year's name.
+ *
+ * A stage is structural data: "Year 7–9 are Key Stage 3". This function only
+ * joins a declared year label to the stage that declares it, so a year the
+ * pathway has not placed in a stage answers null and keeps the qualification
+ * rule it had before. It deliberately does not infer a stage from a number, a
+ * suffix or a substring: "Year 8" is not a stage, and a name is not a model.
+ */
+function stageForYear(route, year) {
+    if (!route || !year)
+        return null;
+    return route.stages.find((s) => s.schoolYears.includes(year)) ?? null;
 }
 /** The route a CHOSEN pathway produces, or null when the id names nothing or
  *  names a pathway this learner cannot follow.

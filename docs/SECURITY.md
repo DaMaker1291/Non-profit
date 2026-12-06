@@ -161,12 +161,12 @@ which asserts, over HTTP:
 |---|---|
 | HTTPS + reverse proxy | required in production (`DEPLOYMENT.md`) |
 | Session `Secure` flag | implemented, scheme-aware |
-| `Content-Security-Policy` | **PROPOSED** (proxy) |
-| `Strict-Transport-Security` | **PROPOSED** (proxy) |
-| `X-Content-Type-Options` | **PROPOSED** (proxy) |
-| `Referrer-Policy` | **PROPOSED** (proxy) |
-| `Permissions-Policy` | **PROPOSED** (proxy) |
-| Clickjacking protection | **PROPOSED** (proxy / frame-ancestors) |
+| `Content-Security-Policy` | implemented by the app (`next.config.mjs#headers`); `frame-ancestors 'none'`, except `/code-runner.html` which is `'self'` |
+| `Strict-Transport-Security` | base `max-age` sent by every production build; `includeSubDomains`/`preload` opt-in (`OPENMIND_HSTS*`); `OPENMIND_HSTS=0` disables |
+| `X-Content-Type-Options` | implemented by the app (`next.config.mjs#headers`) |
+| `Referrer-Policy` | implemented by the app (`next.config.mjs#headers`) |
+| `Permissions-Policy` | implemented by the app (`next.config.mjs#headers`) |
+| Clickjacking protection | implemented by the app: `X-Frame-Options: DENY` and `frame-ancestors 'none'`, with `/code-runner.html` `SAMEORIGIN` so the same-origin code lab can frame its sandbox |
 | Rate limiting | **PARTIAL** — sign-in and sign-up bounded in-process (`lib/server/rate-limit.ts`); every other door **PROPOSED** (proxy) — see §9 |
 
 ## 9. Launch blockers

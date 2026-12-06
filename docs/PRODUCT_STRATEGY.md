@@ -123,7 +123,7 @@ gap this strategy addresses.
   supplemental plans generated around the genome prose. Structural completeness
   is not the same as teaching quality.
 - **Question quality.** 136 concepts generate questions, but only 5 have been
-  independently re-derived from the prompt, 62 of 136 still show an
+  independently re-derived from the prompt, 60 of 136 still show an
   option-length tell above the committed line on the latest `gate:options`
   run, and 0 items have educator review.
 - **Teacher workflow.** The weekly plan and roster are useful, but differentiation

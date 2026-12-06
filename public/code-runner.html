@@ -3,72 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>OpenMind sandboxed Python runner</title>
 </head>
 <body>
 <!--
   This file is loaded in an iframe with sandbox="allow-scripts" and deliberately
   WITHOUT allow-same-origin. It therefore has an opaque origin: no cookies, no
-  localStorage and no access to the application DOM. Learner code is executed by
+  localStorage, no access to the application DOM, no same-origin credentials and
+  no origin that can read OpenMind's API responses. Learner code is executed by
   Pyodide in this frame and never sent to the server.
 
   The parent owns the timeout and destroys/recreates this frame when a program
   blocks. The frame reports only stdout, stderr and a thrown error.
+
+  The message handler is in /code-runner.js, not inline: the route's CSP can
+  then forbid inline script entirely. That matters because this is the one page
+  the app permits to be framed. The Pyodide loader is also created by that
+  script, after it has confirmed it is inside an opaque sandboxed frame, so a
+  direct top-level visit to this public document does not load a runtime.
 -->
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script>
-  let runtime = null;
-  let booting = null;
-
-  function send(message) {
-    try { parent.postMessage(message, "*"); } catch (error) { /* the parent is gone */ }
-  }
-
-  async function boot() {
-    if (runtime) return runtime;
-    if (booting) return booting;
-    booting = (async () => {
-      if (typeof loadPyodide !== "function") {
-        throw new Error("The Python runtime could not be loaded from the CDN.");
-      }
-      runtime = await loadPyodide({
-        indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/",
-      });
-      send({ type: "ready" });
-      return runtime;
-    })();
-    return booting;
-  }
-
-  window.addEventListener("message", async (event) => {
-    const data = event.data;
-    if (!data || data.type !== "run" || typeof data.code !== "string") return;
-    let stdout = "";
-    let stderr = "";
-    try {
-      const py = await boot();
-      // Pyodide's batched callback delivers print output a line at a time, but
-      // without the newline that separated one print from the next. Concatenating
-      // the chunks made `print(3); print(None)` display as `3None`, which hides
-      // the very distinction a learner is debugging. Add the separator only when
-      // the chunk does not already carry one.
-      py.setStdout({ batched: (text) => { if (!text) return; stdout += text.endsWith("\n") ? text : `${text}\n`; } });
-      py.setStderr({ batched: (text) => { if (!text) return; stderr += text.endsWith("\n") ? text : `${text}\n`; } });
-      await py.runPythonAsync(data.code);
-      send({ type: "result", stdout: stdout, stderr: stderr });
-    } catch (error) {
-      send({
-        type: "result",
-        stdout: stdout,
-        stderr: stderr,
-        error: String(error && error.message ? error.message : error),
-      });
-    }
-  });
-
-  boot().catch((error) => {
-    send({ type: "error", error: String(error && error.message ? error.message : error) });
-  });
-</script>
+<script src="/code-runner.js"></script>
 </body>
 </html>

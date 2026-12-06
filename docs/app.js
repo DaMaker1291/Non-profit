@@ -495,15 +495,37 @@
       // at the origin.
       if (lx === 0 || lx % labelEvery !== 0) continue;
       parts.push('<text x="' + X(lx) + '" y="' + (Y(yMin) + 15) +
-        '" text-anchor="middle" font-size="11" fill="var(--text-muted)">' + lx + "</text>");
+        '" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">' + lx + "</text>");
     }
     for (var ly = Math.ceil(yMin); ly <= Math.floor(yMax); ly++) {
       if (ly === 0 || ly % labelEvery !== 0) continue;
       parts.push('<text x="' + (X(xMin) - 7) + '" y="' + (Y(ly) + 4) +
-        '" text-anchor="end" font-size="11" fill="var(--text-muted)">' + ly + "</text>");
+        '" text-anchor="end" font-size="12.5" fill="var(--text-muted)">' + ly + "</text>");
+    }
+    // The axes name their quantities. The React renderer has always drawn these;
+    // the published twin used to leave a learner to infer which axis was time,
+    // distance or velocity from the caption.
+    if (spec.xLabel) {
+      parts.push('<text data-axis-title="true" x="' + ((X(xMin) + X(xMax)) / 2) + '" y="' + (SIDE + 6) +
+        '" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">' + esc(spec.xLabel) + "</text>");
+    }
+    if (spec.yLabel) {
+      // Ten units, not six: a rotated label centred at 6 extends about half a
+      // line-height past the viewBox's left edge, so the frame clips it.
+      parts.push('<text data-axis-title="true" x="10" y="' + (SIDE / 2) + '" transform="rotate(-90 10 ' + (SIDE / 2) +
+        ')" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">' + esc(spec.yLabel) + "</text>");
     }
     if (spec.curve) {
       var curve = E.figures.parabolaLayout({ a: spec.curve.a, b: spec.curve.b, c: spec.curve.c, xMin: xMin, xMax: xMax, yMin: yMin, yMax: yMax });
+      if (spec.shadeUnderCurve) {
+        var areaPts = [].concat.apply([], curve.runs);
+        if (areaPts.length > 1) {
+          var areaD = 'M ' + X(areaPts[0][0]).toFixed(2) + ' ' + Y(yMin).toFixed(2);
+          areaPts.forEach(function (pt) { areaD += ' L ' + X(pt[0]).toFixed(2) + ' ' + Y(pt[1]).toFixed(2); });
+          areaD += ' L ' + X(areaPts[areaPts.length - 1][0]).toFixed(2) + ' ' + Y(yMin).toFixed(2) + ' Z';
+          parts.push('<path d="' + areaD + '" fill="var(--accent)" fill-opacity="0.14" stroke="none"/>');
+        }
+      }
       curve.runs.forEach(function (run) {
         var d = run.map(function (pt, j) {
           return (j === 0 ? "M " : "L ") + X(pt[0]).toFixed(2) + " " + Y(pt[1]).toFixed(2);
@@ -516,8 +538,20 @@
       if (!c) return;
       parts.push('<line x1="' + X(c[0]) + '" y1="' + Y(c[1]) + '" x2="' + X(c[2]) + '" y2="' + Y(c[3]) +
         '" stroke="var(--accent)" stroke-width="2.5"' + (l.dashed ? ' stroke-dasharray="6 5"' : "") + "/>");
+      if (l.arrow) {
+        var ex = X(c[2]), ey = Y(c[3]), ang = Math.atan2(ey - Y(c[1]), ex - X(c[0])), size = 8;
+        var back = ang + Math.PI;
+        parts.push('<polygon points="' + ex + ',' + ey + ' ' + (ex + Math.cos(back + 0.4) * size) + ',' + (ey + Math.sin(back + 0.4) * size) + ' ' + (ex + Math.cos(back - 0.4) * size) + ',' + (ey + Math.sin(back - 0.4) * size) + '" fill="var(--accent)"/>');
+      }
       if (l.label) {
-        parts.push('<text x="' + X(c[2]) + '" y="' + (Y(c[3]) - 8) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">' + esc(l.label) + "</text>");
+        var at = l.labelAt || "end";
+        var lx = at === "start" ? X(c[0]) : at === "middle" ? (X(c[0]) + X(c[2])) / 2 : X(c[2]);
+        var ly = at === "start" ? Y(c[1]) : at === "middle" ? (Y(c[1]) + Y(c[3])) / 2 : Y(c[3]);
+        // The same guards as the React renderer: an end label is a box and can
+        // leave the frame by half its width, so anchor it inward at 55 units and
+        // keep the baseline at 20 so ascenders clear the top edge.
+        var anchor = lx < 55 ? "start" : lx > SIDE - 55 ? "end" : "middle";
+        parts.push('<text x="' + Math.min(SIDE - 2, Math.max(2, lx)) + '" y="' + Math.max(20, ly - 8) + '" text-anchor="' + anchor + '" font-size="13" font-weight="700" fill="var(--text)">' + esc(l.label) + "</text>");
       }
     });
     if (spec.gradient) {
@@ -545,7 +579,7 @@
           'stroke="var(--surface)" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' + esc(p.label) + "</text>");
       }
     });
-    return svgWrap(SIDE, SIDE, parts);
+    return svgWrap(SIDE, spec.xLabel ? SIDE + 14 : SIDE, parts);
   }
 
   function numberLineSvg(spec) {
@@ -605,13 +639,26 @@
   function rectangleSvg(spec) {
     var L = E.figures.rectangleLayout(spec);
     var parts = [];
+    // The sides carry their dimensions in the app; they must do the same here.
+    // Without them the twin drew an area model whose 12 could not be checked
+    // against the 3 and 4 that produced it.
+    spec.widthParts.forEach(function (part, i) {
+      var x = (L.colX[i] + L.colX[i + 1]) / 2;
+      parts.push('<text x="' + x + '" y="' + (L.height - 4) +
+        '" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">' + esc(part.label) + "</text>");
+    });
+    spec.heightParts.forEach(function (part, i) {
+      var y = (L.rowY[i] + L.rowY[i + 1]) / 2;
+      var lx = Math.max(9, L.colX[0] - 7);
+      parts.push('<text x="' + lx + '" y="' + y + '" text-anchor="middle" font-size="12.5" fill="var(--text-muted)" transform="rotate(-90 ' + lx + ' ' + y + ')">' + esc(part.label) + "</text>");
+    });
     L.cells.forEach(function (cell) {
       var w = cell.w - 4, h = cell.h - 4;
       parts.push('<rect x="' + (cell.x + 2) + '" y="' + (cell.y + 2) + '" width="' + Math.max(0, w) + '" height="' + Math.max(0, h) +
         '" fill="' + (cell.emphasis ? "var(--accent)" : "var(--surface-sunken)") + '" fill-opacity="' + (cell.emphasis ? 0.22 : 1) +
         '" stroke="' + (cell.emphasis ? "var(--accent)" : "var(--line)") + '" stroke-width="' + (cell.emphasis ? 2.5 : 1.5) + '" rx="3"/>');
       parts.push('<text x="' + (cell.x + cell.w / 2) + '" y="' + (cell.y + cell.h / 2 + 5) + '" text-anchor="middle" font-size="' +
-        Math.max(11, Math.min(18, Math.min(cell.w, cell.h) / 2.2)) + '" font-weight="700" fill="var(--text)">' + esc(cell.label) + "</text>");
+        Math.max(12.5, Math.min(18, Math.min(cell.w, cell.h) / 2.2)) + '" font-weight="700" fill="var(--text)">' + esc(cell.label) + "</text>");
     });
     return svgWrap(L.width, L.height, parts);
   }
@@ -786,6 +833,119 @@
     return svgWrap(L.width, L.height, parts);
   }
 
+  function flowSvg(spec) {
+    var L = E.figures.flowLayout(spec);
+    var parts = [];
+    L.edges.forEach(function (edge) {
+      parts.push('<path d="' + edge.path + '" fill="none" stroke="var(--line)" stroke-width="1.8"/>');
+      parts.push('<polygon points="' + edge.arrow + '" fill="var(--accent)"/>');
+      if (edge.label) {
+        parts.push('<text x="' + edge.labelX + '" y="' + edge.labelY + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">' + esc(edge.label) + '</text>');
+      }
+    });
+    L.nodes.forEach(function (node) {
+      if (node.kind === 'decision') {
+        parts.push('<polygon points="' + (node.x + node.w / 2) + ',' + node.y + ' ' + (node.x + node.w) + ',' + (node.y + node.h / 2) + ' ' + (node.x + node.w / 2) + ',' + (node.y + node.h) + ' ' + node.x + ',' + (node.y + node.h / 2) + '" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>');
+      } else {
+        parts.push('<rect x="' + node.x + '" y="' + node.y + '" width="' + node.w + '" height="' + node.h + '" rx="8" fill="' + (node.kind === 'start' || node.kind === 'end' ? 'var(--accent-soft)' : 'var(--surface-sunken)') + '" stroke="' + (node.kind === 'start' || node.kind === 'end' ? 'var(--accent)' : 'var(--line)') + '" stroke-width="1.6"/>');
+      }
+      node.lines.forEach(function (line, i) {
+        parts.push('<text x="' + (node.x + node.w / 2) + '" y="' + (node.y + 17 + i * 17) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">' + esc(line) + '</text>');
+      });
+      (node.detailLines || []).forEach(function (line, i) {
+        parts.push('<text x="' + (node.x + node.w / 2) + '" y="' + (node.y + 23 + node.lines.length * 17 + i * 17) + '" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">' + esc(line) + '</text>');
+      });
+    });
+    return svgWrap(L.width, L.height, parts);
+  }
+
+  function distributionSvg(spec) {
+    var L = E.figures.distributionLayout(spec);
+    var parts = [
+      '<line x1="' + (L.width - 28) + '" y1="' + L.plotTop + '" x2="' + (L.width - 28) + '" y2="' + L.baselineY + '" stroke="var(--line)" stroke-width="1.4"/>',
+      '<line x1="28" y1="' + L.baselineY + '" x2="' + (L.width - 24) + '" y2="' + L.baselineY + '" stroke="var(--line)" stroke-width="1.4"/>',
+    ];
+    L.bars.forEach(function (bar) {
+      parts.push('<rect x="' + bar.x + '" y="' + bar.y + '" width="' + bar.w + '" height="' + Math.max(0, bar.h) + '" rx="3" fill="' + (bar.highlight ? 'var(--accent)' : 'var(--surface-sunken)') + '" stroke="' + (bar.highlight ? 'var(--accent)' : 'var(--line)') + '" stroke-width="1.4"/>');
+      parts.push('<text x="' + (bar.x + bar.w / 2) + '" y="' + (bar.h >= 26 ? bar.y + 16 : bar.y - 5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">' + bar.count + '</text>');
+      parts.push('<text x="' + (bar.x + bar.w / 2) + '" y="' + (L.baselineY + 16) + '" text-anchor="middle" font-size="12" fill="var(--text-muted)">' + esc(bar.label) + '</text>');
+    });
+    L.markers.forEach(function (marker, i) {
+      parts.push('<line x1="' + marker.x + '" y1="' + (L.plotTop + 8) + '" x2="' + marker.x + '" y2="' + L.baselineY + '" stroke="' + (marker.tone === 'accent' ? 'var(--accent)' : 'var(--text-muted)') + '" stroke-width="1.6" stroke-dasharray="5 4"/>');
+      parts.push('<text x="' + marker.x + '" y="' + (12 + (i % 2) * 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + (marker.tone === 'accent' ? 'var(--accent)' : 'var(--text-muted)') + '">' + esc(marker.label) + '</text>');
+    });
+    if (L.yLabel) parts.push('<text x="10" y="' + (L.plotTop - 8) + '" font-size="12" fill="var(--text-muted)">' + esc(L.yLabel) + '</text>');
+    if (L.xLabel) parts.push('<text x="' + (L.width / 2) + '" y="' + (L.height - 4) + '" text-anchor="middle" font-size="12" fill="var(--text-muted)">' + esc(L.xLabel) + '</text>');
+    return svgWrap(L.width, L.height, parts);
+  }
+
+  function hierarchySvg(spec) {
+    var L = E.figures.hierarchyLayout(spec);
+    var parts = [];
+    L.connectors.forEach(function (line) {
+      parts.push('<line x1="' + line.x1 + '" y1="' + line.y1 + '" x2="' + line.x2 + '" y2="' + line.y2 + '" stroke="var(--line)" stroke-width="1.6"/>');
+    });
+    [L.root].concat(L.branches, [L.outcome]).forEach(function (box, i) {
+      var isRoot = i === 0, isOutcome = i === L.branches.length + 1;
+      parts.push('<rect x="' + box.x + '" y="' + box.y + '" width="' + box.w + '" height="' + box.h + '" rx="8" fill="' + (isRoot || isOutcome ? 'var(--accent-soft)' : 'var(--surface-sunken)') + '" stroke="' + (isRoot || isOutcome ? 'var(--accent)' : 'var(--line)') + '" stroke-width="1.6"/>');
+      box.lines.forEach(function (line, j) {
+        parts.push('<text x="' + (box.x + box.w / 2) + '" y="' + (box.y + 21 + j * 17) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">' + esc(line) + '</text>');
+      });
+      (box.detailLines || []).forEach(function (line, j) {
+        parts.push('<text x="' + (box.x + box.w / 2) + '" y="' + (box.y + 26 + box.lines.length * 17 + j * 16) + '" text-anchor="middle" font-size="11" fill="var(--text-muted)">' + esc(line) + '</text>');
+      });
+    });
+    return svgWrap(L.width, L.height, parts);
+  }
+
+  function circleSvg(spec) {
+    var L = E.figures.circleLayout(spec);
+    var parts = ['<circle cx="' + L.cx + '" cy="' + L.cy + '" r="' + L.r + '" fill="none" stroke="var(--line)" stroke-width="2"/>'];
+    L.radii.forEach(function (line) {
+      parts.push('<line x1="' + line.x1 + '" y1="' + line.y1 + '" x2="' + line.x2 + '" y2="' + line.y2 + '" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 4"/>');
+    });
+    L.chords.forEach(function (line) {
+      parts.push('<line x1="' + line.x1 + '" y1="' + line.y1 + '" x2="' + line.x2 + '" y2="' + line.y2 + '" stroke="var(--accent)" stroke-width="2.2"/>');
+    });
+    (L.angleMarks || []).forEach(function (mark) {
+      parts.push('<path d="' + mark.d + '" fill="none" stroke="var(--accent)" stroke-width="2.4"/>');
+      if (mark.label) parts.push('<text x="' + mark.labelX + '" y="' + mark.labelY + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)" stroke="var(--surface)" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' + esc(mark.label) + '</text>');
+    });
+    L.points.forEach(function (point) {
+      parts.push('<circle cx="' + point.x + '" cy="' + point.y + '" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.4"/>');
+      if (point.label) parts.push('<text x="' + point.labelX + '" y="' + point.labelY + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">' + esc(point.label) + '</text>');
+    });
+    parts.push('<circle cx="' + L.cx + '" cy="' + L.cy + '" r="3.5" fill="var(--text)"/>');
+    if (L.centerLabel) parts.push('<text x="' + L.cx + '" y="' + (L.cy + 17) + '" text-anchor="middle" font-size="11" fill="var(--text-muted)">' + esc(L.centerLabel) + '</text>');
+    if (L.radiusLabel) parts.push('<text x="' + (L.cx + L.r / 2) + '" y="' + (L.cy - 7) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">' + esc(L.radiusLabel) + '</text>');
+    return svgWrap(L.width, L.height, parts);
+  }
+
+  function waveSvg(spec) {
+    var L = E.figures.waveLayout(spec);
+    var parts = [
+      '<line x1="' + (L.left - 8) + '" y1="' + L.mid + '" x2="' + (L.right + 8) + '" y2="' + L.mid + '" stroke="var(--line-soft)" stroke-width="1"/>',
+      '<line x1="' + (L.left - 8) + '" y1="' + (L.mid - L.amplitude) + '" x2="' + (L.right + 8) + '" y2="' + (L.mid - L.amplitude) + '" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="4 5"/>',
+      '<line x1="' + (L.left - 8) + '" y1="' + (L.mid + L.amplitude) + '" x2="' + (L.right + 8) + '" y2="' + (L.mid + L.amplitude) + '" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="4 5"/>',
+    ];
+    L.paths.forEach(function (path, i) {
+      parts.push('<path d="' + path.d + '" fill="none" stroke="' + (i === 0 ? 'var(--accent)' : 'var(--text-muted)') + '" stroke-width="2.4"' + (path.dashed ? ' stroke-dasharray="6 4"' : '') + '/>');
+    });
+    L.markers.forEach(function (marker) {
+      parts.push('<line x1="' + marker.x + '" y1="' + marker.y1 + '" x2="' + marker.x + '" y2="' + marker.y2 + '" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 4"/>');
+      parts.push('<text x="' + marker.x + '" y="' + marker.labelY + '" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">' + esc(marker.label) + '</text>');
+    });
+    L.spans.forEach(function (span) {
+      parts.push('<line x1="' + span.x1 + '" y1="' + span.y + '" x2="' + span.x2 + '" y2="' + span.y + '" stroke="var(--text-muted)" stroke-width="1.4"/>');
+      parts.push('<line x1="' + span.x1 + '" y1="' + (span.y - 4) + '" x2="' + span.x1 + '" y2="' + (span.y + 4) + '" stroke="var(--text-muted)" stroke-width="1.4"/>');
+      parts.push('<line x1="' + span.x2 + '" y1="' + (span.y - 4) + '" x2="' + span.x2 + '" y2="' + (span.y + 4) + '" stroke="var(--text-muted)" stroke-width="1.4"/>');
+      parts.push('<text x="' + ((span.x1 + span.x2) / 2) + '" y="' + (span.y - 6) + '" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">' + esc(span.label) + '</text>');
+    });
+    if (L.yLabel) parts.push('<text x="4" y="16" font-size="12" fill="var(--text-muted)">' + esc(L.yLabel) + '</text>');
+    if (L.xLabel) parts.push('<text x="' + (L.width / 2) + '" y="' + (L.height - 4) + '" text-anchor="middle" font-size="12" fill="var(--text-muted)">' + esc(L.xLabel) + '</text>');
+    return svgWrap(L.width, L.height, parts);
+  }
+
   function figureSvg(spec) {
     if (!spec || !spec.kind) return "";
     if (spec.kind === "axes") return axesSvg(spec);
@@ -801,6 +961,11 @@
     if (spec.kind === "atom") return atomSvg(spec);
     if (spec.kind === "chem") return chemSvg(spec);
     if (spec.kind === "energy-profile") return energyProfileSvg(spec);
+    if (spec.kind === "flow") return flowSvg(spec);
+    if (spec.kind === "distribution") return distributionSvg(spec);
+    if (spec.kind === "hierarchy") return hierarchySvg(spec);
+    if (spec.kind === "circle") return circleSvg(spec);
+    if (spec.kind === "wave") return waveSvg(spec);
     return "";
   }
 
@@ -1574,7 +1739,6 @@
       lessonFigureHtml(plan) +
       lessonMapHtml(conceptId) +
       lessonPart(t("learn.idea"), lessonSections ? '<div class="lesson-sections">' + idea + "</div>" : idea) +
-      lessonVideoHtml(plan) +
       workedBlock(conceptId, "worked", "worked.eyebrow", "worked.lead", "worked.show") +
       workedBlock(conceptId, "guided", "plan.together", "plan.guidedLead", "plan.firstStep") +
       (traps ? lessonPart(t("plan.traps"), traps, true) : "") +
@@ -1723,19 +1887,6 @@
    *  subject-overview fallback
    *  explicitly marked as such. The card never embeds a player: the source's
    *  page opens in a new tab, and the summary teaches even when it cannot. */
-  function lessonVideoHtml(plan) {
-    if (!E.lessonMedia) return "";
-    var v = E.lessonMedia.videoFor(plan);
-    if (!v) return "";
-    var captions = v.captions === "none" ? t("lesson.videoCaptionsNone") : v.captions === "unknown" ? t("lesson.videoCaptionsUnknown") : v.captions === "auto" ? t("lesson.videoCaptionsAuto") : t("lesson.videoCaptionsHuman");
-    return '<a class="lesson-video" href="' + esc(v.url) + '" target="_blank" rel="noreferrer noopener" data-video-source="' + esc(v.source) +
-      '" data-video-language="' + esc(v.language) + '" data-video-scope="' + esc(v.scope) + '">' +
-      '<span class="lesson-video-play" aria-hidden="true">\u25b6</span><span class="lesson-video-copy"><strong>' + esc(v.title) + '</strong>' +
-      '<span class="lesson-video-meta small muted">' + esc(v.source) + (v.length ? " \u00b7 " + esc(v.length) : "") + " \u00b7 " + esc(v.language.toUpperCase()) + " \u00b7 " + esc(captions) + "</span>" +
-      '<span class="lesson-video-summary small muted">' + esc(v.summary) + '</span>' +
-      '<span class="lesson-video-scope small muted">' + esc(t(E.lessonMedia.videoScopeKey(v))) + '</span>' +
-      '<span class="lesson-video-note small muted">' + esc(fill(t("lesson.videoOpen"), { source: v.source })) + '</span></span></a>';
-  }
 
   /** A REAL ITEM FROM THE CONCEPT'S OWN GENERATOR, unrevealed.
    *

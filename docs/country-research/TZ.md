@@ -5,7 +5,7 @@ status: INITIAL_RESEARCH
 income_group: low
 routes: 1
 specs: tz-csee
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Tanzania (TZ)
@@ -16,10 +16,20 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-The registry records **Tanzania · Secondary**, Forms 1–4, ending in CSEE under
-NECTA, with PSLE. The registry does not distinguish mainland and Zanzibar
-systems, or model technical, vocational and non-formal routes. The route is a
-mainland secondary record, not a complete national system.
+Registry record: **Tanzania · Ordinary Secondary (Form 1–4)**.
+
+- School years: Form 1, Form 2, Form 3, Form 4
+- Qualification(s): CSEE
+- Awarding body/bodies: National Examinations Council of Tanzania (NECTA)
+- OpenMind specification(s): tz-csee
+- Registry structural review: `researched`
+- Registry concept-mapping review: `mapped`
+
+Forms I–IV are ordinary secondary, ending in CSEE; Forms V–VI (ACSEE) are not modelled. PSLE is a primary examination and is not part of this route.
+
+The year list is the registry's structural record. It does not establish the
+actual age range, phase boundaries, vocational routes, non-formal routes or
+regional systems in this country.
 
 ## 2. Curriculum
 
@@ -29,8 +39,7 @@ current subject sequence have not been reviewed. The registry's mapping remains
 
 ## 3. Examinations
 
-PSLE and CSEE are recorded. The current examination formats, practical work,
-school-based assessment and Zanzibar arrangements have not been reviewed.
+Registry record only: CSEE. Awarding body/bodies: National Examinations Council of Tanzania (NECTA). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 

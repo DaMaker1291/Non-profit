@@ -27,6 +27,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ApiError, buildUrl, capabilityFor, postAnswer, probe, send, type Probe, type Query } from "./transport";
+import { announceRecorded } from "../recorded-work";
 import { newSubmissionId } from "../sync-queue";
 import { ensureSecret, rememberOnDevice, writeProfileId, writeSecret } from "./identity";
 import { readKioskSession } from "../kiosk-session";
@@ -525,6 +526,9 @@ export interface LessonCheckPart {
 
 export interface LessonCheckResult {
   correct: boolean;
+  /** This submission was already in the ledger, so it was recognised rather
+   *  than recorded a second time. The verdict is still the item's. */
+  duplicate?: boolean;
   modelAnswer: string;
   marking: string[];
   /** Present for a structured item: the total and the independently marked
@@ -542,6 +546,10 @@ export function lessonCheck(input: {
   answer?: string;
   answers?: readonly string[];
   working?: readonly string[];
+  /** Retained for callers that queue a submission, but a lesson item is one
+   *  recorded attempt: the server derives the ledger id from the learner,
+   *  concept and item, so a reload or a new browser token cannot count twice. */
+  submissionId?: string;
   secret?: string | null;
 }): Promise<LessonCheckResult> {
   return send<LessonCheckResult>("/api/progress", {
@@ -551,11 +559,16 @@ export function lessonCheck(input: {
       id: input.id,
       conceptId: input.conceptId,
       itemId: input.itemId,
+      submissionId: input.submissionId,
       answer: input.answer,
       answers: input.answers,
       working: input.working,
       secret: input.secret ?? undefined,
     },
+    // A marked lesson item IS recorded learner work: the app re-reads the
+    // record on success so the lesson, Home and My Evidence agree at once.
+    recorded: true,
+    recordedConceptId: input.conceptId,
   });
 }
 
@@ -586,6 +599,7 @@ export function checkpointCheck(input: {
       working: input.working,
       secret: input.secret ?? undefined,
     },
+    recorded: true,
   });
 }
 
@@ -618,6 +632,8 @@ export function probabilityActivity(input: {
       response: input.response,
       secret: input.secret ?? undefined,
     },
+    recorded: true,
+    recordedConceptId: input.conceptId,
   });
 }
 
@@ -659,6 +675,10 @@ export async function answerQuestion(
   }
   const j = (await safeJson(outcome.res)) as Record<string, unknown> | null;
   if (!j) return { kind: "error", status: outcome.res.status, code: "" };
+  // THE SERVER CONFIRMED IT. Announce only now — `held` above is an answer
+  // waiting in the offline queue, and telling the rest of the app it is
+  // recorded would be a claim the server has not made.
+  announceRecorded({ conceptId, source: "practice" });
   if (j.duplicate === true) {
     return {
       kind: "graded",
@@ -899,7 +919,14 @@ export function diagnose(input: {
   chosen?: number;
   certainty?: "sure" | "unsure";
 }): Promise<DiagnosticQuestion & DiagnosticResultPayload> {
-  return send("/api/diagnostic", { method: "POST", body: { ...input } });
+  return send("/api/diagnostic", {
+    method: "POST",
+    body: { ...input },
+    // An answered, skipped or closed sitting moves the learner's record; a
+    // served question does not. A starting point that has just been measured
+    // must reach Home without a reload.
+    recorded: input.action === "answer" || input.action === "skip" || input.action === "finish",
+  });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1349,6 +1376,10 @@ export interface CrossClassNeed extends ClassNeedView {
 export interface NeedsBundle {
   needs: ClassNeedView[];
   records: InterventionView[];
+  /** Present when the class's curriculum exists but no lesson in it has passed
+   *  educator review. The panel must say that instead of claiming the class has
+   *  recorded no answers. */
+  reviewGate?: { awaitingReview: number } | null;
 }
 
 export function needs(me: string, clsId?: string): Promise<NeedsBundle & { className?: string }> {

@@ -38,11 +38,14 @@ export default function TableAnswer({
   value,
   onChange,
   label,
+  disabled = false,
 }: {
   table: TableView;
   value: string;
   onChange: (next: string) => void;
   label: string;
+  /** A recorded attempt is one attempt; the cells lock with the verdict. */
+  disabled?: boolean;
 }) {
   const cells = read(value);
   const editableCount = table.rows.reduce((n, r) => n + r.cells.filter((c) => c.editable).length, 0);
@@ -91,6 +94,7 @@ export default function TableAnswer({
                         autoComplete="off"
                         value={current[index] ?? ""}
                         onChange={(e) => set(index, e.target.value)}
+                        disabled={disabled}
                         aria-label={`${label}, row ${ri + 1}, column ${ci + 1}${cell.unit ? ` (${cell.unit})` : ""}`}
                         style={{ width: 72, padding: "7px 8px", border: "1px solid var(--rule, #e5e7eb)", borderRadius: 6, textAlign: "center" }}
                       />

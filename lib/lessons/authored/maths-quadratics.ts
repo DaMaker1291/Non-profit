@@ -103,12 +103,12 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     },
     {
       id: "r2",
-      kind: "maths.area-model",
+      kind: "maths.expression",
       body:
-        "A rectangle split into four regions. The x-by-x square has area x squared; the two x-by-number strips contribute five x; the corner contributes six.",
+        "Expanding multiplies every term in one bracket by every term in the other. The four products are x squared, two x, three x and six; the two x-terms combine into the middle term.",
       notation: "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
-        "The area model shows why expanding works: every term in one bracket meets every term in the other, and the two x-strips combine into the middle term.",
+        "Every term in the first bracket meets every term in the second. The two x-terms are different products that happen to add, which is why the middle coefficient is five.",
     },
     {
       id: "r3",

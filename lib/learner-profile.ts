@@ -47,6 +47,29 @@ export function newProfileState(id: string, init: Partial<StudentProfile> = {}):
   };
 }
 
+/**
+ * Is this the lazy practice identity the anonymous wedge creates?
+ *
+ * The wedge (`/solve`, `/try`) creates a profile with a language and nothing
+ * else. It has no course because it never claimed one, which is a different
+ * state from an enrolled learner who chose a qualification and left its tier
+ * unanswered. The serving door must distinguish them: refusing the guest turned
+ * every public "try a question" link into a 409, while serving the enrolled
+ * learner at a fallback tier is the silent course the gate exists to stop.
+ *
+ * The display handle is the convention the anonymous path already uses
+ * (`lib/anon-practice.ts` creates it), and the course fields are checked as
+ * well so a real learner who happens to be called "anon" and later enrols is
+ * not exempt once they have chosen anything. This is deliberately a pure
+ * predicate: it can be tested without a request, a store or a route.
+ */
+export function isGuestPracticeProfile(profile: StudentProfile): boolean {
+  return profile.handle === "anon" &&
+    !profile.onboardedAt &&
+    !profile.spec &&
+    Object.keys(profile.subjectCourses ?? {}).length === 0;
+}
+
 /** KEEP THE FLAT COURSE FIELDS IN STEP WITH THE FIRST SUBJECT'S COURSE.
  *
  *  The flat fields are a legacy mirror for readers that genuinely have one
@@ -95,6 +118,25 @@ export function syncFlatCourse(profile: StudentProfile, firstTouched: boolean): 
  * learner's state, and nothing in the UI has a use for it. */
 export function publicProfileState(state: ProfileState): ProfileState {
   const out: Record<string, unknown> = { ...state };
+  // NORMALISE LEGACY PARTIALS BEFORE THE SESSION IS STRIPPED. Runs written
+  // before `completed` existed carry no marker, and the client would treat them
+  // as finished measurements — the exact Home/TODAY contradiction, still live
+  // for a learner mid-sitting at deploy. The server's live session is the fact
+  // that settles it, and this is the last point where both are in one place.
+  if (state.diagnostics) {
+    let changed = false;
+    const diagnostics: typeof state.diagnostics = { ...state.diagnostics };
+    for (const [key, result] of Object.entries(diagnostics)) {
+      if (result.completed !== undefined) continue;
+      const subject = key.split(":")[0];
+      const live = (state as unknown as Record<string, { startedAt?: number } | undefined>)[`${subject}:session`];
+      if (live && live.startedAt === result.startedAt) {
+        diagnostics[key] = { ...result, completed: false };
+        changed = true;
+      }
+    }
+    if (changed) out.diagnostics = diagnostics;
+  }
   for (const k of Object.keys(out)) {
     if (k.includes(":session") || k === "practice" || k === "learnSession" || k === "projectionBase") delete out[k];
   }

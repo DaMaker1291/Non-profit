@@ -5,7 +5,7 @@ status: INITIAL_RESEARCH
 income_group: upper-middle
 routes: 1
 specs: id-merdeka
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Indonesia (ID)
@@ -16,9 +16,20 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-The registry records **Indonesia · SMP/SMA**, SMP 7–9 and SMA 10–12, under
-Kurikulum Merdeka. Vocational (SMK), madrasah, religious and non-formal routes are
-not fully modelled. Provincial and island differences are not represented.
+Registry record: **Indonesia · SMP/SMA**.
+
+- School years: SMP 7, SMP 8, SMP 9, SMA 10, SMA 11, SMA 12
+- Qualification(s): SMA ijazah (certificate)
+- Awarding body/bodies: Kemendikdasmen (Kurikulum Merdeka; K13 transition)
+- OpenMind specification(s): id-merdeka
+- Registry structural review: `researched`
+- Registry concept-mapping review: `mapped`
+
+SMP VII–IX is lower secondary; SMA X–XII is upper secondary. Kurikulum Merdeka is the current curriculum alongside the K13 transition. Ujian Sekolah is school-level; the SMA ijazah is the certificate.
+
+The year list is the registry's structural record. It does not establish the
+actual age range, phase boundaries, vocational routes, non-formal routes or
+regional systems in this country.
 
 ## 2. Curriculum
 
@@ -27,8 +38,7 @@ reviewed. The registry's mapping remains `mapped`.
 
 ## 3. Examinations
 
-The registry records US SMP and US SMA. Current national assessment, school
-examinations and practical requirements have not been reviewed.
+Registry record only: SMA ijazah (certificate). Awarding body/bodies: Kemendikdasmen (Kurikulum Merdeka; K13 transition). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 

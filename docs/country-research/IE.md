@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: ie-junior
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Ireland (IE)
@@ -21,12 +21,14 @@ updated: 2026-11-13
 
 Registry record: **Ireland · Junior/Senior Cycle**.
 
-- School years: 1st Year, 2nd Year, 3rd Year, 4th Year, 5th Year, 6th Year
-- Qualification(s): No qualification recorded
-- Awarding body/bodies: NCCA (Junior Cycle / Leaving Certificate)
+- School years: 1st Year, 2nd Year, 3rd Year, Transition Year, 5th Year, 6th Year
+- Qualification(s): Junior Cycle; Leaving Certificate
+- Awarding body/bodies: NCCA (curriculum) / State Examinations Commission (SEC)
 - OpenMind specification(s): ie-junior
-- Registry structural review: `mapped`
+- Registry structural review: `researched`
 - Registry concept-mapping review: `mapped`
+
+First–Third Year is Junior Cycle; Transition Year is optional; Fifth–Sixth Year is Senior Cycle. There is no numbered 4th Year. The NCCA advises on curriculum and the State Examinations Commission runs the examinations.
 
 The year list is the registry's structural record. It does not establish the
 actual age range, phase boundaries, vocational routes, non-formal routes or
@@ -38,8 +40,7 @@ Not yet collected. A ministry homepage is not a subject syllabus.
 
 ## 3. Examinations
 
-Registry record only: No qualification recorded. Examination format, papers, tiers and practical
-requirements have not been reviewed.
+Registry record only: Junior Cycle; Leaving Certificate. Awarding body/bodies: NCCA (curriculum) / State Examinations Commission (SEC). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 
@@ -135,6 +136,6 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- No country-specific source has been collected. The only record is the OpenMind curriculum registry.
+- No country-specific research source has been collected. The registry's structural sources are listed in [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md); they are not subject-level research and do not establish a reviewed concept mapping.
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

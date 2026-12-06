@@ -701,9 +701,27 @@ claim of readiness:
 
 `SECURITY.md` §9 states what remains, by door, rather than as one sentence.
 
-**Security headers: PROPOSED.** No `Content-Security-Policy`,
-`Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy` or
-`Permissions-Policy` is currently set by the app; they belong at the proxy.
+**Security headers are set by the app** (`next.config.mjs#headers`), on every
+route and every deployment path: `X-Content-Type-Options: nosniff`,
+`X-Frame-Options: DENY` (except the sandboxed `/code-runner.html`, which is
+`SAMEORIGIN` so the code lab can frame it), `Referrer-Policy:
+strict-origin-when-cross-origin`, a minimal `Permissions-Policy`, and a CSP that
+forbids framing except that runner, plugin content and a `<base>` tag the app did
+not write. It deliberately says nothing about scripts
+or styles: Next inlines both, and a wrong `script-src` fails closed into a blank
+page.
+
+**HSTS is sent by every production build, and its strong directives are separate
+opt-ins.** The base header is `max-age` (180 days by default,
+`OPENMIND_HSTS_MAX_AGE` to change it); it names only the serving host and is
+ignored over plain HTTP, so it is safe to send by default.
+`OPENMIND_HSTS=0` turns even that off. `includeSubDomains` needs
+`OPENMIND_HSTS_INCLUDE_SUBDOMAINS=1` because it binds every sibling host under
+the same name, and `preload` needs `OPENMIND_HSTS_PRELOAD=1` because it asks
+browsers to hard-code the promise (it implies `includeSubDomains` and a one-year
+max-age). A product deployed by a hundred schools must not make a promise about
+their domain names on their behalf. On Vercel these headers come from the app
+config too; `vercel.json` no longer carries a second set.
 
 ## 11. Rollback
 
@@ -749,8 +767,13 @@ Ordered by risk, and each is honest:
    restored ledger (`OPERATIONS.md` §4) — but **nothing calls them on a timer**:
    a cron job or systemd timer is a property of the host, not of this repository.
    The same section also lacks off-site replication and point-in-time recovery.
-6. **SEO for public pages only** — no `robots.txt`, `sitemap.xml`, canonical URLs
-   or Open Graph metadata yet. **PROPOSED.**
+6. **SEO for public pages only** — implemented for the public learner surfaces:
+   generated `robots.txt` and `sitemap.xml`, per-page canonical URLs, Open
+   Graph/Twitter cards with a generated 1200×630 image, and JSON-LD for the
+   site, organisation, application, breadcrumbs and learning resources. Gated
+   lesson, review and teacher-only surfaces are `noindex`. **REMAINING:** the interface language
+   is a client preference on one URL, so there are no locale-specific URLs or
+   `hreflang` alternates to declare.
 7. **Accessibility is gated, not audited** — `npm run verify:ui` drives a real
    browser, but there has been no formal WCAG 2.2 audit.
 8. **PWA install polish** — a service worker and an offline page exist

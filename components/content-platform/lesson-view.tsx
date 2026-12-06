@@ -21,7 +21,7 @@ import type {
   NumericAssessment,
 } from "@/lib/content-platform/types";
 
-const ACTIVITY_KINDS = new Set(["calculation", "math_expression", "label_diagram", "code_lab", "link"]);
+const ACTIVITY_KINDS = new Set(["calculation", "math_expression", "label_diagram", "code_lab"]);
 
 function assessmentFor(doc: LessonDocument, blockId: string): Assessment | null {
   return doc.assessments.find((a) => a.blockId === blockId) ?? null;
@@ -136,7 +136,7 @@ function SourceNotes({ doc }: { doc: LessonDocument }) {
   );
 }
 
-function BlockView({ doc, block }: { doc: LessonDocument; block: LessonBlock }) {
+function BlockView({ doc, block, showSources }: { doc: LessonDocument; block: LessonBlock; showSources: boolean }) {
   const assessment = assessmentFor(doc, block.id);
   switch (block.kind) {
     case "explanation":
@@ -179,6 +179,11 @@ function BlockView({ doc, block }: { doc: LessonDocument; block: LessonBlock }) 
     case "code_lab":
       return assessment?.kind === "code" ? <CodeActivity block={block} assessment={assessment} /> : null;
     case "link":
+      // Learner lessons never send the learner to another source. Review
+      // surfaces still show the link because provenance is what is being
+      // reviewed there; the learner path and the review path share the block
+      // model but not this policy.
+      if (!showSources) return null;
       return (
         <section className="card soft" style={{ marginBottom: 18 }}>
           <p className="eyebrow" style={{ margin: 0 }}>External resource</p>
@@ -200,18 +205,21 @@ function BlockView({ doc, block }: { doc: LessonDocument; block: LessonBlock }) 
 export default function LessonView({
   doc,
   activitiesOnly = false,
+  showSources = false,
 }: {
   doc: LessonDocument;
   activitiesOnly?: boolean;
+  /** Review surfaces keep provenance; learner lessons are self-contained. */
+  showSources?: boolean;
 }) {
   const blocks = activitiesOnly ? doc.blocks.filter((b) => ACTIVITY_KINDS.has(b.kind)) : doc.blocks;
   return (
     <div data-content-platform-lesson={doc.id}>
       <ReviewBanner doc={doc} />
       {blocks.map((block) => (
-        <BlockView key={block.id} doc={doc} block={block} />
+        <BlockView key={block.id} doc={doc} block={block} showSources={showSources} />
       ))}
-      <SourceNotes doc={doc} />
+      {showSources && <SourceNotes doc={doc} />}
     </div>
   );
 }

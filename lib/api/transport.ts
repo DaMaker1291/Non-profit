@@ -27,6 +27,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ensureSecret, loadSecret } from "./identity";
+import { announceRecorded } from "../recorded-work";
 import { postAnswer as postAnswerThroughQueue, setAnswerWire, type PostOutcome } from "../sync-queue";
 
 export type QueryValue = string | number | boolean | undefined | null;
@@ -177,6 +178,14 @@ async function httpSender(req: ResolvedRequest): Promise<SenderResponse> {
   try {
     res = await fetch(req.url, {
       method: req.method,
+      // A LEARNER READ IS NEVER REUSED FROM A CACHE.
+      //
+      // The evidence and profile doors return the learner's record, and a
+      // response served from the browser's cache after an answer is the stale
+      // evidence the usability test caught: the write had landed, the read had
+      // not. `no-store` makes every read ask the server, which is the only
+      // place the record is authoritative. Writes are not cacheable anyway.
+      cache: req.method === "GET" ? "no-store" : undefined,
       headers: req.body === undefined ? undefined : { "Content-Type": "application/json" },
       body: req.body === undefined ? undefined : JSON.stringify(req.body),
     });
@@ -244,6 +253,13 @@ export interface SendOptions {
   /** Statuses that mean "the answer is no", not "the call failed". A 404 on a
    *  profile lookup is a fact; a 404 on a save is an error. */
   tolerate?: readonly number[];
+  /** The call records learner work. On a confirmed response, announce it so
+   *  every open surface re-reads the one record (lib/recorded-work). Never set
+   *  this on a write that is merely HELD for later (an offline answer), because
+   *  that has not been recorded yet. */
+  recorded?: boolean;
+  /** Which concept the recorded work was about, when the caller knows. */
+  recordedConceptId?: string | null;
 }
 
 /**
@@ -264,6 +280,12 @@ export async function send<T>(path: string, opts: SendOptions = {}): Promise<T> 
   const res = await sender(req);
   if (!opts.tolerate?.includes(res.status) && (res.status < 200 || res.status >= 300)) {
     throw new ApiError(res.status, errorCode(res.json), `http_${res.status}`);
+  }
+  // ONLY A CONFIRMED WRITE IS ANNOUNCED. A refused or tolerated non-2xx answer
+  // never reaches this line, so a surface cannot update as though a failed save
+  // had happened.
+  if (opts.recorded && res.status >= 200 && res.status < 300) {
+    announceRecorded({ conceptId: opts.recordedConceptId ?? null, source: path });
   }
   return (res.json ?? {}) as T;
 }

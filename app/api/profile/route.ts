@@ -16,6 +16,10 @@ import { activeStorage } from "@/lib/server/storage-file";
 // this is the one place that turns the refusal into the answer a learner reads.
 import { storeWriteRefusal } from "@/lib/server/write-refusal";
 import { accountFromRequest, newProfileId } from "@/lib/server/auth";
+import { secretEquals } from "@/lib/server/capability";
+import { ingressLimitKey, tooManyAttempts } from "@/lib/server/limits";
+import { hit } from "@/lib/server/rate-limit";
+import { PROFILE_CREATE_PER_ADDRESS, PROFILE_CREATE_PER_PROCESS, PROFILE_CREATE_PROCESS_KEY } from "@/lib/server/rate-limit";
 import { syncFlatCourse } from "@/lib/learner-profile";
 import { DATA_PREFERENCES, isBoardId, isInstructionalStageId, type ProfileState, type StudentProfile, type SubjectCourse, type SubjectId } from "@/lib/types";
 import { coversSubject, incompleteSubjects, specById, specsFor } from "@/lib/specifications";
@@ -133,6 +137,12 @@ async function authorize(
   req: Request,
   state: ProfileState,
   presented: unknown,
+  /** May a record born before secrets existed adopt this one? TRUE on a write,
+   *  FALSE on a read — lib/server/capability.ts states the rule: binding a
+   *  credential belongs to the write path, and a read must never create or
+   *  accept one. A GET that bound the first secret it was shown let anyone who
+   *  learned a legacy id claim the record permanently. */
+  opts: { bind?: boolean } = {},
 ): Promise<boolean> {
   const account = await accountFromRequest(req);
   if (account && account.profileId === state.profile.id) return true;
@@ -145,12 +155,13 @@ async function authorize(
     if (kiosk && kiosk.profileId === state.profile.id) return true;
   }
   if (!state.secret) {
+    if (opts.bind === false) return false;
     if (secret.length < 16 || secret.length > 128) return false;
     state.secret = secret;
     await activeStorage().saveProfile(state);
     return true;
   }
-  if (secret.length > 0 && secret === state.secret) return true;
+  if (secret.length > 0 && secretEquals(secret, state.secret)) return true;
   // A signed-in visitor may read their own profile even if this browser never
   // held the secret (fresh device) — but only their own.
   return Boolean(account && account.profileId === state.profile.id);
@@ -163,7 +174,7 @@ export async function GET(req: Request): Promise<NextResponse> {
   if (!id) return NextResponse.json({ error: "missing id" }, { status: 400 });
   const state = await activeStorage().getProfile(id);
   if (!state) return NextResponse.json({ error: "not found" }, { status: 404 });
-  if (!(await authorize(req, state, searchParams.get("secret")))) {
+  if (!(await authorize(req, state, searchParams.get("secret"), { bind: false }))) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   // Same derived gap report the write returns, so a reader can always tell
@@ -196,6 +207,26 @@ export async function POST(req: Request): Promise<NextResponse> {
     const requestedId = body.id ?? account?.profileId;
     let state: ProfileState | null = requestedId ? await activeStorage().getProfile(requestedId) : null;
     const isNew = !state;
+    // A PROFILE IS AN UNAUTHENTICATED RECORD. Creation has no credential to
+    // check by design (that is how anonymous learning starts), so it is bounded
+    // instead: every creation rewrites the whole profiles file, which makes an
+    // unbounded loop both a disk and a CPU amplifier. Soft bounds, because a
+    // classroom enrolling together is the traffic this must not refuse.
+    if (isNew) {
+      // SYNCHRONOUS, BEFORE ANY WORK. `pace` peeks, awaits a pause and only then
+      // counts — so a burst of concurrent requests all peeked against the same
+      // unspent budget and then all counted, and a SOFT policy never refused at
+      // all. `hit` increments in the same turn it decides, so a parallel burst
+      // gets one distinct count per request and the ceiling is exact. There is no
+      // `await` between the check and the counter, which is what makes that true.
+      const processGate = hit(PROFILE_CREATE_PROCESS_KEY, PROFILE_CREATE_PER_PROCESS);
+      if (!processGate.allowed) return tooManyAttempts(processGate.retryAfterSec);
+      const addressKey = ingressLimitKey("profile:create", req);
+      if (addressKey) {
+        const addressGate = hit(addressKey, PROFILE_CREATE_PER_ADDRESS);
+        if (!addressGate.allowed) return tooManyAttempts(addressGate.retryAfterSec);
+      }
+    }
     if (!state) {
       const seedSecret = typeof body.secret === "string" && body.secret.length >= 16 && body.secret.length <= 128
         ? body.secret

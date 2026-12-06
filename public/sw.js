@@ -123,6 +123,34 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/")) return; // grading is live-only, always
   if (isPrivate(url.pathname)) return; // answer keys, rosters and learner records
 
+  // BUILT ASSETS ARE CONTENT-HASHED, SO A CACHE HIT CAN NEVER BE STALE.
+  //
+  // Everything below is network-first, which is right for a PAGE: a lesson may
+  // have been corrected since the last visit. It is wrong for `/_next/static/`,
+  // where the filename changes whenever the bytes do. On a metered 2G link the
+  // difference is not subtle — network-first made a returning learner wait for a
+  // round trip before every chunk was reused, on a connection where that wait is
+  // the dominant cost and the bytes are already on the device. Cache-first here
+  // removes that wait; a deploy publishes new hashes, so correctness is carried
+  // by the filename rather than by the fetch.
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        const hit = await cache.match(event.request);
+        if (hit) return hit;
+        try {
+          const res = await fetch(event.request);
+          if (mayStore(res)) await cache.put(event.request, res.clone());
+          return res;
+        } catch {
+          return new Response("", { status: 504, statusText: "asset unavailable offline" });
+        }
+      })(),
+    );
+    return;
+  }
+
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);

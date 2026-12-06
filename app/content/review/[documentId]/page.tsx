@@ -10,8 +10,9 @@ import { listContentReviews } from "@/lib/server/content-review-store";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Educator review — OpenMind",
+  title: "Educator review",
   description: "Review a content-platform lesson against subject accuracy, curriculum alignment, assessment validity and rights.",
+  robots: { index: false, follow: false },
 };
 
 export default async function ContentReviewPage({
@@ -68,7 +69,7 @@ export default async function ContentReviewPage({
       <p className="small muted" style={{ marginTop: 0 }}>
         The same block renderer the learner uses. This is the version the decision above is about.
       </p>
-      <LessonView doc={resolved} />
+      <LessonView doc={resolved} showSources />
     </main>
   );
 }

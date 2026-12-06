@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { decideOne, decisionContextFrom } from "@/lib/decision";
+import { useEffect, useState, type ReactNode } from "react";
+import { canonicalNext } from "@/lib/next-action";
+import { unfinishedDiagnostic, type UnfinishedDiagnostic } from "@/lib/diagnostic-progress";
 import { demonstrationSplit, demonstratedLabelKey } from "@/lib/learner-model";
 import { incompleteSubjects } from "@/lib/specifications";
 import { getConcept } from "@/lib/genome";
 import CourseFirst from "@/components/course-first";
 import { ctitle } from "@/lib/content-i18n";
 import { useI18n } from "@/lib/client";
-import type { ProfileState } from "@/lib/types";
+import type { ProfileState, SubjectId } from "@/lib/types";
 import type { EvidenceEvent, LearnerProjection } from "@/lib/evidence";
 import EvidenceDrawer from "@/components/evidence-drawer";
 
@@ -31,21 +32,35 @@ import EvidenceDrawer from "@/components/evidence-drawer";
 export default function NextStep({
   state,
   ledger,
+  subject,
 }: {
   state: ProfileState;
   ledger?: { events: EvidenceEvent[]; projection: LearnerProjection } | null;
+  /** Scope a placement to this page's subject. Home leaves it unset. */
+  subject?: SubjectId;
 }) {
   const { t, lang } = useI18n();
-  // Through the ONE door (lib/decision): the model AND the ledger it was
-  // projected from. Concept names resolve through the content layer, because
-  // the recommendation is the most-read text in the product and must not be
-  // half English.
-  const top = decideOne(decisionContextFrom(state, ledger), {
+  // Through the ONE door (lib/next-action → lib/decision → lib/next-engine):
+  // the model AND the ledger it was projected from. Concept names resolve
+  // through the content layer, because the recommendation is the most-read text
+  // in the product and must not be half English.
+  //
+  // An unfinished sitting is a local hint, read after mount so server rendering
+  // cannot depend on a browser store. Its only effect is the wording of an
+  // unmeasured learner's card; the action itself is still the engine's.
+  const [unfinished, setUnfinished] = useState<UnfinishedDiagnostic | null>(null);
+  useEffect(() => { setUnfinished(unfinishedDiagnostic()); }, []);
+  const next = canonicalNext(state, ledger, {
     tt: t,
     title: (id) => ctitle(lang, id),
+    // The timestamp lets the canonical layer discard a stale marker when the
+    // record already holds that run as finished elsewhere.
+    unfinishedDiagnostic: unfinished ?? undefined,
+    subject,
   });
   const [open, setOpen] = useState(false);
-  if (!top) return null;
+  if (!next) return null;
+  const top = next.action;
 
   // A RECOMMENDATION MUST REST ON A COURSE THE LEARNER CHOSE. Where a subject's
   // qualification or tier was never picked, specForProfile falls back to the
@@ -53,13 +68,48 @@ export default function NextStep({
   // it is the "personalised from static defaults" the platform must not do. The
   // card asks for the missing choice instead, naming the subject, rather than
   // presenting a plan derived from an answer nobody gave.
+  const gaps = incompleteSubjects(state.profile);
   const gap = top.conceptId
-    ? incompleteSubjects(state.profile).find((g) => g.subject === getConcept(top.conceptId as string)?.subject)
-    : undefined;
+    ? gaps.find((g) => g.subject === getConcept(top.conceptId as string)?.subject)
+    : (subject ? gaps.find((g) => g.subject === subject) : gaps[0]);
   // `gap.missing` is the whole point of the gap report — it names WHICH part of
   // the course is unset (country, year group, qualification, tier). Passing only
   // the subject told every affected learner the same vague sentence.
   if (gap) return <CourseFirst subject={gap.subject} missing={gap.missing} />;
+  // Setup with no named gap (for example an access choice): there is no honest
+  // lesson to offer here, and the generic "Start this session" CTA would be a
+  // false promise. The surface's own setup link remains the way forward.
+  if (next.placement === "setup") return null;
+
+  // ── NOTHING MEASURED YET: THE HONEST ACTION IS THE CHECK ────────────────
+  //
+  // The learner is not offered a concept as though their record justified it.
+  // They are offered the starting-point check, explained, with the course's
+  // first lesson as a real alternative for anyone who would rather begin now.
+  // The card says what the check is for and that wrong answers are useful; the
+  // diagnostic page adds the detail (it is adaptive, and a place is kept).
+  if (next.placement !== "measured") {
+    // The DECISION says resume, not this component: the record's `completed`
+    // marker is now the fact, and a local hint is only allowed to add detail.
+    const resume = next.placement === "resume";
+    return (
+      <section className="card primary next-head" aria-label={t("next.aria")}>
+        <p className="eyebrow flush"><span className="no">→</span> {t("next.eyebrow")}</p>
+        <p className="next-title">
+          <Link href={top.href}>{resume ? t("next.title.resume") : top.title}</Link>
+        </p>
+        <p className="small next-reason">{t("state.needsDiagnostic")}</p>
+        <p className="small muted" style={{ marginTop: 0 }}>{t("diag.sub")}</p>
+        <NextCta href={top.href}>{resume ? t("state.resume") : top.title}</NextCta>
+        {next.alternative && (
+          <p className="small" style={{ margin: "10px 0 0" }}>
+            {t("next.title.begin")}:{" "}
+            <Link href={next.alternative.href}>{next.alternative.title} →</Link>
+          </p>
+        )}
+      </section>
+    );
+  }
 
   if (top.kind === "REST") {
     return (
@@ -126,9 +176,7 @@ export default function NextStep({
       {/* The single primary action. `next.ctaStart` names the verb AND its
           object — "Start this session" — because the card sits inside a page
           of links, and a CTA that could belong to any card belongs to none. */}
-      <Link href={top.href} className="btn next-cta">
-        {t("next.ctaStart")} →
-      </Link>
+      <NextCta href={top.href}>{t("next.ctaStart")}</NextCta>
 
       {/* Evidence, subordinate by default. The drawer opens on demand: it
           answers questions a learner asks occasionally, not every visit. */}
@@ -188,5 +236,17 @@ export default function NextStep({
           (PlanQueue in app/dashboard) — this card presents the decision,
           not a second menu. */}
     </section>
+  );
+}
+
+/** The card's ONE primary action. A component rather than two copies of the
+ *  same markup: the branch for an unplaced learner and the branch for a
+ *  measured one must not drift, and a source-level "one primary CTA" check
+ *  should count the action once, not once per render path. */
+function NextCta({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="btn next-cta">
+      {children} →
+    </Link>
   );
 }

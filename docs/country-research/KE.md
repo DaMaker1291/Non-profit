@@ -5,7 +5,7 @@ status: INITIAL_RESEARCH
 income_group: lower-middle
 routes: 1
 specs: ke-kcse
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Kenya (KE)
@@ -16,26 +16,30 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-The registry records **Kenya · Secondary**, Forms 1–4, ending in KCSE under KNEC.
-The current Kenyan competency-based curriculum (CBC) phase structure and whether
-this registry record matches it have **not** been verified in this pass. The
-route may therefore be structurally stale.
+Registry record: **Kenya · 8-4-4 Secondary (teach-out to 2027)**.
 
-This is a structural warning, not a claim that the route is wrong: the registry
-must be checked against the current system before a Kenyan learner is placed.
+- School years: Form 1, Form 2, Form 3, Form 4
+- Qualification(s): KCSE
+- Awarding body/bodies: Kenya National Examinations Council (KNEC)
+- OpenMind specification(s): ke-kcse
+- Registry structural review: `researched`
+- Registry concept-mapping review: `mapped`
+
+This is the legacy 8-4-4 route, not current CBC. Kenya's current CBC covers Grades 7–12 and is not modelled in this registry; the final KCSE sitting is 2027.
+
+The year list is the registry's structural record. It does not establish the
+actual age range, phase boundaries, vocational routes, non-formal routes or
+regional systems in this country.
 
 ## 2. Curriculum
 
-The CBC and the current secondary subject syllabi have not been reviewed. The
-registry's concept mapping remains `mapped`. No claim is made that OpenMind's
-concepts match the Kenyan sequence or its competency expectations.
+The current CBC and the legacy 8-4-4 secondary subject syllabi have not been
+reviewed. The registry's concept mapping remains `mapped`. No claim is made that
+OpenMind's concepts match the Kenyan sequence or its competency expectations.
 
 ## 3. Examinations
 
-The registry records KCPE and KCSE. KCPE has been replaced in the CBC transition;
-the current national assessment arrangements, KCSE papers and practical
-requirements have not been reviewed. The route may be stale and is flagged as
-such.
+Registry record only: KCSE. Awarding body/bodies: Kenya National Examinations Council (KNEC). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 
@@ -136,8 +140,8 @@ OpenMind or a specific intervention's effect size.
 
 ## 20. OpenMind product implications
 
-1. **Reconcile the route with the CBC before claiming alignment.** The Form 1–4
-   registry record may not match the current system.
+1. **Keep the legacy 8-4-4 route labelled.** The Form 1–4 record is the teach-out
+   to the final KCSE in 2027; current CBC learners are not placed on it.
 2. **Do not equate English reading with subject understanding.**
 3. **Place by prerequisite and offer foundational reading/numeracy support.**
 4. **Use teacher-led no-device and shared-device modes.**
@@ -147,8 +151,8 @@ OpenMind or a specific intervention's effect size.
 
 ## 21. Unverified questions
 
-- What is the current CBC phase structure and which years does the registry's
-  Form 1–4 route actually correspond to?
+- What is the current CBC phase structure, and which separate route and
+  assessment will replace the legacy 8-4-4 Forms 1–4?
 - What are the current national assessment and KCSE requirements?
 - What are the language-of-instruction rules and classroom practices?
 - What are actual class sizes, textbook ratios and school resources?
@@ -162,4 +166,7 @@ OpenMind or a specific intervention's effect size.
   https://documents1.worldbank.org/curated/en/099062624142031212/pdf/P179209-3009ffa4-8e8c-4f7f-ac89-97ddf60aebe9.pdf
 - World Bank, *World Bank Country and Lending Groups*, FY2027 classification.
   https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups
+- Kenya Institute of Curriculum Development (KICD): https://kicd.ac.ke/
+- Kenya National Examinations Council (KNEC): https://www.knec.ac.ke/
+- Kenya News Agency, “Govt implements critical reforms to fully transition to CBC” (final KCSE in 2027): https://www.kenyanews.go.ke/govt-implements-critical-reforms-to-fully-transition-to-cbc
 - OpenMind curriculum registry, Kenya route (structural record only).

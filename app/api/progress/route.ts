@@ -22,6 +22,7 @@ import { pushRecentHit, buildFlare, gradeMicroCheck } from "@/lib/microdiag";
 import { buildStarter, viewStarter, gradeConnector } from "@/lib/starter";
 import { buildHint } from "@/lib/hints";
 import { noteActivity, type SessionLedger } from "@/lib/session";
+import { isGuestPracticeProfile } from "@/lib/learner-profile";
 import { getConcept } from "@/lib/genome";
 import { answerEvidence, deviceClaimAt, hintEvidence, submissionEventId, type EvidenceEvent } from "@/lib/evidence";
 import { hasEvidence, readEvidence } from "@/lib/server/evidence";
@@ -108,6 +109,10 @@ interface LessonCheckBody {
   answers?: string[];
   /** Optional working for each structured part; a missing entry is no working. */
   working?: string[];
+  /** The device's name for THIS attempt at the item. The ledger event id is
+   *  derived from it, so a double click, a retry after a dropped response or a
+   *  second tab submitting the same attempt is ONE record rather than two. */
+  submissionId?: string;
   secret?: string;
 }
 interface CheckpointCheckBody {
@@ -167,6 +172,22 @@ export async function GET(req: Request): Promise<NextResponse> {
 }
 
 /** POST /api/progress — serve a practice question, or grade an answer. */
+/** A stable 8–48 character token for one learner's attempt at one authored
+ *  lesson item. It deliberately does not include a browser-generated id: the
+ *  item is the unit of record, and a reload must not manufacture another one. */
+function lessonAttemptToken(learnerId: string, conceptId: string, itemId: string): string {
+  // Two independent 32-bit accumulators, so an item collision is a 64-bit
+  // event rather than a birthday problem across a long course.
+  let a = 2166136261;
+  let b = 0x811c9dc5;
+  for (const ch of `${learnerId}:${conceptId}:${itemId}`) {
+    const c = ch.codePointAt(0) ?? 0;
+    a = Math.imul(a ^ c, 16777619);
+    b = Math.imul(b ^ c, 2246822519);
+  }
+  return `les_${(a >>> 0).toString(36)}${(b >>> 0).toString(36)}`;
+}
+
 export async function POST(req: Request): Promise<NextResponse> {
   try {
     const body = (await req.json()) as ServeBody | AnswerBody | HintBody | MicroBody | StarterBody | StarterPickBody | PeerBody | LessonCheckBody | CheckpointCheckBody | ProbabilityActivityBody;
@@ -218,7 +239,23 @@ export async function POST(req: Request): Promise<NextResponse> {
         const conceptForCourse = getConcept(conceptId);
         if (!conceptForCourse) return { error: "no generator for concept" as const };
         const course = servingCourseFor(state.profile, conceptForCourse.subject);
-        if (!course.ok) {
+        // ── A GUEST IS NOT AN UNFINISHED COURSE ──────────────────────────────
+        // The wedge (`/solve`, `/try`) creates a profile with nothing but a
+        // language: it has no course because it never claimed one, not because
+        // it abandoned a choice. The course gate above is for an ENROLLED
+        // learner whose chosen qualification is missing its tier — refusing a
+        // guest there turned the public "Try a marked question" link into a
+        // 409 and left every anonymous surface saying "something went wrong".
+        // The e2e wedge contract creates exactly this profile (`handle: "anon"`,
+        // no onboarding, no course) and requires a served question, so the
+        // exemption is stated here rather than inferred from an HTTP status.
+        //
+        // It is deliberately NARROW: as soon as the profile carries onboarding,
+        // a qualification or any per-subject course, the ordinary refusal
+        // applies, so a learner who chose GCSE without a tier is still sent to
+        // finish that choice instead of being taught at Foundation.
+        const guestPractice = isGuestPracticeProfile(state.profile);
+        if (!course.ok && !guestPractice) {
           return {
             refusal: {
               error: "course_incomplete" as const,
@@ -951,10 +988,6 @@ export async function POST(req: Request): Promise<NextResponse> {
       }
       const upd = await withLearnerState(body.id, async (ctx, state) => {
         checkPresentedSecret(state, body.secret, kioskFor);
-        const p = (state.progress[conceptId] ??= emptyProgress());
-        p.lessonCheck ??= { asked: 0, correct: 0 };
-        p.lessonCheck.asked += 1;
-        if (graded) p.lessonCheck.correct += 1;
         const event = answerEvidence({
           learnerId: body.id,
           at: Date.now(),
@@ -976,14 +1009,35 @@ export async function POST(req: Request): Promise<NextResponse> {
           mode: "independent",
           hints: 0,
           tags: [],
+          // THE IDEMPOTENCE SEAM IS THE ITEM, NOT THE TAB. A lesson item has
+          // ONE recorded attempt; a reload used to mint a new browser token, so
+          // the same answer submitted after refreshing became a second event
+          // and moved `lessonCheck.asked` twice. Deriving the id from the
+          // learner, concept and item makes a reload, a retry or a second tab
+          // the same event. A learner who wants another try uses practice — the
+          // page already says so — rather than silently re-recording this item.
+          id: submissionEventId(lessonAttemptToken(body.id, conceptId, itemId))!,
         }) as EvidenceEvent;
+        let append;
         try {
-          await commitAndProjectIn(ctx, state, [event]);
+          append = await commitAndProjectIn(ctx, state, [event]);
         } catch {
           return { error: "evidence_not_recorded" as const };
         }
+        // THE LESSON'S OWN COUNTER MOVES ONLY WHEN THE LEDGER ACCEPTED THE
+        // EVENT. It used to be incremented before the append, so a duplicate
+        // submission left the lesson reporting two attempts for one piece of
+        // work while the evidence record correctly held one.
+        const recorded = append.accepted.includes(event.id);
+        if (recorded) {
+          const p = (state.progress[conceptId] ??= emptyProgress());
+          p.lessonCheck ??= { asked: 0, correct: 0 };
+          p.lessonCheck.asked += 1;
+          if (graded) p.lessonCheck.correct += 1;
+        }
         return {
           correct: graded,
+          duplicate: !recorded,
           modelAnswer: item.modelAnswer,
           marking: item.marking,
           ...(structuredGrade

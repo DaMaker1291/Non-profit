@@ -1,0 +1,415 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// THE STUDIO'S OWN WORDS, IN THE LESSON'S LANGUAGE.
+//
+// The studio is built from an authored lesson; when that lesson is a complete
+// Spanish or French translation, the buttons around it must not fall back to
+// English. The interface language is not the same choice as the teaching
+// language (a learner can read a Spanish lesson inside an English interface),
+// so this module is keyed by the LESSON language, not by the UI dictionary.
+//
+// Only the languages with a complete authored translation need an entry today:
+// `place-value` is translated into Spanish and French. Any other lesson
+// language returns English — honest, because the lesson itself is English —
+// rather than a half-translated mix assembled from unrelated dictionary keys.
+//
+// PURE. No React, no dictionary import. The same object can be read by the
+// storyboard (on the server) and by the studio (in the browser).
+// ─────────────────────────────────────────────────────────────────────────────
+
+import type { LessonBlock } from "./lesson-contract";
+import type { LessonFigureKind } from "./lesson-figure";
+
+export type StudioBlockKind = LessonBlock["kind"];
+
+export interface StudioChrome {
+  readonly title: string;
+  readonly lead: string;
+  readonly listenRecap: string;
+  readonly modesLabel: string;
+  readonly tabWalk: string;
+  readonly tabCards: string;
+  readonly tabCheck: string;
+  readonly walkRegion: string;
+  readonly readFrame: string;
+  readonly back: string;
+  readonly play: string;
+  readonly pause: string;
+  readonly playAgain: string;
+  readonly next: string;
+  readonly walkNote: string;
+  readonly startEyebrow: string;
+  readonly fallbackHookTitle: string;
+  readonly fallbackIdeaTitle: string;
+  readonly fallbackExampleTitle: string;
+  readonly ideaEyebrow: string;
+  readonly ideaNumbered: (n: number) => string;
+  readonly seeEyebrow: string;
+  readonly watchOne: string;
+  readonly watchAnother: string;
+  readonly watchAnotherNumbered: (n: number) => string;
+  readonly trapEyebrow: string;
+  readonly keepEyebrow: string;
+  readonly recapTitle: (count: number) => string;
+  readonly kindLabel: (kind: StudioBlockKind) => string;
+  /** A drawn figure's own name. The block kind is not the picture: a bar can be
+   *  authored under `maths.area-model`, and calling it an area model above a
+   *  part-whole bar is a caption that disagrees with the drawing. */
+  readonly figureLabel: (kind: LessonFigureKind) => string;
+  readonly cardsRegion: string;
+  readonly answered: (known: number, again: number) => string;
+  readonly showAnswer: (front: string) => string;
+  readonly hideAnswer: (front: string) => string;
+  readonly recall: string;
+  readonly guidedQuestion: string;
+  readonly misconception: string;
+  readonly answer: string;
+  /** Includes the colon, because French puts a space before it. */
+  readonly answerPrefix: string;
+  readonly tapReveal: string;
+  readonly hintTitle: string;
+  readonly previous: string;
+  readonly nextCard: string;
+  readonly again: string;
+  readonly gotIt: string;
+  readonly cardsNote: string;
+  readonly trueOrFalse: string;
+  readonly checkRegion: string;
+  readonly checkLead: string;
+  readonly checkLabel: string;
+  readonly incorrectLabel: string;
+  readonly answerLabel: string;
+  readonly yourAnswerLabel: string;
+  readonly compareLabel: string;
+  readonly anotherQuestion: string;
+  readonly tryAgain: string;
+  readonly checkNote: string;
+  readonly noCheck: string;
+}
+
+const EN_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "Expression",
+  "maths.number-line": "Number line",
+  "maths.area-model": "Area model",
+  "maths.graph": "Graph",
+  "maths.proof": "Proof",
+  "physics.equation": "Equation",
+  "physics.units": "Units",
+  "physics.model": "Model",
+  "physics.graph": "Graph",
+  "physics.experiment": "Experiment",
+  "chemistry.equation": "Equation",
+  "chemistry.formula": "Formula",
+  "chemistry.particle-model": "Particle model",
+  "chemistry.calculation": "Calculation",
+  "biology.structure-function": "Structure and function",
+  "biology.process": "Process",
+  "biology.diagram": "Diagram",
+  "biology.experiment": "Experiment",
+  "computing.code": "Code",
+  "computing.trace": "Trace",
+  "computing.test": "Test",
+  "computing.debug": "Debug",
+};
+
+const ES_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "Expresión",
+  "maths.number-line": "Recta numérica",
+  "maths.area-model": "Modelo de área",
+  "maths.graph": "Gráfica",
+  "maths.proof": "Demostración",
+  "physics.equation": "Ecuación",
+  "physics.units": "Unidades",
+  "physics.model": "Modelo",
+  "physics.graph": "Gráfica",
+  "physics.experiment": "Experimento",
+  "chemistry.equation": "Ecuación",
+  "chemistry.formula": "Fórmula",
+  "chemistry.particle-model": "Modelo de partículas",
+  "chemistry.calculation": "Cálculo",
+  "biology.structure-function": "Estructura y función",
+  "biology.process": "Proceso",
+  "biology.diagram": "Diagrama",
+  "biology.experiment": "Experimento",
+  "computing.code": "Código",
+  "computing.trace": "Traza",
+  "computing.test": "Prueba",
+  "computing.debug": "Depuración",
+};
+
+const FR_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "Expression",
+  "maths.number-line": "Droite numérique",
+  "maths.area-model": "Modèle d'aire",
+  "maths.graph": "Graphique",
+  "maths.proof": "Démonstration",
+  "physics.equation": "Équation",
+  "physics.units": "Unités",
+  "physics.model": "Modèle",
+  "physics.graph": "Graphique",
+  "physics.experiment": "Expérience",
+  "chemistry.equation": "Équation",
+  "chemistry.formula": "Formule",
+  "chemistry.particle-model": "Modèle particulaire",
+  "chemistry.calculation": "Calcul",
+  "biology.structure-function": "Structure et fonction",
+  "biology.process": "Processus",
+  "biology.diagram": "Schéma",
+  "biology.experiment": "Expérience",
+  "computing.code": "Code",
+  "computing.trace": "Trace",
+  "computing.test": "Test",
+  "computing.debug": "Débogage",
+};
+
+const EN_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "Venn diagram",
+  tree: "Tree diagram",
+  bar: "Part-whole bar",
+  scatter: "Scatter graph",
+  "number-line": "Number line",
+  rectangle: "Area model",
+  "vertical-line": "Vertical-line test",
+  "right-triangle": "Labelled right triangle",
+};
+
+const ES_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "Diagrama de Venn",
+  tree: "Diagrama de árbol",
+  bar: "Barra de partes",
+  scatter: "Gráfica de dispersión",
+  "number-line": "Recta numérica",
+  rectangle: "Modelo de área",
+  "vertical-line": "Prueba de la recta vertical",
+  "right-triangle": "Triángulo rectángulo etiquetado",
+};
+
+const FR_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "Diagramme de Venn",
+  tree: "Diagramme en arbre",
+  bar: "Barre de parties",
+  scatter: "Nuage de points",
+  "number-line": "Droite numérique",
+  rectangle: "Modèle d’aire",
+  "vertical-line": "Test de la droite verticale",
+  "right-triangle": "Triangle rectangle étiqueté",
+};
+
+const EN: StudioChrome = {
+  title: "Learn it your way",
+  lead: "A guided walkthrough, flashcards and one quick check — all built from this lesson. Nothing here is marked.",
+  listenRecap: "Listen to the lesson recap",
+  modesLabel: "Lesson modes",
+  tabWalk: "1. Walkthrough",
+  tabCards: "2. Flashcards",
+  tabCheck: "3. Quick check",
+  walkRegion: "Guided walkthrough",
+  readFrame: "Read this frame",
+  back: "← Back",
+  play: "Play",
+  pause: "Pause",
+  playAgain: "Play again",
+  next: "Next →",
+  walkNote:
+    "The walkthrough is a way in, not the whole lesson. The full explanation, representations, worked examples and practice are below.",
+  startEyebrow: "Start with this",
+  fallbackHookTitle: "The idea in one situation",
+  fallbackIdeaTitle: "The idea",
+  fallbackExampleTitle: "A worked example",
+  ideaEyebrow: "The idea",
+  ideaNumbered: (n) => `The idea · ${n}`,
+  seeEyebrow: "See it",
+  watchOne: "Watch one",
+  watchAnother: "Watch another",
+  watchAnotherNumbered: (n) => `Watch another · ${n}`,
+  trapEyebrow: "Watch out — a wrong move",
+  keepEyebrow: "Keep these",
+  recapTitle: (count) => {
+    if (count === 0) return "Keep this";
+    if (count === 1) return "One thing to take away";
+    return `${count} things to take away`;
+  },
+  kindLabel: (kind) => EN_KINDS[kind],
+  figureLabel: (kind) => EN_FIGURES[kind],
+  cardsRegion: "Flashcards",
+  answered: (known, again) =>
+    `${known + again} answered · ${known} remembered · ${again} to revisit. Nothing is recorded.`,
+  showAnswer: (front) => `Show answer: ${front}`,
+  hideAnswer: (front) => `Hide answer: ${front}`,
+  recall: "Recall",
+  guidedQuestion: "Guided question",
+  misconception: "Misconception",
+  answer: "Answer",
+  answerPrefix: "Answer:",
+  tapReveal: "Tap to reveal the answer",
+  hintTitle: "A hint, not the answer",
+  previous: "← Previous",
+  nextCard: "Next card →",
+  again: "Again",
+  gotIt: "Got it",
+  cardsNote:
+    "These are the lesson's own questions. Marked practice is the next step; this deck only helps you rehearse.",
+  trueOrFalse: "True or false:",
+  checkRegion: "Quick check",
+  checkLead:
+    "One of this lesson's guided questions. Type an answer to see the authored answer and feedback.",
+  checkLabel: "Check my answer",
+  incorrectLabel: "If yours is different, check this",
+  answerLabel: "The answer",
+  yourAnswerLabel: "Your answer",
+  compareLabel: "Compare your working with this. Nothing here is marked or recorded.",
+  anotherQuestion: "Another guided question",
+  tryAgain: "Try this check again",
+  checkNote:
+    "Want a marked question? The practice below is served by the question engine and recorded against your profile.",
+  noCheck: "This lesson has no quick check yet; its guided practice is below.",
+};
+
+const ES: StudioChrome = {
+  title: "Aprende a tu manera",
+  lead: "Un recorrido guiado, tarjetas y una comprobación rápida, todo construido a partir de esta lección. Nada de esto se califica.",
+  listenRecap: "Escuchar el resumen de la lección",
+  modesLabel: "Modos de la lección",
+  tabWalk: "1. Recorrido",
+  tabCards: "2. Tarjetas",
+  tabCheck: "3. Comprobación rápida",
+  walkRegion: "Recorrido guiado",
+  readFrame: "Leer este paso",
+  back: "← Atrás",
+  play: "Reproducir",
+  pause: "Pausa",
+  playAgain: "Repetir",
+  next: "Siguiente →",
+  walkNote:
+    "El recorrido es una entrada, no la lección completa. La explicación, las representaciones, los ejemplos resueltos y la práctica están debajo.",
+  startEyebrow: "Empieza así",
+  fallbackHookTitle: "La idea en una situación",
+  fallbackIdeaTitle: "La idea",
+  fallbackExampleTitle: "Un ejemplo resuelto",
+  ideaEyebrow: "La idea",
+  ideaNumbered: (n) => `La idea · ${n}`,
+  seeEyebrow: "Míralo",
+  watchOne: "Mira uno",
+  watchAnother: "Mira otro",
+  watchAnotherNumbered: (n) => `Mira otro · ${n}`,
+  trapEyebrow: "Cuidado: un paso equivocado",
+  keepEyebrow: "Quédate con esto",
+  recapTitle: (count) => {
+    if (count === 0) return "Quédate con esto";
+    if (count === 1) return "Una idea para recordar";
+    return `${count} ideas para recordar`;
+  },
+  kindLabel: (kind) => ES_KINDS[kind],
+  figureLabel: (kind) => ES_FIGURES[kind],
+  cardsRegion: "Tarjetas",
+  answered: (known, again) =>
+    `${known + again} respondidas · ${known} recordadas · ${again} por repasar. No se registra nada.`,
+  showAnswer: (front) => `Mostrar respuesta: ${front}`,
+  hideAnswer: (front) => `Ocultar respuesta: ${front}`,
+  recall: "Recordar",
+  guidedQuestion: "Pregunta guiada",
+  misconception: "Error frecuente",
+  answer: "Respuesta",
+  answerPrefix: "Respuesta:",
+  tapReveal: "Toca para ver la respuesta",
+  hintTitle: "Una pista, no la respuesta",
+  previous: "← Anterior",
+  nextCard: "Siguiente tarjeta →",
+  again: "Otra vez",
+  gotIt: "Lo sabía",
+  cardsNote:
+    "Estas son las preguntas de la propia lección. La práctica calificada es el paso siguiente; este mazo solo te ayuda a ensayar.",
+  trueOrFalse: "Verdadero o falso:",
+  checkRegion: "Comprobación rápida",
+  checkLead:
+    "Una de las preguntas guiadas de esta lección. Escribe una respuesta para ver la respuesta del autor y sus comentarios.",
+  checkLabel: "Comprobar mi respuesta",
+  incorrectLabel: "Si la tuya es distinta, revisa esto",
+  answerLabel: "La respuesta",
+  yourAnswerLabel: "Tu respuesta",
+  compareLabel: "Compara tu razonamiento con esto. Aquí no se califica ni se registra nada.",
+  anotherQuestion: "Otra pregunta guiada",
+  tryAgain: "Repetir esta comprobación",
+  checkNote:
+    "¿Quieres una pregunta calificada? La práctica de abajo la sirve el motor de preguntas y se registra en tu perfil.",
+  noCheck: "Esta lección todavía no tiene comprobación rápida; su práctica guiada está debajo.",
+};
+
+const FR: StudioChrome = {
+  title: "Apprends à ta façon",
+  lead: "Un parcours guidé, des cartes et une vérification rapide, tous construits à partir de cette leçon. Rien ici n'est noté.",
+  listenRecap: "Écouter le résumé de la leçon",
+  modesLabel: "Modes de la leçon",
+  tabWalk: "1. Parcours",
+  tabCards: "2. Cartes",
+  tabCheck: "3. Vérification rapide",
+  walkRegion: "Parcours guidé",
+  readFrame: "Lire cette étape",
+  back: "← Retour",
+  play: "Lire",
+  pause: "Pause",
+  playAgain: "Rejouer",
+  next: "Suivant →",
+  walkNote:
+    "Le parcours est une entrée, pas la leçon entière. L'explication, les représentations, les exemples résolus et l'exercice sont plus bas.",
+  startEyebrow: "Commence ici",
+  fallbackHookTitle: "L'idée dans une situation",
+  fallbackIdeaTitle: "L'idée",
+  fallbackExampleTitle: "Un exemple résolu",
+  ideaEyebrow: "L'idée",
+  ideaNumbered: (n) => `L'idée · ${n}`,
+  seeEyebrow: "Vois-le",
+  watchOne: "Regarde un exemple",
+  watchAnother: "Regarde un autre",
+  watchAnotherNumbered: (n) => `Regarde un autre · ${n}`,
+  trapEyebrow: "Attention : un pas faux",
+  keepEyebrow: "Retiens ceci",
+  recapTitle: (count) => {
+    if (count === 0) return "Retiens ceci";
+    if (count === 1) return "Une idée à retenir";
+    return `${count} idées à retenir`;
+  },
+  kindLabel: (kind) => FR_KINDS[kind],
+  figureLabel: (kind) => FR_FIGURES[kind],
+  cardsRegion: "Cartes",
+  answered: (known, again) =>
+    `${known + again} répondues · ${known} retenues · ${again} à revoir. Rien n'est enregistré.`,
+  showAnswer: (front) => `Afficher la réponse : ${front}`,
+  hideAnswer: (front) => `Masquer la réponse : ${front}`,
+  recall: "Rappel",
+  guidedQuestion: "Question guidée",
+  misconception: "Erreur fréquente",
+  answer: "Réponse",
+  answerPrefix: "Réponse :",
+  tapReveal: "Touche pour révéler la réponse",
+  hintTitle: "Un indice, pas la réponse",
+  previous: "← Précédent",
+  nextCard: "Carte suivante →",
+  again: "Encore",
+  gotIt: "Je savais",
+  cardsNote:
+    "Ce sont les questions de la leçon elle-même. L'exercice noté est l'étape suivante ; ce paquet t'aide seulement à t'entraîner.",
+  trueOrFalse: "Vrai ou faux :",
+  checkRegion: "Vérification rapide",
+  checkLead:
+    "Une des questions guidées de cette leçon. Écris une réponse pour voir la réponse de l'auteur et son retour.",
+  checkLabel: "Vérifier ma réponse",
+  incorrectLabel: "Si la tienne diffère, vérifie ceci",
+  answerLabel: "La réponse",
+  yourAnswerLabel: "Ta réponse",
+  compareLabel: "Compare ton raisonnement avec ceci. Rien ici n'est noté ni enregistré.",
+  anotherQuestion: "Une autre question guidée",
+  tryAgain: "Refaire cette vérification",
+  checkNote:
+    "Tu veux une question notée ? L'exercice ci-dessous est servi par le moteur de questions et enregistré dans ton profil.",
+  noCheck: "Cette leçon n'a pas encore de vérification rapide ; son exercice guidé est plus bas.",
+};
+
+/** The studio's words for a lesson language: Spanish, French, or English. A
+ *  regional code (`es-MX`) follows its language, because the authored lesson
+ *  does too. */
+export function studioChrome(language: string | undefined): StudioChrome {
+  const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
+  if (code === "es") return ES;
+  if (code === "fr") return FR;
+  return EN;
+}

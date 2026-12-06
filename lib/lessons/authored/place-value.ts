@@ -112,6 +112,23 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       notation: "3,040 — 3,400",
       caption:
         "In 3,040 the hundreds digit is 0; in 3,400 it is 4. The highest column that differs decides which number is larger, which is the hundreds column here.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: 3000,
+          max: 3500,
+          ticks: [
+            { value: 3000, label: "3,000" },
+            { value: 3500, label: "3,500" },
+          ],
+          marks: [
+            { value: 3040, label: "3,040" },
+            { value: 3400, label: "3,400" },
+          ],
+        },
+        caption:
+          "3,040 sits just past 3,000, and 3,400 is four hundred to the right of that same 3,000. Both numbers have four digits, so counting digits cannot decide which is larger: the hundreds column does, because forty against four hundred is the difference that places them.",
+      },
     },
   ],
 

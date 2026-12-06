@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: ht-bac
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Haiti (HT)
@@ -21,7 +21,7 @@ updated: 2026-11-13
 
 Registry record: **Haïti · Collège / Lycée**.
 
-- School years: 7e AF, 6e AF, 5e AF, 4e AF, 3e AF, Seconde, Rhéto, Philo
+- School years: 3e AF, Seconde, Rhéto, Philo
 - Qualification(s): Baccalauréat (Haïti)
 - Awarding body/bodies: Ministère de l'Éducation Nationale (Haïti)
 - OpenMind specification(s): ht-bac
@@ -34,7 +34,7 @@ regional systems in this country.
 
 ## 2. Curriculum
 
-Not yet collected. A ministry homepage is not a subject syllabus.
+Not yet collected at subject level. The registry cites the 2024 curriculum orientation framework, not a subject syllabus.
 
 ## 3. Examinations
 
@@ -135,6 +135,6 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- Registry structural source (not subject-level evidence): https://www.menfp.gouv.ht/
+- Registry structural source (not subject-level evidence): https://docs.haitidocs.org/menfp-2024-cadre-orientation-curriculaire.pdf
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

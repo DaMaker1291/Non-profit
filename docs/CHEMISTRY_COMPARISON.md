@@ -191,9 +191,10 @@ syllabus”:
   (`lib/curricula/mappings.ts`: UK GCSE and Indian CBSE);
 - **zero** mappings have a named reviewer (`reviewer: null`), so every pathway stays at
   `mappingReview: "mapped"`, not `reviewed` or `verified`;
-- 18 pathways have no structural source on file — 16 inherited national routes plus the
-  international and independent routes — and the review ladder in
-  `docs/CURRICULUM_REGISTRY.md` says so rather than upgrading the label;
+- 2 pathways have no structural source on file — the international and independent routes;
+  the US and Canada country-level routes carry a source but remain `mapped` because neither
+  has one national year list — and the review ladder in `docs/CURRICULUM_REGISTRY.md` says so
+  rather than upgrading the label;
 - the same authored lesson is served to a Foundation learner and an IB Higher Level
   learner. Tier changes the **practice target**, not the lesson depth. That is a real
   limitation for a top-tier learner, and it is the next content job, not something the

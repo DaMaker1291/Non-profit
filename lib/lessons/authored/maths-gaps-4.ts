@@ -105,6 +105,19 @@ export const MATHS_SETS_VENN = defineGapLesson({
       notation: "football only = 18 − 5 = 13; tennis only = 12 − 5 = 7; both = 5; neither = 30 − 25 = 5",
       caption:
         "The union is 13 + 5 + 7 = 25. Adding 18 and 12 without subtracting the 5 would count the overlap twice.",
+      figure: {
+        spec: {
+          kind: "venn",
+          labelA: "football",
+          labelB: "tennis",
+          onlyA: 13,
+          onlyB: 7,
+          both: 5,
+          neither: 5,
+        },
+        caption:
+          "Thirteen pupils play football only, seven tennis only, five play both and five play neither. The two circles together hold 25 of the 30 pupils, and the five outside both circles are the ones a count of the circles alone would miss.",
+      },
     },
   ],
   workedExamples: [
@@ -405,6 +418,27 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       notation: "V = 12000 × 0.85ᵗ; after 3 years V ≈ 7369.50",
       caption:
         "The car loses 15% of its current value each year, not 15% of the original £12,000. The difference grows with time.",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "years",
+          yLabel: "value (£)",
+          xMin: 0,
+          xMax: 5,
+          yMin: 0,
+          yMax: 12500,
+          points: [
+            { x: 0, y: 12000 },
+            { x: 1, y: 10200 },
+            { x: 2, y: 8670 },
+            { x: 3, y: 7369.5 },
+            { x: 4, y: 6264 },
+            { x: 5, y: 5324 },
+          ],
+        },
+        caption:
+          "The value after each year: 12,000 × 0.85ᵗ. The first year takes off £1,800, the second only £1,530, because each 15% is taken from a smaller balance. The points fall steeply and then flatten, and none of them reaches zero.",
+      },
     },
   ],
   workedExamples: [

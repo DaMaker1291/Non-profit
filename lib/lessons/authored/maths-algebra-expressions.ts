@@ -119,6 +119,18 @@ export const MATHS_ALGEBRA_EXPRESSIONS: AuthoredLesson = {
       notation: "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
       caption:
         "The area model explains why every term inside the bracket is multiplied. The 12 is not an optional extra; it is the area of the second cell.",
+      figure: {
+        spec: {
+          kind: "rectangle",
+          widthParts: [
+            { units: 1, label: "x" },
+            { units: 4, label: "4" },
+          ],
+          heightParts: [{ units: 3, label: "3" }],
+        },
+        caption:
+          "Three rows of height 3 cover an x-wide strip and a 4-wide strip. The two cell areas are 3x and 12, so the whole rectangle is 3x + 12 — the same amount the bracket describes.",
+      },
     },
     {
       id: "r3",

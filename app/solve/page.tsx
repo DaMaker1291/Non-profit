@@ -279,7 +279,7 @@ export default function SolvePage() {
       );
     }
     return (
-      <div className="choices">
+      <div className="choices" lang="en" dir="ltr">
         {question.choices.map((ch, i) => {
           // No verdict until the server gives one.
           const cls =
@@ -342,7 +342,7 @@ export default function SolvePage() {
               <button className="btn ghost" disabled={busy} onClick={() => void askTutor()}>
                 {t("solve.stuck")}
               </button>
-              <Link className="btn ghost" href={`/learn/${c.subject}/${c.id}`}>{t("solve.lesson")}</Link>
+              <Link className="btn ghost" href={`/concepts/${c.id}`}>{t("solve.lesson")}</Link>
             </div>
           </>
         )}
@@ -369,7 +369,7 @@ export default function SolvePage() {
                 <button className="btn" disabled={busy} onClick={() => void prove()}>
                   {t("solve.prove")} →
                 </button>
-                <Link className="btn ghost" href={`/learn/${c.subject}/${c.id}`}>{t("solve.lesson")}</Link>
+                <Link className="btn ghost" href={`/concepts/${c.id}`}>{t("solve.lesson")}</Link>
               </div>
             )}
           </>
@@ -396,9 +396,9 @@ export default function SolvePage() {
         <p className="eyebrow"><span className="no">✎</span> {t("solve.proveEyebrow")} · {t("solve.independentTag")}</p>
         <h1 className="visually-small">{t("solve.proveTitle")}</h1>
         <div className="card" style={{ marginTop: 16 }}>
-          <div className="qprompt">
+          <div className="qprompt" lang="en" dir="ltr">
             <PromptText text={q.prompt} figure={q.figure} />
-            <SpeakButton text={q.prompt} />
+            <SpeakButton text={q.prompt} lang="en" />
           </div>
           {/* Working first, answer second — and "prove you understand it" is a
               poor place to ask for steps with nowhere to put them. */}
@@ -449,9 +449,9 @@ export default function SolvePage() {
         <p className="eyebrow"><span className="no">⇄</span> {t("solve.transferEyebrow")}</p>
         <h1 className="visually-small">{t("solve.transferTitle")}</h1>
         <div className="card" style={{ marginTop: 16 }}>
-          <div className="qprompt">
+          <div className="qprompt" lang="en" dir="ltr">
             <PromptText text={q.prompt} figure={q.figure} />
-            <SpeakButton text={q.prompt} />
+            <SpeakButton text={q.prompt} lang="en" />
           </div>
           <WorkSheet
             questionId={q.id}
@@ -501,11 +501,11 @@ export default function SolvePage() {
       <p className="lead">{c ? c.title : ""} · {t("solve.masteredLead")}</p>
       <div className="actions" style={{ marginTop: 18 }}>
         <Link className="btn" href={`/try/${conceptId}`}>{t("solve.challengeFriend")} →</Link>
-        <Link className="btn ghost" href={`/learn/${subject}/${conceptId}`}>{t("solve.keepGoing")}</Link>
+        <Link className="btn ghost" href={`/concepts/${conceptId}`}>{t("solve.keepGoing")}</Link>
       </div>
       <p className="small muted" style={{ marginTop: 24 }}>{t("solve.teachPrompt")}</p>
       <div className="actions">
-        <Link className="btn ghost small" href={`/learn/${subject}/${conceptId}`}>{t("solve.teachCta")}</Link>
+        <Link className="btn ghost small" href={`/concepts/${conceptId}`}>{t("solve.teachCta")}</Link>
       </div>
       {nextConcept && (
         <div className="card soft" style={{ marginTop: 22 }}>
@@ -513,7 +513,7 @@ export default function SolvePage() {
           <p style={{ margin: "6px 0 2px", fontWeight: 700 }}>{ctitle(lang, nextConcept.id)}</p>
           <p className="small muted" style={{ margin: 0 }}>{cblurb(lang, nextConcept.id)}</p>
           <div className="actions">
-            <Link className="btn small" href={`/learn/${nextConcept.subject}/${nextConcept.id}`}>
+            <Link className="btn small" href={`/concepts/${nextConcept.id}`}>
               {t("solve.nextCta")} →
             </Link>
           </div>

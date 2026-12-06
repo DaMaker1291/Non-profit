@@ -1,13 +1,15 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { CBSE_X_PILOT, PILOT_APPROVALS, PILOT_LESSON_VERSION, lessonStatus, pilotCoverage } from "@/lib/pilot";
 import { mappingCoverage, pilotMappings } from "@/lib/pilot-mappings";
 import { pilotRightsCoverage } from "@/lib/pilot-rights";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Pilot readiness — OpenMind",
+export const metadata = pageMetadata({
+  title: "Pilot readiness",
   description: "The 12-lesson CBSE Class 10 mathematics and science pilot candidate, its review state, and what is still blocked.",
-};
+  path: "/pilot",
+  noIndex: true,
+});
 
 const STATE_LABEL: Record<string, string> = {
   "approved-for-pilot": "Approved for this pilot",

@@ -104,7 +104,8 @@ const routes = new Map(
         qualificationStages: p.qualifications.map((q) => q.stage),
         boards: p.boards.map((b) => b.name),
         specs: p.specificationIds,
-        sources: p.sourceUrls,
+        sources: registry.pathwaySourceUrls(p),
+        sourceNote: p.sourceNote ?? null,
         recordReview: p.recordReview,
         mappingReview: p.mappingReview,
       })),
@@ -297,7 +298,6 @@ for (const route of routes.values()) {
     const heading = `## ${i + 1}. ${SECTIONS[i]}`;
     if (!text.includes(heading)) problems.push(`${route.code}: missing ${heading}`);
   }
-  const sourceUrls = [...new Set([...text.matchAll(/https?:\/\/[^\s)\]}]+/g)].map((m) => m[0].replace(/[.,;]+$/, "")))];
   countries.push({
     code: route.code,
     name: route.name,
@@ -310,13 +310,30 @@ for (const route of routes.values()) {
     specs: [...new Set(route.pathways.flatMap((p) => p.specs))],
     registryRecordReview: [...new Set(route.pathways.map((p) => p.recordReview))],
     registryMappingReview: [...new Set(route.pathways.map((p) => p.mappingReview))],
-    sourceUrls,
+    sourceNotes: [...new Set(route.pathways.flatMap((p) => (p.sourceNote ? [p.sourceNote] : [])))],
+    // Registry sources are owned by lib/curricula/registry.ts. Profile prose
+    // may carry additional research evidence, but it must not be the source of
+    // the machine-readable registry URL list: hand-written profiles drift, and
+    // scraping URLs out of Markdown also truncates URLs containing parentheses.
+    sourceUrls: [...new Set(route.pathways.flatMap((p) => p.sources))],
     updated: fields.updated ?? "unknown",
   });
 }
 
 if (CHECK) {
   if (countries.length !== codes.length) problems.push(`expected ${codes.length} profiles, found ${countries.length}`);
+  // The registry owns source URLs. Check the committed state against it so a
+  // hand edit or an old generator cannot silently reintroduce a stale URL.
+  try {
+    const committed = JSON.parse(fs.readFileSync(STATE, "utf8"));
+    const expected = [...new Set(routes.values().flatMap((r) => r.pathways.flatMap((p) => p.sources)))].sort();
+    const actual = [...new Set(committed.countries.flatMap((c) => c.sourceUrls))].sort();
+    if (JSON.stringify(expected) !== JSON.stringify(actual)) {
+      problems.push("COUNTRY_RESEARCH_STATE.json sourceUrls do not match the registry; run `npm run country:research`");
+    }
+  } catch (error) {
+    problems.push(`cannot check COUNTRY_RESEARCH_STATE.json: ${error.message}`);
+  }
   if (problems.length) {
     console.error("country research check failed:");
     for (const p of problems) console.error(`  - ${p}`);
@@ -329,7 +346,7 @@ if (CHECK) {
 const counts = Object.fromEntries(STATUSES.map((s) => [s, countries.filter((c) => c.status === s).length]));
 const state = {
   version: 1,
-  generatedAt: "2026-11-13",
+  generatedAt: new Date().toISOString().slice(0, 10),
   registry: {
     nationalRoutes: codes.length,
     specifications: require("../.verify/specifications.js").SPECIFICATIONS.length,
@@ -355,6 +372,10 @@ const index = `# Country research index
 > Generated from \`scripts/country-research.mjs\`. **A route is not a reviewed
 > curriculum.** ${codes.length} national routes are listed; ${counts.NOT_RESEARCHED} remain
 > \`NOT_RESEARCHED\` and contain only the registry's structural record.
+
+The all-choice view is [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md):
+${worlds.WORLD_COUNTRIES.length} choices, including the ${worlds.WORLD_COUNTRIES.length - codes.length} with no
+national route. It is generated and checked separately.
 
 The review ladder is deliberately separate from the curriculum registry's
 \`mapped / researched / reviewed / verified\` vocabulary. A country can be

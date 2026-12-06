@@ -135,6 +135,8 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- Registry structural source (not subject-level evidence): https://www.men.gov.ma/
+- Registry structural source (not subject-level evidence): https://www.men.gov.ma/fr/%C3%A9ducation-nationale
+- Registry official-documents source: https://www.men.gov.ma/fr/documents-officiels
+- Source limitation: these pages support the cycle structure, but no standalone secondary subject syllabus or awarding-body document is readable; the curriculum claim is limited to structure.
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

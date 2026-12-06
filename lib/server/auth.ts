@@ -20,6 +20,10 @@ import type { Account, AccountRole, ProfileState, PublicAccount } from "../types
 // deployment whose store is not the file store, two writers for the same file is
 // one learner's identity in two places.
 import { activeStorage } from "./storage-file";
+// THE ONE CREDENTIAL COMPARISON. `===` on a capability is a prefix-timing
+// oracle in principle; the central guard already compares in constant time and
+// this door must not hold a second, weaker copy of that rule.
+import { secretEquals } from "./capability";
 // The credential's SHAPE is pure and lives on its own (lib/recovery-code.ts): the
 // alphabet, the grouping, the lookup key and the 79-bit length are all facts a test
 // can check without an account. What this module adds is the hashing and the
@@ -494,7 +498,7 @@ export async function authorisedProfile(
     const session = await resolveKioskSession(secret);
     if (session && session.profileId === id) return state;
   }
-  return secret && secret === state.secret ? state : null;
+  return secret && secretEquals(secret, state.secret) ? state : null;
 }
 
 /** What every auth route answers with: who you are, your learner profile, and

@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: br-enem
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Brazil (BR)
@@ -19,14 +19,16 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-Registry record: **Brazil · Fundamental/Médio**.
+Registry record: **Brazil · Ensino Fundamental/Médio**.
 
-- School years: 6º ano, 7º ano, 8º ano, 9º ano, 1º médio, 2º médio, 3º médio
-- Qualification(s): No qualification recorded
-- Awarding body/bodies: INEP / ENEM
+- School years: 6º ano, 7º ano, 8º ano, 9º ano, 1ª série (médio), 2ª série (médio), 3ª série (médio)
+- Qualification(s): Certificado de Ensino Médio
+- Awarding body/bodies: MEC / BNCC; INEP / ENEM
 - OpenMind specification(s): br-enem
-- Registry structural review: `mapped`
+- Registry structural review: `researched`
 - Registry concept-mapping review: `mapped`
+
+6º–9º ano is Ensino Fundamental II; 1ª–3ª série is Ensino Médio. ENEM is university entrance and can also certify Ensino Médio for eligible candidates; it is not itself the diploma.
 
 The year list is the registry's structural record. It does not establish the
 actual age range, phase boundaries, vocational routes, non-formal routes or
@@ -38,8 +40,7 @@ Not yet collected. A ministry homepage is not a subject syllabus.
 
 ## 3. Examinations
 
-Registry record only: No qualification recorded. Examination format, papers, tiers and practical
-requirements have not been reviewed.
+Registry record only: Certificado de Ensino Médio. Awarding body/bodies: MEC / BNCC; INEP / ENEM. Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 
@@ -135,6 +136,6 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- No country-specific source has been collected. The only record is the OpenMind curriculum registry.
+- No country-specific research source has been collected. The registry's structural sources are listed in [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md); they are not subject-level research and do not establish a reviewed concept mapping.
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

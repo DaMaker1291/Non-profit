@@ -104,6 +104,21 @@ export const MATHS_ROUNDING: AuthoredLesson = {
       notation: "40 — 45 — 47 — 50",
       caption:
         "Forty-seven is three from fifty and seven from forty, so it rounds to fifty. The halfway point at forty-five is what the 5 rule refers to.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: 40,
+          max: 50,
+          ticks: [{ value: 45, label: "45 halfway" }],
+          marks: [
+            { value: 40, label: "40", tone: "muted" },
+            { value: 47, label: "47" },
+            { value: 50, label: "50", tone: "muted" },
+          ],
+        },
+        caption:
+          "47 sits three steps from 50 and seven from 40, and the tick at 45 marks the halfway boundary the rule names. Because 47 lies to the right of that boundary it rounds up to 50, not down to 40; the distances to each end are what make the choice.",
+      },
     },
     {
       id: "r3",

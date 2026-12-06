@@ -104,6 +104,23 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
       notation: "15% of 40 = 6",
       caption:
         "Fifteen squares out of a hundred is fifteen hundredths; applied to forty, each square is worth 0.4 of the amount, and fifteen of them make 6.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: 0,
+          max: 40,
+          ticks: [
+            { value: 0, label: "0" },
+            { value: 10, label: "10" },
+            { value: 20, label: "20" },
+            { value: 30, label: "30" },
+            { value: 40, label: "40" },
+          ],
+          marks: [{ value: 6, label: "6 = 15% of 40" }],
+        },
+        caption:
+          "Six is fifteen hundredths of the way from 0 to 40, which is why 6 is 15% of 40. The ticks divide the whole into four parts of ten, so 6 lies between the 0 and 10 ticks, a little past halfway along the first part; the hundred-square grid shades the same share.",
+      },
     },
     {
       id: "r2",

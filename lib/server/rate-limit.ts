@@ -165,6 +165,37 @@ export const DIAGNOSTIC_PER_LEARNER: LimitPolicy = { max: 200, windowMs: 5 * 60_
  *  search; a successful join clears the bucket. */
 export const JOIN_PER_LEARNER: LimitPolicy = { max: 20, windowMs: 10 * 60_000, mode: "hard" };
 
+/** Profile creation, per process. A profile is an unauthenticated record and
+ *  each creation rewrites `profiles.json`, so an unbounded loop is both a disk
+ *  and a CPU amplifier (the rewrite is O(records)).
+ *
+ *  HARD, unlike the sign-in bounds. The distinction in the header above is about
+ *  denying someone their OWN account; creating a NEW record is the one action
+ *  where "no" cannot lock anybody out, because the record does not exist yet.
+ *  The ceiling is sized for a real rollout — a school enrolling three classes at
+ *  once — not for a script, and the counter is spent SYNCHRONOUSLY before the
+ *  record is built, so simultaneous requests cannot race past it. */
+export const PROFILE_CREATE_PER_PROCESS: LimitPolicy = { max: 300, windowMs: 60_000, mode: "hard" };
+/** The same bound per source address, when a trusted proxy names it. Hard for the
+ *  same reason, and generous enough that a classroom behind one NAT is inside it:
+ *  three classes of forty-five, twice over, is under 300 in ten minutes. Without
+ *  a declared proxy there is no trustworthy address, so this key is absent and
+ *  the process bound above is the one that holds. */
+export const PROFILE_CREATE_PER_ADDRESS: LimitPolicy = { max: 300, windowMs: 10 * 60_000, mode: "hard" };
+/** Shared-pack writes per learner per ten minutes. A pack is learner-written
+ *  content held for everyone, so it is bounded like the other write doors. */
+export const PACK_WRITE_PER_LEARNER: LimitPolicy = { max: 20, windowMs: 10 * 60_000, mode: "hard" };
+/** Room messages per ROOM per five minutes. Every message can be a paid model
+ *  call (the room's tutor answers), so the bound is on the room — the resource
+ *  being spent — not on the handle, which anyone can type. */
+export const ROOM_MESSAGE_PER_ROOM: LimitPolicy = { max: 20, windowMs: 5 * 60_000, mode: "hard" };
+/** Room actions per source address, when the deployment names one. Soft, for the
+ *  same classroom reason as profile creation. */
+export const ROOM_ACTION_PER_ADDRESS: LimitPolicy = { max: 120, windowMs: 10 * 60_000, mode: "soft" };
+
+/** The fixed key profile creation is counted against. */
+export const PROFILE_CREATE_PROCESS_KEY = "profile:create:process:all";
+
 /** The fixed key the AI process bound is counted against. */
 export const AI_PROCESS_KEY = "ai:process:all";
 

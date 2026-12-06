@@ -287,7 +287,7 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       ],
       code: {
         starterCode:
-          "total = 0\nfor n in range(2, 10, 2):\n    total = total + n\nprint(total)",
+          "total = 0\nfor n in range(2, 11, 2):\n    total = total + n\nprint(total)",
         tests: [{ name: "the total includes 10", expectedStdout: "30" }],
       },
     },

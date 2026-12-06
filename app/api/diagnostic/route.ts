@@ -234,7 +234,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         // One clock for the whole sitting: the event and the model the ledger
         // projects from it carry the SAME stamp, so a replay reproduces the fold.
         const at = Date.now();
-        const result = buildResult(session);
+        const result = buildResult(session, true);
         state.diagnostics[resultKey] = result;
         const sitting: EvidenceEvent = {
           type: "diagnostic_completed",

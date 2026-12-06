@@ -132,14 +132,15 @@ export default function TryConceptPage() {
           needs a door to the teaching BEFORE the question, not only after a
           wrong answer; the lesson is where the worked example and practice
           live. */}
-      <Link className="btn ghost" href={`/learn/${c.subject}/${c.id}`} style={{ marginTop: 12 }}>
+      <Link className="btn ghost" href={`/concepts/${c.id}`} style={{ marginTop: 12 }}>
         {t("try.learnMore")} →
       </Link>
       {q && (
         <div className="card" style={{ marginTop: 16 }}>
-          <div className="qprompt">
+          <div className="qprompt" lang="en" dir="ltr">
             <PromptText text={q.prompt} figure={q.figure} />
-            <SpeakButton text={q.prompt} />
+            {/* The bank is English, so the voice is: see SpeakButton. */}
+            <SpeakButton text={q.prompt} lang="en" fallback />
           </div>
           {/* Somewhere to work, before the place to answer. It never leaves the
               browser (components/work-sheet.tsx) and the sheet says so. */}
@@ -186,7 +187,7 @@ export default function TryConceptPage() {
               onSubmit={(given) => void submit({ pairAnswer: given })}
             />
           ) : (
-            <div className="choices">
+            <div className="choices" lang="en" dir="ltr">
               {q.choices.map((ch, i) => {
                 // NO VERDICT UNTIL THE SERVER GIVES ONE. `picked` records what
                 // the learner chose; it is not evidence the choice was wrong.
@@ -234,9 +235,9 @@ export default function TryConceptPage() {
       {correct !== null && (
         <div className="actions" style={{ marginTop: 18 }}>
           {correct ? (
-            <Link className="btn" href={`/learn/${c.subject}/${c.id}`}>{t("try.learnMore")} →</Link>
+            <Link className="btn" href={`/concepts/${c.id}`}>{t("try.learnMore")} →</Link>
           ) : (
-            <Link className="btn" href={`/learn/${c.subject}/${c.id}`}>{t("try.fixIt")} →</Link>
+            <Link className="btn" href={`/concepts/${c.id}`}>{t("try.fixIt")} →</Link>
           )}
           <button className="btn ghost" onClick={() => void load()}>{t("try.again")}</button>
         </div>

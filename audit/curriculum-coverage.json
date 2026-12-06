@@ -10,14 +10,14 @@
     "nationalSpecifications": 89,
     "internationalSpecifications": 2,
     "independentSpecifications": 1,
-    "pathsWithNoSource": 18,
+    "pathsWithNoSource": 6,
     "reviewedMappings": 0,
     "verifiedPathways": 0,
     "curriculumStages": 5,
     "stagesWithoutQualification": 4,
     "stageYears": 14,
     "validUnmappedPathwayRows": 68,
-    "mappedCurriculumRows": 2377,
+    "mappedCurriculumRows": 2342,
     "authoredLessonConcepts": 24,
     "educatorValidatedConcepts": 0,
     "lessonPlans": 136,
@@ -56,7 +56,7 @@
       "nationalPathways": [
         {
           "id": "us-national",
-          "name": "United States · Middle/High School",
+          "name": "United States · Middle/High School (state-based)",
           "years": [
             "Grade 6",
             "Grade 7",
@@ -74,17 +74,14 @@
           ],
           "recordReview": "mapped",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.corestandards.org/Math/",
+            "https://apstudents.collegeboard.org/courses/ap-calculus-ab",
+            "https://satsuite.collegeboard.org/sat/whats-on-the-test"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -93,7 +90,7 @@
         "us-ap"
       ],
       "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "GB",
@@ -122,18 +119,12 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives"
+            "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+            "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -141,7 +132,7 @@
         "uk-alevel"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "IE",
@@ -155,7 +146,7 @@
             "1st Year",
             "2nd Year",
             "3rd Year",
-            "4th Year",
+            "Transition Year",
             "5th Year",
             "6th Year"
           ],
@@ -163,27 +154,22 @@
           "specificationIds": [
             "ie-junior"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.curriculumonline.ie/junior-cycle",
+            "https://www.curriculumonline.ie/senior-cycle"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ie-junior"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "IN",
@@ -208,18 +194,16 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf"
+            "https://cbseacademic.nic.in/curriculum_2026.html",
+            "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf",
+            "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Curriculum_SrSec_2025-26.pdf",
+            "https://cisce.org/icse-publications/",
+            "https://cisce.org/wp-content/uploads/2026/11/ICSE-Year-2027-Examination-Timetable-and-Instructions-to-Candidates.pdf",
+            "https://cisce.org/wp-content/uploads/2026/11/ISC-Year-2027-Examination_Timetable-and-Instructions-to-Candidates.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -227,7 +211,7 @@
         "in-icse"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 6
     },
     {
       "countryCode": "NG",
@@ -249,27 +233,23 @@
           "specificationIds": [
             "ng-waec"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.nerdc.gov.ng/content_manager/curriculum.html",
+            "https://nerdc.gov.ng/content_manager/new_senior_curriculum_home.html",
+            "https://waecnigeria.org/node/102"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ng-waec"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "KE",
@@ -278,7 +258,7 @@
       "nationalPathways": [
         {
           "id": "ke-national",
-          "name": "Kenya · Secondary",
+          "name": "Kenya · 8-4-4 Secondary (teach-out to 2027)",
           "years": [
             "Form 1",
             "Form 2",
@@ -289,27 +269,22 @@
           "specificationIds": [
             "ke-kcse"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.knec.ac.ke/services/school-exams/k-c-s-e/",
+            "https://www.knec.ac.ke/wp-content/uploads/2026/06/GUIDELINES-ON-ADMINISTRATION-OF-THE-2026-KCSE-QUALIFYING-TEST.pdf"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ke-kcse"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "ZA",
@@ -318,7 +293,7 @@
       "nationalPathways": [
         {
           "id": "za-national",
-          "name": "South Africa · Senior/FET",
+          "name": "South Africa · Senior Phase (GET) / FET",
           "years": [
             "Grade 8",
             "Grade 9",
@@ -330,27 +305,22 @@
           "specificationIds": [
             "za-nsc"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICS%20_%20GR%2010-12%20_%20Web_1133.pdf",
+            "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFET.aspx"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "za-nsc"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "GH",
@@ -359,7 +329,7 @@
       "nationalPathways": [
         {
           "id": "gh-national",
-          "name": "Ghana · JHS/SHS",
+          "name": "Ghana · JHS (basic) / SHS (secondary)",
           "years": [
             "JHS 1",
             "JHS 2",
@@ -372,27 +342,23 @@
           "specificationIds": [
             "gh-wassce"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://nacca.gov.gh/secondary-education-curriculum",
+            "https://waecgh.org/home/bece-school/",
+            "https://waecgh.org/home/wassce-school/"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "gh-wassce"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "TZ",
@@ -401,7 +367,7 @@
       "nationalPathways": [
         {
           "id": "tz-national",
-          "name": "Tanzania · Secondary",
+          "name": "Tanzania · Ordinary Secondary (Form 1–4)",
           "years": [
             "Form 1",
             "Form 2",
@@ -412,27 +378,22 @@
           "specificationIds": [
             "tz-csee"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.tie.go.tz/uploads/documents/sw-1727256902-MATHEMATICS%20SYLLABUS%20-%20O%20level%20final.pdf",
+            "https://www.necta.go.tz/pages/csee"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "tz-csee"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "UG",
@@ -441,7 +402,7 @@
       "nationalPathways": [
         {
           "id": "ug-national",
-          "name": "Uganda · Secondary",
+          "name": "Uganda · Lower Secondary (S1–S4)",
           "years": [
             "S1",
             "S2",
@@ -452,27 +413,22 @@
           "specificationIds": [
             "ug-uce"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://ncdc.go.ug/wp-content/uploads/2024/03/Curriculum_Framework.pdf",
+            "https://uneb.ac.ug/abridged-curricula-from-ncdc-lower-secondary/"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ug-uce"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "ET",
@@ -495,26 +451,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.moe.gov.et/"
+            "https://moe.gov.et/storage/Books/Curriculum%20Framework%20for%20Ethiopian%20Education%20(KG%20%E2%80%93%20Grade%2012).pdf",
+            "https://moe.gov.et/resources/files/335/download"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "et-esslce"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "EG",
@@ -537,19 +486,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moe.gov.eg/"
+            "https://moe.gov.eg/en/examination-paper-for-general-education-general-secondary-stage/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -579,30 +520,23 @@
             "ma-college",
             "ma-bac"
           ],
-          "recordReview": "researched",
+          "recordReview": "mapped",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.men.gov.ma/"
+            "https://www.men.gov.ma/fr/%C3%A9ducation-nationale",
+            "https://www.men.gov.ma/fr/documents-officiels"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ma-college",
         "ma-bac"
       ],
-      "recordReview": "researched",
-      "sourcesOnFile": 1
+      "recordReview": "mapped",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "PK",
@@ -611,11 +545,8 @@
       "nationalPathways": [
         {
           "id": "pk-national",
-          "name": "Pakistan · Secondary",
+          "name": "Pakistan · Secondary (Classes IX–X)",
           "years": [
-            "Class 6",
-            "Class 7",
-            "Class 8",
             "Class 9",
             "Class 10"
           ],
@@ -623,26 +554,22 @@
           "specificationIds": [
             "pk-matric"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.fbise.edu.pk/syllabus.php",
+            "https://www.fbise.edu.pk/Syllabus/Scheme-of-Studies-SSC.pdf"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "pk-matric"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "BD",
@@ -651,7 +578,7 @@
       "nationalPathways": [
         {
           "id": "bd-national",
-          "name": "Bangladesh · Secondary",
+          "name": "Bangladesh · Secondary (Class 6–10)",
           "years": [
             "Class 6",
             "Class 7",
@@ -663,27 +590,22 @@
           "specificationIds": [
             "bd-ssc"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://nctb.cloud/teachers/curriculum/",
+            "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nctb/2024/12/3ce5065b7a324aee99b1a6343ae31303.pdf"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "bd-ssc"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "ID",
@@ -705,27 +627,21 @@
           "specificationIds": [
             "id-merdeka"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://kurikulum.kemendikdasmen.go.id/file/paparan_kurikulum.pdf"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "id-merdeka"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 1
     },
     {
       "countryCode": "PH",
@@ -747,26 +663,21 @@
           "specificationIds": [
             "ph-deped"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.deped.gov.ph/wp-content/uploads/2019/08/DO_s2019_021.pdf"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
         "int-international"
       ],
       "offeredCourses": [
         "ph-deped"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 1
     },
     {
       "countryCode": "VN",
@@ -792,26 +703,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moet.gov.vn/"
+            "https://moet.gov.vn/upload/2007219/20250814/ddba4a78cfcdd6c1f6f6715b19777b51chuong-trinh-tong-the-ctgdpt-2018.pdf",
+            "https://vqa.moet.gov.vn/uploads/news/2024_12/final-quy-che-thi-tot-nghiep-thpt.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "vn-thpt"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "BR",
@@ -820,41 +724,37 @@
       "nationalPathways": [
         {
           "id": "br-national",
-          "name": "Brazil · Fundamental/Médio",
+          "name": "Brazil · Ensino Fundamental/Médio",
           "years": [
             "6º ano",
             "7º ano",
             "8º ano",
             "9º ano",
-            "1º médio",
-            "2º médio",
-            "3º médio"
+            "1ª série (médio)",
+            "2ª série (médio)",
+            "3ª série (médio)"
           ],
           "stages": [],
           "specificationIds": [
             "br-enem"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.gov.br/mec/pt-br/cne/base-nacional-comum-curricular-bncc",
+            "https://www.gov.br/mec/pt-br/cne/bncc-2013-ensino-medio",
+            "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inep-lanca-sistema-que-emite-certificado-de-conclusao-do-ensino-medio"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "br-enem"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "MX",
@@ -873,27 +773,23 @@
           "specificationIds": [
             "mx-sep"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%206-2025.pdf",
+            "https://www.gob.mx/sep/acciones-y-programas/secundaria-programas-de-estudio",
+            "https://dgair.sep.gob.mx/ce/certificados_certificaciones"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "mx-sep"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "CO",
@@ -918,19 +814,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.mineducacion.gov.co/"
+            "https://www.mineducacion.gov.co/portal/micrositios-preescolar-basica-y-media/Evaluacion/Evaluacion-de-estudiantes/397384:Pruebas-saber"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -946,7 +834,7 @@
       "nationalPathways": [
         {
           "id": "ar-national",
-          "name": "Argentina · Secundaria",
+          "name": "Argentina · Secundaria (5–6 years, jurisdictional)",
           "years": [
             "1º año",
             "2º año",
@@ -959,28 +847,20 @@
           "specificationIds": [
             "ar-secundaria"
           ],
-          "recordReview": "researched",
+          "recordReview": "mapped",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.argentina.gob.ar/educacion"
+            "https://www.argentina.gob.ar/sites/default/files/evaluacion_educacion_secundaria_argentina_2019.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ar-secundaria"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "sourcesOnFile": 1
     },
     {
@@ -1005,26 +885,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.gob.pe/minedu"
+            "https://www.minedu.gob.pe/curriculo",
+            "https://www.gob.pe/institucion/minedu/informes-publicaciones/6791708-programa-curricular-de-educacion-secundaria"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "pe-secundaria"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "ES",
@@ -1050,19 +923,13 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.educacionyfp.gob.es/"
+            "https://educagob.educacionfpydeportes.gob.es/ensenanzas/secundaria/informacion-general/organizacion.html",
+            "https://educagob.educacionfpydeportes.gob.es/ensenanzas/bachillerato/informacion-general/organizacion.html",
+            "https://www.educacionfpydeportes.gob.es/biblioteca-central/blog/2024/julio/nueva-prueba-acceso-universidad.html"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1070,7 +937,7 @@
         "es-bachillerato"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "FR",
@@ -1097,18 +964,12 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.education.gouv.fr/"
+            "https://www.education.gouv.fr/les-programmes-du-college-3203",
+            "https://www.education.gouv.fr/les-programmes-du-lycee-general-et-technologique-9812"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1116,7 +977,7 @@
         "fr-bac"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "DE",
@@ -1144,18 +1005,12 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.kmk.org/"
+            "https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/bildungsstandards.html",
+            "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/bildungswege-und-schulabschluesse/gymnasiale-oberstufe-und-abitur.html"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1163,7 +1018,7 @@
         "de-abi"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "IT",
@@ -1191,19 +1046,12 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.mim.gov.it/"
+            "https://www.mim.gov.it/scuola-secondaria-di-primo-grado",
+            "https://www.mim.gov.it/esame-di-stato-secondo-ciclo"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1211,7 +1059,7 @@
         "it-maturita"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "PL",
@@ -1237,19 +1085,12 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.gov.pl/web/edukacja"
+            "https://cke.gov.pl/egzamin-osmoklasisty/o-egzaminie",
+            "https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/o-egzaminie/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1257,7 +1098,7 @@
         "pl-matura"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "TR",
@@ -1284,26 +1125,22 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.meb.gov.tr/"
+            "https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim",
+            "https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik%20%285-8%29%20D%C3%96P.pdf",
+            "https://tut.meb.gov.tr/meb_iys_dosyalar/2025_03/07084037_mebortaogretimkurumlariyonetmeligi.pdf",
+            "https://www.osym.gov.tr/SinavGrubu/Index/2",
+            "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_08/6a72dd74c263a920303943_lgs_2026_yerlestirme_raporu_kamuoyu_0508.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "tr-yks"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 5
     },
     {
       "countryCode": "IR",
@@ -1325,29 +1162,19 @@
           "specificationIds": [
             "ir-konkur"
           ],
-          "recordReview": "researched",
+          "recordReview": "mapped",
           "mappingReview": "mapped",
-          "sourceUrls": [
-            "https://www.medu.ir/"
-          ]
+          "sourceUrls": []
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ir-konkur"
       ],
-      "recordReview": "researched",
-      "sourcesOnFile": 1
+      "recordReview": "mapped",
+      "sourcesOnFile": 0
     },
     {
       "countryCode": "AF",
@@ -1369,29 +1196,22 @@
           "specificationIds": [
             "af-baccalaureate"
           ],
-          "recordReview": "researched",
+          "recordReview": "mapped",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moe.gov.af/"
+            "https://moe.gov.af/index.php/en/node/450",
+            "https://moe.gov.af/sites/default/files/2021-04/MoE%20ENGLISH%20Annual%20Progress%20Report1399-2020.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "af-baccalaureate"
       ],
-      "recordReview": "researched",
-      "sourcesOnFile": 1
+      "recordReview": "mapped",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "CN",
@@ -1416,26 +1236,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://en.moe.gov.cn/"
+            "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
+            "https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "cn-gaokao"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "JP",
@@ -1460,26 +1273,20 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.mext.go.jp/en/"
+            "https://www.mext.go.jp/en/policy/education/elsec/title02/detail02/1373859.htm",
+            "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/1373912.html",
+            "https://www.dnc.ac.jp/kyotsu/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "jp-nyushi"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "KR",
@@ -1504,26 +1311,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.moe.go.kr/"
+            "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404&opType=N&s=moe&statusYN=W",
+            "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105756&lev=0&m=020402&s=moe"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "kr-csat"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "AU",
@@ -1545,27 +1345,23 @@
           "specificationIds": [
             "au-acara"
           ],
-          "recordReview": "mapped",
+          "recordReview": "researched",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.australiancurriculum.edu.au/curriculum-information/understand-this-learning-area/mathematics",
+            "https://www.acara.edu.au/curriculum/senior-secondary",
+            "https://www.acaca.edu.au/education/senior-secondary-certificates/"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "au-acara"
       ],
-      "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "recordReview": "researched",
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "CA",
@@ -1574,7 +1370,7 @@
       "nationalPathways": [
         {
           "id": "ca-national",
-          "name": "Canada · Secondary",
+          "name": "Canada · Provincial/Territorial Secondary (varies)",
           "years": [
             "Grade 7",
             "Grade 8",
@@ -1589,24 +1385,20 @@
           ],
           "recordReview": "mapped",
           "mappingReview": "mapped",
-          "sourceUrls": []
+          "sourceUrls": [
+            "https://www.cmec.ca/299/Education_in_Canada__An_Overview.html",
+            "https://cmec.ca/769/Updated_Student_Transfer_Guide.html"
+          ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ca-provincial"
       ],
       "recordReview": "mapped",
-      "sourcesOnFile": 0
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "UA",
@@ -1628,29 +1420,19 @@
           "specificationIds": [
             "ua-nmt"
           ],
-          "recordReview": "researched",
+          "recordReview": "mapped",
           "mappingReview": "mapped",
-          "sourceUrls": [
-            "https://mon.gov.ua/"
-          ]
+          "sourceUrls": []
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ua-nmt"
       ],
-      "recordReview": "researched",
-      "sourcesOnFile": 1
+      "recordReview": "mapped",
+      "sourcesOnFile": 0
     },
     {
       "countryCode": "RW",
@@ -1676,19 +1458,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.nesa.gov.rw/"
+            "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Ressources/Assessment_Standards_and_Guidelines/2025-2026_End_of_Term_II_Assessment_Standards_P1_-_S6_GE_PE_TSS/O_L_AS_Term_II_2025-2026_V2_Signed.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1717,29 +1491,22 @@
           "specificationIds": [
             "zm-school-certificate"
           ],
-          "recordReview": "researched",
+          "recordReview": "mapped",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.exams-council.org.zm/"
+            "https://library.cdcrepository.info/general-resource.php?id=1",
+            "https://www.exams-council.org.zm/grade-12/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "zm-school-certificate"
       ],
-      "recordReview": "researched",
-      "sourcesOnFile": 1
+      "recordReview": "mapped",
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "ZW",
@@ -1765,19 +1532,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.zimsec.co.zw/"
+            "https://www5.zimsec.co.zw/syllabi/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1808,19 +1567,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.maneb.edu.mw/"
+            "https://mie.edu.mw/download/curriculum-and-assessment-framework-for-schools-and-colleges-in-malawi-july-2025/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1853,19 +1604,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.education.gouv.ml/"
+            "https://dg-enseignementsup.ml/wp-content/uploads/2022/09/mali-prodec2_2019-2028-2.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -1898,26 +1641,20 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.education.gouv.sn/"
+            "https://www.education.sn/organisation/direction-de-lenseignement-moyen-secondaire-general-demsg",
+            "https://education.sn/posts/message-du-ministre-de-leducation-nationale-du-senegal-aux-candidats-du-bfem",
+            "https://officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "sn-bac"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "CI",
@@ -1943,26 +1680,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.men-deco.org/"
+            "https://www.education.gouv.ci/index.php/Reseaux/enseignement",
+            "https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ci-bac"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "CM",
@@ -1991,6 +1721,7 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
+            "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
             "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en"
           ]
         },
@@ -2015,19 +1746,12 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
+            "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
             "https://www.minesec.gov.cm/web/index.php/fr/systeme-educatif/offre-de-formation/sous-systeme-francophone"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2038,7 +1762,7 @@
         "cm-bac"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 2
+      "sourcesOnFile": 4
     },
     {
       "countryCode": "NE",
@@ -2064,26 +1788,20 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.education.gouv.ne/"
+            "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~2.PDF",
+            "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~1.PDF",
+            "https://portail.education.gouv.ne/wp-content/uploads/2026/10/Document-de-Programmation-pluriannuelle-des-depenses-DPPD-2023-2025.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ne-bac"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "BF",
@@ -2109,26 +1827,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.meb.gov.bf/"
+            "https://www.fasoeducation.bf/espace_enseignants/reforme_curriculaire/curricula_postprimaire/eps/curricula_eps_3e.pdf",
+            "https://fasoeducation.bf/espace-eleves/secondaire/secondaire-general/cours-terminale-generale.html"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "bf-bac"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "SO",
@@ -2148,29 +1859,19 @@
           "specificationIds": [
             "so-form-4"
           ],
-          "recordReview": "researched",
+          "recordReview": "mapped",
           "mappingReview": "mapped",
-          "sourceUrls": [
-            "https://moe.gov.so/"
-          ]
+          "sourceUrls": []
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "so-form-4"
       ],
-      "recordReview": "researched",
-      "sourcesOnFile": 1
+      "recordReview": "mapped",
+      "sourcesOnFile": 0
     },
     {
       "countryCode": "SD",
@@ -2192,19 +1893,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moe.gov.sd/"
+            "https://gmoe.gov.sd/?page_id=134"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2233,29 +1926,19 @@
           "specificationIds": [
             "ye-general-secondary"
           ],
-          "recordReview": "researched",
+          "recordReview": "mapped",
           "mappingReview": "mapped",
-          "sourceUrls": [
-            "https://moe.gov.ye/"
-          ]
+          "sourceUrls": []
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "ye-general-secondary"
       ],
-      "recordReview": "researched",
-      "sourcesOnFile": 1
+      "recordReview": "mapped",
+      "sourcesOnFile": 0
     },
     {
       "countryCode": "IQ",
@@ -2280,26 +1963,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moe.gov.iq/"
+            "https://unesdoc.unesco.org/ark:/48223/pf0000219551",
+            "https://ur.gov.iq/index/show-eservice/50532/10034/cat"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "iq-preparatory"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "SY",
@@ -2324,26 +2000,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moe.gov.sy/"
+            "https://curricula.moed.gov.sy/classes/",
+            "https://moed.gov.sy/decisions/237"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "sy-baccalaureate"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "JO",
@@ -2368,26 +2037,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moe.gov.jo/"
+            "https://moe.gov.jo/en/Education-System-in-Jordan",
+            "https://moe.gov.jo/ar/node/17072"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "jo-tawjihi"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "LB",
@@ -2412,19 +2074,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.mehe.gov.lb/"
+            "https://www.crdp.org/sites/default/files/2021-09/National%20Student%20Learning%20Assessment%20Framework%20%28NSLAF%29.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2456,19 +2110,13 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moe.gov.np/"
+            "https://moecdc.gov.np/content/199/secondary-education-course-2079-class-9-10-part/",
+            "https://moecdc.gov.np/content/421/secondary-education-course--2078-grade-11-and",
+            "https://neb.gov.np/neb-notice-file/Notices-202610011512454018.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2476,7 +2124,7 @@
         "np-neb"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "LK",
@@ -2504,19 +2152,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://moe.gov.lk/"
+            "https://moe.gov.lk/wp-content/uploads/2026/10/Revised-National-Curriculum-Framework-for-General-Education-in-Sri-Lanka-English.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2547,26 +2187,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.moe.gov.mm/"
+            "https://www.moe.gov.mm/en/content/national-qualifications-framework-nqf",
+            "https://www.moe.gov.mm/sites/default/files/29122020_Basic_Education_Draft_NESP_2021-2030.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "mm-matriculation"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "KH",
@@ -2591,26 +2224,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.moeys.gov.kh/"
+            "https://moeys.gov.kh/storage/uploads/documents/65bcc1a4d6ae8.pdf",
+            "https://oer.moeys.gov.kh/2015/10/curricula-upper-secondary-education.html"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "kh-baccalaureate"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "LA",
@@ -2636,19 +2262,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.moes.gov.la/"
+            "https://deqa.edu.la/en/portfolio/lnc_upper_secondary/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2681,26 +2299,20 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://meds.gov.mn/"
+            "https://moe.gov.mn/curriculum-suuri",
+            "https://moe.gov.mn/curriculum-buren-dund",
+            "https://eec.mn/pages/esh-2026-manual"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "mn-eesh"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "KZ",
@@ -2724,26 +2336,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.gov.kz/memleket/entities/edu"
+            "https://www.gov.kz/article/128171?lang=en",
+            "https://www.gov.kz/org/kdso/documents/details/348275?lang=ru"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "kz-unt"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "UZ",
@@ -2769,26 +2374,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://uzedu.uz/"
+            "https://api-portal.gov.uz/uploads/9/2025/04/16/dbdbf4af-e05f-82e0-27b1-db3c23c88c6a_media_.pdf",
+            "https://api-portal.gov.uz/uploads/9/2026/04/16/86b4035d-0e4e-a916-90bf-150813039b2a_media_.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "uz-entrance"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "HT",
@@ -2799,10 +2397,6 @@
           "id": "ht-national",
           "name": "Haïti · Collège / Lycée",
           "years": [
-            "7e AF",
-            "6e AF",
-            "5e AF",
-            "4e AF",
             "3e AF",
             "Seconde",
             "Rhéto",
@@ -2815,19 +2409,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.menfp.gouv.ht/"
+            "https://docs.haitidocs.org/menfp-2024-cadre-orientation-curriculaire.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2859,26 +2445,19 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.minedu.gob.bo/"
+            "https://www.minedu.gob.bo/files/documentos-normativos/VER/2023/resoluciones/RM_0912-2023000001.pdf",
+            "https://www.minedu.gob.bo/files/publicaciones/minedu/ABC_de_la_Currcula_2023_compressed.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
         "bo-bachillerato"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 1
+      "sourcesOnFile": 2
     },
     {
       "countryCode": "EC",
@@ -2903,19 +2482,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://educacion.gob.ec/"
+            "https://educacion.gob.ec/bachillerato-general/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2949,20 +2520,12 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.mineduc.gob.gt/",
+            "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb",
             "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -2993,19 +2556,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://se.gob.hn/"
+            "https://www.se.gob.hn/media/files/basica/cnb.pdf"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3036,19 +2591,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.mined.gob.ni/"
+            "https://www.mined.gob.ni/educacion-secundaria"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3079,19 +2626,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.mined.gob.sv/"
+            "https://www.mined.gob.sv/programas-de-estudio"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3123,19 +2662,11 @@
           "recordReview": "researched",
           "mappingReview": "mapped",
           "sourceUrls": [
-            "https://www.ministeriodeeducacion.gob.do/"
+            "https://ministeriodeeducacion.gob.do/sobre-nosotros/areas-institucionales/direccion-general-de-curriculo/diseno-curricular"
           ]
         }
       ],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3150,14 +2681,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3174,14 +2697,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3198,14 +2713,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3222,14 +2729,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3246,14 +2745,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3270,14 +2761,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3294,14 +2777,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3318,14 +2793,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3342,14 +2809,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3366,14 +2825,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3390,14 +2841,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3414,14 +2857,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3438,14 +2873,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3462,14 +2889,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3486,14 +2905,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3510,14 +2921,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3534,14 +2937,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3558,14 +2953,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3582,14 +2969,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3606,14 +2985,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3630,14 +3001,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3654,14 +3017,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3678,14 +3033,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3702,14 +3049,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3726,14 +3065,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3750,14 +3081,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3774,14 +3097,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3798,14 +3113,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3822,14 +3129,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3846,14 +3145,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3870,14 +3161,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3894,14 +3177,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3918,14 +3193,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3942,14 +3209,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3966,14 +3225,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -3990,14 +3241,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4014,14 +3257,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4038,14 +3273,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4062,14 +3289,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4086,14 +3305,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4110,14 +3321,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4134,14 +3337,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4158,14 +3353,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4182,14 +3369,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4206,14 +3385,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4230,14 +3401,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4254,14 +3417,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4278,14 +3433,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4302,14 +3449,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4326,14 +3465,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4350,14 +3481,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4374,14 +3497,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4398,14 +3513,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4422,14 +3529,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4446,14 +3545,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4470,14 +3561,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4494,14 +3577,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4518,14 +3593,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4542,14 +3609,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4566,14 +3625,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4590,14 +3641,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4614,14 +3657,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4638,14 +3673,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4662,14 +3689,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4686,14 +3705,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4710,14 +3721,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4734,14 +3737,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4758,14 +3753,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4782,14 +3769,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4806,14 +3785,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4830,14 +3801,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4854,14 +3817,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4878,14 +3833,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4902,14 +3849,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4926,14 +3865,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4950,14 +3881,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4974,14 +3897,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -4998,14 +3913,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5022,14 +3929,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5046,14 +3945,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5070,14 +3961,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5094,14 +3977,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5118,14 +3993,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5142,14 +4009,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5166,14 +4025,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5190,14 +4041,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5214,14 +4057,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5238,14 +4073,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5262,14 +4089,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5286,14 +4105,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5310,14 +4121,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5334,14 +4137,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5358,14 +4153,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5382,14 +4169,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5406,14 +4185,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5430,14 +4201,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5454,14 +4217,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5478,14 +4233,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5502,14 +4249,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5526,14 +4265,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5550,14 +4281,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5574,14 +4297,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5598,14 +4313,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5622,14 +4329,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5646,14 +4345,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5670,14 +4361,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5694,14 +4377,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5718,14 +4393,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5742,14 +4409,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5766,14 +4425,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5790,14 +4441,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5814,14 +4457,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5838,14 +4473,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5862,14 +4489,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5886,14 +4505,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5910,14 +4521,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5934,14 +4537,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5958,14 +4553,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -5982,14 +4569,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6006,14 +4585,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6030,14 +4601,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6054,14 +4617,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6078,14 +4633,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6102,14 +4649,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6126,14 +4665,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6150,14 +4681,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6174,14 +4697,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6198,14 +4713,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6222,14 +4729,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6246,14 +4745,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6270,14 +4761,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6294,14 +4777,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6318,14 +4793,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6342,14 +4809,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6366,14 +4825,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6390,14 +4841,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6414,14 +4857,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6438,14 +4873,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6462,14 +4889,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6486,14 +4905,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6510,14 +4921,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6534,14 +4937,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6558,14 +4953,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6582,14 +4969,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6606,14 +4985,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6630,14 +5001,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6654,14 +5017,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6678,14 +5033,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6702,14 +5049,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6726,14 +5065,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6750,14 +5081,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6774,14 +5097,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6798,14 +5113,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6822,14 +5129,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6846,14 +5145,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6870,14 +5161,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6894,14 +5177,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6918,14 +5193,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6942,14 +5209,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6966,14 +5225,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -6990,14 +5241,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7014,14 +5257,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7038,14 +5273,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7062,14 +5289,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7086,14 +5305,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7110,14 +5321,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7134,14 +5337,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7158,14 +5353,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7182,14 +5369,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7206,14 +5385,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7230,14 +5401,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7281,8 +5444,7 @@
           "sourceUrls": [
             "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
             "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
-            "https://www.moe.gov.ae/En/MediaCenter/News/Pages/MoE-announces-updated-educational-streams-for-Cycle-3-students-starting-from-Academic-Year-2025%E2%80%932026.aspx",
-            "https://web.khda.gov.ae/en/Educational-Consultation-for-Parents"
+            "https://www.moe.gov.ae/en/guides/Pages/guide-to-academic-certificate-equivalency-for-private-schools2024-2025.aspx"
           ]
         }
       ],
@@ -7301,7 +5463,7 @@
         "ae-moe"
       ],
       "recordReview": "researched",
-      "sourcesOnFile": 4
+      "sourcesOnFile": 3
     },
     {
       "countryCode": "UM",
@@ -7309,14 +5471,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7333,14 +5487,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7357,14 +5503,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7381,14 +5519,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7405,14 +5535,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7429,14 +5551,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7453,14 +5567,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7477,14 +5583,6 @@
       "status": "unmapped",
       "nationalPathways": [],
       "internationalPathwayIds": [
-        "int-british",
-        "int-american",
-        "int-indian",
-        "int-pakistani",
-        "int-french",
-        "int-german",
-        "int-canadian",
-        "int-filipino",
         "int-international"
       ],
       "offeredCourses": [
@@ -7527,13 +5625,18 @@
       "pathwayType": "national",
       "years": 4,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "KCSE"
+      ],
       "specificationIds": [
         "ke-kcse"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.knec.ac.ke/services/school-exams/k-c-s-e/",
+        "https://www.knec.ac.ke/wp-content/uploads/2026/06/GUIDELINES-ON-ADMINISTRATION-OF-THE-2026-KCSE-QUALIFYING-TEST.pdf"
+      ]
     },
     {
       "id": "in-national",
@@ -7552,7 +5655,12 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf"
+        "https://cbseacademic.nic.in/curriculum_2026.html",
+        "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf",
+        "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Curriculum_SrSec_2025-26.pdf",
+        "https://cisce.org/icse-publications/",
+        "https://cisce.org/wp-content/uploads/2026/11/ICSE-Year-2027-Examination-Timetable-and-Instructions-to-Candidates.pdf",
+        "https://cisce.org/wp-content/uploads/2026/11/ISC-Year-2027-Examination_Timetable-and-Instructions-to-Candidates.pdf"
       ]
     },
     {
@@ -7561,13 +5669,18 @@
       "pathwayType": "national",
       "years": 6,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "Junior High School Certificate",
+        "Senior High School Diploma"
+      ],
       "specificationIds": [
         "ph-deped"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.deped.gov.ph/wp-content/uploads/2019/08/DO_s2019_021.pdf"
+      ]
     },
     {
       "id": "bd-national",
@@ -7575,13 +5688,18 @@
       "pathwayType": "national",
       "years": 5,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "SSC (Secondary School Certificate)"
+      ],
       "specificationIds": [
         "bd-ssc"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://nctb.cloud/teachers/curriculum/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nctb/2024/12/3ce5065b7a324aee99b1a6343ae31303.pdf"
+      ]
     },
     {
       "id": "ng-national",
@@ -7589,13 +5707,20 @@
       "pathwayType": "national",
       "years": 6,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "BECE",
+        "WASSCE/SSCE"
+      ],
       "specificationIds": [
         "ng-waec"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.nerdc.gov.ng/content_manager/curriculum.html",
+        "https://nerdc.gov.ng/content_manager/new_senior_curriculum_home.html",
+        "https://waecnigeria.org/node/102"
+      ]
     },
     {
       "id": "gh-national",
@@ -7603,13 +5728,20 @@
       "pathwayType": "national",
       "years": 6,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "BECE",
+        "WASSCE"
+      ],
       "specificationIds": [
         "gh-wassce"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://nacca.gov.gh/secondary-education-curriculum",
+        "https://waecgh.org/home/bece-school/",
+        "https://waecgh.org/home/wassce-school/"
+      ]
     },
     {
       "id": "tz-national",
@@ -7617,13 +5749,18 @@
       "pathwayType": "national",
       "years": 4,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "CSEE"
+      ],
       "specificationIds": [
         "tz-csee"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.tie.go.tz/uploads/documents/sw-1727256902-MATHEMATICS%20SYLLABUS%20-%20O%20level%20final.pdf",
+        "https://www.necta.go.tz/pages/csee"
+      ]
     },
     {
       "id": "ug-national",
@@ -7631,27 +5768,37 @@
       "pathwayType": "national",
       "years": 4,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "UCE"
+      ],
       "specificationIds": [
         "ug-uce"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://ncdc.go.ug/wp-content/uploads/2024/03/Curriculum_Framework.pdf",
+        "https://uneb.ac.ug/abridged-curricula-from-ncdc-lower-secondary/"
+      ]
     },
     {
       "id": "pk-national",
       "countryCode": "PK",
       "pathwayType": "national",
-      "years": 5,
+      "years": 2,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "SSC/Matric"
+      ],
       "specificationIds": [
         "pk-matric"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.fbise.edu.pk/syllabus.php",
+        "https://www.fbise.edu.pk/Syllabus/Scheme-of-Studies-SSC.pdf"
+      ]
     },
     {
       "id": "id-national",
@@ -7659,13 +5806,17 @@
       "pathwayType": "national",
       "years": 6,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "SMA ijazah (certificate)"
+      ],
       "specificationIds": [
         "id-merdeka"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://kurikulum.kemendikdasmen.go.id/file/paparan_kurikulum.pdf"
+      ]
     },
     {
       "id": "br-national",
@@ -7673,13 +5824,19 @@
       "pathwayType": "national",
       "years": 7,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "Certificado de Ensino Médio"
+      ],
       "specificationIds": [
         "br-enem"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.gov.br/mec/pt-br/cne/base-nacional-comum-curricular-bncc",
+        "https://www.gov.br/mec/pt-br/cne/bncc-2013-ensino-medio",
+        "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inep-lanca-sistema-que-emite-certificado-de-conclusao-do-ensino-medio"
+      ]
     },
     {
       "id": "mx-national",
@@ -7687,13 +5844,19 @@
       "pathwayType": "national",
       "years": 3,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "Certificado de Educación Secundaria"
+      ],
       "specificationIds": [
         "mx-sep"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%206-2025.pdf",
+        "https://www.gob.mx/sep/acciones-y-programas/secundaria-programas-de-estudio",
+        "https://dgair.sep.gob.mx/ce/certificados_certificaciones"
+      ]
     },
     {
       "id": "gb-national",
@@ -7714,7 +5877,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives"
+        "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+        "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics"
       ]
     },
     {
@@ -7723,13 +5887,19 @@
       "pathwayType": "national",
       "years": 6,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "Junior Cycle",
+        "Leaving Certificate"
+      ],
       "specificationIds": [
         "ie-junior"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.curriculumonline.ie/junior-cycle",
+        "https://www.curriculumonline.ie/senior-cycle"
+      ]
     },
     {
       "id": "us-national",
@@ -7745,7 +5915,11 @@
       ],
       "recordReview": "mapped",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.corestandards.org/Math/",
+        "https://apstudents.collegeboard.org/courses/ap-calculus-ab",
+        "https://satsuite.collegeboard.org/sat/whats-on-the-test"
+      ]
     },
     {
       "id": "ca-national",
@@ -7759,7 +5933,10 @@
       ],
       "recordReview": "mapped",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.cmec.ca/299/Education_in_Canada__An_Overview.html",
+        "https://cmec.ca/769/Updated_Student_Transfer_Guide.html"
+      ]
     },
     {
       "id": "au-national",
@@ -7767,13 +5944,19 @@
       "pathwayType": "national",
       "years": 6,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "Senior Secondary Certificate of Education (state/territory)"
+      ],
       "specificationIds": [
         "au-acara"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.australiancurriculum.edu.au/curriculum-information/understand-this-learning-area/mathematics",
+        "https://www.acara.edu.au/curriculum/senior-secondary",
+        "https://www.acaca.edu.au/education/senior-secondary-certificates/"
+      ]
     },
     {
       "id": "za-national",
@@ -7781,13 +5964,18 @@
       "pathwayType": "national",
       "years": 5,
       "stages": [],
-      "qualifications": [],
+      "qualifications": [
+        "National Senior Certificate (NSC)"
+      ],
       "specificationIds": [
         "za-nsc"
       ],
-      "recordReview": "mapped",
+      "recordReview": "researched",
       "mappingReview": "mapped",
-      "sourceUrls": []
+      "sourceUrls": [
+        "https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICS%20_%20GR%2010-12%20_%20Web_1133.pdf",
+        "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFET.aspx"
+      ]
     },
     {
       "id": "et-national",
@@ -7796,7 +5984,7 @@
       "years": 4,
       "stages": [],
       "qualifications": [
-        "Ethiopian School Leaving Certificate (ESSLCE)"
+        "Ethiopian General Secondary Education Certificate Examination (EGSECE)"
       ],
       "specificationIds": [
         "et-esslce"
@@ -7804,7 +5992,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.moe.gov.et/"
+        "https://moe.gov.et/storage/Books/Curriculum%20Framework%20for%20Ethiopian%20Education%20(KG%20%E2%80%93%20Grade%2012).pdf",
+        "https://moe.gov.et/resources/files/335/download"
       ]
     },
     {
@@ -7822,7 +6011,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moe.gov.eg/"
+        "https://moe.gov.eg/en/examination-paper-for-general-education-general-secondary-stage/"
       ]
     },
     {
@@ -7839,10 +6028,11 @@
         "ma-college",
         "ma-bac"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.men.gov.ma/"
+        "https://www.men.gov.ma/fr/%C3%A9ducation-nationale",
+        "https://www.men.gov.ma/fr/documents-officiels"
       ]
     },
     {
@@ -7862,7 +6052,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.nesa.gov.rw/"
+        "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Ressources/Assessment_Standards_and_Guidelines/2025-2026_End_of_Term_II_Assessment_Standards_P1_-_S6_GE_PE_TSS/O_L_AS_Term_II_2025-2026_V2_Signed.pdf"
       ]
     },
     {
@@ -7877,10 +6067,11 @@
       "specificationIds": [
         "zm-school-certificate"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.exams-council.org.zm/"
+        "https://library.cdcrepository.info/general-resource.php?id=1",
+        "https://www.exams-council.org.zm/grade-12/"
       ]
     },
     {
@@ -7900,7 +6091,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.zimsec.co.zw/"
+        "https://www5.zimsec.co.zw/syllabi/"
       ]
     },
     {
@@ -7918,7 +6109,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.maneb.edu.mw/"
+        "https://mie.edu.mw/download/curriculum-and-assessment-framework-for-schools-and-colleges-in-malawi-july-2025/"
       ]
     },
     {
@@ -7937,7 +6128,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.education.gouv.ml/"
+        "https://dg-enseignementsup.ml/wp-content/uploads/2022/09/mali-prodec2_2019-2028-2.pdf"
       ]
     },
     {
@@ -7956,7 +6147,9 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.education.gouv.sn/"
+        "https://www.education.sn/organisation/direction-de-lenseignement-moyen-secondaire-general-demsg",
+        "https://education.sn/posts/message-du-ministre-de-leducation-nationale-du-senegal-aux-candidats-du-bfem",
+        "https://officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf"
       ]
     },
     {
@@ -7975,7 +6168,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.men-deco.org/"
+        "https://www.education.gouv.ci/index.php/Reseaux/enseignement",
+        "https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/"
       ]
     },
     {
@@ -7994,7 +6188,9 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.education.gouv.ne/"
+        "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~2.PDF",
+        "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~1.PDF",
+        "https://portail.education.gouv.ne/wp-content/uploads/2026/10/Document-de-Programmation-pluriannuelle-des-depenses-DPPD-2023-2025.pdf"
       ]
     },
     {
@@ -8013,7 +6209,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.meb.gov.bf/"
+        "https://www.fasoeducation.bf/espace_enseignants/reforme_curriculaire/curricula_postprimaire/eps/curricula_eps_3e.pdf",
+        "https://fasoeducation.bf/espace-eleves/secondaire/secondaire-general/cours-terminale-generale.html"
       ]
     },
     {
@@ -8028,11 +6225,9 @@
       "specificationIds": [
         "so-form-4"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "mappingReview": "mapped",
-      "sourceUrls": [
-        "https://moe.gov.so/"
-      ]
+      "sourceUrls": []
     },
     {
       "id": "sd-national",
@@ -8049,7 +6244,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moe.gov.sd/"
+        "https://gmoe.gov.sd/?page_id=134"
       ]
     },
     {
@@ -8067,7 +6262,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moet.gov.vn/"
+        "https://moet.gov.vn/upload/2007219/20250814/ddba4a78cfcdd6c1f6f6715b19777b51chuong-trinh-tong-the-ctgdpt-2018.pdf",
+        "https://vqa.moet.gov.vn/uploads/news/2024_12/final-quy-che-thi-tot-nghiep-thpt.pdf"
       ]
     },
     {
@@ -8086,7 +6282,11 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.meb.gov.tr/"
+        "https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim",
+        "https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik%20%285-8%29%20D%C3%96P.pdf",
+        "https://tut.meb.gov.tr/meb_iys_dosyalar/2025_03/07084037_mebortaogretimkurumlariyonetmeligi.pdf",
+        "https://www.osym.gov.tr/SinavGrubu/Index/2",
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_08/6a72dd74c263a920303943_lgs_2026_yerlestirme_raporu_kamuoyu_0508.pdf"
       ]
     },
     {
@@ -8101,11 +6301,9 @@
       "specificationIds": [
         "ir-konkur"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "mappingReview": "mapped",
-      "sourceUrls": [
-        "https://www.medu.ir/"
-      ]
+      "sourceUrls": []
     },
     {
       "id": "af-national",
@@ -8119,10 +6317,11 @@
       "specificationIds": [
         "af-baccalaureate"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moe.gov.af/"
+        "https://moe.gov.af/index.php/en/node/450",
+        "https://moe.gov.af/sites/default/files/2021-04/MoE%20ENGLISH%20Annual%20Progress%20Report1399-2020.pdf"
       ]
     },
     {
@@ -8141,7 +6340,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://en.moe.gov.cn/"
+        "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
+        "https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html"
       ]
     },
     {
@@ -8159,7 +6359,9 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.mext.go.jp/en/"
+        "https://www.mext.go.jp/en/policy/education/elsec/title02/detail02/1373859.htm",
+        "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/1373912.html",
+        "https://www.dnc.ac.jp/kyotsu/"
       ]
     },
     {
@@ -8177,7 +6379,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.moe.go.kr/"
+        "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404&opType=N&s=moe&statusYN=W",
+        "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105756&lev=0&m=020402&s=moe"
       ]
     },
     {
@@ -8192,11 +6395,9 @@
       "specificationIds": [
         "ye-general-secondary"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "mappingReview": "mapped",
-      "sourceUrls": [
-        "https://moe.gov.ye/"
-      ]
+      "sourceUrls": []
     },
     {
       "id": "iq-national",
@@ -8213,7 +6414,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moe.gov.iq/"
+        "https://unesdoc.unesco.org/ark:/48223/pf0000219551",
+        "https://ur.gov.iq/index/show-eservice/50532/10034/cat"
       ]
     },
     {
@@ -8231,7 +6433,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moe.gov.sy/"
+        "https://curricula.moed.gov.sy/classes/",
+        "https://moed.gov.sy/decisions/237"
       ]
     },
     {
@@ -8249,7 +6452,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moe.gov.jo/"
+        "https://moe.gov.jo/en/Education-System-in-Jordan",
+        "https://moe.gov.jo/ar/node/17072"
       ]
     },
     {
@@ -8267,7 +6471,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.mehe.gov.lb/"
+        "https://www.crdp.org/sites/default/files/2021-09/National%20Student%20Learning%20Assessment%20Framework%20%28NSLAF%29.pdf"
       ]
     },
     {
@@ -8287,7 +6491,9 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moe.gov.np/"
+        "https://moecdc.gov.np/content/199/secondary-education-course-2079-class-9-10-part/",
+        "https://moecdc.gov.np/content/421/secondary-education-course--2078-grade-11-and",
+        "https://neb.gov.np/neb-notice-file/Notices-202610011512454018.pdf"
       ]
     },
     {
@@ -8307,7 +6513,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://moe.gov.lk/"
+        "https://moe.gov.lk/wp-content/uploads/2026/10/Revised-National-Curriculum-Framework-for-General-Education-in-Sri-Lanka-English.pdf"
       ]
     },
     {
@@ -8325,7 +6531,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.moe.gov.mm/"
+        "https://www.moe.gov.mm/en/content/national-qualifications-framework-nqf",
+        "https://www.moe.gov.mm/sites/default/files/29122020_Basic_Education_Draft_NESP_2021-2030.pdf"
       ]
     },
     {
@@ -8343,7 +6550,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.moeys.gov.kh/"
+        "https://moeys.gov.kh/storage/uploads/documents/65bcc1a4d6ae8.pdf",
+        "https://oer.moeys.gov.kh/2015/10/curricula-upper-secondary-education.html"
       ]
     },
     {
@@ -8361,7 +6569,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.moes.gov.la/"
+        "https://deqa.edu.la/en/portfolio/lnc_upper_secondary/"
       ]
     },
     {
@@ -8379,7 +6587,9 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://meds.gov.mn/"
+        "https://moe.gov.mn/curriculum-suuri",
+        "https://moe.gov.mn/curriculum-buren-dund",
+        "https://eec.mn/pages/esh-2026-manual"
       ]
     },
     {
@@ -8397,7 +6607,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.gov.kz/memleket/entities/edu"
+        "https://www.gov.kz/article/128171?lang=en",
+        "https://www.gov.kz/org/kdso/documents/details/348275?lang=ru"
       ]
     },
     {
@@ -8415,7 +6626,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://uzedu.uz/"
+        "https://api-portal.gov.uz/uploads/9/2025/04/16/dbdbf4af-e05f-82e0-27b1-db3c23c88c6a_media_.pdf",
+        "https://api-portal.gov.uz/uploads/9/2026/04/16/86b4035d-0e4e-a916-90bf-150813039b2a_media_.pdf"
       ]
     },
     {
@@ -8435,7 +6647,9 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.educacionyfp.gob.es/"
+        "https://educagob.educacionfpydeportes.gob.es/ensenanzas/secundaria/informacion-general/organizacion.html",
+        "https://educagob.educacionfpydeportes.gob.es/ensenanzas/bachillerato/informacion-general/organizacion.html",
+        "https://www.educacionfpydeportes.gob.es/biblioteca-central/blog/2024/julio/nueva-prueba-acceso-universidad.html"
       ]
     },
     {
@@ -8455,7 +6669,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.education.gouv.fr/"
+        "https://www.education.gouv.fr/les-programmes-du-college-3203",
+        "https://www.education.gouv.fr/les-programmes-du-lycee-general-et-technologique-9812"
       ]
     },
     {
@@ -8475,7 +6690,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.kmk.org/"
+        "https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/bildungsstandards.html",
+        "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/bildungswege-und-schulabschluesse/gymnasiale-oberstufe-und-abitur.html"
       ]
     },
     {
@@ -8495,7 +6711,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.mim.gov.it/"
+        "https://www.mim.gov.it/scuola-secondaria-di-primo-grado",
+        "https://www.mim.gov.it/esame-di-stato-secondo-ciclo"
       ]
     },
     {
@@ -8515,7 +6732,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.gov.pl/web/edukacja"
+        "https://cke.gov.pl/egzamin-osmoklasisty/o-egzaminie",
+        "https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/o-egzaminie/"
       ]
     },
     {
@@ -8530,11 +6748,9 @@
       "specificationIds": [
         "ua-nmt"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "mappingReview": "mapped",
-      "sourceUrls": [
-        "https://mon.gov.ua/"
-      ]
+      "sourceUrls": []
     },
     {
       "id": "co-national",
@@ -8551,7 +6767,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.mineducacion.gov.co/"
+        "https://www.mineducacion.gov.co/portal/micrositios-preescolar-basica-y-media/Evaluacion/Evaluacion-de-estudiantes/397384:Pruebas-saber"
       ]
     },
     {
@@ -8566,10 +6782,10 @@
       "specificationIds": [
         "ar-secundaria"
       ],
-      "recordReview": "researched",
+      "recordReview": "mapped",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.argentina.gob.ar/educacion"
+        "https://www.argentina.gob.ar/sites/default/files/evaluacion_educacion_secundaria_argentina_2019.pdf"
       ]
     },
     {
@@ -8587,14 +6803,15 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.gob.pe/minedu"
+        "https://www.minedu.gob.pe/curriculo",
+        "https://www.gob.pe/institucion/minedu/informes-publicaciones/6791708-programa-curricular-de-educacion-secundaria"
       ]
     },
     {
       "id": "ht-national",
       "countryCode": "HT",
       "pathwayType": "national",
-      "years": 8,
+      "years": 4,
       "stages": [],
       "qualifications": [
         "Baccalauréat (Haïti)"
@@ -8605,7 +6822,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.menfp.gouv.ht/"
+        "https://docs.haitidocs.org/menfp-2024-cadre-orientation-curriculaire.pdf"
       ]
     },
     {
@@ -8623,7 +6840,8 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.minedu.gob.bo/"
+        "https://www.minedu.gob.bo/files/documentos-normativos/VER/2023/resoluciones/RM_0912-2023000001.pdf",
+        "https://www.minedu.gob.bo/files/publicaciones/minedu/ABC_de_la_Currcula_2023_compressed.pdf"
       ]
     },
     {
@@ -8641,7 +6859,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://educacion.gob.ec/"
+        "https://educacion.gob.ec/bachillerato-general/"
       ]
     },
     {
@@ -8662,7 +6880,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.mineduc.gob.gt/",
+        "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb",
         "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"
       ]
     },
@@ -8681,7 +6899,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://se.gob.hn/"
+        "https://www.se.gob.hn/media/files/basica/cnb.pdf"
       ]
     },
     {
@@ -8699,7 +6917,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.mined.gob.ni/"
+        "https://www.mined.gob.ni/educacion-secundaria"
       ]
     },
     {
@@ -8717,7 +6935,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.mined.gob.sv/"
+        "https://www.mined.gob.sv/programas-de-estudio"
       ]
     },
     {
@@ -8735,7 +6953,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
-        "https://www.ministeriodeeducacion.gob.do/"
+        "https://ministeriodeeducacion.gob.do/sobre-nosotros/areas-institucionales/direccion-general-de-curriculo/diseno-curricular"
       ]
     },
     {
@@ -8757,6 +6975,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
+        "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
         "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en"
       ]
     },
@@ -8779,6 +6998,7 @@
       "recordReview": "researched",
       "mappingReview": "mapped",
       "sourceUrls": [
+        "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
         "https://www.minesec.gov.cm/web/index.php/fr/systeme-educatif/offre-de-formation/sous-systeme-francophone"
       ]
     },
@@ -8799,8 +7019,7 @@
       "sourceUrls": [
         "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
         "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
-        "https://www.moe.gov.ae/En/MediaCenter/News/Pages/MoE-announces-updated-educational-streams-for-Cycle-3-students-starting-from-Academic-Year-2025%E2%80%932026.aspx",
-        "https://web.khda.gov.ae/en/Educational-Consultation-for-Parents"
+        "https://www.moe.gov.ae/en/guides/Pages/guide-to-academic-certificate-equivalency-for-private-schools2024-2025.aspx"
       ]
     },
     {
@@ -9046,7 +7265,7 @@
       "mappedRows": 0,
       "recordReview": "researched",
       "sourceUrls": [
-        "https://www.mineduc.gob.gt/"
+        "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb"
       ]
     },
     {
@@ -9073,7 +7292,7 @@
       "mappedRows": 2,
       "recordReview": "researched",
       "sourceUrls": [
-        "https://www.mineduc.gob.gt/",
+        "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb",
         "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"
       ]
     },
@@ -9098,6 +7317,7 @@
       "mappedRows": 0,
       "recordReview": "researched",
       "sourceUrls": [
+        "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
         "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en"
       ]
     },

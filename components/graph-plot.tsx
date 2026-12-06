@@ -72,11 +72,14 @@ export default function GraphPlot({
   value,
   onChange,
   label,
+  disabled = false,
 }: {
   bounds: GraphBounds;
   value: string;
   onChange: (next: string) => void;
   label: string;
+  /** A recorded attempt is one attempt; the grid locks with the verdict. */
+  disabled?: boolean;
 }) {
   const { points, line } = useMemo(() => read(value), [value]);
   const [draft, setDraft] = useState("");
@@ -93,6 +96,7 @@ export default function GraphPlot({
    *  must not move the line the learner is looking at, so the endpoints are
    *  stored in the answer instead of being recomputed from the point list. */
   const toggleLine = (on: boolean) => {
+    if (disabled) return;
     if (!on) { emit(points, null); return; }
     const candidate = line ?? definingLine(points);
     if (!candidate) { setErr("Plot at least two different points before joining them."); return; }
@@ -101,6 +105,7 @@ export default function GraphPlot({
   };
 
   const toggle = (x: number, y: number) => {
+    if (disabled) return;
     const existing = points.findIndex((p) => p.x === x && p.y === y);
     if (existing >= 0) {
       emit(points.filter((_, i) => i !== existing), line);
@@ -115,6 +120,7 @@ export default function GraphPlot({
   };
 
   const fromPointer = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (disabled) return;
     const r = e.currentTarget.getBoundingClientRect();
     const sx = ((e.clientX - r.left) / r.width) * W;
     const sy = ((e.clientY - r.top) / r.height) * H;
@@ -125,6 +131,7 @@ export default function GraphPlot({
   };
 
   const addTyped = () => {
+    if (disabled) return;
     const nums = draft.match(/-?\d+(?:\.\d+)?/g);
     if (!nums || nums.length < 2) {
       setErr("Enter a point as x,y — for example 2,3.");
@@ -159,9 +166,10 @@ export default function GraphPlot({
         role="img"
         aria-label={`${label}. A grid with x from ${bounds.xMin} to ${bounds.xMax} and y from ${bounds.yMin} to ${bounds.yMax}, with ${points.length} point${points.length === 1 ? "" : "s"} plotted.`}
         onClick={fromPointer}
+        aria-disabled={disabled || undefined}
         data-plot-points={points.length}
         data-plot-line={seg ? `${seg[0].x},${seg[0].y} ${seg[1].x},${seg[1].y}` : ""}
-        style={{ width: "100%", maxWidth: 460, height: "auto", border: "1px solid var(--rule, #e5e7eb)", borderRadius: 10, background: "var(--surface, #fff)", touchAction: "manipulation", cursor: "crosshair" }}
+        style={{ width: "100%", maxWidth: 460, height: "auto", border: "1px solid var(--rule, #e5e7eb)", borderRadius: 10, background: "var(--surface, #fff)", touchAction: "manipulation", cursor: disabled ? "not-allowed" : "crosshair", opacity: disabled ? 0.7 : 1 }}
       >
         {xs.map((x) => (
           <line key={`gx${x}`} x1={px(x, bounds)} x2={px(x, bounds)} y1={PAD} y2={H - PAD}
@@ -210,17 +218,19 @@ export default function GraphPlot({
           autoComplete="off"
           placeholder="2,3"
           value={draft}
+          disabled={disabled}
           onChange={(e) => { setDraft(e.target.value); setErr(""); }}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addTyped(); } }}
           aria-label={`${label}: add a point as x,y`}
           style={{ padding: "8px 10px", border: "1px solid var(--rule, #e5e7eb)", borderRadius: 8, width: 110 }}
         />
-        <button type="button" className="btn" onClick={addTyped}>Add point</button>
+        <button type="button" className="btn" onClick={addTyped} disabled={disabled}>Add point</button>
         <button
           type="button"
           className="btn ghost small"
           aria-pressed={!!line}
           onClick={() => toggleLine(!line)}
+          disabled={disabled}
         >
           {line ? "Line drawn — remove it" : "Join my points with a straight line"}
         </button>
@@ -234,6 +244,7 @@ export default function GraphPlot({
               <button
                 type="button"
                 onClick={() => emit(points.filter((_, j) => j !== i), line)}
+                disabled={disabled}
                 aria-label={`Remove point (${p.x}, ${p.y})`}
                 style={{ background: "none", border: "none", color: "var(--teal, #126B68)", cursor: "pointer", textDecoration: "underline", padding: 0, font: "inherit" }}
               >remove</button>

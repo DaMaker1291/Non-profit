@@ -51,7 +51,7 @@ Bangladeshi school may choose shared devices.
 
 | Requirement | Why | What is missing | Risk if skipped |
 |---|---|---|---|
-| Reconcile Kenya's route with the CBC | The registry's Form 1–4/KCSE route may not match the current CBC phase structure | Current Kenyan curriculum and assessment review | A Kenyan learner is placed on a stale route |
+| Add a current CBC senior-school route | The registry's Form 1–4/KCSE route is now explicitly the legacy 8-4-4 teach-out to 2027; current CBC learners need a separate route | Current CBC senior-school curriculum and assessment review | A CBC learner is placed on the legacy route |
 | Province/state/board routes | India, Pakistan, Nigeria and the Philippines are not single systems | Separate route records, not one national alias | One region's curriculum is imposed on another |
 | Reviewed Bengali, Chichewa, Kiswahili, Kinyarwanda, Nepali, Urdu, Filipino and Bahasa teaching content | Interface dictionaries are not teaching translations; only one French plan is translated | Bilingual subject-specialist authoring and review | The app says it teaches in a language it does not |
 | Country-specific curriculum mapping | A route record is not a syllabus mapping | Official syllabi and subject-specialist review | False coverage claims |

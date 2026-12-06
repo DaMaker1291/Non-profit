@@ -56,7 +56,16 @@ export function AccessProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setPrefs(loadPrefs());
     setSpeechOk(speechSupported());
-    setVoiceOk(hasVoiceFor(lang));
+    const check = () => setVoiceOk(hasVoiceFor(lang));
+    check();
+    // A BROWSER ANSWERS `getVoices()` EMPTY UNTIL ITS SPEECH ENGINE HAS LOADED.
+    // Chrome does exactly this on first paint, so the panel told a learner with
+    // a perfectly good voice that their language had none — a claim about their
+    // device made before the device had answered. Re-ask when the engine says
+    // it is ready, and stop asking when the language changes.
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.addEventListener("voiceschanged", check);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", check);
   }, [lang]);
 
   // The device audit runs AFTER the screen is usable, never during first paint:

@@ -135,6 +135,8 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- Registry structural source (not subject-level evidence): https://meds.gov.mn/
+- Registry structural source (not subject-level evidence): https://moe.gov.mn/curriculum-suuri
+- Registry complete-secondary curriculum source: https://moe.gov.mn/curriculum-buren-dund
+- Registry awarding-body source: https://eec.mn/pages/esh-2026-manual
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

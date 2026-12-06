@@ -79,8 +79,15 @@ const created = [];
 /** A learner, created by the profile door — the same door a device uses. */
 async function learner(handle) {
   const secret = `uiwalk-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+  // A CLASS DOES NOT ENROL A COMPLETE COURSE FOR ITS LEARNERS. The strict serve
+  // door refuses a learner with no grade and no course (`course_incomplete`),
+  // and a class whose members cannot practise produces no evidence for its
+  // teacher to review. These fixtures are the class's Year 10 GCSE Higher
+  // cohort, declared the same way a real learner declares it.
   const r = await post("/api/profile", {
-    handle, secret, country: "GB", language: "en", subjects: ["maths"], onboarded: true,
+    handle, secret, country: "GB", language: "en", grade: "Year 10",
+    subjects: ["maths"], onboarded: true,
+    subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
   });
   const id = r.body?.profile?.id;
   if (!id) throw new Error(`could not create the learner ${handle}: HTTP ${r.status}`);
@@ -152,8 +159,14 @@ async function main() {
   section("A class whose own answers contain a recurring slip");
   const teacher = await newTeacher("uiw_teacher");
   const teacherId = teacher.id;
+  // THE CLASS DECLARES THE TIER ITS WORK IS DRAWN FROM. A tiered qualification
+  // is refused by name without one (`tier_required`), so a fixture that omits
+  // it is not testing a class the product allows — it is testing the refusal.
+  // The walk's own teaching is GCSE Higher, and the class's year is the year
+  // that course serves.
   const clsRes = await postAs(teacherId, "/api/classes", {
     action: "create", name: "Walk class", subject: "maths", specificationId: "uk-gcse",
+    levelId: "higher", yearGroup: "Year 10",
   });
   const cls = clsRes.body?.cls;
   if (!cls?.id || !cls?.joinCode) throw new Error(`could not create the class: HTTP ${clsRes.status}`);
@@ -165,9 +178,19 @@ async function main() {
     students.push(id);
   }
   const [s1, s2, s3, s4] = students;
-  for (let i = 0; i < 2; i++) { await serveAnswer(s1, "negatives", false); await serveAnswer(s2, "negatives", false); }
-  await serveAnswer(s3, "negatives", true);
-  check(true, `four students joined and recorded real evidence (${handles.join(", ")}; s1/s2 both missed the same slip, s4 has no evidence)`);
+  const recorded = [];
+  for (let i = 0; i < 2; i++) {
+    recorded.push(await serveAnswer(s1, "negatives", false));
+    recorded.push(await serveAnswer(s2, "negatives", false));
+  }
+  recorded.push(await serveAnswer(s3, "negatives", true));
+  // THE FIXTURE'S PREMISE IS EVIDENCE, NOT JOINING. A 409 from the strict serve
+  // door used to be swallowed here, so the walk went on to look for a finding
+  // that could not exist and blamed the teacher's panel for the empty result.
+  check(
+    recorded.length === 5 && recorded.every(Boolean),
+    `five answers were actually recorded by four joined students (${handles.join(", ")}; s1/s2 both missed the same slip, s4 has no evidence)`,
+  );
 
   const dueISO = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const requests = [];

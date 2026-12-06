@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import { useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret, fetchProfile } from "@/lib/client";
+import { useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret, fetchProfile, useRecordedRevision } from "@/lib/client";
 import * as api from "@/lib/api/client";
 import { ApiError, answerQuestion } from "@/lib/api/client";
 import { ctitle, cblurb, mcName, mcCoaching, namesNatively } from "@/lib/content-i18n";
 import { dueLabel, fill, localeFor } from "@/lib/i18n";
 import { isNextKind, type NextAction, type NextKind } from "@/lib/next-engine";
-import { decideOne, decisionContextFrom } from "@/lib/decision";
+import { canonicalNext } from "@/lib/next-action";
 import { loadLedger, conceptKnowledge, type LedgerFetch } from "@/lib/evidence-view";
 import type { QuestionView } from "@/lib/questions";
 import { SESSION_TARGET, type SessionResult } from "@/lib/session";
@@ -29,7 +29,6 @@ import { Loading } from "@/components/states";
 import SpeakButton from "@/components/speak-button";
 import { Icon } from "@/components/icons";
 import PromptText from "@/components/prompt-text";
-import { FigureGraphic } from "@/components/question-figure";
 import { LessonMap } from "@/components/lesson-map";
 import { FractionModel } from "@/components/fraction-model";
 import { CircuitModel } from "@/components/circuit-model";
@@ -51,14 +50,14 @@ import ListenFirst from "@/components/listen-first";
 import PeerTeach from "@/components/peer-teach";
 import LessonWorkedExample from "@/components/lesson-worked-example";
 import LessonStudyTools from "@/components/lesson-study-tools";
+import LessonStudio from "@/components/lesson-studio";
+import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import LessonView from "@/components/content-platform/lesson-view";
 import { lessonDocumentFor } from "@/lib/content-platform/flagships";
 import RepairCard from "@/components/repair-card";
 import { repairFor } from "@/lib/repair";
 import { lessonVariantFor, planFor, ideaRouteFor, teachingLanguages, sectionsFor } from "@/lib/lesson-plans";
 import { INSTRUCTIONAL_STAGE_LABEL_KEYS } from "@/lib/types";
-import { videoFor, videoScopeKey } from "@/lib/lesson-media";
-import { recommendResources } from "@/lib/exact-resources";
 // THE AUTHORED LESSON, WHERE ONE EXISTS.
 //
 // lib/lessons/authored is the authored set, judged against openmind.lesson/1.0
@@ -68,6 +67,7 @@ import { recommendResources } from "@/lib/exact-resources";
 // the silent mixture the translation rule forbids.
 import { authoredLessonFor } from "@/lib/lessons/authored";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
+import { LessonPlanFigure } from "@/components/lesson-plan-figure";
 import { ProbabilitySimulation } from "@/components/probability-simulation";
 import { ProbabilityVennActivity } from "@/components/probability-venn-activity";
 import { ProbabilityTreeActivity } from "@/components/probability-tree-activity";
@@ -145,25 +145,12 @@ export default function ConceptPage() {
   // `plan.sections` is the authored shape; `sectionsFor` gives the plans that
   // predate it the same readable sequence without inventing a new body.
   const planSections = plan ? sectionsFor(plan) : [];
-  const recommendation = plan
-    ? recommendResources(conceptId, {
-        teachingLang: teachLang,
-        examLang: state?.profile.examLang,
-        dataPreference: state?.profile.dataPreference,
-        levelId: state?.profile.specLevel,
-      })
-    : null;
-  const lessonVideo = plan ? videoFor(plan) : null;
-  // A VIDEO IS OPTIONAL AND MUST MATCH THE TEACHING LANGUAGE. A learner taught
-  // in Bengali is not helped by an English lecture, and a learner who chose
-  // text-only has already said they do not want to spend data on one. The
-  // lesson above is complete without the card; suppressed video is explained,
-  // never silently missing.
-  const dataPreference = state?.profile.dataPreference ?? "balanced";
-  // The RECOMMENDER, not this page, decides whether the external video is
-  // eligible. It applies the language match and the text-only preference in one
-  // place, so the card and the reports cannot disagree about what was offered.
-  const videoAllowed = recommendation?.resources.some((r) => r.kind === "external-video") ?? false;
+  // A LESSON IS THE TEXT ON THIS PAGE. There is no external video, resource
+  // card or provider link to send the learner somewhere else: the authored
+  // teaching, worked example, diagrams and practice are the whole lesson. This
+  // keeps every lesson complete for an offline reader and stops a link from
+  // being mistaken for the teaching itself.
+
   // The authored lesson replaces the plan's teaching where it exists, and adds
   // the parts a plan cannot carry (diagnostic, misconception corrections, guided
   // practice with hints, independent assessment with marking, transfer,
@@ -172,6 +159,11 @@ export default function ConceptPage() {
   // for a language with no complete translation, so a pupil never reads English
   // teaching under a translated heading.
   const authoredLesson = authoredLessonFor(conceptId, teachLang);
+  // Derived once per lesson/language, not on every one-second session tick.
+  const studio = useMemo(
+    () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang) : null),
+    [authoredLesson, teachLang],
+  );
   /** THE CONTENT-PLATFORM DOCUMENT, WHERE ONE EXISTS. It is separate from the
    *  authored plan: a plan is prose in the existing format, while a document
    *  carries typed blocks, assessment contracts and block-level provenance.
@@ -266,6 +258,10 @@ export default function ConceptPage() {
   // Loaded lazily: the lesson renders from the model immediately, and the
   // citations arrive with the ledger.
   const [ledger, setLedger] = useState<LedgerFetch | null>(null);
+  // Every confirmed recorded write — a practice answer, a lesson check, a
+  // checkpoint item — re-reads this page's ledger. The profile arrives through
+  // the shared provider on the same signal.
+  const recorded = useRecordedRevision();
   // Work a teacher set on THIS concept, if any: the deadline a learner needs
   // while they are actually doing the work, not only on Home. Null covers
   // "none set" AND "the read failed" — this page never claims either on the
@@ -308,7 +304,17 @@ export default function ConceptPage() {
     ? (() => {
         const peers = bySubject(c.subject);
         const direct = peers.filter((x) => x.prereqs.includes(c.id));
-        if (direct.length > 0) return direct;
+        // A DEPENDENT IS NOT ALWAYS THE NEXT THING TO LEARN. `place-value` is a
+        // prerequisite of `standard-form` and `number-bases`, both several
+        // stages later, so the old rule sent a learner who had just met digits
+        // straight to standard form while addition, subtraction and decimals —
+        // the actual next ideas — were never offered. Prefer dependents at this
+        // stage or the one above; when every dependent is a leap, follow the
+        // subject's own teaching order instead. This is the forward half of
+        // "start from scratch": the first lesson has to lead to the second.
+        const cStage = c.stage ?? 0;
+        const soon = direct.filter((x) => (x.stage ?? 0) <= cStage + 1);
+        if (soon.length > 0) return soon;
         const at = peers.findIndex((x) => x.id === c.id);
         return at >= 0 ? peers.slice(at + 1, at + 3) : [];
       })()
@@ -344,8 +350,10 @@ export default function ConceptPage() {
     // changes an action's CITATIONS, never which work is next — so this stays
     // right while the fetch is in flight, and the action it reads is flagged
     // `unknown` rather than dressed up as an evidence-free decision.
+    // Through the ONE canonical door, like Home, My Evidence and /learn — a
+    // lesson result is a learner-facing recommendation, not a separate engine.
     const top = state
-      ? decideOne(decisionContextFrom(state, ledger), { tt: t, title: (cid) => ctitle(lang, cid) })
+      ? canonicalNext(state, ledger, { tt: t, title: (cid) => ctitle(lang, cid), subject })?.action
       : undefined;
     return top && top.conceptId === conceptId ? top.kind : "PRACTISE";
   }, [state, conceptId, t, lang, ledger]);
@@ -420,7 +428,7 @@ export default function ConceptPage() {
     // `withSecret` is a fresh closure each render, so it must not be a dep or
     // this fetches on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [id, recorded]);
 
   // ── The "I'm stuck" ladder: graduated scaffolding, recorded per request ──
   const [stuck, setStuck] = useState(false);
@@ -428,10 +436,20 @@ export default function ConceptPage() {
   const [hintLevel, setHintLevel] = useState(0);
   const [hintBusy, setHintBusy] = useState(false);
   const [servedAt, setServedAt] = useState(0);
+  /** The newest record read wins. Each answer starts a profile+ledger fetch;
+   *  two quick answers can resolve out of order, and the older reply must not
+   *  paint over the newer record it was sent before. `finish()` bumps the same
+   *  token, so its recomputed plan cannot be replaced by a read that started
+   *  earlier. */
+  const evidenceRead = useRef(0);
 
-  if (!c) {
+  // A CONCEPT BELONGS TO ONE SUBJECT. `/learn/maths/kinematics` used to render
+  // a Physics lesson under a Mathematics breadcrumb, and its result panel then
+  // computed the next action for the URL's subject. Refuse the mismatch rather
+  // than teaching the right lesson under the wrong course label.
+  if (!c || c.subject !== subject) {
     return (
-      <main className="container narrow" style={{ paddingTop: 48 }}>
+      <div className="container narrow" style={{ paddingTop: 48 }}>
         <p className="eyebrow"><span className="no">!</span> 404</p>
         <h1 className="visually-small">{t("learn.notFound")}</h1>
         {/* THE LABEL NAMES WHERE IT GOES. It read "Five subjects, one Knowledge
@@ -439,7 +457,7 @@ export default function ConceptPage() {
             ONE subject. A back link whose words describe a different page is a
             learner's cue to expect the wrong screen. */}
         <Link href={`/learn/${subject}`} className="btn ghost">← {t(SUBJECT_LABELS[subject])}</Link>
-      </main>
+      </div>
     );
   }
 
@@ -468,7 +486,7 @@ export default function ConceptPage() {
     ].filter((id, i, arr) => arr.indexOf(id) === i).slice(0, 3);
 
     return (
-      <main className="container narrow" style={{ paddingTop: 40 }}>
+      <div className="container narrow" style={{ paddingTop: 40 }}>
         <p className="eyebrow">{t(`subj.${c.subject}`)} · {ctitle(lang, c.id)}</p>
         <h1>{ctitle(lang, c.id)}</h1>
         <p className="lead">{cblurb(lang, c.id)}</p>
@@ -515,7 +533,7 @@ export default function ConceptPage() {
           </section>
         )}
         <Link href={`/learn/${subject}`} className="btn ghost small">← {t(SUBJECT_LABELS[subject])}</Link>
-      </main>
+      </div>
     );
   }
 
@@ -578,6 +596,18 @@ export default function ConceptPage() {
       const correct = body.correct;
       const g: Graded = { correct, explanation: body.explanation, misconceptionId: body.misconceptionId, choiceNote: body.choiceNote ?? null, answerIndex: body.answerIndex, flare: body.flare ?? null, evidence: (body.demonstrated as AnswerEvidence | undefined) ?? null };
       setGraded(g);
+      // THE RECORD IS RE-READ AS SOON AS AN ANSWER IS MARKED. The evidence
+      // panel below and every other surface read the shared profile and the
+      // ledger; before this, both stayed at their pre-answer values until a
+      // hard reload, so the page could say "not yet measured" under an answer
+      // it had just marked. The write has already happened server-side — this
+      // fetches the result, and it does not block the feedback.
+      const read = ++evidenceRead.current;
+      void Promise.all([fetchProfile(id), loadLedger(id)]).then(([fresh, led]) => {
+        if (read !== evidenceRead.current) return;
+        if (fresh) setState(fresh);
+        setLedger(led);
+      });
       // The session's own count of what it has asked; the server holds the same
       // count authoritatively (it increments on grading) and wins at finish.
       setCount((n) => n + 1);
@@ -609,11 +639,14 @@ export default function ConceptPage() {
       // shows the plan the session produced rather than the one it started with.
       // The session just wrote evidence, so the ledger is re-read rather than
       // reused: the recomputed plan has to be the one the new evidence produced.
+      // Invalidate any answer-read still in flight: this fetch is the newest
+      // record, because it happens after the session has written its result.
+      ++evidenceRead.current;
       const [fresh, led] = await Promise.all([fetchProfile(id), loadLedger(id)]);
       setLedger(led);
       if (fresh) {
         setState(fresh);
-        setNextAction(decideOne(decisionContextFrom(fresh, led), { tt: t, title: (cid) => ctitle(lang, cid) }) ?? null);
+        setNextAction(canonicalNext(fresh, led, { tt: t, title: (cid) => ctitle(lang, cid), subject })?.action ?? null);
       }
     } catch {
       setSessErr(t("sess.err"));
@@ -790,7 +823,7 @@ export default function ConceptPage() {
   const practiceStepKey = practiceStep === 4 ? "path.transfer" : practiceStep === 3 ? "path.prove" : "path.practise";
 
   return (
-    <main className="container session-page" style={{ paddingTop: 40 }}>
+    <div className="container session-page" style={{ paddingTop: 40 }}>
       {/* THE PRACTICE SCREEN DOES NOT OPEN WITH A TITLE PAGE.
 
           On a phone this block — eyebrow, H1, blurb, then the four stage chips —
@@ -834,20 +867,23 @@ export default function ConceptPage() {
           </div>
         </>
       )}
-      {/* THE CONTENT STATUS, BEFORE THE TEACHING. A learner is entitled to know
-          whether the lesson in front of them has been signed off, and for which
-          curriculum and language. The old page put a small tag at the foot, after
-          the practice door, which is too late to inform the decision to trust it. */}
-      <section className="card soft" data-content-state={pilotStatus.state} lang="en" role="note" style={{ marginBottom: 18 }}>
-        <p className="eyebrow" style={{ margin: 0 }}>Pilot content status</p>
-        <p style={{ margin: "8px 0 4px", fontWeight: 650 }}>
+      {/* THE CONTENT STATUS, ABOVE THE TEACHING BUT NOT IN FRONT OF IT.
+          A learner is entitled to know whether the lesson in front of them has
+          been signed off, and for which curriculum and language. It used to be a
+          full card with a heading, a verdict and two paragraphs — four lines of
+          caveat before the first sentence of teaching, which a learner reads as
+          the page's main claim. The same facts are now one summary line with the
+          detail behind it: the disclosure still opens, and nothing is hidden. */}
+      <details className="card soft" data-content-state={pilotStatus.state} lang="en" style={{ marginBottom: 18, padding: "10px 14px" }}>
+        <summary className="small" style={{ cursor: "pointer" }}>
+          <strong>Pilot content status:</strong>{" "}
           {pilotStatus.state === "approved-for-pilot"
-            ? "Approved for this pilot"
+            ? "approved for this pilot"
             : pilotStatus.inScope
-              ? "Pilot candidate — not yet approved"
-              : "Outside the current pilot scope"}
-        </p>
-        <p className="small muted" style={{ margin: 0 }}>{pilotStatus.reasons[0]}</p>
+              ? "pilot candidate — not yet approved"
+              : "outside the current pilot scope"}
+        </summary>
+        <p className="small muted" style={{ margin: "8px 0 0" }}>{pilotStatus.reasons[0]}</p>
         {pilotStatus.inScope && (
           <p className="small muted" style={{ margin: "6px 0 0" }}>
             This lesson is part of the proposed pilot pathway. It may be read and practised,
@@ -856,7 +892,7 @@ export default function ConceptPage() {
             assumed from the course you are enrolled in.
           </p>
         )}
-      </section>
+      </details>
 
       {/* THE AUDIENCE IS STATED BEFORE THE TEACHING, IN THE LEARNER'S LANGUAGE.
           "General" here means a base lesson with no validated instructional
@@ -948,6 +984,15 @@ export default function ConceptPage() {
         />
       )}
 
+      {/* THE SAME LESSON IN THE MODES A CHILD ACTUALLY USES. A paced, narrated
+          walkthrough, a flashcard deck built from the lesson's own questions,
+          and one quick check — before the long read, so a learner who will not
+          read four screens of prose still meets the idea. It is generated from
+          the authored lesson (lib/lesson-storyboard), not a substitute for it. */}
+      {showing === "read" && studio && (
+        <LessonStudio studio={studio} />
+      )}
+
       {/* ── STAGE ONE: READ ─────────────────────────────────────────────────
           What OpenMind knows here, the lesson, the teach-back, the traps and the
           evidence. Nothing on this stage is the session, so nothing here
@@ -999,8 +1044,13 @@ export default function ConceptPage() {
           beside each link so a learner can choose the next idea rather than
           guessing from a title. */}
       {nextSteps.length > 0 && (
-        <section className="card soft" style={{ marginBottom: 18 }} aria-label={t("learn.next")}>
-          <p className="eyebrow" style={{ margin: 0 }}>{t("learn.next")}</p>
+        <section className="card soft" style={{ marginBottom: 18 }} aria-label={t("learn.leadsTo")}>
+          {/* A MAP, NOT THE NEXT ACTION. This card used to be headed "Next" and
+              listed the course's following concepts, so a learner read it as a
+              fourth recommendation beside Home's card and the lesson's own next
+              topic. It answers "where does this lead", which is useful and is
+              not today's decision — the one next action stays canonical. */}
+          <p className="eyebrow" style={{ margin: 0 }}>{t("learn.leadsTo")}</p>
           <ul className="lesson-list">
             {nextSteps.map((n) => (
               <li key={n.id}>
@@ -1061,7 +1111,21 @@ export default function ConceptPage() {
       {plan && (
         <section className="card plan-objective" style={{ marginBottom: 18 }} aria-label={t("plan.can")}>
           <p className="eyebrow" style={{ margin: 0 }}>{t("plan.can")}</p>
-          <p className="reading lesson-lead" style={{ marginBottom: 0 }}>{plan.objective}</p>
+          {/* THE AUTHORED OBJECTIVES, ONCE. This card is the lesson's opening
+              statement; the authored block used to print its own "By the end
+              you can" heading further down the same page, which the usability
+              test read as the same section twice. The authored block now omits
+              its objectives on this page and they appear here instead — the
+              lesson's own words, not a summary of them. */}
+          {authoredLesson && authoredLesson.objectives.length > 0 ? (
+            <ul className="reading lesson-lead" style={{ margin: "10px 0 0", paddingInlineStart: 20 }}>
+              {authoredLesson.objectives.map((objective) => (
+                <li key={objective.statement} style={{ marginTop: 4 }}>{objective.statement}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="reading lesson-lead" style={{ marginBottom: 0 }}>{plan.objective}</p>
+          )}
         </section>
       )}
 
@@ -1107,14 +1171,16 @@ export default function ConceptPage() {
           sentence under it is where the point is actually stated — for a
           screen-reader user, for a greyscale print, and for the learner who
           looks at the picture and does not know what to notice. */}
-      {plan?.figure && (
-        <figure className="lesson-figure" data-figure={plan.figure.spec.kind}>
-          {/* The DRAWING only: this element is already the figure, and a figure
-              inside a figure would leave the caption belonging to one of them
-              and the other with no content of its own. */}
-          <FigureGraphic spec={plan.figure.spec} />
-          <figcaption className="small muted reading">{plan.figure.caption}</figcaption>
-        </figure>
+      {/* ONE OWNER PER KIND, NOT ONE FIGURE PER LESSON. This used to suppress
+          the plan's drawing whenever ANY authored block had one, so adding the
+          depreciation plot to financial mathematics would have removed the
+          compound-growth flow above it. The authored lesson takes over only
+          when it draws the SAME kind of picture; two different drawings teach
+          two different things, and a learner is not served by deleting one. */}
+      {plan?.figure && !authoredLesson?.representations.some((block) =>
+        block.figure?.spec.kind === plan.figure?.spec.kind
+      ) && (
+        <LessonPlanFigure spec={plan.figure.spec} caption={plan.figure.caption} />
       )}
 
       {/* EVERY LESSON SHOWS WHERE IT SITS — AFTER its own science figure. This
@@ -1129,42 +1195,6 @@ export default function ConceptPage() {
           third party can be blocked, can fail silently, and leaves a blank box
           where teaching was promised — while a link opens the source's own page
           and says whose work it is before the learner taps it. */}
-      {lessonVideo && videoAllowed && (
-        <a
-          className="lesson-video"
-          href={lessonVideo.url}
-          target="_blank"
-          rel="noreferrer noopener"
-          data-video-source={lessonVideo.source}
-          data-video-language={lessonVideo.language}
-          data-video-scope={lessonVideo.scope}
-        >
-          <span className="lesson-video-play" aria-hidden="true">▶</span>
-          <span className="lesson-video-copy">
-            <strong>{lessonVideo.title}</strong>
-            <span className="lesson-video-meta small muted">
-              {lessonVideo.source}{lessonVideo.length ? ` · ${lessonVideo.length}` : ""} · {lessonVideo.language.toUpperCase()}
-              {" · " + (lessonVideo.captions === "none"
-                ? t("lesson.videoCaptionsNone")
-                : lessonVideo.captions === "unknown"
-                  ? t("lesson.videoCaptionsUnknown")
-                  : lessonVideo.captions === "auto"
-                    ? t("lesson.videoCaptionsAuto")
-                    : t("lesson.videoCaptionsHuman"))}
-            </span>
-            <span className="lesson-video-summary small muted">{lessonVideo.summary}</span>
-            <span className="lesson-video-scope small muted">{t(videoScopeKey(lessonVideo))}</span>
-            <span className="lesson-video-note small muted">
-              {fill(t("lesson.videoOpen"), { source: lessonVideo.source })}
-            </span>
-          </span>
-        </a>
-      )}
-      {lessonVideo && !videoAllowed && (
-        <p className="note small" role="status" data-video-suppressed={dataPreference === "text" ? "text-only" : "language"}>
-          {t(dataPreference === "text" ? "lrn.textOnly" : "lrn.noExternal")}
-        </p>
-      )}
       {/* EVERY MODEL SITS IN THE SAME FRAME: what you are learning to do, a
           prediction to commit to BEFORE the interaction, the interaction, and
           what the model cannot show. The frame's content is per CONCEPT, not per
@@ -1351,7 +1381,10 @@ export default function ConceptPage() {
           })()
         )}
         <p style={{ margin: "10px 0 0" }}>
-          <SpeakButton text={plan ? [plan.intuition, ...ideaRouteFor(plan, evidence).idea].join(" ") : c.lesson} />
+          <SpeakButton
+            text={plan ? [plan.intuition, ...ideaRouteFor(plan, evidence).idea].join(" ") : c.lesson}
+            lang={taughtHere ? teachLang : "en"}
+          />
         </p>
         {(() => {
           const culture = state?.profile.examples ?? "neutral";
@@ -1429,9 +1462,14 @@ export default function ConceptPage() {
       {/* AUTHORED EXAMPLES, WHERE THE CONCEPT NEEDS MORE THAN ONE. The live
           example above comes from the bank and proves the method on a real item;
           these are written for the lesson and each step says WHY. */}
-      {plan?.workedExamples && plan.workedExamples.length > 0 && (
-        <section className="card" style={{ marginBottom: 18 }} aria-label="Worked examples">
-          <p className="eyebrow" style={{ margin: 0 }}>Worked examples</p>
+      {/* ONE SET OF WORKED EXAMPLES, NOT TWO. Every concept has both a plan
+          (possibly supplemental) and an authored lesson; the authored examples
+          carry a WHY on every move, so where that lesson exists its examples are
+          the ones rendered. The plan's list remains for a concept with no
+          authored lesson, which is the only case where it adds teaching. */}
+      {!authoredLesson && plan?.workedExamples && plan.workedExamples.length > 0 && (
+        <section className="card" style={{ marginBottom: 18 }} aria-label={t("worked.more")}>
+          <p className="eyebrow" style={{ margin: 0 }}>{t("worked.more")}</p>
           {plan.workedExamples.map((ex, i) => (
             <div key={i} style={{ marginTop: 14 }}>
               <p style={{ margin: 0, fontWeight: 650 }}>{i + 1}. {ex.prompt}</p>
@@ -1451,8 +1489,8 @@ export default function ConceptPage() {
           different explanation. A learner reading the authored lesson now sees
           the examples written for it, each step naming why the move is valid. */}
       {authoredLesson && authoredLesson.workedExamples.length > 0 && (
-        <section className="card" style={{ marginBottom: 18 }} aria-label="Worked examples">
-          <p className="eyebrow" style={{ margin: 0 }}>Worked examples</p>
+        <section className="card" style={{ marginBottom: 18 }} aria-label={t("worked.more")}>
+          <p className="eyebrow" style={{ margin: 0 }}>{t("worked.more")}</p>
           {authoredLesson.workedExamples.map((ex, i) => (
             <div key={ex.id} style={{ marginTop: 14 }}>
               <p style={{ margin: 0, fontWeight: 650 }}>{i + 1}. {ex.prompt}</p>
@@ -1476,9 +1514,12 @@ export default function ConceptPage() {
           one the learner starts and does not finish, which is where the method
           actually transfers. Only plans carry this stage, because it is the plan
           that says the concept is ready for it. */}
-      {plan && <LessonWorkedExample conceptId={conceptId} mode="guided" />}
+      {plan && !authoredLesson && <LessonWorkedExample conceptId={conceptId} mode="guided" />}
 
-      <ListenFirst lesson={plan ? [plan.intuition, ...plan.idea].join(" ") : c.lesson} />
+      <ListenFirst
+        lesson={plan ? [plan.intuition, ...plan.idea].join(" ") : c.lesson}
+        lang={taughtHere ? teachLang : "en"}
+      />
 
       {/* WHERE THIS GOES WRONG — the authored traps, then the named
           misconceptions.
@@ -1488,7 +1529,7 @@ export default function ConceptPage() {
           learner cannot see through is one they have to memorise. Both are kept:
           the names are what the evidence panel and the teacher's view refer to,
           and they are translated into every language the product ships. */}
-      {plan && plan.traps.length > 0 && (
+      {plan && !authoredLesson && plan.traps.length > 0 && (
         <section className="card soft" style={{ marginBottom: 18 }} aria-label={t("plan.traps")}>
           <p className="eyebrow" style={{ margin: 0 }}><span className="no">!</span> {t("plan.traps")}</p>
           {plan.traps.map((trap, i) => (
@@ -1500,7 +1541,7 @@ export default function ConceptPage() {
         </section>
       )}
 
-      {c.misconceptions && c.misconceptions.length > 0 && (
+      {!authoredLesson && c.misconceptions && c.misconceptions.length > 0 && (
         <div className="card soft" style={{ marginBottom: 18 }}>
           <p className="eyebrow"><span className="no">!</span> {t("res.misconceptions")}</p>
           {c.misconceptions.map((mid) => {
@@ -1528,16 +1569,18 @@ export default function ConceptPage() {
           hand-off: the worked example has just shown one, this starts one they
           answer with the hint ladder beside it. */}
       {/* THE CONTENT-PLATFORM SLICE. For a concept with an authored plan, this
-          adds only the interactive activities and external links; the prose and
-          the live worked example above are already the lesson. For a concept
-          with no plan (the computing slice), the document is the lesson and the
-          full block sequence is rendered. Nothing here is recorded as evidence,
-          and the draft review state is printed rather than implied away. */}
+          adds only the interactive activities; the prose and the live worked
+          example above are already the lesson. For a concept with no plan (the
+          computing slice), the document is the lesson and the full block
+          sequence is rendered. Nothing here is recorded as evidence, and the
+          draft review state is printed rather than implied away. External
+          resource and source-list blocks are deliberately not rendered: every
+          lesson is self-contained text plus its own activities. */}
       {platformLesson && (
         <LessonView doc={platformLesson} activitiesOnly={Boolean(plan)} />
       )}
 
-      {plan?.recap && plan.recap.length > 0 && (
+      {!authoredLesson && plan?.recap && plan.recap.length > 0 && (
         <section className="card soft" style={{ marginBottom: 18 }} aria-label="Recap">
           <p className="eyebrow" style={{ margin: 0 }}>Recap</p>
           <ul className="lesson-list" style={{ marginTop: 8 }}>
@@ -1552,7 +1595,11 @@ export default function ConceptPage() {
           spaced retrieval, and the lesson's real review status. Rendered before
           the practice door so the sequence still teaches before it tests. */}
       {authoredLesson && (
-        <AuthoredLessonReading lesson={authoredLesson} learnerId={state?.profile?.id ?? null} />
+        <AuthoredLessonReading
+          lesson={authoredLesson}
+          learnerId={state?.profile?.id ?? null}
+          showObjectives={false}
+        />
       )}
       {authoredLesson?.conceptId === "probability-basics" && (
         <>
@@ -1568,6 +1615,9 @@ export default function ConceptPage() {
           spec={TREE_DIAGRAM_ACTIVITY}
         />
       )}
+
+      {/* The source section is rendered by this route's server layout, so the
+          catalogue does not enter this client bundle. */}
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: plan ? 8 : 20 }}>
         <button className="btn" onClick={() => setView("practise")}>
@@ -1793,7 +1843,8 @@ export default function ConceptPage() {
             )}
             <div className="qprompt">
               <PromptText text={q.prompt} figure={q.figure} />
-              <SpeakButton text={q.prompt} />
+              {/* The bank is English, so the voice is: see SpeakButton. */}
+              <SpeakButton text={q.prompt} lang="en" />
             </div>
             {/* WHAT THIS QUESTION IS TESTING, said BEFORE it is answered.
 
@@ -2080,7 +2131,7 @@ export default function ConceptPage() {
             and the page it pointed at is reachable only by URL; this is the
             duplicate the reviewer saw at the bottom of the page. */}
       </div>
-    </main>
+    </div>
   );
 }
 

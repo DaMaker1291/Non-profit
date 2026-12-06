@@ -5,6 +5,8 @@ import { activeStorage } from "@/lib/server/storage-file";
 import { publicProfileState, resolveKioskSession } from "@/lib/server/store";
 import { readEvidence } from "@/lib/server/evidence";
 import { accountFromRequest } from "@/lib/server/auth";
+// The ONE credential comparison (lib/server/capability.ts).
+import { secretEquals } from "@/lib/server/capability";
 import type { ProfileState } from "@/lib/types";
 
 /**
@@ -34,7 +36,7 @@ async function authorise(req: Request): Promise<{ state: ProfileState; id: strin
   const secret = searchParams.get("secret") ?? "";
   const owns = Boolean(account && account.profileId === state.profile.id);
   const bounded = typeof state.secret === "string" && state.secret.length > 0;
-  if (!owns && !(bounded && secret.length > 0 && secret === state.secret)) return null;
+  if (!owns && !(bounded && secret.length > 0 && secretEquals(secret, state.secret))) return null;
   return { state, id };
 }
 

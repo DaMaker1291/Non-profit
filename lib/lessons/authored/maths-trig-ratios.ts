@@ -147,6 +147,11 @@ export const MATHS_TRIG_RATIOS: AuthoredLesson = {
         "sin θ = opposite/hypotenuse   ·   cos θ = adjacent/hypotenuse   ·   tan θ = opposite/adjacent",
       caption:
         "SOH-CAH-TOA is a decision aid: sine uses the opposite and hypotenuse, cosine uses the adjacent and hypotenuse, tangent uses the opposite and adjacent.",
+      figure: {
+        spec: { kind: "right-triangle" },
+        caption:
+          "The marked acute angle is θ. The hypotenuse is the side opposite the right angle and is always the longest side. The opposite side faces θ and does not touch it. The adjacent side touches θ but is not the hypotenuse. If you marked the other acute angle, opposite and adjacent would swap; the hypotenuse stays where it is.",
+      },
     },
     {
       id: "r2",

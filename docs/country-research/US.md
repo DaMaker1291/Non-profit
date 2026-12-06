@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: us-core, us-sat, us-ap
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # United States (US)
@@ -19,14 +19,16 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-Registry record: **United States · Middle/High School**.
+Registry record: **United States · Middle/High School (state-based)**.
 
 - School years: Grade 6, Grade 7, Grade 8, Grade 9, Grade 10, Grade 11, Grade 12
 - Qualification(s): No qualification recorded
-- Awarding body/bodies: Common Core State Standards; College Board
+- Awarding body/bodies: State education agencies / Common Core State Standards (ELA and mathematics standards only); College Board (optional college admissions/credit)
 - OpenMind specification(s): us-core, us-sat, us-ap
 - Registry structural review: `mapped`
 - Registry concept-mapping review: `mapped`
+
+There is no single national secondary structure or curriculum. Grade 6–12 is a common country-level shorthand; state education agencies set diplomas and graduation requirements, and the College Board's SAT and AP are optional.
 
 The year list is the registry's structural record. It does not establish the
 actual age range, phase boundaries, vocational routes, non-formal routes or
@@ -38,8 +40,7 @@ Not yet collected. A ministry homepage is not a subject syllabus.
 
 ## 3. Examinations
 
-Registry record only: No qualification recorded. Examination format, papers, tiers and practical
-requirements have not been reviewed.
+Registry record only: No qualification recorded. Awarding body/bodies: State education agencies / Common Core State Standards (ELA and mathematics standards only); College Board (optional college admissions/credit). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 
@@ -135,6 +136,6 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- No country-specific source has been collected. The only record is the OpenMind curriculum registry.
+- No country-specific research source has been collected. The registry's structural sources are listed in [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md); they are not subject-level research and do not establish a reviewed concept mapping.
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

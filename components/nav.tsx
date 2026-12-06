@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { ctitle, levelLabel } from "@/lib/content-i18n";
 import { incompleteSubjects, specForProfile } from "@/lib/specifications";
 import { SUBJECT_LABELS } from "@/lib/subjects";
+import { isGuestPracticeProfile } from "@/lib/learner-profile";
 import type { SubjectId } from "@/lib/types";
 
 /** The five learning destinations, in the order the product is used.
@@ -67,12 +68,17 @@ const phoneOf = (list: typeof PRIMARY) => list.slice(0, 4);
  * links is behind the route guard, so four of the six bounced them back to
  * enrolment.
  *
- * What a visitor actually needs is the four public questions: what the syllabus
- * is, what teachers get, how accessibility works, and what this is. They all sit
- * under the final link, About, and the enrolment action is a button rather than
- * the sixth item in a menu.
+ * What a visitor actually needs is the public lessons and the four public
+ * questions: what the syllabus is, what teachers get, how accessibility works,
+ * and what this is. They all sit under the final link, About, and the enrolment
+ * action is a button rather than the sixth item in a menu.
  */
 const VISITOR_PRIMARY = [
+  // THE PUBLIC LESSONS ARE A PRIMARY DESTINATION, not a link buried in a
+  // landing paragraph: a learner with no account is the person this product is
+  // built for, and the 136 complete lessons are the first thing their navigation
+  // should name.
+  { href: "/concepts", key: "nav.learn", icon: "learn" as IconName },
   { href: "/curriculum", key: "nav.currTitle", icon: "mind" as IconName },
   { href: "/teacher", key: "nav.teach", icon: "teach" as IconName },
   { href: "/access", key: "nav.accessTitle", icon: "access" as IconName },
@@ -129,8 +135,13 @@ export function Nav() {
   // the overflow as well would offer the same door twice under two names.
   const utility = isTeacher ? UTILITY.filter((i) => i.href !== "/teacher") : UTILITY;
   // A VISITOR is offered only doors that open. `state` is null for a stranger,
-  // and the learner's list replaces this one the moment a record arrives.
-  const visitor = !state?.profile;
+  // and an anonymous practice profile is not an enrolled learner: `/try` and
+  // `/solve` create one lazily, so treating its existence as "enrolled" put
+  // Home, Papers and Learn in front of somebody who had answered one public
+  // question — every one of them a redirect to onboarding. The same predicate
+  // the serving gate uses decides it, and an unfinished profile is a visitor
+  // too: the learner's list assumes a course that is not there yet.
+  const visitor = !state?.profile || !state.profile.onboardedAt || isGuestPracticeProfile(state.profile);
   const items = visitor ? VISITOR_PRIMARY : primary;
   const phoneItems = visitor ? VISITOR_PRIMARY.slice(0, 3) : phone;
   /** ONE DESTINATION, ONE ENTRY. A menu that repeats a row already visible above
@@ -293,6 +304,9 @@ export function Topbar() {
   // distinguishes the two, because "Create account" has to lead somewhere that
   // makes one (see the comment on that link below).
   const { state } = useProfile();
+  // A guest can search, but every result must open a public page. The learner's
+  // concept route is gated; sending a guest there is a redirect with extra steps.
+  const publicOnly = !state?.profile?.onboardedAt;
   const path = usePathname();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -408,7 +422,7 @@ export function Topbar() {
               <p className="empty">{t("learn.notFound")}</p>
             ) : (
               results.map((c) => (
-                <Link key={c.id} href={`/learn/${c.subject}/${c.id}`} onClick={() => { setOpen(false); setQ(""); }}>
+                <Link key={c.id} href={publicOnly ? `/concepts/${c.id}` : `/learn/${c.subject}/${c.id}`} onClick={() => { setOpen(false); setQ(""); }}>
                   {ctitle(lang, c.id)}
                   <span className="muted small"> · {t(SUBJECT_LABELS[c.subject] ?? `subj.${c.subject}`)}</span>
                 </Link>

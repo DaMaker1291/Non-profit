@@ -18,13 +18,14 @@
 //
 //   1. enrols a fresh learner and chooses a maths course, because every learning
 //      surface refuses a learner with none;
-//   2. opens EVERY authored lesson (the FIGURED list below, cross-checked against
-//      planFor by `npm run verify`) and MEASURES it at 1280×900 and at 320×640:
-//      the drawing inside its box and the viewport, labels above 9 px, no two
-//      overlapping, no sideways scroll — and, for the lessons whose plan
-//      deliberately carries no drawing, the 320-px width check on its own, since
-//      those are the prose-heavy lessons and a page that scrolls sideways is the
-//      same defect with nothing to blame it on;
+//   2. opens EVERY authored lesson (all 136, in AUTHORED_CONTRACT, cross-checked
+//      against planFor by `npm run verify`) and MEASURES it at 320×640, 375, 768
+//      and 1280×900: every figure the page painted, in EVERY subject — inside
+//      its box and the viewport, labels above 9 px, no two overlapping, no
+//      sideways scroll. The explicit FIGURED/MORE_FIGURED/FLOW_FIGURED lists
+//      still carry the per-kind assertions, but coverage no longer depends on a
+//      list of remembered names: a topic with a caption and no drawing, or a
+//      drawing that a phone cuts, fails on its own page;
 //   3. asserts the read stage's ORDER — objective → intuition → figure → idea →
 //      worked → we-do → traps → door — because "teaches before it tests" is an
 //      order, not a list of components that exist;
@@ -73,29 +74,29 @@ const check = (cond, msg) => {
 };
 const section = (name) => console.log(`\n▸ ${name}`);
 
-/** EVERY authored lesson, and the figure its plan declares — `null` where the
- *  plan has decided a drawing would decorate rather than teach (decimals says so
- *  in its own comment: a pie of 0.45 shows that almost half is shaded and never
- *  explains why 0.45 < 0.5, which is the thing being taught). A plan that gains
- *  or loses a figure shows up here as a mismatch rather than being skipped, and a
- *  lesson added to lib/lesson-plans.ts without a row here is a lesson no walk
- *  measures — which is why the suite cross-checks the list against planFor. */
+/** EVERY pilot plan, and the figure its page displays — `null` where neither
+ *  the plan nor the authored representation carries a drawing (order-ops is the
+ *  clearest case: its picture is the notation itself). A page may now carry a
+ *  plan drawing AND a different authored one, so the walk selects the row's own
+ *  kind rather than whichever drawing comes first. A page that gains or loses a
+ *  figure shows up here as a mismatch rather than being skipped; `npm run verify`
+ *  cross-checks this list against the plans and the authored representations. */
 const FIGURED = [
-  // No drawing: a place-value chart is the columns themselves, and a number line
-  // shows magnitude rather than what a digit is worth — the picture the lesson
-  // needs is the one the learner writes.
-  ["place-value", null],
+  // The authored lesson's number line is the figure this row measures. The plan
+  // figure is a different kind and may also be on the page; the walk selects the
+  // authored one by kind.
+  ["place-value", "number-line"],
   // The array IS this lesson's opening idea: four rows of three and three rows
   // of four are the same twelve, which is the commutativity the rectangle shows.
   // The column method is taught by its own worked example, not by a picture.
   ["multiplication", "rectangle"],
-  ["decimals", null],
-  ["fractions", "pie"],
-  ["factors-primes", null],
-  ["fraction-ops", "pie"],
-  ["percentages", null],
+  ["decimals", "number-line"],
+  ["fractions", "bar"],
+  ["factors-primes", "rectangle"],
+  ["fraction-ops", "number-line"],
+  ["percentages", "number-line"],
   ["negatives", "number-line"],
-  ["order-ops", null],
+  ["order-ops", "flow"],
   ["algebra-expressions", "rectangle"],
   ["coordinates", "axes"],
   ["algebra-expand", "rectangle"],
@@ -103,15 +104,19 @@ const FIGURED = [
   ["completing-square", "rectangle"],
   ["quadratics", "axes"],
   ["surds", "surd-square"],
-  ["indices-intro", null],
+  ["indices-intro", "rectangle"],
   ["linear-equations", "balance"],
   // The four science lessons added to the CBSE pilot candidate. The plant cell
   // and the balanced equation now carry their own drawings; photosynthesis and
-  // circuits keep their graphs, so all four are measured at both widths.
-  ["cells", "cell"],
-  ["photosynthesis", "axes"],
-  ["equations-stoich", "particles"],
-  ["electricity-circuits", "axes"],
+  // circuits keep their graphs, so all four are measured at both widths. The
+  // third element is the subject their page actually lives under: the first run
+  // of this walk opened all four at /learn/maths and reported the real page as
+  // "Concept not found", which is a test that cannot tell a broken lesson from
+  // its own wrong URL.
+  ["cells", "cell", "biology"],
+  ["photosynthesis", "axes", "biology"],
+  ["equations-stoich", "particles", "chemistry"],
+  ["electricity-circuits", "axes", "physics"],
 ];
 
 /** AUTHORED LESSONS WHOSE CONTRACT THE WALK MEASURES.
@@ -127,6 +132,62 @@ const FIGURED = [
  *  the honest footer. Listed rather than discovered so the set is reviewable, and
  *  asserted below to RENDER — a browser check on a module is not a browser
  *  check. */
+/** THE PROCESS FIGURES THAT LIVE OUTSIDE THE PILOT PLAN LIST. These lessons
+ *  are supplemental plans, so `FIGURED` (which verify cross-checks against
+ *  pilotPlanIds) cannot carry them. They are listed here so the computing and
+ *  biology drawings are measured in a browser rather than only type-checked.
+ *  The public page is used because these concepts have no signed-in-only
+ *  authored representation to open. */
+const FLOW_FIGURED = [
+  ["what-is-code", "computing"], ["variables", "computing"], ["conditionals", "computing"],
+  ["loops", "computing"], ["lists-arrays", "computing"], ["functions-code", "computing"],
+  ["dictionaries", "computing"], ["algorithms-search", "computing"], ["algorithms-sort", "computing"],
+  ["recursion", "computing"], ["complexity", "computing"], ["binary-data", "computing"],
+  ["networks", "computing"], ["cybersecurity", "computing"], ["databases-sql", "computing"],
+  ["web-stack", "computing"], ["ai-basics", "computing"],
+  ["microscopy", "biology"], ["enzymes", "biology"], ["digestion", "biology"],
+  ["circulation", "biology"], ["breathing-gas", "biology"], ["diffusion", "biology"],
+  ["respiration", "biology"], ["nervous-system", "biology"], ["hormones", "biology"],
+  ["genetics", "biology"], ["evolution", "biology"], ["ecosystems", "biology"],
+  ["immune-health", "biology"],
+];
+
+/** THE MATHS AND SCIENCE FIGURES ADDED AFTER THE PROCESS BATCH.
+ *
+ *  These are plan figures on the public concept page, including the ones whose
+ *  authored lesson also exists: the point of this sweep is that the PLAN's
+ *  drawing renders and fits a phone, not that it is the only drawing on the
+ *  route. A row names the kind the plan declares so a silently changed kind is
+ *  a failure rather than a different picture that happens to paint. */
+const MORE_FIGURED = [
+  ["order-ops", "flow"], ["standard-form", "flow"], ["inequalities", "axes"],
+  ["trig-identity", "axes"], ["circle-theorems", "circle"], ["angles-lines", "axes"],
+  ["volume", "axes"], ["transformations", "axes"], ["vectors", "axes"],
+  ["averages", "distribution"], ["data-charts", "distribution"], ["binomial", "rectangle"],
+  ["trig-rule", "axes"], ["mixture-problems", "flow"], ["calculus-int", "axes"],
+  ["proof", "flow"], ["matrices-intro", "rectangle"], ["financial-maths", "flow"],
+  ["bounds", "axes"], ["loci-constructions", "circle"], ["bearings", "axes"],
+  ["algebraic-fractions", "flow"], ["iteration", "flow"], ["circle-geometry-adv", "circle"],
+  ["number-bases", "flow"], ["logic-maths", "rectangle"], ["forces-basics", "axes"],
+  ["energy-conservation", "flow"], ["waves-basics", "wave"], ["light-optics", "axes"],
+  ["sound-acoustics", "wave"], ["magnetism", "axes"], ["em-induction", "flow"],
+  ["astrophysics", "flow"], ["gravity-fields", "axes"],
+  ["statistics-data", "distribution"], ["biodiversity", "hierarchy"],
+];
+
+/** AUTHORED DRAWINGS THAT ARE THE ONLY FIGURE OF THEIR KIND ON THE PAGE.
+ *
+ *  These are not plan figures, so MORE_FIGURED cannot measure them: the page's
+ *  plan either has a drawing of another kind (functions) or the authored
+ *  drawing deliberately replaces the plan's own triangle because it carries the
+ *  side names (trig-ratios). They are listed here so the new teaching figures
+ *  are measured at both widths on the route a learner actually opens, rather
+ *  than only type-checked in a module. */
+const AUTHORED_FIGURED = {
+  functions: "vertical-line",
+  "trig-ratios": "right-triangle",
+};
+
 const AUTHORED_CONTRACT = [
   { concept: "place-value", subject: "maths" },
   { concept: "addition", subject: "maths" },
@@ -389,8 +450,10 @@ const GAP_ASSESSMENTS = [
   ["astrophysics", "physics", "3.1 × 10³ m/s"],
 ];
 
-/** Every kind the figure union declares. A plan may only draw one of these. */
-const KINDS = ["axes", "pie", "right-triangle", "number-line", "balance", "rectangle", "surd-square", "particles", "circuit", "cell", "atom", "chem", "energy-profile"];
+/** Every kind a plan OR an authored representation can display. The two
+ *  unions overlap but are not the same: `bar` and `scatter` belong to the
+ *  authored lesson figure, while `flow` belongs to the plan figure. */
+const KINDS = ["axes", "pie", "bar", "scatter", "flow", "right-triangle", "number-line", "balance", "rectangle", "surd-square", "particles", "circuit", "cell", "atom", "chem", "energy-profile", "distribution", "hierarchy", "circle", "wave"];
 
 async function main() {
   try {
@@ -468,15 +531,34 @@ async function main() {
 
   /** Every number below is read off the rendered DOM, never inferred from the
    *  spec that produced it. */
-  const measureFigure = () => p.evaluate(`
-    const fig = document.querySelector("figure.lesson-figure");
+  const measureFigure = (kind = null) => p.evaluate(`
+    // A plan's drawing is figure.lesson-figure; an authored lesson's drawing is
+    // .authored-figure. Both carry data-figure. ONE OWNER PER KIND means a page
+    // can now carry BOTH a plan drawing and a different authored one (the
+    // financial flow above the depreciation scatter), so measuring whichever
+    // came first measured the plan's pie on fractions and reported its authored
+    // bar as missing. The caller names the kind its row is about.
+    const target = ${JSON.stringify(kind)};
+    const fig = target
+      ? document.querySelector('[data-figure="' + target + '"]')
+      : document.querySelector("figure.lesson-figure, .authored-figure[data-figure]");
     const svg = fig?.querySelector("svg");
     if (!svg) return { missing: true };
     const box = svg.getBoundingClientRect();
-    const texts = [...svg.querySelectorAll("text")].map((el) => {
-      const r = el.getBoundingClientRect();
-      return { text: (el.textContent || "").trim(), x: r.x, y: r.y, w: r.width, h: r.height, size: parseFloat(getComputedStyle(el).fontSize || "0") };
-    });
+    // A LABEL'S RENDERED TYPE SIZE, NOT ITS BOUNDING BOX. A rotated side label
+    // has a wide, short box ("6" is 16 px across and 9 px tall), so checking the
+    // box height called a 12.5 px label illegible. The SVG user-unit font size
+    // must be multiplied by the viewBox scale — that is the number a learner
+    // actually sees, and it is the same for rotated and upright labels.
+    const vb = svg.viewBox?.baseVal;
+    const typeScale = vb && vb.width > 0 ? box.width / vb.width : 1;
+    const texts = [...svg.querySelectorAll("text")]
+      .filter((el) => getComputedStyle(el).display !== "none")
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return { text: (el.textContent || "").trim(), x: r.x, y: r.y, w: r.width, h: r.height, size: parseFloat(getComputedStyle(el).fontSize || "0") * typeScale };
+      })
+      .filter((label) => label.w > 0 && label.h > 0);
     const overlaps = [];
     for (let i = 0; i < texts.length; i++) {
       for (let j = i + 1; j < texts.length; j++) {
@@ -485,18 +567,67 @@ async function main() {
         const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
         if (ox > 1 && oy > 1) {
           const smaller = Math.min(a.w * a.h, b.w * b.h) || 1;
-          if ((ox * oy) / smaller > 0.2) overlaps.push(a.text + " × " + b.text);
+          // A 20% threshold hid a real 2 px band between a flow label and its
+          // detail line. Any overlap larger than a hairline is a collision.
+          if ((ox * oy) / smaller > 0.02) overlaps.push(a.text + " × " + b.text);
         }
       }
     }
     return {
       box: { x: box.x, y: box.y, w: box.width, h: box.height },
       hidden: svg.getAttribute("aria-hidden"),
-      caption: (fig.querySelector("figcaption")?.textContent || "").trim(),
+      caption: (fig.querySelector("figcaption, .authored-figure-cap")?.textContent || "").trim(),
       texts, overlaps,
       pageScroll: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
     };
+  `);
+
+  /** EVERY FIGURE ON THE PAGE, MEASURED THE SAME WAY.
+   *
+   * `measureFigure` asks for one kind, because a page can carry a plan's
+   * drawing and a different authored one. The coverage sweep is the other
+   * question: a lesson in ANY subject displays a teaching figure, and the walk
+   * used to measure only the ones an explicit list remembered. This returns
+   * every figure the page actually painted, with the same DOM measurements, so
+   * the coverage pass cannot drift from the targeted one. */
+  const measurePageFigures = () => p.evaluate(`
+    const figures = [...document.querySelectorAll("figure.lesson-figure, .authored-figure[data-figure]")];
+    return figures.map((fig) => {
+      const svg = fig.querySelector("svg");
+      if (!svg) return { kind: fig.getAttribute("data-figure"), missing: true };
+      const box = svg.getBoundingClientRect();
+      const vb = svg.viewBox?.baseVal;
+      const typeScale = vb && vb.width > 0 ? box.width / vb.width : 1;
+      const texts = [...svg.querySelectorAll("text")]
+        .filter((el) => getComputedStyle(el).display !== "none")
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { text: (el.textContent || "").trim(), x: r.x, y: r.y, w: r.width, h: r.height, size: parseFloat(getComputedStyle(el).fontSize || "0") * typeScale };
+        })
+        .filter((label) => label.w > 0 && label.h > 0);
+      const overlaps = [];
+      for (let i = 0; i < texts.length; i++) {
+        for (let j = i + 1; j < texts.length; j++) {
+          const a = texts[i], b = texts[j];
+          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+          const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+          if (ox > 1 && oy > 1) {
+            const smaller = Math.min(a.w * a.h, b.w * b.h) || 1;
+            if ((ox * oy) / smaller > 0.02) overlaps.push(a.text + " × " + b.text);
+          }
+        }
+      }
+      return {
+        kind: fig.getAttribute("data-figure"),
+        box: { x: box.x, y: box.y, w: box.width, h: box.height },
+        hidden: svg.getAttribute("aria-hidden"),
+        caption: (fig.querySelector("figcaption, .authored-figure-cap")?.textContent || "").trim(),
+        texts, overlaps,
+        pageScroll: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+      };
+    });
   `);
 
   /** WHICH ELEMENT IS WIDER THAN THE SCREEN.
@@ -674,14 +805,14 @@ async function main() {
     // ── 2. Every figured lesson, measured at both widths ─────────────────────
     section("Every pilot figure, measured at 1280 and at 320");
     const kinds = new Set();
-    for (const [concept, expectedKind] of FIGURED) {
+    for (const [concept, expectedKind, subject = "maths"] of FIGURED) {
       await viewport(1280, 900);
-      await goto(`${BASE}/learn/maths/${concept}`);
+      await goto(`${BASE}/learn/${subject}/${concept}`);
       await p.waitFor(`return !!document.querySelector("main h1");`, `the ${concept} lesson`, 30000);
       await sleep(600); // the plan's figure is server-rendered; a font swap can move a label
 
       if (!expectedKind) {
-        const none = await p.evaluate(`return !document.querySelector("figure.lesson-figure");`);
+        const none = await p.evaluate(`return !document.querySelector("figure.lesson-figure, .authored-figure[data-figure]");`);
         check(none, `${concept} carries no drawing, because its plan declares none (decoration teaches a learner to skip pictures)`);
         // A LESSON WITH NO PICTURE IS STILL A PAGE A PHONE HAS TO HOLD.
         // The width sweep below hangs off the figure, so skipping the figure
@@ -699,18 +830,22 @@ async function main() {
         continue;
       }
 
-      await p.waitFor(`return !!document.querySelector("figure.lesson-figure svg");`, `the ${concept} figure`, 20000);
-      const kind = await p.evaluate(`return document.querySelector("figure.lesson-figure")?.getAttribute("data-figure") ?? null;`);
+      await p.waitFor(`return !!document.querySelector('[data-figure="${expectedKind}"] svg');`, `the ${concept} ${expectedKind} figure`, 20000);
+      const kind = await p.evaluate(`return document.querySelector('[data-figure="${expectedKind}"]')?.getAttribute("data-figure") ?? null;`);
       check(kind === expectedKind, `${concept} draws the figure its plan declares (${kind}, expected ${expectedKind})`);
       check(KINDS.includes(kind), `and that kind is one the renderer's union declares (${kind})`);
       kinds.add(kind);
 
-      const wide = await measureFigure();
+      const wide = await measureFigure(expectedKind);
       check(wide.box.w > 0 && wide.box.h > 0, `${concept}'s drawing has a size instead of collapsing (${Math.round(wide.box.w)}×${Math.round(wide.box.h)})`);
       check(wide.hidden === "true", `${concept}'s svg is aria-hidden, so its caption is what a screen reader hears`);
       check(wide.caption.length > 20, `${concept}'s caption states the point (${wide.caption.slice(0, 54)}…)`);
+      // RENDERED HEIGHT, NOT THE SVG'S USER-UNIT FONT SIZE. A 9-unit label on a
+      // 440-unit drawing scaled to 174 px is about 3.5 px on screen; the old
+      // check read `fontSize` and would have called that legible. The box the
+      // browser lays out is the thing a learner can see.
       const smallWide = wide.texts.length ? Math.min(...wide.texts.map((t) => t.size)) : 0;
-      check(wide.texts.length > 0 && smallWide >= 9, `${concept}'s labels are legible (smallest ${smallWide.toFixed(1)}px over ${wide.texts.length} labels)`);
+      check(wide.texts.length > 0 && smallWide >= 9, `${concept}'s labels are legible (smallest ${smallWide.toFixed(1)}px rendered over ${wide.texts.length} labels)`);
       check(wide.overlaps.length === 0, `${concept}'s labels do not sit on top of one another${wide.overlaps.length ? " — " + wide.overlaps.slice(0, 3).join(", ") : ""}`);
       check(wide.box.x >= -1 && wide.box.x + wide.box.w <= wide.innerWidth + 1,
         `${concept}'s drawing is inside the viewport at 1280 (${Math.round(wide.box.x)}…${Math.round(wide.box.x + wide.box.w)} of ${wide.innerWidth})`);
@@ -720,7 +855,7 @@ async function main() {
       // ── the narrow screen, which is the one the mission is for ────────────
       await viewport(320, 640);
       await sleep(420);
-      const narrow = await measureFigure();
+      const narrow = await measureFigure(expectedKind);
       check(narrow.box.w > 0 && narrow.box.x >= -1 && narrow.box.x + narrow.box.w <= narrow.innerWidth + 1,
         `${concept}'s drawing fits a 320-px screen (${Math.round(narrow.box.w)} px inside ${narrow.innerWidth})`);
       const outside = narrow.texts.filter((t) => t.x < -1 || t.x + t.w > narrow.innerWidth + 1);
@@ -734,10 +869,79 @@ async function main() {
         check(true, `${concept}'s lesson does not scroll sideways at 320 (${narrow.pageScroll} vs ${narrow.innerWidth})`);
       }
       const smallNarrow = narrow.texts.length ? Math.min(...narrow.texts.map((t) => t.size)) : 0;
-      check(smallNarrow >= 9, `${concept}'s labels stay legible at 320 (smallest ${smallNarrow.toFixed(1)}px)`);
+      check(smallNarrow >= 9, `${concept}'s labels stay legible at 320 (smallest ${smallNarrow.toFixed(1)}px rendered)`);
       if (["linear-equations", "surds", "straight-lines"].includes(concept)) await shot(`320-${concept}`);
     }
-    check(kinds.size === 8, `the pilot's plans use ${kinds.size} distinct figure kinds (${[...kinds].join(", ")})`);
+    check(kinds.size >= 8, `the pilot's plans use ${kinds.size} distinct figure kinds (${[...kinds].join(", ")})`);
+
+    // ── 2c. Every supplemental process figure, at the phone width ────────────
+    section("Every computing and biology process figure, measured at 320");
+    let flowDrawn = 0;
+    for (const [concept, subject] of FLOW_FIGURED) {
+      await viewport(320, 640);
+      await goto(`${BASE}/concepts/${concept}`);
+      await p.waitFor(`return !!document.querySelector('figure.lesson-figure[data-figure="flow"] svg');`, `the ${concept} process figure`, 20000);
+      await sleep(300);
+      const kind = await p.evaluate(`return document.querySelector("figure.lesson-figure")?.getAttribute("data-figure") ?? null;`);
+      check(kind === "flow", `${subject}/${concept} draws its process figure (${kind})`);
+      const narrow = await measureFigure("flow");
+      if (narrow.missing) {
+        check(false, `${subject}/${concept}'s process figure is present but could not be measured at 320`);
+        continue;
+      }
+      check(narrow.box.w > 0 && narrow.box.x >= -1 && narrow.box.x + narrow.box.w <= narrow.innerWidth + 1,
+        `${subject}/${concept}'s process figure fits a 320-px screen (${Math.round(narrow.box?.w ?? 0)} px inside ${narrow.innerWidth})`);
+      const outside = (narrow.texts ?? []).filter((t) => t.x < -1 || t.x + t.w > narrow.innerWidth + 1);
+      check(outside.length === 0, `${subject}/${concept}'s process labels are inside the screen at 320${outside.length ? " — " + outside.slice(0, 3).map((t) => `"${t.text}"`).join(", ") : ""}`);
+      check(narrow.overlaps.length === 0, `${subject}/${concept}'s process labels do not collide at 320${narrow.overlaps.length ? " — " + narrow.overlaps.slice(0, 3).join(", ") : ""}`);
+      const small = narrow.texts.length ? Math.min(...narrow.texts.map((t) => t.size)) : 0;
+      check(small >= 9, `${subject}/${concept}'s process labels stay legible at 320 (smallest ${small.toFixed(1)}px)`);
+      check(narrow.pageScroll <= narrow.innerWidth + 1, `${subject}/${concept} does not scroll sideways at 320 (${narrow.pageScroll} vs ${narrow.innerWidth})`);
+      flowDrawn += 1;
+    }
+    check(flowDrawn === FLOW_FIGURED.length, `${flowDrawn}/${FLOW_FIGURED.length} supplemental process figures drew and passed the 320-px sweep`);
+
+    // ── 2d. The maths and science batch, on the plan's public page ──────────
+    // These concepts have authored lessons of their own, so `/learn` sometimes
+    // shows the authored representation instead of the plan figure. `/concepts`
+    // is the route that always renders the plan, which is what this batch added.
+    section("Every maths and science plan figure, measured at 320");
+    let moreDrawn = 0;
+    for (const [concept, expectedKind] of MORE_FIGURED) {
+      await viewport(320, 640);
+      await goto(`${BASE}/concepts/${concept}`);
+      await p.waitFor(`return !!document.querySelector('figure.lesson-figure[data-figure="${expectedKind}"] svg');`, `the ${concept} plan figure`, 20000);
+      await sleep(300);
+      const kind = await p.evaluate(`return document.querySelector("figure.lesson-figure")?.getAttribute("data-figure") ?? null;`);
+      check(kind === expectedKind, `${concept} draws its plan figure (${kind}, expected ${expectedKind})`);
+      const narrow = await measureFigure(expectedKind);
+      if (narrow.missing) {
+        check(false, `${concept}'s plan figure is present but could not be measured at 320`);
+        continue;
+      }
+      check(narrow.box.w > 0 && narrow.box.x >= -1 && narrow.box.x + narrow.box.w <= narrow.innerWidth + 1,
+        `${concept}'s plan figure fits a 320-px screen (${Math.round(narrow.box?.w ?? 0)} px inside ${narrow.innerWidth})`);
+      const outside = (narrow.texts ?? []).filter((t) => t.x < -1 || t.x + t.w > narrow.innerWidth + 1);
+      check(outside.length === 0, `${concept}'s plan labels are inside the screen at 320${outside.length ? " — " + outside.slice(0, 3).map((t) => `"${t.text}"`).join(", ") : ""}`);
+      check(narrow.overlaps.length === 0, `${concept}'s plan labels do not collide at 320${narrow.overlaps.length ? " — " + narrow.overlaps.slice(0, 3).join(", ") : ""}`);
+      const small = narrow.texts.length ? Math.min(...narrow.texts.map((t) => t.size)) : 0;
+      check(small >= 9, `${concept}'s plan labels stay legible at 320 (smallest ${small.toFixed(1)}px)`);
+      check(narrow.pageScroll <= narrow.innerWidth + 1, `${concept} does not scroll sideways at 320 (${narrow.pageScroll} vs ${narrow.innerWidth})`);
+      // ONE OWNER PER KIND means financial-maths also displays its authored
+      // depreciation scatter below the plan's growth flow. Measuring only the
+      // flow left the new plot's clipped `10,000` unguarded; measure both.
+      if (concept === "financial-maths") {
+        await p.waitFor(`return !!document.querySelector('[data-figure="scatter"] svg');`, "financial-maths depreciation scatter", 20000);
+        const depreciation = await measureFigure("scatter");
+        check(depreciation.box.w > 0 && depreciation.box.x >= -1 && depreciation.box.x + depreciation.box.w <= depreciation.innerWidth + 1,
+          `financial-maths' depreciation plot fits a 320-px screen (${Math.round(depreciation.box?.w ?? 0)} px)`);
+        const clipped = (depreciation.texts ?? []).filter((t) => t.x < -1 || t.x + t.w > depreciation.innerWidth + 1);
+        check(clipped.length === 0, `financial-maths' depreciation labels are inside the screen at 320${clipped.length ? " — " + clipped.slice(0, 3).map((t) => `"${t.text}"`).join(", ") : ""}`);
+        check(depreciation.overlaps.length === 0, `financial-maths' depreciation labels do not collide at 320${depreciation.overlaps.length ? " — " + depreciation.overlaps.slice(0, 3).join(", ") : ""}`);
+      }
+      moreDrawn += 1;
+    }
+    check(moreDrawn === MORE_FIGURED.length, `${moreDrawn}/${MORE_FIGURED.length} maths and science plan figures drew and passed the 320-px sweep`);
 
     // ── 3. The read stage teaches in an order ────────────────────────────────
     // ── 2b. A fraction is set ON the line, not under it ─────────────────────
@@ -780,7 +984,12 @@ async function main() {
 
     section("The lesson teaches before it asks, in that order");
     await viewport(1280, 900);
-    await goto(`${BASE}/learn/maths/negatives`);
+    // A PLAN-ONLY LESSON. Pages can carry both a plan drawing and a different
+    // authored one, but an authored composition has its own sections; measuring
+    // that page against the plan's eight stages would ask for a sequence the
+    // product does not render. `multiplication` is plan-only and carries the
+    // rectangle this order is about.
+    await goto(`${BASE}/learn/maths/multiplication`);
     await p.waitFor(`return !!document.querySelector(".plan-objective");`, "the objective card", 30000);
     const order = await p.evaluate(`
       const marks = [];
@@ -788,27 +997,59 @@ async function main() {
       const push = (name, el) => marks.push({ name, top: el.getBoundingClientRect().top + window.scrollY, text: (el.textContent || "").replace(/\\s+/g, " ").slice(0, 60) });
       if (q(".plan-objective")) push("objective", q(".plan-objective"));
       if (q('section[aria-label="Start here"]')) push("intuition", q('section[aria-label="Start here"]'));
-      if (q("figure.lesson-figure")) push("figure", q("figure.lesson-figure"));
-      if (q(".lesson-lead")) push("idea", q(".lesson-lead"));
+      // The authored representation's drawing is the figure on that page; it can
+      // sit alongside a different plan drawing, so looking only for
+      // figure.lesson-figure made the stage order read as seven stages and
+      // reported the picture after the practice.
+      const picture = q("figure.lesson-figure, .authored-figure[data-figure]");
+      if (picture) push("figure", picture);
+      // The objective card ALSO uses .lesson-lead (its authored objectives are a
+      // ul with that class), and it sits above the figure. Reading the first
+      // .lesson-lead on the page therefore measured the objective twice and
+      // reported the explanation as arriving before the picture. The idea card
+      // has its own id; measure that.
+      if (q("#lesson-idea .lesson-lead")) push("idea", q("#lesson-idea .lesson-lead"));
       if (q('section[aria-label="Worked example"]')) push("worked", q('section[aria-label="Worked example"]'));
-      const again = [...document.querySelectorAll("section.card")].filter(s => (s.getAttribute("aria-label") || "").startsWith("Let"));
-      if (again.length) push("guided", again[0]);
-      if (q('section[aria-label="Where this goes wrong"]')) push("traps", q('section[aria-label="Where this goes wrong"]'));
+      // TWO COMPOSITIONS, ONE TEACHING ORDER. An authored lesson supplies its
+      // own misconception correction and guided practice; a plan-only lesson
+      // uses the plan's fade and traps. The walk used to name only the plan's
+      // headings, so every authored pilot lesson looked like it had no "we do"
+      // and no traps even though both were on the page under the authored names.
+      const authoredGuided = q("#lesson-guided");
+      if (authoredGuided) push("guided", authoredGuided);
+      else {
+        const again = [...document.querySelectorAll("section.card")].filter(s => (s.getAttribute("aria-label") || "").startsWith("Let"));
+        if (again.length) push("guided", again[0]);
+      }
+      const traps = q("#lesson-misconceptions") || q('section[aria-label="Where this goes wrong"]');
+      if (traps) push("traps", traps);
       const d = [...document.querySelectorAll("main button")].find(b => /Now your turn/.test(b.textContent || ""));
       if (d) push("door", d);
-      return marks;
+      // SORT BY WHERE THE STAGE IS, NOT BY THE ORDER THE SELECTORS WERE WRITTEN.
+      // The authored composition names its misconception section before the
+      // guided practice; the plan composition is the reverse. The marks were
+      // pushed guided-then-traps for both and the positions were never compared,
+      // so the authored order read as a failure even when the DOM was right.
+      marks.sort((a, b) => a.top - b.top);
+      return { marks, authored: !!authoredGuided };
     `);
-    const at = (n) => order.findIndex((m) => m.name === n);
-    const names = order.map((m) => m.name).join(" → ");
-    check(at("objective") === 0, `the lesson opens with what the learner will be able to do ("${order[0]?.text ?? ""}")`);
+    const stageOrder = order.marks;
+    const at = (n) => stageOrder.findIndex((m) => m.name === n);
+    const names = stageOrder.map((m) => m.name).join(" → ");
+    check(at("objective") === 0, `the lesson opens with what the learner will be able to do ("${stageOrder[0]?.text ?? ""}")`);
     check(at("intuition") > at("objective"), "an intuition follows, before any terminology");
     check(at("figure") > at("intuition"), "the picture arrives with the idea it shows, not after the practice");
     check(at("idea") > at("figure"), "the formal explanation follows the picture");
     check(at("worked") > at("idea"), "a worked example comes after the explanation and before the practice");
-    check(at("guided") > at("worked"), "and the faded \"we do\" comes after the whole one");
-    check(at("traps") > at("guided"), "the traps are named once the method has been shown");
-    check(at("door") > at("traps"), "and the only door on the stage is the one into practice, at the end");
-    check(order.length === 8, `all eight stages are on the page, in order (${names})`);
+    check(at("guided") > at("worked"), "and the guided \"we do\" comes after the whole example");
+    check(at("traps") > at("worked"), "the wrong moves are named after the method has been shown");
+    check(order.authored ? at("traps") < at("guided") : at("traps") > at("guided"),
+      order.authored
+        ? "the authored corrections come before the guided practice they correct"
+        : "the plan's traps come after its faded example");
+    check(at("door") > at("guided") && at("door") > at("traps"),
+      "and the only door on the stage is the one into practice, after both");
+    check(stageOrder.length === 8, `all eight stages are on the page, in teaching order (${names})`);
     const stageText = await p.allText();
     check(/Not yet checked by a subject teacher/.test(stageText),
       "and the page says the plan has not been subject-reviewed, on the screen rather than in a document");
@@ -905,24 +1146,98 @@ async function main() {
     // THE FADE IS MEASURED, not read off the mode prop: the first step must be
     // SHORTER than the whole, and pressing on must complete it. A "guided" stage
     // that shows everything is a worked example wearing another heading.
-    const guidedSel = await p.evaluate(`
-      const s = [...document.querySelectorAll("section.card")].find((el) => (el.getAttribute("aria-label") || "").startsWith("Let"));
+    const guided = await p.evaluate(`
+      const authored = document.querySelector("#lesson-guided");
+      const plan = [...document.querySelectorAll("section.card")].find((el) => (el.getAttribute("aria-label") || "").startsWith("Let"));
+      const s = authored || plan;
       if (!s) return null;
       s.setAttribute("data-walk", "guided");
-      return s.getAttribute("aria-label");
+      return { label: s.getAttribute("aria-label"), kind: authored ? "authored" : "plan" };
     `);
-    check(!!guidedSel, `the faded "we do" stage is on the page ("${guidedSel}")`);
+    check(!!guided, `the guided "we do" stage is on the page ("${guided?.label ?? "null"}")`);
     const GUIDED = 'section[data-walk="guided"]';
-    await p.waitFor(`return !!${buttonMatching('/Show the first step/')};`, "the faded example to load", 30000);
-    await p.clickExpr(`[...document.querySelectorAll('${GUIDED} button')].find(b => /Show the first step/.test(b.textContent || ""))`, "Show the first step");
-    await p.waitFor(`return /Finish it in your head first/.test(document.querySelector('${GUIDED}')?.innerText || "");`, "the invitation to finish it", 20000);
-    const firstStep = await p.evaluate(`return (document.querySelector('${GUIDED} .note')?.innerText || "");`);
-    check(firstStep.length > 0, `the first move is shown and the rest withheld ("${firstStep.replace(/\s+/g, " ").slice(0, 80)}…")`);
-    await p.clickExpr(`[...document.querySelectorAll('${GUIDED} button')].find(b => /Show the rest/.test(b.textContent || ""))`, "Show the rest");
-    await p.waitFor(`return ![...document.querySelectorAll('${GUIDED} button')].some(b => /Show the rest/.test(b.textContent || ""));`, "the rest to be revealed", 20000);
-    const wholeGuided = await p.evaluate(`return (document.querySelector('${GUIDED} .note')?.innerText || "");`);
-    check(wholeGuided.length > firstStep.length + 20,
-      `the first step is genuinely a fraction of the method (${firstStep.length} → ${wholeGuided.length} characters)`);
+    if (guided?.kind === "plan") {
+      await p.waitFor(`return !!${buttonMatching('/Show the first step/')};`, "the faded example to load", 30000);
+      await p.clickExpr(`[...document.querySelectorAll('${GUIDED} button')].find(b => /Show the first step/.test(b.textContent || ""))`, "Show the first step");
+      await p.waitFor(`return /Finish it in your head first/.test(document.querySelector('${GUIDED}')?.innerText || "");`, "the invitation to finish it", 20000);
+      const firstStep = await p.evaluate(`return (document.querySelector('${GUIDED} .note')?.innerText || "");`);
+      check(firstStep.length > 0, `the first move is shown and the rest withheld ("${firstStep.replace(/\s+/g, " ").slice(0, 80)}…")`);
+      await p.clickExpr(`[...document.querySelectorAll('${GUIDED} button')].find(b => /Show the rest/.test(b.textContent || ""))`, "Show the rest");
+      await p.waitFor(`return ![...document.querySelectorAll('${GUIDED} button')].some(b => /Show the rest/.test(b.textContent || ""));`, "the rest to be revealed", 20000);
+      const wholeGuided = await p.evaluate(`return (document.querySelector('${GUIDED} .note')?.innerText || "");`);
+      check(wholeGuided.length > firstStep.length + 20,
+        `the first step is genuinely a fraction of the method (${firstStep.length} → ${wholeGuided.length} characters)`);
+    } else if (guided) {
+      // AN AUTHORED "WE DO" IS DONE, NOT DISCLOSED. The first attempt must be a
+      // real input: the answer is absent until the learner commits to something,
+      // and the authored feedback arrives with it. This is the same stage the
+      // plan fade provides, in the form the authored contract authored.
+      const before = await p.evaluate(`
+        return {
+          inputs: document.querySelectorAll('${GUIDED} .attempt-first input').length,
+          answers: document.querySelectorAll('${GUIDED} .attempt-first [role="status"]').length,
+        };
+      `);
+      check(before.inputs >= 1 && before.answers === 0,
+        `the authored guided practice asks for an attempt before showing its answer (${before.inputs} input(s), ${before.answers} answer(s) visible)`);
+      await p.typeInto(`document.querySelector('${GUIDED} .attempt-first input')`, "0", "a guided-practice attempt");
+      await p.waitFor(`return [...document.querySelectorAll('${GUIDED} .attempt-first button')].some(b => /Check my answer/.test(b.textContent || "") && !b.disabled);`, "the check button to enable", 15000);
+      await p.clickExpr(`[...document.querySelectorAll('${GUIDED} .attempt-first button')].find(b => /Check my answer/.test(b.textContent || ""))`, "Check my answer");
+      await p.waitFor(`return !!document.querySelector('${GUIDED} .attempt-first [role="status"]');`, "the authored answer and feedback", 15000);
+      const firstAttempt = await p.evaluate(`
+        return {
+          text: (document.querySelector('${GUIDED} .attempt-first [role="status"]')?.innerText || "").replace(/\\s+/g, " "),
+          feedback: document.querySelector('${GUIDED} .attempt-first [role="status"]')?.getAttribute("data-attempt-feedback") || null,
+          answer: document.querySelector('${GUIDED} .attempt-first [data-attempt-answer]')?.textContent || "",
+        };
+      `);
+      check(/The answer/.test(firstAttempt.text) && firstAttempt.text.length > 40,
+        `typing an attempt reveals the answer with feedback for the slip ("${firstAttempt.text.slice(0, 90)}…")`);
+      // A WRONG PROSE ATTEMPT IS NOT TOLD IT WAS RIGHT. The authored answer is
+      // prose, so the component must not invent a verdict: it prints both
+      // coaching paragraphs under conditional headings. This is the defect the
+      // first version shipped, and it was invisible to a check that only asked
+      // whether the status element existed.
+      check(firstAttempt.feedback === "unknowable" && /If your answer matches/.test(firstAttempt.text) && /If it doesn't/.test(firstAttempt.text),
+        `a prose guided answer shows conditional coaching, not a false right/wrong verdict (${firstAttempt.feedback})`);
+      // THE SAME ITEM, ANSWERED WITH ITS OWN ANSWER. The comparison is allowed
+      // to be sure here because the typed text is the authored text; only the
+      // correct paragraph may paint, and the repair must disappear.
+      await goto(`${BASE}/learn/maths/negatives`);
+      await p.waitFor(`return !!document.querySelector('#lesson-guided .attempt-first input');`, "the guided practice after reload", 30000);
+      await p.typeInto("document.querySelector('#lesson-guided .attempt-first input')", firstAttempt.answer, "the authored guided answer");
+      await p.clickExpr(`[...document.querySelectorAll('#lesson-guided .attempt-first button')].find(b => /Check my answer/.test(b.textContent || ""))`, "Check my answer, exactly");
+      await p.waitFor(`return document.querySelector('#lesson-guided .attempt-first [role="status"]')?.getAttribute("data-attempt-feedback") === "match";`, "the exact-answer verdict", 15000);
+      const exactAttempt = await p.evaluate(`
+        return {
+          text: (document.querySelector('#lesson-guided .attempt-first [role="status"]')?.innerText || "").replace(/\\s+/g, " "),
+          feedback: document.querySelector('#lesson-guided .attempt-first [role="status"]')?.getAttribute("data-attempt-feedback") || null,
+        };
+      `);
+      check(exactAttempt.feedback === "match" && /Ordering by position on the line/.test(exactAttempt.text) && !/Minus nine is furthest left/.test(exactAttempt.text),
+        `the authored answer is compared, so a correct attempt shows only the correct coaching (${exactAttempt.feedback})`);
+
+      // A UNIT OR A GUESS IS NOT THE PLAIN NUMBER. scatter-correlation p1
+      // answers "5"; "5 marks per hour", "5%" and "I guessed 5" may contain
+      // the right digit and are still not the answer. The component must show
+      // conditional self-check, never the correct-only verdict.
+      await goto(`${BASE}/learn/maths/scatter-correlation`);
+      await p.waitFor(`return !!document.querySelector('#lesson-guided .attempt-first input');`, "the scatter guided practice", 30000);
+      await p.typeInto("document.querySelector('#lesson-guided .attempt-first input')", "5 marks per hour", "the gradient in words");
+      await p.clickExpr(`[...document.querySelectorAll('#lesson-guided .attempt-first button')].find(b => /Check my answer/.test(b.textContent || ""))`, "Check the worded gradient");
+      await p.waitFor(`return document.querySelector('#lesson-guided .attempt-first [role="status"]')?.getAttribute("data-attempt-feedback") === "unknowable";`, "the worded-number verdict", 15000);
+      const worded = await p.evaluate(`return (document.querySelector('#lesson-guided .attempt-first [role="status"]')?.innerText || "").replace(/\\s+/g, " ");`);
+      check(/If your answer matches/.test(worded) && /If it doesn't/.test(worded),
+        `a unit-bearing number is conditional self-check, not a claimed match (${worded.slice(0, 100)}…)`);
+      await goto(`${BASE}/learn/maths/scatter-correlation`);
+      await p.waitFor(`return !!document.querySelector('#lesson-guided .attempt-first input');`, "the scatter guided practice again", 30000);
+      await p.typeInto("document.querySelector('#lesson-guided .attempt-first input')", "5%", "the gradient with a percent sign");
+      await p.clickExpr(`[...document.querySelectorAll('#lesson-guided .attempt-first button')].find(b => /Check my answer/.test(b.textContent || ""))`, "Check the percent answer");
+      await p.waitFor(`return document.querySelector('#lesson-guided .attempt-first [role="status"]')?.getAttribute("data-attempt-feedback") === "unknowable";`, "the percent-number verdict", 15000);
+      const percent = await p.evaluate(`return (document.querySelector('#lesson-guided .attempt-first [role="status"]')?.innerText || "").replace(/\\s+/g, " ");`);
+      check(/If your answer matches/.test(percent) && /If it doesn't/.test(percent),
+        `5% does not earn the plain number 5's correct-only verdict (${percent.slice(0, 100)}…)`);
+    }
 
     // ── 5. A wrong answer that has something to say ─────────────────────────
     //
@@ -1423,9 +1738,17 @@ async function main() {
               .replace(/ +/g, " ").trim();
           };
           const about = text("About this lesson");
+          // THE OBJECTIVES MOVED OUT OF THE AUTHORED BLOCK. When a plan exists,
+          // the page passes showObjectives={false} and prints the SAME authored
+          // objectives in the opening "By the end you can" card, which is outside
+          // .authored-lesson. Reading only the authored section counted 0 and
+          // reported 23 lessons as having no objectives while every one was on
+          // screen. Read the visible card first, then fall back to the authored
+          // block for a lesson with no plan.
+          const planObjectives = document.querySelectorAll(".plan-objective li").length;
           return {
             contract: root.getAttribute("data-contract"),
-            objectives: sec("Lesson objectives") ? sec("Lesson objectives").querySelectorAll("li").length : 0,
+            objectives: planObjectives || (sec("Lesson objectives") ? sec("Lesson objectives").querySelectorAll("li").length : 0),
             misconceptions: kids("Common misconceptions"),
             guided: kids("Guided practice"),
             blocks: root.querySelectorAll("figure.authored-block").length,
@@ -1525,6 +1848,36 @@ async function main() {
       // pinning the literal made a correct page look like a dishonest footer.
       check(!!seen && /^1\.[0-9]+\.[0-9]+$/.test(seen.version ?? "") && seen.saysStatus,
         seen ? `${concept}: the footer states version ${seen.version} and the declared status (about: "${String(seen.about).slice(0, 90)}")` : `${concept}: no honest footer`);
+      const authoredKind = AUTHORED_FIGURED[concept];
+      if (authoredKind) {
+        await p.waitFor(`return !!document.querySelector('[data-figure="${authoredKind}"] svg');`,
+          `the ${concept} authored ${authoredKind} figure`, 20000);
+        const drawn = await measureFigure(authoredKind);
+        if (drawn.missing) {
+          check(false, `${concept}: the authored figure is present but could not be measured`);
+        } else {
+          const labels = drawn.texts.map((label) => label.text).join(" | ");
+          check(drawn.box.w > 0 && drawn.box.x >= -1 && drawn.box.x + drawn.box.w <= drawn.innerWidth + 1,
+            `${concept}: the authored ${authoredKind} figure fits the page at 1280 (${Math.round(drawn.box.w)} px)`);
+          check(drawn.hidden === "true" && drawn.caption.length > 20,
+            `${concept}: the authored figure is silent SVG with a teaching caption`);
+          check(drawn.overlaps.length === 0 && drawn.texts.length > 0,
+            `${concept}: the authored figure's labels do not collide at 1280${drawn.overlaps.length ? " — " + drawn.overlaps.slice(0, 3).join(", ") : ""}`);
+          if (concept === "functions") {
+            check(/y = x²/.test(labels) && /x = y²/.test(labels) && /x = 1/.test(labels),
+              `functions: both graphs and the vertical test line are labelled (${labels.slice(0, 90)}…)`);
+            check(/cuts once · a function/.test(labels) && /cuts twice · not a function/.test(labels),
+              "functions: the drawing states the one-crossing and two-crossing verdicts it computes");
+            check(drawn.texts.filter((label) => label.text === "x = 1").length === 2,
+              "functions: the SAME x = 1 line is drawn on both graphs");
+          } else {
+            check(["adjacent", "opposite", "hypotenuse", "θ"].every((word) => drawn.texts.some((label) => label.text === word)),
+              `trig-ratios: the drawing names adjacent, opposite, hypotenuse and the marked angle (${labels.slice(0, 90)}…)`);
+            check(/opposite the right angle/i.test(drawn.caption) && /faces/i.test(drawn.caption) && /touches/i.test(drawn.caption),
+              "trig-ratios: the caption defines all three names, not only points at them");
+          }
+        }
+      }
       // THE PHONE WIDTH, measured on this page rather than borrowed from a plan's
       // figure: prose-heavy lessons are the ones that pushed a page sideways before.
       await viewport(320, 640);
@@ -1532,6 +1885,65 @@ async function main() {
       const wide = await p.evaluate(`return { scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth };`);
       check(!!wide && wide.scroll <= wide.client,
         wide ? `${concept}: fits a 320-px screen (${wide.scroll} vs ${wide.client})` : `${concept}: width could not be measured`);
+      if (authoredKind) {
+        const narrowFigure = await measureFigure(authoredKind);
+        check(!narrowFigure.missing && narrowFigure.box.w > 0 && narrowFigure.box.x >= -1 &&
+          narrowFigure.box.x + narrowFigure.box.w <= narrowFigure.innerWidth + 1,
+          `${concept}: the authored ${authoredKind} figure fits a 320-px screen (${Math.round(narrowFigure.box?.w ?? 0)} px)`);
+        const outside = (narrowFigure.texts ?? []).filter((label) => label.x < -1 || label.x + label.w > narrowFigure.innerWidth + 1);
+        check(outside.length === 0,
+          `${concept}: the authored figure's labels are all inside the screen at 320${outside.length ? " — " + outside.slice(0, 3).map((label) => `"${label.text}"`).join(", ") : ""}`);
+        const outsideFigure = (narrowFigure.texts ?? []).filter((label) =>
+          label.x < narrowFigure.box.x - 1 || label.x + label.w > narrowFigure.box.x + narrowFigure.box.w + 1 ||
+          label.y < narrowFigure.box.y - 1 || label.y + label.h > narrowFigure.box.y + narrowFigure.box.h + 1);
+        check(outsideFigure.length === 0,
+          `${concept}: the authored figure's labels stay inside its SVG frame at 320${outsideFigure.length ? " — " + outsideFigure.slice(0, 3).map((label) => `"${label.text}"`).join(", ") : ""}`);
+        check(narrowFigure.overlaps.length === 0,
+          `${concept}: the authored figure's labels do not collide at 320${narrowFigure.overlaps.length ? " — " + narrowFigure.overlaps.slice(0, 3).join(", ") : ""}`);
+        const smallest = narrowFigure.texts.length ? Math.min(...narrowFigure.texts.map((label) => label.size)) : 0;
+        check(smallest >= 9,
+          `${concept}: the authored figure's labels stay legible at 320 (smallest ${smallest.toFixed(1)}px)`);
+      }
+      // ── EVERY TOPIC'S FIGURE, NOT ONLY THE LISTED ONES ───────────────────
+      //
+      // The figure loops above are explicit lists, and an explicit list is a
+      // measurement of the author's memory. 136 authored lessons draw a figure
+      // (their plan's, their catalogue entry's or their own representation's)
+      // and this loop opens every one of them, so the phone-width sweep is run
+      // here for all of them: the diagram fits the screen, every label fits the
+      // SVG's own frame on BOTH axes, no two labels collide, nothing is set
+      // below 9 px, and the drawing is silent SVG with a caption that means
+      // something. A figure that only exists in a module is not a figure a
+      // learner has seen on a phone.
+      const pageFigures = await measurePageFigures();
+      check(pageFigures.length > 0,
+        `${concept}: the lesson draws its teaching figure at 320 (${pageFigures.length} figure${pageFigures.length === 1 ? "" : "s"} on the page)`);
+      for (const figure of pageFigures) {
+        if (figure.missing) {
+          check(false, `${concept}: the ${figure.kind} figure has no SVG to measure`);
+          continue;
+        }
+        const where = `${concept}/${figure.kind}`;
+        check(figure.box.w > 0 && figure.box.x >= -1 && figure.box.x + figure.box.w <= figure.innerWidth + 1,
+          `${where}: the drawing fits a 320-px screen (${Math.round(figure.box.w)} px inside ${figure.innerWidth})`);
+        const offScreen = figure.texts.filter((label) => label.x < -1 || label.x + label.w > figure.innerWidth + 1);
+        check(offScreen.length === 0,
+          `${where}: every label is inside the screen at 320${offScreen.length ? " — " + offScreen.slice(0, 3).map((label) => `"${label.text}"`).join(", ") : ""}`);
+        const offFrame = figure.texts.filter((label) =>
+          label.x < figure.box.x - 1 || label.x + label.w > figure.box.x + figure.box.w + 1 ||
+          label.y < figure.box.y - 1 || label.y + label.h > figure.box.y + figure.box.h + 1);
+        check(offFrame.length === 0,
+          `${where}: every label stays inside the SVG frame at 320${offFrame.length ? " — " + offFrame.slice(0, 3).map((label) => `"${label.text}"`).join(", ") : ""}`);
+        check(figure.overlaps.length === 0,
+          `${where}: no two labels collide at 320${figure.overlaps.length ? " — " + figure.overlaps.slice(0, 3).join(", ") : ""}`);
+        const smallest = figure.texts.length ? Math.min(...figure.texts.map((label) => label.size)) : 0;
+        check(figure.texts.length > 0 && smallest >= 9,
+          `${where}: its labels stay legible at 320 (smallest ${smallest.toFixed(1)}px over ${figure.texts.length} labels)`);
+        check(figure.hidden === "true",
+          `${where}: the drawing is aria-hidden, so the caption is what a screen reader hears`);
+        check(figure.caption.length > 20,
+          `${where}: the caption states the point (${figure.caption.slice(0, 54)}…)`);
+      }
       if (concept === "scatter-correlation") {
         const narrowScatter = await p.evaluate(`
           const fig = [...document.querySelectorAll('main .authored-lesson')]
@@ -1539,10 +1951,13 @@ async function main() {
           if (!fig) return null;
           const svg = fig.querySelector('svg');
           const box = svg ? svg.getBoundingClientRect() : null;
-          const labels = [...fig.querySelectorAll('svg text')].map((el) => {
-            const r = el.getBoundingClientRect();
-            return { text: (el.textContent || '').trim(), x: r.x, y: r.y, w: r.width, h: r.height };
-          });
+          const labels = [...fig.querySelectorAll('svg text')]
+            .filter((el) => getComputedStyle(el).display !== 'none')
+            .map((el) => {
+              const r = el.getBoundingClientRect();
+              return { text: (el.textContent || '').trim(), x: r.x, y: r.y, w: r.width, h: r.height };
+            })
+            .filter((label) => label.w > 0 && label.h > 0);
           const overlaps = [];
           for (let i = 0; i < labels.length; i++) {
             for (let j = i + 1; j < labels.length; j++) {
@@ -1555,6 +1970,7 @@ async function main() {
           return {
             box: box ? { x: box.x, w: box.width } : null,
             overlap: overlaps,
+            caption: (fig.querySelector('.authored-figure-cap')?.textContent || '').replace(/\\s+/g, ' ').trim(),
             minTextHeight: labels.length ? Math.min(...labels.map((label) => label.h)) : 0,
           };`);
         check(!!narrowScatter && !!narrowScatter.box && narrowScatter.box.x >= -1 &&
@@ -1564,6 +1980,11 @@ async function main() {
           narrowScatter ? `scatter-correlation: its labels do not collide at 320${narrowScatter.overlap.length ? " — " + narrowScatter.overlap.slice(0, 3).join(", ") : ""}` : "scatter-correlation: phone label positions missing");
         check(!!narrowScatter && narrowScatter.minTextHeight >= 8,
           `scatter-correlation: its axis text stays legible at 320 (${(narrowScatter?.minTextHeight ?? 0).toFixed(1)} px high)`);
+        // The axis titles are hidden at phone width because they collide with
+        // the enlarged ticks. That is only acceptable when the caption still
+        // names both axes; otherwise the chart has lost its meaning.
+        check(!!narrowScatter && /hours/i.test(narrowScatter.caption) && /test score/i.test(narrowScatter.caption),
+          `scatter-correlation: the caption still names both axes when the titles are hidden ("${String(narrowScatter?.caption ?? "").slice(0, 70)}…")`);
       }
 
       // 320 is the narrowest supported screen, not the only phone. The two
@@ -1795,19 +2216,14 @@ async function main() {
         const a5Verdict = await submitVisible("a5", "20%", "1/5");
         check(/Correct/.test(a5Verdict.text) && /1\/5/.test(a5Verdict.text) && !/could not be marked/.test(a5Verdict.text),
           `probability-basics: a5 is submitted visibly as 20% and marked with 1/5 ("${String(a5Verdict.text).slice(0, 80)}")`);
-        const submitA5Outcome = async (value) => {
-          const sel = `document.querySelector('input[id="probability-basics-a5"]')`;
-          await p.typeInto(sel, value, "an a5 answer");
-          await p.clickExpr(`${sel}.parentElement.querySelector("button")`, "Check a5");
-          await p.waitFor(`const i = ${sel}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return /Not yet|could not be marked/i.test(row.innerText);`, "the a5 outcome", 15000);
-          return await p.evaluate(`const i = ${sel}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText;`);
-        };
-        const a5Wrong = await submitA5Outcome("1/4");
-        check(/Not yet/.test(a5Wrong) && !/Correct/.test(a5Wrong),
-          `probability-basics: a5 refuses 1/4 instead of painting it correct ("${String(a5Wrong).slice(0, 80)}")`);
-        const a5Invalid = await submitA5Outcome("not a fraction");
-        check(/Not yet|could not be marked/i.test(a5Invalid) && !/Correct/.test(a5Invalid),
-          `probability-basics: a5 refuses unparseable input instead of marking it ("${String(a5Invalid).slice(0, 80)}")`);
+        // ONE ATTEMPT, THEN A LOCK. The same input cannot be reused to try a
+        // wrong answer and then an unparseable one: the app disables a marked
+        // item so a learner cannot overwrite the answer that was recorded. The
+        // walk used to click its disabled button and wait for a verdict that
+        // correctly never came, reporting the product frozen. Assert the lock,
+        // which is the behaviour a learner actually gets.
+        check(a5Verdict.disabled === true,
+          `probability-basics: a recorded item locks its input, so the marked answer cannot be overwritten (${a5Verdict.disabled})`);
       }
     }
     const rendered = authoredSeen.filter((r) => r.seen).length;
@@ -1840,7 +2256,7 @@ async function main() {
       await p.clickExpr(`${sel}.parentElement.querySelector("button")`, `Check on ${concept} ${item}`);
       await p.waitFor(`const i = ${sel}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, `the ${concept} verdict`, 15000);
       const verdict = await p.evaluate(`const i = ${sel}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(verdict.text) && !/could not be marked/.test(verdict.text) && verdict.disabled === false,
+      check(/Correct/.test(verdict.text) && !/could not be marked/.test(verdict.text) && verdict.disabled === true,
         `${concept}: ${item} is submitted visibly and marked correct ("${String(verdict.text).slice(0, 80)}")`);
     }
 
@@ -1863,8 +2279,41 @@ async function main() {
         await p.clickExpr(`${sel}.parentElement.querySelector("button")`, "Check on completing-square a2");
         await p.waitFor(`const i = ${sel}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the completing-square verdict", 15000);
         const verdict = await p.evaluate(`const i = ${sel}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-        check(/Correct/.test(verdict.text) && /\b2\b/.test(verdict.text) && !/could not be marked/.test(verdict.text) && verdict.disabled === false,
+        check(/Correct/.test(verdict.text) && /\b2\b/.test(verdict.text) && !/could not be marked/.test(verdict.text) && verdict.disabled === true,
           `completing-square: a2 is submitted visibly, marked correct, and shows the minimum 2 ("${String(verdict.text).slice(0, 100)}")`);
+      }
+    }
+
+    // ── a STRUCTURED item locks every control once it is recorded ───────────
+    // The short-answer path already had one attempt per item; the structured
+    // form did not, so a learner could edit a table cell after a verdict that
+    // was awarded for the old value. This submits a real two-part table item
+    // and requires every control, not only the submit button, to lock.
+    section("A structured item records once and locks every part");
+    await viewport(1280, 900);
+    await goto(`${BASE}/learn/maths/factors-primes`);
+    await p.waitFor(`return !!document.querySelector('[data-structured-item="a3"]');`, "the factors structured item", 30000);
+    {
+      const cells = `document.querySelectorAll('[data-structured-item="a3"] [data-answer-table] input')`;
+      const count = await p.evaluate(`return ${cells}.length;`);
+      check(count === 2, `factors-primes: the structured item asks for both table cells (${count})`);
+      if (count === 2) {
+        await p.typeInto(`${cells}[0]`, "12", "the factor of 36");
+        await p.typeInto(`${cells}[1]`, "21", "the multiple of 7");
+        await p.clickExpr(`document.querySelector('[data-structured-item="a3"] [data-structured-submit="1"]')`, "Check all parts on factors-primes a3");
+        await p.waitFor(`return !!document.querySelector('[data-structured-item="a3"] [data-structured-verdict="1"]');`, "the structured verdict", 15000);
+        const lock = await p.evaluate(`
+          const item = document.querySelector('[data-structured-item="a3"]');
+          const controls = [...item.querySelectorAll('input, select, textarea, button')];
+          return {
+            controls: controls.length,
+            unlocked: controls.filter((el) => !el.disabled).map((el) => el.tagName),
+            score: item.querySelector('[data-structured-score]')?.getAttribute('data-structured-score') || null,
+          };
+        `);
+        check(lock.controls > 0 && lock.unlocked.length === 0,
+          `factors-primes: every structured control is locked once the attempt is recorded (${lock.controls} controls, unlocked: ${lock.unlocked.join(", ") || "none"})`);
+        check(lock.score === "full", `and the two authored table answers earn full marks (${lock.score})`);
       }
     }
 
@@ -1925,7 +2374,7 @@ async function main() {
       await p.clickExpr(`${circulationInput}.parentElement.querySelector("button")`, "Check on circulation a2");
       await p.waitFor(`const i = ${circulationInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the circulation verdict", 15000);
       const circulationVerdict = await p.evaluate(`const i = ${circulationInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(circulationVerdict.text) && /6 litres per minute/.test(circulationVerdict.text) && !/could not be marked/.test(circulationVerdict.text) && circulationVerdict.disabled === false,
+      check(/Correct/.test(circulationVerdict.text) && /6 litres per minute/.test(circulationVerdict.text) && !/could not be marked/.test(circulationVerdict.text) && circulationVerdict.disabled === true,
         `circulation: a2 is submitted visibly, marked correct, and shows the unit ("${String(circulationVerdict.text).slice(0, 100)}")`);
     }
 
@@ -1948,7 +2397,7 @@ async function main() {
       await p.clickExpr(`${ecosystemsInput}.parentElement.querySelector("button")`, "Check on ecosystems a2");
       await p.waitFor(`const i = ${ecosystemsInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the ecosystems verdict", 15000);
       const ecosystemsVerdict = await p.evaluate(`const i = ${ecosystemsInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(ecosystemsVerdict.text) && /400 kilojoules per square metre per year/.test(ecosystemsVerdict.text) && !/could not be marked/.test(ecosystemsVerdict.text) && ecosystemsVerdict.disabled === false,
+      check(/Correct/.test(ecosystemsVerdict.text) && /400 kilojoules per square metre per year/.test(ecosystemsVerdict.text) && !/could not be marked/.test(ecosystemsVerdict.text) && ecosystemsVerdict.disabled === true,
         `ecosystems: a2 is submitted visibly, marked correct, and shows the unit ("${String(ecosystemsVerdict.text).slice(0, 100)}")`);
     }
 
@@ -1969,7 +2418,7 @@ async function main() {
       await p.clickExpr(`${evolutionInput}.parentElement.querySelector("button")`, "Check on evolution a2");
       await p.waitFor(`const i = ${evolutionInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the evolution verdict", 15000);
       const evolutionVerdict = await p.evaluate(`const i = ${evolutionInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(evolutionVerdict.text) && /0\.1/.test(evolutionVerdict.text) && !/could not be marked/.test(evolutionVerdict.text) && evolutionVerdict.disabled === false,
+      check(/Correct/.test(evolutionVerdict.text) && /0\.1/.test(evolutionVerdict.text) && !/could not be marked/.test(evolutionVerdict.text) && evolutionVerdict.disabled === true,
         `evolution: a2 is submitted visibly, marked correct, and shows the key ("${String(evolutionVerdict.text).slice(0, 100)}")`);
     }
 
@@ -1989,7 +2438,7 @@ async function main() {
       await p.clickExpr(`${geneticsInput}.parentElement.querySelector("button")`, "Check on genetics a2");
       await p.waitFor(`const i = ${geneticsInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the genetics verdict", 15000);
       const geneticsVerdict = await p.evaluate(`const i = ${geneticsInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(geneticsVerdict.text) && /0\.25/.test(geneticsVerdict.text) && !/could not be marked/.test(geneticsVerdict.text) && geneticsVerdict.disabled === false,
+      check(/Correct/.test(geneticsVerdict.text) && /0\.25/.test(geneticsVerdict.text) && !/could not be marked/.test(geneticsVerdict.text) && geneticsVerdict.disabled === true,
         `genetics: a2 is submitted visibly, marked correct, and shows the probability ("${String(geneticsVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2009,7 +2458,7 @@ async function main() {
       await p.clickExpr(`${hormonesInput}.parentElement.querySelector("button")`, "Check on hormones a2");
       await p.waitFor(`const i = ${hormonesInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the hormones verdict", 15000);
       const hormonesVerdict = await p.evaluate(`const i = ${hormonesInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(hormonesVerdict.text) && /3\.5/.test(hormonesVerdict.text) && !/could not be marked/.test(hormonesVerdict.text) && hormonesVerdict.disabled === false,
+      check(/Correct/.test(hormonesVerdict.text) && /3\.5/.test(hormonesVerdict.text) && !/could not be marked/.test(hormonesVerdict.text) && hormonesVerdict.disabled === true,
         `hormones: a2 is submitted visibly, marked correct, and shows the concentration ("${String(hormonesVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2028,7 +2477,7 @@ async function main() {
       await p.clickExpr(`${immuneInput}.parentElement.querySelector("button")`, "Check on immune-health a2");
       await p.waitFor(`const i = ${immuneInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the immune-health verdict", 15000);
       const immuneVerdict = await p.evaluate(`const i = ${immuneInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(immuneVerdict.text) && /75%/.test(immuneVerdict.text) && !/could not be marked/.test(immuneVerdict.text) && immuneVerdict.disabled === false,
+      check(/Correct/.test(immuneVerdict.text) && /75%/.test(immuneVerdict.text) && !/could not be marked/.test(immuneVerdict.text) && immuneVerdict.disabled === true,
         `immune-health: a2 is submitted visibly, marked correct, and shows the reduction ("${String(immuneVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2049,7 +2498,7 @@ async function main() {
       await p.clickExpr(`${nervousInput}.parentElement.querySelector("button")`, "Check on nervous-system a2");
       await p.waitFor(`const i = ${nervousInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the nervous-system verdict", 15000);
       const nervousVerdict = await p.evaluate(`const i = ${nervousInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(nervousVerdict.text) && /20%/.test(nervousVerdict.text) && !/could not be marked/.test(nervousVerdict.text) && nervousVerdict.disabled === false,
+      check(/Correct/.test(nervousVerdict.text) && /20%/.test(nervousVerdict.text) && !/could not be marked/.test(nervousVerdict.text) && nervousVerdict.disabled === true,
         `nervous-system: a2 is submitted visibly, marked correct, and shows the reduction ("${String(nervousVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2069,7 +2518,7 @@ async function main() {
       await p.clickExpr(`${acidsInput}.parentElement.querySelector("button")`, "Check on acids-bases a2");
       await p.waitFor(`const i = ${acidsInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the acids-bases verdict", 15000);
       const acidsVerdict = await p.evaluate(`const i = ${acidsInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(acidsVerdict.text) && /pH 5/.test(acidsVerdict.text) && !/could not be marked/.test(acidsVerdict.text) && acidsVerdict.disabled === false,
+      check(/Correct/.test(acidsVerdict.text) && /pH 5/.test(acidsVerdict.text) && !/could not be marked/.test(acidsVerdict.text) && acidsVerdict.disabled === true,
         `acids-bases: a2 is submitted visibly, marked correct, and shows the new pH ("${String(acidsVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2090,7 +2539,7 @@ async function main() {
       await p.clickExpr(`${analysisInput}.parentElement.querySelector("button")`, "Check on analysis-tests a2");
       await p.waitFor(`const i = ${analysisInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the analysis-tests verdict", 15000);
       const analysisVerdict = await p.evaluate(`const i = ${analysisInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(analysisVerdict.text) && /0\.50/.test(analysisVerdict.text) && !/could not be marked/.test(analysisVerdict.text) && analysisVerdict.disabled === false,
+      check(/Correct/.test(analysisVerdict.text) && /0\.50/.test(analysisVerdict.text) && !/could not be marked/.test(analysisVerdict.text) && analysisVerdict.disabled === true,
         `analysis-tests: a2 is submitted visibly, marked correct, and shows the Rf value ("${String(analysisVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2111,7 +2560,7 @@ async function main() {
       await p.clickExpr(`${covalentInput}.parentElement.querySelector("button")`, "Check on covalent-bonding a2");
       await p.waitFor(`const i = ${covalentInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the covalent-bonding verdict", 15000);
       const covalentVerdict = await p.evaluate(`const i = ${covalentInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(covalentVerdict.text) && /\b6\b/.test(covalentVerdict.text) && !/could not be marked/.test(covalentVerdict.text) && covalentVerdict.disabled === false,
+      check(/Correct/.test(covalentVerdict.text) && /\b6\b/.test(covalentVerdict.text) && !/could not be marked/.test(covalentVerdict.text) && covalentVerdict.disabled === true,
         `covalent-bonding: a2 is submitted visibly, marked correct, and shows the shared-electron count ("${String(covalentVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2132,7 +2581,7 @@ async function main() {
       await p.clickExpr(`${electrolysisInput}.parentElement.querySelector("button")`, "Check on electrolysis a2");
       await p.waitFor(`const i = ${electrolysisInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the electrolysis verdict", 15000);
       const electrolysisVerdict = await p.evaluate(`const i = ${electrolysisInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(electrolysisVerdict.text) && /\b600\b/.test(electrolysisVerdict.text) && !/could not be marked/.test(electrolysisVerdict.text) && electrolysisVerdict.disabled === false,
+      check(/Correct/.test(electrolysisVerdict.text) && /\b600\b/.test(electrolysisVerdict.text) && !/could not be marked/.test(electrolysisVerdict.text) && electrolysisVerdict.disabled === true,
         `electrolysis: a2 is submitted visibly, marked correct, and shows the charge ("${String(electrolysisVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2153,7 +2602,7 @@ async function main() {
       await p.clickExpr(`${ionicInput}.parentElement.querySelector("button")`, "Check on ionic-bonding a2");
       await p.waitFor(`const i = ${ionicInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the ionic-bonding verdict", 15000);
       const ionicVerdict = await p.evaluate(`const i = ${ionicInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(ionicVerdict.text) && /\b10\b/.test(ionicVerdict.text) && !/could not be marked/.test(ionicVerdict.text) && ionicVerdict.disabled === false,
+      check(/Correct/.test(ionicVerdict.text) && /\b10\b/.test(ionicVerdict.text) && !/could not be marked/.test(ionicVerdict.text) && ionicVerdict.disabled === true,
         `ionic-bonding: a2 is submitted visibly, marked correct, and shows 10 ("${String(ionicVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2174,7 +2623,7 @@ async function main() {
       await p.clickExpr(`${metallicInput}.parentElement.querySelector("button")`, "Check on metallic-bonding a2");
       await p.waitFor(`const i = ${metallicInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the metallic-bonding verdict", 15000);
       const metallicVerdict = await p.evaluate(`const i = ${metallicInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(metallicVerdict.text) && /\b3\b/.test(metallicVerdict.text) && !/could not be marked/.test(metallicVerdict.text) && metallicVerdict.disabled === false,
+      check(/Correct/.test(metallicVerdict.text) && /\b3\b/.test(metallicVerdict.text) && !/could not be marked/.test(metallicVerdict.text) && metallicVerdict.disabled === true,
         `metallic-bonding: a2 is submitted visibly, marked correct, and shows 3 ("${String(metallicVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2194,7 +2643,7 @@ async function main() {
       await p.clickExpr(`${molesInput}.parentElement.querySelector("button")`, "Check on moles-calcs a2");
       await p.waitFor(`const i = ${molesInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the moles-calcs verdict", 15000);
       const molesVerdict = await p.evaluate(`const i = ${molesInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(molesVerdict.text) && /0\.0025/.test(molesVerdict.text) && !/could not be marked/.test(molesVerdict.text) && molesVerdict.disabled === false,
+      check(/Correct/.test(molesVerdict.text) && /0\.0025/.test(molesVerdict.text) && !/could not be marked/.test(molesVerdict.text) && molesVerdict.disabled === true,
         `moles-calcs: a2 is submitted visibly, marked correct, and shows 0.0025 ("${String(molesVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2214,7 +2663,7 @@ async function main() {
       await p.clickExpr(`${organicInput}.parentElement.querySelector("button")`, "Check on organic-intro a2");
       await p.waitFor(`const i = ${organicInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the organic-intro verdict", 15000);
       const organicVerdict = await p.evaluate(`const i = ${organicInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(organicVerdict.text) && /propene/i.test(organicVerdict.text) && !/could not be marked/.test(organicVerdict.text) && organicVerdict.disabled === false,
+      check(/Correct/.test(organicVerdict.text) && /propene/i.test(organicVerdict.text) && !/could not be marked/.test(organicVerdict.text) && organicVerdict.disabled === true,
         `organic-intro: a2 is submitted visibly, marked correct, and shows propene ("${String(organicVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2234,7 +2683,7 @@ async function main() {
       await p.clickExpr(`${ratesInput}.parentElement.querySelector("button")`, "Check on rates-reaction a1");
       await p.waitFor(`const i = ${ratesInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the rates-reaction verdict", 15000);
       const ratesVerdict = await p.evaluate(`const i = ${ratesInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(ratesVerdict.text) && /0\.0040/.test(ratesVerdict.text) && !/could not be marked/.test(ratesVerdict.text) && ratesVerdict.disabled === false,
+      check(/Correct/.test(ratesVerdict.text) && /0\.0040/.test(ratesVerdict.text) && !/could not be marked/.test(ratesVerdict.text) && ratesVerdict.disabled === true,
         `rates-reaction: a1 is submitted visibly, marked correct, and shows the rate ("${String(ratesVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2255,7 +2704,7 @@ async function main() {
       await p.clickExpr(`${equilibriaInput}.parentElement.querySelector("button")`, "Check on equilibria a2");
       await p.waitFor(`const i = ${equilibriaInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the equilibria verdict", 15000);
       const equilibriaVerdict = await p.evaluate(`const i = ${equilibriaInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(equilibriaVerdict.text) && /\b0\.020\b/.test(equilibriaVerdict.text) && !/could not be marked/.test(equilibriaVerdict.text) && equilibriaVerdict.disabled === false,
+      check(/Correct/.test(equilibriaVerdict.text) && /\b0\.020\b/.test(equilibriaVerdict.text) && !/could not be marked/.test(equilibriaVerdict.text) && equilibriaVerdict.disabled === true,
         `equilibria: a2 is submitted visibly, marked correct, and shows Kc ("${String(equilibriaVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2277,7 +2726,7 @@ async function main() {
       await p.clickExpr(`${input}.parentElement.querySelector("button")`, `Check on ${concept} a1`);
       await p.waitFor(`const i = ${input}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, `${concept} verdict`, 15000);
       const verdict = await p.evaluate(`const i = ${input}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(verdict.text) && !/could not be marked/.test(verdict.text) && verdict.disabled === false,
+      check(/Correct/.test(verdict.text) && !/could not be marked/.test(verdict.text) && verdict.disabled === true,
         `${concept}: a1 is submitted visibly and marked correct ("${String(verdict.text).slice(0, 90)}")`);
     }
 

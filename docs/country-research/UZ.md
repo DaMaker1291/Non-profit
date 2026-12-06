@@ -135,6 +135,7 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- Registry structural source (not subject-level evidence): https://uzedu.uz/
+- Registry structural source (not subject-level evidence): https://api-portal.gov.uz/uploads/9/2025/04/16/dbdbf4af-e05f-82e0-27b1-db3c23c88c6a_media_.pdf
+- Registry awarding-body source: https://api-portal.gov.uz/uploads/9/2026/04/16/86b4035d-0e4e-a916-90bf-150813039b2a_media_.pdf
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

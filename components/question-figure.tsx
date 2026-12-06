@@ -34,60 +34,20 @@ import {
   chemLayout,
   cellLayout,
   circuitLayout,
+  circleLayout,
+  distributionLayout,
   energyProfileLayout,
-  gradientLayout,
+  flowLayout,
+  hierarchyLayout,
+  waveLayout,
   numberLineLayout,
-  parabolaLayout,
+  axesLayout,
+  rightTriangleLayout,
   particlesLayout,
   pieLayout,
   rectangleLayout,
   surdSquareLayout,
 } from "@/lib/figures";
-
-/** Data value → pixel, along one axis. A degenerate range centres the value
- *  rather than dividing by zero. */
-function scale(v: number, lo: number, hi: number, a: number, b: number): number {
-  if (hi === lo) return (a + b) / 2;
-  return a + ((v - lo) / (hi - lo)) * (b - a);
-}
-
-/**
- * Liang–Barsky clip of a segment against a box, in DATA coordinates.
- *
- * A line like y = 2x + 5 leaves the frame long before its own end points do, and
- * an unclipped SVG draws it straight over the axis labels. Clipping here (rather
- * than in each generator) means a figure spec cannot be wrong about it.
- */
-function clipSegment(
-  x1: number, y1: number, x2: number, y2: number,
-  xMin: number, xMax: number, yMin: number, yMax: number,
-): [number, number, number, number] | null {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  let t0 = 0;
-  let t1 = 1;
-  const p = [-dx, dx, -dy, dy];
-  const q = [x1 - xMin, xMax - x1, y1 - yMin, yMax - y1];
-  for (let i = 0; i < 4; i++) {
-    if (p[i] === 0) {
-      if (q[i] < 0) return null;
-      continue;
-    }
-    const r = q[i] / p[i];
-    if (p[i] < 0) {
-      if (r > t1) return null;
-      if (r > t0) t0 = r;
-    } else {
-      if (r < t0) return null;
-      if (r < t1) t1 = r;
-    }
-  }
-  return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy];
-}
-
-const RT_W = 340;
-const RT_H = 250;
-const RT_PAD = 42;
 
 /**
  * A right-angled triangle, drawn to scale from its own legs.
@@ -102,18 +62,8 @@ const RT_PAD = 42;
  */
 function RightTriangle({ spec }: { spec: Extract<FigureSpec, { kind: "right-triangle" }> }) {
   const { legA, legB, unit = "" } = spec;
-  // Scale to the frame while keeping the legs' OWN ratio: a 3–4 triangle must
-  // not be drawn as an equilateral one, or the picture teaches the wrong shape.
-  const maxW = RT_W - RT_PAD * 2;
-  const maxH = RT_H - RT_PAD * 2;
-  const ratio = legA > 0 && legB > 0 ? legB / legA : 0.75;
-  let w = maxW;
-  let h = w * ratio;
-  if (h > maxH) { h = maxH; w = ratio > 0 ? h / ratio : maxW; }
-  const originX = RT_PAD;
-  const baseY = RT_H - RT_PAD;
-  const bx = originX + w;
-  const cy = baseY - h;
+  const L = rightTriangleLayout(spec);
+  const { originX, baseY, bx, cy, w, h } = L;
   const at = (v: number) => `${v}${unit}`;
   const parts: React.ReactNode[] = [
     <polygon
@@ -141,145 +91,70 @@ function RightTriangle({ spec }: { spec: Extract<FigureSpec, { kind: "right-tria
   );
   parts.push(
     <text key="lc" x={originX + w / 2 + 16} y={cy + h / 2 - 8} fontSize={15} fontWeight={700} fill="var(--text)">
-      {spec.labelC ? at(Math.round(Math.hypot(legA, legB) * 1000) / 1000) : "?"}
+      {spec.labelC ? at(L.hypotenuse) : "?"}
     </text>,
   );
-  return <svg viewBox={`0 0 ${RT_W} ${RT_H}`} role="presentation" aria-hidden="true">{parts}</svg>;
+  return <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">{parts}</svg>;
 }
 
-const AX_SIDE = 340;
-const AX_PAD = 30;
-
 /** A coordinate grid: the only figure that needs BOTH axes drawn, since the
- *  origin is the reference point a "distance from the origin" item turns on. */
+ *  origin is the reference point a "distance from the origin" item turns on.
+ *
+ *  The arithmetic lives in `lib/figures.ts#axesLayout` so the curriculum gate
+ *  can build the same drawing 100 times and check it; this component only maps
+ *  the layout to SVG. */
 function Axes({ spec }: { spec: Extract<FigureSpec, { kind: "axes" }> }) {
-  const { xMin, xMax, yMin, yMax } = spec;
-  const X = (v: number) => scale(v, xMin, xMax, AX_PAD, AX_SIDE - AX_PAD);
-  const Y = (v: number) => AX_SIDE - AX_PAD - scale(v, yMin, yMax, 0, AX_SIDE - AX_PAD * 2);
-  const span = Math.max(xMax - xMin, yMax - yMin);
-  const labelEvery = span <= 14 ? 1 : Math.ceil(span / 12);
-
-  const parts: React.ReactNode[] = [];
-  // Grid: every integer step, faint. It is what makes a plotted point readable.
-  for (let v = Math.ceil(xMin); v <= Math.floor(xMax); v++) {
-    parts.push(<line key={`gx${v}`} x1={X(v)} y1={Y(yMin)} x2={X(v)} y2={Y(yMax)} stroke="var(--line-soft)" strokeWidth={1} />);
-  }
-  for (let v = Math.ceil(yMin); v <= Math.floor(yMax); v++) {
-    parts.push(<line key={`gy${v}`} x1={X(xMin)} y1={Y(v)} x2={X(xMax)} y2={Y(v)} stroke="var(--line-soft)" strokeWidth={1} />);
-  }
-  // The axes themselves are drawn only where they belong: a frame whose range
-  // excludes zero has no x-axis in it, and drawing one at the edge would lie.
-  if (yMin <= 0 && yMax >= 0) parts.push(<line key="ax" x1={X(xMin)} y1={Y(0)} x2={X(xMax)} y2={Y(0)} stroke="var(--line)" strokeWidth={1.5} />);
-  if (xMin <= 0 && xMax >= 0) parts.push(<line key="ay" x1={X(0)} y1={Y(yMin)} x2={X(0)} y2={Y(yMax)} stroke="var(--line)" strokeWidth={1.5} />);
-  // ── THE TICK LABELS SIT OUTSIDE THE PLOT, NOT ON THE AXES ────────────────
-  // They used to be set just under the x-axis and just left of the y-axis —
-  // INSIDE the plotting area — so on y = x² − 5x + 6 the numbers ran through
-  // the curve and the y-axis's own labels collided with the x-axis's at the
-  // origin (measured in a screenshot: “-1” and “1” drawn on top of each other).
-  // A label is a caption for the gutter: x values go under the bottom frame,
-  // y values to the left of the left frame, in the padding that exists for them.
-  // A frame that contains zero still draws its axes inside; the labels simply
-  // do not follow them in.
-  for (let v = Math.ceil(xMin); v <= Math.floor(xMax); v++) {
-    if (v === 0 || v % labelEvery !== 0) continue;
-    parts.push(<text key={`lx${v}`} x={X(v)} y={Y(yMin) + 15} textAnchor="middle" fontSize={11} fill="var(--text-muted)">{v}</text>);
-  }
-  for (let v = Math.ceil(yMin); v <= Math.floor(yMax); v++) {
-    if (v === 0 || v % labelEvery !== 0) continue;
-    parts.push(<text key={`ly${v}`} x={X(xMin) - 7} y={Y(v) + 4} textAnchor="end" fontSize={11} fill="var(--text-muted)">{v}</text>);
-  }
-  // ── THE CURVE ────────────────────────────────────────────────────────────
-  // Drawn from its coefficients, so the line on screen IS the function the
-  // lesson names. Points outside the frame are dropped rather than clamped (see
-  // parabolaLayout): a parabola pinned to the top edge would draw a flat shelf
-  // and claim the curve stops rising.
-  if (spec.curve) {
-    const curve = parabolaLayout({ ...spec.curve, xMin, xMax, yMin, yMax });
-    curve.runs.forEach((run, i) => {
-      const d = run.map(([x, y], j) => `${j === 0 ? "M" : "L"} ${X(x).toFixed(2)} ${Y(y).toFixed(2)}`).join(" ");
-      parts.push(
-        <path key={`cv${i}`} d={d} fill="none" stroke="var(--accent)" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />,
-      );
-    });
-  }
-
-  for (const [i, l] of (spec.lines ?? []).entries()) {
-    const clipped = clipSegment(l.from[0], l.from[1], l.to[0], l.to[1], xMin, xMax, yMin, yMax);
-    if (!clipped) continue;
-    parts.push(
-      <line
-        key={`ln${i}`}
-        x1={X(clipped[0])} y1={Y(clipped[1])} x2={X(clipped[2])} y2={Y(clipped[3])}
-        stroke="var(--accent)" strokeWidth={2.5}
-        strokeDasharray={l.dashed ? "6 5" : undefined}
-      />,
-    );
-    if (l.label) {
-      parts.push(<text key={`lnl${i}`} x={X(clipped[2])} y={Y(clipped[3]) - 8} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">{l.label}</text>);
-    }
-  }
-  // ── THE RISE/RUN TRIANGLE ────────────────────────────────────────────────
-  // Two legs and a right angle, labelled with their own lengths. The QUOTIENT
-  // is deliberately not printed: rise ÷ run is the calculation the lesson asks
-  // for, so stating the answer would answer the picture's own question.
-  if (spec.gradient) {
-    const tri = gradientLayout(spec.gradient);
-    const [x0, y0] = tri.from;
-    const [x1, y1] = tri.corner;
-    const [x2, y2] = tri.to;
-    parts.push(
-      <path
-        key="grad"
-        d={`M ${X(x0)} ${Y(y0)} L ${X(x1)} ${Y(y1)} L ${X(x2)} ${Y(y2)}`}
-        fill="none" stroke="var(--accent)" strokeWidth={1.5} strokeDasharray="5 4"
-      />,
-    );
-    // The right-angle marker, drawn small and at the corner that owns it.
-    const arm = 8;
-    const sx = x1 >= x0 ? -arm : arm;
-    const sy = y1 >= y2 ? arm : -arm;
-    parts.push(
-      <path
-        key="gradrt"
-        d={`M ${X(x1) + sx} ${Y(y1)} L ${X(x1) + sx} ${Y(y1) + sy} L ${X(x1)} ${Y(y1) + sy}`}
-        fill="none" stroke="var(--accent)" strokeWidth={1.5}
-      />,
-    );
-    parts.push(
-      // Keep the run label INSIDE the plot and ABOVE the horizontal leg. Put
-      // below it, it sits on the x-axis tick labels: measured on the electricity
-      // figure, "run 4" overlapped the tick "2" in the 0–5 frame.
-      <text key="grun" x={(X(x0) + X(x1)) / 2} y={Y(y1) - 7} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="var(--text)">{tri.runLabel}</text>,
-    );
-    parts.push(
-      <text key="grise" x={X(x1) + (x1 >= x0 ? 7 : -7)} y={(Y(y1) + Y(y2)) / 2 + 4} textAnchor={x1 >= x0 ? "start" : "end"} fontSize={11.5} fontWeight={700} fill="var(--text)">{tri.riseLabel}</text>,
-    );
-  }
-
-  for (const [i, p] of (spec.points ?? []).entries()) {
-    parts.push(
-      <circle
-        key={`pt${i}`}
-        cx={X(p.at[0])} cy={Y(p.at[1])} r={5.5}
-        fill={p.open ? "var(--surface)" : "var(--accent)"}
-        stroke="var(--accent)" strokeWidth={2.5}
-      />,
-    );
-    if (p.label) {
-      // A HALO, because a point label sits ON a grid — and often on the line it
-      // is naming. `c` on y = 2x − 1 was drawn straight through the line at the
-      // intercept; a surface-coloured outline behind the glyph keeps it legible
-      // without moving it away from the point it labels.
-      parts.push(
-        <text
-          key={`ptl${i}`} x={X(p.at[0]) + 10} y={Y(p.at[1]) - 9}
-          fontSize={12.5} fontWeight={700} fill="var(--text)"
-          stroke="var(--surface)" strokeWidth={3} paintOrder="stroke" strokeLinejoin="round"
-        >{p.label}</text>,
-      );
-    }
-  }
-  return <svg viewBox={`0 0 ${AX_SIDE} ${AX_SIDE}`} role="presentation" aria-hidden="true">{parts}</svg>;
+  const L = axesLayout(spec);
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
+      {L.grid.map((g, i) => (
+        <line key={`g${i}`} x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} stroke="var(--line-soft)" strokeWidth={1} />
+      ))}
+      {L.axes.map((a, i) => (
+        <line key={`a${i}`} x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2} stroke="var(--line)" strokeWidth={1.5} />
+      ))}
+      {L.ticks.map((t, i) => (
+        t.side === "x"
+          ? <text key={`tx${i}`} x={t.x} y={t.y} textAnchor="middle" fontSize={12.5} fill="var(--text-muted)">{t.value}</text>
+          : <text key={`ty${i}`} x={t.x} y={t.y} textAnchor="end" fontSize={12.5} fill="var(--text-muted)">{t.value}</text>
+      ))}
+      {L.titles.x && (
+        <text key="xlabel" data-axis-title="true" x={L.titles.x.x} y={L.titles.x.y} textAnchor="middle" fontSize={12.5} fill="var(--text-muted)">{L.titles.x.text}</text>
+      )}
+      {L.titles.y && (
+        <text key="ylabel" data-axis-title="true" x={L.titles.y.x} y={L.titles.y.y} transform={`rotate(-90 ${L.titles.y.x} ${L.titles.y.y})`} textAnchor="middle" fontSize={12.5} fill="var(--text-muted)">{L.titles.y.text}</text>
+      )}
+      {L.curve?.area && <path key="curve-area" d={L.curve.area} fill="var(--accent)" fillOpacity={0.14} stroke="none" />}
+      {L.curve?.runs.map((d, i) => (
+        <path key={`cv${i}`} d={d} fill="none" stroke="var(--accent)" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
+      ))}
+      {L.lines.map((l, i) => (
+        <g key={`ln${i}`}>
+          <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="var(--accent)" strokeWidth={2.5} strokeDasharray={l.dashed ? "6 5" : undefined} />
+          {l.arrow && <polygon points={l.arrow} fill="var(--accent)" />}
+          {l.label && (
+            <text x={l.label.x} y={l.label.y} textAnchor={l.label.anchor} fontSize={13} fontWeight={700} fill="var(--text)">{l.label.text}</text>
+          )}
+        </g>
+      ))}
+      {L.gradient && (
+        <g key="gradient">
+          <path d={L.gradient.path} fill="none" stroke="var(--accent)" strokeWidth={1.5} strokeDasharray="5 4" />
+          <path d={L.gradient.rightAngle} fill="none" stroke="var(--accent)" strokeWidth={1.5} />
+          <text x={L.gradient.run.x} y={L.gradient.run.y} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">{L.gradient.run.text}</text>
+          <text x={L.gradient.rise.x} y={L.gradient.rise.y} textAnchor={L.gradient.rise.anchor} fontSize={13} fontWeight={700} fill="var(--text)">{L.gradient.rise.text}</text>
+        </g>
+      )}
+      {L.points.map((p, i) => (
+        <g key={`pt${i}`}>
+          <circle cx={p.cx} cy={p.cy} r={5.5} fill={p.open ? "var(--surface)" : "var(--accent)"} stroke="var(--accent)" strokeWidth={2.5} />
+          {p.label && (
+            <text x={p.label.x} y={p.label.y} fontSize={12.5} fontWeight={700} fill="var(--text)" stroke="var(--surface)" strokeWidth={3} paintOrder="stroke" strokeLinejoin="round">{p.label.text}</text>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
 }
 
 /** One marked sector of a pie chart. The sector's ANGLE is drawn (it is in the
@@ -488,6 +363,18 @@ function Balance({ spec }: { spec: Extract<FigureSpec, { kind: "balance" }> }) {
 function Rectangle({ spec }: { spec: Extract<FigureSpec, { kind: "rectangle" }> }) {
   const L = rectangleLayout(spec);
   const parts: React.ReactNode[] = [];
+  // THE SIDES CARRY THEIR DIMENSIONS. A 5-by-3 rectangle labelled only 15 is a
+  // product, not an area model: the learner cannot check where 15 came from.
+  // Labels sit in the margins, outside the shape; a rotated label names each
+  // height band, and a label under each width band names its length.
+  for (const [i, part] of spec.widthParts.entries()) {
+    const x = (L.colX[i] + L.colX[i + 1]) / 2;
+    parts.push(<text key={`wd${i}`} x={x} y={L.height - 4} textAnchor="middle" fontSize={12.5} fill="var(--text-muted)">{part.label}</text>);
+  }
+  for (const [i, part] of spec.heightParts.entries()) {
+    const y = (L.rowY[i] + L.rowY[i + 1]) / 2;
+    parts.push(<text key={`ht${i}`} x={Math.max(9, L.colX[0] - 7)} y={y} textAnchor="middle" transform={`rotate(-90 ${Math.max(9, L.colX[0] - 7)} ${y})`} fontSize={12.5} fill="var(--text-muted)">{part.label}</text>);
+  }
   for (const [i, cell] of L.cells.entries()) {
     const w = cell.w - 4;
     const h = cell.h - 4;
@@ -510,7 +397,7 @@ function Rectangle({ spec }: { spec: Extract<FigureSpec, { kind: "rectangle" }> 
           x={cell.x + cell.w / 2}
           y={cell.y + cell.h / 2 + 5}
           textAnchor="middle"
-          fontSize={Math.max(11, Math.min(18, Math.min(cell.w, cell.h) / 2.2))}
+          fontSize={Math.max(12.5, Math.min(18, Math.min(cell.w, cell.h) / 2.2))}
           fontWeight={700}
           fill="var(--text)"
         >
@@ -698,6 +585,68 @@ function CellGraphic({ spec }: { spec: Extract<FigureSpec, { kind: "cell" }> }) 
 
 /** The chemistry scene vocabulary. Every coordinate comes from `chemLayout`;
  *  this component only paints the shapes it returns. */
+function FlowDiagram({ spec }: { spec: Extract<FigureSpec, { kind: "flow" }> }) {
+  const layout = flowLayout(spec);
+  return (
+    <svg viewBox={`0 0 ${layout.width} ${layout.height}`} role="presentation" aria-hidden="true">
+      {layout.edges.map((edge) => (
+        <g key={`${edge.from}-${edge.to}`}>
+          <path d={edge.path} fill="none" stroke="var(--line)" strokeWidth={1.8} />
+          <polygon points={edge.arrow} fill="var(--accent)" />
+          {edge.label && (
+            <text
+              x={edge.labelX} y={edge.labelY}
+              textAnchor="middle" fontSize={11} fontWeight={700}
+              fill="var(--text-muted)"
+              style={{ paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}
+            >
+              {edge.label}
+            </text>
+          )}
+        </g>
+      ))}
+      {layout.nodes.map((node) => (
+        <g key={node.id} data-flow-node={node.kind}>
+          {node.kind === "decision" ? (
+            <polygon
+              points={`${node.x + node.w / 2},${node.y} ${node.x + node.w},${node.y + node.h / 2} ${node.x + node.w / 2},${node.y + node.h} ${node.x},${node.y + node.h / 2}`}
+              fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth={2}
+            />
+          ) : (
+            <rect
+              x={node.x} y={node.y} width={node.w} height={node.h} rx={8}
+              fill={node.kind === "start" || node.kind === "end" ? "var(--accent-soft)" : "var(--surface-sunken)"}
+              stroke={node.kind === "start" || node.kind === "end" ? "var(--accent)" : "var(--line)"}
+              strokeWidth={1.6}
+            />
+          )}
+          {node.lines.map((line, index) => (
+            <text
+              key={index}
+              x={node.x + node.w / 2}
+              y={node.y + 17 + index * 17}
+              textAnchor="middle" fontSize={12.5} fontWeight={600}
+              fill="var(--text)"
+            >
+              {line}
+            </text>
+          ))}
+          {node.detailLines.map((line, index) => (
+            <text
+              key={`detail${index}`}
+              x={node.x + node.w / 2}
+              y={node.y + 23 + node.lines.length * 17 + index * 17}
+              textAnchor="middle" fontSize={12.5} fill="var(--text-muted)"
+            >
+              {line}
+            </text>
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function ChemGraphic({ spec }: { spec: Extract<FigureSpec, { kind: "chem" }> }) {
   const L = chemLayout(spec);
   const paint = (p: string | undefined) =>
@@ -797,6 +746,124 @@ function EnergyProfile({ spec }: { spec: Extract<FigureSpec, { kind: "energy-pro
  *
  *  So the drawing is exported on its own and both surfaces wrap it themselves.
  *  ONE renderer still: two wrappers, one set of shapes. */
+function DistributionGraphic({ spec }: { spec: Extract<FigureSpec, { kind: "distribution" }> }) {
+  const L = distributionLayout(spec);
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
+      <line x1={L.width - 28} y1={L.plotTop} x2={L.width - 28} y2={L.baselineY} stroke="var(--line)" strokeWidth={1.4} />
+      <line x1={28} y1={L.baselineY} x2={L.width - 24} y2={L.baselineY} stroke="var(--line)" strokeWidth={1.4} />
+      {L.bars.map((bar, i) => (
+        <g key={i}>
+          <rect x={bar.x} y={bar.y} width={bar.w} height={Math.max(0, bar.h)} rx={3}
+            fill={bar.highlight ? "var(--accent)" : "var(--surface-sunken)"}
+            stroke={bar.highlight ? "var(--accent)" : "var(--line)"} strokeWidth={1.4} />
+          <text x={bar.x + bar.w / 2} y={bar.h >= 26 ? bar.y + 16 : bar.y - 5} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">{bar.count}</text>
+          <text x={bar.x + bar.w / 2} y={L.baselineY + 16} textAnchor="middle" fontSize={12} fill="var(--text-muted)">{bar.label}</text>
+        </g>
+      ))}
+      {L.markers.map((marker, i) => (
+        <g key={`m${i}`}>
+          <line x1={marker.x} y1={L.plotTop + 8} x2={marker.x} y2={L.baselineY} stroke={marker.tone === "accent" ? "var(--accent)" : "var(--text-muted)"} strokeWidth={1.6} strokeDasharray="5 4" />
+          <text x={marker.x} y={12 + (i % 2) * 16} textAnchor={marker.x < 48 ? "start" : marker.x > L.width - 48 ? "end" : "middle"} fontSize={12} fontWeight={700} fill={marker.tone === "accent" ? "var(--accent)" : "var(--text-muted)"}>{marker.label}</text>
+        </g>
+      ))}
+      {L.yLabel && <text x={10} y={L.plotTop - 8} fontSize={12} fill="var(--text-muted)">{L.yLabel}</text>}
+      {L.xLabel && <text x={L.width / 2} y={L.height - 4} textAnchor="middle" fontSize={12} fill="var(--text-muted)">{L.xLabel}</text>}
+    </svg>
+  );
+}
+
+function HierarchyGraphic({ spec }: { spec: Extract<FigureSpec, { kind: "hierarchy" }> }) {
+  const L = hierarchyLayout(spec);
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
+      {L.connectors.map((line, i) => (
+        <line key={i} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke="var(--line)" strokeWidth={1.6} />
+      ))}
+      {[L.root, ...L.branches, L.outcome].map((box, i) => {
+        const detail = box.detailLines;
+        const isRoot = i === 0;
+        const isOutcome = i === L.branches.length + 1;
+        return (
+          <g key={i}>
+            <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={8}
+              fill={isRoot || isOutcome ? "var(--accent-soft)" : "var(--surface-sunken)"}
+              stroke={isRoot || isOutcome ? "var(--accent)" : "var(--line)"} strokeWidth={1.6} />
+            {box.lines.map((line, j) => (
+              <text key={j} x={box.x + box.w / 2} y={box.y + 21 + j * 17} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="var(--text)">{line}</text>
+            ))}
+            {detail.map((line, j) => (
+              <text key={`d${j}`} x={box.x + box.w / 2} y={box.y + 26 + box.lines.length * 17 + j * 16} textAnchor="middle" fontSize={11} fill="var(--text-muted)">{line}</text>
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function CircleGraphic({ spec }: { spec: Extract<FigureSpec, { kind: "circle" }> }) {
+  const L = circleLayout(spec);
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
+      <circle cx={L.cx} cy={L.cy} r={L.r} fill="none" stroke="var(--line)" strokeWidth={2} />
+      {L.radii.map((line, i) => (
+        <line key={`r${i}`} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke="var(--text-muted)" strokeWidth={1.5} strokeDasharray="5 4" />
+      ))}
+      {L.chords.map((line, i) => (
+        <line key={`c${i}`} x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke="var(--accent)" strokeWidth={2.2} />
+      ))}
+      {L.angleMarks.map((mark, i) => (
+        <g key={`a${i}`}>
+          <path d={mark.d} fill="none" stroke="var(--accent)" strokeWidth={2.4} />
+          {mark.label && (
+            <text x={mark.labelX} y={mark.labelY} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="var(--accent)" stroke="var(--surface)" strokeWidth={3} paintOrder="stroke" strokeLinejoin="round">{mark.label}</text>
+          )}
+        </g>
+      ))}
+      {L.points.map((point, i) => (
+        <g key={`p${i}`}>
+          <circle cx={point.x} cy={point.y} r={4.5} fill="var(--accent)" stroke="var(--surface)" strokeWidth={1.4} />
+          {point.label && <text x={point.labelX} y={point.labelY} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="var(--text)">{point.label}</text>}
+        </g>
+      ))}
+      <circle cx={L.cx} cy={L.cy} r={3.5} fill="var(--text)" />
+      {L.centerLabel && <text x={L.cx} y={L.cy + 17} textAnchor="middle" fontSize={11} fill="var(--text-muted)">{L.centerLabel}</text>}
+      {L.radiusLabel && <text x={L.cx + L.r / 2} y={L.cy - 7} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text-muted)">{L.radiusLabel}</text>}
+    </svg>
+  );
+}
+
+function WaveGraphic({ spec }: { spec: Extract<FigureSpec, { kind: "wave" }> }) {
+  const L = waveLayout(spec);
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
+      <line x1={L.left - 8} y1={L.mid} x2={L.right + 8} y2={L.mid} stroke="var(--line-soft)" strokeWidth={1} />
+      <line x1={L.left - 8} y1={L.mid - L.amplitude} x2={L.right + 8} y2={L.mid - L.amplitude} stroke="var(--line-soft)" strokeWidth={1} strokeDasharray="4 5" />
+      <line x1={L.left - 8} y1={L.mid + L.amplitude} x2={L.right + 8} y2={L.mid + L.amplitude} stroke="var(--line-soft)" strokeWidth={1} strokeDasharray="4 5" />
+      {L.paths.map((path, i) => (
+        <path key={i} d={path.d} fill="none" stroke={i === 0 ? "var(--accent)" : "var(--text-muted)"} strokeWidth={2.4} strokeDasharray={path.dashed ? "6 4" : undefined} />
+      ))}
+      {L.markers.map((marker, i) => (
+        <g key={i}>
+          <line x1={marker.x} y1={marker.y1} x2={marker.x} y2={marker.y2} stroke="var(--text-muted)" strokeWidth={1.2} strokeDasharray="3 4" />
+          <text x={marker.x} y={marker.labelY} textAnchor="middle" fontSize={11.5} fill="var(--text-muted)">{marker.label}</text>
+        </g>
+      ))}
+      {L.spans.map((span, i) => (
+        <g key={`span${i}`}>
+          <line x1={span.x1} y1={span.y} x2={span.x2} y2={span.y} stroke="var(--text-muted)" strokeWidth={1.4} />
+          <line x1={span.x1} y1={span.y - 4} x2={span.x1} y2={span.y + 4} stroke="var(--text-muted)" strokeWidth={1.4} />
+          <line x1={span.x2} y1={span.y - 4} x2={span.x2} y2={span.y + 4} stroke="var(--text-muted)" strokeWidth={1.4} />
+          <text x={(span.x1 + span.x2) / 2} y={span.y - 6} textAnchor="middle" fontSize={11.5} fill="var(--text-muted)">{span.label}</text>
+        </g>
+      ))}
+      {L.yLabel && <text x={4} y={16} fontSize={12} fill="var(--text-muted)">{L.yLabel}</text>}
+      {L.xLabel && <text x={L.width / 2} y={L.height - 4} textAnchor="middle" fontSize={12} fill="var(--text-muted)">{L.xLabel}</text>}
+    </svg>
+  );
+}
+
 export function FigureGraphic({ spec }: { spec: FigureSpec }) {
   return (
     <>
@@ -813,6 +880,11 @@ export function FigureGraphic({ spec }: { spec: FigureSpec }) {
       {spec.kind === "atom" && <AtomGraphic spec={spec} />}
       {spec.kind === "energy-profile" && <EnergyProfile spec={spec} />}
       {spec.kind === "chem" && <ChemGraphic spec={spec} />}
+      {spec.kind === "flow" && <FlowDiagram spec={spec} />}
+      {spec.kind === "distribution" && <DistributionGraphic spec={spec} />}
+      {spec.kind === "hierarchy" && <HierarchyGraphic spec={spec} />}
+      {spec.kind === "circle" && <CircleGraphic spec={spec} />}
+      {spec.kind === "wave" && <WaveGraphic spec={spec} />}
     </>
   );
 }

@@ -5,7 +5,7 @@ status: INITIAL_RESEARCH
 income_group: lower-middle
 routes: 1
 specs: pk-matric
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Pakistan (PK)
@@ -17,10 +17,20 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-The registry records **Pakistan · Secondary**, Classes 6–10, with a matriculation
-route and a federal/Cambridge option. The country's provincial systems,
-examination boards, madrasah streams and technical routes are not fully modelled.
-A single national pathway would be misleading.
+Registry record: **Pakistan · Secondary (Classes IX–X)**.
+
+- School years: Class 9, Class 10
+- Qualification(s): SSC/Matric
+- Awarding body/bodies: Provincial/federal secondary boards (SSC/Matric)
+- OpenMind specification(s): pk-matric
+- Registry structural review: `researched`
+- Registry concept-mapping review: `mapped`
+
+Classes IX–X are secondary, ending in the SSC/Matric credential. Classes 6–8 are middle school and are not part of this route; provincial and federal boards and curricula vary.
+
+The year list is the registry's structural record. It does not establish the
+actual age range, phase boundaries, vocational routes, non-formal routes or
+regional systems in this country.
 
 ## 2. Curriculum
 
@@ -30,8 +40,7 @@ remains `mapped`.
 
 ## 3. Examinations
 
-Matriculation and federal/Cambridge O/A Levels are recorded. Provincial board
-formats, practical requirements and assessment rules have not been reviewed.
+Registry record only: SSC/Matric. Awarding body/bodies: Provincial/federal secondary boards (SSC/Matric). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 

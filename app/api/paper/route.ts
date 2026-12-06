@@ -76,7 +76,20 @@ export async function GET(req: Request): Promise<NextResponse> {
     // Stage 3 learner. An empty list is the truth: the pathway is recorded and
     // the teaching content is not authored yet.
     const listCourse = profile ? servingCourseFor(profile.profile, subject) : null;
-    if (listCourse && !listCourse.ok && listCourse.reason === "curriculum_not_authored") {
+    // THE LIST IS STILL A MENU FOR THIS LEARNER'S COURSE. It used to guard only
+    // `curriculum_not_authored`, so a learner who had chosen GCSE but not its
+    // tier fell through to the display resolver — Foundation — and was offered
+    // Foundation papers by a list that never said a tier had been chosen. The
+    // build path below refuses the same record with `course_incomplete`; the
+    // list now refuses it the same way, and an explicit `?spec=&level=` (a
+    // teacher or a shared link) remains a complete, deliberate request.
+    if (!searchParams.get("spec") && listCourse && !listCourse.ok) {
+      if (listCourse.reason === "incomplete") {
+        return NextResponse.json(
+          { error: "course_incomplete", courseIncomplete: true, reason: listCourse.reason, missing: listCourse.missing, subject },
+          { status: 409 },
+        );
+      }
       return NextResponse.json({
         qualification: "",
         level: listCourse.resolution.stage?.name ?? "",
@@ -324,6 +337,32 @@ export async function POST(req: Request): Promise<NextResponse> {
   const profile = await authorisedProfile(req, body.id ?? null, body.secret ?? null);
   let recorded = 0;
   if (profile) {
+    // ── A PAPER IS MARKED AS THIS LEARNER'S COURSE, OR NOT AS EVIDENCE ────
+    //
+    // The list and build paths resolve an incomplete course, but marking did
+    // not: a learner whose GCSE tier was still unanswered could mark a Higher
+    // paper by id and its eight answers became mastery evidence. The stored key
+    // carries the course it was built for, so the two declarations can be
+    // compared. A learner who has not chosen a tier is asked for it; a paper
+    // from another course or tier is refused by name instead of being recorded
+    // as this learner's work.
+    const course = servingCourseFor(profile.profile, key.subject);
+    if (!course.ok) {
+      return NextResponse.json(
+        { error: "course_incomplete", courseIncomplete: true, reason: course.reason, missing: course.missing, subject: key.subject },
+        { status: 409 },
+      );
+    }
+    if (key.spec !== course.active.spec.id || key.level !== course.active.level.id) {
+      return NextResponse.json(
+        {
+          error: "paper_not_in_course",
+          paper: { spec: key.spec, level: key.level, subject: key.subject },
+          course: { spec: course.active.spec.id, level: course.active.level.id, subject: key.subject },
+        },
+        { status: 409 },
+      );
+    }
     // The marking below is computed from the key, but its whole point is the
     // EVIDENCE it records — so the refusal is asked before the work rather than
     // suffered after it.

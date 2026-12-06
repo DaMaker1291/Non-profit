@@ -34,7 +34,7 @@ export type BoardId =
   // curriculum for: 51 ministries and examination councils, one id each.
   // A SHARED id is not an option here — `boardName` returns the FIRST pathway
   // that binds an id, so reusing "state" for France would have shown a French
-  // learner "Ghana Education Service" in the context strip. See
+  // learner India's "State board" label in the context strip. See
   // lib/curricula/registry.ts for the source each of these is recorded from.
   // Africa
   | "ethiopian" | "egyptian" | "moroccan" | "rwandan" | "zambian"
@@ -270,6 +270,13 @@ export type FigureSpec =
        *  quotient: the division is the thing the lesson asks the learner to do,
        *  so printing it would answer the question the picture exists to raise. */
       gradient?: { from: [number, number]; to: [number, number] };
+      /** Fill the area between the curve and y = 0, for an integral. */
+      shadeUnderCurve?: boolean;
+      /** What each axis measures, when the drawing is teaching a relationship
+       *  rather than asking for a coordinate. Optional: a question grid must not
+       *  name the quantity its own prompt withholds. */
+      xLabel?: string;
+      yLabel?: string;
     }
   | {
       /** A SQUARE CUT INTO EQUAL SMALLER SQUARES — what a surd simplification
@@ -364,6 +371,10 @@ export type FigureSpec =
       kind: "rectangle";
       widthParts: { units: number; label: string }[];
       heightParts: { units: number; label: string }[];
+      /** Cell labels in row-major order, for a grid whose cells are entries
+       *  rather than products (a matrix). Absent means each cell is the area
+       *  term of its row and column. */
+      cellLabels?: string[];
       /** THE CELLS THAT CARRY THE POINT, by label.
        *
        *  An area model has one thing to say per lesson, and in `completing-square`
@@ -454,6 +465,100 @@ export type FigureSpec =
       }[];
       xMax?: number;
       yMax?: number;
+    }
+  | {
+      /** A PROCESS, DRAWN AS BOXES AND ARROWS. Computing and biology teach
+       *  sequences and branches — packets routed, blood circulated, an enzyme
+       *  fitting or not — and a paragraph lists the steps without showing
+       *  their order. A decision node is a diamond; an edge that travels back
+       *  up the drawing is a loop, drawn around the side so it cannot be read
+       *  as the next step.
+       *
+       *  Rows are explicit where a branch diverges and computed in array order
+       *  otherwise, so a linear process needs no coordinates. Two columns are
+       *  enough for every branch this vocabulary supports; a third would make
+       *  a 320-px drawing unreadable, which is why `col` is 0 or 1 rather than
+       *  a number. */
+      kind: "flow";
+      nodes: readonly {
+        readonly id: string;
+        readonly label: string;
+        /** A second, smaller line: a value, a condition or the name of the
+         *  structure. Kept separate from `label` so a diagram can be scanned
+         *  without reading every word. */
+        readonly detail?: string;
+        readonly kind?: "start" | "process" | "decision" | "end";
+        /** Zero-based vertical band. Absent means the node's array index. */
+        readonly row?: number;
+        readonly col?: 0 | 1;
+      }[];
+      edges: readonly {
+        readonly from: string;
+        readonly to: string;
+        readonly label?: string;
+      }[];
+    }
+  | {
+      /** A DISTRIBUTION, DRAWN AS BINS RATHER THAN A LIST OF NUMBERS.
+       *
+       *  An average is not the shape of the data. One long bar with a short
+       *  outlier bar is the fact that makes "the mean is pulled by an outlier"
+       *  visible; a sentence listing 2, 4, 4, 5, 18 asks the learner to build
+       *  the shape in their head. The marker positions are in bar-index units,
+       *  not raw data units, so a mean can sit between two bins without the
+       *  drawing pretending the bins are a continuous scale. */
+      kind: "distribution";
+      bins: readonly { readonly label: string; readonly count: number; readonly highlight?: boolean }[];
+      markers?: readonly { readonly at: number; readonly label: string; readonly tone?: "accent" | "muted" }[];
+      xLabel?: string;
+      yLabel?: string;
+    }
+  | {
+      /** A HIERARCHY: one whole, its parts, and what those parts produce.
+       *
+       *  Biodiversity is three LEVELS (habitat, species, genes) feeding one
+       *  outcome (resilience), not a four-step process. Drawing it as a chain
+       *  made the levels look sequential; this keeps the parts siblings under
+       *  one root and the outcome below all three. */
+      kind: "hierarchy";
+      root: string;
+      branches: readonly { readonly label: string; readonly detail?: string }[];
+      outcome: string;
+    }
+  | {
+      /** A CIRCLE WITH NAMED POINTS, CHORDS AND RADII — the geometry a circle
+       *  theorem is about. Angles are degrees clockwise from 3 o'clock, so the
+       *  point positions are data and the labels cannot drift off the rim. */
+      kind: "circle";
+      points: readonly { readonly angle: number; readonly label?: string; readonly tone?: "accent" | "muted" }[];
+      chords?: readonly (readonly [number, number])[];
+      radii?: readonly number[];
+      /** Mark an angle at a point index, or at the centre, between two points. */
+      angles?: readonly {
+        readonly at: number | "center";
+        readonly from: number;
+        readonly to: number;
+        readonly label?: string;
+        readonly radius?: number;
+      }[];
+      centerLabel?: string;
+      radiusLabel?: string;
+    }
+  | {
+      /** ONE OR TWO WAVES ON A SHARED AXIS. A wave is a shape, not a formula:
+       *  the distance between peaks is the wavelength, the height is the
+       *  amplitude, and a second wave with a different spacing shows what
+       *  changes when the medium changes. */
+      kind: "wave";
+      cycles: number;
+      amplitude?: number;
+      xLabel?: string;
+      yLabel?: string;
+      markers?: readonly { readonly at: number; readonly label: string }[];
+      /** A measured distance along the axis, drawn as a labelled span rather
+       *  than a single tick: one wavelength is the gap between two peaks. */
+      spans?: readonly { readonly from: number; readonly to: number; readonly label: string }[];
+      second?: { readonly cycles: number; readonly amplitude?: number; readonly label?: string };
     };
 
 export interface AxisPoint {
@@ -466,7 +571,11 @@ export interface AxisLine {
   from: [number, number];
   to: [number, number];
   label?: string;
+  /** Where the label sits: at `to` (the default), `from`, or the segment's midpoint. */
+  labelAt?: "start" | "middle" | "end";
   dashed?: boolean;
+  /** Draw an arrowhead at `to`, for a vector, force or ray. */
+  arrow?: boolean;
 }
 
 /** One generated practice question. */
@@ -596,6 +705,15 @@ export type PathAction =
 
 export interface DiagnosticResult {
   startedAt: number;
+  /** Has this run FINISHED? A sitting writes its partial result after every
+   *  answer so a crash cannot lose the sitting, which used to make "a run
+   *  exists" and "the run is complete" the same fact — Home offered Fractions
+   *  while TODAY ticked the check, and My Evidence listed one answered
+   *  question as a finished diagnostic with a retake. `false` is written by
+   *  every in-progress write and `true` by the finish action. `undefined` is a
+   *  record from before this field existed; callers that can see the live
+   *  session resolve it against that, and readers treat it as completed. */
+  completed?: boolean;
   answered: number;
   asked: number;
   scores: ConceptScore[];

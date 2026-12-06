@@ -5,7 +5,7 @@ status: INITIAL_RESEARCH
 income_group: lower-middle
 routes: 1
 specs: ng-waec
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Nigeria (NG)
@@ -19,15 +19,20 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-The registry records one national pathway, **Nigeria · JSS/SSS**, covering JSS 1–3
-and SSS 1–3, with BECE and WAEC/NECO SSSCE. The 6-3-3-4 structure is a national
-framework, not a guarantee that every state, private school, Islamiyya school or
-non-formal centre follows it in the same way.
+Registry record: **Nigeria · JSS/SSS**.
 
-The registry does not model state ministries, examination boards, technical and
-vocational routes, Quranic/Islamiyya education, nomadic education or non-formal
-equivalency. Those omissions are limits of the route, not evidence that they do
-not exist.
+- School years: JSS 1, JSS 2, JSS 3, SSS 1, SSS 2, SSS 3
+- Qualification(s): BECE; WASSCE/SSCE
+- Awarding body/bodies: NERDC (curriculum); state BECE boards; WAEC/NECO (SSS)
+- OpenMind specification(s): ng-waec
+- Registry structural review: `researched`
+- Registry concept-mapping review: `mapped`
+
+JSS 1–3 is basic/lower secondary and SSS 1–3 is senior secondary. BECE is administered by state/FCT authorities; WASSCE/SSCE is one of several SSS exits.
+
+The year list is the registry's structural record. It does not establish the
+actual age range, phase boundaries, vocational routes, non-formal routes or
+regional systems in this country.
 
 ## 2. Curriculum
 
@@ -43,10 +48,7 @@ avoid.
 
 ## 3. Examinations
 
-The registry records BECE and WAEC/NECO SSSCE. The examination formats, subject
-combinations, practical papers, grading and state-level assessment requirements
-have not been reviewed. No claim is made that OpenMind's assessment formats match
-WAEC or NECO.
+Registry record only: BECE; WASSCE/SSCE. Awarding body/bodies: NERDC (curriculum); state BECE boards; WAEC/NECO (SSS). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 

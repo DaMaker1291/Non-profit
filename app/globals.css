@@ -1343,9 +1343,76 @@ h3 { font-weight: 650; letter-spacing: 0; font-size: var(--t16); margin: 0 0 6px
   margin: 0 0 18px; padding: 10px 12px 12px;
   background: var(--surface); border: 1px solid var(--line-soft);
   border-radius: var(--radius-input); max-width: 100%;
+  /* The narrow-screen type rule is a container query; without this the figure
+     is not a query container and its 9-unit labels stay 8 px at 320. */
+  container-type: inline-size;
 }
 .lesson-figure svg { display: block; width: 100%; max-width: 520px; margin-inline: auto; height: auto; overflow: visible; }
 .lesson-figure figcaption { margin-top: 8px; }
+
+/* SOURCES THAT TEACH THIS. A link card, not a bibliography: the concept, the
+   publisher and what kind of teaching it is have to be legible before the tap,
+   and the external-link button is the one action. The left rule is the same
+   margin mark the exercise book uses for a teacher's note. */
+.teaching-sources {
+  margin-top: 22px; border-inline-start: 3px solid var(--accent-line);
+  /* The top bar is sticky; the "Another explanation" anchor must land below it,
+     not underneath it. 104px clears the desktop bar and the mobile bar's wrap. */
+  scroll-margin-top: 104px;
+}
+.teaching-sources h2 { margin: 6px 0 0; font-size: 1.15rem; line-height: 1.3; }
+.teaching-source-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.teaching-source {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: 10px;
+  background: var(--surface);
+}
+.teaching-source-copy { min-width: 0; }
+.teaching-source-kicker {
+  margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  color: var(--text-muted); font-size: 0.75rem; letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.teaching-source-kind {
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink);
+  padding: 2px 8px; letter-spacing: 0; text-transform: none; font-weight: 600;
+}
+.teaching-source h3 { margin: 4px 0 0; font-size: 1rem; line-height: 1.35; }
+.teaching-source p { margin: 0; }
+.teaching-source-open { flex: none; white-space: nowrap; }
+@media (max-width: 640px) {
+  .teaching-source { align-items: stretch; flex-direction: column; }
+  .teaching-source-open { width: 100%; justify-content: center; }
+  .teaching-sources { scroll-margin-top: 128px; }
+}
+
+/* THE WORKED EXAMPLE AS A FLOW, NOT A WALL. Every lesson already authored its
+   steps and the reason for each one; this draws them as a numbered path so the
+   move and its justification are two visible tracks rather than two sentences
+   in a list. The line is decorative; the numbers and the answer are text. */
+.lesson-flow-steps { list-style: none; margin: 14px 0 0; padding: 0; }
+.lesson-flow-step { position: relative; display: flex; gap: 12px; padding-bottom: 14px; }
+.lesson-flow-step:not(:last-child)::before {
+  content: ""; position: absolute; inset-inline-start: 13px; top: 28px; bottom: 0;
+  width: 2px; background: var(--accent-line);
+}
+.lesson-flow-number {
+  flex: none; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent-soft);
+  color: var(--accent-ink); font-weight: 700; font-size: 0.85rem;
+  border: 1px solid var(--accent-line);
+}
+.lesson-flow-move { margin: 2px 0 0; font-weight: 600; }
+.lesson-flow-step .small { margin-top: 3px; }
+.lesson-flow-answer {
+  margin: 4px 0 0; padding: 10px 12px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--text);
+}
+.lesson-flow-answer span {
+  display: inline-block; margin-inline-end: 8px; font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-ink);
+  font-weight: 700;
+}
 .qfigure[data-figure="number-line"], .qfigure[data-figure="balance"] { max-width: 380px; }
 .qfigure[data-figure="rectangle"] { max-width: 340px; }
 /* ── THE ANSWER BOX (§6) ──────────────────────────────────────────────────
@@ -2646,6 +2713,15 @@ html.access-calm .hand-underline svg path { stroke-dashoffset: 0; }
 }
 .ledger-note { font-size: var(--t13-5); color: var(--text-muted); margin: 8px 0 0; max-width: 620px; }
 
+/* The desktop form of one mastery row. Declared BEFORE the phone block below,
+   which overrides it: a later rule of equal specificity would win at 320 and
+   undo the wrap. */
+.mastery-row > .mastery-name { flex: 2 1 180px; min-width: 140px; }
+.mastery-row > .mastery-bar { flex: 3 1 140px; min-width: 110px; }
+.mastery-row > .mastery-num { width: 44px; text-align: end; }
+.mastery-row > .mastery-conf { width: 58px; text-align: end; }
+.mastery-row > .mastery-count { width: 70px; text-align: end; }
+
 /* A claim and its figure side by side only while there is room for both. On a
    phone the row was 109px too wide and took the whole page sideways with it,
    because `flex: none` let the figure refuse to shrink — so below this width
@@ -2666,6 +2742,19 @@ html.access-calm .hand-underline svg path { stroke-dashoffset: 0; }
   .dim-v { grid-column: 1 / -1; }
   .dim.dim-absent { grid-template-columns: minmax(0, 1fr); }
   .meter { min-width: 0; }
+
+  /* MY EVIDENCE'S MASTERY ROW IS THE SAME PROBLEM IN FLEX FORM.
+     Name (180 px) + meter (140) + percentage (44) + confidence (58) +
+     correct/attempts (70) is 492 px before gaps: measured at 320 the page
+     scrolled to 435. The name and the meter take a full line each and the
+     three numbers share the line under them, so nothing is clipped and the
+     page stays the width of the phone. */
+  .mastery-row { flex-wrap: wrap; row-gap: 2px; }
+  .mastery-row > .mastery-name { flex: 1 1 100%; min-width: 0; }
+  .mastery-row > .mastery-bar { flex: 1 1 100%; min-width: 0; }
+  .mastery-row > .mastery-num,
+  .mastery-row > .mastery-conf,
+  .mastery-row > .mastery-count { width: auto; }
 }
 
 /* Unmeasured, drawn as a blank ruled square: what is not yet written down is
@@ -3123,6 +3212,19 @@ html.low-power *, html.low-power *::before, html.low-power *::after {
 }
 html.low-power body { background-image: none; }
 html.low-power .card { box-shadow: none; }
+
+/* The same treatment for a device that ASKS for less data but exposes no
+   `navigator.connection` — Safari, Firefox and the older WebViews common on
+   cheap handsets. `navigator.connection.saveData` is Chromium-only, so without
+   this block `prefers-reduced-data` was a preference the product ignored. */
+@media (prefers-reduced-data: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  body { background-image: none; }
+  .card { box-shadow: none; }
+}
 
 @media (max-width: 720px) {
   .subject-list { display: grid; }
@@ -3957,3 +4059,320 @@ code { overflow-wrap: anywhere; }
    whole page — and the fixed bar above it — past the screen. A heading may break
    a word it cannot fit. */
 h1 { overflow-wrap: break-word; }
+
+/* ── THE PUBLIC LESSON HUB AND ITS SEARCH ─────────────────────────────────
+   A learner with no account should be able to name a topic and land on a
+   lesson, not scan a library. The form is a plain GET form: it works without
+   JavaScript, it is linkable, and the result is a page a search engine can
+   read. The grid collapses to one column on a phone, where the search field
+   must keep the full width it has. */
+.concept-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px) auto;
+  gap: 12px;
+  align-items: end;
+  margin: 20px 0 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.concept-search .field { margin: 0; min-width: 0; }
+.concept-search input,
+.concept-search select { width: 100%; min-width: 0; }
+.concept-search-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .concept-search { grid-template-columns: 1fr; }
+  .concept-search-actions .btn { flex: 1 1 auto; }
+}
+.concept-subject-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.concept-subject-head h2 { margin-bottom: 4px; }
+/* The public lesson's one orientation card. A margin rule, not a red alert:
+   this is an invitation, not a warning. */
+.public-lesson-note { border-left: 4px solid var(--ui-strong); }
+/* A labelled speaker control is a wide pill; the unlabelled one stays the
+   32px inline glyph every other surface uses. */
+.speak-btn.with-label {
+  width: auto; height: auto; min-height: 32px;
+  padding: 6px 12px; gap: 8px; border-radius: 999px;
+  margin-inline-start: 0; font-size: var(--t14);
+}
+.speak-btn.with-label span { line-height: 1.2; }
+
+/* ── THE LESSON STUDIO ──────────────────────────────────────────────────────
+   One lesson, three ways in: a paced walkthrough, a flashcard deck and one
+   quick check. It sits before the long read on purpose, and it is deliberately
+   quieter than a dashboard: paper, one accent edge, and controls that read as
+   "try this" rather than "another product surface". */
+.lesson-studio {
+  margin-bottom: 18px;
+  border-left: 4px solid var(--accent-line);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+}
+.lesson-studio-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+.lesson-studio-lead {
+  max-width: 58ch; margin: 6px 0 0;
+  font-size: var(--t14); line-height: 1.5; color: var(--text-muted);
+}
+.lesson-studio-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin: 14px 0 12px;
+}
+.lesson-studio-tabs .chip { cursor: pointer; font: inherit; }
+.lesson-walk { min-width: 0; }
+.lesson-frame {
+  min-width: 0; padding: 18px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); box-shadow: var(--shadow-1);
+}
+.lesson-frame.kind-hook { border-left: 4px solid var(--accent); }
+.lesson-frame.kind-trap { border-left: 4px solid var(--mark-caution); }
+.lesson-frame.kind-recap { border-left: 4px solid var(--mark-correct); }
+.lesson-frame-top {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+}
+.lesson-frame-step, .lesson-frame-kind {
+  font-family: var(--mono); font-size: var(--t11);
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted);
+}
+.lesson-frame-kind { color: var(--accent-ink); }
+.lesson-frame-title {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.25; margin: 10px 0 8px; color: var(--text);
+}
+.lesson-frame-body {
+  margin: 0; white-space: pre-wrap;
+  font-size: var(--t15, 15px); line-height: 1.65; color: var(--text-soft);
+}
+.lesson-frame-notation {
+  margin: 12px 0 0; padding: 10px 12px; max-width: 100%; overflow-x: auto;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface-sunken); color: var(--text);
+}
+.lesson-frame-notation.math-notation {
+  font-family: var(--font-read); font-size: var(--t17, 17px); line-height: 1.7;
+}
+.lesson-frame-caption {
+  margin: 8px 0 0; font-size: var(--t14); line-height: 1.55; color: var(--text-muted);
+}
+.lesson-frame-note {
+  margin: 10px 0 0; padding-left: 10px;
+  border-left: 2px solid var(--accent-line);
+  font-size: var(--t14); line-height: 1.55; color: var(--text-muted);
+}
+.lesson-frame-audio { margin-top: 12px; }
+.lesson-frame-dots { display: flex; gap: 6px; justify-content: center; margin: 12px 0; flex-wrap: wrap; }
+.lesson-dot {
+  display: inline-block; width: 9px; height: 9px; padding: 0;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+}
+.lesson-dot.on { background: var(--accent); border-color: var(--accent); }
+.lesson-frame-controls, .lesson-card-controls {
+  display: flex; gap: 8px; align-items: center; justify-content: center;
+  flex-wrap: wrap;
+}
+.lesson-frame-controls { margin-top: 4px; }
+.lesson-studio-note {
+  margin: 10px 0 0; font-size: var(--t12, 12px); line-height: 1.5; color: var(--text-muted);
+}
+.lesson-cards, .lesson-quickcheck { min-width: 0; }
+.lesson-flashcard {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+  width: 100%; min-height: 190px; padding: 18px;
+  text-align: left; font: inherit; color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); box-shadow: var(--shadow-1); cursor: pointer;
+}
+.lesson-flashcard:hover { border-color: var(--accent-line); }
+.lesson-flashcard:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.lesson-flashcard.flipped { border-color: var(--accent-line); background: var(--surface); }
+.lesson-flashcard-kind {
+  font-family: var(--mono); font-size: var(--t11); text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--accent-ink);
+}
+.lesson-flashcard-front { font-size: var(--t17, 17px); font-weight: 650; line-height: 1.4; }
+.lesson-flashcard-back {
+  display: block; padding-top: 10px; border-top: 1px solid var(--line-soft);
+  font-size: var(--t15, 15px); line-height: 1.6;
+}
+.lesson-flashcard-label {
+  display: block; margin-bottom: 4px;
+  font-family: var(--mono); font-size: var(--t11); text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--text-muted);
+}
+.lesson-flashcard-prompt {   margin-top: auto; font-size: var(--t12, 12px); color: var(--text-muted); }
+.lesson-card-hint { margin-top: 10px; }
+.lesson-cards .lesson-card-controls { margin-top: 12px; }
+/* A FIGURE MUST SHOW ITS MARKS ON A PHONE, NOT SCROLL THEM OFF-SCREEN.
+   SVG type is sized in viewBox units, so a 440-unit drawing in a 174 px card
+   rendered its ticks at about five pixels. Every figure now fits the card; this
+   container query enlarges its type instead. Only labels that would cover the
+   drawing are dropped: the Venn note and the scatter axis titles. The bar's
+   total is kept, because it is the sentence that drawing exists to say. */
+.authored-figure { container-type: inline-size; }
+/* A PLAN'S DRAWING HAS THE SAME PHONE PROBLEM AS AN AUTHORED ONE, AND THE SAME
+   CURE. Plan figures are not inside the authored container, so the container
+   query below never reached them: SVG type set in viewBox units rendered at
+   6–8 px in a 262-px card on every subject's page. The 520-px breakpoint covers
+   the card at 320–480 px; the per-kind sizes are the dense drawings, where a
+   blanket 15 units would push neighbouring labels into each other. */
+@media (max-width: 520px) {
+  /* Kinds whose labels have room to grow. The list is per-kind, not blanket:
+     a global 15-unit rule collided inside the diagrams whose lines are 13 units
+     apart (flow, hierarchy) and inside the distribution's markers, so those
+     drawings keep their own spacing and take the smaller size below. */
+  .lesson-figure[data-figure="number-line"] svg text,
+  .lesson-figure[data-figure="axes"] svg text,
+  .lesson-figure[data-figure="energy-profile"] svg text { font-size: 15px; }
+  /* A circle's labels ring the rim and a wave's sit on the curve, so they get
+     the smallest size that clears 9 px rather than the roomiest one. */
+  .lesson-figure[data-figure="circle"] svg text,
+  .lesson-figure[data-figure="wave"] svg text { font-size: 12.5px; }
+  /* A flow's and a hierarchy's lines sit 13 units apart, so their type has to
+     stay below that pitch. 13.5 renders at ~9.2 px in the 320-px card — above
+     the legibility floor without turning two lines into one. */
+  .lesson-figure[data-figure="flow"] svg text,
+  .lesson-figure[data-figure="hierarchy"] svg text { font-size: 13.5px; }
+  /* Dense single-glyph drawings: pH scales, electron shells, cell letters. */
+  .lesson-figure[data-figure="chem"] svg text,
+  .lesson-figure[data-figure="atom"] svg text,
+  .lesson-figure[data-figure="cell"] svg text,
+  .lesson-figure[data-figure="particles"] svg text { font-size: 14px; }
+  /* An axis title is a rotated sentence in the plot's margin, and at the phone
+     width it shares that margin with the enlarged ticks: "term value" both
+     touched the frame and sat on the tick "10". The caption names what the
+     axes measure, so the titles are the secondary labels to drop — the same
+     decision the authored scatter made. Ticks, points and curves stay. */
+  .lesson-figure[data-figure="axes"] [data-axis-title] { display: none; }
+}
+@container (max-width: 320px) {
+  .authored-figure svg text { font-size: 26px; }
+  /* The cell and particle diagrams carry letters and numbers inside shapes.
+     Their authored font sizes are 9-10 user units, which a 360-380-unit viewBox
+     scaled to a 262-px card renders at 7-8 px: present in the DOM and not
+     legible on the phone this product is for. The labels are single glyphs, so
+     enlarging them does not create the collision a longer label would. */
+  .lesson-figure[data-figure="cell"] svg text,
+  .lesson-figure[data-figure="particles"] svg text { font-size: 14px; }
+  /* The bar's total is the sentence the drawing exists to say, so it stays.
+     Authored totals are deliberately short enough to fit the narrow frame
+     (`4 parts · 3 shaded = 3/4`), and keeping the rule named makes the font
+     size explicit beneath the generic 26px above. */
+  .authored-figure [data-bar-total] { font-size: 26px; }
+  /* These two drawings carry several words rather than one big number. The
+     generic 26px rule made "hypotenuse" and "not a function" collide at 320;
+     22 user units renders at about 10-10.6px in the signed-in lesson's 174px
+     card, above the walk's 9px floor and still small enough for every label to
+     keep its own space. */
+  .authored-figure[data-figure="vertical-line"] svg text,
+  .authored-figure[data-figure="right-triangle"] svg text { font-size: 22px; }
+  .authored-figure [data-venn-note] { display: none; }
+  /* The axis titles share their margins with the enlarged tick labels on a
+     scatter plot: at 320 px the rotated y title collides with "50 / 60 / 70"
+     and the x title touches the hour ticks. The caption names both axes, so
+     both titles are the secondary labels to drop; ticks and points stay. */
+  .authored-figure[data-figure="scatter"] [data-axis-title] { display: none; }
+}
+
+@media (max-width: 560px) {
+  .lesson-studio-head { flex-direction: column; }
+  .lesson-studio-head .speak-btn { align-self: flex-start; }
+  .lesson-frame { padding: 14px; }
+  .lesson-frame-controls .btn, .lesson-card-controls .btn { flex: 1 1 auto; }
+  .lesson-flashcard { min-height: 170px; padding: 14px; }
+}
+
+/* ── PUBLIC LEARNING: DEVICE PROGRESS AND THE BEGINNER ROUTE ───────────────
+   These surfaces are deliberately quiet. A reading checkpoint is not a
+   dashboard; the learner should see where they are and be able to leave, not a
+   second product competing with the lesson. */
+.public-device-progress { margin: 0 0 18px; }
+.public-device-progress-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.public-device-progress-row > div:first-child { flex: 1 1 320px; min-width: 0; }
+.public-device-progress-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.public-device-progress-actions .btn { white-space: normal; }
+.public-device-progress-warning {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--bad, #b42318);
+  background: var(--bad-soft, #fff1f0);
+  border-radius: 4px;
+}
+.public-device-progress-settings { margin-top: 10px; }
+.public-resume { margin: 18px 0 0; }
+.public-resume .reading { max-width: 70ch; }
+.beginner-path-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.beginner-steps {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.beginner-step {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.beginner-step.is-next { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.beginner-step.is-done { background: var(--surface-muted, var(--surface-sunken)); }
+.beginner-step-number {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.beginner-step.is-next .beginner-step-number { background: var(--accent); color: var(--text-on-strong); border-color: var(--accent); }
+.beginner-step.is-done .beginner-step-number { background: var(--accent-soft); color: var(--text); }
+.beginner-step-body { min-width: 0; }
+.beginner-step-body h3 { font-size: 1.06rem; line-height: 1.3; }
+.beginner-step-body p { overflow-wrap: anywhere; }
+.beginner-step-action { align-self: center; }
+.beginner-step-action .btn { white-space: normal; }
+
+@media (max-width: 720px) {
+  .beginner-step { grid-template-columns: 36px minmax(0, 1fr); }
+  .beginner-step-action { grid-column: 2; justify-self: start; }
+  .public-device-progress-actions { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 420px) {
+  .beginner-step { padding: 12px 10px; gap: 9px; }
+  .beginner-step-number { width: 30px; height: 30px; font-size: 0.875rem; }
+  .public-device-progress-actions { flex-direction: column; align-items: stretch; }
+  .public-device-progress-actions .btn { width: 100%; }
+}

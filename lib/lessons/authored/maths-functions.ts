@@ -153,6 +153,11 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
         "f(x) = x² on all real x: vertical test passes, horizontal test fails  ·  on x ≥ 0: both pass, inverse √x",
       caption:
         "f(2) = 4 and f(−2) = 4, so undoing 4 would not know whether to return 2 or −2. Restricting the domain to x ≥ 0 removes the ambiguity.",
+      figure: {
+        spec: { kind: "vertical-line", probe: 1 },
+        caption:
+          "At x = 1 the vertical line cuts y = x² once, at y = 1, so the input 1 has one output and y = x² is a function. The same line cuts x = y² at y = 1 and y = −1, so the input 1 has two outputs and x = y² is not a function.",
+      },
     },
     {
       id: "r4",

@@ -44,11 +44,11 @@ export interface CountryAvailability {
   /** What a learner there CAN take when the national route is absent (and, for
    *  a country that has one, what is offered beside it). */
   fallback: { pathwayIds: string[]; what: string };
-  /** The international programmes a learner there can choose, after the
-   *  duplicate of the country's own course is dropped. The same full list is
-   *  offered in every country (a British, American, Indian or IB school can be
-   *  anywhere), so a coverage sentence cannot say "one national curriculum" and
-   *  stop there. */
+  /** The international programmes this country's record lists, after the
+   *  duplicate of the country's own course is dropped. A named programme is
+   *  listed only where the record supports it (the UAE); elsewhere the global
+   *  fallback is Cambridge/IB. “We have a course for it” is not a claim that
+   *  the country offers it. */
   international: { available: boolean; pathwayIds: string[] };
   curriculumResearch: ResearchStatus;
   mapping: MappingStatus;
@@ -75,9 +75,12 @@ export function countryAvailability(code: string): CountryAvailability {
   const offered = pathwayChoices(code);
   const fallbackIds = offered.filter((p) => p.pathwayType !== "national").map((p) => p.id);
   const international = internationalPathwaysFor(code);
-  const internationalNames = international.map((p) => p.name).join("; ");
-  const available = nationalIds.length > 0;
   const name = countryName(code);
+  const internationalNames = international.map((p) => p.name).join("; ");
+  const internationalClause = international.length > 0
+    ? `OpenMind also offers these international programmes: ${internationalNames}.`
+    : `OpenMind has no international programme recorded for ${name}.`;
+  const available = nationalIds.length > 0;
   return {
     code,
     name,
@@ -93,8 +96,8 @@ export function countryAvailability(code: string): CountryAvailability {
     classroomValidation: "none",
     substitutesAnotherCountrysCurriculum: false,
     sentence: available
-      ? `National curriculum recorded for ${name}. International programmes are also available to choose: ${internationalNames}. Courses are mapped to them; no curriculum specialist has reviewed the mapping.`
-      : `No national curriculum is recorded for ${name}. The courses offered are ${internationalNames}, and the independent skills pathway — not a mapping of ${name}'s curriculum, and nothing here claims to be.`,
+      ? `National curriculum recorded for ${name}. ${internationalClause} Courses are mapped to them; no curriculum specialist has reviewed the mapping.`
+      : `No national curriculum is recorded for ${name}. ${internationalClause} The independent skills pathway is also available; this is not a mapping of ${name}'s curriculum, and nothing here claims to be.`,
   };
 }
 

@@ -28,6 +28,7 @@
 //         committed report only changes when the data does)
 // ─────────────────────────────────────────────────────────────────────────────
 import { compileEngines } from "./compile-engines.mjs";
+import { contiguousNumbers, allowsTransitionYearGap } from "./year-sequence.mjs";
 import { createRequire } from "node:module";
 import fs from "node:fs";
 
@@ -92,9 +93,9 @@ for (const pw of R.allPathways()) {
     if (!byPhase.has(phase)) byPhase.set(phase, []);
     byPhase.get(phase).push(n);
   }
+  const yearLabels = pw.schoolYears.map((y) => y.label);
   for (const [phase, nums] of byPhase) {
-    const sorted = [...nums].sort((a, b) => a - b);
-    if (sorted[sorted.length - 1] - sorted[0] + 1 !== sorted.length) {
+    if (!contiguousNumbers(nums) && !allowsTransitionYearGap(yearLabels, nums, phase)) {
       fail(`${where}: the “${phase}” years skip one (${nums.join(", ")})`);
     }
   }
@@ -529,12 +530,13 @@ const countries = COUNTRIES.map(({ code, name }) => {
       mappingReview: p.mappingReview,
       sourceUrls: p.sourceUrls,
     })),
-    // Every international programme the learner can choose here. The list is
-    // the same in every country; an entry is omitted only when the national
-    // route above already teaches exactly the same course (the British pathway
-    // in the UK, American in the US, Indian in India, …). The full records are
-    // in the top-level `pathways` array, so this stays a compact id list rather
-    // than repeating nine objects 251 times.
+    // The international programmes this country's record lists. It is NOT the
+    // same in every country: a named programme appears only where the record
+    // supports it (the UAE), while the global Cambridge/IB fallback appears
+    // everywhere. An entry is omitted when the national route above already
+    // teaches exactly the same course (the British pathway in the UK, American
+    // in the US, Indian in India, …). The full records are in the top-level
+    // `pathways` array, so this stays a compact id list.
     internationalPathwayIds: international.map((p) => p.id),
     // What a learner in this country is offered WITHOUT choosing a pathway.
     offeredCourses: offered.map((s) => s.id),
@@ -561,9 +563,10 @@ const counts = {
   countriesWithNationalRoute: nationalCodes.length,
   countriesUnmapped: COUNTRIES.filter((c) => (R.countryRecord(c.code)?.nationalPathways ?? []).length === 0).length,
   nationalPathways: R.allPathways().filter((p) => p.pathwayType === "national").length,
-  // The shared international programmes every country offers. Kept separate
-  // from `nationalPathways` so a summary cannot report "one system" for a
-  // country where a learner may be in a British, American, Indian or IB school.
+  // The international programmes defined once. Kept separate from
+  // `nationalPathways` so a summary cannot report "one system" for a country
+  // where a learner may be in an international school; the per-country offer is
+  // `internationalPathwayIds`, not this total.
   internationalPathways: R.allPathways().filter((p) => p.pathwayType === "international").length,
   specifications: S.SPECIFICATIONS.length,
   nationalSpecifications: S.SPECIFICATIONS.filter((s) => isNationalSpec(s.id)).length,

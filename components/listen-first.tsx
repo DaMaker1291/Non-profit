@@ -9,7 +9,7 @@ import VoiceInput from "@/components/voice-input";
 
 /** Literacy-adaptive (§11): listen first, then say what you understood.
  *  Only prominent when read-aloud is on; otherwise a quiet helper. */
-export default function ListenFirst({ lesson }: { lesson: string }) {
+export default function ListenFirst({ lesson, lang: contentLang }: { lesson: string; lang?: string }) {
   const { prefs } = useAccess();
   const { t, lang } = useI18n();
   const [heard, setHeard] = useState("");
@@ -18,7 +18,12 @@ export default function ListenFirst({ lesson }: { lesson: string }) {
     <section className="card" style={{ borderLeft: "4px solid var(--tick-green)" }}>
       <p className="eyebrow" style={{ margin: 0 }}>{t("listen.eyebrow")}</p>
       <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
-        <button className="btn small" onClick={() => speak(`${t("listen.spokenPrefix")} ${lesson}`, lang)}>
+        {/* THE LESSON, NOT THE INTERFACE. The old call glued a translated
+            "Listen:" sentence onto an English paragraph and read the pair in
+            the interface language, so a Spanish learner heard English words
+            with Spanish phonetics. Only the content is spoken, in the language
+            the content is actually written in; the button label stays theirs. */}
+        <button className="btn small" onClick={() => speak(lesson, contentLang ?? lang)}>
           <Icon name="sound" />
           {t("listen.play")}
         </button>

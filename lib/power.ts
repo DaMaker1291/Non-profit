@@ -27,7 +27,32 @@ export function watchPower(): () => void {
     const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) document.documentElement.classList.add("low-power");
   } catch { /* never break learning for a power probe */ }
+
+  // SAVE-DATA REACHES MORE DEVICES THAN `navigator.connection` DOES.
+  //
+  // `connection.saveData` is Chromium-only: Safari, Firefox and the older
+  // WebViews common on cheap handsets never expose it, even when the learner has
+  // switched data saving on at the OS or browser level. The user preference is
+  // also exposed as a CSS media feature, which is the one signal a browser can
+  // give without a permission or an API the device may not have. So the class is
+  // applied from BOTH, and a change is honoured rather than read once at mount.
+  let media: MediaQueryList | null = null;
+  const applyReducedData = () => {
+    if (media?.matches) document.documentElement.classList.add("low-power");
+  };
+  try {
+    if (typeof window.matchMedia === "function") {
+      media = window.matchMedia("(prefers-reduced-data: reduce)");
+      applyReducedData();
+      media.addEventListener?.("change", applyReducedData);
+    }
+  } catch { /* an unsupported media query is not a reason to fail */ }
+
   const onOnline = () => {};
   window.addEventListener("online", onOnline);
-  return () => { cancelled = true; window.removeEventListener("online", onOnline); };
+  return () => {
+    cancelled = true;
+    window.removeEventListener("online", onOnline);
+    media?.removeEventListener?.("change", applyReducedData);
+  };
 }

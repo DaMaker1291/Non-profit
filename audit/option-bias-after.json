@@ -1,72 +1,72 @@
 {
-  "generatedAt": "2026-10-12T22:30:13.787Z",
+  "generatedAt": "2026-12-05T20:21:23.987Z",
   "seeds": 60,
   "seedPrefix": "(none — the surface's own namespace)",
-  "concepts": 135,
+  "concepts": 136,
   "chance": 0.25,
   "surfaces": {
     "catalogue": {
-      "n": 8100,
-      "strict": 721,
-      "longestTied": 4249,
-      "pick": 1877.25,
-      "reverse": 2713,
+      "n": 8160,
+      "strict": 663,
+      "longestTied": 4262,
+      "pick": 1844.5000000000002,
+      "reverse": 2711,
       "ranks": [
-        4249,
-        2964,
-        717,
-        170
+        4262,
+        2989,
+        736,
+        173
       ],
-      "distinctSum": 18028,
-      "shortestPick": 1345.5,
-      "extremesOnly": 1999.25,
-      "midOnly": 659.5,
-      "digitsPick": 1588.7500000000005,
-      "magPick": 634.8333333333334,
-      "first": 2030,
-      "last": 2020
+      "distinctSum": 18152,
+      "shortestPick": 1343.5,
+      "extremesOnly": 1990.3333333333333,
+      "midOnly": 685.5,
+      "digitsPick": 1596.0000000000005,
+      "magPick": 641.1666666666666,
+      "first": 2043,
+      "last": 2039
     },
     "served@0.50": {
-      "n": 8100,
-      "strict": 1210,
-      "longestTied": 4138,
-      "pick": 2190.6666666666665,
-      "reverse": 2632,
+      "n": 8160,
+      "strict": 1206,
+      "longestTied": 4218,
+      "pick": 2219.8333333333335,
+      "reverse": 2642,
       "ranks": [
-        4138,
-        2770,
-        969,
-        223
+        4218,
+        2719,
+        1008,
+        215
       ],
-      "distinctSum": 19757,
-      "shortestPick": 1338.9999999999995,
-      "extremesOnly": 2066.333333333333,
-      "midOnly": 746,
-      "digitsPick": 1573.5000000000002,
-      "magPick": 659,
-      "first": 2035,
-      "last": 2018
+      "distinctSum": 19839,
+      "shortestPick": 1346.1666666666663,
+      "extremesOnly": 2092,
+      "midOnly": 731.5,
+      "digitsPick": 1612.8333333333335,
+      "magPick": 662,
+      "first": 2051,
+      "last": 2022
     },
     "served@0.75": {
-      "n": 8100,
-      "strict": 1816,
-      "longestTied": 4713,
-      "pick": 2792.9999999999986,
-      "reverse": 2346,
+      "n": 8160,
+      "strict": 814,
+      "longestTied": 3850,
+      "pick": 1829.3333333333335,
+      "reverse": 2430,
       "ranks": [
-        4713,
-        2287,
-        703,
-        397
+        3850,
+        3097,
+        794,
+        419
       ],
-      "distinctSum": 21051,
-      "shortestPick": 1316.3333333333333,
-      "extremesOnly": 2367.5833333333344,
-      "midOnly": 620.5,
-      "digitsPick": 1856,
-      "magPick": 569.3333333333333,
-      "first": 2075,
-      "last": 1962
+      "distinctSum": 21006,
+      "shortestPick": 1368.0000000000002,
+      "extremesOnly": 1935.8333333333333,
+      "midOnly": 1061,
+      "digitsPick": 1548.2500000000007,
+      "magPick": 492.3333333333333,
+      "first": 2078,
+      "last": 1966
     }
   },
   "strategies": {
@@ -74,220 +74,220 @@
       "rows": [
         {
           "name": "longest text",
-          "win": 23.175925925925927
+          "win": 22.60416666666667
         },
         {
           "name": "shortest text",
-          "win": 16.61111111111111
+          "win": 16.464460784313726
         },
         {
           "name": "never-middle (extremes only)",
-          "win": 24.682098765432098
+          "win": 24.391339869281044
         },
         {
           "name": "never-extreme (middle only)",
-          "win": 8.141975308641975
+          "win": 8.400735294117647
         },
         {
           "name": "most digits",
-          "win": 19.614197530864203
+          "win": 19.55882352941177
         },
         {
           "name": "largest value",
-          "win": 7.837448559670782
+          "win": 7.857434640522875
         },
         {
           "name": "first option (position)",
-          "win": 25.061728395061728
+          "win": 25.03676470588235
         },
         {
           "name": "last option (position)",
-          "win": 24.938271604938272
+          "win": 24.987745098039216
         }
       ],
-      "best": 25.061728395061728
+      "best": 25.03676470588235
     },
     "served@0.50": {
       "rows": [
         {
           "name": "longest text",
-          "win": 27.045267489711932
+          "win": 27.203839869281047
         },
         {
           "name": "shortest text",
-          "win": 16.530864197530857
+          "win": 16.497140522875814
         },
         {
           "name": "never-middle (extremes only)",
-          "win": 25.510288065843618
+          "win": 25.637254901960784
         },
         {
           "name": "never-extreme (middle only)",
-          "win": 9.209876543209877
+          "win": 8.964460784313726
         },
         {
           "name": "most digits",
-          "win": 19.42592592592593
+          "win": 19.76511437908497
         },
         {
           "name": "largest value",
-          "win": 8.135802469135802
+          "win": 8.112745098039216
         },
         {
           "name": "first option (position)",
-          "win": 25.123456790123456
+          "win": 25.13480392156863
         },
         {
           "name": "last option (position)",
-          "win": 24.91358024691358
+          "win": 24.779411764705884
         }
       ],
-      "best": 27.045267489711932
+      "best": 27.203839869281047
     },
     "served@0.75": {
       "rows": [
         {
           "name": "longest text",
-          "win": 34.48148148148147
+          "win": 22.418300653594773
         },
         {
           "name": "shortest text",
-          "win": 16.251028806584358
+          "win": 16.764705882352946
         },
         {
           "name": "never-middle (extremes only)",
-          "win": 29.229423868312768
+          "win": 23.7234477124183
         },
         {
           "name": "never-extreme (middle only)",
-          "win": 7.660493827160494
+          "win": 13.002450980392156
         },
         {
           "name": "most digits",
-          "win": 22.91358024691358
+          "win": 18.97365196078432
         },
         {
           "name": "largest value",
-          "win": 7.0288065843621395
+          "win": 6.033496732026143
         },
         {
           "name": "first option (position)",
-          "win": 25.617283950617285
+          "win": 25.465686274509803
         },
         {
           "name": "last option (position)",
-          "win": 24.22222222222222
+          "win": 24.09313725490196
         }
       ],
-      "best": 34.48148148148147
+      "best": 25.465686274509803
     }
   },
   "bestStrategyBySurface": {
-    "catalogue": 25.061728395061728,
-    "served@0.50": 27.045267489711932,
-    "served@0.75": 34.48148148148147
+    "catalogue": 25.03676470588235,
+    "served@0.50": 27.203839869281047,
+    "served@0.75": 25.465686274509803
   },
   "bySubject": {
     "biology": {
       "n": 2700,
-      "strict": 1166,
-      "longestTied": 1705,
-      "pick": 1348.4166666666667,
-      "reverse": 550,
+      "strict": 590,
+      "longestTied": 1129,
+      "pick": 772.4166666666669,
+      "reverse": 592,
       "ranks": [
-        1705,
-        634,
-        294,
-        67
+        1129,
+        1151,
+        335,
+        85
       ],
-      "distinctSum": 8230,
-      "shortestPick": 306.49999999999994,
-      "extremesOnly": 861.8333333333333,
-      "midOnly": 239.5,
-      "digitsPick": 435.91666666666663,
+      "distinctSum": 8266,
+      "shortestPick": 339.49999999999994,
+      "extremesOnly": 590.8333333333333,
+      "midOnly": 522,
+      "digitsPick": 320.91666666666674,
       "magPick": 221,
-      "first": 700,
-      "last": 653
+      "first": 690,
+      "last": 645
     },
     "chemistry": {
       "n": 2700,
-      "strict": 619,
-      "longestTied": 1352,
-      "pick": 848.3333333333333,
-      "reverse": 772,
+      "strict": 508,
+      "longestTied": 1286,
+      "pick": 749.25,
+      "reverse": 766,
       "ranks": [
-        1352,
-        764,
-        349,
-        235
+        1286,
+        857,
+        330,
+        227
       ],
-      "distinctSum": 7696,
-      "shortestPick": 476.50000000000006,
-      "extremesOnly": 756.9166666666665,
-      "midOnly": 318.5,
-      "digitsPick": 435.5,
-      "magPick": 130.41666666666669,
+      "distinctSum": 7561,
+      "shortestPick": 470.00000000000006,
+      "extremesOnly": 709.25,
+      "midOnly": 354.5,
+      "digitsPick": 394.75,
+      "magPick": 129.75,
       "first": 654,
-      "last": 724
+      "last": 723
     },
     "computing": {
       "n": 3240,
-      "strict": 450,
-      "longestTied": 1786,
-      "pick": 866.9999999999999,
+      "strict": 391,
+      "longestTied": 1727,
+      "pick": 807.7499999999999,
       "reverse": 1092,
       "ranks": [
-        1786,
-        1079,
+        1727,
+        1138,
         235,
         140
       ],
-      "distinctSum": 7324,
+      "distinctSum": 7321,
       "shortestPick": 551.6666666666666,
-      "extremesOnly": 873.5000000000001,
-      "midOnly": 213.5,
-      "digitsPick": 639.1666666666667,
+      "extremesOnly": 844.0000000000001,
+      "midOnly": 243,
+      "digitsPick": 638.9166666666667,
       "magPick": 351.3333333333333,
       "first": 795,
       "last": 811
     },
     "maths": {
-      "n": 10980,
-      "strict": 845,
-      "longestTied": 6130,
-      "pick": 2597.583333333332,
-      "reverse": 3640,
+      "n": 11160,
+      "strict": 664,
+      "longestTied": 6198,
+      "pick": 2501.916666666666,
+      "reverse": 3698,
       "ranks": [
-        6130,
-        4078,
-        626,
-        146
+        6198,
+        4075,
+        719,
+        168
       ],
-      "distinctSum": 23119,
-      "shortestPick": 1705.3333333333335,
-      "extremesOnly": 2716.3333333333335,
-      "midOnly": 695.5,
-      "digitsPick": 2639.4166666666665,
-      "magPick": 841.5833333333334,
-      "first": 2823,
-      "last": 2680
+      "distinctSum": 23382,
+      "shortestPick": 1745.0000000000005,
+      "extremesOnly": 2722.4166666666665,
+      "midOnly": 731,
+      "digitsPick": 2586.166666666667,
+      "magPick": 794.5833333333334,
+      "first": 2864,
+      "last": 2717
     },
     "other": {
       "n": 1620,
-      "strict": 256,
-      "longestTied": 794,
-      "pick": 455.1666666666667,
+      "strict": 171,
+      "longestTied": 709,
+      "pick": 370.16666666666663,
       "reverse": 624,
       "ranks": [
-        794,
-        536,
+        709,
+        621,
         218,
         72
       ],
       "distinctSum": 4198,
       "shortestPick": 347.5,
-      "extremesOnly": 465.25,
-      "midOnly": 152.5,
+      "extremesOnly": 422.75,
+      "midOnly": 195,
       "digitsPick": 300.1666666666667,
       "magPick": 120.83333333333333,
       "first": 416,
@@ -295,195 +295,27 @@
     },
     "physics": {
       "n": 3060,
-      "strict": 411,
-      "longestTied": 1333,
-      "pick": 744.4166666666665,
-      "reverse": 1013,
+      "strict": 359,
+      "longestTied": 1281,
+      "pick": 692.1666666666666,
+      "reverse": 1011,
       "ranks": [
-        1333,
-        930,
-        667,
-        130
+        1281,
+        963,
+        701,
+        115
       ],
       "distinctSum": 8269,
-      "shortestPick": 613.3333333333334,
-      "extremesOnly": 759.333333333333,
-      "midOnly": 406.5,
-      "digitsPick": 568.0833333333333,
-      "magPick": 198,
-      "first": 752,
-      "last": 752
+      "shortestPick": 604,
+      "extremesOnly": 728.9166666666664,
+      "midOnly": 432.5,
+      "digitsPick": 516.1666666666666,
+      "magPick": 178,
+      "first": 753,
+      "last": 751
     }
   },
   "perConcept": [
-    {
-      "conceptId": "evolution",
-      "subject": "biology",
-      "n": 180,
-      "strict": 137,
-      "longestTied": 154,
-      "pick": 142.66666666666669,
-      "reverse": 16,
-      "ranks": [
-        154,
-        26,
-        0,
-        0
-      ],
-      "distinctSum": 626,
-      "shortestPick": 13.333333333333332,
-      "extremesOnly": 75.75,
-      "midOnly": 5,
-      "digitsPick": 64.33333333333333,
-      "magPick": 23,
-      "first": 53,
-      "last": 47,
-      "achievable": 0.7925925925925926
-    },
-    {
-      "conceptId": "respiration",
-      "subject": "biology",
-      "n": 180,
-      "strict": 140,
-      "longestTied": 140,
-      "pick": 140,
-      "reverse": 30,
-      "ranks": [
-        140,
-        13,
-        27,
-        0
-      ],
-      "distinctSum": 535,
-      "shortestPick": 14.833333333333334,
-      "extremesOnly": 61.66666666666667,
-      "midOnly": 5,
-      "digitsPick": 71,
-      "magPick": 71,
-      "first": 45,
-      "last": 35,
-      "achievable": 0.7777777777777777
-    },
-    {
-      "conceptId": "breathing-gas",
-      "subject": "biology",
-      "n": 180,
-      "strict": 124,
-      "longestTied": 142,
-      "pick": 133,
-      "reverse": 22,
-      "ranks": [
-        142,
-        20,
-        14,
-        4
-      ],
-      "distinctSum": 648,
-      "shortestPick": 9.999999999999998,
-      "extremesOnly": 73,
-      "midOnly": 8,
-      "digitsPick": 9,
-      "magPick": 0,
-      "first": 45,
-      "last": 44,
-      "achievable": 0.7388888888888888
-    },
-    {
-      "conceptId": "bounds",
-      "subject": "maths",
-      "n": 180,
-      "strict": 65,
-      "longestTied": 178,
-      "pick": 117.66666666666666,
-      "reverse": 2,
-      "ranks": [
-        178,
-        0,
-        2,
-        0
-      ],
-      "distinctSum": 447,
-      "shortestPick": 2,
-      "extremesOnly": 59.41666666666666,
-      "midOnly": 0,
-      "digitsPick": 117.66666666666666,
-      "magPick": 19,
-      "first": 43,
-      "last": 43,
-      "achievable": 0.6537037037037037
-    },
-    {
-      "conceptId": "circle-geometry-adv",
-      "subject": "maths",
-      "n": 180,
-      "strict": 103,
-      "longestTied": 122,
-      "pick": 109.33333333333334,
-      "reverse": 30,
-      "ranks": [
-        122,
-        52,
-        6,
-        0
-      ],
-      "distinctSum": 581,
-      "shortestPick": 11.666666666666668,
-      "extremesOnly": 60.91666666666667,
-      "midOnly": 21,
-      "digitsPick": 43.33333333333333,
-      "magPick": 6,
-      "first": 41,
-      "last": 38,
-      "achievable": 0.6074074074074075
-    },
-    {
-      "conceptId": "cells",
-      "subject": "biology",
-      "n": 180,
-      "strict": 96,
-      "longestTied": 134,
-      "pick": 109,
-      "reverse": 22,
-      "ranks": [
-        134,
-        24,
-        19,
-        3
-      ],
-      "distinctSum": 548,
-      "shortestPick": 12.5,
-      "extremesOnly": 61.41666666666667,
-      "midOnly": 14.5,
-      "digitsPick": 29.833333333333336,
-      "magPick": 35,
-      "first": 48,
-      "last": 47,
-      "achievable": 0.6055555555555556
-    },
-    {
-      "conceptId": "immune-health",
-      "subject": "biology",
-      "n": 180,
-      "strict": 104,
-      "longestTied": 117,
-      "pick": 107.41666666666666,
-      "reverse": 52,
-      "ranks": [
-        117,
-        38,
-        10,
-        15
-      ],
-      "distinctSum": 593,
-      "shortestPick": 37,
-      "extremesOnly": 72,
-      "midOnly": 6,
-      "digitsPick": 47.41666666666667,
-      "magPick": 0,
-      "first": 47,
-      "last": 41,
-      "achievable": 0.5967592592592592
-    },
     {
       "conceptId": "astrophysics",
       "subject": "physics",
@@ -507,78 +339,6 @@
       "first": 44,
       "last": 50,
       "achievable": 0.5888888888888889
-    },
-    {
-      "conceptId": "proof",
-      "subject": "maths",
-      "n": 180,
-      "strict": 84,
-      "longestTied": 154,
-      "pick": 105.58333333333333,
-      "reverse": 21,
-      "ranks": [
-        154,
-        23,
-        2,
-        1
-      ],
-      "distinctSum": 485,
-      "shortestPick": 8.833333333333332,
-      "extremesOnly": 65,
-      "midOnly": 2.5,
-      "digitsPick": 47.58333333333333,
-      "magPick": 0,
-      "first": 50,
-      "last": 43,
-      "achievable": 0.586574074074074
-    },
-    {
-      "conceptId": "nervous-system",
-      "subject": "biology",
-      "n": 180,
-      "strict": 81,
-      "longestTied": 121,
-      "pick": 99.33333333333333,
-      "reverse": 18,
-      "ranks": [
-        121,
-        41,
-        16,
-        2
-      ],
-      "distinctSum": 608,
-      "shortestPick": 14,
-      "extremesOnly": 55.41666666666667,
-      "midOnly": 21,
-      "digitsPick": 25.833333333333336,
-      "magPick": 0,
-      "first": 45,
-      "last": 41,
-      "achievable": 0.5518518518518518
-    },
-    {
-      "conceptId": "digestion",
-      "subject": "biology",
-      "n": 180,
-      "strict": 79,
-      "longestTied": 139,
-      "pick": 99,
-      "reverse": 26,
-      "ranks": [
-        139,
-        18,
-        20,
-        3
-      ],
-      "distinctSum": 503,
-      "shortestPick": 17,
-      "extremesOnly": 63.416666666666664,
-      "midOnly": 7.5,
-      "digitsPick": 20,
-      "magPick": 8,
-      "first": 47,
-      "last": 42,
-      "achievable": 0.55
     },
     {
       "conceptId": "equilibria",
@@ -605,28 +365,28 @@
       "achievable": 0.5435185185185185
     },
     {
-      "conceptId": "biodiversity",
+      "conceptId": "evolution",
       "subject": "biology",
       "n": 180,
-      "strict": 76,
-      "longestTied": 106,
-      "pick": 90.5,
-      "reverse": 34,
+      "strict": 85,
+      "longestTied": 102,
+      "pick": 90.66666666666667,
+      "reverse": 19,
       "ranks": [
-        106,
-        68,
-        6,
-        0
+        102,
+        57,
+        20,
+        1
       ],
-      "distinctSum": 550,
-      "shortestPick": 15.833333333333336,
-      "extremesOnly": 55.58333333333333,
-      "midOnly": 20.5,
-      "digitsPick": 15.666666666666666,
-      "magPick": 9,
-      "first": 44,
-      "last": 42,
-      "achievable": 0.5027777777777778
+      "distinctSum": 615,
+      "shortestPick": 16.333333333333332,
+      "extremesOnly": 51.25,
+      "midOnly": 34,
+      "digitsPick": 43.33333333333333,
+      "magPick": 23,
+      "first": 49,
+      "last": 47,
+      "achievable": 0.5037037037037038
     },
     {
       "conceptId": "completing-square",
@@ -643,13 +403,13 @@
         0
       ],
       "distinctSum": 434,
-      "shortestPick": 26.666666666666664,
+      "shortestPick": 22.66666666666666,
       "extremesOnly": 40.75,
       "midOnly": 31.5,
-      "digitsPick": 36.24999999999999,
+      "digitsPick": 37.74999999999999,
       "magPick": 4,
       "first": 54,
-      "last": 49,
+      "last": 44,
       "achievable": 0.49722222222222223
     },
     {
@@ -677,6 +437,30 @@
       "achievable": 0.4930555555555556
     },
     {
+      "conceptId": "respiration",
+      "subject": "biology",
+      "n": 180,
+      "strict": 88,
+      "longestTied": 88,
+      "pick": 88,
+      "reverse": 30,
+      "ranks": [
+        88,
+        65,
+        27,
+        0
+      ],
+      "distinctSum": 535,
+      "shortestPick": 14.833333333333334,
+      "extremesOnly": 35.66666666666667,
+      "midOnly": 31,
+      "digitsPick": 71,
+      "magPick": 71,
+      "first": 45,
+      "last": 35,
+      "achievable": 0.4888888888888889
+    },
+    {
       "conceptId": "recursion",
       "subject": "computing",
       "n": 180,
@@ -701,6 +485,30 @@
       "achievable": 0.4699074074074075
     },
     {
+      "conceptId": "breathing-gas",
+      "subject": "biology",
+      "n": 180,
+      "strict": 74,
+      "longestTied": 92,
+      "pick": 83,
+      "reverse": 22,
+      "ranks": [
+        92,
+        70,
+        14,
+        4
+      ],
+      "distinctSum": 648,
+      "shortestPick": 9.999999999999998,
+      "extremesOnly": 48,
+      "midOnly": 33,
+      "digitsPick": 9,
+      "magPick": 0,
+      "first": 45,
+      "last": 44,
+      "achievable": 0.46111111111111114
+    },
+    {
       "conceptId": "transformations",
       "subject": "other",
       "n": 180,
@@ -723,54 +531,6 @@
       "first": 53,
       "last": 50,
       "achievable": 0.4583333333333332
-    },
-    {
-      "conceptId": "enzymes",
-      "subject": "biology",
-      "n": 180,
-      "strict": 72,
-      "longestTied": 108,
-      "pick": 82.25,
-      "reverse": 32,
-      "ranks": [
-        108,
-        65,
-        7,
-        0
-      ],
-      "distinctSum": 533,
-      "shortestPick": 14,
-      "extremesOnly": 53.83333333333333,
-      "midOnly": 27,
-      "digitsPick": 22.75,
-      "magPick": 65,
-      "first": 48,
-      "last": 44,
-      "achievable": 0.45694444444444443
-    },
-    {
-      "conceptId": "light-optics",
-      "subject": "physics",
-      "n": 180,
-      "strict": 73,
-      "longestTied": 94,
-      "pick": 81,
-      "reverse": 23,
-      "ranks": [
-        94,
-        24,
-        56,
-        6
-      ],
-      "distinctSum": 617,
-      "shortestPick": 11.666666666666664,
-      "extremesOnly": 45.25,
-      "midOnly": 31.5,
-      "digitsPick": 37.5,
-      "magPick": 0,
-      "first": 31,
-      "last": 57,
-      "achievable": 0.45
     },
     {
       "conceptId": "what-is-code",
@@ -821,30 +581,6 @@
       "achievable": 0.4467592592592593
     },
     {
-      "conceptId": "diffusion",
-      "subject": "biology",
-      "n": 180,
-      "strict": 73,
-      "longestTied": 100,
-      "pick": 80,
-      "reverse": 68,
-      "ranks": [
-        100,
-        67,
-        13,
-        0
-      ],
-      "distinctSum": 481,
-      "shortestPick": 34.5,
-      "extremesOnly": 59.666666666666664,
-      "midOnly": 6,
-      "digitsPick": 6.999999999999999,
-      "magPick": 0,
-      "first": 44,
-      "last": 46,
-      "achievable": 0.4444444444444444
-    },
-    {
       "conceptId": "algebraic-fractions",
       "subject": "maths",
       "n": 180,
@@ -893,30 +629,6 @@
       "achievable": 0.44166666666666665
     },
     {
-      "conceptId": "indices-intro",
-      "subject": "maths",
-      "n": 180,
-      "strict": 29,
-      "longestTied": 156,
-      "pick": 79.16666666666666,
-      "reverse": 14,
-      "ranks": [
-        156,
-        22,
-        2,
-        0
-      ],
-      "distinctSum": 371,
-      "shortestPick": 5.666666666666666,
-      "extremesOnly": 48.33333333333333,
-      "midOnly": 5.5,
-      "digitsPick": 79,
-      "magPick": 89,
-      "first": 48,
-      "last": 44,
-      "achievable": 0.4398148148148148
-    },
-    {
       "conceptId": "databases-sql",
       "subject": "computing",
       "n": 180,
@@ -939,6 +651,30 @@
       "first": 45,
       "last": 48,
       "achievable": 0.4388888888888889
+    },
+    {
+      "conceptId": "analysis-tests",
+      "subject": "chemistry",
+      "n": 180,
+      "strict": 55,
+      "longestTied": 147,
+      "pick": 78.83333333333333,
+      "reverse": 29,
+      "ranks": [
+        147,
+        7,
+        3,
+        23
+      ],
+      "distinctSum": 438,
+      "shortestPick": 27.5,
+      "extremesOnly": 63.91666666666667,
+      "midOnly": 3,
+      "digitsPick": 21.25,
+      "magPick": 0,
+      "first": 41,
+      "last": 52,
+      "achievable": 0.437962962962963
     },
     {
       "conceptId": "periodic-table",
@@ -965,30 +701,6 @@
       "achievable": 0.4361111111111111
     },
     {
-      "conceptId": "analysis-tests",
-      "subject": "chemistry",
-      "n": 180,
-      "strict": 64,
-      "longestTied": 111,
-      "pick": 75.91666666666667,
-      "reverse": 35,
-      "ranks": [
-        111,
-        16,
-        22,
-        31
-      ],
-      "distinctSum": 573,
-      "shortestPick": 34,
-      "extremesOnly": 60.583333333333336,
-      "midOnly": 18,
-      "digitsPick": 11,
-      "magPick": 0,
-      "first": 41,
-      "last": 53,
-      "achievable": 0.42175925925925933
-    },
-    {
       "conceptId": "dictionaries",
       "subject": "computing",
       "n": 180,
@@ -1011,30 +723,6 @@
       "first": 44,
       "last": 42,
       "achievable": 0.4115740740740741
-    },
-    {
-      "conceptId": "metallic-bonding",
-      "subject": "other",
-      "n": 180,
-      "strict": 68,
-      "longestTied": 81,
-      "pick": 73.16666666666667,
-      "reverse": 93,
-      "ranks": [
-        81,
-        91,
-        2,
-        6
-      ],
-      "distinctSum": 517,
-      "shortestPick": 34.99999999999999,
-      "extremesOnly": 61.75,
-      "midOnly": 5,
-      "digitsPick": 21.75,
-      "magPick": 0,
-      "first": 51,
-      "last": 40,
-      "achievable": 0.4064814814814815
     },
     {
       "conceptId": "algebra-expand",
@@ -1109,30 +797,6 @@
       "achievable": 0.39351851851851855
     },
     {
-      "conceptId": "covalent-bonding",
-      "subject": "chemistry",
-      "n": 180,
-      "strict": 65,
-      "longestTied": 87,
-      "pick": 70.5,
-      "reverse": 25,
-      "ranks": [
-        87,
-        25,
-        68,
-        0
-      ],
-      "distinctSum": 600,
-      "shortestPick": 8.33333333333333,
-      "extremesOnly": 43.583333333333336,
-      "midOnly": 34,
-      "digitsPick": 5.5,
-      "magPick": 0,
-      "first": 41,
-      "last": 57,
-      "achievable": 0.39166666666666666
-    },
-    {
       "conceptId": "ecosystems",
       "subject": "biology",
       "n": 180,
@@ -1157,52 +821,52 @@
       "achievable": 0.38333333333333336
     },
     {
-      "conceptId": "rates-reaction",
-      "subject": "chemistry",
+      "conceptId": "bounds",
+      "subject": "maths",
       "n": 180,
-      "strict": 66,
-      "longestTied": 68,
-      "pick": 67,
-      "reverse": 38,
+      "strict": 1,
+      "longestTied": 175,
+      "pick": 68.66666666666666,
+      "reverse": 5,
       "ranks": [
-        68,
-        31,
-        76,
-        5
+        175,
+        3,
+        2,
+        0
       ],
-      "distinctSum": 668,
-      "shortestPick": 29,
-      "extremesOnly": 47.666666666666664,
-      "midOnly": 41,
-      "digitsPick": 51,
-      "magPick": 0,
-      "first": 46,
-      "last": 45,
-      "achievable": 0.37222222222222223
+      "distinctSum": 314,
+      "shortestPick": 3,
+      "extremesOnly": 46.666666666666664,
+      "midOnly": 0,
+      "digitsPick": 68.66666666666666,
+      "magPick": 19,
+      "first": 43,
+      "last": 43,
+      "achievable": 0.3814814814814815
     },
     {
-      "conceptId": "photosynthesis",
-      "subject": "biology",
+      "conceptId": "circle-geometry-adv",
+      "subject": "maths",
       "n": 180,
-      "strict": 66,
-      "longestTied": 66,
-      "pick": 66,
-      "reverse": 100,
+      "strict": 60,
+      "longestTied": 79,
+      "pick": 66.33333333333333,
+      "reverse": 30,
       "ranks": [
-        66,
-        104,
-        0,
-        10
+        79,
+        95,
+        6,
+        0
       ],
-      "distinctSum": 530,
-      "shortestPick": 39.99999999999999,
-      "extremesOnly": 60.5,
-      "midOnly": 12,
-      "digitsPick": 0,
-      "magPick": 0,
-      "first": 48,
-      "last": 39,
-      "achievable": 0.36666666666666664
+      "distinctSum": 581,
+      "shortestPick": 11.666666666666668,
+      "extremesOnly": 39.41666666666667,
+      "midOnly": 42.5,
+      "digitsPick": 43.33333333333333,
+      "magPick": 6,
+      "first": 41,
+      "last": 38,
+      "achievable": 0.36851851851851847
     },
     {
       "conceptId": "electron-shells",
@@ -1227,30 +891,6 @@
       "first": 42,
       "last": 44,
       "achievable": 0.3643518518518518
-    },
-    {
-      "conceptId": "cybersecurity",
-      "subject": "computing",
-      "n": 180,
-      "strict": 60,
-      "longestTied": 82,
-      "pick": 65.5,
-      "reverse": 36,
-      "ranks": [
-        82,
-        74,
-        1,
-        23
-      ],
-      "distinctSum": 607,
-      "shortestPick": 28.666666666666668,
-      "extremesOnly": 50.25,
-      "midOnly": 41.5,
-      "digitsPick": 5.5,
-      "magPick": 22,
-      "first": 38,
-      "last": 45,
-      "achievable": 0.3638888888888889
     },
     {
       "conceptId": "forces-basics",
@@ -1325,28 +965,52 @@
       "achievable": 0.35555555555555557
     },
     {
-      "conceptId": "em-induction",
-      "subject": "other",
+      "conceptId": "proof",
+      "subject": "maths",
       "n": 180,
-      "strict": 58,
+      "strict": 42,
+      "longestTied": 112,
+      "pick": 63.583333333333336,
+      "reverse": 40,
+      "ranks": [
+        112,
+        46,
+        2,
+        20
+      ],
+      "distinctSum": 489,
+      "shortestPick": 27.833333333333332,
+      "extremesOnly": 53.5,
+      "midOnly": 14,
+      "digitsPick": 46.08333333333333,
+      "magPick": 0,
+      "first": 50,
+      "last": 43,
+      "achievable": 0.35324074074074074
+    },
+    {
+      "conceptId": "immune-health",
+      "subject": "biology",
+      "n": 180,
+      "strict": 60,
       "longestTied": 73,
-      "pick": 63.16666666666667,
-      "reverse": 82,
+      "pick": 63.416666666666664,
+      "reverse": 52,
       "ranks": [
         73,
-        28,
-        72,
-        7
+        82,
+        10,
+        15
       ],
-      "distinctSum": 586,
-      "shortestPick": 65.33333333333334,
-      "extremesOnly": 67.41666666666667,
-      "midOnly": 13,
-      "digitsPick": 19.166666666666664,
-      "magPick": 24,
-      "first": 44,
-      "last": 52,
-      "achievable": 0.350925925925926
+      "distinctSum": 593,
+      "shortestPick": 37,
+      "extremesOnly": 50,
+      "midOnly": 28,
+      "digitsPick": 3.4166666666666665,
+      "magPick": 0,
+      "first": 47,
+      "last": 41,
+      "achievable": 0.3523148148148148
     },
     {
       "conceptId": "volume",
@@ -1425,24 +1089,24 @@
       "subject": "maths",
       "n": 180,
       "strict": 40,
-      "longestTied": 106,
-      "pick": 59.83333333333334,
-      "reverse": 67,
+      "longestTied": 110,
+      "pick": 60.91666666666667,
+      "reverse": 62,
       "ranks": [
-        106,
-        59,
+        110,
+        55,
         15,
         0
       ],
-      "distinctSum": 377,
-      "shortestPick": 44.99999999999999,
-      "extremesOnly": 50.41666666666667,
-      "midOnly": 4.5,
-      "digitsPick": 60.08333333333334,
-      "magPick": 61.5,
-      "first": 45,
-      "last": 44,
-      "achievable": 0.3324074074074075
+      "distinctSum": 370,
+      "shortestPick": 41.66666666666666,
+      "extremesOnly": 49.583333333333336,
+      "midOnly": 5,
+      "digitsPick": 61.16666666666667,
+      "magPick": 64.5,
+      "first": 50,
+      "last": 39,
+      "achievable": 0.33842592592592596
     },
     {
       "conceptId": "matrices-intro",
@@ -1709,6 +1373,30 @@
       "achievable": 0.2944444444444444
     },
     {
+      "conceptId": "indices-intro",
+      "subject": "maths",
+      "n": 180,
+      "strict": 1,
+      "longestTied": 124,
+      "pick": 52.916666666666664,
+      "reverse": 29,
+      "ranks": [
+        124,
+        54,
+        2,
+        0
+      ],
+      "distinctSum": 403,
+      "shortestPick": 10.666666666666664,
+      "extremesOnly": 41.083333333333336,
+      "midOnly": 22.5,
+      "digitsPick": 52.75,
+      "magPick": 24,
+      "first": 48,
+      "last": 44,
+      "achievable": 0.29398148148148145
+    },
+    {
       "conceptId": "algebra-expressions",
       "subject": "maths",
       "n": 180,
@@ -1731,6 +1419,54 @@
       "first": 39,
       "last": 39,
       "achievable": 0.29120370370370374
+    },
+    {
+      "conceptId": "tree-diagrams",
+      "subject": "maths",
+      "n": 180,
+      "strict": 0,
+      "longestTied": 125,
+      "pick": 51.583333333333336,
+      "reverse": 45,
+      "ranks": [
+        125,
+        47,
+        8,
+        0
+      ],
+      "distinctSum": 391,
+      "shortestPick": 18.833333333333336,
+      "extremesOnly": 47.33333333333334,
+      "midOnly": 5,
+      "digitsPick": 51.583333333333336,
+      "magPick": 21.333333333333332,
+      "first": 47,
+      "last": 45,
+      "achievable": 0.2865740740740741
+    },
+    {
+      "conceptId": "multiplication",
+      "subject": "maths",
+      "n": 180,
+      "strict": 0,
+      "longestTied": 162,
+      "pick": 51.250000000000014,
+      "reverse": 18,
+      "ranks": [
+        162,
+        18,
+        0,
+        0
+      ],
+      "distinctSum": 323,
+      "shortestPick": 6,
+      "extremesOnly": 45,
+      "midOnly": 0,
+      "digitsPick": 51.250000000000014,
+      "magPick": 0,
+      "first": 48,
+      "last": 38,
+      "achievable": 0.2847222222222223
     },
     {
       "conceptId": "kinematics",
@@ -1781,28 +1517,28 @@
       "achievable": 0.2824074074074074
     },
     {
-      "conceptId": "multiplication",
-      "subject": "maths",
+      "conceptId": "cells",
+      "subject": "biology",
       "n": 180,
-      "strict": 0,
-      "longestTied": 162,
-      "pick": 50.33333333333334,
-      "reverse": 18,
+      "strict": 37,
+      "longestTied": 75,
+      "pick": 50,
+      "reverse": 22,
       "ranks": [
-        162,
-        18,
-        0,
-        0
+        75,
+        43,
+        59,
+        3
       ],
-      "distinctSum": 316,
-      "shortestPick": 6.5,
-      "extremesOnly": 45,
-      "midOnly": 0,
-      "digitsPick": 50.33333333333334,
-      "magPick": 0,
+      "distinctSum": 529,
+      "shortestPick": 12.5,
+      "extremesOnly": 31.91666666666667,
+      "midOnly": 53.5,
+      "digitsPick": 29.833333333333336,
+      "magPick": 35,
       "first": 48,
-      "last": 38,
-      "achievable": 0.2796296296296297
+      "last": 47,
+      "achievable": 0.2777777777777778
     },
     {
       "conceptId": "number-bases",
@@ -1827,6 +1563,30 @@
       "first": 40,
       "last": 46,
       "achievable": 0.27731481481481485
+    },
+    {
+      "conceptId": "fractions",
+      "subject": "maths",
+      "n": 180,
+      "strict": 28,
+      "longestTied": 91,
+      "pick": 49.41666666666667,
+      "reverse": 65,
+      "ranks": [
+        91,
+        75,
+        14,
+        0
+      ],
+      "distinctSum": 391,
+      "shortestPick": 42.5,
+      "extremesOnly": 42.33333333333334,
+      "midOnly": 18,
+      "digitsPick": 49.66666666666667,
+      "magPick": 31,
+      "first": 44,
+      "last": 43,
+      "achievable": 0.2745370370370371
     },
     {
       "conceptId": "momentum",
@@ -1931,21 +1691,21 @@
       "strict": 29,
       "longestTied": 90,
       "pick": 48.08333333333333,
-      "reverse": 29,
+      "reverse": 32,
       "ranks": [
         90,
-        89,
-        1,
-        0
+        55,
+        32,
+        3
       ],
       "distinctSum": 508,
-      "shortestPick": 10.999999999999998,
-      "extremesOnly": 36,
-      "midOnly": 30.5,
-      "digitsPick": 99.91666666666666,
+      "shortestPick": 13.999999999999998,
+      "extremesOnly": 37.5,
+      "midOnly": 29,
+      "digitsPick": 49.916666666666664,
       "magPick": 0,
-      "first": 48,
-      "last": 43,
+      "first": 44,
+      "last": 44,
       "achievable": 0.2671296296296296
     },
     {
@@ -2069,6 +1829,30 @@
       "achievable": 0.24675925925925926
     },
     {
+      "conceptId": "nervous-system",
+      "subject": "biology",
+      "n": 180,
+      "strict": 26,
+      "longestTied": 66,
+      "pick": 44.33333333333333,
+      "reverse": 18,
+      "ranks": [
+        66,
+        96,
+        16,
+        2
+      ],
+      "distinctSum": 608,
+      "shortestPick": 14,
+      "extremesOnly": 27.91666666666667,
+      "midOnly": 48.5,
+      "digitsPick": 25.833333333333336,
+      "magPick": 0,
+      "first": 45,
+      "last": 41,
+      "achievable": 0.24629629629629626
+    },
+    {
       "conceptId": "area-perimeter",
       "subject": "maths",
       "n": 180,
@@ -2117,52 +1901,28 @@
       "achievable": 0.24166666666666659
     },
     {
-      "conceptId": "fractions",
-      "subject": "maths",
-      "n": 180,
-      "strict": 22,
-      "longestTied": 87,
-      "pick": 43.00000000000001,
-      "reverse": 72,
-      "ranks": [
-        87,
-        76,
-        17,
-        0
-      ],
-      "distinctSum": 383,
-      "shortestPick": 46.16666666666667,
-      "extremesOnly": 43.41666666666667,
-      "midOnly": 15,
-      "digitsPick": 43.25000000000001,
-      "magPick": 30,
-      "first": 44,
-      "last": 43,
-      "achievable": 0.23888888888888893
-    },
-    {
       "conceptId": "addition",
       "subject": "maths",
       "n": 180,
       "strict": 0,
-      "longestTied": 168,
-      "pick": 42.416666666666664,
-      "reverse": 12,
+      "longestTied": 167,
+      "pick": 42.25,
+      "reverse": 13,
       "ranks": [
-        168,
-        12,
+        167,
+        13,
         0,
         0
       ],
       "distinctSum": 197,
-      "shortestPick": 3.9999999999999996,
+      "shortestPick": 4.333333333333333,
       "extremesOnly": 45,
       "midOnly": 0,
-      "digitsPick": 42.416666666666664,
+      "digitsPick": 42.25,
       "magPick": 0,
-      "first": 41,
-      "last": 44,
-      "achievable": 0.23564814814814813
+      "first": 45,
+      "last": 43,
+      "achievable": 0.23472222222222222
     },
     {
       "conceptId": "ionic-bonding",
@@ -2211,6 +1971,30 @@
       "first": 47,
       "last": 41,
       "achievable": 0.22731481481481486
+    },
+    {
+      "conceptId": "biodiversity",
+      "subject": "biology",
+      "n": 180,
+      "strict": 26,
+      "longestTied": 56,
+      "pick": 40.5,
+      "reverse": 34,
+      "ranks": [
+        56,
+        118,
+        6,
+        0
+      ],
+      "distinctSum": 574,
+      "shortestPick": 15.833333333333336,
+      "extremesOnly": 30.583333333333336,
+      "midOnly": 45.5,
+      "digitsPick": 15.666666666666666,
+      "magPick": 9,
+      "first": 44,
+      "last": 42,
+      "achievable": 0.225
     },
     {
       "conceptId": "order-ops",
@@ -2303,7 +2087,7 @@
       "extremesOnly": 60.91666666666667,
       "midOnly": 4,
       "digitsPick": 32.25,
-      "magPick": 8,
+      "magPick": 7.333333333333333,
       "first": 49,
       "last": 36,
       "achievable": 0.22083333333333333
@@ -2379,6 +2163,54 @@
       "first": 46,
       "last": 43,
       "achievable": 0.20277777777777778
+    },
+    {
+      "conceptId": "hormones",
+      "subject": "biology",
+      "n": 180,
+      "strict": 32,
+      "longestTied": 44,
+      "pick": 36.33333333333333,
+      "reverse": 60,
+      "ranks": [
+        44,
+        51,
+        54,
+        31
+      ],
+      "distinctSum": 630,
+      "shortestPick": 42,
+      "extremesOnly": 41.416666666666664,
+      "midOnly": 38,
+      "digitsPick": 7.333333333333333,
+      "magPick": 0,
+      "first": 46,
+      "last": 49,
+      "achievable": 0.20185185185185184
+    },
+    {
+      "conceptId": "digestion",
+      "subject": "biology",
+      "n": 180,
+      "strict": 16,
+      "longestTied": 76,
+      "pick": 35.999999999999986,
+      "reverse": 26,
+      "ranks": [
+        76,
+        81,
+        20,
+        3
+      ],
+      "distinctSum": 566,
+      "shortestPick": 17,
+      "extremesOnly": 31.916666666666668,
+      "midOnly": 39,
+      "digitsPick": 20,
+      "magPick": 8,
+      "first": 47,
+      "last": 42,
+      "achievable": 0.19999999999999993
     },
     {
       "conceptId": "polynomials",
@@ -2477,6 +2309,30 @@
       "achievable": 0.18101851851851858
     },
     {
+      "conceptId": "quadratics",
+      "subject": "maths",
+      "n": 180,
+      "strict": 4,
+      "longestTied": 89,
+      "pick": 32.41666666666667,
+      "reverse": 84,
+      "ranks": [
+        89,
+        88,
+        3,
+        0
+      ],
+      "distinctSum": 360,
+      "shortestPick": 31.83333333333332,
+      "extremesOnly": 44.33333333333333,
+      "midOnly": 3.5,
+      "digitsPick": 41.50000000000001,
+      "magPick": 0,
+      "first": 50,
+      "last": 37,
+      "achievable": 0.18009259259259258
+    },
+    {
       "conceptId": "logs",
       "subject": "other",
       "n": 180,
@@ -2543,7 +2399,7 @@
       "extremesOnly": 46.16666666666667,
       "midOnly": 0,
       "digitsPick": 38.5,
-      "magPick": 14,
+      "magPick": 28,
       "first": 57,
       "last": 41,
       "achievable": 0.1708333333333333
@@ -2571,30 +2427,6 @@
       "first": 45,
       "last": 38,
       "achievable": 0.16805555555555557
-    },
-    {
-      "conceptId": "division",
-      "subject": "maths",
-      "n": 180,
-      "strict": 0,
-      "longestTied": 97,
-      "pick": 29.91666666666667,
-      "reverse": 83,
-      "ranks": [
-        97,
-        83,
-        0,
-        0
-      ],
-      "distinctSum": 303,
-      "shortestPick": 29.33333333333333,
-      "extremesOnly": 45,
-      "midOnly": 0,
-      "digitsPick": 29.91666666666667,
-      "magPick": 0,
-      "first": 49,
-      "last": 38,
-      "achievable": 0.16620370370370374
     },
     {
       "conceptId": "sets-venn",
@@ -2645,6 +2477,30 @@
       "achievable": 0.16111111111111115
     },
     {
+      "conceptId": "light-optics",
+      "subject": "physics",
+      "n": 180,
+      "strict": 21,
+      "longestTied": 42,
+      "pick": 28.999999999999996,
+      "reverse": 23,
+      "ranks": [
+        42,
+        76,
+        56,
+        6
+      ],
+      "distinctSum": 617,
+      "shortestPick": 11.666666666666664,
+      "extremesOnly": 19.25,
+      "midOnly": 57.5,
+      "digitsPick": 33.33333333333333,
+      "magPick": 0,
+      "first": 31,
+      "last": 57,
+      "achievable": 0.16111111111111107
+    },
+    {
       "conceptId": "proportional-graphs",
       "subject": "maths",
       "n": 180,
@@ -2693,30 +2549,6 @@
       "achievable": 0.16064814814814812
     },
     {
-      "conceptId": "quadratics",
-      "subject": "maths",
-      "n": 180,
-      "strict": 16,
-      "longestTied": 49,
-      "pick": 28.75,
-      "reverse": 90,
-      "ranks": [
-        49,
-        121,
-        10,
-        0
-      ],
-      "distinctSum": 432,
-      "shortestPick": 34.49999999999999,
-      "extremesOnly": 39.5,
-      "midOnly": 22,
-      "digitsPick": 30.5,
-      "magPick": 0,
-      "first": 48,
-      "last": 39,
-      "achievable": 0.1597222222222222
-    },
-    {
       "conceptId": "ratio",
       "subject": "maths",
       "n": 180,
@@ -2739,6 +2571,30 @@
       "first": 46,
       "last": 45,
       "achievable": 0.15324074074074073
+    },
+    {
+      "conceptId": "em-induction",
+      "subject": "other",
+      "n": 180,
+      "strict": 22,
+      "longestTied": 37,
+      "pick": 27.166666666666668,
+      "reverse": 82,
+      "ranks": [
+        37,
+        64,
+        72,
+        7
+      ],
+      "distinctSum": 586,
+      "shortestPick": 65.33333333333334,
+      "extremesOnly": 49.41666666666667,
+      "midOnly": 31,
+      "digitsPick": 19.166666666666664,
+      "magPick": 24,
+      "first": 44,
+      "last": 52,
+      "achievable": 0.15092592592592594
     },
     {
       "conceptId": "sound-acoustics",
@@ -2813,6 +2669,30 @@
       "achievable": 0.13935185185185184
     },
     {
+      "conceptId": "diffusion",
+      "subject": "biology",
+      "n": 180,
+      "strict": 18,
+      "longestTied": 45,
+      "pick": 25,
+      "reverse": 68,
+      "ranks": [
+        45,
+        122,
+        13,
+        0
+      ],
+      "distinctSum": 503,
+      "shortestPick": 34.5,
+      "extremesOnly": 32.16666666666667,
+      "midOnly": 33.5,
+      "digitsPick": 6.999999999999999,
+      "magPick": 0,
+      "first": 44,
+      "last": 46,
+      "achievable": 0.1388888888888889
+    },
+    {
       "conceptId": "atoms-elements",
       "subject": "chemistry",
       "n": 180,
@@ -2837,28 +2717,52 @@
       "achievable": 0.13703703703703707
     },
     {
+      "conceptId": "metallic-bonding",
+      "subject": "other",
+      "n": 180,
+      "strict": 19,
+      "longestTied": 32,
+      "pick": 24.166666666666668,
+      "reverse": 93,
+      "ranks": [
+        32,
+        140,
+        2,
+        6
+      ],
+      "distinctSum": 517,
+      "shortestPick": 34.99999999999999,
+      "extremesOnly": 37.25,
+      "midOnly": 29.5,
+      "digitsPick": 21.75,
+      "magPick": 0,
+      "first": 51,
+      "last": 40,
+      "achievable": 0.13425925925925927
+    },
+    {
       "conceptId": "gravity-fields",
       "subject": "physics",
       "n": 180,
       "strict": 12,
       "longestTied": 47,
-      "pick": 24.250000000000004,
-      "reverse": 41,
+      "pick": 24,
+      "reverse": 39,
       "ranks": [
         47,
-        40,
-        54,
-        39
+        21,
+        88,
+        24
       ],
       "distinctSum": 610,
-      "shortestPick": 40,
-      "extremesOnly": 35.91666666666667,
+      "shortestPick": 30.666666666666664,
+      "extremesOnly": 31.5,
       "midOnly": 47,
-      "digitsPick": 70.91666666666667,
-      "magPick": 27,
-      "first": 50,
-      "last": 42,
-      "achievable": 0.13472222222222224
+      "digitsPick": 23.166666666666664,
+      "magPick": 7,
+      "first": 51,
+      "last": 41,
+      "achievable": 0.13333333333333333
     },
     {
       "conceptId": "trig-ratios",
@@ -2957,6 +2861,54 @@
       "achievable": 0.12500000000000003
     },
     {
+      "conceptId": "enzymes",
+      "subject": "biology",
+      "n": 180,
+      "strict": 12,
+      "longestTied": 48,
+      "pick": 22.25,
+      "reverse": 54,
+      "ranks": [
+        48,
+        94,
+        38,
+        0
+      ],
+      "distinctSum": 490,
+      "shortestPick": 27,
+      "extremesOnly": 30.83333333333333,
+      "midOnly": 47.5,
+      "digitsPick": 22.75,
+      "magPick": 65,
+      "first": 40,
+      "last": 37,
+      "achievable": 0.1236111111111111
+    },
+    {
+      "conceptId": "factors-primes",
+      "subject": "maths",
+      "n": 180,
+      "strict": 2,
+      "longestTied": 79,
+      "pick": 22.25,
+      "reverse": 95,
+      "ranks": [
+        79,
+        29,
+        72,
+        0
+      ],
+      "distinctSum": 377,
+      "shortestPick": 44.5,
+      "extremesOnly": 50,
+      "midOnly": 3,
+      "digitsPick": 22.25,
+      "magPick": 0,
+      "first": 42,
+      "last": 51,
+      "achievable": 0.1236111111111111
+    },
+    {
       "conceptId": "growth-decay",
       "subject": "maths",
       "n": 180,
@@ -3029,28 +2981,28 @@
       "achievable": 0.11666666666666665
     },
     {
-      "conceptId": "hormones",
-      "subject": "biology",
+      "conceptId": "covalent-bonding",
+      "subject": "chemistry",
       "n": 180,
-      "strict": 16,
-      "longestTied": 28,
-      "pick": 20.333333333333332,
-      "reverse": 43,
+      "strict": 14,
+      "longestTied": 36,
+      "pick": 19.5,
+      "reverse": 25,
       "ranks": [
-        28,
-        34,
-        104,
-        14
+        36,
+        76,
+        68,
+        0
       ],
-      "distinctSum": 630,
-      "shortestPick": 25,
-      "extremesOnly": 24.916666666666664,
-      "midOnly": 54.5,
-      "digitsPick": 57.33333333333333,
+      "distinctSum": 600,
+      "shortestPick": 8.33333333333333,
+      "extremesOnly": 18.083333333333332,
+      "midOnly": 59.5,
+      "digitsPick": 5.5,
       "magPick": 0,
-      "first": 44,
-      "last": 50,
-      "achievable": 0.11296296296296296
+      "first": 41,
+      "last": 57,
+      "achievable": 0.10833333333333334
     },
     {
       "conceptId": "linear-equations",
@@ -3106,7 +3058,7 @@
       "n": 180,
       "strict": 3,
       "longestTied": 57,
-      "pick": 18.583333333333336,
+      "pick": 18.333333333333336,
       "reverse": 101,
       "ranks": [
         57,
@@ -3114,15 +3066,15 @@
         11,
         68
       ],
-      "distinctSum": 494,
+      "distinctSum": 491,
       "shortestPick": 81,
       "extremesOnly": 57.41666666666667,
       "midOnly": 16,
-      "digitsPick": 86.58333333333333,
+      "digitsPick": 86.33333333333333,
       "magPick": 0,
       "first": 34,
       "last": 59,
-      "achievable": 0.10324074074074074
+      "achievable": 0.10185185185185187
     },
     {
       "conceptId": "simultaneous",
@@ -3221,6 +3173,30 @@
       "achievable": 0.0953703703703704
     },
     {
+      "conceptId": "division",
+      "subject": "maths",
+      "n": 180,
+      "strict": 0,
+      "longestTied": 59,
+      "pick": 17.083333333333332,
+      "reverse": 121,
+      "ranks": [
+        59,
+        121,
+        0,
+        0
+      ],
+      "distinctSum": 329,
+      "shortestPick": 43.166666666666686,
+      "extremesOnly": 45,
+      "midOnly": 0,
+      "digitsPick": 17.083333333333332,
+      "magPick": 0,
+      "first": 49,
+      "last": 38,
+      "achievable": 0.0949074074074074
+    },
+    {
       "conceptId": "vectors",
       "subject": "maths",
       "n": 180,
@@ -3245,6 +3221,30 @@
       "achievable": 0.09398148148148147
     },
     {
+      "conceptId": "rates-reaction",
+      "subject": "chemistry",
+      "n": 180,
+      "strict": 15,
+      "longestTied": 17,
+      "pick": 16,
+      "reverse": 38,
+      "ranks": [
+        17,
+        82,
+        76,
+        5
+      ],
+      "distinctSum": 668,
+      "shortestPick": 29,
+      "extremesOnly": 22.166666666666664,
+      "midOnly": 66.5,
+      "digitsPick": 0,
+      "magPick": 0,
+      "first": 46,
+      "last": 45,
+      "achievable": 0.08888888888888889
+    },
+    {
       "conceptId": "energy-changes",
       "subject": "chemistry",
       "n": 180,
@@ -3267,6 +3267,30 @@
       "first": 45,
       "last": 44,
       "achievable": 0.08472222222222221
+    },
+    {
+      "conceptId": "photosynthesis",
+      "subject": "biology",
+      "n": 180,
+      "strict": 14,
+      "longestTied": 14,
+      "pick": 14,
+      "reverse": 100,
+      "ranks": [
+        14,
+        156,
+        0,
+        10
+      ],
+      "distinctSum": 530,
+      "shortestPick": 39.99999999999999,
+      "extremesOnly": 34.5,
+      "midOnly": 38,
+      "digitsPick": 0,
+      "magPick": 0,
+      "first": 48,
+      "last": 39,
+      "achievable": 0.07777777777777778
     },
     {
       "conceptId": "moles-calcs",
@@ -3389,30 +3413,6 @@
       "achievable": 0.06481481481481481
     },
     {
-      "conceptId": "tree-diagrams",
-      "subject": "maths",
-      "n": 180,
-      "strict": 0,
-      "longestTied": 35,
-      "pick": 10.833333333333334,
-      "reverse": 135,
-      "ranks": [
-        35,
-        137,
-        8,
-        0
-      ],
-      "distinctSum": 358,
-      "shortestPick": 48.83333333333334,
-      "extremesOnly": 43.166666666666664,
-      "midOnly": 5,
-      "digitsPick": 10.833333333333334,
-      "magPick": 21.333333333333332,
-      "first": 49,
-      "last": 44,
-      "achievable": 0.06018518518518519
-    },
-    {
       "conceptId": "work-power",
       "subject": "physics",
       "n": 180,
@@ -3467,22 +3467,70 @@
       "strict": 0,
       "longestTied": 29,
       "pick": 7.25,
-      "reverse": 148,
+      "reverse": 150,
       "ranks": [
         29,
         151,
         0,
         0
       ],
-      "distinctSum": 334,
-      "shortestPick": 50.33333333333333,
-      "extremesOnly": 44.25,
-      "midOnly": 1.5,
-      "digitsPick": 43.75,
+      "distinctSum": 332,
+      "shortestPick": 50.83333333333333,
+      "extremesOnly": 44.75,
+      "midOnly": 0.5,
+      "digitsPick": 43.833333333333336,
       "magPick": 0,
-      "first": 58,
-      "last": 43,
+      "first": 50,
+      "last": 37,
       "achievable": 0.04027777777777777
+    },
+    {
+      "conceptId": "cybersecurity",
+      "subject": "computing",
+      "n": 180,
+      "strict": 1,
+      "longestTied": 23,
+      "pick": 6.5,
+      "reverse": 36,
+      "ranks": [
+        23,
+        133,
+        1,
+        23
+      ],
+      "distinctSum": 607,
+      "shortestPick": 28.666666666666668,
+      "extremesOnly": 20.75,
+      "midOnly": 71,
+      "digitsPick": 5.5,
+      "magPick": 22,
+      "first": 38,
+      "last": 45,
+      "achievable": 0.036111111111111115
+    },
+    {
+      "conceptId": "surds",
+      "subject": "maths",
+      "n": 180,
+      "strict": 0,
+      "longestTied": 15,
+      "pick": 4.416666666666666,
+      "reverse": 159,
+      "ranks": [
+        15,
+        88,
+        43,
+        34
+      ],
+      "distinctSum": 468,
+      "shortestPick": 102.83333333333333,
+      "extremesOnly": 57.25,
+      "midOnly": 3,
+      "digitsPick": 4.083333333333333,
+      "magPick": 0.6666666666666666,
+      "first": 47,
+      "last": 48,
+      "achievable": 0.024537037037037034
     },
     {
       "conceptId": "negatives",
@@ -3507,30 +3555,6 @@
       "first": 50,
       "last": 36,
       "achievable": 0.019444444444444445
-    },
-    {
-      "conceptId": "surds",
-      "subject": "maths",
-      "n": 180,
-      "strict": 0,
-      "longestTied": 5,
-      "pick": 1.9166666666666665,
-      "reverse": 169,
-      "ranks": [
-        5,
-        98,
-        43,
-        34
-      ],
-      "distinctSum": 478,
-      "shortestPick": 106.16666666666666,
-      "extremesOnly": 57.25,
-      "midOnly": 3,
-      "digitsPick": 1.583333333333333,
-      "magPick": 0.6666666666666666,
-      "first": 45,
-      "last": 45,
-      "achievable": 0.010648148148148146
     },
     {
       "conceptId": "place-value",

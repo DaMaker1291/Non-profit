@@ -253,9 +253,13 @@ export function answerDisposition(
   const wasRetrieval = state.retrievalStage?.[conceptId]?.questionId === questionId;
   const surface = state.transferSurface?.[questionId];
   // Only a genuinely different surface earns transfer: a direct re-draw is
-  // deeper work on the same form, and is recorded as what it is.
+  // deeper work on the same form, and is recorded as what it is. The test is
+  // `surface !== "direct"`, not the presence of a surface — a transfer request
+  // for a concept with no second surface still STAGES one, and the first cut of
+  // this line credited that direct draw as transfer (measured by the e2e suite:
+  // `trig-ratios` answered on the same surface, `transfer.asked` still rose).
   const mode: AnswerDisposition["mode"] =
-    hints > 0 ? "guided" : wasTransfer && surface ? "transfer" : "independent";
+    hints > 0 ? "guided" : wasTransfer && surface && surface !== "direct" ? "transfer" : "independent";
   const source: AnswerDisposition["source"] =
     wasRetrieval ? "retrieval" : mode === "transfer" ? "transfer" : "practice";
   return { mode, source, hints, wasTransfer, wasRetrieval, surface };
@@ -413,7 +417,14 @@ export function servePractice(input: ServeInput): ServeResult {
       question,
       aim,
       reframed: isTransfer ? surface !== "direct" : false,
-      transferable: canTransfer(conceptId),
+      // THIS DRAW is proof the concept can be re-framed, even when the fixed-seed
+      // probe in `canTransfer` did not find one. The probe is a sample (four seeds
+      // × three bands); the serve in hand is an observation. Reporting `false`
+      // here while `reframed:true` was returned made the page label a genuinely
+      // re-framed question "Deeper" and read as a contradiction in one payload
+      // (measured on `trig-ratios`). A direct draw cannot raise this: the
+      // condition is a surface that actually differs.
+      transferable: canTransfer(conceptId) || surface !== "direct",
       isTransfer,
       slipCheck,
     },

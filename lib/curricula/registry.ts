@@ -31,9 +31,9 @@
 //
 //   · `recordReview` — how far the STRUCTURAL record (years, qualifications,
 //     boards, languages, sources) has been checked. "mapped" means the record
-//     exists because the country already had a route in production, and its
-//     citations have not been collected yet. The gate refuses to let such a
-//     record claim "researched".
+//     exists and may now cite a source, but its years and qualifications have
+//     not been read against that source. The gate refuses to let such a record
+//     claim "researched".
 //   · `mappingReview` — how far the CONCEPT MAPPING (`specificationIds`) has
 //     been checked. Nothing here is above "mapped": OpenMind mapping a
 //     qualification onto the genome is not the same claim as a subject
@@ -69,12 +69,13 @@ export interface BoardRef { id: BoardId; name: string; exams: string[] }
  *                pathways are still available and are what the learner is
  *                offered, with the limitation stated.
  *   mapped     — the record exists (years, qualifications, specifications) and
- *                is in production, but its structural citations are not on file.
- *                Every route that predates this registry is here, including the
- *                19 national ones: they were authored from the systems
- *                themselves, and nobody has collected the references.
- *   researched — the structure has at least one authoritative source URL on
- *                file. It does NOT say the concept mapping has been reviewed.
+ *                is in production. A source may now be on file; the two
+ *                country-level routes without one national year list (US,
+ *                Canada) remain here. The other 14 inherited national routes
+ *                were read against their sources and are `researched`.
+ *   researched — at least one authoritative source URL is on file. The label
+ *                does not prove that every year was read against it, and it
+ *                does NOT say the concept mapping has been reviewed.
  *   reviewed   — a subject specialist has read the mapping onto the genome.
  *   verified   — reviewed, released, and carrying a learner-facing statement of
  *                what is covered.
@@ -172,7 +173,7 @@ export interface CurriculumStage {
 export interface CurriculumPathway {
   id: string;
   /** The country the pathway belongs to, or "INT" for a programme that is
-   *  available in every country. */
+   *  international rather than the property of one country. */
   countryCode: string;
   /** Display name. A hybrid on purpose: the proper nouns ("Cambridge IGCSE",
    *  "Baccalauréat") are data, exactly like a specification's own name, and the
@@ -203,6 +204,8 @@ export interface CurriculumPathway {
    *  `recordReview >= "researched"`, and never required to be non-empty for a
    *  legacy "mapped" record — the honest position is to say they are missing. */
   sourceUrls: string[];
+  /** A known limitation of the source set, rendered by the coverage ledger. */
+  sourceNote?: string;
   recordReview: ReviewStatus;
   mappingReview: ReviewStatus;
   /** Concepts this course enters the genome through. Recorded for the record;
@@ -218,8 +221,10 @@ export interface CountryCurriculum {
    *  or qualifications until they have. */
   nationalPathways: CurriculumPathway[];
   /** Programmes offered in this country that are not its national curriculum.
-   *  Every record starts with `DEFAULT_INTERNATIONAL_PATHWAY_IDS`, so the full
-   *  list is available to every learner; a country does not have to opt in. */
+   *  A record lists only what it can support: the global Cambridge/IB and
+   *  independent fallback, plus any named programme the country has researched
+   *  (the UAE). “OpenMind has a course for this programme” is not evidence that
+   *  the country offers it. */
   internationalPathwayIds: string[];
   /** Ask which system BEFORE preselecting anything, even where the country has
    *  only one national pathway. The UAE sets this: its MOE course is the
@@ -233,10 +238,11 @@ export interface CountryCurriculum {
   notes?: string;
 }
 
-// ── The pathways that are available in every country ────────────────────────
+// ── The pathways that belong to no single country ───────────────────────────
 //
-// ONE definition each, referenced by every country record, so "available
-// internationally" is a fact about the programme rather than 70 copies of it.
+// ONE definition each. A country record references the ones it can support, so
+// "we have a course for this programme" stays separate from "this country
+// offers it".
 
 const years = (...labels: string[]): SchoolYear[] =>
   labels.map((label, i) => ({ id: slug(label), label, sequence: i + 1 }));
@@ -276,17 +282,18 @@ export const INTERNATIONAL_PATHWAY: CurriculumPathway = {
   entryConcepts: ["fractions", "algebra-expressions", "linear-equations"],
 };
 
-// ── International programmes, available in every country ────────────────────
+// ── International programmes, defined once; offered ONLY where recorded ─────
 //
-// A learner can be in a British, American, Indian, Pakistani, French, German,
-// Canadian or Filipino school almost anywhere. These pathways are therefore
-// SHARED, not owned by one country: every country record lists all of them, so
-// the course picker offers the programme the learner's school actually follows
-// instead of only the Cambridge/IB default. Each reuses the qualifications
-// OpenMind already maps for that programme at home; listing it makes no new
-// concept claim. The years are the secondary years those qualifications
-// declare — a Year 3 British pupil is not modelled here and is not claimed to
-// be.
+// The eight named programmes are real courses, but “a learner can be in a
+// British, American, Indian, … school almost anywhere” is not evidence that a
+// given country offers them. Asserting all nine in every country made the picker
+// look more capable than the research supports — the exact overclaim this
+// registry exists to prevent. The list is therefore DEFINED here once, and a
+// country record names the programmes it can actually support. The only
+// researched record that names the full set is the UAE, whose private-school
+// licensing is on file; INT is the programme's own record. Everywhere else the
+// fallback is Cambridge/IB plus the independent skills pathway, which is what
+// the product offered before the blanket list was added.
 //
 // A country whose OWN national route teaches the same course does not list the
 // duplicate (see `pathwayChoices`): a UK learner has the UK route, not a second
@@ -482,11 +489,14 @@ export const INTERNATIONAL_PATHWAYS: CurriculumPathway[] = [
 
 export const SHARED_PATHWAYS: CurriculumPathway[] = [...INTERNATIONAL_PATHWAYS, INDEPENDENT_PATHWAY];
 
-/** The ids every country record starts with: all the international programmes
- *  plus the independent skills pathway. A country adds its own national routes
- *  in front rather than opting out of a programme; `pathwayChoices` then drops
- *  an international programme whose course the national route already teaches. */
-export const DEFAULT_INTERNATIONAL_PATHWAY_IDS: string[] = SHARED_PATHWAYS.map((p) => p.id);
+/** The GLOBAL fallback: the Cambridge/IB programme and the independent skills
+ *  pathway. Every country can choose these; they are not a claim that a named
+ *  national-style programme (British, American, Indian, …) is taught there. */
+export const DEFAULT_INTERNATIONAL_PATHWAY_IDS: string[] = [INTERNATIONAL_PATHWAY.id, INDEPENDENT_PATHWAY.id];
+
+/** Every programme defined above. Only a record that has researched the
+ *  programmes a country actually offers (the UAE) may list all of them. */
+export const ALL_INTERNATIONAL_PATHWAY_IDS: string[] = SHARED_PATHWAYS.map((p) => p.id);
 
 // ── Cameroon: the reference case ────────────────────────────────────────────
 //
@@ -502,6 +512,8 @@ export const DEFAULT_INTERNATIONAL_PATHWAY_IDS: string[] = SHARED_PATHWAYS.map((
 // own mapping and is marked "mapped" — awaiting a subject specialist.
 
 const CAMEROON_SOURCES = {
+  syllabus:
+    "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
   anglophone:
     "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en",
   francophone:
@@ -523,7 +535,7 @@ export const CM_ANGLOPHONE: CurriculumPathway = {
     // the end of Form 5, so a Form 1 learner is not an O-Level candidate — and
     // the gate previously said they had no course at all, which was the truth
     // about the data model rather than about their school.
-    { id: "cm-lower-secondary", framework: "National curriculum (Anglophone subsystem)", name: "Lower secondary", schoolYears: ["Form 1", "Form 2", "Form 3"], qualificationIds: [], sourceUrls: [CAMEROON_SOURCES.anglophone], recordReview: "researched", notes: "The first three years of the Anglophone first cycle. The GCE Ordinary Level ends Form 5; no public examination ends Form 3." },
+    { id: "cm-lower-secondary", framework: "National curriculum (Anglophone subsystem)", name: "Lower secondary", schoolYears: ["Form 1", "Form 2", "Form 3"], qualificationIds: [], sourceUrls: [CAMEROON_SOURCES.syllabus, CAMEROON_SOURCES.anglophone], recordReview: "researched", notes: "The first three years of the Anglophone first cycle. The GCE Ordinary Level ends Form 5; no public examination ends Form 3." },
   ],
   qualifications: [
     { id: "gce-o", name: "GCE Ordinary Level", stage: "End of Form 5", specIds: ["cm-gce-o"] },
@@ -533,7 +545,7 @@ export const CM_ANGLOPHONE: CurriculumPathway = {
   boards: [
     { id: "gce", name: "Cameroon GCE Board (MINESEC)", exams: ["GCE O Level", "GCE A Level"] },
   ],
-  sourceUrls: [CAMEROON_SOURCES.anglophone],
+  sourceUrls: [CAMEROON_SOURCES.syllabus, CAMEROON_SOURCES.anglophone],
   recordReview: "researched",
   mappingReview: "mapped",
   entryConcepts: ["fractions", "linear-equations", "quadratics"],
@@ -557,7 +569,7 @@ export const CM_FRANCOPHONE: CurriculumPathway = {
   boards: [
     { id: "minesec", name: "MINESEC (Cameroon) — Francophone system", exams: ["BEPC", "Probatoire", "Baccalauréat"] },
   ],
-  sourceUrls: [CAMEROON_SOURCES.francophone],
+  sourceUrls: [CAMEROON_SOURCES.syllabus, CAMEROON_SOURCES.francophone],
   recordReview: "researched",
   mappingReview: "mapped",
   entryConcepts: ["fractions", "algebra-expressions", "linear-equations"],
@@ -595,9 +607,8 @@ const AE_SOURCES = {
     "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
   curricula:
     "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
-  streams:
-    "https://www.moe.gov.ae/En/MediaCenter/News/Pages/MoE-announces-updated-educational-streams-for-Cycle-3-students-starting-from-Academic-Year-2025%E2%80%932026.aspx",
-  khda: "https://web.khda.gov.ae/en/Educational-Consultation-for-Parents",
+  equivalency:
+    "https://www.moe.gov.ae/en/guides/Pages/guide-to-academic-certificate-equivalency-for-private-schools2024-2025.aspx",
 };
 
 export const AE_MOE: CurriculumPathway = {
@@ -615,7 +626,7 @@ export const AE_MOE: CurriculumPathway = {
   ],
   specificationIds: ["ae-moe"],
   boards: [{ id: "moe", name: "UAE Ministry of Education", exams: ["Grade 12 General Secondary Education Certificate"] }],
-  sourceUrls: [AE_SOURCES.stages, AE_SOURCES.curricula, AE_SOURCES.streams, AE_SOURCES.khda],
+  sourceUrls: [AE_SOURCES.stages, AE_SOURCES.curricula, AE_SOURCES.equivalency],
   recordReview: "researched",
   mappingReview: "mapped",
   entryConcepts: ["fractions", "linear-equations", "quadratics"],
@@ -631,10 +642,13 @@ export const AE_MOE: CurriculumPathway = {
 // ── The countries already in production ─────────────────────────────────────
 //
 // ONE national pathway each, carrying the year list and the awarding bodies the
-// product already served. Nothing here is research: it is the record that
-// existed, moved into the one registry that now owns it, and marked "mapped"
-// because its citations have not been collected. The gate reports that gap
-// rather than hiding it, and the year sequences are asserted exactly as before.
+// product already served. The inherited routes were read against their official
+// sources. Routes whose source could not be read as a complete national year
+// list remain "mapped": the US and Canada because their systems are state or
+// provincial, and Afghanistan, Somalia, Iran, Ukraine, Yemen and Zambia because
+// no official document supporting the whole record could be read. The gate
+// reports that gap rather than hiding it, and the year sequences are asserted as
+// before.
 //
 // ORDER IS LOAD-BEARING for `boardName`: a board id is not globally unique
 // ("state" is India's, Ghana's, Ireland's and Pakistan's; "kenyan" is Kenya's,
@@ -653,6 +667,8 @@ interface NationalRoute {
   /** Where the system's structure was read from, where a reference is on file.
    *  Empty for the routes that predate the registry. */
   sources?: string[];
+  /** A known limitation of the source set, rendered by the coverage ledger. */
+  sourceNote?: string;
   recordReview?: ReviewStatus;
   /** The pathway's OWN examination names and the point they are sat. Required by
    *  the gate for a record at or above "researched": an inherited route carries
@@ -663,11 +679,11 @@ interface NationalRoute {
 }
 
 const NATIONAL_ROUTES: NationalRoute[] = [
-  { code: "KE", system: "Kenya · Secondary", grades: ["Form 1", "Form 2", "Form 3", "Form 4"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["ke-kcse"], boards: [{ id: "kenyan", name: "Kenya National Examinations (KNEC)", exams: ["KCPE", "KCSE Form 4"] }] },
+  { code: "KE", system: "Kenya · 8-4-4 Secondary (teach-out to 2027)", grades: ["Form 1", "Form 2", "Form 3", "Form 4"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["ke-kcse"], sources: ["https://www.knec.ac.ke/services/school-exams/k-c-s-e/", "https://www.knec.ac.ke/wp-content/uploads/2026/06/GUIDELINES-ON-ADMINISTRATION-OF-THE-2026-KCSE-QUALIFYING-TEST.pdf"], recordReview: "researched", qualifications: [{ id: "kcse", name: "KCSE", stage: "End of Form 4", specIds: ["ke-kcse"] }], boards: [{ id: "kenyan", name: "Kenya National Examinations Council (KNEC)", exams: ["KCSE (final sitting 2027)"] }] },
   // CBSE's Class X syllabus is on file and its concepts are mapped in
   // lib/curricula/mappings.ts, so the STRUCTURE is "researched" — the mapping is
   // still "mapped", because a source on file is not a specialist's review.
-  { code: "IN", system: "India · Secondary", grades: ["Class 8", "Class 9", "Class 10", "Class 11", "Class 12"], entry: ["fractions", "linear-equations", "triangles"], specs: ["in-cbse", "in-icse"], sources: ["https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf"], recordReview: "researched", qualifications: [
+  { code: "IN", system: "India · Secondary", grades: ["Class 8", "Class 9", "Class 10", "Class 11", "Class 12"], entry: ["fractions", "linear-equations", "triangles"], specs: ["in-cbse", "in-icse"], sources: ["https://cbseacademic.nic.in/curriculum_2026.html", "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf", "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Curriculum_SrSec_2025-26.pdf", "https://cisce.org/icse-publications/", "https://cisce.org/wp-content/uploads/2026/11/ICSE-Year-2027-Examination-Timetable-and-Instructions-to-Candidates.pdf", "https://cisce.org/wp-content/uploads/2026/11/ISC-Year-2027-Examination_Timetable-and-Instructions-to-Candidates.pdf"], recordReview: "researched", qualifications: [
     { id: "cbse-class-10", name: "CBSE Class X (AISSE)", stage: "End of Class 10", specIds: ["in-cbse"] },
     { id: "icse-class-10", name: "ICSE Class 10 (CISCE)", stage: "End of Class 10", specIds: ["in-icse"] },
   ], boards: [
@@ -675,24 +691,23 @@ const NATIONAL_ROUTES: NationalRoute[] = [
     { id: "icse", name: "Indian Certificate of Secondary Education (ICSE)", exams: ["ICSE Class 10", "ISC Class 12"] },
     { id: "state", name: "State board", exams: ["SSC / HSC"] },
   ]},
-  { code: "PH", system: "Philippines · JHS/SHS", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "integers", "linear-equations"], specs: ["ph-deped"], boards: [{ id: "philippine", name: "DepEd K-12", exams: ["DepEd National Assessments"] }] },
-  { code: "BD", system: "Bangladesh · Secondary", grades: ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10"], entry: ["fractions", "percentages", "linear-equations"], specs: ["bd-ssc"], boards: [
-    { id: "bangladeshi", name: "Board of Intermediate and Secondary Education", exams: ["JSC", "SSC"] },
+  { code: "PH", system: "Philippines · JHS/SHS", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "integers", "linear-equations"], specs: ["ph-deped"], sources: ["https://www.deped.gov.ph/wp-content/uploads/2019/08/DO_s2019_021.pdf"], recordReview: "researched", qualifications: [{ id: "jhs", name: "Junior High School Certificate", stage: "End of Grade 10", specIds: ["ph-deped"] }, { id: "shs", name: "Senior High School Diploma", stage: "End of Grade 12", specIds: ["ph-deped"] }], boards: [{ id: "philippine", name: "Department of Education (DepEd)", exams: ["National Achievement Test (exit assessment; not graduation requirement)"] }] },
+  { code: "BD", system: "Bangladesh · Secondary (Class 6–10)", grades: ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10"], entry: ["fractions", "percentages", "linear-equations"], specs: ["bd-ssc"], sources: ["https://nctb.cloud/teachers/curriculum/", "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nctb/2024/12/3ce5065b7a324aee99b1a6343ae31303.pdf"], recordReview: "researched", qualifications: [{ id: "ssc", name: "SSC (Secondary School Certificate)", stage: "End of Class 10", specIds: ["bd-ssc"] }], boards: [
+    { id: "bangladeshi", name: "NCTB (curriculum) / Bangladesh education boards", exams: ["SSC (and Dakhil/equivalent)"] },
   ]},
-  { code: "NG", system: "Nigeria · JSS/SSS", grades: ["JSS 1", "JSS 2", "JSS 3", "SSS 1", "SSS 2", "SSS 3"], entry: ["fractions", "percentages", "linear-equations"], specs: ["ng-waec"], boards: [{ id: "nigerian", name: "West African Examinations Council (WAEC) / NECO", exams: ["BECE", "WAEC / NECO SSSCE"] }] },
-  { code: "GH", system: "Ghana · JHS/SHS", grades: ["JHS 1", "JHS 2", "JHS 3", "SHS 1", "SHS 2", "SHS 3"], entry: ["fractions", "integers", "linear-equations"], specs: ["gh-wassce"], boards: [{ id: "state", name: "Ghana Education Service", exams: ["BECE", "WASSCE"] }] },
-  { code: "TZ", system: "Tanzania · Secondary", grades: ["Form 1", "Form 2", "Form 3", "Form 4"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["tz-csee"], boards: [{ id: "kenyan", name: "Tanzania National Examinations (NECTA)", exams: ["PSLE", "CSEE"] }] },
-  { code: "UG", system: "Uganda · Secondary", grades: ["S1", "S2", "S3", "S4"], entry: ["fractions", "linear-equations", "triangles"], specs: ["ug-uce"], boards: [{ id: "kenyan", name: "Uganda National Examinations Board (UNEB)", exams: ["PLE", "UCE", "UACE"] }] },
-  { code: "PK", system: "Pakistan · Secondary", grades: ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10"], entry: ["fractions", "percentages", "linear-equations"], specs: ["pk-matric"], boards: [
-    { id: "matric", name: "Matriculation (Punjab/Sindh/Balochistan)", exams: ["Matric"] },
-    { id: "state", name: "Federal Board / Cambridge", exams: ["O/A Levels"] },
+  { code: "NG", system: "Nigeria · JSS/SSS", grades: ["JSS 1", "JSS 2", "JSS 3", "SSS 1", "SSS 2", "SSS 3"], entry: ["fractions", "percentages", "linear-equations"], specs: ["ng-waec"], sources: ["https://www.nerdc.gov.ng/content_manager/curriculum.html", "https://nerdc.gov.ng/content_manager/new_senior_curriculum_home.html", "https://waecnigeria.org/node/102"], recordReview: "researched", qualifications: [{ id: "bece", name: "BECE", stage: "End of JSS 3", specIds: ["ng-waec"] }, { id: "wassce", name: "WASSCE/SSCE", stage: "End of SSS 3", specIds: ["ng-waec"] }], boards: [{ id: "nigerian", name: "NERDC (curriculum); state BECE boards; WAEC/NECO (SSS)", exams: ["BECE", "WASSCE/SSCE"] }] },
+  { code: "GH", system: "Ghana · JHS (basic) / SHS (secondary)", grades: ["JHS 1", "JHS 2", "JHS 3", "SHS 1", "SHS 2", "SHS 3"], entry: ["fractions", "integers", "linear-equations"], specs: ["gh-wassce"], sources: ["https://nacca.gov.gh/secondary-education-curriculum", "https://waecgh.org/home/bece-school/", "https://waecgh.org/home/wassce-school/"], recordReview: "researched", qualifications: [{ id: "bece", name: "BECE", stage: "End of JHS 3", specIds: ["gh-wassce"] }, { id: "wassce", name: "WASSCE", stage: "End of SHS 3", specIds: ["gh-wassce"] }], boards: [{ id: "state", name: "NaCCA (curriculum) / WAEC (BECE, WASSCE)", exams: ["BECE", "WASSCE"] }] },
+  { code: "TZ", system: "Tanzania · Ordinary Secondary (Form 1–4)", grades: ["Form 1", "Form 2", "Form 3", "Form 4"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["tz-csee"], sources: ["https://www.tie.go.tz/uploads/documents/sw-1727256902-MATHEMATICS%20SYLLABUS%20-%20O%20level%20final.pdf", "https://www.necta.go.tz/pages/csee"], recordReview: "researched", qualifications: [{ id: "csee", name: "CSEE", stage: "End of Form 4", specIds: ["tz-csee"] }], boards: [{ id: "kenyan", name: "National Examinations Council of Tanzania (NECTA)", exams: ["CSEE"] }] },
+  { code: "UG", system: "Uganda · Lower Secondary (S1–S4)", grades: ["S1", "S2", "S3", "S4"], entry: ["fractions", "linear-equations", "triangles"], specs: ["ug-uce"], sources: ["https://ncdc.go.ug/wp-content/uploads/2024/03/Curriculum_Framework.pdf", "https://uneb.ac.ug/abridged-curricula-from-ncdc-lower-secondary/"], recordReview: "researched", qualifications: [{ id: "uce", name: "UCE", stage: "End of S4", specIds: ["ug-uce"] }], boards: [{ id: "kenyan", name: "Uganda National Examinations Board (UNEB)", exams: ["UCE"] }] },
+  { code: "PK", system: "Pakistan · Secondary (Classes IX–X)", grades: ["Class 9", "Class 10"], entry: ["fractions", "percentages", "linear-equations"], specs: ["pk-matric"], sources: ["https://www.fbise.edu.pk/syllabus.php", "https://www.fbise.edu.pk/Syllabus/Scheme-of-Studies-SSC.pdf"], recordReview: "researched", qualifications: [{ id: "matric", name: "SSC/Matric", stage: "End of Class 10", specIds: ["pk-matric"] }], boards: [
+    { id: "matric", name: "Provincial/federal secondary boards (SSC/Matric)", exams: ["SSC/Matric"] },
   ]},
-  { code: "ID", system: "Indonesia · SMP/SMA", grades: ["SMP 7", "SMP 8", "SMP 9", "SMA 10", "SMA 11", "SMA 12"], entry: ["fractions", "integers", "linear-equations"], specs: ["id-merdeka"], boards: [{ id: "indonesian", name: "Kurikulum Merdeka", exams: ["US SMP", "US SMA"] }] },
-  { code: "BR", system: "Brazil · Fundamental/Médio", grades: ["6º ano", "7º ano", "8º ano", "9º ano", "1º médio", "2º médio", "3º médio"], entry: ["fractions", "percentages", "linear-equations"], specs: ["br-enem"], boards: [{ id: "brazilian", name: "INEP / ENEM", exams: ["BNCC", "ENEM"] }] },
-  { code: "MX", system: "Mexico · Secundaria", grades: ["1º", "2º", "3º"], entry: ["fractions", "integers", "linear-equations"], specs: ["mx-sep"], boards: [{ id: "mexican", name: "SEP / ENP", exams: ["ENP"] }] },
+  { code: "ID", system: "Indonesia · SMP/SMA", grades: ["SMP 7", "SMP 8", "SMP 9", "SMA 10", "SMA 11", "SMA 12"], entry: ["fractions", "integers", "linear-equations"], specs: ["id-merdeka"], sources: ["https://kurikulum.kemendikdasmen.go.id/file/paparan_kurikulum.pdf"], recordReview: "researched", qualifications: [{ id: "sma", name: "SMA ijazah (certificate)", stage: "End of SMA 12", specIds: ["id-merdeka"] }], boards: [{ id: "indonesian", name: "Kemendikdasmen (Kurikulum Merdeka; K13 transition)", exams: ["Ujian Sekolah (school-level)"] }] },
+  { code: "BR", system: "Brazil · Ensino Fundamental/Médio", grades: ["6º ano", "7º ano", "8º ano", "9º ano", "1ª série (médio)", "2ª série (médio)", "3ª série (médio)"], entry: ["fractions", "percentages", "linear-equations"], specs: ["br-enem"], sources: ["https://www.gov.br/mec/pt-br/cne/base-nacional-comum-curricular-bncc", "https://www.gov.br/mec/pt-br/cne/bncc-2013-ensino-medio", "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inep-lanca-sistema-que-emite-certificado-de-conclusao-do-ensino-medio"], recordReview: "researched", qualifications: [{ id: "ensino-medio", name: "Certificado de Ensino Médio", stage: "End of 3ª série", specIds: ["br-enem"] }], boards: [{ id: "brazilian", name: "MEC / BNCC; INEP / ENEM", exams: ["ENEM"] }] },
+  { code: "MX", system: "Mexico · Secundaria", grades: ["1º", "2º", "3º"], entry: ["fractions", "integers", "linear-equations"], specs: ["mx-sep"], sources: ["https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%206-2025.pdf", "https://www.gob.mx/sep/acciones-y-programas/secundaria-programas-de-estudio", "https://dgair.sep.gob.mx/ce/certificados_certificaciones"], recordReview: "researched", qualifications: [{ id: "secundaria", name: "Certificado de Educación Secundaria", stage: "End of 3º", specIds: ["mx-sep"] }], boards: [{ id: "mexican", name: "Secretaría de Educación Pública (SEP) / state education authorities", exams: ["School accreditation (no national terminal exam)"] }] },
   // The DfE's GCSE subject content is on file and its concepts are mapped in
   // lib/curricula/mappings.ts. "researched" is the structural claim only.
-  { code: "GB", system: "United Kingdom · Secondary", grades: ["Year 7", "Year 8", "Year 9", "Year 10", "Year 11", "Year 12", "Year 13"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["uk-gcse", "uk-alevel"], sources: ["https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives"], recordReview: "researched", stages: [
+  { code: "GB", system: "United Kingdom · Secondary", grades: ["Year 7", "Year 8", "Year 9", "Year 10", "Year 11", "Year 12", "Year 13"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["uk-gcse", "uk-alevel"], sources: ["https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives", "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics"], recordReview: "researched", stages: [
     // KEY STAGE 3 IS NOT A GCSE COURSE. It is three years of the National
     // Curriculum ending in no public examination, and the only honest
     // qualification for a Year 8 learner is NONE. Before this record the course
@@ -708,14 +723,14 @@ const NATIONAL_ROUTES: NationalRoute[] = [
     { id: "ocr", name: "OCR", exams: ["GCSE", "A-Level"] },
     { id: "wjec", name: "WJEC / Eduqas", exams: ["GCSE", "A-Level"] },
   ]},
-  { code: "IE", system: "Ireland · Junior/Senior Cycle", grades: ["1st Year", "2nd Year", "3rd Year", "4th Year", "5th Year", "6th Year"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["ie-junior"], boards: [{ id: "state", name: "NCCA (Junior Cycle / Leaving Certificate)", exams: ["Junior Cycle", "Leaving Certificate"] }] },
-  { code: "US", system: "United States · Middle/High School", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["us-core", "us-sat", "us-ap"], boards: [
-    { id: "commoncore", name: "Common Core State Standards", exams: ["State assessments"] },
-    { id: "collegeboard", name: "College Board", exams: ["SAT", "AP"] },
+  { code: "IE", system: "Ireland · Junior/Senior Cycle", grades: ["1st Year", "2nd Year", "3rd Year", "Transition Year", "5th Year", "6th Year"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["ie-junior"], sources: ["https://www.curriculumonline.ie/junior-cycle", "https://www.curriculumonline.ie/senior-cycle"], recordReview: "researched", qualifications: [{ id: "junior-cycle", name: "Junior Cycle", stage: "End of 3rd Year", specIds: ["ie-junior"] }, { id: "leaving-cert", name: "Leaving Certificate", stage: "End of 6th Year", specIds: ["ie-junior"] }], boards: [{ id: "state", name: "NCCA (curriculum) / State Examinations Commission (SEC)", exams: ["Junior Cycle", "Leaving Certificate"] }] },
+  { code: "US", system: "United States · Middle/High School (state-based)", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["us-core", "us-sat", "us-ap"], sources: ["https://www.corestandards.org/Math/", "https://apstudents.collegeboard.org/courses/ap-calculus-ab", "https://satsuite.collegeboard.org/sat/whats-on-the-test"], recordReview: "mapped", boards: [
+    { id: "commoncore", name: "State education agencies / Common Core State Standards (ELA and mathematics standards only)", exams: ["State assessments"] },
+    { id: "collegeboard", name: "College Board (optional college admissions/credit)", exams: ["SAT", "AP"] },
   ]},
-  { code: "CA", system: "Canada · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["ca-provincial"], boards: [{ id: "canadian", name: "Provincial curriculum", exams: ["Provincial diploma exams"] }] },
-  { code: "AU", system: "Australia · Secondary", grades: ["Year 7", "Year 8", "Year 9", "Year 10", "Year 11", "Year 12"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["au-acara"], boards: [{ id: "acara", name: "Australian Curriculum (ACARA)", exams: ["NAPLAN", "ATAR"] }] },
-  { code: "ZA", system: "South Africa · Senior/FET", grades: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["za-nsc"], boards: [{ id: "caps", name: "CAPS / National Senior Certificate", exams: ["NSC (Matric)"] }] },
+  { code: "CA", system: "Canada · Provincial/Territorial Secondary (varies)", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["ca-provincial"], sources: ["https://www.cmec.ca/299/Education_in_Canada__An_Overview.html", "https://cmec.ca/769/Updated_Student_Transfer_Guide.html"], recordReview: "mapped", boards: [{ id: "canadian", name: "Provincial/territorial ministries of education (CMEC coordinates)", exams: ["Provincial/territorial graduation assessments (vary)"] }] },
+  { code: "AU", system: "Australia · Secondary", grades: ["Year 7", "Year 8", "Year 9", "Year 10", "Year 11", "Year 12"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["au-acara"], sources: ["https://www.australiancurriculum.edu.au/curriculum-information/understand-this-learning-area/mathematics", "https://www.acara.edu.au/curriculum/senior-secondary", "https://www.acaca.edu.au/education/senior-secondary-certificates/"], recordReview: "researched", qualifications: [{ id: "senior-secondary", name: "Senior Secondary Certificate of Education (state/territory)", stage: "End of Year 12", specIds: ["au-acara"] }], boards: [{ id: "acara", name: "State and territory senior secondary authorities (ACARA sets F–10 and senior content)", exams: ["NAPLAN", "Senior secondary certificates (state/territory)"] }] },
+  { code: "ZA", system: "South Africa · Senior Phase (GET) / FET", grades: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "algebra-expressions", "linear-equations"], specs: ["za-nsc"], sources: ["https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICS%20_%20GR%2010-12%20_%20Web_1133.pdf", "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFET.aspx"], recordReview: "researched", qualifications: [{ id: "nsc", name: "National Senior Certificate (NSC)", stage: "End of Grade 12", specIds: ["za-nsc"] }], boards: [{ id: "caps", name: "Department of Basic Education (CAPS) / Umalusi (NSC)", exams: ["NSC (Matric)"] }] },
 ];
 
 // ── THE 51 COUNTRIES THAT HAD NO CURRICULUM AT ALL ─────────────────────────
@@ -731,8 +746,9 @@ const NATIONAL_ROUTES: NationalRoute[] = [
 //
 // WHAT EACH RECORD CLAIMS. The system's own name, the COMPLETE sequence of its
 // secondary years in the system's own words, the qualification(s) that end it,
-// the awarding body, and the ministry page the structure was read from — which
-// is why every one of these is `researched` rather than `mapped`. The concept
+// the awarding body, and the ministry page or document the structure was read
+// from. Most of these are `researched`; the exceptions are listed above and stay
+// `mapped` rather than turning an unread page into a claim. The concept
 // mapping is still `mapped`: a source on file establishes the STRUCTURE (years,
 // examinations, boards), never that a subject specialist has read our mapping
 // of it onto the genome. That distinction is the gate's, not a comment's.
@@ -745,58 +761,58 @@ const NATIONAL_ROUTES: NationalRoute[] = [
 // phase is its own run, in the system's own vocabulary.
 const ADDED_ROUTES: NationalRoute[] = [
   // ── Africa ────────────────────────────────────────────────────────────────
-  { code: "ET", system: "Ethiopia · Secondary", grades: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["et-esslce"], sources: ["https://www.moe.gov.et/"], recordReview: "researched", qualifications: [{ id: "esslce", name: "Ethiopian School Leaving Certificate (ESSLCE)", stage: "End of Grade 12", specIds: ["et-esslce"] }], boards: [{ id: "ethiopian", name: "Ministry of Education / NEAEA (Ethiopia)", exams: ["ESSLCE"] }] },
-  { code: "EG", system: "Egypt · Secondary", grades: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["eg-thanaweya"], sources: ["https://moe.gov.eg/"], recordReview: "researched", qualifications: [{ id: "thanaweya", name: "Thanaweya Amma (General Secondary Certificate)", stage: "End of Grade 12", specIds: ["eg-thanaweya"] }], boards: [{ id: "egyptian", name: "Ministry of Education (Egypt)", exams: ["Thanaweya Amma"] }] },
-  { code: "MA", system: "Maroc · Collège / Lycée", grades: ["1AC", "2AC", "3AC", "Tronc commun", "1re année Bac", "2e année Bac"], entry: ["fractions", "linear-equations", "triangles"], specs: ["ma-college", "ma-bac"], sources: ["https://www.men.gov.ma/"], recordReview: "researched", qualifications: [{ id: "brevet", name: "Brevet (3e année collège)", stage: "End of 3AC", specIds: ["ma-college"] }, { id: "bac", name: "Baccalauréat marocain", stage: "End of 2e année Bac", specIds: ["ma-bac"] }], boards: [{ id: "moroccan", name: "Ministère de l'Éducation Nationale (Maroc)", exams: ["Brevet", "Baccalauréat"] }] },
-  { code: "RW", system: "Rwanda · Ordinary/Advanced Level", grades: ["S1", "S2", "S3", "S4", "S5", "S6"], entry: ["fractions", "linear-equations", "triangles"], specs: ["rw-o-level", "rw-a-level"], sources: ["https://www.nesa.gov.rw/"], recordReview: "researched", qualifications: [{ id: "o-level", name: "Ordinary Level", stage: "End of S3", specIds: ["rw-o-level"] }, { id: "a-level", name: "Advanced Level", stage: "End of S6", specIds: ["rw-a-level"] }], boards: [{ id: "rwandan", name: "National Examination and School Inspection Authority (Rwanda)", exams: ["O Level", "A Level"] }] },
-  { code: "ZM", system: "Zambia · Secondary", grades: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "percentages", "linear-equations"], specs: ["zm-school-certificate"], sources: ["https://www.exams-council.org.zm/"], recordReview: "researched", qualifications: [{ id: "school-certificate", name: "School Certificate", stage: "End of Grade 12", specIds: ["zm-school-certificate"] }], boards: [{ id: "zambian", name: "Examinations Council of Zambia (ECZ)", exams: ["Junior Secondary Certificate", "School Certificate"] }] },
-  { code: "ZW", system: "Zimbabwe · Secondary", grades: ["Form 1", "Form 2", "Form 3", "Form 4", "Lower Sixth", "Upper Sixth"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["zw-o-level", "zw-a-level"], sources: ["https://www.zimsec.co.zw/"], recordReview: "researched", qualifications: [{ id: "o-level", name: "ZIMSEC Ordinary Level", stage: "End of Form 4", specIds: ["zw-o-level"] }, { id: "a-level", name: "ZIMSEC Advanced Level", stage: "End of Upper Sixth", specIds: ["zw-a-level"] }], boards: [{ id: "zimsec", name: "Zimbabwe School Examinations Council (ZIMSEC)", exams: ["O Level", "A Level"] }] },
-  { code: "MW", system: "Malawi · Secondary", grades: ["Form 1", "Form 2", "Form 3", "Form 4"], entry: ["fractions", "percentages", "linear-equations"], specs: ["mw-msce"], sources: ["https://www.maneb.edu.mw/"], recordReview: "researched", qualifications: [{ id: "msce", name: "Malawi School Certificate of Education (MSCE)", stage: "End of Form 4", specIds: ["mw-msce"] }], boards: [{ id: "malawian", name: "Malawi National Examinations Board (MANEB)", exams: ["JCE", "MSCE"] }] },
-  { code: "ML", system: "Mali · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ml-bac"], sources: ["https://www.education.gouv.ml/"], recordReview: "researched", qualifications: [{ id: "def", name: "Diplôme d'Études Fondamentales (DEF)", stage: "End of 3e", specIds: ["ml-bac"] }, { id: "bac", name: "Baccalauréat malien", stage: "End of Terminale", specIds: ["ml-bac"] }], boards: [{ id: "malian", name: "Ministère de l'Éducation Nationale (Mali)", exams: ["DEF", "Baccalauréat"] }] },
-  { code: "SN", system: "Sénégal · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sn-bac"], sources: ["https://www.education.gouv.sn/"], recordReview: "researched", qualifications: [{ id: "bfem", name: "Brevet de Fin d'Études Moyennes (BFEM)", stage: "End of 3e", specIds: ["sn-bac"] }, { id: "bac", name: "Baccalauréat sénégalais", stage: "End of Terminale", specIds: ["sn-bac"] }], boards: [{ id: "senegalese", name: "Ministère de l'Éducation Nationale (Sénégal)", exams: ["BFEM", "Baccalauréat"] }] },
-  { code: "CI", system: "Côte d'Ivoire · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ci-bac"], sources: ["https://www.men-deco.org/"], recordReview: "researched", qualifications: [{ id: "bepc", name: "BEPC", stage: "End of 3e", specIds: ["ci-bac"] }, { id: "bac", name: "Baccalauréat ivoirien", stage: "End of Terminale", specIds: ["ci-bac"] }], boards: [{ id: "ivorian", name: "Ministère de l'Éducation Nationale (Côte d'Ivoire)", exams: ["BEPC", "Baccalauréat"] }] },
-  { code: "NE", system: "Niger · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ne-bac"], sources: ["https://www.education.gouv.ne/"], recordReview: "researched", qualifications: [{ id: "bepc", name: "BEPC", stage: "End of 3e", specIds: ["ne-bac"] }, { id: "bac", name: "Baccalauréat nigérien", stage: "End of Terminale", specIds: ["ne-bac"] }], boards: [{ id: "nigerien", name: "Ministère de l'Éducation Nationale (Niger)", exams: ["BEPC", "Baccalauréat"] }] },
-  { code: "BF", system: "Burkina Faso · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["bf-bac"], sources: ["https://www.meb.gov.bf/"], recordReview: "researched", qualifications: [{ id: "bepc", name: "BEPC", stage: "End of 3e", specIds: ["bf-bac"] }, { id: "bac", name: "Baccalauréat burkinabè", stage: "End of Terminale", specIds: ["bf-bac"] }], boards: [{ id: "burkinabe", name: "Ministère de l'Éducation Nationale (Burkina Faso)", exams: ["BEPC", "Baccalauréat"] }] },
-  { code: "SO", system: "Somalia · Secondary", grades: ["Form 1", "Form 2", "Form 3", "Form 4"], entry: ["fractions", "percentages", "linear-equations"], specs: ["so-form-4"], sources: ["https://moe.gov.so/"], recordReview: "researched", qualifications: [{ id: "form-4", name: "Form 4 National Examination", stage: "End of Form 4", specIds: ["so-form-4"] }], boards: [{ id: "somali", name: "Ministry of Education, Culture and Higher Education (Somalia)", exams: ["Form 4 National Examination"] }] },
-  { code: "SD", system: "Sudan · Secondary", grades: ["Secondary 1", "Secondary 2", "Secondary 3"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sd-school-certificate"], sources: ["https://moe.gov.sd/"], recordReview: "researched", qualifications: [{ id: "school-certificate", name: "Sudan School Certificate", stage: "End of Secondary 3", specIds: ["sd-school-certificate"] }], boards: [{ id: "sudanese", name: "Ministry of Education (Sudan)", exams: ["Sudan School Certificate"] }] },
+  { code: "ET", system: "Ethiopia · Secondary", grades: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["et-esslce"], sources: ["https://moe.gov.et/storage/Books/Curriculum%20Framework%20for%20Ethiopian%20Education%20(KG%20%E2%80%93%20Grade%2012).pdf", "https://moe.gov.et/resources/files/335/download"], recordReview: "researched", qualifications: [{ id: "esslce", name: "Ethiopian General Secondary Education Certificate Examination (EGSECE)", stage: "End of Grade 12", specIds: ["et-esslce"] }], boards: [{ id: "ethiopian", name: "Ministry of Education / NEAEA (Ethiopia)", exams: ["EGSECE"] }] },
+  { code: "EG", system: "Egypt · Secondary", grades: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["eg-thanaweya"], sources: ["https://moe.gov.eg/en/examination-paper-for-general-education-general-secondary-stage/"], recordReview: "researched", qualifications: [{ id: "thanaweya", name: "Thanaweya Amma (General Secondary Certificate)", stage: "End of Grade 12", specIds: ["eg-thanaweya"] }], boards: [{ id: "egyptian", name: "Ministry of Education (Egypt)", exams: ["Thanaweya Amma"] }] },
+  { code: "MA", system: "Maroc · Collège / Lycée", grades: ["1AC", "2AC", "3AC", "Tronc commun", "1re année Bac", "2e année Bac"], entry: ["fractions", "linear-equations", "triangles"], specs: ["ma-college", "ma-bac"], sources: ["https://www.men.gov.ma/fr/%C3%A9ducation-nationale", "https://www.men.gov.ma/fr/documents-officiels"], sourceNote: "The ministry's education-system page and official documents library support the cycle structure, but no standalone secondary subject syllabus or awarding-body document is readable; the curriculum claim is limited to structure.", recordReview: "mapped", qualifications: [{ id: "brevet", name: "Brevet (3e année collège)", stage: "End of 3AC", specIds: ["ma-college"] }, { id: "bac", name: "Baccalauréat marocain", stage: "End of 2e année Bac", specIds: ["ma-bac"] }], boards: [{ id: "moroccan", name: "Ministère de l'Éducation Nationale (Maroc)", exams: ["Brevet", "Baccalauréat"] }] },
+  { code: "RW", system: "Rwanda · Ordinary/Advanced Level", grades: ["S1", "S2", "S3", "S4", "S5", "S6"], entry: ["fractions", "linear-equations", "triangles"], specs: ["rw-o-level", "rw-a-level"], sources: ["https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Ressources/Assessment_Standards_and_Guidelines/2025-2026_End_of_Term_II_Assessment_Standards_P1_-_S6_GE_PE_TSS/O_L_AS_Term_II_2025-2026_V2_Signed.pdf"], recordReview: "researched", qualifications: [{ id: "o-level", name: "Ordinary Level", stage: "End of S3", specIds: ["rw-o-level"] }, { id: "a-level", name: "Advanced Level", stage: "End of S6", specIds: ["rw-a-level"] }], boards: [{ id: "rwandan", name: "National Examination and School Inspection Authority (Rwanda)", exams: ["O Level", "A Level"] }] },
+  { code: "ZM", system: "Zambia · Secondary", grades: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "percentages", "linear-equations"], specs: ["zm-school-certificate"], sources: ["https://library.cdcrepository.info/general-resource.php?id=1", "https://www.exams-council.org.zm/grade-12/"], recordReview: "mapped", qualifications: [{ id: "school-certificate", name: "School Certificate", stage: "End of Grade 12", specIds: ["zm-school-certificate"] }], boards: [{ id: "zambian", name: "Examinations Council of Zambia (ECZ)", exams: ["Junior Secondary Certificate", "School Certificate"] }] },
+  { code: "ZW", system: "Zimbabwe · Secondary", grades: ["Form 1", "Form 2", "Form 3", "Form 4", "Lower Sixth", "Upper Sixth"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["zw-o-level", "zw-a-level"], sources: ["https://www5.zimsec.co.zw/syllabi/"], recordReview: "researched", qualifications: [{ id: "o-level", name: "ZIMSEC Ordinary Level", stage: "End of Form 4", specIds: ["zw-o-level"] }, { id: "a-level", name: "ZIMSEC Advanced Level", stage: "End of Upper Sixth", specIds: ["zw-a-level"] }], boards: [{ id: "zimsec", name: "Zimbabwe School Examinations Council (ZIMSEC)", exams: ["O Level", "A Level"] }] },
+  { code: "MW", system: "Malawi · Secondary", grades: ["Form 1", "Form 2", "Form 3", "Form 4"], entry: ["fractions", "percentages", "linear-equations"], specs: ["mw-msce"], sources: ["https://mie.edu.mw/download/curriculum-and-assessment-framework-for-schools-and-colleges-in-malawi-july-2025/"], recordReview: "researched", qualifications: [{ id: "msce", name: "Malawi School Certificate of Education (MSCE)", stage: "End of Form 4", specIds: ["mw-msce"] }], boards: [{ id: "malawian", name: "Malawi National Examinations Board (MANEB)", exams: ["JCE", "MSCE"] }] },
+  { code: "ML", system: "Mali · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ml-bac"], sources: ["https://dg-enseignementsup.ml/wp-content/uploads/2022/09/mali-prodec2_2019-2028-2.pdf"], recordReview: "researched", qualifications: [{ id: "def", name: "Diplôme d'Études Fondamentales (DEF)", stage: "End of 3e", specIds: ["ml-bac"] }, { id: "bac", name: "Baccalauréat malien", stage: "End of Terminale", specIds: ["ml-bac"] }], boards: [{ id: "malian", name: "Ministère de l'Éducation Nationale (Mali)", exams: ["DEF", "Baccalauréat"] }] },
+  { code: "SN", system: "Sénégal · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sn-bac"], sources: ["https://www.education.sn/organisation/direction-de-lenseignement-moyen-secondaire-general-demsg", "https://education.sn/posts/message-du-ministre-de-leducation-nationale-du-senegal-aux-candidats-du-bfem", "https://officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf"], recordReview: "researched", qualifications: [{ id: "bfem", name: "Brevet de Fin d'Études Moyennes (BFEM)", stage: "End of 3e", specIds: ["sn-bac"] }, { id: "bac", name: "Baccalauréat sénégalais", stage: "End of Terminale", specIds: ["sn-bac"] }], boards: [{ id: "senegalese", name: "Ministère de l'Éducation Nationale (Sénégal)", exams: ["BFEM", "Baccalauréat"] }] },
+  { code: "CI", system: "Côte d'Ivoire · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ci-bac"], sources: ["https://www.education.gouv.ci/index.php/Reseaux/enseignement", "https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/"], recordReview: "researched", qualifications: [{ id: "bepc", name: "BEPC", stage: "End of 3e", specIds: ["ci-bac"] }, { id: "bac", name: "Baccalauréat ivoirien", stage: "End of Terminale", specIds: ["ci-bac"] }], boards: [{ id: "ivorian", name: "Ministère de l'Éducation Nationale (Côte d'Ivoire)", exams: ["BEPC", "Baccalauréat"] }] },
+  { code: "NE", system: "Niger · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ne-bac"], sources: ["https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~2.PDF", "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~1.PDF", "https://portail.education.gouv.ne/wp-content/uploads/2026/10/Document-de-Programmation-pluriannuelle-des-depenses-DPPD-2023-2025.pdf"], recordReview: "researched", qualifications: [{ id: "bepc", name: "BEPC", stage: "End of 3e", specIds: ["ne-bac"] }, { id: "bac", name: "Baccalauréat nigérien", stage: "End of Terminale", specIds: ["ne-bac"] }], boards: [{ id: "nigerien", name: "Ministère de l'Éducation Nationale (Niger)", exams: ["BEPC", "Baccalauréat"] }] },
+  { code: "BF", system: "Burkina Faso · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["bf-bac"], sources: ["https://www.fasoeducation.bf/espace_enseignants/reforme_curriculaire/curricula_postprimaire/eps/curricula_eps_3e.pdf", "https://fasoeducation.bf/espace-eleves/secondaire/secondaire-general/cours-terminale-generale.html"], recordReview: "researched", qualifications: [{ id: "bepc", name: "BEPC", stage: "End of 3e", specIds: ["bf-bac"] }, { id: "bac", name: "Baccalauréat burkinabè", stage: "End of Terminale", specIds: ["bf-bac"] }], boards: [{ id: "burkinabe", name: "Ministère de l'Éducation Nationale (Burkina Faso)", exams: ["BEPC", "Baccalauréat"] }] },
+  { code: "SO", system: "Somalia · Secondary", grades: ["Form 1", "Form 2", "Form 3", "Form 4"], entry: ["fractions", "percentages", "linear-equations"], specs: ["so-form-4"], sources: [], recordReview: "mapped", qualifications: [{ id: "form-4", name: "Form 4 National Examination", stage: "End of Form 4", specIds: ["so-form-4"] }], boards: [{ id: "somali", name: "Ministry of Education, Culture and Higher Education (Somalia)", exams: ["Form 4 National Examination"] }] },
+  { code: "SD", system: "Sudan · Secondary", grades: ["Secondary 1", "Secondary 2", "Secondary 3"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sd-school-certificate"], sources: ["https://gmoe.gov.sd/?page_id=134"], recordReview: "researched", qualifications: [{ id: "school-certificate", name: "Sudan School Certificate", stage: "End of Secondary 3", specIds: ["sd-school-certificate"] }], boards: [{ id: "sudanese", name: "Ministry of Education (Sudan)", exams: ["Sudan School Certificate"] }] },
 
   // ── Asia & the Middle East ────────────────────────────────────────────────
-  { code: "VN", system: "Việt Nam · THCS / THPT", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["vn-thpt"], sources: ["https://moet.gov.vn/"], recordReview: "researched", qualifications: [{ id: "thpt", name: "THPT Quốc gia", stage: "End of Grade 12", specIds: ["vn-thpt"] }], boards: [{ id: "vietnamese", name: "Ministry of Education and Training (Việt Nam)", exams: ["THPT Quốc gia"] }] },
-  { code: "TR", system: "Türkiye · Ortaokul / Lise", grades: ["Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "percentages", "linear-equations"], specs: ["tr-yks"], sources: ["https://www.meb.gov.tr/"], recordReview: "researched", qualifications: [{ id: "lgs", name: "LGS (Liseye Geçiş Sınavı)", stage: "End of Grade 8", specIds: ["tr-yks"] }, { id: "yks", name: "YKS (TYT / AYT)", stage: "End of Grade 12", specIds: ["tr-yks"] }], boards: [{ id: "turkish", name: "Millî Eğitim Bakanlığı / ÖSYM (Türkiye)", exams: ["LGS", "YKS"] }] },
-  { code: "IR", system: "Iran · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["ir-konkur"], sources: ["https://www.medu.ir/"], recordReview: "researched", qualifications: [{ id: "konkur", name: "Konkur", stage: "After Grade 12", specIds: ["ir-konkur"] }], boards: [{ id: "iranian", name: "Ministry of Education (Iran)", exams: ["Konkur"] }] },
-  { code: "AF", system: "Afghanistan · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["af-baccalaureate"], sources: ["https://moe.gov.af/"], recordReview: "researched", qualifications: [{ id: "baccalaureate", name: "Baccalaureate", stage: "End of Grade 12", specIds: ["af-baccalaureate"] }], boards: [{ id: "afghan", name: "Ministry of Education (Afghanistan)", exams: ["Baccalaureate", "Kankor"] }] },
-  { code: "CN", system: "China · Junior/Senior High", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["cn-gaokao"], sources: ["https://en.moe.gov.cn/"], recordReview: "researched", qualifications: [{ id: "zhongkao", name: "Zhongkao", stage: "End of Grade 9", specIds: ["cn-gaokao"] }, { id: "gaokao", name: "Gaokao", stage: "End of Grade 12", specIds: ["cn-gaokao"] }], boards: [{ id: "chinese", name: "Ministry of Education of the People's Republic of China", exams: ["Zhongkao", "Gaokao"] }] },
-  { code: "JP", system: "Japan · Junior/Senior High", grades: ["Junior High 1", "Junior High 2", "Junior High 3", "High School 1", "High School 2", "High School 3"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["jp-nyushi"], sources: ["https://www.mext.go.jp/en/"], recordReview: "researched", qualifications: [{ id: "nyushi", name: "Daigaku Nyushi", stage: "After High School 3", specIds: ["jp-nyushi"] }], boards: [{ id: "japanese", name: "MEXT (Japan)", exams: ["Daigaku Nyushi"] }] },
-  { code: "KR", system: "South Korea · Middle/High", grades: ["Middle 1", "Middle 2", "Middle 3", "High 1", "High 2", "High 3"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["kr-csat"], sources: ["https://www.moe.go.kr/"], recordReview: "researched", qualifications: [{ id: "csat", name: "Suneung (CSAT)", stage: "End of High 3", specIds: ["kr-csat"] }], boards: [{ id: "korean", name: "Ministry of Education (Republic of Korea)", exams: ["Suneung"] }] },
-  { code: "YE", system: "Yemen · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ye-general-secondary"], sources: ["https://moe.gov.ye/"], recordReview: "researched", qualifications: [{ id: "general-secondary", name: "General Secondary Certificate", stage: "End of Grade 12", specIds: ["ye-general-secondary"] }], boards: [{ id: "yemeni", name: "Ministry of Education (Yemen)", exams: ["General Secondary Certificate"] }] },
-  { code: "IQ", system: "Iraq · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["iq-preparatory"], sources: ["https://moe.gov.iq/"], recordReview: "researched", qualifications: [{ id: "preparatory", name: "Sixth Preparatory Certificate", stage: "End of Grade 12", specIds: ["iq-preparatory"] }], boards: [{ id: "iraqi", name: "Ministry of Education (Iraq)", exams: ["Sixth Preparatory Certificate"] }] },
-  { code: "SY", system: "Syria · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sy-baccalaureate"], sources: ["https://moe.gov.sy/"], recordReview: "researched", qualifications: [{ id: "baccalaureate", name: "Al-Shahada Al-Thanawiyya", stage: "End of Grade 12", specIds: ["sy-baccalaureate"] }], boards: [{ id: "syrian", name: "Ministry of Education (Syria)", exams: ["Al-Shahada Al-Thanawiyya"] }] },
-  { code: "JO", system: "Jordan · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["jo-tawjihi"], sources: ["https://moe.gov.jo/"], recordReview: "researched", qualifications: [{ id: "tawjihi", name: "Tawjihi", stage: "End of Grade 12", specIds: ["jo-tawjihi"] }], boards: [{ id: "jordanian", name: "Ministry of Education (Jordan)", exams: ["Tawjihi"] }] },
-  { code: "LB", system: "Lebanon · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["lb-baccalaureate"], sources: ["https://www.mehe.gov.lb/"], recordReview: "researched", qualifications: [{ id: "baccalaureate", name: "Lebanese Baccalaureate", stage: "End of Grade 12", specIds: ["lb-baccalaureate"] }], boards: [{ id: "lebanese", name: "Ministry of Education and Higher Education (Lebanon)", exams: ["Lebanese Baccalaureate"] }] },
-  { code: "NP", system: "Nepal · Secondary", grades: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "percentages", "linear-equations"], specs: ["np-see", "np-neb"], sources: ["https://moe.gov.np/"], recordReview: "researched", qualifications: [{ id: "see", name: "Secondary Education Examination (SEE)", stage: "End of Grade 10", specIds: ["np-see"] }, { id: "neb", name: "NEB Grade 12", stage: "End of Grade 12", specIds: ["np-neb"] }], boards: [{ id: "nepali", name: "National Examinations Board (Nepal)", exams: ["SEE", "NEB Grade 12"] }] },
-  { code: "LK", system: "Sri Lanka · Secondary", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12", "Grade 13"], entry: ["fractions", "percentages", "linear-equations"], specs: ["lk-o-level", "lk-a-level"], sources: ["https://moe.gov.lk/"], recordReview: "researched", qualifications: [{ id: "o-level", name: "GCE Ordinary Level", stage: "End of Grade 11", specIds: ["lk-o-level"] }, { id: "a-level", name: "GCE Advanced Level", stage: "End of Grade 13", specIds: ["lk-a-level"] }], boards: [{ id: "srilankan", name: "Department of Examinations (Sri Lanka)", exams: ["O Level", "A Level"] }] },
-  { code: "MM", system: "Myanmar · Secondary", grades: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["mm-matriculation"], sources: ["https://www.moe.gov.mm/"], recordReview: "researched", qualifications: [{ id: "matriculation", name: "Matriculation Examination", stage: "End of Grade 12", specIds: ["mm-matriculation"] }], boards: [{ id: "myanmar", name: "Ministry of Education (Myanmar)", exams: ["Matriculation"] }] },
-  { code: "KH", system: "Cambodia · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["kh-baccalaureate"], sources: ["https://www.moeys.gov.kh/"], recordReview: "researched", qualifications: [{ id: "baccalaureate", name: "Baccalauréat", stage: "End of Grade 12", specIds: ["kh-baccalaureate"] }], boards: [{ id: "cambodian", name: "Ministry of Education, Youth and Sport (Cambodia)", exams: ["Baccalauréat"] }] },
-  { code: "LA", system: "Laos · Secondary", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["la-upper-secondary"], sources: ["https://www.moes.gov.la/"], recordReview: "researched", qualifications: [{ id: "upper-secondary", name: "Upper Secondary Completion", stage: "End of Grade 12", specIds: ["la-upper-secondary"] }], boards: [{ id: "lao", name: "Ministry of Education and Sports (Laos)", exams: ["Upper Secondary Completion"] }] },
-  { code: "MN", system: "Mongolia · Secondary", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["mn-eesh"], sources: ["https://meds.gov.mn/"], recordReview: "researched", qualifications: [{ id: "eesh", name: "ЭЕШ (University Entrance Examination)", stage: "End of Grade 12", specIds: ["mn-eesh"] }], boards: [{ id: "mongolian", name: "Ministry of Education and Science (Mongolia)", exams: ["ЭЕШ"] }] },
-  { code: "KZ", system: "Kazakhstan · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["kz-unt"], sources: ["https://www.gov.kz/memleket/entities/edu"], recordReview: "researched", qualifications: [{ id: "unt", name: "ҰБТ (Unified National Testing)", stage: "End of Grade 11", specIds: ["kz-unt"] }], boards: [{ id: "kazakh", name: "Ministry of Education (Kazakhstan)", exams: ["ҰБТ"] }] },
-  { code: "UZ", system: "Uzbekistan · Secondary", grades: ["Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["uz-entrance"], sources: ["https://uzedu.uz/"], recordReview: "researched", qualifications: [{ id: "entrance", name: "University entrance examinations", stage: "End of Grade 11", specIds: ["uz-entrance"] }], boards: [{ id: "uzbek", name: "Ministry of Preschool and School Education (Uzbekistan)", exams: ["University entrance examinations"] }] },
+  { code: "VN", system: "Việt Nam · THCS / THPT", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["vn-thpt"], sources: ["https://moet.gov.vn/upload/2007219/20250814/ddba4a78cfcdd6c1f6f6715b19777b51chuong-trinh-tong-the-ctgdpt-2018.pdf", "https://vqa.moet.gov.vn/uploads/news/2024_12/final-quy-che-thi-tot-nghiep-thpt.pdf"], recordReview: "researched", qualifications: [{ id: "thpt", name: "THPT Quốc gia", stage: "End of Grade 12", specIds: ["vn-thpt"] }], boards: [{ id: "vietnamese", name: "Ministry of Education and Training (Việt Nam)", exams: ["THPT Quốc gia"] }] },
+  { code: "TR", system: "Türkiye · Ortaokul / Lise", grades: ["Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "percentages", "linear-equations"], specs: ["tr-yks"], sources: ["https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim", "https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik%20%285-8%29%20D%C3%96P.pdf", "https://tut.meb.gov.tr/meb_iys_dosyalar/2025_03/07084037_mebortaogretimkurumlariyonetmeligi.pdf", "https://www.osym.gov.tr/SinavGrubu/Index/2", "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_08/6a72dd74c263a920303943_lgs_2026_yerlestirme_raporu_kamuoyu_0508.pdf"], recordReview: "researched", qualifications: [{ id: "lgs", name: "LGS (Liseye Geçiş Sınavı)", stage: "End of Grade 8", specIds: ["tr-yks"] }, { id: "yks", name: "YKS (TYT / AYT)", stage: "End of Grade 12", specIds: ["tr-yks"] }], boards: [{ id: "turkish", name: "Millî Eğitim Bakanlığı / ÖSYM (Türkiye)", exams: ["LGS", "YKS"] }] },
+  { code: "IR", system: "Iran · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["ir-konkur"], sources: [], recordReview: "mapped", qualifications: [{ id: "konkur", name: "Konkur", stage: "After Grade 12", specIds: ["ir-konkur"] }], boards: [{ id: "iranian", name: "Ministry of Education (Iran)", exams: ["Konkur"] }] },
+  { code: "AF", system: "Afghanistan · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["af-baccalaureate"], sources: ["https://moe.gov.af/index.php/en/node/450", "https://moe.gov.af/sites/default/files/2021-04/MoE%20ENGLISH%20Annual%20Progress%20Report1399-2020.pdf"], recordReview: "mapped", qualifications: [{ id: "baccalaureate", name: "Baccalaureate", stage: "End of Grade 12", specIds: ["af-baccalaureate"] }], boards: [{ id: "afghan", name: "Ministry of Education (Afghanistan)", exams: ["Baccalaureate", "Kankor"] }] },
+  { code: "CN", system: "China · Junior/Senior High", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["cn-gaokao"], sources: ["https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html", "https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html"], recordReview: "researched", qualifications: [{ id: "zhongkao", name: "Zhongkao", stage: "End of Grade 9", specIds: ["cn-gaokao"] }, { id: "gaokao", name: "Gaokao", stage: "End of Grade 12", specIds: ["cn-gaokao"] }], boards: [{ id: "chinese", name: "Ministry of Education of the People's Republic of China", exams: ["Zhongkao", "Gaokao"] }] },
+  { code: "JP", system: "Japan · Junior/Senior High", grades: ["Junior High 1", "Junior High 2", "Junior High 3", "High School 1", "High School 2", "High School 3"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["jp-nyushi"], sources: ["https://www.mext.go.jp/en/policy/education/elsec/title02/detail02/1373859.htm", "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/1373912.html", "https://www.dnc.ac.jp/kyotsu/"], recordReview: "researched", qualifications: [{ id: "nyushi", name: "Daigaku Nyushi", stage: "After High School 3", specIds: ["jp-nyushi"] }], boards: [{ id: "japanese", name: "MEXT (Japan)", exams: ["Daigaku Nyushi"] }] },
+  { code: "KR", system: "South Korea · Middle/High", grades: ["Middle 1", "Middle 2", "Middle 3", "High 1", "High 2", "High 3"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["kr-csat"], sources: ["https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404&opType=N&s=moe&statusYN=W", "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105756&lev=0&m=020402&s=moe"], recordReview: "researched", qualifications: [{ id: "csat", name: "Suneung (CSAT)", stage: "End of High 3", specIds: ["kr-csat"] }], boards: [{ id: "korean", name: "Ministry of Education (Republic of Korea)", exams: ["Suneung"] }] },
+  { code: "YE", system: "Yemen · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ye-general-secondary"], sources: [], recordReview: "mapped", qualifications: [{ id: "general-secondary", name: "General Secondary Certificate", stage: "End of Grade 12", specIds: ["ye-general-secondary"] }], boards: [{ id: "yemeni", name: "Ministry of Education (Yemen)", exams: ["General Secondary Certificate"] }] },
+  { code: "IQ", system: "Iraq · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["iq-preparatory"], sources: ["https://unesdoc.unesco.org/ark:/48223/pf0000219551", "https://ur.gov.iq/index/show-eservice/50532/10034/cat"], recordReview: "researched", qualifications: [{ id: "preparatory", name: "Sixth Preparatory Certificate", stage: "End of Grade 12", specIds: ["iq-preparatory"] }], boards: [{ id: "iraqi", name: "Ministry of Education (Iraq)", exams: ["Sixth Preparatory Certificate"] }] },
+  { code: "SY", system: "Syria · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sy-baccalaureate"], sources: ["https://curricula.moed.gov.sy/classes/", "https://moed.gov.sy/decisions/237"], recordReview: "researched", qualifications: [{ id: "baccalaureate", name: "Al-Shahada Al-Thanawiyya", stage: "End of Grade 12", specIds: ["sy-baccalaureate"] }], boards: [{ id: "syrian", name: "Ministry of Education (Syria)", exams: ["Al-Shahada Al-Thanawiyya"] }] },
+  { code: "JO", system: "Jordan · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["jo-tawjihi"], sources: ["https://moe.gov.jo/en/Education-System-in-Jordan", "https://moe.gov.jo/ar/node/17072"], recordReview: "researched", qualifications: [{ id: "tawjihi", name: "Tawjihi", stage: "End of Grade 12", specIds: ["jo-tawjihi"] }], boards: [{ id: "jordanian", name: "Ministry of Education (Jordan)", exams: ["Tawjihi"] }] },
+  { code: "LB", system: "Lebanon · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["lb-baccalaureate"], sources: ["https://www.crdp.org/sites/default/files/2021-09/National%20Student%20Learning%20Assessment%20Framework%20%28NSLAF%29.pdf"], recordReview: "researched", qualifications: [{ id: "baccalaureate", name: "Lebanese Baccalaureate", stage: "End of Grade 12", specIds: ["lb-baccalaureate"] }], boards: [{ id: "lebanese", name: "Ministry of Education and Higher Education (Lebanon)", exams: ["Lebanese Baccalaureate"] }] },
+  { code: "NP", system: "Nepal · Secondary", grades: ["Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "percentages", "linear-equations"], specs: ["np-see", "np-neb"], sources: ["https://moecdc.gov.np/content/199/secondary-education-course-2079-class-9-10-part/", "https://moecdc.gov.np/content/421/secondary-education-course--2078-grade-11-and", "https://neb.gov.np/neb-notice-file/Notices-202610011512454018.pdf"], recordReview: "researched", qualifications: [{ id: "see", name: "Secondary Education Examination (SEE)", stage: "End of Grade 10", specIds: ["np-see"] }, { id: "neb", name: "NEB Grade 12", stage: "End of Grade 12", specIds: ["np-neb"] }], boards: [{ id: "nepali", name: "National Examinations Board (Nepal)", exams: ["SEE", "NEB Grade 12"] }] },
+  { code: "LK", system: "Sri Lanka · Secondary", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12", "Grade 13"], entry: ["fractions", "percentages", "linear-equations"], specs: ["lk-o-level", "lk-a-level"], sources: ["https://moe.gov.lk/wp-content/uploads/2026/10/Revised-National-Curriculum-Framework-for-General-Education-in-Sri-Lanka-English.pdf"], recordReview: "researched", qualifications: [{ id: "o-level", name: "GCE Ordinary Level", stage: "End of Grade 11", specIds: ["lk-o-level"] }, { id: "a-level", name: "GCE Advanced Level", stage: "End of Grade 13", specIds: ["lk-a-level"] }], boards: [{ id: "srilankan", name: "Department of Examinations (Sri Lanka)", exams: ["O Level", "A Level"] }] },
+  { code: "MM", system: "Myanmar · Secondary", grades: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["mm-matriculation"], sources: ["https://www.moe.gov.mm/en/content/national-qualifications-framework-nqf", "https://www.moe.gov.mm/sites/default/files/29122020_Basic_Education_Draft_NESP_2021-2030.pdf"], recordReview: "researched", qualifications: [{ id: "matriculation", name: "Matriculation Examination", stage: "End of Grade 12", specIds: ["mm-matriculation"] }], boards: [{ id: "myanmar", name: "Ministry of Education (Myanmar)", exams: ["Matriculation"] }] },
+  { code: "KH", system: "Cambodia · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["kh-baccalaureate"], sources: ["https://moeys.gov.kh/storage/uploads/documents/65bcc1a4d6ae8.pdf", "https://oer.moeys.gov.kh/2015/10/curricula-upper-secondary-education.html"], recordReview: "researched", qualifications: [{ id: "baccalaureate", name: "Baccalauréat", stage: "End of Grade 12", specIds: ["kh-baccalaureate"] }], boards: [{ id: "cambodian", name: "Ministry of Education, Youth and Sport (Cambodia)", exams: ["Baccalauréat"] }] },
+  { code: "LA", system: "Laos · Secondary", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["la-upper-secondary"], sources: ["https://deqa.edu.la/en/portfolio/lnc_upper_secondary/"], recordReview: "researched", qualifications: [{ id: "upper-secondary", name: "Upper Secondary Completion", stage: "End of Grade 12", specIds: ["la-upper-secondary"] }], boards: [{ id: "lao", name: "Ministry of Education and Sports (Laos)", exams: ["Upper Secondary Completion"] }] },
+  { code: "MN", system: "Mongolia · Secondary", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["mn-eesh"], sources: ["https://moe.gov.mn/curriculum-suuri", "https://moe.gov.mn/curriculum-buren-dund", "https://eec.mn/pages/esh-2026-manual"], recordReview: "researched", qualifications: [{ id: "eesh", name: "ЭЕШ (University Entrance Examination)", stage: "End of Grade 12", specIds: ["mn-eesh"] }], boards: [{ id: "mongolian", name: "Ministry of Education and Science (Mongolia)", exams: ["ЭЕШ"] }] },
+  { code: "KZ", system: "Kazakhstan · Secondary", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["kz-unt"], sources: ["https://www.gov.kz/article/128171?lang=en", "https://www.gov.kz/org/kdso/documents/details/348275?lang=ru"], recordReview: "researched", qualifications: [{ id: "unt", name: "ҰБТ (Unified National Testing)", stage: "End of Grade 11", specIds: ["kz-unt"] }], boards: [{ id: "kazakh", name: "Ministry of Education (Kazakhstan)", exams: ["ҰБТ"] }] },
+  { code: "UZ", system: "Uzbekistan · Secondary", grades: ["Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["uz-entrance"], sources: ["https://api-portal.gov.uz/uploads/9/2025/04/16/dbdbf4af-e05f-82e0-27b1-db3c23c88c6a_media_.pdf", "https://api-portal.gov.uz/uploads/9/2026/04/16/86b4035d-0e4e-a916-90bf-150813039b2a_media_.pdf"], recordReview: "researched", qualifications: [{ id: "entrance", name: "University entrance examinations", stage: "End of Grade 11", specIds: ["uz-entrance"] }], boards: [{ id: "uzbek", name: "Ministry of Preschool and School Education (Uzbekistan)", exams: ["University entrance examinations"] }] },
 
   // ── Europe ────────────────────────────────────────────────────────────────
-  { code: "ES", system: "España · ESO / Bachillerato", grades: ["1º ESO", "2º ESO", "3º ESO", "4º ESO", "1º Bachillerato", "2º Bachillerato"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["es-eso", "es-bachillerato"], sources: ["https://www.educacionyfp.gob.es/"], recordReview: "researched", qualifications: [{ id: "eso", name: "Educación Secundaria Obligatoria (ESO)", stage: "End of 4º ESO", specIds: ["es-eso"] }, { id: "bachillerato", name: "Bachillerato (EBAU)", stage: "End of 2º Bachillerato", specIds: ["es-bachillerato"] }], boards: [{ id: "spanish", name: "Ministerio de Educación, Formación Profesional y Deportes", exams: ["ESO", "EBAU"] }] },
-  { code: "FR", system: "France · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["fr-college", "fr-bac"], sources: ["https://www.education.gouv.fr/"], recordReview: "researched", qualifications: [{ id: "brevet", name: "Diplôme national du brevet", stage: "End of 3e", specIds: ["fr-college"] }, { id: "bac", name: "Baccalauréat", stage: "End of Terminale", specIds: ["fr-bac"] }], boards: [{ id: "french", name: "Ministère de l'Éducation nationale (France)", exams: ["Brevet", "Baccalauréat"] }] },
-  { code: "DE", system: "Deutschland · Sekundarstufe", grades: ["Klasse 5", "Klasse 6", "Klasse 7", "Klasse 8", "Klasse 9", "Klasse 10", "Klasse 11", "Klasse 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["de-msa", "de-abi"], sources: ["https://www.kmk.org/"], recordReview: "researched", qualifications: [{ id: "msa", name: "Mittlerer Schulabschluss", stage: "End of Klasse 10", specIds: ["de-msa"] }, { id: "abitur", name: "Abitur", stage: "End of Klasse 12", specIds: ["de-abi"] }], boards: [{ id: "german", name: "Kultusministerkonferenz (KMK)", exams: ["Mittlerer Schulabschluss", "Abitur"] }] },
-  { code: "IT", system: "Italia · Media / Superiore", grades: ["1ª media", "2ª media", "3ª media", "1ª superiore", "2ª superiore", "3ª superiore", "4ª superiore", "5ª superiore"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["it-media", "it-maturita"], sources: ["https://www.mim.gov.it/"], recordReview: "researched", qualifications: [{ id: "media", name: "Licenza media", stage: "End of 3ª media", specIds: ["it-media"] }, { id: "maturita", name: "Esame di Stato (Maturità)", stage: "End of 5ª superiore", specIds: ["it-maturita"] }], boards: [{ id: "italian", name: "Ministero dell'Istruzione e del Merito (Italia)", exams: ["Licenza media", "Esame di Stato"] }] },
-  { code: "PL", system: "Polska · Szkoła podstawowa / Liceum", grades: ["Klasa 7", "Klasa 8", "Liceum 1", "Liceum 2", "Liceum 3", "Liceum 4"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["pl-osmoklasisty", "pl-matura"], sources: ["https://www.gov.pl/web/edukacja"], recordReview: "researched", qualifications: [{ id: "osmoklasisty", name: "Egzamin ósmoklasisty", stage: "End of Klasa 8", specIds: ["pl-osmoklasisty"] }, { id: "matura", name: "Matura", stage: "End of Liceum 4", specIds: ["pl-matura"] }], boards: [{ id: "polish", name: "Centralna Komisja Egzaminacyjna (Polska)", exams: ["Egzamin ósmoklasisty", "Matura"] }] },
-  { code: "UA", system: "Україна · Гімназія / Ліцей", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["ua-nmt"], sources: ["https://mon.gov.ua/"], recordReview: "researched", qualifications: [{ id: "nmt", name: "НМТ (National Multi-subject Test)", stage: "End of Grade 12", specIds: ["ua-nmt"] }], boards: [{ id: "ukrainian", name: "Міністерство освіти і науки України", exams: ["НМТ"] }] },
+  { code: "ES", system: "España · ESO / Bachillerato", grades: ["1º ESO", "2º ESO", "3º ESO", "4º ESO", "1º Bachillerato", "2º Bachillerato"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["es-eso", "es-bachillerato"], sources: ["https://educagob.educacionfpydeportes.gob.es/ensenanzas/secundaria/informacion-general/organizacion.html", "https://educagob.educacionfpydeportes.gob.es/ensenanzas/bachillerato/informacion-general/organizacion.html", "https://www.educacionfpydeportes.gob.es/biblioteca-central/blog/2024/julio/nueva-prueba-acceso-universidad.html"], recordReview: "researched", qualifications: [{ id: "eso", name: "Educación Secundaria Obligatoria (ESO)", stage: "End of 4º ESO", specIds: ["es-eso"] }, { id: "bachillerato", name: "Bachillerato (EBAU)", stage: "End of 2º Bachillerato", specIds: ["es-bachillerato"] }], boards: [{ id: "spanish", name: "Ministerio de Educación, Formación Profesional y Deportes", exams: ["ESO", "EBAU"] }] },
+  { code: "FR", system: "France · Collège / Lycée", grades: ["6e", "5e", "4e", "3e", "2nde", "1re", "Terminale"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["fr-college", "fr-bac"], sources: ["https://www.education.gouv.fr/les-programmes-du-college-3203", "https://www.education.gouv.fr/les-programmes-du-lycee-general-et-technologique-9812"], recordReview: "researched", qualifications: [{ id: "brevet", name: "Diplôme national du brevet", stage: "End of 3e", specIds: ["fr-college"] }, { id: "bac", name: "Baccalauréat", stage: "End of Terminale", specIds: ["fr-bac"] }], boards: [{ id: "french", name: "Ministère de l'Éducation nationale (France)", exams: ["Brevet", "Baccalauréat"] }] },
+  { code: "DE", system: "Deutschland · Sekundarstufe", grades: ["Klasse 5", "Klasse 6", "Klasse 7", "Klasse 8", "Klasse 9", "Klasse 10", "Klasse 11", "Klasse 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["de-msa", "de-abi"], sources: ["https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/bildungsstandards.html", "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/bildungswege-und-schulabschluesse/gymnasiale-oberstufe-und-abitur.html"], recordReview: "researched", qualifications: [{ id: "msa", name: "Mittlerer Schulabschluss", stage: "End of Klasse 10", specIds: ["de-msa"] }, { id: "abitur", name: "Abitur", stage: "End of Klasse 12", specIds: ["de-abi"] }], boards: [{ id: "german", name: "Kultusministerkonferenz (KMK)", exams: ["Mittlerer Schulabschluss", "Abitur"] }] },
+  { code: "IT", system: "Italia · Media / Superiore", grades: ["1ª media", "2ª media", "3ª media", "1ª superiore", "2ª superiore", "3ª superiore", "4ª superiore", "5ª superiore"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["it-media", "it-maturita"], sources: ["https://www.mim.gov.it/scuola-secondaria-di-primo-grado", "https://www.mim.gov.it/esame-di-stato-secondo-ciclo"], recordReview: "researched", qualifications: [{ id: "media", name: "Licenza media", stage: "End of 3ª media", specIds: ["it-media"] }, { id: "maturita", name: "Esame di Stato (Maturità)", stage: "End of 5ª superiore", specIds: ["it-maturita"] }], boards: [{ id: "italian", name: "Ministero dell'Istruzione e del Merito (Italia)", exams: ["Licenza media", "Esame di Stato"] }] },
+  { code: "PL", system: "Polska · Szkoła podstawowa / Liceum", grades: ["Klasa 7", "Klasa 8", "Liceum 1", "Liceum 2", "Liceum 3", "Liceum 4"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["pl-osmoklasisty", "pl-matura"], sources: ["https://cke.gov.pl/egzamin-osmoklasisty/o-egzaminie", "https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/o-egzaminie/"], recordReview: "researched", qualifications: [{ id: "osmoklasisty", name: "Egzamin ósmoklasisty", stage: "End of Klasa 8", specIds: ["pl-osmoklasisty"] }, { id: "matura", name: "Matura", stage: "End of Liceum 4", specIds: ["pl-matura"] }], boards: [{ id: "polish", name: "Centralna Komisja Egzaminacyjna (Polska)", exams: ["Egzamin ósmoklasisty", "Matura"] }] },
+  { code: "UA", system: "Україна · Гімназія / Ліцей", grades: ["Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"], entry: ["fractions", "linear-equations", "quadratics"], specs: ["ua-nmt"], sources: [], recordReview: "mapped", qualifications: [{ id: "nmt", name: "НМТ (National Multi-subject Test)", stage: "End of Grade 12", specIds: ["ua-nmt"] }], boards: [{ id: "ukrainian", name: "Міністерство освіти і науки України", exams: ["НМТ"] }] },
 
   // ── The Americas ──────────────────────────────────────────────────────────
-  { code: "CO", system: "Colombia · Secundaria / Media", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["co-saber-11"], sources: ["https://www.mineducacion.gov.co/"], recordReview: "researched", qualifications: [{ id: "saber-11", name: "Saber 11", stage: "End of Grade 11", specIds: ["co-saber-11"] }], boards: [{ id: "colombian", name: "Ministerio de Educación Nacional (Colombia) / ICFES", exams: ["Saber 11"] }] },
-  { code: "AR", system: "Argentina · Secundaria", grades: ["1º año", "2º año", "3º año", "4º año", "5º año", "6º año"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ar-secundaria"], sources: ["https://www.argentina.gob.ar/educacion"], recordReview: "researched", qualifications: [{ id: "bachiller", name: "Título de Bachiller", stage: "End of 6º año", specIds: ["ar-secundaria"] }], boards: [{ id: "argentine", name: "Ministerio de Educación (Argentina)", exams: ["Título de Bachiller"] }] },
-  { code: "PE", system: "Perú · Secundaria", grades: ["1º secundaria", "2º secundaria", "3º secundaria", "4º secundaria", "5º secundaria"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["pe-secundaria"], sources: ["https://www.gob.pe/minedu"], recordReview: "researched", qualifications: [{ id: "secundaria", name: "Certificado de Educación Secundaria", stage: "End of 5º secundaria", specIds: ["pe-secundaria"] }], boards: [{ id: "peruvian", name: "Ministerio de Educación (Perú)", exams: ["Certificado de Educación Secundaria"] }] },
-  { code: "HT", system: "Haïti · Collège / Lycée", grades: ["7e AF", "6e AF", "5e AF", "4e AF", "3e AF", "Seconde", "Rhéto", "Philo"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ht-bac"], sources: ["https://www.menfp.gouv.ht/"], recordReview: "researched", qualifications: [{ id: "bac", name: "Baccalauréat (Haïti)", stage: "End of Philo", specIds: ["ht-bac"] }], boards: [{ id: "haitian", name: "Ministère de l'Éducation Nationale (Haïti)", exams: ["Baccalauréat"] }] },
-  { code: "BO", system: "Bolivia · Secundaria", grades: ["1º de secundaria", "2º de secundaria", "3º de secundaria", "4º de secundaria", "5º de secundaria", "6º de secundaria"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["bo-bachillerato"], sources: ["https://www.minedu.gob.bo/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 6º de secundaria", specIds: ["bo-bachillerato"] }], boards: [{ id: "bolivian", name: "Ministerio de Educación (Bolivia)", exams: ["Bachillerato"] }] },
-  { code: "EC", system: "Ecuador · EGB / Bachillerato", grades: ["8º EGB", "9º EGB", "10º EGB", "1º bachillerato", "2º bachillerato", "3º bachillerato"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ec-bachillerato"], sources: ["https://educacion.gob.ec/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 3º bachillerato", specIds: ["ec-bachillerato"] }], boards: [{ id: "ecuadorian", name: "Ministerio de Educación (Ecuador)", exams: ["Bachillerato"] }] },
+  { code: "CO", system: "Colombia · Secundaria / Media", grades: ["Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["co-saber-11"], sources: ["https://www.mineducacion.gov.co/portal/micrositios-preescolar-basica-y-media/Evaluacion/Evaluacion-de-estudiantes/397384:Pruebas-saber"], recordReview: "researched", qualifications: [{ id: "saber-11", name: "Saber 11", stage: "End of Grade 11", specIds: ["co-saber-11"] }], boards: [{ id: "colombian", name: "Ministerio de Educación Nacional (Colombia) / ICFES", exams: ["Saber 11"] }] },
+  { code: "AR", system: "Argentina · Secundaria (5–6 years, jurisdictional)", grades: ["1º año", "2º año", "3º año", "4º año", "5º año", "6º año"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ar-secundaria"], sources: ["https://www.argentina.gob.ar/sites/default/files/evaluacion_educacion_secundaria_argentina_2019.pdf"], recordReview: "mapped", qualifications: [{ id: "bachiller", name: "Título de Bachiller", stage: "End of 6º año", specIds: ["ar-secundaria"] }], boards: [{ id: "argentine", name: "Ministerio de Educación (Argentina)", exams: ["Título de Bachiller"] }] },
+  { code: "PE", system: "Perú · Secundaria", grades: ["1º secundaria", "2º secundaria", "3º secundaria", "4º secundaria", "5º secundaria"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["pe-secundaria"], sources: ["https://www.minedu.gob.pe/curriculo", "https://www.gob.pe/institucion/minedu/informes-publicaciones/6791708-programa-curricular-de-educacion-secundaria"], recordReview: "researched", qualifications: [{ id: "secundaria", name: "Certificado de Educación Secundaria", stage: "End of 5º secundaria", specIds: ["pe-secundaria"] }], boards: [{ id: "peruvian", name: "Ministerio de Educación (Perú)", exams: ["Certificado de Educación Secundaria"] }] },
+  { code: "HT", system: "Haïti · Collège / Lycée", grades: ["3e AF", "Seconde", "Rhéto", "Philo"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ht-bac"], sources: ["https://docs.haitidocs.org/menfp-2024-cadre-orientation-curriculaire.pdf"], recordReview: "researched", qualifications: [{ id: "bac", name: "Baccalauréat (Haïti)", stage: "End of Philo", specIds: ["ht-bac"] }], boards: [{ id: "haitian", name: "Ministère de l'Éducation Nationale (Haïti)", exams: ["Baccalauréat"] }] },
+  { code: "BO", system: "Bolivia · Secundaria", grades: ["1º de secundaria", "2º de secundaria", "3º de secundaria", "4º de secundaria", "5º de secundaria", "6º de secundaria"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["bo-bachillerato"], sources: ["https://www.minedu.gob.bo/files/documentos-normativos/VER/2023/resoluciones/RM_0912-2023000001.pdf", "https://www.minedu.gob.bo/files/publicaciones/minedu/ABC_de_la_Currcula_2023_compressed.pdf"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 6º de secundaria", specIds: ["bo-bachillerato"] }], boards: [{ id: "bolivian", name: "Ministerio de Educación (Bolivia)", exams: ["Bachillerato"] }] },
+  { code: "EC", system: "Ecuador · EGB / Bachillerato", grades: ["8º EGB", "9º EGB", "10º EGB", "1º bachillerato", "2º bachillerato", "3º bachillerato"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ec-bachillerato"], sources: ["https://educacion.gob.ec/bachillerato-general/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 3º bachillerato", specIds: ["ec-bachillerato"] }], boards: [{ id: "ecuadorian", name: "Ministerio de Educación (Ecuador)", exams: ["Bachillerato"] }] },
   // The exit assessment is "Evaluación Graduandos", run by MINEDUC's DIGEDUCA in two
   // areas (Lectura, Matemática) — so the qualification is named for the TEST, not
   // for the phase, and the source is the ministry's own domain plus DIGEDUCA's page
@@ -806,25 +822,25 @@ const ADDED_ROUTES: NationalRoute[] = [
   // because the first version of it claimed the wrong thing and a comment that
   // accuses a citation of being somebody else's is one an author might delete the
   // citation over.
-  { code: "GT", system: "Guatemala · Básico / Diversificado", grades: ["1º básico", "2º básico", "3º básico", "4º diversificado", "5º diversificado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["gt-diversificado"], sources: ["https://www.mineduc.gob.gt/", "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"], recordReview: "researched", stages: [
+  { code: "GT", system: "Guatemala · Básico / Diversificado", grades: ["1º básico", "2º básico", "3º básico", "4º diversificado", "5º diversificado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["gt-diversificado"], sources: ["https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb", "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"], recordReview: "researched", stages: [
     // EL CICLO BÁSICO IS A STAGE, NOT A FAILED QUALIFICATION. It is the three
     // years before diversificado and it ends in no national award; the
     // Graduandos assessment belongs to the diversificado stage above it. The
     // five-year route used to be read as one qualification because the model
     // had nowhere else to put the first three years.
-    { id: "gt-ciclo-basico", framework: "Currículo Nacional Base", name: "Ciclo básico", schoolYears: ["1º básico", "2º básico", "3º básico"], qualificationIds: [], sourceUrls: ["https://www.mineduc.gob.gt/"], recordReview: "researched", notes: "The ciclo básico of Guatemalan lower secondary. No public examination ends it; the Evaluación Graduandos belongs to 5º diversificado." },
+    { id: "gt-ciclo-basico", framework: "Currículo Nacional Base", name: "Ciclo básico", schoolYears: ["1º básico", "2º básico", "3º básico"], qualificationIds: [], sourceUrls: ["https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb"], recordReview: "researched", notes: "The ciclo básico of Guatemalan lower secondary. No public examination ends it; the Evaluación Graduandos belongs to 5º diversificado." },
     // DIVERSIFICADO IS A QUALIFICATION-BEARING STAGE FOR MATHEMATICS ONLY.
     // Its exit assessment is the Graduandos, which examines mathematics; there
     // is no national physics, chemistry, biology or computing qualification at
     // this stage. Listing the qualification here is true, and the resolver reads
     // the QUALIFICATION'S OWN subject coverage: maths resolves the Graduandos,
     // while physics is a valid diversificado year with no authored curriculum.
-    { id: "gt-diversificado", framework: "Currículo Nacional Base", name: "Diversificado", schoolYears: ["4º diversificado", "5º diversificado"], qualificationIds: ["diversificado"], sourceUrls: ["https://www.mineduc.gob.gt/", "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"], recordReview: "researched", notes: "The two-year diversificado stage. The Evaluación Graduandos is mathematics-only, so OpenMind has no qualification for physics, chemistry, biology or computing at this stage." },
+    { id: "gt-diversificado", framework: "Currículo Nacional Base", name: "Diversificado", schoolYears: ["4º diversificado", "5º diversificado"], qualificationIds: ["diversificado"], sourceUrls: ["https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb", "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"], recordReview: "researched", notes: "The two-year diversificado stage. The Evaluación Graduandos is mathematics-only, so OpenMind has no qualification for physics, chemistry, biology or computing at this stage." },
   ], qualifications: [{ id: "diversificado", name: "Evaluación Graduandos — Matemática", stage: "End of 5º diversificado", specIds: ["gt-diversificado"] }], boards: [{ id: "guatemalan", name: "Ministerio de Educación (MINEDUC), DIGEDUCA", exams: ["Evaluación Graduandos"] }] },
-  { code: "HN", system: "Honduras · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["hn-bachillerato"], sources: ["https://se.gob.hn/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["hn-bachillerato"] }], boards: [{ id: "honduran", name: "Secretaría de Educación (Honduras)", exams: ["Bachillerato"] }] },
-  { code: "NI", system: "Nicaragua · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ni-bachillerato"], sources: ["https://www.mined.gob.ni/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["ni-bachillerato"] }], boards: [{ id: "nicaraguan", name: "Ministerio de Educación (Nicaragua)", exams: ["Bachillerato"] }] },
-  { code: "SV", system: "El Salvador · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sv-bachillerato"], sources: ["https://www.mined.gob.sv/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["sv-bachillerato"] }], boards: [{ id: "salvadoran", name: "Ministerio de Educación (El Salvador)", exams: ["Bachillerato"] }] },
-  { code: "DO", system: "República Dominicana · Secundaria", grades: ["1º de secundaria", "2º de secundaria", "3º de secundaria", "4º de secundaria", "5º de secundaria", "6º de secundaria"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["do-bachillerato"], sources: ["https://www.ministeriodeeducacion.gob.do/"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 6º de secundaria", specIds: ["do-bachillerato"] }], boards: [{ id: "dominican", name: "Ministerio de Educación (República Dominicana)", exams: ["Bachillerato"] }] },
+  { code: "HN", system: "Honduras · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["hn-bachillerato"], sources: ["https://www.se.gob.hn/media/files/basica/cnb.pdf"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["hn-bachillerato"] }], boards: [{ id: "honduran", name: "Secretaría de Educación (Honduras)", exams: ["Bachillerato"] }] },
+  { code: "NI", system: "Nicaragua · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["ni-bachillerato"], sources: ["https://www.mined.gob.ni/educacion-secundaria"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["ni-bachillerato"] }], boards: [{ id: "nicaraguan", name: "Ministerio de Educación (Nicaragua)", exams: ["Bachillerato"] }] },
+  { code: "SV", system: "El Salvador · Secundaria", grades: ["7º grado", "8º grado", "9º grado", "10º grado", "11º grado"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["sv-bachillerato"], sources: ["https://www.mined.gob.sv/programas-de-estudio"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 11º grado", specIds: ["sv-bachillerato"] }], boards: [{ id: "salvadoran", name: "Ministerio de Educación (El Salvador)", exams: ["Bachillerato"] }] },
+  { code: "DO", system: "República Dominicana · Secundaria", grades: ["1º de secundaria", "2º de secundaria", "3º de secundaria", "4º de secundaria", "5º de secundaria", "6º de secundaria"], entry: ["fractions", "linear-equations", "algebra-expressions"], specs: ["do-bachillerato"], sources: ["https://ministeriodeeducacion.gob.do/sobre-nosotros/areas-institucionales/direccion-general-de-curriculo/diseno-curricular"], recordReview: "researched", qualifications: [{ id: "bachillerato", name: "Bachillerato", stage: "End of 6º de secundaria", specIds: ["do-bachillerato"] }], boards: [{ id: "dominican", name: "Ministerio de Educación (República Dominicana)", exams: ["Bachillerato"] }] },
 ];
 
 function pathwayFromRoute(route: NationalRoute): CurriculumPathway {
@@ -857,6 +873,7 @@ function pathwayFromRoute(route: NationalRoute): CurriculumPathway {
     specificationIds: route.specs,
     boards: route.boards,
     sourceUrls: route.sources ?? [],
+    sourceNote: route.sourceNote,
     recordReview: route.recordReview ?? "mapped",
     mappingReview: "mapped",
     entryConcepts: route.entry,
@@ -867,6 +884,20 @@ function pathwayFromRoute(route: NationalRoute): CurriculumPathway {
       "the specifications themselves (lib/specifications.ts), which is what a " +
       "learner is shown.",
   };
+}
+
+/** The one owner of "all source URLs for a pathway". A stage framework (for
+ *  example the UK's Key Stage 3) is part of the source set, and every generated
+ *  surface must count it the same way. */
+export function pathwaySourceUrls(
+  pathway: Pick<CurriculumPathway, "sourceUrls" | "stages">,
+): string[] {
+  return [
+    ...new Set([
+      ...(pathway.sourceUrls ?? []),
+      ...((pathway.stages ?? []).flatMap((stage) => stage.sourceUrls ?? [])),
+    ]),
+  ];
 }
 
 /** Every offered code with no national pathway recorded. Kept explicit so a new
@@ -911,7 +942,7 @@ const CURRICULA: Record<string, CountryCurriculum> = {
   AE: {
     countryCode: "AE",
     nationalPathways: [AE_MOE],
-    internationalPathwayIds: DEFAULT_INTERNATIONAL_PATHWAY_IDS,
+    internationalPathwayIds: ALL_INTERNATIONAL_PATHWAY_IDS,
     systemChoiceRequired: true,
     defaultPathwayId: "ae-moe",
     notes:
@@ -929,7 +960,7 @@ const CURRICULA: Record<string, CountryCurriculum> = {
   INT: {
     countryCode: "INT",
     nationalPathways: [],
-    internationalPathwayIds: DEFAULT_INTERNATIONAL_PATHWAY_IDS,
+    internationalPathwayIds: ALL_INTERNATIONAL_PATHWAY_IDS,
     defaultPathwayId: "int-international",
   },
   // "Prefer not to say": no national pathway, no default — the same state an
@@ -938,7 +969,7 @@ const CURRICULA: Record<string, CountryCurriculum> = {
   XX: {
     countryCode: "XX",
     nationalPathways: [],
-    internationalPathwayIds: DEFAULT_INTERNATIONAL_PATHWAY_IDS,
+    internationalPathwayIds: ALL_INTERNATIONAL_PATHWAY_IDS,
     defaultPathwayId: null,
   },
 };
@@ -1000,17 +1031,21 @@ export function countryRecord(code: string | undefined | null): CountryCurriculu
 }
 
 /** Every pathway a learner in this country may choose, in the order a picker
- *  should offer them: the country's own systems first, then every international
- *  programme it does not already teach as its own course, then the independent
- *  pathway. A country with no record still gets all the international
- *  programmes and the independent pathway — never an empty list, because
- *  `specsFor` must never leave a learner with no course.
+ *  should offer them: the country's own systems first, then the international
+ *  programmes its record lists (the global Cambridge/IB fallback plus any named
+ *  programme the country has researched), then the independent pathway. A
+ *  country with no record still gets the fallback and the independent pathway —
+ *  never an empty list, because `specsFor` must never leave a learner with no
+ *  course.
  *
- *  THE FULL INTERNATIONAL LIST IS THE DEFAULT, NOT A COUNTRY-BY-COUNTRY
- *  OPT-IN. A learner in Nigeria may be in a British, American, Indian, French
- *  or IB school, and before this the picker offered only the Cambridge/IB
- *  programme. The "every country lists every programme" check in
- *  `verify:curriculum-truth` pins it.
+ *  THE LIST IS THE RECORD'S, NOT A GLOBAL DEFAULT. A learner in Nigeria may be
+ *  in a British, American, Indian, French or IB school, but the registry has no
+ *  evidence of which programmes operate there, and the picker must not turn
+ *  “we have a course for it” into “your country offers it”. A country that has
+ *  researched its international offering lists it (the UAE); everywhere else
+ *  the fallback is Cambridge/IB plus the independent pathway. The check in
+ *  `verify:curriculum-truth` pins that no country is offered a named programme
+ *  it has not recorded.
  *
  *  A COUNTRY'S OWN SYSTEM IS NOT LISTED TWICE. When an international pathway's
  *  specifications are all already in the national route (the British programme
@@ -1120,14 +1155,14 @@ export function pathwayQuestionNeeded(code: string | undefined | null): boolean 
  *  The country's own system when it has exactly one — so the field is filled and
  *  `Next` is not waiting on a question nobody asked. NOTHING when the country
  *  has more than one school system (that is the question) and nothing when it
- *  has none: for an unresearched country the international and independent
- *  courses are ALL offered, and preselecting the skills pathway there would
- *  narrow a learner's choices to one before they had said anything. The UAE is
- *  the case this rule was extended for: most private-school pupils are on
- *  British, American, IB or Indian courses, so preselecting the MOE course
- *  would be wrong for the majority. Its record says so explicitly with
+ *  has none: for an unresearched country the international fallback and the
+ *  skills pathway are offered, and preselecting the skills pathway there would
+ *  narrow a learner's choices before they had said anything. The UAE is the
+ *  case this rule was extended for: most private-school pupils are on British,
+ *  American, IB or Indian courses, so preselecting the MOE course would be
+ *  wrong for the majority. Its record says so explicitly with
  *  `systemChoiceRequired`, rather than relying on the international list — that
- *  list is now the same for every country. */
+ *  list is the record's own. */
 export function initialPathwayFor(code: string | undefined | null): string {
   if (pathwayQuestionNeeded(code)) return "";
   return countryRecord(code)?.defaultPathwayId ?? "";

@@ -1,23 +1,23 @@
 {
   "note": "Published content version. Regenerate with `node scripts/verify-content-release.mjs --write` AFTER reviewing what changed — never merely to make the gate pass.",
-  "fingerprint": "78be128c05b97613",
+  "fingerprint": "033ebdd73db6e0f0",
   "curriculum": {
-    "concepts": 135,
-    "specifications": 91,
-    "hash": "14f5e0f333995482"
+    "concepts": 136,
+    "specifications": 92,
+    "hash": "6f92fb50402da119"
   },
   "questionBank": {
-    "generatedConcepts": 135,
-    "numeric": 135,
+    "generatedConcepts": 136,
+    "numeric": 136,
     "senior": 43,
-    "depth": 93,
+    "depth": 94,
     "drawsPerConcept": 3,
     "officialItems": 0,
-    "sample": "8dc0b7358524fb67"
+    "sample": "1354ed8ca66b067e"
   },
   "evidence": {
     "schemaVersion": 1,
     "projectionVersion": 2
   },
-  "reviewedAt": "2026-11-11T18:16:08.917Z"
+  "reviewedAt": "2026-12-06T11:41:21.198Z"
 }

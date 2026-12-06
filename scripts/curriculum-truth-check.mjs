@@ -144,33 +144,33 @@ const ungated = spec.courseGaps(
 ok(ungated.includes("pathway"),
   "a UAE course with no system chosen is refused by the course gate, not silently defaulted");
 
-// ── EVERY COUNTRY LISTS EVERY INTERNATIONAL PROGRAMME ─────────────────────
-// The reported defect: a country with no national route offered only the
-// Cambridge/IB default, so a British-, American-, Indian-, French- or
-// Filipino-school pupil could not name their own system. The rule is now
-// global: every international programme is listed in every country unless the
-// national route already teaches exactly that course — so the UK does not get
-// a second "British" entry beside its own system, and India does not get a
-// second "Indian" one.
-const missingInternational = [];
-for (const code of codes) {
-  const rec = registry.countryRecord(code);
-  const nationalSpecs = new Set((rec?.nationalPathways ?? []).flatMap((p) => p.specificationIds));
-  const available = new Set(registry.internationalPathwaysFor(code).map((p) => p.id));
-  for (const p of registry.allPathways().filter((p) => p.pathwayType === "international")) {
-    if (available.has(p.id)) continue;
-    if (p.specificationIds.every((id) => nationalSpecs.has(id))) continue;
-    missingInternational.push(`${code}:${p.id}`);
-  }
-}
-ok(missingInternational.length === 0,
-  `every country lists every international programme it does not already teach (${missingInternational.length} missing${missingInternational.length ? `: ${missingInternational.slice(0, 6).join(", ")}` : ""})`);
-
-const ngInternational = registry.internationalPathwaysFor("NG").map((p) => p.id);
+// ── THE GLOBAL FALLBACK IS CAMBRIDGE/IB, NOT EVERY NAMED PROGRAMME ─────────
+// The eight named programmes are real courses, but the registry has no
+// evidence that a given country offers them. They are recorded for the UAE (and
+// on the INT record); everywhere else the fallback is the global Cambridge/IB
+// route plus the independent pathway. This is the correction to the blanket
+// "every country lists every programme" claim, which was an availability claim
+// with no per-country research behind it.
 const expectedInternational = ["int-british", "int-american", "int-indian", "int-pakistani",
   "int-french", "int-german", "int-canadian", "int-filipino", "int-international"];
-ok(expectedInternational.every((id) => ngInternational.includes(id)),
-  `Nigeria lists all ${expectedInternational.length} international programmes, not only Cambridge/IB (${ngInternational.length})`);
+const aeInternational = registry.internationalPathwaysFor("AE").map((p) => p.id);
+ok(expectedInternational.every((id) => aeInternational.includes(id)),
+  `the UAE lists all ${expectedInternational.length} programmes its record covers (${aeInternational.length})`);
+
+const ngInternational = registry.internationalPathwaysFor("NG").map((p) => p.id);
+ok(ngInternational.length === 1 && ngInternational[0] === "int-international",
+  `Nigeria is offered the global Cambridge/IB route, not a claim that British, American, Indian or other named schools operate there (${ngInternational.join(", ") || "none"})`);
+
+const overclaimed = [];
+for (const code of codes) {
+  if (code === "AE" || code === "INT" || code === "XX") continue;
+  const extra = registry.internationalPathwaysFor(code)
+    .map((p) => p.id)
+    .filter((id) => id !== "int-international");
+  if (extra.length > 0) overclaimed.push(`${code}:${extra.join(",")}`);
+}
+ok(overclaimed.length === 0,
+  `no country is offered a named international programme it has not recorded (${overclaimed.length}${overclaimed.length ? `: ${overclaimed.slice(0, 6).join(", ")}` : ""})`);
 
 // The two registry codes that are not picker countries are held to the same
 // rule: "International" is a record whose programmes ARE the route, and the

@@ -586,14 +586,28 @@ function decideNext(state, max = 4, tt, title, now = Date.now(), evidence) {
             // course start where it says it does. `bySubject` survives only as the
             // fallback for a subject whose course resolves to no covered concept.
             const subj = state.profile.subjects[0] ?? "maths";
-            const measuredBefore = Object.keys(state.diagnostics ?? {}).some((k) => k.split(":")[0] === subj);
-            const course = (0, specifications_1.specForProfile)(state.profile, subj);
+            // A RUN IN PROGRESS IS NOT A MEASUREMENT. The route writes a partial
+            // result after every answer (`completed: false`) so a crash cannot lose
+            // the sitting, and the finish action is the only writer of
+            // `completed: true`. A live session from BEFORE the marker existed is
+            // resolved against the session itself, which the server state still
+            // carries; the public client state carries the marker alone.
+            const live = state[`${subj}:session`];
+            const measuredBefore = Object.entries(state.diagnostics ?? {}).some(([key, d]) => key.split(":")[0] === subj &&
+                d.completed !== false &&
+                !(live && d.startedAt === live.startedAt));
+            // THE COURSE THIS LEARNER CAN ACTUALLY BE TAUGHT. `specForProfile` keeps a
+            // display fallback (the first tier), and naming its first concept as "the
+            // first idea in your course" is the same lie the cover version told: for
+            // GCSE that fallback is Foundation. An incomplete course has no opening
+            // idea to recommend, so the card asks for the missing choice instead.
+            const served = (0, specifications_1.servingCourseFor)(state.profile, subj);
             // The course's OPENING idea, not simply the first row of its coverage:
             // Higher contains foundational arithmetic for remediation but must not
             // tell an unplaced Year 10 learner to start at place value. The shared
             // rule lives in specifications#startConceptFor so every surface agrees.
-            const courseFirst = (0, specifications_1.startConceptFor)(course, subj)?.id;
-            const first = measuredBefore ? (courseFirst ?? (0, genome_1.bySubject)(subj)[0]?.id) : undefined;
+            const courseFirst = served.ok ? (0, specifications_1.startConceptFor)(served.active, subj)?.id : undefined;
+            const first = measuredBefore && served.ok ? (courseFirst ?? (0, genome_1.bySubject)(subj)[0]?.id) : undefined;
             if (first) {
                 push({
                     kind: "EXPLAIN", conceptId: first,
@@ -614,7 +628,9 @@ function decideNext(state, max = 4, tt, title, now = Date.now(), evidence) {
                 // The diagnostic the card promises, in the learner's own subject — this
                 // was the literal "/diagnostic/maths" for every learner, so a physics
                 // student's "find your starting point" opened a maths sitting.
-                out[0].href = `/diagnostic/${subj}`;
+                // An incomplete course is fixed on the curriculum screen, not by
+                // sitting the diagnostic again.
+                out[0].href = served.ok ? `/diagnostic/${subj}` : "/curriculum";
             }
         }
         else {

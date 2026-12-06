@@ -32,13 +32,24 @@
 // downloads three integers and the copy. The bank they will USE is fetched by the
 // practice route, when they practise.
 // ─────────────────────────────────────────────────────────────────────────────
+import type { Metadata } from "next";
 import { Landing } from "@/components/landing";
 import { CONCEPTS, bySubject } from "@/lib/genome";
 import { SPECIFICATIONS } from "@/lib/specifications";
 import { bankDepth, hasGenerator } from "@/lib/questions";
 import { difficultyBandFor } from "@/lib/question-bank";
+import { BEGINNER_PATHWAY } from "@/lib/beginner-pathway";
+import { getConcept } from "@/lib/genome";
 import { lessonAudienceCounts } from "@/lib/lesson-plans";
+import { publicLessons } from "@/lib/public-lessons";
 import type { SubjectId } from "@/lib/types";
+
+/** The homepage is the one page that owns the root canonical. Every other
+ *  public route declares its own in a layout or page; without this, removing the
+ *  root canonical would leave the homepage canonical-less. */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 /** The subjects on the coverage table, in the order it shows them. The rows' LABELS
  *  and links live in the client component, which is display; this list is what gets
@@ -88,14 +99,20 @@ const QUALIFICATIONS = HOME_QUALIFICATION_IDS.flatMap((id) => {
 });
 
 export default function Home() {
+  const resumeSteps = BEGINNER_PATHWAY.steps.flatMap((step) => {
+    const concept = getConcept(step.conceptId);
+    return concept ? [{ conceptId: concept.id, title: concept.title }] : [];
+  });
   return (
     <Landing
+      resumeSteps={resumeSteps}
       subjectLevel={SUBJECT_LEVEL}
       bandMax={BAND_MAX}
       qualifications={QUALIFICATIONS}
       proof={{
         concepts: CONCEPTS.length,
         courses: SPECIFICATIONS.length,
+        publicLessons: publicLessons().length,
         authoredLessons: LESSONS.authoredBaseConcepts,
         planKeys: LESSONS.planObjects,
         stageVariants: LESSONS.stageSpecificVariants,

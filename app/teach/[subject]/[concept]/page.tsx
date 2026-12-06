@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -9,6 +10,20 @@ import { classroomSession } from "@/lib/classroom-session";
 import { ClassroomPresenter } from "@/components/classroom-presenter";
 
 export const dynamic = "force-dynamic";
+
+/** A teacher-led presentation is behind a teacher account and contains worked
+ *  answers. A crawler that reaches it sees a sign-in wall, not a lesson, so it
+ *  is kept out of the index instead of competing with the learner page. */
+export async function generateMetadata(
+  { params }: { params: Promise<{ subject: string; concept: string }> },
+): Promise<Metadata> {
+  const { concept } = await params;
+  const meta = getConcept(concept);
+  return {
+    title: meta ? `${meta.title} — teacher-led lesson` : "Teacher-led lesson",
+    robots: { index: false, follow: false },
+  };
+}
 
 /** Mode A/B: one screen for the class or one device per group. The teacher's
  *  answer view is behind the teaching account, because it contains answers. */

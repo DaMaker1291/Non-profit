@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { MasteryBar, useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret } from "@/lib/client";
+import { MasteryBar, useI18n, useProfile, fetchProfile, loadLocalProfileId, useRecordedRevision } from "@/lib/client";
 import { getConcept } from "@/lib/genome";
 import { catchUpPath } from "@/lib/foundations";
 import { MISCONCEPTIONS_BY_ID } from "@/lib/misconceptions";
@@ -15,10 +15,10 @@ import { loadLedgerState, conceptKnowledge, type LedgerLoad } from "@/lib/eviden
 // the mark, the session headline and the teacher's monitor.
 import { proofLabelKey, strongestProof, type ProofVerdict } from "@/lib/proof";
 import RecentAnswers from "@/components/recent-answers";
+import NextStep from "@/components/next-step";
 import { Dims } from "@/components/dims";
 import { Loading } from "@/components/states";
 import type { ConceptProgress } from "@/lib/types";
-import type { ProgressEvent } from "@/lib/progress-types";
 
 interface AggMisconception {
   id: string;
@@ -26,9 +26,19 @@ interface AggMisconception {
   conceptIds: string[];
 }
 
+/** A gain is only printed once BOTH ends of the comparison have real work.
+ *  Two answers cannot show a change, and a one-question diagnostic beside a
+ *  one-answer lesson produced "+90 points" — precise, and unsupported. */
+const GAIN_MIN_LEARNING_ANSWERS = 5;
+const GAIN_MIN_DIAG_ANSWERS = 3;
+
 export default function ProgressPage() {
   const { t, lang } = useI18n();
-  const { state, loading } = useProfile();
+  const { state, loading, set: setState } = useProfile();
+  // The record this page IS: a confirmed recorded answer re-reads both the
+  // model and the ledger, so the page cannot say "nothing recorded" under work
+  // it has just been told about.
+  const recorded = useRecordedRevision();
   // The ledger, not the mutable model, is what this page vouches for: the
   // timeline and the per-concept dimension rates are folded from recorded
   // events. The model-only part of the page still renders when the record
@@ -38,13 +48,21 @@ export default function ProgressPage() {
   const [tries, setTries] = useState(0);
   useEffect(() => {
     const pid = loadLocalProfileId();
-    const secret = loadLocalProfileSecret() ?? "";
     if (!pid) return;
     let alive = true;
+    // THE MODEL AND THE LEDGER ARE BOTH RE-READ ON ARRIVAL. The profile context
+    // is shared across the tab and was only fetched at boot, so a learner who
+    // answered a question and then opened this page saw the record as it stood
+    // BEFORE that answer until a hard reload. The answer is already written by
+    // the server; this asks for it rather than trusting a cached copy.
     setLedger({ status: "loading" });
-    loadLedgerState(pid).then((r) => { if (alive) setLedger(r.status === "ready" ? { status: "ready", ledger: r.ledger } : { status: "failed" }); });
+    Promise.all([fetchProfile(pid), loadLedgerState(pid)]).then(([fresh, r]) => {
+      if (!alive) return;
+      if (fresh) setState(fresh);
+      setLedger(r.status === "ready" ? { status: "ready", ledger: r.ledger } : { status: "failed" });
+    });
     return () => { alive = false; };
-  }, [tries]);
+  }, [tries, setState, recorded]);
   const ready = ledger.status === "ready" ? ledger.ledger : null;
   const retry = () => setTries((n) => n + 1);
 
@@ -75,6 +93,9 @@ export default function ProgressPage() {
     interface DiagRun { date: string; asked: number; misc: number; avg: number; at: number }
     const diagRuns = new Map<string, DiagRun[]>();
     for (const [key, d] of Object.entries(state.diagnostics)) {
+      // A sitting in progress is a record of work, not a completed baseline;
+      // counting it here printed "1 questions · 10% · Retake the diagnostic".
+      if (d.completed === false) continue;
       const subject = key.split(":")[0];
       const probed = d.probedConcepts?.length
         ? d.scores.filter((s) => s.asked > 0)
@@ -97,11 +118,6 @@ export default function ProgressPage() {
     }
     for (const arr of bySubject.values()) arr.sort((a, b) => a.p.mastery - b.p.mastery);
 
-    // real answer log (newest first) — recorded by the grading route itself
-    const events = ((state as unknown as { events?: ProgressEvent[] }).events ?? [])
-      .slice(-8)
-      .reverse();
-
     // THE PATH, from the learner's own evidence. Targets are the concepts they
     // have actually touched — never a year group and never a course they have
     // not declared. A learner with no ancestors open sees no section at all,
@@ -111,8 +127,27 @@ export default function ProgressPage() {
     // an interruption) must still be able to see what their course rests on.
     const catchPath = catchUpPath(state, { limit: 5, subjects: state.profile.subjects });
 
-    return { entries, totalAttempts, accuracy, mastered, misconceptions, diagRuns, bySubject, events, state, catchPath };
+    return { entries, totalAttempts, accuracy, mastered, misconceptions, diagRuns, bySubject, state, catchPath };
   }, [state, lang]);
+
+  // THE LEDGER IS THE RECORD, THE MODEL IS A PROJECTION OF IT. A diagnostic
+  // answer is on the ledger but deliberately NOT folded into `progress`, so a
+  // page that gates on concept entries declared "Nothing recorded yet" over an
+  // answer the learner had just given. The timeline, the headline count and the
+  // accuracy now read the record when it is available; the model still supplies
+  // the mastery rows it alone can compute.
+  const ledgerAnswers = ledger.status === "ready"
+    ? ledger.ledger.events.filter((e) => e.type === "answer_submitted")
+    : null;
+  // The record exists if the ledger has an answer OR the model has a completed
+  // diagnostic run. An all-skipped sitting records no answer events, and the
+  // page used to call that "Nothing recorded yet" while TODAY ticked it.
+  const hasRecorded = (ledgerAnswers?.length ?? 0) > 0 || (data?.diagRuns.size ?? 0) > 0;
+  const recordedAnswers = ledgerAnswers ? ledgerAnswers.length : (data?.totalAttempts ?? 0);
+  const recordedCorrect = ledgerAnswers
+    ? ledgerAnswers.filter((e) => e.type === "answer_submitted" && e.correct).length
+    : Math.round((data?.accuracy ?? 0) * (data?.totalAttempts ?? 0));
+  const firstTryRate = recordedAnswers ? recordedCorrect / recordedAnswers : 0;
 
   if (loading) {
     // The record this page is ABOUT has not arrived. A skeleton says that;
@@ -124,21 +159,41 @@ export default function ProgressPage() {
     );
   }
 
-  if (!state || !data || data.entries.length === 0) {
+  if (!state || !data) {
+    return (
+      <main className="container narrow page">
+        <Loading lines={5} />
+      </main>
+    );
+  }
+
+  // A RECORD STILL BEING READ IS NOT AN EMPTY RECORD. Waiting for the ledger is
+  // a state, not a claim that the learner has done nothing.
+  if (ledger.status === "loading" && data.entries.length === 0) {
+    return (
+      <main className="container narrow page">
+        <Loading lines={5} />
+      </main>
+    );
+  }
+
+  if (data.entries.length === 0 && !hasRecorded) {
+    // A FAILED READ IS NOT AN EMPTY RECORD. The old empty state printed
+    // "Nothing recorded yet" directly under the sentence saying the record
+    // could not be read.
+    if (ledger.status === "failed") {
+      return (
+        <main className="container narrow" style={{ paddingTop: 48 }}>
+          <h1>{t("prog.title")}</h1>
+          <p className="lead">{t("evv.ledgerFailed")}</p>
+          <button type="button" className="btn ghost" onClick={retry} style={{ cursor: "pointer" }}>
+            {t("evv.ledgerRetry")}
+          </button>
+        </main>
+      );
+    }
     return (
       <main className="container narrow" style={{ paddingTop: 48 }}>
-        {/* The record may simply not be READ yet — say so rather than showing
-            the empty state, which claims the learner has no evidence. */}
-        {ledger.status !== "ready" && state && (
-          <p className="small" style={{ marginBottom: 12 }}>
-            {ledger.status === "failed" ? t("evv.ledgerFailed") : t("common.loading")}{" "}
-            {ledger.status === "failed" && (
-              <button type="button" className="chip" onClick={retry} style={{ cursor: "pointer" }}>
-                {t("evv.ledgerRetry")}
-              </button>
-            )}
-          </p>
-        )}
         <h1>{t("prog.title")}</h1>
         <p className="lead">{t("prog.empty")}</p>
         {/* Every subject gets a diagnostic from here. Offering only maths made
@@ -158,16 +213,108 @@ export default function ProgressPage() {
       <h1>{t("prog.title")}</h1>
       <p className="lead">{t("prog.sub")}</p>
 
+      {/* THE SAME CARD AS HOME, FROM THE SAME DECISION.
+          My Evidence used to describe the learner's work and then leave them to
+          work out what to do about it — while Home, the subject page and the
+          lesson each offered their own answer. This is the one canonical action,
+          rendered by the one component, on the screen where a learner is most
+          likely to ask "so what now?". */}
+      <NextStep state={state} ledger={ready} />
+
       <div className="grid cols3" style={{ margin: "18px 0 30px" }}>
-        <div className="card soft"><div className="stat">{data.totalAttempts}</div><div className="stat-label">{t("prog.attempts")}</div></div>
-        <div className="card soft"><div className="stat">{Math.round(data.accuracy * 100)}%</div><div className="stat-label">{t("prog.accuracy")}</div></div>
+        <div className="card soft"><div className="stat">{recordedAnswers}</div><div className="stat-label">{t("prog.attempts")}</div></div>
+        <div className="card soft"><div className="stat">{Math.round(firstTryRate * 100)}%</div><div className="stat-label">{t("prog.accuracy")}</div></div>
         <div className="card soft"><div className="stat">{data.mastered}</div><div className="stat-label">{t("learn.mastered")}</div></div>
       </div>
 
+      {(() => {
+        // Learning gains: Diagnostic → Learning → Independent → Transfer.
+        // "Got it right" ≠ "knows it": independent means hint-free prove-it
+        // answers; transfer means unfamiliar wording without hints.
+        const rows = [...data.diagRuns.entries()].map(([subj, runs]) => {
+          const cids = [...data.bySubject.get(subj) ?? []].map((r) => r.cid);
+          const ps = cids.map((cid) => data.state.progress[cid]).filter(Boolean);
+          const learning = ps.length ? ps.reduce((s, p) => s + p.mastery, 0) / ps.length : 0;
+          const indAsked = ps.reduce((s, p) => s + (p.independent?.asked ?? 0), 0);
+          const indOk = ps.reduce((s, p) => s + (p.independent?.correct ?? 0), 0);
+          const trAsked = ps.reduce((s, p) => s + (p.transfer?.asked ?? 0), 0);
+          const trOk = ps.reduce((s, p) => s + (p.transfer?.correct ?? 0), 0);
+          // Retention belongs on this line for the same reason the other two do:
+          // it is the dimension the ladder schedules work to produce, and the
+          // one a learner cannot reach by trying harder in one sitting. Null
+          // until it has been MEASURED (asked at all) — "—" is not 0%.
+          const retAsked = ps.reduce((s, p) => s + (p.retention?.asked ?? 0), 0);
+          const retOk = ps.reduce((s, p) => s + (p.retention?.correct ?? 0), 0);
+          const before = runs.length ? runs[0].avg : 0;
+          const head = trAsked > 0 ? trOk / trAsked : indAsked > 0 ? indOk / indAsked : learning;
+          // A "gain" is a claim about CHANGE, and a change needs more than one
+          // answer at each end. One correct answer after a one-question
+          // diagnostic printed "GAIN: +90 points" — a precise-looking number
+          // the record cannot support, on the page whose own lead promises no
+          // estimates. The thresholds are deliberately modest but absolute.
+          // LEARNING ANSWERS ARE THE ONES THAT ARE NOT THE BASELINE. A
+          // finished diagnostic seeds `progress[].attempts`, so summing the
+          // model counted the diagnostic itself as the learning it was meant to
+          // be compared against. The ledger names the source of every answer.
+          const learningAsked = ledgerAnswers
+            ? ledgerAnswers.filter((e) => e.source !== "diagnostic" && e.subject === subj).length
+            : 0;
+          const diagAsked = runs[0]?.asked ?? 0;
+          return { subj, before, learning, indAsked, indRate: indAsked ? indOk / indAsked : null, trRate: trAsked ? trOk / trAsked : null, retRate: retAsked ? retOk / retAsked : null, head, n: runs.length, learningAsked, diagAsked };
+        });
+        if (rows.length === 0) return null;
+        return (
+          <section className="ruled" style={{ borderTop: "2px solid var(--ink)", paddingTop: 18, marginBottom: 30 }}>
+            <p className="eyebrow"><span className="no">↗</span> {t("prog.impact")}</p>
+            {rows.map((r) => {
+              const d = Math.round((r.head - r.before) * 100);
+              const enough = r.diagAsked >= GAIN_MIN_DIAG_ANSWERS && r.learningAsked >= GAIN_MIN_LEARNING_ANSWERS;
+              return (
+                <div key={r.subj} className="small" style={{ margin: "8px 0" }}>
+                  <b>{t(`subj.${r.subj}`)}</b>
+                  {/* THE ARROW LINE IS ITSELF A CHANGE CLAIM. Under "What
+                      changed" it reads as progress even with no GAIN line, so
+                      until both ends hold real work the section says only that
+                      it is too early — it does not draw the comparison. */}
+                  {enough ? (
+                    <>
+                      <span className="mono" style={{ display: "block", marginTop: 2 }}>
+                        {t("prog.diagnostic")} {Math.round(r.before * 100)}% → {t("prog.learning")} {Math.round(r.learning * 100)}% →{" "}
+                        {t("prog.independent")} {r.indRate === null ? "—" : `${Math.round(r.indRate * 100)}%`} →{" "}
+                        {t("prog.transfer")} {r.trRate === null ? "—" : `${Math.round(r.trRate * 100)}%`} →{" "}
+                        {t("evv.dim.retention")} {r.retRate === null ? "—" : `${Math.round(r.retRate * 100)}%`}
+                      </span>
+                      <span className={d > 0 ? "" : "muted"}>{t("prog.gain")} {d >= 0 ? "+" : ""}{d} {t("prog.points")}{r.n > 1 ? ` · ${r.n} ${t("prog.diagnostics")}` : ""}</span>
+                    </>
+                  ) : (
+                    <span className="muted">{t("prog.gainEarly")}</span>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+        );
+      })()}
+
+      {/* ONE ANSWER STREAM. This page used to draw a recent-answers timeline
+          here and then the shared `RecentAnswers` component a few sections
+          below, from the same ledger — the same eight rows twice. The shared
+          component owns the presentation, and it is the one that links each
+          answer to the concept it belongs to. */}
+
+      {/* ── SECONDARY: WHAT THE CURRENT WORK RESTS ON ──────────────────────
+          This queue used to sit near the top of My Evidence, beside the one
+          action, and the usability test reasonably read it as the platform's
+          recommendation (37 items, none of them the next thing). It is useful
+          reference material, not a next step, so it now comes after the record
+          and stays collapsed. The primary action above remains the engine's. */}
       {data.catchPath.total > 0 && (
-        <section className="ruled" style={{ borderTop: "2px solid var(--ink)", paddingTop: 18, marginBottom: 30 }}>
-          <p className="eyebrow"><span className="no">↳</span> {t("catch.title")}</p>
-          <p className="small" style={{ marginTop: 0 }}>{t("catch.lead")}</p>
+        <details className="ruled" style={{ borderTop: "2px solid var(--ink)", paddingTop: 18, marginBottom: 30 }}>
+          <summary className="eyebrow" style={{ cursor: "pointer" }}>
+            <span className="no">↳</span> {t("catch.title")}{" "}
+            <span className="mono">{data.catchPath.total}</span>
+          </summary>
+          <p className="small" style={{ marginTop: 10 }}>{t("catch.lead")}</p>
           <ol className="timeline">
             {data.catchPath.steps.map((s) => (
               <li key={s.conceptId}>
@@ -191,85 +338,7 @@ export default function ProgressPage() {
               {t("catch.more").replace("{n}", String(data.catchPath.total - data.catchPath.steps.length))}
             </p>
           )}
-        </section>
-      )}
-
-      {(() => {
-        // Learning gains: Diagnostic → Learning → Independent → Transfer.
-        // "Got it right" ≠ "knows it": independent means hint-free prove-it
-        // answers; transfer means unfamiliar wording without hints.
-        const rows = [...data.diagRuns.entries()].map(([subj, runs]) => {
-          const cids = [...data.bySubject.get(subj) ?? []].map((r) => r.cid);
-          const ps = cids.map((cid) => data.state.progress[cid]).filter(Boolean);
-          const learning = ps.length ? ps.reduce((s, p) => s + p.mastery, 0) / ps.length : 0;
-          const indAsked = ps.reduce((s, p) => s + (p.independent?.asked ?? 0), 0);
-          const indOk = ps.reduce((s, p) => s + (p.independent?.correct ?? 0), 0);
-          const trAsked = ps.reduce((s, p) => s + (p.transfer?.asked ?? 0), 0);
-          const trOk = ps.reduce((s, p) => s + (p.transfer?.correct ?? 0), 0);
-          // Retention belongs on this line for the same reason the other two do:
-          // it is the dimension the ladder schedules work to produce, and the
-          // one a learner cannot reach by trying harder in one sitting. Null
-          // until it has been MEASURED (asked at all) — "—" is not 0%.
-          const retAsked = ps.reduce((s, p) => s + (p.retention?.asked ?? 0), 0);
-          const retOk = ps.reduce((s, p) => s + (p.retention?.correct ?? 0), 0);
-          const before = runs.length ? runs[0].avg : 0;
-          const head = trAsked > 0 ? trOk / trAsked : indAsked > 0 ? indOk / indAsked : learning;
-          return { subj, before, learning, indAsked, indRate: indAsked ? indOk / indAsked : null, trRate: trAsked ? trOk / trAsked : null, retRate: retAsked ? retOk / retAsked : null, head, n: runs.length };
-        });
-        if (rows.length === 0) return null;
-        return (
-          <section className="ruled" style={{ borderTop: "2px solid var(--ink)", paddingTop: 18, marginBottom: 30 }}>
-            <p className="eyebrow"><span className="no">↗</span> {t("prog.impact")}</p>
-            {rows.map((r) => {
-              const d = Math.round((r.head - r.before) * 100);
-              return (
-                <div key={r.subj} className="small" style={{ margin: "8px 0" }}>
-                  <b>{t(`subj.${r.subj}`)}</b>
-                  <span className="mono" style={{ display: "block", marginTop: 2 }}>
-                    {t("prog.diagnostic")} {Math.round(r.before * 100)}% → {t("prog.learning")} {Math.round(r.learning * 100)}% →{" "}
-                    {t("prog.independent")} {r.indRate === null ? "—" : `${Math.round(r.indRate * 100)}%`} →{" "}
-                    {t("prog.transfer")} {r.trRate === null ? "—" : `${Math.round(r.trRate * 100)}%`} →{" "}
-                    {t("evv.dim.retention")} {r.retRate === null ? "—" : `${Math.round(r.retRate * 100)}%`}
-                  </span>
-                  <span className={d > 0 ? "" : "muted"}>{t("prog.gain")} {d >= 0 ? "+" : ""}{d} {t("prog.points")}{r.n > 1 ? ` · ${r.n} ${t("prog.diagnostics")}` : ""}</span>
-                </div>
-              );
-            })}
-          </section>
-        );
-      })()}
-
-      {/* THE TIMELINE (§evidence): dated, newest first, one line per recorded
-          answer. A date column rather than a bare clock time — "when did I do
-          this" is a question about days, and a list of times cannot answer it.
-          The link goes to the concept on the subject it actually belongs to,
-          which the genome knows and this page was guessing at. */}
-      {data.events.length > 0 && (
-        <section className="ruled" style={{ borderTop: "2px solid var(--ink)", paddingTop: 18, marginBottom: 30 }}>
-          <p className="eyebrow"><span className="no">·</span> {t("prog.recent")}</p>
-          <ol className="timeline">
-            {data.events.map((ev, i) => (
-              <li key={`${ev.at}-${i}`}>
-                <span className="tl-date">
-                  {new Date(ev.at).toLocaleDateString(localeFor(lang), { day: "numeric", month: "short" })}
-                </span>
-                <div className="tl-body">
-                  <Link href={`/learn/${getConcept(ev.conceptId)?.subject ?? "maths"}/${ev.conceptId}`} style={{ fontWeight: 650 }}>
-                    {ctitle(lang, ev.conceptId)}
-                  </Link>
-                  <div className="tl-marks">
-                    <span className={`chip ${ev.correct ? "good" : "bad"}`}>
-                      {ev.correct ? "✓" : "✗"} {ev.correct ? t("learn.correct") : t("learn.wrong")}
-                    </span>
-                    <span className="small muted mono">
-                      {new Date(ev.at).toLocaleTimeString(localeFor(lang), { hour: "2-digit", minute: "2-digit" })}
-                    </span>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+        </details>
       )}
 
       {/* ── The ledger's view: what OpenMind has actually recorded ──────────
@@ -392,6 +461,9 @@ export default function ProgressPage() {
         </section>
       )}
 
+      {/* No concept rows is not a heading with nothing under it: a learner whose
+          only record is a diagnostic has no mastery row yet, by design. */}
+      {data.entries.length > 0 && (
       <section style={{ marginBottom: 30 }}>
         <p className="eyebrow"><span className="no">▦</span> {t("prog.mastery")}</p>
         {[...data.bySubject.entries()].map(([subject, rows]) => (
@@ -400,15 +472,14 @@ export default function ProgressPage() {
               {t(SUBJECT_LABELS[subject as keyof typeof SUBJECT_LABELS] ?? subject)}
             </div>
             {rows.map(({ cid, p }) => (
-              <div key={cid} className="rowline">
-                <Link href={`/learn/${subject}/${cid}`} className="grow" style={{ minWidth: 180 }}>
+              <div key={cid} className="rowline mastery-row">
+                <Link href={`/learn/${subject}/${cid}`} className="grow mastery-name">
                   {ctitle(lang, cid)}
                 </Link>
-                <span style={{ flex: 2, minWidth: 140 }}><MasteryBar value={p.mastery} /></span>
-                <span className="mono small" style={{ width: 44, textAlign: "end" }}>{Math.round(p.mastery * 100)}%</span>
+                <span className="mastery-bar"><MasteryBar value={p.mastery} /></span>
+                <span className="mono small mastery-num">{Math.round(p.mastery * 100)}%</span>
                 <span
-                  className="mono small muted"
-                  style={{ width: 58, textAlign: "end" }}
+                  className="mono small muted mastery-conf"
                   title={t("prog.confidence")}
                 >
                   {(() => {
@@ -416,12 +487,13 @@ export default function ProgressPage() {
                     return conf === null ? "—" : `${Math.round(conf * 100)}%`;
                   })()}
                 </span>
-                <span className="mono small muted" style={{ width: 70, textAlign: "end" }}>{p.correct}/{p.attempts}</span>
+                <span className="mono small muted mastery-count">{p.correct}/{p.attempts}</span>
               </div>
             ))}
           </div>
         ))}
       </section>
+      )}
 
       {data.diagRuns.size > 0 && (
         <section className="ruled" style={{ borderTop: "2px solid var(--ink)", paddingTop: 18, marginBottom: 40 }}>

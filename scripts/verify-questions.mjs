@@ -496,6 +496,17 @@ for (const conceptId of GENERATED_CONCEPT_IDS) {
       if (check !== null) rederived.wrong += 1;
     }
     if (check) add(conceptId, "mathematically wrong", `${check} — seed audit:${i}`);
+    // A key must never be described as the mistake. The `gravity-fields`
+    // numeric family had a radius factor of 1, which made the key and the
+    // "linear radius" distractor the same number; the explanation then called
+    // its own key the mistake. The semantic matcher above checks the answer,
+    // not the prose, so this catches the contradiction directly.
+    const keyText = String(q.choices?.[q.answer] ?? "").trim();
+    const calledMistake = [...String(q.explanation ?? "").matchAll(/\(([^)]+)\)\s+is the mistake/gi)]
+      .map((m) => m[1].trim());
+    if (keyText && calledMistake.includes(keyText)) {
+      add(conceptId, "explanation calls its own key the mistake", q.explanation.slice(0, 180));
+    }
     if (!q.explanation || !q.explanation.trim()) add(conceptId, "empty explanation", q.prompt);
     if (FLOAT_NOISE.test(q.explanation)) add(conceptId, "float noise in explanation", q.explanation.slice(0, 140));
   }

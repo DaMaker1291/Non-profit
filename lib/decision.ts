@@ -54,6 +54,7 @@
 import { PROJECTION_VERSION, type EvidenceEvent } from "./evidence";
 import { decideNext, type NextAction, type NextT } from "./next-engine";
 import type { ProfileState } from "./types";
+import { hasRecordedWork } from "./learner-work";
 
 /** Where an action's justification comes from. See the header. */
 export type DecisionBasis = "cited" | "unattributed" | "no_evidence" | "unrecorded" | "unknown";
@@ -153,12 +154,10 @@ export function decisionContextFrom(
 /** Does the model hold work — an answer, an independence attempt, a transfer
  *  attempt — that an empty ledger would have to be lying about? The question
  *  `unrecorded` answers, asked of the MODEL because the ledger is the thing
- *  that is missing. */
-export function hasRecordedWork(model: ProfileState): boolean {
-  return Object.values(model.progress ?? {}).some(
-    (p) => (p.attempts ?? 0) > 0 || (p.independent?.asked ?? 0) > 0 || (p.transfer?.asked ?? 0) > 0,
-  );
-}
+ *  that is missing. It has ONE owner now: lib/learner-work, re-exported here so
+ *  every existing door keeps its import and there is one rule to be wrong
+ *  about. */
+export { hasRecordedWork } from "./learner-work";
 
 /**
  * THE DOOR. Every learner-facing surface that asks "what next?" comes through

@@ -105,11 +105,11 @@ served level as still exploitable — but by a DIFFERENT strategy:
 | concept | served@0.75 before | after | which strategy now wins |
 |---|---:|---:|---|
 | `ai-basics` | 100% | **36.7%** | shortest text (a real, large improvement) |
-| `gravity-fields` | 90.7% | 88.3% | **digits 88.3%** — the key is the only option containing a number |
+| `gravity-fields` | 90.7% | **30.6%** | repaired 5 Dec: every option carries a figure, the key's length rank varies, and the key no longer begins with a bare magnitude |
 | `hormones` | 100% | 82.5% → **35.0%** | repaired on 23 Nov: every option carries its own figure and the key's length rank varies |
 
 The rewrite gave each distractor a multi-clause form and the key kept its numeral.
-`gravity-fields` is still recorded as backlog, not claimed as fixed; `hormones`
+`gravity-fields` was repaired in the 5 December pass described in §7; `hormones`
 was fixed in the 23 November pass (details in §7). That is why the gate
 scores all eight strategies separately: a combined figure would have reported a
 repair that a learner can still exploit.
@@ -170,8 +170,11 @@ scores the eight strategies, and:
 
 Moving the floor is a deliberate act (`--write-baseline`) and shows up as a git
 diff. The pre-change measurement is preserved in `audit/option-bias.json`; the
-post-change and held-out runs are `audit/option-bias-after.json` and
-`audit/option-bias-heldout.json`.
+post-change and held-out runs are regenerated with
+`node scripts/option-bias-audit.mjs --json --out=audit/option-bias-after.json` and
+`node scripts/option-bias-audit.mjs --json --prefix=held-out:gravity-after --out=audit/option-bias-heldout.json`.
+Those files are evidence snapshots, not live claims; the gate above is the
+served-level assertion.
 
 The gate caught a real regression on its first run: a standard-form rewrite of
 `newton-laws` collapsed two options into one at some draws (the engines sweep
@@ -208,10 +211,10 @@ distinct options, and 84 (0.009%) with a zero-valued distractor.
 ## 7. What remains (the named backlog)
 
 Measured by `npm run gate:options` on the served@0.75 surface (60 draws each, 40
-attempts — the call `app/api/progress/route.ts` makes): **62 of 136 concepts are
-still above the 35% reporting line**, and **21 are repaired and asserted
+attempts — the call `app/api/progress/route.ts` makes): **60 of 136 concepts are
+still above the 35% reporting line**, and **22 are repaired and asserted
 absolutely** at their served level. Bank-wide, the best of the eight strategies
-is **25.15%** against a 25% chance line, so no single strategy beats chance
+is **25.16%** against a 25% chance line, so no single strategy beats chance
 across the bank; what remains is per concept.
 
 ### The 23 November pass: one concept fixed, two attempts reverted
@@ -229,16 +232,16 @@ Two other repairs were written and then **reverted**, because the gate showed
 they moved the cue instead of removing it: lengthening `astrophysics`'
 distractors lifted its key-is-longest share to **78.3%** (from a 61.9% held-out
 baseline), and re-cutting `gravity-fields`' numeric answers left its standard-form
-family at **88.3% digits**. Both are recorded here rather than silently dropped:
+family at **88.3% digits** at that time. Both are recorded here rather than silently dropped:
 a repair that is not measured on the served surface is a guess, and the gate
-caught both within one run. The remaining backlog, worst first, is `astrophysics`
-(61.9%), `evolution` (58.6%), `equilibria` (52.2%), `completing-square` (51.6%),
-`respiration` (51.1%), `dictionaries` (49.7%) — all length cues on prose options,
-so the technique that worked for `hormones` (parallel clauses plus a varying key
-rank) applies unchanged.
+caught both within one run. The remaining backlog begins `volume` (98.3%), `functions-code` (95.0%) and
+`iteration` (92.5%) — the gate prints the live worst 25 below, because a
+hand-copied queue is exactly the kind of figure that goes stale.
 
-This section replaces an earlier figure of **82 of 135**. That number was true
-when it was written and is kept here only as a record of direction: most of the
+This section replaces an earlier figure of **82 of 135**, and the December pass
+moved the live count again; the figure above is the one the gate measures now.
+The earlier number was true when written and is kept here only as a record of
+direction: most of the
 concepts it named as backlog — `cells`, `digestion`, `diffusion`, `biodiversity`,
 `breathing-gas`, `covalent-bonding`, `metallic-bonding`, `cybersecurity`,
 `light-optics`, `circle-geometry-adv`, `photosynthesis`, `rates-reaction`,
@@ -252,31 +255,34 @@ The current queue, with the cue that beats each concept. The gate prints the wor
 per-concept rows below are the command's own output rather than a figure kept
 anywhere by hand:
 
-`indices-intro` 100.0% (magnitude) · `trig-rule` 100.0% (digits) ·
 `volume` 98.3% (magnitude) · `functions-code` 95.0% (magnitude) ·
 `iteration` 92.5% (digits) · `complexity` 92.1% (digits) ·
 `fraction-ops` 91.7% (magnitude) · `thermal-physics` 91.7% (shortest) ·
 `vectors` 91.7% (digits) · `sound-acoustics` 88.8% (digits) ·
-`gravity-fields` 88.3% (digits) · `energy-changes` 86.7% (shortest) ·
-`circulation` 85.8% (longest) · `acids-bases` 83.9% (shortest) ·
-`analysis-tests` 83.8% (longest) · `hormones` 82.5% (digits) ·
-`microscopy` 82.5% (middles) · `ionic-bonding` 81.3% (digits) ·
+`energy-changes` 86.7% (shortest) · `circulation` 85.8% (longest) ·
+`acids-bases` 83.9% (shortest) · `microscopy` 82.5% (middles) ·
+`analysis-tests` 81.4% (longest) · `ionic-bonding` 81.3% (digits) ·
 `astrophysics` 80.0% (longest) · `equations-stoich` 79.4% (shortest) ·
-`energy-conservation` 78.3% (shortest) · `surds` 76.9% (shortest) ·
-`periodic-table` 76.7% (longest) · `logic-maths` 73.3% (digits) ·
-`data-charts` 71.7% (magnitude)
+`energy-conservation` 78.3% (shortest) · `periodic-table` 76.7% (longest) ·
+`surds` 76.1% (shortest) · `logic-maths` 73.3% (digits) ·
+`data-charts` 71.7% (magnitude) · `electron-shells` 71.4% (longest) ·
+`averages` 70.6% (longest) · `cells` 63.3% (middles) ·
+`probability-basics` 60.0% (magnitude)
 
 This is the clearest illustration of the cue-substitution trap, and it cost two
-runs to learn. `gravity-fields` reads 88.3% on the digit strategy because its
-served field-strength key is the only option containing a number; `hormones` read
+runs to learn. `gravity-fields` read 88.3% on the digit strategy because its
+served field-strength key was the only option containing a number; `hormones` read
 82.5% the same way because its served feedback-sequence key was the only option
 quoting the set point. The length repair worked and handed the cue to a different
-strategy — which is why §4 insists on checking all eight. `hormones` has since
-been repaired properly (35.0% at the serve, 21.5% held-out, no strategy above
-22.5%): each distractor now quotes its own figure, and the key is phrased three
-ways so its length rank is not fixed. Attempts to do the same for `astrophysics`
-and `gravity-fields` were reverted when the gate showed the cue had moved rather
-than shrunk (78.3% longest, 88.3% digits).
+strategy — which is why §4 insists on checking all eight. `hormones` was repaired
+first (35.0% at the serve, held-out below the line): each distractor quotes its
+own figure, and the key is phrased three ways so its length rank is not fixed.
+The 5 December `gravity-fields` pass applies the same rule to both served rows:
+every option carries a figure, a shuffled distractor pool varies the key's length
+rank and digit rank from draw to draw, and the key no longer begins with a bare
+magnitude. The gate reads **88.3% → 30.6%** (best of eight at the served level),
+with no single strategy above 30.6%. An earlier `astrophysics` attempt was reverted when the gate showed
+its key-is-longest share rise to 78.3%; that remains backlog, not a claimed fix.
 
 Two distinct workstreams are visible in that list and should not be confused:
 

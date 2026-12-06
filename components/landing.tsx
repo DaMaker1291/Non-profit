@@ -22,6 +22,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { LanguagePicker, useAppState, useI18n, useProfile } from "@/lib/client";
+import DeviceResumeLink from "@/components/device-resume-link";
 import { SUBJECT_LABELS } from "@/lib/subjects";
 import { fill } from "@/lib/i18n";
 import type { SubjectId } from "@/lib/types";
@@ -35,6 +36,8 @@ export interface SubjectLevel {
 export interface LandingProof {
   concepts: number;
   courses: number;
+  /** Publicly readable authored lessons, the number /concepts actually lists. */
+  publicLessons: number;
   /** Plans a reviewer could be shown, not every plan key: the registry also
    *  carries generated supplemental coverage. */
   authoredLessons: number;
@@ -58,11 +61,13 @@ export function Landing({
   bandMax,
   qualifications,
   proof: measured,
+  resumeSteps,
 }: {
   subjectLevel: Record<string, SubjectLevel>;
   bandMax: number;
   qualifications: { id: string; name: string }[];
   proof: LandingProof;
+  resumeSteps: { conceptId: string; title: string }[];
 }) {
   const { t } = useI18n();
   const router = useRouter();
@@ -73,7 +78,20 @@ export function Landing({
   // NEXT step is), so the page greeted them with "Continue where you left off"
   // over a setup they had not started.
   const { state } = useProfile();
-  const resuming = ready && appState !== null && appState.stage !== "welcome" && Boolean(state?.profile);
+  // ONLY A PLACED LEARNER RESUMES. A lazy guest profile, or an account that has
+  // not finished setup, is not a course: sending that visitor to onboarding from
+  // the primary button re-creates the barrier the public route exists to remove.
+  // They still get the setup link beside the free-lesson link below.
+  const resuming = ready && appState?.stage === "home" && Boolean(state?.profile);
+  // A visitor can have a real record and still be on this page: a guest who has
+  // answered questions but has not finished choosing a course is enrolled, not
+  // placed, so the state machine leaves them here. The panel at the foot used to
+  // tell every visitor "you have not answered anything here" — false for that
+  // learner, and exactly the kind of claim this product must not make about a
+  // record it can read. Counted from the profile in hand, never assumed.
+  const recorded = state
+    ? Object.values(state.progress ?? {}).reduce((n, p) => n + (p.attempts ?? 0), 0)
+    : 0;
 
   // Somebody the system has already placed belongs on their own home, not on the
   // marketing page. `appState.route`, NOT a hardcoded "/dashboard": a teacher's
@@ -132,7 +150,7 @@ export function Landing({
           </div>
         ) : (
           <div className="actions hero-actions">
-            <Link href="/onboarding" className="btn">
+            <Link href="/start" className="btn">
               {t("home.start")} →
             </Link>
             <Link href="/teacher" className="btn ghost">
@@ -140,6 +158,22 @@ export function Landing({
             </Link>
           </div>
         )}
+        {/* THE SECOND DOOR IS NOT A SECOND SIGN-UP. A learner who cannot name a
+            year group, a qualification or a tier — or who has no account and no
+            wish to make one — can still read every complete lesson. This link
+            is text, not a filled button, so it never competes with Start; it is
+            simply the honest way in for the person the enrolment form is worst
+            for. */}
+        <p className="small" style={{ margin: "10px 0 0" }}>
+          <Link href="/concepts" style={{ fontWeight: 650 }}>
+            {t("home.freeLessons")} →
+          </Link>
+          {" · "}
+          <Link href="/onboarding" style={{ fontWeight: 650 }}>
+            {t("onb.title")} →
+          </Link>
+        </p>
+        <DeviceResumeLink steps={resumeSteps} />
         <p className="small muted">
           {t("home.haveProfile")} <Link href="/dashboard">{t("home.goDash")} →</Link>
           {" · "}<Link href="/onboarding?mode=signin">{t("onb.signIn")}</Link>
@@ -162,10 +196,6 @@ export function Landing({
               </li>
             ))}
           </ol>
-          <p className="small muted" style={{ margin: "10px 0 0" }}>
-            Start with one short lesson. Answer a few questions, see what your answers
-            prove, then get the next thing to do.
-          </p>
         </aside>
       </div>
 
@@ -190,6 +220,7 @@ export function Landing({
       <section className="section-block" aria-labelledby="home-validation">
         <h2 className="eyebrow" id="home-validation">{t("home.validation")}</h2>
         <dl className="proof-strip">
+          <div><dt>{measured.publicLessons}</dt><dd>{t("home.freeLessons")}</dd></div>
           <div><dt>{measured.authoredLessons}</dt><dd>{t("home.authoredLessons")}</dd></div>
           <div><dt>{measured.stageVariants}</dt><dd>{t("home.stageVariants")}</dd></div>
           <div><dt>{measured.educatorReviewed}</dt><dd>{t("home.educatorReviewed")}</dd></div>
@@ -244,9 +275,11 @@ export function Landing({
             })}
           </tbody>
         </table>
+        {/* THE SCALE, IN THE READER'S LANGUAGE. This sentence was English on a
+            page whose every other word was translated, and it was the only
+            thing telling a reader what the numbers mean. */}
         <p className="small muted" style={{ marginTop: 8 }}>
-          Each number is the deepest practice level that subject reaches; {bandMax} is
-          the deepest level in the whole curriculum. It is not a score out of five.
+          {fill(t("home.practice"), { n: bandMax })}
         </p>
         {/* THE COURSES THE PRODUCT ACTUALLY HAS, NAMED. The SEO copy used to
             point only at GCSE and A-level, which made a student in Lagos,
@@ -270,17 +303,32 @@ export function Landing({
           measured this" can never be read as a zero. It is the one square on the
           page with no number in it, deliberately: a visitor has answered
           nothing, and this page must not imply otherwise. */}
-      <section className="section-block">
-        <p className="ledger-h">
-          <span className="unmeasured" aria-hidden="true" />
-          {t("home.notMeasured")}
-        </p>
-        <p className="ledger-note">{t("home.notMeasuredNote")}</p>
-      </section>
+      {recorded > 0 ? (
+        <section className="section-block">
+          <p className="ledger-h">
+            <span className="unmeasured" aria-hidden="true" />
+            {t("prog.title")}
+          </p>
+          <p className="ledger-note">
+            <strong className="mono">{recorded}</strong> {t("prog.attempts")}{" · "}
+            <Link href={appState?.stage === "home" ? "/progress" : (appState?.route || "/onboarding")}>
+              {t("common.next")} →
+            </Link>
+          </p>
+        </section>
+      ) : (
+        <section className="section-block">
+          <p className="ledger-h">
+            <span className="unmeasured" aria-hidden="true" />
+            {t("home.notMeasured")}
+          </p>
+          <p className="ledger-note">{t("home.notMeasuredNote")}</p>
+        </section>
+      )}
 
       <p className="small muted">
         <Link href="/help">{t("nav.help")} →</Link>
-        {" · "}<Link href="/print">Printable worksheets →</Link>
+        {" · "}<Link href="/print">{t("res.worksheets")} →</Link>
         {" · "}<Link href="/about">{t("about.title")} →</Link>
       </p>
     </main>

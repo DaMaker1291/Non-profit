@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: et-esslce
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Ethiopia (ET)
@@ -22,7 +22,7 @@ updated: 2026-11-13
 Registry record: **Ethiopia · Secondary**.
 
 - School years: Grade 9, Grade 10, Grade 11, Grade 12
-- Qualification(s): Ethiopian School Leaving Certificate (ESSLCE)
+- Qualification(s): Ethiopian General Secondary Education Certificate Examination (EGSECE)
 - Awarding body/bodies: Ministry of Education / NEAEA (Ethiopia)
 - OpenMind specification(s): et-esslce
 - Registry structural review: `researched`
@@ -34,11 +34,11 @@ regional systems in this country.
 
 ## 2. Curriculum
 
-Not yet collected. A ministry homepage is not a subject syllabus.
+Not yet collected at subject level. The registry cites the national curriculum framework and the Grade 12 award source, not a subject syllabus.
 
 ## 3. Examinations
 
-Registry record only: Ethiopian School Leaving Certificate (ESSLCE). Examination format, papers, tiers and practical
+Registry record only: Ethiopian General Secondary Education Certificate Examination (EGSECE). Examination format, papers, tiers and practical
 requirements have not been reviewed.
 
 ## 4. Learning outcomes
@@ -135,6 +135,7 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- Registry structural source (not subject-level evidence): https://www.moe.gov.et/
+- Registry structural source (not subject-level evidence): https://moe.gov.et/storage/Books/Curriculum%20Framework%20for%20Ethiopian%20Education%20(KG%20%E2%80%93%20Grade%2012).pdf
+- Registry awarding-body source: https://moe.gov.et/resources/files/335/download
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

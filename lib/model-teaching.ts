@@ -563,8 +563,11 @@ export function predictionVerdict(teaching: ModelTeaching, choiceId: string): Pr
   const correct = choiceId === teaching.predict.answerId;
   return {
     correct,
+    // Learner-centred, not software-centred. The old copy explained what the
+    // model was built to do; the learner needs to know what their prediction
+    // means for the idea in front of them.
     sentence: correct
-      ? `That is the answer the model is built to show. ${teaching.predict.reveal}`
-      : `That is the tempting answer, and the model is built to test it. ${teaching.predict.reveal}`,
+      ? `You predicted what the model shows. ${teaching.predict.reveal}`
+      : `You picked the common trap — that is the prediction worth examining. Here is what the model shows instead: ${teaching.predict.reveal}`,
   };
 }

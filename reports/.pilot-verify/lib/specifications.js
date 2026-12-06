@@ -6,6 +6,11 @@ exports.termsFor = termsFor;
 exports.applyTerminology = applyTerminology;
 exports.courseConceptIds = courseConceptIds;
 exports.courseRefusal = courseRefusal;
+exports.classCourseFor = classCourseFor;
+exports.classYearRefusal = classYearRefusal;
+exports.classYearOptions = classYearOptions;
+exports.classProvisionRefusal = classProvisionRefusal;
+exports.applyClassCoursePatch = applyClassCoursePatch;
 exports.specById = specById;
 exports.specsFor = specsFor;
 exports.levelOf = levelOf;
@@ -18,8 +23,11 @@ exports.specOptionsFor = specOptionsFor;
 exports.chosenSubjects = chosenSubjects;
 exports.specForProfile = specForProfile;
 exports.courseSummaryFor = courseSummaryFor;
+exports.stageSpecsFor = stageSpecsFor;
 exports.resolveCourse = resolveCourse;
 exports.courseGaps = courseGaps;
+exports.explicitCourse = explicitCourse;
+exports.servingCourseFor = servingCourseFor;
 exports.incompleteSubjects = incompleteSubjects;
 exports.difficultyFor = difficultyFor;
 exports.startConceptFor = startConceptFor;
@@ -156,6 +164,42 @@ const IN_ICSE = {
         { id: "class8-9", tier: "junior", name: "Class 8–9", stages: [0, 2], difficulty: 0.42 },
         { id: "class10", tier: "foundation", name: "Class 10", stages: [0, 4], difficulty: 0.6, exclude: ["calculus-diff", "calculus-int"] },
         { id: "isc", tier: "advanced", name: "ISC 11–12", stages: [0, 5], difficulty: 0.85 },
+    ],
+};
+// ── THE UNITED ARAB EMIRATES' NATIONAL CURRICULUM ─────────────────────────
+//
+// The UAE does not have one school system, and this entry is deliberately only
+// the NATIONAL half of it. The Ministry of Education curriculum is taught in
+// government schools and in the private schools that adopt it; private schools
+// are also licensed to teach British, American, IB, Indian, French, German,
+// Canadian, Filipino and other programmes. Those are separate PATHWAYS in
+// lib/curricula/registry.ts#AE, each leading to the course that already maps
+// it — a British school in Dubai sits IGCSE/A-Level, not this certificate,
+// and a pupil at an Indian school sits CBSE or ICSE. Listing this national
+// course alone for "United Arab Emirates" would answer a third of the country
+// with the curriculum of the other two thirds.
+//
+// THE STREAMS ARE PART OF THE NATIONAL COURSE. Cycle 3 (Grades 9–12) runs a
+// General and an Advanced stream from 2025–2026. Their depth is the difference
+// between a broad foundation and the mathematics and sciences a learner needs
+// for medicine, engineering or advanced sciences, so they are two tiers with
+// the same school years rather than one averaged band. The Elite stream closed
+// to new admissions with the 2025–2026 cohort and the Professional/Applied
+// stream is being restructured, so neither is offered here as a tier: a picker
+// may not present a route the Ministry has stopped admitting learners to.
+//
+// The coverage windows are OpenMind's mapping onto its own genome, not a
+// syllabus transcription, and the mapping is unreviewed. That is the same
+// claim every other specification makes; the registry records it.
+const AE_MOE = {
+    id: "ae-moe", country: "AE", board: "moe", name: "MOE curriculum (UAE)",
+    coverage: { maths: [0, 4], physics: [1, 3], chemistry: [0, 3], biology: [0, 3], computing: [0, 3] },
+    levels: [
+        { id: "kg", tier: "primary", name: "KG 1–KG 2", stages: [0, 1], difficulty: 0.3, schoolYears: ["KG 1", "KG 2"] },
+        { id: "cycle1", tier: "junior", name: "Cycle 1 · Grades 1–4", stages: [0, 1], difficulty: 0.4, schoolYears: ["Grade 1", "Grade 2", "Grade 3", "Grade 4"] },
+        { id: "cycle2", tier: "foundation", name: "Cycle 2 · Grades 5–8", stages: [0, 2], difficulty: 0.55, schoolYears: ["Grade 5", "Grade 6", "Grade 7", "Grade 8"] },
+        { id: "cycle3-general", tier: "higher", name: "Cycle 3 · General", stages: [0, 3], difficulty: 0.65, schoolYears: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"] },
+        { id: "cycle3-advanced", tier: "higher", name: "Cycle 3 · Advanced", stages: [0, 4], difficulty: 0.8, schoolYears: ["Grade 9", "Grade 10", "Grade 11", "Grade 12"] },
     ],
 };
 const PK = {
@@ -391,7 +435,7 @@ const NATIONAL_COURSES = [
     // for and covers the area it can honestly teach. The precedent is the Digital
     // SAT, which is the same situation (two areas) and also declares maths alone.
     // Lectura is NOT faked into a subject: it is simply absent, which is the truth.
-    { id: "gt-diversificado", country: "GT", board: "guatemalan", name: "Evaluación Graduandos — Matemática", coverage: { maths: [0, 4] }, levels: [senior("5-diversificado", "5º diversificado", [0, 3], 0.56)] },
+    { id: "gt-diversificado", country: "GT", board: "guatemalan", name: "Evaluación Graduandos — Matemática", coverage: { maths: [0, 4] }, levels: [["5-diversificado", "higher", "5º diversificado", [0, 3], 0.56, ["4º diversificado", "5º diversificado"]]] },
     { id: "hn-bachillerato", country: "HN", board: "honduran", name: "Bachillerato (Honduras)", coverage: COV_SECONDARY, levels: [senior("11-grado", "11º grado", [0, 3], 0.56)] },
     { id: "ni-bachillerato", country: "NI", board: "nicaraguan", name: "Bachillerato (Nicaragua)", coverage: COV_SECONDARY, levels: [senior("11-grado", "11º grado", [0, 3], 0.56)] },
     { id: "sv-bachillerato", country: "SV", board: "salvadoran", name: "Bachillerato (El Salvador)", coverage: COV_SECONDARY, levels: [senior("11-grado", "11º grado", [0, 3], 0.56)] },
@@ -408,7 +452,7 @@ const INDEPENDENT = {
 };
 exports.SPECIFICATIONS = [
     UK, UK_ALEVEL, IGCSE, IB, US_CORE, SAT, US_AP, CA, ZA, AU, IE,
-    IN_CBSE, IN_ICSE, PK, BD, KE, TZ, UG, NG, GH, PH, ID, BR, MX, INDEPENDENT,
+    IN_CBSE, IN_ICSE, AE_MOE, PK, BD, KE, TZ, UG, NG, GH, PH, ID, BR, MX, INDEPENDENT,
     // Cameroon's two systems (§7). Both are national courses; neither is a
     // fallback for the other, and the learner's pathway (lib/curricula/registry)
     // is what decides which set their qualification picker offers.
@@ -421,12 +465,15 @@ exports.SPECIFICATIONS = [
         board: c.board,
         name: c.name,
         coverage: c.coverage,
-        levels: c.levels.map(([id, tier, name, stages, difficulty]) => ({ id, tier, name, stages, difficulty })),
+        levels: c.levels.map(([id, tier, name, stages, difficulty, schoolYears]) => ({
+            id, tier, name, stages, difficulty,
+            ...(schoolYears ? { schoolYears } : {}),
+        })),
     })),
 ];
 // ── The two counts, kept apart on purpose ────────────────
 //
-// `SPECIFICATIONS.length` counts COURSES (91); it is not a country count and
+// `SPECIFICATIONS.length` counts COURSES (92); it is not a country count and
 // never was. The curriculum page printed it beside a dictionary string that said
 // "courses from 20 countries", so that line was wrong twice over: the sentence
 // counted the international (`INT`) and independent (`XX`) pseudo-countries as
@@ -555,6 +602,132 @@ function courseRefusal(subject, specId) {
         return "unknown_spec";
     return coversSubject(spec, subject) ? null : `spec_does_not_teach_${subject}`;
 }
+function classCourseFor(subject, specificationId, levelId) {
+    if (!specificationId) {
+        return levelId
+            ? { ok: false, error: "level_without_course" }
+            : { ok: true, spec: null, level: null, conceptIds: null };
+    }
+    if (!subject)
+        return { ok: false, error: "course_without_subject" };
+    const refusal = courseRefusal(subject, specificationId);
+    if (refusal)
+        return { ok: false, error: refusal };
+    const spec = specById(specificationId);
+    const tiers = tiersForSubject(spec, subject);
+    if (levelId) {
+        const level = tiers.find((l) => l.id === levelId);
+        if (!level)
+            return { ok: false, error: "unknown_tier" };
+        return { ok: true, spec, level, conceptIds: coverageOf({ spec, level }).map((c) => c.id) };
+    }
+    if (tiers.length > 1)
+        return { ok: false, error: "tier_required" };
+    const level = tiers[0] ?? null;
+    return {
+        ok: true,
+        spec,
+        level,
+        conceptIds: level ? coverageOf({ spec, level }).map((c) => c.id) : [...courseConceptIds(spec)],
+    };
+}
+/** Is this school year one the class's course serves? Null when it is, or when
+ *  the course declares no years to judge against. */
+function classYearRefusal(course, yearGroup) {
+    if (!course.ok || !yearGroup)
+        return null;
+    const years = yearOptionsOf(course);
+    return years.length > 0 && !years.includes(yearGroup) ? "grade_not_in_course" : null;
+}
+/** THE YEARS A CLASS'S COURSE ACCEPTS — one owner, so the refusal and the
+ *  message that explains it cannot disagree.
+ *
+ *  BOTH RULES THE SERVING GATE APPLIES: the qualification's pathway must offer
+ *  the year (a "Year 13" on a GCSE is outside the system), and the tier's own
+ *  declared years must include it where the tier declares any. Where both
+ *  declare years the answer is the INTERSECTION; where only one does, that one
+ *  is the answer. Checking only the tier would accept a foreign label on an
+ *  untiered course, and the learner inheriting it would be refused on their
+ *  first practice. */
+function yearOptionsOf(course) {
+    const spec = course.spec;
+    if (!spec)
+        return [];
+    const route = (0, curriculum_1.routeForPathwayId)(spec.country, (0, registry_1.pathwayForSpec)(spec.country, spec.id)?.id) ??
+        (0, curriculum_1.curriculumFor)(spec.country);
+    const routeYears = route?.grades ?? [];
+    const tierYears = course.level?.schoolYears ?? [];
+    if (routeYears.length > 0 && tierYears.length > 0) {
+        return routeYears.filter((y) => tierYears.includes(y));
+    }
+    return tierYears.length > 0 ? [...tierYears] : [...routeYears];
+}
+/** The same answer as a public list, for the console's year message. */
+function classYearOptions(subject, specificationId, levelId) {
+    const course = classCourseFor(subject, specificationId, levelId);
+    return course.ok ? yearOptionsOf(course) : [];
+}
+/** MAY THIS CLASS MINT LEARNER CREDENTIALS? Null when it may; the refusal name
+ *  when it may not.
+ *
+ *  A SUBJECT-ONLY CLASS IS A REAL CLASS, but it is not a course. Provisioning
+ *  it used to succeed and hand out PINs whose every practice request answered
+ *  409 `course_incomplete` — credentials that cannot open the product. The
+ *  honest answer is to refuse the minting and name the missing declaration,
+ *  not to invent a tier band so that "whole subject" can serve: the band would
+ *  be a silent default, which is the defect this whole gate exists to remove.
+ *
+ *  The same function is the server's pre-mint check and the console's reason,
+ *  so the two cannot disagree about what is missing. */
+function classProvisionRefusal(subject, specificationId, levelId, yearGroup) {
+    if (!subject || !specificationId)
+        return "course_required";
+    const course = classCourseFor(subject, specificationId, levelId);
+    if (!course.ok)
+        return course.error;
+    if (!yearGroup)
+        return "grade_required";
+    return classYearRefusal(course, yearGroup);
+}
+/** MERGE A CLASS-COURSE WRITE, and make the tier follow the course.
+ *
+ *  Clearing a course used to leave `levelId` on the record, because only the
+ *  fields the request named were written: the class then said "whole subject"
+ *  while still carrying Higher, and a later course declaration could inherit a
+ *  tier that belonged to a different qualification. The rule is the same one the
+ *  learner's record follows: a tier is a fact about ONE course, so a write that
+ *  changes or clears `specificationId` without naming a tier CLEARS it, and the
+ *  resolver then reports `tier_required` if the new course needs a choice.
+ *
+ *  `yearGroup` is validated against the resolved course's declared years here,
+ *  before it is stored or inherited by a provisioned learner. */
+function applyClassCoursePatch(current, patch) {
+    const subject = patch.subject !== undefined ? patch.subject : current.subject;
+    const currentSpec = current.specificationId ?? null;
+    const specificationId = patch.specificationId !== undefined
+        ? patch.specificationId
+        : currentSpec;
+    // A TIER BELONGS TO ONE COURSE, SO IT IS DROPPED WHEN THE COURSE CHANGES —
+    // and only then. Re-sending the SAME course without a tier (a partial update
+    // from an older client, or a retry) must keep the tier the class already has;
+    // treating every write as a change would refuse a valid record.
+    const courseChanged = specificationId !== currentSpec;
+    const levelId = patch.levelId !== undefined
+        ? patch.levelId
+        : courseChanged
+            ? null
+            : (current.levelId ?? null);
+    const yearGroup = patch.yearGroup !== undefined
+        ? (patch.yearGroup.trim() || undefined)
+        : current.yearGroup;
+    const course = classCourseFor(subject, specificationId, levelId);
+    if (!course.ok)
+        return { ok: false, error: course.error };
+    const yearError = classYearRefusal(course, yearGroup);
+    if (yearError)
+        return { ok: false, error: yearError };
+    return { ok: true, fields: { subject, specificationId, levelId, yearGroup } };
+}
 function specById(id) {
     if (!id)
         return null;
@@ -573,9 +746,13 @@ function specsFor(country, pathwayId) {
     // course nobody can choose, which the gate asserts.
     const pathway = (0, registry_1.pathwayForCountry)(country, pathwayId);
     if (pathway) {
-        const scoped = exports.SPECIFICATIONS.filter((s) => pathway.specificationIds.includes(s.id));
-        if (scoped.length > 0)
-            return scoped;
+        // THE PATHWAY'S OWN LIST IS AUTHORITATIVE, INCLUDING WHEN IT IS EMPTY. A
+        // pathway whose stages all end without a qualification leads to no
+        // specification, and falling through to the country's courses would hand
+        // the learner a qualification the system does not offer — the exact
+        // substitution this registry exists to prevent. An empty list is answered
+        // as empty; `specOptionsFor` then offers the explicit independent course.
+        return exports.SPECIFICATIONS.filter((s) => pathway.specificationIds.includes(s.id));
     }
     // "XX" IS NOT A COUNTRY, and it is not treated as one here. The independent
     // specification carries `country: "XX"` so that it has a code, and a learner
@@ -787,19 +964,41 @@ function courseSummaryFor(profile, subject) {
     // exactly one course; the resolution needs one, so the single-course answer is
     // used in that case (the same rule `courseForSubject` applies).
     const resolved = subject ? resolveCourse(profile, subject) : null;
+    // A VALID STAGE WITH NO MAPPED CURRICULUM IS NOT A QUALIFICATION. The
+    // display resolver below still has a deterministic fallback (it must name
+    // SOMETHING for a countdown), but this summary is what a surface states about
+    // the learner, so it says stage + no qualification rather than dressing the
+    // fallback as a course. `mapped: false` is the field a caller checks.
+    const unmappedStage = resolved && !resolved.mapped ? resolved.stage : null;
     return {
-        specificationId: active.spec.id,
+        specificationId: unmappedStage ? "" : active.spec.id,
         country: active.spec.country,
         board: active.spec.board,
-        qualification: active.spec.name,
-        tier: active.level.name,
+        qualification: unmappedStage ? "" : active.spec.name,
+        tier: unmappedStage ? unmappedStage.name : active.level.name,
         tierKey: active.level.tier,
-        levelId: active.level.id,
-        difficulty: active.level.difficulty,
+        levelId: unmappedStage ? "" : active.level.id,
+        difficulty: unmappedStage ? 0 : active.level.difficulty,
         year: resolved?.year ?? profile.grade ?? "",
         tierConfirmed: resolved ? resolved.source !== "fallback" : true,
-        terms: termsFor(active.spec.board),
+        terms: unmappedStage ? [] : termsFor(active.spec.board),
+        mapped: resolved ? resolved.mapped : true,
+        stage: resolved?.stage?.name ?? "",
     };
+}
+/** THE SPECIFICATIONS THAT END THIS STAGE FOR THIS SUBJECT.
+ *
+ *  Empty is a first-class answer: the stage may end in no award, or its award
+ *  may not teach this subject (Guatemala's Graduandos is mathematics-only).
+ *  That makes the subject row a VALID PATHWAY WITH NO MAPPED CURRICULUM, not an
+ *  incomplete course asking the learner to choose a qualification the system
+ *  does not set. The stage's `specIds` are derived from its qualifications by
+ *  `routeForPathway`; this function only applies the qualification's own
+ *  subject coverage, which is the same data every picker reads. */
+function stageSpecsFor(stage, subject) {
+    return (stage.specIds ?? [])
+        .map((id) => specById(id))
+        .filter((spec) => Boolean(spec && coversSubject(spec, subject)));
 }
 function resolveCourse(profile, subject) {
     const c = courseForSubject(profile, subject);
@@ -841,27 +1040,68 @@ function resolveCourse(profile, subject) {
             (0, curriculum_1.routeForPathwayId)(c.country, c.pathway) ??
             (0, curriculum_1.curriculumFor)(c.country) ?? curriculum_1.INDEPENDENT_ROUTE
         : null;
+    // ── A CURRICULUM STAGE THAT DOES NOT LEAD TO A QUALIFICATION ─────────
+    //
+    // Key Stage 3, Cameroon's Forms 1–3 and Guatemala's ciclo básico are real
+    // education that ends in no award. When the learner's year sits in such a
+    // stage and they have not named a qualification, there is nothing left to
+    // choose: the pathway is complete and the curriculum is UNMAPPED. Returning
+    // early here is what stops the rest of this function from falling through to
+    // a qualification's first tier — a Year 8 pupil is not GCSE Foundation.
+    //
+    // An EXPLICIT qualification is still honoured, and still checked against its
+    // own declared years below: a learner who names a GCSE for Year 8 gets the
+    // qualification gap, not a silent stage. The stage only answers the question
+    // the learner did not answer.
+    const stage = (0, curriculum_1.stageForYear)(route, c.grade);
+    const stageSpecs = stage ? stageSpecsFor(stage, subject) : [];
+    if (stage && stageSpecs.length === 0 && !c.spec) {
+        return {
+            spec: null,
+            year: c.grade ?? "",
+            years: route?.grades ?? [],
+            tiers: [],
+            tier: null,
+            yearCovered: true,
+            effective: null,
+            source: "stage",
+            stage,
+            mapped: false,
+            status: "unmapped",
+            gaps: [],
+            complete: true,
+        };
+    }
     const out = [];
     if (!route)
         out.push("country");
     // WHICH EDUCATION SYSTEM — asked only where the answer is genuinely open.
     //
-    // A country with one national system (or none) needs no question: its years and
+    // A country with one school system (or none) needs no question: its years and
     // its qualifications are what they are, and asking a UK learner to confirm they
     // follow the UK system would be a step with one real answer. Cameroon has two
-    // systems running side by side, and until the learner says which one they
-    // follow, NOTHING downstream is answerable: the years they can declare differ
-    // (Form 1–5 + Lower/Upper Sixth vs 6e–Terminale), the qualifications differ
-    // (GCE O/A Level vs BEPC/Probatoire/Baccalauréat) and the depth band differs.
-    // Guessing one of the two would be the country-as-curriculum defect this
-    // registry exists to remove, so the gap is named and the step asks.
+    // national systems running side by side, and the UAE runs its MOE curriculum
+    // beside the international programmes private schools are licensed to teach
+    // (British, American, IB, Indian, Pakistani, French, German, Canadian,
+    // Filipino). In both, until the learner says which one they follow, NOTHING
+    // downstream is answerable: the years they can declare differ, the
+    // qualifications differ and the depth band differs. Guessing one would be the
+    // country-as-curriculum defect this registry exists to remove, so the gap is
+    // named and the step asks.
     if ((0, registry_1.pathwayChoiceRequired)(c.country) && !(0, registry_1.pathwayForCountry)(c.country, c.pathway))
         out.push("pathway");
     if (route && !route.grades.includes(c.grade ?? ""))
         out.push("grade");
+    // A STAGE WITH EXACTLY ONE QUALIFICATION FOR THIS SUBJECT HAS NOTHING TO
+    // CHOOSE. It supplies that qualification the same way a one-tier course
+    // supplies its tier; the learner still may not be served until the year is
+    // covered. A stage with several leaves the choice to the learner, and an
+    // explicit record always wins.
+    const chosenSpecId = c.spec ??
+        (stage && stageSpecs.length === 1 ? stageSpecs[0].id : undefined);
     // A qualification that does not contain the subject is not this subject's
     // course, whatever else it gets right.
-    const spec = specById(c.spec) ?? null;
+    const spec = specById(chosenSpecId) ?? null;
     const covered = spec ? coversSubject(spec, subject) : false;
     if (!covered)
         out.push("spec");
@@ -874,12 +1114,25 @@ function resolveCourse(profile, subject) {
     const stored = c.specLevel ? tiers.find((l) => l.id === c.specLevel) ?? null : null;
     const byYear = covered && spec ? tierForYear(spec, c.grade, subject) : null;
     const answered = stored ?? byYear;
+    // ── DOES THIS QUALIFICATION EVEN COVER THIS YEAR? ─────────────────────
+    // A tier's `schoolYears` is the DECLARED link between a school year and the
+    // examination tier. Where a qualification declares years and the learner's
+    // year is in none of them, the year is not in this course: a Year 9 learner
+    // holding a GCSE is not a GCSE Foundation candidate, they are a KS3 learner
+    // with no KS3 course in the registry. Reporting that as "choose a tier" would
+    // ask them to answer a question their course does not put — and the answer
+    // they picked (Foundation) would then be attributed to a curriculum they are
+    // not sitting. The gap is therefore the QUALIFICATION, not the tier.
+    const declaredYears = [...new Set(tiers.flatMap((l) => l.schoolYears ?? []))];
+    const yearCovered = declaredYears.length === 0 || !c.grade || declaredYears.includes(c.grade);
     // A REAL CHOICE THAT HAS NOT BEEN MADE IS A GAP, not a default. One tier means
     // there is nothing to choose; an empty list means the qualification is untiered
     // for this subject and asking would be asking a question the exam does not put.
-    if (tiers.length > 1 && !answered)
+    if (!yearCovered)
+        out.push("spec");
+    else if (tiers.length > 1 && !answered)
         out.push("specLevel");
-    const effective = answered ?? tiers[0] ?? spec?.levels[0] ?? INDEPENDENT.levels[0];
+    const effective = answered ?? tiers[0] ?? spec?.levels[0] ?? null;
     const source = stored
         ? "chosen"
         : byYear ? "year" : "single";
@@ -889,6 +1142,13 @@ function resolveCourse(profile, subject) {
         years: route?.grades ?? [],
         tiers,
         tier: stored,
+        yearCovered,
+        // A curriculum is mapped only when a qualification that teaches THIS
+        // subject also covers THIS year. A qualification that does not cover the
+        // year is not a curriculum for it, and must not be presented as one.
+        mapped: Boolean(covered && spec && yearCovered),
+        status: out.length > 0 ? "incomplete" : "complete",
+        stage,
         effective,
         source: tiers.length > 1 && !answered ? "fallback" : source,
         gaps: out,
@@ -900,6 +1160,48 @@ function resolveCourse(profile, subject) {
  *  cannot drift apart. */
 function courseGaps(profile, subject) {
     return resolveCourse(profile, subject).gaps;
+}
+function explicitCourse(specId, levelId, subject) {
+    const spec = specById(specId);
+    if (!spec)
+        return { ok: false, error: "unknown_spec" };
+    if (!coversSubject(spec, subject))
+        return { ok: false, error: "course_does_not_teach_subject" };
+    const tiers = tiersForSubject(spec, subject);
+    if (levelId) {
+        const level = tiers.find((l) => l.id === levelId);
+        return level ? { ok: true, active: { spec, level } } : { ok: false, error: "unknown_tier" };
+    }
+    if (tiers.length > 1)
+        return { ok: false, error: "tier_required" };
+    return { ok: true, active: { spec, level: tiers[0] ?? spec.levels[0] } };
+}
+function servingCourseFor(profile, subject) {
+    const resolution = resolveCourse(profile, subject);
+    if (!resolution.complete) {
+        return {
+            ok: false,
+            reason: "incomplete",
+            // `resolveCourse` names every gap. The fallback is for a caller holding a
+            // malformed record the resolver could not classify: silence there would be
+            // a silent course again, so it is reported as the missing qualification.
+            missing: resolution.gaps.length > 0 ? resolution.gaps : ["spec"],
+            resolution,
+        };
+    }
+    // A COMPLETE PATHWAY IS NOT A MAPPED CURRICULUM. A non-qualification stage
+    // resolves with no spec and no tier; serving it would either invent a course
+    // or pitch at somebody else's. It is refused by a DIFFERENT reason, so the
+    // surface can say "we have recorded your stage and not yet authored it"
+    // instead of asking the learner to answer a field that no longer exists.
+    if (!resolution.mapped || !resolution.spec || !resolution.effective) {
+        return { ok: false, reason: "curriculum_not_authored", missing: [], resolution };
+    }
+    return {
+        ok: true,
+        active: { spec: resolution.spec, level: resolution.effective },
+        resolution,
+    };
 }
 /** Every DECLARED subject whose course is not yet complete, with the fields
  *  still missing. This is the gate enrolment (and the API behind it) uses, so a

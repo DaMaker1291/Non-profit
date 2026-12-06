@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "@/lib/client";
 import { ApiError, needAction, needs, type ClassNeedView, type InterventionView, type NeedsBundle, type OutcomeView } from "@/lib/api/client";
@@ -84,7 +83,7 @@ export default function NeedsPanel({ me, clsId, tick = 0, onLaunch }: { me: stri
     setFailed("");
     try {
       const j = await needs(me, clsId);
-      setBundle({ needs: j.needs ?? [], records: j.records ?? [] });
+      setBundle({ needs: j.needs ?? [], records: j.records ?? [], reviewGate: j.reviewGate ?? null });
     } catch (e) {
       setFailed(e instanceof ApiError ? e.code || `HTTP ${e.status}` : "HTTP ?");
     }
@@ -270,7 +269,17 @@ export default function NeedsPanel({ me, clsId, tick = 0, onLaunch }: { me: stri
 
       {/* ── THE NEEDS, strongest first (the derivation already orders them) ── */}
       {actionable.length === 0 && info.length === 0 && (
-        <p className="small" style={{ margin: "8px 0 0" }}>{t("need.none")}</p>
+        bundle.reviewGate
+          // THE EMPTY PANEL NAMES THE ACTUAL GATE. Saying "No patterns yet"
+          // over a class that has recorded answers is a false claim, and it was
+          // the only sentence this panel had for a curriculum whose lessons are
+          // all still awaiting educator review. The sentence is localized in
+          // every dictionary; it names the gate rather than leaving an empty
+          // list to imply the class recorded nothing.
+          ? <p className="small" style={{ margin: "8px 0 0" }}>
+              {fill(t("need.reviewGate"), { n: bundle.reviewGate.awaitingReview })}
+            </p>
+          : <p className="small" style={{ margin: "8px 0 0" }}>{t("need.none")}</p>
       )}
       {actionable.length > 0 && (
         <>

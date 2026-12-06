@@ -38,7 +38,7 @@
   },
   "totals": {
     "concepts": 21,
-    "items": 224,
+    "items": 228,
     "promptDerived": 3,
     "withMisconceptions": 21,
     "foundationTier": 19,
@@ -2428,7 +2428,7 @@
         "foundation",
         "higher"
       ],
-      "depth": 0.7549198726424947,
+      "depth": 0.8829959571734071,
       "promptDerived": false,
       "misconceptions": [
         {
@@ -2456,51 +2456,115 @@
           "numeric": false
         },
         {
+          "seed": "pilot:factors-primes:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Which of these is the prime factorisation of 90?",
+          "choices": [
+            "3 × 30",
+            "2 × 3 × 3 × 5",
+            "2 × 3 × 15",
+            "5 × 18"
+          ],
+          "answer": 1,
+          "explanation": "Every factor in a prime factorisation must be prime. 90 = 2 × 3 × 3 × 5; the other options still contain a composite number such as 15, 18, 20 or 21, so the breakdown is not finished.",
+          "difficulty": 0.52,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:factors-primes:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Which of these is the prime factorisation of 84?",
+          "choices": [
+            "2 × 2 × 21",
+            "4 × 21",
+            "2 × 2 × 3 × 7",
+            "3 × 28"
+          ],
+          "answer": 2,
+          "explanation": "Every factor in a prime factorisation must be prime. 84 = 2 × 2 × 3 × 7; the other options still contain a composite number such as 15, 18, 20 or 21, so the breakdown is not finished.",
+          "difficulty": 0.52,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:factors-primes:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Which of these is the prime factorisation of 60?",
+          "choices": [
+            "3 × 20",
+            "2 × 2 × 3 × 5",
+            "4 × 15",
+            "2 × 2 × 15"
+          ],
+          "answer": 1,
+          "explanation": "Every factor in a prime factorisation must be prime. 60 = 2 × 2 × 3 × 5; the other options still contain a composite number such as 15, 18, 20 or 21, so the breakdown is not finished.",
+          "difficulty": 0.52,
+          "numeric": false
+        },
+        {
           "seed": "pilot:factors-primes:higher:0",
           "tier": "higher",
           "target": 0.65,
-          "prompt": "A school has 60 red pens and 84 blue pens.\nThe pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.\nWhat is the greatest possible number of pens in each box?",
+          "prompt": "A school has 36 red pens and 48 blue pens.\nThe pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.\nWhat is the greatest possible number of pens in each box?",
           "choices": [
-            "144",
+            "84",
             "24",
             "12",
             "6"
           ],
           "answer": 2,
-          "explanation": "The number in each box must divide BOTH 60 and 84, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 144 and 5040 are sums and products, not common factors at all — the answer must divide each colour exactly.",
-          "difficulty": 0.662901955624111,
+          "explanation": "The number in each box must divide BOTH 36 and 48, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 84 and 1728 are sums and products, not common factors at all — the answer must divide each colour exactly.",
+          "difficulty": 0.6752669829083607,
           "numeric": false
         },
         {
           "seed": "pilot:factors-primes:higher:1",
           "tier": "higher",
           "target": 0.65,
-          "prompt": "A school has 48 red pens and 60 blue pens.\nThe pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.\nWhat is the greatest possible number of pens in each box?",
+          "prompt": "A school has 24 red pens and 36 blue pens.\nThe pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.\nWhat is the greatest possible number of pens in each box?",
           "choices": [
             "24",
-            "108",
+            "60",
             "6",
             "12"
           ],
           "answer": 3,
-          "explanation": "The number in each box must divide BOTH 48 and 60, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 108 and 2880 are sums and products, not common factors at all — the answer must divide each colour exactly.",
-          "difficulty": 0.6617119069956243,
+          "explanation": "The number in each box must divide BOTH 24 and 36, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 60 and 864 are sums and products, not common factors at all — the answer must divide each colour exactly.",
+          "difficulty": 0.672293226029724,
           "numeric": false
         },
         {
-          "seed": "pilot:factors-primes:higher:2",
+          "seed": "pilot:factors-primes:higher:4",
           "tier": "higher",
           "target": 0.65,
-          "prompt": "A school has 24 red pens and 36 blue pens.\nThe pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.\nWhat is the greatest possible number of pens in each box?",
+          "prompt": "A school has 60 red pens and 84 blue pens.\nThe pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.\nWhat is the greatest possible number of pens in each box?",
           "choices": [
-            "12",
-            "6",
             "24",
-            "60"
+            "144",
+            "6",
+            "12"
           ],
-          "answer": 0,
-          "explanation": "The number in each box must divide BOTH 24 and 36, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 60 and 864 are sums and products, not common factors at all — the answer must divide each colour exactly.",
-          "difficulty": 0.6650840018643066,
+          "answer": 3,
+          "explanation": "The number in each box must divide BOTH 60 and 84, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 144 and 5040 are sums and products, not common factors at all — the answer must divide each colour exactly.",
+          "difficulty": 0.6679189105611295,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:factors-primes:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A school has 48 red pens and 60 blue pens.\nThe pens are packed into identical boxes. Each box contains pens of only one colour, and every box contains the same number of pens.\nWhat is the greatest possible number of pens in each box?",
+          "choices": [
+            "108",
+            "12",
+            "24",
+            "6"
+          ],
+          "answer": 1,
+          "explanation": "The number in each box must divide BOTH 48 and 60, so it is a common factor. The question asks for the GREATEST one, which is the HCF: 12. 6 is also a common factor, but it is not the greatest, so it would leave boxes smaller than necessary. 108 and 2880 are sums and products, not common factors at all — the answer must divide each colour exactly.",
+          "difficulty": 0.6737733083032071,
           "numeric": false
         }
       ]
@@ -2818,12 +2882,12 @@
           "prompt": "Folding a sheet of paper in half doubles its thickness each time.\n· 0 folds: 0.2 mm\n· 1 fold: 0.4 mm\n· 2 folds: 0.8 mm\nAfter 10 folds, the thickness is how many times the thickness with no folds?",
           "choices": [
             "100",
-            "512",
             "20",
+            "2048",
             "1024"
           ],
           "answer": 3,
-          "explanation": "Each fold DOUBLES the thickness, so after 10 folds it has doubled 10 times: 2^10 = 1024 times. That is exponential: 10 lots of 2 (20) is a straight line and 10² (100) is a square, and both grow far more slowly than doubling.",
+          "explanation": "Each fold DOUBLES the thickness, so after 10 folds it has doubled 10 times: 2^10 = 1024 times. That is exponential: 10 lots of 2 (20) is a straight line and 10² (100) is a square, and both grow far more slowly than doubling. One fold too many would be 2^11 = 2048, not 1024.",
           "difficulty": 0.761248565686401,
           "numeric": false
         },
@@ -2833,13 +2897,13 @@
           "target": 0.65,
           "prompt": "Folding a sheet of paper in half doubles its thickness each time.\n· 0 folds: 0.2 mm\n· 1 fold: 0.4 mm\n· 2 folds: 0.8 mm\nAfter 7 folds, the thickness is how many times the thickness with no folds?",
           "choices": [
-            "64",
-            "128",
             "14",
+            "128",
+            "256",
             "49"
           ],
           "answer": 1,
-          "explanation": "Each fold DOUBLES the thickness, so after 7 folds it has doubled 7 times: 2^7 = 128 times. That is exponential: 7 lots of 2 (14) is a straight line and 7² (49) is a square, and both grow far more slowly than doubling.",
+          "explanation": "Each fold DOUBLES the thickness, so after 7 folds it has doubled 7 times: 2^7 = 128 times. That is exponential: 7 lots of 2 (14) is a straight line and 7² (49) is a square, and both grow far more slowly than doubling. One fold too many would be 2^8 = 256, not 128.",
           "difficulty": 0.7511271802242845,
           "numeric": false
         },
@@ -2849,13 +2913,13 @@
           "target": 0.65,
           "prompt": "Folding a sheet of paper in half doubles its thickness each time.\n· 0 folds: 0.5 mm\n· 1 fold: 1 mm\n· 2 folds: 2 mm\nAfter 10 folds, the thickness is how many times the thickness with no folds?",
           "choices": [
-            "20",
+            "2048",
             "1024",
             "100",
-            "512"
+            "20"
           ],
           "answer": 1,
-          "explanation": "Each fold DOUBLES the thickness, so after 10 folds it has doubled 10 times: 2^10 = 1024 times. That is exponential: 10 lots of 2 (20) is a straight line and 10² (100) is a square, and both grow far more slowly than doubling.",
+          "explanation": "Each fold DOUBLES the thickness, so after 10 folds it has doubled 10 times: 2^10 = 1024 times. That is exponential: 10 lots of 2 (20) is a straight line and 10² (100) is a square, and both grow far more slowly than doubling. One fold too many would be 2^11 = 2048, not 1024.",
           "difficulty": 0.7513906317879446,
           "numeric": false
         },
@@ -2865,13 +2929,13 @@
           "target": 0.65,
           "prompt": "Folding a sheet of paper in half doubles its thickness each time.\n· 0 folds: 0.1 mm\n· 1 fold: 0.2 mm\n· 2 folds: 0.4 mm\nAfter 9 folds, the thickness is how many times the thickness with no folds?",
           "choices": [
-            "256",
+            "18",
             "81",
             "512",
-            "18"
+            "1024"
           ],
           "answer": 2,
-          "explanation": "Each fold DOUBLES the thickness, so after 9 folds it has doubled 9 times: 2^9 = 512 times. That is exponential: 9 lots of 2 (18) is a straight line and 9² (81) is a square, and both grow far more slowly than doubling.",
+          "explanation": "Each fold DOUBLES the thickness, so after 9 folds it has doubled 9 times: 2^9 = 512 times. That is exponential: 9 lots of 2 (18) is a straight line and 9² (81) is a square, and both grow far more slowly than doubling. One fold too many would be 2^10 = 1024, not 512.",
           "difficulty": 0.7814521451364271,
           "numeric": false
         },
@@ -2882,12 +2946,12 @@
           "prompt": "Folding a sheet of paper in half doubles its thickness each time.\n· 0 folds: 0.2 mm\n· 1 fold: 0.4 mm\n· 2 folds: 0.8 mm\nAfter 8 folds, the thickness is how many times the thickness with no folds?",
           "choices": [
             "256",
-            "128",
             "16",
+            "512",
             "64"
           ],
           "answer": 0,
-          "explanation": "Each fold DOUBLES the thickness, so after 8 folds it has doubled 8 times: 2^8 = 256 times. That is exponential: 8 lots of 2 (16) is a straight line and 8² (64) is a square, and both grow far more slowly than doubling.",
+          "explanation": "Each fold DOUBLES the thickness, so after 8 folds it has doubled 8 times: 2^8 = 256 times. That is exponential: 8 lots of 2 (16) is a straight line and 8² (64) is a square, and both grow far more slowly than doubling. One fold too many would be 2^9 = 512, not 256.",
           "difficulty": 0.7549343080841936,
           "numeric": false
         },
@@ -2899,11 +2963,11 @@
           "choices": [
             "64",
             "36",
-            "32",
-            "12"
+            "12",
+            "128"
           ],
           "answer": 0,
-          "explanation": "Each fold DOUBLES the thickness, so after 6 folds it has doubled 6 times: 2^6 = 64 times. That is exponential: 6 lots of 2 (12) is a straight line and 6² (36) is a square, and both grow far more slowly than doubling.",
+          "explanation": "Each fold DOUBLES the thickness, so after 6 folds it has doubled 6 times: 2^6 = 64 times. That is exponential: 6 lots of 2 (12) is a straight line and 6² (36) is a square, and both grow far more slowly than doubling. One fold too many would be 2^7 = 128, not 64.",
           "difficulty": 0.7520129857002757,
           "numeric": false
         }
@@ -3845,7 +3909,7 @@
       "title": "Quadratic equations",
       "subject": "maths",
       "stage": 3,
-      "lesson": "Quadratics can have two, one, or no real solutions — visible as where the parabola cuts the x-axis. Solve by factorising (x² − 5x + 6 = 0 → (x−2)(x−3) = 0 → x = 2 or 3), by completing the square, or by the quadratic formula x = (−b ± √(b² − 4ac)) / 2a. The discriminant b² − 4ac tells you how many solutions exist before you solve.",
+      "lesson": "Quadratics can have two, one, or no real solutions — visible as where the parabola cuts the x-axis. Solve by factorising (x² + 5x + 6 = 0 → (x+2)(x+3) = 0 → x = −2 or −3), by completing the square, or by the quadratic formula x = (−b ± √(b² − 4ac)) / 2a. The discriminant b² − 4ac tells you how many solutions exist before you solve.",
       "prereqs": [
         "algebra-expand",
         "straight-lines"

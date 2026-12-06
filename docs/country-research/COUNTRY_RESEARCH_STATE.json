@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-13",
+  "generatedAt": "2026-12-05",
   "registry": {
-    "nationalRoutes": 70,
-    "specifications": 91,
+    "nationalRoutes": 71,
+    "specifications": 92,
     "worldCountriesAndTerritories": 251
   },
   "reviewLadder": [
@@ -25,7 +25,7 @@
     "note": "Income group is one research dimension, never a description of an individual child or school. Unchecked routes are 'unknown', not guessed."
   },
   "counts": {
-    "NOT_RESEARCHED": 57,
+    "NOT_RESEARCHED": 58,
     "INITIAL_RESEARCH": 13,
     "SOURCES_COLLECTED": 0,
     "STRUCTURAL_REVIEWED": 0,
@@ -37,6 +37,49 @@
     "SCHOOL_VALIDATED": 0
   },
   "countries": [
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "status": "NOT_RESEARCHED",
+      "incomeGroup": "unknown",
+      "profile": "AE.md",
+      "routeCount": 1,
+      "years": [
+        "KG 1",
+        "KG 2",
+        "Grade 1",
+        "Grade 2",
+        "Grade 3",
+        "Grade 4",
+        "Grade 5",
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "qualifications": [
+        "Grade 12 · General Secondary Education Certificate"
+      ],
+      "specs": [
+        "ae-moe"
+      ],
+      "registryRecordReview": [
+        "researched"
+      ],
+      "registryMappingReview": [
+        "mapped"
+      ],
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
+        "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
+        "https://www.moe.gov.ae/en/guides/Pages/guide-to-academic-certificate-equivalency-for-private-schools2024-2025.aspx"
+      ],
+      "updated": "2026-11-13"
+    },
     {
       "code": "AF",
       "name": "Afghanistan",
@@ -59,13 +102,15 @@
         "af-baccalaureate"
       ],
       "registryRecordReview": [
-        "researched"
+        "mapped"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://moe.gov.af/"
+        "https://moe.gov.af/index.php/en/node/450",
+        "https://moe.gov.af/sites/default/files/2021-04/MoE%20ENGLISH%20Annual%20Progress%20Report1399-2020.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -91,13 +136,14 @@
         "ar-secundaria"
       ],
       "registryRecordReview": [
-        "researched"
+        "mapped"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.argentina.gob.ar/educacion"
+        "https://www.argentina.gob.ar/sites/default/files/evaluacion_educacion_secundaria_argentina_2019.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -116,18 +162,25 @@
         "Year 11",
         "Year 12"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "Senior Secondary Certificate of Education (state/territory)"
+      ],
       "specs": [
         "au-acara"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [],
-      "updated": "2026-11-13"
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://www.australiancurriculum.edu.au/curriculum-information/understand-this-learning-area/mathematics",
+        "https://www.acara.edu.au/curriculum/senior-secondary",
+        "https://www.acaca.edu.au/education/senior-secondary-certificates/"
+      ],
+      "updated": "2026-12-04"
     },
     {
       "code": "BD",
@@ -143,29 +196,24 @@
         "Class 9",
         "Class 10"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "SSC (Secondary School Certificate)"
+      ],
       "specs": [
         "bd-ssc"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://documents1.worldbank.org/curated/en/099090524113159222/pdf/P17920914f1c370071b32417af49f33a784.pdf",
-        "https://research.acer.edu.au/cgi/viewcontent.cgi?article=1075&context=ar_misc",
-        "https://www.unicef.org/bangladesh/en/data-situation-children-bangladesh",
-        "https://api.ipemis.dpe.gov.bd/api/storage/download-file?absoluteFilePath=%2F2024-06-03%2Fcitizen-service%2Fdocument%2F1_1717357816431.pdf&downloadFromTemp=false",
-        "https://www.unicef.org/innocenti/media/9341/file/UNICEF-Innocenti-Child-labour-schooling-report-2024.pdf",
-        "https://publications.aston.ac.uk/id/eprint/47404/1/Copland_Garton_2024_English_as_a_subject_primary_school.pdf",
-        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-banbeis/2026/8/3ad8a7f7-d233-4753-b8cc-7a6f69f4e80e.pdf",
-        "https://nsa.ipemis.dpe.gov.bd/?lang=en_EN",
-        "https://documents1.worldbank.org/curated/en/720311583471084983/pdf/The-Landscape-of-Early-Childhood-Education-in-Bangladesh.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://nctb.cloud/teachers/curriculum/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nctb/2024/12/3ce5065b7a324aee99b1a6343ae31303.pdf"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "BF",
@@ -196,8 +244,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.meb.gov.bf/"
+        "https://www.fasoeducation.bf/espace_enseignants/reforme_curriculaire/curricula_postprimaire/eps/curricula_eps_3e.pdf",
+        "https://fasoeducation.bf/espace-eleves/secondaire/secondaire-general/cours-terminale-generale.html"
       ],
       "updated": "2026-11-13"
     },
@@ -228,8 +278,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.minedu.gob.bo/"
+        "https://www.minedu.gob.bo/files/documentos-normativos/VER/2023/resoluciones/RM_0912-2023000001.pdf",
+        "https://www.minedu.gob.bo/files/publicaciones/minedu/ABC_de_la_Currcula_2023_compressed.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -245,22 +297,29 @@
         "7º ano",
         "8º ano",
         "9º ano",
-        "1º médio",
-        "2º médio",
-        "3º médio"
+        "1ª série (médio)",
+        "2ª série (médio)",
+        "3ª série (médio)"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "Certificado de Ensino Médio"
+      ],
       "specs": [
         "br-enem"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [],
-      "updated": "2026-11-13"
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://www.gov.br/mec/pt-br/cne/base-nacional-comum-curricular-bncc",
+        "https://www.gov.br/mec/pt-br/cne/bncc-2013-ensino-medio",
+        "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inep-lanca-sistema-que-emite-certificado-de-conclusao-do-ensino-medio"
+      ],
+      "updated": "2026-12-04"
     },
     {
       "code": "CA",
@@ -287,8 +346,12 @@
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [],
-      "updated": "2026-11-13"
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://www.cmec.ca/299/Education_in_Canada__An_Overview.html",
+        "https://cmec.ca/769/Updated_Student_Transfer_Guide.html"
+      ],
+      "updated": "2026-12-04"
     },
     {
       "code": "CI",
@@ -319,8 +382,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.men-deco.org/"
+        "https://www.education.gouv.ci/index.php/Reseaux/enseignement",
+        "https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/"
       ],
       "updated": "2026-11-13"
     },
@@ -367,7 +432,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
+        "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
         "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en",
         "https://www.minesec.gov.cm/web/index.php/fr/systeme-educatif/offre-de-formation/sous-systeme-francophone"
       ],
@@ -401,8 +468,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://en.moe.gov.cn/"
+        "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
+        "https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html"
       ],
       "updated": "2026-11-13"
     },
@@ -433,8 +502,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.mineducacion.gov.co/"
+        "https://www.mineducacion.gov.co/portal/micrositios-preescolar-basica-y-media/Evaluacion/Evaluacion-de-estudiantes/397384:Pruebas-saber"
       ],
       "updated": "2026-11-13"
     },
@@ -469,8 +539,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.kmk.org/"
+        "https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/bildungsstandards.html",
+        "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/bildungswege-und-schulabschluesse/gymnasiale-oberstufe-und-abitur.html"
       ],
       "updated": "2026-11-13"
     },
@@ -501,8 +573,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.ministeriodeeducacion.gob.do/"
+        "https://ministeriodeeducacion.gob.do/sobre-nosotros/areas-institucionales/direccion-general-de-curriculo/diseno-curricular"
       ],
       "updated": "2026-11-13"
     },
@@ -533,8 +606,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://educacion.gob.ec/"
+        "https://educacion.gob.ec/bachillerato-general/"
       ],
       "updated": "2026-11-13"
     },
@@ -563,8 +637,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://moe.gov.eg/"
+        "https://moe.gov.eg/en/examination-paper-for-general-education-general-secondary-stage/"
       ],
       "updated": "2026-11-13"
     },
@@ -597,8 +672,11 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.educacionyfp.gob.es/"
+        "https://educagob.educacionfpydeportes.gob.es/ensenanzas/secundaria/informacion-general/organizacion.html",
+        "https://educagob.educacionfpydeportes.gob.es/ensenanzas/bachillerato/informacion-general/organizacion.html",
+        "https://www.educacionfpydeportes.gob.es/biblioteca-central/blog/2024/julio/nueva-prueba-acceso-universidad.html"
       ],
       "updated": "2026-11-13"
     },
@@ -616,7 +694,7 @@
         "Grade 12"
       ],
       "qualifications": [
-        "Ethiopian School Leaving Certificate (ESSLCE)"
+        "Ethiopian General Secondary Education Certificate Examination (EGSECE)"
       ],
       "specs": [
         "et-esslce"
@@ -627,10 +705,12 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.moe.gov.et/"
+        "https://moe.gov.et/storage/Books/Curriculum%20Framework%20for%20Ethiopian%20Education%20(KG%20%E2%80%93%20Grade%2012).pdf",
+        "https://moe.gov.et/resources/files/335/download"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "FR",
@@ -662,8 +742,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.education.gouv.fr/"
+        "https://www.education.gouv.fr/les-programmes-du-college-3203",
+        "https://www.education.gouv.fr/les-programmes-du-lycee-general-et-technologique-9812"
       ],
       "updated": "2026-11-13"
     },
@@ -697,8 +779,11 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives"
+        "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+        "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics",
+        "https://www.gov.uk/national-curriculum"
       ],
       "updated": "2026-11-13"
     },
@@ -717,23 +802,26 @@
         "SHS 2",
         "SHS 3"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "BECE",
+        "WASSCE"
+      ],
       "specs": [
         "gh-wassce"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.unicef.org/ghana/media/8671/file/EDUCATION%20BUDGET%20BRIEF%202025..pdf",
-        "https://www.unicef.org/innocenti/media/13181/file/UNICEF-Innocenti-T4A-Ghana-Report-2026.pdf.pdf",
-        "https://www.unicef.org/innocenti/stories/learning-locked-away",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://nacca.gov.gh/secondary-education-curriculum",
+        "https://waecgh.org/home/bece-school/",
+        "https://waecgh.org/home/wassce-school/"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "GT",
@@ -761,8 +849,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.mineduc.gob.gt/",
+        "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb",
         "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/"
       ],
       "updated": "2026-11-13"
@@ -793,8 +882,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://se.gob.hn/"
+        "https://www.se.gob.hn/media/files/basica/cnb.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -806,10 +896,6 @@
       "profile": "HT.md",
       "routeCount": 1,
       "years": [
-        "7e AF",
-        "6e AF",
-        "5e AF",
-        "4e AF",
         "3e AF",
         "Seconde",
         "Rhéto",
@@ -827,10 +913,11 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.menfp.gouv.ht/"
+        "https://docs.haitidocs.org/menfp-2024-cadre-orientation-curriculaire.pdf"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "ID",
@@ -847,21 +934,23 @@
         "SMA 11",
         "SMA 12"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "SMA ijazah (certificate)"
+      ],
       "specs": [
         "id-merdeka"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/09/pisa-2025-results-volume-i-country-notes_88d1164e/indonesia_20c83120/9c880f8a-en.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://kurikulum.kemendikdasmen.go.id/file/paparan_kurikulum.pdf"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "IE",
@@ -874,22 +963,29 @@
         "1st Year",
         "2nd Year",
         "3rd Year",
-        "4th Year",
+        "Transition Year",
         "5th Year",
         "6th Year"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "Junior Cycle",
+        "Leaving Certificate"
+      ],
       "specs": [
         "ie-junior"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [],
-      "updated": "2026-11-13"
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://www.curriculumonline.ie/junior-cycle",
+        "https://www.curriculumonline.ie/senior-cycle"
+      ],
+      "updated": "2026-12-04"
     },
     {
       "code": "IN",
@@ -919,12 +1015,14 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://asercentre.org/wp-content/uploads/2022/12/ASER-2024-National-findings.pdf",
-        "https://asercentre.org/wp-content/uploads/2022/12/ASER-2024-Final-Report_13_2_24.pdf",
-        "https://wagtail.ruralindiaonline.org/en/library/resource/annual-status-of-education-report-rural-2024/",
+        "https://cbseacademic.nic.in/curriculum_2026.html",
         "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Curriculum_SrSec_2025-26.pdf",
+        "https://cisce.org/icse-publications/",
+        "https://cisce.org/wp-content/uploads/2026/11/ICSE-Year-2027-Examination-Timetable-and-Instructions-to-Candidates.pdf",
+        "https://cisce.org/wp-content/uploads/2026/11/ISC-Year-2027-Examination_Timetable-and-Instructions-to-Candidates.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -955,8 +1053,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://moe.gov.iq/"
+        "https://unesdoc.unesco.org/ark:/48223/pf0000219551",
+        "https://ur.gov.iq/index/show-eservice/50532/10034/cat"
       ],
       "updated": "2026-11-13"
     },
@@ -982,14 +1082,13 @@
         "ir-konkur"
       ],
       "registryRecordReview": [
-        "researched"
+        "mapped"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [
-        "https://www.medu.ir/"
-      ],
+      "sourceNotes": [],
+      "sourceUrls": [],
       "updated": "2026-11-13"
     },
     {
@@ -1023,8 +1122,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.mim.gov.it/"
+        "https://www.mim.gov.it/scuola-secondaria-di-primo-grado",
+        "https://www.mim.gov.it/esame-di-stato-secondo-ciclo"
       ],
       "updated": "2026-11-13"
     },
@@ -1055,8 +1156,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://moe.gov.jo/"
+        "https://moe.gov.jo/en/Education-System-in-Jordan",
+        "https://moe.gov.jo/ar/node/17072"
       ],
       "updated": "2026-11-13"
     },
@@ -1087,8 +1190,11 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.mext.go.jp/en/"
+        "https://www.mext.go.jp/en/policy/education/elsec/title02/detail02/1373859.htm",
+        "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/1373912.html",
+        "https://www.dnc.ac.jp/kyotsu/"
       ],
       "updated": "2026-11-13"
     },
@@ -1105,21 +1211,24 @@
         "Form 3",
         "Form 4"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "KCSE"
+      ],
       "specs": [
         "ke-kcse"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://documents1.worldbank.org/curated/en/099062624142031212/pdf/P179209-3009ffa4-8e8c-4f7f-ac89-97ddf60aebe9.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://www.knec.ac.ke/services/school-exams/k-c-s-e/",
+        "https://www.knec.ac.ke/wp-content/uploads/2026/06/GUIDELINES-ON-ADMINISTRATION-OF-THE-2026-KCSE-QUALIFYING-TEST.pdf"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "KH",
@@ -1148,8 +1257,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.moeys.gov.kh/"
+        "https://moeys.gov.kh/storage/uploads/documents/65bcc1a4d6ae8.pdf",
+        "https://oer.moeys.gov.kh/2015/10/curricula-upper-secondary-education.html"
       ],
       "updated": "2026-11-13"
     },
@@ -1180,8 +1291,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.moe.go.kr/"
+        "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404&opType=N&s=moe&statusYN=W",
+        "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105756&lev=0&m=020402&s=moe"
       ],
       "updated": "2026-11-13"
     },
@@ -1211,8 +1324,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.gov.kz/memleket/entities/edu"
+        "https://www.gov.kz/article/128171?lang=en",
+        "https://www.gov.kz/org/kdso/documents/details/348275?lang=ru"
       ],
       "updated": "2026-11-13"
     },
@@ -1244,8 +1359,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.moes.gov.la/"
+        "https://deqa.edu.la/en/portfolio/lnc_upper_secondary/"
       ],
       "updated": "2026-11-13"
     },
@@ -1276,8 +1392,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.mehe.gov.lb/"
+        "https://www.crdp.org/sites/default/files/2021-09/National%20Student%20Learning%20Assessment%20Framework%20%28NSLAF%29.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -1312,8 +1429,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://moe.gov.lk/"
+        "https://moe.gov.lk/wp-content/uploads/2026/10/Revised-National-Curriculum-Framework-for-General-Education-in-Sri-Lanka-English.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -1341,13 +1459,17 @@
         "ma-bac"
       ],
       "registryRecordReview": [
-        "researched"
+        "mapped"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [
+        "The ministry's education-system page and official documents library support the cycle structure, but no standalone secondary subject syllabus or awarding-body document is readable; the curriculum claim is limited to structure."
+      ],
       "sourceUrls": [
-        "https://www.men.gov.ma/"
+        "https://www.men.gov.ma/fr/%C3%A9ducation-nationale",
+        "https://www.men.gov.ma/fr/documents-officiels"
       ],
       "updated": "2026-11-13"
     },
@@ -1380,8 +1502,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.education.gouv.ml/"
+        "https://dg-enseignementsup.ml/wp-content/uploads/2022/09/mali-prodec2_2019-2028-2.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -1410,8 +1533,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.moe.gov.mm/"
+        "https://www.moe.gov.mm/en/content/national-qualifications-framework-nqf",
+        "https://www.moe.gov.mm/sites/default/files/29122020_Basic_Education_Draft_NESP_2021-2030.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -1443,8 +1568,11 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://meds.gov.mn/"
+        "https://moe.gov.mn/curriculum-suuri",
+        "https://moe.gov.mn/curriculum-buren-dund",
+        "https://eec.mn/pages/esh-2026-manual"
       ],
       "updated": "2026-11-13"
     },
@@ -1473,11 +1601,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.unicef.org/malawi/media/11756/file/2024-25%20Education_Brief_Final.pdf.pdf",
-        "https://publications.aston.ac.uk/id/eprint/47404/1/Copland_Garton_2024_English_as_a_subject_primary_school.pdf",
-        "https://www.globalpartnership.org/node/document/download?file=document%2Ffile%2F2024-10-malawi-partnership-compact.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://mie.edu.mw/download/curriculum-and-assessment-framework-for-schools-and-colleges-in-malawi-july-2025/"
       ],
       "updated": "2026-11-13"
     },
@@ -1493,18 +1619,25 @@
         "2º",
         "3º"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "Certificado de Educación Secundaria"
+      ],
       "specs": [
         "mx-sep"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [],
-      "updated": "2026-11-13"
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%206-2025.pdf",
+        "https://www.gob.mx/sep/acciones-y-programas/secundaria-programas-de-estudio",
+        "https://dgair.sep.gob.mx/ce/certificados_certificaciones"
+      ],
+      "updated": "2026-12-04"
     },
     {
       "code": "NE",
@@ -1535,8 +1668,11 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.education.gouv.ne/"
+        "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~2.PDF",
+        "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~1.PDF",
+        "https://portail.education.gouv.ne/wp-content/uploads/2026/10/Document-de-Programmation-pluriannuelle-des-depenses-DPPD-2023-2025.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -1555,22 +1691,26 @@
         "SSS 2",
         "SSS 3"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "BECE",
+        "WASSCE/SSCE"
+      ],
       "specs": [
         "ng-waec"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.unicef.org/nigeria/media/14381/file/Nigeria%20SitAn%202024%20Report_pdf.pdf.pdf",
-        "https://www.unicef.org/nigeria/media/10591/file/State-of-Nigerias-Children_Summary-of-the-2024-Updated-SitAn.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://www.nerdc.gov.ng/content_manager/curriculum.html",
+        "https://nerdc.gov.ng/content_manager/new_senior_curriculum_home.html",
+        "https://waecnigeria.org/node/102"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "NI",
@@ -1598,8 +1738,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.mined.gob.ni/"
+        "https://www.mined.gob.ni/educacion-secundaria"
       ],
       "updated": "2026-11-13"
     },
@@ -1631,11 +1772,11 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://giwmscdnone.gov.np/media/pdf_upload/NASA%20Grade%205%20report%20final%20with%20attached%20cover_gn5yh7u.pdf",
-        "https://open.unicef.org/download-pdf?country-name=Nepal&year=2024",
-        "https://www.unicef.org/nepal/media/21421/file/20240416Understanding%20the%20Impact%20of%20Languages%20and%20Language%20Policies%20on%20Children's%20Learning%20Outcomes%20in%20Nepal%20English%20version%20Final_PDF%20Print.pdf.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://moecdc.gov.np/content/199/secondary-education-course-2079-class-9-10-part/",
+        "https://moecdc.gov.np/content/421/secondary-education-course--2078-grade-11-and",
+        "https://neb.gov.np/neb-notice-file/Notices-202610011512454018.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -1665,8 +1806,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.gob.pe/minedu"
+        "https://www.minedu.gob.pe/curriculo",
+        "https://www.gob.pe/institucion/minedu/informes-publicaciones/6791708-programa-curricular-de-educacion-secundaria"
       ],
       "updated": "2026-11-13"
     },
@@ -1685,23 +1828,24 @@
         "Grade 11",
         "Grade 12"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "Junior High School Certificate",
+        "Senior High School Diploma"
+      ],
       "specs": [
         "ph-deped"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://documents1.worldbank.org/curated/en/099110424010085064/pdf/P50399112f46b90218eff15af37de4ba38.pdf",
-        "https://www.worldbank.org/en/news/press-release/2026/04/03/world-bank-backs-better-learning-for-21-million-filipino-students",
-        "https://www.deped.gov.ph/wp-content/uploads/DO_s2025_020r_8.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://www.deped.gov.ph/wp-content/uploads/2019/08/DO_s2019_021.pdf"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "PK",
@@ -1711,29 +1855,27 @@
       "profile": "PK.md",
       "routeCount": 1,
       "years": [
-        "Class 6",
-        "Class 7",
-        "Class 8",
         "Class 9",
         "Class 10"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "SSC/Matric"
+      ],
       "specs": [
         "pk-matric"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://pie.gov.pk/SiteImage/Publication/PES%202024.pdf",
-        "https://aserpakistan.org/document/2025/aser_national_2025.pdf",
-        "https://www.unicef.org/pakistan/education",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://www.fbise.edu.pk/syllabus.php",
+        "https://www.fbise.edu.pk/Syllabus/Scheme-of-Studies-SSC.pdf"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "PL",
@@ -1764,8 +1906,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.gov.pl/web/edukacja"
+        "https://cke.gov.pl/egzamin-osmoklasisty/o-egzaminie",
+        "https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/o-egzaminie/"
       ],
       "updated": "2026-11-13"
     },
@@ -1798,11 +1942,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.mineduc.gov.rw/fileadmin/user_upload/Mineduc/Publications/PLANS/Education_Sector_Strategic_Plan/The_Education_Sector_Strategic_Plan__ESSP__2024-2029.pdf",
-        "https://www.mineduc.gov.rw/fileadmin/user_upload/Mineduc/Publications/EDUCATION_POLICIES/Updated_Version_of_Foundational_Learning_Strategy_August_2024_Final.pdf",
-        "https://www.unicef.org/rwanda/media/5346/file/UNICEF%20Rwanda.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Ressources/Assessment_Standards_and_Guidelines/2025-2026_End_of_Term_II_Assessment_Standards_P1_-_S6_GE_PE_TSS/O_L_AS_Term_II_2025-2026_V2_Signed.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -1830,8 +1972,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://moe.gov.sd/"
+        "https://gmoe.gov.sd/?page_id=134"
       ],
       "updated": "2026-11-13"
     },
@@ -1864,8 +2007,11 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.education.gouv.sn/"
+        "https://www.education.sn/organisation/direction-de-lenseignement-moyen-secondaire-general-demsg",
+        "https://education.sn/posts/message-du-ministre-de-leducation-nationale-du-senegal-aux-candidats-du-bfem",
+        "https://officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -1889,14 +2035,13 @@
         "so-form-4"
       ],
       "registryRecordReview": [
-        "researched"
+        "mapped"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [
-        "https://moe.gov.so/"
-      ],
+      "sourceNotes": [],
+      "sourceUrls": [],
       "updated": "2026-11-13"
     },
     {
@@ -1925,8 +2070,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.mined.gob.sv/"
+        "https://www.mined.gob.sv/programas-de-estudio"
       ],
       "updated": "2026-11-13"
     },
@@ -1957,8 +2103,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://moe.gov.sy/"
+        "https://curricula.moed.gov.sy/classes/",
+        "https://moed.gov.sy/decisions/237"
       ],
       "updated": "2026-11-13"
     },
@@ -1992,8 +2140,13 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.meb.gov.tr/"
+        "https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim",
+        "https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik%20%285-8%29%20D%C3%96P.pdf",
+        "https://tut.meb.gov.tr/meb_iys_dosyalar/2025_03/07084037_mebortaogretimkurumlariyonetmeligi.pdf",
+        "https://www.osym.gov.tr/SinavGrubu/Index/2",
+        "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_08/6a72dd74c263a920303943_lgs_2026_yerlestirme_raporu_kamuoyu_0508.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -2010,22 +2163,24 @@
         "Form 3",
         "Form 4"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "CSEE"
+      ],
       "specs": [
         "tz-csee"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://documents1.worldbank.org/curated/en/099092523030514417/pdf/P1796070183df100c082d702966387de2ed.pdf",
-        "https://necta.go.tz/webroot/uploads/news/FTLE_2025.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://www.tie.go.tz/uploads/documents/sw-1727256902-MATHEMATICS%20SYLLABUS%20-%20O%20level%20final.pdf",
+        "https://www.necta.go.tz/pages/csee"
       ],
-      "updated": "2026-11-13"
+      "updated": "2026-12-04"
     },
     {
       "code": "UA",
@@ -2049,14 +2204,13 @@
         "ua-nmt"
       ],
       "registryRecordReview": [
-        "researched"
+        "mapped"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [
-        "https://mon.gov.ua/"
-      ],
+      "sourceNotes": [],
+      "sourceUrls": [],
       "updated": "2026-11-13"
     },
     {
@@ -2072,18 +2226,24 @@
         "S3",
         "S4"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "UCE"
+      ],
       "specs": [
         "ug-uce"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [],
-      "updated": "2026-11-13"
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://ncdc.go.ug/wp-content/uploads/2024/03/Curriculum_Framework.pdf",
+        "https://uneb.ac.ug/abridged-curricula-from-ncdc-lower-secondary/"
+      ],
+      "updated": "2026-12-04"
     },
     {
       "code": "US",
@@ -2113,8 +2273,13 @@
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [],
-      "updated": "2026-11-13"
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://www.corestandards.org/Math/",
+        "https://apstudents.collegeboard.org/courses/ap-calculus-ab",
+        "https://satsuite.collegeboard.org/sat/whats-on-the-test"
+      ],
+      "updated": "2026-12-04"
     },
     {
       "code": "UZ",
@@ -2144,8 +2309,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://uzedu.uz/"
+        "https://api-portal.gov.uz/uploads/9/2025/04/16/dbdbf4af-e05f-82e0-27b1-db3c23c88c6a_media_.pdf",
+        "https://api-portal.gov.uz/uploads/9/2026/04/16/86b4035d-0e4e-a916-90bf-150813039b2a_media_.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -2177,8 +2344,10 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://moet.gov.vn/"
+        "https://moet.gov.vn/upload/2007219/20250814/ddba4a78cfcdd6c1f6f6715b19777b51chuong-trinh-tong-the-ctgdpt-2018.pdf",
+        "https://vqa.moet.gov.vn/uploads/news/2024_12/final-quy-che-thi-tot-nghiep-thpt.pdf"
       ],
       "updated": "2026-11-13"
     },
@@ -2204,14 +2373,13 @@
         "ye-general-secondary"
       ],
       "registryRecordReview": [
-        "researched"
+        "mapped"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [
-        "https://moe.gov.ye/"
-      ],
+      "sourceNotes": [],
+      "sourceUrls": [],
       "updated": "2026-11-13"
     },
     {
@@ -2228,18 +2396,24 @@
         "Grade 11",
         "Grade 12"
       ],
-      "qualifications": [],
+      "qualifications": [
+        "National Senior Certificate (NSC)"
+      ],
       "specs": [
         "za-nsc"
       ],
       "registryRecordReview": [
-        "mapped"
+        "researched"
       ],
       "registryMappingReview": [
         "mapped"
       ],
-      "sourceUrls": [],
-      "updated": "2026-11-13"
+      "sourceNotes": [],
+      "sourceUrls": [
+        "https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICS%20_%20GR%2010-12%20_%20Web_1133.pdf",
+        "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFET.aspx"
+      ],
+      "updated": "2026-12-04"
     },
     {
       "code": "ZM",
@@ -2262,14 +2436,15 @@
         "zm-school-certificate"
       ],
       "registryRecordReview": [
-        "researched"
+        "mapped"
       ],
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.unicef.org/innocenti/media/7891/file/UNICEF-Innocenti-DMS-Zambia-Report-2024.pdf.pdf",
-        "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups"
+        "https://library.cdcrepository.info/general-resource.php?id=1",
+        "https://www.exams-council.org.zm/grade-12/"
       ],
       "updated": "2026-11-13"
     },
@@ -2302,8 +2477,9 @@
       "registryMappingReview": [
         "mapped"
       ],
+      "sourceNotes": [],
       "sourceUrls": [
-        "https://www.zimsec.co.zw/"
+        "https://www5.zimsec.co.zw/syllabi/"
       ],
       "updated": "2026-11-13"
     }

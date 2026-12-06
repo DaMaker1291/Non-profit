@@ -30,19 +30,21 @@
 // measurement.
 // ─────────────────────────────────────────────────────────────────────────────
 import Link from "next/link";
-import { use } from "react";
-import { useI18n, useProfile } from "@/lib/client";
+import { use, useEffect, useState } from "react";
+import { loadLocalProfileId, useI18n, useProfile, useRecordedRevision } from "@/lib/client";
 import { bySubject } from "@/lib/genome";
 import { planFor } from "@/lib/lesson-plans";
 import { chooseSubjectStart } from "@/lib/subject-start";
 import { ctitle, cblurb } from "@/lib/content-i18n";
 import { proofLabelKey } from "@/lib/proof";
 import { conceptStanding, demonstratedLabelKey } from "@/lib/learner-model";
-import { decideOne, decisionContextFrom } from "@/lib/decision";
+import { canonicalNext } from "@/lib/next-action";
 import { coverageOf, courseGaps, resolveCourse, specForProfile } from "@/lib/specifications";
-import { dimensionFor } from "@/lib/evidence-view";
+import { dimensionFor, loadLedger, type LedgerFetch } from "@/lib/evidence-view";
+import { hasRecordedWorkInSubject } from "@/lib/learner-work";
 import { bandKey } from "@/components/dims";
 import { SubjectTheoryMap } from "@/components/subject-theory-map";
+import NextStep from "@/components/next-step";
 import { fill } from "@/lib/i18n";
 import type { SubjectId } from "@/lib/types";
 
@@ -50,11 +52,35 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
   const { subject: raw } = use(params);
   const { t, lang } = useI18n();
   const { state } = useProfile();
+  const recorded = useRecordedRevision();
+  const [ledger, setLedger] = useState<LedgerFetch | null>(null);
   const subject = (["maths", "physics", "chemistry", "biology", "computing"] as SubjectId[]).includes(raw as SubjectId)
     ? (raw as SubjectId)
     : "maths";
   const label = t(`subj.${subject}`);
   const p = state?.profile;
+
+  // THE LEDGER IS PART OF THIS PAGE'S EVIDENCE. The profile projection is the
+  // fast path, but a just-recorded answer can be in the ledger before it is
+  // folded into `progress`; treating that learner as unplaced would offer a
+  // starting-point check they have already begun. Re-read on every confirmed
+  // recording, through the same signal the rest of the app uses.
+  useEffect(() => {
+    const pid = loadLocalProfileId();
+    if (!pid) return;
+    let live = true;
+    loadLedger(pid).then((l) => { if (live) setLedger(l); }).catch(() => { /* no ledger is the honest fallback */ });
+    return () => { live = false; };
+  }, [recorded]);
+  const ledgerHasSubject = ledger?.events.some((event) => event.subject === subject) ?? false;
+  // "We have not measured you" and "here is your next step" are different
+  // claims. A learner with no recorded work gets the course's opening lesson,
+  // honestly labelled as the beginning — never as a personal recommendation,
+  // which would imply a judgement no evidence supports.
+  // EVIDENCE IS SUBJECT-SCOPED. A maths-only learner who adds physics has not
+  // been measured in physics; this page must not call the first physics concept
+  // "your next step" on the strength of a maths record.
+  const noEvidence = !hasRecordedWorkInSubject(state, subject) && !ledgerHasSubject;
 
   // The WHOLE subject, as the genome defines it. This is the platform's list,
   // not the learner's course, so it is never the thing the header counts.
@@ -96,13 +122,13 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
   const outside = inIds ? all.filter((c) => !inIds.has(c.id)) : [];
 
   // WHICH IDEA "YOU ARE HERE" IS — not the first row, and not a guess. It is the
-  // concept the ONE decision door points at, so this list and the card on Home
-  // cannot name two different next actions. The ledger is not loaded on this
-  // screen, so the decision's BASIS is `unknown`; the CHOICE of work never
-  // depends on it (lib/decision#decisionContextFrom).
-  const currentId = state
-    ? decideOne(decisionContextFrom(state, null), { tt: t, title: (id) => ctitle(lang, id) })?.conceptId ?? null
+  // concept the ONE canonical action points at FOR THIS SUBJECT, so this list,
+  // Home and the lesson result cannot name different next actions. The ledger
+  // is supplied so a just-recorded answer counts before the model catches up.
+  const canonical = state
+    ? canonicalNext(state, ledger, { tt: t, title: (id) => ctitle(lang, id), subject })
     : null;
+  const currentId = canonical?.action.conceptId ?? null;
 
   // THE PAGE'S ACTION MUST STAY INSIDE THIS COURSE.
   //
@@ -135,7 +161,11 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
     const s = state ? conceptStanding(state, c.id) : null;
     const pr = state?.progress[c.id];
     const mark = s?.mark === "done" ? "✓" : s?.mark === "underway" ? "◐" : "○";
-    const here = !!s && currentId === c.id;
+    // ONE DECISION, ONE MARKER. `currentId` is the global engine's choice and
+    // can point outside this course; `startId` is that hint after the subject
+    // scoper. Marking `here` from the first while marking `recommended` from the
+    // second let a fallback page show no row as "here" at all.
+    const here = !!s && startId === c.id;
     const plan = planFor(c.id);
     const hasPlan = Boolean(plan);
     const recommended = startId === c.id;
@@ -188,7 +218,11 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
                 `learn.lesson`, authored in all fifteen dictionaries. A plain
                 chip, never `good`: the colour means demonstrated, and a lesson
                 that exists is not evidence that anything was learned. */}
-            {recommended && <span className="chip start-chip">{t("plan.start")}</span>}
+            {/* "Start" is only true of a learner who has not started. With
+                evidence the highlighted row is the NEXT idea, and calling it a
+                start re-created the tester's "why is it sending me back to the
+                beginning?" reaction on a page that already knew better. */}
+            {recommended && <span className="chip start-chip">{noEvidence ? t("plan.start") : t("learn.next")}</span>}
             {hasPlan && (
               <span className="chip" title={reviewNote} aria-label={`${t("learn.lesson")} — ${reviewNote}`}>
                 {t("learn.lesson")}
@@ -230,11 +264,11 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
             title's line; the counts belong under it. */}
         <div className="page-title-row">
           <h1>{label}</h1>
-          {startId && (
-            <Link href={`/learn/${subject}/${startId}`} className="btn subject-next">
-              {t("next.start")}: {ctitle(lang, startId)} →
-            </Link>
-          )}
+          {/* ONE PRIMARY ACTION, and it is the canonical card below. This
+              header used to render a second button to the same concept — for
+              both measured and unmeasured learners — so a page that had one
+              recommendation still showed two calls to action. The card owns
+              the reason; the title row keeps the title. */}
         </div>
         {/* WHAT THE LIST ADDS UP TO, before the list: how much of the course has
             been measured. Without this the page opened with 55 rows of identical
@@ -262,10 +296,13 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
                 ("55 concepts · Take a diagnostic →"), so the same number was
                 printed twice in three lines and neither copy was the one the
                 learner could act on. It carries the action only. */}
-            <p className="small muted" style={{ margin: "8px 0 0" }}>
-              <Link href={`/diagnostic/${subject}`}>{t("dash.diagnose")} →</Link>{" "}
-              {t("state.needsDiagnostic")}
-            </p>
+            {/* ONLY WHILE IT IS TRUE. This said "Before we recommend work, we
+                need to see what you already know" on the page that was, three
+                lines below, recommending exactly one piece of work. A learner
+                with a record has already been measured enough to recommend
+                from; a diagnostic stays available, but it is not a precondition
+                and must not be dressed as one. */}
+
           </div>
         </div>
       </div>
@@ -295,24 +332,25 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
         </p>
       )}
 
-      {/* THE FIRST LESSON IS VISIBLE, NAMED AND EXPLAINED. The stage holding
-          `startId` is opened below; this card says which idea it is, what it
-          teaches, and opens it, so a first-time learner does not have to infer
-          a starting point from the first row of a collapsed stage. */}
-      {startId ? (
-        <section className="subject-start-card">
-          <div>
-            <p className="eyebrow">{t("subject.recommended")}</p>
-            <h2>{ctitle(lang, startId)}</h2>
-            <p>{cblurb(lang, startId)}</p>
-          </div>
-          <Link href={`/learn/${subject}/${startId}`} className="btn">
-            {t("next.start")} →
-          </Link>
-        </section>
-      ) : (
+      {/* ONE CANONICAL CARD, measured or not. It is the same component Home
+          renders, with the same subject-filtered decision and the same ledger,
+          so this page cannot invent a second next step beside it. The card also
+          asks for a missing course choice rather than recommending on top of a
+          course nobody picked. */}
+      {state ? <NextStep state={state} ledger={ledger} subject={subject} /> : (
+        <p className="small muted subject-start-empty">{t("curr.noProfile")}</p>
+      )}
+      {/* THE MESSAGE IS ABOUT A MISSING LESSON, NOT A MISSING RECOMMENDATION.
+          It was gated on `!canonical`, and `canonicalNext` returns null when a
+          subject has some evidence but no non-placement action — exactly the
+          state of a learner who answered one diagnostic question and left. A
+          first-time Grade 10 learner therefore read "No complete lesson is
+          available in this course yet" directly above Fractions and Decimals,
+          each carrying a "Lesson" chip. `startId` is the chooser's answer about
+          teachable lessons; when it exists, that sentence is false. */}
+      {p && !startId && (
         <p className="small muted subject-start-empty">
-          {active ? t("subject.startUnavailable") : p ? t("curr.unmapped") : t("curr.noProfile")}
+          {active ? t("subject.startUnavailable") : t("curr.unmapped")}
         </p>
       )}
 

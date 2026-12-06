@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 /**
  * THE SUBJECT LANDING PAGES (`/learn/maths`, `/learn/biology`, …).
  *
  * Same reason as the concept layout beside it: the page is a client component,
- * so without this file every subject inherits the site title. These are the
- * second-most valuable pages to a search engine after the concepts, because
- * "GCSE maths practice" is a shorter, more common query than any single concept.
+ * so without this file every subject inherits the site title. The route is
+ * `onboarded` in the access contract, so an anonymous crawler is redirected to
+ * /curriculum; it is kept out of the index rather than advertised as a page a
+ * visitor can open. The public `/try/<concept>` pages carry that search intent.
  *
  * The label is a plain map rather than `t("subj.maths")`: metadata is rendered
  * outside the request's language context, and a title that silently fell back to
  * a raw key would be worse than an English one.
  */
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openmind-ew2i.onrender.com").replace(/\/+$/, "");
-
 const SUBJECTS: Record<string, { name: string; blurb: string }> = {
   maths: {
     name: "Maths",
@@ -47,16 +47,12 @@ export async function generateMetadata(
     return { title: "Subject not found", robots: { index: false, follow: false } };
   }
 
-  const title = `${found.name} — free lessons and adaptive practice`;
-  const description = `${found.blurb} Free, server-marked practice with a diagnostic that finds the gap rather than the score.`;
-  const path = `/learn/${subject}`;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: path },
-    openGraph: { type: "website", title, description, url: `${SITE_URL}${path}` },
-  };
+  return pageMetadata({
+    title: `${found.name} — free lessons and adaptive practice`,
+    description: `${found.blurb} Free, server-marked practice with a diagnostic that finds the gap rather than the score.`,
+    path: `/learn/${subject}`,
+    noIndex: true,
+  });
 }
 
 export default function SubjectLayout({ children }: { children: React.ReactNode }) {

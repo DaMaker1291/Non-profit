@@ -86,6 +86,9 @@ export interface TableCellSpec {
   given?: string;
   /** The truth for an editable cell. */
   answer?: number;
+  /** CLIENT VIEW ONLY. Preserves whether the cell is editable after `answer`
+   *  has been removed from the payload. */
+  editable?: boolean;
   /** Other printed forms that are the same answer. */
   accepted?: string[];
   tolerance?: NumericTolerance;

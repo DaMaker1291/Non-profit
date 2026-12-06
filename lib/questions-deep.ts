@@ -569,9 +569,9 @@ export const DATA_DEEP: Record<string, DeepGen> = {
     return {
       prompt: `Folding a sheet of paper in half doubles its thickness each time.\n· 0 folds: ${t0} mm\n· 1 fold: ${t0 * 2} mm\n· 2 folds: ${t0 * 4} mm\nAfter ${n} folds, the thickness is how many times the thickness with no folds?`,
       correct,
-      wrongs: pickDistinct(correct, [n * 2, n * n, Math.pow(2, n - 1), Math.pow(2, n) + 2]),
+      wrongs: pickDistinct(correct, [Math.pow(2, n + 1), n * n, n * 2, Math.pow(2, n - 1), Math.pow(2, n) + 2]),
       tags: [],
-      explanation: `Each fold DOUBLES the thickness, so after ${n} folds it has doubled ${n} times: 2^${n} = ${mult} times. That is exponential: ${n} lots of 2 (${n * 2}) is a straight line and ${n}² (${n * n}) is a square, and both grow far more slowly than doubling.`,
+      explanation: `Each fold DOUBLES the thickness, so after ${n} folds it has doubled ${n} times: 2^${n} = ${mult} times. That is exponential: ${n} lots of 2 (${n * 2}) is a straight line and ${n}² (${n * n}) is a square, and both grow far more slowly than doubling. One fold too many would be 2^${n + 1} = ${Math.pow(2, n + 1)}, not ${mult}.`,
       difficulty: 0.75 + r.next() * 0.05,
     };
   },
@@ -4084,18 +4084,33 @@ export const DEEP_GENS: Record<string, DeepGen> = {
         difficulty: 0.65,
       };
     }
-    // Ranks 1 and 4 on these two rows — see the comment on the first table.
+    // The shuffled pools keep the key's length and digit rank from being fixed
+    // draw to draw; measure the served item, not this family's rows.
     const rows: Array<[string, string, string[]]> = [
-      // key = longest (rank 1)
-      ["Earth 9.8 N/kg, Moon 1.6 N/kg, Mars 3.7 N/kg. A 70 kg astronaut visits each.", "686 N on Earth, 112 N on the Moon, 259 N on Mars — mass stays 70 kg",
-        ["Weight is the same everywhere, and only the mass changes with the field",
-          "The mass drops on the Moon to about 11 kg, matching the weaker pull",
-          "Weight is 70 N on each body — newtons equal kilograms"]],
-      // key = shortest (rank 4)
-      ["A planet where the same object weighs 2× its Earth weight.", "The field is 19.6 N/kg — double Earth's, so free fall doubles too",
-        ["The planet's mass must be exactly double Earth's — field scales only with mass",
-          "The object's mass doubled on landing — mass follows the local field strength",
-          "Free fall there is slower because a heavier weight means more inertia to overcome"]],
+      ["Earth 9.8 N/kg, Moon 1.6 N/kg, Mars 3.7 N/kg. A 70 kg astronaut visits each.", "The weight is 686 N on Earth, 112 N on the Moon and 259 N on Mars — mass is unchanged",
+        r.shuffle([
+          "Weight is 70 N on Earth, 70 N on the Moon and 70 N on Mars; the 70 kg mass makes no difference",
+          "The 70 kg mass falls to 11 kg on the Moon and 26 kg on Mars, so the weight falls to 17.6 N and 96.2 N there",
+          "Weight is the same 70 N everywhere; the 686 N figure is the astronaut's mass in newtons",
+          "Mass is 70 kg on Earth, 11 kg on the Moon and 26 kg on Mars, while weight stays 686 N everywhere",
+          "Weight is 70 N on Earth and 112 N on the Moon, and the 70 kg mass becomes 26 kg on Mars",
+          "Weight stays 70 N everywhere, because the 70 kg mass is unchanged and weight is the mass",
+          "Weight is 686 N everywhere; the 70 kg mass and the 686 N reading are the same quantity",
+          "Weight is 70 N everywhere because the field never changes with location",
+          "Mass equals weight, so the 70 kg astronaut is 686 N on every world",
+          "The field is 9.8 N/kg everywhere, so the weight is always 686 N",
+          "If the 70 kg mass becomes 11 kg on the Moon and 26 kg on Mars, the 686 N and 112 N readings fall too",
+        ])],
+      ["A planet where the same object weighs 2× its Earth weight.", "The field is 19.6 N/kg — double Earth's 9.8 N/kg, so free fall doubles too",
+        r.shuffle([
+          "The planet's mass must be exactly 1.194 × 10²⁵ kg — double Earth's 5.97 × 10²⁴ kg — field scales only with mass",
+          "The object's mass doubles on landing to 140 kg, because mass follows the local 19.6 N/kg field",
+          "Free fall there is slower because the heavier 19.6 N weight gives more inertia to overcome",
+          "The 19.6 N/kg field comes from the 1.194 × 10²⁵ kg planet, so 70 kg becomes 140 kg there",
+          "The field is 9.8 N/kg there too, because 1.194 × 10²⁵ kg is twice Earth's mass",
+          "The field stays 9.8 N/kg, so free fall is unchanged",
+          "Weight is 140 N because the object's 70 kg mass doubles",
+        ])],
     ];
     const [obs, answer, wrong] = rows[r.int(0, rows.length - 1)];
     return {
@@ -5268,11 +5283,13 @@ export const DEEP_GENS: Record<string, DeepGen> = {
       return {
         prompt: `In triangle ABC, sides b = ${b} and c-adjacent a = ${a} enclose an angle of 60°. Find the third side a-side (the side opposite the 60° angle) to 2 decimal places.`,
         correct: `√${c2} ≈ ${c} — cosine rule with cos 60° = 0.5: x² = ${a}² + ${b}² − ${a}×${b}`,
-        wrongs: pickDistinct(`√${c2} ≈ ${c} — cosine rule with cos 60° = 0.5: x² = ${a}² + ${b}² − ${a}×${b}`, [
-          `√${a * a + b * b} ≈ ${deepNum(Math.sqrt(a * a + b * b), 2)} — the cos 60° term was dropped (that is Pythagoras, valid only at 90°)`,
-          `√${a * a + b * b + a * b} ≈ ${deepNum(Math.sqrt(a * a + b * b + a * b), 2)} — the cos term was added`,
-          `${a + b} — the sides were added directly`,
-        ]),
+        wrongs: pickDistinct(`√${c2} ≈ ${c} — cosine rule with cos 60° = 0.5: x² = ${a}² + ${b}² − ${a}×${b}`, r.shuffle([
+          `√${a * a + b * b} ≈ ${deepNum(Math.sqrt(a * a + b * b), 2)} — ${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}, but the 60° term was dropped (Pythagoras is valid only at 90°)`,
+          `√${a * a + b * b + a * b} ≈ ${deepNum(Math.sqrt(a * a + b * b + a * b), 2)} — ${a * a} + ${b * b} + ${a}×${b} = ${a * a + b * b + a * b}, so the cos term was added instead of subtracted`,
+          `${a + b} — the sides added directly (${a} + ${b} = ${a + b}); the third side is not the sum`,
+          `√${a * a + b * b} ≈ ${deepNum(Math.sqrt(a * a + b * b), 2)} — use Pythagoras and drop the 60° term`,
+          `${a + b} — add the two given sides to get the third side`,
+        ])),
         tags: [],
         explanation: `√${c2} ≈ ${c}. With the angle BETWEEN the two known sides, the cosine rule is the only instrument: x² = a² + b² − 2ab·cos(60°), and 2·cos 60° = 1 makes the cross-term exactly ${a}×${b}. At 90° the term vanishes — that is Pythagoras as a special case, not a rival rule.`,
         difficulty: 0.68,
@@ -5700,6 +5717,52 @@ export const DEEP_GENS: Record<string, DeepGen> = {
       const m = total % 60;
       return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
     };
+    // ── BAND 5: THE FACTORISATION ITSELF ─────────────────────────────────────
+    // The HCF/LCM items below ask a learner to CHOOSE a method over two numbers
+    // that sit in a times table; a GCSE Higher or IB HL course asks for the
+    // product of prime factors in index form, which is the skill the rest of the
+    // topic is built on. It is band 5 because the method — divide out each prime
+    // until it stops dividing, then record the exponent — cannot be guessed from
+    // the options: every wrong option IS a valid product of primes, just for a
+    // different number, so the only way to choose is to divide out the target.
+    if (r.next() < 0.34) {
+      const target = r.pick([360, 504, 720] as const);
+      const factorize = (n: number): Array<[number, number]> => {
+        const out: Array<[number, number]> = [];
+        let rest = n;
+        for (let p = 2; p * p <= rest; p++) {
+          let e = 0;
+          while (rest % p === 0) { rest /= p; e++; }
+          if (e) out.push([p, e]);
+        }
+        if (rest > 1) out.push([rest, 1]);
+        return out;
+      };
+      const sup = "²³⁴⁵⁶⁷⁸⁹";
+      const primeForm = (list: Array<[number, number]>): string =>
+        list.map(([p, e]) => `${p}${e > 1 ? sup[e - 2] : ""}`).join(" × ");
+      const factors = factorize(target);
+      const correct = primeForm(factors);
+      // EVERY distractor loses exactly one prime from the key. That is the
+      // mistake this item exists to catch: a learner who stops dividing early
+      // writes the factorisation of a SMALLER number, and multiplying the option
+      // back out is what exposes it.
+      const lost = factors.map(([,], i) =>
+        primeForm(factors.flatMap(([q, f], j): Array<[number, number]> => {
+          if (j !== i) return [[q, f]];
+          return f > 1 ? [[q, f - 1]] : [];
+        })),
+      );
+      const primes = factors.flatMap(([p, e]) => Array.from({ length: e }, () => p));
+      return {
+        prompt: `Write ${target} as a product of its prime factors in index form.`,
+        correct,
+        wrongs: pickDistinct(correct, lost),
+        tags: [],
+        explanation: `${target} = ${correct}. Dividing ${target} by each prime in turn — ${primes.join(", ")} — reaches 1 with no remainder: ${target} ÷ ${primes.join(" ÷ ")} = 1. That is what proves the list is complete. Each wrong option has lost one factor, so multiplying it back gives a smaller number than ${target}; a prime factorisation must multiply back to the number it describes, whatever order the primes are written in.`,
+        difficulty: 0.82 + r.next() * 0.08,
+      };
+    }
     if (r.next() < 0.5) {
       const [red, blue] = r.pick([[48, 60], [36, 48], [24, 36], [60, 84]] as const);
       const h = gcd(red, blue);

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AUTHORED_LESSONS } from "@/lib/lessons/authored";
@@ -6,8 +7,23 @@ import { SUBJECT_IDS } from "@/lib/subjects";
 import { worksheetFor } from "@/lib/lesson-print";
 import { WorksheetSheet } from "@/components/print-sheet";
 import { PrintButton } from "@/components/print-button";
+import { pageMetadata } from "@/lib/seo";
 
 const NAMES: Record<string, string> = { maths: "Mathematics", physics: "Physics", chemistry: "Chemistry", biology: "Biology", computing: "Computing" };
+
+export async function generateMetadata(
+  { params }: { params: Promise<{ subject: string }> },
+): Promise<Metadata> {
+  const { subject } = await params;
+  const name = NAMES[subject];
+  if (!name) return { title: "Subject not found", robots: { index: false, follow: false } };
+
+  return pageMetadata({
+    title: `${name} — all printable worksheets`,
+    description: `Every ${name} pupil worksheet in one document, one lesson per sheet. Save it once and print the set without a device per pupil.`,
+    path: `/print/${subject}/all`,
+  });
+}
 
 /** One subject's worksheets in one document. A teacher with a photocopier and
  *  one connection can save this once as a PDF; the class then needs no network

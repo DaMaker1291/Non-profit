@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: au-acara
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Australia (AU)
@@ -22,11 +22,13 @@ updated: 2026-11-13
 Registry record: **Australia · Secondary**.
 
 - School years: Year 7, Year 8, Year 9, Year 10, Year 11, Year 12
-- Qualification(s): No qualification recorded
-- Awarding body/bodies: Australian Curriculum (ACARA)
+- Qualification(s): Senior Secondary Certificate of Education (state/territory)
+- Awarding body/bodies: State and territory senior secondary authorities (ACARA sets F–10 and senior content)
 - OpenMind specification(s): au-acara
-- Registry structural review: `mapped`
+- Registry structural review: `researched`
 - Registry concept-mapping review: `mapped`
+
+Year 7–12 spans lower and senior secondary. ACARA sets the F–10 curriculum and agreed senior secondary content; state and territory authorities issue the Senior Secondary Certificate of Education. NAPLAN is Years 3/5/7/9; ATAR is a tertiary rank, not a qualification.
 
 The year list is the registry's structural record. It does not establish the
 actual age range, phase boundaries, vocational routes, non-formal routes or
@@ -38,8 +40,7 @@ Not yet collected. A ministry homepage is not a subject syllabus.
 
 ## 3. Examinations
 
-Registry record only: No qualification recorded. Examination format, papers, tiers and practical
-requirements have not been reviewed.
+Registry record only: Senior Secondary Certificate of Education (state/territory). Awarding body/bodies: State and territory senior secondary authorities (ACARA sets F–10 and senior content). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 
@@ -135,6 +136,8 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- No country-specific source has been collected. The only record is the OpenMind curriculum registry.
+- No country-specific research source has been collected. The registry's structural sources are listed in [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md); they are not subject-level research and do not establish a reviewed concept mapping.
 
+- ACARA, Senior secondary curriculum: https://www.acara.edu.au/curriculum/senior-secondary
+- ACACA, Senior Secondary Certificates: https://www.acaca.edu.au/senior-secondary-certificates
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

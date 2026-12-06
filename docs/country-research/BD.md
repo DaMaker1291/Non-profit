@@ -5,7 +5,7 @@ status: INITIAL_RESEARCH
 income_group: lower-middle
 routes: 1
 specs: bd-ssc
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # Bangladesh (BD)
@@ -18,19 +18,20 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-The registry records one national pathway, **Bangladesh · Secondary**, covering
-Classes 6–10 and ending in the SSC. The register also records the
-Board of Intermediate and Secondary Education and the JSC/SSC examinations.
+Registry record: **Bangladesh · Secondary (Class 6–10)**.
 
-The primary system (Classes 1–5) is not the registry's secondary route, but it
-matters for placement: a Class 8 learner may still need foundational reading or
-numeracy. The primary curriculum was revised in 2022, and the next National
-Student Assessment is scheduled for 2026. Neither the primary nor secondary
-syllabus has been mapped concept by concept in this pass.
+- School years: Class 6, Class 7, Class 8, Class 9, Class 10
+- Qualification(s): SSC (Secondary School Certificate)
+- Awarding body/bodies: NCTB (curriculum) / Bangladesh education boards
+- OpenMind specification(s): bd-ssc
+- Registry structural review: `researched`
+- Registry concept-mapping review: `mapped`
 
-**Do not infer:** that Classes 6–10 are the only secondary route, that every
-school follows the same board, or that a learner in Class 8 has mastered the
-primary curriculum.
+Class 6–8 is junior secondary and Classes 9–10 are secondary, ending in the SSC. JSC is not recorded because it is not a supported current examination. The general, madrasah and technical boards are not fully modelled.
+
+The year list is the registry's structural record. It does not establish the
+actual age range, phase boundaries, vocational routes, non-formal routes or
+regional systems in this country.
 
 ## 2. Curriculum
 
@@ -46,10 +47,7 @@ record; it is not a subject-level curriculum source.
 
 ## 3. Examinations
 
-The registry records JSC and SSC under the Board of Intermediate and Secondary
-Education. The assessment formats, paper structure, practical examinations and
-grading rules have not been reviewed. NSA is a national sample assessment, not an
-individual diagnostic and not a school-leaving examination.
+Registry record only: SSC (Secondary School Certificate). Awarding body/bodies: NCTB (curriculum) / Bangladesh education boards. Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 

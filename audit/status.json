@@ -11,27 +11,27 @@
     "Content verification · Concepts independently re-derived from the prompt": 5,
     "Content verification · Concepts checked for structure only": 131,
     "Content verification · Concepts reviewed by a qualified person": 0,
-    "Assessment validity · Concepts with an option-length tell above the line": "62 of 136",
-    "Assessment validity · Best bank-wide length strategy": "25.1%",
-    "Assessment validity · Course × subject rows audited for depth": 311,
+    "Assessment validity · Concepts with an option-length tell above the line": "60 of 136",
+    "Assessment validity · Best bank-wide length strategy": "25.2%",
+    "Assessment validity · Course × subject rows audited for depth": 767,
     "Storage · Lock tables in lib/ and app/": 1,
     "Storage · Owners of where learning data lives": 1,
     "Storage · Route files importing the store": 16,
     "Storage · JSON files the server modules own": 15,
     "Pilot (UK GCSE maths) · Concepts in the review cluster": 21,
-    "Pilot (UK GCSE maths) · Items awaiting human review": 224,
+    "Pilot (UK GCSE maths) · Items awaiting human review": 228,
     "Pilot (UK GCSE maths) · Cluster concepts with no named misconception to probe": 0,
     "Curriculum · Country choices offered in enrolment": 251,
-    "Curriculum · Countries with a recorded national route": 70,
-    "Curriculum · National pathways": 71,
-    "Curriculum · Offerings without a national route": 181,
-    "Curriculum · Specifications": 91,
-    "Curriculum · Pathways with no structural source on file": 18,
+    "Curriculum · Countries with a recorded national route": 71,
+    "Curriculum · National pathways": 72,
+    "Curriculum · Offerings without a national route": 180,
+    "Curriculum · Specifications": 92,
+    "Curriculum · Pathways with no structural source on file (national + shared)": 6,
     "Curriculum · Pathways whose syllabus mapping has been reviewed": 0,
     "Papers · Countries whose paper shape is the awarding body's own": 19,
     "Papers · Paper blueprints with a citation on file": "65 of 70",
     "Papers · Countries whose assessment shape was researched and NOT found": 8,
-    "Papers · Papers a learner can be offered": 447
+    "Papers · Papers a learner can be offered": 452
   },
   "rows": [
     {
@@ -98,23 +98,23 @@
     {
       "section": "Assessment validity",
       "label": "Concepts with an option-length tell above the line",
-      "value": "62 of 136",
+      "value": "60 of 136",
       "source": "audit/options-gate.json",
       "note": "a learner who never reads the question should not beat chance"
     },
     {
       "section": "Assessment validity",
       "label": "Best bank-wide length strategy",
-      "value": "25.1%",
+      "value": "25.2%",
       "source": "audit/options-gate.json",
       "note": "chance is 25%"
     },
     {
       "section": "Assessment validity",
       "label": "Course × subject rows audited for depth",
-      "value": 311,
+      "value": 767,
       "source": "audit/content-coverage.json",
-      "note": "every subject's target depth is reachable, by some generator in its course"
+      "note": "41 fall short of their course's target"
     },
     {
       "section": "Storage",
@@ -154,7 +154,7 @@
     {
       "section": "Pilot (UK GCSE maths)",
       "label": "Items awaiting human review",
-      "value": 224,
+      "value": 228,
       "source": "audit/pilot-pack.json",
       "note": "every item a learner in the cluster meets, at a seed the reviewer can reproduce"
     },
@@ -174,37 +174,37 @@
     {
       "section": "Curriculum",
       "label": "Countries with a recorded national route",
-      "value": 70,
+      "value": 71,
       "source": "lib/curricula/registry.ts",
       "note": "asserted equal to the published count by `npm run curriculum-gate`"
     },
     {
       "section": "Curriculum",
       "label": "National pathways",
-      "value": 71,
+      "value": 72,
       "source": "lib/curricula/registry.ts",
       "note": "Cameroon runs two systems, so this exceeds the country count"
     },
     {
       "section": "Curriculum",
       "label": "Offerings without a national route",
-      "value": 181,
+      "value": 180,
       "source": "lib/curricula/registry.ts",
       "note": "offered the international programmes and the skills pathway, explicitly"
     },
     {
       "section": "Curriculum",
       "label": "Specifications",
-      "value": 91,
+      "value": 92,
       "source": "lib/specifications.ts",
-      "note": "88 national · 2 international · 1 independent"
+      "note": "89 national · 2 international · 1 independent"
     },
     {
       "section": "Curriculum",
-      "label": "Pathways with no structural source on file",
-      "value": 18,
+      "label": "Pathways with no structural source on file (national + shared)",
+      "value": 6,
       "source": "lib/curricula/registry.ts",
-      "note": "named on every `curriculum-gate` run rather than hidden"
+      "note": "4 national routes; the rest are shared programmes. Named on every `curriculum-gate` run rather than hidden"
     },
     {
       "section": "Curriculum",
@@ -218,7 +218,7 @@
       "label": "Countries whose paper shape is the awarding body's own",
       "value": 19,
       "source": "audit/paper-shape-coverage.json",
-      "note": "53 countries are shown a practice set that says it is one"
+      "note": "54 countries are shown a practice set that says it is one"
     },
     {
       "section": "Papers",
@@ -237,9 +237,9 @@
     {
       "section": "Papers",
       "label": "Papers a learner can be offered",
-      "value": 447,
+      "value": 452,
       "source": "audit/paper-shape-coverage.json",
-      "note": "70 with a shape read from an awarding body, 377 OpenMind's own shape at the course's band"
+      "note": "70 with a shape read from an awarding body, 382 OpenMind's own shape at the course's band"
     }
   ]
 }

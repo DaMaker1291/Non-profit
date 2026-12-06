@@ -117,6 +117,27 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       notation: "5 − (−3) = 8",
       caption:
         "The arrow turns around rather than shortening: removing a leftward move sends the position right, which is why the answer grows.",
+      figure: {
+        spec: {
+          kind: "number-line",
+          min: -2,
+          max: 9,
+          ticks: [
+            { value: 0, label: "0" },
+            { value: 2, label: "2" },
+            { value: 4, label: "4" },
+            { value: 6, label: "6" },
+            { value: 8, label: "8" },
+          ],
+          marks: [
+            { value: 5, label: "5" },
+            { value: 8, label: "8" },
+          ],
+          jump: { from: 5, to: 8, label: "+3" },
+        },
+        caption:
+          "The arrow shows the result of 5 − (−3): three places to the right of 5, landing on 8. Subtracting a negative gives the same answer as adding its size, and the ticks make that direction visible, so the rule is a move along the line rather than a sign to memorise.",
+      },
     },
     {
       id: "r2",

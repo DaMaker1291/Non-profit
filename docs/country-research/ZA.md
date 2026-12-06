@@ -5,7 +5,7 @@ status: NOT_RESEARCHED
 income_group: unknown
 routes: 1
 specs: za-nsc
-updated: 2026-11-13
+updated: 2026-12-04
 ---
 
 # South Africa (ZA)
@@ -19,14 +19,16 @@ updated: 2026-11-13
 
 ## 1. National school structure
 
-Registry record: **South Africa · Senior/FET**.
+Registry record: **South Africa · Senior Phase (GET) / FET**.
 
 - School years: Grade 8, Grade 9, Grade 10, Grade 11, Grade 12
-- Qualification(s): No qualification recorded
-- Awarding body/bodies: CAPS / National Senior Certificate
+- Qualification(s): National Senior Certificate (NSC)
+- Awarding body/bodies: Department of Basic Education (CAPS) / Umalusi (NSC)
 - OpenMind specification(s): za-nsc
-- Registry structural review: `mapped`
+- Registry structural review: `researched`
 - Registry concept-mapping review: `mapped`
+
+Grades 8–9 are the Senior Phase of GET; Grades 10–12 are FET, ending in the NSC. CAPS is the curriculum and Umalusi quality-assures the NSC.
 
 The year list is the registry's structural record. It does not establish the
 actual age range, phase boundaries, vocational routes, non-formal routes or
@@ -38,8 +40,7 @@ Not yet collected. A ministry homepage is not a subject syllabus.
 
 ## 3. Examinations
 
-Registry record only: No qualification recorded. Examination format, papers, tiers and practical
-requirements have not been reviewed.
+Registry record only: National Senior Certificate (NSC). Awarding body/bodies: Department of Basic Education (CAPS) / Umalusi (NSC). Examination format, papers, tiers and practical requirements have not been reviewed.
 
 ## 4. Learning outcomes
 
@@ -135,6 +136,6 @@ available while this route remains unresearched.
 
 ## 22. Source bibliography
 
-- No country-specific source has been collected. The only record is the OpenMind curriculum registry.
+- No country-specific research source has been collected. The registry's structural sources are listed in [COUNTRY_COVERAGE_LEDGER.md](COUNTRY_COVERAGE_LEDGER.md); they are not subject-level research and do not establish a reviewed concept mapping.
 
 - OpenMind registry: `lib/curricula/registry.ts`; specifications: `lib/specifications.ts`.

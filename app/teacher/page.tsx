@@ -198,10 +198,11 @@ export default function TeacherPage() {
   async function create() {
     if (!name.trim() || !subject) return;
     setErr("");
+    // The class declares the curriculum it is taught. Assigned work is drawn
+    // from that declaration, never from a default subject. Parsed before the
+    // request so the catch can name the year's accepted range on a refusal.
+    const picked = parseCourseValue(course);
     try {
-      // The class declares the curriculum it is taught. Assigned work is drawn
-      // from that declaration, never from a default subject.
-      const picked = parseCourseValue(course);
       const j = await api.classAction({
         action: "create", id: meId(), name: name.trim(), subject,
         specificationId: picked.specificationId, levelId: picked.levelId,
@@ -222,6 +223,17 @@ export default function TeacherPage() {
       setCreating(false);
       window.location.hash = `#class-${made.id}`;
     } catch (e) {
+      // A REJECTED YEAR IS NOT A REJECTED COURSE. Creating a class sent every
+      // refusal through the course message, so a teacher who typed Year 9 into a
+      // GCSE class was told their course was wrong. Name the year field and the
+      // years this course accepts, using the same list the server refused with.
+      if (e instanceof ApiError && e.code === "grade_not_in_course") {
+        const years = classYearOptions(subject as SubjectId, picked.specificationId, picked.levelId);
+        if (years.length > 0) {
+          setErr(fill(t("teach.errYear"), { years: years.join(" · ") }));
+          return;
+        }
+      }
       setErr(e instanceof ApiError ? courseErrText(e.code, e.status) : t("common.error"));
       return;
     }

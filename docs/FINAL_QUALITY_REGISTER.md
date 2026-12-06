@@ -466,9 +466,12 @@ teacher approval or learner outcomes.
 8. **Coverage vs. validity:** 130 of 135 question concepts have structural
    checks only; 5 have prompt-derived answer verification. This is a
    measurement limit, not a claim that all items are valid.
-9. **Option bias:** 64 of 135 concepts remained above the 35% reporting line on
-   the last recorded eight-strategy audit; 21 are repaired and asserted. This
-   is a content backlog, measured per family across eight strategies.
+9. **Option bias (register-date snapshot):** 64 of 135 concepts were above the
+   35% reporting line on the audit available at this register's 13 November
+   date; 21 were repaired and asserted. The live `gate:options` now records 60 of
+   136 and 22 repaired, including `gravity-fields` at 30.6%; use README and
+   `audit/options-gate.json` for current figures. This is a content backlog,
+   measured per family across eight strategies.
 10. **Print internationalisation:** even a future translation needs RTL and
     script-shaping tests before a paper edition can be claimed.
 

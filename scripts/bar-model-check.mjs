@@ -47,6 +47,47 @@ ok(bar.ticks.length === 4, "five equal units need four internal cuts");
 ok(bar.ticks.every((x) => x > bar.bar.x && x < bar.bar.x + bar.bar.w),
   "every unit cut is inside the bar");
 
+// TWO BARS THAT CLAIM THE SAME AMOUNT MUST BE DRAWN AT THE SAME SHADED WIDTH.
+// The fractions lesson says "two identical bars" and compares 3/4 with 6/8; the
+// figure used to draw only the eight-part bar, so the caption contradicted its
+// picture. A stacked pair has to keep one shared width and one shared scale, or
+// the comparison the lesson is making is not visible.
+const equivalent = barLayout({
+  kind: "bar",
+  rows: [
+    { parts: [
+      { label: "1/4", units: 1, shade: true },
+      { label: "1/4", units: 1, shade: true },
+      { label: "1/4", units: 1, shade: true },
+      { label: "1/4", units: 1 },
+    ], totalLabel: "4 equal parts · 3 shaded = 3/4" },
+    { parts: [
+      { label: "", units: 1, shade: true },
+      { label: "", units: 1, shade: true },
+      { label: "", units: 1, shade: true },
+      { label: "", units: 1, shade: true },
+      { label: "", units: 1, shade: true },
+      { label: "", units: 1, shade: true },
+      { label: "", units: 1 },
+      { label: "", units: 1 },
+    ], totalLabel: "8 equal parts · 6 shaded = 6/8 = 3/4" },
+  ],
+});
+ok(equivalent.rows.length === 2, "two declared bars are both drawn");
+ok(equivalent.rows[0].bar.w === equivalent.rows[1].bar.w,
+  "both bars share one width, so a longer bar is not mistaken for a larger amount");
+ok(equivalent.rows[0].bar.y !== equivalent.rows[1].bar.y,
+  "the second bar sits below the first rather than on top of it");
+const shadedWidth = (row) => row.parts.filter((p) => p.shade).reduce((sum, p) => sum + p.width, 0);
+ok(close(shadedWidth(equivalent.rows[0]), shadedWidth(equivalent.rows[1])),
+  "3/4 and 6/8 are drawn as the same shaded width — the equivalence is visible");
+ok(equivalent.rows[1].total === 8 && equivalent.rows[1].ticks.length === 7,
+  "the eight-part bar has eight equal units and seven internal cuts");
+ok(equivalent.rows.every((row) => row.totalY > row.bar.y + row.bar.h),
+  "each bar's total label sits below its own bar");
+ok(equivalent.height > equivalent.rows[1].totalY,
+  "the drawing grows to hold the second bar's label rather than clipping it");
+
 if (failures.length) {
   console.error(`\n${failures.length} bar-model check${failures.length === 1 ? "" : "s"} failed:`);
   for (const failure of failures) console.error(`  ✗ ${failure}`);

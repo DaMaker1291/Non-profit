@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { spawn, spawnSync } from "node:child_process";
 
 const ROOT = process.cwd();
@@ -35,7 +36,14 @@ function walk(dir) {
 
 let server = null;
 try {
-  section("Export 135 authored lessons into a scratch mirror");
+  // THE EXPECTED COUNT COMES FROM THE SAME REGISTRY THE EXPORTER READS.
+  // This was the literal 135, and when a 136th lesson was authored the gate
+  // failed on a count that was correct — a stale assertion reading like a
+  // missing file. The exporter compiles `.verify/` before it runs, so the
+  // registry is available here afterwards.
+  const require = createRequire(import.meta.url);
+  const authoredCount = require("../.verify/lessons/authored/index.js").AUTHORED_LESSONS.length;
+  section(`Export ${authoredCount} authored lessons into a scratch mirror`);
   const built = spawnSync(process.execPath, ["scripts/local-content-pack.mjs"], {
     cwd: ROOT,
     env: { ...process.env, OPENMIND_CONTENT_DIR: OUT, OPENMIND_CONTENT_VERSION: "verify-local-1" },
@@ -47,10 +55,10 @@ try {
   const manifest = JSON.parse(readFileSync(path.join(OUT, "manifest.json"), "utf8"));
   check(manifest.contract === "openmind.local-content/1.0", "the manifest names its contract");
   check(manifest.version === "verify-local-1", "the manifest carries the requested version");
-  check(manifest.lessons === 135, `the mirror contains 135 lessons (${manifest.lessons})`);
-  check(Object.values(manifest.subjects).reduce((n, value) => n + value, 0) === 135,
+  check(manifest.lessons === authoredCount, `the mirror contains ${authoredCount} lessons (${manifest.lessons})`);
+  check(Object.values(manifest.subjects).reduce((n, value) => n + value, 0) === authoredCount,
     "the subject counts add up to the lesson count");
-  check(manifest.files.length >= 137, `the manifest lists every support and lesson file (${manifest.files.length})`);
+  check(manifest.files.length >= authoredCount + 2, `the manifest lists every support and lesson file (${manifest.files.length})`);
   check(/checksum, not an authentication guarantee/i.test(manifest.note),
     "the manifest states the limit of a checksum");
 
@@ -65,7 +73,7 @@ try {
   }
   check(bad === 0, `all ${manifest.files.length} files match their byte count and SHA-256 (${bad} bad)`);
   const lessonFiles = readdirSync(path.join(OUT, "lessons")).filter((name) => name.endsWith(".json"));
-  check(lessonFiles.length === 135, `135 lesson JSON files exist on disk (${lessonFiles.length})`);
+  check(lessonFiles.length === authoredCount, `${authoredCount} lesson JSON files exist on disk (${lessonFiles.length})`);
 
   section("No learner record, account, teacher key or database is in the mirror");
   const names = walk(OUT).map((file) => path.relative(OUT, file));
@@ -103,7 +111,7 @@ try {
     "the index is served as HTML");
   check(index.headers.get("cache-control") === "no-store", "the server tells clients not to cache a stale version");
   const indexText = await index.text();
-  check(indexText.includes("135 lessons") && indexText.includes("verify-local-1"),
+  check(indexText.includes(`${authoredCount} lessons`) && indexText.includes("verify-local-1"),
     "the index states the lesson count and version");
 
   const lesson = await fetch(`${BASE}/lessons/fractions.json`);

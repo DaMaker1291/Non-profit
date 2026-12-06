@@ -68,6 +68,9 @@ export default function CurriculumPage() {
   // touched, so the field shows what is actually in force.
   const [pathwayId, setPathwayId] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  // One save at a time. The confirmation below is the truth about a completed
+  // write; two clicks must not race to produce two of them.
+  const [saveBusy, setSaveBusy] = useState(false);
   // ── WHICH SUBJECTS, NOT ONLY WHICH COURSE ──────────────────────────────
   //
   // The subjects were asked ONCE, on the wizard's enrolment step, and never
@@ -340,7 +343,8 @@ export default function CurriculumPage() {
 
   async function save() {
     const id = loadLocalProfileId();
-    if (!id || !canSave) return;
+    if (!id || !canSave || saveBusy) return;
+    setSaveBusy(true);
     // Written to THIS subject's course. /api/profile mirrors the learner's first
     // subject into the flat fields, so single-course readers stay true.
     //
@@ -409,6 +413,7 @@ export default function CurriculumPage() {
         message: t("onb.errRefused"),
         code: e instanceof api.ApiError ? (e.code || `http_${e.status}`) : "unreachable",
       });
+      setSaveBusy(false);
       return;
     }
     set(fresh);
@@ -425,7 +430,11 @@ export default function CurriculumPage() {
     // a course on purpose carried no ticket and stays where they are, with the
     // confirmation they expect.
     const wanted = safeReturnPath(new URLSearchParams(window.location.search).get("return"), "");
-    if (wanted) router.push(wanted);
+    // The confirmation above is rendered before the navigation, and this pause
+    // is what lets the learner see it. Without it the guard's ticket took them
+    // away in the same tick and the save looked like a page that simply moved.
+    if (wanted) setTimeout(() => router.push(wanted), 900);
+    setSaveBusy(false);
   }
 
   if (loading) {
@@ -648,8 +657,22 @@ export default function CurriculumPage() {
           </div>
         )}
         <div className="actions" style={{ marginTop: 12 }}>
-          <button className="btn" onClick={save} disabled={!canSave}>{saved ? t("curr.saved") : t("curr.save")}</button>
+          <button className="btn" onClick={save} disabled={!canSave || saveBusy} aria-busy={saveBusy}>
+            {saveBusy ? t("curr.saving") : saved ? t("curr.saved") : t("curr.save")}
+          </button>
         </div>
+        {/* THE CONFIRMATION IS A LINE ON THE PAGE, NOT ONLY A BUTTON LABEL.
+            The button's own text changes for 2.5 seconds, which a learner can
+            miss while the page is re-rendering — and when the save carried a
+            `?return=` ticket the page navigated away in the same tick, so the
+            confirmation was never visible at all. This status line says what
+            was saved and keeps the ticket honoured a beat later. */}
+        {saved && (
+          <p className="small marking good" role="status" style={{ padding: "8px 12px", marginTop: 10, maxWidth: 520 }}>
+            {t("curr.saved")}{" — "}{active.spec.name}
+            {active.level ? ` · ${levelLabel(lang, active.level.tier, active.level.name)}` : ""}
+          </p>
+        )}
         {saveError && (
           <p className="field-error" role="status">
             {saveError.message} <span className="mono">{saveError.code}</span>

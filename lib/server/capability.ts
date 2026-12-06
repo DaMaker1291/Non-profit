@@ -34,6 +34,7 @@
 // difference at the one place credentials are checked is what makes "a learner
 // cannot erase a record from a kiosk" a property of the system rather than a
 // promise made by four route files.
+import { timingSafeEqual } from "node:crypto";
 import type { ProfileState } from "../types";
 // THE CAPABILITY IS CHECKED AGAINST THE CONFIGURED BACKEND. This is the guard
 // every learner door calls, so reading the file store here answered 404 "not
@@ -52,11 +53,29 @@ export type Capability =
   | { ok: true; state: ProfileState; via: CredentialKind; classId?: string }
   | { ok: false; status: 400 | 401 | 404; error: string };
 
+/**
+ * Constant-time string equality for a credential comparison.
+ *
+ * `===` returns as soon as two strings differ, which leaks the length of the
+ * shared prefix in principle. Over an HTTP round trip the signal is small, and
+ * this is defence in depth rather than a fix for a demonstrated attack — but a
+ * capability is the only thing between an id and a learner's whole record, and
+ * comparing it in constant time costs one call.
+ *
+ * Length is checked first because `timingSafeEqual` throws on unequal buffers;
+ * a length mismatch is itself not secret (every capability is minted to the
+ * same shape).
+ */
+export function secretEquals(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(Buffer.from(a), Buffer.from(b));
+}
+
 /** A presented secret must be a real token: an empty string must never be
  *  mistaken for the absence of a requirement. */
 export function secretMatches(state: ProfileState, presented: unknown): boolean {
   const secret = typeof presented === "string" ? presented : "";
-  return secret.length > 0 && Boolean(state.secret) && secret === state.secret;
+  return secret.length > 0 && Boolean(state.secret) && secretEquals(secret, state.secret);
 }
 
 /**
@@ -156,7 +175,7 @@ export function checkPresentedSecret(
     }
     throw new Error("unauthorized");
   }
-  if (state.secret !== presented) throw new Error("unauthorized");
+  if (!secretEquals(state.secret, presented)) throw new Error("unauthorized");
 }
 
 /** The refusal a door returns when a classroom session reaches past what the

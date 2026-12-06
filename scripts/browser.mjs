@@ -69,7 +69,13 @@ export function client(ws, onEvent) {
       const timer = setTimeout(() => {
         if (!pending.has(id)) return;
         pending.delete(id);
-        reject(new Error(`CDP ${method} did not answer within 20s`));
+        // Say WHICH evaluation went silent. "CDP Runtime.evaluate did not
+        // answer" sent a debugging run back to the product when the command that
+        // hung was a navigation wait on a page that had not loaded.
+        const expr = method === "Runtime.evaluate" && params?.expression
+          ? ` — ${String(params.expression).replace(/\s+/g, " ").slice(0, 160)}`
+          : "";
+        reject(new Error(`CDP ${method} did not answer within 20s${expr}`));
       }, 20000);
       pending.set(id, { resolve, reject, timer });
       ws.send(JSON.stringify({ id, method, params }));
@@ -237,9 +243,21 @@ export function pageFor(send) {
       // consecutive frames to agree before the coordinates are handed out.
       el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
       const read = () => el.getBoundingClientRect();
+      // A FRAME WAIT MUST NOT BE ABLE TO OUTLIVE THE COMMAND. On a headless tab
+      // that has done a lot of work, requestAnimationFrame is throttled; forty
+      // throttled frames is twenty seconds, which is exactly the CDP ceiling. The
+      // walk then reported "Runtime.evaluate did not answer" while the page was
+      // fine and the control was one click away (measured on probability-basics,
+      // after its simulation, Venn, tree and assessment). Race every frame wait
+      // against a timer, and bound the settle loop by wall-clock time.
+      const frame = () => Promise.race([
+        new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        new Promise((done) => setTimeout(done, 120)),
+      ]);
       let r = read();
-      for (let i = 0; i < 20; i++) {
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const deadline = performance.now() + 1500;
+      for (let i = 0; i < 20 && performance.now() < deadline; i++) {
+        await frame();
         const now = read();
         const same = Math.abs(now.x - r.x) < 0.5 && Math.abs(now.y - r.y) < 0.5 && Math.abs(now.width - r.width) < 0.5;
         r = now;
@@ -248,7 +266,7 @@ export function pageFor(send) {
       const vh = window.innerHeight || 900;
       if (r.top < 8 || r.bottom > vh - 8) {
         window.scrollBy({ top: r.top - (vh - r.height) / 2, behavior: "instant" });
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        await frame();
         r = read();
       }
       return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height, inView: r.top >= 0 && r.bottom <= (window.innerHeight || 900) && r.left >= 0 && r.right <= (window.innerWidth || 1280), text: (el.textContent || "").trim().slice(0, 40) };

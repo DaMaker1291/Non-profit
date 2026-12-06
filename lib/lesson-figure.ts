@@ -18,8 +18,28 @@
 // SVG; it does not decide where a region goes or what a path is worth.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter"] as const;
+import { rectangleLayout, type RectangleSpec } from "./figures";
+
+/** The area model's geometry is shared with question figures, so a lesson cell
+ *  cannot label `x` × `x` as `xx`. Re-exported for the lesson-figure checks and
+ *  for the renderer, which call it by kind. */
+export { rectangleLayout };
+
+export const LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter", "number-line", "rectangle", "vertical-line", "right-triangle"] as const;
 export type LessonFigureKind = (typeof LESSON_FIGURE_KINDS)[number];
+
+/** One segment of a part-whole bar. */
+export interface LessonBarPart {
+  readonly label: string;
+  readonly units: number;
+  readonly shade?: boolean;
+}
+
+/** One bar: its segments and what the whole is. */
+export interface LessonBarRow {
+  readonly parts: readonly LessonBarPart[];
+  readonly totalLabel?: string;
+}
 
 export type LessonFigureSpec =
   | {
@@ -59,13 +79,16 @@ export type LessonFigureSpec =
        *  not only read `5 : 2` as two numbers. Internal unit ticks keep the
        *  boxes equal; the part labels say what each side is worth. */
       kind: "bar";
-      parts: readonly {
-        readonly label: string;
-        readonly units: number;
-        readonly shade?: boolean;
-      }[];
+      /** The single-bar form. Kept for every existing lesson. */
+      readonly parts?: readonly LessonBarPart[];
       /** What the whole bar is, e.g. `5 equal parts` or `£84`. */
       readonly totalLabel?: string;
+      /** SEVERAL BARS, STACKED AND ALIGNED. Equivalent fractions are the reason
+       *  this exists: saying "two identical bars" above a drawing of one bar is
+       *  a caption that contradicts its picture. Two rows share one width, so
+       *  the learner can see that the shaded halves are the same amount even
+       *  though the piece count has doubled. */
+      readonly rows?: readonly LessonBarRow[];
     }
   | {
       /** A CLOUD OF PAIRED MEASUREMENTS. One point is one individual or trial,
@@ -83,7 +106,67 @@ export type LessonFigureSpec =
       readonly yMax: number;
       readonly points: readonly { readonly x: number; readonly y: number }[];
       readonly line?: { readonly gradient: number; readonly intercept: number };
-    };
+    }
+  | {
+      /** A NUMBER LINE WITH NAMED POINTS AND, OPTIONALLY, ONE ARROWED MOVE.
+       *
+       *  Fractions, decimals, negatives, rounding and place value are all
+       *  claims about POSITION, and a list of numbers does not show position.
+       *  The line is the representation a learner can reason from: 0.09 is to
+       *  the left of 0.10, −4 is left of 0, and subtracting a negative is a
+       *  move to the right rather than a shorter move to the left.
+       *
+       *  Ticks and marks are separate on purpose. A tick says where the scale
+       *  is; a mark says which position the lesson is about, in the lesson's own
+       *  spelling (`1/8`, `3.040`, `−4`). The drawing derives every coordinate
+       *  from the values, so it cannot place 3,040 to the right of 3,400. */
+      kind: "number-line";
+      readonly min: number;
+      readonly max: number;
+      /** The labelled scale. Omitted means a readable interval is chosen. */
+      readonly ticks?: readonly { readonly value: number; readonly label?: string }[];
+      /** The points the lesson is about. */
+      readonly marks?: readonly {
+        readonly value: number;
+        readonly label?: string;
+        readonly tone?: "accent" | "muted";
+      }[];
+      /** One arrowed move above the line: the operation, not another label. */
+      readonly jump?: {
+        readonly from: number;
+        readonly to: number;
+        readonly label?: string;
+      };
+    }
+  | {
+      /** THE VERTICAL-LINE TEST, DRAWN AS THE TWO CASES IT DISTINGUISHES.
+       *
+       * A sentence can say "a vertical line crosses twice", but the learner has
+       * to build both graphs and the line in their head. These panels draw
+       * y = x² and x = y² from their equations, put the SAME vertical line at
+       * `probe`, and count the crossings. The verdict is computed from those
+       * crossings, never authored beside the picture, so the words cannot say
+       * "once" over a drawing that cuts twice. */
+      kind: "vertical-line";
+      /** The x-value of the vertical test line. Positive, so x = y² cuts twice. */
+      readonly probe: number;
+    }
+  | {
+      /** A RIGHT TRIANGLE LABELLED FROM A CHOSEN ACUTE ANGLE.
+       *
+       * The side names are the teaching: the hypotenuse is opposite the right
+       * angle, the opposite side faces the marked angle, and the adjacent side
+       * touches it. The marked acute angle is the left-hand one; a mirrored
+       * variant would need its own label room outside the frame. */
+      kind: "right-triangle";
+    }
+  /** AN AREA MODEL. The authored lesson's "four regions" paragraph used to be
+   *  followed by an equation and no rectangle, which is a description of a
+   *  picture rather than the picture. This reuses `lib/figures.ts#rectangleLayout`
+   *  so the cell terms are the products of their bands (`x` × `x` is `x²`, never
+   *  `xx`) and an emphasised corner is resolved from its label. The two unions
+   *  stay separate: only a lesson may state the answer its drawing shows. */
+  | RectangleSpec;
 
 // ── Venn ────────────────────────────────────────────────────────────────────
 
@@ -156,7 +239,12 @@ export function vennLayout(spec: Extract<LessonFigureSpec, { kind: "venn" }>): V
 
 // ── tree ────────────────────────────────────────────────────────────────────
 
-export const TREE_W = 440;
+// WIDE ENOUGH FOR A LEAF LABEL AT THE PHONE'S TYPE SIZE. A path label is
+// left-anchored at the leaf (x = 332) and reads `Blue 6/20`; at the narrow
+// screen's 26-unit type it ends near x = 452, which the old 440-unit frame cut.
+// The extra 30 units are drawing margin, not a bigger diagram: the tree still
+// scales to the card, and the label is inside the frame it is measured against.
+export const TREE_W = 470;
 export const TREE_H = 270;
 const TREE_ROOT_X = 24;
 const TREE_FIRST_X = 178;
@@ -278,10 +366,14 @@ export const BAR_H = 118;
 const BAR_PAD = 22;
 const BAR_TOP = 44;
 const BAR_THICKNESS = 38;
+/** One bar plus its total label, with breathing room before the next one. */
+const BAR_ROW_STEP = 94;
 
 export interface BarLayout {
   width: number;
   height: number;
+  /** The first row, kept as top-level fields for callers written before a bar
+   *  could have more than one row. */
   bar: { x: number; y: number; w: number; h: number };
   total: number;
   parts: {
@@ -295,39 +387,218 @@ export interface BarLayout {
   /** Internal boundaries between equal units, including part boundaries. */
   ticks: number[];
   totalLabel: string;
+  /** Every bar, top to bottom. Always at least one for a non-empty spec. */
+  rows: BarRowLayout[];
+}
+
+export interface BarRowLayout {
+  bar: { x: number; y: number; w: number; h: number };
+  total: number;
+  parts: {
+    label: string;
+    units: number;
+    shade: boolean;
+    x: number;
+    width: number;
+    labelX: number;
+  }[];
+  ticks: number[];
+  totalLabel: string;
+  /** Where this row's total label sits, below its bar and clear of the next. */
+  totalY: number;
 }
 
 export function barLayout(spec: Extract<LessonFigureSpec, { kind: "bar" }>): BarLayout {
-  const parts = spec.parts
-    .map((part) => ({
-      label: part.label,
-      units: Math.max(0, Math.round(Number(part.units))),
-      shade: part.shade === true,
-    }))
-    .filter((part) => part.units > 0);
-  const total = parts.reduce((sum, part) => sum + part.units, 0);
   const width = BAR_W - BAR_PAD * 2;
-  const bar = { x: BAR_PAD, y: BAR_TOP, w: width, h: BAR_THICKNESS };
-  let cursor = 0;
-  const placed = total === 0
-    ? []
-    : parts.map((part) => {
-        const x = BAR_PAD + (cursor / total) * width;
-        const partWidth = (part.units / total) * width;
-        cursor += part.units;
-        return { ...part, x, width: partWidth, labelX: x + partWidth / 2 };
-      });
-  const ticks = total <= 1
-    ? []
-    : Array.from({ length: total - 1 }, (_, index) => BAR_PAD + ((index + 1) / total) * width);
+  // A row is one whole bar. `parts` is the single-row spelling every existing
+  // lesson uses; `rows` is the comparison spelling. Normalising here means the
+  // renderer and the checks have one shape to read, and a one-row spec cannot
+  // take a different path from a two-row one.
+  const specs: readonly LessonBarRow[] = spec.rows && spec.rows.length > 0
+    ? spec.rows
+    : [{ parts: spec.parts ?? [], totalLabel: spec.totalLabel }];
+  const rows = specs.map((row, index): BarRowLayout => {
+    const parts = row.parts
+      .map((part) => ({
+        label: part.label,
+        units: Math.max(0, Math.round(Number(part.units))),
+        shade: part.shade === true,
+      }))
+      .filter((part) => part.units > 0);
+    const total = parts.reduce((sum, part) => sum + part.units, 0);
+    const y = BAR_TOP + index * BAR_ROW_STEP;
+    const bar = { x: BAR_PAD, y, w: width, h: BAR_THICKNESS };
+    let cursor = 0;
+    const placed = total === 0
+      ? []
+      : parts.map((part) => {
+          const x = BAR_PAD + (cursor / total) * width;
+          const partWidth = (part.units / total) * width;
+          cursor += part.units;
+          return { ...part, x, width: partWidth, labelX: x + partWidth / 2 };
+        });
+    const ticks = total <= 1
+      ? []
+      : Array.from({ length: total - 1 }, (_, cut) => BAR_PAD + ((cut + 1) / total) * width);
+    return {
+      bar,
+      total,
+      parts: placed,
+      ticks,
+      totalLabel: row.totalLabel?.trim() || `${total} equal parts`,
+      totalY: y + BAR_THICKNESS + 20,
+    };
+  });
+  const first = rows[0] ?? {
+    bar: { x: BAR_PAD, y: BAR_TOP, w: width, h: BAR_THICKNESS },
+    total: 0,
+    parts: [],
+    ticks: [],
+    totalLabel: "",
+    totalY: BAR_TOP + BAR_THICKNESS + 20,
+  };
   return {
     width: BAR_W,
-    height: BAR_H,
-    bar,
-    total,
-    parts: placed,
+    height: Math.max(BAR_H, (rows.at(-1)?.totalY ?? BAR_H) + 10),
+    bar: first.bar,
+    total: first.total,
+    parts: first.parts,
+    ticks: first.ticks,
+    totalLabel: first.totalLabel,
+    rows,
+  };
+}
+
+// ── number line ─────────────────────────────────────────────────────────────
+//
+// A number line is a scale, so every position must come from a value and the
+// same `xOf` must place the ticks, the marks and the arrow. A hand-placed dot
+// could agree with the text today and drift from it after an edit; this layout
+// cannot.
+
+export const NUMBER_LINE_W = 440;
+export const NUMBER_LINE_H = 154;
+// WIDE ENOUGH FOR THE LARGEST TICK AT THE PHONE'S TYPE SIZE. A number line's
+// extreme ticks are centred on the axis ends, and the narrow-screen rule sets
+// SVG type to 26 units: `3,000` is then about 75 units wide, so a 30-unit pad
+// put half of it outside the viewBox. The frame is the drawing's edge, and a
+// tick clipped by it is a number the learner cannot finish reading.
+const NUMBER_LINE_PAD = 46;
+const NUMBER_LINE_AXIS_Y = 96;
+const NUMBER_LINE_JUMP_Y = 48;
+
+export interface NumberLineTick {
+  value: number;
+  label: string;
+  x: number;
+  tickY: number;
+  labelY: number;
+}
+
+export interface NumberLineMark {
+  value: number;
+  label: string;
+  tone: "accent" | "muted";
+  x: number;
+  y: number;
+  labelY: number;
+}
+
+export interface NumberLineJump {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  label: string;
+  labelX: number;
+  labelY: number;
+}
+
+export interface NumberLineLayout {
+  width: number;
+  height: number;
+  axis: { x1: number; y1: number; x2: number; y2: number };
+  ticks: NumberLineTick[];
+  marks: NumberLineMark[];
+  jump: NumberLineJump | null;
+}
+
+/** A tick's own value, without locale punctuation: an author supplies a label
+ *  when the lesson spells a number in its language (3.040 / 3 040). */
+function numberLineText(value: number): string {
+  if (Math.abs(value) < 1e-10) return "0";
+  return String(Number(value.toFixed(6)));
+}
+
+function numberLineTicks(spec: Extract<LessonFigureSpec, { kind: "number-line" }>): { value: number; label?: string }[] {
+  if (spec.ticks && spec.ticks.length > 0) return [...spec.ticks].sort((a, b) => a.value - b.value);
+  return axisTicks(spec.min, spec.max, 8).map((value) => ({ value }));
+}
+
+export function numberLineLayout(spec: Extract<LessonFigureSpec, { kind: "number-line" }>): NumberLineLayout {
+  const { min, max } = spec;
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) {
+    throw new Error("number-line figure needs a finite, increasing domain");
+  }
+  const width = NUMBER_LINE_W;
+  const xOf = (value: number): number =>
+    NUMBER_LINE_PAD + ((value - min) / (max - min)) * (width - NUMBER_LINE_PAD * 2);
+  const inRange = (value: number): boolean => Number.isFinite(value) && value >= min - 1e-9 && value <= max + 1e-9;
+
+  const ticks = numberLineTicks(spec).map((entry, index) => {
+    if (!inRange(entry.value)) throw new Error(`number-line tick ${index} lies outside the declared domain`);
+    const x = xOf(entry.value);
+    return {
+      value: entry.value,
+      label: entry.label?.trim() || numberLineText(entry.value),
+      x,
+      tickY: NUMBER_LINE_AXIS_Y + 5,
+      labelY: NUMBER_LINE_AXIS_Y + 22,
+    };
+  });
+
+  const marks = (spec.marks ?? []).map((mark, index) => {
+    if (!inRange(mark.value)) throw new Error(`number-line mark ${index} lies outside the declared domain`);
+    return {
+      value: mark.value,
+      label: mark.label?.trim() || numberLineText(mark.value),
+      tone: mark.tone ?? "accent",
+      x: xOf(mark.value),
+      y: NUMBER_LINE_AXIS_Y,
+      labelY: NUMBER_LINE_AXIS_Y - 16,
+    };
+  });
+
+  let jump: NumberLineJump | null = null;
+  if (spec.jump) {
+    const { from, to } = spec.jump;
+    if (!inRange(from) || !inRange(to)) throw new Error("number-line jump lies outside the declared domain");
+    if (Math.abs(to - from) < 1e-12) throw new Error("number-line jump must move between two different values");
+    const x1 = xOf(from);
+    const x2 = xOf(to);
+    jump = {
+      x1,
+      y1: NUMBER_LINE_JUMP_Y,
+      x2,
+      y2: NUMBER_LINE_JUMP_Y,
+      label: spec.jump.label?.trim() || `${to > from ? "+" : "−"}${numberLineText(Math.abs(to - from))}`,
+      labelX: (x1 + x2) / 2,
+      labelY: NUMBER_LINE_JUMP_Y - 12,
+    };
+  }
+
+  return {
+    width,
+    height: NUMBER_LINE_H,
+    axis: {
+      x1: NUMBER_LINE_PAD,
+      y1: NUMBER_LINE_AXIS_Y,
+      x2: width - NUMBER_LINE_PAD,
+      y2: NUMBER_LINE_AXIS_Y,
+    },
     ticks,
-    totalLabel: spec.totalLabel?.trim() || `${total} equal parts`,
+    marks,
+    jump,
   };
 }
 
@@ -341,7 +612,10 @@ export function barLayout(spec: Extract<LessonFigureSpec, { kind: "bar" }>): Bar
 
 export const SCATTER_W = 360;
 export const SCATTER_H = 250;
-const SCATTER_LEFT = 50;
+// Wide enough for a tick label in the narrow container's enlarged type. The
+// first depreciation plot printed "000" because `10,000` began left of the
+// viewBox and was clipped; the margin is part of the drawing, not decoration.
+const SCATTER_LEFT = 88;
 const SCATTER_RIGHT = 12;
 const SCATTER_TOP = 18;
 const SCATTER_BOTTOM = 52;
@@ -475,5 +749,231 @@ export function scatterLayout(spec: Extract<LessonFigureSpec, { kind: "scatter" 
     yTicks: axisTicks(yMin, yMax, 6).map((value) => ({ value, position: yToPixel(value) })),
     points,
     line,
+  };
+}
+
+// ── vertical-line test ──────────────────────────────────────────────────────
+//
+// The two panels are the same test on two graphs: y = x² is a function, while
+// x = y² is its inverse relation and is not. The test line is deliberately the
+// SAME x in both panels, so the learner compares the crossings rather than two
+// unrelated pictures. The result words are computed from the number of
+// intersections, which is why the drawing cannot say "once" over two dots.
+
+export const VLINE_W = 360;
+export const VLINE_H = 344;
+const VLINE_TOP = 24;
+const VLINE_PANEL_H = 150;
+const VLINE_PANEL_GAP = 22;
+const VLINE_PLOT_X = 38;
+const VLINE_PLOT_W = 304;
+const VLINE_PLOT_H = 112;
+
+export interface VerticalLinePoint {
+  readonly x: number;
+  readonly y: number;
+  readonly cx: number;
+  readonly cy: number;
+}
+
+export interface VerticalLinePanel {
+  readonly key: "function" | "relation";
+  readonly title: string;
+  readonly plot: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
+  readonly curve: string;
+  readonly xAxis: { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number };
+  readonly yAxis: { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number };
+  readonly probe: { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number; readonly labelX: number; readonly labelY: number; readonly label: string; readonly labelAnchor: "start" | "end" };
+  readonly crossings: readonly VerticalLinePoint[];
+  readonly result: { readonly text: string; readonly x: number; readonly y: number; readonly passes: boolean };
+}
+
+export interface VerticalLineLayout {
+  readonly width: number;
+  readonly height: number;
+  readonly probe: number;
+  readonly panels: readonly VerticalLinePanel[];
+}
+
+const verticalPath = (points: readonly { cx: number; cy: number }[]): string =>
+  points.map((point, index) => `${index === 0 ? "M" : "L"}${point.cx.toFixed(2)} ${point.cy.toFixed(2)}`).join(" ");
+
+/** The vertical-line test for y = x² and x = y².
+ *
+ *  `probe` must be positive: at x = 0 the sideways parabola touches the line
+ *  once (at its vertex), which would make the picture agree with the wrong
+ *  verdict. It must also stay inside both plotted domains. */
+export function verticalLineLayout(spec: Extract<LessonFigureSpec, { kind: "vertical-line" }>): VerticalLineLayout {
+  const probe = Number(spec.probe);
+  if (!Number.isFinite(probe) || probe <= 0 || probe > 2) {
+    throw new Error("vertical-line figure needs a probe greater than 0 and at most 2");
+  }
+
+  const panel = (
+    key: "function" | "relation",
+    title: string,
+    top: number,
+    xMin: number,
+    xMax: number,
+    yMin: number,
+    yMax: number,
+    sample: (t: number) => { x: number; y: number },
+    start: number,
+    end: number,
+  ): VerticalLinePanel => {
+    const plot = { x: VLINE_PLOT_X, y: top, w: VLINE_PLOT_W, h: VLINE_PLOT_H };
+    const px = (x: number): number => plot.x + ((x - xMin) / (xMax - xMin)) * plot.w;
+    const py = (y: number): number => plot.y + (1 - (y - yMin) / (yMax - yMin)) * plot.h;
+    const points = Array.from({ length: 81 }, (_, index) => {
+      const value = start + ((end - start) * index) / 80;
+      const { x, y } = sample(value);
+      return { x, y, cx: px(x), cy: py(y) };
+    });
+    const crossings: VerticalLinePoint[] = [];
+    if (key === "function") {
+      const y = probe * probe;
+      if (y >= yMin && y <= yMax) crossings.push({ x: probe, y, cx: px(probe), cy: py(y) });
+    } else {
+      for (const y of [-Math.sqrt(probe), Math.sqrt(probe)]) {
+        if (y >= yMin && y <= yMax) crossings.push({ x: probe, y, cx: px(probe), cy: py(y) });
+      }
+      crossings.sort((a, b) => a.y - b.y);
+    }
+    const count = crossings.length;
+    const countWord = count === 1 ? "once" : count === 2 ? "twice" : `${count} times`;
+    const passes = count === 1;
+    const probeLabelX = px(probe) + 6;
+    // Accepted probes can sit near the right edge (up to x = 2). Put that
+    // label on the inside of its own line so it cannot leave the viewBox.
+    const probeLabelAnchor = px(probe) > plot.x + plot.w - 50 ? "end" : "start";
+    return {
+      key,
+      title,
+      plot,
+      curve: verticalPath(points),
+      xAxis: { x1: plot.x, y1: py(0), x2: plot.x + plot.w, y2: py(0) },
+      yAxis: { x1: px(0), y1: plot.y, x2: px(0), y2: plot.y + plot.h },
+      probe: {
+        x1: px(probe), y1: plot.y, x2: px(probe), y2: plot.y + plot.h,
+        labelX: probeLabelX, labelY: plot.y + 14, label: `x = ${probe}`,
+        labelAnchor: probeLabelAnchor,
+      },
+      crossings,
+      result: {
+        text: `cuts ${countWord} · ${passes ? "a function" : "not a function"}`,
+        x: VLINE_W / 2,
+        y: plot.y + plot.h + 24,
+        passes,
+      },
+    };
+  };
+
+  return {
+    width: VLINE_W,
+    height: VLINE_H,
+    probe,
+    panels: [
+      panel("function", "y = x²", VLINE_TOP, -2.1, 2.1, -0.5, 4.5,
+        (x) => ({ x, y: x * x }), -2, 2),
+      panel("relation", "x = y²", VLINE_TOP + VLINE_PANEL_H + VLINE_PANEL_GAP, -0.5, 4.5, -2.1, 2.1,
+        (y) => ({ x: y * y, y }), -2, 2),
+    ],
+  };
+}
+
+// ── labelled right triangle ─────────────────────────────────────────────────
+//
+// The diagram is deliberately not the question figure: a question hides the
+// side it asks for with `?`, while this figure exists to NAME every side. The
+// labels are attached to the sides they describe and the angle arc marks the
+// chosen acute vertex, so a learner can see that opposite/adjacent are relative
+// to that angle and the hypotenuse is not.
+
+// Wider than the vertical-line frame because the side names sit OUTSIDE the
+// triangle. At 360 the right-hand "opposite" ran past the viewBox on the
+// signed-in lesson's 174px card; the extra 20 units are label room, not shape.
+export const RTRI_W = 380;
+export const RTRI_H = 286;
+const RTRI_BASE_Y = 232;
+const RTRI_LEFT = 56;
+const RTRI_RIGHT = 280;
+const RTRI_TOP = 64;
+
+export interface RightTriangleSideLabel {
+  readonly label: string;
+  readonly x: number;
+  readonly y: number;
+  readonly anchor: "start" | "middle" | "end";
+  readonly x1: number;
+  readonly y1: number;
+  readonly x2: number;
+  readonly y2: number;
+}
+
+export interface RightTriangleLessonLayout {
+  readonly width: number;
+  readonly height: number;
+  readonly vertices: {
+    readonly a: { readonly x: number; readonly y: number };
+    readonly b: { readonly x: number; readonly y: number };
+    readonly c: { readonly x: number; readonly y: number };
+  };
+  readonly outline: string;
+  readonly rightAngle: string;
+  readonly angleArc: string;
+  readonly angleLabel: { readonly text: string; readonly x: number; readonly y: number; readonly anchor: "start" | "end" };
+  readonly sides: {
+    readonly adjacent: RightTriangleSideLabel;
+    readonly opposite: RightTriangleSideLabel;
+    readonly hypotenuse: RightTriangleSideLabel;
+  };
+}
+
+export function rightTriangleLessonLayout(
+  _spec: Extract<LessonFigureSpec, { kind: "right-triangle" }>,
+): RightTriangleLessonLayout {
+  const a = { x: RTRI_LEFT, y: RTRI_BASE_Y };
+  const b = { x: RTRI_RIGHT, y: RTRI_BASE_Y };
+  const c = { x: b.x, y: RTRI_TOP };
+  const adjacentMid = { x: (a.x + b.x) / 2, y: RTRI_BASE_Y };
+  const oppositeMid = { x: b.x, y: (b.y + c.y) / 2 };
+  const hypotenuseMid = { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 };
+  const rightDepth = 16;
+
+  return {
+    width: RTRI_W,
+    height: RTRI_H,
+    vertices: { a, b, c },
+    outline: `${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y}`,
+    rightAngle: `M ${b.x - rightDepth} ${b.y} L ${b.x - rightDepth} ${b.y - rightDepth} L ${b.x} ${b.y - rightDepth}`,
+    angleArc: `M ${a.x + 30} ${a.y} A 30 30 0 0 0 ${a.x + 24} ${a.y - 18}`,
+    angleLabel: {
+      text: "θ",
+      x: a.x + 34,
+      y: a.y - 12,
+      anchor: "start",
+    },
+    sides: {
+      adjacent: {
+        label: "adjacent", x: adjacentMid.x, y: RTRI_BASE_Y + 26, anchor: "middle",
+        x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+      },
+      opposite: {
+        label: "opposite",
+        // Four units, not eight: the name keeps a real margin at the signed-in
+        // lesson's 174px card while still starting outside the marked side.
+        x: b.x + 4,
+        y: oppositeMid.y + 5,
+        anchor: "start",
+        x1: b.x, y1: b.y, x2: c.x, y2: c.y,
+      },
+      hypotenuse: {
+        label: "hypotenuse",
+        x: hypotenuseMid.x - 8,
+        y: hypotenuseMid.y - 8,
+        anchor: "end",
+        x1: a.x, y1: a.y, x2: c.x, y2: c.y,
+      },
+    },
   };
 }

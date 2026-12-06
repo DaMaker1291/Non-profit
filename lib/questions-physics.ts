@@ -443,12 +443,15 @@ export const PHYSICS_DEEP: Record<string, DeepGen> = {
     const mass = r.pick([40, 50, 60, 70, 80]);
     const weight = mass * gEarth * gFactor;
     const correct = sci(weight, "N");
+    const linear = sci((mass * gEarth * mFactor) / rFactor, "N");
+    const massPhrase = mFactor === 1 ? "the same mass as Earth" : `${mFactor} times the mass of Earth`;
+    const radiusPhrase = rFactor === 1 ? "the same radius as Earth" : `${rFactor} times its radius`;
     return {
-      prompt: `A planet has ${mFactor} times the mass of Earth and ${rFactor} times its radius. On Earth g = ${gEarth} N/kg, and a learner of mass ${mass} kg stands on the planet. What is the learner's weight there?`,
+      prompt: `A planet has ${massPhrase} and ${radiusPhrase}. On Earth g = ${gEarth} N/kg, and a learner of mass ${mass} kg stands on the planet. What is the learner's weight there?`,
       correct,
       wrongs: distinct(correct, [
         // The radius used linearly instead of squared.
-        sci((mass * gEarth * mFactor) / rFactor, "N"),
+        linear,
         // The radius never used at all.
         sci(mass * gEarth * mFactor, "N"),
         // The learner's Earth weight.
@@ -459,7 +462,9 @@ export const PHYSICS_DEEP: Record<string, DeepGen> = {
         sci(mass, "N"),
       ]),
       tags: [],
-      explanation: `g depends on mass AND on the square of the radius: here it scales by ${mFactor} ÷ ${rFactor}² = ${mFactor} ÷ ${rFactor * rFactor} = ${num(gFactor)} times Earth's. So weight = ${mass} × ${gEarth} × ${num(gFactor)} = ${correct}. Using the radius linearly (${sci((mass * gEarth * mFactor) / rFactor, "N")}) is the mistake the square exists to catch: standing ${rFactor}× further from a point mass weakens gravity ${rFactor * rFactor}×, because the same force is spread over a sphere ${rFactor}² times larger.`,
+      explanation: rFactor === 1
+        ? `g depends on mass AND on the square of the radius: here it scales by ${mFactor} ÷ ${rFactor}² = ${mFactor} ÷ ${rFactor * rFactor} = ${num(gFactor)} times Earth's. So weight = ${mass} × ${gEarth} × ${num(gFactor)} = ${correct}. The radius is unchanged, so this is the mass-only case: the inverse-square factor is 1 and the mass multiplies g by ${mFactor}.`
+        : `g depends on mass AND on the square of the radius: here it scales by ${mFactor} ÷ ${rFactor}² = ${mFactor} ÷ ${rFactor * rFactor} = ${num(gFactor)} times Earth's. So weight = ${mass} × ${gEarth} × ${num(gFactor)} = ${correct}. Using the radius linearly (${linear}) is the mistake the square exists to catch: standing ${rFactor}× further from a point mass weakens gravity ${rFactor * rFactor}×, because the same force is spread over a sphere ${rFactor}² times larger.`,
       difficulty: hardest(r),
     };
   },

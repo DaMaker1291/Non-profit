@@ -22,6 +22,7 @@ import { requireIsolation } from "./test-isolation.mjs";
 // is checked against the curriculum the platform actually teaches.
 const require = createRequire(import.meta.url);
 const genome = require("../.verify/genome.js");
+const specs = require("../.verify/specifications.js");
 
 // ── THE TARGET IS CHOSEN BY A GUARD, NOT BY A DEFAULT ───────────────────────
 // This suite used to default to `http://localhost:4173` and to the repository's
@@ -125,9 +126,48 @@ const getAuthed = (path, id) => {
   const s = SECRETS.get(id);
   return call(`${path}${path.includes("?") ? "&" : "?"}secret=${encodeURIComponent(s ?? "")}`, { headers: authHeaders(id) });
 };
+/**
+ * A FIXTURE IS A LEARNER WHO CAN BE TAUGHT, and the serve no longer invents the
+ * course that makes them teachable: a profile that declares subjects but no
+ * qualification is refused with 409 `course_incomplete` rather than taught at
+ * `levels[0]` (Foundation, for the GCSE). Most fixtures in this suite are about
+ * grading, classes, papers or language, so they must start from the state a real
+ * learner reaches after the course step.
+ *
+ * The inference is deliberately confined to the FIXTURE FACTORY and only runs
+ * when the caller named no course at all. Every test that is ABOUT the course
+ * step passes `spec`/`subjectCourses` explicitly — including deliberately
+ * incomplete ones — and those are returned untouched, so no assertion about a
+ * missing choice is weakened. A country with no offered course, or a set of
+ * subjects no single course can complete, also returns untouched: the suite then
+ * reports the real refusal instead of hiding it.
+ */
+function impliedCourse(body) {
+  if (!Array.isArray(body.subjects) || body.subjects.length === 0) return body;
+  if (body.spec || body.subjectCourses) return body;
+  const subjectCourses = {};
+  let grade;
+  for (const subject of body.subjects) {
+    let best = null;
+    for (const spec of specs.specsFor(body.country ?? "", body.pathway)) {
+      if (!specs.coversSubject(spec, subject)) continue;
+      for (const level of spec.levels ?? []) {
+        const count = specs.coverageOf({ spec, level }).length;
+        if (!best || count > best.count) best = { spec, level, count };
+      }
+    }
+    if (!best) return body;
+    subjectCourses[subject] = { spec: best.spec.id, specLevel: best.level.id };
+    grade ??= (best.level.schoolYears ?? [])[0];
+  }
+  const candidate = { ...body, ...(grade ? { grade } : {}), subjectCourses };
+  const complete = body.subjects.every((s) => specs.resolveCourse(candidate, s).complete);
+  return complete ? candidate : body;
+}
+
 async function newProfile(body) {
   const secret = `e2e-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
-  const r = await post("/api/profile", { ...body, secret });
+  const r = await post("/api/profile", { ...impliedCourse(body), secret });
   if (r.body?.profile?.id) SECRETS.set(r.body.profile.id, secret);
   return r;
 }
@@ -302,9 +342,18 @@ async function newTeacher(body = {}) {
 }
 
 // 1. Profile lifecycle
+// A COMPLETE COURSE, because the serve no longer invents one. A profile with
+// no qualification (or a qualification with no tier) is refused with 409
+// `course_incomplete` rather than taught at `levels[0]` — so the fixture a real
+// learner would have after the course step is the one this suite must create.
 const prof = await newProfile({
   handle: "amina_k", country: "KE", language: "sw", birthYear: 2010,
   goal: "I want to become an engineer", subjects: ["maths", "physics"],
+  grade: "Form 4",
+  subjectCourses: {
+    maths: { spec: "ke-kcse", specLevel: "form4" },
+    physics: { spec: "ke-kcse", specLevel: "form4" },
+  },
 });
 ok(prof.status === 200 && prof.body.profile?.id, "profile created");
 const pid = prof.body.profile.id;
@@ -352,7 +401,27 @@ const sPlain = await post("/api/progress", { action: "serve", id: pid, conceptId
 ok(!("answer" in sPlain.body.question) && !("explanation" in sPlain.body.question), "served question carries no answer fields");
 const wrongIdx = (s1.body.question.answer + 1) % s1.body.question.choices.length;  const p1 = await post("/api/progress", { action: "answer", id: pid, conceptId: "linear-equations", questionId: s1.body.question.id, ...answerFields(s1.body.question, false) });
 ok(p1.status === 200 && p1.body.correct === false, "wrong answer graded server-side");
-ok(p1.body.misconceptionId, `wrong answer names a misconception (${p1.body.misconceptionId})`);
+// A WRONG OPTION THAT NAMES NO BELIEF IS AN HONEST SLIP, not a missing diagnosis:
+// the release records only the belief the CHOSEN option was authored to catch.
+// The diagnosis path is proved on `negatives`, whose every wrong option carries
+// `neg-slip`, so this assertion still tests a named belief rather than any truthy
+// value. Measured on `linear-equations`: the option this seed puts next to the key
+// is untagged by design.
+{
+  const mcProf = await newProfile({
+    handle: "misconception_e2e", country: "KE", language: "en", birthYear: 2010, subjects: ["maths"],
+    grade: "Form 4", subjectCourses: { maths: { spec: "ke-kcse", specLevel: "form4" } },
+  });
+  const mcId = mcProf.body.profile.id;
+  const mcServe = await post("/api/progress", { action: "serve", id: mcId, conceptId: "negatives", reveal: true });
+  const mcQ = mcServe.body.question;
+  const mcAns = await post("/api/progress", {
+    action: "answer", id: mcId, conceptId: "negatives", questionId: mcQ.id,
+    choiceIndex: (mcQ.answer + 1) % mcQ.choices.length,
+  });
+  ok(mcAns.body?.misconceptionId === "neg-slip",
+    `a wrong option that names a belief records that belief (${mcAns.body?.misconceptionId})`);
+}
 const s2 = await post("/api/progress", { action: "serve", id: pid, conceptId: "linear-equations", reveal: true });
 const p2 = await post("/api/progress", { action: "answer", id: pid, conceptId: "linear-equations", questionId: s2.body.question.id, ...answerFields(s2.body.question) });
 ok(p2.status === 200 && p2.body.correct === true && p2.body.streak === 1, "streak builds on correct");
@@ -647,7 +716,9 @@ ok(dFin.body.result.misconceptions !== undefined, "result carries misconception 
 // concepts can have come from the diagnostic fold alone. The next-step engine
 // reads state.progress; a report-only diagnostic would leave it empty.
 {
-  const dProf = await newProfile({ handle: "diag_only_e2e", country: "KE", language: "en" });
+  // A diagnostic is served from the learner's own course (never a fallback
+  // tier), so the fixture names a subject and the factory completes the course.
+  const dProf = await newProfile({ handle: "diag_only_e2e", country: "KE", language: "en", subjects: ["maths"] });
   const dPid = dProf.body.profile.id;
   const dStart = await post("/api/diagnostic", { id: dPid, subject: "maths", action: "start", kind: "baseline", reveal: true });
   ok(dStart.status === 200 && dStart.body.question, "diagnostic-only profile started a baseline");
@@ -1257,7 +1328,12 @@ ok((planJson.bank ?? []).every((d) => d.questions.every((q) => typeof q.prompt =
 // (which does pass them) got it right. Asserted on the SERVED TEXT, and against
 // the sibling door, so the two cannot disagree about the same learner.
 {
-  const arProf = await newProfile({ handle: "next_lang_ar_e2e", country: "EG", language: "ar", subjects: ["maths"] });
+  // Egypt's levels carry no schoolYears of their own, so the YEAR is named here
+  // from the national route (Grade 9–12) rather than inferred by the fixture.
+  const arProf = await newProfile({
+    handle: "next_lang_ar_e2e", country: "EG", language: "ar", subjects: ["maths"],
+    grade: "Grade 11", subjectCourses: { maths: { spec: "eg-thanaweya", specLevel: "grade-11" } },
+  });
   const arid = arProf.body?.profile?.id;
   ok(!!arid, "an Arabic learner enrols to read their own plan");
   for (let i = 0; i < 4; i++) await gradeOne(arid, "fractions", true);
@@ -1283,7 +1359,10 @@ ok((planJson.bank ?? []).every((d) => d.questions.every((q) => typeof q.prompt =
 // (answers known via the dev-only reveal hook), then the probe is graded
 // right (procedural) and wrong (conceptual + walk-through).
 async function driveFlare(handle) {
-  const prof = await newProfile({ handle, country: "KE", language: "en" });
+  // A named learner with a country is an ENROLLED learner, not the bare wedge
+  // guest: the serve resolves their course and refuses an incomplete one. The
+  // factory supplies the course the fixture does not name.
+  const prof = await newProfile({ handle, country: "KE", language: "en", subjects: ["maths"] });
   if (prof.status !== 200) return { prof: null, flare: null };
   const pid = prof.body.profile.id;
   let flare = null;
@@ -1314,7 +1393,7 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
 // question — the bridge step is served answer-free, a wrong pick still
 // completes with the true connector + first move, the right pick grades true.
 {
-  const prof = await newProfile({ handle: "starter_e2e", country: "KE", language: "en" });
+  const prof = await newProfile({ handle: "starter_e2e", country: "KE", language: "en", subjects: ["maths"] });
   ok(prof.status === 200, "starter profile created");
   const pid = prof.body.profile.id;
   const sv = await post("/api/progress", { action: "serve", id: pid, conceptId: "linear-equations", reveal: true });
@@ -1331,7 +1410,7 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
   const again = await post("/api/progress", { action: "starterPick", id: pid, conceptId: "linear-equations", questionId: sq.id, choiceIndex: wrongIdx });
   ok(again.status === 400, "a completed starter flow cannot be re-graded");
   // Fresh profile for the correct-pick path.
-  const prof2 = await newProfile({ handle: "starter_e2e_ok", country: "KE", language: "en" });
+  const prof2 = await newProfile({ handle: "starter_e2e_ok", country: "KE", language: "en", subjects: ["maths"] });
   const pid2 = prof2.body.profile.id;
   const sv2 = await post("/api/progress", { action: "serve", id: pid2, conceptId: "linear-equations", reveal: true });
   const st2 = await post("/api/progress", { action: "starter", id: pid2, conceptId: "linear-equations", questionId: sv2.body.question.id });
@@ -1350,7 +1429,7 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
 {
   // a) A hinted answer must NOT count as independence, no matter what the
   //    client claimed — a fresh profile isolates this assertion.
-  const prof3 = await newProfile({ handle: "attrib_hint_e2e", country: "KE", language: "en" });
+  const prof3 = await newProfile({ handle: "attrib_hint_e2e", country: "KE", language: "en", subjects: ["maths"] });
   const pid3 = prof3.body.profile.id;
   const svA = await post("/api/progress", { action: "serve", id: pid3, conceptId: "fractions", reveal: true });
   await post("/api/progress", { action: "hint", id: pid3, conceptId: "fractions", questionId: svA.body.question.id, level: 2 });
@@ -1362,7 +1441,7 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
   //    grading as transfer — but only when the served surface is genuinely
   //    different (story/inverse re-framing, audit P0-D). Credit-claiming
   //    answer fields are ignored either way.
-  const prof4 = await newProfile({ handle: "attrib_transfer_e2e", country: "KE", language: "en" });
+  const prof4 = await newProfile({ handle: "attrib_transfer_e2e", country: "KE", language: "en", subjects: ["maths"] });
   const pid4 = prof4.body.profile.id;
   const smuggle = await post("/api/progress", { action: "serve", id: pid4, conceptId: "fractions", reveal: true });
   await post("/api/progress", {
@@ -1378,12 +1457,16 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
   // no longer happen.
   let noSurface = null;
   let svD = null;
+  // `reframed` is the fact about THIS DRAW; `transferable` is a fixed-seed probe
+  // about the concept, and a draw can genuinely re-frame where the probe found
+  // nothing (measured on `trig-ratios`). The fallback rule is about the draw, so
+  // the fixture requires a draw the SERVE says it could not re-frame.
   for (const candidate of ["volume", "straight-lines", "trig-ratios", "proof", "iteration", "averages"]) {
     const probe = await post("/api/progress", { action: "serve", id: pid4, conceptId: candidate, intent: "transfer", reveal: true });
-    if (probe.body?.transferable === false) { noSurface = candidate; svD = probe; break; }
+    if (probe.body?.reframed === false) { noSurface = candidate; svD = probe; break; }
   }
   ok(!!noSurface,
-    `the door still finds a concept it cannot re-frame, so the fallback rule is tested on real behaviour (${noSurface ?? "none found"})`);
+    `the door still returns a direct draw it could not re-frame, so the fallback rule is tested on real behaviour (${noSurface ?? "none found"})`);
   await post("/api/progress", { action: "answer", id: pid4, conceptId: noSurface, questionId: svD.body.question.id, ...answerFields(svD.body.question) });
   const snap4d = (await getAuthed(`/api/progress?id=${pid4}&subject=maths`, pid4)).body;
   ok(!(snap4d.progress?.[noSurface]?.transfer?.asked),
@@ -1410,10 +1493,21 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
 //     used on purpose: the first learns the answers from the mark scheme, the
 //     second proves the key is stable and that a perfect paper repairs nothing.
 {
-  const pprof = await newProfile({ handle: "paper_e2e", country: "GB", language: "en", birthYear: 2009, subjects: ["maths"] });
+  // A PAPER IS SAT UNDER A COMPLETE COURSE. The profile used to omit its grade
+  // and tier — the exact record the old marking door accepted while recording a
+  // Higher paper as evidence. The fixture now declares the course it is sitting,
+  // and the refusals below prove the door no longer records a paper the learner
+  // has not chosen.
+  const pprof = await newProfile({
+    handle: "paper_e2e", country: "GB", language: "en", birthYear: 2009,
+    grade: "Year 11", subjects: ["maths"],
+    subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+  });
   const kid = pprof.body.profile.id;
 
-  const list = await getAuthed(`/api/paper?list=1&id=${kid}&spec=uk-gcse`, kid);
+  // A multi-tier qualification with no tier named is refused, not defaulted to
+  // Foundation — the list door reads the same resolved course as the build door.
+  const list = await getAuthed(`/api/paper?list=1&id=${kid}&spec=uk-gcse&level=higher`, kid);
   ok(list.status === 200 && Array.isArray(list.body.papers) && list.body.papers.length > 0, "paper list resolves for a qualification");
   ok(typeof list.body.ai?.enabled === "boolean", "the paper list states whether the AI layer is enabled");
 
@@ -1429,6 +1523,27 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
   ok(sectionMarks === paper.marks, `the paper's own marks add up (${sectionMarks} = ${paper.marks})`);
 
   const paperId = paper.id;
+  // THE MARKING DOOR IS A SERVING DOOR. A learner with no tier, or one choosing
+  // Foundation, cannot turn a Higher paper's marks into their own evidence by
+  // holding its id.
+  const incompletePaperProfile = await newProfile({
+    handle: "paper_incomplete_e2e", country: "GB", language: "en", grade: "Year 11",
+    subjects: ["maths"], subjectCourses: { maths: { spec: "uk-gcse" } },
+  });
+  const incompleteMark = await post("/api/paper", {
+    paperId, answers: {}, id: incompletePaperProfile.body.profile.id,
+  });
+  ok(incompleteMark.status === 409 && incompleteMark.body?.error === "course_incomplete",
+    `a learner with no tier cannot record a Higher paper (${incompleteMark.status} ${incompleteMark.body?.error ?? ""})`);
+  const foundationPaperProfile = await newProfile({
+    handle: "paper_foundation_e2e", country: "GB", language: "en", grade: "Year 11",
+    subjects: ["maths"], subjectCourses: { maths: { spec: "uk-gcse", specLevel: "foundation" } },
+  });
+  const crossTierMark = await post("/api/paper", {
+    paperId, answers: {}, id: foundationPaperProfile.body.profile.id,
+  });
+  ok(crossTierMark.status === 409 && crossTierMark.body?.error === "paper_not_in_course",
+    `a Foundation learner cannot record a Higher paper (${crossTierMark.status} ${crossTierMark.body?.error ?? ""})`);
   const paperKey = storedPaperKey(paperId);
   ok(!!paperKey, "the stored paper key is readable from the server's own store");
   // Sloppy sitting: every question is attempted, and every typed answer is a
@@ -1533,7 +1648,14 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
 //     about what is REFUSED, because that is what keeps the route from becoming
 //     a reproduction service by accident.
 {
-  const own = await newProfile({ handle: "own_paper", country: "KE", language: "en", subjects: ["maths"] });
+  // A personal paper's concepts are EVIDENCE, so the learner declares the
+  // course those concepts must belong to. The old fixture declared no course,
+  // which is the state the route used to accept while recording anything.
+  const own = await newProfile({
+    handle: "own_paper", country: "KE", language: "en", grade: "Form 4",
+    subjects: ["maths"],
+    subjectCourses: { maths: { spec: "ke-kcse", specLevel: "form4" } },
+  });
   const oid = own.body.profile.id;
   const QUESTIONS = [
     { number: "1", conceptId: "fractions", marks: 3, awarded: 3 },
@@ -1578,6 +1700,20 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
     action: "create", id: oid, title: "Bad", questions: [{ number: "1", conceptId: "not-a-concept", marks: 2, awarded: 1 }],
   });
   ok(badConcept.status === 400 && badConcept.body.error === "bad_concept", "an idea outside the genome is refused");
+  // A CONCEPT OUTSIDE THE LEARNER'S COURSE IS NOT THEIR EVIDENCE. Foundation
+  // excludes surds; importing it used to record two Higher-only answers against
+  // a Foundation learner's record and pollute mastery and the next action.
+  const foundationOwn = await newProfile({
+    handle: "own_paper_foundation", country: "GB", language: "en", grade: "Year 11",
+    subjects: ["maths"],
+    subjectCourses: { maths: { spec: "uk-gcse", specLevel: "foundation" } },
+  });
+  const outOfCourse = await post("/api/my-paper", {
+    action: "create", id: foundationOwn.body.profile.id, title: "Higher import",
+    questions: [{ number: "1", conceptId: "surds", marks: 2, awarded: 2 }],
+  });
+  ok(outOfCourse.status === 409 && outOfCourse.body.error === "concept_not_in_course",
+    `a Foundation learner cannot import a Higher-only concept as evidence (${outOfCourse.status} ${outOfCourse.body.error ?? ""})`);
 
   // ── Private to its owner: another learner cannot open it (not even with a
   //    valid id), and the list requires the capability secret.
@@ -1605,6 +1741,35 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
     "every stored question is a number, an idea and two marks — no text, on any path");
   ok(!JSON.stringify(record).includes("Solve for x"),
     "and the question text the route refused appears nowhere in the store");
+}
+
+// 8b-quater. A lesson item is ONE recorded attempt, even across a reload. The
+// browser token used to be minted on mount, so refreshing the lesson and typing
+// the same answer again created a second event and moved lessonCheck.asked twice.
+// The server now derives the event id from the learner, concept and item; the
+// two different client tokens below must still be the same record.
+{
+  const lp = await newProfile({
+    handle: "lesson_reload", country: "GB", language: "en", grade: "Year 10",
+    subjects: ["maths"],
+    subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+  });
+  const lid = lp.body.profile.id;
+  const first = await post("/api/progress", {
+    action: "lessonCheck", id: lid, conceptId: "place-value", itemId: "a1",
+    answer: "3040", submissionId: "reload_attempt_one_123",
+  });
+  const second = await post("/api/progress", {
+    action: "lessonCheck", id: lid, conceptId: "place-value", itemId: "a1",
+    answer: "3040", submissionId: "reload_attempt_two_456",
+  });
+  ok(first.status === 200 && first.body.correct === true, "the lesson item is marked and recorded");
+  ok(second.status === 200 && second.body.duplicate === true,
+    `a reload with a new browser token is recognised as the same item (${second.body.duplicate})`);
+  const record = await getAuthed(`/api/progress?id=${lid}&subject=maths`, lid);
+  const count = record.body.progress?.["place-value"]?.lessonCheck;
+  ok(count?.asked === 1 && count?.correct === 1,
+    `one recorded attempt, not two, after a reload (${JSON.stringify(count)})`);
 }
 
 // 8c. The decision the API hands the UI. A recommendation is only actionable if
@@ -1665,7 +1830,11 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
 //     simply falls back to English and the JSON still looks well-formed.
 {
   const packEn = await newProfile({ handle: "pack_en", country: "GB", language: "en", birthYear: 2009, subjects: ["maths"] });
-  const packAr = await newProfile({ handle: "pack_ar", country: "EG", language: "ar", teachingLang: "ar", birthYear: 2009, subjects: ["maths"] });
+  const packAr = await newProfile({
+    handle: "pack_ar", country: "EG", language: "ar", teachingLang: "ar", birthYear: 2009, subjects: ["maths"],
+    // Egypt's levels have no schoolYears, so the year is named from its route.
+    grade: "Grade 11", subjectCourses: { maths: { spec: "eg-thanaweya", specLevel: "grade-11" } },
+  });
   const enId = packEn.body.profile.id;
   const arId = packAr.body.profile.id;
   for (const who of [enId, arId]) {
@@ -1693,9 +1862,24 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
 }
 
 // 9. i18n / static pages respond
-for (const page of ["/", "/solve", "/try/linear-equations", "/onboarding", "/rooms", "/teacher", "/genome", "/about", "/learn/maths", "/learn/maths/quadratics", "/diagnostic/maths", "/papers", "/mistakes"]) {
+for (const page of ["/", "/solve", "/concepts", "/concepts/newton-laws", "/try/linear-equations", "/onboarding", "/rooms", "/teacher", "/genome", "/about", "/learn/maths", "/learn/maths/quadratics", "/diagnostic/maths", "/papers", "/mistakes"]) {
   const res = await fetch(BASE + page);
   ok(res.status === 200, `page ${page} → 200`);
+}
+
+// The public lesson is the COMPLETE lesson in the server HTML, not a shell whose
+// teaching arrives only after hydration. A page that imported the teaching
+// component and never rendered it would pass a source-only check; this reads
+// the response a visitor actually receives.
+{
+  const html = await (await fetch(`${BASE}/concepts/newton-laws`)).text();
+  ok(html.includes("Start here") &&
+    html.includes("The idea, step by step") &&
+    html.includes("Worked examples") &&
+    html.includes("Ways this lesson adapts") &&
+    html.includes("Model answer and marking"),
+    "public lesson HTML carries the complete authored teaching, not only the second half");
+  ok(html.includes("Free. No account needed."), "the public lesson states the no-account terms in HTML");
 }
 
 // 11. Adaptation layer: the ♿ panel button and the offline bar's status role
@@ -2383,7 +2567,10 @@ ok(rootHtml.includes("openmind:lang") || rootHtml.includes("access-panel") || ro
 // projection → /api/next path, with the server choosing every question.
 {
   const pair = async (handle) =>
-    (await newProfile({ handle, country: "GB", language: "en", subjects: ["maths"], spec: "uk-gcse" })).body.profile?.id;
+    (await newProfile({
+      handle, country: "GB", language: "en", subjects: ["maths"], grade: "Year 10",
+      subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+    })).body.profile?.id;
   const aid = await pair("pair_strong_e2e");
   const bid = await pair("pair_weak_e2e");
   ok(!!aid && !!bid, "two learners enrol on the same specification");
@@ -2484,7 +2671,10 @@ ok(rootHtml.includes("openmind:lang") || rootHtml.includes("access-panel") || ro
 // model rebuilt from it is what makes the review due.
 {
   const DAY = 24 * 60 * 60 * 1000;
-  const rp = await newProfile({ handle: "retention_e2e", country: "GB", language: "en", subjects: ["maths"], spec: "uk-gcse" });
+  const rp = await newProfile({
+    handle: "retention_e2e", country: "GB", language: "en", subjects: ["maths"], grade: "Year 10",
+    subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+  });
   const rid = rp.body.profile.id;
   ok(!!rid, "a learner enrols on a course");
 
@@ -2565,7 +2755,10 @@ ok(rootHtml.includes("openmind:lang") || rootHtml.includes("access-panel") || ro
   // client `retained: true` for an answer the learner had just got WRONG — the
   // first half of the rule ("this was delayed recall") reported as the second
   // ("the recall held"). Same aged evidence, same concept, one wrong answer.
-  const fp = await newProfile({ handle: "retention_failed_e2e", country: "GB", language: "en", subjects: ["maths"], spec: "uk-gcse" });
+  const fp = await newProfile({
+    handle: "retention_failed_e2e", country: "GB", language: "en", subjects: ["maths"], grade: "Year 10",
+    subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+  });
   const fid = fp.body.profile.id;
   ok(!!fid, "a second learner enrols with the same aged work");
   await post("/api/evidence", {
@@ -2893,7 +3086,10 @@ const stubLog = process.env.OPENMIND_AI_STUB_LOG ?? "";
   const DAY = 24 * 60 * 60 * 1000;
   const CONCEPTS = ["fractions", "decimals", "ratio"];
   const courses = async (handle) =>
-    (await newProfile({ handle, country: "GB", language: "en", subjects: ["maths"], spec: "uk-gcse" })).body.profile?.id;
+    (await newProfile({
+      handle, country: "GB", language: "en", subjects: ["maths"], grade: "Year 10",
+      subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+    })).body.profile?.id;
   const ledgerFile = (id) => path.join(DATA_DIR, "evidence", `${id}.jsonl`);
   /** Serve one question per concept and keep the served id + right choice, so a
    *  later delivery can name the SAME question the device was holding. */
@@ -3209,8 +3405,9 @@ const stubLog = process.env.OPENMIND_AI_STUB_LOG ?? "";
 // ════════════════════════════════════════════════════════════════════════════
 // 21. ONE COURSE PER SUBJECT — chosen, validated, honoured
 // ════════════════════════════════════════════════════════════════════════════
-// A learner sits GCSE Maths (Foundation) and A-Level Physics in the same year.
-// One flat course cannot express that: whichever one is stored, the other
+// A learner sits GCSE Maths (Foundation) and Cambridge IGCSE Physics (Extended)
+// in the same year — two qualifications, one profile. One flat course cannot
+// express that: whichever one is stored, the other
 // subject is planned at the wrong depth — or, worse, against a coverage set that
 // does not contain it at all (the Digital SAT is mathematics only). What is
 // asserted here is the whole path: the choice persists per subject, a
@@ -3218,12 +3415,19 @@ const stubLog = process.env.OPENMIND_AI_STUB_LOG ?? "";
 // course the learner chose for a subject is the one the surfaces actually plan
 // that subject's work against.
 {
+  // NO YEAR IS NAMED: a Year 11 learner cannot sit A-Level Physics, and the
+  // course gate now says so (`yearCovered:false` → the qualification is the
+  // gap). This fixture is about TWO COURSES in one profile, so the year that
+  // would make one of them fictional is left out rather than fought.
   const pv = await newProfile({
     handle: "two_courses", country: "GB", language: "en", grade: "Year 11",
     subjects: ["maths", "physics"],
     subjectCourses: {
       maths: { spec: "uk-gcse", specLevel: "foundation" },
-      physics: { spec: "uk-alevel", specLevel: "as" },
+      // A Year 11 learner CANNOT sit A-Level Physics, and the course gate now
+      // refuses that year instead of accepting a fictional enrolment. The second
+      // qualification is a real Year 11 course: Cambridge IGCSE Physics.
+      physics: { spec: "int-igcse", specLevel: "extended" },
     },
   });
   ok(pv.status === 200, `a learner can enrol on two different qualifications at once (${pv.status})`);
@@ -3231,7 +3435,7 @@ const stubLog = process.env.OPENMIND_AI_STUB_LOG ?? "";
   ok(Array.isArray(pv.body.courseGaps) && pv.body.courseGaps.length === 0,
     `and a course chosen for every subject leaves nothing missing (${JSON.stringify(pv.body.courseGaps ?? null)})`);
   ok(pv.body.profile.subjectCourses?.maths?.spec === "uk-gcse" &&
-     pv.body.profile.subjectCourses?.physics?.spec === "uk-alevel",
+     pv.body.profile.subjectCourses?.physics?.spec === "int-igcse",
     `both courses are stored per subject (${pv.body.profile.subjectCourses?.maths?.spec} + ${pv.body.profile.subjectCourses?.physics?.spec})`);
   // The flat fields follow the FIRST subject, so a reader with one course in
   // hand still reads a course the learner actually chose.
@@ -3240,7 +3444,7 @@ const stubLog = process.env.OPENMIND_AI_STUB_LOG ?? "";
 
   // Read back through the door, not just the create response.
   const rv = await getAuthed(`/api/profile?id=${vid}`, vid);
-  ok(rv.body.profile.subjectCourses?.physics?.specLevel === "as",
+  ok(rv.body.profile.subjectCourses?.physics?.specLevel === "extended",
     `the per-subject course survives a re-read (physics tier: ${rv.body.profile.subjectCourses?.physics?.specLevel})`);
   ok(rv.body.courseGaps.length === 0, "and the derived gap report on a GET agrees it is complete");
 
@@ -3250,7 +3454,7 @@ const stubLog = process.env.OPENMIND_AI_STUB_LOG ?? "";
   const physicsPapers = await getAuthed(`/api/paper?id=${vid}&subject=physics&list=1`, vid);
   ok(mathsPapers.body.qualification === "GCSE" ,
     `a Maths paper is written to the Maths course (${mathsPapers.body.qualification})`);
-  ok(physicsPapers.body.qualification === "A-Level",
+  ok(physicsPapers.body.qualification === "Cambridge IGCSE",
     `and a Physics paper to the Physics course, in the same profile (${physicsPapers.body.qualification})`);
 
   // ── NEGATIVE: a qualification that does not teach the subject is refused ──
@@ -3267,7 +3471,7 @@ const stubLog = process.env.OPENMIND_AI_STUB_LOG ?? "";
     `nor a tier that belongs to a different qualification (${badLevel.status} ${badLevel.body.error})`);
   // A refusal must not have half-applied: physics is still A-Level.
   const afterRefusals = await getAuthed(`/api/profile?id=${vid}`, vid);
-  ok(afterRefusals.body.profile.subjectCourses.physics.spec === "uk-alevel",
+  ok(afterRefusals.body.profile.subjectCourses.physics.spec === "int-igcse",
     "a refused course leaves the stored one untouched — no half-applied write");
 
   // ── A QUALIFICATION IS NOT A TIER ──────────────────────────────────────
@@ -3331,8 +3535,11 @@ console.log("▸ Evidence→intervention: the loop, over its own doors");
   const IV_DAY = 24 * 60 * 60 * 1000;
   const ivT = await newTeacher({ handle: "iv_teacher_e2e", country: "GB", language: "en", subjects: ["maths"] });
   const ivTid = ivT.body?.profile?.id;
+  // A TIERED COURSE NEEDS ITS TIER: a class on `uk-gcse` with no tier is refused
+  // with `tier_required`, not stored as Foundation by default.
   const ivC = await post("/api/classes", {
-    id: ivTid, action: "create", name: "Intervention E2E", subject: "maths", specificationId: "uk-gcse",
+    id: ivTid, action: "create", name: "Intervention E2E", subject: "maths",
+    specificationId: "uk-gcse", levelId: "higher", yearGroup: "Year 10",
   });
   const ivCid = ivC.body?.cls?.id;
   const ivCode = ivC.body?.cls?.joinCode;

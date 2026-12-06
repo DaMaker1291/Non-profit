@@ -1,5 +1,33 @@
 import type { LessonFigureSpec } from "@/lib/lesson-figure";
-import { barLayout, scatterLayout, treeLayout, vennLayout } from "@/lib/lesson-figure";
+import {
+  barLayout,
+  numberLineLayout,
+  rightTriangleLessonLayout,
+  scatterLayout,
+  treeLayout,
+  vennLayout,
+  verticalLineLayout,
+} from "@/lib/lesson-figure";
+import { rectangleLayout } from "@/lib/figures";
+
+/** A drawing is read, not just glanced at. At 320 px the card gives a figure
+ *  about 174 px. Every kind now FITS that width, so the marks a figure exists to
+ *  compare are never scrolled off-screen; a container query enlarges the SVG's
+ *  type and drops secondary labels instead. Only the tree, whose leaf paths are
+ *  genuinely wider than a phone, keeps a minimum width and its own scroll. */
+// A PHONE FITS THE WHOLE DRAWING. The tree used to keep a 400-px minimum and
+// its own horizontal scroll, which was honest about the drawing's width but
+// meant the leaf labels a learner needs were off-screen until they discovered
+// a sideways gesture inside a figure. The phone sweep now measures every
+// figure at 320, so the tree is scaled like every other drawing; its labels are
+// short enough to stay legible and separate at the card's width.
+function figureSvgStyle() {
+  return {
+    width: "100%",
+    height: "auto",
+    display: "block",
+  } as const;
+}
 
 // THE LESSON'S DRAWING, WITH THE CAPTION THE AUTHOR WROTE.
 //
@@ -22,12 +50,12 @@ function Venn({ spec }: { spec: Extract<LessonFigureSpec, { kind: "venn" }> }) {
       role="presentation"
       aria-hidden="true"
       focusable="false"
-      style={{ width: "100%", height: "auto", display: "block" }}
+      style={figureSvgStyle()}
     >
       <circle cx={a.cx} cy={a.cy} r={a.r} fill="var(--accent)" fillOpacity={0.16} stroke="var(--accent)" strokeWidth={1.6} />
       <circle cx={b.cx} cy={b.cy} r={b.r} fill="var(--accent)" fillOpacity={0.16} stroke="var(--accent)" strokeWidth={1.6} />
-      <text x={a.labelX} y={a.labelY} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">{a.label}</text>
-      <text x={b.labelX} y={b.labelY} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">{b.label}</text>
+                <text x={a.labelX} y={a.labelY} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">{a.label}</text>
+      <text x={b.labelX} y={b.labelY} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">{b.label}</text>
       {L.regions.map((region) => (
         <text
           key={region.key}
@@ -43,7 +71,7 @@ function Venn({ spec }: { spec: Extract<LessonFigureSpec, { kind: "venn" }> }) {
           {region.count}
         </text>
       ))}
-      <text x={L.width - 8} y={L.height - 4} textAnchor="end" fontSize={10} fill="var(--text-muted)">
+      <text data-venn-note="true" x={L.width - 8} y={L.height - 4} textAnchor="end" fontSize={12} fill="var(--text-muted)">
         neither = outside both circles
       </text>
     </svg>
@@ -58,7 +86,7 @@ function Tree({ spec, showPaths = true }: { spec: Extract<LessonFigureSpec, { ki
       role="presentation"
       aria-hidden="true"
       focusable="false"
-      style={{ width: "100%", height: "auto", display: "block" }}
+      style={figureSvgStyle()}
     >
       {L.edges.map((edge, index) => (
         <g key={`${edge.fromX}-${edge.fromY}-${edge.toX}-${edge.toY}-${index}`}>
@@ -74,7 +102,7 @@ function Tree({ spec, showPaths = true }: { spec: Extract<LessonFigureSpec, { ki
             x={(edge.fromX + edge.toX) / 2}
             y={(edge.fromY + edge.toY) / 2 - 4}
             textAnchor="middle"
-            fontSize={10}
+            fontSize={12}
             fill="var(--text-muted)"
           >
             {edge.label}
@@ -84,7 +112,7 @@ function Tree({ spec, showPaths = true }: { spec: Extract<LessonFigureSpec, { ki
       {L.firstNodes.map((node) => (
         <g key={`first-${node.x}-${node.y}`}>
           <circle cx={node.x} cy={node.y} r={3} fill="var(--accent)" />
-          <text x={node.x} y={node.y - 9} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--text)">
+          <text x={node.x} y={node.y - 9} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">
             {node.label}
           </text>
         </g>
@@ -95,13 +123,13 @@ function Tree({ spec, showPaths = true }: { spec: Extract<LessonFigureSpec, { ki
           data-path={`${path.first}-${path.second}`}
           x={path.leafX + 8}
           y={path.leafY + 4}
-          fontSize={11}
+          fontSize={13}
           fill="var(--text)"
         >
           {path.label}
         </text>
       ))}
-      <text x={L.rootX} y={L.rootY - 10} fontSize={10} fill="var(--text-muted)">start</text>
+      <text x={L.rootX} y={L.rootY - 10} fontSize={11} fill="var(--text-muted)">start</text>
     </svg>
   );
 }
@@ -114,63 +142,173 @@ function Bar({ spec }: { spec: Extract<LessonFigureSpec, { kind: "bar" }> }) {
       role="presentation"
       aria-hidden="true"
       focusable="false"
-      style={{ width: "100%", height: "auto", display: "block" }}
+      style={figureSvgStyle()}
     >
-      <rect
-        data-bar="whole"
-        x={L.bar.x}
-        y={L.bar.y}
-        width={L.bar.w}
-        height={L.bar.h}
-        fill="var(--surface-sunken)"
-        stroke="var(--line)"
-        strokeWidth={1.5}
-      />
-      {L.parts.map((part, index) => (
-        <g key={`${part.label}-${index}`}>
+      {L.rows.map((row, rowIndex) => (
+        <g key={`bar-row-${rowIndex}`} data-bar-row={rowIndex}>
           <rect
-            data-bar-part={index}
-            data-units={part.units}
-            data-shade={part.shade ? "true" : "false"}
-            x={part.x}
-            y={L.bar.y}
-            width={part.width}
-            height={L.bar.h}
-            fill={part.shade ? "var(--accent)" : "var(--surface)"}
-            fillOpacity={part.shade ? 0.22 : 1}
+            data-bar="whole"
+            x={row.bar.x}
+            y={row.bar.y}
+            width={row.bar.w}
+            height={row.bar.h}
+            fill="var(--surface-sunken)"
+            stroke="var(--line)"
+            strokeWidth={1.5}
           />
+          {row.parts.map((part, index) => (
+            <g key={`${part.label}-${index}`}>
+              <rect
+                data-bar-part={index}
+                data-units={part.units}
+                data-shade={part.shade ? "true" : "false"}
+                x={part.x}
+                y={row.bar.y}
+                width={part.width}
+                height={row.bar.h}
+                fill={part.shade ? "var(--accent)" : "var(--surface)"}
+                fillOpacity={part.shade ? 0.22 : 1}
+              />
+              {part.label && (
+                <text
+                  x={part.labelX}
+                  y={row.bar.y - 10}
+                  textAnchor="middle"
+                  fontSize={14}
+                  fontWeight={700}
+                  fill="var(--text)"
+                >
+                  {part.label}
+                </text>
+              )}
+            </g>
+          ))}
+          {row.ticks.map((x, index) => (
+            <line
+              key={`tick-${index}`}
+              x1={x}
+              y1={row.bar.y}
+              x2={x}
+              y2={row.bar.y + row.bar.h}
+              stroke="var(--line)"
+              strokeWidth={1}
+            />
+          ))}
           <text
-            x={part.labelX}
-            y={L.bar.y - 10}
+            data-bar-total="true"
+            x={L.width / 2}
+            y={row.totalY}
             textAnchor="middle"
-            fontSize={12}
-            fontWeight={700}
-            fill="var(--text)"
+            fontSize={13}
+            fill="var(--text-muted)"
           >
-            {part.label}
+            {row.totalLabel}
           </text>
         </g>
       ))}
-      {L.ticks.map((x, index) => (
-        <line
-          key={`tick-${index}`}
-          x1={x}
-          y1={L.bar.y}
-          x2={x}
-          y2={L.bar.y + L.bar.h}
-          stroke="var(--line)"
-          strokeWidth={1}
-        />
+    </svg>
+  );
+}
+
+function NumberLine({ spec }: { spec: Extract<LessonFigureSpec, { kind: "number-line" }> }) {
+  const L = numberLineLayout(spec);
+  const head = (x: number, y: number, angle: number) => {
+    const size = 6;
+    const spread = 0.5;
+    return [
+      `${x},${y}`,
+      `${x - size * Math.cos(angle - spread)},${y - size * Math.sin(angle - spread)}`,
+      `${x - size * Math.cos(angle + spread)},${y - size * Math.sin(angle + spread)}`,
+    ].join(" ");
+  };
+  return (
+    <svg
+      viewBox={`0 0 ${L.width} ${L.height}`}
+      role="presentation"
+      aria-hidden="true"
+      focusable="false"
+      data-number-line="true"
+      style={figureSvgStyle()}
+    >
+      <line
+        x1={L.axis.x1}
+        y1={L.axis.y1}
+        x2={L.axis.x2}
+        y2={L.axis.y2}
+        stroke="var(--text)"
+        strokeWidth={1.6}
+      />
+      <polygon points={head(L.axis.x1, L.axis.y1, Math.PI)} fill="var(--text)" />
+      <polygon points={head(L.axis.x2, L.axis.y2, 0)} fill="var(--text)" />
+      {L.ticks.map((tick, index) => (
+        <g key={`tick-${index}`} data-line-tick={index}>
+          <line
+            x1={tick.x}
+            y1={L.axis.y1 - 4}
+            x2={tick.x}
+            y2={tick.tickY}
+            stroke="var(--line)"
+            strokeWidth={1.4}
+          />
+          <text
+            x={tick.x}
+            y={tick.labelY}
+            textAnchor="middle"
+            fontSize={15}
+            fill="var(--text-muted)"
+          >
+            {tick.label}
+          </text>
+        </g>
       ))}
-      <text
-        x={L.width / 2}
-        y={L.height - 8}
-        textAnchor="middle"
-        fontSize={11}
-        fill="var(--text-muted)"
-      >
-        {L.totalLabel}
-      </text>
+      {L.marks.map((mark, index) => (
+        <g key={`mark-${index}`} data-line-mark={index}>
+          <circle
+            cx={mark.x}
+            cy={mark.y}
+            r={4.4}
+            fill={mark.tone === "muted" ? "var(--text-muted)" : "var(--accent)"}
+            stroke="var(--surface)"
+            strokeWidth={1.4}
+          />
+          <text
+            x={mark.x}
+            y={mark.labelY}
+            textAnchor="middle"
+            fontSize={16}
+            fontWeight={700}
+            fill="var(--text)"
+          >
+            {mark.label}
+          </text>
+        </g>
+      ))}
+      {L.jump && (
+        <g data-number-line-jump="true">
+          <line
+            x1={L.jump.x1}
+            y1={L.jump.y1}
+            x2={L.jump.x2}
+            y2={L.jump.y2}
+            stroke="var(--accent)"
+            strokeWidth={2}
+          />
+          <polygon
+            points={head(L.jump.x2, L.jump.y2, Math.atan2(L.jump.y2 - L.jump.y1, L.jump.x2 - L.jump.x1))}
+            fill="var(--accent)"
+          />
+          <text
+            x={L.jump.labelX}
+            y={L.jump.labelY}
+            textAnchor="middle"
+            fontSize={14}
+            fontWeight={700}
+            fill="var(--accent-ink)"
+          >
+            {L.jump.label}
+          </text>
+        </g>
+      )}
     </svg>
   );
 }
@@ -184,7 +322,7 @@ function Scatter({ spec }: { spec: Extract<LessonFigureSpec, { kind: "scatter" }
       role="presentation"
       aria-hidden="true"
       focusable="false"
-      style={{ width: "100%", height: "auto", display: "block" }}
+      style={figureSvgStyle()}
     >
       {L.yTicks.map((entry) => (
         <g key={`y-${entry.value}`}>
@@ -228,15 +366,20 @@ function Scatter({ spec }: { spec: Extract<LessonFigureSpec, { kind: "scatter" }
             stroke="var(--text-muted)"
             strokeWidth={1}
           />
-          <text
-            x={entry.position}
-            y={L.plot.y + L.plot.h + 17}
-            textAnchor="middle"
-            fontSize={18}
-            fill="var(--text-muted)"
-          >
-            {tick(entry.value)}
-          </text>
+          {/* The y-axis already prints 0 at the origin. Printing it again under
+              the x-axis put two `0` boxes on top of each other at 320; the tick
+              line stays, and the single 0 labels the origin. */}
+          {!(entry.value === 0 && spec.yMin === 0) && (
+            <text
+              x={entry.position}
+              y={L.plot.y + L.plot.h + 17}
+              textAnchor="middle"
+              fontSize={18}
+              fill="var(--text-muted)"
+            >
+              {tick(entry.value)}
+            </text>
+          )}
         </g>
       ))}
       <line
@@ -256,6 +399,7 @@ function Scatter({ spec }: { spec: Extract<LessonFigureSpec, { kind: "scatter" }
         strokeWidth={1.6}
       />
       <text
+        data-axis-title="x"
         x={L.plot.x + L.plot.w / 2}
         y={L.height - 8}
         textAnchor="middle"
@@ -266,6 +410,7 @@ function Scatter({ spec }: { spec: Extract<LessonFigureSpec, { kind: "scatter" }
         {spec.xLabel}
       </text>
       <text
+        data-axis-title="y"
         transform={`translate(12 ${L.plot.y + L.plot.h / 2}) rotate(-90)`}
         textAnchor="middle"
         fontSize={19}
@@ -304,6 +449,192 @@ function Scatter({ spec }: { spec: Extract<LessonFigureSpec, { kind: "scatter" }
   );
 }
 
+// THE VERTICAL-LINE TEST. Two panels, one test line, and the result computed
+// from the crossings. The captions under each panel are the conclusion, but the
+// dots are the evidence: a learner can count them before reading the words.
+function VerticalLine({ spec }: { spec: Extract<LessonFigureSpec, { kind: "vertical-line" }> }) {
+  const L = verticalLineLayout(spec);
+  return (
+    <svg
+      viewBox={`0 0 ${L.width} ${L.height}`}
+      role="presentation"
+      aria-hidden="true"
+      focusable="false"
+      data-vertical-line="true"
+      style={figureSvgStyle()}
+    >
+      {L.panels.map((panel) => (
+        <g key={panel.key} data-vline-panel={panel.key}>
+          <text x={panel.plot.x} y={panel.plot.y - 2} fontSize={16} fontWeight={700} fill="var(--text)">
+            {panel.title}
+          </text>
+          <line {...panel.xAxis} stroke="var(--line)" strokeWidth={1.4} />
+          <line {...panel.yAxis} stroke="var(--line)" strokeWidth={1.4} />
+          <path d={panel.curve} fill="none" stroke="var(--accent)" strokeWidth={2.6} strokeLinecap="round" />
+          <line
+            x1={panel.probe.x1}
+            y1={panel.probe.y1}
+            x2={panel.probe.x2}
+            y2={panel.probe.y2}
+            stroke="var(--accent-ink)"
+            strokeWidth={2}
+            strokeDasharray="7 5"
+          />
+          <text
+            x={panel.probe.labelX}
+            y={panel.probe.labelY}
+            textAnchor={panel.probe.labelAnchor}
+            fontSize={14}
+            fontWeight={700}
+            fill="var(--accent-ink)"
+          >
+            {panel.probe.label}
+          </text>
+          {panel.crossings.map((point) => (
+            <circle
+              key={`${point.x}-${point.y}`}
+              data-vline-crossing="true"
+              cx={point.cx}
+              cy={point.cy}
+              r={4.6}
+              fill="var(--accent)"
+              stroke="var(--surface)"
+              strokeWidth={1.4}
+            />
+          ))}
+          <text
+            x={panel.result.x}
+            y={panel.result.y}
+            textAnchor="middle"
+            fontSize={15}
+            fontWeight={700}
+            fill={panel.result.passes ? "var(--accent-ink)" : "var(--danger, #b42318)"}
+          >
+            {panel.result.text}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// THE THREE SIDE NAMES, ON THE SIDES THEY DESCRIBE. This is not the question
+// figure: a question hides the side it asks for, while a lesson figure is the
+// reference the learner names the sides from.
+function RightTriangleLesson({ spec }: { spec: Extract<LessonFigureSpec, { kind: "right-triangle" }> }) {
+  const L = rightTriangleLessonLayout(spec);
+  const side = (entry: typeof L.sides.adjacent, key: string) => (
+    <text
+      key={key}
+      data-rt-side={key}
+      x={entry.x}
+      y={entry.y}
+      textAnchor={entry.anchor}
+      fontSize={16}
+      fontWeight={650}
+      fill="var(--text)"
+    >
+      {entry.label}
+    </text>
+  );
+  return (
+    <svg
+      viewBox={`0 0 ${L.width} ${L.height}`}
+      role="presentation"
+      aria-hidden="true"
+      focusable="false"
+      data-right-triangle="true"
+      style={figureSvgStyle()}
+    >
+      <polygon
+        points={L.outline}
+        fill="var(--surface-sunken)"
+        stroke="var(--accent)"
+        strokeWidth={2.5}
+        strokeLinejoin="round"
+      />
+      <path d={L.rightAngle} fill="none" stroke="var(--accent)" strokeWidth={2} />
+      <path d={L.angleArc} fill="none" stroke="var(--accent)" strokeWidth={2} />
+      <text
+        x={L.angleLabel.x}
+        y={L.angleLabel.y}
+        textAnchor={L.angleLabel.anchor}
+        fontSize={17}
+        fontWeight={700}
+        fill="var(--accent-ink)"
+      >
+        {L.angleLabel.text}
+      </text>
+      {side(L.sides.adjacent, "adjacent")}
+      {side(L.sides.opposite, "opposite")}
+      {side(L.sides.hypotenuse, "hypotenuse")}
+    </svg>
+  );
+}
+
+// AN AREA MODEL. `rectangleLayout` computes the cells (and their area terms)
+// from the same bands the renderer draws; this component only maps coordinates
+// to shapes. The side labels are the dimensions, because a rectangle labelled
+// `15` alone is a product rather than an area model.
+function Rectangle({ spec }: { spec: Extract<LessonFigureSpec, { kind: "rectangle" }> }) {
+  const L = rectangleLayout(spec);
+  return (
+    <svg
+      viewBox={`0 0 ${L.width} ${L.height}`}
+      role="presentation"
+      aria-hidden="true"
+      focusable="false"
+      data-rectangle="true"
+      style={figureSvgStyle()}
+    >
+      {spec.widthParts.map((part, index) => {
+        const x = (L.colX[index] + L.colX[index + 1]) / 2;
+        return (
+          <text key={`w-${index}`} x={x} y={L.height - 7} textAnchor="middle" fontSize={15} fill="var(--text-muted)">
+            {part.label}
+          </text>
+        );
+      })}
+      {spec.heightParts.map((part, index) => {
+        const y = (L.rowY[index] + L.rowY[index + 1]) / 2;
+        const x = Math.max(12, L.colX[0] - 10);
+        return (
+          <text key={`h-${index}`} x={x} y={y + 5} textAnchor="end" fontSize={15} fill="var(--text-muted)">
+            {part.label}
+          </text>
+        );
+      })}
+      {L.cells.map((cell, index) => (
+        <g key={`cell-${index}`}>
+          <rect
+            data-rect-cell={index}
+            data-emphasis={cell.emphasis ? "true" : "false"}
+            x={cell.x + 2}
+            y={cell.y + 2}
+            width={Math.max(0, cell.w - 4)}
+            height={Math.max(0, cell.h - 4)}
+            fill={cell.emphasis ? "var(--accent)" : "var(--surface-sunken)"}
+            fillOpacity={cell.emphasis ? 0.22 : 1}
+            stroke={cell.emphasis ? "var(--accent)" : "var(--line)"}
+            strokeWidth={cell.emphasis ? 2.5 : 1.5}
+            rx={3}
+          />
+          <text
+            x={cell.x + cell.w / 2}
+            y={cell.y + cell.h / 2 + 5}
+            textAnchor="middle"
+            fontSize={Math.max(13, Math.min(18, Math.min(cell.w, cell.h) / 2.2))}
+            fontWeight={700}
+            fill="var(--text)"
+          >
+            {cell.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function LessonFigure({
   spec,
   caption,
@@ -317,13 +648,26 @@ export function LessonFigure({
 }) {
   return (
     <div className="authored-figure" data-figure={spec.kind} style={{ marginTop: 12 }}>
-      <div style={{ maxWidth: spec.kind === "scatter" ? 320 : 440, margin: "0 auto" }}>
+      <div
+        style={{
+          maxWidth: spec.kind === "scatter" ? 320 : 440,
+          margin: "0 auto",
+        }}
+      >
         {spec.kind === "venn" ? (
           <Venn spec={spec} />
         ) : spec.kind === "tree" ? (
           <Tree spec={spec} showPaths={showPaths} />
         ) : spec.kind === "scatter" ? (
           <Scatter spec={spec} />
+        ) : spec.kind === "vertical-line" ? (
+          <VerticalLine spec={spec} />
+        ) : spec.kind === "right-triangle" ? (
+          <RightTriangleLesson spec={spec} />
+        ) : spec.kind === "number-line" ? (
+          <NumberLine spec={spec} />
+        ) : spec.kind === "rectangle" ? (
+          <Rectangle spec={spec} />
         ) : (
           <Bar spec={spec} />
         )}

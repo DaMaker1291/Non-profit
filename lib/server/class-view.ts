@@ -243,7 +243,11 @@ export async function memberEvidence(cls: ClassRoster, handle: string, state: Pr
   // The curriculum the CLASS declared. An entry can exist in `byConcept` with
   // no answer on it (a hint action alone creates one), so "measured" is
   // `attempts > 0` — never the mere presence of an entry.
-  const curriculum = cls.subject ? curriculumConcepts(cls.subject, cls.specificationId) : [];
+  // THE CLASS'S COURSE INCLUDES THE TIER IT CHOSE. Omitting `levelId` made a
+  // GCSE Higher class resolve as `tier_required`, so the evidence drawer's
+  // "not yet measured" list was empty for exactly the classes that had chosen
+  // a tier. The subject, qualification and tier are one declaration.
+  const curriculum = cls.subject ? curriculumConcepts(cls.subject, cls.specificationId, cls.levelId ?? null) : [];
 
   const concepts: ClassMemberEvidence["concepts"] = [];
   for (const [conceptId, c] of Object.entries(p.byConcept)) {

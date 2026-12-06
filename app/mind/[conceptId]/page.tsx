@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
-import { MasteryBar, useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret } from "@/lib/client";
+import { MasteryBar, useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret, useRecordedRevision } from "@/lib/client";
 import { getConcept, ancestorsOf } from "@/lib/genome";
 import { ctitle, cblurb, mcName, mcCoaching } from "@/lib/content-i18n";
 import { confidenceOf } from "@/lib/retention";
@@ -47,6 +47,7 @@ export default function ConceptMindPage() {
   const c = getConcept(conceptId);
   const { t, lang } = useI18n();
   const { state, loading } = useProfile();
+  const recorded = useRecordedRevision();
   // Three outcomes, not two — see lib/evidence-view's `LedgerLoad`. A failed
   // read says so, in the learner's language, and offers to try again.
   const [ledger, setLedger] = useState<LedgerLoad>({ status: "loading" });
@@ -60,7 +61,7 @@ export default function ConceptMindPage() {
     setLedger({ status: "loading" });
     loadLedgerState(pid).then((r) => { if (alive) setLedger(r.status === "ready" ? { status: "ready", ledger: r.ledger } : { status: "failed" }); });
     return () => { alive = false; };
-  }, [tries]);
+  }, [tries, recorded]);
   const ready = ledger.status === "ready" ? ledger.ledger : null;
   const retry = () => setTries((n) => n + 1);
 

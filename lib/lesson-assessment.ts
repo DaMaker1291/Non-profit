@@ -1,5 +1,5 @@
-import type { AssessmentItem } from "./lesson-contract";
-import { gradeStructuredParts, type StructuredGrade } from "./structured-items";
+import type { AssessmentItem, AuthoredLesson } from "./lesson-contract";
+import { gradeStructuredParts, type StructuredGrade, type StructuredPart } from "./structured-items";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // GRADING A LESSON'S OWN ASSESSMENT.
@@ -70,6 +70,129 @@ export function gradeStructuredAssessment(
  *  to decide between an answer box and the self-marking criteria. */
 export function isGradable(item: AssessmentItem): boolean {
   if (item.scored === false) return false;
+  // A client view has no key but must still render as a marked control. The
+  // flag is produced by clientAssessmentView from the real key, on the server.
+  if (item.markable === true) return true;
+  if (item.markable === false) return false;
   if (item.structured) return item.structured.parts.length > 0;
   return Array.isArray(item.check?.accepted) && item.check!.accepted.length > 0;
+}
+
+/**
+ * THE CLIENT-SIDE SHAPE OF A MARKED ASSESSMENT — no keys, no model answers.
+ *
+ * Hiding a key behind a disclosure is not hiding it from the browser. The whole
+ * lesson object was serialised into the React payload for the interactive
+ * assessment, which put `check.accepted`, the constructed model answers and
+ * every structured part's answer in the initial HTML. A learner could open
+ * View Source and read tomorrow's test.
+ *
+ * This view is produced on the SERVER. It keeps everything the controls need —
+ * prompts, marks, graph bounds, table cells and which cells are editable — and
+ * removes every field that IS the answer. Marked items carry `markable: true`
+ * so `isGradable` still chooses the right control; the verdict returns the
+ * model answer and criteria after the server has marked the attempt.
+ *
+ * Constructed responses keep their model answer: they are not marked, and the
+ * model answer and criteria are the feedback the learner is meant to compare
+ * against. Even they are rebuilt from named fields rather than spread, so a new
+ * answer-bearing property cannot ride into the browser just because nobody
+ * remembered to strip it.
+ */
+export function clientAssessmentView(lesson: AuthoredLesson): AuthoredLesson {
+  return {
+    ...lesson,
+    assessment: lesson.assessment.map(clientAssessmentItem),
+  };
+}
+
+function clientAssessmentItem(item: AssessmentItem): AssessmentItem {
+  // Start from an explicit allowlist. Every field below is one the controls
+  // read; anything added to the contract later is withheld until someone names
+  // it here on purpose.
+  const base: AssessmentItem = {
+    id: item.id,
+    kind: item.kind,
+    ...(item.scored === false ? { scored: false } : {}),
+    prompt: item.prompt,
+    modelAnswer: item.modelAnswer,
+    marking: item.marking,
+    ...(item.code ? { code: item.code } : {}),
+    ...(item.markable === undefined ? {} : { markable: item.markable }),
+  };
+  if (!carriesServerKey(item)) return base;
+
+  const { structured, gaps, matching, ordering, diagram } = item;
+  return {
+    ...base,
+    markable: true,
+    modelAnswer: "",
+    marking: [],
+    ...(structured ? { structured: { parts: structured.parts.map(clientStructuredPart) } } : {}),
+        ...(gaps ? {
+          gaps: {
+            template: gaps.template,
+            gaps: gaps.gaps.map(({ id, label, size, numeric, unit }) => ({ id, label, size, numeric, unit, accepted: [] })),
+            wordBank: gaps.wordBank,
+          },
+        } : {}),
+        ...(matching ? {
+          matching: {
+            left: matching.left,
+            right: matching.right,
+            leftHeading: matching.leftHeading,
+            rightHeading: matching.rightHeading,
+            pairs: {},
+          },
+        } : {}),
+        ...(ordering ? { ordering: { items: ordering.items, correctOrder: [] } } : {}),
+        ...(diagram ? {
+          diagram: {
+            ...diagram,
+            labels: diagram.labels.map(({ id, text }) => ({ id, text, targetId: "" })),
+          },
+        } : {}),
+  };
+}
+
+/** A marked item is one the server grades. Code practice is deliberately not
+ *  here: its checks are browser-side practice evidence, not a recorded mark. */
+function carriesServerKey(item: AssessmentItem): boolean {
+  if (item.scored === false) return false;
+  return Boolean(item.check || item.structured || item.gaps || item.matching || item.ordering || item.diagram);
+}
+
+function clientStructuredPart(part: StructuredPart): StructuredPart {
+  const {
+    answer: _answer, accepted: _accepted, tolerance: _tolerance, answerId: _answerId,
+    method, graph, plot, readOff, algebra, table, short: _short, explanation: _explanation, ...rest
+  } = part;
+  return {
+    ...rest,
+    // Required by the contract; never rendered. It is the post-attempt
+    // explanation, and the server's verdict is its only route to the page.
+    explanation: "",
+    ...(method ? { method: { id: method.id, marks: method.marks, prompt: method.prompt, label: method.label, accept: [] } } : {}),
+    ...(graph ? {
+      graph: { xMin: graph.xMin, xMax: graph.xMax, yMin: graph.yMin, yMax: graph.yMax, m: 0, c: 0, tolerance: { m: 0, c: 0 } },
+    } : {}),
+    ...(plot ? {
+      plot: { xMin: plot.xMin, xMax: plot.xMax, yMin: plot.yMin, yMax: plot.yMax, points: [], tolerance: 0, partialMin: 0, m: 0, c: 0, lineTolerance: { m: 0, c: 0 } },
+    } : {}),
+    ...(readOff ? { readOff: { from: readOff.from, at: readOff.at, tolerance: 0 } } : {}),
+    ...(algebra ? { algebra: { variable: algebra.variable, requireExpanded: algebra.requireExpanded, accepted: [] } } : {}),
+    ...(table ? {
+      table: {
+        columns: table.columns,
+        rows: table.rows.map((row) => ({
+          label: row.label,
+          cells: row.cells.map((cell) => ({
+            given: cell.given,
+            editable: cell.answer !== undefined,
+            unit: cell.unit,
+          })),
+        })),
+      },
+    } : {}),
+  };
 }
