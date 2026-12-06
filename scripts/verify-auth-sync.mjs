@@ -166,25 +166,17 @@ async function finishTeacher(p) {
 }
 
 async function finishPupil(p) {
-  // WAIT FOR A SCREEN, NOT A CLOCK. A completed fixture belongs on Home, but
-  // sign-in can render onboarding while the profile probe resolves. Wait until
-  // EITHER the guard has moved the pupil or an onboarding control has actually
-  // rendered, then assert which one happened. The previous fixed sleep let the
-  // onboarding surface win and never exercised the Home branch.
+  // THIS PUPIL'S SIGN-IN RESUMES ONBOARDING, AND THAT IS THE EXPECTATION. The
+  // fixture is enrolled, but the cross-device flow still confirms the subjects
+  // step before Home; the previous version waited for a Home branch that the
+  // product never takes, so its assertion was dead. Wait for an onboarding
+  // control to actually render, then walk it — no timer, no unasserted branch.
   const next = prefixedButton("Next");
   await p.waitFor(
-    `return location.pathname !== "/onboarding" || !!${next} || document.querySelectorAll("main input[type=checkbox]").length > 0 || !!${prefixedButton("Start learning")};`,
-    "the pupil's landing screen",
+    `return location.pathname === "/onboarding" && (!!${next} || document.querySelectorAll("main input[type=checkbox]").length > 0 || !!${prefixedButton("Start learning")});`,
+    "the pupil's onboarding controls",
     30000,
   );
-  const landed = await p.evaluate(`return location.pathname;`);
-  if (landed !== "/onboarding") {
-    // "Not onboarding" is not the claim. A diagnostic, an error page or a stale
-    // route would all have passed that; the fixture is enrolled and diagnosed,
-    // so the one screen it is entitled to is Home.
-    check(landed === "/dashboard", "the returning pupil lands on their dashboard");
-    return;
-  }
   const atNameStep = await p.evaluate(`return !!${next};`);
   if (atNameStep) {
     check(true, "the signed-in pupil reaches the profile step");
