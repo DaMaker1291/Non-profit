@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { APP_VERSION, deploymentId } from "@/lib/version";
+import { APP_VERSION, releaseIdentity } from "@/lib/version";
 import { storeReadiness } from "@/lib/env";
 
 /**
@@ -37,7 +37,7 @@ export async function GET(): Promise<NextResponse> {
       status: "ok",
       service: "openmind",
       version: APP_VERSION,
-      deployment: deploymentId(process.env),
+      ...releaseIdentity(process.env),
       uptimeSeconds: Math.round(process.uptime()),
       now: Date.now(),
       store: {

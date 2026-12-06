@@ -15,7 +15,7 @@ import { recordBoot } from "@/lib/server/boot-log";
 import { databaseHealth, recordDatabaseBoot } from "@/lib/server/pg";
 import { CONCEPTS } from "@/lib/genome";
 import { SPECIFICATIONS } from "@/lib/specifications";
-import { APP_VERSION, deploymentDeclared, deploymentId } from "@/lib/version";
+import { APP_VERSION, deploymentDeclared, deploymentId, releaseIdentity } from "@/lib/version";
 
 /**
  * GET /api/ready — READINESS. "Can this instance actually serve a learner?"
@@ -166,7 +166,7 @@ export async function GET(): Promise<NextResponse> {
       ready,
       service: "openmind",
       version: APP_VERSION,
-      deployment: deploymentId(process.env),
+      ...releaseIdentity(process.env),
       deploymentDeclared: deploymentDeclared(process.env),
       profile: report.deployment.profile.id,
       ai: report.ai,

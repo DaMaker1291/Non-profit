@@ -35,7 +35,18 @@ import path from "node:path";
  * written (a reviewer can read it), and the tree it came from is handed back
  * untouched.
  */
-export const GENERATED = ["next-env.d.ts", "audit/storage-conformance.json"];
+export const GENERATED = [
+  "next-env.d.ts",
+  "audit/storage-conformance.json",
+  // `production-check` runs `npm run verify`, which writes these four reports
+  // with fresh timestamps. They are a reviewer's record AND a tracked diff, so
+  // omitting them here made a PASSING checklist hand back a dirty tree — the
+  // exact failure §8 claims to rule out. Found by running the checklist.
+  "LANGUAGE_COVERAGE_MATRIX.json",
+  "audit/assessment-quality.json",
+  "reports/lesson-quality/coverage-matrix.json",
+  "reports/lesson-quality/coverage-matrix.md",
+];
 
 /** Read the current contents of every generated file, before anything builds.
  *  `null` records "it did not exist", which a restore must reproduce. */

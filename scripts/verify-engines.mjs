@@ -15069,6 +15069,22 @@ console.log("▸ The deployment reports its own configuration, and invents no re
   ok(versionMod.deploymentId({ VERCEL_GIT_COMMIT_SHA: "4d1e0ff" }) === "4d1e0ff"
     && versionMod.deploymentDeclared({ VERCEL_GIT_COMMIT_SHA: "4d1e0ff" }) === true,
     "a Vercel deployment reports the commit it is serving, so a redeploy can be confirmed from /api/ready");
+  // 9. TWO FACTS, SIDE BY SIDE. The pinned release label and the host's commit
+  // answer different questions; reporting only the label is what made the live
+  // health check say `2026-11-29-international-curricula` while the alias served
+  // a newer commit. The identity has to carry both, and the routes must serve it.
+  const identity = versionMod.releaseIdentity({ OPENMIND_DEPLOYMENT_ID: "content-release-7", VERCEL_GIT_COMMIT_SHA: "4d1e0ff" });
+  ok(identity.deployment === "content-release-7" && identity.commit === "4d1e0ff",
+    "a release reports its declared label and the commit the host serves, not one in place of the other");
+  const hostOnly = versionMod.releaseIdentity({ VERCEL_GIT_COMMIT_SHA: "4d1e0ff" });
+  ok(hostOnly.deployment === "4d1e0ff" && hostOnly.commit === "4d1e0ff",
+    "a host-stamped build names that commit as both its release and its commit");
+  ok(versionMod.releaseIdentity({}).commit === null,
+    "and an undeclared build reports no commit rather than inventing one");
+  const healthSrc = fs.readFileSync(nodePath.join(process.cwd(), "app/api/health/route.ts"), "utf8");
+  const readySrc = fs.readFileSync(nodePath.join(process.cwd(), "app/api/ready/route.ts"), "utf8");
+  ok(/\.\.\.releaseIdentity\(process\.env\)/.test(healthSrc) && /\.\.\.releaseIdentity\(process\.env\)/.test(readySrc),
+    "and both health and readiness serve that identity (the field is not in the library alone)");
 }
 
 // ▸ A route module exports handlers, and nothing else

@@ -64,6 +64,22 @@ export function deploymentId(env: Record<string, string | undefined> = {}): stri
  *  client build's version, or the host's commit stamp — rather than the local
  *  fallback. A ready-check reports the difference instead of passing off
  *  `local-…` as a release identifier. */
+/**
+ * The release identity a monitor reads: the operator's release NAME and the
+ * HOST's commit stamp, side by side. They answer different questions and one
+ * must not hide the other: `deployment` is the release the operator declared
+ * (and can keep through a content-only change), while `commit` is the artefact
+ * the host is actually serving. A deployment whose health check reported a
+ * declared label that was not the running commit made the release question
+ * unanswerable from inside the product.
+ */
+export function releaseIdentity(env: Record<string, string | undefined> = {}): {
+  deployment: string;
+  commit: string | null;
+} {
+  return { deployment: deploymentId(env), commit: hostDeploymentId(env) || null };
+}
+
 export function deploymentDeclared(env: Record<string, string | undefined> = {}): boolean {
   return Boolean(
     (env.OPENMIND_DEPLOYMENT_ID ?? env.NEXT_PUBLIC_APP_VERSION ?? "").trim() || hostDeploymentId(env),
