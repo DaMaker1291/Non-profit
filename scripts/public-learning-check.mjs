@@ -148,8 +148,10 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
   ok(assessment.includes("useProfile") && assessment.includes("viewer?.profile?.id"),
     "a signed-in visitor's public answer is recorded on their account, not a second anonymous profile");
   ok(assessment.includes("waitingForAccount"), "marking waits for the account probe instead of guessing while the profile loads");
-  ok(assessment.includes("useAccount") && assessment.includes("session.account") && assessment.includes("anonymousProfile") && assessment.includes("needsSetup"),
+  ok(assessment.includes("useAccount") && assessment.includes("session.account") && assessment.includes("anonymousProfile") && assessment.includes("needsCourse"),
     "a guest is not treated as a half-finished account in the record link, and account state comes from the session, not the profile handle");
+  ok(assessment.includes("courseIsReady") && assessment.includes("/curriculum?return=/progress"),
+    "an account without a course is sent to the screen that can finish the course, not to a record the guard will refuse");
   // A named device profile is still a guest. Reading the handle let a learner
   // who had chosen a name and a course look signed in, so the page claimed
   // work was on an account and linked to /progress (which redirects a guest to
@@ -162,6 +164,9 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
     ok(src.includes("useAccount") && src.includes("session.account") && !src.includes('handle !== "anon"'),
       `${file} reads the account from the session, so a named guest is not told their work is on an account`);
   }
+  const cta = text("components/public-lesson-account-cta.tsx");
+  ok(cta.includes("courseIsReady") && cta.includes("/curriculum?return=/progress"),
+    "the saved-record link offers course setup when an account has no course");
 
   const raw = AUTHORED_BY_CONCEPT["place-value"];
   const rawKeyed = raw.assessment.find((item) => item.check?.accepted?.length);

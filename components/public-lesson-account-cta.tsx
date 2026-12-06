@@ -5,12 +5,12 @@
 // profile created by a previous marked answer, which is a guest, not an account.
 import Link from "next/link";
 import { useAccount, useProfile } from "@/lib/client";
+import { courseIsReady } from "@/lib/app-state";
 
 export default function PublicLessonAccountCta() {
   const { state, loading } = useProfile();
   const { session, ready: accountReady } = useAccount();
   if (loading || !accountReady) return null;
-  const profile = state?.profile;
   // A NAMED DEVICE PROFILE IS STILL A GUEST. Only the session's account makes
   // the saved-record link honest; the handle cannot (a guest who chose a name
   // and a course kept the name, not an account).
@@ -22,13 +22,15 @@ export default function PublicLessonAccountCta() {
       </Link>
     );
   }
-  const ready = typeof profile?.onboardedAt === "number";
+  // An enrolment without a course still cannot open /progress; send it to the
+  // screen that can finish the course rather than promising a record.
+  const ready = courseIsReady(state);
   return (
     <Link
       className="btn ghost small"
-      href={ready ? "/progress" : "/onboarding?return=/progress"}
+      href={ready ? "/progress" : "/curriculum?return=/progress"}
     >
-      {ready ? "See your saved record" : "Finish setting up your record"}
+      {ready ? "See your saved record" : "Choose a course to see your record"}
     </Link>
   );
 }
