@@ -141,9 +141,26 @@ async function signIn(p, requests, account, role = "") {
 }
 
 async function finishTeacher(p) {
-  const name = await p.valueOf(`document.querySelector("main input[type=text]")`);
-  if (!name) await p.typeInto(`document.querySelector("main input[type=text]")`, "authsync_teacher", "the teacher display name");
-  await p.clickExpr(prefixedButton("Teacher"), "the teacher finish button");
+  // THE LANDING IS A RENDER, NOT A URL. The sign-in wait above is allowed to
+  // resolve the moment the pathname leaves /onboarding, and this helper used to
+  // read the display-name input in that gap: it found nothing, tried to type
+  // into nothing, and failed with "nothing clickable for the teacher display
+  // name" while the console was already arriving. The fixture teacher is
+  // onboarded, so the console is the expected landing; only a genuinely new
+  // teacher sees the name/Teacher step.
+  await p.waitFor(
+    `return location.pathname === "/teacher" || !!document.querySelector("main input[type=text]") || !!${prefixedButton("Teacher")};`,
+    "the teacher's landing step",
+    30000,
+  );
+  if ((await p.evaluate(`return location.pathname`)) !== "/teacher") {
+    const name = await p.valueOf(`document.querySelector("main input[type=text]")`);
+    if (!name) {
+      await p.waitFor(`return !!document.querySelector("main input[type=text]");`, "the teacher display name field", 15000);
+      await p.typeInto(`document.querySelector("main input[type=text]")`, "authsync_teacher", "the teacher display name");
+    }
+    await p.clickExpr(prefixedButton("Teacher"), "the teacher finish button");
+  }
   await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console", 30000);
   check(true, "the teacher reached the class console through the interface");
 }
