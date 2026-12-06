@@ -757,7 +757,12 @@ Ordered by risk, and each is honest:
    in-process (`lib/server/rate-limit.ts`); the AI, answer, sync and upload doors
    are not, and an in-process counter does not survive a restart or a second
    process. The proxy is still the outer bound. `SECURITY.md` §9.
-3. **No security headers.** §10 above.
+3. **Security headers are application-level only.** `next.config.mjs` sends
+   CSP, HSTS (the base 180-day policy, host-only), `X-Frame-Options` and
+   `Permissions-Policy` on every production response; a CDN or WAF in front adds
+   none. HSTS `includeSubDomains`/`preload` are deliberate opt-ins
+   (`OPENMIND_HSTS_INCLUDE_SUBDOMAINS`, `OPENMIND_HSTS_PRELOAD`) and are off on
+   the managed deployment. §10 above.
 4. **No external error/uptime monitoring.** `/api/health` and `/api/ready` exist
    to be polled; nothing polls them and nothing aggregates errors. `OPERATIONS.md`.
 5. **No backup *schedule*.** The tooling exists and is verified — `npm run backup`

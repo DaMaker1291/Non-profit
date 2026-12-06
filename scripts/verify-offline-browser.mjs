@@ -161,6 +161,13 @@ try {
   await finishPupil(p);
   await p.goto(url);
   await p.waitFor(`return !!document.querySelector("#offline-concept");`, "the offline lesson chooser", 25000);
+  // THE CHOOSER IS POPULATED BY THE PACK INDEX, WHICH ARRIVES AFTER THE
+  // ELEMENT ITSELF. Waiting only for the <select> let pickOption race an empty
+  // list ("no option \"fractions\" in the offline lesson"), which is a harness
+  // failure that reads like a missing lesson. The sibling assessment walk
+  // already waits for its option; this one now does too.
+  await p.waitFor(`return [...document.querySelectorAll("#offline-concept option")].some(o => o.value === "fractions");`,
+    "the fractions option", 20000);
   await p.pickOption(`document.querySelector("#offline-concept")`, "fractions", "the offline lesson");
   await p.clickExpr(exactButton("Download lesson"), "Download lesson");
   await p.waitFor(`return !!document.querySelector("[data-offline-study]");`, "the downloaded lesson", 30000);
