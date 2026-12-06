@@ -501,7 +501,18 @@ function OnboardingFlow() {
   useEffect(() => {
     if (!ready || leaving.current) return;
     if (!session.account) {
-      // No session: this is the ordinary create/sign-in/guest form.
+      // No session: this is the ordinary create/sign-in/guest form — and A
+      // SIGN-OUT IS A NEW SIGN-IN. `signInDone` remembers that this mount has
+      // already exchanged credentials; left set after the session goes away, the
+      // next Sign in press reported success WITHOUT a request, and the wizard
+      // walked on with no session and saved against a different record. The
+      // placement belonged to the session that is gone, so it goes with it.
+      if (signInDone.current || guestClaimed.current || resumeStep !== "") {
+        signInDone.current = false;
+        guestClaimed.current = false;
+        setResumeStep("");
+        setStep(0);
+      }
       settleResume();
       return;
     }

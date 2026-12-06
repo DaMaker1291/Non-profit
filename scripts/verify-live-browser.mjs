@@ -12,7 +12,7 @@
 // Run with the dev server on a scratch store, with test content approvals on:
 //   OPENMIND_DATA_DIR=/tmp/openmind-live OPENMIND_TEST_CONTENT_APPROVALS=1 npm run dev
 //   node scripts/verify-live-browser.mjs
-import { launchChrome, pageFor } from "./browser.mjs";
+import { finishTeacherIfShown, launchChrome, pageFor } from "./browser.mjs";
 
 const BASE = process.env.LIVE_BASE ?? "http://127.0.0.1:4173";
 const ports = [10100, 10200, 10300, 10400].map((n) => n + Math.floor(Math.random() * 80));
@@ -92,11 +92,6 @@ async function signIn(p, requests, a) {
   check(requests.filter(isLogin).length > before, "the normal form sent the login request");
 }
 
-async function finishTeacher(p) {
-  await p.waitFor(`return !!document.querySelector("main input[type=text]");`, "the teacher name step", 20000);
-  await p.clickExpr(prefixedButton("Teacher"), "the teacher finish button");
-  await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console", 30000);
-}
 
 async function finishPupil(p) {
   // A COMPLETED PUPIL NO LONGER WALKS THE WIZARD. The fixture below has a
@@ -170,7 +165,7 @@ try {
     teacherBrowser = await open();
     const t = teacherBrowser.p;
     await signIn(t, teacherBrowser.requests, teacher);
-    await finishTeacher(t);
+    await finishTeacherIfShown(t);
     await openClass(t, cls);
     await openLiveTab(t);
     await t.clickExpr(exactButton("Start live class"), "Start live class");
@@ -219,6 +214,15 @@ try {
     check(true, "both pupils joined before the activity existed");
 
     section("The teacher publishes; both pupils receive it without a reload");
+    // THE CONTROL, NOT THE CLICK. The Live panel re-renders as pupils join, so
+    // the lesson picker can be absent for a tick; picking it without waiting
+    // failed the walk on a correct page ("the activity lesson select is not on
+    // the page"). Waiting for it keeps the assertion and removes the race.
+    await t.waitFor(
+      `return !!document.querySelector("[data-live-classroom] select");`,
+      "the activity lesson picker",
+      25000,
+    );
     await t.pickOption(`document.querySelector("[data-live-classroom] select")`, "fractions", "the activity lesson");
     await t.clickExpr(exactButton("Publish activity"), "Publish activity");
     await t.waitFor(`return !!document.querySelector("[data-live-activity]");`, "the teacher's activity", 20000);

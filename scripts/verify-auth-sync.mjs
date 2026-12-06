@@ -119,6 +119,16 @@ const ledger = async (account) => {
   return Array.isArray(r.body?.events) ? r.body.events : [];
 };
 
+/** THE STATE A SIGNED-IN SESSION LEAVES THE PAGE IN — one predicate, because a
+ *  learner and a pupil reach this code by different routes and the two copies
+ *  are how a walk comes to accept a page the other one refuses. */
+const signedInLanding = () =>
+  `return !document.querySelector("main input[type=email]") && (` +
+  `!!document.querySelector("main input[type=text]") || ` +
+  `document.querySelectorAll("main input[type=checkbox]").length > 0 || ` +
+  `location.pathname !== "/onboarding"` +
+  `);`;
+
 const isLogin = (url) => {
   try { return new URL(url).pathname === "/api/auth/login"; } catch { return false; }
 };
@@ -149,15 +159,7 @@ async function signIn(p, requests, account, role = "") {
   // the form's remaining step (subjects), while a teacher or a new learner sees
   // the name step. Either way the credentials form must be gone — that is the
   // sign-in succeeding — and the login request below is the stronger proof.
-  await p.waitFor(
-    `return !document.querySelector("main input[type=email]") && (` +
-      `!!document.querySelector("main input[type=text]") || ` +
-      `document.querySelectorAll("main input[type=checkbox]").length > 0 || ` +
-      `location.pathname !== "/onboarding"` +
-    `);`,
-    "the signed-in step after a successful sign-in",
-    30000,
-  );
+  await p.waitFor(signedInLanding(), "the signed-in step after a successful sign-in", 30000);
   const after = requests.filter(isLogin).length;
   check(after > before, "the normal sign-in interface submitted /api/auth/login");
   check(after - before === 1, "one press produced one login request");
@@ -404,15 +406,7 @@ async function main() {
     await b.typeInto(`document.querySelector("main input[type=password]")`, pupil.password, "the correct password");
     await b.clickExpr(exactButton("Sign in"), "the Sign in button with the correct password");
     try {
-      await b.waitFor(
-      `return !document.querySelector("main input[type=email]") && (` +
-        `!!document.querySelector("main input[type=text]") || ` +
-        `document.querySelectorAll("main input[type=checkbox]").length > 0 || ` +
-        `location.pathname !== "/onboarding"` +
-      `);`,
-        "the signed-in pupil step after sign-in",
-        30000,
-      );
+      await b.waitFor(signedInLanding(), "the signed-in pupil step after sign-in", 30000);
     } catch (e) {
       const diag = await b.evaluate(`return {
         url: location.href,
@@ -553,6 +547,23 @@ async function main() {
     check(resumeView.ticked === 1, "the subject already chosen is ticked, so resuming does not reset their answer");
     check(resumeView.tickedLabels.length === 1 && /physics/i.test(resumeView.tickedLabels[0]),
       `the ticked subject is the one the record holds (${resumeView.tickedLabels.join(", ") || "none"})`);
+
+    // SIGNING OUT ON THIS PAGE IS A NEW SIGN-IN. The wizard's own Sign out keeps
+    // the page mounted; a remembered first exchange used to make the next Sign in
+    // press report success with NO request, and the wizard then walked on with no
+    // session, saving against a different record. Measured before the fix: 0 new
+    // login requests; after it: a real one.
+    const signOutHere = exactButton("Sign out");
+    check(await r.evaluate(`return !!${signOutHere};`), "the resumed wizard offers its own Sign out");
+    await r.clickExpr(signOutHere, "the wizard's Sign out");
+    await r.waitFor(`return !!document.querySelector("main input[type=email]");`, "the form after signing out in place", 25000);
+    const loginsBeforeRejoin = resumeBrowser.requests.filter(isLogin).length;
+    await r.typeInto(`document.querySelector("main input[type=email]")`, unfinished.email, "the email after signing out");
+    await r.typeInto(`document.querySelector("main input[type=password]")`, unfinished.password, "the password after signing out");
+    await r.clickExpr(exactButton("Sign in"), "Sign in after signing out in place");
+    await r.waitFor(`return location.pathname === "/onboarding" && document.querySelectorAll("main input[type=checkbox]").length > 0;`, "the subjects step after signing back in", 30000);
+    check(resumeBrowser.requests.filter(isLogin).length > loginsBeforeRejoin,
+      "signing out and back in on the same page really authenticates again (a new login request)");
 
     await finishUnfinishedSetup(r);
     await r.waitFor(`return location.pathname !== "/onboarding";`, "the unfinished learner to leave setup", 30000);

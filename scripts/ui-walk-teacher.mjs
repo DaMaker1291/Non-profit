@@ -241,7 +241,13 @@ async function main() {
       );
     }
     await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console after signing in", 30000);
-    check(true, "the teacher reaches their own console through the normal interface");
+    // THE URL IS NOT THE CONSOLE. This was `check(true, …)` after a wait for the
+    // path — a trace dressed as an assertion. The console has to have RENDERED
+    // its own work: the create-a-class control is what a teacher comes here to
+    // use, and an empty shell could not offer it.
+    const consoleText = await p.evaluate(`return (document.querySelector("main")?.innerText || "").replace(/\\n+/g, " · ").slice(0, 400);`);
+    check(/Create a class/i.test(consoleText),
+      `the teacher reaches a rendered console through the normal interface ("${consoleText.slice(0, 60)}")`);
     // THE INDEX RENDERS A CARD; THE CLASS ITSELF OPENS ON A HASH. The walk used
     // to wait for `id="class-…"`, which is mounted only after the card is
     // opened, so a correctly rendered index timed out. The card is the thing a

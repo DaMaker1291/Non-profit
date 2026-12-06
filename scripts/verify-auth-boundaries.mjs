@@ -10,7 +10,7 @@
 // Run with the development server on a scratch store:
 //   OPENMIND_DATA_DIR=/tmp/openmind-auth-bounds npm run dev
 //   node scripts/verify-auth-boundaries.mjs
-import { launchChrome, pageFor } from "./browser.mjs";
+import { finishTeacherIfShown, launchChrome, pageFor } from "./browser.mjs";
 
 const BASE = process.env.AUTH_BOUNDARY_BASE ?? "http://127.0.0.1:4173";
 const ports = [11500, 11600, 11700].map((n) => n + Math.floor(Math.random() * 80));
@@ -72,15 +72,6 @@ async function fill(p, email, password) {
 
 /** A signed-in teacher may still see the teacher's own setup step. Complete the
  *  step the product shows; do not skip it by writing a route or a session. */
-async function finishTeacherIfShown(p) {
-  if (await p.evaluate(`return location.pathname === "/teacher";`)) return;
-  await p.waitFor(`return !!document.querySelector("main input[type=text]");`, "the teacher setup step", 20000);
-  await p.clickExpr(
-    `[...document.querySelectorAll("main button")].find(b => (b.textContent || "").trim().startsWith("Teacher"))`,
-    "the teacher finish button",
-  );
-  await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console", 30000);
-}
 const stillOnForm = `return !!document.querySelector("main input[type=email]");`;
 const hasRefusal = `return !!document.querySelector("main input[type=email]") && /wrong|incorrect|not correct|match|invalid|not recognised|not recognized/i.test(document.body.innerText || "");`;
 

@@ -14,7 +14,7 @@
 // Run with the development server on a scratch store, with test approvals on:
 //   OPENMIND_DATA_DIR=/tmp/openmind-assign OPENMIND_TEST_CONTENT_APPROVALS=1 npm run dev
 //   node scripts/verify-assignment-browser.mjs
-import { launchChrome, pageFor } from "./browser.mjs";
+import { finishTeacherIfShown, launchChrome, pageFor } from "./browser.mjs";
 
 const BASE = process.env.ASSIGNMENT_BASE ?? "http://127.0.0.1:4173";
 const ports = [11100, 11200, 11300, 11400].map((n) => n + Math.floor(Math.random() * 80));
@@ -100,11 +100,6 @@ async function signIn(p, requests, a) {
     30000,
   );
   check(requests.filter(isLogin).length > before, "the normal form sent the login request");
-}
-async function finishTeacher(p) {
-  await p.waitFor(`return !!document.querySelector("main input[type=text]");`, "the teacher name step", 20000);
-  await p.clickExpr(prefixedButton("Teacher"), "the teacher finish button");
-  await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console", 30000);
 }
 async function openClass(p, cls) {
   await p.waitFor(`return !!document.querySelector('a.class-card[href="#class-${cls.id}"]');`, "the class card", 25000);
@@ -202,7 +197,7 @@ try {
   section("The teacher signs in and sees the work on the class's Work tab");
   teacherBrowser = await open();
   await signIn(teacherBrowser.p, teacherBrowser.requests, teacher);
-  await finishTeacher(teacherBrowser.p);
+  await finishTeacherIfShown(teacherBrowser.p);
   await openClass(teacherBrowser.p, cls);
   await openWork(teacherBrowser.p, "Browser reviewed task");
   check(true, "the assignment is on the teacher's Work tab");

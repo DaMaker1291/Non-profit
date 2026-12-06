@@ -442,3 +442,32 @@ export function pageFor(send) {
 
   return { evaluate, evaluateAsync, goto, waitFor, rectOf, clickExpr, press, typeInto, pickOption, valueOf, text, allText };
 }
+
+/** FINISH A TEACHER'S SIGN-IN WHEREVER THE PRODUCT PUTS THEM.
+ *
+ *  A teacher whose profile is complete lands on their own console: the sign-in
+ *  decision reads the RECORD (lib/app-state.ts#returningLearnerDestination), and
+ *  a completed record does not replay setup. A teacher who has not finished
+ *  setup still sees the name step. Walks differ in their fixtures, never in what
+ *  the product does — and this landing rule was written correctly in one walk
+ *  and left stale in others, where each stale copy failed on the CORRECT
+ *  behaviour. One owner, so the next landing change is one edit.
+ */
+export async function finishTeacherIfShown(p, name = "teacher") {
+  await p.waitFor(
+    `return location.pathname === "/teacher" || ` +
+      `(!document.querySelector("main input[type=email]") && !!document.querySelector("main input[type=text]"));`,
+    "the teacher's landing after signing in",
+    30000,
+  );
+  if ((await p.evaluate(`return location.pathname`)) !== "/teacher") {
+    if (!(await p.valueOf(`document.querySelector("main input[type=text]")`))) {
+      await p.typeInto(`document.querySelector("main input[type=text]")`, name, "the teacher display name");
+    }
+    await p.clickExpr(
+      `[...document.querySelectorAll("main button")].find(b => (b.textContent || "").trim().startsWith("Teacher"))`,
+      "the teacher finish button",
+    );
+  }
+  await p.waitFor(`return location.pathname === "/teacher";`, "the teacher console", 30000);
+}
