@@ -101,23 +101,6 @@ async function signIn(p, requests, a) {
   );
   check(requests.filter(isLogin).length > before, "the normal form sent the login request");
 }
-async function finishPupil(p) {
-  if (await p.evaluate(`return !!${prefixedButton("Next")};`)) {
-    await p.clickExpr(prefixedButton("Next"), "the pupil Next button");
-    await p.waitFor(`return document.querySelectorAll("main input[type=checkbox]").length > 0;`, "the subjects step", 20000);
-  }
-  await p.clickExpr(prefixedButton("Start learning"), "the pupil finish button");
-  await p.waitFor(`return location.pathname !== "/onboarding";`, "the pupil to leave enrolment", 30000);
-  // A new pupil is offered the diagnostic first. Home is legitimately behind
-  // it, and "Leave for now" is the product's own way past — not a test URL.
-  if ((await p.evaluate(`return location.pathname.startsWith("/diagnostic");`))) {
-    const leave = exactButton("Leave for now");
-    if (await p.evaluate(`return !!${leave};`)) {
-      await p.clickExpr(leave, "Leave for now");
-      await p.waitFor(`return !location.pathname.startsWith("/diagnostic");`, "the diagnostic to be left", 25000);
-    }
-  }
-}
 async function finishTeacher(p) {
   await p.waitFor(`return !!document.querySelector("main input[type=text]");`, "the teacher name step", 20000);
   await p.clickExpr(prefixedButton("Teacher"), "the teacher finish button");
@@ -228,7 +211,10 @@ try {
   aBrowser = await open();
   const a = aBrowser.p;
   await signIn(a, aBrowser.requests, pupils[0]);
-  await finishPupil(a);
+  // THE FIXTURE IS ALREADY ENROLLED. Sign-in lands on Home; clicking an
+  // onboarding finish button here was a race (a dashboard CTA happened to
+  // share the label for pupil A, and not for pupil B). Go to the screen the
+  // journey is about and let the guard decide.
   await a.goto(`${BASE}/dashboard`);
   await a.waitFor(`return /assigned work/i.test(document.body.innerText || "") && (document.body.innerText || "").includes("Browser reviewed task");`,
     "pupil A's assigned work", 30000);
@@ -246,7 +232,6 @@ try {
   bBrowser = await open();
   const b = bBrowser.p;
   await signIn(b, bBrowser.requests, pupils[1]);
-  await finishPupil(b);
   await b.goto(`${BASE}/dashboard`);
   await b.waitFor(`return (document.body.innerText || "").includes("Browser reviewed task");`, "pupil B's assigned work", 30000);
   const bText = await b.allText();
