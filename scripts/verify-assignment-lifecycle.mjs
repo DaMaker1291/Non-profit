@@ -79,14 +79,28 @@ async function serveOne(a, conceptId) {
 async function answerServed(a, conceptId, question, submissionId) {
   if (!question?.id) return null;
   const answer = { action: "answer", id: a.id, secret: a.secret, conceptId, questionId: question.id, submissionId };
+  // ANSWER IN THE SHAPE THE ITEM ASKS FOR. A `fractions` item is a structured
+  // fraction (`responseKind: "fraction"`), and sending it `choiceIndex: 0` is
+  // refused by name ("not a fraction") — the suite then measured its own
+  // mistake. These are deliberately wrong values, which is all this suite needs.
   if (question.responseKind === "numeric") answer.numericAnswer = "0";
+  else if (question.responseKind === "fraction") answer.fractionAnswer = { numerator: "1", denominator: "2" };
+  else if (question.responseKind === "pair") answer.pairAnswer = { x: "0", y: "0" };
   else answer.choiceIndex = 0;
   const graded = await call("/api/progress", json(answer, a.cookie));
+  if (graded.status !== 200) {
+    console.log(`    answer ${conceptId} was refused: ${graded.status} ${JSON.stringify(graded.body).slice(0, 300)}`);
+  }
   return graded.status === 200 ? graded : null;
 }
 
 async function answerOne(a, conceptId, submissionId) {
-  return answerServed(a, conceptId, await serveOne(a, conceptId), submissionId);
+  const served = await call("/api/progress", json({ action: "serve", id: a.id, secret: a.secret, conceptId }, a.cookie));
+  if (served.status !== 200) {
+    console.log(`    serve ${conceptId} was refused: ${served.status} ${JSON.stringify(served.body).slice(0, 300)}`);
+    return null;
+  }
+  return answerServed(a, conceptId, served.body?.question ?? null, submissionId);
 }
 
 try {
@@ -184,7 +198,8 @@ try {
     dueAt: Date.now() + 60 * 60 * 1000, releaseAt, state: "scheduled", title: "Released later",
   }, teacher.cookie));
   const scheduledId = scheduled.body?.assignment?.id;
-  check(scheduled.status === 200 && scheduled.body?.assignment?.state === "scheduled", "a scheduled task is stored as scheduled");
+  check(scheduled.status === 200 && scheduled.body?.assignment?.state === "scheduled",
+    `a scheduled task is stored as scheduled (${scheduled.status} ${JSON.stringify(scheduled.body?.error ?? scheduled.body?.assignment?.state ?? "").slice(0, 120)})`);
   check((await assignmentFor(p2, scheduledId)) === null, "the learner does not see it before the release");
   await sleep(2_500);
   check(!!(await assignmentFor(p2, scheduledId)), "the same learner sees it after the release");
@@ -192,10 +207,12 @@ try {
 
   section("Closing withdraws the work; republishing restores it");
   const closed = await call("/api/assignments", json({ action: "close", clsId: cls.id, assignmentId: targetId }, teacher.cookie));
-  check(closed.status === 200 && closed.body?.assignment?.state === "closed", "the teacher closes the task");
+  check(closed.status === 200 && closed.body?.assignment?.state === "closed",
+    `the teacher closes the task (${closed.status} ${JSON.stringify(closed.body?.error ?? "").slice(0, 120)})`);
   check((await assignmentFor(p1, targetId)) === null, "the learner can no longer see the closed work");
   const republished = await call("/api/assignments", json({ action: "publish", clsId: cls.id, assignmentId: targetId }, teacher.cookie));
-  check(republished.status === 200 && republished.body?.assignment?.state === "published", "the teacher republishes the same record");
+  check(republished.status === 200 && republished.body?.assignment?.state === "published",
+    `the teacher republishes the same record (${republished.status} ${JSON.stringify(republished.body?.error ?? "").slice(0, 120)})`);
   check(!!(await assignmentFor(p1, targetId)), "the targeted learner sees it again");
 
   section("The teacher can read the learner's actual responses");
