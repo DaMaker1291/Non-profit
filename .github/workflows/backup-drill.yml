@@ -88,14 +88,23 @@ jobs:
       # real routes, so the ledger it leaves behind is a real ledger — and it is
       # the same suite CI already trusts.
       - name: Seed a scratch store (e2e, against a development server)
+        env:
+          # THE ISOLATION CONTRACT, not a plain temp directory: the e2e suite
+          # refuses a store it did not see a runner create (this step's first
+          # real CI run failed exactly there), and it refuses the reserved dev
+          # port 4173. Both keys are required for the fixture approvals the
+          # suite's content sections use.
+          OPENMIND_TEST_SCRATCH: "1"
+          OPENMIND_TEST_CONTENT_APPROVALS: "1"
+          OPENMIND_TEST_PORT: "4181"
         run: |
           set -euo pipefail
-          mkdir -p "$OPENMIND_DATA_DIR"
+          node scripts/test-isolation.mjs --init --dir "$OPENMIND_DATA_DIR"
           # 127.0.0.1, not `localhost`: a fresh runner may resolve localhost to
           # ::1 first, and a health check that fails for a name-resolution reason
           # is indistinguishable from a server that never started.
-          BASE=http://127.0.0.1:4173
-          npm run dev > /tmp/om-drill-dev.log 2>&1 &
+          BASE=http://127.0.0.1:4181
+          npx next dev -H 127.0.0.1 -p 4181 > /tmp/om-drill-dev.log 2>&1 &
           DEV_PID=$!
           # 90 × 2s, the same budget `ci.yml`'s accessibility job gives its own
           # development server: a cold `next dev` on a 2-core runner compiles the
@@ -115,7 +124,7 @@ jobs:
           # they may not even be able to open (this repository's logs need admin
           # rights). Every failure below therefore says WHY on the run page — the
           # annotations are the diagnosis, not a courtesy.
-          if ! OPENMIND_BASE="$BASE" npm run e2e > /tmp/om-drill-e2e.log 2>&1; then
+          if ! OPENMIND_BASE="$BASE" OPENMIND_TEST_PORT="4181" OPENMIND_TEST_SCRATCH="1" OPENMIND_TEST_CONTENT_APPROVALS="1" npm run e2e > /tmp/om-drill-e2e.log 2>&1; then
             # The failing assertion goes IN the annotation, not only in the log:
             # this repository's job logs need admin rights, so an annotation that
             # merely names the step costs another round of guessing. `%0A` is how a
