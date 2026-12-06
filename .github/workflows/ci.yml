@@ -178,7 +178,6 @@ jobs:
       # `node scripts/test-isolation.mjs --init` prints.
       OPENMIND_TEST_PORT: "4180"
       OPENMIND_BASE: http://127.0.0.1:4180
-      OPENMIND_TEST_CONTENT_APPROVALS: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -200,6 +199,13 @@ jobs:
       # Background processes survive between steps on the runner, which is how
       # the serve gates in gates.yml already work.
       - name: Start a development server
+        # THE FIXTURE APPROVAL IS FOR THE SERVER, NOT THE WHOLE JOB. At job level
+        # it also reached `npm run verify`, whose "no unreviewed lesson is
+        # assignable" assertion then saw every lesson approved and failed — the
+        # flag is test-only behaviour, and the engine suite must judge the
+        # product with it off.
+        env:
+          OPENMIND_TEST_CONTENT_APPROVALS: "1"
         run: |
           npx next dev -p 4180 > /tmp/openmind-ui.log 2>&1 &
           for i in $(seq 1 90); do
