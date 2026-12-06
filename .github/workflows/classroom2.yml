@@ -91,8 +91,23 @@ jobs:
           tail -80 /tmp/om-feature-prod.log
           exit 1
 
+      # ── A PINNED BROWSER, BECAUSE `latest` MOVED MID-RELEASE ───────────────
+      # `latest` acquired Chromium snapshot 1763937 for the run that verified
+      # this release, and 1763938 for the next two — with the application and
+      # the offline walk BYTE-IDENTICAL between them. On 1763938 the walk's
+      # premise stopped holding: an answer written while the network was
+      # emulated offline reached the server and its queue drained to n=0, so
+      # "the unsynchronised answer was NOT deleted at sign-out" failed three
+      # times while the same step had been 45 passed / 0 failed minutes earlier
+      # (measured, not guessed). That is an environment change, not a product
+      # change, and a gate that re-resolves its browser every run cannot say
+      # which release it verified. The offline harness still needs to emulate
+      # offline for the service-worker target before it can track `latest`;
+      # until then this pin is what makes the evidence attributable.
       - uses: browser-actions/setup-chrome@v1
         id: chrome
+        with:
+          chrome-version: "1763937"
 
       - name: Classroom API and live-session state
         run: npm run verify:classroom2
