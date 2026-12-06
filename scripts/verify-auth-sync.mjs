@@ -174,8 +174,12 @@ async function finishPupil(p) {
   await p
     .waitFor(`return location.pathname !== "/onboarding";`, "the pupil's home", 8000)
     .catch(() => {});
-  if (await p.evaluate(`return location.pathname !== "/onboarding";`)) {
-    check(true, "the returning pupil lands on their dashboard");
+  const landed = await p.evaluate(`return location.pathname;`);
+  if (landed !== "/onboarding") {
+    // "Not onboarding" is not the claim. A diagnostic, an error page or a stale
+    // route would all have passed that; the fixture is enrolled and diagnosed,
+    // so the one screen it is entitled to is Home.
+    check(landed === "/dashboard", "the returning pupil lands on their dashboard");
     return;
   }
   const next = prefixedButton("Next");
