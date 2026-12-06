@@ -25,6 +25,7 @@ const { BEGINNER_PATHWAY, beginnerPathProgress, nextBeginnerStep } = require("..
 const { CONCEPTS } = require("../.verify/genome.js");
 const { AUTHORED_BY_CONCEPT } = require("../.verify/lessons/authored/index.js");
 const { clientAssessmentView } = require("../.verify/lesson-assessment.js");
+const { publicViewerKind, courseIsReady } = require("../.verify/app-state.js");
 const { PUBLIC_LESSON_IDS } = require("../.verify/public-lessons.js");
 const {
   PUBLIC_PROGRESS_KEY,
@@ -148,10 +149,10 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
   ok(assessment.includes("useProfile") && assessment.includes("viewer?.profile?.id"),
     "a signed-in visitor's public answer is recorded on their account, not a second anonymous profile");
   ok(assessment.includes("waitingForAccount"), "marking waits for the account probe instead of guessing while the profile loads");
-  ok(assessment.includes("useAccount") && assessment.includes("session.account") && assessment.includes("anonymousProfile") && assessment.includes("needsCourse"),
-    "a guest is not treated as a half-finished account in the record link, and account state comes from the session, not the profile handle");
-  ok(assessment.includes("courseIsReady") && assessment.includes("/curriculum?return=/progress"),
-    "an account without a course is sent to the screen that can finish the course, not to a record the guard will refuse");
+  ok(assessment.includes("publicViewerKind") && assessment.includes("anonymousProfile") && assessment.includes("needsSetup") && assessment.includes("needsCourse"),
+    "a guest is not treated as a half-finished account in the record link, and one predicate decides setup, course and record");
+  ok(assessment.includes("needsSetup") && assessment.includes("/onboarding?return=/progress") && assessment.includes("/curriculum?return=/progress"),
+    "the record link names the step the guard will accept: setup, course, or the record itself");
   // A named device profile is still a guest. Reading the handle let a learner
   // who had chosen a name and a course look signed in, so the page claimed
   // work was on an account and linked to /progress (which redirects a guest to
@@ -161,12 +162,12 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
     "components/public-lesson-account-cta.tsx",
   ]) {
     const src = text(file);
-    ok(src.includes("useAccount") && src.includes("session.account") && !src.includes('handle !== "anon"'),
-      `${file} reads the account from the session, so a named guest is not told their work is on an account`);
+    ok(src.includes("publicViewerKind") && !src.includes('handle !== "anon"'),
+      `${file} derives the viewer from one predicate, so a named guest is not told their work is on an account`);
   }
   const cta = text("components/public-lesson-account-cta.tsx");
-  ok(cta.includes("courseIsReady") && cta.includes("/curriculum?return=/progress"),
-    "the saved-record link offers course setup when an account has no course");
+  ok(cta.includes("publicViewerKind") && cta.includes("/curriculum?return=/progress") && cta.includes("/onboarding?return=/progress"),
+    "the saved-record link offers setup or course work when the account needs it");
 
   const raw = AUTHORED_BY_CONCEPT["place-value"];
   const rawKeyed = raw.assessment.find((item) => item.check?.accepted?.length);
@@ -218,6 +219,33 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
   ok(allViews.every((lesson) => lesson.assessment.every((item) =>
     !item.diagram || item.diagram.labels.every((label) => label.targetId === "")
   )), "diagram keys are stripped before serialisation");
+}
+
+console.log("\n▸ The record link names the step the route guard will accept");
+{
+  // THE FIVE STATES, ASSERTED AS OUTPUT rather than as strings in a component.
+  // The previous gate would pass if the booleans were inverted; this cannot.
+  const complete = {
+    profile: {
+      handle: "viewer", subjects: ["maths"], country: "GB", grade: "Year 10", onboardedAt: 1,
+      subjectCourses: { maths: { spec: "uk-gcse", specLevel: "foundation" } },
+    },
+    progress: {}, diagnostics: {}, secret: "s",
+  };
+  ok(courseIsReady(complete), "the complete-course fixture is actually a complete course");
+  const at = (over = {}) => publicViewerKind({ accountReady: true, account: { role: "student" }, profile: complete, ...over });
+  ok(at() === "ready", "an account with a complete course is offered its record");
+  ok(at({ accountReady: false }) === "checking", "nothing is claimed while the session probe is still answering");
+  ok(at({ account: null }) === "guest", "a device profile with no account is a guest, not a signed-in learner");
+  ok(at({ profile: null }) === "checking", "an account whose profile has not arrived is not classified as setup");
+  ok(at({ profile: { ...complete, profile: { ...complete.profile, onboardedAt: undefined } } }) === "setup",
+    "an account that has not finished onboarding is sent to setup, not to evidence the guard refuses");
+  const noCourse = { ...complete, profile: { ...complete.profile, subjects: [], subjectCourses: {} } };
+  ok(at({ profile: noCourse }) === "course", "a student with no course is sent to course setup");
+  ok(at({ account: { role: "teacher" }, profile: noCourse }) === "ready",
+    "a teacher without a learner course can already open /progress, so is offered the record");
+  ok(at({ account: { role: "org" }, profile: noCourse }) === "ready",
+    "a school account gets the same exempt /progress door as a teacher");
 }
 
 console.log("\n▸ Device progress is defensive and does not invent a sync");

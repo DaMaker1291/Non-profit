@@ -7,7 +7,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useAccount } from "@/lib/client";
+import { useAccount, useProfile } from "@/lib/client";
+import { publicViewerKind } from "@/lib/app-state";
 import {
   clearPublicLessonComplete,
   markPublicLessonComplete,
@@ -25,12 +26,14 @@ type Props = {
 };
 
 export default function PublicLessonProgress({ conceptId, nextHref, nextTitle }: Props) {
-  // AN ACCOUNT IS THE SESSION'S ACCOUNT, NOT A NAMED PROFILE. A guest who set a
-  // name and a course on this device has a profile and no account; reading the
-  // handle made that guest "signed in" and told them marked work was on an
-  // account it was never on.
+  // ONE PREDICATE OWNS WHAT THIS VIEWER IS. A guest who set a name and a course
+  // on this device has a profile and no account; reading the handle made that
+  // guest "signed in" and told them marked work was on an account it was never
+  // on. The session and the profile decide together, and "checking" is said as
+  // itself rather than guessed as either.
   const { session, ready: accountReady } = useAccount();
-  const isAccount = accountReady && Boolean(session.account);
+  const { state: viewer, loading: viewerLoading } = useProfile();
+  const viewerKind = publicViewerKind({ accountReady, account: session.account, profile: viewer, profileLoading: viewerLoading });
   const [state, setState] = useState<PublicProgressRead | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [notice, setNotice] = useState("");
@@ -73,11 +76,11 @@ export default function PublicLessonProgress({ conceptId, nextHref, nextTitle }:
               : "This lesson is saved as opened, so you can find it again. Mark it read when you are finished."}
           </p>
           <p className="small muted" style={{ margin: "4px 0 0" }}>
-            {!accountReady
+            {viewerKind === "checking"
               ? "Reading checkpoints are device-only and not synced."
-              : isAccount
-                ? "Reading checkpoints are device-only and not synced. Marked answers are recorded on your account."
-                : "Reading checkpoints are device-only and not synced. Marked answers use a separate anonymous record and can be brought into an account at sign-up."}
+              : viewerKind === "guest"
+                ? "Reading checkpoints are device-only and not synced. Marked answers use a separate anonymous record and can be brought into an account at sign-up."
+                : "Reading checkpoints are device-only and not synced. Marked answers are recorded on your account."}
           </p>
         </div>
         <div className="public-device-progress-actions">

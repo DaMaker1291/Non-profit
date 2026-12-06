@@ -7,7 +7,7 @@ import GraphPlot from "@/components/graph-plot";
 import TableAnswer, { type TableView } from "@/components/table-answer";
 import * as api from "@/lib/api/client";
 import { useAccount, useProfile } from "@/lib/client";
-import { courseIsReady } from "@/lib/app-state";
+import { publicViewerKind } from "@/lib/app-state";
 import { ensureAnonProfile } from "@/lib/anon-practice";
 import { newSubmissionId } from "@/lib/sync-queue";
 import { readStoredAttempt, writeStoredAttempt } from "@/lib/lesson-attempt-cache";
@@ -69,12 +69,14 @@ export function AssessmentBlock({
   // learner to /progress (which redirects to course setup) and told them their
   // marked work was stored somewhere it was not.
   const { session, ready: accountReady } = useAccount();
-  const isAccount = accountReady && Boolean(session.account);
-  const isAnonymousProfile = Boolean(viewer?.profile?.id) && !isAccount;
-  // AN ACCOUNT WITHOUT A COURSE CANNOT OPEN /progress: the guard sends it to
-  // /curriculum. Link the screen that can finish the course instead of promising
-  // a record the next page will refuse.
-  const needsCourse = isAccount && !courseIsReady(viewer);
+  const viewerKind = publicViewerKind({ accountReady, account: session.account, profile: viewer, profileLoading: viewerLoading });
+  const isAnonymousProfile = viewerKind === "guest" || viewerKind === "checking";
+  // One predicate owns where the record link may send this viewer: finish
+  // onboarding, finish the course, or the record itself. A teacher without a
+  // course is already allowed /progress; an account with a course but no
+  // onboardedAt is not.
+  const needsSetup = viewerKind === "setup";
+  const needsCourse = viewerKind === "course";
   if (lesson.assessment.length === 0) return null;
   const hasGradable = lesson.assessment.some((item) => isGradable(item));
   return (
@@ -115,6 +117,7 @@ export function AssessmentBlock({
           item={item}
           index={index}
           learnerId={activeLearnerId}
+          needsSetup={needsSetup}
           needsCourse={needsCourse}
           anonymousProfile={isAnonymousProfile}
           anonymous={anonymous}
@@ -133,13 +136,21 @@ type Verdict = api.LessonCheckResult | null;
  * then opens this. It is the same disclosure the non-gradable branch has always
  * used, kept in one place so a new item kind cannot grow a second copy.
  */
-function RecordLink({ learnerId, needsCourse = false, anonymousProfile = false }: {
+function RecordLink({ learnerId, needsSetup = false, needsCourse = false, anonymousProfile = false }: {
   learnerId: string | null;
+  needsSetup?: boolean;
   needsCourse?: boolean;
   anonymousProfile?: boolean;
 }) {
   if (!learnerId || anonymousProfile) {
     return <Link className="small" href="/onboarding">Create an account to keep this record →</Link>;
+  }
+  if (needsSetup) {
+    return (
+      <Link className="small" href="/onboarding?return=/progress">
+        Finish setting up to see this record →
+      </Link>
+    );
   }
   return needsCourse ? (
     <Link className="small" href="/curriculum?return=/progress">
@@ -181,6 +192,7 @@ function AssessmentRow({
   item,
   index,
   learnerId,
+  needsSetup = false,
   needsCourse = false,
   anonymousProfile = false,
   anonymous = false,
@@ -190,6 +202,7 @@ function AssessmentRow({
   item: AssessmentItem;
   index: number;
   learnerId: string | null;
+  needsSetup?: boolean;
   needsCourse?: boolean;
   anonymousProfile?: boolean;
   anonymous?: boolean;
@@ -230,6 +243,7 @@ function AssessmentRow({
         item={item}
         index={index}
         learnerId={learnerId}
+        needsSetup={needsSetup}
         needsCourse={needsCourse}
         anonymousProfile={anonymousProfile}
         anonymous={anonymous}
@@ -247,6 +261,7 @@ function AssessmentRow({
         item={item}
         index={index}
         learnerId={learnerId}
+        needsSetup={needsSetup}
         needsCourse={needsCourse}
         anonymousProfile={anonymousProfile}
         anonymous={anonymous}
@@ -359,7 +374,7 @@ function AssessmentRow({
                 </span>
               </p>
               <div className="actions" style={{ marginTop: 6 }}>
-                <RecordLink learnerId={learnerId} needsCourse={needsCourse} anonymousProfile={anonymousProfile} />
+                <RecordLink learnerId={learnerId} needsSetup={needsSetup} needsCourse={needsCourse} anonymousProfile={anonymousProfile} />
                 <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
                 {!verdict.correct && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
               </div>
@@ -432,6 +447,7 @@ function InteractionAssessment({
   item,
   index,
   learnerId,
+  needsSetup = false,
   needsCourse = false,
   anonymousProfile = false,
   anonymous = false,
@@ -441,6 +457,7 @@ function InteractionAssessment({
   item: AssessmentItem;
   index: number;
   learnerId: string | null;
+  needsSetup?: boolean;
   needsCourse?: boolean;
   anonymousProfile?: boolean;
   anonymous?: boolean;
@@ -696,7 +713,7 @@ function InteractionAssessment({
             </span>
           </p>
           <div className="actions" style={{ marginTop: 6 }}>
-            <RecordLink learnerId={learnerId} needsCourse={needsCourse} anonymousProfile={anonymousProfile} />
+            <RecordLink learnerId={learnerId} needsSetup={needsSetup} needsCourse={needsCourse} anonymousProfile={anonymousProfile} />
             <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
             {!verdict.correct && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
           </div>
@@ -818,6 +835,7 @@ function StructuredAssessment({
   item,
   index,
   learnerId,
+  needsSetup = false,
   needsCourse = false,
   anonymousProfile = false,
   anonymous = false,
@@ -828,6 +846,7 @@ function StructuredAssessment({
   item: AssessmentItem;
   index: number;
   learnerId: string | null;
+  needsSetup?: boolean;
   needsCourse?: boolean;
   anonymousProfile?: boolean;
   anonymous?: boolean;
@@ -1035,7 +1054,7 @@ function StructuredAssessment({
             </span>
           </p>
           <div className="actions" style={{ marginTop: 6 }}>
-            <RecordLink learnerId={learnerId} needsCourse={needsCourse} anonymousProfile={anonymousProfile} />
+            <RecordLink learnerId={learnerId} needsSetup={needsSetup} needsCourse={needsCourse} anonymousProfile={anonymousProfile} />
             <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
             {awarded !== marks && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
           </div>

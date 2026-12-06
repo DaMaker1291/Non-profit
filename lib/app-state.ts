@@ -77,6 +77,42 @@ export function courseIsReady(profile: ProfileState | null | undefined): boolean
   return incompleteSubjects(profile.profile).length === 0;
 }
 
+/** WHAT A PUBLIC-LESSON VIEWER MAY BE TOLD ABOUT THEIR RECORD.
+ *
+ *  The rule had three owners and each guessed: a profile handle was read as
+ *  "signed in", so a named device guest was told their marked work was on an
+ *  account; then course-readiness was read alone, so a teacher (whose `/progress`
+ *  is open without a course) was sent to course selection, and an account with a
+ *  course but no `onboardedAt` was sent to evidence the guard refuses. One
+ *  predicate now owns the decision, and the routes it names are the guard's own
+ *  states: setup finishes onboarding, course finishes the qualification, ready
+ *  opens the record. `checking` is a real state, not "guest": no decision may be
+ *  made before the session probe and the profile have both answered.
+ *
+ *  Pure so it can be asserted without a browser. The components render it;
+ *  they do not re-derive it. */
+export type PublicViewerKind = "checking" | "guest" | "setup" | "course" | "ready";
+
+export function publicViewerKind(input: {
+  accountReady: boolean;
+  account: { role?: string } | null | undefined;
+  profile: ProfileState | null | undefined;
+  profileLoading?: boolean;
+}): PublicViewerKind {
+  if (!input.accountReady || input.profileLoading) return "checking";
+  if (!input.account) return "guest";
+  // An account whose profile has not arrived cannot be classified yet; saying
+  // "setup" would send it to a wizard it may not need.
+  if (!input.profile) return "checking";
+  if (typeof input.profile.profile.onboardedAt !== "number") return "setup";
+  // A teacher's `/progress` is open without a learner course (MET.onboarded
+  // exempts them); sending them to /curriculum for a record they can already
+  // open is the same wrong-link defect in a different role.
+  const teacher = input.account.role === "teacher" || input.account.role === "org";
+  if (teacher || courseIsReady(input.profile)) return "ready";
+  return "course";
+}
+
 const SUBJECTS = ["maths", "physics", "chemistry", "biology", "computing"];
 
 /**
