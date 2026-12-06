@@ -56,8 +56,13 @@ jobs:
 
       - name: Start the development server (test approvals only)
         run: |
-          mkdir -p /tmp/om-feature-dev
+          # THE FIXTURE APPROVALS NEED THE SECOND KEY (`lib/pilot.ts`): they are
+          # read only when OPENMIND_TEST_SCRATCH=1 beside a runner-created store.
+          # With approvals alone the publish step returned 400 and the suite
+          # graded an unpublishable activity.
+          node scripts/test-isolation.mjs --init --dir /tmp/om-feature-dev
           OPENMIND_DATA_DIR=/tmp/om-feature-dev \
+            OPENMIND_TEST_SCRATCH=1 \
             OPENMIND_TEST_CONTENT_APPROVALS=1 \
             OPENMIND_ALLOW_EPHEMERAL_STORE=1 \
             npm run dev > /tmp/om-feature-dev.log 2>&1 &
