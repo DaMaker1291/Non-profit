@@ -364,12 +364,20 @@ try {
   check(mine.length === 1, `the server ledger has exactly one event for this submission (${mine.length})`);
   check(events.length === 1, `the learner's ledger contains exactly one answer (${events.length})`);
   check(mine[0]?.provenance === "device" || mine[0]?.source === "practice", "the recorded event is an answer event");
-  const heldAfter = await r.evaluate(`return (() => {
-    const k = ${JSON.stringify(`openmind:sync-queue:${pupil.id}`)};
-    const raw = localStorage.getItem(k);
-    return raw ? JSON.parse(raw) : [];
-  })();`);
-  check(heldAfter.length === 0, "A's queue is empty only after the server accepted the event");
+  // THE QUEUE IS CLEARED BY THE CLIENT'S SYNC LOOP, AFTER THE SERVER ACCEPTED.
+  // The ledger assertion above proves the acceptance; this one must give the
+  // loop its tick, or it reports a drain race as held evidence. Poll briefly.
+  let heldAfter = [];
+  for (let i = 0; i < 24; i++) {
+    heldAfter = await r.evaluate(`return (() => {
+      const k = ${JSON.stringify(`openmind:sync-queue:${pupil.id}`)};
+      const raw = localStorage.getItem(k);
+      return raw ? JSON.parse(raw) : [];
+    })();`);
+    if (heldAfter.length === 0) break;
+    await sleep(250);
+  }
+  check(heldAfter.length === 0, `A's queue is empty only after the server accepted the event (${heldAfter.length} still held)`);
 
   // Replay the EVENT, not the request that carried it. Sending the whole body
   // as an event is a malformed request, and the first version of this walk
