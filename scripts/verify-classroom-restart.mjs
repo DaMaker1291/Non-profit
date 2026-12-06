@@ -109,8 +109,11 @@ async function startServer(label) {
       OPENMIND_DATA_DIR: DATA_DIR,
       OPENMIND_ALLOW_EPHEMERAL_STORE: "1",
       // TEST ONLY. This is the isolated fixture approval path, asserted by the
-      // existing classroom suite; it is never a production setting.
+      // existing classroom suite; it is never a production setting. BOTH KEYS:
+      // `lib/pilot.ts` reads the approvals only beside OPENMIND_TEST_SCRATCH=1,
+      // and without it the suite's publish answered 400.
       OPENMIND_TEST_CONTENT_APPROVALS: "1",
+      OPENMIND_TEST_SCRATCH: "1",
     },
   });
   const collect = (chunk) => {

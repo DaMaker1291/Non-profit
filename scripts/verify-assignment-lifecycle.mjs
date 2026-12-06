@@ -97,9 +97,18 @@ try {
   const teacher = await account("teacher", "life_teacher");
   const p1 = await account("student", "life_p1");
   const p2 = await account("student", "life_p2");
-  for (const a of [teacher, p1, p2]) {
-    check((await patch(a, { onboarded: true, handle: a.handle, country: "GB", language: "en", subjects: ["maths"] })).status === 200,
-      `${a.handle}'s profile is complete`);
+  check((await patch(teacher, { onboarded: true, handle: teacher.handle, country: "GB", language: "en", subjects: ["maths"] })).status === 200,
+    `${teacher.handle}'s profile is complete`);
+  // A PUPIL'S COURSE IS PART OF A COMPLETE PROFILE: a subjects-only fixture has
+  // no qualification to serve from, so every assignment serve answered 409 and
+  // the suite graded the gate instead of the feature. The class and its pupils
+  // now declare the same Year 10 GCSE Foundation course.
+  for (const a of [p1, p2]) {
+    check((await patch(a, {
+      onboarded: true, handle: a.handle, country: "GB", language: "en",
+      grade: "Year 10", subjects: ["maths"],
+      subjectCourses: { maths: { spec: "uk-gcse", specLevel: "foundation" } },
+    })).status === 200, `${a.handle}'s profile is complete`);
   }
   const clsRes = await call("/api/classes", json({
     action: "create", name: "Lifecycle class", subject: "maths", specificationId: "uk-gcse",
