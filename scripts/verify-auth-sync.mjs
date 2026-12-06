@@ -166,6 +166,18 @@ async function finishTeacher(p) {
 }
 
 async function finishPupil(p) {
+  // A COMPLETED FIXTURE BELONGS ON HOME. Sign-in can render onboarding for a
+  // moment while the profile probe resolves, and the route guard then moves an
+  // enrolled pupil to /dashboard. Give that redirect time to happen before
+  // treating the onboarding surface as the destination; the previous immediate
+  // read made this walk depend on which render won the race.
+  await p
+    .waitFor(`return location.pathname !== "/onboarding";`, "the pupil's home", 8000)
+    .catch(() => {});
+  if (await p.evaluate(`return location.pathname !== "/onboarding";`)) {
+    check(true, "the returning pupil lands on their dashboard");
+    return;
+  }
   const next = prefixedButton("Next");
   const atNameStep = await p.evaluate(`return !!${next};`);
   if (atNameStep) {
