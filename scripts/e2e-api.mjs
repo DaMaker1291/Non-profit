@@ -1465,12 +1465,14 @@ ok(typeof mWrong.body.hint?.text === "string" && mWrong.body.hint.text.length > 
     const probe = await post("/api/progress", { action: "serve", id: pid4, conceptId: candidate, intent: "transfer", reveal: true });
     if (probe.body?.reframed === false) { noSurface = candidate; svD = probe; break; }
   }
-  ok(!!noSurface,
+  ok(!!noSurface && !!svD?.body?.question,
     `the door still returns a direct draw it could not re-frame, so the fallback rule is tested on real behaviour (${noSurface ?? "none found"})`);
-  await post("/api/progress", { action: "answer", id: pid4, conceptId: noSurface, questionId: svD.body.question.id, ...answerFields(svD.body.question) });
-  const snap4d = (await getAuthed(`/api/progress?id=${pid4}&subject=maths`, pid4)).body;
-  ok(!(snap4d.progress?.[noSurface]?.transfer?.asked),
-    `direct (same-surface) re-draw granted no transfer credit (${noSurface})`);
+  if (noSurface && svD?.body?.question) {
+    await post("/api/progress", { action: "answer", id: pid4, conceptId: noSurface, questionId: svD.body.question.id, ...answerFields(svD.body.question) });
+    const snap4d = (await getAuthed(`/api/progress?id=${pid4}&subject=maths`, pid4)).body;
+    ok(!(snap4d.progress?.[noSurface]?.transfer?.asked),
+      `direct (same-surface) re-draw granted no transfer credit (${noSurface})`);
+  }
   // A transfer serve on a linear-equation question IS re-framed (story or
   // inverse surface) and correct recognition there earns the credit.
   const svC = await post("/api/progress", { action: "serve", id: pid4, conceptId: "linear-equations", intent: "transfer", reveal: true });

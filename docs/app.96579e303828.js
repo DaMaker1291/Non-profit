@@ -1887,7 +1887,7 @@
    *  subject-overview fallback
    *  explicitly marked as such. The card never embeds a player: the source's
    *  page opens in a new tab, and the summary teaches even when it cannot. */
-  
+
   /** A REAL ITEM FROM THE CONCEPT'S OWN GENERATOR, unrevealed.
    *
    *  `worked` shows one whole ("I do"); `guided` shows only its first move and

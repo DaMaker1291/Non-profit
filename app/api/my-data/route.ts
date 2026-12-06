@@ -5,8 +5,10 @@ import { activeStorage } from "@/lib/server/storage-file";
 import { publicProfileState, resolveKioskSession } from "@/lib/server/store";
 import { readEvidence } from "@/lib/server/evidence";
 import { accountFromRequest } from "@/lib/server/auth";
-// The ONE credential comparison (lib/server/capability.ts).
-import { secretEquals } from "@/lib/server/capability";
+// The ONE credential comparison (lib/server/capability.ts): `secretMatches`
+// already encodes "a real token was presented and it equals the stored one",
+// including the empty-string rule, so this door does not restate it.
+import { secretMatches } from "@/lib/server/capability";
 import type { ProfileState } from "@/lib/types";
 
 /**
@@ -35,8 +37,7 @@ async function authorise(req: Request): Promise<{ state: ProfileState; id: strin
   if (!state) return { missing: true };
   const secret = searchParams.get("secret") ?? "";
   const owns = Boolean(account && account.profileId === state.profile.id);
-  const bounded = typeof state.secret === "string" && state.secret.length > 0;
-  if (!owns && !(bounded && secret.length > 0 && secretEquals(secret, state.secret))) return null;
+  if (!owns && !secretMatches(state, secret)) return null;
   return { state, id };
 }
 

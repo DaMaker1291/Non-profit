@@ -253,11 +253,14 @@ export function answerDisposition(
   const wasRetrieval = state.retrievalStage?.[conceptId]?.questionId === questionId;
   const surface = state.transferSurface?.[questionId];
   // Only a genuinely different surface earns transfer: a direct re-draw is
-  // deeper work on the same form, and is recorded as what it is. The test is
-  // `surface !== "direct"`, not the presence of a surface — a transfer request
-  // for a concept with no second surface still STAGES one, and the first cut of
-  // this line credited that direct draw as transfer (measured by the e2e suite:
-  // `trig-ratios` answered on the same surface, `transfer.asked` still rose).
+  // deeper work on the same form, and is recorded as what it is. The staging in
+  // `servePractice` already declines to record a direct draw (`transferSurface`
+  // is written only when `surface !== "direct"`), so this reads the fact rather
+  // than re-deriving it; the explicit test stays so a caller that stages a direct
+  // draw anyway cannot buy the credit. The e2e failure that once looked like a
+  // credit bug was the TEST's predicate: it asked `transferable === false`, a
+  // fixed-seed probe about the concept, while the serve had genuinely re-framed
+  // that draw. `transferable` now agrees with the draw the learner received.
   const mode: AnswerDisposition["mode"] =
     hints > 0 ? "guided" : wasTransfer && surface && surface !== "direct" ? "transfer" : "independent";
   const source: AnswerDisposition["source"] =

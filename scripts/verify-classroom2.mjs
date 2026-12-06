@@ -75,8 +75,13 @@ try {
   section("A teacher, a class, and two pupils");
   const teacher = await account("teacher", "class2_teacher");
   check((await patch(teacher, { onboarded: true, handle: "class2_teacher" })).status === 200, "teacher profile");
+  // A TIERED COURSE NEEDS ITS TIER AND A YEAR IT SERVES: a class on `uk-gcse`
+  // with neither is refused by name (`tier_required`), not defaulted to
+  // Foundation. The pupils below are Year 10 Foundation, so the class declares
+  // the same course they sit.
   const clsRes = await call("/api/classes", json({
     action: "create", name: "Classroom 2.0", subject: "maths", specificationId: "uk-gcse",
+    levelId: "foundation", yearGroup: "Year 10",
   }, teacher.cookie));
   const cls = clsRes.body?.cls;
   check(clsRes.status === 200 && !!cls?.joinCode, `the teacher created a class (${cls?.joinCode ?? clsRes.status})`);

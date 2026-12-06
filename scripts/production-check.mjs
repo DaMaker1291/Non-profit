@@ -379,6 +379,13 @@ const devChild = startServer(
   "npx", ["next", "dev", "-p", String(DEV_PORT)],
   {
     NODE_ENV: "development", NEXT_DIST_DIR: ".next-dev", OPENMIND_DATA_DIR: devData,
+    // THE E2E STORE IS THIS DIRECTORY, NEVER AN AMBIENT DATABASE. CI runs this
+    // checklist with DATABASE_URL set (its Postgres service), and inheritance put
+    // the lifecycle suite's learners in that database while the isolation guard
+    // proved the canary was NOT in the scratch files — a refusal, correctly. The
+    // suite reads the files it asserts on, so the file store is the target here;
+    // the database half is exercised by its own sections above.
+    DATABASE_URL: "",
     // The lifecycle suite exercises the assignment gate, and no real teacher
     // has approved a lesson. This is the same test-only fixture the browser
     // walks use; PILOT_APPROVALS itself stays empty.
@@ -397,6 +404,7 @@ if (devUp) {
   const e2eOk = runScript("e2e", {
     OPENMIND_BASE: DEV_BASE, OPENMIND_DATA_DIR: devData,
     OPENMIND_TEST_SCRATCH: "1", OPENMIND_TEST_PORT: String(DEV_PORT),
+    DATABASE_URL: "",
   });
   record("end-to-end suite", e2eOk, "npm run e2e");
 } else {

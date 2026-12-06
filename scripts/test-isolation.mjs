@@ -108,15 +108,22 @@ export function tempRoots() {
   return [...new Set(roots)];
 }
 
-/** A unique, marked scratch directory. Never reused, never inside the repo. */
-export function createScratchStore(label = "run") {
+/**
+ * A unique, marked scratch directory. Never reused, never inside the repo.
+ *
+ * `dir` names an explicit path instead (CI needs a stable one its later steps can
+ * export). The caller still gets a MARKER the suites accept — this is the only
+ * writer of that marker, so a hand-made directory is never mistaken for one.
+ */
+export function createScratchStore(label = "run", dir = null) {
   const runId = `${Date.now().toString(36)}-${crypto.randomBytes(4).toString("hex")}`;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `openmind-test-${label}-`));
+  const target = dir ? path.resolve(dir) : fs.mkdtempSync(path.join(os.tmpdir(), `openmind-test-${label}-`));
+  if (dir) fs.mkdirSync(target, { recursive: true });
   fs.writeFileSync(
-    path.join(dir, MARKER_NAME),
+    path.join(target, MARKER_NAME),
     JSON.stringify({ kind: "openmind-test-scratch", runId, label, createdAt: new Date().toISOString() }, null, 2),
   );
-  return { dir, runId };
+  return { dir: target, runId };
 }
 
 /**
@@ -372,7 +379,7 @@ if (isMain) {
   };
 
   if (args.includes("--init")) {
-    const { dir, runId } = createScratchStore(flag("--label") || "manual");
+    const { dir, runId } = createScratchStore(flag("--label") || "manual", flag("--dir") || null);
     console.log(`scratch store: ${dir}`);
     console.log(`run id:        ${runId}`);
     console.log("\nexport these into the server and the suite:\n");

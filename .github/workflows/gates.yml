@@ -291,10 +291,24 @@ jobs:
       # broken when the harness is at fault. (scripts/e2e-api.mjs says the same
       # thing itself, with a preflight, if anyone mixes the two up.)
       - name: HTTP end-to-end suite
+        # THE TARGET IS DECLARED, NOT ASSUMED. Both suites refuse to run without a
+        # marked scratch store and a dedicated port (scripts/test-isolation.mjs),
+        # so the server and the suites below get the same two-key target. Without
+        # this the step started a dev server on the repository's own store and the
+        # walk refused — a red gate for a harness reason.
+        env:
+          OPENMIND_DATA_DIR: /tmp/om-e2e-data
+          OPENMIND_TEST_SCRATCH: "1"
+          # A DEDICATED PORT, never 4173: the guard refuses the product's own
+          # documented port (`reserved-port`) even with a scratch store.
+          OPENMIND_TEST_PORT: "4180"
+          OPENMIND_BASE: http://127.0.0.1:4180
+          OPENMIND_TEST_CONTENT_APPROVALS: "1"
         run: |
-          npm run dev > /tmp/openmind-ci.log 2>&1 &
+          node scripts/test-isolation.mjs --init --dir /tmp/om-e2e-data
+          npx next dev -p 4180 > /tmp/openmind-ci.log 2>&1 &
           for i in $(seq 1 90); do
-            if curl -sf -o /dev/null http://localhost:4173/; then break; fi
+            if curl -sf -o /dev/null http://localhost:4180/; then break; fi
             sleep 2
           done
           npm run e2e

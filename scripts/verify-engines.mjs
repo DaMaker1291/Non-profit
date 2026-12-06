@@ -7634,11 +7634,20 @@ console.log("▸ The storage port describes the store that runs");
   // process is started three times — configured, misconfigured, and a typo — and
   // the control matters as much as the refusals, because a check that fails to
   // start a NORMAL deployment would be worse than no check.
-  const loadStore = (storeEnv) => spawnSync(process.execPath, ["-e", "require('./.verify/server/store.js')"], {
-    cwd: process.cwd(),
-    encoding: "utf8",
-    env: { ...process.env, OPENMIND_DATA_DIR: fs.mkdtempSync(require("node:os").tmpdir() + "/om-port-"), ...storeEnv },
-  });
+  const loadStore = (storeEnv) => {
+    const env = { ...process.env, OPENMIND_DATA_DIR: fs.mkdtempSync(require("node:os").tmpdir() + "/om-port-"), ...storeEnv };
+    // A CALLER'S DATABASE_URL MUST NOT TURN "no connection string" INTO
+    // "configured". CI runs with DATABASE_URL set to its service database, and
+    // the refusal case below inherited it: the child booted, and a test that
+    // exists to prove the door stays shut reported it open. The case names what
+    // is absent, so the absence has to be real.
+    if (!("DATABASE_URL" in storeEnv)) delete env.DATABASE_URL;
+    return spawnSync(process.execPath, ["-e", "require('./.verify/server/store.js')"], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      env,
+    });
+  };
   const control = loadStore({});
   ok(control.status === 0, `a default deployment still loads the store (exit ${control.status})`);
   const denied = loadStore({ OPENMIND_STORE: "postgres" });

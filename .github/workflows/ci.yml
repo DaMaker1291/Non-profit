@@ -168,6 +168,17 @@ jobs:
     # runners, so this changes nothing about where the data lives.
     env:
       OPENMIND_DATA_DIR: /tmp/om-ui-data
+      # The walks own a two-key target (scripts/test-isolation.mjs): a marked
+      # scratch store, a dedicated port, and a base that names that port. Without
+      # them the suite refuses before line one — and the refusal is the point,
+      # because the alternative is a walk that writes a real learner store.
+      OPENMIND_TEST_SCRATCH: "1"
+      # 4173 is the PRODUCT's documented port and the isolation guard refuses it
+      # (`reserved-port`). A dedicated test port is the contract; 4180 is the one
+      # `node scripts/test-isolation.mjs --init` prints.
+      OPENMIND_TEST_PORT: "4180"
+      OPENMIND_BASE: http://127.0.0.1:4180
+      OPENMIND_TEST_CONTENT_APPROVALS: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -180,6 +191,9 @@ jobs:
       - name: Compile engines
         run: npm run verify
 
+      - name: Create the marked scratch store the walk requires
+        run: node scripts/test-isolation.mjs --init --dir /tmp/om-ui-data
+
       - uses: browser-actions/setup-chrome@v1
         id: chrome
 
@@ -187,12 +201,12 @@ jobs:
       # the serve gates in gates.yml already work.
       - name: Start a development server
         run: |
-          npm run dev > /tmp/openmind-ui.log 2>&1 &
+          npx next dev -p 4180 > /tmp/openmind-ui.log 2>&1 &
           for i in $(seq 1 90); do
-            if curl -sf -o /dev/null http://localhost:4173/; then break; fi
+            if curl -sf -o /dev/null http://localhost:4180/; then break; fi
             sleep 2
           done
-          curl -sf -o /dev/null http://localhost:4173/
+          curl -sf -o /dev/null http://localhost:4180/
 
       - name: Accessibility / UI walk
         env:

@@ -1,7 +1,7 @@
 /* OpenMind — static build of the engines.
  *
  * GENERATED FILE. Do not edit: run `node scripts/build-static-app.mjs`.
- * Source: 90 modules compiled from lib/ by that script, wired
+ * Source: 91 modules compiled from lib/ by that script, wired
  * into a tiny module registry so one learner journey can run with no server.
  *
  * This file is the SAME engine code the Next server runs. It is here so the
@@ -1486,6 +1486,7 @@ exports.switchToDeviceLearner = switchToDeviceLearner;
 exports.forgetDeviceLearner = forgetDeviceLearner;
 const device_roster_1 = require("../device-roster");
 const kiosk_session_1 = require("../kiosk-session");
+const lesson_attempt_cache_1 = require("../lesson-attempt-cache");
 exports.PROFILE_ID_KEY = "openmind:profileId";
 exports.PROFILE_SECRET_KEY = "openmind:profileSecret";
 /** Set when the learner signs out. It survives the sign-out and suppresses a
@@ -1692,6 +1693,7 @@ function forgetDeviceLearner(id) {
     if (!store)
         return;
     (0, device_roster_1.forgetLearner)(store, id);
+    (0, lesson_attempt_cache_1.clearLessonAttempts)(id);
     if (store.getItem(exports.PROFILE_ID_KEY) === id)
         clearIdentity();
 }
@@ -11702,7 +11704,7 @@ const en = {
     "nav.help": "Help",
     "theme.toggle": "Toggle dark mode",
     "home.tagline": "Free learning that works without a signal.",
-    "home.sub": "Save one subject on Wi-Fi, then read lessons and answer questions on a low-cost phone. Your work is marked on the device and syncs when you next connect.",
+    "home.sub": "Save one subject on Wi-Fi, then read lessons and answer questions on a low-cost phone. Work is marked on the device; free-lesson reading checkpoints stay on this device, and only an account can sync marked work.",
     "home.worked": "The decision, for one recorded learner",
     "home.record": "The record it read",
     "home.decider": "the answer that decided it",
@@ -11779,6 +11781,7 @@ const en = {
     "need.title": "Learning needs",
     "need.lead": "Patterns in this class's own answers, derived from their evidence. Nothing here is a diagnosis — review, then decide.",
     "need.none": "No patterns yet. Needs appear here as the class records answers.",
+    "need.reviewGate": "No lesson in this class's course has passed educator review yet, so recorded answers cannot be turned into findings here. Lessons awaiting review: {n}.",
     "need.kind.mis": "Possible shared misconception",
     "need.kind.weak": "Observed difficulty",
     "need.kind.hint": "Working only with help",
@@ -13437,6 +13440,7 @@ const es = {
     "need.title": "Necesidades de aprendizaje",
     "need.lead": "Patrones en las respuestas de esta clase, derivados de su evidencia. Nada de esto es un diagnóstico: revisa y decide.",
     "need.none": "Aún no hay patrones. Aparecerán cuando la clase registre respuestas.",
+    "need.reviewGate": "Ninguna lección de este curso ha superado aún la revisión educativa, así que las respuestas registradas no pueden convertirse aquí en hallazgos. Lecciones pendientes de revisión: {n}.",
     "need.kind.mis": "Posible error conceptual compartido",
     "need.kind.weak": "Dificultad observada",
     "need.kind.hint": "Solo funciona con ayuda",
@@ -15095,6 +15099,7 @@ const fr = {
     "need.title": "Besoins d'apprentissage",
     "need.lead": "Motifs dans les réponses de cette classe, tirés de leurs preuves. Rien ici n'est un diagnostic — examinez, puis décidez.",
     "need.none": "Aucun motif pour l'instant. Ils apparaîtront quand la classe enregistrera des réponses.",
+    "need.reviewGate": "Aucune leçon de ce cours n'a encore passé la révision pédagogique ; les réponses enregistrées ne peuvent donc pas devenir des constats ici. Leçons en attente de révision : {n}.",
     "need.kind.mis": "Erreur conceptuelle possiblement partagée",
     "need.kind.weak": "Difficulté observée",
     "need.kind.hint": "Ne travaille qu'avec de l'aide",
@@ -16753,6 +16758,7 @@ const pt = {
     "need.title": "Necessidades de aprendizagem",
     "need.lead": "Padrões nas respostas desta turma, derivados das suas evidências. Nada disto é diagnóstico — reveja e decida.",
     "need.none": "Ainda sem padrões. Aparecerão quando a turma registar respostas.",
+    "need.reviewGate": "Nenhuma lição deste curso passou ainda pela revisão educativa, por isso as respostas registadas não podem tornar-se aqui em constatações. Lições a aguardar revisão: {n}.",
     "need.kind.mis": "Possível erro conceptual partilhado",
     "need.kind.weak": "Dificuldade observada",
     "need.kind.hint": "Só trabalha com ajuda",
@@ -18386,6 +18392,7 @@ const ar = {
     "need.title": "احتياجات التعلّم",
     "need.lead": "أنماط في إجابات هذا الصف مستخلصة من أدلتهم. لا شيء هنا تشخيص — راجع ثم قرّر.",
     "need.none": "لا أنماط بعد. ستظهر مع تسجيل الصف للإجابات.",
+    "need.reviewGate": "لم يجتز أي درس في مسار هذا الصف المراجعة التعليمية بعد، لذا لا يمكن تحويل الإجابات المسجلة إلى نتائج هنا. دروس بانتظار المراجعة: {n}.",
     "need.kind.mis": "فهم خاطئ مشترك محتمل",
     "need.kind.weak": "صعوبة ملحوظة",
     "need.kind.hint": "يعمل بمساعدة فقط",
@@ -20019,6 +20026,7 @@ const sw = {
     "need.title": "Mahitaji ya kujifunza",
     "need.lead": "Mifumo katika majibu ya darasa hili, kutoka kwa ushahidi wao. Hakuna hapa ni utambuzi — kagua, kisha uamue.",
     "need.none": "Hakuna mifumo bado. Itaonekana darasa likirekodi majibu.",
+    "need.reviewGate": "Hakuna somo katika kozi ya darasa hili lililopita ukaguzi wa kielimu bado, kwa hiyo majibu yaliyorekodi hayawezi kubadilishwa kuwa matokeo hapa. Masomo yanayosubiri ukaguzi: {n}.",
     "need.kind.mis": "Wazo potofu linalowezekana kushirikiwa",
     "need.kind.weak": "Ugumu ulioonekana",
     "need.kind.hint": "Hufanya kazi kwa msaada tu",
@@ -21652,6 +21660,7 @@ const hi = {
     "need.title": "सीखने की ज़रूरतें",
     "need.lead": "इस कक्षा के अपने उत्तरों में पैटर्न, उनके साक्ष्य से। यहाँ कुछ भी निदान नहीं है — समीक्षा करें, फिर तय करें।",
     "need.none": "अभी कोई पैटर्न नहीं। कक्षा के उत्तर दर्ज होने पर ये दिखेंगे।",
+    "need.reviewGate": "इस कक्षा के पाठ्यक्रम का कोई भी पाठ अभी शैक्षिक समीक्षा से नहीं गुज़रा, इसलिए दर्ज किए गए उत्तर यहाँ निष्कर्षों में नहीं बदले जा सकते। समीक्षा की प्रतीक्षा कर रहे पाठ: {n}.",
     "need.kind.mis": "संभावित साझा गलत धारणा",
     "need.kind.weak": "देखी गई कठिनाई",
     "need.kind.hint": "केवल मदद से काम करता है",
@@ -23285,6 +23294,7 @@ const id = {
     "need.title": "Kebutuhan belajar",
     "need.lead": "Pola dalam jawaban kelas ini, dari bukti mereka sendiri. Tidak ada yang diagnosis — tinjau, lalu putuskan.",
     "need.none": "Belum ada pola. Akan muncul saat kelas mencatat jawaban.",
+    "need.reviewGate": "Belum ada pelajaran di kursus kelas ini yang lulus tinjauan pendidikan, jadi jawaban yang tercatat belum bisa diubah menjadi temuan di sini. Pelajaran menunggu tinjauan: {n}.",
     "need.kind.mis": "Miskonsepsi bersama yang mungkin",
     "need.kind.weak": "Kesulitan yang teramati",
     "need.kind.hint": "Hanya bekerja dengan bantuan",
@@ -24918,6 +24928,7 @@ const tl = {
     "need.title": "Mga pangangailangan sa pag-aaral",
     "need.lead": "Mga pattern sa sariling sagot ng klase, mula sa kanilang ebidensya. Walang diagnosis dito — suriin, pagkatapos magdesisyon.",
     "need.none": "Wala pang pattern. Lalabas kapag may naitalang sagot ang klase.",
+    "need.reviewGate": "Wala pang aralin sa kursong ito ng klase ang nakapasa sa pagsusuring pang-edukasyon, kaya hindi pa magagamit ang mga naitalang sagot bilang mga natuklasan dito. Mga araling naghihintay ng pagsusuri: {n}.",
     "need.kind.mis": "Posibleng pinagsasahanung maling ideya",
     "need.kind.weak": "Napansing kahirapan",
     "need.kind.hint": "Nagtatrabaho lang na may tulong",
@@ -26636,6 +26647,7 @@ const de = {
     "need.title": "Lernbedarfe",
     "need.lead": "Muster in den Antworten dieser Klasse, aus ihren eigenen Belegen. Nichts davon ist eine Diagnose — prüfen, dann entscheiden.",
     "need.none": "Noch keine Muster. Sie erscheinen, sobald die Klasse Antworten aufzeichnet.",
+    "need.reviewGate": "Noch keine Lektion in diesem Kurs hat die pädagogische Prüfung bestanden, daher können aufgezeichnete Antworten hier nicht zu Befunden werden. Lektionen warten auf Prüfung: {n}.",
     "need.kind.mis": "Möglicher geteilter Fehlgedanke",
     "need.kind.weak": "Festgestellte Schwierigkeit",
     "need.kind.hint": "Arbeitet nur mit Hilfe",
@@ -28328,6 +28340,7 @@ const ja = {
     "need.title": "学習上のニーズ",
     "need.lead": "このクラス自身の解答に見られるパターン。根拠から導いています。診断ではありません — 確認し、判断してください。",
     "need.none": "まだパターンはありません。クラスが解答を記録すると表示されます。",
+    "need.reviewGate": "このクラスのコースでは、まだ教育レビューに合格したレッスンがありません。そのため、記録された回答をここで所見に変えることはできません。レビュー待ちのレッスン: {n}。",
     "need.kind.mis": "共通の誤解の可能性",
     "need.kind.weak": "確認されたつまずき",
     "need.kind.hint": "助けがあってのみ取り組んでいる",
@@ -29930,6 +29943,7 @@ const zh = {
     "need.title": "学习需求",
     "need.lead": "来自本班学生自身证据的作答规律。这里没有任何诊断——请先查看，再作决定。",
     "need.none": "暂无规律。班级开始记录答案后会出现。",
+    "need.reviewGate": "本班课程中尚无通过教育者审核的课程，因此已记录的答案目前无法在这里转化为发现。待审核课程：{n}。",
     "need.kind.mis": "可能共有的误解",
     "need.kind.weak": "观察到的困难",
     "need.kind.hint": "只在帮助下完成",
@@ -31532,6 +31546,7 @@ const fa = {
     "need.title": "نیازهای یادگیری",
     "need.lead": "الگوهایی در پاسخ‌های خود این کلاس، از شواهدشان. هیچ‌چیز اینجا تشخیص نیست — بررسی کنید و بعد تصمیم بگیرید.",
     "need.none": "هنوز الگویی نیست. با ثبت پاسخ‌ها توسط کلاس ظاهر می‌شود.",
+    "need.reviewGate": "هیچ درسی از دورهٔ این کلاس هنوز بازبینی آموزشی را نگذرانده است، بنابراین پاسخ‌های ثبت‌شده نمی‌توانند در اینجا به یافته تبدیل شوند. درس‌های در انتظار بازبینی: {n}.",
     "need.kind.mis": "درک اشتباه احتمالاً مشترک",
     "need.kind.weak": "دشواری مشاهده‌شده",
     "need.kind.hint": "فقط با کمک کار می‌کند",
@@ -33134,6 +33149,7 @@ const ur = {
     "need.title": "سیکھنے کی ضروریات",
     "need.lead": "اس کلاس کے اپنے جوابات میں نمونے، ان کے ثبوتوں سے۔ یہاں کوئی چیز تشخیص نہیں — جائزہ لیں، پھر فیصلہ کریں۔",
     "need.none": "ابھی کوئی نمونہ نہیں۔ کلاس کے جوابات درج ہوتے ہی یہ نظر آئیں گے۔",
+    "need.reviewGate": "اس کلاس کے کورس کا کوئی سبق ابھی تعلیمی جائزے سے نہیں گزرا، اس لیے ریکارڈ شدہ جوابات یہاں نتائج میں تبدیل نہیں ہو سکتے۔ جائزے کے منتظر اسباق: {n}۔",
     "need.kind.mis": "ممکنہ مشترکہ غلط فہمی",
     "need.kind.weak": "دیکھی گئی دشواری",
     "need.kind.hint": "صرف مدد سے کام کرتا ہے",
@@ -34818,6 +34834,7 @@ exports.bn = {
     "need.title": "শেখার প্রয়োজনীয়তা",
     "need.lead": "এই ক্লাসের নিজস্ব উত্তরের প্রকৃতি, তাদের প্রমাণ থেকে। এখানে কিছুই রোগনির্ণয় নয় — পর্যালোচনা করুন, তারপর সিদ্ধান্ত নিন।",
     "need.none": "এখনও কোনো প্রকৃতি নেই। ক্লাস উত্তর লিপিবদ্ধ করলে দেখা যাবে।",
+    "need.reviewGate": "এই ক্লাসের কোর্সে এখনও কোনো পাঠ শিক্ষাবিষয়ক পর্যালোচনা পাস করেনি, তাই রেকর্ড করা উত্তর এখানে ফলাফলে রূপান্তর করা যাচ্ছে না। পর্যালোচনার অপেক্ষায় পাঠ: {n}।",
     "need.kind.mis": "সম্ভাব্য যৌথ ভুল ধারণা",
     "need.kind.weak": "পর্যবেক্ষিত অসুবিধা",
     "need.kind.hint": "শুধু সাহায্যে কাজ করে",
@@ -36400,6 +36417,58 @@ function commitAndProject(learnerId, state, events, store) {
     const after = accepted.size ? [...before, ...events.filter((e) => accepted.has(e.id))] : before;
     projectFromLedger(state, after);
     return result;
+}
+
+});
+__def("lesson-attempt-cache.js", function (module, exports, require) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.readStoredAttempt = readStoredAttempt;
+exports.writeStoredAttempt = writeStoredAttempt;
+exports.clearLessonAttempts = clearLessonAttempts;
+const PREFIX = "openmind:lesson-attempt:";
+function keyFor(learnerId, conceptId, itemId) {
+    return `${PREFIX}${learnerId}:${conceptId}:${itemId}`;
+}
+function readStoredAttempt(learnerId, conceptId, itemId) {
+    try {
+        const raw = localStorage.getItem(keyFor(learnerId, conceptId, itemId));
+        if (!raw)
+            return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || !parsed.verdict || typeof parsed.verdict.correct !== "boolean") {
+            return null;
+        }
+        return parsed;
+    }
+    catch {
+        return null;
+    }
+}
+function writeStoredAttempt(learnerId, conceptId, itemId, attempt) {
+    try {
+        localStorage.setItem(keyFor(learnerId, conceptId, itemId), JSON.stringify(attempt));
+    }
+    catch {
+        // Storage is an enhancement, not the record. A denied quota must not turn a
+        // successful server marking into an error on screen.
+    }
+}
+/** Remove this learner's cached attempts. Called when a record is erased or a
+ *  device learner is forgotten: the server record is gone, so a local copy of
+ *  the answer and its feedback must not remain readable on the device. */
+function clearLessonAttempts(learnerId) {
+    try {
+        const prefix = `${PREFIX}${learnerId}:`;
+        for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+            const key = localStorage.key(i);
+            if (key?.startsWith(prefix))
+                localStorage.removeItem(key);
+        }
+    }
+    catch {
+        // Nothing to clear, or storage is unavailable.
+    }
 }
 
 });
@@ -46298,8 +46367,15 @@ function answerDisposition(state, conceptId, questionId) {
     const wasRetrieval = state.retrievalStage?.[conceptId]?.questionId === questionId;
     const surface = state.transferSurface?.[questionId];
     // Only a genuinely different surface earns transfer: a direct re-draw is
-    // deeper work on the same form, and is recorded as what it is.
-    const mode = hints > 0 ? "guided" : wasTransfer && surface ? "transfer" : "independent";
+    // deeper work on the same form, and is recorded as what it is. The staging in
+    // `servePractice` already declines to record a direct draw (`transferSurface`
+    // is written only when `surface !== "direct"`), so this reads the fact rather
+    // than re-deriving it; the explicit test stays so a caller that stages a direct
+    // draw anyway cannot buy the credit. The e2e failure that once looked like a
+    // credit bug was the TEST's predicate: it asked `transferable === false`, a
+    // fixed-seed probe about the concept, while the serve had genuinely re-framed
+    // that draw. `transferable` now agrees with the draw the learner received.
+    const mode = hints > 0 ? "guided" : wasTransfer && surface && surface !== "direct" ? "transfer" : "independent";
     const source = wasRetrieval ? "retrieval" : mode === "transfer" ? "transfer" : "practice";
     return { mode, source, hints, wasTransfer, wasRetrieval, surface };
 }
@@ -46444,7 +46520,14 @@ function servePractice(input) {
             question,
             aim,
             reframed: isTransfer ? surface !== "direct" : false,
-            transferable: (0, transfer_1.canTransfer)(conceptId),
+            // THIS DRAW is proof the concept can be re-framed, even when the fixed-seed
+            // probe in `canTransfer` did not find one. The probe is a sample (four seeds
+            // × three bands); the serve in hand is an observation. Reporting `false`
+            // here while `reframed:true` was returned made the page label a genuinely
+            // re-framed question "Deeper" and read as a contradiction in one payload
+            // (measured on `trig-ratios`). A direct draw cannot raise this: the
+            // condition is a surface that actually differs.
+            transferable: (0, transfer_1.canTransfer)(conceptId) || surface !== "direct",
             isTransfer,
             slipCheck,
         },
@@ -51420,9 +51503,9 @@ exports.DATA_DEEP = {
         return {
             prompt: `Folding a sheet of paper in half doubles its thickness each time.\n· 0 folds: ${t0} mm\n· 1 fold: ${t0 * 2} mm\n· 2 folds: ${t0 * 4} mm\nAfter ${n} folds, the thickness is how many times the thickness with no folds?`,
             correct,
-            wrongs: pickDistinct(correct, [n * 2, n * n, Math.pow(2, n - 1), Math.pow(2, n) + 2]),
+            wrongs: pickDistinct(correct, [Math.pow(2, n + 1), n * n, n * 2, Math.pow(2, n - 1), Math.pow(2, n) + 2]),
             tags: [],
-            explanation: `Each fold DOUBLES the thickness, so after ${n} folds it has doubled ${n} times: 2^${n} = ${mult} times. That is exponential: ${n} lots of 2 (${n * 2}) is a straight line and ${n}² (${n * n}) is a square, and both grow far more slowly than doubling.`,
+            explanation: `Each fold DOUBLES the thickness, so after ${n} folds it has doubled ${n} times: 2^${n} = ${mult} times. That is exponential: ${n} lots of 2 (${n * 2}) is a straight line and ${n}² (${n * n}) is a square, and both grow far more slowly than doubling. One fold too many would be 2^${n + 1} = ${Math.pow(2, n + 1)}, not ${mult}.`,
             difficulty: 0.75 + r.next() * 0.05,
         };
     },
@@ -54863,18 +54946,33 @@ exports.DEEP_GENS = {
                 difficulty: 0.65,
             };
         }
-        // Ranks 1 and 4 on these two rows — see the comment on the first table.
+        // The shuffled pools keep the key's length and digit rank from being fixed
+        // draw to draw; measure the served item, not this family's rows.
         const rows = [
-            // key = longest (rank 1)
-            ["Earth 9.8 N/kg, Moon 1.6 N/kg, Mars 3.7 N/kg. A 70 kg astronaut visits each.", "686 N on Earth, 112 N on the Moon, 259 N on Mars — mass stays 70 kg",
-                ["Weight is the same everywhere, and only the mass changes with the field",
-                    "The mass drops on the Moon to about 11 kg, matching the weaker pull",
-                    "Weight is 70 N on each body — newtons equal kilograms"]],
-            // key = shortest (rank 4)
-            ["A planet where the same object weighs 2× its Earth weight.", "The field is 19.6 N/kg — double Earth's, so free fall doubles too",
-                ["The planet's mass must be exactly double Earth's — field scales only with mass",
-                    "The object's mass doubled on landing — mass follows the local field strength",
-                    "Free fall there is slower because a heavier weight means more inertia to overcome"]],
+            ["Earth 9.8 N/kg, Moon 1.6 N/kg, Mars 3.7 N/kg. A 70 kg astronaut visits each.", "The weight is 686 N on Earth, 112 N on the Moon and 259 N on Mars — mass is unchanged",
+                r.shuffle([
+                    "Weight is 70 N on Earth, 70 N on the Moon and 70 N on Mars; the 70 kg mass makes no difference",
+                    "The 70 kg mass falls to 11 kg on the Moon and 26 kg on Mars, so the weight falls to 17.6 N and 96.2 N there",
+                    "Weight is the same 70 N everywhere; the 686 N figure is the astronaut's mass in newtons",
+                    "Mass is 70 kg on Earth, 11 kg on the Moon and 26 kg on Mars, while weight stays 686 N everywhere",
+                    "Weight is 70 N on Earth and 112 N on the Moon, and the 70 kg mass becomes 26 kg on Mars",
+                    "Weight stays 70 N everywhere, because the 70 kg mass is unchanged and weight is the mass",
+                    "Weight is 686 N everywhere; the 70 kg mass and the 686 N reading are the same quantity",
+                    "Weight is 70 N everywhere because the field never changes with location",
+                    "Mass equals weight, so the 70 kg astronaut is 686 N on every world",
+                    "The field is 9.8 N/kg everywhere, so the weight is always 686 N",
+                    "If the 70 kg mass becomes 11 kg on the Moon and 26 kg on Mars, the 686 N and 112 N readings fall too",
+                ])],
+            ["A planet where the same object weighs 2× its Earth weight.", "The field is 19.6 N/kg — double Earth's 9.8 N/kg, so free fall doubles too",
+                r.shuffle([
+                    "The planet's mass must be exactly 1.194 × 10²⁵ kg — double Earth's 5.97 × 10²⁴ kg — field scales only with mass",
+                    "The object's mass doubles on landing to 140 kg, because mass follows the local 19.6 N/kg field",
+                    "Free fall there is slower because the heavier 19.6 N weight gives more inertia to overcome",
+                    "The 19.6 N/kg field comes from the 1.194 × 10²⁵ kg planet, so 70 kg becomes 140 kg there",
+                    "The field is 9.8 N/kg there too, because 1.194 × 10²⁵ kg is twice Earth's mass",
+                    "The field stays 9.8 N/kg, so free fall is unchanged",
+                    "Weight is 140 N because the object's 70 kg mass doubles",
+                ])],
         ];
         const [obs, answer, wrong] = rows[r.int(0, rows.length - 1)];
         return {
@@ -56030,11 +56128,13 @@ exports.DEEP_GENS = {
             return {
                 prompt: `In triangle ABC, sides b = ${b} and c-adjacent a = ${a} enclose an angle of 60°. Find the third side a-side (the side opposite the 60° angle) to 2 decimal places.`,
                 correct: `√${c2} ≈ ${c} — cosine rule with cos 60° = 0.5: x² = ${a}² + ${b}² − ${a}×${b}`,
-                wrongs: pickDistinct(`√${c2} ≈ ${c} — cosine rule with cos 60° = 0.5: x² = ${a}² + ${b}² − ${a}×${b}`, [
-                    `√${a * a + b * b} ≈ ${deepNum(Math.sqrt(a * a + b * b), 2)} — the cos 60° term was dropped (that is Pythagoras, valid only at 90°)`,
-                    `√${a * a + b * b + a * b} ≈ ${deepNum(Math.sqrt(a * a + b * b + a * b), 2)} — the cos term was added`,
-                    `${a + b} — the sides were added directly`,
-                ]),
+                wrongs: pickDistinct(`√${c2} ≈ ${c} — cosine rule with cos 60° = 0.5: x² = ${a}² + ${b}² − ${a}×${b}`, r.shuffle([
+                    `√${a * a + b * b} ≈ ${deepNum(Math.sqrt(a * a + b * b), 2)} — ${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}, but the 60° term was dropped (Pythagoras is valid only at 90°)`,
+                    `√${a * a + b * b + a * b} ≈ ${deepNum(Math.sqrt(a * a + b * b + a * b), 2)} — ${a * a} + ${b * b} + ${a}×${b} = ${a * a + b * b + a * b}, so the cos term was added instead of subtracted`,
+                    `${a + b} — the sides added directly (${a} + ${b} = ${a + b}); the third side is not the sum`,
+                    `√${a * a + b * b} ≈ ${deepNum(Math.sqrt(a * a + b * b), 2)} — use Pythagoras and drop the 60° term`,
+                    `${a + b} — add the two given sides to get the third side`,
+                ])),
                 tags: [],
                 explanation: `√${c2} ≈ ${c}. With the angle BETWEEN the two known sides, the cosine rule is the only instrument: x² = a² + b² − 2ab·cos(60°), and 2·cos 60° = 1 makes the cross-term exactly ${a}×${b}. At 90° the term vanishes — that is Pythagoras as a special case, not a rival rule.`,
                 difficulty: 0.68,
@@ -56453,6 +56553,55 @@ exports.DEEP_GENS = {
             const m = total % 60;
             return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
         };
+        // ── BAND 5: THE FACTORISATION ITSELF ─────────────────────────────────────
+        // The HCF/LCM items below ask a learner to CHOOSE a method over two numbers
+        // that sit in a times table; a GCSE Higher or IB HL course asks for the
+        // product of prime factors in index form, which is the skill the rest of the
+        // topic is built on. It is band 5 because the method — divide out each prime
+        // until it stops dividing, then record the exponent — cannot be guessed from
+        // the options: every wrong option IS a valid product of primes, just for a
+        // different number, so the only way to choose is to divide out the target.
+        if (r.next() < 0.34) {
+            const target = r.pick([360, 504, 720]);
+            const factorize = (n) => {
+                const out = [];
+                let rest = n;
+                for (let p = 2; p * p <= rest; p++) {
+                    let e = 0;
+                    while (rest % p === 0) {
+                        rest /= p;
+                        e++;
+                    }
+                    if (e)
+                        out.push([p, e]);
+                }
+                if (rest > 1)
+                    out.push([rest, 1]);
+                return out;
+            };
+            const sup = "²³⁴⁵⁶⁷⁸⁹";
+            const primeForm = (list) => list.map(([p, e]) => `${p}${e > 1 ? sup[e - 2] : ""}`).join(" × ");
+            const factors = factorize(target);
+            const correct = primeForm(factors);
+            // EVERY distractor loses exactly one prime from the key. That is the
+            // mistake this item exists to catch: a learner who stops dividing early
+            // writes the factorisation of a SMALLER number, and multiplying the option
+            // back out is what exposes it.
+            const lost = factors.map(([,], i) => primeForm(factors.flatMap(([q, f], j) => {
+                if (j !== i)
+                    return [[q, f]];
+                return f > 1 ? [[q, f - 1]] : [];
+            })));
+            const primes = factors.flatMap(([p, e]) => Array.from({ length: e }, () => p));
+            return {
+                prompt: `Write ${target} as a product of its prime factors in index form.`,
+                correct,
+                wrongs: pickDistinct(correct, lost),
+                tags: [],
+                explanation: `${target} = ${correct}. Dividing ${target} by each prime in turn — ${primes.join(", ")} — reaches 1 with no remainder: ${target} ÷ ${primes.join(" ÷ ")} = 1. That is what proves the list is complete. Each wrong option has lost one factor, so multiplying it back gives a smaller number than ${target}; a prime factorisation must multiply back to the number it describes, whatever order the primes are written in.`,
+                difficulty: 0.82 + r.next() * 0.08,
+            };
+        }
         if (r.next() < 0.5) {
             const [red, blue] = r.pick([[48, 60], [36, 48], [24, 36], [60, 84]]);
             const h = gcd(red, blue);
@@ -59593,12 +59742,15 @@ exports.PHYSICS_DEEP = {
         const mass = r.pick([40, 50, 60, 70, 80]);
         const weight = mass * gEarth * gFactor;
         const correct = sci(weight, "N");
+        const linear = sci((mass * gEarth * mFactor) / rFactor, "N");
+        const massPhrase = mFactor === 1 ? "the same mass as Earth" : `${mFactor} times the mass of Earth`;
+        const radiusPhrase = rFactor === 1 ? "the same radius as Earth" : `${rFactor} times its radius`;
         return {
-            prompt: `A planet has ${mFactor} times the mass of Earth and ${rFactor} times its radius. On Earth g = ${gEarth} N/kg, and a learner of mass ${mass} kg stands on the planet. What is the learner's weight there?`,
+            prompt: `A planet has ${massPhrase} and ${radiusPhrase}. On Earth g = ${gEarth} N/kg, and a learner of mass ${mass} kg stands on the planet. What is the learner's weight there?`,
             correct,
             wrongs: distinct(correct, [
                 // The radius used linearly instead of squared.
-                sci((mass * gEarth * mFactor) / rFactor, "N"),
+                linear,
                 // The radius never used at all.
                 sci(mass * gEarth * mFactor, "N"),
                 // The learner's Earth weight.
@@ -59609,7 +59761,9 @@ exports.PHYSICS_DEEP = {
                 sci(mass, "N"),
             ]),
             tags: [],
-            explanation: `g depends on mass AND on the square of the radius: here it scales by ${mFactor} ÷ ${rFactor}² = ${mFactor} ÷ ${rFactor * rFactor} = ${num(gFactor)} times Earth's. So weight = ${mass} × ${gEarth} × ${num(gFactor)} = ${correct}. Using the radius linearly (${sci((mass * gEarth * mFactor) / rFactor, "N")}) is the mistake the square exists to catch: standing ${rFactor}× further from a point mass weakens gravity ${rFactor * rFactor}×, because the same force is spread over a sphere ${rFactor}² times larger.`,
+            explanation: rFactor === 1
+                ? `g depends on mass AND on the square of the radius: here it scales by ${mFactor} ÷ ${rFactor}² = ${mFactor} ÷ ${rFactor * rFactor} = ${num(gFactor)} times Earth's. So weight = ${mass} × ${gEarth} × ${num(gFactor)} = ${correct}. The radius is unchanged, so this is the mass-only case: the inverse-square factor is 1 and the mass multiplies g by ${mFactor}.`
+                : `g depends on mass AND on the square of the radius: here it scales by ${mFactor} ÷ ${rFactor}² = ${mFactor} ÷ ${rFactor * rFactor} = ${num(gFactor)} times Earth's. So weight = ${mass} × ${gEarth} × ${num(gFactor)} = ${correct}. Using the radius linearly (${linear}) is the mistake the square exists to catch: standing ${rFactor}× further from a point mass weakens gravity ${rFactor * rFactor}×, because the same force is spread over a sphere ${rFactor}² times larger.`,
             difficulty: hardest(r),
         };
     },
@@ -61572,19 +61726,25 @@ const MATHS_GENS = {
             };
         }
         if (kind === 5) {
-            const n = r.pick([24, 36, 40]);
-            const factors = n === 24 ? "2 × 2 × 2 × 3" : n === 36 ? "2 × 2 × 3 × 3" : "2 × 2 × 2 × 5";
+            // FACTORISING A NUMBER WHOSE PRIMES ARE NOT ALL SMALL. 24, 36 and 40 can
+            // be broken down by recognition; 84 and 90 need the method (divide by 2
+            // until it stops, then 3, then 5 or 7) and leave a larger prime at the end,
+            // which is what makes this the band-3 draw. The distractors still hold a
+            // COMPOSITE factor, so the item keeps testing "is the breakdown finished?"
+            // rather than turning into arithmetic only.
+            const n = r.pick([60, 84, 90]);
+            const factors = n === 60 ? "2 × 2 × 3 × 5" : n === 84 ? "2 × 2 × 3 × 7" : "2 × 3 × 3 × 5";
             return {
                 prompt: `Which of these is the prime factorisation of ${n}?`,
                 correct: factors,
-                wrongs: n === 24
-                    ? ["2 × 2 × 6", "3 × 8", "2 × 12"]
-                    : n === 36
-                        ? ["2 × 2 × 9", "3 × 12", "4 × 9"]
-                        : ["2 × 2 × 10", "4 × 10", "5 × 8"],
+                wrongs: n === 60
+                    ? ["2 × 2 × 15", "3 × 20", "4 × 15"]
+                    : n === 84
+                        ? ["2 × 2 × 21", "3 × 28", "4 × 21"]
+                        : ["2 × 3 × 15", "3 × 30", "5 × 18"],
                 tags: [],
-                explanation: `Every factor in a prime factorisation must be prime. ${n} = ${factors}; the other options still contain a composite number such as 6, 9, 10 or 12, so the breakdown is not finished.`,
-                difficulty: 0.42,
+                explanation: `Every factor in a prime factorisation must be prime. ${n} = ${factors}; the other options still contain a composite number such as 15, 18, 20 or 21, so the breakdown is not finished.`,
+                difficulty: 0.52,
             };
         }
         return directionItem();
@@ -71542,7 +71702,7 @@ exports.WORLD_COUNTRIES = [
     contentGraph: require("./content-graph.js"),
     papers: require("./papers.js"),
     access: require("./access.js"),
-      meta: { modules: 90 },
+      meta: { modules: 91 },
     };
   });
   return __req("__entry__.js");

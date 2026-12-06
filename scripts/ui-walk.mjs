@@ -322,6 +322,12 @@ async function main() {
     // course rather than about the learner.
     section("The baseline diagnostic the course unlocked");
     await p.goto(`${BASE}/diagnostic/maths`);
+    // THE SITTING BEGINS WHEN THE LEARNER AGREES, not on mount. The page opens on
+    // an intro card (the counter and the choices used to appear under it, naming
+    // question 1 before they had said yes), so the walk presses the card's own
+    // button — "Start this session" — as a learner does.
+    await p.waitFor(`return [...document.querySelectorAll("main section.card button")].some((b) => /Start this session/i.test(b.textContent || ""));`, "the diagnostic's start card", 20000);
+    await p.clickExpr(`[...document.querySelectorAll("main section.card button")].find((b) => /Start this session/i.test(b.textContent || ""))`, "start the baseline sitting");
     await p.waitFor(`return /Question \\d+ of about \\d+/.test(document.querySelector("main").innerText);`, "the sitting to serve its first question and say how long it is", 25000);
     const sitting = await p.evaluate(`const t = document.querySelector("main").innerText; const progress = (t.match(/Question \\d+ of about \\d+/) || [null])[0]; const buttons = [...document.querySelectorAll("main button")].map((b) => b.textContent.trim()); const links = [...document.querySelectorAll("main a")].map((a) => a.textContent.trim()); return { progress, sure: buttons.some((x) => /I think I know/.test(x)), unsure: buttons.some((x) => /I'm unsure/.test(x)), idk: buttons.some((x) => /I don't know/.test(x)), ask: !!document.querySelector("[data-certainty]"), choices: document.querySelectorAll("main .choices button").length, leave: links.some((x) => /Leave for now/.test(x)) };`);
     check(/^Question \d+ of about \d+$/.test(sitting.progress ?? ""), `the sitting says how long it is, approximately (${sitting.progress})`);
@@ -452,7 +458,12 @@ async function main() {
     // authored plan (every pilot concept, and now fractions) the read stage itself
     // contains two of them and the old predicate could never be satisfied when
     // switching back. `.qbar` exists only in the practise stage.
-    await p.waitFor(`return !!document.querySelector(".qbar") && !document.querySelector(".reading");`, "the question to replace the lesson", 20000);
+    // THE SESSION IS MARKED BY ITS HEADER. The read stage may stay MOUNTED
+    // (`.reading` is still in the DOM below the practise screen), so requiring it
+    // to be absent tested the tree's shape rather than the screen: the practise
+    // header was already up while this wait timed out. `.qbar` is the stage's own
+    // marker; the prompt itself is awaited separately, one serve later.
+    await p.waitFor(`return !!document.querySelector(".qbar");`, "the practise stage to open", 20000);
     // AND THE ITEM ITSELF, WHICH THE BAR DOES NOT WAIT FOR. `.qbar` is the
     // stage's header and renders as soon as the stage is chosen; the prompt
     // arrives with the serve, one or two requests later. This walk measured
