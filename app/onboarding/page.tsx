@@ -6,7 +6,7 @@ import {
   claimGuestProfile, clearSession, createProfile, currentGuestClaim, loadLocalProfileId, recoverAccount, returnTarget, saveProfilePatch,
   signIn, signOut, signUp, storeDurability, useAccount, useI18n, useProfile,
 } from "@/lib/client";
-import { courseIsReady, settlementTarget } from "@/lib/app-state";
+import { courseIsReady, returningLearnerDestination, settlementTarget, type EnrolmentStep } from "@/lib/app-state";
 import { COUNTRIES, LANGS } from "@/lib/i18n";
 // WHERE WITHIN THE COUNTRY, for the countries where the division decides the
 // language. The same module the server validates against, so the picker cannot
@@ -253,6 +253,11 @@ function OnboardingFlow() {
     setCountry((c) => (c === "XX" ? stored.country || c : c));
     setRegion((r) => (r ? r : stored.region ?? r));
     setHandle((h) => (h.trim() ? h : stored.handle ?? h));
+    // THE SUBJECT LIST IS AN ANSWER TOO. The wizard used to re-open on its own
+    // default (["maths"]) even for a learner whose record said physics — and
+    // the finish button would then WRITE mathematics over their choice. Only
+    // the untouched default yields; a tick the learner has already made wins.
+    setSubjects((prev) => (prev.length === 1 && prev[0] === "maths" && stored.subjects?.length ? stored.subjects : prev));
   }, [ready, session.profile]);
   /** Picking a region sets the language it implies — the whole reason the field
    *  exists — and never forces it: the select beside it still wins if the
@@ -268,6 +273,33 @@ function OnboardingFlow() {
   const [subjects, setSubjects] = useState<SubjectId[]>(["maths"]);
 
   const [step, setStep] = useState(0);
+  /** ── A SIGN-IN IS NOT A STEP OF THE WIZARD ───────────────────────────────—
+   *
+   *  `steps` is derived from `signedIn`, so the moment a session arrives the
+   *  account step disappears and a held step INDEX moves past "about" on its
+   *  own. That is how an already-enrolled pupil signing in on a second device
+   *  was shown the subjects screen again: the form counted a step for a move
+   *  that was a sign-in, then the finish button wrote the wizard a second time.
+   *
+   *  So the decision is made from the learner's RECORD (lib/app-state.ts owns
+   *  it), before any step renders. `resumeSettled` is the wait; `leaving` is a
+   *  decision to navigate; `resumeStep` carries the one step an unfinished
+   *  record actually owes; `submitting` stops the decision firing in the middle
+   *  of a sign-up, between the account existing and its profile being written.
+   */
+  const [resumeSettled, setResumeSettled] = useState(false);
+  const resumeSettledRef = useRef(false);
+  /** The step this session has actually been PLACED on. State, not a ref: the
+   *  page has to re-render when placement happens, and a ref write would leave
+   *  the skeleton up for a learner whose owed step happens to be the one the
+   *  index already holds. */
+  const [resumeStep, setResumeStep] = useState<EnrolmentStep | "">("");
+  const leaving = useRef(false);
+  const submitting = useRef(false);
+  const settleResume = () => {
+    resumeSettledRef.current = true;
+    setResumeSettled(true);
+  };
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   /** The server's own refusal code, when the failure had one. Rendered beside the
@@ -322,6 +354,14 @@ function OnboardingFlow() {
         setAdvancing(false);
         return;
       }
+      // A SIGN-IN HAS NO STEP OF ITS OWN. `authenticateSession` has recorded
+      // where this learner belongs — a finished record leaves the wizard, an
+      // unfinished one resumes on the step it owes — and advancing the index
+      // here is precisely what moved a returning pupil past that step. The
+      // resume decision owns the step, so this handler owns nothing more.
+      advanceLock.current = false;
+      setAdvancing(false);
+      return;
     }
     setStep((s) => s + 1);
   };
@@ -357,8 +397,35 @@ function OnboardingFlow() {
     setErrCode("");
     setCanFreshStart(false);
     try {
-      await signIn(email, password);
+      const fresh = await signIn(email, password);
       signInDone.current = true;
+      // WHERE THIS SIGN-IN PUTS THEM, decided from the login response's own
+      // learner record — not from the wizard's step index. A completed learner
+      // leaves the wizard here; an unfinished one is placed on the step the
+      // record actually owes (see `returningLearnerDestination`).
+      const destination = returningLearnerDestination({
+        profile: fresh.profile ?? null,
+        isTeacher: (fresh.account?.role ?? role) !== "student",
+        wanted: returnTarget(params, ""),
+      });
+      if (destination.kind !== "onboarding") {
+        leaving.current = true;
+        settleResume();
+        router.replace(destination.route);
+        // The caller must not advance a wizard we are leaving; this is not a
+        // failed sign-in, so nothing is reported as one.
+        return false;
+      }
+      // AND THE INDEX MOVES WITH IT. `steps` is derived from `signedIn`, so the
+      // session this call just opened REMOVES the account step — the owed step's
+      // index has to be read from the list the page will have AFTER that, not
+      // advanced in the list it had before. Recording the placement without
+      // placing it is how an unfinished learner was left on "About you" while
+      // the decision said "subjects".
+      const afterSignIn = signedIn ? steps : steps.filter((s) => s !== "account");
+      const at = afterSignIn.indexOf(destination.step);
+      setResumeStep(destination.step);
+      if (at >= 0) setStep(at);
       // Carry this device's anonymous work into the account if it can — using
       // the claim captured BEFORE sign-in replaced it.
       if (claim && guestHere && !guestClaimed.current) {
@@ -417,6 +484,53 @@ function OnboardingFlow() {
     ? (signedIn ? ["about"] : ["account", "about"])
     : learnerSteps;
   const current = steps[Math.min(step, steps.length - 1)];
+
+  // ── THE SIGN-IN DECISION, FOR A LEARNER WHO ARRIVES ALREADY SIGNED IN ────
+  // The form's own submit path takes the same decision in `authenticateSession`
+  // (where the login response carries the record). This is the other door: a
+  // learner who opens /onboarding while a session is already live — a bookmark,
+  // a link from the shell, a reload after signing in. Completed setup leaves
+  // for Home; an unfinished record resumes at its missing step; nobody waits on
+  // a skeleton that will never resolve.
+  useEffect(() => {
+    if (!ready || leaving.current) return;
+    if (!session.account) {
+      // No session: this is the ordinary create/sign-in/guest form.
+      settleResume();
+      return;
+    }
+    if (submitting.current || recoveryCode) return;
+    // A SETTLED LATCH IS NOT A DECISION. The session probe answers after
+    // `ready`, so the anonymous form draws first and closes the latch; the
+    // returning learner's session then arrives on a page that has already been
+    // "settled". `resumeStep` is the record that this session was actually
+    // placed, and until it is set the question is still open.
+    if (resumeStep !== "") return;
+    if (!session.profile) {
+      // A session whose record has not arrived must not hold the page forever:
+      // give the probe a moment, then let the wizard render — it is the screen
+      // that can write a record.
+      const timer = setTimeout(() => {
+        if (!resumeSettledRef.current) settleResume();
+      }, 4000);
+      return () => clearTimeout(timer);
+    }
+    const destination = returningLearnerDestination({
+      profile: session.profile,
+      isTeacher: isTeacherAccount,
+      wanted: returnTarget(params, ""),
+    });
+    if (destination.kind === "onboarding") {
+      const at = steps.indexOf(destination.step);
+      if (at >= 0) setStep(at);
+      setResumeStep(destination.step);
+      settleResume();
+      return;
+    }
+    leaving.current = true;
+    settleResume();
+    router.replace(destination.route);
+  }, [ready, session.account, session.profile, isTeacherAccount, recoveryCode, steps, params, router, resumeStep]);
 
   /** A STEP CHANGE IS A PAGE CHANGE, and it behaved like neither.
    *
@@ -490,6 +604,10 @@ function OnboardingFlow() {
   }
 
   async function finishWithRecovery(recoveredCode: string) {
+    // THIS FORM IS WRITING, NOT RESUMING. Between the account being created and
+    // its profile being completed the session is already signed in, and the
+    // resume decision must not mistake that instant for a returning learner.
+    submitting.current = true;
     setBusy(true);
     setErr("");
     setErrCode("");
@@ -809,6 +927,26 @@ function OnboardingFlow() {
             {t("rec.saved")}
           </button>
         </div>
+      </main>
+    );
+  }
+
+  // A SIGNED-IN LEARNER IS NOT A WIZARD UNTIL THE DECISION SAYS SO. This is
+  // what stops a returning learner seeing "About you" (or worse, "subjects")
+  // for a beat before the redirect — and it is why the browser walks can wait
+  // for a real step instead of racing one that is about to be replaced.
+  //
+  // THE LATCH ALONE IS NOT THE TEST. `resumeSettled` records that the page was
+  // allowed to draw the anonymous form, which happens before the session probe
+  // answers; a session arriving afterwards must still be placed before a single
+  // wizard control is painted. `resumeStep` is that placement.
+  const resolvingArrival = session.account && !submitting.current && (
+    !resumeSettled || leaving.current || (Boolean(session.profile) && resumeStep === "")
+  );
+  if (resolvingArrival) {
+    return (
+      <main className="container narrow page">
+        <Loading lines={4} />
       </main>
     );
   }

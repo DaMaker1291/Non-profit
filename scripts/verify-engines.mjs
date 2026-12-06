@@ -7349,6 +7349,75 @@ console.log("\n▸ Where the learner is allowed to be");
   ok(settle({ isTeacher: false, guest: false, wanted: "/learn/maths/quadratics", already: true, subject: "maths", courseComplete: true }) === "/learn/maths/quadratics",
     "and a ticket to ordinary work is honoured verbatim");
 
+  // ── A SIGN-IN HAS TWO CASES, AND THE RECORD DECIDES WHICH ────────────────
+  // Found by walking two devices: `steps` shrinks when a session arrives, so
+  // the step INDEX the form was holding moved past "about" and an already-
+  // enrolled pupil was shown the subjects screen again. The walk was then
+  // changed to expect that screen — which records a defect as the contract.
+  // The decision is pure and swept here over BOTH cases instead.
+  console.log("▸ A returning learner's sign-in lands in one of two cases");
+  const resume = appState.returningLearnerDestination;
+  const completeLearner = {
+    profile: {
+      id: "r1", handle: "amina", onboardedAt: 1, subjects: ["maths"], country: "GB", grade: "Year 11",
+      subjectCourses: { maths: { spec: "uk-gcse", specLevel: "higher" } },
+    },
+    progress: {},
+    diagnostics: {},
+  };
+  const homeAgain = resume({ profile: completeLearner, isTeacher: false });
+  ok(homeAgain.kind === "home" && homeAgain.route === "/dashboard",
+    `CASE B: a completed learner signing in goes straight Home, not back through setup (got ${homeAgain.kind} ${homeAgain.route})`);
+  ok(resume({ profile: completeLearner, isTeacher: false, wanted: "/progress" }).route === "/progress",
+    "and the page they asked for is honoured, so signing in resumes what they were reading");
+  ok(resume({ profile: completeLearner, isTeacher: false, wanted: "/onboarding" }).route === "/dashboard",
+    "while a ticket back into the wizard is dropped, so the decision cannot loop");
+  ok(resume({ profile: completeLearner, isTeacher: true }).route === appState.TEACHER_HOME,
+    "a completed teacher lands on their own platform, not a learner's Home");
+  /** A learner record, in the shape the profile store holds it. */
+  const record = (inner) => ({ profile: { id: "r", handle: "sam", subjects: ["maths"], ...inner }, progress: {}, diagnostics: {} });
+  const nameless = resume({ profile: record({ id: "r2", handle: "  " }), isTeacher: false });
+  ok(nameless.kind === "onboarding" && nameless.step === "about",
+    `CASE A: a record with no name resumes at the name step (got ${nameless.kind} ${nameless.step})`);
+  const unfinished = resume({ profile: record({ id: "r3" }), isTeacher: false });
+  ok(unfinished.kind === "onboarding" && unfinished.step === "subjects",
+    `CASE A: a record whose answers exist but whose setup was never finished resumes at the step that ends it, never at step 1 (got ${unfinished.step})`);
+  const noSubjects = resume({ profile: record({ id: "r4", subjects: [] }), isTeacher: false });
+  ok(noSubjects.kind === "onboarding" && noSubjects.step === "subjects",
+    "a record with no subject list resumes on the subjects step");
+  const teacherUnfinished = resume({ profile: record({ id: "r6", subjects: [] }), isTeacher: true });
+  ok(teacherUnfinished.kind === "onboarding" && teacherUnfinished.step === "about",
+    "a teacher's setup never asks which subjects they sit — their wizard has no such step");
+  const enrolledNoCourse = resume({ profile: record({ id: "r5", onboardedAt: 1 }), isTeacher: false });
+  ok(enrolledNoCourse.kind === "course" && enrolledNoCourse.route === "/curriculum?return=%2Fdashboard",
+    `enrolment without a course goes to /curriculum, carrying the ticket — not back through the wizard (got ${enrolledNoCourse.route})`);
+  ok(resume({ profile: completeLearner, isTeacher: false, wanted: "/onboarding?return=/progress" }).route === "/dashboard",
+    "a completed learner is never sent back into setup by a stale onboarding ticket");
+  // THE WIRING, because the decision is only true if both doors read it: the
+  // form's submit (the login response) and an arrival that already holds a
+  // session. The index must not be advanced by a sign-in any more.
+  const resumeWiring = fs.readFileSync("app/onboarding/page.tsx", "utf8");
+  ok(/import \{[^}]*returningLearnerDestination[^}]*\} from "@\/lib\/app-state";/.test(resumeWiring) &&
+    resumeWiring.includes("setResumeStep(destination.step)") &&
+    /router\.replace\(destination\.route\)/.test(resumeWiring),
+    "the wizard reads that decision on both doors (submit and arrival) instead of counting a sign-in as a step");
+  // RECORDING A PLACEMENT IS NOT PLACING THE LEARNER. The submit door used to
+  // note the owed step and leave the index alone; because `steps` loses the
+  // account step the moment the session arrives, the held index then showed the
+  // NAME screen while the decision said "subjects". Asserted by name so that
+  // regression cannot come back as a passing walk.
+  const placement = resumeWiring.slice(resumeWiring.indexOf("AND THE INDEX MOVES WITH IT"));
+  ok(placement.length > 0 &&
+    /const afterSignIn = signedIn \? steps : steps\.filter/.test(placement) &&
+    /const at = afterSignIn\.indexOf\(destination\.step\)/.test(placement) &&
+    /if \(at >= 0\) setStep\(at\)/.test(placement.slice(0, 1200)),
+    "and the owed step is PLACED on the submit door too — the index is read from the list the page will have after the session arrives");
+  ok(/A SIGN-IN HAS NO STEP OF ITS OWN/.test(resumeWiring),
+    "and its submit handler says why it no longer advances the step index after a sign-in");
+  ok(/A SETTLED LATCH IS NOT A DECISION/.test(resumeWiring) &&
+    /if \(resumeStep !== ""\) return;/.test(resumeWiring),
+    "and an arrival whose session lands after the anonymous form drew is still decided (a closed latch is not a placement)");
+
   // LOOP FREEDOM, over the whole table × every lifecycle state. A redirect we
   // perform must land somewhere that itself allows — otherwise one bad rule
   // traps a learner in a navigation loop the moment the guard is mounted.

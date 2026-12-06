@@ -104,6 +104,15 @@ async function signIn(p, requests, a) {
 }
 
 async function finishPupil(p) {
+  // A COMPLETED PUPIL DOES NOT WALK THE WIZARD ANY MORE: sign-in decides from
+  // the record, so the course-complete fixture lands on Home. Walk only when
+  // the learner is genuinely still in setup.
+  await p.waitFor(
+    `return location.pathname !== "/onboarding" || !!${prefixedButton("Next")} || !!${prefixedButton("Start learning")};`,
+    "the pupil's landing after sign-in",
+    30000,
+  );
+  if ((await p.evaluate(`return location.pathname`)) !== "/onboarding") return;
   if (await p.evaluate(`return !!${prefixedButton("Next")};`)) {
     await p.clickExpr(prefixedButton("Next"), "the pupil Next button");
     await p.waitFor(`return document.querySelectorAll("main input[type=checkbox]").length > 0;`, "the subjects step", 20000);

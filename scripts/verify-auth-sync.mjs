@@ -19,6 +19,16 @@
 // It also asserts the server's ledger directly, because a page that renders a
 // number it did not record is exactly the failure a UI-only test cannot see.
 //
+// THE RETURNING LEARNER HAS TWO CASES, AND THIS WALK KEEPS THEM APART. CASE A
+// is an account whose setup genuinely did not finish: signing in must resume at
+// the step that is missing, must not be asked for answers the record already
+// holds, and must not land on Home as though the record were complete. CASE B
+// is a learner whose account, enrolment, subjects and course are all complete
+// and who already has evidence: signing in must land on Home directly, with the
+// evidence still readable. The earlier version of this walk expected CASE B to
+// walk the subjects screen; changing that expectation would have written the
+// defect down as the contract.
+//
 // Run with the dev server up, on a scratch store:
 //   OPENMIND_DATA_DIR=/tmp/openmind-auth-sync npm run dev
 //   npm run verify:auth-sync
@@ -27,6 +37,19 @@
 import { launchChrome, pageFor } from "./browser.mjs";
 
 const BASE = process.env.AUTH_SYNC_BASE ?? "http://127.0.0.1:4173";
+// ── THIS WALK WRITES LEARNER RECORDS, SO IT MAY NOT RUN ON PRODUCTION ─────
+// It creates accounts, marks answers and erases its fixtures at the end. That
+// is safe in a scratch store and is exactly what must never touch a real one,
+// so the target is refused unless it is loopback. A mis-set AUTH_SYNC_BASE
+// fails here rather than creating a learner in the live store.
+{
+  let host = "";
+  try { host = new URL(BASE).hostname; } catch { /* refused below */ }
+  if (!/^(127\.0\.0\.1|localhost|\[::1\])$/.test(host)) {
+    console.error(`Refusing to run against ${BASE}: this walk writes accounts and evidence, so it must target a scratch store on loopback.`);
+    process.exit(2);
+  }
+}
 const PORT_TEACHER = 9250 + Math.floor(Math.random() * 120);
 const PORT_A = 9600 + Math.floor(Math.random() * 180);
 const PORT_B = 9800 + Math.floor(Math.random() * 180);
@@ -165,36 +188,59 @@ async function finishTeacher(p) {
   check(true, "the teacher reached the class console through the interface");
 }
 
-async function finishPupil(p) {
-  // THIS PUPIL'S SIGN-IN RESUMES ONBOARDING, AND THAT IS THE EXPECTATION. The
-  // fixture is enrolled, but the cross-device flow still confirms the subjects
-  // step before Home; the previous version waited for a Home branch that the
-  // product never takes, so its assertion was dead. Wait for an onboarding
-  // control to actually render, then walk it — no timer, no unasserted branch.
-  const next = prefixedButton("Next");
+/** CASE B — a learner whose setup is complete lands on Home, not in the wizard.
+ *  The wait is on the URL because the newer wizard holds a skeleton until the
+ *  resume decision has been made; a wizard control can no longer flash first. */
+async function landOnDashboard(p, who) {
+  // THE URL IS NOT THE LANDING. The wizard holds a skeleton until the resume
+  // decision is made, so a pathname can change a beat before anything renders;
+  // waiting for the heading is what makes "they reached Home" mean a page.
   await p.waitFor(
-    `return location.pathname === "/onboarding" && (!!${next} || document.querySelectorAll("main input[type=checkbox]").length > 0 || !!${prefixedButton("Start learning")});`,
-    "the pupil's onboarding controls",
+    `return location.pathname === "/dashboard" && !!document.querySelector("main h1");`,
+    `${who} to land on Home after signing in`,
     30000,
   );
-  const atNameStep = await p.evaluate(`return !!${next};`);
-  if (atNameStep) {
-    check(true, "the signed-in pupil reaches the profile step");
-    const name = await p.valueOf(`document.querySelector("main input[type=text]")`);
-    if (!name) await p.typeInto(`document.querySelector("main input[type=text]")`, "authsync_pupil", "the pupil display name");
-    await p.clickExpr(next, "the Next button on the pupil's profile step");
+  const view = await p.evaluate(`return {
+    path: location.pathname,
+    email: !!document.querySelector("main input[type=email]"),
+    wizard: !!document.querySelector(".wizard-progress"),
+    boxes: document.querySelectorAll("main input[type=checkbox]").length,
+    heading: (document.querySelector("main h1")?.innerText || "").trim(),
+  };`);
+  check(view.email === false, `${who} is not asked for credentials twice`);
+  check(view.wizard === false && view.boxes === 0,
+    `${who} is NOT put through onboarding again (no wizard, no subject checklist)`);
+  check(view.heading.length > 0, `${who} reaches a rendered Home ("${view.heading.slice(0, 60)}")`);
+}
+
+/** The course screen is where an enrolled learner with no qualification belongs. */
+async function landOnCourse(p, who) {
+  await p.waitFor(
+    `return location.pathname === "/curriculum" && !!document.querySelector("main h1");`,
+    `${who} to land on the course screen`,
+    30000,
+  );
+  const view = await p.evaluate(`return {
+    wizard: !!document.querySelector(".wizard-progress"),
+    heading: (document.querySelector("main h1")?.innerText || "").trim(),
+  };`);
+  check(view.wizard === false, `${who} is not sent back through onboarding`);
+  check(view.heading.length > 0, `${who} reaches the course screen ("${view.heading.slice(0, 60)}")`);
+}
+
+/** CASE A — walk only the step the record still owes. */
+async function finishUnfinishedSetup(p) {
+  const next = prefixedButton("Next");
+  await p.waitFor(
+    `return location.pathname === "/onboarding" && (!!${next} || !!${prefixedButton("Start learning")});`,
+    "the unfinished learner's remaining step",
+    30000,
+  );
+  if (await p.evaluate(`return !!${next};`)) {
+    await p.clickExpr(next, "the Next button on the remaining step");
     await p.waitFor(`return document.querySelectorAll("main input[type=checkbox]").length > 0;`, "the subjects step", 15000);
-  } else {
-    // The fixture pupil is already enrolled, so a real sign-in resumes at the
-    // one remaining step. This is the same screen the name-step path reaches.
-    check(
-      await p.evaluate(`return document.querySelectorAll("main input[type=checkbox]").length > 0;`),
-      "the returning pupil resumes at the subjects step",
-    );
   }
-  await p.clickExpr(prefixedButton("Start learning"), "the pupil finish button");
-  await p.waitFor(`return location.pathname !== "/onboarding";`, "the pupil to leave enrolment", 30000);
-  check(true, "the pupil finished enrolment through the interface");
+  await p.clickExpr(prefixedButton("Start learning"), "the finish button on the remaining step");
 }
 
 async function joinThroughAccount(p, code, className) {
@@ -292,6 +338,8 @@ async function main() {
   let teacherBrowser = null;
   let one = null;
   let two = null;
+  let resumeBrowser = null;
+  let repeatBrowser = null;
   try {
     // ── THE TEACHER, IN THEIR OWN INDEPENDENT BROWSER ────────────────────────
     // This is deliberately not one of the two pupil devices below: the claim
@@ -315,7 +363,14 @@ async function main() {
     one = await open(PORT_A);
     const a = one.p;
     await signIn(a, one.requests, pupil);
-    await finishPupil(a);
+    await landOnDashboard(a, "device A");
+    // EVIDENCE EXISTS BEFORE THE SECOND DEVICE EVER SIGNS IN. That is what makes
+    // the next assertion about preservation rather than about creation.
+    const before = (await ledger(pupil)).length;
+    await answerOne(a, "coordinates", "device A");
+    const afterA = await ledger(pupil);
+    check(afterA.length === before + 1,
+      `device A recorded an answer before the second device signed in (${before} → ${afterA.length})`);
 
     // ── DEVICE B: THE SECOND PUPIL BROWSER, INCLUDING A REAL REFUSAL ────────
     section("Device B signs the same pupil in, after a real bad-password refusal");
@@ -364,7 +419,7 @@ async function main() {
       throw e;
     }
     check(two.requests.filter(isLogin).length > badBefore, "the successful sign-in used the normal login request");
-    await finishPupil(b);
+    await landOnDashboard(b, "device B");
 
     // Two independent processes, each with its own cookie jar and localStorage.
     const ids = await Promise.all([
@@ -388,12 +443,10 @@ async function main() {
       `the server records exactly the pupil's membership (HTTP ${pupilClasses.status})`,
     );
 
-    // ── TWO-WAY EVIDENCE: A ANSWERS, B SEES, B ANSWERS, A SEES ──────────────
-    section("Device A answers; Device B reads the same server record");
-    const before = (await ledger(pupil)).length;
-    await answerOne(a, "coordinates", "device A");
-    const afterA = await ledger(pupil);
-    check(afterA.length === before + 1, `the answer is on the server ledger (${before} → ${afterA.length})`);
+    // ── TWO-WAY EVIDENCE: B READS WHAT A RECORDED, THEN B ANSWERS, A SEES ───
+    section("Device B reads the evidence recorded before it signed in");
+    check((await ledger(pupil)).length === afterA.length,
+      `the cross-device sign-in did not add, move or drop a ledger event (${afterA.length})`);
     await b.goto(`${BASE}/progress`);
     // The page's headline stat is derived from the learner record; the old
     // public `/api/profile` shape no longer carries the answer timeline, so a
@@ -426,6 +479,7 @@ async function main() {
     const three = await open(9600 + Math.floor(Math.random() * 1000));
     try {
       await signIn(three.p, three.requests, pupil);
+      await landOnDashboard(three.p, "the third browser");
       const thirdLedger = await ledger(pupil);
       check(thirdLedger.length === afterB.length, `the server record is the source, not the first browser's storage (${thirdLedger.length})`);
     } finally {
@@ -440,10 +494,86 @@ async function main() {
     const afterJoin = await classList(pupil);
     const rows = (afterJoin.body?.classes ?? []).filter((c) => c.id === cls.id);
     check(rows.length === 1, `and the learner still has exactly one membership row (${rows.length})`);
+
+    // ── CASE A: AN UNFINISHED LEARNER RESUMES WHERE THEY STOPPED ────────────
+    // The fixture is an account whose sign-up closed before enrolment finished:
+    // its record already carries the name and subject, so the one thing missing
+    // is the completion the last step writes. Signing in must show THAT step —
+    // not step 1, and not Home.
+    section("CASE A — an unfinished learner resumes at the step they still owe");
+    const unfinished = await createAccount("student", "authsync_unfinished");
+    // A SUBJECT THE WIZARD'S OWN DEFAULT IS NOT. Signup seeds ["maths"], which
+    // is the form's untouched default too — a resume that ignored the record
+    // would then look identical to one that read it. Physics separates the two,
+    // so the tick asserted below is evidence the stored answer was READ.
+    const seeded = await profilePatch(unfinished, { subjects: ["physics"] });
+    check(seeded.status === 200, "the CASE A fixture carries a subject of its own (physics)");
+    const firstState = await authed(unfinished, "/api/profile");
+    check(typeof firstState.body?.profile?.onboardedAt !== "number",
+      "the CASE A fixture genuinely has unfinished onboarding");
+
+    resumeBrowser = await open(10000 + Math.floor(Math.random() * 400));
+    const r = resumeBrowser.p;
+    await signIn(r, resumeBrowser.requests, unfinished);
+    // THE OWED STEP ITSELF, not merely "something signed-in". A page that
+    // painted the name screen first and the subjects screen a beat later would
+    // satisfy a generic wait and then fail three assertions with the wrong
+    // reason; waiting for the step makes a wrong placement say so.
+    await r.waitFor(
+      `return location.pathname === "/onboarding" && document.querySelectorAll("main input[type=checkbox]").length > 0;`,
+      "the unfinished learner to be placed on the subjects step they owe",
+      30000,
+    );
+    check(await r.evaluate(`return location.pathname === "/onboarding";`),
+      "signing in keeps an unfinished learner IN setup instead of sending them Home");
+    const resumeView = await r.evaluate(`return {
+      email: !!document.querySelector("main input[type=email]"),
+      text: !!document.querySelector("main input[type=text]"),
+      boxes: document.querySelectorAll("main input[type=checkbox]").length,
+      ticked: [...document.querySelectorAll("main input[type=checkbox]")].filter(b => b.checked).length,
+      tickedLabels: [...document.querySelectorAll("main .checks label")]
+        .filter(l => l.querySelector("input")?.checked)
+        .map(l => (l.textContent || "").trim()),
+      start: !![...document.querySelectorAll("main button")].find(b => (b.textContent || "").trim().startsWith("Start learning")),
+    };`);
+    check(resumeView.email === false, "the credentials step is not shown again — one sign-in, not two");
+    check(resumeView.text === false, "the name step is not re-asked: the record already carries the name");
+    check(resumeView.boxes > 0 && resumeView.start,
+      "it resumes on the step that is actually unfinished (subjects → Start learning)");
+    check(resumeView.ticked === 1, "the subject already chosen is ticked, so resuming does not reset their answer");
+    check(resumeView.tickedLabels.length === 1 && /physics/i.test(resumeView.tickedLabels[0]),
+      `the ticked subject is the one the record holds (${resumeView.tickedLabels.join(", ") || "none"})`);
+
+    await finishUnfinishedSetup(r);
+    await r.waitFor(`return location.pathname !== "/onboarding";`, "the unfinished learner to leave setup", 30000);
+    check(true, "the remaining step finishes through the normal interface");
+    await landOnCourse(r, "the just-enrolled learner");
+    const firstDone = await authed(unfinished, "/api/profile");
+    check(typeof firstDone.body?.profile?.onboardedAt === "number",
+      "the server now records the enrolment as finished");
+    // RESUMING MUST NOT REWRITE THE ANSWER. The form's own default is maths, so
+    // a plain finish over an unread record would quietly enrol this learner in
+    // a subject they did not choose.
+    check(JSON.stringify(firstDone.body?.profile?.subjects ?? []) === JSON.stringify(["physics"]),
+      `the subject the learner chose survived the resume (${JSON.stringify(firstDone.body?.profile?.subjects ?? null)})`);
+
+    // AND IT DOES NOT REPEAT. A brand-new browser signs the same, now-enrolled
+    // learner in again: the course is still missing, so /curriculum is right —
+    // the wizard is not.
+    await resumeBrowser.close();
+    resumeBrowser = null;
+    repeatBrowser = await open(10000 + Math.floor(Math.random() * 400));
+    const r2 = repeatBrowser.p;
+    await signIn(r2, repeatBrowser.requests, unfinished);
+    await landOnCourse(r2, "the enrolled learner signing in again");
+    check((await ledger(unfinished)).length === 0,
+      "the second sign-in wrote no evidence and no second enrolment");
   } finally {
     if (teacherBrowser) await teacherBrowser.close();
     if (one) await one.close();
     if (two) await two.close();
+    if (resumeBrowser) await resumeBrowser.close();
+    if (repeatBrowser) await repeatBrowser.close();
     // Scratch-store cleanup. The account rows remain in a real store by design;
     // this walk is documented to run against a throwaway directory.
     for (const account of created) {

@@ -99,15 +99,17 @@ async function finishTeacher(p) {
 }
 
 async function finishPupil(p) {
-  // THE ONBOARDING SURFACE ARRIVES AFTER THE SIGN-IN WAIT RESOLVES. Asking for
-  // Next immediately read a blank page, skipped the step and then failed
-  // "nothing clickable for the pupil finish button" while the form was still
-  // rendering. Wait for whichever step this pupil gets, then act on it.
+  // A COMPLETED PUPIL NO LONGER WALKS THE WIZARD. The fixture below has a
+  // complete course, so signing in now decides from the record and lands on
+  // Home; waiting for a Next button that never renders was a harness failure,
+  // not a product one. The wizard is only walked when the sign-in actually left
+  // the learner in it.
   await p.waitFor(
-    `return !!${prefixedButton("Next")} || !!${prefixedButton("Start learning")};`,
-    "the pupil's onboarding step",
-    20000,
+    `return location.pathname !== "/onboarding" || !!${prefixedButton("Next")} || !!${prefixedButton("Start learning")};`,
+    "the pupil's landing after sign-in",
+    30000,
   );
+  if ((await p.evaluate(`return location.pathname`)) !== "/onboarding") return;
   if (await p.evaluate(`return !!${prefixedButton("Next")};`)) {
     await p.clickExpr(prefixedButton("Next"), "the pupil Next button");
     await p.waitFor(`return document.querySelectorAll("main input[type=checkbox]").length > 0;`, "the subjects step", 20000);

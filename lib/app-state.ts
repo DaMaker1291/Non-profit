@@ -687,6 +687,73 @@ export function settlementTarget({ isTeacher, guest, wanted, already, subject, c
   return already ? withReturn("/dashboard", wanted) : withReturn(`/diagnostic/${subject}`, wanted);
 }
 
+/** THE TWO RETURNING-LEARNER CASES, NAMED SO THEY CANNOT BE CONFLATED.
+ *
+ *  A SIGN-IN IS NOT A STEP OF ENROLMENT. The wizard used to treat it as one:
+ *  `steps` shrinks when the session arrives (the account step disappears), so
+ *  the step INDEX the form was holding advanced past "about" and an enrolled
+ *  pupil signing in on a second device was shown the subjects screen again —
+ *  and was then sent onward by the finish button while still holding no
+ *  course. Changing the walk's expectation to match that made the test agree
+ *  with the defect; it did not make the journey right.
+ *
+ *  There are two cases, and they are decided from the learner's RECORD, not
+ *  from the screen that happened to be open:
+ *
+ *    CASE A — the record has not finished setup (`onboardedAt` absent). Resume
+ *             at the step whose answer is actually missing: the name ("about")
+ *             or the subject list ("subjects"). A record with both answers but
+ *             no completion marker is a sign-up that closed before its final
+ *             confirmation, so it resumes on the last step — never on step 1.
+ *
+ *    CASE B — setup is complete. This learner goes to their own home (or the
+ *             page they asked for), and onboarding is not shown again. Their
+ *             evidence is already on the server and `/progress` opens it;
+ *             changing subjects is an explicit control on `/curriculum`, not a
+ *             reason to replay the wizard.
+ *
+ *  Enrolment without a course is neither: the qualification is `/curriculum`'s
+ *  job, and sending an enrolled learner back through the wizard would ask for
+ *  answers the record already holds. Pure, so both cases are swept in
+ *  `npm run verify` rather than pinned by the browser walk that found them.
+ */
+export type EnrolmentStep = "about" | "subjects";
+
+export type ReturningLearnerDestination =
+  | { kind: "onboarding"; step: EnrolmentStep; route: string }
+  | { kind: "course"; route: string }
+  | { kind: "home"; route: string };
+
+export function returningLearnerDestination(input: {
+  profile: ProfileState | null;
+  isTeacher: boolean;
+  /** The sanitised `?return=` ticket, or "" when there is none. */
+  wanted?: string;
+}): ReturningLearnerDestination {
+  const { profile, isTeacher } = input;
+  // A ticket back to the wizard would loop — the wizard is where this decision
+  // is made. Every other same-origin path is the learner's own intent and is
+  // kept, so signing in resumes what they were reading instead of Home.
+  const raw = safeReturnPath(input.wanted ?? "", "");
+  const ticket = raw && !(raw === "/onboarding" || raw.startsWith("/onboarding?")) ? raw : "";
+  const onboarded = typeof profile?.profile.onboardedAt === "number";
+  if (!profile || !onboarded) {
+    const hasName = (profile?.profile.handle ?? "").trim().length > 0;
+    // A teacher's setup has no subject screen — the curriculum is declared per
+    // class, not on the person who teaches it — so their one step is "about".
+    const step: EnrolmentStep = !isTeacher && hasName ? "subjects" : "about";
+    return { kind: "onboarding", step, route: "/onboarding" };
+  }
+  const home = isTeacher ? TEACHER_HOME : "/dashboard";
+  if (isTeacher || courseIsReady(profile)) {
+    return { kind: "home", route: ticket || home };
+  }
+  // Enrolled, but the qualification and tier are not chosen: that is the one
+  // thing still missing, and /curriculum is the only screen that can complete
+  // it. The ticket keeps where they were going once it exists.
+  return { kind: "course", route: withReturn("/curriculum", ticket || home) };
+}
+
 export function resolveRoute(lifecycle: Lifecycle, path: string): RouteDecision {
   const requirement = accessFor(path);
   // Public content renders immediately — it never waits on the probe, because

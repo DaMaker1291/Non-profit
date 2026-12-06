@@ -762,7 +762,15 @@ Ordered by risk, and each is honest:
    `Permissions-Policy` on every production response; a CDN or WAF in front adds
    none. HSTS `includeSubDomains`/`preload` are deliberate opt-ins
    (`OPENMIND_HSTS_INCLUDE_SUBDOMAINS`, `OPENMIND_HSTS_PRELOAD`) and are off on
-   the managed deployment. §10 above.
+   the managed deployment. **Why they must stay off there:** the managed host is
+   `non-profit-bay.vercel.app`, a name this project neither owns at the apex nor
+   serves below. `includeSubDomains` would extend the policy to every sibling
+   name under that host, and `preload` would ask browsers to hard-code a promise
+   about a platform-assigned name that can be renamed or removed; the live
+   response carries `max-age=15552000` alone, which names only the host that
+   served it. Enable either directive only after the product is served from an
+   apex domain the institution controls, and with that institution's consent.
+   §10 above.
 4. **No external error/uptime monitoring.** `/api/health` and `/api/ready` exist
    to be polled; nothing polls them and nothing aggregates errors. `OPERATIONS.md`.
 5. **No backup *schedule*.** The tooling exists and is verified — `npm run backup`
