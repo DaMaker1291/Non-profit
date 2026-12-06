@@ -7,7 +7,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useProfile } from "@/lib/client";
+import { useAccount } from "@/lib/client";
 import {
   clearPublicLessonComplete,
   markPublicLessonComplete,
@@ -25,8 +25,12 @@ type Props = {
 };
 
 export default function PublicLessonProgress({ conceptId, nextHref, nextTitle }: Props) {
-  const { state: viewer } = useProfile();
-  const isAccount = Boolean(viewer?.profile?.id) && viewer?.profile?.handle !== "anon";
+  // AN ACCOUNT IS THE SESSION'S ACCOUNT, NOT A NAMED PROFILE. A guest who set a
+  // name and a course on this device has a profile and no account; reading the
+  // handle made that guest "signed in" and told them marked work was on an
+  // account it was never on.
+  const { session, ready: accountReady } = useAccount();
+  const isAccount = accountReady && Boolean(session.account);
   const [state, setState] = useState<PublicProgressRead | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [notice, setNotice] = useState("");
@@ -69,9 +73,11 @@ export default function PublicLessonProgress({ conceptId, nextHref, nextTitle }:
               : "This lesson is saved as opened, so you can find it again. Mark it read when you are finished."}
           </p>
           <p className="small muted" style={{ margin: "4px 0 0" }}>
-            {isAccount
-              ? "Reading checkpoints are device-only and not synced. Marked answers are recorded on your account."
-              : "Reading checkpoints are device-only and not synced. Marked answers use a separate anonymous record and can be brought into an account at sign-up."}
+            {!accountReady
+              ? "Reading checkpoints are device-only and not synced."
+              : isAccount
+                ? "Reading checkpoints are device-only and not synced. Marked answers are recorded on your account."
+                : "Reading checkpoints are device-only and not synced. Marked answers use a separate anonymous record and can be brought into an account at sign-up."}
           </p>
         </div>
         <div className="public-device-progress-actions">

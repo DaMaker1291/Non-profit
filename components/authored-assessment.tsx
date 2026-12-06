@@ -6,7 +6,7 @@ import CodeLab from "@/components/code-lab";
 import GraphPlot from "@/components/graph-plot";
 import TableAnswer, { type TableView } from "@/components/table-answer";
 import * as api from "@/lib/api/client";
-import { useProfile } from "@/lib/client";
+import { useAccount, useProfile } from "@/lib/client";
 import { ensureAnonProfile } from "@/lib/anon-practice";
 import { newSubmissionId } from "@/lib/sync-queue";
 import { readStoredAttempt, writeStoredAttempt } from "@/lib/lesson-attempt-cache";
@@ -63,8 +63,13 @@ export function AssessmentBlock({
   // is not an account and must keep the "create an account" link: treating it as
   // a half-finished sign-up told a guest to finish setting up a record they never
   // started.
-  const isAnonymousProfile = viewer?.profile?.handle === "anon";
-  const isAccount = Boolean(viewer?.profile?.id) && !isAnonymousProfile;
+  // THE SESSION DECIDES WHETHER THERE IS AN ACCOUNT. A local profile can have a
+  // name and a course and still be a guest; calling that an account sent the
+  // learner to /progress (which redirects to course setup) and told them their
+  // marked work was stored somewhere it was not.
+  const { session, ready: accountReady } = useAccount();
+  const isAccount = accountReady && Boolean(session.account);
+  const isAnonymousProfile = Boolean(viewer?.profile?.id) && !isAccount;
   const needsSetup = isAccount && typeof viewer?.profile?.onboardedAt !== "number";
   if (lesson.assessment.length === 0) return null;
   const hasGradable = lesson.assessment.some((item) => isGradable(item));

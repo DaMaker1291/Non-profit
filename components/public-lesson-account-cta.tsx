@@ -4,13 +4,17 @@
 // account they already have. The profile context also knows a lazy anonymous
 // profile created by a previous marked answer, which is a guest, not an account.
 import Link from "next/link";
-import { useProfile } from "@/lib/client";
+import { useAccount, useProfile } from "@/lib/client";
 
 export default function PublicLessonAccountCta() {
   const { state, loading } = useProfile();
-  if (loading) return null;
+  const { session, ready: accountReady } = useAccount();
+  if (loading || !accountReady) return null;
   const profile = state?.profile;
-  const isAccount = Boolean(profile?.id) && profile?.handle !== "anon";
+  // A NAMED DEVICE PROFILE IS STILL A GUEST. Only the session's account makes
+  // the saved-record link honest; the handle cannot (a guest who chose a name
+  // and a course kept the name, not an account).
+  const isAccount = Boolean(session.account);
   if (!isAccount) {
     return (
       <Link className="btn ghost small" href="/onboarding">
