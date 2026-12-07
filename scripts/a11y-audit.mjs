@@ -392,11 +392,19 @@ reset:
     await setPrefs({ readAloud: false, largeText: true, highContrast: false, reduceMotion: false, preferSpeech: false });
     await settle("/access");
     let legacyOn = false;
+    let legacyFont = 16;
     for (let i = 0; i < 48 && !legacyOn; i++) {
-      legacyOn = await page.evaluate(`return document.documentElement.classList.contains("access-large");`);
+      // WAIT FOR THE MEASURED SIZE, NOT ONLY THE CLASS. The boot script puts
+      // the class on <html> before the stylesheet has necessarily painted, and
+      // a reload can briefly expose the previous document's class while the new
+      // document is still at its default size. Reading the class alone turned
+      // that one-frame handover into a false failure in CI. The assertion is
+      // still the same 19 px — this only stops measuring before it is true.
+      const state = await page.evaluate(`return { on: document.documentElement.classList.contains("access-large"), font: parseFloat(getComputedStyle(document.documentElement).fontSize) };`);
+      legacyOn = state.on && state.font === 19;
+      legacyFont = state.font;
       if (!legacyOn) await sleep(250);
     }
-    const legacyFont = await page.evaluate(`return parseFloat(getComputedStyle(document.documentElement).fontSize);`);
     check(legacyOn && legacyFont === 19,
       `a preference saved before the steps still holds its size (${legacyFont}px from largeText alone)`);
 

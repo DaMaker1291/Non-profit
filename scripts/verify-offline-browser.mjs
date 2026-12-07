@@ -200,12 +200,14 @@ try {
     `the service worker's network is cut too (${cut.serviceWorkers} worker target${cut.serviceWorkers === 1 ? "" : "s"} offline, not only the page)`);
   await p.waitFor(`return navigator.onLine === false;`, "the browser to report offline", 10000);
   let navError = null;
-  try { await p.goto(url); } catch (e) { navError = e.message; }
-  // A RELOAD CAN START A FRESH WORKER TARGET. Cutting once before the reload
-  // covered only the workers then alive; a worker started by the navigation had
-  // a live network and could post the answer the walk was about to call queued.
-  // Re-apply after every navigation, before the first answer.
+  // CUT IMMEDIATELY AFTER THE NAVIGATION STARTS, BEFORE THE NEW DOCUMENT LOADS.
+  // Waiting for load and only then cutting gave the page's first sync effect a
+  // window to drain the queue through the network it had just acquired. The
+  // keeper in setNetworkOffline covers workers created after this point; this
+  // callback removes the page's own window.
+  try { await p.goto(url, () => offline(browser.send, true)); } catch (e) { navError = e.message; }
   await offline(browser.send, true);
+  await p.waitFor(`return navigator.onLine === false;`, "the browser to remain offline after the reload", 10000);
   await p.waitFor(`return !!document.querySelector("[data-offline-study]");`, "the cached lesson after an offline reload", 30000);
   await offline(browser.send, true);
   check(navError === null, `the offline reload was served from the device (${navError ?? "no navigation error"})`);
@@ -250,11 +252,12 @@ try {
   await offline(second.send, true);
   await q.waitFor(`return navigator.onLine === false;`, "the reopened browser to report offline", 10000);
   let reopenError = null;
-  try { await q.goto(url); } catch (e) { reopenError = e.message; }
-  // The reopened browser has a fresh worker lifecycle. Re-apply the cut as soon
-  // as the navigation returns, then again after the cached page settles, so no
-  // worker spawned by this navigation is left online.
+  // The reopened browser has a fresh worker lifecycle. Cut as the navigation
+  // starts, then again after it settles; the keeper also re-scans for workers
+  // that appear later.
+  try { await q.goto(url, () => offline(second.send, true)); } catch (e) { reopenError = e.message; }
   await offline(second.send, true);
+  await q.waitFor(`return navigator.onLine === false;`, "the reopened browser to remain offline", 10000);
   try {
     await q.waitFor(`return !!document.querySelector("[data-offline-study]");`, "the cached lesson after reopening the browser", 30000);
     await offline(second.send, true);
@@ -350,8 +353,9 @@ try {
   await offline(third.send, true);
   await r.waitFor(`return navigator.onLine === false;`, "the third browser to report offline", 10000);
   let bRestartError = null;
-  try { await r.goto(url); } catch (e) { bRestartError = e.message; }
+  try { await r.goto(url, () => offline(third.send, true)); } catch (e) { bRestartError = e.message; }
   await offline(third.send, true);
+  await r.waitFor(`return navigator.onLine === false;`, "the third browser to remain offline after its restart", 10000);
   await r.waitFor(`return !!document.querySelector("#offline-concept");`, "B's cached download chooser after a restart", 30000);
   await offline(third.send, true);
   const bRestart = await r.evaluate(`return (() => {

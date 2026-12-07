@@ -98,8 +98,10 @@ export function client(ws, onEvent) {
  * Held in a per-caller Map because the sessions die with the browser and a
  * reopened browser needs fresh ones. New workers that appear after a re-open
  * are attached on the next call; call this again after a navigation if a worker
- * has started.
+ * has started. While offline, a low-frequency keeper also re-scans, because a
+ * navigation can create its worker after the explicit post-navigation cut.
  */
+const offlineKeepers = new WeakMap();
 export async function setNetworkOffline(send, offline, sessions = new Map()) {
   const params = {
     offline,
@@ -108,35 +110,64 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
     uploadThroughput: offline ? 0 : -1,
     connectionType: offline ? "none" : "wifi",
   };
-  await send("Network.emulateNetworkConditions", params);
-  let targets = [];
-  try {
-    targets = (await send("Target.getTargets"))?.targetInfos ?? [];
-  } catch {
-    // A browser without the Target domain can still offline the page; say so by
-    // returning what was actually applied rather than pretending the worker was
-    // covered.
-    return { page: true, serviceWorkers: 0 };
-  }
-  let covered = 0;
-  for (const target of targets) {
-    if (target.type !== "service_worker") continue;
-    let sessionId = sessions.get(target.targetId);
-    if (!sessionId) {
-      try {
-        const attached = await send("Target.attachToTarget", { targetId: target.targetId, flatten: true });
-        sessionId = attached?.sessionId;
-        if (!sessionId) continue;
-        sessions.set(target.targetId, sessionId);
-        await send("Network.enable", {}, sessionId);
-      } catch {
-        continue;
-      }
+  const apply = async () => {
+    await send("Network.emulateNetworkConditions", params);
+    let targets = [];
+    try {
+      targets = (await send("Target.getTargets"))?.targetInfos ?? [];
+    } catch {
+      // A browser without the Target domain can still offline the page; say so
+      // by returning what was actually applied rather than pretending the
+      // worker was covered.
+      return { page: true, serviceWorkers: 0 };
     }
-    await send("Network.emulateNetworkConditions", params, sessionId);
-    covered += 1;
+    let covered = 0;
+    for (const target of targets) {
+      if (target.type !== "service_worker") continue;
+      let sessionId = sessions.get(target.targetId);
+      if (!sessionId) {
+        try {
+          const attached = await send("Target.attachToTarget", { targetId: target.targetId, flatten: true });
+          sessionId = attached?.sessionId;
+          if (!sessionId) continue;
+          sessions.set(target.targetId, sessionId);
+          await send("Network.enable", {}, sessionId);
+        } catch {
+          continue;
+        }
+      }
+      await send("Network.emulateNetworkConditions", params, sessionId);
+      covered += 1;
+    }
+    return { page: true, serviceWorkers: covered };
+  };
+  const result = await apply();
+  const prior = offlineKeepers.get(send);
+  if (!offline) {
+    if (prior) {
+      clearInterval(prior);
+      offlineKeepers.delete(send);
+    }
+    return result;
   }
-  return { page: true, serviceWorkers: covered };
+  // A SERVICE WORKER CAN BE CREATED AFTER THE CALL THAT CUT THE OTHERS. A
+  // single scan before a navigation therefore leaves the worker that the
+  // navigation itself starts online, and its fetch can drain an answer the
+  // page is simultaneously displaying as local-only. Re-scan while offline so
+  // every target that appears later is cut before it can forward anything.
+  // The caller still calls this after each navigation; the keeper covers the
+  // gap between those explicit calls.
+  if (!prior) {
+    let busy = false;
+    const timer = setInterval(() => {
+      if (busy) return;
+      busy = true;
+      apply().catch(() => { /* browser closing, or target already gone */ }).finally(() => { busy = false; });
+    }, 100);
+    timer.unref?.();
+    offlineKeepers.set(send, timer);
+  }
+  return result;
 }
 
 /**
@@ -250,8 +281,12 @@ export function pageFor(send) {
     return r.result.value === undefined ? null : JSON.parse(r.result.value);
   };
 
-  const goto = async (url) => {
+  const goto = async (url, beforeWait) => {
     await send("Page.navigate", { url });
+    // A caller that needs the network cut must do it HERE, before this waits
+    // for the document. Waiting for load first gives the page a window in which
+    // its service worker can forward a request the walk believes is offline.
+    if (beforeWait) await beforeWait();
     await waitFor(`return document.readyState === "complete";`, `a completed load of ${url}`);
   };
 
