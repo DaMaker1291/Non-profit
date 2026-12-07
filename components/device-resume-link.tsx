@@ -4,13 +4,16 @@
 // device-local reading checkpoint the lesson pages write. It shows nothing for a
 // genuinely new visitor: a "continue" card with no history is worse than no card.
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { publicResume, readPublicProgress, resetPublicProgress, type PublicProgressRead } from "@/lib/public-progress";
+import { clearAllLessonAttempts } from "@/lib/lesson-attempt-cache";
+import {
+  publicRouteState,
+  resetPublicProgress,
+  type PublicAssessmentRef,
+} from "@/lib/public-progress";
+import usePublicProgress from "@/components/use-public-progress";
 
-export default function DeviceResumeLink({ steps }: { steps: { conceptId: string; title: string }[] }) {
-  const [state, setState] = useState<PublicProgressRead | null>(null);
-
-  useEffect(() => { setState(readPublicProgress()); }, []);
+export default function DeviceResumeLink({ steps }: { steps: { conceptId: string; title: string; assessmentItems: PublicAssessmentRef[] }[] }) {
+  const state = usePublicProgress();
   if (!state) return null;
   if (state.status === "corrupt") {
     return (
@@ -21,7 +24,8 @@ export default function DeviceResumeLink({ steps }: { steps: { conceptId: string
           className="btn ghost small"
           onClick={() => {
             resetPublicProgress();
-            setState(readPublicProgress());
+            clearAllLessonAttempts();
+            window.location.reload();
           }}
         >
           Reset device progress
@@ -32,7 +36,7 @@ export default function DeviceResumeLink({ steps }: { steps: { conceptId: string
   if (state.status !== "ok") return null;
 
   const titleOf = (id: string) => steps.find((step) => step.conceptId === id)?.title ?? id;
-  const { last, next, done } = publicResume(state.progress, steps);
+  const { done, next, last } = publicRouteState(state.progress, steps);
   if (!last && done === 0) return null;
 
   return (

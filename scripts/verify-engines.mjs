@@ -19081,6 +19081,7 @@ console.log("▸ A lesson's assessment can be marked, and a translation is whole
   //  (b) "this lesson is translated" — a lesson whose headings are Spanish and
   //      whose paragraphs are English renders perfectly and teaches nothing.
   const grading = require("../.verify/lesson-assessment.js");
+  const interactions = require("../.verify/lesson-interactions.js");
   const translate = require("../.verify/lesson-translate.js");
   const authored = require("../.verify/lessons/authored/index.js");
   const lessons = authored.AUTHORED_LESSONS;
@@ -19173,6 +19174,33 @@ console.log("▸ A lesson's assessment can be marked, and a translation is whole
         const none = grading.gradeStructuredAssessment(item, blank, item.structured.parts.map(() => ""));
         if (!none || none.awarded !== 0) {
           inconsistent.push(`${lesson.conceptId}/${item.id} accepts a nonsense structured answer`);
+        }
+        continue;
+      }
+      // Interaction items are gradable now, and the route marks them through
+      // `gradeLessonInteraction`, not `gradeAuthoredAssessment`. Prove their
+      // own keys earn every mark and a nonsense payload earns none; otherwise
+      // this check would read a valid diagram as a broken short-answer key.
+      if (item.gaps || item.matching || item.ordering || item.diagram) {
+        const answers = item.gaps
+          ? item.gaps.gaps.map((gap) => gap.accepted[0] ?? "")
+          : item.matching
+            ? item.matching.left.map((left) => item.matching.pairs[left.id] ?? "")
+            : item.ordering
+              ? [...item.ordering.correctOrder]
+              : item.diagram
+                ? item.diagram.labels.map((label) => label.targetId)
+                : [];
+        const full = interactions.gradeLessonInteraction(item, answers);
+        if (!full || full.awarded !== full.marks || full.parts.some((part) => !part.correct)) {
+          inconsistent.push(`${lesson.conceptId}/${item.id} rejects its own interaction key`);
+        }
+        const blank = answers.map(() => "\u0000 not an answer \u0000");
+        const none = interactions.gradeLessonInteraction(item, blank);
+        // A malformed payload is refused with null; a well-formed wrong one
+        // earns zero. Either is a refusal, never a mark.
+        if (none && none.awarded !== 0) {
+          inconsistent.push(`${lesson.conceptId}/${item.id} accepts a nonsense interaction answer`);
         }
         continue;
       }

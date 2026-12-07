@@ -10,7 +10,10 @@ import PublicLessonProgress from "@/components/public-lesson-progress";
 import SpeakButton from "@/components/speak-button";
 import { TeachingSources } from "@/components/teaching-sources";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
+import { gradableAssessmentRefs } from "@/lib/lesson-assessment";
 import { planFor } from "@/lib/lesson-plans";
+import { teachingSourcesFor } from "@/lib/teaching-sources";
+import { PUBLIC_REVIEW_THRESHOLD } from "@/lib/public-progress";
 import { CONCEPTS, getConcept } from "@/lib/genome";
 import { authoredLessonFor } from "@/lib/lessons/authored";
 import { subjectLabel } from "@/lib/subjects";
@@ -114,6 +117,8 @@ export default async function PublicLessonPage(
 
   const base = siteOrigin();
   const subjectName = subjectLabel(c.subject);
+  const assessmentItems = gradableAssessmentRefs(lesson);
+  const hasTeachingSources = teachingSourcesFor(c.id).length > 0;
 
   const prerequisites = c.prereqs
     .map((id) => getConcept(id))
@@ -177,15 +182,30 @@ export default async function PublicLessonPage(
 
       <section className="card soft public-lesson-note" aria-label="How to use this lesson">
         <p className="reading" style={{ margin: 0 }}>
-          <strong>Free. No account needed.</strong> Read the lesson and answer the independent
-          assessment. Where an item has a deterministic key, the server marks it against this
-          device&apos;s anonymous profile, or against your account when you are signed in, and shows
-          you the reasoning. A constructed response is checked against its criteria, never given a
-          made-up score.
+          <strong>Free. No account needed.</strong> This is a teaching sequence, not a page to
+          skim: a walkthrough, flashcards and a quick check first, then the full explanation,
+          worked example and a marked assessment. It uses worked examples, faded guidance,
+          misconception contrast and retrieval prompts labelled for the next day, week and
+          month. Where an item has a
+          deterministic key, the server marks it against this device&apos;s anonymous profile, or
+          against your account when you are signed in, and shows you the reasoning. A constructed
+          response is checked against its criteria, never given a made-up score. The sequence is
+          authored by OpenMind; publisher links are a second explanation, not its source. None of
+          this has been validated in a learner trial yet.
+        </p>
+        <p className="small" style={{ margin: "10px 0 0" }}>
+          <strong>Don&apos;t start with the wall of text.</strong>{" "}
+          <a href="#lesson-studio">Open the guided walkthrough, flashcards and quick check →</a>{" "}
+          The marked check below decides whether this route&apos;s next step opens: every marked item must be
+          answered and at least {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% of the marks met. Reading alone is not the
+          route&apos;s checkpoint. This is a local review gate, not a validated mastery score.
         </p>
         <p className="small muted" style={{ margin: "10px 0 0" }}>
           The teaching text is in English, and the read-aloud voice speaks English. OpenMind&apos;s
-          interface is available in 15 languages; these complete lesson texts are not translated.
+          interface is available in 15 languages; these complete lesson texts are not translated.{" "}
+          {hasTeachingSources && (
+            <a href={`#teaching-sources-${c.id}`}>Need a second explanation? See the sources below.</a>
+          )}
         </p>
         <div className="actions" style={{ marginTop: 10 }}>
           <Link className="btn small" href={`/try/${c.id}`}>Try another marked question →</Link>
@@ -200,12 +220,6 @@ export default async function PublicLessonPage(
           <PublicLessonAccountCta />
         </div>
       </section>
-
-      <PublicLessonProgress
-        conceptId={c.id}
-        nextHref={path.next ? `/concepts/${path.next.id}` : undefined}
-        nextTitle={path.next?.title}
-      />
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a
           flashcard deck and a quick check built from this lesson, before the
@@ -231,6 +245,21 @@ export default async function PublicLessonPage(
       <AuthoredLessonReading lesson={lesson} learnerId={null} anonymous complete />
 
       <TeachingSources conceptId={c.id} />
+
+      {/* THE RESULT COMES AFTER THE WORK. The route used to show a reading
+          checkpoint above the lesson and a second, unconditional Next link at
+          the bottom. A learner could mark the page read, get half the marked
+          questions wrong, and still be handed the next topic. This card now
+          reads the marked assessment and is the route's only next-step control;
+          the bottom navigation no longer carries a competing Next link. Related
+          concept lists remain browseable on purpose: the gate stops the route
+          advancing, not a learner choosing another door. */}
+      <PublicLessonProgress
+        conceptId={c.id}
+        assessmentItems={assessmentItems}
+        nextHref={path.next ? `/concepts/${path.next.id}` : undefined}
+        nextTitle={path.next?.title}
+      />
 
       <section className="card" style={{ marginTop: 22 }} aria-label="Keep learning">
         <p className="eyebrow" style={{ margin: 0 }}>Keep learning</p>
@@ -259,14 +288,11 @@ export default async function PublicLessonPage(
             ← {path.previous.title}
           </Link>
         )}
-        {path.next ? (
-          <Link className="btn" href={`/concepts/${path.next.id}`}>
-            Next: {path.next.title} →
-          </Link>
-        ) : (
-          <Link className="btn" href="/concepts">All lessons →</Link>
-        )}
+        {/* NO SECOND NEXT LINK. The progress card above owns the gate; a
+            competing link here was how a learner could skip the check without
+            noticing there was one. */}
         <Link className="btn ghost" href="/concepts">All lessons</Link>
+        <a className="btn ghost" href="#lesson-assessment">Back to the marked check ↑</a>
       </nav>
 
       <RelatedList title="Before this" concepts={prerequisites} />

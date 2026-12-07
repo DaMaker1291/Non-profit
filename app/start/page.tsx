@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import BeginnerPath, { type BeginnerPathRow } from "@/components/beginner-path";
+import StartRouteCta from "@/components/start-route-cta";
 import { BEGINNER_PATHWAY } from "@/lib/beginner-pathway";
 import { getConcept } from "@/lib/genome";
 import { lessonScope } from "@/lib/lesson-timing";
 import { authoredLessonFor } from "@/lib/lessons/authored";
+import { gradableAssessmentRefs } from "@/lib/lesson-assessment";
 import { hasPublicLesson } from "@/lib/public-lessons";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { siteOrigin } from "@/lib/server/seo";
@@ -54,11 +56,9 @@ export default function StartPage() {
       why: step.why,
       minutes: lessonScope(lesson).minutes,
       buildsOn,
+      assessmentItems: gradableAssessmentRefs(lesson),
     }];
   });
-  const first = rows[0] ?? null;
-  const firstConcept = first ? getConcept(first.conceptId) : null;
-
   return (
     <main className="container" style={{ maxWidth: 980 }} lang="en" dir="ltr">
       <JsonLd data={BREADCRUMB} />
@@ -84,11 +84,7 @@ export default function StartPage() {
       </p>
 
       <div className="actions" style={{ marginTop: 16 }}>
-        {first && (
-          <Link className="btn" href={`/concepts/${first.conceptId}`}>
-            {firstConcept ? `Start with ${firstConcept.title}` : "Start the first lesson"} →
-          </Link>
-        )}
+        <StartRouteCta steps={rows} />
         <Link className="btn ghost" href="#the-route">See all {rows.length} steps</Link>
         <Link className="btn ghost" href="/concepts">Browse the whole library</Link>
       </div>

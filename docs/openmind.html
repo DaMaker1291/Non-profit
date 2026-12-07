@@ -37685,7 +37685,9 @@ __def("lesson-attempt-cache.js", function (module, exports, require) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.readStoredAttempt = readStoredAttempt;
+exports.clearStoredAttempt = clearStoredAttempt;
 exports.writeStoredAttempt = writeStoredAttempt;
+exports.clearAllLessonAttempts = clearAllLessonAttempts;
 exports.clearLessonAttempts = clearLessonAttempts;
 const PREFIX = "openmind:lesson-attempt:";
 function keyFor(learnerId, conceptId, itemId) {
@@ -37706,6 +37708,14 @@ function readStoredAttempt(learnerId, conceptId, itemId) {
         return null;
     }
 }
+function clearStoredAttempt(learnerId, conceptId, itemId) {
+    try {
+        localStorage.removeItem(keyFor(learnerId, conceptId, itemId));
+    }
+    catch {
+        // A blocked store has nothing to clear.
+    }
+}
 function writeStoredAttempt(learnerId, conceptId, itemId, attempt) {
     try {
         localStorage.setItem(keyFor(learnerId, conceptId, itemId), JSON.stringify(attempt));
@@ -37718,6 +37728,22 @@ function writeStoredAttempt(learnerId, conceptId, itemId, attempt) {
 /** Remove this learner's cached attempts. Called when a record is erased or a
  *  device learner is forgotten: the server record is gone, so a local copy of
  *  the answer and its feedback must not remain readable on the device. */
+/** Remove every cached attempt, whoever owns it. This is for the explicit
+ *  "reset device progress" control: the route's readiness summary is gone, so a
+ *  cached verdict must not reappear over a blank assessment after a reload.
+ *  The server's own record is untouched. */
+function clearAllLessonAttempts() {
+    try {
+        for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+            const key = localStorage.key(i);
+            if (key?.startsWith(PREFIX))
+                localStorage.removeItem(key);
+        }
+    }
+    catch {
+        // Storage is unavailable; there is nothing cached to remove.
+    }
+}
 function clearLessonAttempts(learnerId) {
     try {
         const prefix = `${PREFIX}${learnerId}:`;

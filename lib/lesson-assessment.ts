@@ -74,8 +74,48 @@ export function isGradable(item: AssessmentItem): boolean {
   // flag is produced by clientAssessmentView from the real key, on the server.
   if (item.markable === true) return true;
   if (item.markable === false) return false;
+  // INTERACTION ITEMS ARE MARKED TOO. This predicate used to know only
+  // structured parts and a simple `check`, so a gap-fill, matching, ordering or
+  // diagram item counted as ungraded on the server even though the client view
+  // marked it `markable` and the /api/progress route graded it. The route then
+  // reported a false "1/1" (fractions: short answer + diagram) or "no marked
+  // check" (photosynthesis: two interaction items) and advanced on reading.
+  // These thresholds mirror `gradeLessonInteraction`: an item below the
+  // grader's minimum is not a marked item, and counting it would offer the
+  // learner a control that can never earn a mark.
+  if (item.gaps && item.gaps.gaps.length > 0) return true;
+  if (item.matching && item.matching.left.length >= 2) return true;
+  if (item.ordering && item.ordering.items.length >= 3) return true;
+  if (item.diagram && item.diagram.labels.length >= 2) return true;
   if (item.structured) return item.structured.parts.length > 0;
   return Array.isArray(item.check?.accepted) && item.check!.accepted.length > 0;
+}
+
+/** The marks this authored item can award, from the item itself rather than
+ *  from a stored verdict. A content edit that raises an item's marks must raise
+ *  the readiness denominator too, or a stale 1/1 would still read 100%. */
+export function assessmentItemMarks(item: AssessmentItem): number {
+  if (item.structured) return item.structured.parts.reduce((sum, part) => sum + part.marks, 0);
+  if (item.gaps) return item.gaps.gaps.length;
+  if (item.matching) return item.matching.left.length;
+  if (item.ordering) return item.ordering.items.length;
+  if (item.diagram) return item.diagram.labels.length;
+  return item.check ? 1 : 0;
+}
+
+/** One owner for the current marked item IDs AND their current marks. Every
+ *  page passes this to the device record; the summary compares against these
+ *  refs, not against a stored count or a stored denominator. */
+export function gradableAssessmentRefs(lesson: AuthoredLesson): { id: string; marks: number }[] {
+  return gradableAssessmentItems(lesson).map((item) => ({ id: item.id, marks: assessmentItemMarks(item) }));
+}
+
+/** One owner for "which assessment items does this lesson actually mark?".
+ *  Every page that counts readiness calls this rather than re-deriving the
+ *  rule; the interaction omission above survived because four pages each had a
+ *  slightly different idea of what counted. */
+export function gradableAssessmentItems(lesson: AuthoredLesson): AssessmentItem[] {
+  return lesson.assessment.filter(isGradable);
 }
 
 /**
@@ -159,7 +199,14 @@ function clientAssessmentItem(item: AssessmentItem): AssessmentItem {
  *  here: its checks are browser-side practice evidence, not a recorded mark. */
 function carriesServerKey(item: AssessmentItem): boolean {
   if (item.scored === false) return false;
-  return Boolean(item.check || item.structured || item.gaps || item.matching || item.ordering || item.diagram);
+  return Boolean(
+    item.check ||
+    item.structured ||
+    (item.gaps && item.gaps.gaps.length > 0) ||
+    (item.matching && item.matching.left.length >= 2) ||
+    (item.ordering && item.ordering.items.length >= 3) ||
+    (item.diagram && item.diagram.labels.length >= 2),
+  );
 }
 
 function clientStructuredPart(part: StructuredPart): StructuredPart {

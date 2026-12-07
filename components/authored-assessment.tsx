@@ -10,7 +10,8 @@ import { useAccount, useProfile } from "@/lib/client";
 import { publicRecordAction, publicViewerKind, type PublicRecordAction } from "@/lib/app-state";
 import { ensureAnonProfile } from "@/lib/anon-practice";
 import { newSubmissionId } from "@/lib/sync-queue";
-import { readStoredAttempt, writeStoredAttempt } from "@/lib/lesson-attempt-cache";
+import { clearStoredAttempt, readStoredAttempt, writeStoredAttempt } from "@/lib/lesson-attempt-cache";
+import { recordPublicAssessment } from "@/lib/public-progress";
 import { isGradable } from "@/lib/lesson-assessment";
 import type { AuthoredLesson, AssessmentItem, DiagramAssessment } from "@/lib/lesson-contract";
 import type { TableSpec } from "@/lib/structured-items";
@@ -187,6 +188,7 @@ function AssessmentRow({
   // twice. It is minted on the first submit, not on mount, so an item the
   // learner never tried leaves no id behind.
   const submission = useRef<string | null>(null);
+  const recordedLearner = useRef<string | null>(null);
   const gradable = isGradable(item);
   const canMark = Boolean(learnerId) || anonymous;
   const codeLab = item.kind === "code" ? item.code : undefined;
@@ -247,6 +249,7 @@ function AssessmentRow({
         setError("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
         return;
       }
+      recordedLearner.current = id;
       const r = await api.lessonCheck({
         id,
         conceptId: lesson.conceptId,
@@ -256,6 +259,10 @@ function AssessmentRow({
       });
       setVerdict(r);
       writeStoredAttempt(id, lesson.conceptId, item.id, { answer, verdict: r });
+      // The route's readiness check is device-local and only needs the mark.
+      // It is deliberately not a second mastery score: the server remains the
+      // authority for the answer, and the page says this is a review threshold.
+      recordPublicAssessment(lesson.conceptId, item.id, r.correct ? 1 : 0, 1);
     } catch {
       // A refusal is a real answer: the item may have lost its key, or the store
       // may be refusing writes. Saying "could not be marked" is the truth; a
@@ -267,6 +274,14 @@ function AssessmentRow({
     } finally {
       setBusy(false);
     }
+  }
+
+  function retry(): void {
+    const id = recordedLearner.current ?? learnerId;
+    if (id) clearStoredAttempt(id, lesson.conceptId, item.id);
+    submission.current = null;
+    setVerdict(null);
+    setError(null);
   }
 
   return (
@@ -329,11 +344,11 @@ function AssessmentRow({
             <div style={{ marginTop: 10 }} role="status" aria-live="polite" data-assessment-verdict="1">
               <p className="reading" style={{ margin: 0 }}>
                 <strong className={verdict.correct ? "yes" : "no"}>
-                  {verdict.duplicate ? "Already recorded" : verdict.correct ? "Correct" : "Not yet"}
+                  {verdict.correct ? "Correct" : "Not yet"}
                 </strong>{" — "}
                 <span className="small muted">
                   {verdict.duplicate
-                    ? "this attempt was not counted twice"
+                    ? "this retry updated your local check; the first recorded attempt remains the evidence entry"
                     : verdict.correct
                       ? "recorded on this concept as an independent answer"
                       : "recorded as a wrong first attempt; evidence, not a failure"}
@@ -341,8 +356,11 @@ function AssessmentRow({
               </p>
               <div className="actions" style={{ marginTop: 6 }}>
                 <RecordLink recordAction={recordAction} />
+                {!verdict.correct && (
+                  <button type="button" className="btn ghost small" onClick={retry}>Try this item again</button>
+                )}
                 <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
-                {!verdict.correct && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
+                {!verdict.correct && <a className="small" href="#lesson-misconceptions">Review the wrong move ↑</a>}
               </div>
               <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
                 {verdict.modelAnswer}
@@ -444,6 +462,7 @@ function InteractionAssessment({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const submission = useRef<string | null>(null);
+  const recordedLearner = useRef<string | null>(null);
   const canMark = Boolean(learnerId) || anonymous;
 
   useEffect(() => {
@@ -483,6 +502,7 @@ function InteractionAssessment({
         setError("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
         return;
       }
+      recordedLearner.current = id;
       const r = await api.lessonCheck({
         id,
         conceptId: lesson.conceptId,
@@ -492,11 +512,21 @@ function InteractionAssessment({
       });
       setVerdict(r);
       writeStoredAttempt(id, lesson.conceptId, item.id, { answers, verdict: r });
+      const marks = r.marks ?? Math.max(1, answers.length);
+      recordPublicAssessment(lesson.conceptId, item.id, r.awarded ?? (r.correct ? marks : 0), marks);
     } catch {
       setError("This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.");
     } finally {
       setBusy(false);
     }
+  }
+
+  function retry(): void {
+    const id = recordedLearner.current ?? learnerId;
+    if (id) clearStoredAttempt(id, lesson.conceptId, item.id);
+    submission.current = null;
+    setVerdict(null);
+    setError(null);
   }
 
   const templateParts = gapSpec ? gapSpec.template.split(/(\[\[[a-z0-9-]+\]\])/gi) : [];
@@ -676,8 +706,11 @@ function InteractionAssessment({
           </p>
           <div className="actions" style={{ marginTop: 6 }}>
             <RecordLink recordAction={recordAction} />
+            {verdict.awarded !== verdict.marks && (
+              <button type="button" className="btn ghost small" onClick={retry}>Try this item again</button>
+            )}
             <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
-            {!verdict.correct && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
+            {!verdict.correct && <a className="small" href="#lesson-misconceptions">Review the wrong move ↑</a>}
           </div>
           {verdict.parts?.map((part) => (
             <div key={part.partId} data-interaction-result={part.partId} style={{ marginTop: 8 }}>
@@ -821,6 +854,7 @@ function StructuredAssessment({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const submission = useRef<string | null>(null);
+  const recordedLearner = useRef<string | null>(null);
   const canMark = Boolean(learnerId) || anonymous;
 
   useEffect(() => {
@@ -850,6 +884,7 @@ function StructuredAssessment({
         setError("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
         return;
       }
+      recordedLearner.current = id;
       const r = await api.lessonCheck({
         id,
         conceptId: lesson.conceptId,
@@ -864,6 +899,8 @@ function StructuredAssessment({
         working: structured.parts.map((part) => working[part.id] ?? ""),
         verdict: r,
       });
+      const marks = r.marks ?? structured.parts.reduce((sum, part) => sum + part.marks, 0);
+      recordPublicAssessment(lesson.conceptId, item.id, r.awarded ?? 0, marks);
     } catch {
       setError("These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.");
     } finally {
@@ -873,6 +910,14 @@ function StructuredAssessment({
 
   const awarded = verdict?.awarded ?? 0;
   const marks = verdict?.marks ?? structured.parts.reduce((n, part) => n + part.marks, 0);
+
+  function retry(): void {
+    const id = recordedLearner.current ?? learnerId;
+    if (id) clearStoredAttempt(id, lesson.conceptId, item.id);
+    submission.current = null;
+    setVerdict(null);
+    setError(null);
+  }
 
   return (
     <div style={{ marginTop: 14 }} data-structured-item={item.id}>
@@ -1013,8 +1058,11 @@ function StructuredAssessment({
           </p>
           <div className="actions" style={{ marginTop: 6 }}>
             <RecordLink recordAction={recordAction} />
+            {awarded !== marks && (
+              <button type="button" className="btn ghost small" onClick={retry}>Try this item again</button>
+            )}
             <Link className="small" href={`/try/${lesson.conceptId}`}>Try another marked question →</Link>
-            {awarded !== marks && <a className="small" href="#lesson-misconceptions">Review the wrong move ↓</a>}
+            {awarded !== marks && <a className="small" href="#lesson-misconceptions">Review the wrong move ↑</a>}
           </div>
           {verdict.parts?.map((part) => (
             <div key={part.partId} data-structured-result={part.partId} style={{ marginTop: 8 }}>

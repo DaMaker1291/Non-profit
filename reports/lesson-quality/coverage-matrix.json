@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-07T20:27:14.006Z",
+  "generatedAt": "2026-12-07T23:38:45.537Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-05T20:11:57.812Z",
+    "at": "2026-12-07T23:32:39.279Z",
     "command": "npm run verify:lesson",
     "passed": 3099,
     "failed": 0,

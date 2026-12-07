@@ -67,7 +67,7 @@ export function Landing({
   bandMax: number;
   qualifications: { id: string; name: string }[];
   proof: LandingProof;
-  resumeSteps: { conceptId: string; title: string }[];
+  resumeSteps: { conceptId: string; title: string; assessmentItems: { id: string; marks: number }[] }[];
 }) {
   const { t } = useI18n();
   const router = useRouter();

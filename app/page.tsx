@@ -39,6 +39,8 @@ import { SPECIFICATIONS } from "@/lib/specifications";
 import { bankDepth, hasGenerator } from "@/lib/questions";
 import { difficultyBandFor } from "@/lib/question-bank";
 import { BEGINNER_PATHWAY } from "@/lib/beginner-pathway";
+import { authoredLessonFor } from "@/lib/lessons/authored";
+import { gradableAssessmentRefs } from "@/lib/lesson-assessment";
 import { getConcept } from "@/lib/genome";
 import { lessonAudienceCounts } from "@/lib/lesson-plans";
 import { publicLessons } from "@/lib/public-lessons";
@@ -101,7 +103,12 @@ const QUALIFICATIONS = HOME_QUALIFICATION_IDS.flatMap((id) => {
 export default function Home() {
   const resumeSteps = BEGINNER_PATHWAY.steps.flatMap((step) => {
     const concept = getConcept(step.conceptId);
-    return concept ? [{ conceptId: concept.id, title: concept.title }] : [];
+    const lesson = concept ? authoredLessonFor(concept.id) : null;
+    return concept ? [{
+      conceptId: concept.id,
+      title: concept.title,
+      assessmentItems: lesson ? gradableAssessmentRefs(lesson) : [],
+    }] : [];
   });
   return (
     <Landing

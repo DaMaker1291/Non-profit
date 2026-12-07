@@ -31,6 +31,14 @@ export function readStoredAttempt(learnerId: string, conceptId: string, itemId: 
   }
 }
 
+export function clearStoredAttempt(learnerId: string, conceptId: string, itemId: string): void {
+  try {
+    localStorage.removeItem(keyFor(learnerId, conceptId, itemId));
+  } catch {
+    // A blocked store has nothing to clear.
+  }
+}
+
 export function writeStoredAttempt(
   learnerId: string,
   conceptId: string,
@@ -48,6 +56,21 @@ export function writeStoredAttempt(
 /** Remove this learner's cached attempts. Called when a record is erased or a
  *  device learner is forgotten: the server record is gone, so a local copy of
  *  the answer and its feedback must not remain readable on the device. */
+/** Remove every cached attempt, whoever owns it. This is for the explicit
+ *  "reset device progress" control: the route's readiness summary is gone, so a
+ *  cached verdict must not reappear over a blank assessment after a reload.
+ *  The server's own record is untouched. */
+export function clearAllLessonAttempts(): void {
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(PREFIX)) localStorage.removeItem(key);
+    }
+  } catch {
+    // Storage is unavailable; there is nothing cached to remove.
+  }
+}
+
 export function clearLessonAttempts(learnerId: string): void {
   try {
     const prefix = `${PREFIX}${learnerId}:`;

@@ -5,6 +5,8 @@ import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { publicLessons, publicLessonsFor } from "@/lib/public-lessons";
 import { BEGINNER_PATHWAY } from "@/lib/beginner-pathway";
 import { getConcept } from "@/lib/genome";
+import { authoredLessonFor } from "@/lib/lessons/authored";
+import { gradableAssessmentRefs } from "@/lib/lesson-assessment";
 import ResumeLearning from "@/components/resume-learning";
 import { SUBJECT_IDS, subjectLabel } from "@/lib/subjects";
 
@@ -71,7 +73,12 @@ export default async function ConceptsHubPage({ searchParams }: { searchParams: 
   // authored set by scripts/public-learning-check.mjs.
   const pathSteps = BEGINNER_PATHWAY.steps.flatMap((step) => {
     const concept = getConcept(step.conceptId);
-    return concept ? [{ conceptId: concept.id, title: concept.title }] : [];
+    const lesson = concept ? authoredLessonFor(concept.id) : null;
+    return concept ? [{
+      conceptId: concept.id,
+      title: concept.title,
+      assessmentItems: lesson ? gradableAssessmentRefs(lesson) : [],
+    }] : [];
   });
 
   return (

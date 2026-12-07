@@ -2307,12 +2307,16 @@ async function main() {
           const controls = [...item.querySelectorAll('input, select, textarea, button')];
           return {
             controls: controls.length,
-            unlocked: controls.filter((el) => !el.disabled).map((el) => el.tagName),
+            unlocked: controls.filter((el) => !el.disabled && !/Try this item again/.test(el.textContent || "")).map((el) => el.tagName),
+            retries: controls.filter((el) => !el.disabled && /Try this item again/.test(el.textContent || "")).length,
             score: item.querySelector('[data-structured-score]')?.getAttribute('data-structured-score') || null,
           };
         `);
-        check(lock.controls > 0 && lock.unlocked.length === 0,
-          `factors-primes: every structured control is locked once the attempt is recorded (${lock.controls} controls, unlocked: ${lock.unlocked.join(", ") || "none"})`);
+        // A retry is offered only after a partial or wrong result; a full-mark
+        // item has nothing to improve and must not let a learner overwrite a
+        // correct answer by accident. Every answer-bearing control is locked.
+        check(lock.controls > 0 && lock.unlocked.length === 0 && lock.retries === 0,
+          `factors-primes: answer controls lock once recorded, with no retry on a full-mark item (${lock.controls} controls, unlocked: ${lock.unlocked.join(", ") || "none"}, retries: ${lock.retries})`);
         check(lock.score === "full", `and the two authored table answers earn full marks (${lock.score})`);
       }
     }

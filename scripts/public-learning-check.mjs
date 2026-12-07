@@ -24,7 +24,7 @@ const require = createRequire(import.meta.url);
 const { BEGINNER_PATHWAY, beginnerPathProgress, nextBeginnerStep } = require("../.verify/beginner-pathway.js");
 const { CONCEPTS } = require("../.verify/genome.js");
 const { AUTHORED_BY_CONCEPT } = require("../.verify/lessons/authored/index.js");
-const { clientAssessmentView } = require("../.verify/lesson-assessment.js");
+const { clientAssessmentView, gradableAssessmentItems, isGradable } = require("../.verify/lesson-assessment.js");
 const { publicViewerKind, publicRecordAction, courseIsReady } = require("../.verify/app-state.js");
 const { PUBLIC_LESSON_IDS } = require("../.verify/public-lessons.js");
 const {
@@ -36,8 +36,10 @@ const {
   clearPublicLessonComplete,
   resetPublicProgress,
   sanitizePublicProgress,
-  completedInPath,
-  publicResume,
+  publicRouteState,
+  recordPublicAssessment,
+  publicAssessmentSummary,
+  PUBLIC_REVIEW_THRESHOLD,
 } = require("../.verify/public-progress.js");
 
 let passed = 0;
@@ -102,6 +104,32 @@ console.log("\n▸ The beginner route names real, public, authored lessons");
   ok(unmarked.length === 0, `every step has at least one server-marked activity${unmarked.length ? ` (${unmarked.map((s) => s.conceptId).join(", ")})` : ""}`);
   const unmarkedPublic = PUBLIC_LESSON_IDS.filter((id) => !marked(AUTHORED_BY_CONCEPT[id]));
   ok(unmarkedPublic.length === 0, `every public concept page has at least one server-marked activity${unmarkedPublic.length ? ` (${unmarkedPublic.join(", ")})` : ""}`);
+
+  // THE COUNT THAT DRIVES READINESS MUST BE THE CLIENT'S COUNT. The first
+  // implementation used an `isGradable` that knew only `markable`/structured/
+  // check, so gap-fill, matching, ordering and diagram items were invisible on
+  // the server while the page rendered them as marked controls. A learner could
+  // answer the one short answer on `fractions`, leave the diagram blank, and be
+  // shown 1/1 and the next lesson. Assert the two views agree for every lesson,
+  // and name the measured cases rather than trusting the predicate.
+  const countMismatch = Object.entries(AUTHORED_BY_CONCEPT).flatMap(([id, lesson]) => {
+    const raw = gradableAssessmentItems(lesson).length;
+    const client = gradableAssessmentItems(clientAssessmentView(lesson)).length;
+    return raw === client ? [] : [`${id}: ${raw} raw vs ${client} client`];
+  });
+  ok(countMismatch.length === 0, `raw and client agree on every gradable item${countMismatch.length ? ` (${countMismatch.join("; ")})` : ""}`);
+  const interactionCounts = ["fractions", "photosynthesis", "what-is-code"]
+    .map((id) => `${id}=${gradableAssessmentItems(AUTHORED_BY_CONCEPT[id]).length}`);
+  ok(gradableAssessmentItems(AUTHORED_BY_CONCEPT.fractions).length === 2,
+    `fractions has two marked items (${interactionCounts.join(", ")})`);
+  ok(gradableAssessmentItems(AUTHORED_BY_CONCEPT.photosynthesis).length > 1,
+    "a lesson made only of gap-fill and matching still counts as marked");
+  ok(gradableAssessmentItems(AUTHORED_BY_CONCEPT["what-is-code"]).length > 1,
+    "a computing lesson with interaction items is not reported as having no marked check");
+  const interactionItem = AUTHORED_BY_CONCEPT.fractions.assessment.find((item) => item.diagram);
+  ok(Boolean(interactionItem) && isGradable(interactionItem), "a diagram item is gradable on the raw server lesson");
+  const gapLesson = Object.values(AUTHORED_BY_CONCEPT).find((lesson) => lesson.assessment.some((item) => item.gaps));
+  ok(Boolean(gapLesson) && gradableAssessmentItems(gapLesson).length > 0, "a gap-fill item is gradable on the raw server lesson");
 }
 
 console.log("\n▸ The route states its own limits rather than inventing literacy content");
@@ -116,6 +144,9 @@ console.log("\n▸ The route states its own limits rather than inventing literac
   const page = text("app/start/page.tsx");
   ok(page.includes("BEGINNER_PATHWAY.notYetTaught.map"), "the start page renders the limits from the same data the gate checks");
   ok(page.includes("Start from the beginning"), "the start page names itself plainly");
+  const cta = text("components/start-route-cta.tsx");
+  ok(page.includes("<StartRouteCta") && cta.includes("publicRouteState") && cta.includes("route?.next"),
+    "the primary /start action resumes at the first lesson that is not ready, not always step 1");
 }
 
 console.log("\n▸ The public hub offers the route and a device-local resume");
@@ -280,13 +311,14 @@ console.log("\n▸ Device progress is defensive and does not invent a sync");
   ok(visit.progress.lessons["place-value"].completedAt === null, "opening a lesson does NOT mark it complete");
   const marked = markPublicLessonComplete("place-value", 3000, store);
   ok(marked.progress.lessons["place-value"].completedAt === 3000, "the learner's checkpoint is stored separately from the visit");
-  ok(completedInPath(marked.progress, BEGINNER_PATHWAY.steps).join(",") === "place-value", "completedInPath reads the route, not a second list");
-  const resume = publicResume(marked.progress, BEGINNER_PATHWAY.steps);
-  ok(resume.last === "place-value" && resume.done === 1 && resume.next?.conceptId === BEGINNER_PATHWAY.steps[1].conceptId,
-    "one helper gives every resume surface the same last, next and count");
+  const readingRouteSteps = BEGINNER_PATHWAY.steps.slice(0, 2).map((step) => ({ ...step, assessmentItems: [] }));
+  const readingRoute = publicRouteState(marked.progress, readingRouteSteps);
+  ok(readingRoute.last === "place-value" && readingRoute.done === 1 &&
+    readingRoute.next?.conceptId === BEGINNER_PATHWAY.steps[1].conceptId,
+    "one readiness-aware helper gives every resume surface the same last, next and count");
   const offRouteStore = new MemoryStore();
   const offRouteVisit = recordPublicLessonVisit("photosynthesis", 3500, offRouteStore);
-  const offRouteResume = publicResume(offRouteVisit.progress, BEGINNER_PATHWAY.steps);
+  const offRouteResume = publicRouteState(offRouteVisit.progress, readingRouteSteps);
   ok(offRouteResume.last === "photosynthesis" && offRouteResume.next?.conceptId === BEGINNER_PATHWAY.steps[0].conceptId,
     "a lesson browsed outside the route can be reopened without moving the route's own next step");
   const cleared = clearPublicLessonComplete("place-value", 4000, store);
@@ -314,6 +346,130 @@ console.log("\n▸ Device progress is defensive and does not invent a sync");
     "a completion before the visit is dropped, not trusted");
   ok(resetPublicProgress(store) && store.getItem(PUBLIC_PROGRESS_KEY) === null, "reset removes the device record");
   ok(emptyPublicProgress(1).version === 1, "the versioned record starts at version 1");
+}
+
+console.log("\n▸ A failing marked check closes the next idea instead of advancing");
+{
+  // THE DEFECT THIS PINS: the route advanced on a reading checkbox, so a
+  // learner who got half the marked questions wrong was still handed the next
+  // topic. Readiness is now derived from the marked assessment, not from time
+  // spent or a page being marked read.
+  class MemoryStore {
+    constructor() { this.map = new Map(); }
+    getItem(key) { return this.map.has(key) ? this.map.get(key) : null; }
+    setItem(key, value) { this.map.set(key, String(value)); }
+    removeItem(key) { this.map.delete(key); }
+  }
+  const store = new MemoryStore();
+  recordPublicLessonVisit("fractions", 1000, store);
+  const itemIds = [{ id: "fractions-check-1", marks: 1 }, { id: "fractions-check-2", marks: 1 }];
+  const fresh = publicAssessmentSummary(readPublicProgress(store, 1001).progress.lessons.fractions, itemIds);
+  ok(fresh.status === "not-started" && !fresh.ready, "a lesson with no marked attempt is not ready, even after it is opened");
+  recordPublicAssessment("fractions", "fractions-check-1", 1, 1, 2000, store);
+  const half = publicAssessmentSummary(readPublicProgress(store, 2001).progress.lessons.fractions, itemIds);
+  ok(half.status === "incomplete" && !half.ready && half.attempted === 1,
+    "one correct answer out of two marked items is not a completed check");
+  recordPublicAssessment("fractions", "fractions-check-2", 0, 1, 3000, store);
+  const failedRead = readPublicProgress(store, 3001);
+  const failed = publicAssessmentSummary(failedRead.progress.lessons.fractions, itemIds);
+  ok(failed.status === "review" && !failed.ready && failed.awarded === 1 && failed.marks === 2,
+    "two marked items with one wrong is below the review threshold and closes the next idea");
+  ok(Math.abs(failed.score - 0.5) < 1e-9 && PUBLIC_REVIEW_THRESHOLD === 0.7,
+    "the threshold is an explicit proportion, not a hidden pass mark");
+  recordPublicAssessment("fractions", "fractions-check-1", 1, 1, 4000, store);
+  recordPublicAssessment("fractions", "fractions-check-2", 1, 1, 4001, store);
+  const passed = publicAssessmentSummary(readPublicProgress(store, 4002).progress.lessons.fractions, itemIds);
+  ok(passed.status === "ready" && passed.ready && passed.awarded === 2 && passed.marks === 2,
+    "re-answering both marked items correctly opens the next idea");
+  const reMarked = publicAssessmentSummary(readPublicProgress(store, 4002).progress.lessons.fractions, [
+    { id: "fractions-check-1", marks: 1 },
+    { id: "fractions-check-2", marks: 4 },
+  ]);
+  ok(reMarked.status === "review" && reMarked.marks === 5 && reMarked.awarded === 2 && !reMarked.ready,
+    "raising an item's marks raises the denominator; a stale 1/1 cannot remain 100%");
+  const stale = publicAssessmentSummary(readPublicProgress(store, 4002).progress.lessons.fractions, [
+    { id: "fractions-check-1", marks: 1 },
+    { id: "renamed-item", marks: 1 },
+  ]);
+  ok(stale.status === "incomplete" && stale.attempted === 1 && !stale.ready,
+    "a renamed or removed item cannot satisfy the count; only the lesson's current IDs count");
+  const twoStepRoute = [
+    { conceptId: "fractions", assessmentItems: itemIds },
+    { conceptId: "addition", assessmentItems: [{ id: "addition-check-1", marks: 1 }] },
+  ];
+  const afterPass = publicRouteState(readPublicProgress(store, 4002).progress, twoStepRoute);
+  const afterFail = publicRouteState(failedRead.progress, twoStepRoute);
+  ok(afterPass.done === 1 && afterPass.next?.conceptId === "addition",
+    "a passed marked check advances the shared route state");
+  ok(afterFail.done === 0 && afterFail.next?.conceptId === "fractions",
+    "a failed marked check keeps the route's next step on the same lesson");
+  const repaired = recordPublicAssessment("fractions", "fractions-check-2", 99, 1, 5000, store);
+  const capped = publicAssessmentSummary(repaired.progress.lessons.fractions, itemIds);
+  ok(capped.awarded === 2 && capped.marks === 2, "an award above the item's marks is clamped, not trusted");
+  const markedRead = markPublicLessonComplete("fractions", 5200, store);
+  ok(markedRead.progress.lessons.fractions.assessment?.items["fractions-check-1"] !== undefined &&
+    publicAssessmentSummary(markedRead.progress.lessons.fractions, itemIds).ready,
+    "marking a lesson read preserves its marked-check summary");
+  const revisited = recordPublicLessonVisit("fractions", 5201, store);
+  ok(revisited.progress.lessons.fractions.assessment?.items["fractions-check-2"] !== undefined,
+    "reopening a lesson preserves its marked-check summary");
+
+  const readingOnly = new MemoryStore();
+  recordPublicLessonVisit("place-value", 6000, readingOnly);
+  markPublicLessonComplete("place-value", 6001, readingOnly);
+  const fallbackMarked = publicAssessmentSummary(readPublicProgress(readingOnly, 6002).progress.lessons["place-value"], []);
+  ok(fallbackMarked.status === "no-assessment" && fallbackMarked.ready,
+    "a lesson with no marked assessment falls back to its reading checkpoint, explicitly labelled");
+  const fallbackUnread = publicAssessmentSummary(readPublicProgress(readingOnly, 6002).progress.lessons["place-value"], []);
+  const other = publicAssessmentSummary(undefined, []);
+  ok(other.status === "no-assessment" && !other.ready && fallbackUnread.ready,
+    "an untouched reading-only lesson is not ready merely because another lesson was read");
+
+  const corruptStore = new MemoryStore();
+  corruptStore.setItem(PUBLIC_PROGRESS_KEY, "{not json");
+  recordPublicAssessment("fractions", "fractions-check-1", 1, 1, 7000, corruptStore);
+  ok(corruptStore.getItem(PUBLIC_PROGRESS_KEY) === "{not json",
+    "a verdict never overwrites a corrupt device record");
+  const malformed = sanitizePublicProgress({
+    version: 1, updatedAt: 1, lastConceptId: "ok",
+    lessons: { ok: { visitedAt: 1, completedAt: null, assessment: { items: { bad: { awarded: 2, marks: 1, at: 2 } }, updatedAt: 2 } } },
+  });
+  ok(malformed !== null && malformed.progress.lessons.ok.assessment === undefined && malformed.repaired,
+    "an award above its marks drops the assessment summary rather than trusting it");
+  const optional = sanitizePublicProgress({ version: 1, updatedAt: 1, lastConceptId: "ok", lessons: { ok: { visitedAt: 1, completedAt: null } } });
+  ok(optional !== null && optional.progress.lessons.ok.assessment === undefined,
+    "a record written before assessment summaries existed still loads");
+
+  const lessonPage = text("app/concepts/[concept]/page.tsx");
+  const progressCard = text("components/public-lesson-progress.tsx");
+  const route = text("components/beginner-path.tsx");
+  const assessment = text("components/authored-assessment.tsx");
+  ok(lessonPage.includes("assessmentItems={assessmentItems}") &&
+    lessonPage.includes("gradableAssessmentRefs(lesson)"),
+    "the public page uses the one shared definition of a marked item");
+  ok(lessonPage.includes("Back to the marked check") && !lessonPage.includes("Next: {path.next.title}"),
+    "the bottom navigation no longer carries an ungated second Next link");
+  ok(progressCard.includes("next step stays closed") && progressCard.includes("PUBLIC_REVIEW_THRESHOLD") &&
+    progressCard.includes("!ready && hasAssessment"),
+    "the progress card states the threshold and withholds the next link until it is met");
+  ok(route.includes("publicAssessmentSummary") && route.includes("assessment passed") &&
+    !route.includes("publicResume"),
+    "the beginner route computes readiness from the marked assessment, not its old reading helper");
+  ok(assessment.includes("recordPublicAssessment") && assessment.includes("r.awarded ?? (r.correct ? marks : 0)"),
+    "a server-marked verdict is what the local readiness record stores");
+  ok((assessment.match(/Try this item again/g) ?? []).length >= 3 && assessment.includes("clearStoredAttempt"),
+    "every assessment control can be retried visibly, and the retry clears the cached settled verdict");
+  ok(assessment.includes("!verdict.correct") && assessment.includes("verdict.awarded !== verdict.marks") &&
+    assessment.includes("awarded !== marks"),
+    "retry is offered only when the item is not already at full marks, so a correct result cannot be overwritten");
+  ok(lessonPage.includes("Open the guided walkthrough, flashcards and quick check") &&
+    lessonPage.includes("faded guidance"),
+    "the route names the multimodal and faded-guidance methods instead of presenting only prose");
+  const module = text("lib/public-progress.ts");
+  ok(module.includes("PUBLIC_PROGRESS_EVENT") && progressCard.includes("addEventListener(PUBLIC_PROGRESS_EVENT"),
+    "the gate updates when the assessment writes without a reload");
+  ok(module.includes("A corrupt record is never overwritten by a verdict"),
+    "the corruption guard is documented beside the write it protects");
 }
 
 console.log("\n▸ The code runner keeps its isolation contract");

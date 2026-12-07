@@ -1,6 +1,6 @@
 # Authored lesson coverage matrix
 
-Generated 2026-12-07T20:27:14.006Z.
+Generated 2026-12-07T23:38:45.537Z.
 
 All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.
 
@@ -13,7 +13,7 @@ All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exis
 - Short-answer items with a deterministic key: **259**; without a key: **18** in **12** lessons.
 - Constructed responses: **152**; structured items: **16**; code labs: **18**; gap fill: **1**; matching: **2**; ordering: **1**; diagram items: **2**.
 - Authored block figures: **21** blocks across **19** lessons. Interactive fraction model: **1** lesson; probability models: **2** lessons.
-- All 136 lesson pages were painted by the last recorded browser walk (3099 passed, 0 failed at 2026-12-05T20:11:57.812Z).
+- All 136 lesson pages were painted by the last recorded browser walk (3099 passed, 0 failed at 2026-12-07T23:32:39.279Z).
 - All three retrieval intervals exist in **136 / 136** lessons; **0** use only next-day and/or week-later.
 - Subject-teacher reviewed: **0**; learner-tested: **0**. No review or learner claim is inferred here.
 

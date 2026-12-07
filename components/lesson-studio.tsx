@@ -98,7 +98,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
   };
 
   return (
-    <section className="card lesson-studio" aria-label={chrome.title} lang={language}>
+    <section id="lesson-studio" className="card lesson-studio" aria-label={chrome.title} lang={language}>
       <div className="lesson-studio-head">
         <div>
           <p className="eyebrow" style={{ margin: 0 }}>{chrome.title}</p>
