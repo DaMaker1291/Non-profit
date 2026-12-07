@@ -102,6 +102,43 @@ export function client(ws, onEvent) {
  * navigation can create its worker after the explicit post-navigation cut.
  */
 const offlineKeepers = new WeakMap();
+
+/** Stop the re-scan before the CDP socket is closed. Otherwise every 100 ms
+ *  tick starts a new 20 s CDP timeout against a dead socket, and the walk
+ *  process never exits even after its browser is gone. */
+function stopOfflineKeeper(send) {
+  const prior = offlineKeepers.get(send);
+  if (!prior) return;
+  clearInterval(prior.timer);
+  offlineKeepers.delete(send);
+}
+
+// THE PAGE CAN TRY TO POST BEFORE THE OFFLINE EVENT SETTLES. Blocking the URL
+// at the network layer is not enough while a service worker is the one holding
+// the connection, so install a page-level failure for the evidence door too.
+// It rejects the same way a dead network does, before the request can reach a
+// worker; the queue code under test is unchanged.
+const EVIDENCE_FETCH_BLOCK = `(() => {
+  if (window.__openmindTestFetch) { window.__openmindTestOffline = true; return; }
+  const original = window.fetch.bind(window);
+  window.__openmindTestFetch = original;
+  window.__openmindTestOffline = true;
+  window.fetch = (input, init) => {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    if (window.__openmindTestOffline && /\\/api\\/evidence(?:\\?|$)/.test(url)) {
+      return Promise.reject(new TypeError("Failed to fetch"));
+    }
+    return original(input, init);
+  };
+})();`;
+const EVIDENCE_FETCH_RELEASE = `(() => {
+  window.__openmindTestOffline = false;
+  if (window.__openmindTestFetch) {
+    window.fetch = window.__openmindTestFetch;
+    delete window.__openmindTestFetch;
+  }
+})();`;
+
 export async function setNetworkOffline(send, offline, sessions = new Map()) {
   const params = {
     offline,
@@ -112,6 +149,14 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
   };
   const apply = async () => {
     await send("Network.emulateNetworkConditions", params);
+    // THE NETWORK CONDITION IS NOT THE ONLY DOOR. While a reload is starting,
+    // navigator.onLine can still be true for a paint, and the page's mount
+    // effect can post the answer before the offline condition settles. Block
+    // the evidence endpoint explicitly until the cut is lifted, so "offline"
+    // means the answer cannot reach the server even during that window. This is
+    // scoped to the answer door, not a general mock: the page still has to
+    // serve its cached lesson and the walk still checks the real queue code.
+    await send("Network.setBlockedURLs", { urls: offline ? ["*api/evidence*"] : [] });
     let targets = [];
     try {
       targets = (await send("Target.getTargets"))?.targetInfos ?? [];
@@ -137,6 +182,7 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
         }
       }
       await send("Network.emulateNetworkConditions", params, sessionId);
+      await send("Network.setBlockedURLs", { urls: offline ? ["*api/evidence*"] : [] }, sessionId);
       covered += 1;
     }
     return { page: true, serviceWorkers: covered };
@@ -145,7 +191,11 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
   const prior = offlineKeepers.get(send);
   if (!offline) {
     if (prior) {
-      clearInterval(prior);
+      clearInterval(prior.timer);
+      if (prior.scriptId) {
+        try { await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: prior.scriptId }); } catch { /* page gone */ }
+      }
+      try { await send("Runtime.evaluate", { expression: EVIDENCE_FETCH_RELEASE }); } catch { /* page gone */ }
       offlineKeepers.delete(send);
     }
     return result;
@@ -158,6 +208,12 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
   // The caller still calls this after each navigation; the keeper covers the
   // gap between those explicit calls.
   if (!prior) {
+    let scriptId = null;
+    try {
+      const added = await send("Page.addScriptToEvaluateOnNewDocument", { source: EVIDENCE_FETCH_BLOCK });
+      scriptId = added?.identifier ?? null;
+    } catch { /* a page that cannot inject still gets the network cut */ }
+    try { await send("Runtime.evaluate", { expression: EVIDENCE_FETCH_BLOCK }); } catch { /* mid-navigation */ }
     let busy = false;
     const timer = setInterval(() => {
       if (busy) return;
@@ -165,7 +221,7 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
       apply().catch(() => { /* browser closing, or target already gone */ }).finally(() => { busy = false; });
     }, 100);
     timer.unref?.();
-    offlineKeepers.set(send, timer);
+    offlineKeepers.set(send, { timer, scriptId });
   }
   return result;
 }
@@ -249,6 +305,7 @@ export async function launchChrome(opts = {}) {
     mobile: width < 800,
   });
   const close = async () => {
+    stopOfflineKeeper(send);
     // Browser.close is ASYNCHRONOUS ON DISK: Chromium can still be flushing
     // localStorage/LevelDB after the CDP call resolves. SIGKILLing it in the
     // same tick made a real close/reopen lose the signed-in identity while the

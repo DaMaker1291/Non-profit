@@ -302,8 +302,15 @@ try {
   check(handed.packKey === null && handed.draftKey === null, "the hand-back removed A's packs and drafts from the screen");
   const ledgerAtHandback = await call(`/api/evidence?id=${encodeURIComponent(pupil.id)}&secret=${encodeURIComponent(pupil.secret)}`, { method: "GET" });
   const eventsAtHandback = Array.isArray(ledgerAtHandback.body?.events) ? ledgerAtHandback.body.events : [];
+  const eventOnServerAtHandback = eventsAtHandback.some((e) => e.id === eventId);
   check(handed.queueKey && handed.queue.length === 1 && handed.queue[0]?.body?.events?.[0]?.id === eventId,
     `the unsynchronised answer was NOT deleted at sign-out (keys=${JSON.stringify(handed.keys)}, ledger=${eventsAtHandback.length})`);
+  // A queued answer that is ALSO on the server was not deleted; it was synced.
+  // That is a different outcome, and calling it data loss would be false. The
+  // offline cut must make this false, or the rest of this walk cannot test what
+  // it claims to test.
+  check(!eventOnServerAtHandback,
+    "the offline answer did not reach the server before the hand-back");
   check(handed.signedOut === "1", "the device records that it was handed back, so a server cookie cannot restore A");
 
   section("Learner B signs in on the same browser profile");
