@@ -11,7 +11,7 @@ import { publicRecordAction, publicViewerKind, type PublicRecordAction } from "@
 import { ensureAnonProfile } from "@/lib/anon-practice";
 import { newSubmissionId } from "@/lib/sync-queue";
 import { clearStoredAttempt, readStoredAttempt, writeStoredAttempt } from "@/lib/lesson-attempt-cache";
-import { recordPublicAssessment } from "@/lib/public-progress";
+import { readPublicProgress, recordPublicAssessment } from "@/lib/public-progress";
 import { isGradable } from "@/lib/lesson-assessment";
 import type { AuthoredLesson, AssessmentItem, DiagramAssessment } from "@/lib/lesson-contract";
 import type { TableSpec } from "@/lib/structured-items";
@@ -122,6 +122,18 @@ export function AssessmentBlock({
 
 type Verdict = api.LessonCheckResult | null;
 
+/** Older builds cached a server verdict but did not copy its mark into the
+ *  device readiness record. Restoring that verdict without its mark showed
+ *  "Correct" above a gate that still said "not started". Backfill only when the
+ *  item has no mark, so a newer local result is never overwritten. */
+function restoreLocalMark(conceptId: string, itemId: string, awarded: number, marks: number): void {
+  if (!Number.isFinite(awarded) || !Number.isFinite(marks) || marks <= 0) return;
+  const read = readPublicProgress();
+  if (read.status === "corrupt" || read.status === "unavailable") return;
+  if (read.progress.lessons[conceptId]?.assessment?.items[itemId]) return;
+  recordPublicAssessment(conceptId, itemId, awarded, marks);
+}
+
 /**
  * The no-account version of a marked item's notes: the model answer and the
  * criteria, behind a disclosure. The learner works the real controls above and
@@ -200,9 +212,10 @@ function AssessmentRow({
   useEffect(() => {
     if (!learnerId || !gradable) return;
     const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
-    if (!saved) return;
+    if (!saved?.verdict) return;
     if (typeof saved.answer === "string") setAnswer(saved.answer);
     setVerdict(saved.verdict);
+    restoreLocalMark(lesson.conceptId, item.id, saved.verdict.correct ? 1 : 0, 1);
   }, [learnerId, lesson.conceptId, item.id, gradable]);
 
   // A gap-fill, matching, ordering or diagram item has one answer per authored
@@ -468,7 +481,7 @@ function InteractionAssessment({
   useEffect(() => {
     if (!learnerId) return;
     const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
-    if (!saved || !Array.isArray(saved.answers)) return;
+    if (!saved?.verdict || !Array.isArray(saved.answers)) return;
     if (gapSpec) {
       setGapAnswers(Object.fromEntries(gapSpec.gaps.map((gap, i) => [gap.id, saved.answers![i] ?? ""])));
     } else if (matching) {
@@ -479,6 +492,7 @@ function InteractionAssessment({
       setLabelAnswers(Object.fromEntries(diagram.labels.map((label, i) => [label.id, saved.answers![i] ?? ""])));
     }
     setVerdict(saved.verdict);
+    restoreLocalMark(lesson.conceptId, item.id, saved.verdict.awarded ?? 0, saved.verdict.marks ?? 0);
   }, [learnerId, lesson.conceptId, item.id, gapSpec, matching, ordering, diagram]);
 
   const answers = gapSpec
@@ -860,7 +874,7 @@ function StructuredAssessment({
   useEffect(() => {
     if (!learnerId) return;
     const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
-    if (!saved) return;
+    if (!saved?.verdict) return;
     if (Array.isArray(saved.answers)) {
       setGiven(Object.fromEntries(structured.parts.map((part, i) => [part.id, saved.answers![i] ?? ""])));
     }
@@ -868,6 +882,7 @@ function StructuredAssessment({
       setWorking(Object.fromEntries(structured.parts.map((part, i) => [part.id, saved.working![i] ?? ""])));
     }
     setVerdict(saved.verdict);
+    restoreLocalMark(lesson.conceptId, item.id, saved.verdict.awarded ?? 0, saved.verdict.marks ?? 0);
   }, [learnerId, lesson.conceptId, item.id, structured.parts]);
 
   const started = structured.parts.some(

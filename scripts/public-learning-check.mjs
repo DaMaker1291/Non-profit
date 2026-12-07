@@ -462,6 +462,9 @@ console.log("\n▸ A failing marked check closes the next idea instead of advanc
   ok(assessment.includes("!verdict.correct") && assessment.includes("verdict.awarded !== verdict.marks") &&
     assessment.includes("awarded !== marks"),
     "retry is offered only when the item is not already at full marks, so a correct result cannot be overwritten");
+  ok((assessment.match(/restoreLocalMark\(/g) ?? []).length >= 4 &&
+    assessment.includes("if (read.progress.lessons[conceptId]?.assessment?.items[itemId]) return;"),
+    "a cached verdict from an older build backfills its missing local mark, but never overwrites a newer one");
   ok(lessonPage.includes("Open the guided walkthrough, flashcards and quick check") &&
     lessonPage.includes("faded guidance"),
     "the route names the multimodal and faded-guidance methods instead of presenting only prose");
