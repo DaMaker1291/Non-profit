@@ -1,0 +1,304 @@
+{
+  "group": 3,
+  "routes": {
+    "CN": {
+      "current": [
+        "https://en.moe.gov.cn/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html",
+          "title": "教育部关于印发义务教育课程方案和课程标准（2022年版）的通知",
+          "publisher": "Ministry of Education of the People's Republic of China",
+          "kind": "curriculum",
+          "evidence": "Official notice issuing the 2022 compulsory education curriculum plan and 16 subject standards, effective autumn 2022; the plan covers Grades 1-9."
+        },
+        {
+          "url": "https://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html",
+          "title": "教育部关于印发普通高中课程方案和语文等学科课程标准（2017年版2020年修订）的通知",
+          "publisher": "Ministry of Education of the People's Republic of China",
+          "kind": "curriculum",
+          "evidence": "Official notice issuing the senior high school curriculum plan and subject standards (2017 edition, revised 2020), covering Grades 10-12."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "IN": {
+      "current": [
+        "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf"
+      ],
+      "recommended": [
+        {
+          "url": "https://cbseacademic.nic.in/curriculum_2026.html",
+          "title": "CBSE | Academics Unit : Curriculum/Syllabus",
+          "publisher": "Central Board of Secondary Education (CBSE), India",
+          "kind": "curriculum",
+          "evidence": "Official CBSE curriculum index for Secondary (Classes IX-X) and Senior Secondary (Classes XI-XII), academic year 2025-26."
+        },
+        {
+          "url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/SrSec/Curriculum_SrSec_2025-26.pdf",
+          "title": "Senior Secondary Curriculum 2025-26",
+          "publisher": "Central Board of Secondary Education (CBSE), India",
+          "kind": "curriculum",
+          "evidence": "Official senior secondary curriculum for Classes XI-XII, including subject scheme and assessment structure."
+        }
+      ],
+      "unread": true,
+      "reason": "CBSE pages are live, but the route also claims ICSE/ISC; the official CISCE HTML pages and direct CISCE PDFs returned HTTP 403 from this machine, so those qualifications could not be read."
+    },
+    "ID": {
+      "current": [
+        "https://kurikulum.kemdikbud.go.id/",
+        "https://sarpras-sma.kemdikbud.go.id/",
+        "https://www.kemdikbud.go.id/"
+      ],
+      "recommended": [
+        {
+          "url": "https://kurikulum.kemendikdasmen.go.id/file/paparan_kurikulum.pdf",
+          "title": "PAPARAN KURIKULUM MERDEKA",
+          "publisher": "Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen), Indonesia",
+          "kind": "curriculum",
+          "evidence": "Official curriculum presentation states that Kurikulum Merdeka is the national curriculum for PAUD, primary and secondary education from 2024/2025, with a K-13 transition period."
+        },
+        {
+          "url": "https://ditsd.kemendikdasmen.go.id/hal/kurikulum-merdeka",
+          "title": "Kurikulum Merdeka | Direktorat Sekolah Dasar",
+          "publisher": "Direktorat Sekolah Dasar, Kemendikdasmen, Indonesia",
+          "kind": "structure",
+          "evidence": "Official directorate page explains Kurikulum Merdeka and its implementation choices; it is a ministry page, not a third-party summary."
+        },
+        {
+          "url": "https://kurikulum.kemendikdasmen.go.id/file/1732515135_manage_file.pdf",
+          "title": "Panduan Pemilihan Mata Pelajaran Pilihan",
+          "publisher": "Kemendikdasmen, Indonesia",
+          "kind": "curriculum",
+          "evidence": "Official SMA/MA curriculum guide; states the Kurikulum Merdeka Fase F structure for Classes XI-XII and the common/elective subject groups."
+        },
+        {
+          "url": "https://kurikulum.kemendikdasmen.go.id/file/1678859725_manage_file.pdf",
+          "title": "Pedoman Pengelolaan Blangko Ijazah Pendidikan Dasar dan Pendidikan Menengah",
+          "publisher": "Badan Standar, Kurikulum, dan Asesmen Pendidikan, Kemendikbudristek, Indonesia",
+          "kind": "awarding",
+          "evidence": "Official ijazah regulation covering SMP and SMA, including Kurikulum Merdeka certificate codes; supports the SMA ijazah award claimed by the route."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "IR": {
+      "current": [
+        "https://www.medu.ir/"
+      ],
+      "recommended": [],
+      "unread": true,
+      "reason": "medu.ir timed out on HTTPS, sanjesh.org returned HTTP 403, and the OERP National Curriculum PDF could not be retrieved; no readable official source for the Grade 7-12 route and Konkur was available."
+    },
+    "IQ": {
+      "current": [
+        "https://moe.gov.iq/"
+      ],
+      "recommended": [
+        {
+          "url": "https://unesdoc.unesco.org/ark:/48223/pf0000219551",
+          "title": "Iraqi Curriculum Framework",
+          "publisher": "Ministry of Education, Iraq, with UNESCO Iraq and UNESCO-IBE",
+          "kind": "curriculum",
+          "evidence": "Readable official curriculum framework prepared by Iraq's Ministry of Education in collaboration with UNESCO; sets out the national curriculum system and ministry responsibility for implementation."
+        },
+        {
+          "url": "https://ur.gov.iq/index/show-eservice/50532/10034/cat",
+          "title": "إجراءات التقديم على الامتحانات الخارجية لجميع التلاميذ والطلاب غير المنتظمين بالدوام وللمراحل الدراسية كافة",
+          "publisher": "Ministry of Education, Iraq / Iraqi government e-services portal",
+          "kind": "awarding",
+          "evidence": "Official government service page for external examinations at the intermediate and preparatory stages; names the Ministry of Education and the General Directorates of Education as the provider."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "JO": {
+      "current": [
+        "https://moe.gov.jo/"
+      ],
+      "recommended": [
+        {
+          "url": "https://moe.gov.jo/en/Education-System-in-Jordan",
+          "title": "Education System In Jordan",
+          "publisher": "Ministry of Education, Jordan",
+          "kind": "structure",
+          "evidence": "Official ministry page states basic education is a 10-year cycle and secondary education is a 2-year cycle with academic and vocational streams, matching the Grade 7-12 route."
+        },
+        {
+          "url": "https://moe.gov.jo/ar/node/17072",
+          "title": "إجراءات عقد امتحان الثانوية",
+          "publisher": "Ministry of Education, Jordan",
+          "kind": "awarding",
+          "evidence": "Official ministry page sets out the general secondary certificate (Tawjihi) examination procedure under Article 29 of Education Law No. 3 of 1994."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "KZ": {
+      "current": [
+        "https://www.gov.kz/memleket/entities/edu"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.gov.kz/article/128171?lang=en",
+          "title": "Education in Kazakhstan",
+          "publisher": "Government of the Republic of Kazakhstan",
+          "kind": "structure",
+          "evidence": "Official government page states basic secondary is Grades 5-9, senior secondary is Grades 10-11 (12), and university admission uses the Unified National Testing (UNT)."
+        },
+        {
+          "url": "https://www.gov.kz/org/kdso/documents/details/348275?lang=ru",
+          "title": "Об утверждении типовых учебных программ по общеобразовательным предметам и курсам по выбору уровней начального, основного среднего и общего среднего образования",
+          "publisher": "Committee for Secondary Education, Ministry of Education, Kazakhstan",
+          "kind": "curriculum",
+          "evidence": "Official order page approving model curricula for primary, basic secondary and general secondary education; the page provides the full document and attachments."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "LA": {
+      "current": [
+        "https://www.moes.gov.la/"
+      ],
+      "recommended": [
+        {
+          "url": "https://dge.moes.edu.la/learning-resources.php",
+          "title": "ກົມສາມັນສຶກສາ :: ຫຼັກສູດ, ປື້ມແບບຮຽນ ແລະ ຄູ່ມືຄູ",
+          "publisher": "Department of General Education, Ministry of Education and Sports, Laos",
+          "kind": "curriculum",
+          "evidence": "Official DGE page lists the lower-secondary and upper-secondary national curriculum documents and their downloads."
+        },
+        {
+          "url": "https://deqa.edu.la/en/portfolio/lnc_upper_secondary/",
+          "title": "Lao National Curriculum for Upper Secondary Education",
+          "publisher": "Department of Education Quality Assurance (DEQA), Ministry of Education and Sports, Laos",
+          "kind": "curriculum",
+          "evidence": "Official DEQA portfolio page hosting the Lao National Curriculum for Upper Secondary Education (244 pages)."
+        },
+        {
+          "url": "https://dge.moes.edu.la/exam-results.php",
+          "title": "ຜົນການສອບເສັງຈົບຊັ້ນມັດທະຍົມສຶກສາຕອນປາຍ",
+          "publisher": "Department of General Education, Ministry of Education and Sports, Laos",
+          "kind": "awarding",
+          "evidence": "Official DGE page for upper-secondary completion examination results; establishes the upper-secondary completion examination as the awarding event."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "LB": {
+      "current": [
+        "https://www.mehe.gov.lb/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.crdp.org/sites/default/files/2021-09/National%20Student%20Learning%20Assessment%20Framework%20%28NSLAF%29.pdf",
+          "title": "National Student Learning Assessment Framework (NSLAF)",
+          "publisher": "Educational Research and Development Center (CRDP), Lebanon",
+          "kind": "curriculum",
+          "evidence": "Official CRDP assessment framework states secondary education is First through Third Secondary and culminates in the General Baccalaureate, with CRDP and MEHE-GDE responsible for the examination."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "MM": {
+      "current": [
+        "https://www.moe.gov.mm/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.moe.gov.mm/en/content/national-qualifications-framework-nqf",
+          "title": "National Qualifications Framework (NQF)",
+          "publisher": "Ministry of Education, Myanmar",
+          "kind": "awarding",
+          "evidence": "Official ministry page publishing the National Qualifications Framework, including Basic High School (upper secondary) at Level 3."
+        },
+        {
+          "url": "https://www.moe.gov.mm/sites/default/files/29122020_Basic_Education_Draft_NESP_2021-2030.pdf",
+          "title": "Chapter 5: Basic Education - National Education Strategic Plan 2021-2030",
+          "publisher": "Ministry of Education, Myanmar",
+          "kind": "structure",
+          "evidence": "Official basic-education plan commits to the KG+12 curriculum and names the National Matriculation Examination as the assessment reform."
+        },
+        {
+          "url": "https://docs.dme.gov.mm/",
+          "title": "Department of Myanmar Examinations",
+          "publisher": "Department of Myanmar Examinations, Ministry of Education, Myanmar",
+          "kind": "awarding",
+          "evidence": "Official examinations department page for university-entrance examination applications, candidate cards and examination-centre organisation."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "NP": {
+      "current": [
+        "https://moe.gov.np/"
+      ],
+      "recommended": [
+        {
+          "url": "https://moecdc.gov.np/content/202/basic-education-courses--2077--class-6-8--mandatory",
+          "title": "आधारभूत शिक्षा पाठ्यक्रम, २०७७ (कक्षा ६-८) अनिवार्य विषयहरु",
+          "publisher": "Curriculum Development Centre, Ministry of Education, Nepal",
+          "kind": "curriculum",
+          "evidence": "Official CDC page for the Basic Education Curriculum 2077, Grades 6-8 compulsory subjects, covering Grade 8."
+        },
+        {
+          "url": "https://moecdc.gov.np/content/199/secondary-education-course-2079-class-9-10-part/",
+          "title": "माध्यमिक शिक्षा पाठ्यक्रम २०७९ कक्षा ९ -१० भाग २ (ऐच्छिक विषय )",
+          "publisher": "Curriculum Development Centre, Ministry of Education, Nepal",
+          "kind": "curriculum",
+          "evidence": "Official CDC page for the Secondary Education Curriculum 2079, Grades 9-10."
+        },
+        {
+          "url": "https://moecdc.gov.np/content/421/secondary-education-course--2078-grade-11-and",
+          "title": "माध्यमिक शिक्षा पाठ्यक्रम, २०७८ कक्षा ११ र १२ फिक्ह शिक्षा",
+          "publisher": "Curriculum Development Centre, Ministry of Education, Nepal",
+          "kind": "curriculum",
+          "evidence": "Official CDC page for the Secondary Education Curriculum 2078, Grades 11-12."
+        },
+        {
+          "url": "https://neb.gov.np/neb-notice-file/Notices-202610011512454018.pdf",
+          "title": "National Assessment Framework for Grade 12",
+          "publisher": "National Examinations Board (NEB), Nepal",
+          "kind": "awarding",
+          "evidence": "Official NEB Grade 12 assessment framework; describes the Grade 12 final examination and its marking/grading system."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "PK": {
+      "current": [
+        "https://mofept.gov.pk/",
+        "https://www.fbise.edu.pk/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.fbise.edu.pk/syllabus.php",
+          "title": "SYLLABUS AND MODEL QUESTION PAPERS",
+          "publisher": "Federal Board of Intermediate and Secondary Education (FBISE), Pakistan",
+          "kind": "curriculum",
+          "evidence": "Official FBISE syllabus index for SSC (Classes IX-X) and HSSC, with scheme of studies and model papers."
+        },
+        {
+          "url": "https://www.fbise.edu.pk/Syllabus/Scheme-of-Studies-SSC.pdf",
+          "title": "SCHEME OF STUDIES FOR SSC (CLASSES IX-X)",
+          "publisher": "Federal Board of Intermediate and Secondary Education (FBISE), Pakistan",
+          "kind": "curriculum",
+          "evidence": "Official SSC scheme of studies for Classes IX-X; lists compulsory subjects and the Science, Humanities, Technical and Matric Tech groups."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    }
+  }
+}

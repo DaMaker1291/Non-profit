@@ -1,0 +1,231 @@
+{
+  "group": 2,
+  "routes": {
+    "RW": {
+      "current": ["https://www.nesa.gov.rw/"],
+      "recommended": [
+        {
+          "url": "https://elearning.reb.rw/pluginfile.php/20881/mod_forum/attachment/10050/Competence%20Based%20Currilum.pdf",
+          "title": "Competence-Based Curriculum: Summary of Curriculum Framework, Pre-primary to Upper Secondary",
+          "publisher": "Ministry of Education / Rwanda Basic Education Board",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, PDF, 1,804,769 bytes. The framework says it covers 'the twelve years of basic education from primary, through lower secondary to upper secondary' and '3 years of lower secondary and 3 years of upper secondary schooling' (S1-S6)."
+        },
+        {
+          "url": "https://www.nesa.gov.rw/fileadmin/user_upload/NESA/Ressources/Assessment_Standards_and_Guidelines/2025-2026_End_of_Term_II_Assessment_Standards_P1_-_S6_GE_PE_TSS/O_L_AS_Term_II_2025-2026_V2_Signed.pdf",
+          "title": "Assessment Standards for Ordinary Level Subjects, 2025-2026",
+          "publisher": "National Examination and School Inspection Authority (NESA), Rwanda",
+          "kind": "awarding",
+          "evidence": "HTTP 200, PDF. The document is prepared for lower-secondary subjects and its contents list English, Kiswahili, History and Citizenship, Geography and Environment, Entrepreneurship, Religious Education and Farming at Ordinary Level; it supports the O Level award at the end of S3."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "SN": {
+      "current": ["https://www.education.gouv.sn/"],
+      "recommended": [
+        {
+          "url": "https://www.education.sn/organisation/direction-de-lenseignement-moyen-secondaire-general-demsg",
+          "title": "Direction de l'Enseignement moyen secondaire général (DEMSG)",
+          "publisher": "Ministère de l'Éducation nationale du Sénégal",
+          "kind": "structure",
+          "evidence": "HTTP 200. The official directorate page describes its role in the 'Enseignement Moyen et Secondaire Général' and names the middle-general and secondary-general programmes; it covers the collège/lycée structure."
+        },
+        {
+          "url": "https://education.sn/posts/message-du-ministre-de-leducation-nationale-du-senegal-aux-candidats-du-bfem",
+          "title": "Message du Ministre de l'Education Nationale du Sénégal aux Candidats du BFEM",
+          "publisher": "Ministère de l'Éducation nationale du Sénégal",
+          "kind": "awarding",
+          "evidence": "HTTP 200. The ministerial message names the 'Brevet de Fin d'Etudes Moyennes (BFEM)' and the BFEM examinations directly."
+        },
+        {
+          "url": "https://officedubac.sn/wp-content/uploads/2026/01/Programme_Maths-LS.pdf",
+          "title": "Programme d'enseignement, niveau Terminale, Mathématiques",
+          "publisher": "Office du Baccalauréat, Sénégal",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, PDF. The official Office du Baccalauréat document is headed 'PROGRAMME D'ENSEIGNEMENT NIVEAU TERMINALE' and contains the Terminale mathematics programme, supporting the Baccalauréat stage."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "SO": {
+      "current": ["https://moe.gov.so/"],
+      "recommended": [],
+      "unread": true,
+      "reason": "The federal Ministry site is live but exposes only generic/search pages. The published ESSP URL returns 404, and no readable federal National Curriculum Framework or Form 4 examination document was found; the only curriculum-framework page found was a Jubaland state page, not the federal awarding authority. Keep the route unread."
+    },
+    "ZA": {
+      "current": [
+        "https://www.education.gov.za/Curriculum/NationalCurriculumStatementsGradesR-12.aspx",
+        "https://www.education.gov.za/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20FET%20_%20MATHEMATICS%20_%20GR%2010-12%20_%20Web_1133.pdf",
+          "title": "National Curriculum Statement (NCS): Mathematics Curriculum and Assessment Policy Statement, Further Education and Training Phase Grades 10-12",
+          "publisher": "Department of Basic Education, South Africa",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, PDF, 2,966,422 bytes. The document is the CAPS Mathematics policy for the Further Education and Training Phase, Grades 10-12."
+        },
+        {
+          "url": "https://www.education.gov.za/Curriculum/CurriculumAssessmentPolicyStatements(CAPS)/CAPSFET.aspx",
+          "title": "CAPS for Further Education and Training Phase",
+          "publisher": "Department of Basic Education, South Africa",
+          "kind": "structure",
+          "evidence": "HTTP 200. The official page states that the National Curriculum Statement Grades R-12 covers the FET phase and links the CAPS documents for Grades 10-12, including Mathematics."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "SD": {
+      "current": ["https://moe.gov.sd/"],
+      "recommended": [
+        {
+          "url": "https://gmoe.gov.sd/?page_id=134",
+          "title": "إمتحانات الشهادة السودانية (Sudan School Certificate Examinations)",
+          "publisher": "Ministry of Education, Sudan",
+          "kind": "awarding",
+          "evidence": "HTTP 200. The official page is headed 'Sudan School Certificate examinations' and carries the secondary-stage examination schedules, subjects and certificate guidance, including the June 2025 and April 2026 Sudan School Certificate timetables."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "TZ": {
+      "current": ["https://www.tie.go.tz/", "https://www.necta.go.tz/"],
+      "recommended": [
+        {
+          "url": "https://www.tie.go.tz/uploads/documents/sw-1727256902-MATHEMATICS%20SYLLABUS%20-%20O%20level%20final.pdf",
+          "title": "Mathematics Syllabus for Ordinary Secondary Education Form I-IV",
+          "publisher": "Ministry of Education, Science and Technology / Tanzania Institute of Education",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, PDF, 952,957 bytes. The syllabus is explicitly for Ordinary Secondary Education Form I-IV, 2023."
+        },
+        {
+          "url": "https://www.necta.go.tz/pages/csee",
+          "title": "Certificate of Secondary Education Examination (CSEE)",
+          "publisher": "National Examinations Council of Tanzania (NECTA)",
+          "kind": "awarding",
+          "evidence": "HTTP 200. NECTA states that CSEE is 'offered to candidates who have completed four years of secondary education' and is administered in November each year."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "UG": {
+      "current": ["https://www.ncdc.go.ug/", "https://www.uneb.ac.ug/"],
+      "recommended": [
+        {
+          "url": "https://ncdc.go.ug/wp-content/uploads/2024/03/Curriculum_Framework.pdf",
+          "title": "The Lower Secondary Curriculum: Curriculum Framework",
+          "publisher": "National Curriculum Development Centre (NCDC), Uganda",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, PDF, 3,125,195 bytes. The official NCDC framework is for the Lower Secondary Curriculum, covering S1-S4 and the O Level graduate profile."
+        },
+        {
+          "url": "https://uneb.ac.ug/abridged-curricula-from-ncdc-lower-secondary/",
+          "title": "Lower Secondary Level: Abridged Curricula From NCDC",
+          "publisher": "Uganda National Examinations Board (UNEB)",
+          "kind": "awarding",
+          "evidence": "HTTP 200. UNEB's official page publishes the abridged lower-secondary curricula and S2-S4 assessment sets used for the UCE level."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "ZM": {
+      "current": ["https://www.exams-council.org.zm/"],
+      "recommended": [
+        {
+          "url": "https://library.cdcrepository.info/general-resource.php?id=1",
+          "title": "2023 Zambia Education Curriculum Framework",
+          "publisher": "Curriculum Development Centre, Ministry of Education, Zambia",
+          "kind": "curriculum",
+          "evidence": "HTTP 200. The official CDC Digital Library record is for the 2023 Zambia Education Curriculum Framework and describes the repository as maintained by the Curriculum Development Centre, Ministry of Education; the PDF download link is live."
+        }
+      ],
+      "unread": true,
+      "reason": "The CDC curriculum framework is readable, but both www.exams-council.org.zm and edu.gov.zm time out from this machine (curl exit 28), so no awarding-body document for the School Certificate could be read. Keep the route unread until ECZ is reachable."
+    },
+    "ZW": {
+      "current": ["https://www.zimsec.co.zw/"],
+      "recommended": [
+        {
+          "url": "https://www5.zimsec.co.zw/syllabi/",
+          "title": "Syllabi",
+          "publisher": "Zimbabwe School Examinations Council (ZIMSEC)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200 after redirect to https://www5.zimsec.co.zw/syllabi/. The official page lists 'Ordinary Level Syllabi' and 'Advanced Level Syllabi' and individual Form 1-4 subject syllabi, including Commerce Form 1-4 and Computer Science O Level."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "AF": {
+      "current": ["https://moe.gov.af/"],
+      "recommended": [
+        {
+          "url": "https://moe.gov.af/index.php/en/node/450",
+          "title": "د نصاب کتابونه (Curriculum Books)",
+          "publisher": "Ministry of Education, Afghanistan",
+          "kind": "curriculum",
+          "evidence": "HTTP 200. The official curriculum-books page lists subjects for 'اووم ټولګی' through 'دوولسم ټولګی' (Grades 7-12), including mathematics, physics, chemistry, biology and history, so it supports the secondary years."
+        },
+        {
+          "url": "https://moe.gov.af/sites/default/files/2021-04/MoE%20ENGLISH%20Annual%20Progress%20Report1399-2020.pdf",
+          "title": "Ministry of Education Annual Progress Report 1399/2020",
+          "publisher": "Ministry of Education, Afghanistan",
+          "kind": "structure",
+          "evidence": "HTTP 200, PDF. The report states that quality assurance for Mathematics, Science and Language syllabi for classes 1-12 was completed, that grade 7-12 teaching videos were produced, and that Kankor preparation is part of the ministry's work."
+        }
+      ],
+      "unread": true,
+      "reason": "The official curriculum-books page is readable for Grades 7-12, but no official Baccalaureate qualification page or awarding-body document was found; the annual report supports curriculum and Kankor, not the named Baccalaureate award. Keep the route unread until the award is sourced."
+    },
+    "BD": {
+      "current": ["https://www.nctb.gov.bd/", "https://www.educationboard.gov.bd/"],
+      "recommended": [
+        {
+          "url": "https://nctb.cloud/teachers/curriculum/",
+          "title": "Curriculum",
+          "publisher": "National Curriculum and Textbook Board (NCTB), Bangladesh",
+          "kind": "curriculum",
+          "evidence": "HTTP 200. The official NCTB curriculum index lists the secondary-level curriculum ('মাধ্যমিক স্তরের শিক্ষাক্রম') among its 64 curriculum items and provides the downloadable secondary curriculum PDFs."
+        },
+        {
+          "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-nctb/2024/12/3ce5065b7a324aee99b1a6343ae31303.pdf",
+          "title": "জাতীয় শিক্ষাক্রম ২০১২ (National Curriculum 2012) - Secondary Level",
+          "publisher": "National Curriculum and Textbook Board (NCTB), Bangladesh",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, PDF, 858,831 bytes. The official NCTB secondary curriculum PDF refers to the JSC and SSC examinations and the secondary stage; the text is in legacy Bangla encoding but readable as the 2012 national curriculum."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "KH": {
+      "current": ["https://www.moeys.gov.kh/"],
+      "recommended": [
+        {
+          "url": "https://moeys.gov.kh/storage/uploads/documents/65bcc1a4d6ae8.pdf",
+          "title": "Curriculum Framework of General Education and Technical Education",
+          "publisher": "Ministry of Education, Youth and Sport (MoEYS), Cambodia",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, PDF, 787,038 bytes. The 2015 MoEYS framework states that general education includes lower secondary from Grade 7 through Grade 9 and upper secondary from Grade 10 through Grade 12."
+        },
+        {
+          "url": "https://oer.moeys.gov.kh/2015/10/curricula-upper-secondary-education.html",
+          "title": "Curricula Upper Secondary Education - Mathematics",
+          "publisher": "Ministry of Education, Youth and Sport (MoEYS), Cambodia",
+          "kind": "curriculum",
+          "evidence": "HTTP 200. The official MoEYS Open Educational Resources page provides the upper-secondary mathematics curriculum for Grades 10, 11 and 12."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    }
+  }
+}

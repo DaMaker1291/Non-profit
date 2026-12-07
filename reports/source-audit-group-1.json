@@ -1,0 +1,335 @@
+{
+  "group": 1,
+  "routes": {
+    "BF": {
+      "current": [
+        "https://www.meb.gov.bf/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.ciospb.gov.bf/fileadmin/user_upload/fichiers/les_filieres_d_etudes_au_primaire__au_post_primaire_et_au_superieur_pour_site_web.pdf",
+          "title": "Les filières d'études au Burkina Faso",
+          "publisher": "CIOSPB / Ministère de l'Éducation nationale, Burkina Faso",
+          "kind": "structure",
+          "evidence": "States that 6e–3e leads to the BEPC and that the secondary general route 2nde–Tle leads to the Baccalauréat."
+        },
+        {
+          "url": "https://www.fasoeducation.bf/espace_enseignants/reforme_curriculaire/curricula_postprimaire/eps/curricula_eps_3e.pdf",
+          "title": "CURRICULA DE L'EDUCATION DE BASE — NIVEAU POST-PRIMAIRE : 2e SOUS-CYCLE (3e)",
+          "publisher": "Ministère de l'Éducation nationale, Burkina Faso",
+          "kind": "curriculum",
+          "evidence": "Official post-primary curriculum for the 3e year, the final year of the BEPC cycle."
+        },
+        {
+          "url": "https://fasoeducation.bf/espace-eleves/secondaire/secondaire-general/cours-terminale-generale.html",
+          "title": "Cours terminale générale",
+          "publisher": "Faso e-education / MEBAPLN",
+          "kind": "structure",
+          "evidence": "Official secondary-general Terminale course page, confirming the final year and its subjects."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "CM": {
+      "current": [
+        "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en",
+        "https://www.minesec.gov.cm/web/index.php/fr/systeme-educatif/offre-de-formation/sous-systeme-francophone"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/progammes-d-etudes-en",
+          "title": "Syllabus",
+          "publisher": "MINESEC (Cameroon)",
+          "kind": "curriculum",
+          "evidence": "Official MINESEC syllabus library for both the anglophone and francophone secondary sub-systems."
+        },
+        {
+          "url": "https://www.minesec.gov.cm/web/index.php/en/systeme-educatif-en/offre-de-formation-en/sous-systeme-anglophone-en",
+          "title": "English sub-system",
+          "publisher": "MINESEC (Cameroon)",
+          "kind": "structure",
+          "evidence": "States five years for the first cycle leading to GCE Ordinary Level and two years for the second leading to GCE Advanced Level."
+        },
+        {
+          "url": "https://www.minesec.gov.cm/web/index.php/fr/systeme-educatif/offre-de-formation/sous-systeme-francophone",
+          "title": "Sous système francophone",
+          "publisher": "MINESEC (Cameroon)",
+          "kind": "structure",
+          "evidence": "States four years for the first cycle leading to BEPC and three years for the second leading to Probatoire and Baccalauréat."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "CI": {
+      "current": [
+        "https://www.men-deco.org/"
+      ],
+      "recommended": [
+        {
+          "url": "https://dpfc-ci.net/documents/programmes-educatifs-et-guides-dexecution/programmes-educatifs-et-guides-dexecution-du-secondaire/",
+          "title": "Programmes éducatifs et guides d'exécution du Secondaire",
+          "publisher": "Direction de la Pédagogie et de la Formation Continue (DPFC), MENAET",
+          "kind": "curriculum",
+          "evidence": "Official DPFC secondary programme and execution-guide library."
+        },
+        {
+          "url": "https://www.education.gouv.ci/index.php/Reseaux/enseignement",
+          "title": "Enseignement",
+          "publisher": "Ministère de l'Éducation nationale et de l'Alphabétisation (MENA)",
+          "kind": "structure",
+          "evidence": "States the secondary cycle has four classes in the first cycle and three in the second, ending in the BEPC and then the Baccalauréat."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "EG": {
+      "current": [
+        "https://moe.gov.eg/"
+      ],
+      "recommended": [
+        {
+          "url": "https://moe.gov.eg/ar/home-economics/the-distribution-of-the-secondary-education-curriculum",
+          "title": "توزيع منهج التعليم الثانوى",
+          "publisher": "Ministry of Education and Technical Education (Egypt)",
+          "kind": "curriculum",
+          "evidence": "Official page for the secondary-stage curriculum distribution for 2025–2026."
+        },
+        {
+          "url": "https://moe.gov.eg/en/examination-paper-for-general-education-general-secondary-stage/",
+          "title": "Specifications of the examination paper for general education — general secondary stage",
+          "publisher": "Ministry of Education and Technical Education (Egypt)",
+          "kind": "awarding",
+          "evidence": "Official examination specifications for the general secondary stage."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "ET": {
+      "current": [
+        "https://www.moe.gov.et/"
+      ],
+      "recommended": [
+        {
+          "url": "https://moe.gov.et/storage/Books/Curriculum%20Framework%20for%20Ethiopian%20Education%20(KG%20%E2%80%93%20Grade%2012).pdf",
+          "title": "Curriculum Framework for Ethiopian Education (KG–Grade 12)",
+          "publisher": "Ministry of Education (Ethiopia)",
+          "kind": "curriculum",
+          "evidence": "Covers secondary Grades 9–10 and preparatory Grades 11–12."
+        },
+        {
+          "url": "https://moe.gov.et/resources/files/335/download",
+          "title": "Education Statistics Annual Abstract 2024/25",
+          "publisher": "Ministry of Education (Ethiopia)",
+          "kind": "structure",
+          "evidence": "States that Grade 12 students take the national exam named the Ethiopian General Secondary Education Examination Certificate (EGSECE), not the ESSLCE name currently in the registry."
+        },
+        {
+          "url": "https://examinfo.moe.gov.et/",
+          "title": "Grade 12 National Exam Information Desk",
+          "publisher": "Ministry of Education (Ethiopia)",
+          "kind": "awarding",
+          "evidence": "Official Grade 12 national examination desk; it confirms the Grade 12 exam but does not use the registry's ESSLCE label."
+        }
+      ],
+      "unread": true,
+      "reason": "The live official ESAA 2024/25 names the Grade 12 award 'Ethiopian General Secondary Education Examination Certificate' (EGSECE), while the registry claims ESSLCE. The qualification claim is not supported until the registry name is corrected."
+    },
+    "GH": {
+      "current": [
+        "https://nacca.gov.gh/",
+        "https://www.waecgh.org/"
+      ],
+      "recommended": [
+        {
+          "url": "https://nacca.gov.gh/secondary-education-curriculum",
+          "title": "Secondary Education Curriculum",
+          "publisher": "National Council for Curriculum and Assessment (NaCCA), Ghana",
+          "kind": "curriculum",
+          "evidence": "Official NaCCA secondary curriculum downloads for the SHS subjects."
+        },
+        {
+          "url": "https://waecgh.org/home/bece-school/",
+          "title": "BECE School",
+          "publisher": "West African Examinations Council, Ghana",
+          "kind": "awarding",
+          "evidence": "States BECE candidates are in the third year of Junior High School."
+        },
+        {
+          "url": "https://waecgh.org/home/wassce-school/",
+          "title": "WASSCE School",
+          "publisher": "West African Examinations Council, Ghana",
+          "kind": "awarding",
+          "evidence": "States WASSCE is administered to school candidates in the third year of Senior High School."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "KE": {
+      "current": [
+        "https://kicd.ac.ke/",
+        "https://www.kenyanews.go.ke/govt-implements-critical-reforms-to-fully-transition-to-cbc",
+        "https://www.knec.ac.ke/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.knec.ac.ke/services/school-exams/k-c-s-e/",
+          "title": "K-C-S-E",
+          "publisher": "Kenya National Examinations Council (KNEC)",
+          "kind": "awarding",
+          "evidence": "States KCSE is offered after a four-year cycle in secondary education."
+        },
+        {
+          "url": "https://www.knec.ac.ke/wp-content/uploads/2026/06/GUIDELINES-ON-ADMINISTRATION-OF-THE-2026-KCSE-QUALIFYING-TEST.pdf",
+          "title": "Guidelines on Administration of the 2026 KCSE Qualifying Test",
+          "publisher": "Kenya National Examinations Council (KNEC)",
+          "kind": "awarding",
+          "evidence": "States the last KCSE examination series will be administered in 2027, after which assessments move to CBAF/BECF."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "MW": {
+      "current": [
+        "https://www.maneb.edu.mw/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.maneb.edu.mw/examinations/school-examinations/msce.html",
+          "title": "MSCE",
+          "publisher": "Malawi National Examinations Board (MANEB)",
+          "kind": "awarding",
+          "evidence": "States MSCE is the final examination at secondary school level and the award is the Malawi School Certificate of Education."
+        },
+        {
+          "url": "https://mie.edu.mw/download/curriculum-and-assessment-framework-for-schools-and-colleges-in-malawi-july-2025/",
+          "title": "Curriculum and Assessment Framework for Schools and Colleges in Malawi – July 2025",
+          "publisher": "Malawi Institute of Education (MIE)",
+          "kind": "curriculum",
+          "evidence": "Official MIE curriculum and assessment framework landing page for schools and colleges."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "ML": {
+      "current": [
+        "https://www.education.gouv.ml/"
+      ],
+      "recommended": [
+        {
+          "url": "https://cnece-men-examens.ml/",
+          "title": "Examens & Diplômes Gérés par le CNECE",
+          "publisher": "Centre National des Examens et Concours de l'Éducation (CNECE), Mali",
+          "kind": "awarding",
+          "evidence": "Describes the DEF and the Baccalauréat National, including that the Baccalauréat ends the lycée route."
+        },
+        {
+          "url": "https://porteduc.ml/portail/examen",
+          "title": "Date des différents examens",
+          "publisher": "Portail de l'Éducation, Ministère de l'Éducation nationale, Mali",
+          "kind": "awarding",
+          "evidence": "Official examination calendar listing the Baccalauréat and the secondary-general examinations."
+        },
+        {
+          "url": "https://dg-enseignementsup.ml/wp-content/uploads/2022/09/mali-prodec2_2019-2028-2.pdf",
+          "title": "PRODEC 2, 2019–2028",
+          "publisher": "Ministère de l'Éducation nationale, Mali",
+          "kind": "structure",
+          "evidence": "States secondary general and technical education last three years and are sanctioned by the Baccalauréat."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "MA": {
+      "current": [
+        "https://www.men.gov.ma/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.men.gov.ma/fr/%C3%A9ducation-nationale",
+          "title": "Éducation nationale",
+          "publisher": "Ministère de l'Éducation nationale, du Préscolaire et des Sports, Morocco",
+          "kind": "structure",
+          "evidence": "Describes the collégial and qualifiant cycles and states that the qualifiant cycle is crowned by the national Baccalauréat certificate."
+        },
+        {
+          "url": "https://www.men.gov.ma/fr/documents-officiels",
+          "title": "Documents officiels",
+          "publisher": "Ministère de l'Éducation nationale, du Préscolaire et des Sports, Morocco",
+          "kind": "curriculum",
+          "evidence": "Official ministry library of curriculum, pedagogical and reference documents."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "NE": {
+      "current": [
+        "https://www.education.gouv.ne/"
+      ],
+      "recommended": [
+        {
+          "url": "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~2.PDF",
+          "title": "Programmes de l'enseignement secondaire général — premier cycle",
+          "publisher": "Ministère des Enseignements Secondaires, Niger",
+          "kind": "curriculum",
+          "evidence": "Official first-cycle secondary programme covering 6e through 3e."
+        },
+        {
+          "url": "https://ressources.dela.education.gouv.ne/Ressources/Fran%C3%A7ais/2_Coll%C3%A8ge/Programmes%20de%20l%27enseignement/NOUVEA~1.PDF",
+          "title": "Programmes de l'enseignement secondaire général — second cycle",
+          "publisher": "Ministère des Enseignements Secondaires, Niger",
+          "kind": "curriculum",
+          "evidence": "Official second-cycle secondary programme covering 2nde through Terminale."
+        },
+        {
+          "url": "https://portail.education.gouv.ne/wp-content/uploads/2026/10/Document-de-Programmation-pluriannuelle-des-depenses-DPPD-2023-2025.pdf",
+          "title": "Document de Programmation pluriannuelle des dépenses (DPPD) 2023–2025",
+          "publisher": "Ministère de l'Éducation nationale, Niger",
+          "kind": "structure",
+          "evidence": "States cycle de base 2 lasts four years and ends in the BEPC, and the cycle moyen lasts three years and ends in the Baccalauréat."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "NG": {
+      "current": [
+        "https://nerdc.gov.ng/",
+        "https://www.waecnigeria.org/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.nerdc.gov.ng/content_manager/curriculum.html",
+          "title": "NERDC Curriculum",
+          "publisher": "Nigerian Educational Research and Development Council (NERDC)",
+          "kind": "curriculum",
+          "evidence": "Official NERDC basic education curriculum page, including Junior Secondary School 1–3."
+        },
+        {
+          "url": "https://nerdc.gov.ng/content_manager/new_senior_curriculum_home.html",
+          "title": "New Revised Senior Secondary Education Curriculum (SSEC)",
+          "publisher": "Nigerian Educational Research and Development Council (NERDC)",
+          "kind": "curriculum",
+          "evidence": "Official NERDC senior secondary curriculum page with SSS 1–3 curricula."
+        },
+        {
+          "url": "https://waecnigeria.org/node/102",
+          "title": "What are the entry regulations for WASSCE?",
+          "publisher": "West African Examinations Council, Nigeria",
+          "kind": "awarding",
+          "evidence": "Official WAEC Nigeria WASSCE entry regulations and subject requirements."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    }
+  }
+}

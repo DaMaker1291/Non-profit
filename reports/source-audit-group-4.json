@@ -1,0 +1,270 @@
+{
+  "group": 4,
+  "routes": {
+    "AR": {
+      "current": ["https://www.argentina.gob.ar/educacion"],
+      "recommended": [
+        {
+          "url": "https://www.argentina.gob.ar/sites/default/files/evaluacion_educacion_secundaria_argentina_2019.pdf",
+          "title": "Evaluación de la educación secundaria en Argentina 2019",
+          "publisher": "Ministerio de Educación de la Nación (Argentina)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; document states that secondary plans last five or six years depending on the jurisdiction and describes the ciclo básico and ciclo orientado."
+        },
+        {
+          "url": "https://vocabularios.educacion.gob.ar/vocabulario/msur/termino/22",
+          "title": "Bachiller | Terminología del Sector Educativo del Mercosur: Argentina",
+          "publisher": "Biblioteca Nacional de Maestros, Ministerio de Educación (Argentina)",
+          "kind": "awarding",
+          "evidence": "HTTP 200, final URL unchanged; official education glossary defines Bachiller as the título obtained at the end of secondary education, linked to an orientation."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "BO": {
+      "current": ["https://www.minedu.gob.bo/"],
+      "recommended": [
+        {
+          "url": "https://www.minedu.gob.bo/files/documentos-normativos/VER/2023/resoluciones/RM_0912-2023000001.pdf",
+          "title": "Reglamento de Graduación del Bachillerato Técnico Humanístico",
+          "publisher": "Ministerio de Educación (Bolivia)",
+          "kind": "awarding",
+          "evidence": "HTTP 200, final URL unchanged; official ministerial resolution states Educación Secundaria Comunitaria Productiva is six years and leads to the Diploma de Bachiller Técnico Humanístico."
+        },
+        {
+          "url": "https://www.minedu.gob.bo/files/publicaciones/minedu/ABC_de_la_Currcula_2023_compressed.pdf",
+          "title": "ABC del Currículo Educativo 2023 actualizado",
+          "publisher": "Ministerio de Educación (Bolivia)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official curriculum publication covers Educación Secundaria Comunitaria Productiva and its updated areas of knowledge."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "BR": {
+      "current": [
+        "https://basenacionalcomum.mec.gov.br/",
+        "https://www.gov.br/inep/pt-br",
+        "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inep-lanca-sistema-que-emite-certificado-de-conclusao-do-ensino-medio"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.gov.br/mec/pt-br/cne/base-nacional-comum-curricular-bncc",
+          "title": "Base Nacional Comum Curricular (BNCC)",
+          "publisher": "Ministério da Educação (Brazil)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official MEC/CNE page confirms the BNCC approved for Educação Infantil and Ensino Fundamental; the BNCC text organizes Ensino Fundamental Anos Finais as 6º–9º ano."
+        },
+        {
+          "url": "https://www.gov.br/mec/pt-br/cne/bncc-2013-ensino-medio",
+          "title": "BNCC – Ensino Médio",
+          "publisher": "Ministério da Educação (Brazil)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official MEC page publishes the integral Base Nacional Comum Curricular for the Ensino Médio stage."
+        },
+        {
+          "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inep-lanca-sistema-que-emite-certificado-de-conclusao-do-ensino-medio",
+          "title": "Inep lança sistema que emite certificado de conclusão do ensino médio",
+          "publisher": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP)",
+          "kind": "awarding",
+          "evidence": "HTTP 200, final URL unchanged; official INEP page states the ENEM results can certify completion of ensino médio and describes the certificate issuance route."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "CA": {
+      "current": ["https://www.cmec.ca/"],
+      "recommended": [
+        {
+          "url": "https://www.cmec.ca/299/Education_in_Canada__An_Overview.html",
+          "title": "Education in Canada: An Overview",
+          "publisher": "Council of Ministers of Education, Canada (CMEC)",
+          "kind": "structure",
+          "evidence": "HTTP 200, final URL unchanged; CMEC states that the 10 provinces and 3 territories are responsible for elementary and secondary education, that there is no integrated national system, and that secondary school covers the final four to six years."
+        },
+        {
+          "url": "https://cmec.ca/769/Updated_Student_Transfer_Guide.html",
+          "title": "Secondary Education in the Provinces and Territories of Canada: A Student Transfer Guide 2023–24",
+          "publisher": "Council of Ministers of Education, Canada (CMEC)",
+          "kind": "structure",
+          "evidence": "HTTP 200, final URL unchanged; CMEC's province-by-province guide covers secondary organization, curriculum, graduation requirements, examinations and issuing authorities, with separate official PDFs for each jurisdiction."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "CO": {
+      "current": ["https://www.mineducacion.gov.co/"],
+      "recommended": [
+        {
+          "url": "https://www.mineducacion.gov.co/portal/Preescolar-basica-y-media/Sistema-de-educacion-basica-y-media/",
+          "title": "Sistema de educación básica y media",
+          "publisher": "Ministerio de Educación Nacional (Colombia)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official MEN page identifies preescolar, básica primaria, básica secundaria and educación media as the formal levels and links the curriculum and quality references."
+        },
+        {
+          "url": "https://www.mineducacion.gov.co/portal/micrositios-preescolar-basica-y-media/Evaluacion/Evaluacion-de-estudiantes/397384:Pruebas-saber",
+          "title": "Pruebas Saber",
+          "publisher": "Ministerio de Educación Nacional (Colombia)",
+          "kind": "awarding",
+          "evidence": "HTTP 200, final URL unchanged; MEN states Saber 11 is applied at the end of educación media, in grade 11, and is administered by ICFES."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "DO": {
+      "current": ["https://www.ministeriodeeducacion.gob.do/"],
+      "recommended": [
+        {
+          "url": "https://ministeriodeeducacion.gob.do/sobre-nosotros/areas-institucionales/direccion-general-de-curriculo/diseno-curricular",
+          "title": "Dirección General de Currículo — Diseño Curricular",
+          "publisher": "Ministerio de Educación de la República Dominicana (MINERD)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official MINERD curriculum page publishes the secondary curriculum documents for the first and second cycles, including the 2023 Adecuación Secundaria."
+        },
+        {
+          "url": "https://www.ministeriodeeducacion.gob.do/docs/direccion-general-de-curriculo/Ht7X-adecuacion-secundaria-2023pdf.pdf",
+          "title": "Adecuación Curricular del Nivel Secundario 2023",
+          "publisher": "Ministerio de Educación de la República Dominicana (MINERD)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; the official PDF states the secondary level lasts six years, split into grades 1–3 and 4–6, with Académica, Técnico-Profesional and Artes modalities."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "EC": {
+      "current": ["https://educacion.gob.ec/"],
+      "recommended": [
+        {
+          "url": "https://educacion.gob.ec/bachillerato-general/",
+          "title": "Bachillerato General",
+          "publisher": "Ministerio de Educación, Deporte y Cultura (Ecuador)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official page states the bachillerato general comprises three obligatory years after Educación General Básica and offers Bachillerato en Ciencias or Técnico."
+        },
+        {
+          "url": "https://educacion.gob.ec/bgu-curriculo/",
+          "title": "Currículos — Bachillerato General Unificado",
+          "publisher": "Ministerio de Educación, Deporte y Cultura (Ecuador)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official page sets out the EGB curriculum and separate first-, second- and third-year Bachillerato General Unificado curricula."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "SV": {
+      "current": ["https://www.mined.gob.sv/"],
+      "recommended": [
+        {
+          "url": "https://www.mined.gob.sv/programas-de-estudio",
+          "title": "Programas de estudio",
+          "publisher": "Ministerio de Educación, Ciencia y Tecnología (El Salvador)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200 via the readable page; MINED's official programme directory includes the Educación Media/Bachillerato subject programmes and the separate tercer ciclo programmes."
+        },
+        {
+          "url": "https://www.mined.gob.sv/materiales/2026/CIENCIA_Y_TECNOLOGIA/1.%20Programas%20de%20estudio/Programas%20de%20estudio_Ciencia%20y%20Tecnolog%C3%ADa_Bachillerato.pdf",
+          "title": "Programas de estudio de Ciencia y Tecnología — Educación Media",
+          "publisher": "Ministerio de Educación, Ciencia y Tecnología (El Salvador)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official PDF gives the Educación Media plan and the first- and second-year bachillerato curricula; the programme directory separately lists the third year."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "GT": {
+      "current": [
+        "https://digeduca.wordpress.com/sobre-la-evaluacion-graduandos/",
+        "https://www.mineduc.gob.gt/"
+      ],
+      "recommended": [
+        {
+          "url": "https://digecur.mineduc.gob.gt/curriculo-nacional-base-cnb",
+          "title": "Currículo Nacional Base — CNB",
+          "publisher": "Dirección General de Currículo (DIGECUR), Ministerio de Educación (Guatemala)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official DIGECUR page publishes the CNB for the Ciclo Básico and Ciclo Diversificado of Nivel Medio."
+        },
+        {
+          "url": "https://digecur.mineduc.gob.gt/wp-content/uploads/2025/01/1.-CNB_Ciencias-y-Letras_.pdf",
+          "title": "Curriculum Nacional Base — Bachillerato en Ciencias y Letras, Ciclo Diversificado",
+          "publisher": "Dirección General de Currículo (DIGECUR), Ministerio de Educación (Guatemala)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official CNB states the Bachillerato en Ciencias y Letras is a two-year Ciclo Diversificado programme."
+        },
+        {
+          "url": "https://edu.mineduc.gob.gt/digeduca/documents/cuadernillosTecnicos/Compendio_pruebas.pdf",
+          "title": "¿Qué hay detrás de las pruebas nacionales?",
+          "publisher": "Dirección General de Evaluación e Investigación Educativa (DIGEDUCA), Ministerio de Educación (Guatemala)",
+          "kind": "awarding",
+          "evidence": "HTTP 200, final URL unchanged; official DIGEDUCA compendium states the Graduandos assessment is taken in the final year of Ciclo Diversificado and covers Mathematics and Reading."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "HT": {
+      "current": ["https://www.menfp.gouv.ht/"],
+      "recommended": [],
+      "unread": true,
+      "reason": "The MENFP 2024 curriculum framework is readable at https://docs.haitidocs.org/menfp-2024-cadre-orientation-curriculaire.pdf and states that secondary education is four years for ages 15–18, ending in the baccalauréat. The registry instead lists eight years from 7e AF through Philo, mixing the third cycle of fondamental with secondary. No official source supports that eight-year secondary route, and the official MENFP site exposes no readable secondary-curriculum page, so the route must stay unread until its years are corrected."
+    },
+    "HN": {
+      "current": ["https://se.gob.hn/"],
+      "recommended": [
+        {
+          "url": "https://www.se.gob.hn/media/files/basica/cnb.pdf",
+          "title": "Currículo Nacional Básico (CNB)",
+          "publisher": "Secretaría de Educación (Honduras)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official CNB sets out nine years of Educación Básica and two-to-three years of Educación Media, with the Bachillerato Científico Humanista and Bachillerato Técnico Profesional."
+        },
+        {
+          "url": "https://www.se.gob.hn/media/files/educmedia/documentos/doc/OFICIAL_Programas_Curriculares_10mo_Grado_Marzo_2023_VF.pdf",
+          "title": "Programas Curriculares del Décimo Grado (BCH–BTP)",
+          "publisher": "Secretaría de Educación (Honduras)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official tenth-grade curriculum document names the Bachillerato en Ciencias y Humanidades / Técnico Profesional and its mathematics and other subject programmes."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "MX": {
+      "current": ["https://www.gob.mx/sep"],
+      "recommended": [
+        {
+          "url": "https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%206-2025.pdf",
+          "title": "Programa de Estudio para la Educación Secundaria: Programa Sintético de la Fase 6",
+          "publisher": "Secretaría de Educación Pública (SEP), Dirección General de Desarrollo Curricular",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official SEP curriculum says Fase 6 represents Educación Secundaria, the final stage of Educación Básica, and contains first-, second- and third-grade content."
+        },
+        {
+          "url": "https://www.gob.mx/sep/acciones-y-programas/secundaria-programas-de-estudio",
+          "title": "Secundaria. Programas de estudio",
+          "publisher": "Secretaría de Educación Pública (SEP)",
+          "kind": "curriculum",
+          "evidence": "HTTP 200, final URL unchanged; official SEP page describes Educación Secundaria as the final level of Educación Básica and explicitly refers to its three years and subject programmes."
+        },
+        {
+          "url": "https://dgair.sep.gob.mx/ce/certificados_certificaciones",
+          "title": "Certificados y Certificaciones Educación Básica",
+          "publisher": "Dirección General de Acreditación, Incorporación y Revalidación (DGAIR), SEP",
+          "kind": "awarding",
+          "evidence": "HTTP 200, final URL unchanged; official SEP certification page covers Educación Básica certificates, including secundaria, by state and subsystem."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    }
+  }
+}

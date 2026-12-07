@@ -1,0 +1,281 @@
+{
+  "group": 5,
+  "routes": {
+    "NI": {
+      "current": ["https://www.mined.gob.ni/"],
+      "recommended": [
+        {
+          "url": "https://www.mined.gob.ni/educacion-secundaria",
+          "title": "Educación Secundaria - Ministerio de Educación",
+          "publisher": "Ministerio de Educación de Nicaragua (MINED)",
+          "kind": "curriculum",
+          "evidence": "The ministry page describes secondary education as Cuarto Ciclo (7°, 8° and 9°) and Quinto Ciclo (10° and 11°), and says the fifth cycle is the Bachillerato. It also sets out the curricular areas and the competency-based curriculum."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "PE": {
+      "current": ["https://www.gob.pe/minedu"],
+      "recommended": [
+        {
+          "url": "https://www.minedu.gob.pe/curriculo",
+          "title": "Currículo Nacional de la Educación Básica - Campañas - Ministerio de Educación",
+          "publisher": "Ministerio de Educación del Perú (MINEDU)",
+          "kind": "curriculum",
+          "evidence": "The ministry page identifies the Currículo Nacional de la Educación Básica as the national curriculum framework, says it applies across all levels of basic education including Educación Básica Regular, and links the approved curriculum PDF."
+        },
+        {
+          "url": "https://www.gob.pe/institucion/minedu/informes-publicaciones/6791708-programa-curricular-de-educacion-secundaria",
+          "title": "Programa Curricular de Educación Secundaria - Informes y publicaciones",
+          "publisher": "Ministerio de Educación del Perú (MINEDU)",
+          "kind": "curriculum",
+          "evidence": "This official MINEDU publication is the Programa Curricular de Educación Secundaria, the secondary-level curriculum programme belonging to the basic-education curriculum compendium; the page provides the full PDF."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "US": {
+      "current": [
+        "https://apstudents.collegeboard.org/",
+        "https://satsuite.collegeboard.org/sat",
+        "https://www.corestandards.org/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.corestandards.org/Math/",
+          "title": "Mathematics Standards – Common Core State Standards Initiative",
+          "publisher": "Common Core State Standards Initiative",
+          "kind": "curriculum",
+          "evidence": "The specific mathematics-standards page states that the standards define what students should understand and be able to do in mathematics and provides the mathematics standards download. This is a state-adopted standards framework, not a national diploma or a single national year list."
+        },
+        {
+          "url": "https://apstudents.collegeboard.org/courses/ap-calculus-ab",
+          "title": "AP Calculus AB – AP Students | College Board",
+          "publisher": "College Board",
+          "kind": "awarding",
+          "evidence": "The College Board page describes AP Calculus AB as a college-level course and exam, with its course content and exam weighting. AP is an optional course/exam, not a national graduation qualification."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "FR": {
+      "current": ["https://www.education.gouv.fr/"],
+      "recommended": [
+        {
+          "url": "https://www.education.gouv.fr/les-programmes-du-college-3203",
+          "title": "Les programmes du collège | Ministère de l'Education nationale",
+          "publisher": "Ministère de l'Éducation nationale (France)",
+          "kind": "curriculum",
+          "evidence": "The ministry page states that the collège programmes define the knowledge and methods to be acquired from 6e to 3e, and describes the four levels 6e, 5e, 4e and 3e as the national curriculum framework."
+        },
+        {
+          "url": "https://www.education.gouv.fr/les-programmes-du-lycee-general-et-technologique-9812",
+          "title": "Les programmes du lycée général et technologique | Ministère de l'Education nationale",
+          "publisher": "Ministère de l'Éducation nationale (France)",
+          "kind": "curriculum",
+          "evidence": "The ministry page states that the lycée organisation prepares students for the baccalauréat and higher education, and sets out the programmes for 2de, 1re and terminale."
+        },
+        {
+          "url": "https://www.education.gouv.fr/le-college-4940",
+          "title": "Le collège | Ministère de l'Education nationale",
+          "publisher": "Ministère de l'Éducation nationale (France)",
+          "kind": "awarding",
+          "evidence": "The ministry page states that at the end of 3e students present the diplôme national du brevet (DNB), and describes the DNB's continuous assessment and terminal examinations."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "DE": {
+      "current": ["https://www.kmk.org/"],
+      "recommended": [
+        {
+          "url": "https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/bildungsstandards.html",
+          "title": "Bildungsstandards in Deutschland - Kultusministerkonferenz",
+          "publisher": "Kultusministerkonferenz (KMK)",
+          "kind": "curriculum",
+          "evidence": "The KMK page publishes the nationwide Bildungsstandards, including the standards for the Mittlerer Schulabschluss (Jahrgangsstufe 10) and the Allgemeine Hochschulreife, with links to the official PDFs."
+        },
+        {
+          "url": "https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/bildungswege-und-schulabschluesse/gymnasiale-oberstufe-und-abitur.html",
+          "title": "Gymnasiale Oberstufe und Abitur - Kultusministerkonferenz",
+          "publisher": "Kultusministerkonferenz (KMK)",
+          "kind": "awarding",
+          "evidence": "The KMK page describes the one-year Einführungsphase and two-year Qualifikationsphase of the gymnasiale Oberstufe, the Abiturprüfung, and the award of the Allgemeine Hochschulreife."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "IE": {
+      "current": [
+        "https://www.curriculumonline.ie/Junior-cycle/",
+        "https://www.curriculumonline.ie/Senior-cycle/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.curriculumonline.ie/junior-cycle",
+          "title": "Junior Cycle | Curriculum Online",
+          "publisher": "National Council for Curriculum and Assessment (NCCA)",
+          "kind": "curriculum",
+          "evidence": "The NCCA page states that Junior Cycle caters for students in the first three years of post-primary education and that students complete state examinations at the end of the three-year cycle and receive a Junior Cycle Profile of Achievement."
+        },
+        {
+          "url": "https://www.curriculumonline.ie/senior-cycle",
+          "title": "Senior Cycle | Curriculum Online",
+          "publisher": "National Council for Curriculum and Assessment (NCCA)",
+          "kind": "curriculum",
+          "evidence": "The NCCA page states that Senior Cycle includes an optional Transition Year immediately after Junior Cycle, and that students take a Leaving Certificate programme in the final two years."
+        },
+        {
+          "url": "https://www.examinations.ie/?l=en&mc=se&sc=sh",
+          "title": "SEC Home - State Examination Commission",
+          "publisher": "State Examinations Commission (Ireland)",
+          "kind": "awarding",
+          "evidence": "The State Examinations Commission states that it is responsible for the development, assessment, accreditation and certification of the Junior Cycle and Leaving Certificate examinations."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "IT": {
+      "current": ["https://www.mim.gov.it/"],
+      "recommended": [
+        {
+          "url": "https://www.mim.gov.it/scuola-secondaria-di-primo-grado",
+          "title": "Scuola secondaria di primo grado - MIM",
+          "publisher": "Ministero dell'Istruzione e del Merito (MIM)",
+          "kind": "structure",
+          "evidence": "The ministry page states that lower secondary school lasts three years and concludes the first cycle of education, and describes the Esame di Stato at the end of the first cycle and the final diploma."
+        },
+        {
+          "url": "https://www.mim.gov.it/esame-di-stato-secondo-ciclo",
+          "title": "Esame di maturità - MIM",
+          "publisher": "Ministero dell'Istruzione e del Merito (MIM)",
+          "kind": "awarding",
+          "evidence": "The ministry page states that the Esame di maturità evaluates the competences acquired at the conclusion of the second cycle of upper secondary education and consists of written papers and an oral interview."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "JP": {
+      "current": ["https://www.mext.go.jp/en/"],
+      "recommended": [
+        {
+          "url": "https://www.mext.go.jp/en/policy/education/elsec/title02/detail02/1373859.htm",
+          "title": "MEXT : Improvement of Academic Abilities (Courses of Study)",
+          "publisher": "Ministry of Education, Culture, Sports, Science and Technology (MEXT)",
+          "kind": "curriculum",
+          "evidence": "MEXT states that it determines the Courses of Study as broad standards for all schools from kindergarten through upper secondary schools, and publishes the national curriculum standards for lower and upper secondary education."
+        },
+        {
+          "url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/1373912.html",
+          "title": "MEXT : Entrance Qualification for Universities",
+          "publisher": "Ministry of Education, Culture, Sports, Science and Technology (MEXT)",
+          "kind": "structure",
+          "evidence": "MEXT states that a person who has graduated from an Upper Secondary School is eligible for university admission. The page establishes upper-secondary completion and university eligibility; the entrance examination itself is not a school-leaving qualification."
+        },
+        {
+          "url": "https://www.dnc.ac.jp/kyotsu/",
+          "title": "大学入学共通テスト | 独立行政法人 大学入試センター",
+          "publisher": "National Center for University Entrance Examinations (NCUEE)",
+          "kind": "awarding",
+          "evidence": "The NCUEE page describes the Common Test for University Admissions, its implementation and its use by universities. It is the national university-entrance examination, not a single school qualification awarded to all upper-secondary graduates."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "KR": {
+      "current": ["https://www.moe.go.kr/"],
+      "recommended": [
+        {
+          "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0&m=0404&opType=N&s=moe&statusYN=W",
+          "title": "교육부 고시 제2022-33호 초중등학교 교육과정 총론 및 각론 고시",
+          "publisher": "Ministry of Education (Republic of Korea)",
+          "kind": "curriculum",
+          "evidence": "The Ministry notice promulgates the 2022 revised national curriculum for elementary, middle and high school, including the high-school curriculum (별책 4) and its phased implementation through 2027."
+        },
+        {
+          "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105756&lev=0&m=020402&s=moe",
+          "title": "2027학년도 대학수학능력시험 시행기본계획 발표",
+          "publisher": "Ministry of Education (Republic of Korea)",
+          "kind": "awarding",
+          "evidence": "The Ministry announcement sets out the 2027 College Scholastic Ability Test (Suneung/CSAT) implementation plan and states that it is the national university-entrance examination taken by high-school graduates."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "MN": {
+      "current": ["https://meds.gov.mn/"],
+      "recommended": [
+        {
+          "url": "https://eec.mn/en?page_id=1428",
+          "title": "State Examination – eec.mn",
+          "publisher": "Educational Evaluation Center (Mongolia)",
+          "kind": "awarding",
+          "evidence": "The official Educational Evaluation Center page sets out graduation and state examinations by education level, including Basic grades VI–IX and Upper Secondary grades X–XII, with the upper-secondary state examination in Mongolian language/literature, mathematics, an elective and a foreign language."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "PH": {
+      "current": [
+        "https://www.deped.gov.ph/",
+        "https://www.deped.gov.ph/k-to-12/"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.deped.gov.ph/wp-content/uploads/2019/08/DO_s2019_021.pdf",
+          "title": "Policy Guidelines on the K to 12 Basic Education Program (DepEd Order No. 021, s. 2019)",
+          "publisher": "Department of Education (Philippines)",
+          "kind": "structure",
+          "evidence": "The DepEd order defines Key Stage 3 as Grades 7 to 10 (Junior High School) and Key Stage 4 as Grades 11 and 12 (Senior High School), and describes secondary education as four years of JHS plus two years of SHS."
+        },
+        {
+          "url": "https://www.deped.gov.ph/strengthened-shs-program",
+          "title": "Strengthened SHS Program | Department of Education",
+          "publisher": "Department of Education (Philippines)",
+          "kind": "curriculum",
+          "evidence": "The official DepEd page provides the Strengthened Senior High School curriculum guides and issuances for Grade 11–12, including the Grade 12 curriculum guides."
+        },
+        {
+          "url": "https://www.deped.gov.ph/wp-content/uploads/DM_s2024_016.pdf",
+          "title": "DepEd Memorandum No. 016, s. 2024 — 2024 Baseline System Assessment",
+          "publisher": "Department of Education (Philippines)",
+          "kind": "awarding",
+          "evidence": "The DepEd memorandum states that NATG12 is an exit assessment under the K to 12 national assessment framework and is administered to Grade 12 learners to determine whether they meet the Senior High School curriculum standards."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "PL": {
+      "current": ["https://www.gov.pl/web/edukacja"],
+      "recommended": [
+        {
+          "url": "https://cke.gov.pl/egzamin-osmoklasisty/o-egzaminie",
+          "title": "O egzaminie – CKE",
+          "publisher": "Centralna Komisja Egzaminacyjna (CKE)",
+          "kind": "awarding",
+          "evidence": "The CKE page states that the egzamin ósmoklasisty is taken by pupils in class VIII of primary school, is compulsory to complete school, and covers Polish, mathematics and a modern foreign language."
+        },
+        {
+          "url": "https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/o-egzaminie/",
+          "title": "O egzaminie – CKE",
+          "publisher": "Centralna Komisja Egzaminacyjna (CKE)",
+          "kind": "awarding",
+          "evidence": "The CKE page describes the matura under Formula 2023 for students completing the four-year liceum ogólnokształcące and sets out who may take the examination and how declarations are submitted."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    }
+  }
+}

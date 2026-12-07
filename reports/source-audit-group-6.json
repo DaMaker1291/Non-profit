@@ -1,0 +1,268 @@
+{
+  "group": 6,
+  "routes": {
+    "ES": {
+      "current": [
+        "https://www.educacionyfp.gob.es/"
+      ],
+      "recommended": [
+        {
+          "url": "https://educagob.educacionfpydeportes.gob.es/ensenanzas/secundaria/informacion-general/organizacion.html",
+          "title": "Organización de la Educación Secundaria Obligatoria (ESO)",
+          "publisher": "Ministerio de Educación, Formación Profesional y Deportes",
+          "kind": "curriculum",
+          "evidence": "The page states that the ESO comprises four academic courses and that completing it leads to the título de Graduado en Educación Secundaria Obligatoria."
+        },
+        {
+          "url": "https://educagob.educacionfpydeportes.gob.es/ensenanzas/bachillerato/informacion-general/organizacion.html",
+          "title": "Organización del Bachillerato",
+          "publisher": "Ministerio de Educación, Formación Profesional y Deportes",
+          "kind": "curriculum",
+          "evidence": "The page states that Bachillerato is organised in two academic years, normally ages 16–18, and lists its modalities and subjects."
+        },
+        {
+          "url": "https://www.educacionfpydeportes.gob.es/biblioteca-central/blog/2024/julio/nueva-prueba-acceso-universidad.html",
+          "title": "La nueva prueba de acceso a la universidad",
+          "publisher": "Ministerio de Educación, Formación Profesional y Deportes",
+          "kind": "awarding",
+          "evidence": "The Ministry page describes the EBAU/PAU university-access assessment and its basis in Real Decreto 534/2024."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "LK": {
+      "current": [
+        "https://moe.gov.lk/"
+      ],
+      "recommended": [
+        {
+          "url": "https://moe.gov.lk/wp-content/uploads/2026/10/Revised-National-Curriculum-Framework-for-General-Education-in-Sri-Lanka-English.pdf",
+          "title": "Revised National Curriculum Framework for General Education in Sri Lanka",
+          "publisher": "National Institute of Education / Ministry of Education, Sri Lanka",
+          "kind": "curriculum",
+          "evidence": "The framework sets out junior secondary Grades 6–9, senior secondary Phase I Grades 10–11 and Phase II Grades 12–13, and the GCE O/L and A/L progression."
+        },
+        {
+          "url": "https://moe.gov.lk/wp-content/uploads/2025/11/EnglishTransforming-General-Education-06-Oct-2025-1-Copy.pdf",
+          "title": "Transforming General Education in Sri Lanka",
+          "publisher": "Ministry of Education, Higher Education and Vocational Education, Sri Lanka",
+          "kind": "awarding",
+          "evidence": "The document states that the GCE Ordinary Level is taken at the end of Grade 11 and the GCE Advanced Level at the end of Grade 13."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "SY": {
+      "current": [
+        "https://moe.gov.sy/"
+      ],
+      "recommended": [],
+      "unread": true,
+      "reason": "The official services page is readable and names the basic/secondary certificate, but the curriculum platform class URL now returns HTTP 404 and the ministry general-education page cannot be read; no live official curriculum document was found, so the route must not be called researched."
+    },
+    "TR": {
+      "current": [
+        "https://www.meb.gov.tr/"
+      ],
+      "recommended": [
+        {
+          "url": "https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim",
+          "title": "Öğretim Programları - Türkiye Yüzyılı Maarif Modeli",
+          "publisher": "Millî Eğitim Bakanlığı",
+          "kind": "curriculum",
+          "evidence": "The official programme page covers the preparatory year and Grades 9–12 and links the secondary subject curricula."
+        },
+        {
+          "url": "https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik%20%285-8%29%20D%C3%96P.pdf",
+          "title": "Ortaokul Matematik Dersi Öğretim Programı (5, 6, 7 ve 8. Sınıflar)",
+          "publisher": "Millî Eğitim Bakanlığı",
+          "kind": "curriculum",
+          "evidence": "The official PDF is the middle-school mathematics curriculum for Grades 5–8."
+        },
+        {
+          "url": "https://tut.meb.gov.tr/meb_iys_dosyalar/2025_03/07084037_mebortaogretimkurumlariyonetmeligi.pdf",
+          "title": "Millî Eğitim Bakanlığı Ortaöğretim Kurumları Yönetmeliği",
+          "publisher": "Millî Eğitim Bakanlığı",
+          "kind": "structure",
+          "evidence": "The regulation states that secondary education institutions provide four years of education and sets out graduation and diploma rules."
+        },
+        {
+          "url": "https://www.osym.gov.tr/SinavGrubu/Index/2",
+          "title": "YKS : Yükseköğretim Kurumları Sınavı",
+          "publisher": "Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı (ÖSYM)",
+          "kind": "awarding",
+          "evidence": "The official ÖSYM page identifies YKS as the higher-education institutions examination used for university placement."
+        },
+        {
+          "url": "https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_08/6a72dd74c263a920303943_lgs_2026_yerlestirme_raporu_kamuoyu_0508.pdf",
+          "title": "2026 LGS İlk Yerleştirme Sonuç Raporu",
+          "publisher": "MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü",
+          "kind": "awarding",
+          "evidence": "The official 2026 LGS placement report documents the Liselere Geçiş Sistemi examination taken at the end of Grade 8."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "AE": {
+      "current": [
+        "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
+        "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
+        "https://www.moe.gov.ae/En/MediaCenter/News/Pages/MoE-announces-updated-educational-streams-for-Cycle-3-students-starting-from-Academic-Year-2025%E2%80%932026.aspx",
+        "https://web.khda.gov.ae/en/Educational-Consultation-for-Parents"
+      ],
+      "recommended": [
+        {
+          "url": "https://u.ae/en/information-and-services/education/school-education-k-12/stages-and-streams-of-school-education",
+          "title": "Stages and streams of school education",
+          "publisher": "UAE Government",
+          "kind": "structure",
+          "evidence": "The official page describes Cycle 3 as Grades 9–12 and states that completing it grants a high school certificate after 12 years of education."
+        },
+        {
+          "url": "https://u.ae/en/information-and-services/education/school-education-k-12/curricula-and-language-of-instruction-",
+          "title": "Curricula and language of instruction",
+          "publisher": "UAE Government",
+          "kind": "curriculum",
+          "evidence": "The official government page describes the school curricula and the language of instruction used in UAE schools."
+        },
+        {
+          "url": "https://www.moe.gov.ae/en/guides/Pages/guide-to-academic-certificate-equivalency-for-private-schools2024-2025.aspx",
+          "title": "Guide to Academic Certificate Equivalency for Private Schools (Academic Year 2024–2025)",
+          "publisher": "UAE Ministry of Education",
+          "kind": "awarding",
+          "evidence": "The Ministry guide states that students following the Ministry's curriculum take the Grade 12 general education certificate exam and receive the official General Secondary Certificate upon passing."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "GB": {
+      "current": [
+        "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+          "title": "GCSE mathematics",
+          "publisher": "Department for Education",
+          "kind": "curriculum",
+          "evidence": "The official GOV.UK publication sets out the GCSE mathematics subject content and assessment objectives."
+        },
+        {
+          "url": "https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics",
+          "title": "AS and A level maths",
+          "publisher": "Department for Education",
+          "kind": "curriculum",
+          "evidence": "The official GOV.UK publication sets out the AS and A level mathematics subject content, covering the A-Level stage."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "UZ": {
+      "current": [
+        "https://uzedu.uz/"
+      ],
+      "recommended": [
+        {
+          "url": "https://api-portal.gov.uz/uploads/9/2025/04/16/dbdbf4af-e05f-82e0-27b1-db3c23c88c6a_media_.pdf",
+          "title": "2025-2026-o‘quv yiliga mo‘ljallangan tayanch o‘quv reja",
+          "publisher": "O‘zbekiston Respublikasi Maktabgacha va maktab ta’limi vazirligi",
+          "kind": "curriculum",
+          "evidence": "The official curriculum plan gives weekly hours by subject for Grades 1–11 in general secondary schools."
+        },
+        {
+          "url": "https://api-portal.gov.uz/uploads/9/2026/04/16/86b4035d-0e4e-a916-90bf-150813039b2a_media_.pdf",
+          "title": "9- va 11-sinf o‘quvchilarining yakuniy davlat attestatsiya imtihonlari",
+          "publisher": "O‘zbekiston Respublikasi Maktabgacha va maktab ta’limi vazirligi",
+          "kind": "awarding",
+          "evidence": "The official document sets out the final state attestation examinations for Grade 9 and Grade 11 students."
+        },
+        {
+          "url": "https://my.uzbmb.uz/",
+          "title": "Bilim va malakalarni baholash agentligi",
+          "publisher": "Bilim va malakalarni baholash agentligi",
+          "kind": "awarding",
+          "evidence": "The official applicant portal lists higher and vocational education admission for 2026–2027 and diagnostic testing services."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "VN": {
+      "current": [
+        "https://moet.gov.vn/"
+      ],
+      "recommended": [
+        {
+          "url": "https://moet.gov.vn/upload/2007219/20250814/ddba4a78cfcdd6c1f6f6715b19777b51chuong-trinh-tong-the-ctgdpt-2018.pdf",
+          "title": "Chương trình giáo dục phổ thông — Chương trình tổng thể",
+          "publisher": "Bộ Giáo dục và Đào tạo",
+          "kind": "curriculum",
+          "evidence": "The official general education programme divides schooling into Grades 1–9 and the career-oriented Grades 10–12."
+        },
+        {
+          "url": "https://vqa.moet.gov.vn/uploads/news/2024_12/final-quy-che-thi-tot-nghiep-thpt.pdf",
+          "title": "Quy chế thi tốt nghiệp trung học phổ thông",
+          "publisher": "Bộ Giáo dục và Đào tạo",
+          "kind": "awarding",
+          "evidence": "The official regulation governs the upper-secondary graduation examination (thi tốt nghiệp THPT) from 2025."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "AU": {
+      "current": [
+        "https://www.australiancurriculum.edu.au/",
+        "https://www.acara.edu.au/",
+        "https://www.acara.edu.au/curriculum/senior-secondary",
+        "https://www.acaca.edu.au/senior-secondary-certificates"
+      ],
+      "recommended": [
+        {
+          "url": "https://www.australiancurriculum.edu.au/curriculum-information/understand-this-learning-area/mathematics",
+          "title": "Mathematics | V9 Australian Curriculum",
+          "publisher": "Australian Curriculum, Assessment and Reporting Authority (ACARA)",
+          "kind": "curriculum",
+          "evidence": "The official page states that the Australian Curriculum: Mathematics is studied in every year from Foundation to Year 10."
+        },
+        {
+          "url": "https://www.acara.edu.au/curriculum/senior-secondary",
+          "title": "Senior secondary curriculum",
+          "publisher": "Australian Curriculum, Assessment and Reporting Authority (ACARA)",
+          "kind": "curriculum",
+          "evidence": "ACARA states that it develops senior secondary content and achievement standards, while state and territory authorities structure and certify senior secondary courses."
+        },
+        {
+          "url": "https://www.acaca.edu.au/education/senior-secondary-certificates/",
+          "title": "Senior Secondary Certificates",
+          "publisher": "Australasian Curriculum, Assessment and Certification Authorities (ACACA)",
+          "kind": "awarding",
+          "evidence": "The official ACACA page states that senior secondary certificates of education (SSCEs) are developed and administered by the states and territories within the Australian Qualifications Framework."
+        }
+      ],
+      "unread": false,
+      "reason": ""
+    },
+    "UA": {
+      "current": [
+        "https://mon.gov.ua/"
+      ],
+      "recommended": [],
+      "unread": true,
+      "reason": "The Ministry of Education and Science site and its curriculum PDFs return HTTP 403 (Cloudflare); imzo.gov.ua is live but its general-secondary page returns 404. No readable official curriculum document was found, so the route must not be called researched."
+    },
+    "YE": {
+      "current": [
+        "https://moe.gov.ye/"
+      ],
+      "recommended": [],
+      "unread": true,
+      "reason": "moe.gov.ye times out. The live official moe-ye.net material found is a news announcement of a curriculum plan, not the curriculum document itself, and no readable official curriculum or awarding-body document was found."
+    }
+  }
+}
