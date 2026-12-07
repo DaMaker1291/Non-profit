@@ -77,6 +77,26 @@ const TOKENS = [
   "--prose-max",
 ];
 const IMAGE = /\.(png|jpe?g|webp|gif)$/i;
+/** The accessibility checks every screen review must name. The full list is in
+ *  docs/DESIGN_QUALITY.md §9; these three apply to every screen. */
+const ACCESSIBILITY = [
+  "keyboard", "focus-visible", "contrast", "labels", "reflow",
+  "reduced-motion", "touch-targets", "diagram-alternative",
+];
+const REQUIRED_ACCESSIBILITY = ["keyboard", "focus-visible", "contrast"];
+
+/** The filename stem a route's screenshots must use: `/` is `home`, and dynamic
+ *  segments drop their brackets (`/learn/[subject]` → `learn-subject`). */
+export function routeSlug(route) {
+  if (route === "/") return "home";
+  return route.replace(/^\//, "")
+    .replace(/\[([^\]]+)\]/g, "$1")
+    .replace(/\//g, "-")
+    .replace(/[^a-zA-Z0-9-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "")
+    .toLowerCase();
+}
 
 /** Every page route under `app/`, derived from the filesystem. Route groups
  *  (`(group)`) are not URL segments, and `_private` / `@slot` folders are not
@@ -304,6 +324,25 @@ export function checkTree(root, today = new Date().toISOString().slice(0, 10)) {
         if (unknown.length) {
           problems.push(`${route}: unknown interaction state(s) ${unknown.join(", ")} — use the list in docs/DESIGN_QUALITY.md §8`);
         }
+        if (!entry.states.includes("focus")) {
+          problems.push(`${route}: review must exercise the focus state`);
+        }
+        if (!entry.states.some((state) => state !== "default" && state !== "focus")) {
+          problems.push(`${route}: review must exercise at least one state beyond the initial and focus (empty, error, loading, disabled, offline, …)`);
+        }
+      }
+      const a11y = Array.isArray(entry.accessibility) ? entry.accessibility : [];
+      if (!a11y.length) {
+        problems.push(`${route}: claimed reviewed without recording its accessibility checks`);
+      } else {
+        const unknownA11y = a11y.filter((check) => !ACCESSIBILITY.includes(check));
+        if (unknownA11y.length) {
+          problems.push(`${route}: unknown accessibility check(s) ${unknownA11y.join(", ")} — use the list in docs/DESIGN_QUALITY.md §9`);
+        }
+        const missingA11y = REQUIRED_ACCESSIBILITY.filter((check) => !a11y.includes(check));
+        if (missingA11y.length) {
+          problems.push(`${route}: review must record ${missingA11y.join(", ")} — accessibility is part of the design review`);
+        }
       }
       const evidence = Array.isArray(entry.evidence) ? entry.evidence : [];
       if (!evidence.length) {
@@ -317,12 +356,13 @@ export function checkTree(root, today = new Date().toISOString().slice(0, 10)) {
           }
         }
         const images = evidence.filter((file) => typeof file === "string" && IMAGE.test(file));
-        const missingShots = VIEWPORTS.filter((width) => !images.some((file) =>
-          new RegExp(`(^|[^0-9])${width}([^0-9]|$)`).test(path.basename(file))));
+        const slug = routeSlug(route);
+        const stem = (file) => path.basename(file, path.extname(file)).toLowerCase();
+        const missingShots = VIEWPORTS.filter((width) => !images.some((file) => stem(file) === `${slug}-${width}`));
         if (missingShots.length) {
           problems.push(
             `${route}: no screenshot for ${missingShots.map((width) => `${width}px`).join(", ")} — ` +
-            "one existing image per claimed viewport, named <route>-<width>.png",
+            `one existing image per claimed viewport, named ${slug}-<width>.png`,
           );
         }
       }
@@ -363,6 +403,12 @@ export function checkTree(root, today = new Date().toISOString().slice(0, 10)) {
   }
 
   const unreviewed = pages.length - reviewed;
+  if (inventory.lastFullAudit !== null && unreviewed > 0) {
+    problems.push(
+      `${INVENTORY}: lastFullAudit ${inventory.lastFullAudit} claims a complete pass while ` +
+      `${unreviewed} route${unreviewed === 1 ? " is" : "s are"} unreviewed — a full audit means the whole inventory was walked`,
+    );
+  }
   if (Number.isInteger(ceiling)) {
     if (unreviewed > ceiling) {
       const listed = pages
@@ -488,11 +534,13 @@ function selfTest() {
     fs.writeFileSync(path.join(root, TOKEN_FILE), `:root {\n  ${declarations}\n}\n`);
   };
   const shots = VIEWPORTS.map((width) => `screenshots/design/home-${width}.png`);
+  const extraShots = VIEWPORTS.map((width) => `screenshots/design/extra-${width}.png`);
   const reviewed = {
     route: "/", file: "app/page.tsx", screen: "Home", surface: "public",
     grandfathered: false, status: "reviewed", reviewedAt: "2026-12-01",
     reviewedBy: "self-test", method: "browser", viewports: VIEWPORTS,
-    states: ["default", "focus", "empty"], evidence: shots,
+    states: ["default", "focus", "empty"],
+    accessibility: ["keyboard", "focus-visible", "contrast"], evidence: shots,
   };
   const unreviewed = (route, file, screen, surface = "learner") =>
     ({ route, file, screen, surface, grandfathered: true, status: "unreviewed" });
@@ -501,7 +549,7 @@ function selfTest() {
 
   try {
     fs.mkdirSync(path.join(root, "screenshots/design"), { recursive: true });
-    for (const shot of shots) fs.writeFileSync(path.join(root, shot), "fixture\n");
+    for (const shot of [...shots, ...extraShots]) fs.writeFileSync(path.join(root, shot), "fixture\n");
     writePage("app/page.tsx");
     writePage("app/extra/page.tsx");
     writeCss();
@@ -509,7 +557,7 @@ function selfTest() {
     const setInventory = (routes, ceiling, extra = {}) => writeInventory(root, {
       version: 1, standard: STANDARD, viewports: VIEWPORTS,
       unreviewedCeiling: ceiling, auditCadenceDays: 30,
-      lastFullAudit: "2026-12-01", firstAuditDueBy: "2027-01-06",
+      lastFullAudit: null, firstAuditDueBy: "2027-01-06",
       legacyRoutes: routes.filter((route) => route.grandfathered).map((route) => route.route),
       routes, ...extra,
     });
@@ -583,10 +631,17 @@ function selfTest() {
     result = checkTree(root, "2026-12-07");
     check(planted(result.problems, "no screenshot for 375px"), "one screenshot cannot stand for six viewports");
 
-    // 13. An overdue whole-application audit.
-    setInventory([reviewed, unreviewed("/extra", "app/extra/page.tsx", "Extra")], 1, { lastFullAudit: "2026-01-01" });
+    // 13. An overdue whole-application audit (all routes reviewed, so the date
+    // is allowed and only its age is in question).
+    const reviewedExtra = { ...reviewed, route: "/extra", file: "app/extra/page.tsx", screen: "Extra", evidence: extraShots };
+    setInventory([reviewed, reviewedExtra], 0, { lastFullAudit: "2026-01-01" });
     result = checkTree(root, "2026-12-07");
     check(planted(result.problems, "beyond the 30-day whole-application audit cadence"), "an overdue whole-app audit fails");
+
+    // 13b. A complete pass cannot be claimed while screens remain unreviewed.
+    setInventory([reviewed, unreviewed("/extra", "app/extra/page.tsx", "Extra")], 1, { lastFullAudit: "2026-12-07" });
+    result = checkTree(root, "2026-12-07");
+    check(planted(result.problems, "claims a complete pass"), "a full-audit date is refused while routes are unreviewed");
 
     // 14. A removed design token.
     setInventory([reviewed, unreviewed("/extra", "app/extra/page.tsx", "Extra")], 1);
@@ -644,7 +699,31 @@ function selfTest() {
     check(planted(result.problems, "no full-application design audit has been recorded by"),
       "a missed first whole-app audit deadline fails");
 
-    // 21–23. The ratchet decision: lower, no-op, refuse to rise.
+    // 21. A review without an accessibility record is not a review.
+    setInventory([{ ...reviewed, accessibility: [] }, unreviewed("/extra", "app/extra/page.tsx", "Extra")], 1);
+    result = checkTree(root, "2026-12-07");
+    check(planted(result.problems, "without recording its accessibility checks"),
+      "a review without accessibility checks fails");
+
+    // 22. Keyboard, focus and contrast are the minimum named checks.
+    setInventory([{ ...reviewed, accessibility: ["keyboard", "contrast"] },
+      unreviewed("/extra", "app/extra/page.tsx", "Extra")], 1);
+    result = checkTree(root, "2026-12-07");
+    check(planted(result.problems, "must record focus-visible"), "a review missing focus-visible fails");
+
+    // 23. A review must exercise focus and one state beyond it.
+    setInventory([{ ...reviewed, states: ["default", "focus"] },
+      unreviewed("/extra", "app/extra/page.tsx", "Extra")], 1);
+    result = checkTree(root, "2026-12-07");
+    check(planted(result.problems, "beyond the initial and focus"), "a review with only default and focus fails");
+
+    // 24. Evidence for another screen cannot certify this route.
+    setInventory([unreviewed("/", "app/page.tsx", "Home"),
+      { ...reviewed, route: "/extra", file: "app/extra/page.tsx", screen: "Extra", evidence: shots }], 1);
+    result = checkTree(root, "2026-12-07");
+    check(planted(result.problems, "named extra-<width>.png"), "evidence from another route cannot certify this one");
+
+    // 25–27. The ratchet decision: lower, no-op, refuse to rise.
     setInventory([reviewed, unreviewed("/extra", "app/extra/page.tsx", "Extra")], 1);
     check(tightenedCeiling(3, 1).ceiling === 1 && !tightenedCeiling(3, 1).error, "the ratchet lowers");
     check(tightenedCeiling(1, 1).ceiling === 1 && !tightenedCeiling(1, 1).error, "the ratchet is a no-op at the same count");

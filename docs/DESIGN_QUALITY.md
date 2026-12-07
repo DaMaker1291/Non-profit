@@ -96,7 +96,9 @@ nobody reviews.
   route is listed, or when a new route is left unreviewed.
 - **A claimed review must be backed by evidence.** `status: "reviewed"` requires
   `reviewedAt`, `reviewedBy`, `method: "browser"`, all six viewports, the
-  interaction states that were exercised, and one existing screenshot per
+  interaction states that were exercised (including `focus` and at least one
+  state beyond the initial one), the accessibility checks (`keyboard`,
+  `focus-visible` and `contrast` at minimum), and one existing screenshot per
   viewport under `screenshots/design/`. A claim without evidence fails the gate.
 - **The backlog is grandfathered; a new route is not.** The screens that
   existed when this mandate landed are `grandfathered: true` and are the honest
@@ -107,8 +109,11 @@ nobody reviews.
   unreviewed new screen through.
 - **One screenshot per viewport.** A claimed review names all six widths and
   points to six existing images under `screenshots/design/`, named
-  `<route>-<width>.png` (`.jpg` and `.webp` are accepted). A single desktop
-  screenshot does not evidence a phone layout.
+  `<route-slug>-<width>.png` (`.jpg` and `.webp` are accepted). The slug is the
+  route without its leading slash or brackets: `/dashboard` → `dashboard-320.png`,
+  `/learn/[subject]` → `learn-subject-320.png`, `/` → `home-320.png`. A single
+  desktop screenshot does not evidence a phone layout, and evidence named for
+  another screen cannot certify this one.
 - **The unreviewed ceiling is a ratchet.** `npm run verify:design -- --tighten`
   lowers `unreviewedCeiling` to the current count. Raising it is a deliberate
   edit whose diff is the review. A ceiling above the true count fails, so the
@@ -116,7 +121,9 @@ nobody reviews.
 - **The whole-application audit has state.** `lastFullAudit` records the last
   complete pass (or `null` before the first); `auditCadenceDays` is the maximum
   age; `firstAuditDueBy` is the deadline for the first pass and cannot be
-  extended silently. The gate fails when either deadline is missed.
+  extended silently. A non-null `lastFullAudit` is refused while any route is
+  unreviewed, because a complete pass means the whole inventory was walked. The
+  gate fails when either deadline is missed.
 
 A reviewed entry looks like this:
 
@@ -133,6 +140,7 @@ A reviewed entry looks like this:
   "method": "browser",
   "viewports": [320, 375, 430, 768, 1024, 1440],
   "states": ["default", "loading", "empty", "error", "focus"],
+  "accessibility": ["keyboard", "focus-visible", "contrast"],
   "evidence": [
     "screenshots/design/dashboard-320.png",
     "screenshots/design/dashboard-375.png",
