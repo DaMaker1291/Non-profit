@@ -256,7 +256,7 @@ export const MID_PHYSICS: Record<string, DeepGen> = {
         rate(background),
       ])),
       tags: [],
-      explanation: `Two corrections, in this order. First the detector's own background: ${gross} ÷ ${minutes} = ${num(grossRate, 2)} counts/min gross, and removing the ${background} counts/min background leaves ${num(net, 2)} counts/min from the source. Then the decay: ${elapsed} hours ÷ ${halfLife} hours = ${halvings} half-lives, so the rate is halved ${halvings} times: ${num(net, 2)} ÷ 2^${halvings} = ${correct}. Applying the decay to the gross rate (${num(grossRate / 2 ** halvings, 2)}) keeps the background in the answer, and stopping after the subtraction (${num(net, 2)}) reports the rate at the start rather than ${elapsed} hours later.`,
+      explanation: `Two corrections, in this order. First the detector's own background: ${gross} ÷ ${minutes} = ${num(grossRate, 2)} counts/min gross, and removing the ${background} counts/min background leaves ${num(net, 2)} counts/min from the source. Then the decay: ${elapsed} hours ÷ ${halfLife} hours = ${halvings} half-lives, so the rate is halved ${halvings} times: ${num(net, 2)} ÷ 2^${halvings} = ${correct}. Applying the decay to the gross rate (${rate(grossRate / 2 ** halvings)}) keeps the background in the answer, and stopping after the subtraction (${rate(net)}) reports the rate at the start rather than ${elapsed} hours later.`,
       difficulty: mid4(r),
     };
   },

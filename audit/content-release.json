@@ -1,6 +1,6 @@
 {
   "note": "Published content version. Regenerate with `node scripts/verify-content-release.mjs --write` AFTER reviewing what changed — never merely to make the gate pass.",
-  "fingerprint": "3002526223ea668a",
+  "fingerprint": "b4606e2dba313a9c",
   "curriculum": {
     "concepts": 136,
     "specifications": 92,
@@ -13,11 +13,11 @@
     "depth": 94,
     "drawsPerConcept": 3,
     "officialItems": 0,
-    "sample": "dbeecab7b8892757"
+    "sample": "c1c61a3ac024ff41"
   },
   "evidence": {
     "schemaVersion": 1,
     "projectionVersion": 2
   },
-  "reviewedAt": "2026-12-07T20:08:22.343Z"
+  "reviewedAt": "2026-12-07T20:27:48.908Z"
 }
