@@ -11,12 +11,12 @@ This closes the four engineering findings in `PILOT_READINESS_DECISION.md`. It d
 | Item | Value |
 |---|---|
 | Production URL | `https://non-profit-bay.vercel.app/` |
-| Final application commit | `17f1164` |
+| Final application commit | `0d38a5d` |
 | Content release fingerprint | `b4606e2dba313a9c` |
 | Store | Postgres, `durability: "durable"`, `writesPermitted: true` |
 | Health | `/api/health` reports the commit above; `/api/ready` reports `ready: true`, data reachable, config ok, content loaded |
 
-The commit is verified from the deployment's own `/api/health` and `/api/ready`, not from a local build. GitHub checks for the final commit are recorded in the final report; the release is not called fully verified until they complete.
+The application commit is verified from the deployment's own `/api/health` and `/api/ready`, not from a local build. All eight GitHub checks for that commit passed: accessibility, build, classroom-2, database, deploy, gates, production-check and publish. This document is a later evidence-only commit; it does not change the application.
 
 ## 1. Advanced science routing
 
@@ -115,10 +115,11 @@ The complete `/start` page was inspected in the 1440, 768 and segmented 320 capt
 | `npm run verify` | **5,135 passed, 0 failed** |
 | `npm run typecheck` | **0 errors** |
 | `npm run verify:routes` | **14 passed, 0 failed** |
-| `npm run verify:a11y` | **97 passed, 0 failed**, four consecutive runs |
-| Offline browser | **46 passed, 0 failed**, three consecutive runs |
+| `npm run verify:a11y` | **97 passed, 0 failed**, including the final post-fix run |
+| Offline browser | **47 passed, 0 failed**, two consecutive post-fix runs |
 | Offline authored assessment | **24 passed, 0 failed** |
 | Offline sync protocol | **32 passed, 0 failed** |
+| GitHub checks, `0d38a5d` | **8/8 success**, including classroom-2 and accessibility |
 | `npm run test:isolated -- --only ui` | **73 passed, 0 failed**, live store unchanged |
 | `npm run pilot:check` | **617 passed, 0 failed** |
 | `verify:content-release` | **4 passed, 0 failed**, fingerprint `b4606e2dba313a9c` |
