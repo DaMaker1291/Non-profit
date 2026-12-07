@@ -348,7 +348,7 @@ export const MID_BIOLOGY: Record<string, DeepGen> = {
         `${num(efficacy / 2, 1)}%`,
       ]),
       tags: [],
-      explanation: `Efficacy compares the two groups' ATTACK RATES, not the raw counts. Vaccinated: ${vaccinatedCases} ÷ ${vaccinated} = ${num(vaccinatedRate / 100, 3)} = ${vaccinatedRate}%. Unvaccinated: ${unvaccinatedCases} ÷ ${unvaccinated} = ${num(unvaccinatedRate / 100, 3)} = ${unvaccinatedRate}%. The vaccine reduced the rate from ${unvaccinatedRate}% to ${vaccinatedRate}%, a relative reduction of (${unvaccinatedRate} − ${vaccinatedRate}) ÷ ${unvaccinatedRate} = ${correct}. Reporting ${num(unvaccinatedRate - vaccinatedRate, 1)}% is the difference in percentage POINTS, which is not the same quantity: efficacy is the proportion of the unvaccinated group's cases that the vaccine prevented.`,
+      explanation: `Efficacy compares the two groups' ATTACK RATES, not the raw counts. Vaccinated: ${vaccinatedCases} ÷ ${vaccinated} = ${num(vaccinatedRate / 100, 3)} = ${vaccinatedRate}%. Unvaccinated: ${unvaccinatedCases} ÷ ${unvaccinated} = ${num(unvaccinatedRate / 100, 3)} = ${unvaccinatedRate}%. The vaccine reduced the rate from ${unvaccinatedRate}% to ${vaccinatedRate}%, a relative reduction of (${unvaccinatedRate} − ${vaccinatedRate}) ÷ ${unvaccinatedRate} = ${correct}. Reporting the unvaccinated rate (${unvaccinatedRate}%) or the vaccinated rate (${vaccinatedRate}%) is reporting an attack rate, not the efficacy; the difference in percentage points is not a relative reduction either. Efficacy is the proportion of the unvaccinated group's cases that the vaccine prevented.`,
       difficulty: mid4(r),
     };
   },

@@ -216,13 +216,18 @@ export const MID_PHYSICS: Record<string, DeepGen> = {
   radioactivity: (r) => {
     const gross = r.pick([600, 720, 900, 1200, 1500]);
     const minutes = r.pick([5, 10, 15, 20]);
-    const background = r.pick([10, 20, 30, 40]);
-    const net = gross / minutes - background;
+    const grossRate = gross / minutes;
+    // A source rate at or below zero is not a harder question, it is a broken
+    // premise: 600 counts in 20 minutes with a 30/min background gives a source
+    // rate of exactly zero, so the "decay" has nothing to act on and the key is
+    // 0.0 on every such draw. Keep at least 20 counts/min of source signal.
+    const backgrounds = [10, 20, 30, 40].filter((b) => b <= grossRate - 20);
+    const background = backgrounds.length ? r.pick(backgrounds) : 10;
+    const net = grossRate - background;
     const halfLife = r.pick([6, 8, 12, 24]);
     const halvings = r.pick([2, 3, 4]);
     const elapsed = halfLife * halvings;
     const remaining = net / 2 ** halvings;
-    const grossRate = gross / minutes;
     // Every OPTION is printed to one decimal place. Without that, a decimal key
     // is longer than the integer distractors on almost every draw, and the
     // length gate measured exactly that (50.8% longest-key, baseline 38.3%).

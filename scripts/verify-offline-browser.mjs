@@ -201,7 +201,13 @@ try {
   await p.waitFor(`return navigator.onLine === false;`, "the browser to report offline", 10000);
   let navError = null;
   try { await p.goto(url); } catch (e) { navError = e.message; }
+  // A RELOAD CAN START A FRESH WORKER TARGET. Cutting once before the reload
+  // covered only the workers then alive; a worker started by the navigation had
+  // a live network and could post the answer the walk was about to call queued.
+  // Re-apply after every navigation, before the first answer.
+  await offline(browser.send, true);
   await p.waitFor(`return !!document.querySelector("[data-offline-study]");`, "the cached lesson after an offline reload", 30000);
+  await offline(browser.send, true);
   check(navError === null, `the offline reload was served from the device (${navError ?? "no navigation error"})`);
   check((await p.allText()).includes("Working offline"), "the page says Working offline");
 
@@ -245,8 +251,13 @@ try {
   await q.waitFor(`return navigator.onLine === false;`, "the reopened browser to report offline", 10000);
   let reopenError = null;
   try { await q.goto(url); } catch (e) { reopenError = e.message; }
+  // The reopened browser has a fresh worker lifecycle. Re-apply the cut as soon
+  // as the navigation returns, then again after the cached page settles, so no
+  // worker spawned by this navigation is left online.
+  await offline(second.send, true);
   try {
     await q.waitFor(`return !!document.querySelector("[data-offline-study]");`, "the cached lesson after reopening the browser", 30000);
+    await offline(second.send, true);
   } catch (e) {
     const keys = await q.evaluate(`return { keys: Object.keys(localStorage), text: (document.body.innerText || "").replace(/\\n+/g, " · ").slice(0, 500) };`);
     console.error("    reopened profile storage:", JSON.stringify(keys));
@@ -340,7 +351,9 @@ try {
   await r.waitFor(`return navigator.onLine === false;`, "the third browser to report offline", 10000);
   let bRestartError = null;
   try { await r.goto(url); } catch (e) { bRestartError = e.message; }
+  await offline(third.send, true);
   await r.waitFor(`return !!document.querySelector("#offline-concept");`, "B's cached download chooser after a restart", 30000);
+  await offline(third.send, true);
   const bRestart = await r.evaluate(`return (() => {
     const keys = Object.keys(localStorage);
     const aKey = ${JSON.stringify(`openmind:sync-queue:${pupil.id}`)};
