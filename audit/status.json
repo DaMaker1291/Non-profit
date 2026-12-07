@@ -11,8 +11,8 @@
     "Content verification · Concepts independently re-derived from the prompt": 5,
     "Content verification · Concepts checked for structure only": 131,
     "Content verification · Concepts reviewed by a qualified person": 0,
-    "Assessment validity · Concepts with an option-length tell above the line": "60 of 136",
-    "Assessment validity · Best bank-wide length strategy": "25.2%",
+    "Assessment validity · Concepts with an option-length tell above the line": "59 of 136",
+    "Assessment validity · Best bank-wide length strategy": "25.1%",
     "Assessment validity · Course × subject rows audited for depth": 767,
     "Storage · Lock tables in lib/ and app/": 1,
     "Storage · Owners of where learning data lives": 1,
@@ -98,14 +98,14 @@
     {
       "section": "Assessment validity",
       "label": "Concepts with an option-length tell above the line",
-      "value": "60 of 136",
+      "value": "59 of 136",
       "source": "audit/options-gate.json",
       "note": "a learner who never reads the question should not beat chance"
     },
     {
       "section": "Assessment validity",
       "label": "Best bank-wide length strategy",
-      "value": "25.2%",
+      "value": "25.1%",
       "source": "audit/options-gate.json",
       "note": "chance is 25%"
     },

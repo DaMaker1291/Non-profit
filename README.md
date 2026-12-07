@@ -326,8 +326,8 @@ Runtime results are not listed here on purpose — a gate's last pass count is t
 |  | Concepts independently re-derived from the prompt | 5 | circle-area-arc, completing-square, fractions, mixture-problems, surds | `audit/verification-coverage.json` |
 |  | Concepts checked for structure only | 131 | an item no matcher recognises is an item nobody has verified | `audit/verification-coverage.json` |
 |  | Concepts reviewed by a qualified person | 0 | nobody has reviewed any item yet — the honest figure, and the one this project would most like to change | `audit/item-reviews.json` |
-| **Assessment validity** | Concepts with an option-length tell above the line | 60 of 136 | a learner who never reads the question should not beat chance | `audit/options-gate.json` |
-|  | Best bank-wide length strategy | 25.2% | chance is 25% | `audit/options-gate.json` |
+| **Assessment validity** | Concepts with an option-length tell above the line | 59 of 136 | a learner who never reads the question should not beat chance | `audit/options-gate.json` |
+|  | Best bank-wide length strategy | 25.1% | chance is 25% | `audit/options-gate.json` |
 |  | Course × subject rows audited for depth | 767 | 41 fall short of their course's target | `audit/content-coverage.json` |
 | **Storage** | Lock tables in lib/ and app/ | 1 | one, in lib/server/store.ts — two tables means two writers with no common serialisation point | `source scan` |
 |  | Owners of where learning data lives | 1 | one, in lib/server/store.ts; lib/env.ts reports the variable and resolves nothing, so it is exempt | `source scan` |
