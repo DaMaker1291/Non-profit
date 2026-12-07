@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { compileEngines } from "./compile-engines.mjs";
-import { launchChrome, pageFor, sleep } from "./browser.mjs";
+import { launchChrome, pageFor, setNetworkOffline, sleep } from "./browser.mjs";
 
 compileEngines();
 const require = createRequire(import.meta.url);
@@ -96,14 +96,17 @@ async function launch(profile, debugPort) {
   return { chrome, p: pageFor(chrome.send), requests, exceptions };
 }
 
+// The page and its service worker have separate CDP network stacks. Cutting
+// only the page leaves the worker free to deliver an "offline" answer; see
+// scripts/browser.mjs#setNetworkOffline.
+const sessionsBySend = new WeakMap();
 function offline(send, on) {
-  return send("Network.emulateNetworkConditions", {
-    offline: on,
-    latency: 0,
-    downloadThroughput: on ? 0 : -1,
-    uploadThroughput: on ? 0 : -1,
-    connectionType: on ? "none" : "wifi",
-  });
+  let sessions = sessionsBySend.get(send);
+  if (!sessions) {
+    sessions = new Map();
+    sessionsBySend.set(send, sessions);
+  }
+  return setNetworkOffline(send, on, sessions);
 }
 
 async function waitController(p, url) {
@@ -165,6 +168,14 @@ try {
   await offline(second.chrome.send, true);
   await q.goto(`${BASE}/offline/study?concept=photosynthesis`);
   await q.waitFor(`return !!document.querySelector("[data-offline-authored-assessment]");`, "the cached assessment after restart", 30000);
+  // The worker starts when the cached page loads, so it has no target to attach
+  // to until AFTER the navigation. Cut it now, before any submit, and prove the
+  // cut: a page-only disconnect leaves the worker free to deliver an answer
+  // that the test would then call "queued".
+  check(await waitController(q, `${BASE}/offline/study?concept=photosynthesis`), "a service worker controls the cached assessment");
+  const cut = await offline(second.chrome.send, true);
+  check(cut.serviceWorkers >= 1,
+    `the service worker's network is cut too (${cut.serviceWorkers} worker target${cut.serviceWorkers === 1 ? "" : "s"} offline)`);
   check(await q.evaluate(`return navigator.onLine === false;`) === true, "the browser really reports offline");
   for (let i = 0; i < gapItem.gaps.gaps.length; i += 1) {
     const gap = gapItem.gaps.gaps[i];

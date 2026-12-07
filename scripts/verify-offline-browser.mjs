@@ -26,7 +26,7 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { launchChrome, pageFor, sleep } from "./browser.mjs";
+import { launchChrome, pageFor, setNetworkOffline, sleep } from "./browser.mjs";
 
 const BASE = process.env.OFFLINE_BASE ?? "http://127.0.0.1:4174";
 const url = `${BASE}/offline/study?concept=fractions`;
@@ -133,14 +133,18 @@ async function awaitController(p) {
   return await p.evaluate(`return !!navigator.serviceWorker?.controller;`);
 }
 
+// EVERY CDP SESSION HAS ITS OWN NETWORK, and the service worker is one. A page
+// that reports offline can still have its fetch answered by a worker with a live
+// connection — that is the measured race this walk used to fail on. Keep the
+// attached worker sessions per browser so a reopen gets fresh ids.
+const sessionsBySend = new WeakMap();
 function offline(send, on) {
-  return send("Network.emulateNetworkConditions", {
-    offline: on,
-    latency: 0,
-    downloadThroughput: on ? 0 : -1,
-    uploadThroughput: on ? 0 : -1,
-    connectionType: on ? "none" : "wifi",
-  });
+  let sessions = sessionsBySend.get(send);
+  if (!sessions) {
+    sessions = new Map();
+    sessionsBySend.set(send, sessions);
+  }
+  return setNetworkOffline(send, on, sessions);
 }
 
 let browser = null;
@@ -191,7 +195,9 @@ try {
   check(control, "a production service worker controls the lesson page");
 
   section("The network is disabled; the browser is closed and reopened");
-  await offline(browser.send, true);
+  const cut = await offline(browser.send, true);
+  check(cut.serviceWorkers >= 1,
+    `the service worker's network is cut too (${cut.serviceWorkers} worker target${cut.serviceWorkers === 1 ? "" : "s"} offline, not only the page)`);
   await p.waitFor(`return navigator.onLine === false;`, "the browser to report offline", 10000);
   let navError = null;
   try { await p.goto(url); } catch (e) { navError = e.message; }

@@ -134,6 +134,11 @@ const REPAIRED = {
   // now carries a figure, the key's length rank varies via a shuffled
   // distractor pool, and the key no longer starts with a bare magnitude.
   "gravity-fields": 0.36,
+  // 2026-12 closure: the band-4 half-life item printed a decimal key against
+  // integer distractors, so the key was the longest option on 50.8% of served
+  // draws. Every option now carries one decimal place and three of seven
+  // misconceptions are served, which spreads the key's length rank.
+  radioactivity: 0.39, // 50.8% longest → 34.7% best of eight
 };
 
 // Every cue a learner can read off an option set without knowing the subject.

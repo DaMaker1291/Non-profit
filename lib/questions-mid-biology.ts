@@ -315,4 +315,41 @@ export const MID_BIOLOGY: Record<string, DeepGen> = {
       difficulty: midband(r),
     };
   },
+
+  // ── IMMUNE HEALTH ─────────────────────────────────────────────────────────
+  /** Band 4: two attack rates have to be computed from the table, then compared
+   *  as a relative reduction. The efficacy is not the share vaccinated, and it
+   *  is not the difference between the two counts. */
+  "immune-health": (r) => {
+    const vaccinated = r.pick([200, 400, 500, 800]);
+    const unvaccinated = r.pick([100, 200, 400]);
+    const vaccinatedRate = r.pick([2, 4, 5, 8]);
+    const unvaccinatedRate = r.pick([15, 20, 25, 30]);
+    const vaccinatedCases = (vaccinated * vaccinatedRate) / 100;
+    const unvaccinatedCases = (unvaccinated * unvaccinatedRate) / 100;
+    const efficacy = ((unvaccinatedRate - vaccinatedRate) / unvaccinatedRate) * 100;
+    const correct = `${num(efficacy, 1)}%`;
+    return {
+      prompt: `A vaccine trial recorded:\n· vaccinated group: ${vaccinated} people, ${vaccinatedCases} cases\n· unvaccinated group: ${unvaccinated} people, ${unvaccinatedCases} cases\n\nWhat is the vaccine's efficacy?`,
+      correct,
+      wrongs: distinct(correct, [
+        // The unvaccinated group's attack rate, quoted as the efficacy.
+        `${num(unvaccinatedRate, 1)}%`,
+        // The vaccinated group's attack rate.
+        `${num(vaccinatedRate, 1)}%`,
+        // The share of the vaccinated group who did NOT become cases.
+        `${num(100 - vaccinatedRate, 1)}%`,
+        // The share of the unvaccinated group who did NOT become cases.
+        `${num(100 - unvaccinatedRate, 1)}%`,
+        // The difference between the two attack rates in percentage points, not
+        // a relative reduction.
+        `${num(unvaccinatedRate - vaccinatedRate, 1)}%`,
+        // Half the efficacy, for the collapse case.
+        `${num(efficacy / 2, 1)}%`,
+      ]),
+      tags: [],
+      explanation: `Efficacy compares the two groups' ATTACK RATES, not the raw counts. Vaccinated: ${vaccinatedCases} ÷ ${vaccinated} = ${num(vaccinatedRate / 100, 3)} = ${vaccinatedRate}%. Unvaccinated: ${unvaccinatedCases} ÷ ${unvaccinated} = ${num(unvaccinatedRate / 100, 3)} = ${unvaccinatedRate}%. The vaccine reduced the rate from ${unvaccinatedRate}% to ${vaccinatedRate}%, a relative reduction of (${unvaccinatedRate} − ${vaccinatedRate}) ÷ ${unvaccinatedRate} = ${correct}. Reporting ${num(unvaccinatedRate - vaccinatedRate, 1)}% is the difference in percentage POINTS, which is not the same quantity: efficacy is the proportion of the unvaccinated group's cases that the vaccine prevented.`,
+      difficulty: mid4(r),
+    };
+  },
 };

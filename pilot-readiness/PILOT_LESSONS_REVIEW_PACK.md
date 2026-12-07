@@ -113,7 +113,7 @@ How many Year 10 students chose art?
 
 ### Objective
 
-Read 0.45 aloud as 45 hundredths, put a list of decimals in size order, and add or multiply two of them without losing the decimal point.
+Read 0.45 aloud as 45 hundredths, put a list of decimals in size order, multiply two of them without losing the point, and change a recurring decimal into a fraction.
 
 ### Intuition
 
@@ -125,7 +125,7 @@ Read the point as the word "and": 0.45 is 4 tenths and 5 hundredths, which is 45
 
 Comparing decimals is decided column by column, not by how long the number is. Write them with the same number of places — 0.5 becomes 0.50 — and compare from the left: the tenths decide it, and only if they tie do you look at the hundredths. That is why 0.09 is smaller than 0.1 despite 9 being bigger than 1: 0.09 has no tenths at all, and 0.1 has one.
 
-To add or subtract, put the points in a line — one number under the other with the points in the same column — fill any gaps with zeros, and add the columns exactly as you would whole numbers. 0.3 + 0.4 is three tenths plus four tenths: seven tenths, 0.7. The point is not written in because it was moved; it stays in the column it started in, which is why lining it up is the whole method.
+To add or subtract, put the points in a line — one number under the other with the points in the same column — fill any gaps with zeros, and add the columns exactly as you would whole numbers. 0.3 + 0.4 is three tenths plus four tenths: seven tenths, 0.7. The point stays in its column while you add; lining the points up is what makes each column mean tenths, hundredths or thousandths.
 
 Multiplying needs a different routine, because the columns no longer have to match. Multiply the digits as if the points were not there, then count the decimal places in BOTH factors and put that many back into the answer: 3 × 2 = 6, and 0.3 and 0.2 have one place each, so the answer needs two — 0.06. That count is not a trick; tenths times tenths really is hundredths, which is the same fact as 1/10 × 1/10 = 1/100.
 
@@ -133,15 +133,21 @@ A decimal is one quantity written in another notation, so converting costs nothi
 
 Multiplying or dividing by ten shifts the digits, not the quantity: 0.45 × 10 = 4.5 and 0.45 ÷ 10 = 0.045, with the point moving one place each time because every digit has moved one column. That is the one legitimate use of "move the point", and saying the operation out loud — "divide by ten" — keeps it attached to something true.
 
+Some divisions never reach a remainder of zero. 1 ÷ 3 gives 3 tenths and leaves 1, then the same 1 brings down a zero and gives another 3, forever: 0.333... . The ellipsis, or a dot over the 3, records a block that repeats without end, not a calculation that was left unfinished. 1/6 = 0.1666..., and 1/7 = 0.142857142857..., where the six-digit block 142857 cycles. Whether a fraction in simplest form terminates is decided by its denominator: a terminating decimal is a fraction over 10, 100, 1000, ..., and those denominators are built only from 2s and 5s. So 3/8 terminates (0.375), while 5/12 recurs (0.41666...) because 12 = 2² × 3 and no power of ten is divisible by 3.
+
+A repeating decimal can be turned back into a fraction by subtracting away its tail. For x = 0.272727..., multiply by 100 to move the point past one whole block: 100x = 27.272727... . Subtracting x removes the identical tails and leaves 99x = 27, so x = 27/99 = 3/11. If only part of the decimal repeats, shift by the length of the repeating section first: for 0.41666..., 100x = 41.666... and 10x = 4.1666..., so 90x = 37.5 and x = 5/12. The same argument shows 0.999... = 1: 10x = 9.999..., so 9x = 9. A decimal that repeats is still a rational number — going on forever does not mean having no fraction.
+
 ### Traps
 
 - **"0.45 is bigger than 0.5, because 45 is bigger than 5."** Comparing the digits as if the point were not there ignores the column each one is in. Give both numbers the same number of places — 0.50 against 0.45 — and the tenths decide: five tenths beat four tenths. A longer decimal is not a bigger amount; 0.09 is smaller than 0.1.
 - **"0.3 × 0.2 = 0.6."** That is 0.3 × 2 — the point moved one place when the two factors had two decimal places between them. 3 × 2 = 6, so two places back gives 0.06. The check that catches it: multiplying two numbers smaller than 1 must give an answer smaller than either of them, and 0.6 is bigger than 0.3.
 - **"0.3 + 0.4 = 7, because 3 + 4 = 7."** Dropping the points multiplied both numbers by ten, so the answer is ten times too big. Three tenths plus four tenths is seven tenths, 0.7. Write the numbers one under the other with the points in a column: the digits you are adding are then the ones in the same place value.
+- **"0.999... is less than 1, because it starts with 0 and never gets there."** The notation names one number, not a process that stops just short. Let x = 0.999...; then 10x = 9.999..., and subtracting gives 9x = 9, so x = 1. There is no number between them. The 0 before the point describes the first digit, not a value below 1.
+- **"0.333... is only an approximation of 1/3."** The ellipsis means the 3s continue without end, which is exactly 1/3. Dividing 1 by 3 leaves remainder 1 at every step, so the digit 3 repeats forever. Rounding to 0.33 would be an approximation, but the recurring decimal is exact.
 
 ### Where it is used next
 
-Percentages (0.45 is 45%), measurement to a stated precision, ratio and standard form all read decimals, and rounding an answer to one decimal place is a judgement about which column the question cares about.
+Percentages (0.45 is 45%), measurement to a stated precision, ratio and standard form all read decimals, and rounding an answer to one decimal place is a judgement about which column the question cares about. Recurring decimals also decide whether a fraction can be written exactly as a terminating decimal, which matters in measurement and in algebra.
 
 ### Questions for the reviewer to check
 
@@ -178,7 +184,7 @@ Percentages (0.45 is 45%), measurement to a stated precision, ratio and standard
 
 ### Objective
 
-Read, compare and calculate with numbers below zero — and know which way the answer goes.
+Read, compare and calculate with numbers below zero, including negative fractions, and know which way the answer goes.
 
 ### Intuition
 
@@ -198,15 +204,21 @@ Multiplying is repeated addition, so signs follow the moves. (−3) × 4 is four
 
 Comparing catches people out because the line runs the other way from the numbers: −2 is greater than −5, even though 5 is greater than 2. Rightwards is larger. That single fact is also why an inequality flips sign the moment you multiply or divide by a negative.
 
+A fraction can sit below zero on the same line. −2/3 is two thirds of a step to the left, and −3/4 is three quarters of a step to the left. Write both over 12: −8/12 and −9/12. Since −9/12 is further left, −3/4 is smaller. The negative sign changes the side of zero, not the way fractions are compared.
+
+The four operations keep the same sign rules. Find a common denominator before adding or subtracting: −2/3 + 1/4 = −8/12 + 3/12 = −5/12. For multiplication and division, decide the sign first and then work with the sizes: −3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8. Dividing by a fraction multiplies by its reciprocal, and one negative value makes the quotient negative.
+
 ### Traps
 
 - **Turning 5 − (−3) into 5 − 3 = 2.** The minus in front acts on a value that is already negative; it does not cancel the subtraction. On the line, subtracting a leftward move of three has to take you further right, and 5 + 3 = 8 is the only value for which 8 + (−3) comes back to 5.
 - **Saying −8 is bigger than −3 because 8 is bigger than 3.** Distance from zero is not size. −3 sits three steps to the RIGHT of −8, and rightwards is larger, so −3 > −8. Learners who reorder numbers this way later read inequalities backwards, which is why this one is worth fixing now.
 - **Working out (−2) × (−3) as −6.** Both signs reverse the direction, so the result points back to the positive side. Test it against the rule you already trust: (−2) × 3 = −6, so (−2) × (−3) must be the opposite of that, which is 6.
+- **Working out −2/3 + 1/4 as −1/7 by adding the tops and the bottoms.** Thirds and quarters are different-sized pieces, so their numerators cannot be added directly. Rewrite both over 12 first: −8/12 + 3/12 = −5/12. Adding the denominators invents a unit that neither fraction uses.
+- **Changing −3/4 ÷ 2/5 into −3/4 × 2/5.** Dividing by two fifths asks how many two-fifths fit, so the second fraction is inverted: −3/4 × 5/2 = −15/8. Multiplying by 2/5 instead would make the result smaller and would reverse the operation.
 
 ### Where it is used next
 
-Coordinates, gradients and inequalities all stand on this: a point below the axis, a line falling to the right, or any inequality you multiply by −1.
+Coordinates, gradients and inequalities all stand on this: a point below the axis, a line falling to the right, or any inequality you multiply by −1. Negative fractions carry the same reading into ratio, probability and algebraic fractions.
 
 ### Questions for the reviewer to check
 
@@ -248,6 +260,10 @@ Evaluate any arithmetic expression the way the rest of the world does, and expla
 ### Intuition
 
 3 + 4 × 2 is 11, not 14 — and the reason is not that 11 is the more pleasing answer. Multiplication is repeated addition, so 4 × 2 is a single quantity: eight. The expression reads "three, plus the object eight". It never says "three plus four, and then double it".
+
+### Figure
+
+Kind: `flow`. BIDMAS is an order, not a list: the same expression gives 19 when the index is evaluated first, multiplied next and added last. Changing that order gives a different answer, which is why the sequence is drawn left to right down the page.
 
 ### The idea
 
@@ -451,26 +467,26 @@ A ball thrown upwards is at 6 metres on the way up and again on the way down. "W
 
 ### Figure
 
-Kind: `axes`. y = x² − 5x + 6 drawn from its own coefficients: it crosses the horizontal axis at 2 and 3, the two roots the factorising gives, and it turns on the dashed line exactly halfway between them. A pair of answers with no such crossing is a pair the algebra got wrong.
+Kind: `axes`. y = x² + 5x + 6 drawn from its own coefficients: it crosses the horizontal axis at −2 and −3, the two roots the factorising gives, and it turns on the dashed line exactly halfway between them. A pair of answers with no such crossing is a pair the algebra got wrong.
 
 ### The idea
 
-Put it in standard form first: everything on one side, zero on the other. x² − 5x = −6 becomes x² − 5x + 6 = 0. Factorising only works against zero, because the whole method rests on a product being zero — so this rearrangement is the first step, not tidying up.
+Put it in standard form first: everything on one side, zero on the other. x² + 5x = −6 becomes x² + 5x + 6 = 0. Factorising only works against zero, because the whole method rests on a product being zero — so this rearrangement is the first step, not tidying up.
 
-Factorising is a search with two clues: two numbers that multiply to the constant (+6) and add to the coefficient of x (−5). Here −2 and −3, so (x − 2)(x − 3) = 0. Check by expanding — that is the one habit that catches a wrong pair before it becomes a wrong answer.
+Factorising is a search with two clues: two numbers that multiply to the constant (+6) and add to the coefficient of x (+5). Here +2 and +3, so (x + 2)(x + 3) = 0. Check by expanding — that is the one habit that catches a wrong pair before it becomes a wrong answer.
 
-The zero product rule finishes it: if two things multiply to zero, at least one of them is zero. So x − 2 = 0 or x − 3 = 0, giving x = 2 or x = 3. Both are solutions; the equation is satisfied by either, not by both at once.
+The zero product rule finishes it: if two things multiply to zero, at least one of them is zero. So x + 2 = 0 or x + 3 = 0, giving x = −2 or x = −3. Both are solutions; the equation is satisfied by either, not by both at once.
 
 When no pair of whole numbers fits, the formula does the same job without guessing: x = (−b ± √(b² − 4ac)) ÷ 2a, with a, b and c read off standard form INCLUDING their signs. It is not a different method — it is the same equation solved by completing the square once and for all, which is why it never fails.
 
 The discriminant b² − 4ac decides how many answers to expect before you compute anything: positive gives two real roots, zero gives one repeated root (the curve just touches the axis), negative gives none (the curve never reaches it). Negative is an answer about the curve, not a mistake in the arithmetic.
 
-The two roots are where the parabola crosses the x-axis, and the turning point sits exactly halfway between them. So a sketch is a check on the algebra: if your answers are 2 and 3, the curve must cross at 2 and 3 and turn at 2.5 — an answer of 2 and 8 for a curve whose sketch crosses close together means the factorising went wrong.
+The two roots are where the parabola crosses the x-axis, and the turning point sits exactly halfway between them. So a sketch is a check on the algebra: if your answers are −2 and −3, the curve must cross at −2 and −3 and turn at −2.5 — an answer of 2 and 8 for a curve whose sketch crosses close together means the factorising went wrong.
 
 ### Traps
 
 - **Solving x² = 3x by dividing both sides by x.** Dividing by x throws away the case x = 0, and x = 0 really is a solution. Move everything to one side and factorise instead: x² − 3x = 0, so x(x − 3) = 0, giving x = 0 or x = 3. Do not divide by a variable unless you have first checked that it cannot be zero; factorise it out instead.
-- **Reading (x − 2)(x − 3) = 0 as x = −2 or x = −3.** Each bracket is set to zero and solved, which reverses its sign: x − 2 = 0 gives x = +2. Substituting back settles it in seconds — putting x = 2 into the original makes the first bracket zero, which is exactly what the equation claims.
+- **Reading (x + 2)(x + 3) = 0 as x = +2 or x = +3.** Each bracket is set to zero and solved, which reverses its sign: x + 2 = 0 gives x = −2. Substituting back settles it in seconds — putting x = −2 into the original makes the first bracket zero, which is exactly what the equation claims.
 - **Using the formula with c taken as positive from 2x² + 3x − 5.** The signs belong to the terms: a = 2, b = 3, c = −5. Dropping the minus changes the discriminant from 9 + 40 = 49 to 9 − 40 = −31 and turns two real roots into none — a wrong answer that looks like a legitimate "no solutions" conclusion.
 - **Reporting a negative discriminant as an error.** It is information: the parabola sits entirely above or below the axis, so there is no real x making the expression zero. Say so, and support it with the sign of a — that is a complete answer, not a failed one.
 

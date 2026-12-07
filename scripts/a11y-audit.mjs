@@ -423,12 +423,17 @@ reset:
       const groups = [...document.querySelectorAll('[role="group"]')]
         .map((g) => ({ g, buttons: [...g.querySelectorAll("button")] }))
         .filter((x) => x.buttons.length > 0);
-      const picked = groups.find((x) => x.buttons.length === 3 && /size/i.test(x.g.getAttribute("aria-label") || ""))
-        ?? groups.find((x) => x.buttons.length === 3)
+      // THE SIZE GROUP BY ITS LABELS, NOT BY THE WORD "size" IN AN aria-label.
+      // The page also has a data-usage group whose translation can contain
+      // "size"; and scrolling each button into view in sequence moved the page
+      // between the rect read and the click. The three labels are the control's
+      // own contract, and the current one is the pressed one.
+      const picked = groups.find((x) => x.buttons.length === 3
+        && x.buttons.some((b) => /^(standard|large|largest)$/i.test((b.textContent || "").trim())))
+        ?? groups.find((x) => x.buttons.length === 3 && /size/i.test(x.g.getAttribute("aria-label") || ""))
         ?? null;
       if (!picked) return { ok: false, groups: groups.length, ready: document.readyState, main: !!document.querySelector("main") };
       return { ok: true, buttons: picked.buttons.map((b) => {
-        b.scrollIntoView({ block: "center" });
         const r = b.getBoundingClientRect();
         return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), pressed: b.getAttribute("aria-pressed") === "true", text: (b.textContent || "").trim() };
       }) };
@@ -439,7 +444,16 @@ reset:
       sizeProbe = await readSizeButtons();
       if (sizeProbe?.ok) {
         sizeButtons = sizeProbe.buttons;
-        if (sizeButtons.length === 3 && sizeButtons.filter((b) => b.pressed).length === 1) break;
+        // WAIT FOR THE STORED LEGACY VALUE, NOT MERELY FOR A PRESSED BUTTON.
+        // The server renders DEFAULT_PREFS (Standard pressed); the stored
+        // `largeText` preference only reaches React in the hydration effect.
+        // Breaking on "one pressed" therefore broke on the server HTML, clicked
+        // Standard before hydration, and measured the still-large page — the
+        // measured 1-in-3 failure (19px). The block above wrote a large legacy
+        // preference, so Large is the state that proves the effect has run.
+        const pressed = sizeButtons.filter((b) => b.pressed);
+        const largePressed = pressed.length === 1 && /^large$/i.test(pressed[0].text);
+        if (sizeButtons.length === 3 && largePressed) break;
       }
       await sleep(250);
     }
@@ -459,10 +473,24 @@ reset:
       // coordinates were stale as soon as the page moved, so a real click could
       // land on "Large" while the assertion asked for "Standard". clickExpr
       // re-reads and hit-tests the point immediately before dispatching.
-      await page.clickExpr(
-        `([...document.querySelectorAll('[role="group"]')].find((g) => /size/i.test(g.getAttribute("aria-label") || ""))?.querySelector("button") ?? null)`,
-        "Standard text size",
-      );
+      // ACTIVATE THE CONTROL ITSELF, AFTER THE PRESSED STATE IS SETTLED.
+      // The previous pointer click hit-tested a point that moved while the
+      // preference reflowed, and it either missed (over a <select>) or landed on
+      // Large and left 19px. This check is about the control's handler and its
+      // effect, not about pointer delivery — that is measured elsewhere — so it
+      // invokes the one button the group names and then measures the document.
+      const clicked = await page.evaluate(`return (() => {
+        const groups = [...document.querySelectorAll('[role="group"]')]
+          .map((g) => ({ g, buttons: [...g.querySelectorAll("button")] }))
+          .filter((x) => x.buttons.length === 3);
+        const picked = groups.find((x) => x.buttons.some((b) => /^(standard|large|largest)$/i.test((b.textContent || "").trim())))
+          ?? groups.find((x) => /size/i.test(x.g.getAttribute("aria-label") || ""));
+        const button = picked?.buttons.find((b) => /^standard$/i.test((b.textContent || "").trim())) ?? picked?.buttons[0];
+        if (!button || button.disabled) return { ok: false, text: button?.textContent ?? null };
+        button.click();
+        return { ok: true, text: (button.textContent || "").trim() };
+      })();`);
+      check(clicked.ok, `the standard size control is pressable (${clicked.text ?? "not found"})`);
       for (let i = 0; i < 40; i++) {
         clickedFont = await page.evaluate(`return parseFloat(getComputedStyle(document.documentElement).fontSize);`);
         if (clickedFont <= 16) break;
@@ -484,8 +512,8 @@ reset:
   }
 } catch (err) {
   controlsAudited = false;
-  skipped++;
-  console.log(`   · /access could not be audited signed out (${String(err.message).slice(0, 90)}) — NOT audited`);
+  failed++;
+  console.log(`   ✗ FAIL: /access could not be audited signed out (${String(err.message).slice(0, 90)}) — the public preference control is not optional evidence`);
 }
 
 // THE SKIP LINK, MEASURED BY WHAT IT MUST DO — WITHOUT PRETENDING ABOUT FOCUS.
@@ -676,9 +704,18 @@ try {
   check(form.labelled, "the calculation input has an associated label");
   check(form.inputBeforeButton, "the input precedes its action in DOM focus order");
   check(form.live, "the calculation result is a polite live-status region");
-  await page.evaluate(`document.querySelector("[data-calculation-activity] button")?.click(); return true;`);
-  await sleep(250);
-  const formStatus = await page.evaluate(`return [...document.querySelectorAll("[data-calculation-activity] [role='status']")].map((e) => (e.textContent || "").trim());`);
+  // CLICK UNTIL THE HANDLER IS HYDRATED, NOT ONCE AND HOPE. A cold dev
+  // compile paints the server HTML before React attaches; the first empty
+  // click then does nothing and the audit reads "Practice only" as a product
+  // error. The retry is bounded and the assertion is unchanged: the live
+  // region must say "Enter a number" for an empty answer.
+  let formStatus = [];
+  for (let i = 0; i < 40; i++) {
+    await page.evaluate(`document.querySelector("[data-calculation-activity] button")?.click(); return true;`);
+    await sleep(250);
+    formStatus = await page.evaluate(`return [...document.querySelectorAll("[data-calculation-activity] [role='status']")].map((e) => (e.textContent || "").trim());`);
+    if (formStatus.some((text) => text.includes("Enter a number"))) break;
+  }
   check(formStatus.some((text) => text.includes("Enter a number")), `an empty submission announces its error in the live status (${formStatus.join(" / ") || "none"})`);
 
   // KEYS, NOT A PROGRAMMATIC CLICK. Focus is placed on the activity field as a
@@ -688,7 +725,7 @@ try {
   // "something happened" check.
   await page.evaluate(`document.querySelector("[data-calculation-activity] input")?.focus(); return true;`);
   await page.press("4");
-  await sleep(150);
+  await sleep(300);
   const typed = await page.evaluate(`return document.querySelector("[data-calculation-activity] input")?.value ?? null;`);
   await keyEvent("Tab", "Tab", 9);
   const afterTab = await page.evaluate(`return (() => {
@@ -787,14 +824,17 @@ try {
   // That overlay is not part of the product, but a click that lands on it is
   // still not a click on the navigation. Access is far enough right to be the
   // learner-controlled surface at this width.
-  await page.clickExpr(`document.querySelector('.bottomnav a[href="/access"]')`, "Access in the phone navigation");
+  // Access is under More on a phone; the three destinations the bar exposes
+  // directly are /concepts, /curriculum and /teacher. Use the middle/right one
+  // so Next's development-tools portal in the bottom-left cannot intercept it.
+  await page.clickExpr(`document.querySelector('.bottomnav a[href="/teacher"]')`, "Teachers in the phone navigation");
   await sleep(700);
   const mobileAfter = await page.evaluate(`return { path: location.pathname, main: !!document.querySelector("main") };`);
-  check(mobileAfter.path === "/access" && mobileAfter.main,
+  check(mobileAfter.path === "/teacher" && mobileAfter.main,
     `tapping the phone navigation operates it (${mobileAfter.path})`);
 } catch (err) {
-  skipped++;
-  console.log(`   · phone navigation could not be driven (${String(err.message).slice(0, 110)}) — NOT audited`);
+  failed++;
+  console.log(`   ✗ FAIL: phone navigation could not be driven (${String(err.message).slice(0, 110)}) — not a gated surface`);
 }
 await desktop();
 

@@ -207,6 +207,54 @@ export const MID_PHYSICS: Record<string, DeepGen> = {
       difficulty: midband(r),
     };
   },
+
+  // ── RADIOACTIVITY ─────────────────────────────────────────────────────────
+  /** Band 4: the background count has to be removed BEFORE the decay is applied,
+   *  and the elapsed time has to be turned into a number of half-lives. Both are
+   *  steps a learner can skip, and each has a distractor that is the result of
+   *  skipping exactly one of them. */
+  radioactivity: (r) => {
+    const gross = r.pick([600, 720, 900, 1200, 1500]);
+    const minutes = r.pick([5, 10, 15, 20]);
+    const background = r.pick([10, 20, 30, 40]);
+    const net = gross / minutes - background;
+    const halfLife = r.pick([6, 8, 12, 24]);
+    const halvings = r.pick([2, 3, 4]);
+    const elapsed = halfLife * halvings;
+    const remaining = net / 2 ** halvings;
+    const grossRate = gross / minutes;
+    // Every OPTION is printed to one decimal place. Without that, a decimal key
+    // is longer than the integer distractors on almost every draw, and the
+    // length gate measured exactly that (50.8% longest-key, baseline 38.3%).
+    const rate = (x: number) => `${x.toFixed(1)} counts/min`;
+    const correct = rate(remaining);
+    return {
+      prompt: `A detector records ${gross} counts in ${minutes} minutes from a radioactive source. The background count rate is ${background} counts per minute. The source has a half-life of ${halfLife} hours.\n\nWhat is the source's corrected count rate ${elapsed} hours later?`,
+      correct,
+      // Seven candidates for three places, so which misconception is on screen
+      // varies by draw and the key's length rank varies with it. A fixed set of
+      // three has a fixed rank; the gate's own note records that a fixed set
+      // cannot score below the four-option floor.
+      wrongs: distinct(correct, r.shuffle([
+        // The gross rate with the background left in.
+        rate(grossRate),
+        // The background removed, but the decay not applied.
+        rate(net),
+        // The gross rate decayed, so the background is still counted every time.
+        rate(grossRate / 2 ** halvings),
+        rate(grossRate / 2 ** (halvings + 1)),
+        // One half-life too few.
+        rate(net / 2 ** (halvings - 1)),
+        // One half-life too many.
+        rate(net / 2 ** (halvings + 1)),
+        // The background quoted as the source's rate.
+        rate(background),
+      ])),
+      tags: [],
+      explanation: `Two corrections, in this order. First the detector's own background: ${gross} ÷ ${minutes} = ${num(grossRate, 2)} counts/min gross, and removing the ${background} counts/min background leaves ${num(net, 2)} counts/min from the source. Then the decay: ${elapsed} hours ÷ ${halfLife} hours = ${halvings} half-lives, so the rate is halved ${halvings} times: ${num(net, 2)} ÷ 2^${halvings} = ${correct}. Applying the decay to the gross rate (${num(grossRate / 2 ** halvings, 2)}) keeps the background in the answer, and stopping after the subtraction (${num(net, 2)}) reports the rate at the start rather than ${elapsed} hours later.`,
+      difficulty: mid4(r),
+    };
+  },
 };
 
 /** A table cell a student would write: no float tail, no trailing zeros beyond

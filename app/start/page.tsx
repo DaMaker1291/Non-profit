@@ -60,7 +60,7 @@ export default function StartPage() {
   const firstConcept = first ? getConcept(first.conceptId) : null;
 
   return (
-    <main className="page-shell" style={{ maxWidth: 980 }} lang="en" dir="ltr">
+    <main className="container" style={{ maxWidth: 980 }} lang="en" dir="ltr">
       <JsonLd data={BREADCRUMB} />
       <JsonLd data={{
         "@context": "https://schema.org",

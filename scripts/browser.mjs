@@ -60,7 +60,10 @@ export function client(ws, onEvent) {
     if (m.error) reject(new Error(`${m.error.message ?? "cdp error"}`));
     else resolve(m.result);
   });
-  return (method, params = {}) =>
+  /** `sessionId` is for a target attached through Target.attachToTarget — the
+   *  service worker is a separate CDP target, and network emulation applied only
+   *  to the page does not stop a service-worker fetch. */
+  return (method, params = {}, sessionId = undefined) =>
     new Promise((resolve, reject) => {
       const id = ++seq;
       // A dropped CDP response must surface as a named timeout, not a walk that
@@ -78,8 +81,62 @@ export function client(ws, onEvent) {
         reject(new Error(`CDP ${method} did not answer within 20s${expr}`));
       }, 20000);
       pending.set(id, { resolve, reject, timer });
-      ws.send(JSON.stringify({ id, method, params }));
+      ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
     });
+}
+
+/**
+ * CUT THE NETWORK FOR THE PAGE **AND ITS SERVICE WORKER**.
+ *
+ * `Network.emulateNetworkConditions` applies to one CDP target. A page fetch
+ * that the service worker handles can therefore succeed while the page believes
+ * it is offline; measured in the offline walk: the answer was queued in the UI
+ * and already on the server, and the queue was empty at hand-back. The walk's
+ * premise was true of the page and false of the worker.
+ *
+ * Attach to every `service_worker` target and apply the same condition there.
+ * Held in a per-caller Map because the sessions die with the browser and a
+ * reopened browser needs fresh ones. New workers that appear after a re-open
+ * are attached on the next call; call this again after a navigation if a worker
+ * has started.
+ */
+export async function setNetworkOffline(send, offline, sessions = new Map()) {
+  const params = {
+    offline,
+    latency: 0,
+    downloadThroughput: offline ? 0 : -1,
+    uploadThroughput: offline ? 0 : -1,
+    connectionType: offline ? "none" : "wifi",
+  };
+  await send("Network.emulateNetworkConditions", params);
+  let targets = [];
+  try {
+    targets = (await send("Target.getTargets"))?.targetInfos ?? [];
+  } catch {
+    // A browser without the Target domain can still offline the page; say so by
+    // returning what was actually applied rather than pretending the worker was
+    // covered.
+    return { page: true, serviceWorkers: 0 };
+  }
+  let covered = 0;
+  for (const target of targets) {
+    if (target.type !== "service_worker") continue;
+    let sessionId = sessions.get(target.targetId);
+    if (!sessionId) {
+      try {
+        const attached = await send("Target.attachToTarget", { targetId: target.targetId, flatten: true });
+        sessionId = attached?.sessionId;
+        if (!sessionId) continue;
+        sessions.set(target.targetId, sessionId);
+        await send("Network.enable", {}, sessionId);
+      } catch {
+        continue;
+      }
+    }
+    await send("Network.emulateNetworkConditions", params, sessionId);
+    covered += 1;
+  }
+  return { page: true, serviceWorkers: covered };
 }
 
 /**

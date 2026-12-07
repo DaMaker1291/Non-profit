@@ -178,6 +178,10 @@ jobs:
       # `node scripts/test-isolation.mjs --init` prints.
       OPENMIND_TEST_PORT: "4180"
       OPENMIND_BASE: http://127.0.0.1:4180
+      # The access audit has its own base variable. It is deliberately not
+      # inferred from OPENMIND_BASE: this job runs BOTH the UI walk and this
+      # audit, and a silent fallback to port 4173 would audit nothing in CI.
+      A11Y_BASE: http://127.0.0.1:4180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -214,10 +218,20 @@ jobs:
           done
           curl -sf -o /dev/null http://localhost:4180/
 
-      - name: Accessibility / UI walk
+      # These are TWO different gates, and the distinction is the point.
+      # `verify:ui` walks the product's screens; `verify:a11y` measures names,
+      # labels, alt text, landmarks, contrast, reflow, reduced motion and the
+      # keyboard path on the public surfaces. Running only the first is not
+      # accessibility coverage, and the report must never say it is.
+      - name: UI walk
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: npm run verify:ui
+
+      - name: Accessibility audit
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run verify:a11y
 
       - name: Server log on failure
         if: failure()

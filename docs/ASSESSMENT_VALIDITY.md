@@ -211,10 +211,10 @@ distinct options, and 84 (0.009%) with a zero-valued distractor.
 ## 7. What remains (the named backlog)
 
 Measured by `npm run gate:options` on the served@0.75 surface (60 draws each, 40
-attempts — the call `app/api/progress/route.ts` makes): **60 of 136 concepts are
-still above the 35% reporting line**, and **22 are repaired and asserted
+attempts — the call `app/api/progress/route.ts` makes): **59 of 136 concepts are
+still above the 35% reporting line**, and **23 are repaired and asserted
 absolutely** at their served level. Bank-wide, the best of the eight strategies
-is **25.16%** against a 25% chance line, so no single strategy beats chance
+is **25.11%** against a 25% chance line, so no single strategy beats chance
 across the bank; what remains is per concept.
 
 ### The 23 November pass: one concept fixed, two attempts reverted

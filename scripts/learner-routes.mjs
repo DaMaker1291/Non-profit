@@ -182,6 +182,52 @@ check(
   `where the bank can reach it, an advanced learner is served deeper than a beginner (${stretchServed.join(", ") || "none stuck"})`,
 );
 
+// ── THE TWO CASES THAT FAILED THE RELEASE AUDIT ─────────────────────────────
+// A single fixed-seed draw is evidence that a route exists, not that it holds.
+// These two concepts had a stretch AIM at 0.67 and no band-4 item, so every
+// advanced draw landed on the easier base family. Measure the SERVED
+// distribution over 64 fresh states, not the aim, and require every advanced
+// draw to be above every beginner draw. This is not the gate being lowered: it
+// is the claim the audit asked for, measured on the served product.
+const DIST_SEEDS = 64;
+function servedDistribution(conceptId, build) {
+  const out = [];
+  for (let i = 0; i < DIST_SEEDS; i++) {
+    const state = build();
+    // The situation builder uses a placeholder key (`CONCEPT`) so `measure()`
+    // can attach the same record to whichever lesson it is probing. A direct
+    // distribution must do that attachment too, or it measures a FRESH learner
+    // while calling it advanced — exactly the opposite of the claim.
+    if (state.progress.CONCEPT) {
+      state.progress[conceptId] = state.progress.CONCEPT;
+      delete state.progress.CONCEPT;
+    }
+    const result = ops.servePractice({ state, conceptId, seed: `routes:dist:${i}` });
+    if (result.ok) out.push(result.served.question.difficulty);
+  }
+  return out;
+}
+console.log("\n▸ Advanced served distributions (64 fresh states each)");
+for (const id of ["radioactivity", "immune-health"]) {
+  const beginner = servedDistribution(id, situations.beginner);
+  const advanced = servedDistribution(id, situations.advanced);
+  const bandOf = (d) => (d < 0.3 ? 1 : d < 0.45 ? 2 : d < 0.6 ? 3 : d < 0.8 ? 4 : 5);
+  const bands = advanced.reduce((acc, d) => ((acc[bandOf(d)] = (acc[bandOf(d)] ?? 0) + 1), acc), {});
+  console.log(
+    `   ${pad(id, 24)} beginner ${Math.min(...beginner).toFixed(2)}–${Math.max(...beginner).toFixed(2)}` +
+      ` · advanced ${Math.min(...advanced).toFixed(2)}–${Math.max(...advanced).toFixed(2)}` +
+      ` · bands ${JSON.stringify(bands)}`,
+  );
+  check(
+    beginner.length === DIST_SEEDS && advanced.length === DIST_SEEDS && Math.min(...advanced) > Math.max(...beginner),
+    `${id}: all ${DIST_SEEDS} advanced served draws are deeper than every beginner draw`,
+  );
+  check(
+    advanced.every((d) => bandOf(d) >= 4),
+    `${id}: every advanced served draw is in band 4 or above`,
+  );
+}
+
 console.log(
   `\n   ceiling-clamped, reported not failed: ${clamped.length}/${table.length}` +
     (clamped.length ? ` — ${clamped.join(", ")}` : ""),

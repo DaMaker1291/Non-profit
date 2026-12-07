@@ -2,7 +2,7 @@
 
 **Generated from `lib/source-registry.ts`. This is not legal advice.** A source is ingestible only when its basis is known and primary rights proof is recorded. An unknown licence blocks ingestion; a free download or ministry logo is not a licence.
 
-Coverage: 25 records, 2 authored, 2 ingestible, 23 link-only.
+Coverage: 33 records, 2 authored, 2 ingestible, 31 link-only.
 
 | id | kind | jurisdiction | rights basis | proof | ingestible | verification |
 |---|---|---|---|---|---|---|
@@ -31,6 +31,14 @@ Coverage: 25 records, 2 authored, 2 ingestible, 23 link-only.
 | `geogebra` | platform | INT | unknown | not-recorded | no | metadata |
 | `khan-academy` | platform | INT | all-rights-reserved | secondary-research | no | metadata |
 | `mit-ocw` | oer | INT | cc-by-nc-sa | secondary-research | no | metadata |
+| `mathsgenie` | platform | GB | unknown | not-recorded | no | portal |
+| `bbc-bitesize` | platform | GB | all-rights-reserved | secondary-research | no | portal |
+| `physicsclassroom` | platform | US | unknown | not-recorded | no | portal |
+| `chemguide` | platform | GB | unknown | not-recorded | no | portal |
+| `corbettmaths` | platform | GB | unknown | not-recorded | no | portal |
+| `cs-unplugged` | oer | INT | unknown | not-recorded | no | portal |
+| `mdn` | platform | INT | cc-by-sa | secondary-research | no | portal |
+| `w3schools` | platform | INT | unknown | not-recorded | no | portal |
 
 ## Not used in this pilot
 
