@@ -304,7 +304,7 @@ try {
   const eventsAtHandback = Array.isArray(ledgerAtHandback.body?.events) ? ledgerAtHandback.body.events : [];
   const eventOnServerAtHandback = eventsAtHandback.some((e) => e.id === eventId);
   check(handed.queueKey && handed.queue.length === 1 && handed.queue[0]?.body?.events?.[0]?.id === eventId,
-    `the unsynchronised answer was NOT deleted at sign-out (keys=${JSON.stringify(handed.keys)}, ledger=${eventsAtHandback.length})`);
+    `the unsynchronised answer is still held at sign-out (keys=${JSON.stringify(handed.keys)}, ledger=${eventsAtHandback.length})`);
   // A queued answer that is ALSO on the server was not deleted; it was synced.
   // That is a different outcome, and calling it data loss would be false. The
   // offline cut must make this false, or the rest of this walk cannot test what

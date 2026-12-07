@@ -109,6 +109,7 @@ const offlineKeepers = new WeakMap();
 function stopOfflineKeeper(send) {
   const prior = offlineKeepers.get(send);
   if (!prior) return;
+  prior.stopped = true;
   clearInterval(prior.timer);
   offlineKeepers.delete(send);
 }
@@ -140,14 +141,14 @@ const EVIDENCE_FETCH_RELEASE = `(() => {
 })();`;
 
 export async function setNetworkOffline(send, offline, sessions = new Map()) {
-  const params = {
-    offline,
-    latency: 0,
-    downloadThroughput: offline ? 0 : -1,
-    uploadThroughput: offline ? 0 : -1,
-    connectionType: offline ? "none" : "wifi",
-  };
-  const apply = async () => {
+  const apply = async (shouldBeOffline = offline) => {
+    const params = {
+      offline: shouldBeOffline,
+      latency: 0,
+      downloadThroughput: shouldBeOffline ? 0 : -1,
+      uploadThroughput: shouldBeOffline ? 0 : -1,
+      connectionType: shouldBeOffline ? "none" : "wifi",
+    };
     await send("Network.emulateNetworkConditions", params);
     // THE NETWORK CONDITION IS NOT THE ONLY DOOR. While a reload is starting,
     // navigator.onLine can still be true for a paint, and the page's mount
@@ -156,7 +157,7 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
     // means the answer cannot reach the server even during that window. This is
     // scoped to the answer door, not a general mock: the page still has to
     // serve its cached lesson and the walk still checks the real queue code.
-    await send("Network.setBlockedURLs", { urls: offline ? ["*api/evidence*"] : [] });
+    await send("Network.setBlockedURLs", { urls: shouldBeOffline ? ["*api/evidence*"] : [] });
     let targets = [];
     try {
       targets = (await send("Target.getTargets"))?.targetInfos ?? [];
@@ -182,16 +183,22 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
         }
       }
       await send("Network.emulateNetworkConditions", params, sessionId);
-      await send("Network.setBlockedURLs", { urls: offline ? ["*api/evidence*"] : [] }, sessionId);
+      await send("Network.setBlockedURLs", { urls: shouldBeOffline ? ["*api/evidence*"] : [] }, sessionId);
       covered += 1;
     }
     return { page: true, serviceWorkers: covered };
   };
-  const result = await apply();
+  const result = await apply(offline);
   const prior = offlineKeepers.get(send);
   if (!offline) {
     if (prior) {
+      prior.stopped = true;
       clearInterval(prior.timer);
+      // WAIT FOR AN IN-FLIGHT SCAN, THEN RELEASE. Without this, a scan that
+      // began before the release can land after it and re-block the evidence
+      // door, making the next learner's sign-in intermittently offline.
+      await prior.tail.catch(() => { /* closing */ });
+      await apply(false).catch(() => { /* browser gone */ });
       if (prior.scriptId) {
         try { await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: prior.scriptId }); } catch { /* page gone */ }
       }
@@ -214,14 +221,14 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
       scriptId = added?.identifier ?? null;
     } catch { /* a page that cannot inject still gets the network cut */ }
     try { await send("Runtime.evaluate", { expression: EVIDENCE_FETCH_BLOCK }); } catch { /* mid-navigation */ }
-    let busy = false;
-    const timer = setInterval(() => {
-      if (busy) return;
-      busy = true;
-      apply().catch(() => { /* browser closing, or target already gone */ }).finally(() => { busy = false; });
+    const state = { timer: null, scriptId, stopped: false, busy: false, tail: Promise.resolve() };
+    state.timer = setInterval(() => {
+      if (state.stopped || state.busy) return;
+      state.busy = true;
+      state.tail = state.tail.then(() => apply(true)).catch(() => { /* browser closing, or target already gone */ }).finally(() => { state.busy = false; });
     }, 100);
-    timer.unref?.();
-    offlineKeepers.set(send, { timer, scriptId });
+    state.timer.unref?.();
+    offlineKeepers.set(send, state);
   }
   return result;
 }
