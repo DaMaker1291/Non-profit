@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "standard": "docs/DESIGN_QUALITY.md",
+  "updated": "2026-12-07",
+  "lastFullAudit": null,
+  "auditCadenceDays": 30,
+  "firstAuditDueBy": "2027-01-06",
+  "legacyRoutes": [
+    "/",
+    "/about",
+    "/access",
+    "/account",
+    "/assessment",
+    "/assessment/number",
+    "/classroom",
+    "/concepts",
+    "/concepts/[concept]",
+    "/content",
+    "/content/review/[documentId]",
+    "/curriculum",
+    "/dashboard",
+    "/diagnostic/[subject]",
+    "/genome",
+    "/help",
+    "/hub",
+    "/join",
+    "/kiosk",
+    "/learn",
+    "/learn/[subject]",
+    "/learn/[subject]/[concept]",
+    "/lesson-review",
+    "/lesson-review/[conceptId]",
+    "/mind",
+    "/mind/[conceptId]",
+    "/mistakes",
+    "/offline",
+    "/offline/study",
+    "/onboarding",
+    "/papers",
+    "/pilot",
+    "/pilot/[concept]",
+    "/print",
+    "/print/[subject]",
+    "/print/[subject]/all",
+    "/print/[subject]/[concept]",
+    "/print/[subject]/[concept]/guide",
+    "/print/[subject]/[concept]/key",
+    "/print/right-level",
+    "/print/right-level/key",
+    "/progress",
+    "/projects",
+    "/rooms",
+    "/solve",
+    "/start",
+    "/subjects",
+    "/teach/[subject]/[concept]",
+    "/teacher",
+    "/teacher/paper",
+    "/teacher/right-level",
+    "/teacher/setup",
+    "/try/[concept]",
+    "/tutor/[concept]",
+    "/verify"
+  ],
+  "viewports": [
+    320,
+    375,
+    430,
+    768,
+    1024,
+    1440
+  ],
+  "unreviewedCeiling": 55,
+  "routes": [
+    {
+      "route": "/",
+      "file": "app/page.tsx",
+      "screen": "Landing page",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/about",
+      "file": "app/about/page.tsx",
+      "screen": "About OpenMind",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/access",
+      "file": "app/access/page.tsx",
+      "screen": "Access and language",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/account",
+      "file": "app/account/page.tsx",
+      "screen": "Account settings",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/assessment",
+      "file": "app/assessment/page.tsx",
+      "screen": "Assessment hub",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/assessment/number",
+      "file": "app/assessment/number/page.tsx",
+      "screen": "Number assessment",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/classroom",
+      "file": "app/classroom/page.tsx",
+      "screen": "Live classroom",
+      "surface": "classroom",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/concepts",
+      "file": "app/concepts/page.tsx",
+      "screen": "Concept catalogue",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/concepts/[concept]",
+      "file": "app/concepts/[concept]/page.tsx",
+      "screen": "Public concept lesson",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/content",
+      "file": "app/content/page.tsx",
+      "screen": "Content operations",
+      "surface": "internal",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/content/review/[documentId]",
+      "file": "app/content/review/[documentId]/page.tsx",
+      "screen": "Content review",
+      "surface": "internal",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/curriculum",
+      "file": "app/curriculum/page.tsx",
+      "screen": "Course chooser",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/dashboard",
+      "file": "app/dashboard/page.tsx",
+      "screen": "Learner home",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/diagnostic/[subject]",
+      "file": "app/diagnostic/[subject]/page.tsx",
+      "screen": "Baseline diagnostic",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/genome",
+      "file": "app/genome/page.tsx",
+      "screen": "Knowledge genome",
+      "surface": "internal",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/help",
+      "file": "app/help/page.tsx",
+      "screen": "Help",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/hub",
+      "file": "app/hub/page.tsx",
+      "screen": "Class hub",
+      "surface": "classroom",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/join",
+      "file": "app/join/page.tsx",
+      "screen": "Join a class",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/kiosk",
+      "file": "app/kiosk/page.tsx",
+      "screen": "Shared-device kiosk",
+      "surface": "classroom",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/learn",
+      "file": "app/learn/page.tsx",
+      "screen": "Learn index",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/learn/[subject]",
+      "file": "app/learn/[subject]/page.tsx",
+      "screen": "Subject learning map",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/learn/[subject]/[concept]",
+      "file": "app/learn/[subject]/[concept]/page.tsx",
+      "screen": "Lesson and practice",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/lesson-review",
+      "file": "app/lesson-review/page.tsx",
+      "screen": "Lesson review queue",
+      "surface": "internal",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/lesson-review/[conceptId]",
+      "file": "app/lesson-review/[conceptId]/page.tsx",
+      "screen": "Lesson review",
+      "surface": "internal",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/mind",
+      "file": "app/mind/page.tsx",
+      "screen": "Mind overview",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/mind/[conceptId]",
+      "file": "app/mind/[conceptId]/page.tsx",
+      "screen": "Concept knowledge",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/mistakes",
+      "file": "app/mistakes/page.tsx",
+      "screen": "Mistakes and repairs",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/offline",
+      "file": "app/offline/page.tsx",
+      "screen": "Offline shelf",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/offline/study",
+      "file": "app/offline/study/page.tsx",
+      "screen": "Offline study",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/onboarding",
+      "file": "app/onboarding/page.tsx",
+      "screen": "Account and enrolment",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/papers",
+      "file": "app/papers/page.tsx",
+      "screen": "Exam papers",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/pilot",
+      "file": "app/pilot/page.tsx",
+      "screen": "Pilot overview",
+      "surface": "internal",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/pilot/[concept]",
+      "file": "app/pilot/[concept]/page.tsx",
+      "screen": "Pilot concept",
+      "surface": "internal",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/print",
+      "file": "app/print/page.tsx",
+      "screen": "Print index",
+      "surface": "print",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/print/[subject]",
+      "file": "app/print/[subject]/page.tsx",
+      "screen": "Subject print pack",
+      "surface": "print",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/print/[subject]/all",
+      "file": "app/print/[subject]/all/page.tsx",
+      "screen": "All concepts print pack",
+      "surface": "print",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/print/[subject]/[concept]",
+      "file": "app/print/[subject]/[concept]/page.tsx",
+      "screen": "Concept worksheet",
+      "surface": "print",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/print/[subject]/[concept]/guide",
+      "file": "app/print/[subject]/[concept]/guide/page.tsx",
+      "screen": "Concept teacher guide",
+      "surface": "print",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/print/[subject]/[concept]/key",
+      "file": "app/print/[subject]/[concept]/key/page.tsx",
+      "screen": "Concept answer key",
+      "surface": "print",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/print/right-level",
+      "file": "app/print/right-level/page.tsx",
+      "screen": "Right-level worksheet",
+      "surface": "print",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/print/right-level/key",
+      "file": "app/print/right-level/key/page.tsx",
+      "screen": "Right-level answer key",
+      "surface": "print",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/progress",
+      "file": "app/progress/page.tsx",
+      "screen": "Progress and evidence",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/projects",
+      "file": "app/projects/page.tsx",
+      "screen": "Projects",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/rooms",
+      "file": "app/rooms/page.tsx",
+      "screen": "Study rooms",
+      "surface": "classroom",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/solve",
+      "file": "app/solve/page.tsx",
+      "screen": "Solve a question",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/start",
+      "file": "app/start/page.tsx",
+      "screen": "Start here",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/subjects",
+      "file": "app/subjects/page.tsx",
+      "screen": "Subject atlas",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/teach/[subject]/[concept]",
+      "file": "app/teach/[subject]/[concept]/page.tsx",
+      "screen": "Teaching view",
+      "surface": "teacher",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/teacher",
+      "file": "app/teacher/page.tsx",
+      "screen": "Teacher dashboard",
+      "surface": "teacher",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/teacher/paper",
+      "file": "app/teacher/paper/page.tsx",
+      "screen": "Paper builder",
+      "surface": "teacher",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/teacher/right-level",
+      "file": "app/teacher/right-level/page.tsx",
+      "screen": "Right-level setup",
+      "surface": "teacher",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/teacher/setup",
+      "file": "app/teacher/setup/page.tsx",
+      "screen": "Teacher setup",
+      "surface": "teacher",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/try/[concept]",
+      "file": "app/try/[concept]/page.tsx",
+      "screen": "Try a concept",
+      "surface": "public",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/tutor/[concept]",
+      "file": "app/tutor/[concept]/page.tsx",
+      "screen": "Tutor",
+      "surface": "learner",
+      "grandfathered": true,
+      "status": "unreviewed"
+    },
+    {
+      "route": "/verify",
+      "file": "app/verify/page.tsx",
+      "screen": "Verification console",
+      "surface": "internal",
+      "grandfathered": true,
+      "status": "unreviewed"
+    }
+  ]
+}
