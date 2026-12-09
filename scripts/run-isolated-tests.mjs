@@ -239,6 +239,15 @@ while (Date.now() < deadline) {
 }
 if (!ready) await fail("the dev server did not answer /api/ready with 200 within 240 s");
 
+// A DEV SERVER COMPILES A ROUTE ON ITS FIRST REQUEST, and the UI walk's first
+// assertion is on the largest public page. Warm it here, before the suites:
+// on a cold build cache the first navigation could load while /concepts was
+// still compiling, and the walk reported 0 cards on a page that renders 40 a
+// second later. The status is ignored on purpose — the suites assert the
+// answer; this request only waits for the compile to settle.
+await Promise.all(["/", "/concepts"].map((route) =>
+  fetch(`${base}${route}`, { signal: AbortSignal.timeout(120_000) }).catch(() => null)));
+
 // The canary runs inside each suite as well; doing it here means a broken
 // target fails before a four-minute lesson walk starts.
 const probe = await fetch(`${base}/api/profile`, {

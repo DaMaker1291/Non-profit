@@ -283,6 +283,11 @@ export const ENGINE_SOURCES = [
   "lib/paper-analysis.ts",
   "lib/content-i18n.ts",
   "lib/subjects.ts",
+  // ONE LESSON SEARCH, TWO SURFACES. The hub and the topbar must agree on what
+  // counts as a match, and the bar must not be able to find less than the hub.
+  // Compiled here so the contract is asserted without a browser: subject ids
+  // (`maths`), displayed labels, translated titles and accent folding.
+  "lib/lesson-search.ts",
   // Every number the product publishes about itself, derived from the code that
   // makes it true. Compiled with the rest because the suite must hold the
   // CLAIMS and the FACTS together: the copy in all fifteen dictionaries carries

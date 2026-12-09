@@ -107,7 +107,10 @@ export function Landing({
   /** The five things the product does, each one a link to the surface that does
    *  it — so the page is a map rather than a brochure. Values are i18n KEYS. */
   const contents: { href: string; title: string; body: string; go: string }[] = [
-    { href: "/onboarding", title: "home.secStudents", body: "home.feat.nextDesc", go: "home.start" },
+    // The student card opens the ROUTE, not enrolment. It used to send a
+    // visitor who had just chosen "Students" straight back to the sign-up form;
+    // the free lesson library is the hero's quieter second door.
+    { href: "/start", title: "home.secStudents", body: "home.feat.nextDesc", go: "home.start" },
     { href: "/teacher", title: "nav.teach", body: "teach.sub", go: "teach.title" },
     { href: "/curriculum", title: "nav.currTitle", body: "curr.sub", go: "nav.subjects" },
     { href: "/offline", title: "nav.offlineTitle", body: "home.feat.offlineDesc", go: "nav.offlineTitle" },
@@ -140,8 +143,9 @@ export function Landing({
           <LanguagePicker />
         </label>
 
-        {/* One primary action per audience, and they are different people: the
-            learner starts (or resumes), the teacher has their own platform. */}
+        {/* One primary action: the route starts (or resumes). The quieter second
+            door opens the whole lesson library, because a learner may want a
+            topic rather than an ordered course. */}
         {resuming && appState ? (
           <div className="actions hero-actions">
             <Link href={appState.route} className="btn">
@@ -153,20 +157,17 @@ export function Landing({
             <Link href="/start" className="btn">
               {t("home.start")} →
             </Link>
-            <Link href="/teacher" className="btn ghost">
-              {t("home.teacherCta")}
+            <Link href="/concepts" className="btn ghost">
+              {t("home.freeLessons")} →
             </Link>
           </div>
         )}
-        {/* THE SECOND DOOR IS NOT A SECOND SIGN-UP. A learner who cannot name a
-            year group, a qualification or a tier — or who has no account and no
-            wish to make one — can still read every complete lesson. This link
-            is text, not a filled button, so it never competes with Start; it is
-            simply the honest way in for the person the enrolment form is worst
-            for. */}
+        {/* The teacher door and the setup prompt stay quiet text links: they
+            belong to different visitors and must not compete with the two
+            learner actions above. */}
         <p className="small" style={{ margin: "10px 0 0" }}>
-          <Link href="/concepts" style={{ fontWeight: 650 }}>
-            {t("home.freeLessons")} →
+          <Link href="/teacher" style={{ fontWeight: 650 }}>
+            {t("home.teacherCta")} →
           </Link>
           {" · "}
           <Link href="/onboarding" style={{ fontWeight: 650 }}>

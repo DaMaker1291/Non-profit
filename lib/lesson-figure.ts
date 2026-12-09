@@ -220,11 +220,11 @@ export function vennLayout(spec: Extract<LessonFigureSpec, { kind: "venn" }>): V
     circles: [
       {
         key: "A", cx: VENN_AX, cy: VENN_CY, r: VENN_R,
-        label: spec.labelA, labelX: VENN_AX - 56, labelY: 24,
+        label: spec.labelA, labelX: VENN_AX - 56, labelY: 30,
       },
       {
         key: "B", cx: VENN_BX, cy: VENN_CY, r: VENN_R,
-        label: spec.labelB, labelX: VENN_BX + 56, labelY: 24,
+        label: spec.labelB, labelX: VENN_BX + 56, labelY: 30,
       },
     ],
     regions: [

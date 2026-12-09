@@ -645,14 +645,19 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
 }
 .search-results {
   position: absolute; top: calc(100% + 6px); inset-inline-end: 0;
-  width: 320px; max-height: 60vh; overflow-y: auto; z-index: 70;
+  width: 320px; max-width: calc(100vw - 24px); max-height: 60vh; overflow-y: auto; z-index: 70;
   background: var(--surface); border: 1.5px solid var(--ui-strong);
   border-radius: var(--radius-card); box-shadow: 0 12px 28px rgba(23, 41, 59, 0.16);
   padding: 6px;
 }
-.search-results a { display: block; padding: 9px 10px; border-radius: var(--radius-btn); font-size: var(--t14); text-decoration: none; }
+.search-results a { display: flex; align-items: center; min-height: 44px; padding: 9px 10px; border-radius: var(--radius-btn); font-size: var(--t14); text-decoration: none; }
 .search-results a:hover { background: var(--surface-sunken); }
 .search-results .empty { padding: 9px 10px; font-size: var(--t13); color: var(--text-muted); }
+.search-results .search-all {
+  margin-top: 4px; border-top: 1px solid var(--line-soft);
+  border-radius: 0 0 var(--radius-btn) var(--radius-btn);
+  color: var(--accent-ink); font-weight: 650;
+}
 
 /* The phone bar. Five destinations, always in the same order — the two the
    learner needs most sit in the thumb's reach. Never a desktop sidebar moved
@@ -928,6 +933,87 @@ h3 { font-weight: 650; letter-spacing: 0; font-size: var(--t16); margin: 0 0 6px
    Generous line height because these are read as sentences, not as a menu. */
 .lesson-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .lesson-list li { font-size: 0.9375rem; line-height: 1.5; }
+
+/* ── THE LESSON FINDER ─────────────────────────────────────────────────────
+   Finding a lesson used to start below the fold: a paragraph, a resume strip,
+   a small heading, a disclaimer and only then a search box. The finder is now
+   the first thing under the page title, and the 136-row index is a two-column
+   set of compact cards rather than a single 6,000px list. */
+.lesson-finder {
+  padding: var(--s3);
+  margin: var(--s2) 0 var(--s1);
+}
+
+/* `.page-shell` is used by the public lesson, print, teacher and classroom
+   routes but had no rule at all: their content sat flush against the phone
+   edge and lost its centred measure on desktop. `.container` already owns the
+   horizontal gutter, so the shared page shell now uses the same one without
+   changing the vertical rhythm each page chooses for itself. */
+.page-shell { width: 100%; margin-inline: auto; padding-inline: var(--s3); }
+@media (max-width: 640px) {
+  .page-shell { padding-inline: 18px; }
+}
+.lesson-finder h2 {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--t19);
+  font-weight: 700;
+}
+.lesson-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s2);
+  align-items: end;
+  margin-top: var(--s2);
+}
+.lesson-search .field { margin: 0; }
+.lesson-search .field input { width: 100%; }
+.lesson-search-actions { display: flex; align-items: center; gap: var(--s1); flex-wrap: wrap; }
+.lesson-search-actions .btn { min-height: 44px; }
+.lesson-subject-chips { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
+.lesson-subject-chips .chip { min-height: 44px; }
+.lesson-subject-chips .chip .mono { color: var(--text-muted); font-size: var(--t11); }
+.lesson-subject-chips .chip.on .mono { color: var(--text-soft); }
+/* A subject with no matches under the active query is information, not a
+   destination. It keeps the chip's shape so the row does not jump, but it is
+   a span with no hover and no pointer: clicking it would only reload the same
+   empty result page. */
+.lesson-subject-chips .chip.is-empty {
+  cursor: default; color: var(--text-muted);
+  border-color: var(--line-soft); background: transparent;
+}
+.lesson-subject-chips .chip.is-empty.on {
+  color: var(--text-soft); background: var(--surface-sunken);
+}
+.lesson-grid {
+  list-style: none; margin: var(--s2) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1);
+}
+.lesson-grid > li { min-width: 0; }
+.lesson-results { scroll-margin-top: 96px; }
+.lesson-card {
+  display: flex; flex-direction: column; gap: 4px;
+  height: 100%; padding: var(--s2);
+  border: 1px solid var(--line); border-radius: var(--radius-card);
+  background: var(--surface); color: var(--text); text-decoration: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.lesson-card:hover {
+  border-color: var(--ui-strong); box-shadow: var(--shadow-1); text-decoration: none;
+}
+.lesson-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lesson-card-no {
+  font-family: var(--mono); font-size: var(--t11); font-weight: 600;
+  letter-spacing: 0.08em; color: var(--text-muted);
+}
+.lesson-card-title { font-weight: 650; font-size: var(--t15); line-height: 1.3; }
+.lesson-card-blurb { color: var(--text-muted); font-size: var(--t13-5); line-height: 1.5; }
+@media (max-width: 640px) {
+  .lesson-finder { padding: var(--s2); }
+  .lesson-search { grid-template-columns: minmax(0, 1fr); }
+  .lesson-search-actions .btn { flex: 1 1 auto; }
+  .lesson-grid { grid-template-columns: minmax(0, 1fr); }
+}
 /* A WORKED EXAMPLE'S OPTIONS, WHICH ARE NOT BUTTONS. Dashed, where a real
    choice is solid: the difference has to be visible at a glance, because the one
    thing this list must never do is look like the question the learner is about
@@ -1244,6 +1330,11 @@ h3 { font-weight: 650; letter-spacing: 0; font-size: var(--t16); margin: 0 0 6px
    this, the token's min-content width widens the figure and then the page on a
    phone: measured at 320 px, web-stack painted 455 px of code into a 174 px
    block. `anywhere` also lowers the min-content width that caused the widening. */
+/* A FIGURE IS NOT A QUOTE BLOCK. The browser's default `figure` margin is 40px
+   on each side, so every authored diagram lost 80px of a 320px phone before it
+   drew a single label. The lesson column and its card already provide the
+   gutter; the figure takes the measure it is given. */
+figure.authored-block { margin-inline: 0; }
 .authored-block { min-width: 0; max-width: 100%; }
 .code-block { max-width: 100%; overflow-wrap: anywhere; }
 .qprompt > span + .qcode, .qtext > span + .qcode { margin-top: 12px; }
@@ -1364,6 +1455,7 @@ h3 { font-weight: 650; letter-spacing: 0; font-size: var(--t16); margin: 0 0 6px
 .teaching-source-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
 .teaching-source {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-width: 0;
   padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: 10px;
   background: var(--surface);
 }
@@ -1382,7 +1474,7 @@ h3 { font-weight: 650; letter-spacing: 0; font-size: var(--t16); margin: 0 0 6px
 .teaching-source-open { flex: none; white-space: nowrap; }
 @media (max-width: 640px) {
   .teaching-source { align-items: stretch; flex-direction: column; }
-  .teaching-source-open { width: 100%; justify-content: center; }
+  .teaching-source-open { width: 100%; justify-content: center; white-space: normal; overflow-wrap: anywhere; }
   .teaching-sources { scroll-margin-top: 128px; }
 }
 
@@ -4279,6 +4371,12 @@ h1 { overflow-wrap: break-word; }
      and the x title touches the hour ticks. The caption names both axes, so
      both titles are the secondary labels to drop; ticks and points stay. */
   .authored-figure[data-figure="scatter"] [data-axis-title] { display: none; }
+}
+@container (max-width: 280px) {
+  /* At the phone's narrowest figure width the generic 26 px phone size puts
+     the lowest y-axis tick ("40") on top of the x-axis origin ("0"). Twenty
+     units still renders at ~14 px, but the boxes no longer touch. */
+  .authored-figure[data-figure="scatter"] svg text { font-size: 20px; }
 }
 
 @media (max-width: 560px) {

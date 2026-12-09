@@ -11,6 +11,7 @@ import { ctitle, levelLabel } from "@/lib/content-i18n";
 import { incompleteSubjects, specForProfile } from "@/lib/specifications";
 import { SUBJECT_LABELS } from "@/lib/subjects";
 import { isGuestPracticeProfile } from "@/lib/learner-profile";
+import { lessonMatches, lessonSearchFields, lessonSearchHref } from "@/lib/lesson-search";
 import type { SubjectId } from "@/lib/types";
 
 /** The five learning destinations, in the order the product is used.
@@ -78,7 +79,7 @@ const VISITOR_PRIMARY = [
   // landing paragraph: a learner with no account is the person this product is
   // built for, and the 136 complete lessons are the first thing their navigation
   // should name.
-  { href: "/concepts", key: "nav.learn", icon: "learn" as IconName },
+  { href: "/concepts", key: "pack.lessonsTitle", icon: "learn" as IconName },
   { href: "/curriculum", key: "nav.currTitle", icon: "mind" as IconName },
   { href: "/teacher", key: "nav.teach", icon: "teach" as IconName },
   { href: "/access", key: "nav.accessTitle", icon: "access" as IconName },
@@ -198,7 +199,12 @@ export function Nav() {
 
         <nav className="sidebar-nav" aria-label={t("nav.mainAria")}>
           {items.map((item) => (
-            <Link key={item.href} href={item.href} className={`sidebar-link ${active(item.href)}`}>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`sidebar-link ${active(item.href)}`}
+                aria-current={active(item.href) ? "page" : undefined}
+              >
               <span className="glyph" aria-hidden="true"><Icon name={item.icon} /></span>
               {t(item.key)}
             </Link>
@@ -239,7 +245,12 @@ export function Nav() {
           {/* A visitor already has Help in the list above, so the foot carries
               the one destination that list does not: their account. */}
           {(visitor ? FOOT.filter((i) => i.href !== "/help") : FOOT).map((item) => (
-            <Link key={item.href} href={item.href} className={`sidebar-link ${active(item.href)}`}>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`sidebar-link ${active(item.href)}`}
+              aria-current={active(item.href) ? "page" : undefined}
+            >
               <span className="glyph" aria-hidden="true"><Icon name={item.icon} /></span>
               {t(item.key)}
             </Link>
@@ -251,7 +262,12 @@ export function Nav() {
             </summary>
             <div className="nav-overflow-menu">
               {sidebarOverflow.map((item) => (
-                <Link key={item.href} href={item.href} className={active(item.href)}>{t(item.key)}</Link>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={active(item.href)}
+                  aria-current={active(item.href) ? "page" : undefined}
+                >{t(item.key)}</Link>
               ))}
             </div>
           </details>
@@ -268,7 +284,12 @@ export function Nav() {
           cannot tell apart. `nav.bottomAria` names this one for what it is. */}
       <nav className="bottomnav" aria-label={t("nav.bottomAria")}>
         {phoneItems.map((item) => (
-          <Link key={item.href} href={item.href} className={active(item.href)}>
+          <Link
+            key={item.href}
+            href={item.href}
+            className={active(item.href)}
+            aria-current={active(item.href) ? "page" : undefined}
+          >
             <span className="glyph" aria-hidden="true"><Icon name={item.icon} /></span>
             {t(item.key)}
           </Link>
@@ -280,7 +301,12 @@ export function Nav() {
           </summary>
           <div className="nav-overflow-menu">
             {phoneOverflow.map((item) => (
-              <Link key={item.href} href={item.href} className={active(item.href)}>{t(item.key)}</Link>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={active(item.href)}
+                aria-current={active(item.href) ? "page" : undefined}
+              >{t(item.key)}</Link>
             ))}
           </div>
         </details>
@@ -310,36 +336,36 @@ export function Topbar() {
   const path = usePathname();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLFormElement>(null);
 
   /* THE BAR DOES NOT DOWNLOAD THE CURRICULUM. `@/lib/genome` owns each concept's
      teaching text as well as its identity, and importing it here — in the layout,
      so on every route — put ~577 KiB compressed of lesson prose into the first
      download of the landing page, sign-up, the dashboard and the timetable: code
-     for lessons a first-time visitor has not asked for. The bar needs two facts
-     about a concept, its id and its subject, so it asks for them when they can
-     matter: when the search box opens, and on a concept page (which loads the
-     genome for its own reasons, so this costs nothing there). Until then the
-     index is null and the bar does not pretend to know it. */
-  const [index, setIndex] = useState<{ id: string; subject: SubjectId }[] | null>(null);
+     for lessons a first-time visitor has not asked for. The bar needs only the
+     fields the finder searches, so it asks for them when they can matter: when
+     the search box opens, and on a concept page (which loads the genome for its
+     own reasons, so this costs nothing there). Until then the index is null and
+     the bar does not pretend to know it. */
+  const [index, setIndex] = useState<{ id: string; subject: SubjectId; title: string; blurb: string }[] | null>(null);
   const onConceptPage = path.startsWith("/learn/");
   useEffect(() => {
     if (index) return;
     if (!open && !onConceptPage) return;
     let alive = true;
     void import("@/lib/genome").then((m) => {
-      if (alive) setIndex(m.CONCEPTS.map((c) => ({ id: c.id, subject: c.subject })));
+      if (alive) setIndex(m.CONCEPTS.map((c) => ({ id: c.id, subject: c.subject, title: c.title, blurb: c.blurb })));
     });
     return () => { alive = false; };
   }, [open, onConceptPage, index]);
 
   const results = useMemo(() => {
-    const needle = q.trim().toLowerCase();
+    const needle = q.trim();
     // Two characters: one letter matches most of the genome, which is not a
     // search result, it is the whole curriculum.
     if (needle.length < 2 || !index) return [];
-    return index.filter((c) => ctitle(lang, c.id).toLowerCase().includes(needle) || c.id.includes(needle)).slice(0, 6);
-  }, [q, lang, index]);
+    return index.filter((c) => lessonMatches(lessonSearchFields(c, lang, t), needle)).slice(0, 6);
+  }, [q, lang, index, t]);
 
   // Escape closes, as it does everywhere. `aria-expanded` on the input is what
   // tells a screen reader the list exists at all.
@@ -351,6 +377,8 @@ export function Topbar() {
 
   const here = path.startsWith("/learn/")
     ? ctitle(lang, path.split("/")[3] ?? "")
+    : path === "/concepts" ? t("pack.lessonsTitle")
+      : path.startsWith("/concepts/") ? ctitle(lang, path.split("/")[2] ?? "")
     : path.startsWith("/papers") ? t("nav.papers")
       : path.startsWith("/progress") ? t("prog.title")
         : path.startsWith("/mind") ? t("mm.yourKnowledge")
@@ -397,19 +425,25 @@ export function Topbar() {
       </div>
       <div className="topbar-spacer" />
 
-      {/* A STRANGER HAS NOTHING TO SEARCH. The box filters the concept graph a
-          learner can open, and every result behind it is a gated page — so on
-          the front page it was a control whose only outcomes were a bounce back
-          to enrolment. It appears with the record it searches. */}
-      {state && (
-      <div className="topbar-search" ref={box} role="search"
+      {/* EVERY VISITOR CAN SEARCH THE LESSONS, EXCEPT ON THE LESSON HUB. This
+          used to render only when a profile existed, because every result was a
+          gated /learn page; the result links below now choose the public
+          /concepts door for a visitor. On /concepts the page's own finder is
+          the owner, so a second visible search box would only compete. */}
+      {path !== "/concepts" && (
+      <form className="topbar-search" ref={box} role="search" aria-label={t("nav.search")}
+        action="/concepts#lesson-results" method="get"
         onBlur={(e) => { if (!box.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
+        {lang !== "en" && <input type="hidden" name="lang" value={lang} />}
         <input
           type="text"
+          name="q"
           value={q}
           placeholder={t("nav.search")}
           aria-label={t("nav.search")}
           aria-expanded={open}
+          aria-controls="topbar-search-results"
+          enterKeyHint="search"
           onChange={(e) => { setQ(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)}
         />
@@ -417,9 +451,9 @@ export function Topbar() {
             index is still arriving would be a claim about the curriculum the bar
             has not checked yet. */}
         {open && q.trim().length >= 2 && index && (
-          <div className="search-results">
+          <div className="search-results" id="topbar-search-results">
             {results.length === 0 ? (
-              <p className="empty">{t("learn.notFound")}</p>
+              <p className="empty">{t("nav.noLesson")}</p>
             ) : (
               results.map((c) => (
                 <Link key={c.id} href={publicOnly ? `/concepts/${c.id}` : `/learn/${c.subject}/${c.id}`} onClick={() => { setOpen(false); setQ(""); }}>
@@ -428,9 +462,19 @@ export function Topbar() {
                 </Link>
               ))
             )}
+            {/* The bar is a quick lookup, not the end of the search. Without
+                this row every public page offered six answers and no way to
+                ask for the rest; the finder on /concepts owns the full list. */}
+            <Link
+              className="search-all"
+              href={lessonSearchHref(results.length === 0 ? {} : { q, lang })}
+              onClick={() => { setOpen(false); setQ(""); }}
+            >
+              {results.length === 0 ? t("nav.browseAllLessons") : t("nav.allMatches")} →
+            </Link>
           </div>
         )}
-      </div>
+      </form>
       )}
 
       <LanguagePicker compact />

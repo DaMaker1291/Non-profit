@@ -13248,6 +13248,35 @@ console.log("▸ A country can run more than one education system");
 // Two halves. The ARITHMETIC half is the deadline: a countdown is a claim about
 // time, so it gets module-level proofs. The SOURCE half is the page's shape,
 // because a client component cannot be asserted by rendering it here.
+console.log("▸ One lesson search, two surfaces");
+{
+  const search = require("../.verify/lesson-search.js");
+  const row = { id: "fractions", subject: "maths", title: "Fractions", blurb: "Parts of a whole, and how to compare them." };
+  const fields = (over = {}) => ({ ...search.lessonSearchFields(row, "en", i18n.translator("en")), ...over });
+  ok(search.lessonMatches(fields(), "fraction"), "a word from a lesson's title finds it");
+  ok(search.lessonMatches(fields(), "maths"),
+    "the subject id a UK learner types finds every lesson in that subject, not only the two whose descriptions say it");
+  ok(search.lessonMatches(fields(), "mathematics"), "and so does the subject's displayed English name");
+  ok(search.lessonMatches(fields(), "compare"), "a word from its description finds it");
+  ok(search.lessonMatches(fields({ localizedTitle: "Fracciones" }), "fracciones"),
+    "and a translated title, when the surface showing it carries one");
+  ok(search.lessonMatches(fields({ localizedSubjectLabel: "Matemáticas" }), "matematicas"),
+    "and a translated subject typed without its accent");
+  ok(search.lessonMatches(fields(), "  "), "a blank query matches every lesson");
+  ok(!search.lessonMatches(fields(), "zzzznone"), "and a word in no field matches none");
+  ok(search.lessonSearchHref({ q: "fraction" }) === "/concepts?q=fraction#lesson-results",
+    "a query is a real URL that lands on the results");
+  ok(search.lessonSearchHref({ q: "fraction", subject: "maths", lang: "es" }) ===
+    "/concepts?q=fraction&subject=maths&lang=es#lesson-results",
+    "with its subject and interface language carried");
+  ok(search.lessonSearchHref() === "/concepts", "and no query opens the hub's finder");
+  ok(search.lessonSearchHref({ keepResults: true }) === "/concepts#lesson-results",
+    "while clearing a filter keeps the reader at the results");
+  const spanish = search.lessonSearchFields(row, "es", i18n.translator("es"));
+  ok(spanish.localizedTitle !== row.title && search.lessonMatches(spanish, "fracciones"),
+    "the shared field builder gives the Spanish hub the Spanish title to search");
+}
+
 console.log("▸ Home: one day, one decision");
 {
   const deadline = require("../.verify/deadline.js");
@@ -13535,8 +13564,9 @@ console.log("▸ Home: one day, one decision");
   // profile?" line are links, not buttons.
   ok((land.match(/className="btn"/g) ?? []).length === 2 && land.includes(") : ("),
     "the landing page offers one primary action per state, in mutually exclusive branches");
-  ok(land.includes('className="btn ghost"') && land.includes('t("home.teacherCta")'),
-    "and the teacher's door is secondary, not a competing primary button");
+  ok(land.includes('className="btn ghost"') && land.includes('href="/concepts"') &&
+    land.includes('t("home.freeLessons")') && land.includes('t("home.teacherCta")'),
+    "the lesson library is the secondary door, and the teacher's door stays a quiet text link");
   // The five sections §landing asks for, each ending at a real surface.
   for (const key of ["home.secStudents", "nav.teach", "nav.currTitle", "nav.offlineTitle", "nav.accessTitle"]) {
     ok(land.includes(key), `the landing page explains ${key}`);

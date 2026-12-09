@@ -108,6 +108,149 @@ async function main() {
   const p = { ...base, ...nextAppHelpers(base, send) };
   let profileId = null;
   try {
+    section("A visitor can find a lesson without an account");
+    await p.goto(`${BASE}/concepts`);
+    await p.waitFor(`return document.querySelector("main h1")?.textContent.trim() === "Find a lesson";`, "the lesson finder");
+    await p.waitFor(`return document.querySelectorAll(".lesson-card").length === 40;`, "the eight-per-subject lesson preview");
+    await p.evaluate(`return document.fonts.ready.then(() => true);`);
+    await sleep(200);
+    const finder = await p.evaluate(`return {
+      cards: document.querySelectorAll(".lesson-card").length,
+      chips: document.querySelectorAll(".lesson-subject-chips .chip").length,
+      status: [...document.querySelectorAll("[role=status]")].map((e) => e.textContent.trim()).filter(Boolean).slice(-1)[0] || "",
+      search: !!document.querySelector(".lesson-search"),
+      action: document.querySelector(".lesson-search")?.getAttribute("action") || "",
+    };`);
+    check(finder.search && finder.cards === 40 && finder.chips === 6 && finder.action.endsWith("#lesson-results"),
+      `the public hub opens on a finder, six subject filters and eight lessons per subject (${finder.cards} cards, ${finder.chips} chips; results anchor ${finder.action})`);
+    check(/Showing \d+ of \d+ lessons: the first 8 in each subject/.test(finder.status),
+      `and the preview says it is a preview rather than claiming the whole list is on screen ("${finder.status}")`);
+    await p.waitFor(`return !!document.querySelector(".lesson-search input[name=q]");`, "the lesson search field");
+    // A real keyboard path, not a synthetic click. The headless hit test on
+    // this page intermittently reports the document root while the streamed
+    // preview is still settling, even though the field has a stable box; focus
+    // plus per-key events still exercises the form a learner would submit.
+    await p.evaluate(`document.querySelector(".lesson-search input[name=q]").focus(); return true;`);
+    for (const ch of "fractions") { await p.press(ch); await sleep(20); }
+    await p.clickExpr(`document.querySelector(".lesson-search button[type=submit]")`, "the search button");
+    await p.waitFor(`return location.search.includes("q=fractions") && document.querySelectorAll(".lesson-card").length > 0;`, "the filtered lesson results");
+    const filtered = await p.evaluate(`return { cards: document.querySelectorAll(".lesson-card").length, status: [...document.querySelectorAll("[role=status]")].map((e) => e.textContent.trim()).filter(Boolean).slice(-1)[0] || "" };`);
+    check(filtered.cards > 0 && /matching “fractions”/.test(filtered.status),
+      `typing fractions returns matching lessons and says so (${filtered.cards} cards)`);
+    await p.goto(`${BASE}/concepts?subject=maths#lesson-results`);
+    await p.waitFor(`return document.querySelectorAll(".lesson-card").length > 40;`, "the full Mathematics list");
+    const subject = await p.evaluate(`return {
+      cards: document.querySelectorAll(".lesson-card").length,
+      current: [...document.querySelectorAll(".lesson-subject-chips .chip[aria-current]")].map((a) => a.textContent.trim()),
+      hash: location.hash,
+      scrollY: Math.round(window.scrollY),
+      resultsTop: Math.round(document.querySelector("#lesson-results")?.getBoundingClientRect().top ?? -1),
+      allHref: document.querySelector(".lesson-subject-chips .chip")?.getAttribute("href") || "",
+    };`);
+    check(subject.cards > 40 && subject.current.some((t) => /Mathematics/.test(t)) &&
+      subject.hash === "#lesson-results" && subject.scrollY > 0 && subject.resultsTop >= 0 && subject.resultsTop < 640,
+      `a subject filter replaces the preview, marks the filter and lands on the results (${subject.cards} cards, scroll ${subject.scrollY}, results at ${subject.resultsTop})`);
+    check(subject.allHref === "/concepts#lesson-results",
+      `the All chip clears the filter without throwing the reader back to the top (${subject.allHref})`);
+    await p.goto(`${BASE}/concepts?q=physics`);
+    await p.waitFor(`return document.querySelectorAll(".lesson-card").length > 0;`, "the Physics matches");
+    const scoped = await p.evaluate(`return {
+      all: document.querySelector(".lesson-subject-chips .chip")?.textContent.trim() || "",
+      mathsText: [...document.querySelectorAll(".lesson-subject-chips .chip")][1]?.textContent.trim() || "",
+      mathsTag: [...document.querySelectorAll(".lesson-subject-chips .chip")][1]?.tagName || "",
+      mathsDisabled: [...document.querySelectorAll(".lesson-subject-chips .chip")][1]?.getAttribute("aria-disabled") || "",
+      status: [...document.querySelectorAll("[role=status]")].map((e) => e.textContent.trim()).filter(Boolean).slice(-1)[0] || "",
+    };`);
+    check(/\b18\b/.test(scoped.all) && /\b18 of 136\b/.test(scoped.status) && scoped.mathsTag === "SPAN" && scoped.mathsDisabled === "true",
+      `subject counts describe the active query, and a zero-match subject is not offered as a dead filter (${scoped.all}; ${scoped.mathsText}; ${scoped.status})`);
+
+    await p.goto(`${BASE}/concepts?q=maths`);
+    await p.waitFor(`return document.querySelectorAll(".lesson-card").length > 40;`, "the Mathematics lessons for 'maths'");
+    const maths = await p.evaluate(`return {
+      cards: document.querySelectorAll(".lesson-card").length,
+      chip: [...document.querySelectorAll(".lesson-subject-chips .chip")].map((c) => c.textContent.trim()).find((t) => /^Mathematics/.test(t)) || "",
+      status: [...document.querySelectorAll("[role=status]")].map((e) => e.textContent.trim()).filter(Boolean).slice(-1)[0] || "",
+    };`);
+    const mathsCount = Number((maths.chip.match(/\d+/) || [0])[0]);
+    check(maths.cards >= mathsCount && mathsCount > 40 && /matching “maths”/.test(maths.status),
+      `typing "maths" finds the Mathematics lessons the chip counts, not only the descriptions that say it (${maths.cards} cards; ${maths.chip}; ${maths.status})`);
+
+    await p.goto(`${BASE}/concepts?q=zzz&subject=maths`);
+    await p.waitFor(`return !document.querySelector(".lesson-card");`, "the empty result with a subject chosen");
+    const currentFilters = await p.evaluate(`return [...document.querySelectorAll(".lesson-subject-chips .chip[aria-current]")].map((c) => c.textContent.trim());`);
+    check(currentFilters.length === 1,
+      `a failed query marks one current filter, not two (${currentFilters.join(" / ")})`);
+
+    await p.goto(`${BASE}/`);
+    const doors = await p.evaluate(`return [...document.querySelectorAll(".hero-actions a")].map((a) => ({ href: a.getAttribute("href"), text: a.textContent.trim() }));`);
+    check(doors.some((door) => door.href === "/start") &&
+      doors.some((door) => door.href === "/concepts" && /Free lessons/i.test(door.text)),
+      `the home hero offers both a start door and a visible free-lessons door (${doors.map((door) => door.text).join(" / ")})`);
+    await p.typeInto(`document.querySelector(".topbar-search input[name=q]")`, "fraction", "the topbar lesson search");
+    await p.waitFor(`return [...document.querySelectorAll(".search-results a")].some((a) => (a.getAttribute("href") || "").startsWith("/concepts/"));`, "public lesson search results");
+    const publicSearch = await p.evaluate(`return {
+      results: [...document.querySelectorAll(".search-results a:not(.search-all)")].map((a) => a.getAttribute("href")),
+      all: document.querySelector(".search-results .search-all")?.getAttribute("href") || "",
+      action: document.querySelector(".topbar-search")?.getAttribute("action") || "",
+    };`);
+    check(publicSearch.results.every((href) => href.startsWith("/concepts/")),
+      `a visitor's topbar search opens public lessons, never the gated learner route (${publicSearch.results.join(", ")})`);
+    check(publicSearch.action === "/concepts#lesson-results" && publicSearch.all.startsWith("/concepts?q=fraction"),
+      `and the bar always offers the full lesson results, not just its six quick links (${publicSearch.all})`);
+
+    await p.typeInto(`document.querySelector(".topbar-search input[name=q]")`, "zzzznone", "the topbar with a no-match query");
+    await p.waitFor(`return !!document.querySelector(".search-results .empty");`, "the topbar no-match state");
+    const noMatch = await p.evaluate(`return {
+      href: document.querySelector(".search-results .search-all")?.getAttribute("href") || "",
+      text: document.querySelector(".search-results .search-all")?.textContent.trim() || "",
+    };`);
+    check(noMatch.href === "/concepts" && /Browse all lessons/i.test(noMatch.text),
+      `the no-match state opens the hub, with the finder on screen, rather than repeating the failed query (${noMatch.href})`);
+
+    await p.typeInto(`document.querySelector(".topbar-search input[name=q]")`, "digits", "a blurb-only search in the topbar");
+    await p.waitFor(`return [...document.querySelectorAll(".search-results a:not(.search-all)")].some((a) => (a.getAttribute("href") || "").includes("/concepts/place-value"));`, "the blurb-only lesson match");
+    const blurbMatch = await p.evaluate(`return [...document.querySelectorAll(".search-results a:not(.search-all)")].map((a) => a.getAttribute("href"));`);
+    check(blurbMatch.some((href) => href.includes("/concepts/place-value")),
+      `a word from a lesson's description finds it in the bar, as it does on the hub (${blurbMatch.join(", ")})`);
+
+    // Submit the real form rather than simulating Enter: the CDP character
+    // helper does not perform a form's default action, while requestSubmit
+    // exercises the same action, GET query and fragment the keyboard would.
+    await p.typeInto(`document.querySelector(".topbar-search input[name=q]")`, "fraction", "the topbar again");
+    await p.waitFor(`return [...document.querySelectorAll(".search-results a:not(.search-all)")].length > 0;`, "the fraction matches again");
+    await p.evaluate(`document.querySelector(".topbar-search")?.requestSubmit(); return true;`);
+    await p.waitFor(`return location.pathname === "/concepts" && location.search.includes("q=fraction");`, "the full lesson search from the topbar");
+    const submitted = await p.evaluate(`return { hash: location.hash, cards: document.querySelectorAll(".lesson-card").length, resultsTop: Math.round(document.querySelector("#lesson-results")?.getBoundingClientRect().top ?? -1) };`);
+    check(submitted.cards > 0 && submitted.hash === "#lesson-results" && submitted.resultsTop >= 0 && submitted.resultsTop < 640,
+      `submitting the bar opens the matching lessons at the results, not the top of the hub (${submitted.cards} cards, results at ${submitted.resultsTop})`);
+
+    // A search made in a translated interface must not become a false
+    // "no lessons" page when it reaches the English hub. Carry the language
+    // and match the same localized titles the quick results showed.
+    await p.goto(`${BASE}/`);
+    await p.evaluate(`localStorage.setItem("openmind:lang", "es"); return true;`);
+    await p.goto(`${BASE}/`);
+    await p.waitFor(`return document.documentElement.lang === "es";`, "the Spanish interface");
+    await p.typeInto(`document.querySelector(".topbar-search input[name=q]")`, "fracciones", "a Spanish topbar search");
+    await p.waitFor(`return document.querySelectorAll(".search-results a:not(.search-all)").length > 0;`, "Spanish lesson results");
+    const spanish = await p.evaluate(`return { all: document.querySelector(".search-results .search-all")?.getAttribute("href") || "", results: [...document.querySelectorAll(".search-results a:not(.search-all)")].map((a) => a.textContent.trim()) };`);
+    check(spanish.all.includes("lang=es") && spanish.results.some((t) => /Fracciones/.test(t)),
+      `a Spanish search carries its language into the full results (${spanish.all})`);
+    await p.goto(`${BASE}${spanish.all}`);
+    await p.waitFor(`return document.querySelectorAll(".lesson-card").length > 0;`, "the Spanish matches on the hub");
+    const spanishHub = await p.evaluate(`return { cards: document.querySelectorAll(".lesson-card").length, status: [...document.querySelectorAll("[role=status]")].map((e) => e.textContent.trim()).filter(Boolean).slice(-1)[0] || "" };`);
+    check(spanishHub.cards > 0 && /fracciones/.test(spanishHub.status),
+      `and the hub finds the lessons instead of claiming none exist (${spanishHub.cards} cards, ${spanishHub.status})`);
+    await p.goto(`${BASE}/concepts?q=fisica&lang=es`);
+    await p.waitFor(`return document.querySelectorAll(".lesson-card").length > 0;`, "the unaccented Spanish subject search");
+    const unaccented = await p.evaluate(`return document.querySelectorAll(".lesson-card").length;`);
+    await p.goto(`${BASE}/concepts?q=física&lang=es`);
+    await p.waitFor(`return document.querySelectorAll(".lesson-card").length > 0;`, "the accented Spanish subject search");
+    const accented = await p.evaluate(`return document.querySelectorAll(".lesson-card").length;`);
+    check(unaccented === accented && unaccented > 0,
+      `an unaccented Spanish subject finds the same lessons as the accented one (${unaccented} vs ${accented})`);
+    await p.evaluate(`localStorage.setItem("openmind:lang", "en"); return true;`);
+
     section("A fresh learner opens the wizard");
     await p.goto(`${BASE}/onboarding`);
     await p.evaluate(`localStorage.clear(); sessionStorage.clear(); return true;`);
