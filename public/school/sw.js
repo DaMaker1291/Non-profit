@@ -51,6 +51,22 @@ const SHELL = [
   "./sw.js"
 ];
 
+/* THE TEST AND REPORT ARE SAVED ON REQUEST, NOT ON INSTALL.
+
+   "Save all lessons" is the documented offline step, and the learner is told
+   the test and teacher pages work after it. The install shell above is kept
+   small on purpose: the first visit has a 15 KiB gzip growth cap. These six
+   files add about 12.5 KiB gzip, so they are fetched only when the learner
+   presses Save all lessons — a deliberate action, not the first paint. */
+const OFFLINE_EXTRAS = [
+  "./evidence/test.html",
+  "./evidence/test.js",
+  "./evidence/tests.js",
+  "./evidence/evidence.css",
+  "./evidence/report.html",
+  "./evidence/report.js"
+];
+
 /* A REDIRECTED RESPONSE CANNOT BE RETURNED TO A NAVIGATION.
 
    On a host that redirects `/school/` to `/school` and then to
@@ -101,6 +117,20 @@ async function cacheAll() {
   const cache = await caches.open(CACHE);
   await cache.addAll(urls);
   return urls.length;
+}
+
+async function cacheExtras() {
+  const cache = await caches.open(CACHE);
+  const urls = OFFLINE_EXTRAS.map((file) => new URL(file, ROOT).href);
+  let count = 0;
+  for (const url of urls) {
+    if (await cache.match(url)) { count += 1; continue; }
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response || !response.ok) throw new Error("HTTP " + (response ? response.status : "no response") + " for " + url);
+    await cache.put(url, await plain(response));
+    count += 1;
+  }
+  return count;
 }
 
 // A new lesson is a data file and one index line. When the index changes, this
@@ -209,11 +239,13 @@ self.addEventListener("fetch", (event) => {
 
 self.addEventListener("message", (event) => {
   if (!event.data || event.data.type !== "CACHE_ALL") return;
-  event.waitUntil(cacheAll().then((count) => {
+  event.waitUntil((async () => {
+    const count = await cacheAll();
+    const extras = await cacheExtras();
     if (event.source && event.source.postMessage) {
-      event.source.postMessage({ type: "CACHED", ok: true, count });
+      event.source.postMessage({ type: "CACHED", ok: true, count: count + extras });
     }
-  }).catch(() => {
+  })().catch(() => {
     if (event.source && event.source.postMessage) {
       event.source.postMessage({ type: "CACHED", ok: false });
     }

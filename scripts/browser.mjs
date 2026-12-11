@@ -170,6 +170,11 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
     let covered = 0;
     for (const target of targets) {
       if (target.type !== "service_worker") continue;
+      // A BROWSER EXTENSION IS NOT THE PRODUCT. Chrome's bundled Google Docs
+      // Offline worker reacts to the cut by reporting its own failure to
+      // docs.google.com, and the walk then looks like the page left its origin.
+      // Leave extension targets alone; the product's workers are still cut.
+      if (/^chrome-extension:\/\//.test(target.url || "")) continue;
       let sessionId = sessions.get(target.targetId);
       if (!sessionId) {
         try {

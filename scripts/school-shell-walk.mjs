@@ -22,6 +22,8 @@ import fs from "node:fs";
 
 const BASE = process.env.SCHOOL_BASE ?? "http://127.0.0.1:8099/school/";
 const LESSON = new URL("lesson.html?lesson=fractions/lesson.json", BASE).href;
+const TEST = new URL("evidence/test.html?lesson=fractions-foundation&phase=pre", BASE).href;
+const REPORT = new URL("evidence/report.html?lesson=fractions-foundation", BASE).href;
 const SHOTS = "screenshots/design";
 const PROFILE = "/tmp/openmind-school-shell-walk";
 const PDF = "/tmp/openmind-school-shell.pdf";
@@ -46,7 +48,8 @@ const pageErrors = [];
 const onEvent = (event) => {
   if (event.method === "Network.requestWillBeSent") {
     const url = event.params?.request?.url ?? "";
-    if (url) {
+    const fromExtension = String(event.params?.initiator?.url || "").startsWith("chrome-extension://");
+    if (url && !fromExtension) {
       requests.push(url);
       requestUrls.set(`${event.sessionId || "page"}:${event.params.requestId}`, url);
     }
@@ -247,6 +250,10 @@ try {
   await click("document.querySelector('#save-all')", "Save all lessons");
   await p.waitFor("return (document.querySelector('#connection-note') || {}).textContent.includes('Saved');", "the saved note");
   check(await p.evaluate("return (document.querySelector('#connection-note') || {}).textContent.includes('Saved');"), "Save all lessons reports the school is saved");
+  const savedKeys = await p.evaluateAsync('caches.open("openmind-school-v2").then((cache) => cache.keys()).then((keys) => keys.map((key) => key.url))');
+  check(savedKeys.some((url) => url.endsWith("/school/evidence/test.html")), "Save all lessons caches the pre/post test page");
+  check(savedKeys.some((url) => url.endsWith("/school/evidence/tests.js")), "Save all lessons caches the test bank");
+  check(savedKeys.some((url) => url.endsWith("/school/evidence/report.html")), "Save all lessons caches the gain report page");
 
   await p.goto(LESSON);
   await waitText("Before we start");
@@ -317,6 +324,19 @@ try {
     check(fs.statSync(PDF).size > 5000, `the print sheet is a PDF (${(fs.statSync(PDF).size / 1024).toFixed(1)} KiB)`);
     check(pages === 1, `the print sheet is one A4 page (found ${pages})`);
     check(await p2.evaluate("return document.cookie === '';"), "the offline lesson sets no cookie");
+
+    // The pre test is for before the lesson. This walk has already started the
+    // lesson and marked an answer, so clear that place here: the cached test is
+    // being measured, not the rule that refuses a pre test after a start (the
+    // evidence check owns that rule).
+    await p2.evaluate("localStorage.removeItem('openmind:school:fractions:v1'); return true;");
+    await p2.goto(TEST, async () => { await setNetworkOffline(s2, true); });
+    await p2.waitFor("return !!document.querySelector('#evidence-form [data-q]');", "the offline pre test");
+    check(await p2.evaluate("return !!document.querySelector('#evidence-form [data-q]');"), "the pre test opens with the network cut after Save all");
+    check(await p2.evaluate("return (document.body.innerText || '').includes('This phone');"), "the offline pre test is labelled for this phone");
+    await p2.goto(REPORT, async () => { await setNetworkOffline(s2, true); });
+    await p2.waitFor("return !!document.querySelector('#gain-report');", "the offline gain report");
+    check(await p2.evaluate("return (document.body.innerText || '').includes('Save a class first');"), "the gain report opens with the network cut after Save all");
   } finally {
     await closeCold();
   }

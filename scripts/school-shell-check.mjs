@@ -203,7 +203,8 @@ check(evidenceReportJs.includes("What this report does not prove") && /no contro
 check(evidenceReportJs.includes("n=") && evidenceReportJs.includes("with both tests"), "every report mean shows its count");
 check(teacherPage.includes("evidence/report.html"), "the teacher page links the learning gain report");
 check(read(`${ROOT}/lesson.js`).includes("evidenceCard") && englishPack.ui["lesson.takePost"] === "Take the 9-question post test", "the lesson offers the pre and post tests");
-check(sw.includes("./school-evidence.js") && !sw.includes("./evidence/test.html") && !sw.includes("./evidence/report.html"), "the evidence pages load only when opened, not in the first shell");
+const installShellOnly = sw.match(/const SHELL = \[[\s\S]*?\];/)?.[0] || "";
+check(sw.includes("./school-evidence.js") && !installShellOnly.includes("./evidence/test.html") && !installShellOnly.includes("./evidence/report.html"), "the evidence pages load only when opened, not in the first shell");
 check(!/fetch\(|XMLHttpRequest|sendBeacon|https?:/i.test(evidenceStore + evidenceTestJs + evidenceReportJs + evidenceTestPage + evidenceReportPage), "the evidence layer makes no network request");
 check(teacherPilot.length < 7000 && /40 minute|40-minute/i.test(teacherPilot) && /Six questions/i.test(teacherPilot) && /Five things/i.test(teacherPilot) && /Results table/i.test(teacherPilot) && /Paper form/i.test(teacherPilot), "the teacher pilot fits two pages and has the required sections");
 check(/1\./.test(teacherPilot) && /2\./.test(teacherPilot) && /6\./.test(teacherPilot), "the teacher pilot gives the lesson in order");
@@ -398,6 +399,10 @@ check(sw.includes("if (firstInstall) await self.skipWaiting()"), "only a first i
 check(!/self\.skipWaiting\(\)\s*;?\s*\}\);/.test(sw.replace(/if \(firstInstall\) await self\.skipWaiting\(\);/, "")), "no unconditional skipWaiting");
 check(sw.includes("clients.claim"), "the worker claims its clients on activate");
 check(sw.includes("CACHE_ALL"), "the worker accepts the save-all message");
+check(sw.includes("OFFLINE_EXTRAS") && sw.includes("cacheExtras()"), "Save all lessons fetches the test and report extras");
+check(sw.includes("./evidence/test.html") && sw.includes("./evidence/report.html"), "the test and report are in the saved extras");
+const installShell = sw.match(/const SHELL = \[[\s\S]*?\];/)?.[0] || "";
+check(!installShell.includes("evidence/test.html") && !installShell.includes("evidence/report.html"), "the test and report are not in the install shell");
 check(sw.includes("event.source"), "the worker answers the save-all request");
 check(sw.includes("status: 504"), "the worker has an offline miss response");
 check(renderer.serviceWorker === "../sw.js", "the lesson registers the root worker");
