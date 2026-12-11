@@ -1,0 +1,1055 @@
+{
+  "generatedAt": "2026-12-10T19:16:09.495Z",
+  "groups": [
+    {
+      "group": "maths-1",
+      "subject": "maths",
+      "count": 12,
+      "lessons": [
+        {
+          "conceptId": "place-value",
+          "title": "Place value",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/place-value.md"
+        },
+        {
+          "conceptId": "addition",
+          "title": "Addition",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/addition.md"
+        },
+        {
+          "conceptId": "subtraction",
+          "title": "Subtraction",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/subtraction.md"
+        },
+        {
+          "conceptId": "multiplication",
+          "title": "Multiplication",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/multiplication.md"
+        },
+        {
+          "conceptId": "division",
+          "title": "Division",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/division.md"
+        },
+        {
+          "conceptId": "negatives",
+          "title": "Negative numbers",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/negatives.md"
+        },
+        {
+          "conceptId": "fractions",
+          "title": "Fractions",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/fractions.md"
+        },
+        {
+          "conceptId": "fraction-ops",
+          "title": "Fraction arithmetic",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/fraction-ops.md"
+        },
+        {
+          "conceptId": "factors-primes",
+          "title": "Factors, multiples & primes",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/factors-primes.md"
+        },
+        {
+          "conceptId": "decimals",
+          "title": "Decimals",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/decimals.md"
+        },
+        {
+          "conceptId": "percentages",
+          "title": "Percentages",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/percentages.md"
+        },
+        {
+          "conceptId": "ratio",
+          "title": "Ratio",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/ratio.md"
+        }
+      ]
+    },
+    {
+      "group": "maths-2",
+      "subject": "maths",
+      "count": 12,
+      "lessons": [
+        {
+          "conceptId": "proportion",
+          "title": "Proportion",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/proportion.md"
+        },
+        {
+          "conceptId": "rounding",
+          "title": "Rounding & estimation",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/rounding.md"
+        },
+        {
+          "conceptId": "order-ops",
+          "title": "Order of operations",
+          "subject": "maths",
+          "stage": 0,
+          "dossier": "dossiers/order-ops.md"
+        },
+        {
+          "conceptId": "indices-intro",
+          "title": "Index laws",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/indices-intro.md"
+        },
+        {
+          "conceptId": "standard-form",
+          "title": "Standard form",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/standard-form.md"
+        },
+        {
+          "conceptId": "algebra-expressions",
+          "title": "Algebraic expressions",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/algebra-expressions.md"
+        },
+        {
+          "conceptId": "algebra-expand",
+          "title": "Expanding & factorising",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/algebra-expand.md"
+        },
+        {
+          "conceptId": "linear-equations",
+          "title": "Linear equations",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/linear-equations.md"
+        },
+        {
+          "conceptId": "inequalities",
+          "title": "Inequalities",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/inequalities.md"
+        },
+        {
+          "conceptId": "simultaneous",
+          "title": "Simultaneous equations",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/simultaneous.md"
+        },
+        {
+          "conceptId": "coordinates",
+          "title": "Coordinates & graphs",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/coordinates.md"
+        },
+        {
+          "conceptId": "straight-lines",
+          "title": "Straight line graphs",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/straight-lines.md"
+        }
+      ]
+    },
+    {
+      "group": "maths-3",
+      "subject": "maths",
+      "count": 12,
+      "lessons": [
+        {
+          "conceptId": "quadratics",
+          "title": "Quadratic equations",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/quadratics.md"
+        },
+        {
+          "conceptId": "sim-equations-quad",
+          "title": "Simultaneous with quadratics",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/sim-equations-quad.md"
+        },
+        {
+          "conceptId": "sequences",
+          "title": "Sequences",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/sequences.md"
+        },
+        {
+          "conceptId": "functions",
+          "title": "Functions & notation",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/functions.md"
+        },
+        {
+          "conceptId": "trig-ratios",
+          "title": "Trigonometry",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/trig-ratios.md"
+        },
+        {
+          "conceptId": "trig-identity",
+          "title": "Trig identities & graphs",
+          "subject": "maths",
+          "stage": 4,
+          "dossier": "dossiers/trig-identity.md"
+        },
+        {
+          "conceptId": "circle-theorems",
+          "title": "Circle theorems",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/circle-theorems.md"
+        },
+        {
+          "conceptId": "pythagoras",
+          "title": "Pythagoras' theorem",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/pythagoras.md"
+        },
+        {
+          "conceptId": "angles-lines",
+          "title": "Angles & polygons",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/angles-lines.md"
+        },
+        {
+          "conceptId": "area-perimeter",
+          "title": "Area & perimeter",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/area-perimeter.md"
+        },
+        {
+          "conceptId": "volume",
+          "title": "Volume & surface area",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/volume.md"
+        },
+        {
+          "conceptId": "transformations",
+          "title": "Transformations",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/transformations.md"
+        }
+      ]
+    },
+    {
+      "group": "maths-4",
+      "subject": "maths",
+      "count": 12,
+      "lessons": [
+        {
+          "conceptId": "vectors",
+          "title": "Vectors",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/vectors.md"
+        },
+        {
+          "conceptId": "probability-basics",
+          "title": "Probability",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/probability-basics.md"
+        },
+        {
+          "conceptId": "tree-diagrams",
+          "title": "Tree diagrams & combined events",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/tree-diagrams.md"
+        },
+        {
+          "conceptId": "averages",
+          "title": "Averages & spread",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/averages.md"
+        },
+        {
+          "conceptId": "data-charts",
+          "title": "Data representation",
+          "subject": "maths",
+          "stage": 1,
+          "dossier": "dossiers/data-charts.md"
+        },
+        {
+          "conceptId": "scatter-correlation",
+          "title": "Correlation & regression basics",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/scatter-correlation.md"
+        },
+        {
+          "conceptId": "surds",
+          "title": "Surds",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/surds.md"
+        },
+        {
+          "conceptId": "completing-square",
+          "title": "Completing the square",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/completing-square.md"
+        },
+        {
+          "conceptId": "polynomials",
+          "title": "Polynomials & factor theorem",
+          "subject": "maths",
+          "stage": 4,
+          "dossier": "dossiers/polynomials.md"
+        },
+        {
+          "conceptId": "binomial",
+          "title": "Binomial expansion",
+          "subject": "maths",
+          "stage": 4,
+          "dossier": "dossiers/binomial.md"
+        },
+        {
+          "conceptId": "trig-rule",
+          "title": "Sine & cosine rules",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/trig-rule.md"
+        },
+        {
+          "conceptId": "circle-area-arc",
+          "title": "Arcs, sectors & circles",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/circle-area-arc.md"
+        }
+      ]
+    },
+    {
+      "group": "maths-5",
+      "subject": "maths",
+      "count": 12,
+      "lessons": [
+        {
+          "conceptId": "mixture-problems",
+          "title": "Word problems & modelling",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/mixture-problems.md"
+        },
+        {
+          "conceptId": "growth-decay",
+          "title": "Exponential growth & decay",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/growth-decay.md"
+        },
+        {
+          "conceptId": "logs",
+          "title": "Logarithms",
+          "subject": "maths",
+          "stage": 5,
+          "dossier": "dossiers/logs.md"
+        },
+        {
+          "conceptId": "calculus-diff",
+          "title": "Differentiation",
+          "subject": "maths",
+          "stage": 5,
+          "dossier": "dossiers/calculus-diff.md"
+        },
+        {
+          "conceptId": "calculus-int",
+          "title": "Integration",
+          "subject": "maths",
+          "stage": 5,
+          "dossier": "dossiers/calculus-int.md"
+        },
+        {
+          "conceptId": "kinematics",
+          "title": "Kinematics",
+          "subject": "maths",
+          "stage": 4,
+          "dossier": "dossiers/kinematics.md"
+        },
+        {
+          "conceptId": "proof",
+          "title": "Proof & reasoning",
+          "subject": "maths",
+          "stage": 4,
+          "dossier": "dossiers/proof.md"
+        },
+        {
+          "conceptId": "matrices-intro",
+          "title": "Matrices",
+          "subject": "maths",
+          "stage": 5,
+          "dossier": "dossiers/matrices-intro.md"
+        },
+        {
+          "conceptId": "sets-venn",
+          "title": "Sets & Venn diagrams",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/sets-venn.md"
+        },
+        {
+          "conceptId": "financial-maths",
+          "title": "Financial mathematics",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/financial-maths.md"
+        },
+        {
+          "conceptId": "bounds",
+          "title": "Error bounds & limits of accuracy",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/bounds.md"
+        },
+        {
+          "conceptId": "loci-constructions",
+          "title": "Loci & constructions",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/loci-constructions.md"
+        }
+      ]
+    },
+    {
+      "group": "maths-6",
+      "subject": "maths",
+      "count": 8,
+      "lessons": [
+        {
+          "conceptId": "bearings",
+          "title": "Bearings & navigation",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/bearings.md"
+        },
+        {
+          "conceptId": "proportional-graphs",
+          "title": "Proportional graphs",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/proportional-graphs.md"
+        },
+        {
+          "conceptId": "quadratic-graphs",
+          "title": "Quadratic graphs",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/quadratic-graphs.md"
+        },
+        {
+          "conceptId": "algebraic-fractions",
+          "title": "Algebraic fractions",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/algebraic-fractions.md"
+        },
+        {
+          "conceptId": "iteration",
+          "title": "Numerical iteration",
+          "subject": "maths",
+          "stage": 4,
+          "dossier": "dossiers/iteration.md"
+        },
+        {
+          "conceptId": "circle-geometry-adv",
+          "title": "Advanced circle geometry",
+          "subject": "maths",
+          "stage": 4,
+          "dossier": "dossiers/circle-geometry-adv.md"
+        },
+        {
+          "conceptId": "number-bases",
+          "title": "Number bases & binary",
+          "subject": "maths",
+          "stage": 2,
+          "dossier": "dossiers/number-bases.md"
+        },
+        {
+          "conceptId": "logic-maths",
+          "title": "Logic & truth tables",
+          "subject": "maths",
+          "stage": 3,
+          "dossier": "dossiers/logic-maths.md"
+        }
+      ]
+    },
+    {
+      "group": "physics-1",
+      "subject": "physics",
+      "count": 9,
+      "lessons": [
+        {
+          "conceptId": "forces-basics",
+          "title": "Forces",
+          "subject": "physics",
+          "stage": 1,
+          "dossier": "dossiers/forces-basics.md"
+        },
+        {
+          "conceptId": "motion-graphs",
+          "title": "Motion",
+          "subject": "physics",
+          "stage": 1,
+          "dossier": "dossiers/motion-graphs.md"
+        },
+        {
+          "conceptId": "newton-laws",
+          "title": "Newton's laws",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/newton-laws.md"
+        },
+        {
+          "conceptId": "momentum",
+          "title": "Momentum & collisions",
+          "subject": "physics",
+          "stage": 3,
+          "dossier": "dossiers/momentum.md"
+        },
+        {
+          "conceptId": "energy-conservation",
+          "title": "Energy",
+          "subject": "physics",
+          "stage": 1,
+          "dossier": "dossiers/energy-conservation.md"
+        },
+        {
+          "conceptId": "work-power",
+          "title": "Work, power & efficiency",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/work-power.md"
+        },
+        {
+          "conceptId": "waves-basics",
+          "title": "Waves",
+          "subject": "physics",
+          "stage": 1,
+          "dossier": "dossiers/waves-basics.md"
+        },
+        {
+          "conceptId": "light-optics",
+          "title": "Light & optics",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/light-optics.md"
+        },
+        {
+          "conceptId": "sound-acoustics",
+          "title": "Sound",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/sound-acoustics.md"
+        }
+      ]
+    },
+    {
+      "group": "physics-2",
+      "subject": "physics",
+      "count": 9,
+      "lessons": [
+        {
+          "conceptId": "electricity-circuits",
+          "title": "Circuits",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/electricity-circuits.md"
+        },
+        {
+          "conceptId": "magnetism",
+          "title": "Magnetism",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/magnetism.md"
+        },
+        {
+          "conceptId": "em-induction",
+          "title": "Electromagnetic induction",
+          "subject": "physics",
+          "stage": 3,
+          "dossier": "dossiers/em-induction.md"
+        },
+        {
+          "conceptId": "thermal-physics",
+          "title": "Thermal physics",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/thermal-physics.md"
+        },
+        {
+          "conceptId": "pressure-fluids",
+          "title": "Pressure & density",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/pressure-fluids.md"
+        },
+        {
+          "conceptId": "radioactivity",
+          "title": "Radioactivity",
+          "subject": "physics",
+          "stage": 3,
+          "dossier": "dossiers/radioactivity.md"
+        },
+        {
+          "conceptId": "astrophysics",
+          "title": "Space & astrophysics",
+          "subject": "physics",
+          "stage": 3,
+          "dossier": "dossiers/astrophysics.md"
+        },
+        {
+          "conceptId": "atoms-nucleus",
+          "title": "Atomic structure",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/atoms-nucleus.md"
+        },
+        {
+          "conceptId": "gravity-fields",
+          "title": "Gravity & orbits",
+          "subject": "physics",
+          "stage": 2,
+          "dossier": "dossiers/gravity-fields.md"
+        }
+      ]
+    },
+    {
+      "group": "chemistry-1",
+      "subject": "chemistry",
+      "count": 8,
+      "lessons": [
+        {
+          "conceptId": "atoms-elements",
+          "title": "Atoms & elements",
+          "subject": "chemistry",
+          "stage": 0,
+          "dossier": "dossiers/atoms-elements.md"
+        },
+        {
+          "conceptId": "compounds-mixtures",
+          "title": "Compounds & mixtures",
+          "subject": "chemistry",
+          "stage": 1,
+          "dossier": "dossiers/compounds-mixtures.md"
+        },
+        {
+          "conceptId": "periodic-table",
+          "title": "The periodic table",
+          "subject": "chemistry",
+          "stage": 1,
+          "dossier": "dossiers/periodic-table.md"
+        },
+        {
+          "conceptId": "electron-shells",
+          "title": "Electron configuration",
+          "subject": "chemistry",
+          "stage": 1,
+          "dossier": "dossiers/electron-shells.md"
+        },
+        {
+          "conceptId": "ionic-bonding",
+          "title": "Ionic bonding",
+          "subject": "chemistry",
+          "stage": 2,
+          "dossier": "dossiers/ionic-bonding.md"
+        },
+        {
+          "conceptId": "covalent-bonding",
+          "title": "Covalent bonding",
+          "subject": "chemistry",
+          "stage": 2,
+          "dossier": "dossiers/covalent-bonding.md"
+        },
+        {
+          "conceptId": "metallic-bonding",
+          "title": "Metals & alloys",
+          "subject": "chemistry",
+          "stage": 2,
+          "dossier": "dossiers/metallic-bonding.md"
+        },
+        {
+          "conceptId": "moles-calcs",
+          "title": "The mole & calculations",
+          "subject": "chemistry",
+          "stage": 2,
+          "dossier": "dossiers/moles-calcs.md"
+        }
+      ]
+    },
+    {
+      "group": "chemistry-2",
+      "subject": "chemistry",
+      "count": 8,
+      "lessons": [
+        {
+          "conceptId": "equations-stoich",
+          "title": "Chemical equations",
+          "subject": "chemistry",
+          "stage": 2,
+          "dossier": "dossiers/equations-stoich.md"
+        },
+        {
+          "conceptId": "rates-reaction",
+          "title": "Rates of reaction",
+          "subject": "chemistry",
+          "stage": 2,
+          "dossier": "dossiers/rates-reaction.md"
+        },
+        {
+          "conceptId": "energy-changes",
+          "title": "Energy changes & bonding",
+          "subject": "chemistry",
+          "stage": 3,
+          "dossier": "dossiers/energy-changes.md"
+        },
+        {
+          "conceptId": "acids-bases",
+          "title": "Acids, bases & salts",
+          "subject": "chemistry",
+          "stage": 2,
+          "dossier": "dossiers/acids-bases.md"
+        },
+        {
+          "conceptId": "electrolysis",
+          "title": "Electrolysis",
+          "subject": "chemistry",
+          "stage": 3,
+          "dossier": "dossiers/electrolysis.md"
+        },
+        {
+          "conceptId": "organic-intro",
+          "title": "Organic chemistry",
+          "subject": "chemistry",
+          "stage": 3,
+          "dossier": "dossiers/organic-intro.md"
+        },
+        {
+          "conceptId": "equilibria",
+          "title": "Reversible reactions & equilibrium",
+          "subject": "chemistry",
+          "stage": 4,
+          "dossier": "dossiers/equilibria.md"
+        },
+        {
+          "conceptId": "analysis-tests",
+          "title": "Chemical analysis",
+          "subject": "chemistry",
+          "stage": 3,
+          "dossier": "dossiers/analysis-tests.md"
+        }
+      ]
+    },
+    {
+      "group": "biology-1",
+      "subject": "biology",
+      "count": 8,
+      "lessons": [
+        {
+          "conceptId": "cells",
+          "title": "Cells",
+          "subject": "biology",
+          "stage": 0,
+          "dossier": "dossiers/cells.md"
+        },
+        {
+          "conceptId": "microscopy",
+          "title": "Microscopy",
+          "subject": "biology",
+          "stage": 1,
+          "dossier": "dossiers/microscopy.md"
+        },
+        {
+          "conceptId": "enzymes",
+          "title": "Enzymes",
+          "subject": "biology",
+          "stage": 1,
+          "dossier": "dossiers/enzymes.md"
+        },
+        {
+          "conceptId": "digestion",
+          "title": "Digestion",
+          "subject": "biology",
+          "stage": 1,
+          "dossier": "dossiers/digestion.md"
+        },
+        {
+          "conceptId": "circulation",
+          "title": "Circulatory system",
+          "subject": "biology",
+          "stage": 2,
+          "dossier": "dossiers/circulation.md"
+        },
+        {
+          "conceptId": "breathing-gas",
+          "title": "Gas exchange",
+          "subject": "biology",
+          "stage": 1,
+          "dossier": "dossiers/breathing-gas.md"
+        },
+        {
+          "conceptId": "diffusion",
+          "title": "Diffusion, osmosis & transport",
+          "subject": "biology",
+          "stage": 1,
+          "dossier": "dossiers/diffusion.md"
+        },
+        {
+          "conceptId": "photosynthesis",
+          "title": "Photosynthesis",
+          "subject": "biology",
+          "stage": 1,
+          "dossier": "dossiers/photosynthesis.md"
+        }
+      ]
+    },
+    {
+      "group": "biology-2",
+      "subject": "biology",
+      "count": 8,
+      "lessons": [
+        {
+          "conceptId": "respiration",
+          "title": "Respiration",
+          "subject": "biology",
+          "stage": 1,
+          "dossier": "dossiers/respiration.md"
+        },
+        {
+          "conceptId": "nervous-system",
+          "title": "Nervous system",
+          "subject": "biology",
+          "stage": 2,
+          "dossier": "dossiers/nervous-system.md"
+        },
+        {
+          "conceptId": "hormones",
+          "title": "Hormones & homeostasis",
+          "subject": "biology",
+          "stage": 2,
+          "dossier": "dossiers/hormones.md"
+        },
+        {
+          "conceptId": "genetics",
+          "title": "Genetics & inheritance",
+          "subject": "biology",
+          "stage": 2,
+          "dossier": "dossiers/genetics.md"
+        },
+        {
+          "conceptId": "evolution",
+          "title": "Evolution & selection",
+          "subject": "biology",
+          "stage": 3,
+          "dossier": "dossiers/evolution.md"
+        },
+        {
+          "conceptId": "ecosystems",
+          "title": "Ecosystems & cycles",
+          "subject": "biology",
+          "stage": 2,
+          "dossier": "dossiers/ecosystems.md"
+        },
+        {
+          "conceptId": "biodiversity",
+          "title": "Biodiversity & human impact",
+          "subject": "biology",
+          "stage": 3,
+          "dossier": "dossiers/biodiversity.md"
+        },
+        {
+          "conceptId": "immune-health",
+          "title": "Health, disease & immunity",
+          "subject": "biology",
+          "stage": 3,
+          "dossier": "dossiers/immune-health.md"
+        }
+      ]
+    },
+    {
+      "group": "computing-1",
+      "subject": "computing",
+      "count": 9,
+      "lessons": [
+        {
+          "conceptId": "what-is-code",
+          "title": "What is code?",
+          "subject": "computing",
+          "stage": 0,
+          "dossier": "dossiers/what-is-code.md"
+        },
+        {
+          "conceptId": "variables",
+          "title": "Variables & types",
+          "subject": "computing",
+          "stage": 0,
+          "dossier": "dossiers/variables.md"
+        },
+        {
+          "conceptId": "conditionals",
+          "title": "Conditionals",
+          "subject": "computing",
+          "stage": 0,
+          "dossier": "dossiers/conditionals.md"
+        },
+        {
+          "conceptId": "loops",
+          "title": "Loops",
+          "subject": "computing",
+          "stage": 0,
+          "dossier": "dossiers/loops.md"
+        },
+        {
+          "conceptId": "lists-arrays",
+          "title": "Lists & arrays",
+          "subject": "computing",
+          "stage": 1,
+          "dossier": "dossiers/lists-arrays.md"
+        },
+        {
+          "conceptId": "functions-code",
+          "title": "Functions & decomposition",
+          "subject": "computing",
+          "stage": 1,
+          "dossier": "dossiers/functions-code.md"
+        },
+        {
+          "conceptId": "dictionaries",
+          "title": "Dictionaries & hashing",
+          "subject": "computing",
+          "stage": 1,
+          "dossier": "dossiers/dictionaries.md"
+        },
+        {
+          "conceptId": "algorithms-search",
+          "title": "Searching algorithms",
+          "subject": "computing",
+          "stage": 2,
+          "dossier": "dossiers/algorithms-search.md"
+        },
+        {
+          "conceptId": "algorithms-sort",
+          "title": "Sorting algorithms",
+          "subject": "computing",
+          "stage": 2,
+          "dossier": "dossiers/algorithms-sort.md"
+        }
+      ]
+    },
+    {
+      "group": "computing-2",
+      "subject": "computing",
+      "count": 9,
+      "lessons": [
+        {
+          "conceptId": "recursion",
+          "title": "Recursion",
+          "subject": "computing",
+          "stage": 3,
+          "dossier": "dossiers/recursion.md"
+        },
+        {
+          "conceptId": "complexity",
+          "title": "Computational thinking & Big-O",
+          "subject": "computing",
+          "stage": 3,
+          "dossier": "dossiers/complexity.md"
+        },
+        {
+          "conceptId": "binary-data",
+          "title": "Binary & data representation",
+          "subject": "computing",
+          "stage": 1,
+          "dossier": "dossiers/binary-data.md"
+        },
+        {
+          "conceptId": "networks",
+          "title": "Networks & the internet",
+          "subject": "computing",
+          "stage": 2,
+          "dossier": "dossiers/networks.md"
+        },
+        {
+          "conceptId": "cybersecurity",
+          "title": "Cybersecurity",
+          "subject": "computing",
+          "stage": 2,
+          "dossier": "dossiers/cybersecurity.md"
+        },
+        {
+          "conceptId": "databases-sql",
+          "title": "Databases",
+          "subject": "computing",
+          "stage": 3,
+          "dossier": "dossiers/databases-sql.md"
+        },
+        {
+          "conceptId": "web-stack",
+          "title": "How the web works",
+          "subject": "computing",
+          "stage": 2,
+          "dossier": "dossiers/web-stack.md"
+        },
+        {
+          "conceptId": "ai-basics",
+          "title": "AI & machine learning",
+          "subject": "computing",
+          "stage": 3,
+          "dossier": "dossiers/ai-basics.md"
+        },
+        {
+          "conceptId": "statistics-data",
+          "title": "Data analysis & statistics",
+          "subject": "computing",
+          "stage": 2,
+          "dossier": "dossiers/statistics-data.md"
+        }
+      ]
+    }
+  ]
+}

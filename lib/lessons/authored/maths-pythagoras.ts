@@ -13,7 +13,7 @@ import type { AuthoredLesson } from "../../lesson-contract";
 export const MATHS_PYTHAGORAS: AuthoredLesson = {
   contract: "openmind.lesson/1.0",
   conceptId: "pythagoras",
-  version: "1.0.0",
+  version: "1.1.0",
   subject: "maths",
   curriculum: {
     reference:
@@ -146,6 +146,11 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
         "a² + b² = c²   ·   legs 6 and 8 → c² = 36 + 64 = 100 → c = 10",
       caption:
         "c is the longest side and never touches the right angle. The equation adds the squares of the two legs, then a square root returns the length.",
+      figure: {
+        spec: { kind: "right-triangle" },
+        caption:
+          "The right angle is at the bottom right. The hypotenuse is the sloping side opposite it and is the longest side. The two shorter sides are the legs; the marked angle at the left is one of the acute angles, so the side names adjacent and opposite are relative to that angle.",
+      },
     },
     {
       id: "r2",

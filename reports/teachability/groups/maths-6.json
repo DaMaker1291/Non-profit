@@ -1,0 +1,62 @@
+{
+  "group": "maths-6",
+  "subject": "maths",
+  "lessons": [
+    {
+      "conceptId": "bearings",
+      "title": "Bearings & navigation",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/bearings.md"
+    },
+    {
+      "conceptId": "proportional-graphs",
+      "title": "Proportional graphs",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/proportional-graphs.md"
+    },
+    {
+      "conceptId": "quadratic-graphs",
+      "title": "Quadratic graphs",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/quadratic-graphs.md"
+    },
+    {
+      "conceptId": "algebraic-fractions",
+      "title": "Algebraic fractions",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/algebraic-fractions.md"
+    },
+    {
+      "conceptId": "iteration",
+      "title": "Numerical iteration",
+      "subject": "maths",
+      "stage": 4,
+      "dossier": "dossiers/iteration.md"
+    },
+    {
+      "conceptId": "circle-geometry-adv",
+      "title": "Advanced circle geometry",
+      "subject": "maths",
+      "stage": 4,
+      "dossier": "dossiers/circle-geometry-adv.md"
+    },
+    {
+      "conceptId": "number-bases",
+      "title": "Number bases & binary",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/number-bases.md"
+    },
+    {
+      "conceptId": "logic-maths",
+      "title": "Logic & truth tables",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/logic-maths.md"
+    }
+  ]
+}

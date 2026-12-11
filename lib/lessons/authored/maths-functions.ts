@@ -11,7 +11,7 @@ import type { AuthoredLesson } from "../../lesson-contract";
 export const MATHS_FUNCTIONS: AuthoredLesson = {
   contract: "openmind.lesson/1.0",
   conceptId: "functions",
-  version: "1.0.0",
+  version: "1.1.0",
   subject: "maths",
   curriculum: {
     reference:
@@ -398,12 +398,12 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       whyItTransfers:
         "The learner must read a formula as a function, reverse it by swapping input and output, and interpret the inverse in the real direction of the conversion. The composition check is not a symbol exercise: it proves the two formulas undo each other. The domain question asks the learner to notice that a temperature below absolute zero is not physically admissible, which is a restriction the algebra alone does not supply.",
       answer:
-        "Write C = (5/9)(F − 32). Swap C and F: F = (5/9)(C − 32) is the swapped equation, so solving for the new F gives F = (9/5)C + 32. The inverse takes a Celsius temperature and returns the Fahrenheit temperature. Compose: C(F(C)) = (5/9)((9/5)C + 32 − 32) = C, and F(C(F)) = (9/5)((5/9)(F − 32)) + 32 = F. A practical domain is F ≥ −459.67, the Fahrenheit equivalent of absolute zero; below that the conversion formula still computes a number but does not describe a physical temperature.",
+        "Write C = (5/9)(F − 32). To reverse the process, solve for F: multiply both sides by 9/5, giving (9/5)C = F − 32, then add 32, giving F = (9/5)C + 32. The inverse takes a Celsius temperature and returns the Fahrenheit temperature. Compose: C(F(C)) = (5/9)((9/5)C + 32 − 32) = C, and F(C(F)) = (9/5)((5/9)(F − 32)) + 32 = F. The inverse's input is a Celsius temperature, so a practical domain is C ≥ −273.15, the Celsius equivalent of absolute zero; below that the formula still computes a number but does not describe a physical temperature.",
       marking: [
-        "Swaps the variables and solves to obtain F = (9/5)C + 32.",
+        "Solves C = (5/9)(F − 32) for F to obtain F = (9/5)C + 32.",
         "Explains that the inverse converts Celsius back to Fahrenheit.",
         "Composes in both orders and shows each returns the original input.",
-        "States a physical domain restriction such as F ≥ −459.67.",
+        "States a physical domain restriction such as C ≥ −273.15 (equivalently F ≥ −459.67).",
       ],
     },
   ],

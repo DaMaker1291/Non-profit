@@ -339,6 +339,20 @@ export const BIOLOGY_RESPIRATION: AuthoredLesson = {
       ],
       check: { accepted: ["ethanol", "alcohol", "ethyl alcohol"] },
     },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A pupil says that a plant only respires at night and that breathing and respiration are the same process. Explain what is wrong with both statements, and explain why every living cell respires continuously.",
+      modelAnswer:
+        "Breathing is the mechanical movement of air into and out of the lungs or other gas-exchange surfaces. Respiration is the chemical release of energy from glucose inside cells. They are different processes, and a plant does not have lungs or breathe in the animal sense. A plant respires all the time, day and night, because its cells need a continuous supply of energy for processes such as active transport, growth and repair. Photosynthesis produces glucose in the light, but respiration continues in the dark using stored glucose. Respiration is not the same as gas exchange, and it does not stop when photosynthesis stops.",
+      marking: [
+        "Distinguishes breathing (mechanical gas exchange) from respiration (chemical energy release in cells).",
+        "States that respiration happens continuously, including at night in plants.",
+        "Explains that cells need a continuous energy supply for life processes.",
+        "Does not claim that plants only respire at night or that respiration is the same as breathing.",
+      ],
+    },
   ],
 
   transfer: [

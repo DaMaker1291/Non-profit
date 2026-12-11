@@ -1,0 +1,30 @@
+{
+  "id": "/school/",
+  "name": "OpenMind School — offline lessons",
+  "short_name": "OpenMind School",
+  "description": "Offline maths lessons for one shared phone. No account and no signal needed after the first save.",
+  "lang": "en",
+  "language": "en",
+  "dir": "ltr",
+  "start_url": "/school/",
+  "scope": "/school/",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#126b68",
+  "categories": ["education"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

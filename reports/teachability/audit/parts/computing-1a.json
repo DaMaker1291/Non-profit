@@ -1,0 +1,319 @@
+{
+  "parts": [
+    {
+      "conceptId": "what-is-code",
+      "subject": "computing",
+      "stage": 0,
+      "intendedLearner": "A KS3 to GCSE beginner who has not written a program and needs to read one before writing one.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "I ran the two worked programs: range(1, 6) gives 15 and range(1, 5) gives 10, as stated. The tests also correctly predict range(1, 1) gives 0 and range(1, 2) gives 1.",
+        "objectives": "The three objectives are measurable: predict output, trace variables line by line, and find and repair a fault. Each has a stated evidence of success.",
+        "prerequisites": "The lesson requires no earlier concept and explains sequence and assignment from scratch. However, d1 and d2 are tagged as targeting what-is-code itself, so the readiness checks are mislabelled as prerequisite checks.",
+        "explanation": "It explains code as ordered instructions, a variable as named storage, selection and iteration, and a trace as the debugging method. The equals-sign distinction is taught before it is used.",
+        "depth": "It introduces sequence, selection, iteration and tracing at an introductory level. It does not develop nested control flow or independent debugging of larger programs, which is appropriate for a first lesson.",
+        "workedExamples": "w1 predicts 15 with a five-row trace and explains the exclusive range bound; w2 traces the faulty range(1, 5) to 10 and repairs it to range(1, 6). Both give the reason for every move.",
+        "guidedPractice": "p1 counts a range, p2 traces a running total, and p3 repairs an off-by-one loop. Each has a one-step hint and specific feedback.",
+        "independentPractice": "a1 writes and traces an even-sum program; a2 explains a wrong-but-running program; a3 orders an algorithm; a4 matches terms; a5 traces and repairs a wrong range. The set is substantial and independent.",
+        "feedback": "Guided feedback names the exclusive bound or the carried total, so it helps. Assessment items have marking criteria, but the short-answer items do not give a wrong-answer explanation after marking.",
+        "misconceptions": "m1 covers a computer understanding intent, m2 covers a running program being correct, and m3 covers assignment versus equality. Each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "The scored set covers all three objectives: a1 and a5 trace and repair, a2 explains wrong-but-running code, a3 orders execution, and a4 tests the vocabulary. The former missing repair item is now a5.",
+        "transfer": "t1 moves from a counting loop to a vending-machine boundary fault. The learner must trace state and choose a boundary test, not repeat the even-sum program.",
+        "retrieval": "x1, x2 and x3 are spaced next-day, week-later and month-later, and cover range values, assignment versus comparison, and the two causes of a short loop.",
+        "stageAppropriateness": "The calculator and recipe hook, short code listings and trace table fit KS3 to GCSE. The lesson does not talk down to older beginners or use unexplained notation.",
+        "accessibility": "Screen-reader, low-vision, dyslexia and motor alternatives are declared, including line-by-line code announcement and a plain-text answer route. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for what-is-code passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The core teaching, traces, practice and code exercises are local. No external video, site or model is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The trace is taught as the central method, not as an optional table.",
+        "The faulty-range worked example makes the exclusive upper bound visible.",
+        "The assessment now includes a genuine repair task (a5)."
+      ],
+      "defects": [
+        "d1 and d2 are readiness checks tagged as targeting the lesson itself, so the declared prerequisite record is misleading.",
+        "Accessibility alternatives are declared but not tested."
+      ],
+      "requiredFixes": [
+        "Relabel d1 and d2 as readiness checks, or tag them to a genuine earlier concept if one exists.",
+        "Record an assistive-technology check or state explicitly that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the calculator hook, the box model of a variable and the five-row trace, and can predict 15 before running the program. The first weakness is teacher delivery: the page teaches the learner but does not tell a teacher what to ask or how to split the lesson.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "variables",
+      "subject": "computing",
+      "stage": 0,
+      "intendedLearner": "A KS3 to GCSE beginner who can read a short program and now needs assignment, types and tracing.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "I ran the a1 program and it prints 10. I ran a3's chain and it ends with the string '80', not the integer 80. The input example correctly raises TypeError before int() conversion.",
+        "objectives": "The objectives are specific: predict value and type after reassignment, trace a program in a table, and diagnose a type error. Each names observable evidence.",
+        "prerequisites": "what-is-code is declared and checked with d1 and d2. Both questions probe sequence and order, which the lesson genuinely needs, and the check states expected answers.",
+        "explanation": "It explains assignment as storage, right-to-left evaluation, types, explicit conversion and the difference between = and ==. The copy example a = 5; b = a makes the trace rule concrete.",
+        "depth": "It covers reassignment, four basic types, conversion, type errors, local copying and trace tables. It distinguishes mutable objects as a later topic without pretending the simple copy rule is universal.",
+        "workedExamples": "w1 traces x = 5, y = x + 2, x = y + y to 14 with a reason for each line. w2 explains the input string TypeError and repairs it with int(input(...)).",
+        "guidedPractice": "p1 tests copy-on-assignment, p2 tests string concatenation, and p3 repairs an integer-plus-string error. Hints target the type or the copy, and feedback names the error.",
+        "independentPractice": "a1 writes and traces a doubling program; a2 predicts a reassignment; a3 traces a type-changing chain; a4 diagnoses and repairs an input type error. The set covers all three objectives without repeating the worked examples.",
+        "feedback": "Guided feedback is specific. Assessment marking names the trace and the type, but wrong short answers receive no authored explanation beyond the model answer.",
+        "misconceptions": "m1 assignment versus comparison, m2 input returning text, and m3 copied values not staying linked. Each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a1 and a2 assess assignment and reassignment, a3 assesses value and type after conversions, and a4 assesses the input type error. a3's accepted answers now require a type-and-value response, not a bare 80.",
+        "transfer": "t1 moves from arithmetic to comparison: input returns '10', so answer == 10 is always false. The learner must transfer the conversion to a new operation.",
+        "retrieval": "x1, x2 and x3 are spaced and cover = versus ==, input conversion, and a short trace. They retrieve the three main ideas rather than repeat the assessment.",
+        "stageAppropriateness": "The score, name and age examples fit KS3 to GCSE. The lesson explains types without assuming a prior programming language.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are declared. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for variables passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, traces and code exercises are local; no third-party resource is needed."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailures": [],
+      "strengths": [
+        "a3 now checks both the final value and its type, and accepts the type-and-value forms.",
+        "The copy-on-assignment example prevents the common 'b follows a' error.",
+        "The input boundary is taught as a type boundary, not as a syntax trick."
+      ],
+      "defects": [
+        "Short-answer feedback is limited to the model answer and marking criteria.",
+        "Accessibility alternatives are untested."
+      ],
+      "requiredFixes": [
+        "Add error-specific feedback for a2 and a4.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the score box, the right-to-left assignment and the copy example, and can explain why b stays 3 after a changes. The first weakness is delivery support for a teacher, not the learner explanation.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "conditionals",
+      "subject": "computing",
+      "stage": 0,
+      "intendedLearner": "A KS3 to GCSE learner who can assign variables and now needs selection, Boolean conditions and boundary reasoning.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "I ran the classifier for 35, 30, 29, 20, 19 and 18 and got hot, hot, warm, warm, cool, cool. I ran a1 for 95, 90, 50, 49 and 0 and got excellent, excellent, pass, retry, retry.",
+        "objectives": "The objectives require a complete if/elif/else, a trace of which branch runs, and repair of a boundary or ordering bug. Each is observable in the assessment.",
+        "prerequisites": "variables is declared and checked with = versus == and a short reassignment trace. Both are needed for the lesson's conditions.",
+        "explanation": "It explains Boolean conditions, if/elif/else order, independent if statements, boundary ownership and condition tracing. The 35-degree double-label example makes the ordering bug concrete.",
+        "depth": "It covers combined conditions, overlapping ranges, boundary operators, unreachable branches and condition tracing. It goes beyond syntax to control-flow reasoning.",
+        "workedExamples": "w1 traces temperature 18 through two false tests to cool. w2 explains why 35 prints both labels and repairs the order with elif. Every decision has a reason.",
+        "guidedPractice": "p1 traces 7, p2 repairs the 50 boundary, and p3 explains two independent ifs. Hints identify the next test or boundary, and feedback names the control-flow error.",
+        "independentPractice": "a1 writes a full classifier; a2 traces an equality boundary; a3 explains elif versus a second if; a4 repairs the double-label program. The set covers all three objectives.",
+        "feedback": "Guided feedback is specific. Assessment marking is detailed, but a wrong short answer has no separate authored explanation after marking.",
+        "misconceptions": "m1 = versus ==, m2 elif versus if, and m3 test order. Each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a1 assesses a complete ordered chain and both boundaries, a2 assesses tracing, and a3/a4 assess the ordering and independence bugs. The assessment matches all three objectives.",
+        "transfer": "t1 changes numeric thresholds to string equality for a traffic light and requires an unknown fallback. The control-flow structure transfers, but the conditions and fallback are new.",
+        "retrieval": "x1, x2 and x3 are spaced and cover = versus ==, the elif distinction and a boundary trace.",
+        "stageAppropriateness": "Thermostat and grade examples fit KS3 to GCSE. The lesson uses precise terms such as Boolean and control flow but explains them.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are declared. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for conditionals passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching and code are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The code is now shown as real line-separated Python, not a literal backslash-n string.",
+        "The boundary cases 30/29 and 20/19 directly test the operators.",
+        "The independent-if bug is explained as control flow, not as a syntax slip."
+      ],
+      "defects": [
+        "Assessment feedback is marking-only for wrong short answers.",
+        "Accessibility alternatives are untested."
+      ],
+      "requiredFixes": [
+        "Add error-specific feedback for a2 and a3.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the thermostat hook, the ordered tests and the 35-degree double-label trace, and can repair the chain. The first weakness is the absence of a teacher-facing sequence.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "loops",
+      "subject": "computing",
+      "stage": 0,
+      "intendedLearner": "A KS3 to GCSE learner who can assign variables and use a conditional, and now needs for/while loops and accumulators.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "I ran the even-sum program and got 30; range(4, 9) also gives 30. The while trace gives five passes and x = 11, and the countdown repair prints 10 down to 1 then stops at 0.",
+        "objectives": "The objectives require choosing for versus while, tracing a loop with an accumulator, and repairing an off-by-one or non-terminating loop. Each is assessed.",
+        "prerequisites": "variables is declared and checked with assignment and a running-total trace. Both are used directly in the accumulator pattern.",
+        "explanation": "It explains the difference between for and while, the accumulator pattern, identity starting values, exclusive range bounds and boundary testing. The infinite-loop example makes termination visible.",
+        "depth": "It covers loop choice, accumulator state, off-by-one errors, non-termination, empty and one-item boundaries. It connects the syntax to a termination argument.",
+        "workedExamples": "w1 traces range(1, 4) to 6; w2 explains the non-terminating while and repairs it with count = count + 1. Both give reasons for the bound and the update.",
+        "guidedPractice": "p1 counts range(3, 8), p2 traces an accumulator, and p3 repairs a missing update. Hints name the values or the changing state, and feedback corrects the boundary.",
+        "independentPractice": "a1 writes an even-sum loop; a2 traces range(4, 9); a3 counts while passes; a4 repairs a wrong-direction update; a5 chooses for versus while. The set covers all three objectives.",
+        "feedback": "Guided feedback is specific. Assessment marking names the trace and the repair, but wrong short answers do not get a separate explanation.",
+        "misconceptions": "m1 exclusive stop, m2 while loops ending, and m3 loops not accumulating automatically. Each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a1/a2 assess for-loop tracing and accumulation, a3/a4 assess while-loop termination, and a5 assesses the loop-choice objective. The former missing choice item is now present.",
+        "transfer": "t1 uses a sentinel-driven input loop with an unknown number of repetitions. The learner must choose while and identify the state that changes, not repeat a counted loop.",
+        "retrieval": "x1, x2 and x3 are spaced and cover loop choice, range values and an accumulator trace.",
+        "stageAppropriateness": "Register, times-table and password examples fit KS3 to GCSE. The lesson explains range and termination without assuming another language.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are declared. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for loops passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching and code are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "a5 now assesses the for-versus-while choice, closing the previous gap.",
+        "The non-terminating while is diagnosed by the missing state change, not by memorising a rule.",
+        "The empty and one-item boundary tests are part of the teaching."
+      ],
+      "defects": [
+        "Assessment feedback is marking-only for wrong short answers.",
+        "Accessibility alternatives are untested."
+      ],
+      "requiredFixes": [
+        "Add error-specific feedback for a2 and a4.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the register hook, the accumulator trace and the infinite-loop repair, and can choose while for a password prompt. The first weakness is teacher delivery support.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "functions-code",
+      "subject": "computing",
+      "stage": 1,
+      "intendedLearner": "A KS3 to GCSE learner who can use variables and conditionals and now needs functions, return values, scope and decomposition.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "I ran the repaired discount function and got 60.0 only. w1 prints 23, p1 prints 7, and the ticket helper composition prints 57. The print-without-return example correctly returns None.",
+        "objectives": "The objectives require defining and tracing a function call, distinguishing print from return, explaining local scope and decomposing a calculation. Each has observable evidence.",
+        "prerequisites": "variables and conditionals are declared and checked with assignment and if-body questions. Both are used in the worked functions.",
+        "explanation": "It explains definition versus call, parameter binding, return versus print, local scope and decomposition. The 60.0-then-None example makes the return boundary concrete.",
+        "depth": "It covers parameter order, return semantics, None, local scope, nested calls and composition into helper functions. It goes beyond syntax to testable decomposition.",
+        "workedExamples": "w1 traces two nested add_ten calls to 23. w2 explains the printed 15 plus None and repairs print to return. Both explain each binding and result.",
+        "guidedPractice": "p1 traces a nested call, p2 identifies a missing return, and p3 binds reversed arguments. Hints move one step and feedback names the binding or the None.",
+        "independentPractice": "a1 repairs a return; a2 traces three values; a3 explains scope; a4 completes an area function; a5 repairs a NameError; a6 defines and composes a helper. The set covers all three objectives.",
+        "feedback": "Guided feedback is specific. Assessment marking names the return, scope and composition, but wrong short answers do not get a separate explanation.",
+        "misconceptions": "m1 print versus return, m2 definition versus call, and m3 local scope. Each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a1/a4 assess return values, a2 assesses parameter binding and tracing, a3/a5 assess scope, and a6 assesses decomposition with a helper. The former missing decomposition item is now present.",
+        "transfer": "t1 asks for a total_cost function with a helper and a changeable booking fee. The learner must design the decomposition and explain maintenance, not repeat the discount repair.",
+        "retrieval": "x1, x2 and x3 are spaced and cover parameter versus argument, print versus return, and local scope.",
+        "stageAppropriateness": "Trip cost, discount and cinema examples fit KS3 to GCSE. The lesson explains local scope without assuming a second language.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are declared. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for functions-code passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching and code are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "a6 now assesses decomposition by requiring a helper function and composition.",
+        "The print-versus-return defect is shown by the actual 60.0 then None output.",
+        "Local scope is explained through a NameError, not only a definition."
+      ],
+      "defects": [
+        "Assessment feedback is marking-only for wrong short answers.",
+        "Accessibility alternatives are untested."
+      ],
+      "requiredFixes": [
+        "Add error-specific feedback for a2 and a5.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the trip-cost hook, the 60.0-then-None trace and the nested-call trace, and can explain why the caller cannot read subtotal. The first weakness is teacher delivery support.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

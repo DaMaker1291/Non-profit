@@ -1,0 +1,170 @@
+{
+  "group": "physics-2",
+  "status": "remediation-applied-pending-re-audit",
+  "filesChanged": [
+    "lib/lessons/authored/physics-gaps-3.ts",
+    "lib/lessons/authored/physics-gaps-4.ts"
+  ],
+  "unchanged": [
+    {
+      "conceptId": "electricity-circuits",
+      "reason": "The audit marked it ready-for-qualified-educator-review with no hard failure. Its repeated a2 is a non-essential improvement, so it was not changed in this pass."
+    }
+  ],
+  "excluded": [
+    {
+      "conceptId": "magnetism",
+      "reason": "Owned by the physics-1 remediation agent because it shares physics-gaps-2.ts with light-optics and sound-acoustics."
+    }
+  ],
+  "lessons": [
+    {
+      "conceptId": "em-induction",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-3.ts"],
+      "changes": [
+        "Replaced a1 with a new step-down transformer: 1,500 primary turns, 75 secondary turns, 300 V primary -> 15 V.",
+        "Replaced a2 with a step-up transformer and an unknown primary current: 240 V to 600 V, 0.8 A secondary -> 480 W -> 2 A.",
+        "Retained the a3 prose explanation so the assessment now tests both numerical objectives independently plus the conceptual objective."
+      ],
+      "hardFailuresAddressed": [
+        "The numerical assessment no longer repeats w1 and w2 exactly; both numerical objectives are assessed with new values and a step-up case."
+      ],
+      "remaining": [
+        "Teacher demonstration sequence and assistive-technology test are not supplied; the generated teacher guide still needs a human review.",
+        "This lesson has not been re-audited against the 17 dimensions."
+      ]
+    },
+    {
+      "conceptId": "thermal-physics",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-3.ts"],
+      "changes": [
+        "Replaced a1 with 3 kg of water heated from 18 C to 28 C -> 126,000 J; marking now requires the temperature change, not the final temperature.",
+        "Replaced a2 with 0.25 kg of ice melted at 0 C -> 83,500 J.",
+        "Added a4: a conduction explanation plus a two-stage ice-melting-and-heating calculation, 100,200 J + 25,200 J = 125,400 J, so the learner must choose E = mL and E = mcDT.",
+        "Retained a3 on specific heat versus latent heat."
+      ],
+      "hardFailuresAddressed": [
+        "The numerical assessment no longer repeats w1 and w2 exactly.",
+        "The new a4 requires independent equation choice across a state change and a temperature change."
+      ],
+      "remaining": [
+        "Teacher demonstration sequence and assistive-technology test are not supplied.",
+        "This lesson has not been re-audited against the 17 dimensions."
+      ]
+    },
+    {
+      "conceptId": "pressure-fluids",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-3.ts"],
+      "changes": [
+        "Replaced d1/d2 with checks on weight and the mass-weight distinction, which are forces-basics content; they no longer ask for the lesson's target definitions.",
+        "Added a bridge paragraph in the introduction that defines pressure and density before the formulas are used.",
+        "Replaced a1 with 480 N over 0.04 m2 -> 12,000 Pa.",
+        "Replaced a2 with water at 3.5 m depth -> 34,300 Pa.",
+        "Added a4: hydraulic input 60 N on 0.005 m2, output 0.15 m2 -> 12,000 Pa -> 1,800 N, so the hydraulic objective is assessed.",
+        "Retained a3 on the heel/dam explanation."
+      ],
+      "hardFailuresAddressed": [
+        "The prerequisite check no longer tests the target definitions and now checks the declared forces-basics knowledge; a bridge is present for pressure and density.",
+        "The assessment no longer repeats w1/w2 and now tests the hydraulic objective."
+      ],
+      "remaining": [
+        "The bridge is prose, not a separate adaptive route; a learner who fails the force/weight check still needs the linked forces lesson.",
+        "Teacher demonstration sequence and assistive-technology test are not supplied.",
+        "This lesson has not been re-audited against the 17 dimensions."
+      ]
+    },
+    {
+      "conceptId": "radioactivity",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-4.ts"],
+      "changes": [
+        "Replaced a1 with 120 g, 8-day half-life, 32 days -> four half-lives -> 7.5 g.",
+        "Replaced a2 with 2,400 Bq, 3-hour half-life, 12 hours -> four half-lives -> 150 Bq.",
+        "Added a4: 640 Bq falling to 40 Bq with a 6-hour half-life -> four half-lives -> 24 hours, an elapsed-time problem.",
+        "Retained a3 on ionisation, penetration and dating."
+      ],
+      "hardFailuresAddressed": [
+        "The half-life assessment no longer repeats w1 and w2 exactly; it now includes mass, activity and elapsed-time cases."
+      ],
+      "remaining": [
+        "Teacher demonstration/source-handling sequence and assistive-technology test are not supplied.",
+        "This lesson has not been re-audited against the 17 dimensions."
+      ]
+    },
+    {
+      "conceptId": "astrophysics",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-4.ts"],
+      "changes": [
+        "Replaced a1 with r = 7.0 x 10^6 m and T = 5,800 s -> about 7.6 x 10^3 m/s.",
+        "Replaced a2 with 180 Mpc at H0 = 70 km/s/Mpc -> 12,600 km/s.",
+        "Added a4: 9,800 km/s at H0 = 70 -> 140 Mpc, a distance-from-redshift calculation.",
+        "Added a5: explain the end states of a Sun-like star and a 20-solar-mass star, and why mass decides; this assesses the previously unassessed stellar-life-cycle objective.",
+        "Retained a3 on redshift and the no-centre interpretation."
+      ],
+      "hardFailuresAddressed": [
+        "The stellar life-cycle objective now has an assessment item.",
+        "a1/a2 no longer repeat w1/w2, and the numerical set now includes a distance-from-redshift case."
+      ],
+      "remaining": [
+        "Teacher demonstration and assistive-technology test are not supplied.",
+        "This lesson has not been re-audited against the 17 dimensions."
+      ]
+    },
+    {
+      "conceptId": "atoms-nucleus",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-4.ts"],
+      "changes": [
+        "Kept the genome-declared electricity-circuits prerequisite and replaced d1/d2 with current and charge checks that lesson actually teaches.",
+        "Added a particle-charge bridge at the start of the explanation: proton +1, neutron 0, electron -1, and neutrality as equal proton and electron counts.",
+        "Replaced a1/a2 with nitrogen-15, so the learner counts 7 protons and 8 neutrons in a different nuclide.",
+        "Added a4: 75% chlorine-35 and 25% chlorine-37 -> relative atomic mass 35.5, assessing isotope abundance.",
+        "Retained a3 on gold-foil evidence and isotope chemistry."
+      ],
+      "hardFailuresAddressed": [
+        "The diagnostic no longer depends on particle charges that the declared prerequisite does not teach; the lesson now explicitly bridges those charges.",
+        "The assessment no longer repeats the carbon-14 counts from w1 and includes an isotope-abundance item."
+      ],
+      "remaining": [
+        "The genome prerequisite remains electricity-circuits rather than a chemistry atomic-structure concept; the lesson now supplies the bridge itself.",
+        "Teacher model/diagram notes and assistive-technology test are not supplied.",
+        "This lesson has not been re-audited against the 17 dimensions."
+      ]
+    },
+    {
+      "conceptId": "gravity-fields",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-4.ts"],
+      "changes": [
+        "Replaced d1, which asked for the target gravitational law, with a Newton's-second-law check on resultant force and perpendicular force.",
+        "Replaced a1 with an Earth-Moon force-law calculation: 6.0 x 10^24 kg, 7.4 x 10^22 kg, 3.8 x 10^8 m -> 2.1 x 10^20 N.",
+        "Replaced a2 with field strength at three Earth radii -> 1.1 N/kg.",
+        "Rewrote the lower-orbit causal sentence: a stronger field gives a larger centripetal acceleration and higher orbital speed; the smaller circumference is covered at that higher speed, so the period falls.",
+        "Retained a3 on field strength, free-fall weightlessness and geostationary orbit."
+      ],
+      "hardFailuresAddressed": [
+        "The prerequisite check no longer tests the target law.",
+        "The force-law objective now has an independent assessment item.",
+        "The misleading lower-orbit causal explanation is corrected."
+      ],
+      "remaining": [
+        "Teacher demonstration and assistive-technology test are not supplied.",
+        "This lesson has not been re-audited against the 17 dimensions."
+      ]
+    }
+  ],
+  "verification": {
+    "typecheck": "npm run typecheck passed.",
+    "contractAudit": "lessonVerify.auditLesson reports 0 problems for all eight owned concepts, including electricity-circuits.",
+    "notVerified": [
+      "No fresh 17-dimension content re-audit was performed.",
+      "No qualified teacher review was performed.",
+      "No learner trial or independent assessment was performed.",
+      "No assistive-technology test was performed."
+    ]
+  }
+}

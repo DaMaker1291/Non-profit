@@ -54,6 +54,13 @@ export const MATHS_ADDITION: AuthoredLesson = {
         answer: "Ten ones make one ten, which is why a column that reaches ten can be exchanged.",
         targets: ["place-value"],
       },
+      {
+        id: "d3",
+        question: "What is 7 plus 5, and what is 8 plus 7?",
+        answer:
+          "7 plus 5 is 12; 8 plus 7 is 15. These single-digit facts are assumed, not taught here. If either is not secure, build it with counters or a ten-frame: fill ten, then count the remainder. Return to the column sum once the fact can be recalled without counting every counter.",
+        targets: [],
+      },
     ],
   },
 
@@ -61,7 +68,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
     hook:
       "A stadium turnstile counts 47 people through one gate and 25 through another. Nobody adds the digits 4, 7, 2 and 5 and gets 18: the two queues are counted as amounts, forty-seven and twenty-five, and the total is seventy-two.",
     why:
-      "Adding is combining two amounts of the same kind. The written method is not a set of rules to memorise but a way of keeping the kinds apart: ones are added to ones and tens to tens, and when a column holds ten or more, ten of them are exchanged for one of the next column. That exchange is the only new idea in the whole method.",
+      "Adding is combining two amounts of the same kind. The written method is not a set of rules to memorise but a way of keeping the kinds apart: ones are added to ones and tens to tens, and when a column holds ten or more, ten of them are exchanged for one of the next column. That exchange is the only new idea in the whole method. The lesson assumes two things from earlier work: you can count a group without losing your place, and you know the single-digit addition facts such as 7 plus 5. The third opening check probes those facts. If they are not secure, use counters or a ten-frame to build the fact before returning; the column method will still be here, and it is easier once the facts are automatic.",
   },
 
   explanation: [
@@ -232,13 +239,13 @@ export const MATHS_ADDITION: AuthoredLesson = {
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Work out 68 plus 27.",
-      modelAnswer: "95",
+      prompt: "Work out 76 plus 48.",
+      modelAnswer: "124",
       marking: [
-        "Adds the ones and exchanges ten of them for one ten.",
-        "Adds the carried ten with the other tens, giving nine tens rather than eight.",
+        "Adds the ones (6 + 8 = 14) and exchanges ten of them for one ten.",
+        "Adds the carried ten with the other tens, giving twelve tens and then one hundred and twenty-four.",
       ],
-      check: { accepted: ["95"] },
+      check: { accepted: ["124"] },
     },
     {
       id: "a2",
@@ -253,6 +260,32 @@ export const MATHS_ADDITION: AuthoredLesson = {
         "Gives 72 and shows the carried ten added to the tens column.",
       ],
     },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "Work out 198 plus 205 by adjusting a round number. Show the adjustment and say why the total is unchanged.",
+      modelAnswer:
+        "200 plus 205 is 405. But 198 is 2 less than 200, so the true total is 2 less: 403. The adjustment is legitimate because moving 2 from one number to the other, or subtracting the extra 2 after rounding, does not change the combined amount.",
+      marking: [
+        "Uses a round number such as 200 rather than a column sum.",
+        "Accounts for the adjustment in the correct direction: 405 minus 2, not 405 plus 2.",
+        "Gives 403 and explains why the total is unchanged.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A learner says 397 plus 205 is 5,092. Use an estimate to explain why that answer is impossible, then give the correct total.",
+      modelAnswer:
+        "397 is about 400 and 205 is about 200, so the total is about 600. 5,092 is more than eight times that estimate and cannot come from adding two numbers of these sizes. The correct total is 602.",
+      marking: [
+        "Estimates both numbers to the nearest hundred.",
+        "Compares the estimate of about 600 with 5,092 and rejects the answer as the wrong size.",
+        "Gives 602, consistent with the estimate.",
+      ],
+    },
   ],
 
   transfer: [
@@ -263,7 +296,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
       whyItTransfers:
         "The numbers are chosen so that three amounts sit either side of a round number, and the learner has to decide on a method before computing. Recognising when not to use the written method is the skill being tested.",
       answer:
-        "600 badges: 200 plus 205 plus 200 is 605, then take 2 and 3, or note that 198 and 197 are 3 below 400 in total, giving 600.",
+        "600 badges. Round both end amounts to 200: 200 + 205 + 200 = 605. But 198 is 2 below 200 and 197 is 3 below 200, so the total is 2 + 3 = 5 too high. Subtract 5: 605 - 5 = 600.",
       marking: [
         "Uses a round number and adjusts, rather than adding digit by digit.",
         "Accounts for every adjustment made, in the right direction.",

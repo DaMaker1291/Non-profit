@@ -8,11 +8,11 @@ import type { AuthoredLesson } from "../../lesson-contract";
 export const MATHS_QUADRATICS: AuthoredLesson = {
   contract: "openmind.lesson/1.0",
   conceptId: "quadratics",
-  version: "1.0.0",
+  version: "1.1.0",
   subject: "maths",
   curriculum: {
     reference: "GCSE Mathematics, algebra: quadratic equations and graphs",
-    level: "Key Stage 4, Foundation to Higher",
+    level: "Key Stage 4, GCSE Higher",
     note:
       "Scope cited against the published GCSE mathematics subject content. No specification or textbook text is reproduced.",
   },
@@ -172,6 +172,30 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       ],
       answer: "The width is 3 cm, so the length is 8 cm.",
     },
+    {
+      id: "w3",
+      prompt:
+        "Use the discriminant to decide how many real roots x² − 6x + 10 = 0 has, and explain what the answer means on the graph.",
+      steps: [
+        {
+          move: "Write down a = 1, b = −6 and c = 10, then substitute into b² − 4ac.",
+          why:
+            "The discriminant only works when the equation is in the form ax² + bx + c = 0. Reading the coefficients first, with their signs, prevents substituting +6 for b and changing the sign of the whole expression.",
+        },
+        {
+          move: "Calculate Δ = (−6)² − 4(1)(10) = 36 − 40 = −4.",
+          why:
+            "A negative discriminant is the square root of a negative number in the quadratic formula. No real number squares to −4, so the formula cannot produce a real root.",
+        },
+        {
+          move:
+            "The discriminant is −4, so there are no real roots and the parabola does not cross the x-axis; its vertex is above the axis.",
+          why:
+            "The sign of the discriminant counts the crossings: positive gives two, zero gives one, negative gives none. The completed square x² − 6x + 10 = (x − 3)² + 1 makes the same fact visible, because the smallest value is 1 at x = 3.",
+        },
+      ],
+      answer: "The discriminant is −4, so there are no real roots and the parabola does not cross the x-axis.",
+    },
   ],
 
   misconceptions: [
@@ -257,6 +281,21 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
           "Both solutions are mathematically valid, but t equals zero is the launch. The return to the ground is the other root.",
       },
     },
+    {
+      id: "p4",
+      prompt:
+        "Use the discriminant to decide how many real roots 2x² + 3x + 5 = 0 has. Do not solve the equation.",
+      hint:
+        "Identify a = 2, b = 3 and c = 5. Calculate b² − 4ac and read its sign; do not take the square root.",
+      answer:
+        "Δ = 3² − 4(2)(5) = 9 − 40 = −31. Because the discriminant is negative, there are no real roots.",
+      feedback: {
+        correct:
+          "You used the discriminant as a count of real roots: negative means the parabola never crosses the x-axis, so no real value of x makes the expression zero.",
+        incorrect:
+          "Check the substitution before interpreting the sign: b² = 9 and 4ac = 4 × 2 × 5 = 40, so Δ = −31. A negative discriminant means no real roots; it does not mean the roots are negative.",
+      },
+    },
   ],
 
   assessment: [
@@ -312,6 +351,20 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
         "Factorises or otherwise finds the two x-intercepts 2 and 3.",
         "Calculates the discriminant as 1 and reads a positive value as two real roots.",
         "Gives the axis of symmetry x = 2.5, halfway between the roots.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A rectangular path is 2 metres longer than it is wide. Its area is 35 square metres. Form a quadratic equation, solve it, and state the width. Explain why one solution is rejected.",
+      modelAnswer:
+        "Let the width be x metres, so the length is x + 2 metres. Then x(x + 2) = 35, so x² + 2x − 35 = 0. Factorising gives (x + 7)(x − 5) = 0, so x = −7 or x = 5. A width cannot be negative, so the width is 5 m and the length is 7 m. Checking: 5 × 7 = 35 square metres.",
+      marking: [
+        "Defines the width as x and writes the length as x + 2, then forms x(x + 2) = 35.",
+        "Rearranges to x² + 2x − 35 = 0 and factorises correctly as (x + 7)(x − 5).",
+        "Obtains both roots and rejects −7 with a reason about a physical width.",
+        "States the width as 5 m and checks the area.",
       ],
     },
   ],

@@ -45,7 +45,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
   ],
 
   priorKnowledge: {
-    conceptIds: ["place-value"],
+    conceptIds: ["place-value", "fractions", "division"],
     check: [
       {
         id: "d1",
@@ -61,6 +61,20 @@ export const MATHS_DECIMALS: AuthoredLesson = {
           "It becomes worth ten times as much, because every column is ten of the column on its right.",
         targets: ["place-value"],
       },
+      {
+        id: "d3",
+        question: "What is three tenths written as a fraction, and what is one quarter written as a decimal?",
+        answer:
+          "Three tenths is 3/10 and one quarter is 0.25. The lesson converts between fractions and decimals throughout. If either conversion is not secure, read the fractions and decimals sections of the prerequisite lessons before continuing.",
+        targets: ["fractions"],
+      },
+      {
+        id: "d4",
+        question: "What is 5 divided by 12, as a decimal?",
+        answer:
+          "0.41666..., with the 6 repeating. The lesson derives this division and then reverses it. If the long division is not secure, work through 5 ÷ 12 one digit at a time, carrying each remainder, before the recurring-decimal section.",
+        targets: ["division"],
+      },
     ],
   },
 
@@ -68,7 +82,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     hook:
       "Two sprinters' times are printed as 10.9 seconds and 10.45 seconds. The time with more digits, 10.45, is the faster one: 45 hundredths is less than 9 tenths. Counting the digits would have told you the opposite.",
     why:
-      "A decimal is not a whole number with a decoration on the end. It is the same row of columns place value already gave you, continued past the ones, and the point only marks where the ones column stops. Once that is clear, comparing decimals is comparing columns, and multiplying them is counting columns.",
+      "A decimal is not a whole number with a decoration on the end. It is the same row of columns place value already gave you, continued past the ones, and the point only marks where the ones column stops. Once that is clear, comparing decimals is comparing columns, and multiplying them is counting columns. The lesson also uses fraction notation and division, so the third and fourth opening questions check that ground; if either is missing, use the fractions or division lesson first and return.",
   },
 
   explanation: [
@@ -454,7 +468,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
                 id: "a1",
                 marks: 1,
                 label: "0.41666... with the 6 repeating",
-                accept: ["0.41666", "0.4166", "0.416 recurring"],
+                accept: ["0.41666...", "0.4166...", "0.416 recurring", "0.41 6 recurring"],
               },
             ],
             explanation:
@@ -537,6 +551,19 @@ export const MATHS_DECIMALS: AuthoredLesson = {
           },
         ],
       },
+    },
+    {
+      id: "a8",
+      kind: "constructed-response",
+      prompt:
+        "Write 0.07 as a fraction in its simplest form, and write 3/10 as a decimal. Explain what the columns tell you in each direction.",
+      modelAnswer:
+        "0.07 is 7 hundredths, or 7/100; the 0 in the tenths column says that column is empty and the 7 counts hundredths. 3/10 is 0.3, because the 3 sits in the tenths column, the first column after the point. The point marks where the ones end; the columns after it count tenths and hundredths, so a denominator of 10 or 100 maps directly onto those columns.",
+      marking: [
+        "Gives 7/100 for 0.07, not 7/10.",
+        "Gives 0.3 for 3/10.",
+        "Explains the tenths and hundredths columns and the role of the inner zero.",
+      ],
     },
   ],
 

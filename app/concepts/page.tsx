@@ -62,6 +62,8 @@ export default async function ConceptsHubPage({ searchParams }: { searchParams: 
   const preview = !q && !selectedSubject;
 
   const lessons = publicLessons();
+  const mathsTopics = lessons.filter((lesson) => lesson.subject === "maths").length;
+  const chemistryTopics = lessons.filter((lesson) => lesson.subject === "chemistry").length;
   type LessonRow = (typeof lessons)[number];
   // One pass groups the matches by subject. The chips count what the query
   // finds, and the results show either the chosen subject or every match from
@@ -110,6 +112,11 @@ export default async function ConceptsHubPage({ searchParams }: { searchParams: 
       <p className="lede" style={{ maxWidth: 760 }}>
         {lessons.length} free lessons, in teaching order. Search a topic, or choose the subject
         you are studying.
+      </p>
+      <p className="small muted" style={{ margin: "var(--s1) 0 0", maxWidth: 760 }}>
+        The subjects cover different ranges. Mathematics has {mathsTopics} lessons from primary
+        to A-level; chemistry has {chemistryTopics} lessons at GCSE level. The totals are not a
+        like-for-like count.
       </p>
       <p className="small" style={{ margin: "var(--s1) 0 0" }}>
         New here? <Link href="/start">Start with lesson 1 →</Link>

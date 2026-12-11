@@ -4,13 +4,15 @@
 // The pack now carries the authored items whose marking is deterministic. This
 // walk proves the learner-facing loop rather than only the marker:
 //
-//   online download → service-worker control → browser close → offline reopen →
-//   gap-fill and matching answered on the device → local score and criterion
-//   detail → queued twice → reconnect → exactly two ledger events with scores.
+//   online download of two packs → service-worker control → browser close →
+//   offline reopen → gap-fill, matching and three generated questions answered
+//   on the device → local score and criterion detail → completion and the next
+//   pack / chooser actions clicked → queued five times → reconnect → two scored
+//   authored events and three practice events on the ledger.
 //
 // Prose and code are not in the pack; the screen says where the written route
 // is. This walk does not claim a paper assessment was physically printed.
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -158,6 +160,18 @@ try {
     "the stored pack contains the gap-fill and matching items");
   check(!pack.assessments.some((item) => item.kind === "constructed-response" || item.kind === "code"),
     "prose and code are not in the offline assessment");
+
+  section("Online: download a second lesson, so the finish has a real next step");
+  await p.goto(`${BASE}/offline/study`);
+  await p.waitFor(`return !!document.querySelector("#offline-concept");`, "the offline lesson picker again", 30000);
+  await p.waitFor(`return [...document.querySelectorAll("#offline-concept option")].some(o => o.value === "cells");`, "the cells option", 20000);
+  await p.pickOption(`document.querySelector("#offline-concept")`, "cells", "second offline lesson");
+  await p.clickExpr(exactButton("Download lesson"), "the second download button");
+  await p.waitFor(`return document.querySelector("main h1")?.textContent === "Cells";`, "the second downloaded lesson", 30000);
+  check(await p.evaluate(`return !!localStorage.getItem(${JSON.stringify(`openmind:offline-pack:${pupil.id}:cells`)});`) === true,
+    "the cells pack is saved on the device too");
+  await p.goto(`${BASE}/offline/study?concept=photosynthesis`);
+  await p.waitFor(`return !!document.querySelector("[data-offline-study]");`, "the photosynthesis lesson again", 30000);
   check(await waitController(p, `${BASE}/offline/study?concept=photosynthesis`), "a service worker controls the downloaded page");
 
   section("Offline after a browser restart: answer gap-fill and matching");
@@ -197,12 +211,94 @@ try {
   const matchText = await q.evaluate(`return document.querySelector('[data-offline-assessment-result="a4"]')?.innerText ?? "";`);
   check(/5 \/ 5/.test(matchText), `the matching earns 5/5 offline (${matchText.split("\n")[0]})`);
   check(/Local only/i.test(matchText), "the matching is labelled local-only");
+  check(await q.evaluate(`return !!document.querySelector("[data-offline-complete]");`) === false,
+    "the two authored items alone do not show completion");
+
+  // ANSWER THE GENERATED PRACTICE TOO. Completion is derived from every
+  // activity in the pack, so a two-item assessment alone must not show it.
+  for (const question of pack.questions) {
+    await q.clickExpr(
+      `document.querySelector('[data-offline-question="${question.id}"]').querySelectorAll("button")[${question.answer}]`,
+      `the correct choice for ${question.id}`,
+    );
+    await q.waitFor(
+      `return !!document.querySelector('[data-offline-question="${question.id}"] [data-offline-answer-status]');`,
+      `feedback for ${question.id}`,
+      20000,
+    );
+    const visible = await q.evaluate(`return document.querySelector('[data-offline-question="${question.id}"] [data-offline-answer-status]')?.innerText ?? "";`);
+    const announced = await q.evaluate(`return document.querySelector('[data-offline-question="${question.id}"] [data-offline-feedback-live]')?.textContent ?? "";`);
+    const reason = question.explanation.replace(/\s+/g, " ");
+    check(visible.replace(/\s+/g, " ").includes(reason) && visible.includes("How this works")
+      && announced.replace(/\s+/g, " ").includes(reason) && announced.includes("Correct"),
+      `a correct answer to ${question.id} shows and announces its reason`);
+  }
+  await q.waitFor(`return !!document.querySelector("[data-offline-complete]");`, "the completion panel", 20000);
+  const completeText = await q.evaluate(`return document.querySelector("[data-offline-complete]")?.innerText ?? "";`);
+  check(new RegExp(`${pack.questions.length + 2} of ${pack.questions.length + 2}`).test(completeText),
+    `the completion panel counts all ${pack.questions.length + 2} activities`);
+  check(/10\/10/.test(completeText), "the completion panel keeps the authored 10/10 separate from the activity count");
+  check(completeText.includes("Another downloaded lesson: Cells"), "the finished pack offers the other downloaded lesson");
+  check(await q.evaluate(`const live = document.querySelector("[data-offline-live]"); return live?.getAttribute("role") === "status" && live.textContent.includes("Lesson complete");`) === true,
+    "a live region that existed before the result announces completion");
+  check(await q.evaluate(`return !!document.querySelector('[data-offline-complete] a[href="#offline-teaching"]');`) === true,
+    "the completion panel links back to the explanation for review");
+  check(await q.evaluate(`return !!document.querySelector('[data-offline-complete] a[href="#offline-assessment"]');`) === true,
+    "the completion panel links to the marked work");
+  await q.clickExpr(`[...document.querySelectorAll("[data-offline-complete] button")].find(b => b.textContent.includes("Another downloaded lesson"))`, "the next downloaded lesson");
+  await q.waitFor(`return document.querySelector("main h1")?.textContent === "Cells";`, "the next downloaded lesson to open", 20000);
+  check(await q.evaluate(`return !!document.querySelector("[data-offline-study]") && !document.querySelector("[data-offline-complete]");`) === true,
+    "the completion link changes the pack instead of leaving the old one on screen");
+  const cellsPack = await q.evaluate(`return JSON.parse(localStorage.getItem(${JSON.stringify(`openmind:offline-pack:${pupil.id}:cells`)}) || "null");`);
+  const wrongQuestion = cellsPack.questions[0];
+  const wrongChoice = (wrongQuestion.answer + 1) % wrongQuestion.choices.length;
+  await q.clickExpr(
+    `document.querySelector('[data-offline-question="${wrongQuestion.id}"]').querySelectorAll("button")[${wrongChoice}]`,
+    `a wrong choice for ${wrongQuestion.id}`,
+  );
+  await q.waitFor(
+    `return !!document.querySelector('[data-offline-question="${wrongQuestion.id}"] [data-offline-answer-status]');`,
+    `the wrong-answer feedback for ${wrongQuestion.id}`,
+    20000,
+  );
+  const wrongVisible = await q.evaluate(`return document.querySelector('[data-offline-question="${wrongQuestion.id}"] [data-offline-answer-status]')?.innerText ?? "";`);
+  const wrongAnnounced = await q.evaluate(`return document.querySelector('[data-offline-question="${wrongQuestion.id}"] [data-offline-feedback-live]')?.textContent ?? "";`);
+  const wrongReason = wrongQuestion.explanation.replace(/\s+/g, " ");
+  check(wrongVisible.replace(/\s+/g, " ").includes(wrongReason) && wrongVisible.includes("Why not")
+    && wrongAnnounced.replace(/\s+/g, " ").includes(wrongReason) && wrongAnnounced.includes("Not yet"),
+    "a wrong generated answer shows and announces the reason it fails");
+  await q.goto(`${BASE}/offline/study?concept=cells`);
+  await q.waitFor(`return document.querySelector("main h1")?.textContent === "Cells";`, "the next pack after an offline reload", 20000);
+  check(await q.evaluate(`return navigator.onLine === false;`) === true,
+    "the next pack still opens from the cached shell with no connection");
+  await q.goto(`${BASE}/offline/study?concept=photosynthesis`);
+  await q.waitFor(`return !!document.querySelector("[data-offline-complete]");`, "the completed photosynthesis lesson again", 20000);
+  // SIX WIDTHS, ONE STATE. The completion panel is the end of the learner's
+  // journey, so it must not be the one screen that only works at 1280.
+  for (const width of [320, 375, 430, 768, 1024, 1440]) {
+    await second.chrome.send("Emulation.setDeviceMetricsOverride", {
+      width, height: width >= 768 ? 900 : 740, deviceScaleFactor: 1, mobile: width <= 430,
+    });
+    await q.evaluate(`document.querySelector("[data-offline-complete]")?.scrollIntoView({ block: "start", behavior: "instant" }); return true;`);
+    await sleep(300);
+    check(await q.evaluate(`return document.documentElement.scrollWidth <= ${width};`) === true,
+      `the completion panel does not scroll sideways at ${width} px`);
+    if (process.env.OFFLINE_COMPLETE_SHOT_DIR) {
+      const shot = await second.chrome.send("Page.captureScreenshot", { format: "jpeg", quality: 80, fromSurface: true });
+      writeFileSync(path.join(process.env.OFFLINE_COMPLETE_SHOT_DIR, `offline-study-${width}.jpg`), Buffer.from(shot.data, "base64"));
+    }
+  }
+  await second.chrome.send("Emulation.setDeviceMetricsOverride", { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
+  check(await q.evaluate(`const b = [...document.querySelectorAll("main button")].find(x => x.textContent.includes("Remove this lesson")); return !!b && b.getBoundingClientRect().right <= 320 && b.scrollWidth <= b.clientWidth + 1;`) === true,
+    "the remove control fits 320 px without clipping its label");
+  await second.chrome.send("Emulation.clearDeviceMetricsOverride");
 
   const draft = await q.evaluate(`return JSON.parse(localStorage.getItem(${JSON.stringify(`openmind:offline-draft:${pupil.id}:photosynthesis`)}) || "null");`);
-  check(Object.keys(draft?.answers ?? {}).length === 2, "both authored answers are persisted in the scoped draft");
+  check(Object.keys(draft?.answers ?? {}).length === pack.questions.length + 2,
+    "every authored and generated answer is persisted in the scoped draft");
   check(draft.answers.a3?.status === "queued" && draft.answers.a4?.status === "queued", "both authored answers are queued, not lost");
 
-  section("Reconnect: exactly two scored events reach the ledger");
+  section("Reconnect: two scored authored events and three practice events reach the ledger");
   await offline(second.chrome.send, false);
   await q.evaluate(`window.dispatchEvent(new Event("online")); return true;`);
   await q.waitFor(
@@ -216,6 +312,12 @@ try {
   const evidence = await call(`/api/evidence?id=${encodeURIComponent(pupil.id)}&secret=${encodeURIComponent(pupil.secret)}`, { headers: { Cookie: pupil.cookie } });
   const events = (evidence.body?.events ?? []).filter((event) => event.questionId?.startsWith("lesson:photosynthesis:"));
   check(events.length === 2, `exactly two authored assessment events are on the ledger (${events.length})`);
+  const generatedIds = new Set(pack.questions.map((question) => question.id));
+  const generatedEvents = (evidence.body?.events ?? []).filter((event) => generatedIds.has(event.questionId));
+  check(generatedEvents.length === pack.questions.length,
+    `every generated answer reached the ledger as its own event (${generatedEvents.length}/${pack.questions.length})`);
+  check(generatedEvents.every((event) => event.provenance === "device" && event.correct === true),
+    "the generated events are device-provenance and record the answers that were chosen");
   check(events.some((event) => event.questionId === "lesson:photosynthesis:a3" && event.score?.awarded === 5 && event.score?.max === 5),
     "the gap-fill event carries 5/5");
   check(events.some((event) => event.questionId === "lesson:photosynthesis:a4" && event.score?.awarded === 5 && event.score?.max === 5),
@@ -223,10 +325,24 @@ try {
   check(events.every((event) => event.provenance === "device"), "both events are labelled device provenance");
   const progress = await call(`/api/progress?id=${encodeURIComponent(pupil.id)}&secret=${encodeURIComponent(pupil.secret)}`, { headers: { Cookie: pupil.cookie } });
   const record = progress.body?.progress?.photosynthesis;
-  check(record?.attempts === 2 && record?.marksAwarded === 10 && record?.marksAvailable === 10,
-    `the two offline assessments project 10/10 marks into the learner model (${JSON.stringify(record && { attempts: record.attempts, marksAwarded: record.marksAwarded, marksAvailable: record.marksAvailable })})`);
+  check(record?.attempts === pack.questions.length + 2 && record?.marksAwarded === 10 && record?.marksAvailable === 10,
+    `every offline activity projects, and the authored items keep 10/10 marks (${JSON.stringify(record && { attempts: record.attempts, marksAwarded: record.marksAwarded, marksAvailable: record.marksAvailable })})`);
   check(typeof record?.mastery === "number" && record.mastery > 0,
     "the scored evidence contributes to mastery rather than only a counter");
+
+  // THE FALLBACK WHEN NO OTHER PACK EXISTS. This runs BEFORE reconnecting, so
+  // the chooser is proven on the same offline path as the next lesson.
+  await q.evaluate(`localStorage.removeItem(${JSON.stringify(`openmind:offline-pack:${pupil.id}:cells`)}); return true;`);
+  await q.goto(`${BASE}/offline/study?concept=photosynthesis`);
+  await q.waitFor(`return !!document.querySelector("[data-offline-complete]");`, "the completed lesson with no other pack", 20000);
+  const fallbackText = await q.evaluate(`return document.querySelector("[data-offline-complete]")?.innerText ?? "";`);
+  check(fallbackText.includes("Choose another lesson"), "the completed pack offers the chooser when no other pack is stored");
+  await q.clickExpr(`[...document.querySelectorAll("[data-offline-complete] button")].find(b => b.textContent.includes("Choose another lesson"))`, "the chooser button");
+  await q.waitFor(`return !!document.querySelector("#offline-concept");`, "the lesson chooser", 20000);
+  check(await q.evaluate(`return !document.querySelector("[data-offline-complete]") && document.querySelector("main h1")?.textContent === "Download a lesson";`) === true,
+    "the chooser link leaves the completed lesson for the chooser while offline");
+  await q.goto(`${BASE}/offline/study?concept=photosynthesis`);
+  await q.waitFor(`return !!document.querySelector("[data-offline-complete]");`, "the completed lesson again", 20000);
 } finally {
   for (const running of [first, second]) {
     if (running) { try { await running.chrome.close(); } catch { /* already closed */ } }
@@ -236,4 +352,4 @@ try {
 
 console.log(`\noffline assessment browser: ${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);
-console.log("✓ authored gap-fill and matching were marked offline, survived a restart, queued once each and synced with their scores.");
+console.log("✓ every activity was marked offline, the completion panel led to another pack and the chooser, and all five answers synced.");

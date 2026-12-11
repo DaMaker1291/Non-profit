@@ -1,0 +1,150 @@
+{
+  "group": "chemistry-2",
+  "reviewer": "OpenMind remediation (AI-assisted)",
+  "method": "Repaired the actual authored lesson content against the chemistry-2 audit. No re-audit, teacher review or learner trial is claimed.",
+  "filesChanged": [
+    "lib/lessons/authored/chemistry-rates-reaction.ts",
+    "lib/lessons/authored/chemistry-acids-bases.ts",
+    "lib/lessons/authored/chemistry-organic-intro.ts",
+    "lib/lessons/authored/chemistry-equilibria.ts",
+    "lib/lessons/authored/chemistry-analysis-tests.ts",
+    "lib/lessons/authored/chemistry-electrolysis.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "equations-stoich",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/chemistry-equations.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No change made in this pass. The audit's non-essential suggestion remains: a2 repeats w2's mass-to-moles-to-ratio-to-mass structure with doubled values, and decimal division is assumed.",
+        "This lesson still needs a fresh content audit and the required teacher/learner evidence."
+      ]
+    },
+    {
+      "conceptId": "rates-reaction",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-rates-reaction.ts"],
+      "changes": [
+        "Rewrote the temperature/equilibrium paragraph: temperature changes both rate and equilibrium position and is the only lever that changes Kc; concentration and pressure change position at constant temperature but not Kc; surface area changes only the rate.",
+        "Replaced the repeated 48 cm3/2.0 min assessment item with an open-flask mass-loss planning and calculation item using 0.36 g in 45 s, including a fair-test precaution and a limitation.",
+        "Updated the lesson summary to say temperature changes Kc and the position in a reversible reaction."
+      ],
+      "hardFailuresAddressed": [
+        "Core accuracy: removed the false claim that only temperature can change the equilibrium position.",
+        "Explanation quality: removed the contradiction between the temperature paragraph and the lesson's pressure section."
+      ],
+      "remaining": [
+        "Teacher usability is 2 and the lesson is long; a two-part delivery sequence still needs a named teacher's judgement.",
+        "No teacher review or learner evidence exists."
+      ]
+    },
+    {
+      "conceptId": "energy-changes",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/chemistry-energy-changes.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No change made in this pass. The audit's non-essential suggestion remains: a2 asks for q but not the per-mole enthalpy and sign.",
+        "This lesson still needs a fresh content audit and the required teacher/learner evidence."
+      ]
+    },
+    {
+      "conceptId": "acids-bases",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-acids-bases.ts"],
+      "changes": [
+        "Added prerequisite check d3 on writing calcium nitrate from Ca2+ and NO3- charges, targeting ionic-bonding.",
+        "Added a4: classify ammonia, sodium hydroxide and calcium carbonate by proton transfer and distinguish a base from an alkali.",
+        "Added a5: write the balanced sulfuric acid/sodium hydroxide equation, the ionic equation and the spectator ions, and justify the two hydroxide ions from charge and proton count."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 1 now has a scored classification item, and objective 3 now has a scored balanced/ionic equation item with spectator ions."
+      ],
+      "remaining": [
+        "The assessment is longer; a teacher may need to select items for a single sitting.",
+        "No teacher review, learner trial or assistive-technology test exists."
+      ]
+    },
+    {
+      "conceptId": "electrolysis",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/chemistry-electrolysis.ts"],
+      "changes": [
+        "Added the reactivity-series order directly where aqueous cathode competition is taught, so the lesson no longer assumes it silently."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The reactivity series is now taught in place rather than declared as a separate prerequisite check, and two objectives are still only partly assessed.",
+        "This lesson still needs a fresh content audit and the required teacher/learner evidence."
+      ]
+    },
+    {
+      "conceptId": "organic-intro",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-organic-intro.ts"],
+      "changes": [
+        "Added a4 on butane/2-methylpropane isomerism, the branch, and cyclohexane as a six-carbon ring with four bonds per carbon.",
+        "Added a5 on the bromine-water test for hexane and hexene, including the C=C addition explanation and the limits of the observation.",
+        "Added a6 on fractional distillation: chain length, intermolecular forces, condensation height, and physical separation without chemical change.",
+        "Added a7 on poly(chloroethene)/PVC from chloroethene, including the repeat unit and the absence of a small-molecule elimination.",
+        "Added a two-sitting structure note to the introduction: structure/alkanes/alkenes, then crude oil/cracking/polymers."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objectives 1, 2 and 3 now have scored items, and addition polymerisation is assessed with a monomer other than ethene/propene."
+      ],
+      "remaining": [
+        "Teacher usability remains 1 in the audit: the lesson is long and still needs a named teacher's delivery judgement.",
+        "No teacher review, learner trial or assistive-technology test exists."
+      ]
+    },
+    {
+      "conceptId": "equilibria",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-equilibria.ts"],
+      "changes": [
+        "Changed a1 to a constructed-response item that requires the direction and reason for pressure and temperature, and distinguishes position from Kc.",
+        "Removed the compressed a1 accepted answers that omitted the yield effects.",
+        "Removed the unitless accepted answers from a2 so the stated unit is required.",
+        "Added a4 on dynamic equilibrium in a sealed N2O4/NO2 tube, requiring both rates and constant concentrations.",
+        "Added a5 on the Haber 450 C compromise, requiring the yield reason, the rate reason, the pressure effect and the catalyst's unchanged position."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 1 now has a direct dynamic-equilibrium item; objective 4's Haber compromise now has a full yield-and-rate item.",
+        "Assessment correctness: a1 no longer accepts a compressed direction-only answer; a2 no longer accepts a unitless value."
+      ],
+      "remaining": [
+        "Teacher usability is 2; a suggested sequence and question prompts still need a named teacher's input.",
+        "No teacher review, learner trial or assistive-technology test exists."
+      ]
+    },
+    {
+      "conceptId": "analysis-tests",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-analysis-tests.ts"],
+      "changes": [
+        "Rewrote a1 so a lilac flame supports potassium and makes other ions less likely, names sodium masking, and requires a confirmatory test or clean comparison rather than claiming the flame test rules out a mixture.",
+        "Added a5 on copper(II), iron(III) and aluminium hydroxides, including the excess-sodium-hydroxide result and the white-precipitate ambiguity.",
+        "Added a6 on atomic absorption spectroscopy, calibration standards, a blank and the contrast with a qualitative flame test.",
+        "Qualified the amphoteric list to the hydroxides met at this level rather than claiming only three hydroxides can redissolve."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy: removed the overclaim that a flame test rules out sodium, calcium and copper in a mixture.",
+        "Assessment alignment: objective 1 now has a hydroxide/excess-alkali item, and objective 3 now has an instrumental calibration item."
+      ],
+      "remaining": [
+        "Teacher usability remains 1 in the audit: the lesson is long and still needs a named teacher's split and question sequence.",
+        "No teacher review, learner trial or assistive-technology test exists."
+      ]
+    }
+  ],
+  "checks": {
+    "typecheck": "`npm run typecheck` passed after the concurrent edits in other chemistry files settled; targeted tsc for the changed chemistry-2 files also passed.",
+    "contractAudit": "auditLesson returned 0 problems for all 8 chemistry-2 lessons after the edits.",
+    "reAudit": "not performed",
+    "teacherReview": "none",
+    "learnerTesting": "none"
+  }
+}

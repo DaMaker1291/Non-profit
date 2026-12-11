@@ -1,0 +1,225 @@
+{
+  "group": "maths-5",
+  "reviewer": "Remediation subagent for maths-5",
+  "scope": "11 of 12 concepts; loci-constructions is reserved for the maths-6 owner because it shares maths-gaps-5.ts",
+  "claim": "Lesson content was edited. This is not a re-audit, not a teacher review, and not learner evidence.",
+  "filesChanged": [
+    "lib/lessons/authored/maths-gaps-2.ts",
+    "lib/lessons/authored/maths-gaps-3.ts",
+    "lib/lessons/authored/maths-gaps-4.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "mixture-problems",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-2.ts"],
+      "changes": [
+        "Replaced a1 with a new 15% salt / 24 litre mixture problem (answer 3.2 litres).",
+        "Replaced a2 with a new translation problem, 4x - 7 = 29 (answer 9).",
+        "Changed r3 from maths.graph to maths.expression, because it contained a rate equation and no graph."
+      ],
+      "hardFailuresAddressed": [
+        "Scored assessment no longer repeats w1 and w2; the two scored tasks use different structures and values.",
+        "The false maths.graph representation is removed."
+      ],
+      "remaining": [
+        "Teacher usability and accessibility still need a fresh audit; the lesson has no separate teacher prompts and no assistive-technology test."
+      ]
+    },
+    {
+      "conceptId": "growth-decay",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-2.ts"],
+      "changes": [
+        "Replaced a1 with £750 at 3.5% for four years (answer £860.64).",
+        "Replaced a2 with a 64 g sample, half-life 7 years, after 21 years (answer 8 g).",
+        "Updated a3 to use the same £750 example: simple £855, compound £860.64, gap £5.64.",
+        "Added a4: a 120 g sample halving every 20 years; explain the error in three fixed 40 g losses and give 15 g after 60 years.",
+        "Corrected p2 so it asks only for the ten-year multiplier (1.05^10).",
+        "Changed r3 from maths.graph to maths.expression, because it supplied equations but no graph."
+      ],
+      "hardFailuresAddressed": [
+        "Scored assessment no longer repeats w1 and w2.",
+        "The false maths.graph representation is removed."
+      ],
+      "remaining": [
+        "Teacher usability and accessibility still need a fresh audit; no classroom or assistive-technology evidence exists."
+      ]
+    },
+    {
+      "conceptId": "logs",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-2.ts"],
+      "changes": [
+        "Changed the curriculum reference from GCSE Mathematics to A-level Mathematics and corrected the note.",
+        "Replaced a1 with log5 125 = 3.",
+        "Added a4: solve 5^x = 80 to three significant figures (2.72).",
+        "Changed r3 from maths.graph to maths.expression, because the logarithmic curve was described but not drawn."
+      ],
+      "hardFailuresAddressed": [
+        "The educational-stage claim now matches A-level content.",
+        "The false graph representation is removed.",
+        "a1 is no longer a copy of w1."
+      ],
+      "remaining": [
+        "Depth still stops before natural logarithms and graph transformations at A-level; this is a non-essential extension, not a hard failure.",
+        "Accessibility and teacher usability need a fresh audit."
+      ]
+    },
+    {
+      "conceptId": "calculus-diff",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-2.ts"],
+      "changes": [
+        "Changed the curriculum reference from GCSE Mathematics to A-level Mathematics.",
+        "Added the difference-quotient derivation of the power rule, including the (x + h)^n expansion and the n = 2 case.",
+        "Added a plotted stationary-point figure to r2.",
+        "Replaced a1 with y = 2x^3 - 5x^2 + x at x = 2 (gradient 5).",
+        "Replaced a2 with the stationary point of y = x^2 - 8x + 3 (x = 4).",
+        "Added a4: perimeter 16 rectangle maximum area (16 cm^2), assessing optimisation."
+      ],
+      "hardFailuresAddressed": [
+        "The power rule is now derived from the limit rather than asserted.",
+        "The stage claim matches A-level content.",
+        "The scored items are new and cover gradient, stationary points and optimisation."
+      ],
+      "remaining": [
+        "The lesson still does not teach the product or chain rule; those are outside this concept's stated scope.",
+        "Teacher usability and accessibility need a fresh audit."
+      ]
+    },
+    {
+      "conceptId": "calculus-int",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-3.ts"],
+      "changes": [
+        "Changed the curriculum reference from GCSE Mathematics to A-level Mathematics.",
+        "Replaced the target-content diagnostic d2 with a genuine prior question: the gradient of y = x^2 at x = 3.",
+        "Added an accumulation argument for the fundamental theorem: a thin strip, the difference quotient, and the derivative of accumulated area.",
+        "Changed w2 to a non-zero lower limit, integral of 3x^2 from 1 to 3 (26).",
+        "Added a plotted velocity-time figure to r3.",
+        "Replaced a1 with the integral of 4x from 1 to 2 (6).",
+        "Replaced a2 with the indefinite integral of 6x^2 - 2x (2x^3 - x^2 + C).",
+        "Added a4: interpret the integral of velocity and distinguish it from differentiation."
+      ],
+      "hardFailuresAddressed": [
+        "The prior check no longer tests the lesson's own target.",
+        "The stage claim matches A-level content.",
+        "The fundamental theorem is explained through accumulation, not asserted.",
+        "The scored items are new and include a non-zero lower limit and an interpretation task."
+      ],
+      "remaining": [
+        "Signed area is explained but the lesson does not work a negative-area example; this is a depth improvement, not a hard failure.",
+        "Teacher usability and accessibility need a fresh audit."
+      ]
+    },
+    {
+      "conceptId": "kinematics",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-3.ts"],
+      "changes": [
+        "Changed the curriculum reference from GCSE Mathematics to A-level Mathematics/Physics.",
+        "Added a plotted velocity-time figure to r2.",
+        "Replaced a1 with a car accelerating from 12 m/s at 2.5 m/s^2 for 6 s (27 m/s).",
+        "Replaced a2 with the distance in the same 6 s (117 m)."
+      ],
+      "hardFailuresAddressed": [
+        "The stage claim matches A-level content.",
+        "The central velocity-time graph is now actually plotted.",
+        "The scored items are new and are not copies of w1."
+      ],
+      "remaining": [
+        "Teacher usability and accessibility need a fresh audit; no practical measurement evidence is claimed."
+      ]
+    },
+    {
+      "conceptId": "proof",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-3.ts"],
+      "changes": [
+        "Replaced a1 with an even-integer expression (2n).",
+        "Replaced a2 with a counterexample to “n^2 is even for every integer n” (n = 1).",
+        "Replaced a3 with a new direct proof: the product of two even integers is divisible by 4."
+      ],
+      "hardFailuresAddressed": [
+        "All scored items are independent of the worked and guided tasks; a3 is a new proof rather than a copy of w2."
+      ],
+      "remaining": [
+        "Teacher usability and accessibility need a fresh audit."
+      ]
+    },
+    {
+      "conceptId": "matrices-intro",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-3.ts"],
+      "changes": [
+        "Changed the curriculum reference from GCSE Mathematics to A-level/Further Mathematics.",
+        "Added the determinant product law det(AB) = det(A)det(B), with rotation determinant 1 and reflection determinant -1.",
+        "Added w3: a worked inverse of [[2, 3], [1, 4]] with an identity check.",
+        "Replaced a1 with a new top-left product entry (8).",
+        "Replaced a2 with a new determinant, [[4, 2], [3, 5]] (14)."
+      ],
+      "hardFailuresAddressed": [
+        "The stage claim matches A-level/Further Mathematics content.",
+        "The transfer's determinant product law and rotation/reflection determinants are now taught before the transfer.",
+        "The scored items are new and are not copies of w1 and w2."
+      ],
+      "remaining": [
+        "The lesson still has no transformation diagram; the geometry is described in words.",
+        "Teacher usability and accessibility need a fresh audit."
+      ]
+    },
+    {
+      "conceptId": "sets-venn",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-4.ts"],
+      "changes": [
+        "Replaced a1 with new sets A = {2, 4, 6, 8} and B = {6, 8, 10}; the union has 5 elements.",
+        "Replaced a2 with a new tea/coffee survey; 17 + 14 - 6 = 25, so 5 like neither."
+      ],
+      "hardFailuresAddressed": [
+        "The scored items no longer repeat w1; a2 tests the neither region in a new survey."
+      ],
+      "remaining": [
+        "Teacher usability and accessibility need a fresh audit."
+      ]
+    },
+    {
+      "conceptId": "financial-maths",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-4.ts"],
+      "changes": [
+        "Corrected the loan transfer: 9000 x 1.055^4 = £11,149.42; with the £150 fee the total is £11,299.42; the simple loan is cheaper by £139.42.",
+        "Replaced a1 with £1,200 at 5% simple interest for three years (amount £1,380).",
+        "Replaced a2 with the compound amount on the same loan (£1,389.15).",
+        "Updated a3 to use the same £1,200 example: simple £1,380, compound £1,389.15, gap £9.15.",
+        "Added a4: a £12,000 car losing 15% per year is worth £8,670 after two years."
+      ],
+      "hardFailuresAddressed": [
+        "The wrong compound amount and the false cheaper-option conclusion are corrected.",
+        "The scored items no longer repeat w1 and w2; depreciation is now assessed."
+      ],
+      "remaining": [
+        "The lesson still does not calculate an effective annual rate; that is an extension, not a hard failure.",
+        "Teacher usability and accessibility need a fresh audit."
+      ]
+    },
+    {
+      "conceptId": "bounds",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-4.ts"],
+      "changes": [
+        "Replaced a1 with the upper bound of 7.4 to one decimal place (7.45).",
+        "Replaced a2 with the maximum difference between 8.6 cm and 3.2 cm, each to one decimal place (5.50 cm).",
+        "Added a4: the upper bound of a 6 cm by 3 cm rectangle measured to the nearest centimetre (22.75 cm^2)."
+      ],
+      "hardFailuresAddressed": [
+        "The scored items no longer repeat w1; the set now covers an error interval, a difference and a product."
+      ],
+      "remaining": [
+        "The lesson still restricts product and quotient rules to positive measurements; the restriction is stated in the explanation.",
+        "Teacher usability and accessibility need a fresh audit."
+      ]
+    }
+  ]
+}

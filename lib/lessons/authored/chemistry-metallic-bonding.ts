@@ -83,7 +83,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
     {
       heading: "Metal atoms release outer electrons into a shared sea",
       paragraphs: [
-        "A metal atom has relatively few outer electrons and a large, positively charged nucleus. In a solid metal, the atoms pack into a lattice, but they do not keep all of their outer electrons. Those electrons become delocalised: they are not attached to one atom, and they can move throughout the piece. What remains at each lattice site is a positive metal ion. The structure is therefore a lattice of cations in a sea of mobile electrons.",
+        "A metal atom has relatively few outer electrons and a small nucleus with a relatively large positive charge. In a solid metal, the atoms pack into a lattice, but they do not keep all of their outer electrons. Those electrons become delocalised: they are not attached to one atom, and they can move throughout the piece. What remains at each lattice site is a positive metal ion. The structure is therefore a lattice of cations in a sea of mobile electrons.",
         "This is different from an ionic solid, which contains both positive and negative ions. A metal contains no separate negative ions; the negative charge is carried by the delocalised electrons. The numbers still balance: the total positive charge of all the cations is cancelled by the total negative charge of the electrons. A piece of metal is neutral overall, even though its interior contains charged particles.",
         "The number of electrons contributed per atom depends on the metal and its position in the periodic table. Sodium contributes one outer electron per atom, magnesium contributes two, and aluminium contributes three in the simple model used here. Transition metals are more complicated because d electrons can also participate. The important idea is not a single universal number; it is that the outer electrons are shared across the lattice rather than transferred to a non-metal.",
         "The metallic bond is the electrostatic attraction between the positive ions and the delocalised electrons. It is not a bond between one pair of atoms, and it has no single direction. Each cation is attracted to the electron sea around it, and the sea is attracted to all the cations it surrounds. That non-directional attraction is why a metal can be deformed without a clean fracture: the bonding can reorganise around a new shape.",
@@ -355,21 +355,22 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Brass is an alloy of copper and zinc. Give one reason brass is harder than pure copper.",
+        "Steel is an alloy of iron and carbon. Explain why steel is harder than pure iron, using the layer model of metallic structure. Do not simply say that carbon is strong.",
       modelAnswer:
-        "The zinc atoms are a different size from the copper atoms, so they distort the layers and make it harder for the layers to slide.",
+        "The carbon atoms are much smaller than the iron atoms. They fit between the iron layers and distort the regular arrangement, so the layers cannot slide over one another as easily. That resistance to sliding makes steel harder than pure iron. The carbon does not act as a separate strong material; it changes how the iron layers move.",
       marking: [
-        "Identifies that the alloy contains atoms of different sizes.",
-        "Explains that the different sizes disrupt the regular layers.",
+        "Identifies the different sizes of iron and carbon atoms.",
+        "Explains that the carbon atoms distort the regular iron layers.",
         "Links the disruption to the layers being unable to slide as easily.",
+        "Does not claim that carbon is strong in isolation or that steel is a compound.",
       ],
       check: {
         accepted: [
-          "The zinc atoms are a different size from the copper atoms, so they distort the layers and make it harder for the layers to slide.",
+          "carbon atoms are smaller and distort the iron layers",
           "the atoms are different sizes",
           "different-sized atoms",
           "different sized atoms",
-          "zinc atoms are a different size",
+          "carbon atoms disrupt the layers",
           "the different sizes disrupt the layers",
         ],
       },
@@ -401,6 +402,34 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
         "Explains conductivity by the movement of those electrons through the lattice.",
         "Explains bending by layers of ions sliding.",
         "Explains why the metallic attraction persists after the layers move, rather than breaking.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Brass contains copper and zinc. Explain why brass is a mixture rather than a compound with the formula CuZn, and why its composition can be varied.",
+      modelAnswer:
+        "In brass, copper and zinc atoms are packed together in a metallic lattice. Metallic bonding holds the atoms together, but the two elements are not combined in a fixed chemical formula: the proportion of zinc can be changed to make different brasses with different hardness and colour. Brass therefore has a variable composition and no fixed formula. A compound such as CuZn would have a fixed ratio of copper to zinc atoms, and every sample would have the same composition. Brass is an alloy, which is a mixture of metallic elements, not a compound.",
+      marking: [
+        "States that copper and zinc are not combined in a fixed chemical formula and that the proportion can vary.",
+        "Explains that the proportion of zinc can vary between samples.",
+        "Distinguishes a variable-composition alloy from a fixed-formula compound.",
+        "Does not claim brass is a compound because it is a uniform solid.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A metal contains positive ions but is electrically neutral. Explain why it is neutral, why it is not an ionic compound, and why it conducts heat as well as electricity.",
+      modelAnswer:
+        "The positive ions are balanced by the delocalised electrons, which carry negative charge, so the metal as a whole is neutral. It is not an ionic compound because the lattice contains a sea of shared outer electrons rather than separate positive and negative ions. The delocalised electrons carry both charge and kinetic energy: when one part is heated, the electrons gain energy and move faster, colliding with the ions and transferring energy through the metal. That is why metals conduct heat as well as electricity.",
+      marking: [
+        "States that the positive ions are balanced by the delocalised electrons.",
+        "Distinguishes the electron sea from an ionic lattice of separate positive and negative ions.",
+        "Explains heat conduction by delocalised electrons gaining and transferring kinetic energy.",
+        "Links electrical conduction to the same mobile electrons.",
       ],
     },
   ],

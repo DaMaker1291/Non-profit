@@ -1,0 +1,62 @@
+{
+  "group": "chemistry-2",
+  "subject": "chemistry",
+  "lessons": [
+    {
+      "conceptId": "equations-stoich",
+      "title": "Chemical equations",
+      "subject": "chemistry",
+      "stage": 2,
+      "dossier": "dossiers/equations-stoich.md"
+    },
+    {
+      "conceptId": "rates-reaction",
+      "title": "Rates of reaction",
+      "subject": "chemistry",
+      "stage": 2,
+      "dossier": "dossiers/rates-reaction.md"
+    },
+    {
+      "conceptId": "energy-changes",
+      "title": "Energy changes & bonding",
+      "subject": "chemistry",
+      "stage": 3,
+      "dossier": "dossiers/energy-changes.md"
+    },
+    {
+      "conceptId": "acids-bases",
+      "title": "Acids, bases & salts",
+      "subject": "chemistry",
+      "stage": 2,
+      "dossier": "dossiers/acids-bases.md"
+    },
+    {
+      "conceptId": "electrolysis",
+      "title": "Electrolysis",
+      "subject": "chemistry",
+      "stage": 3,
+      "dossier": "dossiers/electrolysis.md"
+    },
+    {
+      "conceptId": "organic-intro",
+      "title": "Organic chemistry",
+      "subject": "chemistry",
+      "stage": 3,
+      "dossier": "dossiers/organic-intro.md"
+    },
+    {
+      "conceptId": "equilibria",
+      "title": "Reversible reactions & equilibrium",
+      "subject": "chemistry",
+      "stage": 4,
+      "dossier": "dossiers/equilibria.md"
+    },
+    {
+      "conceptId": "analysis-tests",
+      "title": "Chemical analysis",
+      "subject": "chemistry",
+      "stage": 3,
+      "dossier": "dossiers/analysis-tests.md"
+    }
+  ]
+}

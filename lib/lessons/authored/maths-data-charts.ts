@@ -114,7 +114,7 @@ export const MATHS_DATA_CHARTS: AuthoredLesson = {
       notation:
         "football 12 · netball 8 · swimming 5 · athletics 3 · total 28 · scale 0 to 12, step 2",
       caption:
-        "The tallest bar is football at 12 and the shortest is athletics at 3, a ratio of four to one that the zero baseline preserves. If the axis started at 10, those same bars would be 2 and -7 units, which is impossible, or 2 and 0, which reverses the order.",
+        "The tallest bar is football at 12 and the shortest is athletics at 3, a ratio of four to one that the zero baseline preserves. If the axis started at 10, the athletics bar would be below the baseline: 3 - 10 = -7, which cannot be drawn as a bar. A baseline cannot honestly sit above the smallest value in a bar chart.",
     },
     {
       id: "r2",

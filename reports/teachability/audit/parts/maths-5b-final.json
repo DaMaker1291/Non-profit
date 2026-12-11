@@ -1,0 +1,377 @@
+{
+  "group": "maths-5b-final",
+  "reviewer": "OpenMind content audit (AI-assisted targeted re-audit)",
+  "method": "Current dossier read after remediation; arithmetic recomputed; prior hard failures checked against the new scored items; no teacher or learner evidence.",
+  "parts": [
+    {
+      "conceptId": "proof",
+      "subject": "maths",
+      "stage": 4,
+      "intendedLearner": "A Key Stage 4 Higher learner who can use algebraic notation and understands that a universal statement covers every case, but who has not yet learned direct proof, exhaustion or disproof by counterexample.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 2,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the algebra: (2m+1)+(2n+1)=2(m+n+1); n²+(n+1)²=2(n²+n)+1; (2m)(2n)=4mn; the counterexample n=2 gives 4, which is even. The transfer claim that 11 cannot be written as the sum of two primes is correct for positive primes.",
+        "objectives": "Three measurable objectives separate direct algebra, counterexample and exhaustion, each with an evidence statement. The wording is precise enough for a reviewer to check.",
+        "prerequisites": "Algebra-expressions and inequalities are declared and checked with d1/d2. The diagnostic asks for an even expression and the meaning of 'for all integers', and the page explains the forms before using them. No separate bridge is offered if d1 fails.",
+        "explanation": "'Algebra turns a pattern into a general statement' explains why 2n+1 covers every odd integer and why the final form must be 2k or 2k+1. The exhaustion section explains that the case list must be complete, not just long.",
+        "depth": "Covers direct proof, counterexample and the idea of exhaustion, but exhaustion has no worked example or case-split demonstration; the treatment stays at the level of a rule.",
+        "workedExamples": "w1 and w2 are fully reasoned direct proofs, with the purpose of each move. There is no worked exhaustion example, so the third method is described but not modelled.",
+        "guidedPractice": "p1, p2 and p3 give a hint and specific feedback; p3 requires an expansion and a 2k+1 conclusion. The set is appropriate but does not practise exhaustion.",
+        "independentPractice": "a4 is a substantial independent method-choice task covering all three proof methods; the earlier a1-a3 remain as shorter checks.",
+        "feedback": "Guided feedback names the reasoning, for example 'Factoring 2 from the first three terms leaves 2(2mn + m + n) + 1'. Assessment items provide marking criteria rather than per-answer explanations.",
+        "misconceptions": "m1 attacks proof by examples and m2 attacks over-reading a counterexample; both give the wrong belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "a4 now asks the learner to select and carry out direct proof, exhaustion and counterexample for three statements. It directly assesses objective 3 and requires a complete finite case list for the exhaustion case.",
+        "transfer": "t1 uses a prime-sum claim, asks the learner to test 9, 11 and 15, and requires the precise conclusion that 11 disproves the universal claim. It is a genuine transfer of the logic, not a repeat of the algebra examples.",
+        "retrieval": "Three spaced items cover even notation, counterexample and exhaustion. They are recall-level and do not require a full proof, which is reasonable for retrieval.",
+        "stageAppropriateness": "The algebra and the precision demanded fit Key Stage 4 Higher. The lesson does not introduce formal logic symbols or university-level proof theory.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are declared, including words for every expression. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for proof passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, examples and assessment are local; no external link, video or model is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The direct proofs end in the required 2k or 2k+1 structure rather than stopping at an example.",
+        "The counterexample misconception is stated precisely: one exception disproves the universal claim but does not prove the property never holds."
+      ],
+      "defects": [
+        "Exhaustion is still described without a fully worked case-split example."
+      ],
+      "requiredFixes": [
+        "Add a worked exhaustion example with the complete case split, so the method is modelled before a4."
+      ],
+      "noviceWalkthrough": "A learner can now choose and carry out all three methods in a4. The remaining loss is that exhaustion is assessed before it is fully modelled; a learner who has not seen a complete case split may need the teacher example first.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "matrices-intro",
+      "subject": "maths",
+      "stage": 5,
+      "intendedLearner": "An A-level or Further Mathematics learner who can solve simultaneous equations and use vectors, but who has not yet multiplied matrices or interpreted a determinant geometrically.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 2,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked w1: [[1,2],[3,4]]×[[2,0],[1,1]]=[[4,2],[10,4]]. det [[2,3],[1,4]]=5 and the inverse (1/5)[[4,-3],[-1,2]] multiplies to the identity. a1 top-left entry 3×1+1×5=8; a2 det [[4,2],[3,5]]=20-6=14. The determinant product law and the rotation/reflection determinants are correctly stated.",
+        "objectives": "Three measurable objectives cover multiplication and non-commutativity, determinant as area/orientation, and the zero-determinant/no-inverse link. Each has an evidence statement.",
+        "prerequisites": "Simultaneous equations and vectors are declared and checked. The inverse is connected to solving Ax=b, and the vector check supplies the transformation idea, although the diagnostic does not test matrix prerequisites because there are none at this stage.",
+        "explanation": "The row-by-column rule is derived from composing transformations, the determinant is explained as area scaling with orientation, and det(AB)=det(A)det(B) is taught before the transfer. The inverse formula is connected to undoing a transformation.",
+        "depth": "The lesson connects multiplication, non-commutativity, determinant product law, orientation, inverse and simultaneous equations. It is substantial A-level depth rather than a formula list.",
+        "workedExamples": "w1 multiplies two matrices with every entry explained, w2 interprets a determinant, and w3 computes an inverse and checks an identity entry. The examples are distinct and fully reasoned.",
+        "guidedPractice": "p1-p3 cover a determinant, the geometric meaning of zero and the determinant of an inverse, with specific feedback. They are useful but short.",
+        "independentPractice": "a4 and a5 are substantial independent tasks: a full non-commutativity comparison and a geometric determinant interpretation. They go beyond the single entries and values in a1/a2.",
+        "feedback": "Guided feedback names the error, for example 'not the sum of the diagonal products'. Assessment marking criteria are specific but there are no per-answer explanations.",
+        "misconceptions": "m1 attacks commutativity and m2 attacks the assumption that every matrix has an inverse; both give the wrong belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "a4 requires the full products AB and BA, shows row-by-column working and explains why the results differ. a5 requires determinants of a scaling and a reflection matrix, then interprets magnitude as area scale and sign as orientation. Objectives 1 and 2 are now independently assessed.",
+        "transfer": "t1 uses rotation and reflection matrices, asks why RF and FR differ, and requires det(AB)=det(A)det(B) to compare area and orientation. The determinant product law is now taught before the task, so it is a genuine application.",
+        "retrieval": "Three spaced items cover the determinant formula, the identity and non-commutativity. They are recall-level and do not require a calculation.",
+        "stageAppropriateness": "The curriculum reference is now A-level/Further Mathematics and the level is Key Stage 5. Formal determinant and inverse work fits that stage.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are declared, including words for every expression. No assistive-technology test is recorded, and there is no transformation diagram despite the geometric objective.",
+        "teacherUsability": "The generated teacher run sheet for matrices-intro passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The row-by-column rule is explained as composition, not as an arbitrary procedure.",
+        "w3 computes an inverse and checks it against the identity, so the formula is verified rather than asserted.",
+        "The determinant product law is now taught before the transfer that uses it."
+      ],
+      "defects": [
+        "There is still no transformation diagram for the geometric objective."
+      ],
+      "requiredFixes": [
+        "Add a labelled transformation diagram, or a described diagram route that shows the unit square and its image."
+      ],
+      "noviceWalkthrough": "A learner can now complete both products and explain non-commutativity, and can interpret a determinant as area and orientation. The first loss is visual: the lesson describes the geometry but does not draw the transformed unit square.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "sets-venn",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 4 learner who knows basic probability and can add and subtract whole numbers, but who has not yet used set notation or filled a two-set Venn diagram from a word problem.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked A={1,2,3,4,5} and B={4,5,6,7}: intersection {4,5} has 2, union has 7, and the universal set of 8 leaves 1 outside. 18+12-5=25, 30-25=5. a1 A={2,4,6,8}, B={6,8,10} gives union {2,4,6,8,10}=5. a2 17+14-6=25 and 30-25=5. All correct.",
+        "objectives": "Three measurable objectives cover set notation and regions, the addition rule, and translating a word problem including 'only one'. The evidence statements are specific.",
+        "prerequisites": "Probability-basics is declared and checked with certainty and mutually exclusive events. The addition rule is connected to the no-overlap case, which is a genuine bridge.",
+        "explanation": "The four regions are defined, the double count is explained, and the 'build from the overlap outward' sequence is explicit. The distinction between 'either' and 'only one' is taught in words.",
+        "depth": "Covers the four regions, the addition rule, complement and probability, and solving for an unknown overlap. The treatment is appropriate for GCSE but does not extend to three sets.",
+        "workedExamples": "w1 lists intersection, union and neither from sets; w2 fills a survey from the overlap outward. Both are fully reasoned, with the reason for each subtraction.",
+        "guidedPractice": "p1-p3 cover the addition rule, a survey union and a neither calculation, each with specific feedback that names the double count.",
+        "independentPractice": "a4 adds an independent region problem requiring the exactly-one count, the neither count and the distinction from the union.",
+        "feedback": "Guided feedback is specific: 'Adding 10 and 7 counts the three shared elements twice. Subtracting 3 gives 14.' The assessment marking criteria name the double count.",
+        "misconceptions": "m1 attacks n(A∪B)=n(A)+n(B) and m2 attacks exclusive 'or'; both explain why the belief fails and give a contrast pair.",
+        "assessmentAlignment": "a4 asks for exactly one (19) and neither (5), and explains why exactly one is not the union. Objective 3's “only one” region is now scored with a distinct question.",
+        "transfer": "t1 gives the neither count, asks the learner to solve for the overlap, then asks for exactly one as a probability. It is a genuine change of direction and requires the region logic rather than a repeated union calculation.",
+        "retrieval": "Three spaced items cover intersection, complement and why the overlap is subtracted. They are recall-level; no retrieval item requires a full region problem.",
+        "stageAppropriateness": "Set notation, two-set Venn diagrams and the addition rule fit Key Stage 4. The contexts are age-neutral and the numbers are manageable.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are declared, and the Venn figure has a caption that states every region in words. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for sets-venn passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, the Venn figure and the assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The 'build from the overlap outward' sequence makes the arithmetic follow the regions.",
+        "The distinction between inclusive 'or' and 'only one' is taught with a clear contrast.",
+        "The Venn figure's caption describes every region in words."
+      ],
+      "defects": [
+        "a3 still reuses the football/tennis context from w2, so it may cue recall although it asks for an explanation."
+      ],
+      "requiredFixes": [
+        "Use a different context or different numbers in a3 so the explanation is not a recall of w2."
+      ],
+      "noviceWalkthrough": "A learner can now answer an exactly-one question and explain the difference from the union. The only assessment weakness left is that a3 repeats the worked context, which may prompt recall rather than independent reasoning.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "financial-maths",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "A Key Stage 4 learner who can use a percentage multiplier and calculate a percentage of an amount, but who has not yet compared simple and compound interest or applied depreciation over several years.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Recalculated: 500×0.04×3=60 and 500×1.04³=562.43; 12000×0.85³=7,369.50 and ×0.85²=8,670; 1200×1.05³=1,389.15. The loan transfer is correct: 9000×1.055⁴=11,149.42; plus £150=11,299.42; the simple loan at £11,160 is cheaper by £139.42.",
+        "objectives": "Three measurable objectives cover simple versus compound interest, depreciation with a multiplier, and comparing offers by total cost with an assumption.",
+        "prerequisites": "Percentages and growth-decay are declared and checked with 15% of £80 and the 0.85 multiplier. The lesson uses both immediately and links to the multiplying idea.",
+        "explanation": "Simple interest is explained as a fixed percentage of the principal, compound as a percentage of the current balance, and depreciation as the same multiplier below one. The fee and repayment comparison is explained as total cost.",
+        "depth": "Covers simple and compound interest, depreciation and loan comparison, including the effect of fees. It does not cover monthly compounding or APR in detail, which is appropriate for the declared GCSE level.",
+        "workedExamples": "w1 computes simple interest with the rate conversion explained; w2 computes compound interest with the exponent and the interest-on-interest difference explained. Both are complete.",
+        "guidedPractice": "p1-p3 cover simple interest, compound interest and depreciation, with feedback that names the fixed principal or the current-value multiplier.",
+        "independentPractice": "a5 is an independent two-offer comparison including a fee, not another single-interest calculation.",
+        "feedback": "Guided feedback is specific, for example 'The multiplier is 1.03 and the exponent is 4, giving about £900.41'. Assessment marking criteria are specific but there are no per-answer explanations.",
+        "misconceptions": "m1 attacks 'compound is simple plus 4% of the interest' and m2 attacks subtracting a fixed 15% of the original; both give the wrong belief, why it fails and a contrast pair.",
+        "assessmentAlignment": "a5 computes two offers with an £80 fee and identifies the cheaper total. Recalculated: 5000 × 1.035³ = £5,543.59; plus £80 = £5,623.59; simple interest gives £5,600; the simple offer is cheaper by £23.59. Objective 3 is now scored.",
+        "transfer": "t1 compares a simple loan with a compound loan plus a fee, requires both totals and an assumption, and the corrected arithmetic gives the right cheaper option. It is a genuine application.",
+        "retrieval": "Three spaced items cover the simple/compound distinction, the depreciation multiplier and why total repayment matters. They are recall-level.",
+        "stageAppropriateness": "The amounts, rates and contexts fit Key Stage 4. The lesson avoids APR and monthly amortisation, which would need more time.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are declared, and the graph's caption states the yearly values in words. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for financial-maths passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, the graph and the assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The simple/compound distinction is explained through the base that each percentage is taken from.",
+        "The loan transfer arithmetic is now correct: £11,149.42 compound, £11,299.42 with the fee, and the simple loan is cheaper by £139.42.",
+        "The depreciation graph's caption explains why the absolute yearly loss shrinks."
+      ],
+      "defects": [
+        "a5 does not explicitly ask for a repayment assumption, although the transfer does."
+      ],
+      "requiredFixes": [
+        "Add a sentence to a5 requiring one stated assumption about repayment timing, or leave the assumption to the transfer."
+      ],
+      "noviceWalkthrough": "A learner can now compare a simple and a compound offer including a fee and choose the cheaper total. The remaining gap is that the scored comparison does not require an explicit assumption, so a learner may not state one without the transfer.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "bounds",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "A Key Stage 4 Higher learner who can round to a given accuracy and use inequalities, but who has not yet combined upper and lower bounds in calculations.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 7.4 to one decimal place gives upper bound 7.45; 8.65-3.15=5.50; 6.5×3.5=22.75; 4×4.95=19.8 and 4×5.05=20.2; 4.5×3.5=15.75. The interval 11.5≤x<12.5 is correct and the upper bound is properly excluded.",
+        "objectives": "Three measurable objectives cover error intervals, combining bounds by operation, and explaining why an interval should be reported. Each has an evidence statement.",
+        "prerequisites": "Rounding is declared and checked with 7.46 to one decimal place and the meaning of 'nearest whole number'. The half-unit idea is connected to the rounding precision.",
+        "explanation": "The interval is derived from the half-unit, the sum/difference/product/quotient rules are explained by choosing the values that make the result largest or smallest, and the report-the-interval point is argued with a tolerance example.",
+        "depth": "Covers intervals, sum, difference, product and the idea of inherited uncertainty. It does not work through a quotient example, and the product rule is stated for positive quantities only.",
+        "workedExamples": "w1 derives an interval and w2 applies it to a square's perimeter. There is no worked example of a difference or product, although guided p3 and assessment a3/a4 use them.",
+        "guidedPractice": "p1-p3 cover an interval, a length's bounds and a minimum area, with feedback that names the half-unit and the lower×lower rule.",
+        "independentPractice": "a5 adds an independent report-with-interval task; the earlier a1-a4 remain as bound calculations and explanations.",
+        "feedback": "Guided feedback is specific, for example 'The lower bounds are 4.5 and 3.5, so the minimum area is 15.75 cm²'. Assessment marking criteria are specific but there are no per-answer explanations.",
+        "misconceptions": "m1 attacks 12.4 as an upper bound and m2 attacks upper−upper for a difference; both explain why the belief fails and give a contrast pair.",
+        "assessmentAlignment": "a5 requires the complete error interval for a reported sum: lower bounds 11.70, upper bound 11.90, so 11.70 ≤ s < 11.90, and an explanation of why 11.8 cm is incomplete. Objective 3 and a full interval are now scored.",
+        "transfer": "t1 uses a minimum-length guarantee, compares the lower bound with the threshold, and asks what evidence would settle it. It is a genuine decision task, not a repeated bound calculation.",
+        "retrieval": "Three spaced items cover an interval, the maximum product and why the upper bound is excluded. They are recall-level.",
+        "stageAppropriateness": "The half-unit intervals and Higher-tier combination rules fit Key Stage 4. The contexts are practical and the numbers are manageable.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are declared, including words for every interval. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for bounds passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The half-unit interval is derived from the rounding precision rather than memorised.",
+        "The difference rule is explained by the direction of subtraction, with a numerical contrast.",
+        "The transfer uses a guarantee and a threshold, which makes the bound decision meaningful."
+      ],
+      "defects": [
+        "No quotient bound is assessed, although the explanation states the rule.",
+        "No worked example of a product or difference bound."
+      ],
+      "requiredFixes": [
+        "Add a scored quotient bound or remove quotient from the stated objective.",
+        "Add a worked product or difference example so the rule is modelled before assessment."
+      ],
+      "noviceWalkthrough": "A learner can now report a calculated sum with its error interval and explain why the single value hides uncertainty. The first loss is still the absence of a worked product or difference example before the assessment uses those rules.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "loci-constructions",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 4 learner who can find the area and perimeter of a rectangle and use vertically opposite and straight-line angle facts, but who has not yet constructed loci or bisectors.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 1,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the geometry: a fixed distance from a point is a circle; from a line, two parallel lines; equidistance from two points gives the perpendicular bisector; equidistance from two intersecting lines gives the two angle bisectors. The arc construction and the equidistance check are correct.",
+        "objectives": "Three measurable objectives cover fixed-distance loci, constructing both bisectors, and combining loci in a region problem. Each has an evidence statement.",
+        "prerequisites": "Area-perimeter and angles-lines are declared and checked with an 8×5 rectangle and a 40° crossing. The checks now test genuine prior knowledge, not the lesson's target.",
+        "explanation": "The locus-as-a-set idea, the equality/inequality distinction and the intersection of loci are explained. The construction sequence is given in words, but there is no diagram showing the arcs, intersections and bisector.",
+        "depth": "Covers point, line, two-point and two-line loci and a region combination. It does not develop a formal construction proof beyond the equal-distance argument.",
+        "workedExamples": "w1 describes the perpendicular-bisector construction in words and w2 intersects a circle with parallel lines. Neither is accompanied by a drawing, and there is no worked angle-bisector construction.",
+        "guidedPractice": "p1-p3 cover a circle locus, the two angle bisectors and an overlap region, with specific feedback that distinguishes equality from inequality and intersection from union.",
+        "independentPractice": "a1 describes a circle locus, a2 names the two angle bisectors, a3 explains the perpendicular bisector and a4 describes a region. No independent item asks the learner to carry out or specify an angle-bisector construction, and no item requires an accurate drawing.",
+        "feedback": "Guided feedback is specific, for example 'Two intersecting lines form four angles; the points equidistant from both lines lie on the two angle bisectors.' Assessment marking criteria name the boundary pieces.",
+        "misconceptions": "m1 attacks the filled disc for 'exactly' and m2 attacks any line through the midpoint; both explain why the belief fails and give a contrast pair.",
+        "assessmentAlignment": "a5 now requires the complete angle-bisector construction sequence, equal-radius arcs and a congruence justification. This is a scored non-drawing route for objective 2. The accurate drawing itself is still not assessed, so the alignment is 2 rather than 3.",
+        "transfer": "t1 uses a drone safety region with two inequalities, asks for both boundary loci and a point test. It is a genuine application of intersection and boundary reasoning.",
+        "retrieval": "Three spaced items cover the locus from a line, the perpendicular bisector and combining loci. They are recall-level.",
+        "stageAppropriateness": "The loci and compass constructions fit Key Stage 4. The contexts are practical and the language is not childish.",
+        "accessibility": "A motor alternative says answers are typed and no drawing is required, but the lesson's core construction objective has no diagram and no assessed non-drawing route. A learner who cannot see the page must imagine the arcs from prose, and a learner who cannot draw is never asked to demonstrate the construction in another way. This is below the required standard.",
+        "teacherUsability": "The generated teacher run sheet for loci-constructions passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching is local; a learner would need compasses and a straight edge for the construction, which are ordinary offline equipment."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The equality/inequality distinction is taught before the region problems.",
+        "The transfer uses two inequalities and a point test, which requires boundary reasoning rather than a recalled shape.",
+        "The prior-knowledge check now tests area/perimeter and angle facts, not the lesson's target."
+      ],
+      "defects": [
+        "No construction diagram shows the arcs, intersections and bisector.",
+        "No assessed accurate drawing; a5 assesses the described construction only.",
+        "Accessibility remains 1: no diagram or tactile equivalent for the construction."
+      ],
+      "requiredFixes": [
+        "Add a labelled construction diagram for both bisectors, with equal-radius arcs and intersections visible.",
+        "Add a tactile or non-visual equivalent, or state honestly that the construction route is not yet accessibility-tested."
+      ],
+      "noviceWalkthrough": "A learner can now describe the angle-bisector construction and justify it, so the assessment no longer ignores objective 2. The first loss is visual: the arcs and their intersection are still described but never shown, and a learner who cannot see or draw has no tested equivalent route.",
+      "status": "internally-audited",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "group": "biology-1",
+  "reviewer": "OpenMind content re-audit (AI-assisted)",
+  "method": "Full read of all eight current dossiers; checked every added assessment item and its model answer; compared each prior hard failure with the current teaching text; simulated first-time learner walkthrough with the declared prerequisites. No teacher review, learner trial or learning outcome is claimed.",
+  "lessons": [
+    {
+      "conceptId": "cells",
+      "subject": "biology",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE learner who can name a cell but has not yet connected its structures to their functions or to surface-area limits.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the membrane, wall, vacuole and chloroplast roles, the biconcave red cell and four-month lifespan, and the surface-area-to-volume arithmetic. The new a4 correctly states that doubling diameter gives 4x surface area and 8x volume, so the ratio halves.",
+        "objectives": "Three measurable objectives name shared structures and their jobs, a specialised cell's shape, and the surface-area-to-volume limit. Each has a stated evidence of success.",
+        "prerequisites": "No prior concept is declared, which is appropriate for this stage-0 root. d1/d2 check cell vocabulary and organelle roles, but there is still no taught bridge if a learner cannot answer; the page links to no prerequisite lesson.",
+        "explanation": "The membrane-as-control, wall-outside-membrane, vacuole-turgor and surface-area arguments are built from concrete cases. 'The wall is outside the membrane, not a replacement for it' is a clear correction, not a definition.",
+        "depth": "Connects structure to function, plant additions to plant life, and cell size to exchange. It stops before organelle detail that belongs later.",
+        "workedExamples": "w1 explains the root-hair extension through surface area and rate; w2 evaluates the red-cell claim as a trade, with a reason for every move.",
+        "guidedPractice": "p1-p3 cover sperm mitochondria, a large pond cell and a wilted plant, with hints that move one step and feedback that names the missing link.",
+        "independentPractice": "a1/a2 are constructed comparisons and a3 is recall; the new a4 is a substantial surface-area explanation. The set is independent but a3 is still a single-word recall item.",
+        "feedback": "Guided feedback names the exact link the learner missed, for example energy release and the tail, rather than saying 'try again'.",
+        "misconceptions": "m1-m3 teach wall-versus-membrane, red-cell maturation and the large-cell error with why each belief fails and a contrast pair.",
+        "assessmentAlignment": "a4 now tests objective 3, the surface-area reason, with a model answer and four marking criteria. a1/a3 test objective 1's organelle roles only partly: membrane and cytoplasm functions are not scored. a2 tests objective 2's leaf/root specialisation.",
+        "transfer": "t1 applies surface-area reasoning to an unfamiliar flattened pond organism and adds contractile vacuoles, a problem the lesson did not name.",
+        "retrieval": "Three spaced items cover plant-only structures, root hairs and the large-cell limit; x3 now matches a4's core idea.",
+        "stageAppropriateness": "The concrete skin, root and leaf examples fit KS3-GCSE; the surface-area argument is appropriately stretchy rather than childish.",
+        "accessibility": "Every diagram is described in words and labels are named as well as shaded, but no screen-reader or assistive-technology test is recorded. The claim is a design intention, not tested accessibility.",
+        "teacherUsability": "The generated teacher run sheet for cells passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The teaching, figures and practice are local; no external link, video or model is needed."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: no scored item tested objective 3, the surface-area-to-volume reason why most cells stay small.",
+          "resolved": true,
+          "evidence": "a4 asks why a cell that doubles in diameter has 4x surface area but 8x volume, and why diffusion alone becomes insufficient. Its model answer explains the halved ratio and the need to stay small or become flattened or folded."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The membrane, wall and vacuole are taught as three different jobs, not three labels.",
+        "The red blood cell example is treated as a trade, not as a 'simple' cell.",
+        "a4 now makes the surface-area limit a scored, explained idea rather than a paragraph."
+      ],
+      "defects": [
+        "Objective 1 is only partly assessed: the membrane's control and the cytoplasm's role are taught but not scored.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Add one scored item that asks what the membrane controls and why a wall alone would not keep the cell alive.",
+        "Record a real screen-reader or keyboard test before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A beginner follows the membrane and root-hair examples and can explain why a larger cell has less membrane per unit volume. The first loss is teacher support: the page teaches the idea, but a teacher has no suggested sequence or questions. The assessment now reaches objective 3; objective 1's membrane and cytoplasm roles are still only taught, not scored.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "microscopy",
+      "subject": "biology",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows a cell has structures and can use standard form, but has not separated magnification from resolution.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the 0.2 micrometre light limit, 0.1 nm TEM resolution, 1 mm = 1,000 micrometres, 75 mm / 25 micrometres = 3,000, 400 x 12 = 4,800 micrometres = 4.8 mm, and 36 mm / 1,200 = 30 micrometres. All are correct.",
+        "objectives": "Three measurable objectives separate magnification from resolution, use all three forms of the equation with conversion, and choose an instrument for a specimen with a reason.",
+        "prerequisites": "Cells and standard form are named and checked in d1/d2, but a learner who cannot convert to standard form gets no bridge or route back. The check is genuine, not a self-test of the target.",
+        "explanation": "The empty-magnification explanation, the ratio equation and the light/electron comparison are developed from the physical limit rather than listed. 'A very large image with poor resolution is a bigger blur' is the central idea, stated and used.",
+        "depth": "Connects resolution to wavelength, the equation to unit conversion, and instrument choice to specimen state and the target structure.",
+        "workedExamples": "w1 converts 60 mm to 60,000 micrometres and checks the direction; w2 reverses the equation and reconstructs the image to check 20 micrometres.",
+        "guidedPractice": "p1-p3 cover empty magnification, two conversions and a live-cell versus ribosome choice, with feedback that names the distinction.",
+        "independentPractice": "a1-a6 are independent: a1 is constructed, a2/a5/a6 are calculations, and a3/a4 are short recall. a2 now uses 25 micrometres and 75 mm, not w1's 30 micrometres and 60 mm, and its answer is 3,000 rather than 2,000.",
+        "feedback": "p1-p3 feedback names the distinction between image size and resolving power, or the conversion direction, rather than giving a generic retry.",
+        "misconceptions": "m1-m3 teach magnification-versus-resolution, living cells in an electron microscope, and seeing ribosomes with light; each gives the failing belief and a contrast.",
+        "assessmentAlignment": "a1 tests resolution; a2, a5 and a6 now test all three forms of the magnification equation; a3 names the electron microscope and a4 gives one advantage. Objective 3's choice-and-justify task is still only in p3 and t1, not in a scored item, so the alignment is good but not complete.",
+        "transfer": "t1 chooses instruments for a living biopsy and a ribosome defect, requiring resolution, specimen state and the information needed.",
+        "retrieval": "Three spaced items cover the equation, the definition of resolution and unit conversions.",
+        "stageAppropriateness": "The content is KS3-GCSE, but the density of wavelength, TEM/SEM and scale-bar detail is closer to GCSE Higher; a younger learner needs the core separation first. The declared range is honest but broad.",
+        "accessibility": "Calculations are written as word equations and the scale-bar method as ordered steps, but no screen-reader or assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for microscopy passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching and calculations are local; no external image, video or simulator is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 2 requires all three forms of the magnification equation, but only magnification was scored; a2 repeated w1's ratio and answer (2,000).",
+          "resolved": true,
+          "evidence": "a2 is now 75 mm / 25 micrometres = 3,000. a5 tests image size (400 x 12 micrometres = 4.8 mm) and a6 tests actual size (36 mm / 1,200 = 30 micrometres). The three equation forms are scored with different values."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The difference between a larger image and a better-resolved image is taught with the physical cause, wavelength.",
+        "The scale-bar method is treated as data recovery, not as decoration.",
+        "The assessment now checks all three rearrangements with correct unit conversions."
+      ],
+      "defects": [
+        "Objective 3's instrument-choice justification is not scored, only named in recall items.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Add a scored item that gives two specimens and asks which microscope to use and why, with resolution and specimen state in the marking.",
+        "Record a real screen-reader or keyboard test before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A beginner can follow why a bigger image is not a clearer image, and w1's conversion is explicit. The new calculations make the learner reverse the equation in both directions. The first remaining loss is teacher support: the page has no lesson sequence. The assessment also never makes the learner choose an instrument for a specimen, so objective 3 is only partly demonstrated.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "enzymes",
+      "subject": "biology",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows cells contain proteins and can reason with a simple ratio, but has not met enzyme kinetics.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked active-site complementarity, induced fit, the 37 degrees optimum, denaturation, pH effects, enzyme reuse and substrate saturation. The new a4 correctly uses catalase/hydrogen peroxide versus urea, and a5 correctly explains the plateau as active-site saturation.",
+        "objectives": "Three measurable objectives cover specificity, the temperature graph and the substrate-concentration plateau.",
+        "prerequisites": "Cells and proportion are named and checked in d1/d2. d1 asks about ribosomes and protein folding; the cells lesson now teaches that ribosomes assemble proteins, so the earlier untaught detail is reduced. There is still no bridge or route back if the check fails.",
+        "explanation": "The catalyst-as-lower-hill, active-site-as-shape, two-sided temperature effect and saturation limit are developed with reasons. The lock-and-key/induced-fit distinction is stated without demanding A-level detail.",
+        "depth": "Connects shape to specificity, temperature to denaturation, pH to charge, and saturation to enzyme concentration.",
+        "workedExamples": "w1 explains the rise then the denaturation fall; w2 calculates a factor and separates what two points do and do not show.",
+        "guidedPractice": "p1-p3 cover pepsin at pH 7, a saturated reaction and a protease washing powder, with specific feedback.",
+        "independentPractice": "a1 is constructed, a2 is recall, a3 is a factor calculation, and the new a4/a5 are constructed explanations. The set now covers the concept, though a2 remains a one-word item.",
+        "feedback": "Guided feedback names the missed link, for example pH changing the charges holding the active site.",
+        "misconceptions": "m1-m3 teach enzymes-as-alive, heat-always-faster and enzyme-used-up, each with why the belief fails and a contrast pair.",
+        "assessmentAlignment": "a1 tests temperature and denaturation, a2 names the optimum, a3 calculates a factor, a4 tests specificity with a non-substrate, and a5 tests the plateau and what raises it. All three objectives now have scored evidence.",
+        "transfer": "t1 applies the shape mechanism to a 41-degree fever and several enzymes with different optima, not a repeated graph.",
+        "retrieval": "Three spaced items cover the active site, the plateau and the cooked-egg denaturation example.",
+        "stageAppropriateness": "The washing-powder and fever contexts fit KS3-GCSE; induced fit is named without demanding A-level detail.",
+        "accessibility": "The rate-temperature graph is described in words and reaction steps are labelled, but no screen-reader or assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for enzymes passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The teaching, graph description and practice are local; no external simulation is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 1 (specificity) and objective 3 (substrate saturation) were not tested by any scored item.",
+          "resolved": true,
+          "evidence": "a4 gives catalase, hydrogen peroxide and urea, and asks why only one substrate is converted; its marking requires active-site shape and complementarity. a5 asks why the rate plateaus and what would raise it; its marking requires occupied active sites and added enzyme."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The temperature graph's two sides are explained by two different mechanisms, not one rising line.",
+        "The saturation plateau is connected to the number of active sites.",
+        "a4 now makes specificity a scored explanation rather than a definition to recall."
+      ],
+      "defects": [
+        "No bridge is offered if the cells or proportion check fails.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Add a short bridge to protein shape/ribosomes and to ratio reasoning, or a route to the cells and proportion lessons.",
+        "Record a real screen-reader or keyboard test before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A beginner can follow the catalase hook and the two-sided temperature explanation. The a4 question now makes them use shape to reject urea, and a5 makes them explain saturation. The remaining loss is teacher support and the lack of a bridge if the prerequisite check fails; the science and the scored assessment now hold together.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "digestion",
+      "subject": "biology",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows enzymes and their active sites, and is learning how the gut, bile and villi work together.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked starch to maltose to glucose, pepsin/trypsin pH, lipase products, bile emulsification and neutralisation, villus transport and the 3 mm cube surface area. The new a6 correctly requires amylase and maltase, and a7 correctly separates emulsification from neutralisation.",
+        "objectives": "Three measurable objectives cover mechanical versus chemical digestion, enzyme/substrate/pH/bile and villus absorption with damage predictions.",
+        "prerequisites": "Enzymes is named and checked in d1/d2, but a learner who cannot explain denaturation gets no bridge or route back.",
+        "explanation": "The production-line structure, the three enzyme reactions, bile's two jobs and the villus's linked adaptations are developed in causal order. The bread hook makes the need for chemical breakdown concrete.",
+        "depth": "Connects molecular hydrolysis, organ-level pH, bile emulsification and surface-area/transport reasoning; the detail is strong for GCSE.",
+        "workedExamples": "w1 calculates surface area before and after cutting and explains why enzymes act at surfaces; w2 reasons from a blocked bile duct to steatorrhoea and vitamin D deficiency.",
+        "guidedPractice": "p1-p3 cover chewing versus chemical digestion, the fat pathway and a proton-pump inhibitor, with specific feedback.",
+        "independentPractice": "a1 is constructed, a2-a4 are short recall, a5 is a calculation, and a6/a7 are new constructed explanations. The set is independent and now covers the conceptual objectives, though three recall items remain.",
+        "feedback": "Guided feedback separates physical reduction from hydrolysis and names the exact enzyme or structure the learner missed.",
+        "misconceptions": "m1-m4 teach bile-as-enzyme, stomach absorption, villi-as-catchers and digestion-as-absorption, each with why the belief fails.",
+        "assessmentAlignment": "a6 tests mechanical versus chemical digestion with bread; a7 tests bile's two effects on fat digestion and lipase. a1 tests villus absorption, a2-a4 test enzyme and peristalsis knowledge, and a5 tests surface area. All three objectives now have scored evidence.",
+        "transfer": "t1 applies the villus model to coeliac disease, linking lost surface and transport to weight loss and anaemia.",
+        "retrieval": "Three spaced items cover the three enzymes, bile and the small intestine as the main absorption site.",
+        "stageAppropriateness": "The bread-to-villus journey fits KS3-GCSE, but the lesson is 1,585 teaching words and includes chylomicrons and steatorrhoea, which are closer to GCSE Higher or A-level. A younger learner needs a shorter core route and the extension marked separately.",
+        "accessibility": "Diagrams and the peristalsis route are described in words, but no screen-reader or assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for digestion passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, figures and practice are local; no external video or model is needed."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 1 (mechanical versus chemical digestion) and objective 2's pH/bile reasoning were not tested.",
+          "resolved": true,
+          "evidence": "a6 asks why chewed bread is still not absorbed until amylase and maltase act, and its marking requires the mechanical/chemical distinction. a7 asks why a blocked bile duct affects fat digestion and pancreatic lipase, and its marking requires emulsification and neutralisation."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "Bile is taught as an emulsifier and neutraliser, never as an enzyme.",
+        "The villus is presented as linked adaptations, not one bump.",
+        "a6/a7 now make the two central distinctions scored explanations."
+      ],
+      "defects": [
+        "The lesson is very long for one sitting and includes extension-level detail.",
+        "a2-a4 are recall items with no reasoning demand.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Mark chylomicrons and steatorrhoea as extension, or shorten the core route for the declared KS3-GCSE range.",
+        "Record a real screen-reader or keyboard test before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A beginner follows the bread hook and the bile example, and the villus structure is clear. a6 now makes them separate chewing from hydrolysis, and a7 makes them explain both bile jobs. The first remaining loss is length: the page gives a GCSE-Higher amount of detail in one sitting, and a teacher gets no sequence for choosing what to teach first.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "circulation",
+      "subject": "biology",
+      "stage": 2,
+      "intendedLearner": "A GCSE learner who knows cells and pressure/flow, and is learning double circulation, vessel structure and cardiac output.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the double-circuit route, valve sequence, vessel structure, cardiac output 5,200 / 65 = 80 bpm, coronary supply and CO2 transport. The new a2 and a5 are arithmetically and biologically correct.",
+        "objectives": "Three measurable objectives cover the route and double circulation, vessel structure and cardiac output/coronary disease.",
+        "prerequisites": "Cells and pressure-fluids are named and checked in d1/d2; no bridge is supplied if either check fails.",
+        "explanation": "The route is built chamber by chamber, vessel structure is tied to pressure and exchange, and the cardiac cycle is a pressure sequence. The coronary circulation is separated from the blood inside the chambers.",
+        "depth": "Connects double circulation to pressure, vessel structure to flow, and cardiac output to exercise and coronary disease.",
+        "workedExamples": "w1 traces the full route with a reason for each valve; w2 calculates resting and exercise output and explains both factors.",
+        "guidedPractice": "p1-p3 cover pulmonary oxygen, cardiac output and left-ventricle thickness, with specific feedback.",
+        "independentPractice": "a1/a4 are constructed and a2/a3 are short; a2 now uses 5.2 L/min and 65 mL and asks for heart rate, so it no longer repeats p2's 80 mL and 75 bpm. a5 is a new vessel-identification task.",
+        "feedback": "Guided feedback names the direction/oxygen distinction and the pressure difference rather than giving a generic correction.",
+        "misconceptions": "m1-m3 teach artery-equals-oxygenated, one-pump-at-one-pressure and heart-attack-equals-empty-chambers, each with a contrast.",
+        "assessmentAlignment": "a1 tests double circulation, a2 tests cardiac-output rearrangement with new values, a3 tests the pulmonary artery, a4 tests angina/coronary disease, and a5 tests artery/vein/capillary structure. All three objectives now have scored evidence.",
+        "transfer": "t1 applies double circulation and the pressure gradient to a ventricular septal defect, including the direction of flow and the work on the right side.",
+        "retrieval": "Three spaced items cover the pulmonary vessels, cardiac output and coronary blockage.",
+        "stageAppropriateness": "Most content is GCSE, but the coronary branch detail, valve sounds and full cardiac cycle are dense for the declared KS3-GCSE range; a younger learner needs the core route first.",
+        "accessibility": "The heart route is an ordered list and vessel differences are named, but no screen-reader or assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for circulation passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The teaching, route text and calculations are local; no external animation is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 2 (artery/vein/capillary structure) had no scored item, and a2 repeated p2 exactly.",
+          "resolved": true,
+          "evidence": "a5 gives three vessel descriptions and asks the learner to identify each type and explain its structure; its marking covers elastic wall/pressure, valves/backflow and thin wall/diffusion. a2 now uses 5.2 L/min and 65 mL, so the answer is 80 bpm rather than p2's 6.0 L/min."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The route is taught as a sequence with the reason for each valve and pressure change.",
+        "The coronary circulation is separated from the blood inside the chambers.",
+        "a5 now makes vessel structure a scored explanation."
+      ],
+      "defects": [
+        "The lesson is dense for the declared KS3-GCSE range.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Provide a core route for younger learners and mark the coronary/cardiac-cycle detail as extension.",
+        "Record a real screen-reader or keyboard test before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A beginner can follow the route and the left-ventricle pressure reason. a2 now makes them reverse the cardiac-output equation, and a5 makes them identify vessels from structure rather than colour. The first remaining loss is density: the page contains more GCSE-Higher detail than a younger learner can hold in one sitting, and the teacher is not given a way to select the core.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "breathing-gas",
+      "subject": "biology",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows cells and diffusion, and is learning the difference between ventilation, gas exchange and respiration.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the pressure pump, alveolar surface area and diffusion distance, 300 million alveoli/70 square metres, 21% to 16% oxygen, 0.04% to 4% carbon dioxide, medulla control and 18 x 0.45 = 8.1 L/min. All are correct.",
+        "objectives": "Three measurable objectives separate ventilation/gas exchange/respiration, explain alveolar structure and gradients, and interpret ventilation data and disease.",
+        "prerequisites": "Cells and diffusion are named and checked in d1/d2; no bridge is supplied if the learner cannot explain net diffusion.",
+        "explanation": "The three jobs are separated, the pressure pump is causal, and alveolar structure is tied to gradients rather than a list. 'The lungs are not balloons that fill with oxygen' is a useful correction.",
+        "depth": "Connects ventilation, diffusion, haemoglobin, control by CO2 and disease mechanisms; strong for GCSE.",
+        "workedExamples": "w1 calculates minute ventilation at rest and exercise and explains gradient maintenance; w2 explains diffusion despite oxygen already in blood.",
+        "guidedPractice": "p1-p3 cover the inhalation sequence, a partial-pressure gradient and exercise control, with specific feedback.",
+        "independentPractice": "a1 is constructed, a2/a3 are recall, a4 is a new calculation (18 x 0.45 = 8.1 L/min), and a5/a6 are new constructed explanations. The set is independent and now covers the conceptual objectives.",
+        "feedback": "Guided feedback names the causal chain and corrects the pump misconception, rather than saying the answer is wrong.",
+        "misconceptions": "m1-m3 teach breathing-equals-respiration, exhaled-air-has-no-oxygen and lungs-pump-oxygen, each with why it fails and a contrast.",
+        "assessmentAlignment": "a5 tests objective 1 by asking which of ventilation, gas exchange and respiration happen in a yeast cell, and why. a6 tests objective 3's fibrosis prediction and the limit of faster breathing. a4 tests minute ventilation with new values, and a1 tests alveolar structure. All three objectives now have scored evidence.",
+        "transfer": "t1 applies lost alveolar surface area in emphysema and explains why faster breathing cannot restore it.",
+        "retrieval": "Three spaced items cover alveolar features, exhaled oxygen and a thickened alveolar wall.",
+        "stageAppropriateness": "The pressure model and partial-pressure gradient fit KS3-GCSE; the control detail is appropriately stretchy.",
+        "accessibility": "The gas directions and ventilation sequence are described in words, but no screen-reader or assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for breathing-gas passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, data and practice are local; no external video or model is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 1's distinction between ventilation, gas exchange and cellular respiration was not tested, and objective 3's disease prediction was only tested as a calculation.",
+          "resolved": true,
+          "evidence": "a5 uses a sealed yeast dough to make the learner decide which processes happen and why; its marking separates cellular respiration, gas exchange and ventilation. a6 predicts the effect of a thickened fibrotic wall and explains why faster breathing cannot shorten the barrier."
+        },
+        {
+          "failure": "Assessment independence: a4 repeated w1's resting answer of 6.0 L/min.",
+          "resolved": true,
+          "evidence": "a4 now uses 18 breaths per minute and 0.45 L, giving 8.1 L/min, not w1's 6.0 L/min or 60 L/min."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The three processes are kept separate and the pressure pump is taught causally.",
+        "The disease examples each change a different factor in the same exchange system.",
+        "a5/a6 now make the distinction and the disease prediction scored explanations."
+      ],
+      "defects": [
+        "No bridge is offered if the cells or diffusion check fails.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Add a short bridge to net diffusion and to the cell membrane, or a route to the cells and diffusion lessons.",
+        "Record a real screen-reader or keyboard test before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A beginner follows the pressure pump and the alveolar gradient. a4 now makes them calculate with new values, a5 makes them separate the three processes in a yeast cell, and a6 makes them reason from a thickened wall to a limit on compensation. The first remaining loss is teacher support and the missing bridge if the diffusion check fails.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "diffusion",
+      "subject": "biology",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows cells and their membranes, and is learning diffusion, osmosis and active transport.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked random-motion/net diffusion, equilibrium as equal flows, osmosis through a partially permeable membrane, plasmolysis/turgor, active transport against a gradient, and the amoeba's contractile vacuole. All are correct.",
+        "objectives": "Three measurable objectives cover net diffusion from random motion, osmosis and cell effects, and energy-dependent active transport.",
+        "prerequisites": "Cells is named and checked in d1/d2. d2 asks about respiration and carbon dioxide, and its expected answer explains them, but the cells lesson does not fully teach respiration; a learner who cannot answer gets no bridge.",
+        "explanation": "The random-motion origin of net flow, the dynamic equilibrium, the three rate factors and the osmosis/active transport contrast are developed clearly. 'More particles cross from crowded to empty' explains net flow without a force.",
+        "depth": "Connects random motion to net flow, gradients to rate, osmosis to plant/animal cell states and active transport to energy and saturation.",
+        "workedExamples": "w1 explains oxygen in and carbon dioxide out with maintained gradients; w2 predicts turgidity and plasmolysis from water concentration.",
+        "guidedPractice": "p1-p3 cover a maintained oxygen gradient, a potato in salt and a root hair against the gradient, with specific feedback.",
+        "independentPractice": "a1 is now a freshwater amoeba, not p3's root hair; a2 asks the net direction and a3 names osmosis; a4 is a new explanation of random motion and net flow. The set is independent but a2/a3 remain short recall.",
+        "feedback": "Guided feedback names the gradient or the energy requirement the learner missed, not just the correct answer.",
+        "misconceptions": "m1-m3 teach diffusion-stops-at-equilibrium, osmosis-through-any-membrane and active-transport-as-helped-diffusion, with contrasts.",
+        "assessmentAlignment": "a4 tests objective 1's random-motion cause; a1 tests osmosis and active transport in an amoeba; a2/a3 test direction and osmosis. Objective 2's plant-cell turgidity/plasmolysis is still only in w2 and p2, not in a scored item, so the alignment is partial.",
+        "transfer": "t1 applies diffusion and membrane selectivity to dialysis, including urea, cells and proteins of different sizes.",
+        "retrieval": "Three spaced items cover the definition, water movement in a concentrated solution and diffusion versus active transport.",
+        "stageAppropriateness": "The perfume and potato examples fit KS3-GCSE; the distinction between net flow and equilibrium is appropriately stretchy.",
+        "accessibility": "Every gradient is described as a direction and a concentration comparison, but no screen-reader or assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for diffusion passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, diagrams described in words and practice are local; no external simulation is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 1 required the random-motion cause of net diffusion, but a2 only asked for the high-to-low direction.",
+          "resolved": true,
+          "evidence": "a4 asks why individual particles move both ways yet there is a net flow, and its model answer explains the greater number of crossings from the crowded side and equal flows at equilibrium."
+        },
+        {
+          "failure": "Assessment independence: a1 reused p3's root-hair scenario.",
+          "resolved": true,
+          "evidence": "a1 now uses a freshwater amoeba with a contractile vacuole and active transport of mineral ions, not the root hair in p3."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "Net diffusion is distinguished from no movement at equilibrium.",
+        "Osmosis and active transport are contrasted by direction and energy, not memorised as three definitions.",
+        "a4 now makes the random-motion explanation a scored idea."
+      ],
+      "defects": [
+        "Objective 2's plant-cell turgidity and plasmolysis are not scored.",
+        "d2 assumes respiration knowledge that the cells lesson does not fully teach, with no bridge.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Add a scored item that predicts turgidity and plasmolysis in a plant cell with a reason.",
+        "Add a short bridge to respiration and carbon dioxide, or remove that assumption from d2.",
+        "Record a real screen-reader or keyboard test before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A beginner understands the perfume hook and the dynamic-equilibrium correction. a4 now makes them explain why random motion produces a net flow, and a1 uses an unfamiliar amoeba. The first remaining loss is assessment coverage: plant-cell plasmolysis is taught in w2 and p2 but never scored, and the respiration prerequisite is checked without a bridge.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "photosynthesis",
+      "subject": "biology",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows enzymes and limiting factors, and is learning the reactants, products, limiting factors and net gas exchange of a leaf.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the balanced equation, chloroplast location, glucose uses, limiting-factor graph and day/night net exchange. a3 now accepts glucose/sugar for the direct product and no longer accepts starch; a5 no longer uses the untaught 'light-dependent stage' label.",
+        "objectives": "Three measurable objectives cover reactants/products/location, the limiting-factor graph and the two-process net gas exchange.",
+        "prerequisites": "Enzymes is named and checked in d1/d2; no bridge is supplied if the learner cannot explain denaturation or saturation.",
+        "explanation": "The reaction, limiting-factor plateau, continuous respiration and compensation point are built from a potato hook and a controlled comparison. The distinction between a plateau and a stopped reaction is explicit.",
+        "depth": "Connects the equation to leaf structure, the graph to limiting factors and net exchange to two simultaneous rates.",
+        "workedExamples": "w1 reads the rising and flat sections and proposes a controlled CO2 test; w2 explains day/night chamber observations by comparing two rates.",
+        "guidedPractice": "p1-p3 cover a greenhouse limiting factor, a variegated leaf and oxygen leaving a leaf, with specific feedback.",
+        "independentPractice": "a1/a2/a5 are constructed and a3/a4 are structured; the set is substantial and independent, and the a3 gap-fill no longer blurs glucose with starch.",
+        "feedback": "Guided feedback names the missing limiting factor or the two-rate comparison rather than giving a generic retry.",
+        "misconceptions": "m1-m3 teach plants-only-photosynthesise, plateau-means-stopped and food-from-soil, each with why the belief fails and a contrast.",
+        "assessmentAlignment": "a1 tests net day/night exchange, a2 tests CO2 limitation, a3 tests reactants/products/location, a4 matches structures and a5 reads the plateau. All objectives are covered. a5's model adds 'the light-capturing reactions are already supplying as much as the reactions that use their products can handle', a two-stage mechanism the lesson does not teach; the marking criteria do not require it, but the model answer goes beyond the lesson.",
+        "transfer": "t1 applies limiting factors to a cloudy lake, linking light penetration, algal growth and submerged plant death.",
+        "retrieval": "Three spaced items cover reactants/products, temperature denaturation and dark respiration.",
+        "stageAppropriateness": "The potato, pondweed and greenhouse examples fit KS3-GCSE; the compensation point is appropriately stretchy.",
+        "accessibility": "The process is described as ordered steps and the graph is given as values plus words, but no screen-reader or assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for photosynthesis passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, graph description and practice are local; no external video or model is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "Net gas exchange is taught as a difference between two rates, not a switch.",
+        "The limiting-factor plateau is connected to a controlled test rather than a label.",
+        "The assessment now keeps glucose as the direct product and uses the lesson's own language for the light reactions."
+      ],
+      "defects": [
+        "a5's model answer introduces a two-stage light-reaction mechanism the lesson does not teach.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Remove the two-stage mechanism from a5's model answer, or teach it explicitly before the item; the marking criteria should name only the limiting-factor reasoning.",
+        "Record a real screen-reader or keyboard test before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A beginner follows the potato hook and the two-rate day/night explanation, and the graph section is clear. a3 now keeps glucose as the product, and a5 no longer names a stage the lesson never taught. The first remaining loss is teacher support; a5's model still goes one step beyond the lesson by describing light-capturing reactions and the reactions that use their products, so a learner may meet an unexplained mechanism in the answer key.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

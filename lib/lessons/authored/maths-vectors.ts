@@ -18,9 +18,9 @@ export const MATHS_VECTORS: AuthoredLesson = {
   curriculum: {
     reference:
       "GCSE Mathematics, geometry and measures: vector notation, addition and subtraction of vectors, scalar multiplication, parallel vectors and vector proof",
-    level: "Key Stage 3 to GCSE Foundation and Higher",
+    level: "GCSE Higher",
     note:
-      "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the transfer proof are original. No specification, textbook or examination text is reproduced.",
+      "Scope cited against the published GCSE mathematics subject content. Vector proof, including the midpoint result, is Higher-tier content; this is not a Foundation route. All explanations, examples, practice, assessment and the transfer proof are original. No specification, textbook or examination text is reproduced.",
   },
   declaredStatus: "draft",
 
@@ -551,6 +551,21 @@ export const MATHS_VECTORS: AuthoredLesson = {
       check: {
         accepted: ["(3, −5)", "(3,-5)", "3, −5", "3, -5"],
       },
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "In any triangle OAB, M is the midpoint of OA and N is the midpoint of OB. Let OA = a and OB = b. Prove that MN is parallel to AB and half its length.",
+      modelAnswer:
+        "OM = ½a because M is the midpoint of OA, and ON = ½b because N is the midpoint of OB. Therefore MN = ON − OM = ½b − ½a = ½(b − a). But AB = OB − OA = b − a. So MN = ½AB. A scalar multiple of AB has the same direction (or the opposite direction for a negative scalar), so MN is parallel to AB, and its length is ½|AB|. The result uses only the midpoint definitions and the distributive law, so it holds for every triangle, not only one pair of coordinates.",
+      marking: [
+        "Writes OM = ½a and ON = ½b from the midpoint definitions.",
+        "Forms MN = ON − OM rather than adding the position vectors.",
+        "Simplifies to MN = ½(b − a) and identifies AB = b − a.",
+        "Concludes MN = ½AB, so MN is parallel to AB and half its length.",
+        "States that the argument is general because it uses a and b, not numerical coordinates.",
+      ],
     },
   ],
 

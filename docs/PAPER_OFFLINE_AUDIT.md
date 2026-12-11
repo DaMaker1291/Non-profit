@@ -98,6 +98,16 @@ Chrome through the lesson page, with one ledger event carrying `3/3`.
 
 ## 3. Print rendering evidence
 
+> **Later measurement (10 December 2026, first-cycle rehearsal).** The pilot
+> rehearsal measured `/print/maths/fractions` at **9 A4 pages**, the teacher
+> guide at **12 pages** and the key at **3 pages**. The figures in this section
+> are from the earlier 13 November run. The current lesson renders more pages.
+> Use the later figures for the pilot, and re-check pagination before printing a
+> class set. The offline count below is also earlier: the current
+> `verify:offline-assessment` is **585 passed, 0 failed**, and the current
+> browser suite is **49 passed, 0 failed**. See
+> [`pilot/CLASSROOM_CHECK.md`](pilot/CLASSROOM_CHECK.md).
+
 `scripts/verify-print-browser.mjs` uses Chrome's real print-to-PDF path. It does
 not claim physical printing. Latest run: **101 passed, 0 failed**, including the
 authored practical-planning page (`chemistry/rates-reaction`) and a visual check
@@ -181,6 +191,13 @@ The offline pack contains:
 It excludes prose constructed-response and code items. A device cannot mark
 extended prose without human judgement, and it cannot execute code without a
 runner; pretending otherwise would be a second, weaker marking rule.
+
+**Correction after the first-cycle rehearsal (10 December 2026).** For
+`fractions`, the pack used the plan record alone, and that record has no worked
+examples. The pack therefore taught the idea and then gave practice without a
+modelled step. The route now merges the authored worked examples into an
+English pack when the plan has none; the rehearsal asserts at least two. This
+is a correction to the packaging, not new content.
 
 ### Same rulebook, not a second one
 

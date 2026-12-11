@@ -321,13 +321,15 @@ print(subtotal)       # NameError`,
       id: "a2",
       kind: "short-answer",
       prompt:
-        "What is printed?\ndef greet(name):\n    return \"Hello, \" + name\n\nmessage = greet(\"Ada\")\nprint(message)\nprint(greet(\"Lin\"))",
-      modelAnswer: "Hello, Ada\nHello, Lin",
+        "Trace this program and state the three printed values: def double(n): n = n * 2; return n. Then x = 5; y = double(x); z = double(y); print(x); print(y); print(z).",
+      modelAnswer:
+        "The first call binds n to 5, doubles the local n to 10 and returns 10, so y is 10. The second call binds n to 10, doubles it to 20 and returns 20, so z is 20. The caller's x is unchanged at 5. The output is 5, 10 and 20 on separate lines.",
       marking: [
-        "Binds Ada to name in the first call and stores the returned string in message.",
-        "Calls greet again with Lin for the second line; the two calls have separate local bindings.",
+        "Binds the argument to the parameter at each call.",
+        "Shows that reassigning the local n does not change the caller's x.",
+        "Gives the three outputs 5, 10 and 20 in order.",
       ],
-      check: { accepted: ["Hello, Ada\nHello, Lin", "Hello, Ada Hello, Lin"] },
+      check: { accepted: ["5\n10\n20", "5 10 20", "5, 10, 20"] },
     },
     {
       id: "a3",
@@ -365,6 +367,35 @@ print(subtotal)       # NameError`,
         "Identifies subtotal as local to the function call.",
         "Explains that the local name is gone when the function returns, so the caller cannot read it.",
         "Repairs the caller by storing and printing the returned value.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "code",
+      prompt:
+        "Complete this program by defining a helper function ticket_cost(children, adults) that returns children * 8 + adults * 12. Then make total_cost call the helper and add a 5-pound booking fee. The program should print 57 for 2 children and 3 adults.",
+      modelAnswer:
+        `def ticket_cost(children, adults):
+    return children * 8 + adults * 12
+
+def total_cost(children, adults):
+    return ticket_cost(children, adults) + 5
+
+print(total_cost(2, 3))`,
+      code: {
+        starterCode:
+          `def total_cost(children, adults):
+    return ticket_cost(children, adults) + 5
+
+print(total_cost(2, 3))`,
+        timeoutMs: 12000,
+        tests: [{ name: "the composed total is 57", expectedStdout: "57" }],
+      },
+      marking: [
+        "Defines a helper with parameters for children and adults.",
+        "The helper returns the ticket subtotal instead of printing it.",
+        "total_cost calls the helper and adds the booking fee to its return value.",
+        "The program prints 57, showing that the two functions compose.",
       ],
     },
   ],

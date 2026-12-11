@@ -1,0 +1,1363 @@
+{
+  "checkedAt": "2026-12-10T00:01:54.016Z",
+  "totalRecords": 1396,
+  "examPages": 6,
+  "uniqueUrls": 193,
+  "ok": 186,
+  "blocked": 5,
+  "broken": 0,
+  "failed": 2,
+  "results": [
+    {
+      "url": "https://academic.sun.ac.za/mathed/malati/files/fractions98.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://academic.sun.ac.za/mathed/malati/files/fractions98.pdf",
+      "error": null
+    },
+    {
+      "url": "https://arc.educationapps.vic.gov.au/learning/sites/science-chemical-lesson-plans/10347",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://arc.educationapps.vic.gov.au/learning/sites/science-chemical-lesson-plans/10347",
+      "error": null
+    },
+    {
+      "url": "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://cbseacademic.nic.in/web_material/CurriculumMain26/Sec/Maths_Sec_2025-26.pdf",
+      "error": null
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+      "error": null
+    },
+    {
+      "url": "https://edu.rsc.org/structure-of-the-atom/atoms-and-isotopes-developing-understanding-14-16-years/4021540.article",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://edu.rsc.org/structure-of-the-atom/atoms-and-isotopes-developing-understanding-14-16-years/4021540.article",
+      "error": null
+    },
+    {
+      "url": "https://ejceel.com/index.php/journal/article/download/165/126",
+      "status": 403,
+      "kind": "blocked",
+      "finalUrl": "https://ejceel.com/index.php/journal/article/download/165/126",
+      "error": null
+    },
+    {
+      "url": "https://fg.ed.pacificu.edu/wainwright/Publications/MisconceptionsArticle.06.pdf",
+      "status": null,
+      "kind": "failed",
+      "finalUrl": "https://fg.ed.pacificu.edu/wainwright/Publications/MisconceptionsArticle.06.pdf",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://files.eric.ed.gov/fulltext/EJ1210348.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://files.eric.ed.gov/fulltext/EJ1210348.pdf",
+      "error": null
+    },
+    {
+      "url": "https://files.eric.ed.gov/fulltext/EJ1426889.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://files.eric.ed.gov/fulltext/EJ1426889.pdf",
+      "error": null
+    },
+    {
+      "url": "https://files.eric.ed.gov/fulltext/EJ1468417.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://files.eric.ed.gov/fulltext/EJ1468417.pdf",
+      "error": null
+    },
+    {
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/fractions_pg_093010.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/fractions_pg_093010.pdf",
+      "error": null
+    },
+    {
+      "url": "https://iopscience.iop.org/article/10.1088/1361-6552/ac03fe",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://iopscience.iop.org/article/10.1088/1361-6552/ac03fe",
+      "error": null
+    },
+    {
+      "url": "https://ir.canterbury.ac.nz/server/api/core/bitstreams/b45fa563-2f01-40a4-8673-289cdd61f519/content",
+      "status": 403,
+      "kind": "blocked",
+      "finalUrl": "https://ir.canterbury.ac.nz/server/api/core/bitstreams/b45fa563-2f01-40a4-8673-289cdd61f519/content",
+      "error": null
+    },
+    {
+      "url": "https://jnc.psychopen.eu/index.php/jnc/article/download/5677/5677.html?inline=1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://jnc.psychopen.eu/index.php/jnc/article/download/5677/5677.html?inline=1",
+      "error": null
+    },
+    {
+      "url": "https://journals.iiu.edu.pk/index.php/IJITL/article/download/314/145",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://journals.iiu.edu.pk/index.php/IJITL/article/download/314/145",
+      "error": null
+    },
+    {
+      "url": "https://link.aps.org/doi/10.1103/PhysRevPhysEducRes.20.020128",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://journals.aps.org/prper/abstract/10.1103/PhysRevPhysEducRes.20.020128",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-1-addition-and-subtraction/revision-guides",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-1-addition-and-subtraction/revision-guides",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-10-bidmas/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-10-bidmas/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-12-coordinates/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-12-coordinates/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-2-multiplication-and-division/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-2-multiplication-and-division/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-5-writing-simplifying-and-ordering-fractions/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-5-writing-simplifying-and-ordering-fractions/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-6-place-value/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-6-place-value/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-7-rounding/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-7-rounding/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-8-negative-numbers/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-1-1-8-negative-numbers/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-10-angles/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-10-angles/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-11-area-and-perimeter/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-11-area-and-perimeter/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-12-probability/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-12-probability/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-14-averages/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-14-averages/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-15-bar-charts/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-15-bar-charts/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-5-fractions-decimals-and-percentages/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-5-fractions-decimals-and-percentages/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-6-simplifying-algebra/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-2-2-6-simplifying-algebra/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-14-solving-equations/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-14-solving-equations/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-17-transformations/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-17-transformations/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-2-fractions/revision-guides",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-2-fractions/revision-guides",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-5-ratio/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-5-ratio/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-7-percentages/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-3-3-7-percentages/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-1-compound-interest-and-depreciation/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-1-compound-interest-and-depreciation/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-13-volume-of-a-prism/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-13-volume-of-a-prism/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-16-bearings/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-16-bearings/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-2-indices/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-2-indices/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-20-scatter-graphs/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-20-scatter-graphs/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-3-prime-factors-hcf-and-lcm/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-3-prime-factors-hcf-and-lcm/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-5-inequalities/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-5-inequalities/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-7-sequences-nth-term/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-7-sequences-nth-term/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-8-expanding-and-factorising/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-8-expanding-and-factorising/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-9-pythagoras/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-4-4-9-pythagoras/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-11-simultaneous-equations/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-11-simultaneous-equations/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-15-equation-of-a-line/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-15-equation-of-a-line/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-16-spheres-and-cones/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-16-spheres-and-cones/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-17-sector-areas-and-arc-lengths/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-17-sector-areas-and-arc-lengths/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-2-direct-and-inverse-proportion/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-2-direct-and-inverse-proportion/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-22-probability-trees/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-22-probability-trees/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-23-venn-diagrams/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-23-venn-diagrams/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-4-standard-form/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-4-standard-form/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-8-solving-quadratics/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-8-solving-quadratics/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-9-drawing-quadratic-graphs/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-5-5-9-drawing-quadratic-graphs/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-10-circle-theorems/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-10-circle-theorems/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-5-expanding-triple-brackets/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-6-6-5-expanding-triple-brackets/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-1-surds/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-1-surds/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-10-iteration/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-10-iteration/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-12-the-sine-rule/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-12-the-sine-rule/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-2-bounds/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-2-bounds/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-3-direct-and-inverse-proportion/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-3-direct-and-inverse-proportion/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-6-algebraic-fractions/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-6-algebraic-fractions/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-9-inverse-and-composite-functions/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-7-7-9-inverse-and-composite-functions/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-1-quadratic-simultaneous-equations/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-1-quadratic-simultaneous-equations/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-3-proof/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-3-proof/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-4-completing-the-square/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-4-completing-the-square/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-8-proof-of-the-circle-theorems/lessons",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mathsgenie.co.uk/gcse/maths/edexcel/grade-8-9-8-8-proof-of-the-circle-theorems/lessons",
+      "error": null
+    },
+    {
+      "url": "https://mrbartonmaths.com/ordering-negative-numbers-probing-questions",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://mrbartonmaths.com/ordering-negative-numbers-probing-questions/",
+      "error": null
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/tea.10076",
+      "status": 403,
+      "kind": "blocked",
+      "finalUrl": "https://onlinelibrary.wiley.com/doi/abs/10.1002/tea.10076",
+      "error": null
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1155/2021/6581653",
+      "status": 403,
+      "kind": "blocked",
+      "finalUrl": "https://onlinelibrary.wiley.com/doi/full/10.1155/2021/6581653",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-6-binomial-theorem",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-6-binomial-theorem",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-3-logarithmic-functions",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-3-logarithmic-functions",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/college-algebra-2e/pages/5-5-zeros-of-polynomial-functions",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/college-algebra-2e/pages/5-5-zeros-of-polynomial-functions",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/college-algebra-2e/pages/7-7-solving-systems-with-inverses",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/college-algebra-2e/pages/7-7-solving-systems-with-inverses",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/2-1-statements-and-quantifiers",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/contemporary-mathematics/pages/2-1-statements-and-quantifiers",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/6-8-the-basics-of-loans",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/contemporary-mathematics/pages/6-8-the-basics-of-loans",
+      "error": null
+    },
+    {
+      "url": "https://openstax.org/books/principles-data-science/pages/6-1-what-is-machine-learning",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://openstax.org/books/principles-data-science/pages/6-1-what-is-machine-learning",
+      "error": null
+    },
+    {
+      "url": "https://pdfs.semanticscholar.org/a5d6/4773765e4fa609499c4399812b94556880cf.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://pdfs.semanticscholar.org/a5d6/4773765e4fa609499c4399812b94556880cf.pdf",
+      "error": null
+    },
+    {
+      "url": "https://phet.colorado.edu/en/licensing",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://phet.colorado.edu/en/licensing",
+      "error": null
+    },
+    {
+      "url": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+      "error": null
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5018237",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5018237/",
+      "error": null
+    },
+    {
+      "url": "https://pressbooks.palni.org/anopenguidetodatastructuresandalgorithms/chapter/search",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://pressbooks.palni.org/anopenguidetodatastructuresandalgorithms/chapter/search/",
+      "error": null
+    },
+    {
+      "url": "https://pubs.acs.org/doi/10.1021/ed083p1712",
+      "status": 403,
+      "kind": "blocked",
+      "finalUrl": "https://pubs.acs.org/doi/10.1021/ed083p1712",
+      "error": null
+    },
+    {
+      "url": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+      "error": null
+    },
+    {
+      "url": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes",
+      "error": null
+    },
+    {
+      "url": "https://www.atlantis-press.com/article/125957858.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.atlantis-press.com/article/125957858.pdf",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/z26f7v4",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/z26f7v4",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/z4mx7yc",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/z4mx7yc",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/z7cx7yc",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/z7cx7yc",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zdtdh4j",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zdtdh4j",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zf4pp4j",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zf4pp4j",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zj7hdnb",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zj7hdnb",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zjcxg2p",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zjcxg2p",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zjh4r2p",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zjh4r2p",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zk473qt",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zk473qt",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zkm7wnb",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zkm7wnb",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zm42b7h",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zm42b7h",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zmgxg2p",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zmgxg2p",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zmmfdnb",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zmmfdnb",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zn49s82",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zn49s82",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zr84g7h",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zr84g7h",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zs2fwsg",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zs2fwsg",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zth2vj6",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zth2vj6",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zvdhkhv",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zvdhkhv",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zwb3f82",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zwb3f82",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/articles/zyjtfdm",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/articles/zyjtfdm",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/z3khpv4/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/z3khpv4/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/z3tb8mn/revision/2",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/z3tb8mn/revision/2",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/z8hn8mn/revision/3",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/z8hn8mn/revision/3",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/z8t47p3/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/z8t47p3/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zc6rcdm/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zc6rcdm/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zcjy97h/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zcjy97h/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zcqbdxs/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zcqbdxs/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zfnny4j/revision/5",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zfnny4j/revision/5",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zg8f4qt/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zg8f4qt/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zg8nrwx/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zg8nrwx/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zjddqhv/revision/7",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zjddqhv/revision/7",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zjdkw6f/revision/2",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zjdkw6f/revision/2",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zjdkw6f/revision/4",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zjdkw6f/revision/4",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/znnny4j/revision/6",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/znnny4j/revision/6",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zs3qrwx/revision/10",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zs3qrwx/revision/10",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zsfky4j/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zsfky4j/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zsfky4j/revision/5",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zsfky4j/revision/5",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zsncsrd/revision/1",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zsncsrd/revision/1",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zts8d2p/revision/2",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zts8d2p/revision/2",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zvc48mn/revision/4",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zvc48mn/revision/4",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zwmbgk7/revision/2",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zwmbgk7/revision/2",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zxr7ng8/revision/9",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zxr7ng8/revision/9",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zyptv9q/revision/4",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zyptv9q/revision/4",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/guides/zyxv6yc/revision/2",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/guides/zyxv6yc/revision/2",
+      "error": null
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/topics/zstp34j/articles/zngddp3",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.bbc.co.uk/bitesize/topics/zstp34j/articles/zngddp3",
+      "error": null
+    },
+    {
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
+      "error": null
+    },
+    {
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
+      "error": null
+    },
+    {
+      "url": "https://www.cbse.gov.in/cbsenew/samplepaper.html",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.cbse.gov.in/cbsenew/samplepaper.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/14to16/atoms/nucleus.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/14to16/atoms/nucleus.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/14to16/calculations/moles.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/14to16/calculations/moles.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/14to16/equations/equations.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/14to16/equations/equations.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/atoms/bonding/covalent.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/atoms/bonding/covalent.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/atoms/bonding/ionic.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/atoms/bonding/ionic.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/atoms/bonding/metallic.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/atoms/bonding/metallic.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/inorganic/electrolysis/melts.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/inorganic/electrolysis/melts.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/organicprops/alkanes/background.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/organicprops/alkanes/background.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/physical/basicrates/introduction.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/physical/basicrates/introduction.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/physical/energetics/basic.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/physical/energetics/basic.html",
+      "error": null
+    },
+    {
+      "url": "https://www.chemguide.co.uk/physical/equilibria/introduction.html",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.chemguide.co.uk/physical/equilibria/introduction.html",
+      "error": null
+    },
+    {
+      "url": "https://www.cs.cmu.edu/~15122-archive/n17/lec/06-binsearch.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.cs.cmu.edu/~15122-archive/n17/lec/06-binsearch.pdf",
+      "error": null
+    },
+    {
+      "url": "https://www.csunplugged.org/en/topics/binary-numbers",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.csunplugged.org/en/topics/binary-numbers/",
+      "error": null
+    },
+    {
+      "url": "https://www.drfrost.org/uploads/JFrost/files/Yr7-Fractions.pptx",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.drfrost.org/uploads/JFrost/files/Yr7-Fractions.pptx",
+      "error": null
+    },
+    {
+      "url": "https://www.eduhk.hk/apfslt/download/v9_issue2_files/muammer.pdf",
+      "status": null,
+      "kind": "failed",
+      "finalUrl": "https://www.eduhk.hk/apfslt/download/v9_issue2_files/muammer.pdf",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.ejmste.com/download/misconception-on-addition-and-subtraction-of-fractions-in-seventh-grade-middle-school-students-12070.pdf",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.ejmste.com/download/misconception-on-addition-and-subtraction-of-fractions-in-seventh-grade-middle-school-students-12070.pdf",
+      "error": null
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives",
+      "error": null
+    },
+    {
+      "url": "https://www.jaqueslondon.co.uk/blogs/resources/fractions-of-amounts-year-3-worksheet",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.jaqueslondon.co.uk/blogs/resources/fractions-of-amounts-year-3-worksheet",
+      "error": null
+    },
+    {
+      "url": "https://www.khanacademy.org/math/cc-third-grade-math/imp-fractions/imp-fractions-on-the-number-line/v/fractions-on-a-number-line",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.khanacademy.org/math/cc-third-grade-math/imp-fractions/imp-fractions-on-the-number-line/v/fractions-on-a-number-line",
+      "error": null
+    },
+    {
+      "url": "https://www.ocr.org.uk/qualifications/past-paper-finder",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.ocr.org.uk/qualifications/past-paper-finder/",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/class/energy/Lesson-1/Power",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/power",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/class/newtlaws/Lesson-2/Types-of-Forces",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/newtons-laws/forces-and-its-representation/types-of-forces",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/class/refln/Lesson-1/The-Law-of-Reflection",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/reflection-and-mirrors/reflection/law-of-reflection",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/class/refrn/Lesson-1/Boundary-Behavior",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/refraction-and-lenses/refraction/boundary-behavior",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/class/sound/Lesson-1/Sound-is-a-Pressure-Wave",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/sound-waves/nature-of-sound-waves/sound-is-a-pressure-wave",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/class/waves/Lesson-1/What-is-a-Wave",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/vibrations-and-waves/nature-of-a-wave/what-is-a-wave",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/1d-kinematics",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/1d-kinematics",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/1d-kinematics/position-time-graphs",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/1d-kinematics/position-time-graphs",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/universal-gravitation/newtons-law-of-universal-gravitation",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/universal-gravitation/newtons-law-of-universal-gravitation",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/electric-circuits",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/electric-circuits",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/electromagnetic-induction/flux-and-faradays-law/electromagnetic-induction",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/electromagnetic-induction/flux-and-faradays-law/electromagnetic-induction",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/fluids/pressure/pressure-in-a-fluid",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/fluids/pressure/pressure-in-a-fluid",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/magnetism/magnetic-fields",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/magnetism/magnetic-fields",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/momentum-collisions-and-explosions/impulse-momentum-change/momentum",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/momentum-collisions-and-explosions/impulse-momentum-change/momentum",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/newtons-laws",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/newtons-laws",
+      "error": null
+    },
+    {
+      "url": "https://www.physicsclassroom.com/tutorial/thermal-physics/heat-and-temperature/what-is-heat",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.physicsclassroom.com/tutorial/thermal-physics/heat-and-temperature/what-is-heat",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/pupils/programmes/computing-secondary-year-10-gcse-aqa/units/searching-and-sorting-algorithms/lessons/linear-search/video",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/pupils/programmes/computing-secondary-year-10-gcse-aqa/units/searching-and-sorting-algorithms/lessons/linear-search/video",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/pupils/programmes/maths-secondary-year-7/units/comparing-and-ordering-fractions-and-decimals-positive-and-negative/lessons/checking-and-securing-understanding-of-fractions/video",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/pupils/programmes/maths-secondary-year-7/units/comparing-and-ordering-fractions-and-decimals-positive-and-negative/lessons/checking-and-securing-understanding-of-fractions/video",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/pupils/programmes/science-secondary-year-7/units/cells/lessons/animal-cell-structures-and-their-functions/video",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/pupils/programmes/science-secondary-year-7/units/cells/lessons/animal-cell-structures-and-their-functions/video",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/pupils/programmes/science-secondary-year-8/units/atoms-elements-and-compounds/lessons/atoms-and-elements/video",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/pupils/programmes/science-secondary-year-8/units/atoms-elements-and-compounds/lessons/atoms-and-elements/video",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/pupils/programmes/science-secondary-year-8/units/series-circuits/lessons/electric-current/video",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/pupils/programmes/science-secondary-year-8/units/series-circuits/lessons/electric-current/video",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/teachers/programmes/computing-secondary-ks4-gcse-ocr/units/searching-and-sorting-algorithms/lessons/binary-search",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/teachers/programmes/computing-secondary-ks4-gcse-ocr/units/searching-and-sorting-algorithms/lessons/binary-search",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/teachers/programmes/computing-secondary-ks4-gcse-ocr/units/searching-and-sorting-algorithms/lessons/comparing-searching-algorithms",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/teachers/programmes/computing-secondary-ks4-gcse-ocr/units/searching-and-sorting-algorithms/lessons/comparing-searching-algorithms",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/atoms-elements-and-compounds/lessons/atoms-and-elements",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/atoms-elements-and-compounds/lessons/atoms-and-elements",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/cells/lessons/animal-cell-structures-and-their-functions",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/cells/lessons/animal-cell-structures-and-their-functions",
+      "error": null
+    },
+    {
+      "url": "https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/series-circuits/lessons/electric-current",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/series-circuits/lessons/electric-current",
+      "error": null
+    },
+    {
+      "url": "https://www.tused.org/index.php/tused/article/download/663/568/1140",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.tused.org/index.php/tused/article/download/663/568/1140",
+      "error": null
+    },
+    {
+      "url": "https://www.w3schools.com/python/module_statistics.asp",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.w3schools.com/python/module_statistics.asp",
+      "error": null
+    },
+    {
+      "url": "https://www.w3schools.com/python/pandas/pandas_intro.asp",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.w3schools.com/python/pandas/pandas_intro.asp",
+      "error": null
+    },
+    {
+      "url": "https://www.w3schools.com/python/python_dictionaries.asp",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.w3schools.com/python/python_dictionaries.asp",
+      "error": null
+    },
+    {
+      "url": "https://www.w3schools.com/python/python_recursion.asp",
+      "status": 200,
+      "kind": "ok",
+      "finalUrl": "https://www.w3schools.com/python/python_recursion.asp",
+      "error": null
+    },
+    {
+      "url": "https://www2.merga.net.au/documents/RP_Steinle_Stacey_1998.pdf",
+      "status": 206,
+      "kind": "ok",
+      "finalUrl": "https://www2.merga.net.au/documents/RP_Steinle_Stacey_1998.pdf",
+      "error": null
+    }
+  ]
+}

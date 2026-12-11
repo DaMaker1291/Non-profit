@@ -1,0 +1,130 @@
+{
+  "parts": [
+    {
+      "conceptId": "covalent-bonding",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A GCSE chemistry learner who knows electron shells and atoms, and who has met ionic bonding as a contrast.",
+      "scores": {
+        "accuracy": 2,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked CH4 (four bonding pairs, no lone pair), NH3 (three bonding pairs, one lone pair), CO2 (four shared pairs), N2 (six shared electrons), and the diamond/graphite comparison. The corrected w2 says at normal pressure diamond does not melt; it breaks down at about 3,550 °C, and melting requires high pressure. The explanation still says 'To melt diamond, many strong C–C bonds must be broken' without repeating the pressure condition; this is a high-pressure shorthand, not the old false normal-pressure claim.",
+        "objectives": "Four measurable objectives: predict bond numbers from outer electrons, interpret bond order, explain simple-molecular properties, and explain giant covalent properties. Each has an evidence statement.",
+        "prerequisites": "Electron shells and atoms-elements are declared. d1 checks oxygen 2,6 and d2 checks full-shell stability and the sharing route. A learner without the shell model has a named earlier concept, but the lesson gives no short re-teaching bridge.",
+        "explanation": "The lesson explains the shared pair as attraction to both nuclei, distinguishes it from electron transfer, and uses outer-electron counting to derive CH4, NH3, H2O, CO2 and N2. It then separates forces inside molecules from forces between molecules.",
+        "depth": "Connects dot-and-cross bookkeeping, bond order, molecular shape, intermolecular forces, giant networks and the diamond/graphite/silicon dioxide contrast. It goes beyond a definition list.",
+        "workedExamples": "w1 derives the water dot-and-cross count step by step. w2 classifies diamond and carbon dioxide, identifies the forces overcome, and states the general rule. The corrected w2 prompt and answer are consistent with normal pressure.",
+        "guidedPractice": "p1-p3 cover ammonia lone pairs, carbon dioxide shared pairs, and the water/methane boiling-point contrast. Hints move one step and feedback names the electron count or force.",
+        "independentPractice": "a1-a6 are independent of the worked prompts after remediation. a4 still uses diamond and graphite, the same substances as w2, but asks for the full property explanation rather than repeating w2's comparison; the set is substantial.",
+        "feedback": "Guided feedback is specific about electron counts and forces. Assessment marking names the reasoning, but the short-answer a2/a3 items do not provide a separate wrong-answer explanation beyond the model answer and criteria.",
+        "misconceptions": "m1 electron transfer versus sharing, m2 a double bond as two rotatable singles, m3 boiling breaking covalent bonds, and m4 graphite conducting through ions. Each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a1 assesses bond counting, a2 triple-bond electrons, a3 intermolecular forces, a4 giant structures, a5 bond order length/strength, and a6 simple-molecular versus ionic conduction. All four objectives now have scored evidence.",
+        "transfer": "t1 applies the structural model to a diamond saw, graphite lubricant and dry ice coolant. It asks for the charge carrier in each material, not a repeated definition.",
+        "retrieval": "x1-x4 are spaced next-day, week-later and month-later and cover shared pairs, graphite versus diamond conduction, boiling, and silicon dioxide's network.",
+        "stageAppropriateness": "The lesson is GCSE-level and is declared KS3 to GCSE. The dot-and-cross and bond-order work fit GCSE; the KS3 end is a stretch but the vocabulary is explained.",
+        "accessibility": "Screen-reader, colour-vision, dyslexia and motor alternatives are declared. Each formula is also described in words and no answer requires drawing. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for covalent-bonding passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, formulas, worked examples and assessment are local. No external video, site or model is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailures": [],
+      "strengths": [
+        "The shared-pair model is built from outer-electron counting rather than asserted.",
+        "The simple-molecular versus giant-covalent distinction is sustained across explanation, examples and assessment.",
+        "The misconception set directly attacks electron transfer, rotating double bonds and boiling breaking covalent bonds."
+      ],
+      "defects": [
+        "The giant-covalent explanation says 'To melt diamond' without repeating that normal-pressure diamond does not melt; qualify it as a high-pressure statement.",
+        "Accessibility alternatives are declared but not tested."
+      ],
+      "requiredFixes": [
+        "Qualify the 'To melt diamond' sentence in the giant-covalent section with the normal-pressure/high-pressure condition.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A learner who knows the 2,8,8 shell model can follow the hydrogen and water counting and then derive methane and ammonia. The first possible loss is the jump from 'shared pair' to bond order; the bond-order section repairs it with the C=C/C–C comparison. The diamond section is understandable, but the learner should be told that normal-pressure diamond does not melt before meeting the high-temperature breakdown.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "moles-calcs",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A GCSE chemistry learner who can use a formula, convert units and solve a simple proportion.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 2,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 5.0 g CaCO3 ÷ 100 g/mol = 0.050 mol; 40.0 cm3 = 0.0400 dm3 and 0.250 × 0.0400 = 0.0100 mol; 12.0 g Mg = 0.50 mol and gives 1.0 g H2; 0.25 mol CO2 × 44 g/mol = 11 g. Relative formula mass is kept dimensionless and molar mass in g/mol throughout.",
+        "objectives": "Four measurable objectives: mass-to-moles and back, concentration and volume, equation mole ratios, and limiting reactant. Each has a worked evidence statement.",
+        "prerequisites": "atoms-elements, compounds-mixtures and proportion are declared and checked with d1-d3. The checks test formula reading, fixed composition and the meaning of limiting, not the lesson's own target. A learner without proportion has a named route but no short re-teaching bridge in this lesson.",
+        "explanation": "The mole is introduced as a count that can be weighed. n = m ÷ M, the cm3-to-dm3 conversion, the equation ratio and the divided-by-coefficient limiting test are each explained with units and a reason.",
+        "depth": "Connects particle count, molar mass, solution concentration, stoichiometric ratio, limiting reactant and reverse checks. It treats unit analysis and magnitude checks as part of the method.",
+        "workedExamples": "w1 converts 8.0 g NaOH to 0.20 mol and reverses it. w2 converts 25.0 cm3 to dm3 and calculates 0.00250 mol. Both explain the unit step and the reverse check.",
+        "guidedPractice": "Guided items cover mass-to-moles, concentration and limiting reactant. Hints identify the next operation and feedback names the unit or ratio error, but the dossier shows only a small number of guided items relative to the four objectives.",
+        "independentPractice": "a1-a5 now cover a new mass-to-moles value, a new concentration value, limiting reactant, a full mass-to-product chain, and a reverse moles-to-mass item. a3/a4 remain substantial constructed responses.",
+        "feedback": "Marking criteria name the unit, the ratio and the limiting reactant, and guided feedback is specific. Short-answer items rely on the model answer and criteria rather than a separate per-distractor explanation.",
+        "misconceptions": "The lesson teaches unit confusion, using mass ratios instead of mole ratios, and choosing the limiting reactant by smaller mass or smaller amount. It could make the 'relative formula mass has a unit' misconception more explicit in the misconception section.",
+        "assessmentAlignment": "a1 assesses mass-to-moles, a2 concentration and volume, a3 limiting reactant, a4 the full mass-to-product chain, and a5 the reverse moles-to-mass conversion. All four objectives now have scored evidence, and the values no longer copy w1/w2.",
+        "transfer": "t1 applies the chain to calcium carbonate and carbon dioxide, including the 1:1 ratio and excess acid. It is a different reaction and asks for a mass, not a repeat of the propane example.",
+        "retrieval": "x1-x4 are spaced and cover the mole definition, concentration, equation ratios and limiting reactant. They revisit the ideas after the lesson rather than in the same sitting.",
+        "stageAppropriateness": "The lesson is GCSE-level and declared Key Stage 4 / GCSE. The mol/dm3 conversion and limiting-reactant quotient fit GCSE Higher; the reading load is substantial but appropriate.",
+        "accessibility": "Screen-reader, dyslexia, motor and colour-vision alternatives are declared, including unit-by-unit reading and separate entry for values and units. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for moles-calcs passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All explanations, calculations and assessment are local. No external resource is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailures": [],
+      "strengths": [
+        "The mole is taught as a count that can be weighed, not as a formula to memorise.",
+        "Every calculation keeps the unit visible and includes a reverse check.",
+        "The limiting-reactant method is derived from the equation ratio and checked in words."
+      ],
+      "defects": [
+        "The misconception section does not explicitly name the Mᵣ-has-a-unit error, although the explanation corrects it.",
+        "Accessibility alternatives are declared but not tested."
+      ],
+      "requiredFixes": [
+        "Add the Mᵣ-versus-molar-mass unit error to the misconception section with a contrast pair.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A learner who can divide and convert cm3 to dm3 follows the 8.0 g NaOH example and the reverse check. The first likely loss is the jump from mass to moles when the formula contains subscripts; the CO2 and NaOH examples make the subscript rule visible. The limiting-reactant quotient is the hardest step, but the 4.0 mol H2 / 1.0 mol O2 example and the word check give two routes to it.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

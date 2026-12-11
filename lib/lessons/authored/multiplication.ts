@@ -39,7 +39,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
   ],
 
   priorKnowledge: {
-    conceptIds: ["place-value"],
+    conceptIds: ["place-value", "addition"],
     check: [
       {
         id: "d1",
@@ -53,6 +53,20 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
         answer: "It becomes ten times larger, which is why a partial product shifts a column.",
         targets: ["place-value"],
       },
+      {
+        id: "d3",
+        question: "What is 7 multiplied by 8, and what is 230 plus 92?",
+        answer:
+          "56 and 322. The method assumes the times tables and column addition, rather than teaching them again. If 7 eights is not secure, build it as five eights plus two eights. If 230 plus 92 is not secure, add the tens and ones by column first; both routes return to the same product.",
+        targets: [],
+      },
+      {
+        id: "d4",
+        question: "What is 20 plus 3?",
+        answer:
+          "23. The split of 23 into 20 and 3 is the move the method uses. If it is not obvious, show it with two tens and three ones, then rejoin them.",
+        targets: ["addition"],
+      },
     ],
   },
 
@@ -60,7 +74,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     hook:
       "A hall has fourteen rows of twenty-three chairs. Nobody counts the chairs one at a time. The seating is a rectangle, and a rectangle can be cut into pieces that are easy to count: ten rows of twenty-three, and four rows of twenty-three.",
     why:
-      "Multiplication combines equal groups, and its written methods are ways of cutting a rectangle into pieces whose sizes you already know. That is why place value matters here: a product can be split into a tens part and a ones part, and the parts added back. Seeing the structure also explains the rule that multiplying does not always make a number bigger.",
+      "Multiplication combines equal groups, and its written methods are ways of cutting a rectangle into pieces whose sizes you already know. That is why place value matters here: a product can be split into a tens part and a ones part, and the parts added back. Seeing the structure also explains the rule that multiplying does not always make a number bigger. The lesson assumes two earlier skills: the times tables and column addition. The third opening check probes them and names a route back if either is missing.",
   },
 
   explanation: [
@@ -108,10 +122,11 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Four jumps of twenty-three, split into jumps of twenty and jumps of three.",
-      notation: "0 → 80 → 92",
+      body:
+        "Four jumps of twenty-three, grouped as four jumps of twenty and four jumps of three.",
+      notation: "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
       caption:
-        "Four twenties take the line to eighty, and four threes add twelve more. The jumps are equal in size, which is what makes this multiplication.",
+        "The grouped jumps are not four jumps of 23 drawn to scale; they are the same four groups split by place value. Four twenties reach eighty, four threes add twelve, and the two parts rejoin at ninety-two.",
     },
   ],
 
@@ -226,13 +241,13 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Work out 23 multiplied by 14.",
-      modelAnswer: "322",
+      prompt: "Work out 36 multiplied by 17.",
+      modelAnswer: "612",
       marking: [
-        "Multiplies by the tens digit as tens, shifting the product one column left.",
-        "Adds both partial products rather than writing the second one in the ones column.",
+        "Multiplies by the tens digit as tens, shifting the product one column left: 36 tens are 360, not 36.",
+        "Adds both partial products: 360 plus 252 equals 612.",
       ],
-      check: { accepted: ["322"] },
+      check: { accepted: ["612"] },
     },
     {
       id: "a2",
@@ -246,6 +261,30 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
         "Shows the second partial product as 230, or explains the column shift.",
         "Gives 322 and connects it to the two parts of the rectangle.",
       ],
+    },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "Without calculating the product, decide whether 0.6 multiplied by 0.8 is larger or smaller than 0.6. Explain your decision.",
+      modelAnswer:
+        "It is smaller. 0.8 is less than one, so multiplying by it takes eight tenths of 0.6 rather than adding to it. A part of a positive amount is smaller than the whole amount, so the product is 0.48, below 0.6.",
+      marking: [
+        "States that 0.8 is below one, so the operation takes a part of 0.6.",
+        "Concludes that the product is smaller than 0.6, not larger.",
+        "Gives 0.48 as the consistent value.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt: "Work out 27 multiplied by 43.",
+      modelAnswer: "1161",
+      marking: [
+        "Splits 43 into 40 and 3, keeping the tens value of the 4.",
+        "Uses 27 × 40 = 1,080 and 27 × 3 = 81, then adds them to get 1,161.",
+      ],
+      check: { accepted: ["1161", "1,161"] },
     },
   ],
 

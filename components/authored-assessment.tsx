@@ -738,6 +738,12 @@ function InteractionAssessment({
               </ul>
             </div>
           ))}
+          {item.feedback && (
+            <p className="reading lesson-text small" style={{ marginTop: 8 }} data-interaction-feedback="1">
+              <strong>{verdict.correct ? "Why this is right: " : "Why this is not yet right: "}</strong>
+              {verdict.correct ? item.feedback.correct : item.feedback.incorrect}
+            </p>
+          )}
           <p className="reading lesson-text small" style={{ marginTop: 8, whiteSpace: "pre-wrap" }}>
             {verdict.modelAnswer}
           </p>

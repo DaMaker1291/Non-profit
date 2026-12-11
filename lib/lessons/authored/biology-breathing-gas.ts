@@ -353,15 +353,43 @@ export const BIOLOGY_BREATHING_GAS: AuthoredLesson = {
       id: "a4",
       kind: "short-answer",
       prompt:
-        "A person breathes 15 times per minute with a tidal volume of 0.40 litres. Calculate the minute ventilation, including the unit.",
-      modelAnswer: "6.0 litres per minute",
+        "A person breathes 18 times per minute with a tidal volume of 0.45 litres. Calculate the minute ventilation, including the unit.",
+      modelAnswer: "8.1 litres per minute",
       marking: [
         "Multiplies breathing rate by tidal volume.",
-        "States the answer as 6.0 litres per minute, not 6.0 litres.",
+        "States the answer as 8.1 litres per minute, not 8.1 litres.",
       ],
       check: {
-        accepted: ["6", "6.0", "6 L/min", "6.0 L/min", "6 litres per minute", "6.0 litres per minute"],
+        accepted: ["8.1", "8.1 L/min", "8.1 litres per minute", "8.1 liters per minute", "8.1 l/min"],
       },
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A yeast cell is in a sealed dough mixture with glucose but no oxygen. State which of these are happening: ventilation, gas exchange and cellular respiration. Explain each decision.",
+      modelAnswer:
+        "Cellular respiration is happening: the yeast is releasing energy from glucose, anaerobically, producing ethanol and carbon dioxide. Gas exchange is happening across the yeast cell's membrane: carbon dioxide leaves the cell and glucose enters, moving down their gradients. Ventilation is not happening: ventilation is the bulk movement of air into and out of lungs, and a yeast cell has no lungs or air-filled respiratory system. The cell therefore respires and exchanges gases, but it does not ventilate.",
+      marking: [
+        "States that cellular respiration is happening and names the release of energy from glucose.",
+        "States that gas exchange occurs across the cell membrane, with carbon dioxide leaving.",
+        "States that ventilation is not happening because ventilation is bulk air movement through a respiratory system.",
+        "Separates the three processes rather than treating breathing, gas exchange and respiration as synonyms.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "In pulmonary fibrosis, the alveolar walls become thicker and less elastic. Predict the effect on the rate of oxygen diffusion and explain why breathing faster cannot fully restore it.",
+      modelAnswer:
+        "A thicker alveolar wall increases the diffusion distance between alveolar air and blood, so oxygen diffuses more slowly even if the concentration gradient is maintained. Less elastic tissue also makes ventilation less efficient, so replacing alveolar air takes more effort. Breathing faster can help keep the alveolar oxygen concentration high and the gradient steep, but it cannot shorten the thickened barrier. The rate of diffusion remains lower than normal, so blood oxygen may fall, especially during exercise.",
+      marking: [
+        "States that a thicker wall increases the diffusion distance.",
+        "Links the greater distance to a lower rate of oxygen diffusion.",
+        "Explains that faster breathing can maintain the gradient but cannot reduce the barrier thickness.",
+        "Predicts lower blood oxygen or breathlessness, especially during exercise.",
+      ],
     },
   ],
 

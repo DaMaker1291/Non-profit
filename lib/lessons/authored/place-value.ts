@@ -44,14 +44,16 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       {
         id: "d1",
         question: "Count on from 8 by one. What comes after 9?",
-        answer: "Ten: the count of ten ones is written as 1 in the next column.",
-        targets: ["place-value"],
+        answer:
+          "Ten: the count of ten ones is written as 1 in the next column. If counting to ten is not secure, count ten counters aloud before starting the lesson.",
+        targets: [],
       },
       {
         id: "d2",
         question: "Which is more, 7 or 2?",
-        answer: "Seven. This matters because the same question about digits in a number has a different answer.",
-        targets: ["place-value"],
+        answer:
+          "Seven. If comparing single-digit amounts is not secure, put seven counters beside two and match them one for one; the unmatched five show that seven is more.",
+        targets: [],
       },
     ],
   },
@@ -60,7 +62,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
     hook:
       "A shop assistant reads a price tag aloud as \"forty-five, not four and five\". The two digits are the same shapes on the card, and the only thing that turned them into a price was where they sat.",
     why:
-      "Written numbers are not a list of digits. Each position is a column with a fixed value, and the digit in it says how many of that column there are. That single rule is why ten symbols can write any number at all, and why the same digit can be worth four or four hundred.",
+      "Written numbers are not a list of digits. Each position is a column with a fixed value, and the digit in it says how many of that column there are. That single rule is why ten symbols can write any number at all, and why the same digit can be worth four or four hundred. The two opening checks are not a test to pass: if counting to ten or comparing two small groups is not secure, do the short bridge written in each answer first, then return to the first explanation. Nothing later depends on speed, only on being able to count a group and say which of two groups is larger.",
   },
 
   explanation: [
@@ -266,6 +268,32 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
         "States that columns have different values rather than all counting the same.",
         "Identifies the thousands column as outweighing the hundreds, tens and ones together.",
         "Concludes that 1,000 is larger, consistent with the reasoning.",
+      ],
+    },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "In 452, the 5 is moved one place to the left. State its new value and explain why the value changed by that factor.",
+      modelAnswer:
+        "It becomes 500 rather than 50. The 5 moves from the tens column to the hundreds column. Each column is ten times the column on its right, so the same digit in the next column left is worth ten times as much: five tens becomes five hundreds.",
+      marking: [
+        "Gives 500, not 50 or 5.",
+        "Explains the change as a move from the tens column to the hundreds column.",
+        "States the ten-to-one relationship between adjacent columns.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Which is larger, 6,084 or 6,408? Explain by naming the highest column that differs, not by counting digits.",
+      modelAnswer:
+        "6,408 is larger. Both numbers have 6 thousands, so the thousands column does not decide it. The hundreds digits differ: 4 hundreds against 0 hundreds, and 400 is more than 80 + 4. The highest differing column therefore makes 6,408 larger.",
+      marking: [
+        "Aligns the numbers by column and notes that the thousands are equal.",
+        "Identifies the hundreds column as the highest column that differs.",
+        "Concludes 6,408 and rules out digit counting as the reason.",
       ],
     },
   ],

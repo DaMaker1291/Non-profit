@@ -118,7 +118,7 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
     {
       heading: "Giant covalent structures are networks, not molecules",
       paragraphs: [
-        "In a giant covalent structure, covalent bonds connect the atoms into a continuous network. There are no discrete molecules to separate. Diamond is the clearest example: each carbon atom is bonded to four others in a tetrahedral arrangement, and those four are bonded onwards in three dimensions. To melt diamond, many strong C–C bonds must be broken, so its melting point is extremely high and it is very hard. All four of carbon's outer electrons are used in bonding, so diamond has no delocalised electrons and does not conduct electricity.",
+        "In a giant covalent structure, covalent bonds connect the atoms into a continuous network. There are no discrete molecules to separate. Diamond is the clearest example: each carbon atom is bonded to four others in a tetrahedral arrangement, and those four are bonded onwards in three dimensions. At ordinary pressure diamond does not melt; in an inert atmosphere it converts to graphite above about 1,500 °C. Under the very high pressure needed to melt it, many strong C–C bonds must be broken, so its melting point is extremely high and it is very hard. All four of carbon's outer electrons are used in bonding, so diamond has no delocalised electrons and does not conduct electricity.",
         "Graphite is also a giant covalent structure, but its connectivity is different. Each carbon is bonded to three others in a hexagonal layer, and the fourth outer electron is delocalised across the layer. The layers are held together by weak forces, so they can slide over one another; that is why graphite is soft and useful as a lubricant and in pencil leads. The delocalised electrons can move along the layers, so graphite conducts electricity. Its ions do not move; the charge carriers are electrons.",
         "Diamond and graphite are allotropes of carbon: different structural forms of the same element. Their different properties come from their different arrangements, not from a different kind of atom. Graphene is a single layer of graphite, and fullerenes such as C₆₀ are molecular forms of carbon with weak forces between the cages. The existence of these forms is a warning against treating 'carbon' or 'covalent' as a single property.",
         "Silicon dioxide, SiO₂, is another giant covalent network. Each silicon atom is bonded to four oxygen atoms, and each oxygen is bonded to two silicon atoms, so the formula gives the ratio rather than a small molecule. The network is held together by strong Si–O bonds throughout, giving quartz a high melting point and considerable hardness. Like diamond, it has no free electrons or mobile ions, so it does not conduct electricity.",
@@ -226,7 +226,7 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
     {
       id: "w2",
       prompt:
-        "Diamond melts at about 3,550 °C, while carbon dioxide sublimes at −78 °C. Both contain strong covalent bonds. Explain the difference using their structures, and state which forces are overcome in each case.",
+        "At ordinary pressure, diamond does not melt: in an inert atmosphere it converts to graphite above about 1,500 °C, and its true melting point requires high pressure. Carbon dioxide sublimes at −78 °C at normal pressure. Both contain strong covalent bonds. Explain why their behaviour at normal pressure is so different, using their structures, and state which forces are overcome in each case.",
       steps: [
         {
           move:
@@ -236,9 +236,9 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
         },
         {
           move:
-            "Identify what must be overcome when diamond melts.",
+            "Identify what must be overcome when diamond breaks down at high temperature.",
           why:
-            "In diamond, every carbon is bonded to four others and the network extends throughout the solid. Melting requires many strong C–C covalent bonds to be broken, so a very large amount of energy is needed.",
+            "In diamond, every carbon is bonded to four others and the network extends throughout the solid. Breaking down the network requires many strong C–C covalent bonds to be broken, so a very large amount of energy is needed.",
         },
         {
           move:
@@ -254,7 +254,7 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
         },
       ],
       answer:
-        "Diamond is a giant covalent network: each carbon is bonded to four others, and melting requires many strong C–C bonds to be broken, so its melting point is very high. Carbon dioxide is simple molecular: the CO₂ molecules are held to one another by weak intermolecular forces, and sublimation overcomes those forces without breaking the C=O bonds. The covalent bonds in CO₂ are strong, but they are not the forces that hold the solid together.",
+        "Diamond is a giant covalent network: each carbon is bonded to four others, and breaking down the network requires many strong C–C bonds to be broken, so it breaks down at a very high temperature. Carbon dioxide is simple molecular: the CO₂ molecules are held to one another by weak intermolecular forces, and sublimation overcomes those forces without breaking the C=O bonds. The covalent bonds in CO₂ are strong, but they are not the forces that hold the solid together.",
     },
   ],
 
@@ -432,6 +432,33 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
         "Describes graphite as layers with three bonds per carbon and weak forces between layers.",
         "Explains graphite's softness by layers sliding and its conductivity by delocalised electrons moving along the layers.",
         "States that diamond and graphite are allotropes of the same element, so the difference is structural.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "Ethene contains a C=C double bond and ethane contains a C–C single bond. Which bond is shorter and stronger? Explain both differences using bond order.",
+      modelAnswer:
+        "The C=C double bond is shorter and stronger. A double bond has two shared pairs between the same two carbon atoms, so the electrostatic attraction between the nuclei and the shared electrons is greater and the atoms are pulled closer. Breaking it requires more energy than breaking a single bond. Bond order increases from one to two, so length decreases and strength increases.",
+      marking: [
+        "States that the C=C bond is shorter.",
+        "States that the C=C bond is stronger.",
+        "Explains both by the greater number of shared pairs and the stronger attraction to the nuclei.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "Methane is a simple molecular substance and molten sodium chloride is an ionic substance. Explain why solid methane does not conduct electricity and why molten sodium chloride does. Name the charge carrier in each case.",
+      modelAnswer:
+        "Methane consists of discrete CH₄ molecules held together by weak intermolecular forces. Its molecules are neutral and its covalent bonds are localised, so there are no free ions or delocalised electrons to carry charge; solid methane does not conduct. Sodium chloride is a giant ionic lattice of Na⁺ and Cl⁻ ions. In the solid the ions are fixed, but when it melts the lattice breaks down and the ions become mobile. The mobile ions are the charge carriers, so molten sodium chloride conducts.",
+      marking: [
+        "States that methane has neutral molecules and no free ions or delocalised electrons.",
+        "States that molten sodium chloride contains mobile Na⁺ and Cl⁻ ions.",
+        "Names the charge carriers correctly: no mobile charge carriers in methane, mobile ions in molten sodium chloride.",
+        "Contrasts simple molecular and giant ionic structures rather than saying methane has no bonds.",
       ],
     },
   ],

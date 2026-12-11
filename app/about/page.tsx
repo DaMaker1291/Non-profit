@@ -11,6 +11,7 @@ import SpeakButton from "@/components/speak-button";
 // of both, and this page reads it like any other surface.
 import { CLAIM_COUNTS, claim } from "@/lib/claims";
 import WorkedExample from "@/components/worked-example";
+import { OfficialExamSources } from "@/components/official-exam-sources";
 
 // A deployment has to be able to say who is responsible for it and how it is
 // paid for. Neither fact can be invented by this repository, so both are
@@ -73,6 +74,13 @@ export default function About() {
           <Link href="/help">Ask a question or report a problem →</Link>
         </p>
       </section>
+
+      {/* A visitor who has not made a profile still needs the boards' own
+          pages. The same checked directory is on /papers; this public copy is
+          what makes it reachable before onboarding. */}
+      <div style={{ marginTop: 20 }}>
+        <OfficialExamSources heading="Where to find official past papers" />
+      </div>
 
       {/* The evidence for the claim above, for a reader who wants to check it
           rather than believe it: one decision composed by the real engine over

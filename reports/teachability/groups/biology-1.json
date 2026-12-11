@@ -1,0 +1,62 @@
+{
+  "group": "biology-1",
+  "subject": "biology",
+  "lessons": [
+    {
+      "conceptId": "cells",
+      "title": "Cells",
+      "subject": "biology",
+      "stage": 0,
+      "dossier": "dossiers/cells.md"
+    },
+    {
+      "conceptId": "microscopy",
+      "title": "Microscopy",
+      "subject": "biology",
+      "stage": 1,
+      "dossier": "dossiers/microscopy.md"
+    },
+    {
+      "conceptId": "enzymes",
+      "title": "Enzymes",
+      "subject": "biology",
+      "stage": 1,
+      "dossier": "dossiers/enzymes.md"
+    },
+    {
+      "conceptId": "digestion",
+      "title": "Digestion",
+      "subject": "biology",
+      "stage": 1,
+      "dossier": "dossiers/digestion.md"
+    },
+    {
+      "conceptId": "circulation",
+      "title": "Circulatory system",
+      "subject": "biology",
+      "stage": 2,
+      "dossier": "dossiers/circulation.md"
+    },
+    {
+      "conceptId": "breathing-gas",
+      "title": "Gas exchange",
+      "subject": "biology",
+      "stage": 1,
+      "dossier": "dossiers/breathing-gas.md"
+    },
+    {
+      "conceptId": "diffusion",
+      "title": "Diffusion, osmosis & transport",
+      "subject": "biology",
+      "stage": 1,
+      "dossier": "dossiers/diffusion.md"
+    },
+    {
+      "conceptId": "photosynthesis",
+      "title": "Photosynthesis",
+      "subject": "biology",
+      "stage": 1,
+      "dossier": "dossiers/photosynthesis.md"
+    }
+  ]
+}

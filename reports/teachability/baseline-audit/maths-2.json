@@ -1,0 +1,698 @@
+{
+  "group": "maths-2",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full dossier read; simulated first-time learner walkthrough with the declared prerequisites; no teacher review or learner evidence.",
+  "lessons": [
+    {
+      "conceptId": "proportion",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "Key Stage 3 learner who can simplify a ratio and find a fraction of a whole, moving to GCSE direct and inverse proportion.",
+      "scores": {
+        "accuracy": 2,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 2,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 2,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the quotient test for y = 3.5x, the non-proportional y = 3x + 2, the worker-days product 6 x 8 = 48, and the inverse examples. They are correct. The m3 sentence is not: it says 'the quotient y/x changes' for 3, 6, 9, 12, then states that 3/1, 6/2, 9/3 and 12/4 'are all 3'.",
+        "objectives": "Three measurable objectives name the quotient test, scaling from a unit rate, and the constant product, each with a concrete evidence statement.",
+        "prerequisites": "The lesson declares ratio and checks fraction-of-a-whole and simplifying 18:24 before teaching, with answers and the misconception each check exposes.",
+        "explanation": "The direct and inverse explanations are strong, but m3 contains the self-contradictory sentence about the quotient changing while every listed quotient is 3. A learner cannot tell whether equal steps do or do not establish proportion.",
+        "depth": "The lesson explains why a straight line with a fixed charge is not proportional, why the quotient is the unit rate, and why inverse proportion is a constant product rather than any decreasing relationship.",
+        "workedExamples": "Three examples show the unit-rate check, the inverse constant product, and a table quotient test; every step carries a reason and the answers are checked.",
+        "guidedPractice": "Three guided items cover direct scaling, machine-hours and inverse proportion; each has a one-step hint, an answer and feedback that names the likely slip.",
+        "independentPractice": "The assessment asks for a direct calculation, an explanation of why y = 3x + 2 is not proportional, and an inverse calculation, so it is not three copies of one procedure.",
+        "feedback": "The guided feedback explains both the correct move and the wrong one, for example 'The fixed work is 5 x 12 = 60 machine-hours. Six machines would take 60 / 6 = 10 hours, not twelve minus one'.",
+        "misconceptions": "The three misconceptions are relevant and well explained, but m3 is internally inconsistent: it says the quotient changes for 3, 6, 9, 12 and then shows it does not.",
+        "assessmentAlignment": "a1 tests direct proportion, a2 tests the distinction from a linear fixed charge, and a3 tests inverse proportion; all three objectives are represented.",
+        "transfer": "The cyclist task requires choosing inverse proportion, finding the constant from speed and time, and using it in two directions with different units.",
+        "retrieval": "Three spaced items cover direct proportion next day, inverse proportion a week later, and a non-proportional table a month later, each with an answer.",
+        "stageAppropriateness": "The concrete shop and worker examples, the unit-rate route and the algebra are appropriate for Key Stage 3 to GCSE, with no unnecessary formal terminology.",
+        "accessibility": "Screen-reader, dyslexia, motor and colour-vision alternatives are authored, including descriptions of the graph by intercept and quotient, but no assistive-technology test is recorded.",
+        "teacherUsability": "A teacher can use the objectives, worked steps, answers and misconceptions, but there is no class sequence, timing, demonstration plan or differentiation note.",
+        "offline": "The whole lesson is text and authored figures; no external link, video or live model is required, so the core teaching survives without a connection."
+      },
+      "hardFailures": [
+        "m3 says 'the quotient y/x changes' for 3, 6, 9, 12, then lists 3/1, 6/2, 9/3 and 12/4 as 'all 3'. The sentence contradicts itself and weakens the equal-steps misconception."
+      ],
+      "strengths": [
+        "The unit-rate route is taught before the formula, so the constant is a quantity rather than a symbol.",
+        "The fixed-charge counterexample makes the difference between linear and proportional explicit.",
+        "The inverse-proportion worker-days example gives the constant product a concrete meaning."
+      ],
+      "defects": [
+        "The m3 explanation contradicts itself about the quotient of 3, 6, 9, 12.",
+        "Teacher delivery is not sequenced, and no assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Rewrite m3: equal steps do not decide proportion; 3, 6, 9, 12 happens to have a constant quotient of 3, while 5, 8, 11, 14 has quotients 5, 4, 3.67 and 3.5."
+      ],
+      "noviceWalkthrough": "The learner first understands with the two pizza slices: the bottom number is the size of the piece and the top is the count. The unit-rate example then makes the quotient concrete. The first loss is m3, where the text says the quotient changes for a sequence whose quotients are all 3, so the learner cannot trust the rule the paragraph is teaching.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "rounding",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "Key Stage 2 to Key Stage 3 learner who knows place value and can identify the hundreds and tens columns, learning rounding and estimation.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 47 to 50, 396 to 400, 4,782 to 4,800, 0.649 to 0.65, 9.96 to 10.0, 3,847 to 3,800 and 3,850, and the estimate 200 x 40 = 8,000. The mathematics is correct.",
+        "objectives": "Three objectives name rounding to a place, choosing an accuracy for a purpose, and explaining why an estimate is not a proof; each has an observable evidence statement.",
+        "prerequisites": "The lesson declares place value and checks the value of the 7 in 4,782 and the relative size of tens and hundreds before teaching.",
+        "explanation": "The explanation derives the deciding digit from distance to the neighbouring values, distinguishes the halfway convention, and explains the carry and the limits of an estimate.",
+        "depth": "It explains why the digit immediately right of the accuracy decides, why halfway is a convention, and why an estimate can reject but cannot confirm an answer.",
+        "workedExamples": "Two examples show 4,782 to the nearest hundred with the tens digit, and 0.649 to two decimal places with the third place; every move has a reason.",
+        "guidedPractice": "Three guided items cover a carry, two decimal places, and an estimate used only to judge size; each has a hint, answer and specific feedback.",
+        "independentPractice": "The independent items are well chosen, but a1 accepts 0.650 for a question that asks for two decimal places, so one accepted response contradicts the precision being taught.",
+        "feedback": "The guided feedback is specific, but the assessment feedback does not address the a1 precision contradiction: 0.650 is a three-decimal-place answer.",
+        "misconceptions": "The two misconceptions are accurate and useful: looking at the last digit instead of the deciding digit, and treating an estimate as proof.",
+        "assessmentAlignment": "a2 tests the wrong-digit misconception, but a1 breaks alignment: the prompt asks for two decimal places, the marking criteria require exactly two, and the accepted list includes 0.650.",
+        "transfer": "The newspaper task requires choosing an accuracy for a reader's purpose and justifying why nearest thousand is more useful than nearest hundred for a stadium comparison.",
+        "retrieval": "Three spaced items cover 47 to 50, 9.96 to 10.0 and rounding 3,847 to two different accuracies, with answers.",
+        "stageAppropriateness": "The place-value route, the counter model and the everyday attendance example fit Key Stage 2 to Key Stage 3; the convention is named rather than hidden.",
+        "accessibility": "Screen-reader, dyslexia and colour-vision alternatives are authored, including naming the rounded column and deciding digit, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and a clear distance model, but no lesson sequence, timing or differentiation plan.",
+        "offline": "The lesson is text and authored number lines; no external link or tool is needed."
+      },
+      "hardFailures": [
+        "a1 asks for 0.649 to two decimal places, but its accepted answers include 0.650. The marking criteria say 'Keeps exactly two decimal places', so the key accepts an answer that contradicts the objective and the marking rule."
+      ],
+      "strengths": [
+        "The distance model turns the digit rule into a reason rather than a chant.",
+        "The halfway convention is treated as a convention, not a fact.",
+        "The estimate is correctly limited to rejecting wrong-sized answers, not proving a result."
+      ],
+      "defects": [
+        "The a1 accepted list includes 0.650 for a two-decimal-place question.",
+        "The assessment feedback does not explain why 0.650 is not the requested precision.",
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [
+        "Remove 0.650 from a1's accepted answers and make the model answer 0.65; add a feedback sentence that 0.650 states three decimal places and does not answer the accuracy asked for."
+      ],
+      "noviceWalkthrough": "The learner first understands with 47 sitting between 40 and 50 and the distance test. The worked example 0.649 to 0.65 confirms the third decimal place decides. The first loss is the assessment key: the page accepts 0.650 even though the lesson has just taught that the answer must stop at two decimal places.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "order-ops",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "Key Stage 2 to Key Stage 3 learner who can multiply and read place value, learning the agreed order of operations and brackets.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 2 + 3 x 4 = 14, (2 + 3) x 4 = 20, 12 / 3 x 2 = 8, 36 / (2 + 4) x 3 = 18, 4 + 6 / 2 = 7, and the taxi fare 3 + 2 x 7 = 17. All are correct.",
+        "objectives": "Three measurable objectives cover the rank order, equal-rank left-to-right evaluation, and inserting brackets to meet a target.",
+        "prerequisites": "The checks cover multiplication and place value but not powers. The explanation then says 'Powers come next' and relies on a one-clause definition, without checking that the learner has met a power.",
+        "explanation": "The explanation of brackets and equal rank is strong, but powers are named as the second rank and defined only as 'a multiplication of equal factors written compactly'; no example or assessment follows.",
+        "depth": "The lesson explains why multiplication binds as one amount and why brackets are a grouping claim, but the powers rank is asserted, not taught.",
+        "workedExamples": "Two examples cover multiplication before addition and a bracket with equal-rank division and multiplication; each move is reasoned.",
+        "guidedPractice": "Three guided items cover multiplication before addition, a bracket, and inserting brackets; hints and feedback name the wrong grouping.",
+        "independentPractice": "Three assessment items cover division before addition, a bracketed expression, and the 3 + 4 x 5 misconception, but none tests powers.",
+        "feedback": "Feedback is specific and repairs the wrong grouping, for example 'Two times six is twelve, and the five is added to that twelve rather than to the two'.",
+        "misconceptions": "The two misconceptions target left-to-right reading and treating division as stronger than multiplication, with correct contrasts.",
+        "assessmentAlignment": "The items test the stated objectives, but the curriculum reference includes powers and the lesson gives no powers item, so the advertised rank order is only partly assessed.",
+        "transfer": "The taxi task requires deciding which quantity is fixed and which is per kilometre, then choosing the bracket that expresses that reading.",
+        "retrieval": "Three spaced items cover division before addition, a bracket, and a bracket inside a multiplication, with answers.",
+        "stageAppropriateness": "The arithmetic and bracket notation fit Key Stage 2 to Key Stage 3; the unexplained powers term is the one place the stage assumption slips.",
+        "accessibility": "Screen-reader, dyslexia and motor alternatives are authored, including naming each operation and amount, but no AT test is recorded.",
+        "teacherUsability": "A teacher has answers and misconception repairs, but no class sequence or note that powers need separate teaching.",
+        "offline": "The lesson is entirely text and authored expressions; no external tool is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The grouped-amount explanation gives the rank order a reason.",
+        "Equal rank is taught with 12 / 3 x 2 rather than left as a rule.",
+        "The bracket-insertion task makes brackets a tool, not decoration."
+      ],
+      "defects": [
+        "Powers are named in the rank order and in the curriculum but are not exemplified or assessed; the prior-knowledge check does not cover them.",
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [
+        "Either add a powers example and one assessment item (for example 3 + 2^3 x 2), or remove powers from the advertised order and curriculum claim for this lesson."
+      ],
+      "noviceWalkthrough": "The learner first understands with 2 + 3 x 4 = 14: the product is one amount of twelve and the two is added once. Brackets then make the grouping visible. The first loss is the word 'powers' in the rank list; the learner has not been taught what a power is here, and no example or question shows how it fits.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "indices-intro",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "Key Stage 3 to GCSE learner who can apply the order of operations, learning integer, zero, negative and fractional indices.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 3^4 = 81, 2^10 = 1024, a^2 x a^3 = a^5, a^5 / a^2 = a^3, (a^2)^3 = a^6, 3a^2 x 4a^3 = 12a^5, a^0 = 1 for a != 0, 2^-3 = 1/8, 16^(3/4) = 8, 27^(2/3) = 9, and the substitution checks. All are correct.",
+        "objectives": "Three objectives cover repeated factors, the three index laws with the same-base condition, and zero, negative and fractional indices, each with concrete evidence.",
+        "prerequisites": "The checks cover 2 + 3 x 4 and (2 + 3) x 4, which are the order-of-operations moves the lesson needs; the answers explain the grouping.",
+        "explanation": "The explanation derives each law from written copies, distinguishes multiplication of powers from a power of a power, and derives zero, negative and fractional indices rather than listing exceptions.",
+        "depth": "It explains why the laws hold, why the base must match, why a negative index is a reciprocal, and why a fractional index is a root; the two traps are explicitly checked by substitution.",
+        "workedExamples": "Three examples simplify with coefficients, a bracketed power, and a fractional index; each includes a numerical check that tests the coefficient and the index.",
+        "guidedPractice": "Three guided items cover multiplying powers, dividing with coefficients, and negative and fractional indices; hints and feedback name the law and the common error.",
+        "independentPractice": "Three assessment items require a derivation of a^0 and a^-2, a coefficient-and-index simplification, and 27^(2/3), so they test reasoning as well as procedure.",
+        "feedback": "Feedback explains why the indices add, subtract or multiply, and why a negative index is not a negative value, for example 'Four copies and three copies make seven copies, while 5^12 would be four groups of three copies'.",
+        "misconceptions": "The three misconceptions are the classic errors: multiplying indices when multiplying powers, treating a negative index as a negative value, and letting a coefficient enter a power.",
+        "assessmentAlignment": "The items map directly to the three objectives, including the derivation and the fractional-index procedure.",
+        "transfer": "The rumour task requires modelling repeated tripling as a power, distinguishing the hourly count from the running total, and explaining why 3n and 3^5 answer different questions.",
+        "retrieval": "Three spaced items cover division of powers, 7^0, and fractional roots, with answers that explain the law.",
+        "stageAppropriateness": "The paper-folding hook, the numerical checks and the gradual move to algebra fit Key Stage 3 to GCSE Foundation and Higher.",
+        "accessibility": "Screen-reader, low-vision, dyslexia, motor and no-audio alternatives are authored, including powers written in words and the video marked optional, but no AT test is recorded.",
+        "teacherUsability": "The lesson has clear objectives, answers, misconceptions and substitution checks, but no class sequence, timing or differentiation plan.",
+        "offline": "The teaching is text and authored notation; the optional plan video is not required for any objective."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "Every index law is derived from written copies rather than asserted.",
+        "Negative and fractional indices are presented as continuations, not exceptions.",
+        "The substitution check is taught as a general test of any doubtful law."
+      ],
+      "defects": [
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner first understands with the paper-folding hook: 2^10 layers, not 20. The written-copy derivation of a^2 x a^3 makes the addition law visible. The fractional index is the hardest step, but the worked example takes the cube root before squaring and checks it in reverse, so the learner has a route through it.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "standard-form",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "Key Stage 3 to GCSE learner who knows place value and the index laws, learning standard form and calculations with powers of ten.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 3,600,000 = 3.6 x 10^6, 0.00042 = 4.2 x 10^-4, 5.08 x 10^3 = 5,080, 2.7 x 10^-2 = 0.027, (3 x 10^5)(4 x 10^-2) = 1.2 x 10^4, (6 x 10^7)/(3 x 10^3) = 2 x 10^4, (2 x 10^3)/(8 x 10^5) = 2.5 x 10^-3, and 8.4 x 10^15 / 1.28 x 10^11 = 6.5625 x 10^4. All are correct.",
+        "objectives": "Four objectives cover conversion both ways, multiplication and division with renormalisation, and comparison by order of magnitude, each with evidence.",
+        "prerequisites": "The lesson checks place value in 4072, 10^3 x 10^2, and 10^-2 as a fraction, which are exactly the two ideas the conversion and index work need.",
+        "explanation": "The explanation separates the coefficient from the scale, treats the decimal point as a movement rather than a zero count, derives the range 1 <= A < 10, and handles multiplication, division and addition separately.",
+        "depth": "It explains why the representation is unique, why a negative exponent is not a negative value, why renormalising preserves the value, and why the exponent dominates a magnitude comparison.",
+        "workedExamples": "Three examples cover a small-number conversion, multiplication with renormalisation, and a ratio of two measured masses; each move is reasoned and the final size is checked.",
+        "guidedPractice": "Three guided items cover a small-number conversion, a conversion back to ordinary form, and division; hints point at the movement or index operation and feedback names the likely slip.",
+        "independentPractice": "Three assessment items cover conversion, an explanation of why 36 x 10^-5 is not standard form, and multiplication with renormalisation, so the objectives are tested in different forms.",
+        "feedback": "Feedback is specific: for 4.07 x 10^3 it says the zero belongs between the 4 and the 7, and for p3 it names the wrong index results rather than saying 'try again'.",
+        "misconceptions": "The three misconceptions are accurate: a negative exponent making the value negative, counting zeros instead of moving the point, and multiplying powers instead of adding indices.",
+        "assessmentAlignment": "a1 tests conversion, a2 tests the coefficient range and renormalisation, and a3 tests multiplication; all four objectives are represented across the worked and assessment material.",
+        "transfer": "The data-centre claim requires division in standard form, a coefficient-and-index split, and an interpretation of the ratio as an order-of-magnitude comparison.",
+        "retrieval": "Three spaced items cover large-number conversion, comparison of 9.1 x 10^3 with 1.2 x 10^4, and division with negative indices, with answers.",
+        "stageAppropriateness": "The Earth-Sun and hair-width hook, the movement method and the optional precision discussion fit Key Stage 3 to GCSE; the addition section is a useful extension.",
+        "accessibility": "Screen-reader, low-vision, dyslexia and motor alternatives are authored, including powers read as sentences and decimal movement described in words, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and a clear sequence of methods, but no class timing, demonstration plan or differentiation note.",
+        "offline": "The teaching is text and authored notation; no external link or calculator is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The coefficient/scale separation is used consistently across conversion and calculation.",
+        "Renormalisation is explained as preserving value, not as a tidying rule.",
+        "The order-of-magnitude comparison is tied to the exponent before the coefficient."
+      ],
+      "defects": [
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner first understands with the Earth-Sun distance and the hair width: the digits stay and the exponent carries the scale. The decimal-point movement explains both directions. The multiplication example 12 x 10^3 to 1.2 x 10^4 is the first demanding step, but the reason for moving one factor of ten is explicit and checked.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "algebra-expressions",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "Key Stage 3 to GCSE Foundation learner who can apply the order of operations, beginning algebraic notation and collecting like terms.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 5x at x = 4 is 20, 7x + 4 - 3x + 9 = 4x + 13, 3(x + 4) = 3x + 12, -2(x + 5) = -2x - 10, 3(2x - 5) + 4x = 10x - 15, and the rectangle perimeter 2x + 2(2x + 5) = 6x + 10. All are correct.",
+        "objectives": "Three objectives cover reading a coefficient, collecting like terms, and expanding a single bracket, each with an explicit evidence statement.",
+        "prerequisites": "The lesson checks 3 + 4 x 2 and (3 + 4) x 2, which are the order-of-operations and grouping ideas that expanding and collecting rely on.",
+        "explanation": "The explanation treats a letter as a named number, distinguishes 5x from 5 + x, explains why unlike terms cannot merge, and uses an area model to justify expanding.",
+        "depth": "It explains the meaning of a coefficient, the difference between a variable and an unknown, why x times x is x squared, and why substitution is a check on equivalence.",
+        "workedExamples": "Three examples cover collecting, expanding and simplifying with a negative bracket; each step is reasoned and checked by substitution.",
+        "guidedPractice": "Three guided items cover collecting, expanding, and substituting a negative value; hints name the family or the operation and feedback repairs the likely error.",
+        "independentPractice": "Three assessment items require an explanation of unlike terms and expansion, a collection, and a negative expansion, so they test more than one procedure.",
+        "feedback": "Feedback is specific: for the expansion it says both terms inside the bracket must be multiplied, and for the negative substitution it explains why brackets protect the sign.",
+        "misconceptions": "The three misconceptions are accurate and central: merging unlike terms, multiplying only the first term in a bracket, and treating x times x as 2x.",
+        "assessmentAlignment": "a1 tests both conceptual distinctions with substitution, a2 tests collection, and a3 tests expansion with a negative term; the objectives are covered.",
+        "transfer": "The rectangle perimeter task requires building an expression, expanding a bracket, collecting terms, substituting, and checking against the dimensions.",
+        "retrieval": "Three spaced items cover collection, expansion, and the difference between x and x squared, with answers.",
+        "stageAppropriateness": "The box-and-pen hook, the area model and the gradual move to negative factors fit Key Stage 3 to GCSE Foundation.",
+        "accessibility": "Screen-reader, low-vision, dyslexia and motor alternatives are authored, including expressions read as sentences and the area model described in words, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and a clear sequence, but no class timing, demonstration plan or differentiation note.",
+        "offline": "The lesson is text and authored figures; no external link or interactive tool is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "A letter is treated as a number with a name, not as a label to ignore.",
+        "The area model gives expanding a reason rather than a chant.",
+        "Substitution is taught as the check that a simplification still means the same thing."
+      ],
+      "defects": [
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner first understands with the pen boxes: 3x + 4 is three boxes plus four loose pens, and the coefficient counts the boxes. The unlike-terms error is exposed by substituting x = y = 2. The first demanding step is expanding with a negative factor, but the worked example checks both forms at x = 1 and the feedback names the sign loss.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "algebra-expand",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "Key Stage 3 to GCSE learner who can collect like terms and expand a single bracket, learning double brackets, factorising and the difference of two squares.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 4(2x - 5) = 8x - 20, (x + 3)(x + 2) = x^2 + 5x + 6, x^2 + 7x + 12 = (x + 3)(x + 4), (2x + 3)(x - 4) = 2x^2 - 5x - 12, 16x^2 - 25 = (4x + 5)(4x - 5), and the frame-area transfer 8x + 28. All are correct.",
+        "objectives": "Four objectives cover single brackets, double brackets, monic factorising and the difference of two squares, each with a concrete evidence statement.",
+        "prerequisites": "The checks cover 5x + 3 - 2x + 8, the meaning of 3(x + 4), and why x^2 is not 2x; these are exactly the moves double brackets and factorising require.",
+        "explanation": "The explanation uses the area model for four products, explains where the middle coefficient comes from, and turns factorising into the reverse search with both product and sum conditions.",
+        "depth": "It explains why the cross terms exist, why signs belong to terms, why a product-only factor pair fails, and why the cross terms cancel in the difference of two squares.",
+        "workedExamples": "Three examples cover a double-bracket expansion with signs, a monic factorisation, and a difference of squares with coefficients; each is checked by expanding or substituting.",
+        "guidedPractice": "Three guided items cover a single bracket, a double bracket with a negative, and a factorisation with a negative constant; hints name the product/sum test and feedback repairs the likely slip.",
+        "independentPractice": "Three assessment items cover a double-bracket expansion, a judgment about a proposed factorisation, and a difference of squares, so the objectives are tested in different forms.",
+        "feedback": "Feedback names the four products, the cross-term sum, and the product-and-sum check, for example 'The cross terms are -2x and +6x, which add to +4x, not +8x or -8x'.",
+        "misconceptions": "The three misconceptions are accurate: dropping the cross terms, applying a minus only to the first term, and accepting any factor pair that multiplies to the constant.",
+        "assessmentAlignment": "a1 tests expansion, a2 tests both factorisation conditions and expansion, a3 tests difference of squares; all four objectives are represented.",
+        "transfer": "The frame task requires forming two areas, subtracting the inner product from the outer, expanding the difference, checking at x = 5, and noting the condition x > 1.",
+        "retrieval": "Three spaced items cover a single bracket, a monic factorisation, and a difference of squares, with answers.",
+        "stageAppropriateness": "The garden-area hook, the four-cell model and the gradual move to signs and coefficients fit Key Stage 3 to GCSE.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are authored, including the four products read as areas and a text-labelled grid, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and a strong area model, but no class sequence, timing or differentiation plan.",
+        "offline": "The lesson is text and authored figures; no external link or interactive tool is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The area model makes the two cross terms visible and explains the middle coefficient.",
+        "Factorising is taught as the reverse of expansion with two independent conditions.",
+        "Signs are treated as part of each term throughout."
+      ],
+      "defects": [
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner first understands with the garden split into x^2, two strips and a corner; the 5x is the two strips, not a rule. The four-product expansion then makes (x + 3)(x + 2) trustworthy. Factorising is the reverse search, and the product-and-sum check is clear. The first demanding step is a negative bracket, but the sign is carried into every product and checked by substitution.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "linear-equations",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "Key Stage 3 to GCSE learner who can collect like terms and expand a bracket, learning to solve linear equations.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 3x + 5 = 20 gives x = 5, 4x - 7 = 17 gives x = 6, 5x + 3 = 2x + 18 gives x = 5, 5 - 2x = 11 gives x = -3, 7x - 4 = 3x + 12 gives x = 4, and the phone tariffs meet at 300 minutes and 55 pounds. All are correct.",
+        "objectives": "Three objectives cover undoing operations in reverse order, unknowns on both sides, and forming and interpreting an equation from a situation.",
+        "prerequisites": "The checks cover 3x + 2x - 4 and 3(x + 2), the collection and expansion moves the lesson uses; answers explain why the terms stay separate.",
+        "explanation": "The lesson explains the equation as a balance, why the same operation is applied to both sides, why the order of undoing is reversed, and why substitution is part of the solution.",
+        "depth": "It explains the construction of the expression, the reverse operation order, the choice of which unknown to collect, and the difference between a valid route and the 'move and change sign' shortcut.",
+        "workedExamples": "Two examples cover a two-step equation and unknowns on both sides; every move is reasoned and checked in the original equation.",
+        "guidedPractice": "Three guided items cover a two-step equation, unknowns on both sides, and a bracket with two valid routes; hints and feedback explain the choice.",
+        "independentPractice": "Three assessment items require an explanation of the reverse order and the balance, a two-step solution, and an unknowns-on-both-sides solution.",
+        "feedback": "Feedback is specific: for 2x + 9 = 21 it names the order, and for the bracket it explains why 2x + 3 is the wrong expansion.",
+        "misconceptions": "The three misconceptions are accurate: changing one side only, treating 'move across' as the rule, and expanding a bracket only onto the first term.",
+        "assessmentAlignment": "a1 tests the explanation and balance, a2 tests a two-step equation, a3 tests unknowns on both sides; the three objectives are represented.",
+        "transfer": "The phone-contract task requires forming two expressions, setting them equal, solving with a decimal coefficient, and interpreting the result as minutes and a cost.",
+        "retrieval": "Three spaced items cover a two-step equation, unknowns on both sides, and why the same operation must be applied to both sides, with answers.",
+        "stageAppropriateness": "The notebook-and-pen hook, the balance model and the gradual move to brackets and both sides fit Key Stage 3 to GCSE.",
+        "accessibility": "Screen-reader, low-vision, dyslexia and motor alternatives are authored, including equations read as operations and steps on separate lines, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and a clear balance model, but no class sequence, timing or differentiation plan.",
+        "offline": "The lesson is text and authored expressions; no external link or interactive balance is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The balance is used as a reason for every operation, not a metaphor only.",
+        "The reverse order is tied to how the expression was built.",
+        "The substitution check is taught as part of solving, not an optional extra."
+      ],
+      "defects": [
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner first understands with the notebook and pen: 3x + 5 = 20, subtract the fixed 5, then share the rest among three notebooks. The balance explains why both sides change. Unknowns on both sides is the first demanding move, but the worked example subtracts 2x first and checks both sides at the end.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "inequalities",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "Key Stage 3 to GCSE learner who can solve a linear equation and read a number line, learning linear and compound inequalities.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 4x - 3 <= 17 gives x <= 5, -3x + 2 > 11 gives x < -3, -2 <= 2x + 4 < 10 gives -3 <= x < 3, 1 < 3x - 5 <= 13 gives 2 < x <= 6, and the van 150 + 32b <= 900 gives b <= 23.4375. All are correct.",
+        "objectives": "Four objectives cover a linear solution and number line, the negative reversal, a compound inequality, and a constraint in words, each with evidence.",
+        "prerequisites": "The checks cover solving 5x + 4 = 19, comparing -2 with -5, and the meaning of <=; these are the equation and order ideas the lesson needs.",
+        "explanation": "The explanation separates the boundary from the direction, derives the negative reversal as a reflection, and applies every operation to all three parts of a compound inequality.",
+        "depth": "It explains why addition preserves order, why multiplying by a negative reflects it, why the circle records inclusion, and why the context decides admissible whole values.",
+        "workedExamples": "Three examples cover a positive division with a number line, a negative division with a reversal and a test on each side, and a budget constraint with a whole-number interpretation.",
+        "guidedPractice": "Three guided items cover a positive division, a negative division, and a compound inequality with an integer list; hints and feedback name the direction and the boundary.",
+        "independentPractice": "Three assessment items cover a negative division, a diagnosis of a missing reversal, and a compound-inequality integer count.",
+        "feedback": "Feedback is specific: for -2x >= 10 it explains the reversal and checks x = -6, and for the compound case it says the integers start at 3 because 2 is excluded.",
+        "misconceptions": "The three misconceptions are accurate: reversing only when the variable looks negative, making every circle open, and changing only the middle of a compound inequality.",
+        "assessmentAlignment": "a1 tests the reversal, a2 tests the explanation and a test value, a3 tests the compound interval and integer count; the objectives are represented.",
+        "transfer": "The van task requires building the capacity inequality, solving with a positive coefficient, rounding down to whole boxes, and comparing a second box mass.",
+        "retrieval": "Three spaced items cover a linear inequality, the reversal rule, and a compound integer list, with answers.",
+        "stageAppropriateness": "The lift and budget contexts, the number-line representation and the gradual move to compound inequalities fit Key Stage 3 to GCSE.",
+        "accessibility": "Screen-reader, colour-vision, dyslexia and motor alternatives are authored, including solutions stated in words and filled/open circles described, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and a clear reflection explanation, but no class sequence, timing or differentiation plan.",
+        "offline": "The lesson is text and authored number lines; no external link or graphing tool is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The negative reversal is derived as a reflection, not memorised as an exception.",
+        "Boundary inclusion and direction are treated as two separate claims.",
+        "The context is used to decide which mathematical solutions are admissible."
+      ],
+      "defects": [
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner first understands with the lift load: 25c + 80 <= 400, and the answer is a range, not one number. The number line makes the boundary and direction separate. The negative reversal is the first demanding step, but the reflection argument and the checks at -4 and 0 make it visible. The compound inequality is well scaffolded by applying every operation to all three parts.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "simultaneous",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "Key Stage 3 to GCSE learner who can solve a linear equation, learning simultaneous equations by elimination, substitution and graphs.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 2x + 3y = 12 with 4x - 3y = 6 gives (3, 2), y = 2x + 1 with 3x + 2y = 16 gives (2, 5), the theatre pair gives 15 adult and 25 child tickets, and the leisure pair gives 60/60 then 72/48. All are correct.",
+        "objectives": "Four objectives cover why one equation is insufficient, elimination with scaling, substitution, and the graphical solution count.",
+        "prerequisites": "The checks cover solving 2x + 5 = 17, substituting x = 4 into y = 3x + 2, and the meaning of independent equations; these are the moves the lesson needs.",
+        "explanation": "The explanation treats one equation as a relationship, elimination as adding true equations, substitution as naming an unknown, and parallel/identical lines as real solution cases.",
+        "depth": "It explains why elimination is legitimate, why the multiplier must reach the whole equation, why a solution is a pair, and why no solution and infinitely many are meaningful answers.",
+        "workedExamples": "Three examples cover elimination, substitution, and a ticket word problem with scaling; each step is reasoned and the pair is checked in both equations.",
+        "guidedPractice": "Three guided items cover elimination with opposite coefficients, substitution, and scaling before subtraction; hints and feedback name the operation choice.",
+        "independentPractice": "Four assessment items cover elimination, diagnosing a failed elimination, substitution, and the graphical meaning of an intersection.",
+        "feedback": "Feedback is specific: for the failed addition it explains that +3y and +3y make +6y, and for the scaled pair it warns that the answer is (2, 4), not (4, 2).",
+        "misconceptions": "The three misconceptions are accurate: adding always eliminates, any y works once x is found, and every pair has exactly one solution.",
+        "assessmentAlignment": "a1 tests elimination, a2 tests the operation choice, a3 tests substitution, and a4 tests the graphical meaning and uniqueness, so all objectives are represented.",
+        "transfer": "The leisure-centre task requires forming count and money equations, scaling, interpreting a changed total, and checking that the new pair is physically possible.",
+        "retrieval": "Three spaced items cover elimination, why parallel lines have no solution, and substitution, with answers.",
+        "stageAppropriateness": "The cinema and tariff contexts, the algebraic methods and the graphical interpretation fit Key Stage 3 to GCSE.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are authored, including equations read as sentences and solution pairs read as pairs, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and clear method choices, but no class sequence, timing or differentiation plan.",
+        "offline": "The lesson is text and authored graphs; no external link or graphing tool is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The graphical view explains why the algebraic solution is a pair.",
+        "Elimination is justified as adding true equations, not a trick.",
+        "No solution and infinitely many are taught as answers, not failures."
+      ],
+      "defects": [
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner first understands with the cinema tickets: one equation fixes a relationship, not a pair, and two facts fix one pair. Elimination then removes y by adding opposite coefficients. The first demanding step is choosing to scale before eliminating, but the worked example multiplies the whole second equation by 2 and the feedback names the choice. The graphical meaning at the end ties the algebra to an intersection.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "coordinates",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "Key Stage 3 to GCSE Foundation learner who can add and multiply negative numbers, learning coordinates, tables and straight-line graphs.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked (3, -2) as 3 right and 2 down, the y = 2x + 1 table (-1, -1), (0, 1), (1, 3), (2, 5), the y = 2x - 1 table (-1, -3), (0, -1), (1, 1), (2, 3), and the crossing (-2, 3) for y = 3 and x = -2. All are correct.",
+        "objectives": "Three objectives cover ordered pairs in all quadrants, using an equation to build a table and test a point, and distinguishing horizontal from vertical lines and their crossing.",
+        "prerequisites": "The checks cover -3 + 5 and 2 x (-3) + 1, which are the negative-coordinate and substitution moves the lesson needs.",
+        "explanation": "The explanation treats a pair as a journey, a zero as information, an equation as a rule, and a crossing as the pair satisfying both rules.",
+        "depth": "It explains why order is the address, why swapping reflects in y = x, why a zero coordinate lies on an axis, why a fixed y is horizontal and a fixed x vertical, and why a graph is only as honest as its scales.",
+        "workedExamples": "Three examples cover plotting three points with signs, building a table and testing a point, and describing two axis-fixed lines and their crossing; each step is reasoned.",
+        "guidedPractice": "Three guided items cover a negative journey, a table and a point test, and two axis-fixed lines; hints and feedback name the order and the fixed coordinate.",
+        "independentPractice": "Four assessment items cover a point and quadrant, a negative coordinate, an axis crossing, and a table/read-off/point test.",
+        "feedback": "Feedback is specific: for (2, 5) against y = 3x - 2 it says the rule gives 4, so the point is one unit above the line, and for the crossing it says (4, -1), not (-1, 4).",
+        "misconceptions": "The three misconceptions are accurate: swapping coordinates, thinking (0, 3) is on the x-axis, and thinking y = 3 is vertical.",
+        "assessmentAlignment": "a1 tests signs, quadrants, the axis and substitution; a2 tests a negative coordinate; a3 tests an axis crossing; a4 tests a table, read-off and point test. The objectives are covered.",
+        "transfer": "The park-path task requires testing two points against two rules, solving the crossing algebraically, and explaining why unequal axis scales make visual steepness unreliable.",
+        "retrieval": "Three spaced items cover a negative coordinate, a point test, and two axis-fixed lines, with answers.",
+        "stageAppropriateness": "The city-grid hook, the journey language and the gradual move to tables and crossings fit Key Stage 3 to GCSE Foundation.",
+        "accessibility": "Screen-reader, low-vision, dyslexia, colour-vision and motor alternatives are authored, including points described in words and tables read as pairs, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and a clear grid language, but no class sequence, timing or differentiation plan.",
+        "offline": "The lesson is text and authored grids; no external link or graphing tool is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "Coordinates are taught as an ordered journey, which makes the sign and order meaningful.",
+        "A zero coordinate is treated as information about the axis.",
+        "The crossing is introduced as a pair satisfying both rules, preparing simultaneous equations."
+      ],
+      "defects": [
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner first understands with the city grid: (3, 2) and (2, 3) are different places. The journey language handles negatives and zero. The first demanding step is using an equation to decide whether a point belongs, but the table and the substitution test make it concrete, and the horizontal/vertical distinction is tied to which coordinate is fixed.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "straight-lines",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "Key Stage 3 to GCSE learner who can plot coordinates and solve a linear equation, learning gradient, intercept and equations of lines.",
+      "scores": {
+        "accuracy": 2,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the gradient through (2, 5) and (6, 13) as 2, y = 3x - 4 with y-intercept -4 and x-intercept 4/3, the line through (1, 3) and (4, 9) as y = 2x + 1, and the perpendicular gradient -1/2. They are correct. The parallel claim is too absolute: 'Two lines with the same m are parallel ... and never meet' is false when the intercepts are also equal, because then they are the same line.",
+        "objectives": "Four objectives cover gradient from points or equation, intercepts, finding an equation, and parallel/perpendicular gradients, each with evidence.",
+        "prerequisites": "The checks cover (4, -2), solving 3x - 5 = 10, and the difference between the axes, which are exactly the coordinate and equation moves the lesson needs.",
+        "explanation": "The explanation treats gradient as a rate with units, distinguishes the two intercepts, derives the equation from two points, and explains parallel and perpendicular gradients.",
+        "depth": "It explains why the gradient is a rate, why c is not the x-intercept, why two points determine a line, why perpendicular gradients multiply to -1, and how a graph can mislead when scales differ.",
+        "workedExamples": "Three examples cover a line through two points, a line with both intercepts, and a tariff comparison; each step is reasoned and checked.",
+        "guidedPractice": "Three guided items cover gradient from two points, reading gradient and intercept, and finding an equation from a point and gradient; hints and feedback name the sign and the substitution.",
+        "independentPractice": "Four assessment items cover a gradient, a diagnosis of an x-intercept error, a parallel line through a point, and a full line description with a gradient interpretation.",
+        "feedback": "Feedback is specific: for y = -4x + 7 it says the gradient is the whole coefficient -4, and for the point-gradient line it explains 11 = 6 + c, so c = 5.",
+        "misconceptions": "The three misconceptions are accurate: run over rise, c as the x-intercept, and a perpendicular reciprocal without the sign change.",
+        "assessmentAlignment": "a1 tests gradient, a2 tests the intercept distinction, a3 tests parallel gradients, and a4 tests gradient, intercepts and interpretation; the objectives are covered.",
+        "transfer": "The cyclist task requires interpreting two distance equations, recognising opposite-sign gradients, solving the intersection, and translating the coordinates back to time and distance.",
+        "retrieval": "Three spaced items cover reading m and c, gradient from two points, and a perpendicular gradient, with answers.",
+        "stageAppropriateness": "The taxi and phone tariffs, the rise/run triangle and the gradual move to perpendicular gradients fit Key Stage 3 to GCSE.",
+        "accessibility": "Screen-reader, low-vision, colour-vision and motor alternatives are authored, including lines described by equation, gradient and intercepts, but no AT test is recorded.",
+        "teacherUsability": "A teacher has objectives, answers, misconceptions and a clear rate interpretation, but no class sequence, timing or differentiation plan.",
+        "offline": "The lesson is text and authored graphs; no external link or graphing tool is required."
+      },
+      "hardFailures": [
+        "The statement 'Two lines with the same m are parallel ... and never meet' is false for coincident lines. Same gradient and same intercept means the same line, with infinitely many shared points. The claim needs 'with different intercepts' or an explicit coincident case."
+      ],
+      "strengths": [
+        "Gradient is taught as a rate with units, not a slant to describe by eye.",
+        "The two intercepts are kept distinct with separate substitutions.",
+        "The tariff comparison gives the intersection a real meaning."
+      ],
+      "defects": [
+        "The parallel-line claim ignores coincident lines.",
+        "No teacher sequence or AT test is recorded."
+      ],
+      "requiredFixes": [
+        "Qualify the parallel claim: same gradient and different intercepts means parallel and no intersection; same gradient and same intercept means the same line, with infinitely many solutions. Add a one-line contrast."
+      ],
+      "noviceWalkthrough": "The learner first understands with the taxi fare: the 3 pound start is the intercept and the 2 pounds per kilometre is the gradient. The rise/run triangle makes the gradient a rate. The first demanding step is finding the equation from two points, but the worked example finds the gradient first and checks the second point. The first loss is the absolute parallel claim, which ignores the case where the two lines are the same line.",
+      "status": "correction-required"
+    }
+  ]
+}

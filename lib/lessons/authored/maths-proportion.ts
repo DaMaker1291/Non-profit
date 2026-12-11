@@ -252,7 +252,7 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       id: "m3",
       belief: "The constant of proportionality is the amount added each time, so a table with equal steps is proportional.",
       whyItFails:
-        "Equal steps mean the output changes by the same amount for each unit, which is a constant difference, not a constant quotient. The sequence 3, 6, 9, 12 has equal steps but the quotient y/x changes: 3/1, 6/2, 9/3 and 12/4 are all 3, so that one happens to be proportional; the sequence 5, 8, 11, 14 has equal steps but quotients 5, 4, 3.67 and 3.5, so it is not. The difference alone cannot decide.",
+        "Equal steps mean the output changes by the same amount for each unit, which is a constant difference, not a constant quotient. The sequence 3, 6, 9, 12 has equal steps and happens to have a constant quotient of 3, so it is proportional: 3/1 = 6/2 = 9/3 = 12/4 = 3. The sequence 5, 8, 11, 14 also has equal steps, but its quotients are 5, 4, 3.67 and 3.5, so it is not proportional. The equal step alone cannot decide; the quotient test decides.",
       correction:
         "Find k by dividing one output by its input, then test the same quotient on another pair. A constant difference is not the same as a constant ratio.",
       contrast: {

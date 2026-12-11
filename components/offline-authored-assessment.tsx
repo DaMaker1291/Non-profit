@@ -319,7 +319,7 @@ export default function OfflineAuthoredAssessment({
   const items = pack.assessments ?? [];
   if (items.length === 0) return null;
   return (
-    <section style={{ marginTop: 20 }} data-offline-authored-assessment>
+    <section id="offline-assessment" style={{ marginTop: 20 }} data-offline-authored-assessment>
       <p className="eyebrow">The lesson&apos;s own assessment</p>
       <p className="small note">
         These keyed items are marked on this device with the same rules as the online lesson.

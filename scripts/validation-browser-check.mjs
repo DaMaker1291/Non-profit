@@ -174,13 +174,25 @@ async function loginThroughTheForm(page, requests, teacher) {
     `[...document.querySelectorAll("main button")].find(b => (b.textContent || "").trim() === "Sign in")`,
     "the Sign in button",
   );
-  await page.waitFor(`return !document.querySelector("main input[type=email]") && !!document.querySelector("main input[type=text]");`, "the teacher profile step after login", 25000);
-  const name = await page.valueOf(`document.querySelector("main input[type=text]")`);
-  if (!name) await page.typeInto(`document.querySelector("main input[type=text]")`, TEACHER_HANDLE, "the teacher display name");
-  await page.clickExpr(
-    `[...document.querySelectorAll("main button")].find(b => /^Teacher/.test((b.textContent || "").trim()))`,
-    "the teacher finish button",
+  await page.waitFor(
+    `return location.pathname === "/teacher" || (!document.querySelector("main input[type=email]") && !!document.querySelector("main input[type=text]"));`,
+    "the teacher console or profile step after login",
+    25000,
   );
+  const onConsole = await page.evaluate(`return location.pathname === "/teacher";`);
+  if (!onConsole) {
+    const name = await page.valueOf(`document.querySelector("main input[type=text]")`);
+    if (!name) await page.typeInto(`document.querySelector("main input[type=text]")`, TEACHER_HANDLE, "the teacher display name");
+    await page.waitFor(
+      `return [...document.querySelectorAll("main button")].some((button) => /^Teacher/.test((button.textContent || "").trim()));`,
+      "the teacher finish button",
+      30000,
+    );
+    await page.clickExpr(
+      `[...document.querySelectorAll("main button")].find(b => /^Teacher/.test((b.textContent || "").trim()))`,
+      "the teacher finish button",
+    );
+  }
   await page.waitFor(`return location.pathname === "/teacher";`, "the teacher console after signing in", 30000);
   check(loginCount() > before, "the normal sign-in form sent the login request");
   check(true, "the teacher reaches their console through the normal interface");

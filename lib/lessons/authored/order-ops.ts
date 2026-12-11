@@ -81,6 +81,7 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
       heading: "Brackets first, then powers, then multiplying and dividing",
       paragraphs: [
         "The order is brackets, then powers, then multiplication and division, then addition and subtraction. Work inside the innermost brackets first, because a bracket exists to say that this part is one amount. Powers come next, since a power is a multiplication of equal factors written compactly. Multiplication and division then share the same rank, and addition and subtraction share the rank below them; where two operations share a rank, work from left to right.",
+        "A power is a shorthand for repeated multiplication: 2³ means 2 × 2 × 2, which is 8. Because the power is one amount, it is evaluated before the multiplication around it. In 3 + 2³ × 2, the 2³ is 8, then 8 × 2 is 16, and the 3 is added once to give 19. The exponent applies only to the base immediately below it, not to the whole expression.",
         "Sharing a rank matters more than it looks. Twelve divided by three times two is eight, not two, because the division runs first and the multiplication second: the two is not underneath the division sign. Subtraction behaves the same way — ten minus three minus two is five, since the first subtraction leaves seven and the second takes two from it. Read the expression as a sequence of steps at each rank rather than as a list of symbols.",
       ],
     },
@@ -164,6 +165,28 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
         },
       ],
       answer: "18",
+    },
+    {
+      id: "w3",
+      prompt: "Work out 3 + 2³ × 2.",
+      steps: [
+        {
+          move: "Evaluate the power first: 2³ = 2 × 2 × 2 = 8.",
+          why:
+            "A power is a compact multiplication, so it is one amount and outranks the multiplication and addition around it.",
+        },
+        {
+          move: "Multiply the 8 by 2: 8 × 2 = 16.",
+          why:
+            "Multiplication outranks addition, so the product is completed before the 3 is added.",
+        },
+        {
+          move: "Add the 3 to the product: 3 + 16 = 19.",
+          why:
+            "The 3 is outside the product, so it is added once to the whole amount, not to the base of the power.",
+        },
+      ],
+      answer: "19",
     },
   ],
 
@@ -254,6 +277,17 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
         "Gives the correct value, 23.",
         "Writes the bracketed form (3 + 4) × 5 and explains that it changes which amount is multiplied.",
       ],
+    },
+    {
+      id: "a3",
+      kind: "short-answer",
+      prompt: "Work out 5 + 3 × 2².",
+      modelAnswer: "17",
+      marking: [
+        "Evaluates the power 2² as 4 before multiplying.",
+        "Multiplies 3 × 4 = 12, then adds 5 to the product to get 17.",
+      ],
+      check: { accepted: ["17"] },
     },
   ],
 

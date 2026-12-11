@@ -302,23 +302,17 @@ export const CHEMISTRY_EQUILIBRIA: AuthoredLesson = {
   assessment: [
     {
       id: "a1",
-      kind: "short-answer",
+      kind: "constructed-response",
       prompt:
-        "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH is negative. State the effect of increasing pressure and of increasing temperature on the equilibrium yield of ammonia.",
+        "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH is negative. State and explain the effect of increasing pressure and of increasing temperature on the equilibrium yield of ammonia. Your answer must name the direction of each shift and give the reason.",
       modelAnswer:
-        "Increasing pressure increases the ammonia yield; increasing temperature decreases it.",
+        "Increasing pressure shifts the equilibrium towards ammonia, so the yield increases. There are four gas molecules on the left and two on the right, so the forward direction produces fewer gas molecules and is favoured by higher pressure. Increasing temperature shifts the equilibrium towards the reactants, so the ammonia yield decreases. The forward reaction is exothermic, and heating favours the endothermic reverse reaction. Temperature also changes Kc; pressure changes the position at constant temperature but not Kc.",
       marking: [
-        "States that increasing pressure increases the yield, because four gas molecules become two.",
-        "States that increasing temperature decreases the yield, because the forward reaction is exothermic and the reverse is endothermic.",
+        "States that increasing pressure increases the ammonia yield and explains it by four gas molecules becoming two.",
+        "States that increasing temperature decreases the ammonia yield and explains it by the forward reaction being exothermic.",
+        "Names the direction of each shift, rather than giving only 'pressure increases' or 'temperature decreases'.",
+        "Distinguishes the change in position from the change in Kc: temperature changes Kc, pressure does not at constant temperature.",
       ],
-      check: {
-        accepted: [
-          "Increasing pressure increases the ammonia yield; increasing temperature decreases it.",
-          "pressure increases yield; temperature decreases yield",
-          "pressure increases, temperature decreases",
-          "pressure raises yield, temperature lowers yield",
-        ],
-      },
     },
     {
       id: "a2",
@@ -338,8 +332,6 @@ export const CHEMISTRY_EQUILIBRIA: AuthoredLesson = {
           "0.02 mol/dm³",
           "0.020 mol dm-3",
           "0.02 mol dm-3",
-          "0.020",
-          "0.02",
         ],
       },
     },
@@ -354,6 +346,34 @@ export const CHEMISTRY_EQUILIBRIA: AuthoredLesson = {
         "Explains that the catalyst lowers the activation energy of both directions.",
         "Links the lower barrier to a faster approach to equilibrium, not to a different equilibrium position.",
         "States that Kc and the equilibrium yield are unchanged because the reactant and product energy levels are unchanged.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A sealed tube contains N₂O₄(g) ⇌ 2NO₂(g). The colour and the concentrations stop changing, but the tube is not at rest. Explain why the mixture can look unchanged while both reactions are still occurring. Use the words forward rate, reverse rate and dynamic equilibrium.",
+      modelAnswer:
+        "The forward reaction converts N₂O₄ into NO₂ and the reverse reaction converts NO₂ back into N₂O₄. At dynamic equilibrium the two rates are equal, so each direction is producing and consuming the same amount in the same time. The concentrations of N₂O₄ and NO₂ therefore stay constant, and the colour stops changing. The reactions have not stopped: both are still happening at the molecular level, and the equilibrium is dynamic. If the temperature or volume changes, the rates become unequal and the concentrations shift to a new equilibrium.",
+      marking: [
+        "States that the forward and reverse rates are equal at equilibrium.",
+        "Explains that both reactions continue even though the concentrations are constant.",
+        "Uses the N₂O₄/NO₂ example to connect constant colour or concentration with equal rates.",
+        "Does not describe equilibrium as a reaction that has stopped or as equal amounts of reactants and products.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "The Haber process uses a temperature of about 450 °C, a high pressure and an iron catalyst. Explain why 450 °C is a compromise rather than the temperature that gives the highest possible equilibrium yield. Your answer must discuss both yield and rate, and explain what the catalyst does and does not change.",
+      modelAnswer:
+        "The forward reaction is exothermic, so a lower temperature would shift the equilibrium towards ammonia and give a higher equilibrium yield. But at a lower temperature both the forward and reverse reactions are slower, so equilibrium would take too long to reach and the plant would make less ammonia per unit time. 450 °C is a compromise: it gives a useful rate while still producing a worthwhile equilibrium yield at high pressure. High pressure shifts the equilibrium towards ammonia because two gas molecules form from four. The iron catalyst lowers the activation energy for both directions, so equilibrium is reached sooner. It does not change the position of equilibrium, Kc or the final yield.",
+      marking: [
+        "Explains that a lower temperature would increase the equilibrium yield because the forward reaction is exothermic.",
+        "Explains that a lower temperature would make the reaction too slow, so 450 °C is a rate-yield compromise.",
+        "States that high pressure favours ammonia because four gas molecules become two.",
+        "Explains that the catalyst increases the rate and reduces the time to equilibrium without changing the position, Kc or yield.",
       ],
     },
   ],

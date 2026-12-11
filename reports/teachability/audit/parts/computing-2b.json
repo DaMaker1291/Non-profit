@@ -1,0 +1,250 @@
+{
+  "group": "computing-2",
+  "part": "targeted re-audit after remediation",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full current dossier read for four changed lessons; network, recursion, web-renderer and SQL outputs executed locally; simulated first-time learner walkthrough; no teacher or learner evidence.",
+  "parts": [
+    {
+      "conceptId": "networks",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 4 learner who knows binary data and is new to packets, DNS, HTTP and latency.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "The packetize/reassemble code was run with two-character packets; reversing and shuffling both returned ABCDEFGH. The DNS, TCP, IP and latency/bandwidth claims are consistent with the teaching.",
+        "objectives": "The three objectives name packet/reassembly, latency versus bandwidth, and a DNS/HTTP trace; each has a corresponding scored item.",
+        "prerequisites": "The binary-data check asks why network data is binary and why an address field has a fixed width; it is relevant, though the dossier gives no short reteaching route if the check fails.",
+        "explanation": "The lesson separates IP addressing, TCP ordering, DNS resolution and latency instead of stopping at 'data travels in packets'.",
+        "depth": "It explains why packets can arrive out of order, what TCP adds, why caching affects DNS changes, and why jitter differs from average latency.",
+        "workedExamples": "w1 names sequence positions, total length and acknowledgements; w2 uses a fast page and a lagging call to separate capacity from delay.",
+        "guidedPractice": "p1-p3 cover DNS, reordering and measurement, and the incorrect feedback names the layer that was confused.",
+        "independentPractice": "a1-a5 require recall, ordering, diagnosis and a code gap finder rather than repeating one model answer.",
+        "feedback": "The incorrect feedback is subject-specific, for example that IP does not promise order while TCP sequence numbers restore it.",
+        "misconceptions": "m1 corrects the fixed-route belief and m2 corrects 'more bandwidth fixes everything'; both give the wrong belief, why it fails and a contrast.",
+        "assessmentAlignment": "a1 DNS, a2 packet, a3 DNS/HTTP ordering, a4 latency diagnosis and a5 sequence-gap code test cover all three objectives without repeating a worked prompt.",
+        "transfer": "t1 asks the learner to prioritise a record transfer and a voice call differently under loss, latency and bandwidth, then choose a design change.",
+        "retrieval": "x1-x3 revisit IP, TCP sequence numbers and latency versus bandwidth at next-day, week-later and month-later intervals.",
+        "stageAppropriateness": "GCSE-level vocabulary and contexts fit Key Stage 4; no A-level derivation is assumed.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are declared, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for networks passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The core teaching, traces and code are local; no external site or video is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The layer separation is sustained across explanation, worked examples and assessment.",
+        "The packet code is executable and its reordering test demonstrates the sequence-number idea."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but untested."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner meets packets, addressing and reassembly before the DNS and latency sections, and the tested code makes the ordering claim concrete. The first likely loss is the difference between a DNS failure and a server failure; the lesson addresses it directly, but a learner without the binary-data prerequisite has only the two diagnostic questions and no reteaching bridge.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "databases-sql",
+      "subject": "computing",
+      "stage": 3,
+      "intendedLearner": "A Key Stage 4 learner who knows key-value lookup and unique identifiers and is new to relational tables and SQL.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "The new a3 query was executed in SQLite and returned the Year 9 pupils below 60 in name order; w1 returned the different Year 10 boundary case. Primary key, foreign key and index claims are correct.",
+        "objectives": "The objectives cover SELECT/WHERE/ORDER BY, primary and foreign keys, and index choice; a3, a4 and a5 test them.",
+        "prerequisites": "Dictionary lookup and unique identifiers are checked with two questions, but the dossier gives no short reteaching route when either fails.",
+        "explanation": "It teaches the logical order FROM/WHERE before SELECT and explains why a left join changes the answer rather than only the formatting.",
+        "depth": "Normalisation, join type, selectivity and the read/write trade-off of an index are connected rather than listed.",
+        "workedExamples": "w1 builds a filtered, sorted query clause by clause; w2 explains why an enrolment stores a foreign key instead of copied student details.",
+        "guidedPractice": "p1-p3 cover WHERE versus HAVING, left joins and low-selectivity indexes with specific corrective feedback.",
+        "independentPractice": "a1-a6 include a new SQL query, key explanation, composite index, parameterised query and a boundary case, not copies of the worked examples.",
+        "feedback": "Feedback explains the consequence, such as an inner join dropping a pupil with no enrolment or an index adding write cost.",
+        "misconceptions": "m1 attacks SELECT * and m2 confuses primary with foreign keys; both explain why the belief fails and give a contrast.",
+        "assessmentAlignment": "a3 is now a different table query (Year 9, grade below 60, name order) from w1 (Year 10, at least 80, grade order), and a4/a5 score the key and index objectives.",
+        "transfer": "t1 moves to a 40-million-row national report and asks for index order, read benefit and the write cost the pipeline accepts.",
+        "retrieval": "x1-x3 revisit WHERE, foreign keys and index write cost at spaced intervals.",
+        "stageAppropriateness": "GCSE relational terminology and single-table SQL fit Key Stage 4; joins are introduced conceptually without requiring a full query language course.",
+        "accessibility": "The dossier declares screen-reader, motor and dyslexia alternatives, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for databases-sql passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The teaching, schema and SQL are self-contained; no database service or external link is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The new a3 is a genuinely different query from the worked example and was executed successfully.",
+        "The join and index sections explain consequences, not only syntax."
+      ],
+      "defects": [
+        "The r3 illustration calls an undefined query() helper, so it is a shape illustration rather than a runnable test.",
+        "Accessibility alternatives are declared but untested."
+      ],
+      "requiredFixes": [
+        "Label r3 explicitly as pseudocode, or supply the missing query helper so the test can run.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the secretary problem into tables and keys, and the new a3 requires a real filter/projection/sort rather than a copied answer. The first loss is the logical order of SELECT versus WHERE; the lesson explains it before the query is assessed, but a learner without dictionary lookup has no reteaching bridge.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "recursion",
+      "subject": "computing",
+      "stage": 3,
+      "intendedLearner": "A Key Stage 4 learner who can define and call functions and who has met the call stack in the functions lesson.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "The factorial function was executed for 0, 1 and 5 and refused -1 with ValueError; the trace returns 1, 1, 2, 6, 24 in the stated order.",
+        "objectives": "The objectives cover tracing with pending returns, explaining the base case and choosing recursion or iteration; a1-a4 test each.",
+        "prerequisites": "Function return and the call stack are checked, though the call-stack question is close to the lesson's own target and has no reteaching route.",
+        "explanation": "It explains recursion as solving a smaller instance and trusting the returned result, then explains why the stack holds pending work.",
+        "depth": "It covers base-case reachability, negative input, stack depth, tail-call assumptions and the readability trade-off with iteration.",
+        "workedExamples": "w1 traces factorial(3) through descent and unwind; w2 applies the same reasoning to a directory tree and a deep-tree failure.",
+        "guidedPractice": "p1-p3 cover the empty-list base case, the negative guard and a 10,000-folder choice, with feedback that names the misconception.",
+        "independentPractice": "a1-a4 require a full trace, base-case identification, code completion and a justified iteration choice.",
+        "feedback": "Feedback explains why a guard is needed when n − 1 moves away from zero, rather than only marking the answer wrong.",
+        "misconceptions": "m1 distinguishes a self-call from usable recursion and m2 attacks 'recursion is always worse'; both provide a contrast.",
+        "assessmentAlignment": "a1 traces the stack, a2 names the base case, a3 tests the guarded function and a4 tests the choice objective; no scored item merely repeats a worked prompt.",
+        "transfer": "t1 applies recursion to nested brackets and asks for the base case and an adversarial depth risk.",
+        "retrieval": "x1-x3 revisit the base case, the call stack and a reason to prefer iteration at spaced intervals.",
+        "stageAppropriateness": "GCSE recursion, stack depth and code tracing fit Key Stage 4; no advanced complexity proof is required.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are declared, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for recursion passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The code, trace and tests are local and need no external runtime or link."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The descent/unwind trace is explicit and the code tests the negative boundary.",
+        "The lesson separates logical termination from stack resource limits."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but untested."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner sees the smaller-instance idea before the code, then follows the factorial trace down to the base case and back up. The first likely loss is why the pending multiplications are stored; the stack trace and worked example address it, but a learner who has not met the call stack has only two diagnostic questions.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "web-stack",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 4 learner who knows what a network request is and is new to HTML, CSS, JavaScript, HTTP and the client-server boundary.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "The r3 renderer now defines render_rows with html.escape and was executed; it produced exactly two escaped list items. Status codes and the client/server authority claims are correct.",
+        "objectives": "The objectives cover structure/presentation/behaviour, an HTTP request/response trace and client versus server validation; a1-a5 test each.",
+        "prerequisites": "The networks check asks what an HTTP request travels over and why a browser needs an IP address; it is relevant but has no short reteaching route.",
+        "explanation": "It separates HTML, CSS and JavaScript, then explains the request as a message and the client-server boundary as a trust boundary.",
+        "depth": "It connects the DOM, HTTP methods and status codes, server authority, caching and rendering choices rather than listing three languages.",
+        "workedExamples": "w1 traces a page load across the boundary; w2 explains why a JavaScript email check must be repeated on the server.",
+        "guidedPractice": "p1-p3 cover semantic HTML, a 404 and the button-versus-div choice, with feedback that names the relevant layer.",
+        "independentPractice": "a1-a5 include ordering a submission, explaining a removed server check, and escaping HTML; none is a copied worked prompt.",
+        "feedback": "Feedback explains the consequence, such as a div losing keyboard focus and button semantics, rather than only naming the right element.",
+        "misconceptions": "m1 attacks interchangeable HTML/CSS/JS and m2 attacks trusting client validation; both give the wrong belief, why it fails and a contrast.",
+        "assessmentAlignment": "a1 structure, a2 server authority, a3 request order, a4 validation and a5 escaping cover all three objectives, and a3 is not a repeat of r3.",
+        "transfer": "t1 asks why a DOM edit and screenshot do not change the database, and what the server must check when a teacher edits a mark.",
+        "retrieval": "x1-x3 revisit the DOM, server-side validation and HTTP 401 at spaced intervals.",
+        "stageAppropriateness": "GCSE web terminology and a small client-server example fit Key Stage 4; no framework knowledge is assumed.",
+        "accessibility": "The dossier declares screen-reader, motor and dyslexia alternatives, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for web-stack passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The HTML, CSS, JavaScript and Python test are inline; the core teaching needs no live website."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The renderer test is now executable and demonstrates escaping.",
+        "The client-server boundary is taught as a trust boundary, not just a diagram."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but untested."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner starts with a familiar button and sees which language owns each part, then follows a request across the boundary. The first likely loss is why a server must repeat a check the browser already made; the sign-up worked example and a4 address it directly. The renderer test is now runnable and shows escaping in practice.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

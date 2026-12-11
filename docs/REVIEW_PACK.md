@@ -13,7 +13,7 @@ Nothing in this file is generated against held-out or scrubbed content: it is th
 
 ## What the reviewer is asked to do
 
-For each concept: read every item below, answer the seven questions, and record the result. That is the whole ask — no repository reading, no setup.
+For each concept: read every item below and answer the seven questions. The project records your result in `audit/item-reviews.json`; you do not edit the repository. This pack is a later queue — the first classroom cycle reviews one lesson at `/lesson-review/fractions`.
 
 1. **Is the key correct?** Work the item independently and compare with the key.
 2. **Is exactly one option defensible?** Two options that are the same answer in different clothes is a defect this bank has shipped once.

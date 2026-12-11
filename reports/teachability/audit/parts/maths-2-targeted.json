@@ -1,0 +1,231 @@
+{
+  "parts": [
+    {
+      "conceptId": "proportion",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who can use ratio notation and simplify a ratio, and who is meeting direct and inverse proportion for the first time.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 12.50 ÷ 5 = 2.50, 2.50 × 8 = 20, 6 × 8 = 48 and 48 ÷ 4 = 12; the delivery comparison 2x + 5 gives 15 and 21, and the tank products are 450 and 800. The corrected m3 now states that 3, 6, 9, 12 has a constant quotient of 3 while 5, 8, 11, 14 does not, so the previous self-contradiction is gone.",
+        "objectives": "Three measurable objectives: test a constant quotient, scale with the constant, and recognise inverse proportion by a constant product.",
+        "prerequisites": "Ratio is declared and checked with a fraction-of-the-whole question and a simplification; the lesson names the ratio lesson as the route back.",
+        "explanation": "The fixed-rate hook, the quotient test, the unit-rate equation and the constant-product test are developed as one idea, with the fixed delivery charge as a non-example.",
+        "depth": "Distinguishes direct from linear, inverse from merely decreasing, and connects tables, equations and graphs.",
+        "workedExamples": "w1 finds the unit rate and checks 20 ÷ 8 = 2.50; w2 uses 48 worker-days and checks 4 × 12; w3 tests three quotients and reconstructs y = 3.5x.",
+        "guidedPractice": "p1–p3 cover direct scaling, inverse worker-days and a constant-product calculation, each with a one-step hint and specific feedback.",
+        "independentPractice": "a1–a3 require the learner to find the constant and apply it in both direct and inverse cases without a supplied table.",
+        "feedback": "Wrong-answer feedback names the invariant and the likely error, for example adding £6 and £9 instead of using the unit rate.",
+        "misconceptions": "m1 attacks straight-line-equals-proportional, m2 attacks decreasing-equals-inverse, and m3 now correctly separates a constant difference from a constant quotient.",
+        "assessmentAlignment": "a1 tests direct scaling, a2 tests the quotient and origin against a linear non-example, and a3 tests inverse proportion; all three objectives have scored evidence.",
+        "transfer": "The cyclist task uses inverse proportion with speed and time in two directions and requires the fixed-distance reasoning, not a repeated worker example.",
+        "retrieval": "Three spaced items cover direct proportion, inverse proportion and a table with equal differences but changing quotients.",
+        "stageAppropriateness": "The contexts and algebra fit KS3–GCSE; the inverse-product notation is appropriately stretchy without becoming A-level.",
+        "accessibility": "Screen-reader, dyslexia, motor and colour-vision alternatives are stated, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher guide supplies a sequence, prior questions, board work, differentiated groups and an exit ticket; the lesson itself is clear enough to teach from.",
+        "offline": "The core teaching, figures and assessment are local; no external site or video is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The quotient test and the fixed-charge non-example make 'proportional' a test rather than a shape.",
+        "The inverse-proportion section explains the constant product through fixed work, not through a direction rule."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but no assistive-technology test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "A learner who knows ratio follows the potato shop from the unit rate to C = 2.50m and can explain why the delivery shop is linear but not proportional. The inverse section then gives the same learner a reason to multiply rather than divide. The only unmet condition is external: no screen-reader or other assistive-technology trial has been run.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "rounding",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A Key Stage 2 to Key Stage 3 learner who knows place value and column headings and is learning to round and estimate.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 47 → 50, 396 → 400, 0.649 → 0.65, 9.96 → 10.0, 48 × 21 = 1,008 and 2.49 × 4 = 9.96. The a1 key now accepts only 0.65 and .65, and its marking explicitly rejects 0.650 as a three-place answer.",
+        "objectives": "Three measurable objectives: round to a named place, choose an accuracy for a purpose, and explain the effect of rounding on a later calculation.",
+        "prerequisites": "Place value is declared and checked with the value of the 7 in 4,782 and the relative size of the tens and hundreds columns.",
+        "explanation": "The distance-to-the-neighbouring-values explanation replaces the digit rule as a trick, and the halfway convention and carry are explained as consequences.",
+        "depth": "Covers whole-number and decimal accuracy, halfway convention, cascading carry, and the difference between an estimate and an exact answer.",
+        "workedExamples": "w1 names the column and uses the tens digit to reach 4,800; w2 keeps two places and explains why 0.65 must not gain a third.",
+        "guidedPractice": "p1–p3 cover a carry into the thousands, a decimal round, and an estimate that can reject but cannot confirm an answer.",
+        "independentPractice": "a1–a4 now include the original decimal round, a wrong-digit diagnosis, a choice of accuracy for 48 × 21, and the effect of rounding 2.49 before multiplying.",
+        "feedback": "Feedback is specific to the deciding digit and the carry, but the short-answer items rely on the model answer and marking criteria rather than per-option notes.",
+        "misconceptions": "m1 attacks looking at the last digit, and m2 attacks treating a close estimate as proof; both give the wrong belief, the reason it fails and a contrast.",
+        "assessmentAlignment": "a1 and a2 test rounding and the wrong-digit error; the new a3 tests objective 2 (choosing an accuracy), and the new a4 tests objective 3 (the effect on a later calculation).",
+        "transfer": "The newspaper task requires the learner to name each accuracy and justify which is more useful for a stadium-capacity decision.",
+        "retrieval": "Three spaced items cover rounding 47, rounding 9.96 with a carry, and comparing two accuracies for 3,847.",
+        "stageAppropriateness": "The language and contexts fit KS2–KS3; the halfway convention and the estimate's limits are appropriate stretch.",
+        "accessibility": "Screen-reader, dyslexia and colour-vision alternatives are stated, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated guide gives a sequence, prior questions, board work, group tasks and an exit ticket; the lesson is directly teachable.",
+        "offline": "All teaching, figures and assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The answer key and marking now agree: 0.65 is the only accepted two-decimal answer.",
+        "The new a3 and a4 turn the two previously unassessed objectives into scored tasks."
+      ],
+      "defects": [
+        "Accessibility remains untested with assistive technology."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "A learner who knows place value sees why 47 is nearer 50 and why 0.649 becomes 0.65 without keeping a third place. The new 48 × 21 task makes the learner choose an accuracy rather than follow a rule, and the 2.49 × 4 task shows that rounding can move a later product. The learner can complete the core lesson without help.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "straight-lines",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who can plot coordinates and solve a simple linear equation, and who is learning gradient, intercept and the equation of a line.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the gradient 8 ÷ 4 = 2, the equation y = 2x + 1 through (1, 3) and (4, 9), y = −3x + 12 with x-intercept 4, the 12 + 0.10g = 20 intersection at 80, and the cyclist meeting at t = 0.5, d = 14. The parallel passage now says same gradient with different intercepts, and explicitly calls same gradient and same intercept a coincident pair rather than a parallel pair.",
+        "objectives": "Four measurable objectives cover gradient as a rate, gradient and intercept from y = mx + c, finding an equation, and parallel/perpendicular or modelling use.",
+        "prerequisites": "Coordinates and linear equations are declared and checked with the meaning of (4, −2), solving 3x − 5 = 10, and the difference between the axes.",
+        "explanation": "Gradient is developed as change in y per unit change in x, with units; the intercept is separated from the x-intercept; special horizontal and vertical cases are named.",
+        "depth": "Connects equations, graphs, rates, parallel/perpendicular gradients and the intersection of two models, including the coincident case.",
+        "workedExamples": "w1 derives y = 2x + 1 and checks the second point; w2 reads both intercepts; w3 compares two tariffs and tests either side of the intersection.",
+        "guidedPractice": "p1–p3 cover gradient from two points, gradient and intercept from an equation, and an equation from a point and gradient.",
+        "independentPractice": "a1–a4 require gradient, both intercepts and the meaning of the gradient, with a parallel-line equation as an additional case.",
+        "feedback": "Feedback explains the reversal error, the sign of the gradient and the difference between the intercepts rather than only giving the answer.",
+        "misconceptions": "m1 attacks run-over-rise, m2 attacks c as the x-intercept, and m3 attacks a reciprocal without the sign change; each gives the wrong belief and a contrast.",
+        "assessmentAlignment": "a1 tests gradient, a2 both intercepts, a3 parallel lines and a4 gradient/intercept meaning. Perpendicular gradients are reinforced in retrieval x3 and the modelling use is in transfer, but no scored item directly asks for a perpendicular gradient, so this is a small residual gap rather than a clean 3.",
+        "transfer": "The two-cyclist model requires solving an intersection and interpreting a positive and a negative gradient in the situation, not repeating a textbook line.",
+        "retrieval": "Three spaced items cover gradient and y-intercept, gradient from two points, and a perpendicular gradient.",
+        "stageAppropriateness": "The taxi, phone and cyclist contexts and the y = mx + c notation fit KS3–GCSE; the perpendicular product is appropriately stretchy.",
+        "accessibility": "Screen-reader, low-vision, colour-vision and motor alternatives are stated, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated guide provides a sequence, prior questions, board work, group tasks and an exit ticket; the lesson is usable by a teacher without a second document.",
+        "offline": "The teaching, equations, graph descriptions and assessment are local; no external link is needed."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The coincident-line case is now explicit, so 'same gradient means parallel and never meet' is no longer false.",
+        "Gradient is consistently treated as a rate with units, not as a slant to describe by eye."
+      ],
+      "defects": [
+        "No scored assessment item directly asks for a perpendicular gradient; it appears in retrieval x3 and the explanation.",
+        "Accessibility is declared but untested with assistive technology."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "A learner who can plot coordinates follows the taxi hook into gradient as a rate and sees why c is the vertical intercept, not the horizontal one. The coincident-line sentence now prevents the false 'parallel means never meet' claim. The learner can find an equation and interpret an intersection. A perpendicular gradient is met in the explanation and retrieval but is not required in the scored set.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "order-ops",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A Key Stage 2 to Key Stage 3 learner who knows multiplication facts and place value and is learning the agreed order of operations.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 2 + 3 × 4 = 14, (2 + 3) × 4 = 20, 36 ÷ (2 + 4) × 3 = 18, 3 + 2³ × 2 = 19, 4 + 6 ÷ 2 = 7, 24 ÷ 4 + 2 = 8, 2 × (7 − 3) + 5 = 13, 5 + 3 × (8 − 2) = 23 and the taxi fare 3 + 2 × 7 = 17. The new powers example is correct.",
+        "objectives": "Three measurable objectives: explain precedence, apply brackets and equal-rank left-to-right, and insert brackets to reach a target.",
+        "prerequisites": "Multiplication and place value are declared and checked, but the lesson also assumes fluent addition and subtraction facts without a separate check; the existing check is adequate for the stated examples but not complete.",
+        "explanation": "The convention is justified by the product as one grouped amount, then powers, equal rank and brackets are developed with a reason for each.",
+        "depth": "Covers brackets, powers, equal-rank left-to-right, nested brackets in principle and bracket insertion, but does not extend to negative or fractional exponents.",
+        "workedExamples": "w1 compares 14 with the bracketed 20; w2 handles a bracket and equal-rank division; the new w3 evaluates a power before multiplication and addition.",
+        "guidedPractice": "p1–p3 cover precedence, a bracket and inserting a bracket to reach 35, each with a specific hint and feedback.",
+        "independentPractice": "a1–a3 require division before addition, diagnosis of the 3 + 4 × 5 error, and the new power item 5 + 3 × 2².",
+        "feedback": "Feedback names the grouped amount and the rank error; it does not stop at 'wrong'.",
+        "misconceptions": "m1 attacks left-to-right over precedence, and m2 attacks division as stronger than multiplication; both explain why the belief fails.",
+        "assessmentAlignment": "a1 tests division before addition, a2 tests the precedence misconception and brackets, and a3 tests powers. The equal-rank left-to-right rule is taught in r3 and the explanation but has no direct scored item, so the assessment covers most, not all, of objective 2.",
+        "transfer": "The taxi fare requires the learner to decide that only the per-kilometre charge is multiplied by seven, and to explain what the bracket would wrongly change.",
+        "retrieval": "Three spaced items cover division and addition, a bracket with multiplication, and a bracket with a power and addition.",
+        "stageAppropriateness": "The two-answer hook and the taxi context fit KS2–KS3; powers are introduced as repeated multiplication without premature exponent algebra.",
+        "accessibility": "Screen-reader, dyslexia and motor alternatives are stated, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated guide supplies a sequence, prior questions, board work, group tasks and an exit ticket; the lesson is directly usable.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailures": [],
+      "strengths": [
+        "The new w3 and a3 close the previous gap on powers.",
+        "The lesson explains precedence through grouped amounts rather than asking for a mnemonic."
+      ],
+      "defects": [
+        "No scored item directly asks for 12 ÷ 3 × 2 or another equal-rank left-to-right evaluation.",
+        "Addition and subtraction fluency is assumed beyond the two declared checks.",
+        "Accessibility is untested with assistive technology."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "A learner who knows 3 × 4 follows why the product is one amount and why 2 + 3 × 4 is 14, then applies brackets and powers. The new power example gives the learner a second non-bracket case. The equal-rank rule is visible in r3 but is not separately scored, so a teacher should ask 12 ÷ 3 × 2 orally before treating objective 2 as secure.",
+      "status": "ready-for-qualified-educator-review"
+    }
+  ]
+}

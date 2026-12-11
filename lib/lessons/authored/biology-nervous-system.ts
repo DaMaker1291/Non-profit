@@ -15,7 +15,7 @@ export const BIOLOGY_NERVOUS_SYSTEM: AuthoredLesson = {
   curriculum: {
     reference:
       "GCSE Biology, homeostasis and response: the nervous system, reflex actions and reaction time",
-    level: "Key Stage 3 to GCSE",
+    level: "Key Stage 4 (GCSE)",
     note:
       "Scope cited against the published subject content. No specification, examination question, textbook or external lesson text is reproduced.",
   },
@@ -397,6 +397,20 @@ export const BIOLOGY_NERVOUS_SYSTEM: AuthoredLesson = {
         "Names at least one confounding variable that could affect reaction time.",
         "Proposes a control, randomisation, repeated trials or a larger sample.",
         "Limits the conclusion to the sample and conditions tested.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Place the brain, spinal cord and peripheral nerves in the correct divisions of the nervous system, and explain one job of each division.",
+      modelAnswer:
+        "The brain and spinal cord form the central nervous system (CNS), which processes information and coordinates responses. The peripheral nervous system (PNS) consists of the nerves that connect the CNS to receptors, muscles and glands. Sensory neurones in the PNS carry impulses from receptors to the CNS, and motor neurones carry impulses from the CNS to effectors. The CNS is the control centre; the PNS is the communication link between the centre and the body.",
+      marking: [
+        "Places the brain and spinal cord in the central nervous system.",
+        "Places the peripheral nerves in the peripheral nervous system.",
+        "Explains that the CNS processes and coordinates, while the PNS carries signals between the CNS and the body.",
+        "Does not place the peripheral nerves inside the spinal cord or call the whole system the brain.",
       ],
     },
   ],

@@ -1,0 +1,69 @@
+{
+  "group": "computing-2",
+  "subject": "computing",
+  "lessons": [
+    {
+      "conceptId": "recursion",
+      "title": "Recursion",
+      "subject": "computing",
+      "stage": 3,
+      "dossier": "dossiers/recursion.md"
+    },
+    {
+      "conceptId": "complexity",
+      "title": "Computational thinking & Big-O",
+      "subject": "computing",
+      "stage": 3,
+      "dossier": "dossiers/complexity.md"
+    },
+    {
+      "conceptId": "binary-data",
+      "title": "Binary & data representation",
+      "subject": "computing",
+      "stage": 1,
+      "dossier": "dossiers/binary-data.md"
+    },
+    {
+      "conceptId": "networks",
+      "title": "Networks & the internet",
+      "subject": "computing",
+      "stage": 2,
+      "dossier": "dossiers/networks.md"
+    },
+    {
+      "conceptId": "cybersecurity",
+      "title": "Cybersecurity",
+      "subject": "computing",
+      "stage": 2,
+      "dossier": "dossiers/cybersecurity.md"
+    },
+    {
+      "conceptId": "databases-sql",
+      "title": "Databases",
+      "subject": "computing",
+      "stage": 3,
+      "dossier": "dossiers/databases-sql.md"
+    },
+    {
+      "conceptId": "web-stack",
+      "title": "How the web works",
+      "subject": "computing",
+      "stage": 2,
+      "dossier": "dossiers/web-stack.md"
+    },
+    {
+      "conceptId": "ai-basics",
+      "title": "AI & machine learning",
+      "subject": "computing",
+      "stage": 3,
+      "dossier": "dossiers/ai-basics.md"
+    },
+    {
+      "conceptId": "statistics-data",
+      "title": "Data analysis & statistics",
+      "subject": "computing",
+      "stage": 2,
+      "dossier": "dossiers/statistics-data.md"
+    }
+  ]
+}

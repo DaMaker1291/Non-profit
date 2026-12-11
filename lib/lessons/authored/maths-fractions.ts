@@ -9,7 +9,7 @@ import type { AuthoredLesson } from "../../lesson-contract";
 export const MATHS_FRACTIONS: AuthoredLesson = {
   contract: "openmind.lesson/1.0",
   conceptId: "fractions",
-  version: "1.1.0",
+  version: "1.1.1",
   subject: "maths",
   curriculum: {
     reference: "GCSE Mathematics, number: fractions",
@@ -43,7 +43,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
     // The genome declares no prerequisites for this stage-0 concept, so the
     // lesson names what a learner needs and PROBES it: the division check below
     // is the evidence, not an assumption about the course order.
-    conceptIds: ["division"],
+    conceptIds: ["division", "multiplication"],
     check: [
       {
         id: "d1",
@@ -51,7 +51,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
           "A chocolate bar is cut into four equal pieces and you eat one. A second identical bar is cut into eight equal pieces and you eat one of those. Which piece was bigger, and why?",
         answer:
           "The quarter. Cutting the same bar into more pieces makes each piece smaller, so an eighth is half the size of a quarter.",
-        targets: ["division", "fractions"],
+        targets: ["division"],
       },
       {
         id: "d2",
@@ -60,6 +60,13 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
           "Either how many groups of three fit into twelve, or how big each share is when twelve is split into three equal parts. Both answers are four.",
         targets: ["division"],
       },
+      {
+        id: "d3",
+        question: "What is 3 multiplied by 4, and what is 2 multiplied by 4?",
+        answer:
+          "12 and 8. Multiplying the numerator and denominator by the same number is how an equivalent fraction is made. If these facts are not secure, build them with equal groups before continuing.",
+        targets: ["multiplication"],
+      },
     ],
   },
 
@@ -67,7 +74,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
     hook:
       "Two friends order the same size pizza. One cuts hers into four slices and eats one. The other cuts his into eight slices and eats one. Both say they had a slice, and one of them had twice as much pizza as the other.",
     why:
-      "Both statements are true, and the reason is the whole idea: a fraction is two numbers doing two different jobs. The bottom number says how many pieces the whole was cut into — it is a size. The top number counts the pieces you have — it is an amount. Almost every fraction mistake comes from reading the bottom number as though it were the top one.",
+      "Both statements are true, and the reason is the whole idea: a fraction is two numbers doing two different jobs. The bottom number says how many pieces the whole was cut into — it is a size. The top number counts the pieces you have — it is an amount. Almost every fraction mistake comes from reading the bottom number as though it were the top one. The lesson also uses multiplication to make equivalent fractions, so the third opening question checks that fact; if it is not secure, build it with equal groups before the equivalent-fraction section.",
   },
 
   explanation: [
@@ -395,15 +402,30 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
     {
       id: "a4",
       kind: "short-answer",
-      prompt: "Work out one half plus one quarter. Give your answer as a fraction.",
-      modelAnswer: "Three quarters",
+      prompt:
+        "Write a fraction equivalent to two thirds with denominator twelve. Explain why the value has not changed.",
+      modelAnswer: "8/12",
       marking: [
-        "Uses a common denominator of four: one half is two quarters.",
-        "Adds two quarters and one quarter to get three quarters, without adding the denominators.",
+        "Multiplies the denominator by four to reach twelve.",
+        "Multiplies the numerator by the same factor, four, to get eight.",
+        "States that the value is unchanged because both parts were scaled by the same number.",
       ],
       check: {
-        accepted: ["3/4", "three quarters", "three-quarters", "0.75"],
+        accepted: ["8/12", "eight twelfths", "eight-twelfths"],
       },
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Place five eighths on a number line between zero and one. Is it nearer to one half or to one? Explain using the position, not a decimal.",
+      modelAnswer:
+        "Five eighths is past one half, because five is more than half of eight. One half is four eighths, so five eighths is one eighth above one half. It is three eighths below one. One eighth is a smaller distance than three eighths, so five eighths is nearer to one half than to one.",
+      marking: [
+        "Locates five eighths between one half and one, not below one half.",
+        "Uses eighths as the common unit: one half is four eighths.",
+        "Compares the distances one eighth and three eighths and concludes it is nearer one half.",
+      ],
     },
   ],
 
@@ -429,7 +451,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "x1",
       prompt: "Without a calculator, say which is larger: seven twelfths or four sevenths.",
       answer:
-        "Four sevenths: in eighty-fourths they are forty-nine eighty-fourths against forty-eight eighty-fourths.",
+        "Seven twelfths: in eighty-fourths they are forty-nine eighty-fourths against forty-eight eighty-fourths. Seven twelfths is one eighty-fourth larger, so the common denominator decides it even though the difference is small.",
       when: "next-day",
     },
     {

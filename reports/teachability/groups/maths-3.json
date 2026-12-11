@@ -1,0 +1,90 @@
+{
+  "group": "maths-3",
+  "subject": "maths",
+  "lessons": [
+    {
+      "conceptId": "quadratics",
+      "title": "Quadratic equations",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/quadratics.md"
+    },
+    {
+      "conceptId": "sim-equations-quad",
+      "title": "Simultaneous with quadratics",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/sim-equations-quad.md"
+    },
+    {
+      "conceptId": "sequences",
+      "title": "Sequences",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/sequences.md"
+    },
+    {
+      "conceptId": "functions",
+      "title": "Functions & notation",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/functions.md"
+    },
+    {
+      "conceptId": "trig-ratios",
+      "title": "Trigonometry",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/trig-ratios.md"
+    },
+    {
+      "conceptId": "trig-identity",
+      "title": "Trig identities & graphs",
+      "subject": "maths",
+      "stage": 4,
+      "dossier": "dossiers/trig-identity.md"
+    },
+    {
+      "conceptId": "circle-theorems",
+      "title": "Circle theorems",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/circle-theorems.md"
+    },
+    {
+      "conceptId": "pythagoras",
+      "title": "Pythagoras' theorem",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/pythagoras.md"
+    },
+    {
+      "conceptId": "angles-lines",
+      "title": "Angles & polygons",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/angles-lines.md"
+    },
+    {
+      "conceptId": "area-perimeter",
+      "title": "Area & perimeter",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/area-perimeter.md"
+    },
+    {
+      "conceptId": "volume",
+      "title": "Volume & surface area",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/volume.md"
+    },
+    {
+      "conceptId": "transformations",
+      "title": "Transformations",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/transformations.md"
+    }
+  ]
+}

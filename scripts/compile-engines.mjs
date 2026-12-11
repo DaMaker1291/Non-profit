@@ -140,6 +140,20 @@ export const ENGINE_SOURCES = [
   // The public door's one owner. It is compiled here so `verify` can compare it
   // with the authored registry rather than trusting a hand-picked list in a page.
   "lib/public-lessons.ts",
+  // THE LESSON RESOURCE SET. Composed from the authored lesson, the verified
+  // second explanations, the inspected research, the published curriculum
+  // mappings and the printables. Compiled because the gate must judge the REAL
+  // set a lesson renders, including its rights gate and its recorded gaps — not
+  // a parallel list maintained in the test.
+  "lib/resource-set.ts",
+  // THE OFFICIAL EXAMINATION DIRECTORY. Compiled with the resource set because
+  // the gate must check every awarding-body URL, rights note and access claim,
+  // and the coverage screen renders the same records rather than a second list.
+  "lib/exam-resources.ts",
+  // THE LAST LIVE LINK CHECK. Compiled with the resource set because a card must
+  // be able to say a source was blocked or unreachable at the last check, rather
+  // than presenting a dead link as if it worked.
+  "lib/resource-link-status.ts",
   // The beginner route and its device-local reading checkpoints. Compiled with
   // the public door because `scripts/public-learning-check.mjs` checks the
   // sequence against the authored registry, and drives corrupt-storage handling

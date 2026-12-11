@@ -165,7 +165,7 @@ export const BIOLOGY_EVOLUTION: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "A diploid insect population has a gene pool of 4,000 alleles, of which 400 are the resistance allele R. After a disease, 1,500 insects survive; their gene pool contains 3,000 alleles, of which 1,200 are R. Calculate the frequency of R before and after the disease, and explain whether the population evolved.",
+        "A diploid insect population has a gene pool of 4,000 alleles, of which 400 are the resistance allele R. After a disease, 1,500 insects survive; their gene pool contains 3,000 alleles, of which 1,200 are R. The survivors then reproduce, and a sample of the next generation has a gene pool of 4,000 alleles, of which 1,600 are R. Calculate the frequency of R before the disease, among the survivors, and in the next generation. Explain which change is selection and which change shows that the population evolved.",
       steps: [
         {
           move:
@@ -177,23 +177,29 @@ export const BIOLOGY_EVOLUTION: AuthoredLesson = {
           move:
             "Divide the number of R alleles in the survivors by the total number of alleles in the surviving gene pool.",
           why:
-            "The surviving population has 1,500 diploid individuals, so its gene pool has 3,000 alleles. The calculation is 1,200 divided by 3,000, which gives 0.40, or forty per cent.",
+            "The surviving population has 1,500 diploid individuals, so its gene pool has 3,000 alleles. The calculation is 1,200 divided by 3,000, which gives 0.40, or forty per cent. This is selection within the generation: insects carrying R survived the disease more often, so their share of the surviving gene pool is higher.",
         },
         {
           move:
-            "Compare the two frequencies and state whether the population evolved.",
+            "Calculate the frequency of R in the next generation.",
           why:
-            "The frequency of R rose from 0.10 to 0.40 across the disease event. A change in allele frequency across generations is evolution, so the population evolved.",
+            "The next generation has 1,600 R alleles in a gene pool of 4,000, so the frequency is 1,600 divided by 4,000, which is 0.40. The offspring inherited the alleles of the survivors, so the population's frequency has changed from 0.10 before the disease to 0.40 in the next generation.",
+        },
+        {
+          move:
+            "Separate selection within the generation from evolution across generations.",
+          why:
+            "Selection is the differential survival that raised R from 0.10 to 0.40 among the survivors. Evolution is the change in the population's allele frequency across generations, from 0.10 in the parental generation to 0.40 in the next. A change among survivors alone would not yet be evolution, because no offspring generation would have been measured. The next-generation sample is what supports the claim that the changed frequency was inherited.",
         },
         {
           move:
             "Distinguish selection from drift and state what further evidence would be needed to claim selection.",
           why:
-            "A change in frequency alone does not prove that R was advantageous; the survivors might have been lucky. Selection is supported if insects with R survived or reproduced more often than those without it, and if the change repeats in independent populations. If the change was due to chance, especially in a small population, it is drift.",
+            "A rise in R among survivors does not by itself prove that R was advantageous; the survivors might have been lucky. Selection is supported if insects with R survived or reproduced more often than those without it, and if the change repeats in independent populations. If the change was due to chance, especially in a small population, it is drift.",
         },
       ],
       answer:
-        "The frequency of R was 0.10 before the disease and 0.40 after it. The population evolved because the allele frequency changed, but selection is not proved by the change alone; survival and reproduction data are needed to separate selection from drift.",
+        "The frequency of R was 0.10 before the disease, 0.40 among the survivors, and 0.40 in the next generation. The rise among survivors is selection within the generation. The population evolved because the next generation inherited the changed frequency, so the population frequency changed from 0.10 to 0.40 across generations. Selection is not proved by the change alone; survival and reproduction data, and replication, are needed to separate selection from drift.",
     },
     {
       id: "w2",
@@ -402,6 +408,20 @@ export const BIOLOGY_EVOLUTION: AuthoredLesson = {
         "Explains selection on each island through feeding efficiency, survival and reproduction.",
         "Explains that isolation prevents gene flow and allows accumulated differences to produce reproductive isolation.",
         "Names relevant evidence, such as survival or feeding data, heritability, or a test of interbreeding and fertile offspring.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "State two sources of heritable variation in a population. Then explain why a suntan and a skill learned during life are not inherited in the way natural selection requires.",
+      modelAnswer:
+        "Heritable variation can arise from mutation, which creates new alleles, and from sexual reproduction, where meiosis and random fertilisation produce new combinations of alleles. A suntan is an acquired change to the skin caused by exposure; it does not alter the DNA in the gametes, so it is not passed to offspring. A learned skill is also acquired during life and is not encoded in the genes. Natural selection can act only on variation that is inherited, because only that variation can change allele frequencies across generations. Acquired changes may affect an individual's survival, but they do not become heritable simply because they are useful.",
+      marking: [
+        "Names at least two heritable sources, such as mutation and meiosis or random fertilisation.",
+        "Explains that a suntan is an acquired, non-genetic change and is not passed to gametes.",
+        "Explains that a learned skill is acquired and not inherited.",
+        "Links the distinction to natural selection acting on heritable variation and changing allele frequencies.",
       ],
     },
   ],

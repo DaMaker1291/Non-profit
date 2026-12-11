@@ -1,6 +1,6 @@
 # Authored lesson coverage matrix
 
-Generated 2026-12-07T23:38:45.537Z.
+Generated 2026-12-10T14:49:49.570Z.
 
 All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.
 

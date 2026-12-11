@@ -1,14 +1,14 @@
-import { TeachingSources } from "@/components/teaching-sources";
+import { LessonResourceSet } from "@/components/lesson-resource-set";
 
 /**
  * THE INTERACTIVE LESSON'S SECOND DOOR, RENDERED ON THE SERVER.
  *
  * The lesson itself is a client component: it holds the answer state, the
- * marked practice and the learner's local record. The source catalogue is not
+ * marked practice and the learner's local record. The resource set is not
  * interactive, and importing it into that client component would ship the whole
- * catalogue (147 rows, and the genome they join) to every learner's browser. This layout is a
- * server component, so the table stays on the server and the page receives only
- * the HTML for the one concept it is showing.
+ * catalogue (the whole composed resource table, and the genome it joins) to every
+ * learner's browser. This layout is a server component, so the table stays on the server
+ * and the page receives only the HTML for the one concept it is showing.
  *
  * It sits AFTER the lesson rather than over it: the authored teaching is still
  * the main route, and this is the second explanation a learner reaches for when
@@ -26,7 +26,7 @@ export default async function LearnConceptLayout({
     <main>
       {children}
       <div className="page-shell" style={{ maxWidth: 900, paddingTop: 0 }}>
-        <TeachingSources conceptId={concept} />
+        <LessonResourceSet conceptId={concept} surface="learn" />
       </div>
     </main>
   );

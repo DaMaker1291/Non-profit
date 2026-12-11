@@ -151,6 +151,64 @@ try {
   check(teacherView?.counts?.submitted === 2, "and two submissions");
   check(teacherView?.participants?.find((p) => p.handle === "class2_p1")?.submitted === true, "with per-pupil state");
 
+  // ── THE TEACHER'S MARK AND NOTE ────────────────────────────────────────
+  // The room's one write to another learner's answer. Four facts must hold:
+  // a pupil cannot mark anything; the mark stays private until the teacher
+  // sends it; a sent note reaches that pupil and no one else; and a mark
+  // outside the item's own total is refused rather than clamped.
+  section("A teacher reviews an answer and returns feedback");
+  const p1Sub = teacherView?.participants?.find((p) => p.handle === "class2_p1")?.submissionId;
+  check(!!p1Sub, "the teacher's view names the submission to review, by id not handle");
+  check(teacherView?.counts?.reviewed === 0, "nothing is reviewed before a person marks it");
+
+  const tooMany = await classroom(teacher, {
+    action: "review", clsId: cls.id, sessionId: sid, submissionId: p1Sub,
+    awarded: 9, feedback: "should be refused", returnToLearner: true,
+  });
+  check(tooMany.status === 400 && tooMany.body?.error === "awarded_out_of_range",
+    "a mark beyond the item's total is refused, not clamped", `${tooMany.status} ${tooMany.body?.error}`);
+
+  const pupilMarks = await classroom(p1, {
+    action: "review", clsId: cls.id, sessionId: sid, submissionId: p1Sub,
+    awarded: 1, feedback: "self-awarded", returnToLearner: true,
+  });
+  check(pupilMarks.status === 403, "a pupil cannot mark any answer, including their own", String(pupilMarks.status));
+
+  const wrongFollowUp = await classroom(teacher, {
+    action: "review", clsId: cls.id, sessionId: sid, submissionId: p1Sub,
+    awarded: 1, feedback: "next step", returnToLearner: true, followUpConceptId: "quadratics",
+  });
+  check(wrongFollowUp.status === 400 && wrongFollowUp.body?.error === "follow_up_not_in_course",
+    "a follow-up outside the class's course is refused", `${wrongFollowUp.status} ${wrongFollowUp.body?.error}`);
+
+  const kept = await classroom(teacher, {
+    action: "review", clsId: cls.id, sessionId: sid, submissionId: p1Sub,
+    awarded: 1, feedback: "Correct choice. Now be ready to explain the reason.", returnToLearner: false,
+  });
+  check(kept.status === 200 && kept.body?.session?.counts?.reviewed === 1, "the teacher's mark is recorded and counted");
+  const p1Held = (await call(`/api/classroom?${q({ cls: cls.id, session: sid, id: p1.id, secret: p1.secret })}`, { headers: { Cookie: p1.cookie } })).body?.session;
+  check(p1Held?.me?.submission?.reviewState === "reviewed", "the pupil is told the answer has been reviewed");
+  check(p1Held?.me?.submission?.feedback === null, "but the note is not sent before the teacher sends it");
+  check(p1Held?.me?.submission?.markSource === "teacher", "and the mark is attributed to the teacher, not the computer");
+
+  const sent = await classroom(teacher, {
+    action: "review", clsId: cls.id, sessionId: sid, submissionId: p1Sub,
+    awarded: 1, feedback: "Correct choice. Now be ready to explain the reason.", returnToLearner: true,
+  });
+  check(sent.status === 200, "the teacher returns the feedback");
+  const p1Returned = (await call(`/api/classroom?${q({ cls: cls.id, session: sid, id: p1.id, secret: p1.secret })}`, { headers: { Cookie: p1.cookie } })).body?.session;
+  check(p1Returned?.me?.submission?.reviewState === "returned", "the pupil sees a returned review");
+  check(/explain the reason/.test(String(p1Returned?.me?.submission?.feedback)), "with the teacher's own words", String(p1Returned?.me?.submission?.feedback));
+  check(p1Returned?.me?.submission?.awarded === 1 && p1Returned?.me?.submission?.marks === 1, "and a 1 / 1 mark");
+  check(typeof p1Returned?.me?.submission?.correctChoiceIndex === "number", "the correct option is revealed only now that an answer exists");
+  check(p1Returned?.participants?.length === 1, "a pupil still receives only their own row");
+  check(p1Returned?.participants?.[0]?.handle === "class2_p1", "and no classmate's handle");
+
+  const p2Unmarked = (await call(`/api/classroom?${q({ cls: cls.id, session: sid, id: p2.id, secret: p2.secret })}`, { headers: { Cookie: p2.cookie } })).body?.session;
+  check(p2Unmarked?.me?.submission?.reviewState === "unmarked", "another pupil's answer is untouched by that review");
+  check(p2Unmarked?.me?.submission?.feedback === null, "and receives no note meant for someone else");
+  check(p2Unmarked?.answerIndex === undefined, "a pupil never receives the room's answer key");
+
   section("Pause, late submissions, and non-owner controls");
   const paused = await classroom(teacher, { action: "pause", clsId: cls.id, sessionId: sid });
   check(paused.status === 200 && paused.body?.session?.status === "paused", "the teacher pauses the room");

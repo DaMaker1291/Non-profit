@@ -1,0 +1,196 @@
+{
+  "group": "biology-2-targeted",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full dossier read for the three changed lessons; simulated first-time learner walkthrough; checked the new scored items against their stated objectives and checked the biology and arithmetic. No teacher review, learner trial or assistive-technology test is claimed.",
+  "parts": [
+    {
+      "conceptId": "respiration",
+      "subject": "biology",
+      "stage": 1,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who knows that enzymes control reactions and that energy is transferred rather than created.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the word equations (glucose + oxygen → carbon dioxide + water; glucose → lactic acid; glucose → ethanol + carbon dioxide), the ATP and cristae claims, and the liver/oxygen-debt explanation; all are correct. The lesson explicitly says 'A plant, a yeast cell and a bacterium all respire without having lungs'.",
+        "objectives": "Three measurable objectives separate breathing from respiration, compare aerobic and anaerobic routes, and explain the oxygen debt; each has a stated evidence-of-success sentence.",
+        "prerequisites": "Enzymes and energy-conservation are declared and checked with d1/d2. The check gives expected answers but no short re-teaching route if a learner cannot answer.",
+        "explanation": "The sequence starts with the runner hook, names the misconception, then explains ATP, mitochondrial structure, the two pathways and the oxygen debt. 'The energy released is not used directly to make a muscle contract. It is transferred to molecules of ATP' is a genuine mechanism, not a definition.",
+        "depth": "Covers the distinction between breathing and cellular respiration, ATP as an intermediate, aerobic and anaerobic products, yeast fermentation, oxygen debt and the link between cristae and capacity. It does not oversimplify the pathway into a single burning reaction.",
+        "workedExamples": "w1 and w2 each have numbered moves with a reason for every move: the sprint example links demand, anaerobic product and oxygen debt; the yeast example links oxygen supply, pathway and observed product.",
+        "guidedPractice": "p1-p3 give a hint and answer for each item and cover oxygen debt, a limiting substrate and a plant in darkness. The hints move the learner one step rather than supplying the answer.",
+        "independentPractice": "a1-a5 are scored and cover anaerobic respiration, the aerobic equation, the organelle, the yeast product and the new breathing-versus-respiration item. The new a5 is independent of the worked examples.",
+        "feedback": "The guided feedback is error-specific, for example 'The muscles are not full of air. Think about what accumulated when oxygen was short'. The constructed-response items rely on marking criteria rather than per-option feedback.",
+        "misconceptions": "m1-m3 teach breathing-versus-respiration, anaerobic yield and plants respiring in the dark. Each gives the belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "The new a5 directly assesses objective 1. a1 assesses anaerobic respiration, a2 the aerobic equation, a3 the organelle and a4 the yeast product. Objective 3 is assessed mainly through a1's demand and oxygen-debt reasoning, not a separate scored item, so this is strong but not complete.",
+        "transfer": "t1 damages the cristae and asks the learner to predict the effect on sustained exercise, which requires reasoning from surface area to aerobic capacity rather than recalling the normal function.",
+        "retrieval": "x1-x3 are spaced next-day, week-later and month-later and cover breathing versus respiration, the anaerobic equation and a plant in darkness.",
+        "stageAppropriateness": "The vocabulary and examples fit KS3-GCSE. The lesson explains ATP and cristae without assuming A-level biochemistry, and the oxygen-debt context is age-appropriate.",
+        "accessibility": "Screen-reader, colour-vision, dyslexia and motor alternatives are declared; equations are in words and no activity requires dragging. No assistive-technology test is recorded, so the claim is unverified.",
+        "teacherUsability": "The generated teacher run sheet for respiration passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The lesson is self-contained: all explanations, equations, examples and questions are local and no external video, site or model is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The breathing-versus-respiration distinction is taught with a plant and a yeast example, not only defined.",
+        "The oxygen debt is explained as a chemical clearance process rather than as 'catching your breath'.",
+        "The new a5 closes the previously unassessed first objective."
+      ],
+      "defects": [
+        "Objective 3 (oxygen debt) has no standalone scored item; a1 touches it but also assesses anaerobic respiration.",
+        "Accessibility alternatives are declared but not tested."
+      ],
+      "requiredFixes": [
+        "Add a short scored item specifically asking why breathing and heart rate stay elevated after exercise and what the extra oxygen is used for.",
+        "Record an assistive-technology check or keep the accessibility claim explicitly untested."
+      ],
+      "noviceWalkthrough": "A beginner meets the runner hook and the explicit separation of breathing from respiration before any equation. The ATP and cristae explanations are followable, and w1 gives a concrete route through the oxygen debt. The first likely loss is the phrase 'final electron acceptor' in the aerobic section, which is named but not developed; a GCSE learner can still follow the overall equation. The new a5 gives a plant-based check that the first objective was learned.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "nervous-system",
+      "subject": "biology",
+      "stage": 2,
+      "intendedLearner": "A GCSE learner who knows that cells have membranes and that mitochondria release energy as ATP.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the reflex arc (receptor → sensory neurone → relay neurone → motor neurone → effector), the one-way synapse, saltatory conduction, the monosynaptic knee-jerk exception and the reaction-time calculation. The 20 cm fall gives t = sqrt(2 × 0.20 / 9.8) ≈ 0.20 s, as stated. The claim that a stronger stimulus increases impulse frequency rather than impulse size is correct.",
+        "objectives": "Three measurable objectives cover the stimulus-response pathway and CNS/PNS distinction, synaptic transmission, and reflex speed/reaction-time evidence; each has an evidence-of-success sentence.",
+        "prerequisites": "The lesson declares and checks cells, including membrane and ATP. It then teaches neurone structure, myelin and synapses itself. The diagnostic answers are present, but there is no short bridge if the cell check fails.",
+        "explanation": "The explanation builds from receptor to effector, then from electrical conduction to the chemical synapse, then to the reflex route and reaction-time evidence. 'The synapse is one-way because vesicles are found only at the presynaptic terminal and the matching receptors are found only on the postsynaptic membrane' explains the direction rather than asserting it.",
+        "depth": "Covers receptor types, CNS/PNS, neurone structure, membrane potential, myelin and saltatory conduction, synaptic transmission and removal, reflex arcs, the knee-jerk exception, voluntary routes and the limits of reaction-time evidence.",
+        "workedExamples": "w1 traces the hot-pan reflex with a reason for each move; w2 calculates the 20% reduction and then separates association from causation, naming the design changes that would strengthen the conclusion.",
+        "guidedPractice": "p1 orders a reflex arc, p2 explains synaptic direction and p3 designs a fair reaction-time test. Each has a hint, answer and specific feedback.",
+        "independentPractice": "a1-a5 are scored and now cover the reflex pathway, the reaction-time calculation, the neurotransmitter, causal reasoning and the new CNS/PNS item. The new a5 directly assesses the previously missing first objective.",
+        "feedback": "Guided feedback is specific, for example 'The one-way direction comes from the arrangement: transmitter is released only from the presynaptic side, and receptors are only on the postsynaptic side.' The constructed-response items use marking criteria; there is no per-option feedback.",
+        "misconceptions": "m1-m4 teach the brain's role in reflex, electrical transmission across the synapse, reflex versus reaction time, and myelin as insulation rather than a wire. Each has a belief, explanation, correction and contrast.",
+        "assessmentAlignment": "The new a5 directly assesses the CNS/PNS part of objective 1. a1 assesses the reflex pathway, a3 the synapse, a2 the reaction-time calculation and a4 the evidence limits. All three objectives now have scored evidence.",
+        "transfer": "t1 uses demyelinating disease to ask why movement slows and weakens while a reflex may still start, requiring the learner to separate conduction speed from circuit initiation.",
+        "retrieval": "x1-x3 are spaced and cover the reflex arc, the synapse and the difference between a reflex and a reaction-time test.",
+        "stageAppropriateness": "The lesson declares GCSE only and uses GCSE-level vocabulary. The 1,509 teaching words make it long for one sitting, but the content is not childish and the depth is appropriate.",
+        "accessibility": "Screen-reader, colour-vision, dyslexia and motor alternatives are declared, including prose versions of the arrow sequences and typed answers. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for nervous-system passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, diagrams and questions are local; no external resource is needed."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The reflex arc, synapse and reaction-time evidence are kept as three separate ideas.",
+        "The lesson is explicit that the brain is informed but not required to initiate a spinal reflex.",
+        "The new a5 closes the previously unassessed CNS/PNS distinction."
+      ],
+      "defects": [
+        "The lesson is 1,509 teaching words and has no suggested split.",
+        "Accessibility alternatives are declared but not tested."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or keep the accessibility claim explicitly untested.",
+        "Consider a short diagnostic bridge for the cell-membrane and ATP prerequisites."
+      ],
+      "noviceWalkthrough": "A GCSE learner can follow the hot-pan hook into the receptor-to-effector pathway and then the synapse. The explanation of myelin and saltatory conduction is clear, and w1 gives a complete reflex trace. The first likely loss is the volume of detail: the lesson moves from membrane potential to reaction-time statistics in one sitting, and a learner without a teacher may not know which sections are core. The new a5 checks the CNS/PNS distinction that was previously only in the prose.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "evolution",
+      "subject": "biology",
+      "stage": 3,
+      "intendedLearner": "A GCSE learner who knows what an allele is and how meiosis and fertilisation produce new combinations.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the allele-frequency arithmetic in w1: 400/4,000 = 0.10; 1,200/3,000 = 0.40 among survivors; 1,600/4,000 = 0.40 in the next generation. The lesson now states that selection within the generation is not yet evolution, and that the next-generation sample is the evidence of the inherited change. The mutation, meiosis, drift, antibiotic-resistance and speciation claims are correct.",
+        "objectives": "Three measurable objectives cover heritable variation and acquired-versus-inherited change, selection and allele-frequency change, and antibiotic resistance/speciation. Each has an evidence-of-success sentence.",
+        "prerequisites": "Genetics is declared and checked with allele and meiosis questions. The check gives expected answers but no short re-teaching route if the learner cannot explain meiosis and random fertilisation.",
+        "explanation": "The explanation starts with a hospital antibiotic case, then separates individual change from population change, explains the sources of heritable variation, selection, drift, antibiotic resistance, speciation and the evidence for common ancestry. 'A mutation is random with respect to whether it will be useful' corrects the need-driven misconception directly.",
+        "depth": "Covers mutation, meiosis, random fertilisation, phenotype-environment interaction, selection pressure, fitness, drift, antibiotic resistance and horizontal transfer, geographic isolation, polyploidy, species concepts and fossil/anatomical/molecular evidence.",
+        "workedExamples": "w1 calculates frequencies before the disease, among survivors and in the next generation, and explicitly separates selection from evolution. w2 explains the finch beak change and names the survival, heritability and replication evidence needed to support selection rather than coincidence.",
+        "guidedPractice": "p1-p3 cover beetle camouflage, fish separated by a waterfall and an incomplete antibiotic course. Each has a hint, answer and feedback that names the error.",
+        "independentPractice": "a1-a5 are scored and now cover antibiotic resistance, allele frequency, homology, lizard speciation and the new heritable-versus-acquired item. The new a5 directly assesses the sources of variation and the suntan/skill distinction.",
+        "feedback": "Guided feedback is specific, for example 'The drug does not teach the bacteria to resist. Think about the few bacteria that already survive the treatment.' The constructed-response items use marking criteria; there is no per-option feedback.",
+        "misconceptions": "m1-m4 teach individual evolution, survival of the fittest, antibiotic creation of resistance, and random evolution. Each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "The new a5 assesses objective 1's sources of heritable variation and acquired-versus-inherited distinction. a1 assesses antibiotic resistance and selection, a2 allele frequency, a3 homology and a4 speciation. All three objectives now have scored evidence.",
+        "transfer": "t1 applies the same variation-selection-inheritance sequence to pesticide resistance in aphids and asks for management practices, a different species and context from the antibiotic example.",
+        "retrieval": "x1-x4 are spaced and cover the definition of evolution, fitness, speciation requirements and independent evidence for common ancestry.",
+        "stageAppropriateness": "The lesson declares Key Stage 3 to GCSE, but the content includes allele frequencies, genetic drift, reproductive isolation and molecular evidence at GCSE depth and runs to 1,569 teaching words. A KS3 learner would need substantial support; the GCSE claim is appropriate, the KS3 claim is optimistic.",
+        "accessibility": "Screen-reader, colour-vision, dyslexia and motor alternatives are declared, including prose versions of the selection and speciation sequences and typed answers. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for evolution passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, diagrams and questions are local; no external resource is needed."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "w1 now separates selection within a generation from evolution across generations with a next-generation measurement.",
+        "The new a5 directly tests mutation, meiosis and random fertilisation, and the acquired-versus-inherited distinction.",
+        "The lesson keeps selection, drift and evidence for common ancestry as separate ideas."
+      ],
+      "defects": [
+        "The declared KS3-GCSE range is optimistic for a 1,569-word lesson with allele frequencies, drift and reproductive isolation.",
+        "Accessibility alternatives are declared but not tested."
+      ],
+      "requiredFixes": [
+        "Narrow the declared level to GCSE, or add a clear KS3 support route and a suggested split.",
+        "Record an assistive-technology check or keep the accessibility claim explicitly untested."
+      ],
+      "noviceWalkthrough": "A GCSE learner meets the antibiotic story and the individual-versus-population distinction before the frequency calculation. w1 now makes the key move explicit: the survivors' frequency is selection, and the next generation's frequency is evolution. The first likely loss is the jump from the beetle example to genetic drift and then to molecular evidence; the lesson is long and a learner without a teacher may not know which parts are essential. The new a5 gives a direct check that heritable variation and acquired change are distinguished.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

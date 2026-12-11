@@ -107,7 +107,7 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
       paragraphs: [
         "Heating a reaction makes the particles move faster on average. Faster particles collide more often, which raises the collision frequency. Temperature also changes the distribution of kinetic energy: a larger fraction of collisions now has at least the activation energy, so a larger fraction of meetings succeeds. Both effects point the same way, which is why a modest temperature rise can produce a large increase in rate.",
         "It is not accurate to say that heat “makes the particles expand” or “gives the reaction more energy” in a vague sense. The particles have a distribution of energies at any temperature; heating shifts that distribution toward higher energies. The activation barrier stays where it is. More particles can clear it, rather than each particle receiving a fixed extra amount.",
-        "Temperature can do something the other levers cannot: in a reversible reaction it can change the equilibrium position, because the forward and reverse reactions do not usually have the same activation energy. Concentration, pressure and surface area change how quickly equilibrium is reached, but they do not change the equilibrium constant at a fixed temperature. A rate answer should say which effect is being claimed.",
+        "Temperature changes the rate and, in a reversible reaction, the equilibrium position. Heating shifts the position in the endothermic direction and cooling shifts it in the exothermic direction; temperature is also the only one of these levers that changes Kc. Concentration and pressure change the position by changing the reaction quotient, but at constant temperature they do not change Kc. Surface area changes only the rate: it changes how quickly equilibrium is reached, not where it lies. A rate answer should say which of the three ideas — rate, position or Kc — is being claimed.",
       ],
     },
     {
@@ -349,17 +349,17 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
     },
     {
       id: "a2",
-      kind: "short-answer",
+      kind: "constructed-response",
       prompt:
-        "A reaction collects 48 cm³ of gas in 2.0 minutes. Calculate the mean rate in cm³/s.",
-      modelAnswer: "0.40 cm³/s",
+        "A reaction produces a gas that escapes from an open flask. The flask and contents lose 0.36 g in 45 s. Explain why measuring mass loss is suitable here, state one precaution that makes the comparison fair, and calculate the mean rate of mass loss in g/s.",
+      modelAnswer:
+        "The gas leaves the open flask, so the mass lost from the flask is the mass of gas produced; a balance can record that change over time. Use the same flask, the same starting mass of reactants and the same balance, and start timing when the reactants are mixed. The mean rate is 0.36 g ÷ 45 s = 0.0080 g/s. Mass loss would not be suitable if the gas stayed dissolved or if another volatile substance escaped, because the balance would not isolate the gas from this reaction.",
       marking: [
-        "Converts 2.0 minutes to 120 seconds.",
-        "Divides 48 cm³ by 120 s and reports 0.40 cm³/s.",
+        "Explains that the escaping gas causes the mass loss and that the balance measures that change.",
+        "States a fair-test precaution, such as the same flask, starting mass, balance or timing.",
+        "Divides 0.36 g by 45 s and reports 0.0080 g/s with the unit.",
+        "Recognises a limitation: the method works only when the gas escapes and no other volatile substance is lost.",
       ],
-      check: {
-        accepted: ["0.40 cm³/s", "0.4 cm³/s", "0.40", "0.4"],
-      },
     },
     {
       id: "a3",
@@ -447,7 +447,7 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
   summary: [
     "Rate is a change in amount divided by time; the unit is part of the answer, and a mean rate over a long interval is not the initial rate.",
     "Collision theory requires collisions with enough energy and a suitable orientation; concentration and surface area change collision frequency, while a catalyst changes the fraction that clears the barrier.",
-    "Heating increases both collision frequency and the fraction of collisions with at least the activation energy; it can also change an equilibrium position in a reversible reaction.",
+    "Heating increases both collision frequency and the fraction of collisions with at least the activation energy; in a reversible reaction it also changes Kc and the equilibrium position.",
     "A rate graph's gradient is the rate, its steep start is the highest concentration, and its plateau is evidence that a limiting reactant has been used up.",
   ],
 

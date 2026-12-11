@@ -1,0 +1,136 @@
+/* The school home. It uses the lesson tokens and controls; it adds no colour,
+   font or component of its own. The lesson list is the only new layout. */
+
+.school-page { max-width: 900px; }
+.school-page h1 { max-width: 760px; }
+.school-page .lead { max-width: 680px; }
+
+.install-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s3);
+  align-items: center;
+  margin: var(--s3) 0 var(--s4);
+}
+.install-copy h2 { margin-bottom: 6px; }
+.install-copy p:last-child { margin-bottom: 0; }
+.install-actions { margin-top: 0; justify-content: flex-end; }
+.install-actions .btn { flex: 0 1 auto; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin: 0 0 var(--s2);
+}
+.section-head h2 { margin: 0; }
+.section-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.section-tools .btn { min-height: 44px; }
+.placement-note {
+  margin: 0 0 var(--s2);
+  padding: 10px 12px;
+  background: var(--surface-sunken);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+}
+
+.review-card { margin: 0 0 var(--s4); }
+.review-card h2 { margin-bottom: 4px; }
+.review-card #review-note { margin: 0 0 var(--s2); }
+.review-actions { margin-top: var(--s2); }
+.review-card .review-list { list-style: none; margin: 0; padding: 0; }
+.review-card .review-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin: 0;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+.review-card .review-list li:first-child { border-top: 0; }
+.review-card .review-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
+.review-card .review-list a:hover { color: var(--accent-ink); }
+.start-badge { color: var(--accent-ink); border-color: var(--accent); }
+.placement-shell .actions { margin-top: var(--s3); }
+.placement-scores { margin: 0 0 var(--s3); padding: 0; list-style: none; }
+.placement-scores li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.placement-scores li:last-child { border-bottom: 0; }
+.score-line { font-size: 20px; font-weight: 700; margin: 0 0 var(--s2); }
+.placement-rule {
+  margin: var(--s3) 0;
+  padding: 12px 14px;
+  background: var(--surface-sunken);
+  border-left: 4px solid var(--mark-caution);
+  border-radius: 6px;
+}
+.placement-page .option { min-height: 52px; }
+
+.lesson-grid {
+  display: grid;
+  gap: var(--s2);
+  min-height: 300px;
+}
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-height: 280px;
+  padding: var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+}
+.lesson-card h2 {
+  margin: 0;
+  font-size: clamp(21px, 4vw, 26px);
+}
+.lesson-card h2 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.lesson-card h2 a:hover { color: var(--accent-ink); text-decoration: underline; }
+.lesson-card p { margin: 0; color: var(--text-soft); }
+.lesson-card .lesson-meta { justify-content: flex-start; gap: var(--s2); }
+.lesson-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.lesson-state[data-state="mastered"] { color: var(--mark-correct); border-color: var(--mark-correct); }
+.lesson-state[data-state="done"] { color: var(--mark-correct); border-color: var(--mark-correct); }
+.lesson-state[data-state="progress"] { color: var(--mark-caution); border-color: var(--mark-caution); }
+.lesson-state[data-state="new"] { color: var(--text-muted); }
+.lesson-card .btn { min-height: 44px; }
+
+.how-card { margin-top: var(--s4); }
+.how-card h2 { margin-bottom: 6px; }
+.how-card p:last-child { margin-bottom: 0; }
+.error-card { margin-top: var(--s3); }
+[hidden] { display: none !important; }
+
+@media (min-width: 720px) {
+  .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson-card:only-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .install-card { grid-template-columns: 1fr; }
+  .install-actions { justify-content: flex-start; }
+  .install-actions .btn { flex: 1 1 100%; }
+}

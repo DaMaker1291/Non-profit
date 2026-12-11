@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#126b68">
+  <meta name="description" content="A short local review of one due skill in OpenMind School. No account and no signal needed.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OpenMind School">
+  <title>Review · OpenMind School</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./lesson.css">
+  <link rel="stylesheet" href="./school.css">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(window.localStorage.getItem("openmind:school:reader:v1") || "null");
+        var r = document.documentElement;
+        if (p && typeof p.size === "number" && p.size > 0) r.setAttribute("data-reader-size", String(Math.min(2, p.size)));
+        if (p && p.easy) r.setAttribute("data-reader-easy", "on");
+        if (p && p.oneIdea) r.setAttribute("data-one-idea", "on");
+      } catch (e) { /* the defaults are readable */ }
+    })();
+  </script>
+</head>
+<body class="review-page">
+  <a class="skip-link" href="#review-main" data-i18n="review.skip"></a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./">
+        OpenMind School
+        <small data-i18n="brand.homeSmall"></small>
+      </a>
+      <div class="header-actions">
+        <p class="save-note" id="connection-note" role="status" aria-live="polite" data-i18n="review.connection"></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page school-page" id="review-main" tabindex="-1">
+    <section class="reader-tools" id="reader-tools" aria-label="Reading tools"></section>
+    <p class="eyebrow" data-i18n="review.eyebrow"></p>
+    <h1 data-i18n="review.title"></h1>
+    <p class="lead" data-i18n="review.lead"></p>
+
+    <section class="review-shell" id="review-app" aria-live="polite" aria-busy="true">
+      <p class="eyebrow" data-i18n="review.loadingEyebrow"></p>
+      <p data-i18n="review.loadingBody"></p>
+    </section>
+
+    <p class="small muted" data-i18n="review.note"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p data-i18n="review.footer"></p>
+      <p class="small" data-i18n="review.version"></p>
+    </div>
+  </footer>
+
+  <script src="./content/en.js" defer></script>
+  <script src="./school-i18n.js" defer></script>
+  <script src="./school-a11y.js" defer></script>
+  <script src="./school-class.js" defer></script>
+  <script src="./school-review.js" defer></script>
+  <script src="./review.js" defer></script>
+</body>
+</html>

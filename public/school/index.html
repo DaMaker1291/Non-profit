@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#126b68">
+  <meta name="description" content="OpenMind School: offline lessons for one shared phone. No account. No signal needed after the first save.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OpenMind School">
+  <title>OpenMind School · offline lessons</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./lesson.css">
+  <link rel="stylesheet" href="./school.css">
+</head>
+<body>
+  <a class="skip-link" href="#school-main" data-i18n="common.skipLessons"></a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="./">
+        OpenMind School
+        <small data-i18n="brand.homeSmall"></small>
+      </a>
+      <div class="header-actions">
+        <p class="save-note" id="connection-note" role="status" aria-live="polite" data-i18n="home.connection"></p>
+        <a class="btn secondary small" href="./start.html" data-i18n="start.link"></a>
+        <button type="button" class="btn secondary small" id="install-app" hidden data-i18n="home.install"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page school-page" id="school-main" tabindex="-1">
+    <p class="eyebrow" data-i18n="home.eyebrow"></p>
+    <h1 data-i18n="home.title"></h1>
+    <p class="lead" data-i18n="home.lead"></p>
+
+    <section class="install-card card" aria-labelledby="install-title">
+      <div class="install-copy">
+        <p class="eyebrow" data-i18n="home.installEyebrow"></p>
+        <h2 id="install-title" data-i18n="home.installTitle"></h2>
+        <p id="install-note" data-i18n="home.installNote"></p>
+        <p class="small muted" data-i18n="home.installFallback"></p>
+      </div>
+      <div class="actions install-actions">
+        <button type="button" class="btn" id="save-all" data-i18n="home.saveAll"></button>
+      </div>
+    </section>
+
+    <section class="card review-card" id="review-card" aria-labelledby="review-title">
+      <div class="section-head">
+        <h2 id="review-title" data-i18n="home.reviewTitle"></h2>
+        <span class="badge" id="review-count" data-i18n="home.reviewCount"></span>
+      </div>
+      <p id="review-note" data-i18n="home.reviewNone"></p>
+      <ul class="review-list" id="review-list"></ul>
+      <div class="actions review-actions">
+        <a class="btn secondary small" id="review-start" href="#" hidden data-i18n="home.reviewNow"></a>
+      </div>
+      <p class="small muted" id="review-clock" hidden></p>
+    </section>
+
+    <section class="lessons-section" aria-labelledby="lessons-title">
+      <div class="section-head">
+        <h2 id="lessons-title" data-i18n="home.lessonsTitle"></h2>
+        <div class="section-tools">
+          <p class="small muted" id="lesson-count" role="status" aria-live="polite" data-i18n="home.loading"></p>
+          <a class="btn secondary small" href="./teacher/" id="teacher-link" data-i18n="home.teacher"></a>
+          <a class="btn secondary small" href="./placement.html" id="placement-link" data-i18n="home.placement"></a>
+        </div>
+      </div>
+      <p class="placement-note small" id="placement-note" hidden></p>
+      <div class="lesson-grid" id="lesson-list" aria-busy="true">
+        <div class="card soft">
+          <p class="eyebrow" data-i18n="home.loadingEyebrow"></p>
+          <p data-i18n="home.loadingBody"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-card card soft" aria-labelledby="how-title">
+      <p class="eyebrow" data-i18n="home.howEyebrow"></p>
+      <h2 id="how-title" data-i18n="home.howTitle"></h2>
+      <p data-i18n="home.howBody"></p>
+      <p class="small muted" data-i18n="home.howUpdate"></p>
+    </section>
+
+    <noscript>
+      <div class="error-card">
+        <p class="eyebrow" data-i18n="home.noJsEyebrow"></p>
+        <p data-i18n="home.noJsBody"></p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p data-i18n="home.footer"></p>
+      <p class="small" data-i18n="home.version"></p>
+    </div>
+  </footer>
+
+  <script src="./content/en.js" defer></script>
+  <script src="./school-i18n.js" defer></script>
+  <script src="./school-teacher.js" defer></script>
+  <script src="./school-class.js" defer></script>
+  <script src="./school-review.js" defer></script>
+  <script src="./school.js" defer></script>
+</body>
+</html>

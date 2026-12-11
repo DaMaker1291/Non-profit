@@ -44,23 +44,22 @@ export const PHYSICS_WAVES: AuthoredLesson = {
   ],
 
   priorKnowledge: {
-    conceptIds: [],
+    conceptIds: ["division"],
     check: [
       {
         id: "d1",
-        question:
-          "A child shakes one end of a rope up and down once. Describe what travels along the rope and what happens to the rope itself.",
+        question: "What does it mean to say that something oscillates?",
         answer:
-          "A pulse of disturbance travels along the rope, carrying energy, while each part of the rope moves up and down about its resting position rather than travelling along with the pulse.",
-        targets: ["waves-basics"],
+          "It moves back and forth about a resting position. If this is unfamiliar, the first explanation gives the rope example before the wave vocabulary is introduced.",
+        targets: [],
       },
       {
         id: "d2",
         question:
           "A car travels 120 m in 4 s. What is its speed, and what does the number mean?",
         answer:
-          "The speed is 30 m/s, which means the car covers 30 m every second if its speed is steady.",
-        targets: ["waves-basics"],
+          "The speed is 120 ÷ 4 = 30 m/s, which means the car covers 30 m every second if its speed is steady.",
+        targets: ["division"],
       },
     ],
   },
@@ -320,6 +319,31 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       marking: [
         "Identifies sound as a mechanical wave that needs a medium.",
         "Identifies light as an electromagnetic wave that does not need a medium.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A wave on a rope oscillates up and down while travelling horizontally. A sound wave's particles oscillate back and forth along the direction the sound travels. Classify each wave as transverse or longitudinal.",
+      modelAnswer: "Rope wave: transverse; sound wave: longitudinal",
+      marking: [
+        "Classifies the rope wave as transverse because its oscillation is perpendicular to travel.",
+        "Classifies the sound wave as longitudinal because its oscillation is parallel to travel.",
+      ],
+      check: { accepted: ["transverse and longitudinal", "rope transverse, sound longitudinal", "transverse, longitudinal"] },
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A sound wave in air travels at 340 m/s with a frequency of 170 Hz and a wavelength of 2.0 m. The source frequency is doubled to 340 Hz while the air temperature stays the same. State the new frequency, the new speed and the new wavelength, and explain why the speed does not double.",
+      modelAnswer:
+        "The new frequency is 340 Hz. The speed remains 340 m/s because the medium is unchanged; speed is set by the air, not by the source. Since v = fλ, the new wavelength is 340/340 = 1.0 m, so doubling the frequency halved the wavelength.",
+      marking: [
+        "States the new frequency as 340 Hz.",
+        "States that the speed remains 340 m/s because the medium is unchanged.",
+        "Calculates the new wavelength as 1.0 m and explains that wavelength halves when frequency doubles at constant speed.",
       ],
     },
   ],

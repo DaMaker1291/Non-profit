@@ -1,0 +1,80 @@
+{
+  "essentialDimensions": [
+    "accuracy",
+    "prerequisites",
+    "explanation",
+    "workedExamples",
+    "feedback",
+    "assessmentAlignment",
+    "stageAppropriateness"
+  ],
+  "rule": "Any hard failure or essential score below 2 => correction-required. All 17 dimensions at least 2 and no hard failure => ready-for-qualified-educator-review. Human and learner rungs require real records.",
+  "passRule": "The teachability gate passes when every concept has a full-content audit, no audit problem, no hard failure and no essential dimension below 2. A non-essential gap (for example, untested accessibility) leaves the lesson internally audited; it does not force a content correction.",
+  "pass": true,
+  "audited": 136,
+  "total": 136,
+  "missingAudits": [],
+  "auditProblems": [],
+  "statusCounts": {
+    "ready-for-qualified-educator-review": 119,
+    "internally-audited": 17
+  },
+  "correctionRequired": 0,
+  "readyForQualifiedEducatorReview": 119,
+  "educatorReviewed": 0,
+  "learnerTested": 0,
+  "totalHardFailures": 0,
+  "totalRequiredFixes": 184,
+  "bySubject": {
+    "maths": {
+      "concepts": 68,
+      "audited": 68,
+      "structurallyComplete": 68,
+      "correctionRequired": 0,
+      "internallyAudited": 12,
+      "readyForEducatorReview": 56,
+      "essentialFailures": 0,
+      "hardFailures": 0
+    },
+    "physics": {
+      "concepts": 18,
+      "audited": 18,
+      "structurallyComplete": 18,
+      "correctionRequired": 0,
+      "internallyAudited": 0,
+      "readyForEducatorReview": 18,
+      "essentialFailures": 0,
+      "hardFailures": 0
+    },
+    "chemistry": {
+      "concepts": 16,
+      "audited": 16,
+      "structurallyComplete": 16,
+      "correctionRequired": 0,
+      "internallyAudited": 0,
+      "readyForEducatorReview": 16,
+      "essentialFailures": 0,
+      "hardFailures": 0
+    },
+    "biology": {
+      "concepts": 16,
+      "audited": 16,
+      "structurallyComplete": 16,
+      "correctionRequired": 0,
+      "internallyAudited": 5,
+      "readyForEducatorReview": 11,
+      "essentialFailures": 0,
+      "hardFailures": 0
+    },
+    "computing": {
+      "concepts": 18,
+      "audited": 18,
+      "structurallyComplete": 18,
+      "correctionRequired": 0,
+      "internallyAudited": 0,
+      "readyForEducatorReview": 18,
+      "essentialFailures": 0,
+      "hardFailures": 0
+    }
+  }
+}

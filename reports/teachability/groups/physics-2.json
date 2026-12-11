@@ -1,0 +1,69 @@
+{
+  "group": "physics-2",
+  "subject": "physics",
+  "lessons": [
+    {
+      "conceptId": "electricity-circuits",
+      "title": "Circuits",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/electricity-circuits.md"
+    },
+    {
+      "conceptId": "magnetism",
+      "title": "Magnetism",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/magnetism.md"
+    },
+    {
+      "conceptId": "em-induction",
+      "title": "Electromagnetic induction",
+      "subject": "physics",
+      "stage": 3,
+      "dossier": "dossiers/em-induction.md"
+    },
+    {
+      "conceptId": "thermal-physics",
+      "title": "Thermal physics",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/thermal-physics.md"
+    },
+    {
+      "conceptId": "pressure-fluids",
+      "title": "Pressure & density",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/pressure-fluids.md"
+    },
+    {
+      "conceptId": "radioactivity",
+      "title": "Radioactivity",
+      "subject": "physics",
+      "stage": 3,
+      "dossier": "dossiers/radioactivity.md"
+    },
+    {
+      "conceptId": "astrophysics",
+      "title": "Space & astrophysics",
+      "subject": "physics",
+      "stage": 3,
+      "dossier": "dossiers/astrophysics.md"
+    },
+    {
+      "conceptId": "atoms-nucleus",
+      "title": "Atomic structure",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/atoms-nucleus.md"
+    },
+    {
+      "conceptId": "gravity-fields",
+      "title": "Gravity & orbits",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/gravity-fields.md"
+    }
+  ]
+}

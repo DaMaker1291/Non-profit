@@ -14,6 +14,25 @@ larger one is worth commissioning.
 
 ---
 
+## 0. Stage 0 — the first classroom cycle
+
+This protocol describes the later comparative study. It is **not** the first
+cycle. Do not use §2 to size, justify or report Stage 0.
+
+Stage 0 is one teacher, one class and one lesson. It has no control group and
+no random assignment. It asks whether the materials can be taught, whether the
+instruments can be marked, and what problems a real classroom exposes. The
+materials are in [pilot/README.md](./pilot/README.md), and the design is in
+[pilot/EVALUATION.md](./pilot/EVALUATION.md).
+
+Stage 0 comes first because a large trial before anyone has taught the lesson
+spends money learning that the instructions were unclear. A completed Stage 0
+produces descriptive evidence and a triaged issue list. It does not produce an
+effect estimate. §2 applies only after Stage 0 has run and its issues have been
+handled.
+
+---
+
 ## 1. The claim being tested
 
 > Learners who use OpenMind for one course, for one term, score higher on an
@@ -146,7 +165,7 @@ gap:
 
 | Clause | Where it stands | What closes it |
 |---|---|---|
-| no textbook, no subject teacher | 135 authored lessons; 21 concepts have an authored pilot plan; 0 teacher-reviewed | subject-review the lessons the pilot uses (start with the five-subject pack) |
+| no textbook, no subject teacher | 136 authored lessons; 21 concepts have an authored pilot plan; 0 teacher-reviewed | subject-review the lessons the pilot uses (start with the five-subject pack) |
 | **in the language they are taught in** | the mechanism exists (`lib/lesson-plans-intl.ts`); **two** complete machine translations exist (`place-value` in Spanish and French), neither human-reviewed | bilingual teachers to translate and review a whole course, recorded in the same field |
 | their own board's paper | 19 of 72 countries on a published shape, 53 of 67 blueprints cited | the boards of the pilot district, researched and cited |
 | gains measurably | no study yet | this protocol |
@@ -164,7 +183,8 @@ read. The minimum gate is:
    maths, physics, chemistry, biology and computing — and records a decision
    against the exact lesson version.
 2. The teacher reviews every lesson the pilot course will actually use, not
-   only the five representatives.
+   only the five representatives. For Stage 0 that is one lesson: `fractions`.
+   Its pack is [`docs/pilot/LESSON_PACK_fractions.md`](./pilot/LESSON_PACK_fractions.md).
 3. Only after those reviews are recorded does the learner pilot in §2 begin.
 4. The review pack contains content only: no learner names, no class data, no
    individual results. Reviewing it needs no pupil consent because it holds no

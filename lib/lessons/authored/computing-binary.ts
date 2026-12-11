@@ -331,13 +331,13 @@ print(format(value, "02X"))  # 9C`,
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "What is the denary value of the binary pattern 1100 1010?",
-      modelAnswer: "202",
+      prompt: "What is the denary value of the binary pattern 1001 0111?",
+      modelAnswer: "151",
       marking: [
-        "Uses the place values 128, 64, 8 and 2.",
-        "Adds the selected values to obtain 202, rather than treating the pattern as 1100 + 1010.",
+        "Uses the place values 128, 16, 4, 2 and 1.",
+        "Adds the selected values to obtain 151, rather than treating the pattern as 1001 + 0111.",
       ],
-      check: { accepted: ["202"] },
+      check: { accepted: ["151", "one hundred and fifty-one"] },
     },
     {
       id: "a3",
@@ -374,6 +374,19 @@ print(format(value, "02X"))  # 9C`,
         "Identifies that hex() does not pad and the slice removes only the 0x prefix.",
         "Explains that a one-nibble value therefore has only one digit.",
         "Uses format(value, '02X') or an equivalent two-digit zero-padded format.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "short-answer",
+      prompt:
+        "Add the two eight-bit patterns 0101 1100 and 0011 0110. Show the carry from the right nibble, give the final byte, and check the result in denary.",
+      modelAnswer:
+        "The right nibble is 1100 (12) + 0110 (6) = 18, which is 1 0010; write 0010 and carry 1 into the left nibble. The left nibble is 0101 (5) + 0011 (3) + 1 = 9, which is 1001. The result is 1001 0010. In denary, 92 + 54 = 146, and 128 + 16 + 2 = 146. No ninth bit was produced, so the result fits in one byte.",
+      marking: [
+        "Shows the carry of 1 from the right nibble to the left nibble.",
+        "Gives 1001 0010 as the eight-bit result.",
+        "Checks with 92 + 54 = 146 and 128 + 16 + 2 = 146.",
       ],
     },
   ],

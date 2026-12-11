@@ -83,7 +83,7 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
     {
       heading: "A group is a column of the same outer-shell count",
       paragraphs: [
-        "The group number of a main-group element is the number of electrons in its outer shell. Group 1 elements have one outer electron, group 7 have seven, and group 0 have a full outer shell. Elements in the same group behave similarly because the outer electrons are the ones involved in bonding, so a group is a set of elements with the same bonding toolkit.",
+        "For groups 1, 2, 6 and 7, the group number is the number of electrons in the outer shell. Group 1 elements have one outer electron and group 7 have seven. Group 0 is the exception: its atoms have a full outer shell (two electrons for helium, eight for the others), and the group number 0 is a label for that full-shell family, not a count of zero outer electrons. Elements in the same group behave similarly because the outer electrons are the ones involved in bonding, so a group is a set of elements with the same bonding toolkit.",
         "The period number is the number of occupied shells. Sodium, with the configuration 2,8,1, is in period 3 and group 1; chlorine, with 2,8,7, is in period 3 and group 7. Reading position from configuration, and configuration from position, is the skill the table is designed to support. A learner who can do both can work out where an unfamiliar element belongs.",
       ],
     },
@@ -286,14 +286,14 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why sodium and potassium both react with water, and why potassium reacts more vigorously. Refer to electron configuration in your answer.",
+        "Lithium and caesium are both in group 1. Predict which reacts more vigorously with water, and explain the trend using electron configuration, distance from the nucleus and shielding. Do not simply say that caesium is lower in the group.",
       modelAnswer:
-        "Both are in group 1, so both have one electron in their outer shell, which they lose to form a 1+ ion with a full shell below. That is why they react in the same way. Potassium's outer electron is in the fourth shell while sodium's is in the third, so potassium's outer electron is further from the nucleus and shielded by more inner electrons. The attraction is weaker, so less energy is needed to remove the electron, and potassium reacts more vigorously.",
+        "Caesium reacts more vigorously. Both atoms have one outer electron, so both react in the same way, but caesium's outer electron is in the sixth shell while lithium's is in the second. Caesium's outer electron is therefore much further from the nucleus and is shielded by more inner shells. The attraction between the nucleus and that electron is weaker, so less energy is needed to remove it. Caesium loses its outer electron more easily than lithium, so it reacts more vigorously. The trend is caused by distance and shielding, not by position on the page.",
       marking: [
-        "States that both have one outer electron because both are in group 1.",
-        "Connects the shared outer electron to the same type of reaction.",
-        "Compares the shells: potassium's outer electron is further from the nucleus.",
-        "Explains weaker attraction and easier electron loss as the cause of greater vigour.",
+        "Predicts that caesium reacts more vigorously than lithium.",
+        "States that both have one outer electron and therefore react in the same way.",
+        "Compares the outer-shell distance and the number of shielding shells.",
+        "Explains that weaker attraction makes the outer electron easier to remove, causing the greater vigour.",
       ],
     },
     {
@@ -310,16 +310,17 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
     },
     {
       id: "a3",
-      kind: "short-answer",
-      prompt: "An element has the electron configuration 2,8,7. Which group is it in?",
-      modelAnswer: "group 7",
+      kind: "constructed-response",
+      prompt:
+        "An element has the electron configuration 2,8,7. State its group and its period, and explain how each is read from the configuration.",
+      modelAnswer:
+        "The element is in group 7 and period 3. The group is read from the outer-shell electron count: the third shell contains 7 electrons, so the element is in group 7. The period is read from the number of occupied shells: the configuration uses three shells (2, 8 and 7), so the element is in period 3. The element is chlorine.",
       marking: [
-        "Answers group 7.",
-        "Gives the outer-shell count as the reason.",
+        "States group 7 from the 7 outer-shell electrons.",
+        "States period 3 from the three occupied shells.",
+        "Distinguishes the outer-shell count used for the group from the total number of occupied shells used for the period.",
+        "Does not count the total number of electrons (17) as the period.",
       ],
-      check: {
-        accepted: ["group 7", "7", "group VII", "VII", "group seven"],
-      },
     },
   ],
 
@@ -368,7 +369,7 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
 
   summary: [
     "The table is ordered by proton number; the repeating pattern comes from repeating outer-electron arrangements.",
-    "Group equals outer-shell electrons and period equals occupied shells, which is why position predicts chemistry.",
+    "For groups 1, 2, 6 and 7, group equals outer-shell electrons; group 0 is the full-shell exception. Period equals occupied shells. That is why position predicts chemistry.",
     "Group 1 reactivity increases down the group and group 7 reactivity decreases, both explained by distance and shielding.",
     "An ionic formula balances the electrons lost by the metal against those gained by the non-metal.",
   ],

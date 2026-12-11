@@ -360,12 +360,12 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A white solid is thought to be potassium sulfate. Describe a sequence of tests you would use to identify the metal ion and the anion. For each test, state the observation that would support the identification and one alternative that the test would rule out.",
+        "A white solid is thought to be potassium sulfate. Describe a sequence of tests you would use to identify the metal ion and the anion. For each test, state the observation that would support the identification and one alternative that the test makes less likely.",
       modelAnswer:
-        "A flame test on a clean wire gives a lilac flame, which supports potassium and rules out sodium, calcium and copper, whose colours are different. Potassium does not give a hydroxide precipitate, so sodium hydroxide is not useful for confirming it. To test the anion, dissolve the solid in water and add dilute hydrochloric acid; if no fizz is produced, carbonate is not the main source of a later precipitate. Add barium chloride to the acidic solution. A white precipitate that remains in the acid supports sulfate; it rules out carbonate, which would have produced carbon dioxide with the acid and would not leave barium carbonate after acidification. A blank and a known potassium sulfate sample make the comparison stronger.",
+        "A flame test on a clean nichrome or platinum wire gives a lilac flame, which supports potassium and makes sodium, calcium and copper less likely because their flame colours differ. It does not prove potassium in a mixture: sodium can mask a potassium colour, so a confirmatory test or a clean wire and a known comparison are still needed. Potassium does not give a hydroxide precipitate, so sodium hydroxide adds little for confirming it. To test the anion, dissolve the solid in water and add dilute hydrochloric acid; if no fizz is produced, carbonate is not the main source of a later precipitate. Add barium chloride to the acidic solution. A white precipitate that remains in the acid supports sulfate and makes carbonate less likely, because carbonate would have produced carbon dioxide with the acid and would not leave barium carbonate after acidification. A blank and a known potassium sulfate sample make the comparison stronger.",
       marking: [
-        "Uses a flame test and gives lilac as the observation for potassium.",
-        "States that the flame test identifies the metal ion, not the anion.",
+        "Uses a flame test and gives lilac as the observation that supports potassium.",
+        "States that the flame test supports the metal ion but does not prove it in a mixture, and names sodium masking or a confirmatory test.",
         "Acidifies before adding barium chloride and names a white precipitate as evidence for sulfate.",
         "Explains that acidification removes carbonate, which would otherwise give a false white precipitate.",
         "Includes a comparison or blank to control the conclusion rather than relying on one observation.",
@@ -407,6 +407,34 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
         "Explains that this creates a false positive with silver nitrate.",
         "Names dilute nitric acid as the correct acidification step.",
         "Explains that nitric acid removes carbonate without adding a halide.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Three solutions contain copper(II), iron(III) and aluminium ions respectively. Sodium hydroxide solution is added dropwise to each, then in excess. State the observation for each solution and identify the ion. Explain why the excess sodium hydroxide is needed and why a white precipitate alone is not enough to identify aluminium.",
+      modelAnswer:
+        "Copper(II) gives a blue gelatinous precipitate of copper(II) hydroxide, Cu(OH)₂, which does not dissolve in excess sodium hydroxide. Iron(III) gives a red-brown gelatinous precipitate of iron(III) hydroxide, Fe(OH)₃, which also does not dissolve in excess. Aluminium gives a white precipitate of aluminium hydroxide, Al(OH)₃, which dissolves in excess sodium hydroxide to give a colourless solution containing the aluminate ion, [Al(OH)₄]⁻. The excess is needed because several metal ions give a white precipitate at first; the amphoteric hydroxides met at this level — aluminium, zinc and lead — redissolve, while calcium and magnesium hydroxides do not. A white precipitate alone could be calcium, magnesium, zinc or lead as well as aluminium, so the excess-alkali result and a confirmatory test are required.",
+      marking: [
+        "Gives a blue precipitate for copper(II) and states that it is insoluble in excess sodium hydroxide.",
+        "Gives a red-brown precipitate for iron(III) and states that it is insoluble in excess.",
+        "Gives a white precipitate for aluminium that dissolves in excess to a colourless solution, and names the aluminate ion or the amphoteric behaviour.",
+        "Explains why excess is needed and why a white precipitate alone does not identify aluminium.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "A water sample may contain lead at a very low level. Explain how atomic absorption spectroscopy could be used to measure the lead content, why calibration standards and a blank are needed, and why this is stronger evidence than a flame test.",
+      modelAnswer:
+        "Atomic absorption spectroscopy vaporises the sample and passes light from a lead hollow-cathode lamp through the vapour. Lead atoms absorb light at a characteristic wavelength, and the absorbance increases with the number of lead atoms in the light path. The instrument is calibrated with solutions of known lead concentration, including a blank of the same acid or matrix with no added lead. A calibration graph of absorbance against concentration lets the sample's absorbance be converted into a concentration. The blank corrects for the solvent and reagents; the standards check that the response is linear over the working range. A flame test is only qualitative and can be masked by other metals; AAS gives a calibrated measurement of concentration and can detect much lower levels.",
+      marking: [
+        "Explains that lead atoms absorb light at a characteristic wavelength and that absorbance is related to concentration.",
+        "Describes calibration with known lead standards and a calibration graph, not just a single reading.",
+        "Explains the purpose of a blank and a matched matrix or reagents.",
+        "Contrasts the quantitative, low-detection measurement with the qualitative and maskable flame test.",
       ],
     },
   ],

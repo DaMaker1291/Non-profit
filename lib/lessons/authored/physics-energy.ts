@@ -45,23 +45,21 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
   ],
 
   priorKnowledge: {
-    conceptIds: [],
+    conceptIds: ["multiplication", "indices-intro"],
     check: [
       {
         id: "d1",
-        question:
-          "A force is measured in newtons and a distance in metres. What unit do you get when you multiply a force by a distance, and what kind of quantity is it?",
+        question: "Calculate 0.5 × 0.20 × 25, showing your working.",
         answer:
-          "The unit is the newton metre, which is the joule. A joule is a unit of energy, so multiplying a force by the distance moved in its direction counts energy transferred.",
-        targets: ["energy-conservation"],
+          "0.5 × 0.20 = 0.10, and 0.10 × 25 = 2.5. If decimal multiplication is difficult, practise multiplication before starting this lesson.",
+        targets: ["multiplication"],
       },
       {
         id: "d2",
-        question:
-          "A car doubles its speed from 10 m/s to 20 m/s. Does it have twice as much kinetic energy, more than twice, or less than twice? Explain your reasoning.",
+        question: "Calculate 5² and explain what the notation means.",
         answer:
-          "It has more than twice as much, because kinetic energy depends on the square of speed. Doubling the speed multiplies the kinetic energy by four, assuming the mass is unchanged.",
-        targets: ["energy-conservation"],
+          "5² means 5 × 5 = 25. The kinetic-energy formula squares the speed, so this operation is used in every KE calculation.",
+        targets: ["indices-intro"],
       },
     ],
   },
@@ -314,6 +312,18 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       check: {
         accepted: ["8 J", "8.0 J", "8J", "8.0J"],
       },
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A 4.0 kg box is lifted by 3.0 m. Taking g = 9.8 N/kg, calculate the gravitational potential energy gained, stating the unit.",
+      modelAnswer: "117.6 J",
+      marking: [
+        "Uses GPE = m × g × h.",
+        "Substitutes 4.0, 9.8 and 3.0 and gives 117.6 J with the unit.",
+      ],
+      check: { accepted: ["117.6 J", "117.6J", "118 J"] },
     },
     {
       id: "a3",

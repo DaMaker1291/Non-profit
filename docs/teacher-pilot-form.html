@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher pilot paper form · OpenMind School</title>
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #111; background: #fff; font: 10.5pt/1.4 Georgia, "Times New Roman", serif; }
+    h1 { font-size: 17pt; margin: 0 0 2mm; }
+    p { margin: 0 0 2mm; }
+    .head { border-bottom: 1.5pt solid #000; padding-bottom: 2mm; margin-bottom: 3mm; }
+    .row { display: flex; gap: 4mm; flex-wrap: wrap; margin: 0 0 2mm; }
+    .row span { flex: 1 1 40mm; border-bottom: 0.7pt solid #000; min-height: 6mm; }
+    .label { font-size: 9pt; text-transform: uppercase; letter-spacing: .04em; }
+    table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; }
+    th, td { border: 0.6pt solid #000; padding: 1.7mm 1.5mm; text-align: left; vertical-align: top; }
+    th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .03em; }
+    td.num { width: 14mm; text-align: center; }
+    .notes { border: 0.6pt solid #000; min-height: 34mm; padding: 2mm; }
+    .small { font-size: 8.5pt; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
+    .grid p { border-bottom: 0.5pt solid #000; min-height: 12mm; }
+    @media print { body { font-size: 10pt; } }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <h1>OpenMind School · teacher pilot form</h1>
+    <p class="small">One form per learner. No phone needed. Keep this sheet with the class folder.</p>
+  </div>
+  <div class="row"><span class="label">Teacher</span><span class="label">Date</span><span class="label">Class</span></div>
+  <div class="row"><span class="label">Learner</span><span class="label">Lesson</span><span class="label">Observer</span></div>
+
+  <p class="label">Pre test (before the lesson)</p>
+  <table>
+    <tr><th>Question</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>Score</th></tr>
+    <tr><td>Right (R) or wrong (W)</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+  </table>
+
+  <p class="label">Lesson and exit check</p>
+  <div class="grid">
+    <p>Exit check score: ______ / 6</p>
+    <p>Passed? Yes / No</p>
+    <p>Repair used:</p>
+    <p>Teacher notes:</p>
+  </div>
+
+  <p class="label">Post test (after the exit check)</p>
+  <table>
+    <tr><th>Question</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>Score</th></tr>
+    <tr><td>Right (R) or wrong (W)</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+  </table>
+
+  <p class="label">Gain</p>
+  <div class="row"><span>Pre ___ / 9</span><span>Post ___ / 9</span><span>Gain ___ items</span><span>2+ items? Yes / No</span></div>
+
+  <p class="label">Observer notes</p>
+  <div class="notes"></div>
+
+      <p class="small">The test has 9 items. Its measurement error has not been measured yet. A gain of 2 items (about 22 points) or more is above a practical 2-item rule; one item is inside the noise. This is not a confidence interval. Do not claim the lesson caused the gain: there is no control group, the test is new and not independently checked, and gains may come from the teacher or practice on the same questions.</p>
+</body>
+</html>

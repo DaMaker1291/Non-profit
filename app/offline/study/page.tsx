@@ -11,7 +11,8 @@
 // synced; a queued answer is never called recorded; and only a server response
 // that accepted (or de-duplicated) the event earns the synced state.
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import OfflineAuthoredAssessment from "@/components/offline-authored-assessment";
 import { loadLocalProfileId, loadLocalProfileSecret, signOut } from "@/lib/client";
 import { EVIDENCE_DOOR, offlinePack, offlinePackList } from "@/lib/api/client";
@@ -29,13 +30,28 @@ import {
   type OfflinePack,
 } from "@/lib/offline-pack";
 import { enqueueAnswer, flushQueue, postAnswer, queueSummary, setSyncScope } from "@/lib/sync-queue";
-import { offlineAssessmentEvent, type OfflineMark } from "@/lib/offline-assessment";
+import { offlineAssessmentEvent, offlinePackProgress, type OfflineMark } from "@/lib/offline-assessment";
 import type { AssessmentItem } from "@/lib/lesson-contract";
 import type { Question } from "@/lib/types";
 
 interface ListedConcept { id: string; title: string; subject: string | null; review: string; bytes?: number }
 
+/**
+ * `useSearchParams` must sit inside a Suspense boundary or Next cannot prerender
+ * this route. The query is what selects the downloaded pack, so it cannot be
+ * dropped: a completion link that changes `?concept=` must reach the new pack.
+ */
 export default function OfflineStudyPage() {
+  return (
+    <Suspense fallback={<main className="container narrow page" style={{ paddingTop: 40 }}><p className="lead">Loading the offline lesson…</p></main>}>
+      <OfflineStudy />
+    </Suspense>
+  );
+}
+
+function OfflineStudy() {
+  const params = useSearchParams();
+  const routeConcept = params.get("concept") ?? "";
   const [learnerId, setLearnerId] = useState<string | null>(null);
   const [secret, setSecret] = useState<string | null>(null);
   const [conceptId, setConceptId] = useState("");
@@ -53,6 +69,13 @@ export default function OfflineStudyPage() {
   const answered = useMemo(() => Object.values(draft?.answers ?? {}), [draft]);
   const allSynced = answered.length > 0 && answered.every((a) => a.status === "synced");
   const anyQueued = answered.some((a) => a.status === "queued");
+  // WHAT THE LEARNER HAS FINISHED, AND WHAT COMES NEXT. The completion panel is
+  // derived from the pack and the saved draft; it is not a stored flag that can
+  // say "done" after a partial save. A pack with no activities is not complete.
+  const progress = useMemo(() => offlinePackProgress(pack, draft), [pack, draft]);
+  const nextPack = learnerId && pack
+    ? localOfflinePacks(learnerId).find((candidate) => candidate.conceptId !== pack.conceptId) ?? null
+    : null;
 
   const refreshQueue = useCallback(() => {
     const q = queueSummary();
@@ -107,17 +130,7 @@ export default function OfflineStudyPage() {
     setOnline(navigator.onLine);
     setPending(queueSummary().pending);
     setRefused(queueSummary().refused);
-    const q = new URLSearchParams(window.location.search).get("concept") ?? "";
-    setConceptId(q);
     if (!id) return;
-    setPack(q ? loadOfflinePack(id, q) : null);
-    setDraft(q ? loadOfflineDraft(id, q) : null);
-    if (q && !loadOfflinePack(id, q)) {
-      // A pack the learner downloaded earlier may be in the list; selecting it
-      // is the same path as a direct link.
-      const local = localOfflinePacks(id).find((p) => p.conceptId === q);
-      if (local) setPack(local);
-    }
     void offlinePackList(id, s)
       .then((j) => { if (Array.isArray(j.concepts)) setConcepts(j.concepts); })
       .catch(() => { /* offline: local packs still work */ });
@@ -131,6 +144,53 @@ export default function OfflineStudyPage() {
       window.removeEventListener("offline", off);
     };
   }, [refreshQueue, sync]);
+
+  /**
+   * THE QUERY OWNS THE PACK. Without this effect a completion link changed the
+   * address but left the previous pack and its completion panel on screen: the
+   * learner's next action was a dead end. It also clears the pack for
+   * `/offline/study` so "Choose another lesson" reaches the picker.
+   */
+  useEffect(() => {
+    setConceptId(routeConcept);
+    if (!learnerId || !routeConcept) {
+      setPack(null);
+      setDraft(null);
+      return;
+    }
+    const local = loadOfflinePack(learnerId, routeConcept)
+      ?? localOfflinePacks(learnerId).find((p) => p.conceptId === routeConcept)
+      ?? null;
+    setPack(local);
+    setDraft(local ? loadOfflineDraft(learnerId, routeConcept) : null);
+    setMessage("");
+    setError("");
+  }, [learnerId, routeConcept]);
+
+  /** Switch packs from the local store, without a route fetch. A Next link to a
+   *  query-string page asks the router for a payload the offline cache may not
+   *  hold; that is how a next-lesson action left the lesson and landed on the
+   *  offline plan. The pack is already on this device, so open it here. */
+  const openPack = (candidate: OfflinePack) => {
+    if (!learnerId) return;
+    setPack(candidate);
+    setDraft(loadOfflineDraft(learnerId, candidate.conceptId));
+    setConceptId(candidate.conceptId);
+    setMessage("");
+    setError("");
+    window.history.replaceState(null, "", `/offline/study?concept=${encodeURIComponent(candidate.conceptId)}`);
+    window.scrollTo(0, 0);
+  };
+
+  const chooseAnother = () => {
+    setPack(null);
+    setDraft(null);
+    setConceptId("");
+    setMessage("");
+    setError("");
+    window.history.replaceState(null, "", "/offline/study");
+    window.scrollTo(0, 0);
+  };
 
   const download = async (id: string) => {
     if (!learnerId) return;
@@ -343,6 +403,14 @@ export default function OfflineStudyPage() {
     <main className="container narrow page" style={{ paddingTop: 36 }} data-offline-study>
       <p className="eyebrow">Offline lesson · {pack.title}</p>
       <h1>{pack.title}</h1>
+      {/* A LIVE REGION THAT EXISTS BEFORE THE RESULT. Mounting a status region
+          at the same moment as its message is not reliably announced; this one
+          is present from the first lesson render and only its text changes. */}
+      <p className="visually-hidden" role="status" aria-live="polite" data-offline-live>
+        {progress.complete
+          ? `Lesson complete: ${pack.title}. ${progress.correct} of ${progress.total} activities fully correct.`
+          : ""}
+      </p>
       <p className="small muted">{pack.review.replace(/-/g, " ")} · {pack.rights.basis} ({pack.rights.licence})</p>
       <p className="small muted" data-pack-language={pack.language}>
         Teaching: {pack.language.toUpperCase()}
@@ -356,6 +424,12 @@ export default function OfflineStudyPage() {
           This is a partial translation. The teaching is in {pack.language.toUpperCase()}
           {pack.questionsTranslated === false ? " and the marked questions are in English" : ""}.
           It is labelled partial rather than presented as a complete translation.
+        </p>
+      )}
+      {progress.total > 0 && (
+        <p className="small muted" data-offline-progress>
+          {progress.answered} of {progress.total} activities answered
+          {progress.complete ? " · all done" : ""}
         </p>
       )}
 
@@ -388,7 +462,7 @@ export default function OfflineStudyPage() {
       {message && <p className="small" role="status">{message}</p>}
       {error && <p className="small" role="alert" style={{ color: "var(--margin-red)" }}>{error}</p>}
 
-      <section className="card" style={{ marginTop: 16 }}>
+      <section id="offline-teaching" className="card" style={{ marginTop: 16 }}>
         <p className="eyebrow">What this builds</p>
         <p><b>{pack.plan.objective}</b></p>
         <p>{pack.plan.intuition}</p>
@@ -434,19 +508,71 @@ export default function OfflineStudyPage() {
                   >{c}</button>
                 ))}
               </div>
+              {/* THE VERDICT IS ANNOUNCED FROM A REGION THAT ALREADY EXISTS. A
+                  status box mounted with its first message is not reliably read. */}
+              <p className="visually-hidden" role="status" aria-live="polite" data-offline-feedback-live>
+                {a
+                  ? `${a.correct ? "Correct." : "Not yet."} ${a.correct ? "How this works: " : "Why not: "}${q.explanation}`
+                  : ""}
+              </p>
               {a && (
                 <div className="note" style={{ marginTop: 8 }} data-offline-answer-status={a.status}>
                   <b>{a.correct ? "✓ Correct" : "Not yet"}</b>{" "}
                   <span className="small">
                     {a.status === "synced" ? "Synced — recorded on the server." : a.status === "refused" ? "Refused by the server; not recorded." : "Local only — saved on this device, not yet confirmed by the server."}
                   </span>
-                  {!a.correct && <p className="small" style={{ margin: "4px 0 0" }}>{q.explanation}</p>}
+                  {/* A CORRECT CHOICE STILL NEEDS THE REASON. "How this works" stays
+                      true even when the explanation also contrasts the wrong options. */}
+                  <p className="small" style={{ margin: "4px 0 0" }}>
+                    <b>{a.correct ? "How this works: " : "Why not: "}</b>{q.explanation}
+                  </p>
                 </div>
               )}
             </div>
           );
         })}
       </section>
+
+      {progress.complete && (
+        <section
+          className="card primary"
+          style={{ marginTop: 20 }}
+          data-offline-complete
+          aria-label={`Lesson complete: ${pack.title}`}
+        >
+          <p className="eyebrow" style={{ margin: 0 }}>Lesson complete</p>
+          <h2 className="next-title" style={{ margin: "8px 0 4px" }}>{pack.title}</h2>
+          <p className="small" style={{ margin: "0 0 4px" }}>
+            <b>{progress.correct} of {progress.total}</b> activities fully correct
+            {progress.assessmentItems > 0 && progress.marksAvailable > 0
+              ? <> · <b>{progress.marksAwarded}/{progress.marksAvailable}</b> marks on the marked work</>
+              : null}.
+          </p>
+          <p className="small muted" style={{ margin: "0 0 10px" }}>
+            {allSynced
+              ? "Your work is saved on this device and has been recorded by OpenMind."
+              : pending > 0
+                ? "Your work is saved on this device. It will sync when the connection returns."
+                : "Your work is saved on this device."}
+          </p>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+            {nextPack ? (
+              <button type="button" className="btn" onClick={() => openPack(nextPack)}>
+                Another downloaded lesson: {nextPack.title} →
+              </button>
+            ) : (
+              <button type="button" className="btn" onClick={chooseAnother}>Choose another lesson →</button>
+            )}
+            <a className="btn ghost small" href="#offline-teaching">Revisit the explanation</a>
+            {progress.assessmentItems > 0 && (
+              <a className="btn ghost small" href="#offline-assessment">Review the marked work</a>
+            )}
+          </div>
+          <p className="small muted" style={{ margin: "10px 0 0" }}>
+            Come back to this lesson after a few days and explain the idea again. That is how you check it stayed.
+          </p>
+        </section>
+      )}
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
         {online && (pending > 0 || anyQueued) && (

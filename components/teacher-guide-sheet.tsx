@@ -1,8 +1,23 @@
 import type { TeacherGuide } from "@/lib/teacher-guide";
+import {
+  RESOURCE_TYPE_LABEL,
+  type LessonResourceSet,
+} from "@/lib/resource-set";
 
 /** The teacher's run sheet. Contains prompts and teaching notes, but no
- *  assessment model answers: those stay in the separate authenticated key. */
-export function TeacherGuideSheet({ guide }: { guide: TeacherGuide }) {
+ *  assessment model answers: those stay in the separate authenticated key.
+ *
+ * The optional resource set is the same record the digital lesson renders. A
+ * teacher who prints the guide should not have to go back online to find the
+ * second explanation, the research note or the official curriculum heading the
+ * lesson was planned against. */
+export function TeacherGuideSheet({
+  guide,
+  resources,
+}: {
+  guide: TeacherGuide;
+  resources?: LessonResourceSet;
+}) {
   return (
     <div className="print-sheet teacher-guide">
       <header className="print-header">
@@ -151,6 +166,67 @@ export function TeacherGuideSheet({ guide }: { guide: TeacherGuide }) {
         <section className="print-break-avoid">
           <h2>Close the lesson</h2>
           <ul>{guide.summary.map((s, i) => <li key={i}>{s}</li>)}</ul>
+        </section>
+      ) : null}
+
+      {resources ? (
+        <section>
+          <h2>Resources and provenance</h2>
+          <p className="print-small">
+            The digital lesson carries the same set. External items are link-only: OpenMind does not host,
+            copy or embed them. Research is cited as reference only. Curriculum documents are cited by
+            heading, not reproduced. Nothing below is required to teach the lesson.
+          </p>
+          {resources.researchNote ? (
+            <div className="print-block print-break-avoid">
+              <h3>Why this lesson teaches it this way</h3>
+              <p>{resources.researchNote.decision}</p>
+              <p className="print-small">
+                Research note: {resources.researchNote.educatorReview === "reviewed" ? "recorded as educator-reviewed in the dossier" : "no educator review recorded"}.
+                {" "}Next research step: {resources.researchNote.nextStep}
+              </p>
+            </div>
+          ) : null}
+          {(() => {
+            const listed = resources.resources.filter(
+              (resource) => resource.external || resource.origin === "openmind-assessment",
+            );
+            if (listed.length === 0) return null;
+            return (
+              <table className="guide-table">
+                <thead>
+                  <tr><th>Type</th><th>Resource</th><th>Publisher and rights</th><th>Source</th></tr>
+                </thead>
+                <tbody>
+                  {listed.map((resource) => (
+                    <tr key={resource.id}>
+                      <td>{RESOURCE_TYPE_LABEL[resource.type]}</td>
+                      <td>
+                        <strong>{resource.title}</strong>
+                        <br /><span className="print-small">{resource.description}</span>
+                      </td>
+                      <td>
+                        {resource.publisher}
+                        <br /><span className="print-small">{resource.rights.permissions} · {resource.rights.licence}</span>
+                      </td>
+                      <td>
+                        <span className="print-small" style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}>
+                          {resource.url}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            );
+          })()}
+          {resources.gaps.length > 0 ? (
+            <div className="print-block print-break-avoid">
+              <h3>Not recorded for this concept</h3>
+              <ul className="print-small">{resources.gaps.map((gap) => <li key={gap}>{gap}</li>)}</ul>
+              <p className="print-small">A missing type is left out rather than replaced with a general link.</p>
+            </div>
+          ) : null}
         </section>
       ) : null}
 

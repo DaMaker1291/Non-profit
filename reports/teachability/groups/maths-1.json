@@ -1,0 +1,90 @@
+{
+  "group": "maths-1",
+  "subject": "maths",
+  "lessons": [
+    {
+      "conceptId": "place-value",
+      "title": "Place value",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/place-value.md"
+    },
+    {
+      "conceptId": "addition",
+      "title": "Addition",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/addition.md"
+    },
+    {
+      "conceptId": "subtraction",
+      "title": "Subtraction",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/subtraction.md"
+    },
+    {
+      "conceptId": "multiplication",
+      "title": "Multiplication",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/multiplication.md"
+    },
+    {
+      "conceptId": "division",
+      "title": "Division",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/division.md"
+    },
+    {
+      "conceptId": "negatives",
+      "title": "Negative numbers",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/negatives.md"
+    },
+    {
+      "conceptId": "fractions",
+      "title": "Fractions",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/fractions.md"
+    },
+    {
+      "conceptId": "fraction-ops",
+      "title": "Fraction arithmetic",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/fraction-ops.md"
+    },
+    {
+      "conceptId": "factors-primes",
+      "title": "Factors, multiples & primes",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/factors-primes.md"
+    },
+    {
+      "conceptId": "decimals",
+      "title": "Decimals",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/decimals.md"
+    },
+    {
+      "conceptId": "percentages",
+      "title": "Percentages",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/percentages.md"
+    },
+    {
+      "conceptId": "ratio",
+      "title": "Ratio",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/ratio.md"
+    }
+  ]
+}

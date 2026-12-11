@@ -1,0 +1,539 @@
+{
+  "group": "chemistry-2",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Fresh full-dossier read after remediation; all equations, formulae, units and atom/charge balances rechecked; simulated first-time learner with the declared prerequisites; prior hard failures resolved individually. No teacher review, learner trial, assistive-technology test or learning outcome is claimed.",
+  "lessons": [
+    {
+      "conceptId": "equations-stoich",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who can rearrange a simple equation and knows that atoms are rearranged in a reaction, but has not yet used the mole ratio.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked CH₄ + 2O₂ → CO₂ + 2H₂O and C₃H₈ + 5O₂ → 3CO₂ + 4H₂O atom by atom; 4.4 g propane → 0.1 mol → 0.4 mol water → 7.2 g; 8.8 g propane → 0.2 mol → 0.6 mol CO₂ → 26.4 g; t1 2CH₄ + 3O₂ → 2CO + 4H₂O is balanced. All stated answers are correct.",
+        "objectives": "Three measurable objectives name balancing with coefficients, reading the mole ratio, and calculating a product mass, each with a concrete evidence statement.",
+        "prerequisites": "d1/d2 check atom conservation and a one-step equation; the mole and relative formula mass are introduced and worked, but decimal division is assumed rather than checked, so a weaker learner may still stall at 4.4 ÷ 44.",
+        "explanation": "The section 'Coefficients change the amount; subscripts change the substance' explains conservation and why H₂O₂ is a different substance; the three-step mass–mole bridge is developed rather than listed.",
+        "depth": "Connects conservation, coefficients, the mole ratio and the mass–mole bridge; limiting reagent is outside the stated objectives.",
+        "workedExamples": "w1 balances carbon, hydrogen and oxygen in a reasoned order; w2 explains why multiplying 4.4 g by four would be wrong because the ratio is in moles.",
+        "guidedPractice": "p1–p3 cover balancing, a mole-ratio question and a mass calculation, with hints that move one step and feedback that names the exact error.",
+        "independentPractice": "a1 and a2 are sound, but a2 repeats w2's mass-to-moles-to-ratio-to-mass structure with doubled values; no scored item uses an unfamiliar reaction.",
+        "feedback": "Feedback is subject-specific: p2 says 'you multiplied by the coefficient instead of using the ratio', and p3 names adding oxygen mass as the slip.",
+        "misconceptions": "m1 subscript editing, m2 molecule counting and m3 coefficient-as-mass each state the belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "a1 tests the subscript/coefficient objective and a2 tests the mass calculation; objective 2's mole ratio is used inside a2 but is not separately elicited, so alignment is adequate rather than strong.",
+        "transfer": "t1 demands a new balanced equation for incomplete combustion and explains the changed product through oxygen supply; the answer conserves C, H and O.",
+        "retrieval": "x1–x3 are spaced; x2 asks why coefficients are not a mass ratio and x3 applies the method to magnesium.",
+        "stageAppropriateness": "GCSE quantitative chemistry; the mole is introduced through the mass/Ar bridge, and the propane example is at the right level.",
+        "accessibility": "Declares screen-reader, low-vision, dyslexia and colour-vision alternatives, including formulas read element by element; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, diagnostic answers, worked answers and misconceptions are usable, but the lesson record gives no suggested sequence or questions to ask.",
+        "offline": "The core teaching, examples and assessment are local text and symbols; no external site, video or model is required."
+      },
+      "priorStatus": "ready-for-qualified-educator-review",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "Conservation is taught as the reason an equation works, not as a balancing trick.",
+        "Every worked step says why the move is allowed, and the coefficient-as-mass misconception is confronted with units."
+      ],
+      "defects": [
+        "a2 repeats the worked example's structure with doubled numbers.",
+        "Decimal division is assumed but not checked."
+      ],
+      "requiredFixes": [
+        "Add one scored item using a different reaction and a non-integer mole amount, so the learner must select the ratio rather than recall w2.",
+        "Add a short prerequisite check for decimal division or a route to practise it."
+      ],
+      "noviceWalkthrough": "A first-time learner follows the methane particle picture and the propane balancing order, then sees why 4.4 g cannot simply be multiplied by four. The first likely loss is a learner who cannot divide 4.4 by 44; the lesson names no bridge. The assessment then repeats the worked example closely enough that a correct answer may be recall rather than independent transfer.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "rates-reaction",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who knows that reactions release or absorb energy and is beginning collision theory and rate measurement.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 72 cm³ ÷ 180 s = 0.40 cm³/s, 0.080 ÷ 20.0 = 0.0040 g/s, 40 ÷ 60 = 0.67 and 40 ÷ 15 = 2.7 cm³/s, and 80 ÷ 90 = 0.89 cm³/s. The corrected paragraph now states that temperature changes both rate and Kc, concentration and pressure change position but not Kc at constant temperature, and surface area changes only the rate; that is correct.",
+        "objectives": "Four measurable objectives cover rate calculation, collision theory, catalysts and rate graphs, each with an observable evidence statement.",
+        "prerequisites": "d1/d2 check activation energy and collision energy from energy conservation; unit conversion and division are used but not checked, though they are lower-stage arithmetic.",
+        "explanation": "The collision-frequency/successful-fraction explanation is strong, and the temperature paragraph now separates rate, position and Kc instead of teaching a false contrast.",
+        "depth": "Covers mean and initial rate, collision theory, surface area, temperature, catalysts, reversible equilibrium and graph gradients; the depth is appropriate and substantial.",
+        "workedExamples": "w1 and w2 carry units through every step and explain why the initial rate is higher and why the final volume can be the same.",
+        "guidedPractice": "p1–p3 include unit conversion, falling concentration and catalyst reasoning, with feedback that names the exact missing move.",
+        "independentPractice": "a1–a5 include calculation, a new mass-loss planning item, catalyst explanation, experimental design and graph interpretation; a1 is still close to w1 with different numbers, so the set is not fully independent.",
+        "feedback": "The incorrect feedback is specific: '3.0 minutes is 180 seconds, not 3 seconds' and 'the volume must be divided by the time'.",
+        "misconceptions": "m1 catalyst/yield, m2 particles expanding, m3 rate/amount and m4 powder/activation energy each explain the wrong belief and give a contrast.",
+        "assessmentAlignment": "a1–a2 test rate calculation and method, a3 tests catalysts, a4 tests concentration and experimental control, and a5 tests graph reading; the temperature and surface-area parts of objective 2 are not directly scored, so alignment is adequate rather than complete.",
+        "transfer": "t1 moves from gas volume to light intensity and from room temperature to a freezer, requiring the same rate and collision reasoning without a new reaction.",
+        "retrieval": "x1–x3 are spaced and cover collision conditions, rate calculation and catalyst/equilibrium.",
+        "stageAppropriateness": "GCSE rates; the graphs, units and catalyst/equilibrium distinction fit the declared stage, although the 1,136-word explanation is long for one sitting.",
+        "accessibility": "Declares screen-reader, colour-vision, dyslexia and motor alternatives, including graph descriptions and numbered rate lines; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson has objectives, answers and misconceptions, but no suggested structure or questions, and its length needs a plan.",
+        "offline": "All teaching, graphs and assessments are local; no external video or simulation is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Core accuracy: temperature was said to change the equilibrium position while concentration, pressure and surface area only changed how quickly equilibrium was reached.",
+          "resolved": true,
+          "evidence": "The current paragraph says: 'Temperature changes the rate and, in a reversible reaction, the equilibrium position... temperature is also the only one of these levers that changes Kc. Concentration and pressure change the position by changing the reaction quotient, but at constant temperature they do not change Kc. Surface area changes only the rate.'"
+        },
+        {
+          "failure": "Explanation quality: the old paragraph gave two incompatible rules and contradicted p3/m2.",
+          "resolved": true,
+          "evidence": "The revised paragraph and summary now distinguish rate, position and Kc; p3's equal-gas pressure case and m1's catalyst/yield contrast no longer conflict with the temperature section."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "Collision theory is separated into collision frequency and the fraction with enough energy, which makes the four levers one idea.",
+        "The rate graph is taught as a gradient and a plateau, not as a picture to memorise."
+      ],
+      "defects": [
+        "The temperature and surface-area parts of objective 2 are not directly scored.",
+        "a1 is still a near transfer of w1 with different numbers."
+      ],
+      "requiredFixes": [
+        "Add a scored collision-theory item for temperature or surface area, with the collision-frequency reason."
+      ],
+      "noviceWalkthrough": "The gas-volume rate and the powder/chip comparison are followable. The corrected temperature paragraph now agrees with p3 and m2, so the learner no longer meets two incompatible rules. The remaining assessment gap is that temperature and surface area are taught but not directly elicited.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "energy-changes",
+      "subject": "chemistry",
+      "stage": 3,
+      "intendedLearner": "A GCSE learner who knows reaction rates and energy conservation and is learning bond enthalpies, calorimetry and reaction profiles.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked H₂ + Cl₂: 436 + 243 = 679, 2 × 432 = 864, ΔH = −185 kJ/mol; N₂ + 3H₂: 945 + 3 × 436 = 2253, 6 × 391 = 2346, ΔH = −93; 100 × 4.18 × 6.8 = 2842.4 J and ÷ 0.0500 = −56.8 kJ/mol; H₂ + Br₂ = 629 − 732 = −103 kJ/mol; all stated arithmetic and signs are correct.",
+        "objectives": "Four measurable objectives cover exothermic/endothermic classification, bond-enthalpy calculation, calorimetry and reaction profiles.",
+        "prerequisites": "d1/d2 check rates and energy conservation; the lesson introduces bond enthalpies and calorimetry, but unit conversion and division by moles are assumed rather than checked.",
+        "explanation": "The distinction between the system's ΔH and the thermometer's reading is explained directly: 'An exothermic reaction has a negative ΔH but makes the solution warmer'.",
+        "depth": "Connects bond breaking/making, average bond enthalpies, q = mcΔT, molar scaling and the reaction profile; the treatment is strong for GCSE.",
+        "workedExamples": "w1 explains the bond ledger step by step; w2 converts joules to kilojoules, divides by moles and chooses the sign from the temperature change.",
+        "guidedPractice": "p1–p3 cover bond enthalpies, calorimetry and a profile; each hint moves one step and the feedback names the exact error.",
+        "independentPractice": "a1–a4 include bond enthalpy, q, catalyst and a full calorimetry plan; a2 asks only for q, not the per-mole value, so one objective is only partially assessed.",
+        "feedback": "Feedback is specific: 'Ea is the climb from the reactants to the peak, not the peak's height above zero', and the incorrect calorimetry feedback names the missing division by moles.",
+        "misconceptions": "m1 breaking bonds releasing energy, m2 positive ΔH for a warming mixture, and m3 q as ΔH per mole each state the belief, why it fails and a contrast.",
+        "assessmentAlignment": "a1 tests bond enthalpy, a3 tests the catalyst/profile distinction, and a4 tests the full calorimetry sequence; a2 tests q but not the per-mole conversion, so objective 3 is covered mainly by a4.",
+        "transfer": "t1 applies the system/surroundings accounting to ammonium nitrate dissolving, a physical change rather than a reaction.",
+        "retrieval": "x1–x3 are spaced and cover bond breaking/making, q and the difference between Ea and ΔH.",
+        "stageAppropriateness": "GCSE energy changes; bond enthalpies and calorimetry are appropriate, and the profile is kept schematic without claiming a mechanism.",
+        "accessibility": "Declares screen-reader, colour-vision, dyslexia and motor alternatives, including the profile as ordered levels and heights; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but no lesson structure, teacher questions or differentiation notes are supplied.",
+        "offline": "All teaching and calculations are local; no external data or simulation is required."
+      },
+      "priorStatus": "ready-for-qualified-educator-review",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The system/surroundings sign convention is taught against the thermometer's opposite reading.",
+        "The bond ledger, q = mcΔT and the reaction profile are connected rather than taught as three separate rules."
+      ],
+      "defects": [
+        "a2 tests q but not the per-mole enthalpy or its sign.",
+        "p2's 6.5 °C rise gives −27.2 kJ/mol, far below the usual neutralisation value; it is arithmetically correct but not labelled as hypothetical or heat-loss affected."
+      ],
+      "requiredFixes": [
+        "Add a scored item that converts q for a stated number of moles into ΔH, with the sign.",
+        "Label the neutralisation data as illustrative or heat-loss-affected, or use a temperature rise consistent with the reaction."
+      ],
+      "noviceWalkthrough": "The hand-warmer/cold-pack hook makes the sign convention concrete, and w2 shows why q alone is not ΔH per mole. A learner can follow the whole sequence; the first weakness is the assessment, where q can be answered without choosing the sign or dividing by moles.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "acids-bases",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who knows ionic compounds and is learning proton transfer, pH, neutralisation and strong versus weak acids.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O, 2HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2H₂O, pH 2 diluted 100-fold → pH 4, and the 10-fold case pH 2 → 3; d3's Ca(NO₃)₂ is correct; a4's ammonia/NaOH/CaCO₃ classification and a5's balanced/ionic equations and spectator ions are correct.",
+        "objectives": "Three measurable objectives cover proton transfer and the base/alkali distinction, logarithmic pH, and salt prediction with strong-versus-concentrated evidence.",
+        "prerequisites": "d1/d2 check formulas and ionic conduction; d3 now checks formula writing from Ca²⁺ and NO₃⁻ charges, closing the main assumed prerequisite.",
+        "explanation": "'An acid is a proton donor... a base is a proton acceptor' is developed through ammonia and carbonate; pH is explained as a logarithmic count rather than a colour.",
+        "depth": "Connects proton transfer, pH, neutralisation, salt families, ionic equations and the strong/concentrated distinction; strong for the stage.",
+        "workedExamples": "w1 derives the balanced and ionic equations from the ions; w2 converts pH 2 through a 100-fold dilution and explains why the answer is not pH 200 or 7.",
+        "guidedPractice": "p1–p3 cover ammonia classification, a calcium hydroxide equation and a tenfold dilution, with feedback that names the exact misconception.",
+        "independentPractice": "a1–a5 cover strong versus concentrated, dilution, salt naming, acid/base/alkali classification and a full balanced/ionic equation; the set is substantial, though a3 remains a one-line recall item.",
+        "feedback": "Feedback is specific: 'The absence of OH in NH₃ does not stop it being a base' and the dilution feedback distinguishes concentration from the pH number.",
+        "misconceptions": "m1 strength/concentration, m2 linear pH and m3 OH-only bases/neutral solutions each explain the belief and give a contrast.",
+        "assessmentAlignment": "a1 tests strength versus concentration, a2 dilution, a3 salt naming, a4 classification by proton transfer, and a5 the balanced/ionic equation with spectator ions; all three objectives now have scored evidence.",
+        "transfer": "t1 applies dilution versus limestone neutralisation to a lake, including the carbonate proton-transfer equation and the risk of overshooting pH.",
+        "retrieval": "x1–x3 are spaced and cover definitions, the pH factor and the conductivity evidence.",
+        "stageAppropriateness": "GCSE acids and bases; the proton-transfer definition and logarithmic pH are appropriately challenging, with the strong/concentrated distinction clearly staged.",
+        "accessibility": "Declares screen-reader, colour-vision, dyslexia and motor alternatives, including formulas read with charges; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but no suggested sequence, questions or differentiation notes are supplied.",
+        "offline": "All teaching and assessment are local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 1 (classify an acid, base and alkali by proton transfer) and objective 3 (write a balanced equation and identify spectator ions) had no scored item.",
+          "resolved": true,
+          "evidence": "a4 now requires classification of ammonia, sodium hydroxide and calcium carbonate with the proton-transfer reason; a5 requires H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O, the ionic equation H⁺ + OH⁻ → H₂O, and Na⁺/SO₄²⁻ as spectators."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The proton-transfer definition is used to explain ammonia and carbonate rather than a list of formulas.",
+        "pH is taught as a logarithmic concentration, and the strong/concentrated distinction is kept on two axes."
+      ],
+      "defects": [
+        "The assessment is now longer than one sitting may allow.",
+        "a3 remains a one-line salt-naming recall item."
+      ],
+      "requiredFixes": [
+        "Add one equation item that requires the learner to choose the acid's anion, not only name the salt."
+      ],
+      "noviceWalkthrough": "The lemon/soap hook and the ammonia example give a beginner a reason to define acids by protons. The learner can follow the pH dilution and the salt naming. The previous assessment gap is closed: a4 now asks for the classification and a5 for the equation and spectators, so a correct score requires the stated work.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "electrolysis",
+      "subject": "chemistry",
+      "stage": 3,
+      "intendedLearner": "A GCSE learner who knows ionic bonding and simple circuits and is learning molten and aqueous electrolysis, half-equations and industrial cells.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked molten NaCl, PbBr₂ and Al₂O₃ half-equations for atoms and charge; 2O²⁻ → O₂ + 4e⁻ is charge-balanced; 2Cu²⁺ + 2H₂O → 2Cu + O₂ + 4H⁺ balances atoms and charge; Q = 2.0 × 300 = 600 C; the reactivity-series order added to the water-competition section is correct.",
+        "objectives": "Four measurable objectives cover mobile ions, electrode assignment and half-equations, product competition in water, and charge/industrial purpose.",
+        "prerequisites": "d1/d2 check ionic mobility and current; the reactivity series is now taught in place where aqueous cathode competition is used, so it is no longer a silent assumption, though it is not a separate check.",
+        "explanation": "'Electrolysis is forced redox' and 'the electrode names are not the charge signs' explain the mechanism rather than listing products; the water competition is developed from ions present.",
+        "depth": "Covers molten binary compounds, aqueous competition, reactive electrodes, half-equations, charge and the membrane cell; strong for GCSE.",
+        "workedExamples": "w1 derives PbBr₂ half-equations and observations; w2 explains the CuSO₄ cathode/anode competition and the colour/pH changes with a balanced overall equation.",
+        "guidedPractice": "p1–p3 cover molten NaCl, brine versus dilute NaCl and a charge calculation, with feedback that names the electrode or concentration error.",
+        "independentPractice": "a1–a4 include aluminium extraction, charge, aqueous sodium chloride and the membrane cell; a2 is a one-step charge calculation and a3 a one-word product, so the set is uneven in independence.",
+        "feedback": "Feedback is specific: 'The cathode is negative: Na⁺ gains an electron there' and the brine feedback separates chloride concentration from a different rule.",
+        "misconceptions": "m1 ion/electrode sign, m2 solid electrolysis, m3 aqueous NaCl products and m4 electrons through the electrolyte each explain the belief and give a contrast.",
+        "assessmentAlignment": "a1 tests aluminium/cryolite and both electrode reactions, a2 tests charge, a3 tests the aqueous cathode product, and a4 tests brine and the membrane. Objective 1's solid-versus-molten distinction and objective 2's lead bromide/electron balance are not directly assessed, so two objectives are only partially covered.",
+        "transfer": "t1 compares aluminium extraction with copper purification and requires the learner to justify the electrolyte from ion identity and reactivity, not a memorised product list.",
+        "retrieval": "x1–x4 are spaced and cover electrode polarity, aqueous sodium, copper anode versus inert anode, and charge/mass.",
+        "stageAppropriateness": "GCSE electrochemistry; the half-equations and competition are appropriately demanding, and the industrial examples are concrete.",
+        "accessibility": "Declares screen-reader, colour-vision, dyslexia and motor alternatives, including half-equations in words and explicit polarity; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but no suggested lesson sequence, questions or differentiation notes are supplied.",
+        "offline": "All teaching, equations and calculations are local; no external video or simulation is required."
+      },
+      "priorStatus": "ready-for-qualified-educator-review",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The cathode/anode naming trap is confronted directly with the charge and the ion direction.",
+        "Aqueous competition is explained by the ions present, not by a separate product list for each salt."
+      ],
+      "defects": [
+        "Objective 1's solid/mobile-ion distinction and objective 2's lead bromide/electron balance are not directly assessed.",
+        "a2 is a one-step charge calculation and a3 a one-word product, so the independent set is uneven."
+      ],
+      "requiredFixes": [
+        "Add a scored item comparing solid, molten and aqueous sodium chloride, and one requiring the PbBr₂ half-equations with an electron-count check."
+      ],
+      "noviceWalkthrough": "The lead bromide demonstration and the 'cathode is negative' correction give a beginner a clear way to place the products. The reactivity series is now present where it is used, so the previous silent prerequisite is closed. The assessment still skips the solid/mobile-ion and lead bromide objectives, so a good score can hide those gaps.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "organic-intro",
+      "subject": "chemistry",
+      "stage": 3,
+      "intendedLearner": "A GCSE learner who knows covalent bonding and is beginning hydrocarbons, crude oil, cracking and addition polymers.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked alkane CₙH₂ₙ₊₂ and alkene CₙH₂ₙ (n ≥ 2), C₁₀H₂₂ → C₈H₁₈ + C₂H₄, C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, the poly(ethene) repeat unit –CH₂–CH₂–, a4's butane/2-methylpropane/cyclohexane structures, a5's bromine-water test, a6's fractional distillation and a7's –CH₂–CHCl– repeat unit; all stated formulas, equations and structures are correct.",
+        "objectives": "Four measurable objectives cover carbon's four bonds/chains, alkane versus alkene and bromine water, fractional distillation/cracking, and addition polymerisation.",
+        "prerequisites": "d1/d2 check carbon's four bonds and the C=C bond in ethene; the lesson teaches formulas and isomers, but no check covers naming or formula reading.",
+        "explanation": "The chain/branch/ring progression from carbon's four bonds is explicit, and 'saturated and unsaturated are statements about bonding, not about whether the compound contains only carbon and hydrogen' corrects a common confusion.",
+        "depth": "Connects structure, general formulas, boiling point, cracking, combustion and polymer repeat units; the depth is strong for GCSE.",
+        "workedExamples": "w1 derives C₆H₁₄ and Mr = 86; w2 balances the decane crack and explains the alkene; w3 opens the C=C bond and explains why no small molecule is eliminated.",
+        "guidedPractice": "p1–p3 cover a four-carbon alkene, a cracking balance and propene polymerisation, with feedback that names the formula or repeat-unit error.",
+        "independentPractice": "a1–a7 now cover formulas, cracking/polymerisation, isomers and rings, the bromine-water test, fractional distillation and a PVC repeat unit; the set is substantial and no longer limited to formula recall.",
+        "feedback": "Feedback is specific: 'Do not leave the C=C bond in the repeat unit' and the cracking feedback counts the missing C₂H₄.",
+        "misconceptions": "m1 organic means living, m2 alkene saturated, m3 distillation chemically changes crude oil and m4 polymer as a mixture each explain the belief and give a contrast.",
+        "assessmentAlignment": "a1/a2 test formulas, a3 tests cracking and polymerisation, a4 tests isomers and rings, a5 tests the bromine-water result, a6 tests fractional distillation, and a7 tests a different addition polymer; all four objectives now have scored evidence.",
+        "transfer": "t1 moves from ethene to propene and from a laboratory polymer to a food container, requiring the repeat unit, the addition mechanism and conservation of mass.",
+        "retrieval": "x1–x3 are spaced and cover general formulas, condensation height and the polymer repeat unit/empirical formula.",
+        "stageAppropriateness": "GCSE organic chemistry; the structural formulas and polymer repeat units are appropriately demanding, and the two-sitting note now names a natural pause.",
+        "accessibility": "Declares screen-reader, colour-vision, dyslexia and motor alternatives, including formulas read with subscripts and repeat units in words; no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for organic-intro passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, formulas and assessments are local; no external video, model or data source is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 1 (chains, branches and rings), objective 2 (the bromine-water test) and objective 3 (fractional distillation) had no scored assessment item.",
+          "resolved": true,
+          "evidence": "a4 requires butane/2-methylpropane isomers and cyclohexane; a5 requires the hexane/hexene bromine-water observations and the C=C explanation; a6 requires chain length, condensation height and physical separation. a7 adds a different addition polymer."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The carbon-four-bonds idea is used to derive chains, branches and rings rather than to list homologous series.",
+        "Cracking, combustion and addition polymerisation are tied to conservation of atoms and the C=C bond.",
+        "The new assessment now tests the structure, test and separation objectives rather than only formulas."
+      ],
+      "defects": [
+        "The two-sitting note is a structure, not a complete lesson plan."
+      ],
+      "requiredFixes": [
+        "Provide a printable split of the two sittings with timings."
+      ],
+      "noviceWalkthrough": "The candle/plastic/petrol hook and the carbon-four-bonds sequence give a beginner a real way into formulas. The new a4–a7 items now ask for the structures, test and separation the objectives promise, so a passing score requires more than formula recall. The remaining loss is length and delivery: by fractional distillation the learner has met alkanes, alkenes, isomers and rings with no teacher-designed pause beyond the note.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "equilibria",
+      "subject": "chemistry",
+      "stage": 4,
+      "intendedLearner": "An A-level or advanced secondary learner who knows rates, activation energy and enthalpy and is beginning dynamic equilibrium, Kc and the Haber process.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked Kc = [HI]²/([H₂][I₂]) = 2.56/0.040 = 64 (dimensionless); PCl₅ ⇌ PCl₃ + Cl₂ gives 0.020 mol/dm³; SO₂/O₂/SO₃ gives 20 mol⁻¹ dm³; the Haber conditions and Le Chatelier directions are correct; a1 now requires both direction and reason, and a2 requires the unit.",
+        "objectives": "Four measurable objectives cover dynamic equilibrium, Le Chatelier, Kc and the Haber compromise, each with a concrete evidence statement.",
+        "prerequisites": "d1/d2 check rates and enthalpy; Kc uses algebra and equilibrium concentrations, which are introduced, but no check covers rearranging or unit powers.",
+        "explanation": "Dynamic equilibrium is explained as equal rates, not zero rate: 'Nothing has switched off... the two changes cancel, so a measurement of concentration sees a still mixture.'",
+        "depth": "Connects rates, position, Kc, pressure/temperature effects and the Haber compromise; the depth is appropriate for A-level.",
+        "workedExamples": "w1 reasons through pressure and temperature with gas counts and the endothermic direction; w2 writes Kc, substitutes equilibrium values and cancels units.",
+        "guidedPractice": "p1–p3 cover Kc with units, an endothermic temperature change and an equal-gas pressure case, with feedback that separates rate from position.",
+        "independentPractice": "a1–a5 include pressure/temperature, Kc, a catalyst explanation, a dynamic-equilibrium explanation and the full Haber compromise; a1/a5 are substantial constructed responses, but the set is shorter than the lesson's teaching.",
+        "feedback": "Feedback is specific: 'Pressure is not \"pressure always shifts\"' and the Kc feedback names the squared concentrations and unit powers.",
+        "misconceptions": "m1 stopped reaction, m2 pressure towards more molecules and m3 catalyst/yield each explain the belief and give a contrast.",
+        "assessmentAlignment": "a1 tests pressure and temperature with reasons, a2 tests Kc with units, a3 tests the catalyst, a4 tests dynamic equilibrium as equal rates, and a5 tests the Haber yield/rate compromise; all four objectives now have scored evidence.",
+        "transfer": "t1 applies the pressure rule to carbonated water, connecting falling pressure to CO₂ escape rather than a stopped reaction.",
+        "retrieval": "x1–x3 are spaced and cover dynamic equilibrium, Q versus Kc and the Haber temperature compromise.",
+        "stageAppropriateness": "A-level equilibrium; Kc, Le Chatelier and the Haber compromise are at the right depth, with no misleading GCSE claim.",
+        "accessibility": "Declares screen-reader, colour-vision, dyslexia and motor alternatives, including equations read as sentences and forward/reverse labelled in words; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but no suggested lesson sequence, questions or differentiation notes are supplied.",
+        "offline": "All teaching and calculations are local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: dynamic equilibrium as equal rates had no scored item, and the Haber compromise was only partly tested.",
+          "resolved": true,
+          "evidence": "a4 now asks why a sealed N₂O₄/NO₂ tube can look unchanged while both reactions continue and requires forward rate, reverse rate and dynamic equilibrium; a5 requires both the yield and rate reasons for 450 °C plus the catalyst's unchanged position."
+        },
+        {
+          "failure": "Assessment correctness: a1 accepted a compressed direction-only answer and a2 accepted unitless values.",
+          "resolved": true,
+          "evidence": "a1 is now a constructed response whose model answer and marking require the direction and reason and distinguish Kc; a2's accepted answers all carry mol/dm³, and the marking requires the unit."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "Dynamic equilibrium is explained through equal rates and a still concentration, not a stopped reaction.",
+        "Kc, the position of equilibrium and the effect of a catalyst are kept as three distinct ideas.",
+        "The new a4/a5 items close the assessment gap rather than adding more Kc arithmetic."
+      ],
+      "defects": [
+        "a1/a5 are long constructed responses, so the scored set is demanding for one sitting.",
+        "The lesson still assumes algebra and unit powers without a check."
+      ],
+      "requiredFixes": [
+        "Add a short prerequisite check on rearranging and unit powers."
+      ],
+      "noviceWalkthrough": "The sealed NO₂ tube makes dynamic equilibrium concrete, and w2 gives a complete Kc calculation. The previous assessment gap is closed: a4 requires the equal-rate explanation and a5 the full Haber compromise, so a learner can no longer pass by giving two direction words. The remaining loss is the length of the constructed responses and the absence of a teacher sequence.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "analysis-tests",
+      "subject": "chemistry",
+      "stage": 3,
+      "intendedLearner": "A GCSE learner who knows ions and mixtures and is learning flame tests, hydroxide precipitates, gas/anion tests, chromatography and instrumental methods.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked the flame colours, Cu²⁺ + 2OH⁻ → Cu(OH)₂, Fe³⁺ + 3OH⁻ → Fe(OH)₃, Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻, the CO₃/Ba/SO₄ and AgCl/AgBr/AgI equations, and Rf = 4.5/9.0 = 0.50; a1 now says lilac 'supports potassium and makes sodium, calcium and copper less likely' and names sodium masking, so the previous overclaim is removed; a5's hydroxide/excess-alkali chemistry and a6's AAS calibration are correct.",
+        "objectives": "Four measurable objectives cover metal-ion tests, gas/anion sequences, Rf/instrumental methods and discriminating test design.",
+        "prerequisites": "d1/d2 check ions and physical separation; the lesson teaches formulae and solubility, but no check covers reading ion charges or reagent reactivity.",
+        "explanation": "The flame test is explained through excitation and emission, and the hydroxide section explains why a white precipitate needs the excess-alkali stage rather than a colour list.",
+        "depth": "Connects metal-ion evidence, anion interference, chromatography and calibration; the treatment is broad and appropriately demanding for GCSE.",
+        "workedExamples": "w1 separates the cation and anion questions and uses the excess-alkali result; w2 explains why barium carbonate makes the first white precipitate ambiguous and how acidification confirms sulfate.",
+        "guidedPractice": "p1–p3 cover the sulfate sequence, sodium contamination and Rf comparison, with feedback that names the interference or the missing baseline.",
+        "independentPractice": "a1–a6 include a full potassium sulfate sequence, Rf, a gas test, the hydrochloric-acid false positive, hydroxide/excess-alkali discrimination and instrumental calibration; a3 remains a one-word recall, but the extended items are substantial.",
+        "feedback": "Feedback is specific: 'Adding barium chloride first cannot distinguish barium carbonate from barium sulfate' and the Rf feedback separates evidence from proof.",
+        "misconceptions": "m1 flame identifies the compound, m2 one white hydroxide, m3 barium precipitate proves sulfate and m4 one positive test is enough each explain the belief and give a contrast.",
+        "assessmentAlignment": "a1 tests flame and sulfate sequence with limitations, a2 Rf, a3 oxygen, a4 the chloride acid choice, a5 hydroxide precipitates and excess alkali, and a6 instrumental calibration; the four objectives now all have scored evidence, and objective 4's design is tested by a1/a4.",
+        "transfer": "t1 applies the tests to a corroded bronze coin and asks what an instrumental method adds beyond a bench test, including calibration and a blank.",
+        "retrieval": "x1–x4 are spaced and cover flame colours, gas tests, acid choices and Rf limitations.",
+        "stageAppropriateness": "GCSE chemical analysis; the interference logic and instrumental calibration are appropriately advanced, but 1,389 words is long for one sitting.",
+        "accessibility": "Declares screen-reader, colour-vision, dyslexia and motor alternatives, including colours named in words and tests as ordered steps; no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for analysis-tests passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching and assessment are local; no external video or simulation is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: hydroxide precipitates/excess alkali and instrumental methods had no scored item, and the full discrimination sequence was only partly covered.",
+          "resolved": true,
+          "evidence": "a5 now requires Cu²⁺, Fe³⁺ and Al³⁺ observations, excess-alkali behaviour and the limits of a white precipitate; a6 requires AAS calibration standards, a blank and the contrast with a flame test; a1 requires a discriminating sequence with alternatives made less likely."
+        },
+        {
+          "failure": "Subject accuracy: a1 said a lilac flame 'rules out sodium, calcium and copper' in a mixture.",
+          "resolved": true,
+          "evidence": "The current a1 model answer says lilac 'supports potassium and makes sodium, calcium and copper less likely' and adds 'It does not prove potassium in a mixture: sodium can mask a potassium colour, so a confirmatory test or a clean wire and a known comparison are still needed.'"
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The analysis is taught as an evidence sequence, not a list of colours.",
+        "The barium carbonate interference and the acid-choice logic are explained with the equations that cause them.",
+        "The new a5/a6 items now test the hydroxide and instrumental objectives."
+      ],
+      "defects": [
+        "a3 is a one-word gas-test recall item."
+      ],
+      "requiredFixes": [
+        "Replace a3's one-word recall with a short observation-and-reason item if the assessment is used for mastery."
+      ],
+      "noviceWalkthrough": "The four unlabelled jars make the need for an ordered sequence concrete, and the barium carbonate example teaches why one observation is not enough. The new a5/a6 items close the previous assessment gap, and a1 no longer overstates what a flame test can rule out. The remaining loss is length: the learner meets many tests without a teacher-designed pause, and the lesson is hard to deliver in one sitting.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

@@ -52,7 +52,7 @@ export const BIOLOGY_DIFFUSION: AuthoredLesson = {
         id: "d2",
         question: "Why does a cell need oxygen and need to remove carbon dioxide?",
         answer:
-          "Oxygen is used in respiration to release energy, and carbon dioxide is a waste product that must leave so it does not build up.",
+          "Oxygen is used in respiration to release energy from glucose, and carbon dioxide is a waste product of respiration that must leave so it does not build up.",
         targets: ["cells"],
       },
     ],
@@ -275,14 +275,14 @@ export const BIOLOGY_DIFFUSION: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain how a root hair cell obtains water and mineral ions from the soil. Refer to osmosis, active transport and the shape of the cell.",
+        "A freshwater amoeba lives in pond water. Water continually enters the cell, and a contractile vacuole pumps the excess out. The amoeba also takes in mineral ions that are more concentrated inside the cell than in the pond water. Explain both movements, naming the processes and the energy requirement.",
       modelAnswer:
-        "The root hair cell's long extension gives it a large surface area for absorption. Soil water is usually more dilute than the cell contents, so water enters by osmosis through the partially permeable membrane, down its water gradient. Mineral ions may be more concentrated inside the cell than in the soil, so they cannot enter by diffusion; they are taken up by active transport, using carrier proteins and energy from respiration. The large surface area increases the rate of both processes.",
+        "Pond water is more dilute than the amoeba's cytoplasm, so water enters by osmosis through the partially permeable membrane, down its water gradient. The contractile vacuole uses energy to pump excess water out, which prevents the cell swelling and bursting. The mineral ions are more concentrated inside the amoeba than in the pond water, so they cannot enter by diffusion; they are taken up by active transport, using carrier proteins and energy from respiration. Osmosis moves water down its gradient, while active transport moves ions against their gradient and requires energy.",
       marking: [
-        "Links the long extension to a large surface area and a faster rate of absorption.",
-        "Explains water entry as osmosis down a water gradient through a partially permeable membrane.",
-        "Explains mineral uptake as active transport against the gradient, requiring energy.",
-        "Names respiration or carrier proteins as part of the active transport mechanism.",
+        "Explains water entry as osmosis from the more dilute pond water into the cytoplasm.",
+        "Explains that the contractile vacuole removes excess water and prevents bursting.",
+        "Explains ion uptake as active transport against the concentration gradient.",
+        "Contrasts osmosis down a gradient with active transport requiring energy and carrier proteins.",
       ],
     },
     {
@@ -316,6 +316,20 @@ export const BIOLOGY_DIFFUSION: AuthoredLesson = {
         "Recognises that the membrane must be partially permeable.",
       ],
       check: { accepted: ["osmosis"] },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Diffusion is sometimes described as particles moving from high to low concentration. Explain why individual particles move in both directions, yet there is still a net movement from high to low.",
+      modelAnswer:
+        "The particles are moving randomly in all directions, not following a signal or a force. In the region of higher concentration there are more particles, so a greater number of random movements cross from that region to the lower-concentration region than cross in the opposite direction. Each individual particle may move either way, but the larger number starting on the crowded side makes the overall, or net, movement from high to low. When the concentrations become equal, the two flows are equal and there is no net movement, although the particles continue to move.",
+      marking: [
+        "States that individual particles move randomly in both directions.",
+        "Explains that the higher-concentration region has more particles, so more random crossings leave it.",
+        "Distinguishes the net movement from the motion of any one particle.",
+        "Explains that at equilibrium the two flows are equal, not zero.",
+      ],
     },
   ],
 

@@ -221,6 +221,39 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
       answer:
         "The unknown plant is heterozygous, Pp. The white parent is pp, and the approximately equal numbers of purple and white offspring fit the 1 : 1 expectation for a Pp by pp cross.",
     },
+    {
+      id: "w3",
+      prompt:
+        "A pea plant has the genotype Pp. Explain what the gene, the alleles, the genotype and the phenotype mean in this example. Then describe what happens to the P and p chromosomes during meiosis and state the alleles carried by the four gametes.",
+      steps: [
+        {
+          move:
+            "Name the biological object and the notation separately.",
+          why:
+            "The gene is the section of DNA that carries the information for flower colour. P and p are two alleles, meaning two versions of that gene. The genotype is the pair of alleles the plant carries, Pp. The phenotype is the observable characteristic, purple flowers, because P is dominant. A genotype is not a phenotype, and an allele is not a whole gene.",
+        },
+        {
+          move:
+            "Start meiosis with the homologous chromosomes that carry P and p.",
+          why:
+            "The plant is diploid, so its cells contain two homologous chromosomes of this pair: one carries P and the other carries p. Before meiosis the DNA replicates, so each chromosome consists of two sister chromatids carrying identical copies of its allele.",
+        },
+        {
+          move:
+            "Separate the homologous chromosomes in meiosis I, then separate the sister chromatids in meiosis II.",
+          why:
+            "Meiosis I reduces the chromosome number by separating the two homologues into different cells. Meiosis II separates the sister chromatids. The result is four haploid cells, each with one chromosome from the pair and therefore one allele of the gene.",
+        },
+        {
+          move:
+            "Count the alleles in the four gametes and connect the result to fertilisation.",
+          why:
+            "Two gametes carry P and two carry p. Each gamete is haploid, so it carries one allele rather than the pair. At fertilisation, two gametes fuse and restore the diploid genotype, which is why a Punnett square places one allele from each parent in each box.",
+        },
+      ],
+      answer:
+        "The gene is the DNA region for flower colour; P and p are its two alleles; Pp is the genotype; purple flowers are the phenotype. Meiosis separates the homologous chromosomes and then the sister chromatids, producing four haploid gametes: two carrying P and two carrying p. Fertilisation combines one allele from each gamete and restores the diploid pair.",
+    },
   ],
 
   misconceptions: [
@@ -359,6 +392,12 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
         "Uses the four equally likely genotype combinations from the cross.",
         "Gives the probability as 0.25, not 0.5 or 1.",
       ],
+      feedback: {
+        correct:
+          "You used the four equally likely combinations (PP, Pp, Pp, pp) and counted the one pp combination, so the probability is 0.25.",
+        incorrect:
+          "The recessive phenotype needs two recessive alleles, so only pp works. The four combinations are equally likely, and one of the four is pp, which gives 0.25 rather than 0.5.",
+      },
       check: {
         accepted: ["0.25", "1/4", "25%", "25 per cent", "one quarter"],
       },
@@ -373,6 +412,12 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
         "Gives XY rather than XX.",
         "Recognises that the Y chromosome is the usual male-determining chromosome.",
       ],
+      feedback: {
+        correct:
+          "XY is the usual male pair: one X from the mother and one Y from the father. The Y chromosome carries the male-determining gene.",
+        incorrect:
+          "XX is the usual female pair. A human male usually has one X and one Y; the Y chromosome is the one that triggers male development.",
+      },
       check: {
         accepted: ["XY", "X and Y", "one X and one Y", "x and y"],
       },
@@ -389,6 +434,34 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
         "Explains that the affected child must have received a recessive allele from each parent.",
         "Gives the probability for the next child as one quarter or 0.25.",
         "Explains that previous children do not change the independent probability for the next child.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A pea plant has purple flowers and the genotype Pp. Define gene, allele, genotype and phenotype using this plant, and explain why the plant can produce a white-flowered offspring even though it is purple.",
+      modelAnswer:
+        "The gene is the section of DNA that carries the information for flower colour. P and p are alleles: different versions of that gene. The genotype is the pair of alleles present, Pp. The phenotype is the visible characteristic, purple flowers, because the dominant P allele is expressed. The plant still carries the recessive p allele, so it can pass p to a gamete. If a gamete carrying p fuses with another gamete carrying p, the offspring is pp and has white flowers.",
+      marking: [
+        "Defines gene as a section of DNA and allele as a version of a gene, without treating the two words as synonyms.",
+        "Distinguishes the genotype Pp from the phenotype of purple flowers.",
+        "Explains that the recessive p allele is still present and can be passed to a gamete.",
+        "States that pp offspring would be white because both gametes contribute p.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "Explain how meiosis produces haploid gametes from a diploid parent that is heterozygous (Pp), and why this halving is necessary for a monohybrid cross to give a 3 : 1 ratio after fertilisation.",
+      modelAnswer:
+        "The parent is diploid, so its cells have two homologous chromosomes carrying P and p. After DNA replication, meiosis I separates the homologous chromosomes into different cells, and meiosis II separates the sister chromatids. The four gametes are haploid, each carrying one allele: two carry P and two carry p. If gametes carried the diploid pair, fertilisation would double the chromosome number in each generation. Because each gamete carries one allele, two heterozygous parents can produce PP, Pp and pp offspring; the pp combination occurs in one quarter of fertilisations, giving the expected 3 : 1 phenotype ratio over many offspring.",
+      marking: [
+        "States that the parent is diploid and that meiosis separates homologous chromosomes and then sister chromatids.",
+        "States that each gamete is haploid and carries one allele, with two P and two p gametes from a Pp parent.",
+        "Explains that halving prevents the chromosome number doubling at fertilisation.",
+        "Links one-allele-per-gamete to the four Punnett-square combinations and the 3 : 1 expectation.",
       ],
     },
   ],

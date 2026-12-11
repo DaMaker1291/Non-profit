@@ -32,9 +32,10 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
         "The learner rewrites one third and one quarter as four twelfths and three twelfths, gives seven twelfths, and says that the sizes had to match before the counts could be added.",
     },
     {
-      statement: "Multiply two fractions, reading the operation as 'of' a quantity.",
+      statement:
+        "Multiply two positive proper fractions by reading the operation as 'of' a quantity, and state why that product is smaller than either factor; then explain why a factor above one can make the product larger.",
       evidence:
-        "The learner works out two thirds of three fifths as six fifteenths, simplifies it to two fifths, and explains that the answer is smaller than both fractions because it is a part of a part.",
+        "The learner works out two thirds of three fifths as six fifteenths, simplifies it to two fifths, and explains that a part of a part is smaller. They also compute three halves times eight thirds as four and explain that the factor above one makes the product larger than eight thirds.",
     },
     {
       statement:
@@ -102,7 +103,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
     {
       heading: "Multiplying is 'of', and dividing is 'how many fit'",
       paragraphs: [
-        "Two thirds of three fifths means a part of a part, so the answer must be smaller than either fraction, and it is found by multiplying the counts and the sizes: six fifteenths, which simplifies to two fifths. The picture is a rectangle cut into five columns and three rows, with two columns and three rows shaded. Reading multiplication as 'of' also explains why the answer can be tiny: half of a half is a quarter, not one.",
+        "Two thirds of three fifths means a part of a part, so the answer must be smaller than either proper fraction. It is found by multiplying the counts and the sizes: six fifteenths, which simplifies to two fifths. The picture is a rectangle cut into five columns and three rows, with two columns and three rows shaded. Reading multiplication as 'of' explains why the answer can be tiny: half of a half is a quarter, not one. The qualification matters: 'a part of a part' is a product of two positive proper fractions, each below one. If either factor is above one, the product is larger than the other factor. Three halves times eight thirds is four, and four is larger than eight thirds; multiplying by three halves takes one and a half copies, not a part.",
         "Division asks a different question: how many of the divisor fit inside the dividend. Two thirds divided by one sixth asks how many sixths fit in two thirds, and the answer is four, because two thirds is four sixths. That is why inverting the divisor and multiplying gives the same result — multiplying by six over one counts sixths directly. A division by a fraction below one therefore gives an answer larger than the dividend, which is a check a learner can apply before trusting the arithmetic.",
       ],
     },
@@ -230,6 +231,38 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
         },
       ],
       answer: "5 5/6",
+    },
+    {
+      id: "w4",
+      prompt:
+        "Compare two products: 2/3 × 3/5 and 3/2 × 8/3. Decide the size of each before calculating, then calculate and explain the difference.",
+      steps: [
+        {
+          move:
+            "Classify the factors first. In 2/3 × 3/5 both factors are positive proper fractions below one; in 3/2 × 8/3 the factor 3/2 is above one.",
+          why:
+            "The size rule depends on the factors, not on the word 'multiplication'. A proper fraction takes a part; a factor above one takes more than a whole copy.",
+        },
+        {
+          move:
+            "For 2/3 × 3/5, multiply counts and sizes: 2 × 3 over 3 × 5 gives 6/15, which simplifies to 2/5. This is below both 2/3 and 3/5.",
+          why:
+            "Two thirds of three fifths is a part of three fifths, and that part is also below two thirds because three fifths is below one. Both comparisons hold because both factors are below one.",
+        },
+        {
+          move:
+            "For 3/2 × 8/3, multiply: 3 × 8 over 2 × 3 gives 24/6, which is 4. This is larger than 8/3, not smaller.",
+          why:
+            "Three halves is one and a half, so taking one and a half copies of eight thirds must give more than eight thirds. The product is not a part of a part in this case.",
+        },
+        {
+          move:
+            "State the rule with its condition: a product of two positive proper fractions is smaller than either factor; multiplying by a factor above one can make the product larger.",
+          why:
+            "The condition is part of the rule. Stating 'multiplication always makes fractions smaller' would contradict the second product and leave a learner unable to decide which answer to trust.",
+        },
+      ],
+      answer: "2/3 × 3/5 = 2/5, below both factors; 3/2 × 8/3 = 4, above 8/3",
     },
   ],
 
@@ -518,7 +551,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
   summary: [
     "A denominator names the size of a part and a numerator counts those parts.",
     "Counts can be added or subtracted only when the sizes match, so rewrite to a common denominator first.",
-    "Multiplying fractions is finding a part of a part, so the answer is smaller than either fraction.",
+    "Multiplying two positive proper fractions finds a part of a part, so the product is smaller than either factor; a factor above one can make the product larger.",
     "Dividing asks how many of the divisor fit, which is why inverting the divisor and multiplying gives the same count.",
     "A mixed number is a whole plus a fraction; convert it to an improper fraction before adding, subtracting, multiplying or dividing.",
   ],

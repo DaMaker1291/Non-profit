@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="OpenMind School teacher review, answer keys, class summary and reteach list. Local and offline.">
+  <title>Teacher tools · OpenMind School</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../lesson.css">
+  <link rel="stylesheet" href="../school.css">
+  <link rel="stylesheet" href="./teacher.css">
+</head>
+<body>
+  <a class="skip-link" href="#teacher-main" data-i18n="teacher.skip"></a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../">OpenMind School <small data-i18n="teacher.brandSmall"></small></a>
+      <div class="header-actions"><a class="btn secondary small" href="../" data-i18n="teacher.allLessons"></a></div>
+    </div>
+  </header>
+  <main class="page teacher-page" id="teacher-main" tabindex="-1">
+    <p class="eyebrow" data-i18n="teacher.eyebrow"></p>
+    <h1 data-i18n="teacher.title"></h1>
+    <p class="lead" data-i18n="teacher.lead"></p>
+
+    <section class="card" aria-labelledby="review-heading">
+      <h2 id="review-heading" data-i18n="teacher.reviewHeading"></h2>
+      <p class="small muted" data-i18n="teacher.reviewNote"></p>
+      <div class="teacher-grid" id="review-cards"></div>
+    </section>
+
+    <section class="card" aria-labelledby="class-heading">
+      <h2 id="class-heading" data-i18n="teacher.classHeading"></h2>
+      <p class="small muted" data-i18n="teacher.classNote"></p>
+      <label class="field" for="roster-input"><span data-i18n="teacher.rosterLabel"></span>
+        <textarea class="input roster-input" id="roster-input" rows="6" placeholder="Aisha&#10;Ben&#10;Chloe" data-i18n-placeholder="teacher.rosterPlaceholder"></textarea>
+      </label>
+      <div class="actions"><button type="button" class="btn" id="save-class" data-i18n="teacher.saveClass"></button></div>
+      <p class="class-status" id="class-status" role="status" aria-live="polite" data-i18n="teacher.classStatus"></p>
+      <div class="teacher-class-head">
+        <label class="field" for="active-learner"><span data-i18n="teacher.activeLearner"></span>
+          <select class="input" id="active-learner"></select>
+        </label>
+      </div>
+      <div class="group-tabs" id="group-tabs" role="group" aria-label="Learner group" data-i18n="teacher.groupLabel"></div>
+      <div class="summary-wrap">
+        <table class="teacher-table">
+          <thead><tr><th data-i18n="teacher.tableLearner"></th><th data-i18n="teacher.tablePlace"></th><th data-i18n="teacher.tableSkills"></th><th data-i18n="teacher.tableDue"></th></tr></thead>
+          <tbody id="class-body"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <a class="btn secondary" id="print-progress" href="./progress.html" data-i18n="teacher.printProgress"></a>
+        <a class="btn secondary" id="learning-gain" href="../evidence/report.html" data-i18n="teacher.learningGain"></a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="reteach-heading">
+      <h2 id="reteach-heading" data-i18n="teacher.reteachHeading"></h2>
+      <p class="small muted" data-i18n="teacher.reteachNote"></p>
+      <ol class="reteach-list" id="reteach-list"></ol>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><p data-i18n="teacher.footer"></p></div></footer>
+  <script src="../content/en.js" defer></script>
+  <script src="../school-i18n.js" defer></script>
+  <script src="./teacher-data.js" defer></script>
+  <script src="../school-teacher.js" defer></script>
+  <script src="../school-review.js" defer></script>
+  <script src="../school-class.js" defer></script>
+  <script src="./teacher.js" defer></script>
+</body>
+</html>

@@ -109,11 +109,11 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
       id: "r3",
       kind: "computing.test",
       body:
-        "A test set is the independent check. These cases were not used to choose the weights, and each one names the behaviour it is checking rather than only the expected label.",
+        "A learned model is evaluated through its weighted score and threshold, not through a hand-written condition. The weights below are treated as values fitted on training data; the test set is independent of those weights.",
       notation:
-        "assert classify(0, \"team lunch\") == \"ham\"\nassert classify(4, \"claim your prize\") == \"spam\"\nassert classify(3, \"invoice attached\") == \"ham\"\n# The third case is the hard one: a short message with links is not automatically spam.",
+        "def learned_score(links, prize, known_sender):\n    return 0.4 * links + 0.5 * prize - 0.3 * known_sender\n\ndef label(score, threshold=1.0):\n    return \"spam\" if score >= threshold else \"ham\"\n\nassert label(learned_score(0, False, False)) == \"ham\"\nassert label(learned_score(4, True, False)) == \"spam\"\nassert label(learned_score(1, True, True)) == \"ham\"\nassert label(learned_score(3, False, False)) == \"spam\"\n# The last case is the hard one: three links score above the threshold even without the prize word.",
       caption:
-        "A test that only repeats training examples measures memory. The third assertion is deliberately unlike the training pattern and exposes a classifier that overfits on link count.",
+        "The labels come from a weighted score compared with a threshold. A test that reuses the training examples measures memory; these held-out cases show where the fitted boundary succeeds and where a link-heavy genuine message is still misclassified.",
     },
   ],
   workedExamples: [
@@ -264,20 +264,47 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
     },
     {
       id: "a3",
+      kind: "short-answer",
+      prompt:
+        "Two spam filters are described. Filter A changes only when a developer edits an if-statement. Filter B changes when its training data changes and stores a set of weights. Identify which is rule-based and which is learned, and name two pieces of evidence you would ask for to confirm Filter B is genuinely learning rather than following a hidden rule.",
+      modelAnswer:
+        "Filter A is rule-based: its decision boundary is a condition a person wrote. Filter B is presented as learned because the boundary is produced by weights fitted to examples. To confirm this, ask for the training data and labels, the held-out test results, and the stored weights or model parameters. Also ask whether changing the data changes the boundary without a code edit. A system that only looks learned but contains a fixed condition is still rule-based.",
+      marking: [
+        "Correctly identifies A as rule-based and B as learned.",
+        "Names training data/labels or fitted weights as evidence of learning.",
+        "Names a held-out evaluation or a data-change experiment, not only the output label.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A screening model misses 8 cancers in 1,000 patients and flags 40 healthy patients for further tests. Identify the false negatives and the false positives, and explain why lowering the threshold is a trade-off rather than a pure improvement.",
+      modelAnswer:
+        "The 8 missed cancers are false negatives because the model labelled them healthy when disease was present. The 40 healthy patients flagged for tests are false positives. Lowering the threshold makes the model flag more cases, which can catch more cancers (fewer false negatives) but also flags more healthy people (more false positives), increasing anxiety, cost and demand on clinic capacity. The choice depends on the relative harm and available follow-up capacity, not on accuracy alone.",
+      marking: [
+        "Identifies the 8 missed cancers as false negatives and the 40 flagged healthy patients as false positives.",
+        "Explains that lowering the threshold usually reduces false negatives while increasing false positives.",
+        "Connects the trade-off to harm or capacity rather than claiming one error is always worse.",
+      ],
+    },
+    {
+      id: "a5",
       kind: "code",
       prompt:
-        "Complete the function so it returns “spam” only when a message contains both “prize” and more than two links. Keep the existing tests passing and add no new dependencies.",
+        "Complete count_errors(predictions, labels) so it returns a tuple (false_positives, false_negatives). A prediction of spam when the label is ham is a false positive; a prediction of ham when the label is spam is a false negative. Print the counts for predictions [spam, ham, spam] and labels [ham, spam, spam].",
       modelAnswer:
-        "The function must combine the two conditions with and, lower-case the subject before searching, and compare the link count with 2 using a strict greater-than test.",
+        "Compare each prediction with its label. The first pair is spam/ham, a false positive; the second is ham/spam, a false negative; the third is spam/spam, correct. Return (1, 1), not an overall accuracy.",
       marking: [
-        "Uses a conjunction so both conditions must hold.",
-        "Normalises the text before searching and uses the correct link comparison.",
+        "Counts a predicted spam against a true ham as a false positive.",
+        "Counts a predicted ham against a true spam as a false negative.",
+        "Returns (1, 1) for the stated lists rather than a single accuracy number.",
       ],
       code: {
         starterCode:
-          "def classify(links, subject):\n    text = subject.lower()\n    # Return spam only when both conditions are true.\n    return \"ham\"\n\nprint(classify(3, \"Claim your prize\"))\nprint(classify(1, \"Claim your prize\"))\nprint(classify(3, \"Team lunch\"))\n",
+          "def count_errors(predictions, labels):\n    false_positives = 0\n    false_negatives = 0\n    # Count each error type.\n    return false_positives, false_negatives\n\nprint(count_errors([\"spam\", \"ham\", \"spam\"], [\"ham\", \"spam\", \"spam\"]))\n",
         tests: [
-          { name: "both conditions true, then one condition false, then no prize word", expectedStdout: "spam\nham\nham" },
+          { name: "one false positive and one false negative", expectedStdout: "(1, 1)" },
         ],
       },
     },
@@ -401,7 +428,7 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
     {
       heading: "Big-O describes growth, not a stopwatch",
       paragraphs: [
-        "Doubling a bubble-sorted input roughly quadruples the comparisons, because the nested passes scale with n × n. Doubling a merge-sorted input a little more than doubles the work, because n log n grows almost linearly. Big-O keeps the fastest-growing term and discards constants, so it answers “what happens when the input gets much larger?” rather than “which program wins on this laptop today?”.",
+        "Doubling a bubble-sorted input roughly quadruples the comparisons, because the nested passes scale with n × n. Doubling a merge-sorted input does not quadruple the work: n log n grows by a factor of about 2(1 + 1/log₂ n), which approaches 2 for large n but is higher at small sizes. Big-O keeps the fastest-growing term and discards constants, so it answers “what happens when the input gets much larger?” rather than “which program wins on this laptop today?”.",
         "A small input can favour the simpler algorithm: bubble sort has low overhead and may beat merge sort on ten items. That is not a contradiction. Complexity describes the shape of growth; constants and memory decide the crossover. The engineering question is therefore two-part: what is the largest input this system must survive, and which cost — time, memory or stability — is the binding constraint?",
       ],
     },
@@ -577,20 +604,76 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "a3",
       kind: "code",
       prompt:
-        "Repair the bubble sort so it returns a new list in ascending order and stops early when a pass makes no swaps. Keep the function pure: do not mutate the caller's list.",
+        "Repair the bubble sort so it returns a new list in ascending order and leaves the caller's list unchanged. Keep the function pure: do not mutate the input list. The test checks the sorted output and the unchanged original.",
       modelAnswer:
-        "Copy the input first, compare each adjacent pair inside a shrinking outer loop, swap when the left value is larger, and break when a complete pass records no swap.",
+        "Copy the input first, then compare each adjacent pair inside a shrinking outer loop and swap when the left value is larger. Return the copy, so the caller's list is untouched. An early exit is a separate improvement, assessed in a7.",
       marking: [
         "Copies the input, so the caller's list is unchanged.",
-        "Uses a nested pass with the correct neighbour comparison and an early-exit flag.",
+        "Uses a nested pass with the correct neighbour comparison and swaps out-of-order pairs.",
+        "Returns the sorted copy rather than the original list.",
       ],
       code: {
         starterCode:
-          "def bubble_sort(values):\n    items = list(values)\n    # Add the passes, swaps and early exit.\n    return items\n\nprint(bubble_sort([4, 2, 3, 1]))\nprint(bubble_sort([1, 2, 3]))\n",
+          "def bubble_sort(values):\n    items = list(values)\n    # Add the passes and swaps. Do not change values.\n    return items\n\nprint(bubble_sort([4, 2, 3, 1]))\nprint(bubble_sort([1, 2, 3]))\noriginal = [3, 1, 2]\nprint(bubble_sort(original))\nprint(original)\n",
         tests: [
-          { name: "mixed list then already-sorted list", expectedStdout: "[1, 2, 3, 4]\n[1, 2, 3]" },
+          {
+            name: "mixed list, already-sorted list, and an unchanged original",
+            expectedStdout: "[1, 2, 3, 4]\n[1, 2, 3]\n[1, 2, 3]\n[3, 1, 2]",
+          },
         ],
       },
+    },
+    {
+      id: "a7",
+      kind: "short-answer",
+      prompt:
+        "A bubble sort with an early-exit flag sorts the already-sorted list [1, 2, 3, 4]. How many passes and comparisons does it make, and why does it stop? Contrast this with the same algorithm without the flag.",
+      modelAnswer:
+        "It makes one pass: it compares 1 with 2, 2 with 3, and 3 with 4, which is three comparisons. No swap occurs, so the flag records that the pass was clean and the algorithm stops. Without the early exit it would make three passes and six comparisons even though the list was already sorted.",
+      marking: [
+        "States one pass and three comparisons.",
+        "Explains that a clean pass with no swaps triggers the early exit.",
+        "Contrasts this with three passes and six comparisons without the flag.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "Trace merge sort on [3, 1, 4, 2]. Show the two halves after splitting, the sorted halves, and the comparisons that produce the final merged list.",
+      modelAnswer:
+        "Split into [3, 1] and [4, 2]. Split again into [3], [1], [4], [2]. Merge [3] and [1] by comparing fronts: choose 1, then 3, giving [1, 3]. Merge [4] and [2]: choose 2, then 4, giving [2, 4]. Merge [1, 3] and [2, 4]: compare 1 and 2, choose 1; compare 3 and 2, choose 2; compare 3 and 4, choose 3; append 4. Result [1, 2, 3, 4].",
+      marking: [
+        "Shows the halves [3, 1] and [4, 2] and their one-item splits.",
+        "Produces the sorted halves [1, 3] and [2, 4].",
+        "Merges by comparing the two fronts and gives [1, 2, 3, 4].",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "Bubble sort's worst case is 6 comparisons on 4 items and 28 on 8 items with no early exit. Merge sort's worst case is 5 comparisons on 4 items and 17 on 8. Explain why doubling the input roughly quadruples bubble sort's work but does not quadruple merge sort's work. Use the counts and the growth classes.",
+      modelAnswer:
+        "Bubble sort's comparisons grow as n(n − 1)/2, which is O(n²). Doubling n replaces n with 2n, so the count is multiplied by about 4: 6 to 28 is about 4.7 times, close to the quadratic factor of 4. Merge sort's work is about n log₂ n. Doubling n doubles n and adds one level, so the factor is 2(1 + 1/log₂ n), which is less than 4 for these sizes: 5 to 17 is 3.4 times. The factor approaches 2 for very large n, but at n = 4 the logarithm is small, so the observed factor is higher. The different growth shapes, not a stopwatch, explain the gap.",
+      marking: [
+        "Identifies bubble sort's quadratic growth and the factor-of-four effect of doubling n.",
+        "Identifies merge sort's n log n growth and explains why its factor is below 4 but above 2 at small n.",
+        "Uses the corrected comparison counts (6, 28, 5, 17) as evidence rather than claiming one algorithm is always faster.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "short-answer",
+      prompt:
+        "A school sorts exam entries by surname. Entries with the same surname must keep their existing order by year group. Explain which property the sort needs, why an unstable sort could break the requirement, and name one cost of choosing a stable merge sort.",
+      modelAnswer:
+        "The sort must be stable: it must preserve the original relative order of records whose surname keys are equal. An unstable sort could swap two pupils with the same surname, changing their year-group order even though the surnames compare equal. A stable merge sort needs extra memory for the merge array, so it trades space for stability and predictable n log n growth.",
+      marking: [
+        "Names stability and defines it as preserving the order of equal keys.",
+        "Explains how an unstable sort could reorder same-surname entries.",
+        "Names extra memory or another real cost of the stable merge sort.",
+      ],
     },
   ],
   transfer: [
@@ -644,10 +727,10 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
   conceptId: "complexity",
   subject: "computing",
   curriculum: {
-    reference: "GCSE Computer Science, computational thinking and algorithm efficiency",
-    level: "Key Stage 4",
+    reference: "A-level Computer Science, computational thinking and algorithm efficiency",
+    level: "Key Stage 5",
     note:
-      "Scope cites the published computing subject content for abstraction, decomposition and algorithmic complexity. The examples and measurements are original.",
+      "Scope cites the published A-level computing subject content for abstraction, decomposition and algorithmic complexity. The examples and measurements are original. Formal Big-O is not presented as GCSE content.",
   },
   objectives: [
     {
@@ -705,6 +788,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     {
       heading: "Count the work, then keep the fastest-growing term",
       paragraphs: [
+        "Big-O is a statement about an upper bound on growth, not a count of seconds. O(1) means the work stays bounded as n grows; O(n) means it grows at most proportionally to n; O(log n) means it grows at most with the logarithm of n. Constants and smaller terms are discarded because the comparison is about large inputs. This is A-level notation: before using it, read O(f(n)) as “the work grows no faster than a constant multiple of f(n) for large n”.",
         "A single statement is O(1): its cost does not depend on n. One pass through n items is O(n). A loop that halves n until it reaches one is O(log n), because the number of halvings is the logarithm. A loop inside a loop that both run n times is O(n²), because the inner work is repeated n times for each of n outer steps. These are counts of dominant operations, not seconds.",
         "When an algorithm does n work at each of log n levels, the product is O(n log n). When a function does an O(n) pass and then an O(n²) pass, the quadratic term dominates as n grows, so the whole is O(n²). Constants and smaller terms still matter at small n; they are discarded only to describe the growth shape at large n.",
       ],
@@ -736,7 +820,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       notation:
         "search 23 in [2, 5, 8, 12, 16, 23, 38, 56]\nstep 1: mid = 12, 23 > 12 -> keep [16, 23, 38, 56]\nstep 2: mid = 38, 23 < 38 -> keep [16, 23]\nstep 3: mid = 23 -> found\ncomparisons = 3; list size = 8; log2(8) = 3",
       caption:
-        "The interval halves at every step. The final comparison count of three is the ceiling of log₂ 8, not a coincidence of this particular list.",
+        "The interval halves at every step. This target needs three comparisons; the worst case for eight items is four, because the final one-item interval still needs a probe. Both counts grow logarithmically.",
     },
     {
       id: "r3",
@@ -777,12 +861,12 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
             "The search discards the half that cannot contain the target because the list is ordered. The number of halvings is logarithmic.",
         },
         {
-          move: "For 8 items the worst case is 3 comparisons, so the class is O(log n).",
+          move: "For 8 items the worst case is 4 comparisons, so the class is O(log n).",
           why:
-            "log₂ 8 = 3. The count grows by one when the list doubles, not by a factor of two.",
+            "The interval sizes are 8, 4, 2 and 1, so four probes may be needed. log₂ 8 = 3 counts the halvings, but the final one-item interval still needs a comparison. The count grows by one when the list doubles, not by a factor of two.",
         },
       ],
-      answer: "O(log n), with 3 comparisons in the worst case for 8 items.",
+      answer: "O(log n), with 4 comparisons in the worst case for 8 items.",
     },
     {
       id: "w3",
@@ -869,42 +953,58 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What complexity class describes a binary search on a sorted list?",
-      modelAnswer: "O(log n)",
+      prompt:
+        "An algorithm compares each of n records with every other record once. What complexity class describes the number of comparisons, and what happens to that count when n doubles?",
+      modelAnswer:
+        "The count is about n²/2 comparisons, so the class is O(n²). When n doubles, (2n)² = 4n², so the comparison count roughly quadruples.",
       marking: [
-        "Names logarithmic growth rather than linear or constant.",
-        "Connects the answer to halving the remaining search interval.",
+        "Names O(n²) or quadratic growth.",
+        "Explains that doubling n roughly quadruples the work, not merely doubles it.",
       ],
-      check: { accepted: ["O(log n)", "log n", "O(logn)"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "What complexity class describes two nested loops that each run n times?",
-      modelAnswer: "O(n²)",
+        "A route planner uses a graph of junctions connected by roads. Name one real-world detail the graph can abstract away and one detail it must keep to answer a fastest-journey query. Explain why each choice is appropriate.",
+      modelAnswer:
+        "It can hide building colours, road names, speed-camera locations or the shape of every bend because those do not change the fastest travel time. It must keep the junctions, the connecting roads and the travel time or distance along each road, because a change to a connection or its cost can change the fastest route. The abstraction keeps exactly the entities and costs the query depends on.",
       marking: [
-        "Multiplies the outer and inner repetitions.",
-        "Uses quadratic growth rather than O(n) or O(2n).",
+        "Names a detail that can be hidden because it does not affect the answer.",
+        "Names junctions, connections or travel costs as information that must be kept.",
+        "Explains the choice by what the query needs, not by realism alone.",
       ],
-      check: { accepted: ["O(n²)", "O(n^2)", "n²", "n^2", "quadratic"] },
     },
     {
       id: "a3",
+      kind: "short-answer",
+      prompt:
+        "A system must search 2,000,000 sorted records many times per second. Compare a linear scan with a binary search, state their growth classes, and choose one with a justification that uses the input size.",
+      modelAnswer:
+        "A linear scan checks up to 2,000,000 records, so its worst case is O(n); at this input size it is far too slow for many searches per second. A binary search halves the remaining interval each time, so it is O(log n); about 21 comparisons are enough for 2,000,000 sorted records. Choose binary search because the input is sorted and large, and the logarithmic growth keeps each lookup bounded. The linear scan would be reasonable only for a small or unsorted collection where sorting once is not worth it.",
+      marking: [
+        "States O(n) for the linear scan and O(log n) for binary search.",
+        "Uses the large input size or the halving argument to justify the choice.",
+        "Names the sorted precondition for binary search rather than treating it as always available.",
+      ],
+    },
+    {
+      id: "a4",
       kind: "code",
       prompt:
-        "Write count_pairs(n) so it returns the number of ordered pairs (i, j) with 0 ≤ i < n and 0 ≤ j < n, using nested loops. The tests check the count, not the pairs themselves.",
+        "Complete total_work(n) so it returns the dominant operation count for one O(n) pass followed by a nested O(n²) pass: n + n². Print the result for 3 and 10.",
       modelAnswer:
-        "The function needs two loops, one nested inside the other, and a counter incremented once per inner iteration; the result is n squared for non-negative n.",
+        "Return n + n * n. For n = 3 the result is 3 + 9 = 12; for n = 10 it is 10 + 100 = 110. The quadratic term dominates as n grows, so the class is O(n²).",
       marking: [
-        "Uses a nested loop whose bounds produce every ordered pair once.",
-        "Returns a count rather than printing inside the loop.",
+        "Adds the linear and quadratic terms rather than multiplying them.",
+        "Prints 12 and 110 for the two stated inputs.",
+        "Connects the n² term to the resulting O(n²) class.",
       ],
       code: {
         starterCode:
-          "def count_pairs(n):\n    total = 0\n    # Add the nested loops and count each pair.\n    return total\n\nprint(count_pairs(3))\nprint(count_pairs(5))\n",
+          "def total_work(n):\n    # Return the work for one linear pass plus a nested quadratic pass.\n    return 0\n\nprint(total_work(3))\nprint(total_work(10))\n",
         tests: [
-          { name: "three items then five items", expectedStdout: "9\n25" },
+          { name: "linear plus quadratic work for 3 and 10", expectedStdout: "12\n110" },
         ],
       },
     },

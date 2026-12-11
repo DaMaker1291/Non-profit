@@ -1,0 +1,171 @@
+{
+  "group": "maths-6",
+  "filesChanged": [
+    "lib/lessons/authored/maths-gaps-5.ts",
+    "lib/lessons/authored/maths-gaps-6.ts",
+    "lib/lessons/authored/maths-gaps-7.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "loci-constructions",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-5.ts"],
+      "changes": [
+        "Replaced the two prior-knowledge questions with genuine area/perimeter and angle-fact questions; the old d1/d2 asked the lesson's own target ideas.",
+        "Replaced a1/a2, which repeated guided p1/p2, with a new fixed-distance locus task and a new two-bisector task.",
+        "Added a4, a region problem that intersects a parallel-line strip with a circle and asks for the boundary.",
+        "Added r4, a numbered compass-and-straight-edge construction sequence with an equal-distance check."
+      ],
+      "hardFailuresAddressed": [
+        "Prior knowledge tested the lesson's target content.",
+        "Scored assessment repeated guided practice."
+      ],
+      "remaining": [
+        "No compass-arc SVG is possible with the current lesson-figure kinds; the construction is a numbered text sequence. A motor-accessibility check and a teacher demonstration are still needed."
+      ]
+    },
+    {
+      "conceptId": "bearings",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-5.ts"],
+      "changes": [
+        "Replaced d2, which tested the bearing convention (the lesson target), with a cosine-rule prerequisite question.",
+        "Added r4, a protractor sequence and a plotted north/east bearing ray, and p4, a draw-and-measure bearing task.",
+        "Removed bare '45' and '45°' from a1's accepted answers, so only the three-digit bearing gets credit.",
+        "Replaced a2 with a new reverse-bearing value (130° to 310°) and added a4, a cosine-rule navigation distance.",
+        "Corrected transfer t1: the bearing from the first boat to the second is 336° (290° + 46°), not 064° (110° − 46°)."
+      ],
+      "hardFailuresAddressed": [
+        "Transfer t1 gave the wrong bearing.",
+        "Objective 1 had no measurement practice or diagram.",
+        "Objective 3 (cosine-rule navigation) was not assessed, and a1 accepted a non-three-digit answer."
+      ],
+      "remaining": [
+        "The current figure schema has no protractor overlay or angle arc; the diagram is a plotted ray plus a written measurement sequence. A teacher should check that learners read the 35° from north, not from the horizontal.",
+        "No accessibility-technology test."
+      ]
+    },
+    {
+      "conceptId": "proportional-graphs",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-5.ts"],
+      "changes": [
+        "Added a real plotted direct line through the origin (r1) with points (0,0), (2,3), (4,6), (6,9), (10,15) and gradient 1.5.",
+        "Added plotted inverse-proportion points (r2): (1,24), (2,12), (3,8), (4,6), (6,4), (8,3), (12,2).",
+        "Listed the plotted points in both captions so the graph has a non-visual text equivalent.",
+        "Replaced a1/a2, which repeated w1/w2 exactly, with new direct and inverse values."
+      ],
+      "hardFailuresAddressed": [
+        "The lesson asked learners to recognise direct and inverse graphs but displayed no graph."
+      ],
+      "remaining": [
+        "The inverse figure is a point plot, not a drawn smooth hyperbola; the caption describes the curve.",
+        "No screen-reader or enlargement test."
+      ]
+    },
+    {
+      "conceptId": "quadratic-graphs",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-6.ts"],
+      "changes": [
+        "Added a plotted parabola point set to r1: (0,3), (1,0), (2,−1), (3,0), (4,3), showing the roots, vertex and symmetry.",
+        "Replaced a1/a2 with new roots (x² − 7x + 12) and a new vertex ((x + 4)² − 3).",
+        "Added a4, a graded discriminant item for x² − 6x + 11 (discriminant −8, no crossings)."
+      ],
+      "hardFailuresAddressed": [
+        "The graded assessment did not test objective 3 (the discriminant)."
+      ],
+      "remaining": [
+        "The parabola is plotted as discrete points rather than a smooth curve; the caption explains the shape.",
+        "No geometry-diagram or accessibility-technology test."
+      ]
+    },
+    {
+      "conceptId": "algebraic-fractions",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-6.ts"],
+      "changes": [
+        "Replaced a1 with (x² − 16)/(x + 4) and removed every accepted answer that omitted x ≠ −4.",
+        "Replaced a2 with 1/x + 1/(x − 2) and made the prompt and accepted answers require x ≠ 0, x ≠ 2.",
+        "Added the domain to the marking criteria for both items."
+      ],
+      "hardFailuresAddressed": [
+        "The assessment marked a domain-free answer correct, contradicting the stated objective."
+      ],
+      "remaining": [
+        "No screen-reader check of the fraction notation; the accessibility alternatives remain generic."
+      ]
+    },
+    {
+      "conceptId": "iteration",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-6.ts"],
+      "changes": [
+        "Corrected r2 and w2 to the consistent sequence 2.621, 2.590, 2.592; the old 2.585/2.596 values contradicted the worked example.",
+        "Replaced a1/a2 with a new rearrangement (xₙ₊₁ = (xₙ + 7)/2) and new values.",
+        "Added a4: solve x³ + x = 20 to two decimal places from x₀ = 2, show successive values and check the residual."
+      ],
+      "hardFailuresAddressed": [
+        "r2 contained a wrong intermediate value.",
+        "Objective 3 (solve to a stated accuracy and check) had no graded item."
+      ],
+      "remaining": [
+        "The calculator and screen-reader guidance requested by the audit was not added as a separate teacher note; the generated teacher guide and the generic accessibility alternatives remain the only support."
+      ]
+    },
+    {
+      "conceptId": "circle-geometry-adv",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-7.ts"],
+      "changes": [
+        "Corrected transfer t1: CD = 10.75 m is a chord, not a diameter. The centre is found from the perpendicular bisector of AB and the radius is about 6.16 m, not 5.375 m.",
+        "Replaced the imprecise tangent-squared explanation with the secant-similarity reason.",
+        "Added w3, a worked equal-tangent/alternate-segment problem (40° gives 70°), and a4, a matching 50° problem.",
+        "Replaced a1/a2 with new chord and tangent-secant values."
+      ],
+      "hardFailuresAddressed": [
+        "Transfer t1 halved a chord that it had just said was not a diameter and gave the wrong radius.",
+        "Objective 3 (alternate segment and equal tangents) had no worked example or assessment item.",
+        "The tangent-secant explanation gave an imprecise reason for the square."
+      ],
+      "remaining": [
+        "No labelled chord/tangent diagram was added; the current lesson-figure kinds do not include a circle-geometry construction. The explanation remains text-and-notation only."
+      ]
+    },
+    {
+      "conceptId": "number-bases",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-7.ts"],
+      "changes": [
+        "Added r4, a complete hex-digit-to-four-bit table, with grouping and byte examples.",
+        "Replaced a1/a2 with 1101₂ = 13 and 3B₁₆ = 59.",
+        "Replaced a3 with an explanation of 16 = 2⁴ and conversions 1010 1100₂ → AC and C3₁₆ → 1100 0011.",
+        "Added a4, a repeated-division conversion of 50 to base 4 (302₄)."
+      ],
+      "hardFailuresAddressed": [
+        "Objective 3 (hex/binary grouping) was not independently assessed."
+      ],
+      "remaining": [
+        "The place-value table is text notation, not a rendered grid; no screen-reader test."
+      ]
+    },
+    {
+      "conceptId": "logic-maths",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-7.ts"],
+      "changes": [
+        "Added r4, a complete four-row truth table for P AND Q, P OR Q and P → Q, with a spoken row-by-row caption.",
+        "Added explicit four-row table steps to w1 and w2, so the worked examples display the grid and the validator can see the answer quantities in the final move.",
+        "Replaced a1 with the false-premise/true-conclusion row, so it no longer repeats guided p2.",
+        "Added a4, a graded converse task using a non-square rectangle counterexample."
+      ],
+      "hardFailuresAddressed": [
+        "Worked examples described truth-table rows without displaying a table.",
+        "The graded assessment did not test the converse."
+      ],
+      "remaining": [
+        "The truth table is text notation rather than a rendered table component; its screen-reader caption is present, but no assistive-technology test exists."
+      ]
+    }
+  ]
+}

@@ -224,25 +224,39 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "A 1,200 kg car has a resultant force of 3,600 N. Calculate its acceleration, stating the unit.",
-      modelAnswer: "3 m/s²",
+        "A 800 kg car experiences a driving force of 3,000 N and a total resistance of 400 N. Calculate its acceleration, stating the unit.",
+      modelAnswer: "3.25 m/s²",
       marking: [
-        "Rearranges F = ma to a = F/m.",
-        "Divides 3,600 by 1,200 and gives 3 m/s².",
+        "Finds the resultant force as 3,000 N − 400 N = 2,600 N.",
+        "Rearranges F = ma to a = F/m and divides 2,600 by 800.",
+        "Gives 3.25 m/s² with the unit.",
       ],
-      check: { accepted: ["3 m/s²", "3 m/s2", "3 m s^-2", "3"] },
+      check: { accepted: ["3.25 m/s²", "3.25 m/s2", "3.25 m s^-2", "3.25m/s²"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Calculate the weight of a 5 kg mass on Earth, where g = 9.8 N/kg.",
-      modelAnswer: "49 N",
+        "Calculate the weight of an 8 kg mass on Earth, where g = 9.8 N/kg. Give the unit.",
+      modelAnswer: "78.4 N",
       marking: [
         "Uses W = mg.",
-        "Multiplies 5 by 9.8 and gives 49 N.",
+        "Multiplies 8 by 9.8 and gives 78.4 N with the unit.",
       ],
-      check: { accepted: ["49 N", "49N", "49"] },
+      check: { accepted: ["78.4 N", "78.4N"] },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A swimmer pushes the water backwards. Name the Newton's third-law pair to that push, state which body each force acts on, and explain why the pair does not cancel on the swimmer.",
+      modelAnswer:
+        "The swimmer pushes the water backwards; the water pushes the swimmer forwards with an equal and opposite force. The swimmer's push acts on the water and the water's push acts on the swimmer. The pair does not cancel because the two forces act on different bodies; only forces on the swimmer can be combined into a resultant on the swimmer.",
+      marking: [
+        "Names the water's forward push on the swimmer as the pair to the swimmer's backward push on the water.",
+        "States the body each force acts on.",
+        "Explains that third-law forces act on different bodies and so do not cancel.",
+      ],
     },
     {
       id: "a3",
@@ -266,7 +280,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
       whyItTransfers:
         "The lesson applies the laws to a car and a book. The rocket combines a third-law pair with a changing mass, so the learner must separate the forces on the rocket from the pair and reason about F = ma with m decreasing.",
       answer:
-        "The rocket pushes gas downwards; the gas pushes the rocket upwards with an equal and opposite force. That upward force is the external force on the rocket, so it is not cancelled by the downward force on the gas, which acts on the gas. The resultant upward force accelerates the rocket in accordance with F = ma. As fuel is burned, the rocket's mass decreases, so for the same thrust the acceleration increases. Once the rocket is in space with no atmosphere, there is no drag to balance the thrust, and the first law says it keeps accelerating while the thrust continues.",
+        "The rocket pushes gas downwards; the gas pushes the rocket upwards with an equal and opposite force. That upward force is the external force on the rocket, so it is not cancelled by the downward force on the gas, which acts on the gas. The resultant upward force accelerates the rocket in accordance with F = ma. As fuel is burned, the rocket's mass decreases, so for the same thrust the acceleration increases. Once the rocket is in space with no atmosphere, there is no drag to balance the thrust. The thrust therefore gives a resultant force, and the second law says the rocket keeps accelerating while that resultant acts; the first law would apply only if thrust and drag balanced, in which case the velocity would stay constant.",
       marking: [
         "Identifies the third-law pair and says the forces act on different bodies.",
         "Uses the resultant force on the rocket and F = ma to explain the acceleration.",
@@ -345,9 +359,9 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
       },
       {
         id: "d2",
-        question: "What is conserved in a closed system?",
+        question: "A resultant force acts on an object. What happens to the object's velocity, and which of Newton's laws tells you?",
         answer:
-          "Total momentum remains constant when no external resultant force acts.",
+          "The velocity changes: the object accelerates in the direction of the resultant force, as described by Newton's second law, F = ma.",
         targets: ["newton-laws"],
       },
     ],
@@ -527,25 +541,38 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "A 2 kg trolley at 3 m/s hits a stationary 1 kg trolley and they move off together. What is their common velocity?",
-      modelAnswer: "2 m/s",
+        "A 3 kg trolley at 4 m/s hits a stationary 2 kg trolley and they move off together. What is their common velocity? Give the unit.",
+      modelAnswer: "2.4 m/s",
       marking: [
-        "Calculates the total momentum as 6 kg m/s.",
-        "Divides by the combined mass 3 kg to get 2 m/s.",
+        "Calculates the total momentum as 3 × 4 = 12 kg m/s.",
+        "Divides by the combined mass 5 kg to get 2.4 m/s with the unit.",
       ],
-      check: { accepted: ["2 m/s", "2m/s", "2"] },
+      check: { accepted: ["2.4 m/s", "2.4m/s", "2.4 m s^-1"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A 0.5 kg ball at 8 m/s is stopped in 0.02 s. What is the magnitude of the average force?",
-      modelAnswer: "200 N",
+        "A 0.4 kg ball at 6 m/s is stopped in 0.05 s. What is the magnitude of the average force? Give the unit.",
+      modelAnswer: "48 N",
       marking: [
-        "Finds the momentum change as 4 kg m/s.",
-        "Divides by 0.02 s to get 200 N.",
+        "Finds the momentum change as 0.4 × 6 = 2.4 kg m/s.",
+        "Divides by 0.05 s to get 48 N with the unit.",
       ],
-      check: { accepted: ["200 N", "200N", "200"] },
+      check: { accepted: ["48 N", "48N"] },
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A 0.10 kg trolley moving at 2.0 m/s collides with a stationary 0.30 kg trolley. After the collision the 0.10 kg trolley moves at −0.40 m/s. Calculate the velocity of the 0.30 kg trolley after the collision, giving its direction.",
+      modelAnswer: "+0.80 m/s, in the original direction of the 0.10 kg trolley",
+      marking: [
+        "Writes the total momentum before as 0.10 × 2.0 = 0.20 kg m/s.",
+        "Writes 0.20 = 0.10 × (−0.40) + 0.30v and solves for v = +0.80 m/s.",
+        "States that the 0.30 kg trolley moves in the original direction of the 0.10 kg trolley.",
+      ],
+      check: { accepted: ["+0.80 m/s", "+0.8 m/s", "0.80 m/s in the original direction", "0.8 m/s in the original direction", "0.80 m/s to the right"] },
     },
     {
       id: "a3",
@@ -828,25 +855,37 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate the work done in lifting a 2 kg mass by 1.5 m, taking g = 9.8 N/kg.",
-      modelAnswer: "29.4 J",
+        "Calculate the work done in lifting a 5 kg mass by 2.0 m, taking g = 9.8 N/kg. Give the unit.",
+      modelAnswer: "98 J",
       marking: [
-        "Calculates the weight as 19.6 N.",
-        "Multiplies by 1.5 m to get 29.4 J.",
+        "Calculates the weight as 5 × 9.8 = 49 N.",
+        "Multiplies by 2.0 m to get 98 J with the unit.",
       ],
-      check: { accepted: ["29.4 J", "29.4J", "29.4", "29 J"] },
+      check: { accepted: ["98 J", "98J"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "If that 29.4 J of work is done in 0.5 s, what is the power?",
-      modelAnswer: "58.8 W",
+        "A machine transfers 900 J of energy in 6.0 s. Calculate its power, stating the unit.",
+      modelAnswer: "150 W",
       marking: [
         "Uses P = W/t.",
-        "Divides 29.4 by 0.5 to get 58.8 W.",
+        "Divides 900 by 6.0 to get 150 W with the unit.",
       ],
-      check: { accepted: ["58.8 W", "58.8W", "58.8", "59 W"] },
+      check: { accepted: ["150 W", "150W"] },
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A motor uses 500 J of electrical energy and delivers 375 J of useful mechanical work. Calculate its efficiency as a fraction, stating whether it is below 1.",
+      modelAnswer: "0.75, which is below 1",
+      marking: [
+        "Uses efficiency = useful output / total input.",
+        "Divides 375 by 500 to get 0.75 and states that 0.75 < 1.",
+      ],
+      check: { accepted: ["0.75", "75%", "0.75 (75%)"] },
     },
     {
       id: "a3",

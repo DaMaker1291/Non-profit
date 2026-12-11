@@ -1,0 +1,62 @@
+{
+  "group": "biology-2",
+  "subject": "biology",
+  "lessons": [
+    {
+      "conceptId": "respiration",
+      "title": "Respiration",
+      "subject": "biology",
+      "stage": 1,
+      "dossier": "dossiers/respiration.md"
+    },
+    {
+      "conceptId": "nervous-system",
+      "title": "Nervous system",
+      "subject": "biology",
+      "stage": 2,
+      "dossier": "dossiers/nervous-system.md"
+    },
+    {
+      "conceptId": "hormones",
+      "title": "Hormones & homeostasis",
+      "subject": "biology",
+      "stage": 2,
+      "dossier": "dossiers/hormones.md"
+    },
+    {
+      "conceptId": "genetics",
+      "title": "Genetics & inheritance",
+      "subject": "biology",
+      "stage": 2,
+      "dossier": "dossiers/genetics.md"
+    },
+    {
+      "conceptId": "evolution",
+      "title": "Evolution & selection",
+      "subject": "biology",
+      "stage": 3,
+      "dossier": "dossiers/evolution.md"
+    },
+    {
+      "conceptId": "ecosystems",
+      "title": "Ecosystems & cycles",
+      "subject": "biology",
+      "stage": 2,
+      "dossier": "dossiers/ecosystems.md"
+    },
+    {
+      "conceptId": "biodiversity",
+      "title": "Biodiversity & human impact",
+      "subject": "biology",
+      "stage": 3,
+      "dossier": "dossiers/biodiversity.md"
+    },
+    {
+      "conceptId": "immune-health",
+      "title": "Health, disease & immunity",
+      "subject": "biology",
+      "stage": 3,
+      "dossier": "dossiers/immune-health.md"
+    }
+  ]
+}

@@ -47,7 +47,7 @@ export const MATHS_RATIO: AuthoredLesson = {
     // `ratio` declares no prerequisite in the genome. The lesson still needs
     // fraction-of-a-whole language, so the two checks probe that idea rather
     // than asserting a graph edge that does not exist.
-    conceptIds: ["fractions"],
+    conceptIds: ["fractions", "division", "multiplication"],
     check: [
       {
         id: "d1",
@@ -64,6 +64,20 @@ export const MATHS_RATIO: AuthoredLesson = {
           "3/4, after dividing the numerator and denominator by 5. The value is unchanged because both parts were divided by the same number.",
         targets: ["fractions"],
       },
+      {
+        id: "d3",
+        question: "What is 84 divided by 7?",
+        answer:
+          "12. Sharing in a ratio divides the quantity by the total number of parts, so this division is assumed. If it is not secure, use the division lesson to rebuild the place-value method before continuing.",
+        targets: ["division"],
+      },
+      {
+        id: "d4",
+        question: "What is 5 multiplied by 12?",
+        answer:
+          "60. Each share is the value of one part multiplied by its number of parts. If this is not secure, split 12 into 10 and 2 and multiply each part by 5.",
+        targets: ["multiplication"],
+      },
     ],
   },
 
@@ -71,7 +85,7 @@ export const MATHS_RATIO: AuthoredLesson = {
     hook:
       "A squash bottle says one part concentrate to four parts water. A learner who reads that as one quarter concentrate makes a drink that is far too weak: the bottle describes five parts in total, not four, because the concentrate and the water are both parts of the drink. The colon is not a fraction bar. It is a statement that two quantities are being compared part for part.",
     why:
-      "Ratios appear in recipes, maps, paint, wages and scale drawings, and the arithmetic is usually simple once the parts are visible. The hard part is choosing the whole. A ratio compares one part with another part, while a fraction compares a part with the whole. Those are different comparisons, and confusing them is what turns 3 : 2 into 3/2 of a mixture. This lesson makes the parts explicit, then uses the same bar model for simplifying, sharing and converting units.",
+      "Ratios appear in recipes, maps, paint, wages and scale drawings, and the arithmetic is usually simple once the parts are visible. The hard part is choosing the whole. A ratio compares one part with another part, while a fraction compares a part with the whole. Those are different comparisons, and confusing them is what turns 3 : 2 into 3/2 of a mixture. This lesson makes the parts explicit, then uses the same bar model for simplifying, sharing and converting units. Sharing assumes division and multiplication, so the third and fourth opening questions check them; if either is missing, use the division or multiplication lesson first and return.",
   },
 
   explanation: [
@@ -332,6 +346,32 @@ export const MATHS_RATIO: AuthoredLesson = {
         "Multiplies 5 and 4 by the value of one part, 8.",
       ],
       check: { accepted: ["40 and 32", "40:32", "40,32", "40 and 32 pounds"] },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Simplify the ratio 1.5 m : 50 cm. Explain why the units must be converted before the ratio is simplified.",
+      modelAnswer:
+        "1.5 m is 150 cm, so the ratio is 150 cm : 50 cm. The units are now the same, so both parts can be divided by 50 to give 3 : 1. Without converting, 1.5 : 50 would compare metres with centimetres, and the two numbers would be counting different-sized units; the ratio would not describe the same comparison.",
+      marking: [
+        "Converts 1.5 m to 150 cm.",
+        "Simplifies 150 : 50 to 3 : 1.",
+        "Explains that a ratio compares counts of the same unit, so the units must match first.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A paint mix uses blue and white in the ratio 2 : 5. A decorator has 1.2 litres of blue and 4 litres of white. If all the blue is used, how much white is needed and how much is left? If all the white is used instead, how much blue is needed? Which colour limits the mix?",
+      modelAnswer:
+        "For every 2 litres of blue the mix needs 5 litres of white, so 1.2 litres of blue needs 1.2 × 5/2 = 3 litres of white. That leaves 4 − 3 = 1 litre of white. Using all 4 litres of white would need 4 × 2/5 = 1.6 litres of blue, which is 0.4 litres more than the decorator has. The blue is therefore the limiting colour: the white stock is more than enough for all the blue, but the blue is not enough for all the white.",
+      marking: [
+        "Scales the ratio from 2 parts blue to 1.2 litres, not by adding the same amount to both sides.",
+        "Finds 3 litres of white needed and 1 litre left.",
+        "Finds 1.6 litres of blue needed for all the white and identifies blue as limiting.",
+      ],
     },
   ],
 

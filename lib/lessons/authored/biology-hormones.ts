@@ -103,7 +103,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
     {
       heading: "ADH, temperature and the limits of the loop",
       paragraphs: [
-        "Water balance is controlled partly by ADH, antidiuretic hormone, released from the pituitary gland. If the body loses water through sweating or produces concentrated urine, the water potential of the blood falls. Osmoreceptors in the hypothalamus detect the change and stimulate the release of ADH. ADH travels to the kidneys and increases the reabsorption of water from the collecting ducts, so less water is lost in urine and the urine becomes more concentrated. The blood water potential rises back towards the set point.",
+        "Water balance is controlled partly by ADH, antidiuretic hormone, made in the hypothalamus and released from the posterior pituitary gland. If the body loses water through sweating or produces concentrated urine, the water potential of the blood falls. Osmoreceptors in the hypothalamus detect the change and stimulate the release of ADH. ADH travels to the kidneys and increases the reabsorption of water from the collecting ducts, so less water is lost in urine and the urine becomes more concentrated. The blood water potential rises back towards the set point.",
         "If a person drinks a large amount of water, the blood water potential rises and the osmoreceptors reduce ADH release. The kidneys reabsorb less water, so more dilute urine is produced and the excess water is removed. This is still negative feedback: the response opposes the original change. The loop does not make the kidneys produce a fixed volume of urine; it adjusts the volume and concentration to the body's water status. Alcohol and some drugs can affect ADH release, which is why they change urine output.",
         "Temperature control uses both nervous and endocrine signalling. The hypothalamus acts as the coordination centre, receiving information from thermoreceptors in the skin and blood. If the core temperature rises, the body increases heat loss through sweating and vasodilation, and reduces heat production. If it falls, the body reduces heat loss through vasoconstriction and increases heat production through shivering and metabolic activity. These responses are not all hormonal, which is a reminder that homeostasis is not the same thing as the endocrine system.",
         "The loop has limits. A fever, severe dehydration, a hormone-secreting tumour or a damaged kidney can overwhelm the correction, and the body may not return to the set point without treatment. Homeostasis is not a guarantee of health; it is a set of mechanisms that work within a range of conditions. Understanding the loop means being able to say which part failed when the value stays outside the range, rather than assuming that the body will always correct itself.",
@@ -147,7 +147,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
       id: "r4",
       kind: "biology.process",
       body:
-        "When blood water potential falls, osmoreceptors in the hypothalamus stimulate ADH release from the pituitary because the change in water potential is the stimulus. ADH increases water reabsorption in the kidney collecting ducts, so more water returns to the blood and the urine becomes more concentrated. The rise in blood water potential reduces the stimulus for ADH, so secretion falls again.",
+        "When blood water potential falls, osmoreceptors in the hypothalamus stimulate ADH release from the posterior pituitary because the change in water potential is the stimulus. ADH increases water reabsorption in the kidney collecting ducts, so more water returns to the blood and the urine becomes more concentrated. The rise in blood water potential reduces the stimulus for ADH, so secretion falls again.",
       notation:
         "water loss → lower blood water potential → osmoreceptors → ADH → kidney water reabsorption → urine concentrated → water balance",
       caption:
@@ -204,7 +204,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
           move:
             "Trace the signal from the hypothalamus to the pituitary and the kidney.",
           why:
-            "Osmoreceptors in the hypothalamus detect the lower water potential and stimulate the pituitary to release ADH. ADH travels in the blood to the kidney, where it increases the permeability of the collecting ducts to water.",
+            "Osmoreceptors in the hypothalamus detect the lower water potential and stimulate the posterior pituitary to release ADH. ADH travels in the blood to the kidney, where it increases the permeability of the collecting ducts to water.",
         },
         {
           move:
@@ -325,7 +325,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
       hint:
         "Water loss lowers blood water potential. Which receptors detect that, and what does ADH do to the kidney collecting ducts?",
       answer:
-        "Water loss lowers blood water potential. Osmoreceptors in the hypothalamus stimulate ADH release from the pituitary. ADH increases water reabsorption from the kidney collecting ducts, so less water is lost in urine; the urine becomes small in volume and concentrated. The reabsorbed water raises blood water potential, reducing the stimulus for ADH.",
+        "Water loss lowers blood water potential. Osmoreceptors in the hypothalamus stimulate ADH release from the posterior pituitary. ADH increases water reabsorption from the kidney collecting ducts, so less water is lost in urine; the urine becomes small in volume and concentrated. The reabsorbed water raises blood water potential, reducing the stimulus for ADH.",
       feedback: {
         correct:
           "You traced the whole loop and linked ADH to water reabsorption, not to the production of water.",
@@ -397,6 +397,20 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
         "Contrasts this with type 1 diabetes, where insulin production is lost.",
       ],
     },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Compare how the nervous system and the endocrine system coordinate a response. Use one nervous example and one endocrine example, and explain the differences in speed, duration and reach.",
+      modelAnswer:
+        "The nervous system carries electrical impulses along neurones and releases neurotransmitters at synapses. It acts quickly and usually produces a short-lived, precisely targeted response; a reflex withdrawal from a hot object is an example. The endocrine system releases hormones into the blood, where they travel to target cells with matching receptors. It acts more slowly and often produces a longer-lasting response that can affect several tissues; insulin lowering blood glucose after a meal is an example. Both systems use receptors to detect a change and both can be controlled by negative feedback, but the nervous response is neural and localised, while the endocrine response is chemical and carried in the blood.",
+      marking: [
+        "Uses a correct nervous example and identifies electrical impulses, neurones or synapses.",
+        "Uses a correct endocrine example and identifies a hormone carried in the blood to target cells.",
+        "Contrasts speed and duration: nervous is faster and usually shorter; endocrine is slower and often longer.",
+        "Contrasts reach and specificity: nervous is targeted along a pathway; endocrine can reach many tissues with the right receptor.",
+      ],
+    },
   ],
 
   transfer: [
@@ -407,7 +421,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
       whyItTransfers:
         "The lesson teaches ADH through a short dehydration example. A marathon applies the same loop to a different timescale and adds a second solute load, so the learner must transfer the receptor–hormone–effector logic and explain why water alone and seawater have different effects on water potential.",
       answer:
-        "During the race, sweating lowers blood water potential. Osmoreceptors in the hypothalamus stimulate ADH release from the pituitary, and ADH increases water reabsorption in the kidney collecting ducts. Less water is lost in urine, so the urine is small in volume and concentrated, and blood water potential is conserved. After drinking plain water, blood water potential rises, ADH release falls, and the collecting ducts reabsorb less water, so a larger volume of dilute urine is produced. This is negative feedback in both directions. Seawater contains a high concentration of dissolved salts, so drinking it would lower the water potential of the blood further rather than raise it; the body would need to excrete the excess salt, which would require losing even more water, worsening the dehydration.",
+        "During the race, sweating lowers blood water potential. Osmoreceptors in the hypothalamus stimulate ADH release from the posterior pituitary, and ADH increases water reabsorption in the kidney collecting ducts. Less water is lost in urine, so the urine is small in volume and concentrated, and blood water potential is conserved. After drinking plain water, blood water potential rises, ADH release falls, and the collecting ducts reabsorb less water, so a larger volume of dilute urine is produced. This is negative feedback in both directions. Seawater contains a high concentration of dissolved salts, so drinking it would lower the water potential of the blood further rather than raise it; the body would need to excrete the excess salt, which would require losing even more water, worsening the dehydration.",
       marking: [
         "Explains the rise in ADH during sweating and its effect on kidney water reabsorption.",
         "Explains the fall in ADH after drinking water and the production of dilute urine.",

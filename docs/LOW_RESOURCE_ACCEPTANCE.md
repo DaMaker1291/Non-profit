@@ -52,10 +52,10 @@ re-browser-verified here.
 |---|---|---|
 | `npm run typecheck` | pass | TypeScript |
 | `npm run build` | pass | all print, presenter, paper, offline and local-content routes compile |
-| `npm run verify` | **4,631 passed, 0 failed** | engine, lesson, interaction, multilingual, low-resource and offline authored assessment |
-| `npm run verify:low-resource` | **2,744 passed, 0 failed** | 135 worksheets, keys and teacher guides with four temporary groups, presenter, all eight authored paper kinds, graph/plot/table/read-off forms, key separation, cache policy |
-| `npm run verify:offline-assessment` | **551 passed, 0 failed** | deterministic authored offline selection and the online marking rule |
-| `OPENMIND_BASE=… npm run verify:offline-assessment-browser` | **22 passed, 0 failed** | offline restart, local gap-fill/matching marking, persistence, one sync, provenance, mastery projection |
+| `npm run verify` | **5,148 passed, 0 failed** | engine, lesson, interaction, multilingual, low-resource and offline authored assessment |
+| `npm run verify:low-resource` | **2,764 passed, 0 failed** | 135 worksheets, keys and teacher guides with four temporary groups, presenter, all eight authored paper kinds, graph/plot/table/read-off forms, key separation, cache policy |
+| `npm run verify:offline-assessment` | **585 passed, 0 failed** | deterministic authored offline selection, the online marking rule, and the completion count |
+| `OPENMIND_BASE=… npm run verify:offline-assessment-browser` | **49 passed, 0 failed** | offline restart, local gap-fill/matching marking, every correct practice item with its reason and announcement, a wrong-answer reason, completion, both next actions, offline reload of the next pack, six widths, photo's five-event sync, provenance, mastery projection |
 | `npm run verify:shared-device` | **45 passed, 0 failed** | two learners, one browser profile, offline hand-back, queue retention, no cross-access |
 | `npm run verify:print` | **101 passed, 0 failed** | Chrome print-to-PDF for five subjects, authored table, plot and practical-planning pages, 539-page subject set, separate key, default and large-class teacher guides with run-of-show and group tables |
 | `npm run verify:bandwidth` | pass | 54.1 KiB worksheet / 16,947 ms at 50 kbps + 300 ms; 16.1 KiB lesson / 549 ms at 500 kbps + 150 ms |
@@ -142,7 +142,7 @@ Those are genuine review gaps, not something this pass papered over.
 - reviewed/unreviewed separation (nothing unreviewed is served);
 - answer-to-criterion traceability in the mark result and evidence event.
 
-`npm run verify` reports 4,631 assertions with 0 failures; the assessment
+`npm run verify` reports 5,148 assertions with 0 failures; the assessment
 sub-suites include marking, blueprint, interaction and offline checks.
 
 **HUMAN_REVIEW_REQUIRED:** whether an item is educationally valid, and whether
@@ -163,11 +163,24 @@ Local marking calls the same pure graders as the online path. The offline pack
 carries the keyed items because it is learner-scoped and cleared on hand-back;
 it is not a public mirror or a teacher-key route.
 
-Proven in Chrome (`22/0`): download, offline restart, local 5/5 gap-fill and
-5/5 matching, criterion feedback, persistence, one queued event each, reconnect,
-exactly two ledger events, device provenance, 10/10 projected marks and
-mastery. The adjacent shared-device walk (`45/0`) proves the queue belongs to
-the learner and survives hand-back without crossing to the next learner.
+Proven in Chrome (`49/0`): download, offline restart, local 5/5 gap-fill and
+5/5 matching, criterion feedback, all three generated practice items with "How this works" and a live-region announcement, a wrong generated item with "Why not",
+persistence, one queued event each, reconnect, exactly two authored ledger
+events, device provenance, 10/10 projected marks and mastery. The same walk
+asserts the completion panel at 320, 375, 430, 768, 1024 and 1440 px: it counts all five activities, keeps the
+authored 10/10 separate from the activity count, clicks a second downloaded lesson,
+reloads it offline, and clicks the chooser offline when no other pack exists.
+The pure gate (`585/0`) proves a partial assessment completes the pack without
+claiming full marks. The adjacent shared-device walk (`45/0`) proves the queue
+belongs to the learner and survives hand-back without crossing to the next
+learner.
+
+**Completion is derived, not stored.** `offlinePackProgress` counts the pack's
+generated questions and authored marked items against the saved draft. A stored
+"done" flag can say done after a partial save; this cannot. What is still absent
+is a scheduled retrieval date, a curriculum-ordered next concept, and a
+teacher-set next task for the offline pack. "Another downloaded lesson" is the
+honest next action when one exists; the chooser is the fallback.
 
 **Not supported:** extended prose, code execution, teacher judgement. The
 printed worksheet remains the written route.
@@ -349,7 +362,7 @@ API.
 | D | Shared computers, multiple students | BROWSER_VERIFIED 45/0 + kiosk 105/0 | real managed PC; OS inspection |
 | E | One low-cost device per group | IMPLEMENTED | a real group |
 | F | Individual low-cost device, slow internet | MEASURED 54.1 KiB / 17.0 s at 2G | real carrier, hardware, storage |
-| G | Individual device, no internet after package | BROWSER_VERIFIED 22/0 authored assessment + 45/0 hand-back | real device; prose/code remain paper |
+| G | Individual device, no internet after package | BROWSER_VERIFIED 49/0 authored assessment, completion, both next actions + 45/0 hand-back | real device; prose/code remain paper; no scheduled retrieval |
 | H | Printed lesson and paper assessment | BROWSER_VERIFIED 101/0, table + plot + practical page and both teacher guides inspected | physical print/scan; teacher review; RTL print |
 
 ---

@@ -1,0 +1,144 @@
+{
+  "parts": [
+    {
+      "conceptId": "negatives",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE learner who knows place value, simple fractions and fraction addition, and is learning signed numbers.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked -6 + 9 = 3, 3 - (-6) = 9, -9 < -4 < 0 < 2, (-2) x (-3) = 6, -2/3 + 1/4 = -5/12, -3/4 / 2/5 = -15/8 and -3/4 < -2/3. The new a7 check 9 + (-6) = 3 is correct, and the new a6 order is correct.",
+        "objectives": "Four measurable objectives: order a mixed set on the line, subtract a negative with direction reasoning, decide the sign of a product/quotient, and operate on negative fractions.",
+        "prerequisites": "Place value, fractions and fraction-ops are declared. n1-n4 check digit value, distance from zero, fraction comparison and fraction addition, and each route names the prerequisite lesson. This covers the arithmetic the lesson uses.",
+        "explanation": "The car-park position model, debt interpretation and fixed-second-factor pattern explain why the sign rules work. The fraction section reads a negative fraction as a position and derives operations from the common denominator.",
+        "depth": "Connects ordering, signed moves, repeated direction reversal and negative fractions as positions, so the rules are rebuildable rather than memorised.",
+        "workedExamples": "w1 explains undoing a leftward move; w2 continues the pattern through (-1) x (-3) = 3 and (-2) x (-3) = 6; w3-w5 justify fraction addition, division and comparison. Every move has a reason.",
+        "guidedPractice": "p1-p6 cover ordering, subtracting a negative, a signed product, ordering negative fractions, adding fractions and multiplying fractions. Hints move one step and feedback names the likely slip.",
+        "independentPractice": "a1-a7 now include signed addition, product sign, fraction addition, fraction division, fraction comparison, mixed-set ordering and a constructed subtraction with a direction explanation and a check. The set is substantial and independent.",
+        "feedback": "Feedback is subject-specific, for example 'Three with a move of six to the left removed travels six to the right instead, arriving at nine'. a7 marking names the direction change and the check.",
+        "misconceptions": "m1 ordering by digits, m2 subtracting a negative always reduces, m3 adding tops and bottoms, m4 dividing by a fraction without the reciprocal. Each gives the wrong belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "The previously missing objectives are now scored: a6 orders -4, 2, -9 and 0, and a7 evaluates 3 - (-6), explains the direction and checks 9 + (-6) = 3. a2 and a4 test the sign rules, and a3/a5 test negative fractions. All four objectives have scored evidence.",
+        "transfer": "t1 uses a mountain temperature and a pupil's 7 - 3 error; t2 uses a submarine and negative fractions. Both require a signed reading rather than a repeated calculation.",
+        "retrieval": "Five spaced items cover subtracting a negative, product sign and negative fractions at next-day, week-later and month-later intervals.",
+        "stageAppropriateness": "The car-park and debt contexts fit KS3; the negative-fraction objectives stretch to GCSE appropriately. The two-sitting plan is explicit.",
+        "accessibility": "Screen-reader, dyslexia and motor alternatives are declared, including direction-based announcements and typed signed numbers. No assistive-technology test is recorded, so this is not a tested claim.",
+        "teacherUsability": "Objectives, diagnostic answers, worked answers and misconceptions are usable. No classroom test or recorded teacher review exists; the generated teacher guide is not learner evidence.",
+        "offline": "All teaching, figures, practice and assessment are local. No external link is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: the scored assessment did not test objective 1 (ordering a mixed set) or objective 2 (subtracting a negative).",
+          "resolved": true,
+          "evidence": "a6 is a scored ordering item for -4, 2, -9, 0; a7 is a scored constructed subtraction of a negative with direction reasoning and an addition check. Both are distinct from the guided items p1 and p2."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The position/debt model makes every sign rule derivable from one picture.",
+        "a6 and a7 close the assessment gap with independent items, not reworded guided practice.",
+        "The corrected w2 pattern now derives (-2) x (-3) = 6 line by line."
+      ],
+      "defects": [
+        "No assistive-technology test or classroom test is recorded.",
+        "The lesson is long and needs the stated two-sitting split."
+      ],
+      "requiredFixes": [
+        "Test the screen-reader and signed-number entry route before claiming accessibility.",
+        "Record a qualified teacher's review of the full lesson."
+      ],
+      "noviceWalkthrough": "A beginner can start at the car-park floor, read left to right on the line, and follow the debt model to 5 - (-3) = 8. The fixed-factor pattern now reaches 6 without a jump. In assessment, a6 asks for an order and a7 asks for a subtraction with a reason and a check, so the learner must use the two ideas that were previously only practised.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "algebraic-fractions",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "A GCSE Higher learner who can add numerical fractions, factorise a difference of squares and solve a linear equation.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 2,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked (x^2 - 16)/(x + 4) = x - 4 with x != -4; 1/x + 1/(x - 2) = (2x - 2)/(x(x - 2)) with x != 0, 2; 4/(x + 2) = 2 gives x = 0 and the denominator is 2; and 120/(v - 5) = 3 gives v = 45 with v != 5. The new a4 correctly solves x/(x - 2) = 2/(x - 2) to the candidate x = 2, then rejects it because the original denominator is zero, so the equation has no solution.",
+        "objectives": "Three measurable objectives: factorise before cancelling with a restriction; add or subtract with a factored common denominator and domain; solve an equation and check for an extraneous candidate.",
+        "prerequisites": "`fraction-ops` and `algebra-expand` are declared and checked with 1/2 + 1/3 and x^2 - 9. The checks name the needed skills, but no short reteach bridge is supplied if either check fails.",
+        "explanation": "The term-cancelling counterexample, the hole left by a cancelled factor, the factored common denominator and the warning that multiplying by a denominator can introduce a candidate are precise and connected.",
+        "depth": "Covers simplification, domain, equation solving and extraneous candidates. It explains the conceptual core, but does not extend to equations with two algebraic fractions or a quadratic denominator.",
+        "workedExamples": "w1 and w2 fully justify factorising, cancelling, the common denominator and both restrictions. There is still no worked example that starts with an equation, produces an extraneous candidate and rejects it; the new a4 assesses that move after the explanation and m2.",
+        "guidedPractice": "p1-p3 cover cancellation, addition and an equation solve with a domain check. Hints and feedback name the likely slip, but the equation practice uses only a valid candidate.",
+        "independentPractice": "a1 simplifies with a restriction, a2 adds with both excluded values, a3 explains both domain mechanisms, and the new a4 solves an equation, states the domain first and rejects the extraneous candidate. The independent set now covers all three objectives.",
+        "feedback": "Feedback is specific about factorising and the domain, for example 'Do not cancel the 4 and 2 separately'. Short-answer items are self-marked against criteria; no item-level wrong-answer feedback is authored.",
+        "misconceptions": "m1 term-by-term cancellation and m2 the false belief that multiplying by a denominator cannot change the solution set. Both explain why the belief fails and give a contrast; m2 is now directly tested by a4.",
+        "assessmentAlignment": "All three objectives have scored evidence. a1/a2 test simplification and addition with restrictions; a3 explains the domain mechanisms; a4 tests the previously missing equation objective by producing x = 2, checking it against x != 2 and concluding that there is no solution.",
+        "transfer": "The rate model t = 120/(v - 5) gives the restriction a physical meaning. The learner must solve for v = 45 and explain why v = 5 is a model breakdown, not a journey time.",
+        "retrieval": "Three spaced prompts cover factorising before cancelling, the least common denominator and why a false solution can appear. The set is appropriate but short.",
+        "stageAppropriateness": "KS4 Higher is the right level for algebraic fractions, domain restrictions and extraneous candidates. The algebra and fraction prerequisites match the declared stage.",
+        "accessibility": "The alternatives are generic statements; the notation-heavy expressions have no tested screen-reader or non-visual equivalent, and no assistive-technology test is recorded. This is an untested accessibility route, not a passed check.",
+        "teacherUsability": "The generated teacher run sheet for algebraic-fractions passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The lesson is self-contained and printable; no external link or model is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: objective 3 required solving an equation and checking for an extraneous solution, but no scored item asked for that.",
+          "resolved": true,
+          "evidence": "a4 states the domain x != 2, multiplies through to x = 2, rejects that candidate because the original denominator is zero, and concludes that the equation has no solution. The marking requires the domain, the candidate, the rejection and the conclusion."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The domain is treated as part of the mathematics, not an optional footnote.",
+        "a4 is a genuine extraneous-solution case: the cleared equation has a candidate, and the original equation rejects it.",
+        "The transfer task gives the excluded value a physical meaning."
+      ],
+      "defects": [
+        "No worked example produces and rejects an extraneous candidate; the explanation and a4 carry that teaching.",
+        "Accessibility is untested and teacher guidance is absent.",
+        "The independent set is small, and no item uses two algebraic fractions in one equation."
+      ],
+      "requiredFixes": [
+        "Add a worked example that starts with an equation, obtains a candidate that makes a denominator zero, and rejects it.",
+        "Add a screen-reader test of the fraction notation and record the result.",
+        "Add one equation with two algebraic fractions or a quadratic denominator as an extension."
+      ],
+      "noviceWalkthrough": "A learner can follow w1, w2 and the explanation to simplify and add algebraic fractions, and m2 warns that multiplying by a denominator can create a false candidate. At a4 the learner must state x != 2 before solving, obtain x = 2, reject it and say there is no solution. That is the check the lesson previously described but never scored. The first likely loss is the absence of a fully worked extraneous example, so a learner may need to reread m2 before attempting a4.",
+      "status": "internally-audited",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

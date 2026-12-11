@@ -1,0 +1,222 @@
+{
+  "group": "maths-1",
+  "reviewer": "OpenMind remediation (AI-assisted, pending re-audit)",
+  "method": "Repaired every hard failure and essential-dimension gap recorded in the maths-1 audit against the actual lesson source. Arithmetic was recomputed. No teacher or learner evidence was created.",
+  "filesChanged": [
+    "lib/lessons/authored/place-value.ts",
+    "lib/lessons/authored/addition.ts",
+    "lib/lessons/authored/subtraction.ts",
+    "lib/lessons/authored/multiplication.ts",
+    "lib/lessons/authored/division.ts",
+    "lib/lessons/authored/negatives.ts",
+    "lib/lessons/authored/maths-fractions.ts",
+    "lib/lessons/authored/fraction-ops.ts",
+    "lib/lessons/authored/factors-primes.ts",
+    "lib/lessons/authored/decimals.ts",
+    "lib/lessons/authored/percentages.ts",
+    "lib/lessons/authored/maths-ratio.ts",
+    "lib/lessons/authored/translations.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "place-value",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/place-value.ts", "lib/lessons/authored/translations.ts"],
+      "changes": [
+        "Turned the two opening checks into genuine pre-concept checks with a counting/comparison bridge and empty targets, rather than checks that target place-value itself.",
+        "Added a written bridge in the introduction for a learner who cannot yet count to ten or compare two small groups.",
+        "Added assessment a3: move the 5 in 452 one place left, state 500 and explain the ten-to-one column relationship.",
+        "Added assessment a4: compare 6,084 and 6,408 by the highest differing column.",
+        "Added the two new assessment items to the existing Spanish and French machine translations so the translated lesson remains complete."
+      ],
+      "hardFailuresAddressed": [
+        "Prerequisite handling: prior knowledge is declared as none, yet the lesson depends on counting, digit recognition and comparison; no bridge was offered."
+      ],
+      "remaining": [
+        "The lesson is a foundation concept with no earlier genome concept to declare; the bridge is inside the diagnostic answers and introduction. A qualified teacher should judge whether that is sufficient for the intended stage.",
+        "No assistive-technology test exists."
+      ]
+    },
+    {
+      "conceptId": "addition",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/addition.ts"],
+      "changes": [
+        "Corrected the transfer explanation: 200 + 205 + 200 = 605; 198 is 2 below 200 and 197 is 3 below 200, so subtract 5 to get 600.",
+        "Added a diagnostic for single-digit addition facts with a counters/ten-frame bridge and a paragraph naming the assumed counting and addition facts.",
+        "Replaced a1 (68 + 27, which repeated the worked example) with 76 + 48 = 124.",
+        "Added a3 for reordering 198 + 205 by adjusting 200, and a4 for rejecting 5,092 by estimating about 600 and giving 602."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy: the transfer answer claimed 198 and 197 were 3 below 400 in total; they are 5 below.",
+        "Prerequisite handling: addition facts and counting were assumed but only place-value was checked."
+      ],
+      "remaining": []
+    },
+    {
+      "conceptId": "subtraction",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/subtraction.ts"],
+      "changes": [
+        "Rewrote the opening so 'how many are not blue' is 63 - 23 = 40 and 'how many more red than blue' is 40 - 23 = 17, and stated that these are different subtractions.",
+        "Declared addition as prior knowledge and added a diagnostic for 35 + 28 with a route to rebuild it.",
+        "Replaced a1 (300 - 47, which repeated the worked example) with 400 - 86 = 314.",
+        "Added a3 for choosing 74 - 58 as the comparison and a4 for rejecting 444 as larger than the start, then giving 244."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy/explanation: the introduction conflated two different subtractions.",
+        "Prerequisite handling: addition was assumed for every check but not declared or checked."
+      ],
+      "remaining": []
+    },
+    {
+      "conceptId": "multiplication",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/multiplication.ts"],
+      "changes": [
+        "Declared addition as prior knowledge and added checks for 7 x 8, 230 + 92 and 20 + 3, with a written bridge.",
+        "Relabelled r3 so it no longer claims four equal jumps while drawing grouped jumps; the notation now shows 4 x 20 + 4 x 3.",
+        "Replaced a1 (23 x 14, which repeated the worked example) with 36 x 17 = 612.",
+        "Added a3 for deciding whether 0.6 x 0.8 is smaller than 0.6 and a4 for an unfamiliar product 27 x 43 = 1,161."
+      ],
+      "hardFailuresAddressed": [
+        "Prerequisite handling: addition facts and times tables were assumed but only place-value was checked."
+      ],
+      "remaining": [
+        "The r3 block remains a grouped notation rather than a scaled number-line figure; its caption now states that explicitly."
+      ]
+    },
+    {
+      "conceptId": "division",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/division.ts"],
+      "changes": [
+        "Declared multiplication and subtraction as prior knowledge and added checks for 4 x 39 and 15 - 12, with routes back.",
+        "Redrew r3 as four equal jumps of 39: 0, 39, 78, 117, 156.",
+        "Replaced a1 (156 / 4, which repeated the worked example) with 252 / 7 = 36.",
+        "Replaced a2 with 36 / 0.5 = 72 and an explanation of the grouping reading.",
+        "Added a3 for distinguishing sharing from grouping and interpreting a remainder, and a4 for 263 / 6 = 43 remainder 5."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy/representation: r3 called four jumps of 39 but drew 40, 40, 40 and 36.",
+        "Prerequisite handling: multiplication facts and subtraction were assumed but not declared or checked."
+      ],
+      "remaining": []
+    },
+    {
+      "conceptId": "negatives",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/negatives.ts"],
+      "changes": [
+        "Declared fractions and fraction-ops as prior knowledge and added checks for comparing three quarters with two thirds and for two thirds plus one quarter.",
+        "Rewrote w2 to keep the second factor at -3: 3 x -3, 2 x -3, 1 x -3, 0 x -3, then -1 x -3 = 3 and -2 x -3 = 6. The product now follows from consecutive pattern lines.",
+        "Added a two-sitting plan so the fraction objectives are separated from the integer objectives."
+      ],
+      "hardFailuresAddressed": [
+        "Prerequisite handling: fraction arithmetic was required but only place-value was declared and checked.",
+        "Worked-example reasoning: w2 stopped at -1 x -2 = 2 and then asserted -2 x -3 = 6."
+      ],
+      "remaining": [
+        "The lesson remains long; the two-sitting plan is guidance, not a separate page split."
+      ]
+    },
+    {
+      "conceptId": "fractions",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-fractions.ts"],
+      "changes": [
+        "Corrected retrieval x1: 7/12 = 49/84 and 4/7 = 48/84, so seven twelfths is larger. The answer now states this.",
+        "Declared multiplication as prior knowledge and added a check for 3 x 4 and 2 x 4 with a route to equal groups.",
+        "Added assessment a5 for placing 5/8 on a number line and explaining why it is nearer one half than one.",
+        "Changed a4's model answer to the short value 8/12 so the deterministic key marks its own answer."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy/feedback: retrieval x1 named the wrong fraction as larger.",
+        "Prerequisite handling: equivalent fractions require multiplication, but only division was declared and checked."
+      ],
+      "remaining": [
+        "x1 remains a retrieval item; its answer is now correct but should be rechecked in the next audit."
+      ]
+    },
+    {
+      "conceptId": "fraction-ops",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/fraction-ops.ts"],
+      "changes": [
+        "Qualified the multiplication-size rule: a product of two positive proper fractions is smaller than either factor, but a factor above one can make the product larger.",
+        "Rewrote objective 2 and its evidence to include the condition.",
+        "Added worked example w4 comparing 2/3 x 3/5 = 2/5 with 3/2 x 8/3 = 4 and explaining why the second is larger than 8/3.",
+        "Corrected the explanation and summary so they no longer state the false unconditional rule."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy/explanation: the lesson said multiplying fractions always gives an answer smaller than either fraction, contradicting its own 1 1/2 x 2 2/3 = 4 example."
+      ],
+      "remaining": []
+    },
+    {
+      "conceptId": "factors-primes",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/factors-primes.ts"],
+      "changes": [
+        "Corrected transfer t2: at 08:35 neither bus departs; 35 is the sum of one interval from each schedule, not a common departure. The schedules now show 08:15/08:30/08:45/09:00 and 08:20/08:40/09:00.",
+        "Corrected the t2 marking criterion that repeated the false explanation.",
+        "Added assessment a8 asking why 35 is not a common multiple and for the first three common multiples, 60, 120 and 180."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy/transfer: t2 said 15 + 20 = 35 was when each bus had made one more journey; that is false."
+      ],
+      "remaining": [
+        "The uniqueness objective remains an extension sketch for the stated stage; a teacher should decide whether to teach it in full or omit it."
+      ]
+    },
+    {
+      "conceptId": "decimals",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/decimals.ts"],
+      "changes": [
+        "Declared fractions and division as prior knowledge and added checks for 3/10, 0.25 and 5 / 12, with routes back.",
+        "Removed truncated forms 0.41666 and 0.4166 from a4's accepted answers; the key now requires a shown recurrence.",
+        "Added assessment a8 for converting 0.07 to 7/100 and 3/10 to 0.3, with the column explanation."
+      ],
+      "hardFailuresAddressed": [
+        "Prerequisite handling: the lesson depends on fractions and division but only place-value was declared and checked.",
+        "Assessment alignment: decimal-to-fraction conversion was unassessed, and a4 accepted a truncated decimal that did not show the repeating part."
+      ],
+      "remaining": []
+    },
+    {
+      "conceptId": "percentages",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/percentages.ts"],
+      "changes": [
+        "Added worked example w3 converting 85% to 0.85 and 17/20 with reasons.",
+        "Added assessment a3 for conversion between percentage, decimal and simplified fraction.",
+        "Added assessment a4 for reversing a 15% discount from £68 to £80."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: the assessment did not test conversion or reverse percentages, although both were stated objectives."
+      ],
+      "remaining": []
+    },
+    {
+      "conceptId": "ratio",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-ratio.ts"],
+      "changes": [
+        "Declared division and multiplication as prior knowledge and added checks for 84 / 7 and 5 x 12, with routes back.",
+        "Added assessment a4 for simplifying 1.5 m : 50 cm to 3 : 1 and explaining why units must match.",
+        "Added assessment a5 for choosing the limiting colour from 1.2 L blue and 4 L white in a 2 : 5 mix."
+      ],
+      "hardFailuresAddressed": [
+        "Prerequisite handling: sharing depends on division and multiplication, but only fractions was declared and checked.",
+        "Assessment alignment: the different-units objective was unassessed."
+      ],
+      "remaining": []
+    }
+  ],
+  "verification": {
+    "typecheck": "pass",
+    "verifyEngines": "5146 passed, 2 failed; both remaining failures are in algebraic-fractions/a2 and logic-maths, outside maths-1.",
+    "reAudit": "not yet performed; statuses remain correction-required until a fresh content audit scores the changed lessons."
+  }
+}

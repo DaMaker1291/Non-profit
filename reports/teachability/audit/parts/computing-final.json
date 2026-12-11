@@ -1,0 +1,186 @@
+{
+  "parts": [
+    {
+      "conceptId": "algorithms-search",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who can index a list and write a conditional, and is learning linear and binary search.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the corrected guided answer: 1,024 items need 11 worst-case comparisons, while the assessment's 1,000-item answer of 10 and the trace of 23 in the ten-item list are consistent. The code uses low <= high and moves both bounds past the middle.",
+        "objectives": "Three measurable objectives: trace both searches with bounds, explain the sorted precondition and halving, and write/test a binary search including an off-by-one repair.",
+        "prerequisites": "Lists-arrays and conditionals are declared and checked; d1-d3 cover zero-based indices, boolean conditions and loop termination. The lesson does not provide a full re-teaching route if a check fails.",
+        "explanation": "The explanation builds from the loop's two exits to the halving argument, then treats the sorted requirement as a reason rather than a rule. The bounds section names the classic failures.",
+        "depth": "Connects comparison counts, logarithmic growth, the sorted precondition, edge-case testing and the cost of sorting before searching.",
+        "workedExamples": "w1 traces 38 with four comparisons and explains each bound move; w2 diagnoses the low < high bug and gives the corrected condition and updates.",
+        "guidedPractice": "p1 traces a seven-item search, p2 now correctly gives 11 comparisons for 1,024 items, and p3 weighs sorting against one linear scan. Hints move one step.",
+        "independentPractice": "The code item asks for a complete search with empty-list handling, and a2-a5 assess a count, the sorted requirement, a repair and a full trace. The code item is substantial, but the other items remain short.",
+        "feedback": "Guided feedback names the bound or comparison error. The corrected p2 feedback explicitly rejects the ten-comparison answer and explains the final one-item comparison.",
+        "misconceptions": "m1 treats sorting as optional, m2 treats binary search as a faster scan, and m3 treats a working middle example as sufficient. Each gives a correction and contrast.",
+        "assessmentAlignment": "Objective 1 is assessed by a5's two traces, objective 2 by a2/a3, and objective 3 by a1 and a4. The corrected counts align with the explanation.",
+        "transfer": "The 50-million-username comparison asks for a design judgement, contrasts about 26 comparisons with a linear scan, and names when the rival's unsorted approach is better.",
+        "retrieval": "Three spaced items cover linear-search trade-offs, bound movement and an 8,000-item estimate. The estimate is consistent with the logarithmic count.",
+        "stageAppropriateness": "The dictionary and username contexts, pseudocode-level traces and code fit Key Stage 3 to GCSE; no unnecessary formal complexity theory is introduced.",
+        "accessibility": "Screen-reader, dyslexia, low-vision and motor alternatives are stated, including spoken traces and enlargeable code. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for algorithms-search passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, code and traces are local; no video, external site or network model is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The sorted precondition is taught as the reason halving is valid, not as a rule to memorise.",
+        "The bounds section and edge-case tests make the classic implementation bug visible."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but untested."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the dictionary hook, the low/high trace and the five edge cases, and can attempt the code item with the bounds model. The first likely loss is the jump from a ten-item trace to the 1,024-item count, but the corrected p2 now explains the final one-item comparison. No teacher or learner evidence exists.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "algorithms-sort",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A GCSE learner who can trace a search and read a loop, and is learning bubble sort, merge sort and growth comparisons.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the corrected comparison counts: bubble sort is 6 on 4 items and 28 on 8; merge sort is 5 on 4 and 17 on 8. The explanation now says the merge factor is below 4 but above 2 at small n, and the a5 model uses 3.4 times for 5 to 17.",
+        "objectives": "Three measurable objectives: trace both sorts, explain n² versus n log n with comparison counts, and choose a sort using size, memory and stability.",
+        "prerequisites": "algorithms-search is declared and checked with linear-search worst case and the reason binary search can discard half. The lesson assumes loops and list indexing but does not re-teach them.",
+        "explanation": "Bubble sort is built from its pass invariant, merge sort from split-and-merge, and Big-O from operation growth rather than runtime. The corrected merge-sort factor removes the earlier false 'little more than doubles' claim.",
+        "depth": "Connects the two algorithms' invariants, comparison counts, memory cost, stability and the engineering choice at large input sizes.",
+        "workedExamples": "w1 traces a full bubble pass with the sorted tail; w2 merges two sorted lists and explains why only the fronts need comparing.",
+        "guidedPractice": "p1 counts adjacent pairs, p2 traces a pass, and p3 weighs a million records against tight memory. Each hint supplies one move.",
+        "independentPractice": "a1-a4 cover comparison counting, the fixed maximum, a code repair and a merge trace; a5 and a6 assess growth and stability. The short items are numerous but mostly procedural.",
+        "feedback": "Guided feedback names the pass or merge error. Assessment marking criteria name the required evidence, but the short-answer items do not provide per-distractor feedback.",
+        "misconceptions": "m1 attacks 'merge sort always wins' and m2 attacks 'Big-O is a runtime'. Both explain the failure and give a contrast, though misconception coverage is thinner than in the strongest lessons.",
+        "assessmentAlignment": "Objective 1 is assessed by a2/a4, objective 2 by a5 with the corrected counts, and objective 3 by a6 and the transfer. The earlier repeated or false growth item is gone.",
+        "transfer": "The library loan case changes scale and adds stability, and the answer names the memory cost rather than claiming a free improvement.",
+        "retrieval": "Three spaced items cover the bubble-pass invariant, merge-sort levels and stability. They are relevant but brief.",
+        "stageAppropriateness": "The exam-paper and library contexts, traces and n log n comparison fit GCSE Computer Science; formal proofs are not required.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are stated, including spoken traces and typed answers. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for algorithms-sort passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All code, traces and comparisons are local; no external execution or video is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The two algorithms are taught through their invariants rather than as lists of steps.",
+        "The corrected comparison counts and growth explanation now agree with the assessment."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but untested.",
+        "Several assessment items are short procedural checks; only a5 and a6 require extended reasoning."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the paper-pile hook and the bubble-pass trace, then see why merging two sorted fronts is enough. The first likely loss is the jump from the merge trace to the n log n factor, but a5 now supplies the 5-to-17 calculation and explains why the factor is not 4. No teacher or learner evidence exists.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "statistics-data",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A GCSE computing learner who can traverse a list and calculate a mean, and is learning data summaries, chart judgement and sampling.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 2,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the new mean of 5, 9, 11 and 15 as 10, the median 8 for 3, 5, 8, 10, 40, the range 37, and the chart difference 4,000/24,000 = 16.7%. The a3 code result is count 5, mean 13.2, median 8, range 37.",
+        "objectives": "Three measurable objectives: compute and choose a summary including outliers, write a filtering/summary program without hard-coding, and identify sampling bias or a misleading chart.",
+        "prerequisites": "averages and lists-arrays are declared and checked, including the empty-list mean and list traversal. The code item assumes loops and conditionals but supplies a starter.",
+        "explanation": "Mean, median and range are separated by the question they answer, and the outlier section explains why 'far' needs a reason. The sampling section distinguishes size from representativeness.",
+        "depth": "Connects summary choice to skew and outliers, chart type to the claim, and sample selection to the scope of a conclusion. Correlation and causation are treated separately.",
+        "workedExamples": "w1 computes mean and median on a symmetric set; w2 uses [10, 12, 12, 14, 100] to show the mean moving while the median stays, then asks what to investigate.",
+        "guidedPractice": "p1 handles an even-count median, p2 reads a mean-median gap as skew, and p3 explains a truncated-axis exaggeration. Feedback names the specific error.",
+        "independentPractice": "a1 and a2 are short checks on new data, a3 is a substantial code task with empty and even-count cases, a4 analyses a truncated chart, and a5 chooses a summary for an outlier. The mix is appropriate, though a1/a2 remain brief.",
+        "feedback": "Guided feedback explains the even-count median and the chart ratio. Assessment marking criteria name the required reasoning, but short-answer items lack per-option feedback.",
+        "misconceptions": "m1 attacks 'the mean is always best' and m2 attacks 'a larger sample is always trustworthy'. Each gives the wrong belief, why it fails, a correction and a contrast.",
+        "assessmentAlignment": "Objective 1 is assessed by a1, a2 and the new a5; objective 2 by a3; objective 3 by a4 and the sampling transfer. The earlier repeated mean item now uses new data.",
+        "transfer": "The revision-app claim requires the learner to identify self-selection and survivor bias, reject a causal conclusion without a comparison, and propose a stronger measurement.",
+        "retrieval": "Three spaced items cover when the median is more representative, what range measures and why a large sample can still be biased.",
+        "stageAppropriateness": "The class-average hook, code task and chart example fit GCSE Computer Science; the statistical judgement is appropriate without formal inference.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are stated, including spoken descriptions of charts and typed code. No assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for statistics-data passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The code, data sets and chart descriptions are local; no external data source or library is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The lesson pairs each calculation with the question it answers, so the mean is not treated as the default.",
+        "The new outlier item and the sampling transfer require judgement, not only arithmetic."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but untested.",
+        "The first two assessment items are short checks; the code and outlier items carry most of the independent evidence."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the two-classes hook, compute the new mean, and see why the median resists the 40. The first likely loss is the jump from computing summaries to judging a truncated chart, but a4 supplies the drawn heights and the true percentage. No teacher or learner evidence exists.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

@@ -35,7 +35,20 @@ pack generated at:
 A later edit to the lesson invalidates this review. The version above is the
 only version the decision covers.
 
+For the first classroom cycle the lesson is `fractions`, version `1.1.1`. Its
+review pack is [`pilot/LESSON_PACK_fractions.md`](./pilot/LESSON_PACK_fractions.md);
+that file prints the content hash. A review of any other version, or of a
+lesson without that hash, does not apply to the first cycle.
+
 ## 3. Review checks
+
+The in-app route asks **six** checks: subject accuracy, curriculum accuracy,
+teaching quality, worked-example quality, assessment validity and accessibility.
+The rows below are the evidence for those six. Record the six at
+`/lesson-review/fractions`; keep the detailed rows with your notes. A
+paper form alone does not change the lesson's review state. The seven questions
+in the lesson pack are preparation notes; the six route checks are the record. A
+change request needs at least one finding, so the improvement queue gets a task.
 
 Mark each row **meets / meets with changes / does not meet**, and give the
 evidence or the required change. A tick without a reason is not a review.
@@ -95,6 +108,11 @@ date:
 The review must be recorded against the exact content fingerprint in the
 project's review record, not only in a private document. A form left in a drawer
 does not change the lesson's `unreviewed` state.
+
+For the first classroom cycle, a teacher signs in and records the decision at
+`/lesson-review/fractions`. The route binds the record to the lesson
+version and content hash, and creates an improvement task for each finding.
+The paper form is a companion to that record, not a substitute for it.
 
 The representative five-subject pack is
 [`docs/SUBJECT_REVIEW_PACK.md`](./SUBJECT_REVIEW_PACK.md). The software and

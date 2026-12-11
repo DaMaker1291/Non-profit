@@ -14,6 +14,7 @@ import GraphPlot from "@/components/graph-plot";
 import TableAnswer, { type TableView } from "@/components/table-answer";
 import MathText from "@/components/math-text";
 import { subjectLabel } from "@/lib/subjects";
+import { OfficialExamSources } from "@/components/official-exam-sources";
 import type { BoardId, FigureSpec, NumericTolerance, ProfileState, ResponseKind, SubjectId } from "@/lib/types";
 import { emptySittingState } from "@/lib/papers";
 
@@ -374,7 +375,12 @@ export default function PapersPage() {
                             saying why is a claim rather than a reason. */}
                         {p.needs && <div className="small muted">{t("pp.needsWhy")}</div>}
                       </div>
-                      <button className="btn small" disabled={busy} onClick={() => startPaper(p.id, p.subject)}>
+                      <button
+                        className="btn small"
+                        disabled={busy}
+                        aria-label={`${t("pp.start")}: ${p.name}`}
+                        onClick={() => startPaper(p.id, p.subject)}
+                      >
                         {t("pp.start")}
                       </button>
                     </div>
@@ -388,6 +394,10 @@ export default function PapersPage() {
                 {t("pp.aiToggle")}
               </label>
             )}
+          </div>
+
+          <div style={{ marginTop: 20 }}>
+            <OfficialExamSources />
           </div>
 
           <p className="small muted" style={{ marginTop: 20 }}>

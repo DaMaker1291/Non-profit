@@ -531,6 +531,19 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
         "Explains why two different prime products cannot represent the same number, or uses the shared-prime argument for 36 (1 mark).",
       ],
     },
+    {
+      id: "a8",
+      kind: "constructed-response",
+      prompt:
+        "Two events repeat every 15 minutes and every 20 minutes, starting together at 08:00. A learner says the next coincidence is at 08:35 because 15 + 20 = 35. Explain why 35 is not a common multiple and give the first three common multiples of 15 and 20.",
+      modelAnswer:
+        "A common multiple must appear in both schedules. The 15-minute schedule has 15, 30, 45, 60, 75, 90; the 20-minute schedule has 20, 40, 60, 80, 100. 35 appears in neither, so it cannot be a time when both events happen. The first three common multiples are 60, 120 and 180 minutes, which are 09:00, 10:00 and 11:00.",
+      marking: [
+        "States that a common multiple must be a multiple of both numbers, and 35 is not.",
+        "Lists the schedules or the multiples to show 35 is absent.",
+        "Gives 60, 120 and 180 as the first three common multiples.",
+      ],
+    },
   ],
 
   transfer: [
@@ -555,11 +568,11 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       whyItTransfers:
         "The situation is a common-multiple question, but the tempting wrong move is to add the intervals. The learner has to explain why addition does not model two independent repeating schedules.",
       answer:
-        "At 09:00, because LCM(15, 20) = 60 minutes. The first bus leaves at 15, 30, 45, 60, ... minutes and the second at 20, 40, 60, ... minutes; 60 is the first time both lists meet. Adding 15 + 20 = 35 would be the time when each bus has made one more journey, not the time when their departure times coincide.",
+        "At 09:00, because LCM(15, 20) = 60 minutes. The first bus leaves at 08:15, 08:30, 08:45 and 09:00; the second at 08:20, 08:40 and 09:00. The first common departure after 08:00 is 09:00. Adding 15 + 20 = 35 does not describe a departure at all: at 08:35 neither bus leaves, and the buses have made two and one journeys respectively. 35 is the sum of one interval from each schedule, not a time that appears in both schedules.",
       marking: [
         "Gives 09:00 or 60 minutes after 08:00.",
         "Uses the LCM rather than the sum.",
-        "Explains that 35 minutes is when each bus has departed once more, not when the departures coincide.",
+        "Explains that 35 is not a common departure: at 08:35 neither bus leaves, and the two schedules have not met.",
       ],
     },
   ],

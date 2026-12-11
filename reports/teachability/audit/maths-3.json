@@ -1,0 +1,752 @@
+{
+  "group": "maths-3",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Fresh read of all twelve current dossiers after remediation; simulated first-time learner walkthrough with the declared prerequisites; every worked result and assessment answer checked by recalculation. Prior audit and remediation record were read only to test whether each prior hard failure is actually resolved. No teacher review, learner trial or outcome evidence was used or claimed.",
+  "lessons": [
+    {
+      "conceptId": "quadratics",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "A Key Stage 4 GCSE Higher learner who can expand two brackets and read a quadratic graph.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked (x + 2)(x + 3) = x² + 5x + 6 and roots −2, −3; w2 (x + 8)(x − 3) with width 3; w3 discriminant (−6)² − 4(1)(10) = −4 and completed square (x − 3)² + 1; a4 discriminant 1 and axis x = 2.5; a5 x² + 2x − 35 = (x + 7)(x − 5), width 5; all correct.",
+        "objectives": "Three measurable objectives name factorising with the zero-product reason, the discriminant-to-graph link, and forming/rejecting a modelled root.",
+        "prerequisites": "Declares algebra-expand and straight-lines; d1 and d2 check both. The lesson still gives no separate remedial branch if a check fails, so this meets but does not exceed the standard.",
+        "explanation": "The explanation builds from the parabola and the zero-product property to completing the square and the discriminant; it explains why the product split works rather than listing steps.",
+        "depth": "Covers roots, factorising, completing the square, the discriminant, graph intersections and a modelled context; the three forms are connected.",
+        "workedExamples": "w1 factorises and checks both roots; w2 models a rectangle and rejects the negative root; w3 now derives the discriminant and interprets the graph. Each move has a reason.",
+        "guidedPractice": "p1–p4 cover factorising, a zero root, a projectile context and the discriminant, with hints and specific feedback.",
+        "independentPractice": "a1–a5 require explanation, solving, discriminant interpretation, graph reading and a modelled quadratic; a5 is independent of the worked examples.",
+        "feedback": "Feedback names the zero-product condition, the bracket-sign reversal and the difference between a negative discriminant and negative roots.",
+        "misconceptions": "Three beliefs cover splitting a non-zero product, reversing root signs and assuming every quadratic has two distinct roots; each has a correction and contrast.",
+        "assessmentAlignment": "a1 tests the zero-product reasoning, a2–a4 test roots/discriminant/graph, and a5 tests modelling and root rejection; all three objectives are assessed.",
+        "transfer": "t1 turns an area constraint into an inequality, solves the boundary quadratic and rejects the negative root; it is a genuine change of setting.",
+        "retrieval": "Next-day, week-later and month-later items revisit factorising, the discriminant and a modelled root.",
+        "stageAppropriateness": "The lesson now declares Key Stage 4, GCSE Higher, matching the discriminant and completing-the-square content; the earlier Foundation claim is removed.",
+        "accessibility": "Text alternatives, spoken expressions and non-colour labels are present; no assistive-technology test was run.",
+        "teacherUsability": "The sequence, answers, misconceptions and checks are usable with the generated teacher guide; the dossier contains no separate teacher notes.",
+        "offline": "All teaching, answers and figure descriptions are local; no external link is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The declared Foundation-to-Higher stage was misleading because the discriminant and completing the square are Higher-tier content.",
+          "resolved": true,
+          "evidence": "The dossier now declares 'Key Stage 4, GCSE Higher'; objective 2 and w3 are explicitly Higher-tier work, so the stage no longer promises Foundation coverage."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The zero-product explanation is clear and directly attacks the sign error.",
+        "w3 now models the discriminant and connects the negative value to the graph.",
+        "a5 and t1 both require rejecting a root in context, not only solving."
+      ],
+      "defects": [
+        "There is still no drawn parabola; the graph connection is prose plus the completed-square check.",
+        "Prerequisite checks have no separate remedial route."
+      ],
+      "requiredFixes": [
+        "Add a parabola figure showing two roots, a repeated root and no real root.",
+        "Add a short route to algebra-expand or straight-lines for a learner who fails d1 or d2."
+      ],
+      "noviceWalkthrough": "A learner who can expand brackets follows the garden hook, w1 and w2. The added w3 makes the discriminant visible as a count of graph crossings, and a5 tests the same modelling move independently. The first remaining loss is the absence of a drawn parabola, especially for the no-real-root case; the prose and completed-square check recover it, but a picture would make it secure. The lesson now declares the correct stage.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "sim-equations-quad",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "A GCSE Higher learner who can solve a quadratic by factorising and solve two linear simultaneous equations.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked x + 3 = x² + 1 giving x = 2 or −1 and points (2, 5), (−1, 2); the tangent case (x − 3)² = 0 at (3, 3); the no-intersection discriminant −3; and the break-even roots. All stated answers are correct.",
+        "objectives": "Four measurable objectives cover substitution, coordinate pairs, discriminant cases and the two root-loss traps, each with evidence.",
+        "prerequisites": "d1–d3 check quadratics, linear simultaneous equations and the discriminant, exactly the three tools the lesson uses.",
+        "explanation": "Explains why substitution removes y, why the equation must equal zero, why each x is paired with its own y, and why dividing by x loses the origin.",
+        "depth": "Connects algebra to line–curve geometry, covers two/one/no intersections and treats multiplicity and context rejection.",
+        "workedExamples": "w1–w3 cover two intersections, a tangent and no real intersection, each with reasons and checks.",
+        "guidedPractice": "p1–p3 cover two intersections, a repeated root and a second pair, with hints that target the common errors.",
+        "independentPractice": "a1–a3 require solving, explaining a tangent and correcting a pairing error; they are not repeats of the worked examples.",
+        "feedback": "Feedback names the specific error: stopping at x-values, pairing y by position, or dividing away the zero root.",
+        "misconceptions": "Four beliefs cover x-only answers, a guaranteed two intersections, dividing by x and arbitrary pairing, each with a contrast.",
+        "assessmentAlignment": "a1 tests solving and pairing, a2 tests the tangent interpretation, a3 tests correcting a pairing error; all match the objectives.",
+        "transfer": "t1 uses revenue and cost, solves the break-even quadratic and asks for the profit interval, a different question from finding roots.",
+        "retrieval": "Spaced items revisit the origin root, counting intersections from the discriminant and the maximum of two intersections.",
+        "stageAppropriateness": "The declared GCSE Higher level matches the line–curve and discriminant content.",
+        "accessibility": "The equations and intersections are described in words and no answer needs colour or dragging; no screen-reader test was run.",
+        "teacherUsability": "The six-step routine and three geometric cases are teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching and answers are local; no external resource is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The geometric meaning of the discriminant is taught, not just calculated.",
+        "The root-loss warning is explained through a concrete x = x² example.",
+        "The break-even transfer requires interpreting an interval rather than only solving."
+      ],
+      "defects": [
+        "r2 is a text notation block, not a drawn line and parabola; the three intersection cases are described but not shown."
+      ],
+      "requiredFixes": [
+        "Add one drawn line–parabola graph showing the two-intersection, tangent and no-intersection cases."
+      ],
+      "noviceWalkthrough": "The learner can follow the skateboard hook and w1 because each substitution and coordinate pairing is shown. The jump from the discriminant to the geometry is explained in words and three cases, so it is followable, but the missing graph is the main representational gap, especially for the tangent and no-intersection cases.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "sequences",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "A Key Stage 3 to GCSE Foundation learner who can subtract and divide and has met simple algebraic notation.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 5, 9, 13, 17 as 4n + 1; 3, 6, 12, 24 as 3 × 2ⁿ⁻¹; 2, 7, 12, ?, 22 as 17 and 5n − 3; and the tiling rule 3n + 2 with figure 33 as 101. All correct.",
+        "objectives": "Three measurable objectives separate term-to-term rules, position-to-term rules and missing/distant terms, each with evidence.",
+        "prerequisites": "The lesson now declares algebra-expressions, d1 checks 4n and the introduction reads 4n as 4 × n. There is no separate remedial branch, so this meets but does not exceed the standard.",
+        "explanation": "Explains why the coefficient of n is the common difference and why the exponent is n − 1; it distinguishes arithmetic, geometric and quadratic patterns.",
+        "depth": "Moves from listing to a position-to-term rule, then to geometric and quadratic classification and a distant-term inequality.",
+        "workedExamples": "w1–w3 cover an arithmetic rule, a geometric rule and a missing term, each with reasons and checks.",
+        "guidedPractice": "p1–p3 give hints, answers and subject-specific feedback, including the adjustment error.",
+        "independentPractice": "a1–a3 test substitution into a rule, diagnosing a wrong rule and a geometric next term.",
+        "feedback": "Incorrect feedback explains the difference between the coefficient and the constant, and between adding and multiplying.",
+        "misconceptions": "Three beliefs cover the missing constant, misclassifying a geometric sequence and confusing position with term value.",
+        "assessmentAlignment": "a1 tests using a rule, a2 tests diagnosing a wrong rule, a3 tests a geometric term; all match the objectives.",
+        "transfer": "t1 turns a visual tiling pattern into 3n + 2, uses it forwards and backwards and finds the first figure over 100.",
+        "retrieval": "Spaced items revisit next terms, an nth term and classifying a geometric sequence.",
+        "stageAppropriateness": "The Key Stage 3 to GCSE Foundation content is appropriate; the geometric nth term is taught with the exponent explained.",
+        "accessibility": "The table and sequences are described in words and no answer needs colour; no screen-reader test was run.",
+        "teacherUsability": "The two-rule contrast and difference table are teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All content and answers are local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The lesson declared no prior concepts even though it uses 4n and d1 targeted algebra-expressions.",
+          "resolved": true,
+          "evidence": "The dossier now declares 'Concept ids: algebra-expressions'; d1 asks for 4n at n = 3, and the introduction says 'If 4n is unfamiliar, read it as 4 × n', so the notation is taught before the nth-term rule uses it."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The term-to-term and position-to-term distinction is explicit.",
+        "The difference table and the n = 4 check make the constant adjustment visible.",
+        "The tiling transfer uses the rule in both directions."
+      ],
+      "defects": [
+        "The diagnostic has no separate remedial branch if the algebra check fails."
+      ],
+      "requiredFixes": [
+        "Add a short route to algebra-expressions for a learner who cannot evaluate 4n."
+      ],
+      "noviceWalkthrough": "A learner who can subtract follows the theatre hook and the difference pattern immediately. The first rule now comes with an explicit reading of 4n, so the earlier notation cliff is removed. The rest of the sequence work is clear, and the tiling transfer is strong. The only remaining loss is the absence of a separate remediation branch if d1 fails.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "functions",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "A GCSE Higher learner who can substitute into an expression, rearrange a linear equation and read coordinates.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked notation, composition, inverses and domains. The corrected Fahrenheit transfer now starts from C = (5/9)(F − 32), solves for F = (9/5)C + 32, and composes in both orders to return the input; the earlier false swapped equation is gone.",
+        "objectives": "Four measurable objectives cover substitution, composition order, inverse functions and domain restrictions, each with evidence.",
+        "prerequisites": "d1–d3 check substitution, rearrangement and coordinates. They are the right tools, but no separate route is given if a check fails.",
+        "explanation": "The bracket-as-input, inside-out composition and inverse-as-undo explanations are accurate and build from a vending-machine model.",
+        "depth": "Covers function notation, composite order, inverse verification, domain and range, the horizontal line test and modelling restrictions.",
+        "workedExamples": "w1–w3 are correct and fully reasoned: notation, both composition orders, and the inverse with both composition checks.",
+        "guidedPractice": "p1–p3 cover substitution with negatives, both composition orders and an inverse with a check.",
+        "independentPractice": "a1–a3 test evaluation, a notation misconception and domain restrictions.",
+        "feedback": "Feedback names the bracket-as-input error, the composition-order error and the reciprocal-versus-inverse error.",
+        "misconceptions": "Four beliefs cover f(x + 1), commutativity, f⁻¹ as reciprocal and assuming every function is invertible.",
+        "assessmentAlignment": "a1 tests evaluation, a2 tests notation by expansion, a3 tests domains; all match the objectives.",
+        "transfer": "The Fahrenheit transfer is now algebraically correct, requires solving for F, composing both ways and stating a physical domain; it is a genuine application.",
+        "retrieval": "Spaced items revisit evaluation, an inverse and why x² has no full-domain inverse.",
+        "stageAppropriateness": "The declared GCSE Higher level matches the composite, inverse and domain content.",
+        "accessibility": "Function notation is explained in words and a vertical-line figure is described; no screen-reader test was run.",
+        "teacherUsability": "The three-stage composition routine and inverse check are teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All content, figure descriptions and answers are local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The Fahrenheit transfer called F = (5/9)(C − 32) the swapped equation and then claimed it solved to F = (9/5)C + 32.",
+          "resolved": true,
+          "evidence": "The current answer starts from C = (5/9)(F − 32), multiplies by 9/5 to get (9/5)C = F − 32, adds 32, and obtains F = (9/5)C + 32; both compositions and the domain C ≥ −273.15 are stated."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The bracket-as-input explanation confronts f(x + 1) directly.",
+        "Composition is taught as an ordered process and checked in both orders.",
+        "The inverse is verified by composition, and the corrected transfer uses the same check."
+      ],
+      "defects": [
+        "No short route is provided if the algebra or coordinate prerequisite check fails."
+      ],
+      "requiredFixes": [
+        "Add a short re-teach or route for a learner who fails the rearrangement check."
+      ],
+      "noviceWalkthrough": "The learner understands f(4) and f(x + 1) from the vending-machine model and w1. Composition and inverse are clear because the order and the composition check are shown. The corrected Fahrenheit transfer now derives the inverse correctly, so the earlier contradiction is gone. The remaining loss is only the absence of a fallback route if the prerequisite check fails.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "trig-ratios",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "A GCSE Foundation or Higher learner who can use a scale factor, find a gradient and solve x/12 = 0.6.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked sin 35° = x/12 giving 6.88, 12 cos 35° giving 9.83 and the Pythagorean check; tan⁻¹(0.7) ≈ 35.0°; 15/cos 62° ≈ 31.95; 20 sin 28° ≈ 9.39 and 20 cos 28° ≈ 17.66; 9/40 giving 12.68°; and the surveyor heights 25.17 m and 24.99 m. All correct.",
+        "objectives": "Four measurable objectives cover side labelling, ratio choice, rearrangement and inverse trig, each with evidence.",
+        "prerequisites": "d1–d3 check scale, gradient and the rearrangement x/12 = 0.6; right-triangle vocabulary is defined in the explanation rather than checked. No route is given if a check fails.",
+        "explanation": "Starts from similar triangles to explain why the ratios depend only on the angle, then teaches SOH-CAH-TOA as a side-pair choice, not a chant.",
+        "depth": "Covers the three ratios, rearranging with the unknown in the denominator, inverse functions, calculator mode and plausibility checks.",
+        "workedExamples": "w1–w3 cover finding both legs, finding an angle and a real elevation problem, each with a check.",
+        "guidedPractice": "p1–p3 cover opposite, hypotenuse and an angle, with hints that name the side pair.",
+        "independentPractice": "a1–a3 require both sides, diagnosing a rearrangement error and an inverse tangent.",
+        "feedback": "Feedback names the wrong operation, the wrong ratio and the reciprocal-versus-inverse error.",
+        "misconceptions": "Four beliefs cover non-right triangles, sin⁻¹ as reciprocal, page-fixed adjacent/opposite and calculator mode.",
+        "assessmentAlignment": "a1 tests both ratios and units, a2 tests rearrangement, a3 tests tangent and inverse; all match the objectives.",
+        "transfer": "t1 uses two surveyor measurements, compares the implied heights and discusses what the agreement does and does not prove.",
+        "retrieval": "Spaced items revisit exact 30° values, an inverse tangent and the range of sine plus calculator mode.",
+        "stageAppropriateness": "The declared Foundation-to-Higher level matches the right-triangle ratios and inverse functions at GCSE.",
+        "accessibility": "A right-triangle figure is captioned, every ratio is read as a sentence and no answer depends on colour; no screen-reader test was run.",
+        "teacherUsability": "The four-step routine and the mode check are easy to deliver with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching, figure descriptions and answers are local; no external resource is required."
+      },
+      "priorStatus": "ready-for-qualified-educator-review",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The similar-triangles explanation gives the ratios a reason rather than a mnemonic.",
+        "The unknown-in-the-denominator rearrangement is taught explicitly.",
+        "The surveyor transfer asks what agreement does and does not prove."
+      ],
+      "defects": [
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The learner can label the triangle from the marked angle and choose sine, cosine or tangent from the side pair. The first potential loss is the unknown in the denominator, but p2 and the worked example show the rearrangement. The mode warning and the final check make the method robust. The lesson is ready for a qualified teacher to review.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "trig-identity",
+      "subject": "maths",
+      "stage": 4,
+      "intendedLearner": "A GCSE Higher learner who knows the right-triangle ratios and can read function notation.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked sin²θ + cos²θ = 1 from the unit circle, tan θ = sin θ/cos θ with cos θ ≠ 0, the exact 30°/45°/60° values, the 120°/240° cosine solutions and the 12-hour tide model. All correct.",
+        "objectives": "Four measurable objectives cover unit-circle coordinates, identities, exact values and graph solutions, each with evidence.",
+        "prerequisites": "d1–d3 check the trig ratios, function notation and one-to-one functions, exactly the ideas the lesson builds on.",
+        "explanation": "The unit circle is used to explain signs, the Pythagorean identity and the tangent asymptote; exact values are derived from the two special triangles.",
+        "depth": "Connects coordinates, identities, exact values, periods, amplitudes, asymptotes and multiple solutions over a full turn.",
+        "workedExamples": "w1–w3 find ratios from one ratio, simplify an identity with its restriction, and solve sin θ = 1/2 over 0° to 360°.",
+        "guidedPractice": "p1–p3 cover a 5-12-13 triangle, simplifying an identity and a full-turn sine equation.",
+        "independentPractice": "a1–a3 test exact fractions, an identity explanation and a cosine equation with two solutions.",
+        "feedback": "Feedback names squaring versus adding, cancelling a term versus a factor, and stopping at the principal value.",
+        "misconceptions": "Five beliefs cover sin θ + cos θ, cancelling a term, the sine period and amplitude, the inverse's single value and tan 90°.",
+        "assessmentAlignment": "a1 tests the identity, a2 explains it and a3 tests a full-turn equation; all match the objectives.",
+        "transfer": "t1 applies period, amplitude, a trig equation and the two tide crossings to a harbour model.",
+        "retrieval": "Spaced items revisit exact values, an 8-15-17 triangle and the periods of sine and tangent.",
+        "stageAppropriateness": "The declared GCSE Higher level matches the unit circle, identities and graph content.",
+        "accessibility": "Identities are read as sentences and quadrant signs are stated in words; no answer depends on colour, but no screen-reader test was run.",
+        "teacherUsability": "The three-question identity routine and graph cases are teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching and answers are local; no external resource is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The unit circle gives one geometric reason for signs, identities and asymptotes.",
+        "The exact values are derived, not listed as magic numbers.",
+        "The full-turn solution set is explained through both the circle and the graph."
+      ],
+      "defects": [
+        "The `maths.graph` block contains only a text listing; there is no drawn unit circle or sine/cosine/tangent graph."
+      ],
+      "requiredFixes": [
+        "Add a unit-circle figure marking the quadrant signs and a sine/cosine/tangent graph figure marking period and asymptotes."
+      ],
+      "noviceWalkthrough": "The learner can follow the moving-point hook and the coordinate definition of sine and cosine. The first loss is at the graphs: the lesson describes the shapes and periods but never shows them, so a learner who needs the picture must construct it mentally. The algebra and exact-value sections recover strongly; the missing figures are the main representational gap.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "circle-theorems",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "A GCSE Higher learner who can use straight-line and triangle angle facts and recognise an isosceles triangle.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the centre angle 130° giving 65°, the diameter case giving 90° and 62°, the cyclic pairs 50°/130° and 100°/80°, and the tangent triangle 90° + 32° + 58° = 180°. All correct.",
+        "objectives": "Four measurable objectives cover arc identification, the centre/semicircle theorems, same-segment/cyclic quadrilaterals and the tangent–radius chain.",
+        "prerequisites": "d1–d3 check straight-line angles, triangle sums and isosceles base angles, the exact facts the proofs use.",
+        "explanation": "Explains why the centre angle is double through isosceles triangles and why the tangent is perpendicular at the point of contact; the arc condition is emphasised.",
+        "depth": "Covers the five theorems, the same/opposite segment distinction, algebraic cyclic quadrilaterals and multi-step tangent reasoning.",
+        "workedExamples": "w1–w3 cover the centre angle, a cyclic quadrilateral equation and a tangent–radius triangle, each with a reason and a check.",
+        "guidedPractice": "p1–p3 cover a centre angle, a semicircle triangle and a cyclic quadrilateral equation, with theorem-specific feedback.",
+        "independentPractice": "a1–a3 test the centre theorem, a two-theorem explanation and an algebraic cyclic quadrilateral.",
+        "feedback": "Feedback names the wrong arc, the equality-versus-supplement error and the wrong right-angle position.",
+        "misconceptions": "Five beliefs cover applying the factor of two to any angle, same-segment confusion, the isosceles-only semicircle, the tangent right angle and equal opposite angles.",
+        "assessmentAlignment": "a1 tests the centre theorem, a2 explains the semicircle and same-segment theorems, a3 tests the cyclic pair; all match the objectives.",
+        "transfer": "t1 applies the semicircle and tangent–radius theorems to a Ferris wheel, including why the lowest radius is vertical.",
+        "retrieval": "Spaced items revisit the centre theorem, an algebraic cyclic quadrilateral and the same/opposite segment distinction.",
+        "stageAppropriateness": "The declared GCSE Higher level matches the circle-theorem content.",
+        "accessibility": "Every theorem is described in words with the arc named and no colour-only meaning; no screen-reader test was run.",
+        "teacherUsability": "The mark-the-arc, name-the-theorem, substitute-and-check routine is teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching and answers are local; no external resource is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The same-arc condition is treated as the central decision, not a footnote.",
+        "The tangent right angle is correctly placed at the point of contact.",
+        "The transfer applies two theorems to a physical structure."
+      ],
+      "defects": [
+        "There is no drawn circle diagram for any theorem; the constructions are described in prose only."
+      ],
+      "requiredFixes": [
+        "Add a labelled diagram for each of the five theorems, including the same-segment and opposite-segment cases and the tangent–radius right angle."
+      ],
+      "noviceWalkthrough": "The learner can follow the chord-and-arc hook because the explanation names the endpoints and the arc. The first loss is the same-segment versus opposite-segment distinction: without a diagram, the words 'same side of the chord' are hard to hold. The worked examples recover the arithmetic, but the missing diagrams make this visual topic unnecessarily hard.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "pythagoras",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 3 to GCSE Foundation or Higher learner who can square a number and take a positive square root.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 6-8-10, 5-12-13, the 9-12-15 converse, the ladder 6.5² − 2.5² = 36, and the 10-24-26 field. All correct.",
+        "objectives": "Four measurable objectives cover the hypotenuse, both directions of the theorem, the converse and a real context, each with evidence.",
+        "prerequisites": "d1–d3 check squares, roots and solving x² = 49; the lesson defines the triangle vocabulary but gives no route if a check fails.",
+        "explanation": "Explains the theorem through squares on the sides, why the hypotenuse is c, why finding a leg subtracts, and why the converse tests the longest side.",
+        "depth": "Covers both directions, the converse, triples, non-right triangles, coordinate distance and a real ladder problem.",
+        "workedExamples": "w1–w3 cover a hypotenuse, a leg and the converse, each with a check against the longest side.",
+        "guidedPractice": "p1–p3 cover a hypotenuse, a leg and a rectangle diagonal, with hints and specific feedback.",
+        "independentPractice": "a1–a3 test a 7-24-25 hypotenuse, diagnosing an addition error and a ladder context.",
+        "feedback": "Feedback names adding instead of subtracting, putting a leg in the c position and simplifying √(c² − b²) incorrectly.",
+        "misconceptions": "Five beliefs cover arbitrary c, adding for a leg, distributing the root, applying to any triangle and only knowing 3-4-5.",
+        "assessmentAlignment": "a1 tests finding c, a2 tests diagnosing the leg error, a3 tests a real hypotenuse/leg problem; all match the objectives.",
+        "transfer": "t1 applies the theorem in both directions to a rectangular field and explains why the diagonal is the hypotenuse.",
+        "retrieval": "Spaced items revisit a 3-4-5 triangle, a 6-8-10 leg and the 8-15-17 converse.",
+        "stageAppropriateness": "The Key Stage 3 to GCSE Foundation/Higher content is appropriate for the declared stage.",
+        "accessibility": "The theorem and hypotenuse are described in words and no answer depends on colour; the new right-triangle figure has a caption; no screen-reader test was run.",
+        "teacherUsability": "The five-step routine and the add/subtract contrast are teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching and answers are local; no external resource is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The add-versus-subtract contrast is explained through the geometry, not just the formula.",
+        "The converse is taught as a test on the longest side.",
+        "The new right-triangle figure names the hypotenuse opposite the right angle and the two legs."
+      ],
+      "defects": [
+        "The figure names the hypotenuse but does not draw the squares on the sides."
+      ],
+      "requiredFixes": [
+        "Add a square-on-the-sides figure if the figure system can represent it."
+      ],
+      "noviceWalkthrough": "The learner can follow the ladder hook and the square-counting idea. The new right-triangle figure makes the hypotenuse and legs visible in a rotated triangle, so the earlier identification loss is reduced. The worked examples and checks recover the method; the only remaining representation gap is the absent square-on-the-sides picture.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "angles-lines",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "A Key Stage 3 to GCSE Foundation learner who can subtract and divide.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 180 − 52 − 63 = 65, the 68°/112° co-interior pair, the pentagon 540°/108°/72°, the octagon 1,080°/135°/45° and the 15-sided exterior angle. All correct.",
+        "objectives": "Three measurable objectives cover straight-line/point/vertical angles, parallel-line pairs and polygon interior/exterior angles, each with evidence.",
+        "prerequisites": "d1 and d2 check subtraction and division; the lesson defines the angle facts but gives no route if either check fails.",
+        "explanation": "Explains angles as turns, why parallel-line pairs are equal or supplementary, and why a polygon splits into n − 2 triangles.",
+        "depth": "Covers straight lines, points, vertical angles, alternate/corresponding/co-interior pairs and regular polygon interior/exterior angles.",
+        "workedExamples": "w1–w3 cover a straight line, a parallel-line pair and a regular pentagon, each with a named reason and a check.",
+        "guidedPractice": "p1–p3 cover a straight line, a parallel-line pair and a regular octagon, with reason-specific feedback.",
+        "independentPractice": "a1–a3 test a parallel-line proof, an algebraic straight line and an exterior-angle side count.",
+        "feedback": "Feedback names the Z-shape fallacy, the equality-versus-supplement error and the total-versus-one-angle error.",
+        "misconceptions": "Three beliefs cover Z-shape equality without parallel lines, equal co-interior angles and the total/one-angle confusion.",
+        "assessmentAlignment": "a1 tests the parallel-line reasoning, a2 tests an algebraic straight line, a3 tests exterior angles; all match the objectives.",
+        "transfer": "t1 tests hexagonal tiling and explains why three pentagons cannot meet exactly at a point.",
+        "retrieval": "Spaced items revisit a straight line, a parallel-line pair and the n − 2 triangle derivation.",
+        "stageAppropriateness": "The Key Stage 3 to GCSE Foundation content is appropriate.",
+        "accessibility": "Every diagram is described in words with the parallel marks and angle positions named; no screen-reader test was run.",
+        "teacherUsability": "The reason-with-the-number routine is teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching and answers are local; no external resource is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The reason is required with every number, not only the answer.",
+        "The F/Z shapes are treated as cues, not proofs.",
+        "The tiling transfer makes interior angles functional."
+      ],
+      "defects": [
+        "There is no drawn parallel-line or polygon diagram; the positions are described in prose only."
+      ],
+      "requiredFixes": [
+        "Add labelled diagrams for the straight-line, parallel-line and polygon cases, including the co-interior pair and the pentagon triangle split."
+      ],
+      "noviceWalkthrough": "The learner can follow the straight-line and around-a-point facts immediately. The first loss is the co-interior pair: without a diagram, holding 'same side of the transversal' and 'between the parallel lines' is difficult. The worked examples and reasons recover it, but the visual support is missing.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "area-perimeter",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "A Key Stage 3 to GCSE Foundation learner who can multiply decimals and use square units.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the 7.5 × 4 lawn as 30 m² and 23 m, the triangle 54 cm², parallelogram 108 cm², trapezium 40 cm², the L-shape 54 m²/32 m and the 2 m × 50 cm area 1 m². All correct.",
+        "objectives": "Three measurable objectives cover perimeter versus area, the triangle/parallelogram/trapezium derivations and compound shapes with unit conversion.",
+        "prerequisites": "d1 and d2 check multiplication and decimals, the two operations the formulas require.",
+        "explanation": "Explains area as counting unit squares, derives the triangle and trapezium from the parallelogram, and explains why removing a corner leaves the perimeter unchanged.",
+        "depth": "Covers rectangle, triangle, parallelogram, trapezium, compound shapes, unit conversion and the k² scaling of area.",
+        "workedExamples": "w1–w3 cover a rectangle, all three derived shapes and an L-shape, each with units and a check.",
+        "guidedPractice": "p1–p3 cover a rectangle, a triangle and an L-shape, with unit-specific feedback.",
+        "independentPractice": "a1–a3 test a unit conversion and L-shape explanation, a decimal area and a trapezium.",
+        "feedback": "Feedback names the perimeter/area confusion, the missing ½ and the square-unit conversion error.",
+        "misconceptions": "Three beliefs cover adding sides for area, converting square units by one factor and omitting the ½ in a triangle.",
+        "assessmentAlignment": "a1 tests both quantities and compound shapes, a2 tests a decimal rectangle, a3 tests a trapezium; all match the objectives.",
+        "transfer": "t1 finds the area of a border path and explains why perimeter × width misses the four corner squares.",
+        "retrieval": "Spaced items revisit a triangle, a decimal rectangle and an L-shape perimeter.",
+        "stageAppropriateness": "The Key Stage 3 to GCSE Foundation content is appropriate.",
+        "accessibility": "Every shape is described by its dimensions and removed corner; no answer depends on reading a diagram, but no screen-reader test was run.",
+        "teacherUsability": "The quantity-first routine and the split/subtract contrast are teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching and answers are local; no external resource is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "Area and perimeter are separated by quantity and unit from the first sentence.",
+        "The triangle formula is derived from the parallelogram rather than asserted.",
+        "The border-path transfer exposes the corner-square error."
+      ],
+      "defects": [
+        "The area models and L-shape are described but not drawn; r1 and r3 are notation blocks, not figures."
+      ],
+      "requiredFixes": [
+        "Add labelled diagrams for the rectangle grid, the triangle/parallelogram/trapezium relationship and the L-shape perimeter."
+      ],
+      "noviceWalkthrough": "The learner can follow the lawn hook and the unit distinction immediately. The first loss is the compound perimeter: without seeing the cut corner, replacing the outer edges with inward edges is hard to visualise. The prose and p3 recover it, but a diagram would make it secure.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "volume",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 3 to GCSE Foundation or Higher learner who can find the area of a rectangle, triangle and circle.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 3 × 4 × 5 = 60 cm³ and 94 cm², the cylinder 40π cm³ and 48π cm², the 72,000 cm³ = 72 L tank, the 300π cm³ and 170π cm² cylinder, and the 9,000 cm² open tank. All correct.",
+        "objectives": "Five measurable objectives cover unit cubes, cuboid/prism/cylinder volume, surface area, k²/k³ scaling and capacity conversion.",
+        "prerequisites": "d1–d4 check rectangle, triangle and circle area plus square-unit conversion, exactly the cross-sections the lesson uses.",
+        "explanation": "Explains volume as unit cubes, a prism as a pushed cross-section, surface area as a net, scaling by dimension and capacity as a unit conversion.",
+        "depth": "Covers cuboids, prisms, cylinders, nets, open containers, k²/k³ scaling and the surface-area-to-volume ratio.",
+        "workedExamples": "w1–w3 cover a cuboid, a closed cylinder and a scaled cube, each with units and a check.",
+        "guidedPractice": "p1–p5 cover a cuboid, a cylinder, a cube surface area, a scale factor and a capacity conversion.",
+        "independentPractice": "a1–a4 test volume, a cylinder with surface area, a capacity height and a cube's two measures.",
+        "feedback": "Feedback names cm² versus cm³, the radius versus diameter, the missing factor of 6 and the 1,000-versus-100 conversion.",
+        "misconceptions": "Five beliefs cover volume/surface-area confusion, doubling volume, 1 m³ = 100 cm³, πrh and adding only three faces.",
+        "assessmentAlignment": "a1–a4 test volume, cylinder surface area, capacity and both measures of a cube; all match the objectives.",
+        "transfer": "t1 uses an open fish tank, separates capacity from glass area, and applies k³ and k² to a doubled tank.",
+        "retrieval": "Spaced items revisit cuboid volume, cube surface area, cylinder volume and the k³ scaling of a cylinder.",
+        "stageAppropriateness": "The Key Stage 3 to GCSE Foundation/Higher content is appropriate; the cylinder surface area is taught with the net explained.",
+        "accessibility": "Every formula is read in words and the net is described as face pairs; no answer depends on colour, but no screen-reader test was run.",
+        "teacherUsability": "The quantity-first routine and the filling/wrapping contrast are teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching and answers are local; no external resource is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The filling-versus-wrapping distinction runs through every section.",
+        "The cylinder surface area is derived from the net, not memorised.",
+        "The open-tank transfer catches a six-face formula applied without reading the object."
+      ],
+      "defects": [
+        "There is no drawn cuboid, net or cylinder; the faces and curved surface are described in prose only."
+      ],
+      "requiredFixes": [
+        "Add a labelled cuboid net, a cylinder net and a prism cross-section diagram."
+      ],
+      "noviceWalkthrough": "The learner can follow the fish-tank hook and the unit-cube explanation. The first loss is the cylinder surface area: the curved rectangle is described but not shown, so the width 2πr is hard to see. The worked example and the net description recover it, but a diagram is the missing support.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "transformations",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "A GCSE Higher learner who can plot coordinates and use column vectors, including negative and fractional scale factors and composition.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked translation (4, −1), reflection in y = x, 90° clockwise rotation, enlargement by 2, the negative factor −1, the 180° + x-axis reflection equivalence and the 2 × 3 enlargement with area ×36. All correct.",
+        "objectives": "Five measurable objectives cover translation, reflection, rotation, enlargement and congruence/similarity, each with evidence.",
+        "prerequisites": "d1–d4 check plotting, midpoint, column vectors and distance; they are the right tools, but no route is given if a check fails.",
+        "explanation": "Explains each transformation as a rule for every point, the invariants that identify it, and why a negative enlargement is a half-turn with scaling.",
+        "depth": "Covers all four transformations, negative and fractional factors, area scaling, composition and the limits of a single equivalent transformation.",
+        "workedExamples": "w1–w4 cover translation, reflection, rotation and enlargement, each with a rule, every vertex and an invariant check.",
+        "guidedPractice": "p1–p6 cover translation, reflection in both axes and y = x, 180° rotation, enlargement and anticlockwise rotation.",
+        "independentPractice": "a1–a5 cover translation, a full rotation description, area scaling, reflection in y = x and a negative enlargement.",
+        "feedback": "Feedback names axis confusion, an incomplete rotation description, length-versus-area factor and reflection-versus-half-turn errors.",
+        "misconceptions": "Six beliefs cover axis reflection, incomplete rotation, area doubling, negative factors, translation changing size and sequences that are not one basic move.",
+        "assessmentAlignment": "a1–a5 test all five objectives, including a full description and the negative-factor distinction; the coverage is complete.",
+        "transfer": "t1 composes two enlargements, tracks a point through two moves and explains when the order matters.",
+        "retrieval": "Spaced items revisit translation, axis reflection, rotation, fractional area scaling and negative enlargement.",
+        "stageAppropriateness": "The lesson now declares Key Stage 4, GCSE Higher, matching the negative/fractional factors and composition; the earlier Foundation claim is removed.",
+        "accessibility": "Every transformation is described in words and coordinates; no answer depends on colour, but no screen-reader test was run.",
+        "teacherUsability": "The description frame for each move and the invariant check are teachable with the generated guide; no separate teacher notes are in the dossier.",
+        "offline": "All teaching and answers are local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The lesson declared Key Stage 3 to GCSE Foundation and Higher even though negative/fractional scale factors and composition are Higher-tier content.",
+          "resolved": true,
+          "evidence": "The dossier now declares 'Key Stage 4, GCSE Higher'; the five objectives include negative/fractional factors and composition, so the declared stage matches the content."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "Each transformation is taught as a rule applied to every vertex, not a picture to copy.",
+        "The invariants give a way to identify the transformation family before calculating.",
+        "The composition and glide-reflection discussion is unusually precise."
+      ],
+      "defects": [
+        "There is no drawn coordinate grid or diagram for any of the four transformations; the coordinates are given in prose and notation.",
+        "The prerequisite check has no separate remedial route."
+      ],
+      "requiredFixes": [
+        "Add coordinate-grid diagrams for translation, reflection, rotation and enlargement, including a negative scale factor and a two-step composition."
+      ],
+      "noviceWalkthrough": "The learner can follow the logo hook and apply each coordinate rule because every vertex is calculated. The first loss is visual: without a grid, the difference between a 90° rotation and a reflection, and the position of a negative enlargement, must be held mentally. The invariant checks recover the reasoning, but this visual topic needs its diagrams.",
+      "status": "internally-audited"
+    }
+  ]
+}

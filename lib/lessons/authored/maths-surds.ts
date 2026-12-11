@@ -260,7 +260,7 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "m2",
       belief: "A coefficient outside a surd can be moved inside by adding it to the number under the root.",
       whyItFails:
-        "2√5 means 2 × √5, not √(5 + 2). Moving the coefficient inside requires squaring it: 2√5 = √(4 × 5) = √20. Adding the 2 to the 5 gives √7, which is a different and much smaller number. The coefficient is a multiplier, so its inverse operation is division, not subtraction, when it is brought back out.",
+        "2√5 means 2 × √5, not √(5 + 2). Moving the coefficient inside requires squaring it: 2√5 = √(4 × 5) = √20. Adding the 2 to the 5 gives √7, which is a different and much smaller number. To bring a square factor back out, take its square root: √20 = √(4 × 5) = 2√5. The coefficient is a multiplier, so squaring and square-rooting are the operations that preserve the value; adding, subtracting or dividing the coefficient does not.",
       correction:
         "To move a coefficient inside a square root, square it first. To bring a square factor out, take its square root and write it as the coefficient.",
       contrast: {
@@ -356,6 +356,20 @@ export const MATHS_SURDS: AuthoredLesson = {
         "Simplifies 10√5/5 to 2√5.",
       ],
       check: { accepted: ["2√5", "2 sqrt 5", "2sqrt5"] },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Rationalise the denominator of 5/(2 + √3). Show the conjugate, expand the denominator, and check the result numerically.",
+      modelAnswer:
+        "Multiply numerator and denominator by the conjugate 2 − √3: 5(2 − √3)/((2 + √3)(2 − √3)). The denominator is 4 − 3 = 1, so the result is 5(2 − √3) = 10 − 5√3. Numerically, 5/(2 + 1.732) ≈ 1.340 and 10 − 5(1.732) ≈ 1.340, so the value is unchanged.",
+      marking: [
+        "Chooses the conjugate 2 − √3, not just √3.",
+        "Expands the denominator as a difference of squares to obtain 1.",
+        "Multiplies the numerator by the same conjugate and states 10 − 5√3.",
+        "Checks the result numerically or by substitution.",
+      ],
     },
   ],
 

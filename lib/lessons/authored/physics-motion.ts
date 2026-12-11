@@ -320,7 +320,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
         "Substitutes 12 m/s and 6.0 s and gives 36 m with the unit.",
       ],
       check: {
-        accepted: ["36 m", "36m", "36"],
+        accepted: ["36 m", "36m"],
       },
     },
     {
@@ -380,50 +380,29 @@ export const PHYSICS_MOTION: AuthoredLesson = {
     },
     {
       id: "a5",
-      kind: "structured",
+      kind: "short-answer",
       prompt:
-        "Plot the cyclist's velocity from the table: at 0 s it is 4 m/s, at 2 s it is 8 m/s, at 4 s it is 12 m/s and at 6 s it is 16 m/s. Join the points with a straight line, then read the velocity at 5 s.",
-      modelAnswer:
-        "The four points are (0, 4), (2, 8), (4, 12) and (6, 16). They lie on the straight line v = 2t + 4, so joining them shows a constant acceleration of 2 m/s². At t = 5 s the line gives v = 2 × 5 + 4 = 14 m/s.",
+        "A velocity–time graph shows +6 m/s for 2 s, then −4 m/s for 3 s. Calculate the displacement over the whole 5 s and the total distance travelled. State the unit for each.",
+      modelAnswer: "Displacement = 0 m; distance = 24 m",
       marking: [
-        "Plots at least two of the four tabulated points within half a grid square and joins them with a straight line.",
-        "Plots all four points and joins them; the line is straight and passes through them.",
-        "Reads 14 m/s at 5 s from the learner's own line, within the stated tolerance.",
+        "Calculates the positive area as 6 × 2 = 12 m and the negative area as −4 × 3 = −12 m.",
+        "Adds the signed areas to get displacement 0 m.",
+        "Adds the sizes of the two areas to get distance 24 m with the unit.",
       ],
-      structured: {
-        parts: [
-          {
-            id: "a",
-            prompt: "Plot the four points and join them with a straight line.",
-            marks: 2,
-            answer: 0,
-            response: "plot",
-            plot: {
-              xMin: 0,
-              xMax: 6,
-              yMin: 0,
-              yMax: 18,
-              points: [{ x: 0, y: 4 }, { x: 2, y: 8 }, { x: 4, y: 12 }, { x: 6, y: 16 }],
-              tolerance: 0.5,
-              partialMin: 2,
-              m: 2,
-              c: 4,
-              lineTolerance: { m: 0.4, c: 1.5 },
-            },
-            explanation:
-              "Each pair in the table is a point: (0, 4), (2, 8), (4, 12) and (6, 16). Plotting them on the same grid puts them in a straight line, because the velocity rises by 4 m/s every 2 s. Two points and a line earn the partial mark; all four points and a straight joining line earn both marks.",
-          },
-          {
-            id: "b",
-            prompt: "Use your line to read the velocity at 5 s.",
-            marks: 1,
-            response: "readoff",
-            readOff: { from: "a", at: 5, tolerance: 1.2 },
-            explanation:
-              "At t = 5 s the line is halfway between the points at 4 s and 6 s, so the velocity is halfway between 12 and 16 m/s: 14 m/s. The mark follows the learner's own plotted line, so a consistently drawn line still earns the reading even if it is slightly high or low.",
-          },
-        ],
-      },
+      check: { accepted: ["displacement 0 m, distance 24 m", "0 m and 24 m", "0 m, 24 m"] },
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "A distance–time graph is flat at 40 m for 5 s. A velocity–time graph is flat at 6 m/s for 5 s. Explain what each flat line means and whether the object is moving in each case.",
+      modelAnswer:
+        "The flat distance–time line at 40 m means the object's position is not changing, so it is stationary 40 m from the origin. The flat velocity–time line at 6 m/s means the velocity is constant at 6 m/s, so the object is moving steadily and its displacement increases by 30 m over the 5 s. A flat line means the vertical quantity is not changing, not that the object is absent.",
+      marking: [
+        "States that the flat distance–time line means the object is stationary at 40 m.",
+        "States that the flat velocity–time line means constant velocity, not rest.",
+        "Explains that the velocity–time object continues to move and gains displacement.",
+      ],
     },
   ],
 

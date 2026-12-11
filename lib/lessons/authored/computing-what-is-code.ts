@@ -361,6 +361,20 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
         pairs: { c1: "b1", c2: "b2", c3: "b3", c4: "b4", c5: "b5" },
       },
     },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "This program should print the total of 2, 4, 6 and 8, which is 20, but it prints 12: total = 0; for n in range(2, 8, 2): total = total + n; print(total). Trace the running total after each pass, identify the line to change, give the repaired line, and state the new output.",
+      modelAnswer:
+        "range(2, 8, 2) produces 2, 4 and 6, so the running total is 2, then 6, then 12. The upper bound excludes 8. Change the loop line to for n in range(2, 10, 2): total = total + n. The passes are then 2, 4, 6 and 8, giving 20.",
+      marking: [
+        "Traces the running total as 2, 6 and 12 rather than only stating the wrong answer.",
+        "Identifies the exclusive upper bound as the line to change.",
+        "Gives range(2, 10, 2) or an equivalent repair that includes 8.",
+        "States the corrected output as 20.",
+      ],
+    },
   ],
 
   transfer: [

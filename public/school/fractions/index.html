@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#126b68">
+  <meta name="description" content="A free offline fractions lesson for one shared phone. Read, compare and check your work. No account and no signal needed after one save.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OpenMind School">
+  <title>Fractions: the bottom number is a size · OpenMind School</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../lesson.css">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(window.localStorage.getItem("openmind:school:reader:v1") || "null");
+        var r = document.documentElement;
+        if (p && typeof p.size === "number" && p.size > 0) r.setAttribute("data-reader-size", String(Math.min(2, p.size)));
+        if (p && p.easy) r.setAttribute("data-reader-easy", "on");
+        if (p && p.oneIdea) r.setAttribute("data-one-idea", "on");
+      } catch (e) { /* the defaults are readable */ }
+    })();
+  </script>
+</head>
+<body data-lesson="./lesson.json">
+  <a class="skip-link" href="#lesson-main" data-i18n="lesson.skip">Skip to the lesson</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../">
+        OpenMind School
+        <small data-i18n="lesson.brandSmall">School lesson · no account</small>
+      </a>
+      <div class="header-actions">
+        <p class="save-note" id="save-note" role="status" aria-live="polite" data-i18n="lesson.checking">Checking the saved copy…</p>
+        <button type="button" class="btn secondary small" id="save-offline" data-i18n="lesson.saveOffline">Save for offline</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="lesson-main" tabindex="-1">
+    <section class="reader-tools" id="reader-tools" aria-label="Reading tools"></section>
+
+    <div class="lesson-meta">
+      <span data-i18n="fractions.meta">Maths · Fractions · 45 minutes</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span id="online-state" data-i18n="lesson.online">Online. Save this lesson before you lose the signal.</span>
+    </div>
+
+    <h1 data-i18n="fractions.title">Fractions: the bottom number is a size</h1>
+    <p class="lead" data-i18n="fractions.lead">A fraction is not two numbers stacked up. The bottom number tells you the size of one piece. The top number tells you how many pieces you have.</p>
+    <p class="small muted" data-i18n="lesson.noTimer"></p>
+
+    <div class="objective">
+      <strong data-i18n="lesson.objectiveLabel">By the end, you can</strong>
+      <p data-i18n="fractions.objective">Read a fraction as a number, compare two fractions, and explain why 1/8 is smaller than 1/4 when 8 is bigger than 4.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <p class="progress-label"><span id="progress-label" data-i18n="lesson.progressStart">Start</span><span data-i18n="lesson.progressSaved">Your place is saved on this phone</span></p>
+      <div class="progress" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i id="progress-fill"></i>
+      </div>
+    </div>
+
+    <div id="app">
+      <div class="card soft">
+        <p class="eyebrow" data-i18n="lesson.loadingEyebrow">Loading</p>
+        <p data-i18n="fractions.loadingBody">Loading the lesson from this page. No account is needed.</p>
+      </div>
+    </div>
+
+    <p class="small muted" id="storage-note" role="note" data-i18n="lesson.storage">This lesson keeps your place on this phone. No account. No signal needed.</p>
+    <noscript>
+      <div class="error-card">
+        <p class="eyebrow" data-i18n="lesson.noJsEyebrow">JavaScript is off</p>
+        <p data-i18n="lesson.noJsBody">This lesson marks answers on the device, so it needs JavaScript. Turn it on, or use the printed teacher sheet.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p data-i18n="fractions.review">This lesson is unreviewed. A teacher should check the wording and the answer key before a learner uses it. It makes no claim about learning gain.</p>
+      <div class="actions" style="margin-top:0">
+        <a class="btn secondary small" href="../" data-i18n="lesson.allLessons">All lessons</a>
+        <button type="button" class="btn secondary small" id="print-lesson" data-i18n="lesson.printTeacher">Print one-page teacher sheet</button>
+        <button type="button" class="btn secondary small" data-action="start-over" data-i18n="lesson.startAgain">Start again</button>
+      </div>
+    </div>
+  </footer>
+
+  <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
+
+  <script src="../content/en.js" defer></script>
+  <script src="../school-i18n.js" defer></script>
+  <script src="../school-a11y.js" defer></script>
+  <script src="../school-teacher.js" defer></script>
+  <script src="../school-class.js" defer></script>
+  <script src="../school-review.js" defer></script>
+  <script src="../school-evidence.js" defer></script>
+  <script src="../lesson.js" defer></script>
+</body>
+</html>

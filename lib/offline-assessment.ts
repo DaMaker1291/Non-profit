@@ -13,6 +13,7 @@
 // for the key. It is learner-scoped, cleared on hand-back, and never included in
 // the public content mirror or a teacher key route.
 import type { AssessmentItem, AuthoredLesson } from "./lesson-contract";
+import type { OfflineDraft, OfflinePack } from "./offline-pack";
 import { gradeAuthoredAssessment, gradeStructuredAssessment } from "./lesson-assessment";
 import { gradeLessonInteraction } from "./lesson-interactions";
 import type { StructuredGrade } from "./structured-items";
@@ -115,5 +116,62 @@ export function offlineAssessmentEvent(
     tags: [] as string[],
     deviceAt: at,
     certainty: null,
+  };
+}
+
+/** What the learner has finished in one downloaded pack. The count is the
+ *  pack's own activities, not lessons or marks: a partial assessment is one
+ *  answered activity and is not called fully correct. */
+export interface OfflinePackProgress {
+  readonly total: number;
+  readonly answered: number;
+  readonly correct: number;
+  readonly assessmentItems: number;
+  readonly marksAwarded: number;
+  readonly marksAvailable: number;
+  readonly complete: boolean;
+}
+
+export function offlinePackProgress(
+  pack: Pick<OfflinePack, "questions" | "assessments"> | null,
+  draft: Pick<OfflineDraft, "answers"> | null,
+): OfflinePackProgress {
+  if (!pack) {
+    return {
+      total: 0, answered: 0, correct: 0, assessmentItems: 0,
+      marksAwarded: 0, marksAvailable: 0, complete: false,
+    };
+  }
+  const answers = draft?.answers ?? {};
+  let answered = 0;
+  let correct = 0;
+  for (const question of pack.questions) {
+    const answer = answers[question.id];
+    if (!answer) continue;
+    answered += 1;
+    if (answer.correct === true) correct += 1;
+  }
+  const assessments = pack.assessments ?? [];
+  let marksAwarded = 0;
+  let marksAvailable = 0;
+  for (const item of assessments) {
+    const answer = answers[item.id];
+    if (!answer) continue;
+    answered += 1;
+    if (answer.correct === true) correct += 1;
+    if (typeof answer.awarded === "number" && typeof answer.marks === "number") {
+      marksAwarded += answer.awarded;
+      marksAvailable += answer.marks;
+    }
+  }
+  const total = pack.questions.length + assessments.length;
+  return {
+    total,
+    answered,
+    correct,
+    assessmentItems: assessments.length,
+    marksAwarded,
+    marksAvailable,
+    complete: total > 0 && answered === total,
   };
 }

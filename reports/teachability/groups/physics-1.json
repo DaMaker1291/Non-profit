@@ -1,0 +1,69 @@
+{
+  "group": "physics-1",
+  "subject": "physics",
+  "lessons": [
+    {
+      "conceptId": "forces-basics",
+      "title": "Forces",
+      "subject": "physics",
+      "stage": 1,
+      "dossier": "dossiers/forces-basics.md"
+    },
+    {
+      "conceptId": "motion-graphs",
+      "title": "Motion",
+      "subject": "physics",
+      "stage": 1,
+      "dossier": "dossiers/motion-graphs.md"
+    },
+    {
+      "conceptId": "newton-laws",
+      "title": "Newton's laws",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/newton-laws.md"
+    },
+    {
+      "conceptId": "momentum",
+      "title": "Momentum & collisions",
+      "subject": "physics",
+      "stage": 3,
+      "dossier": "dossiers/momentum.md"
+    },
+    {
+      "conceptId": "energy-conservation",
+      "title": "Energy",
+      "subject": "physics",
+      "stage": 1,
+      "dossier": "dossiers/energy-conservation.md"
+    },
+    {
+      "conceptId": "work-power",
+      "title": "Work, power & efficiency",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/work-power.md"
+    },
+    {
+      "conceptId": "waves-basics",
+      "title": "Waves",
+      "subject": "physics",
+      "stage": 1,
+      "dossier": "dossiers/waves-basics.md"
+    },
+    {
+      "conceptId": "light-optics",
+      "title": "Light & optics",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/light-optics.md"
+    },
+    {
+      "conceptId": "sound-acoustics",
+      "title": "Sound",
+      "subject": "physics",
+      "stage": 2,
+      "dossier": "dossiers/sound-acoustics.md"
+    }
+  ]
+}

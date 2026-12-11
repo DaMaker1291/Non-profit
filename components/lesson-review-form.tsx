@@ -6,8 +6,12 @@ import { useState } from "react";
 import { useAccount } from "@/lib/client";
 import { ApiError, submitLessonReview } from "@/lib/api/client";
 import {
+  REVIEW_APPROVAL_NOTE_MIN,
   REVIEW_CRITERIA,
+  REVIEW_NOTE_MIN,
+  REVIEW_QUALIFICATION_MIN,
   REVIEW_ROLES,
+  REVIEW_SCOPE_MIN,
   type ReviewCriterionId,
   type ReviewDecision,
   type ReviewFinding,
@@ -61,13 +65,15 @@ export default function LessonReviewForm({
 
   const allChecked = REVIEW_CRITERIA.every((criterion) => checks[criterion.id]);
   const blocking = findings.some((finding) => finding.blockPublication);
+  const noteMin = decision === "approved" ? REVIEW_APPROVAL_NOTE_MIN : REVIEW_NOTE_MIN;
   const canSubmit =
     teaching &&
-    qualifications.trim().length >= 8 &&
-    scope.trim().length >= 8 &&
-    notes.trim().length >= 10 &&
+    qualifications.trim().length >= REVIEW_QUALIFICATION_MIN &&
+    scope.trim().length >= REVIEW_SCOPE_MIN &&
+    notes.trim().length >= noteMin &&
     decision !== "" &&
     (decision !== "approved" || (allChecked && !blocking)) &&
+    (decision !== "changes-requested" || findings.length > 0) &&
     !busy;
 
   function updateFinding(index: number, patch: Partial<ReviewFinding>) {
@@ -296,7 +302,7 @@ export default function LessonReviewForm({
         style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid var(--line, #d8ddd8)", font: "inherit" }}
       />
       <p className="small muted" style={{ margin: "4px 0 10px" }}>
-        Approval requires all six checks, no blocking finding, and at least 20 characters of notes. The record is bound to the version and hash above.
+        Approval requires all six checks, no blocking finding, and at least {REVIEW_APPROVAL_NOTE_MIN} characters of notes. A change request requires at least one finding, so the queue gets a task. The record is bound to the version and hash above.
       </p>
 
       {error && <p className="small" role="alert" style={{ color: "var(--bad, #a12a2a)" }}>{error}</p>}

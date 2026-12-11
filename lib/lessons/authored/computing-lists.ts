@@ -301,20 +301,30 @@ print(scores)  # [72, 85, 64, 90]`,
       id: "a1",
       kind: "code",
       prompt:
-        "Repair this function so it returns the number of values greater than the threshold, then run the program. It should print 3 for the given list.",
+        "Repair this program so it prints the number of values strictly greater than 15 in the list. It should print 3. Do not use a function; use a loop and a counter.",
       modelAnswer:
-        "def count_above(values, threshold):\n    count = 0\n    for value in values:\n        if value > threshold:\n            count = count + 1\n    return count\n\nprint(count_above([12, 18, 9, 25, 21], 15))",
+        `values = [12, 18, 9, 25, 21]
+count = 0
+for value in values:
+    if value > 15:
+        count = count + 1
+print(count)`,
       code: {
         starterCode:
-          "def count_above(values, threshold):\n    count = 0\n    for value in values:\n        if value > threshold:\n            count = count + 1\n    print(count)\n\nprint(count_above([12, 18, 9, 25, 21], 15))",
+          `values = [12, 18, 9, 25, 21]
+count = 0
+for value in values:
+    if value < 15:
+        count = count + 1
+print(count)`,
         timeoutMs: 12000,
-        tests: [{ name: "the function returns 3 and the program prints 3", expectedStdout: "3" }],
+        tests: [{ name: "the count of values above 15 is 3", expectedStdout: "3" }],
       },
       marking: [
         "Traverses every value rather than stopping at the first match.",
-        "Uses a strict comparison, so a value equal to the threshold is not counted.",
-        "Returns the count instead of printing it inside the function.",
-        "The caller prints the returned value, and the result is 3 for the given data.",
+        "Uses a strict comparison, so a value equal to 15 is not counted.",
+        "Updates a counter rather than relying on a function return value.",
+        "Prints the final count, and the result is 3 for the given data.",
       ],
     },
     {
@@ -354,22 +364,35 @@ print(scores)  # [72, 85, 64, 90]`,
       ],
       check: { accepted: ["12", "twelve"] },
     },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "A weather station adds one new temperature reading each day. Would you store the readings in a Python list or a fixed-size array? Give one reason for your choice and one limitation of the other structure.",
+      modelAnswer:
+        "A Python list, because the station does not know in advance how many days it will record and a list can grow with append. A fixed-size array cannot grow beyond its declared length, so it would either waste space or reject a new reading; the list's flexibility is the reason to choose it here.",
+      marking: [
+        "Chooses a list because the number of readings grows.",
+        "Names append or a changing length as the supporting operation.",
+        "States that a fixed-size array cannot grow, or would need a new allocation.",
+      ],
+    },
   ],
 
   transfer: [
     {
       id: "t1",
       prompt:
-        "A weather station stores one temperature reading per day in a list. Write a function count_above(readings, limit) that returns how many readings are strictly above the limit, and explain what it should return for an empty list. Then explain why a fixed-size array would be a poor choice if the station keeps adding days.",
+        "A weather station stores daily temperature readings in a list. Using a loop and a counter, not a function, count the readings strictly above 18 and print the count. State what the loop prints for an empty list, and explain why a fixed-size array would be a poor choice if the station keeps adding days.",
       whyItTransfers:
-        "The lesson counts values in a list of scores. Here the list is sensor data, the threshold is a temperature, and the empty list is a boundary the lesson did not use. The learner must reuse traversal and comparison while recognising that a growing collection needs a structure whose size can change.",
+        "The lesson counts values in a list of scores. Here the list is sensor data and the threshold is a temperature, but the same traversal and comparison are needed. The empty list is a boundary the lesson did not use, and the growing collection still requires a structure whose size can change.",
       answer:
-        "def count_above(readings, limit):\n    count = 0\n    for reading in readings:\n        if reading > limit:\n            count = count + 1\n    return count\n\nThe empty list has no readings to compare, so the function returns 0 rather than failing. A fixed-size array cannot grow when another day is added; a list can, so it matches the station's changing number of readings.",
+        "readings = [17, 21, 18, 25]\ncount = 0\nfor reading in readings:\n    if reading > 18:\n        count = count + 1\nprint(count)\n\nThe loop prints 2, because 21 and 25 are strictly above 18 while 17 and 18 are not. For an empty list the loop body never runs and the counter stays at 0, so it prints 0. A fixed-size array cannot grow when another day is added; a list can, so it matches the station's changing number of readings.",
       marking: [
-        "Traverses every reading and compares it with the limit using >.",
-        "Returns 0 for an empty list rather than indexing an item that does not exist.",
+        "Traverses every reading and compares it with 18 using >.",
+        "Updates a counter inside the loop and prints 2 for the given list.",
+        "States that an empty list produces 0 without indexing an item.",
         "Explains that a list can grow while a fixed-size array cannot.",
-        "Names the return value and the comparison, not only the loop syntax.",
       ],
     },
   ],

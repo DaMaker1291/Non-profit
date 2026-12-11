@@ -53,7 +53,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
   ],
 
   priorKnowledge: {
-    conceptIds: ["place-value"],
+    conceptIds: ["place-value", "fractions", "fraction-ops"],
     check: [
       {
         id: "n1",
@@ -67,6 +67,20 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
         answer: "Seven, by five steps.",
         targets: ["place-value"],
       },
+      {
+        id: "n3",
+        question: "Which is larger, three quarters or two thirds?",
+        answer:
+          "Three quarters: in twelfths they are nine twelfths and eight twelfths. The last two objectives compare and calculate with negative fractions, so this positive comparison must be secure. If it is not, read the fractions lesson before continuing.",
+        targets: ["fractions"],
+      },
+      {
+        id: "n4",
+        question: "Work out two thirds plus one quarter.",
+        answer:
+          "Eleven twelfths: eight twelfths plus three twelfths. The fraction objectives use the same common-denominator method with signs attached. If this is not secure, use the fraction-arithmetic lesson to rebuild it before the final section.",
+        targets: ["fraction-ops"],
+      },
     ],
   },
 
@@ -74,7 +88,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
     hook:
       "An underground car park numbers its floors minus one, minus two and minus three. Nothing about minus two means 'take away two cars': it is a floor, two levels below the street. Once a negative is a position, every question about negatives becomes a question about where something sits and which way a move goes.",
     why:
-      "The same reading covers a temperature below zero, a debt, a depth below sea level and a point under the x-axis. What changes between them is the direction that counts as below; what stays the same is that the sign says which side of zero a value is on, and the digits say how far from zero it reaches. Every rule in this lesson is derived from that one picture, which is why a learner who has forgotten the rules can rebuild them.",
+      "The same reading covers a temperature below zero, a debt, a depth below sea level and a point under the x-axis. What changes between them is the direction that counts as below; what stays the same is that the sign says which side of zero a value is on, and the digits say how far from zero it reaches. Every rule in this lesson is derived from that one picture, which is why a learner who has forgotten the rules can rebuild them. Plan two sittings: the whole-number line, ordering, subtraction and sign rules first; the negative-fraction section second. The fraction section assumes common denominators and fraction multiplication, and the third and fourth opening questions check that ground before you reach it.",
   },
 
   explanation: [
@@ -96,7 +110,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       heading: "Two negatives multiply to a positive, and the pattern proves it",
       paragraphs: [
         "Multiplying by a negative number reverses direction, and multiplying by two negatives reverses it twice, which returns you to where you started. Multiplying six by minus one gives minus six; applying minus one again gives six back. That is the whole reason two negatives give a positive: each negative factor flips the sign, and two flips cancel. Division follows the same rule, because a division asks which number multiplied by the divisor gives the result.",
-        "A pattern makes the rule visible without appealing to it. Three times minus two is minus six, two times minus two is minus four, one times minus two is minus two, and zero times minus two is zero; each time the first factor falls by one, the product rises by two. Continuing the pattern one more line gives minus one times minus two as two. A rule that contradicted the pattern would break the arithmetic on either side of it.",
+        "A pattern makes the rule visible without appealing to it. Fix the second factor at minus three: three times minus three is minus nine, two times minus three is minus six, one times minus three is minus three, and zero times minus three is zero. Each time the first factor falls by one, the product rises by three. Continuing the pattern gives minus one times minus three as three, and minus two times minus three as six. The same continuation works for any fixed negative factor, which is why the sign rule is not a special case.",
       ],
     },
     {
@@ -204,20 +218,20 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       steps: [
         {
           move:
-            "Write the run of products as the first factor falls: 3 × (−2) = −6, 2 × (−2) = −4, 1 × (−2) = −2, 0 × (−2) = 0.",
+            "Fix the second factor at minus three and write the products as the first factor falls: 3 × (−3) = −9, 2 × (−3) = −6, 1 × (−3) = −3, 0 × (−3) = 0.",
           why:
-            "Each line is one fewer copy of the same negative amount, so the pattern is forced by the arithmetic rather than chosen.",
+            "Each line is one fewer copy of the same negative amount, so the pattern is forced by the arithmetic rather than chosen. Keeping the second factor fixed is what makes the final line answer the product asked for.",
         },
         {
-          move: "Notice that the product rises by 2 every time the first factor falls by 1.",
+          move: "Notice that the product rises by 3 every time the first factor falls by 1.",
           why:
             "The step size is the size of the second factor, because one fewer copy removes exactly that amount from a negative total.",
         },
         {
           move:
-            "Continue one line: (−1) × (−2) = 2, so (−2) × (−3) = 6, and check with 6 ÷ (−3) = −2.",
+            "Continue two lines: (−1) × (−3) = 3, then (−2) × (−3) = 6. Check with 6 ÷ (−3) = −2.",
           why:
-            "The division returns the factor that was multiplied, and it confirms the sign: a positive divided by a negative is negative.",
+            "The product now follows from the same rule on two consecutive lines, not from a jump to a different second factor. The division returns the first factor and confirms the sign: a positive divided by a negative is negative.",
         },
       ],
       answer: "6",
@@ -532,6 +546,30 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       marking: [
         "Writes both fractions with denominator 12, or another common denominator (1 mark).",
         "Concludes that −3/4 is smaller because it is further left (1 mark).",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "short-answer",
+      prompt: "Order −4, 2, −9 and 0 from smallest to largest.",
+      modelAnswer: "−9, −4, 0, 2",
+      marking: [
+        "Places the negative numbers to the left of zero and orders them by position, so −9 is smaller than −4 even though 9 is larger than 4.",
+        "Gives the complete order −9, −4, 0, 2.",
+      ],
+      check: { accepted: ["-9, -4, 0, 2", "−9, −4, 0, 2", "-9,-4,0,2", "−9,−4,0,2"] },
+    },
+    {
+      id: "a7",
+      kind: "constructed-response",
+      prompt: "Work out 3 − (−6) and explain why the answer is larger than 3. Check your answer by adding.",
+      modelAnswer:
+        "3 − (−6) = 3 + 6 = 9. Subtracting a move of six to the left removes that leftward move, which is the same as moving six to the right. The answer is larger than 3 because the starting point moves in the positive direction. The check is 9 + (−6) = 3, which returns the number we started with.",
+      marking: [
+        "Rewrites the subtraction as addition of the opposite, 3 + 6 (1 mark).",
+        "Gives the answer 9 (1 mark).",
+        "Explains the direction change: removing a leftward move moves the result to the right (1 mark).",
+        "Checks with 9 + (−6) = 3 (1 mark).",
       ],
     },
   ],

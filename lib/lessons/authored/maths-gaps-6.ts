@@ -87,7 +87,27 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
         "Factoring gives the roots directly. The x-intercepts are the values that make each factor zero.",
       notation: "y = x² − 4x + 3 = (x − 1)(x − 3)",
       caption:
-        "The roots are 1 and 3. The y-intercept is 3 because substituting x = 0 gives the constant.",
+        "The roots are 1 and 3. The y-intercept is 3 because substituting x = 0 gives the constant. The plotted points (0, 3), (1, 0), (2, −1), (3, 0) and (4, 3) show the U shape and the symmetry about x = 2.",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "x",
+          yLabel: "y",
+          xMin: -1,
+          xMax: 5,
+          yMin: -2,
+          yMax: 8,
+          points: [
+            { x: 0, y: 3 },
+            { x: 1, y: 0 },
+            { x: 2, y: -1 },
+            { x: 3, y: 0 },
+            { x: 4, y: 3 },
+          ],
+        },
+        caption:
+          "The parabola opens upward, crosses the x-axis at 1 and 3, and has its lowest plotted point at (2, −1). The points on either side of x = 2 are mirror images, which is the axis of symmetry the algebra predicts.",
+      },
     },
     {
       id: "r2",
@@ -226,24 +246,24 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What are the roots of y = x² − 4x + 3?",
-      modelAnswer: "1 and 3",
+      prompt: "What are the roots of y = x² − 7x + 12?",
+      modelAnswer: "3 and 4",
       marking: [
-        "Factorises as (x − 1)(x − 3).",
-        "Sets each factor to zero to get 1 and 3.",
+        "Factorises as (x − 3)(x − 4).",
+        "Sets each factor to zero to get 3 and 4.",
       ],
-      check: { accepted: ["1 and 3", "1, 3", "x = 1 or x = 3", "3 and 1"] },
+      check: { accepted: ["3 and 4", "3, 4", "x = 3 or x = 4", "4 and 3"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "What is the x-coordinate of the vertex of y = (x − 2)² − 1?",
-      modelAnswer: "2",
+      prompt: "What is the vertex of y = (x + 4)² − 3?",
+      modelAnswer: "(−4, −3)",
       marking: [
-        "Sets the bracket x − 2 equal to zero.",
-        "Reverses the sign inside the bracket.",
+        "Sets the bracket x + 4 equal to zero.",
+        "Reverses the sign inside the bracket for the x-coordinate and keeps −3 as the y-coordinate.",
       ],
-      check: { accepted: ["2", "two", "x = 2"] },
+      check: { accepted: ["(-4, -3)", "(−4, −3)", "-4, -3", "−4, −3", "x = -4, y = -3"] },
     },
     {
       id: "a3",
@@ -256,6 +276,19 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
         "Identifies the roots as the x-intercepts.",
         "Uses the completed-square form to locate the vertex and axis.",
         "Uses the sign of the x² coefficient to choose the opening direction.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "How many times does y = x² − 6x + 11 cross the x-axis? Use the discriminant and explain what its sign means.",
+      modelAnswer:
+        "The discriminant is (−6)² − 4(1)(11) = 36 − 44 = −8. It is negative, so the equation x² − 6x + 11 = 0 has no real roots and the graph does not cross the x-axis.",
+      marking: [
+        "Computes b² − 4ac = −8.",
+        "Interprets a negative discriminant as no real roots.",
+        "Connects no real roots to no x-axis crossings.",
       ],
     },
   ],
@@ -522,28 +555,40 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Simplify (x² − 9)/(x + 3), stating the restriction.",
-      modelAnswer: "x − 3, x ≠ −3",
+      prompt: "Simplify (x² − 16)/(x + 4), stating the restriction.",
+      modelAnswer: "x − 4, x ≠ −4",
       marking: [
-        "Factorises the numerator as (x − 3)(x + 3).",
-        "Cancels the common factor and excludes x = −3.",
+        "Factorises the numerator as (x − 4)(x + 4).",
+        "Cancels the common factor and excludes x = −4.",
       ],
-      check: { accepted: ["x - 3, x ≠ -3", "x − 3, x ≠ −3", "x-3", "x − 3"] },
+      check: {
+        accepted: [
+          "x - 4, x ≠ -4",
+          "x − 4, x ≠ −4",
+          "x-4, x≠-4",
+          "x−4, x≠−4",
+        ],
+      },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "Write 1/x + 1/(x + 1) as a single fraction.",
-      modelAnswer: "(2x + 1)/(x(x + 1))",
+      prompt:
+        "Write 1/x + 1/(x − 2) as a single fraction, and state the values that must be excluded.",
+      modelAnswer: "(2x − 2)/(x(x − 2)), x ≠ 0, x ≠ 2",
       marking: [
-        "Uses the common denominator x(x + 1).",
-        "Adds the numerators to get 2x + 1.",
+        "Uses the common denominator x(x − 2).",
+        "Adds the numerators to get 2x − 2.",
+        "States both excluded values, x = 0 and x = 2.",
       ],
       check: {
         accepted: [
-          "(2x + 1)/(x(x + 1))",
-          "(2x+1)/(x(x+1))",
-          "(2x + 1)/(x(x + 1)), x ≠ 0, −1",
+          "(2x - 2)/(x(x - 2)), x ≠ 0, 2",
+          "(2x − 2)/(x(x − 2)), x ≠ 0, 2",
+          "(2x-2)/(x(x-2)), x≠0, x≠2",
+          "(2x−2)/(x(x−2)), x≠0, x≠2",
+          "2(x - 1)/(x(x - 2)), x ≠ 0, 2",
+          "2(x − 1)/(x(x − 2)), x ≠ 0, 2",
         ],
       },
     },
@@ -558,6 +603,20 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
         "Explains that the cancelled factor can be zero.",
         "States that the original expression is undefined at that value.",
         "Connects multiplication by a denominator to extraneous candidates and checking.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Solve x/(x − 2) = 2/(x − 2). State the domain first, then check the candidate in the original equation. Explain why the equation has no solution.",
+      modelAnswer:
+        "The domain excludes x = 2, because the denominator x − 2 would be zero. Multiplying both sides by x − 2 gives x = 2. This candidate satisfies the cleared equation, but it is excluded from the domain and makes the original fractions undefined. Substituting x = 2 into the original gives 2/0 = 2/0, which is undefined, not true. The only candidate is extraneous, so the equation has no solution; the solution set is empty.",
+      marking: [
+        "States x ≠ 2 from the denominator before solving (1 mark).",
+        "Multiplies through to get x = 2 (1 mark).",
+        "Rejects x = 2 because it makes the original denominator zero (1 mark).",
+        "Concludes that there is no solution, rather than reporting x = 2 (1 mark).",
       ],
     },
   ],
@@ -700,7 +759,7 @@ export const MATHS_ITERATION = defineGapLesson({
         "The equation x³ + x = 20 can be rearranged as x = cube root of 20 − x. The iteration evaluates that rearrangement repeatedly.",
       notation: "xₙ₊₁ = ∛(20 − xₙ)",
       caption:
-        "Starting at 2 gives about 2.621, then 2.585, then 2.596, settling near 2.59. The exact value is not a simple surd.",
+        "Starting at 2 gives about 2.621, then 2.590, then 2.592, settling near 2.59. The exact value is not a simple surd.",
     },
     {
       id: "r3",
@@ -747,9 +806,9 @@ export const MATHS_ITERATION = defineGapLesson({
             "Substitute the starting value into the rearrangement. The cube root is the inverse of cubing, which is why it isolates x.",
         },
         {
-          move: "x₂ = ∛(20 − 2.621) = ∛17.379 ≈ 2.591.",
+          move: "x₂ = ∛(20 − 2.621) = ∛17.379 ≈ 2.590.",
           why:
-            "The second value uses the first approximation. The change from 2.621 to 2.591 is smaller than the first step.",
+            "The second value uses the first approximation. The change from 2.621 to 2.590 is smaller than the first step.",
         },
         {
           move: "The values are settling near 2.59, so the iteration appears to converge to that root.",
@@ -757,7 +816,7 @@ export const MATHS_ITERATION = defineGapLesson({
             "Shrinking differences are the practical sign of convergence. The final value should be checked in x³ + x = 20.",
         },
       ],
-      answer: "x₁ ≈ 2.621 and x₂ ≈ 2.591, converging near 2.59.",
+      answer: "x₁ ≈ 2.621 and x₂ ≈ 2.590, converging near 2.59.",
     },
   ],
   misconceptions: [
@@ -828,25 +887,25 @@ export const MATHS_ITERATION = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "For xₙ₊₁ = (xₙ + 5)/2 with x₀ = 1, what is x₁?",
-      modelAnswer: "3",
+        "For xₙ₊₁ = (xₙ + 7)/2 with x₀ = 1, what is x₁?",
+      modelAnswer: "4",
       marking: [
         "Substitutes x₀ = 1 into the rearrangement.",
-        "Computes (1 + 5)/2 = 3.",
+        "Computes (1 + 7)/2 = 4.",
       ],
-      check: { accepted: ["3", "three"] },
+      check: { accepted: ["4", "four"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Using the same iteration, what is x₂?",
-      modelAnswer: "4",
+        "Using the same iteration xₙ₊₁ = (xₙ + 7)/2 and x₁ = 4, what is x₂?",
+      modelAnswer: "5.5",
       marking: [
-        "Uses x₁ = 3, not x₀, in the next step.",
-        "Computes (3 + 5)/2 = 4.",
+        "Uses x₁ = 4, not x₀, in the next step.",
+        "Computes (4 + 7)/2 = 5.5.",
       ],
-      check: { accepted: ["4", "four"] },
+      check: { accepted: ["5.5", "5.50", "eleven halves", "11/2"] },
     },
     {
       id: "a3",
@@ -859,6 +918,19 @@ export const MATHS_ITERATION = defineGapLesson({
         "Defines convergence as approaching a limit with shrinking differences.",
         "Distinguishes algebraic equivalence at the root from the iteration's stability.",
         "Explains that the behaviour of the rearrangement near the root controls convergence.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Use xₙ₊₁ = ∛(20 − xₙ) from x₀ = 2 to solve x³ + x = 20 to two decimal places. Show your successive values and check the final value in the original equation.",
+      modelAnswer:
+        "x₁ = ∛18 ≈ 2.621, x₂ = ∛(20 − 2.621) ≈ 2.590, x₃ ≈ 2.592. The values have settled, so x ≈ 2.59 to two decimal places. Check: 2.592³ + 2.592 ≈ 20.006, close to 20; using 2.59 gives 19.964, which is within the rounding interval. The answer satisfies the original equation to the stated accuracy.",
+      marking: [
+        "Generates at least three successive values using the previous value each time.",
+        "Rounds the settled value to 2.59 and states the accuracy.",
+        "Substitutes the approximation into x³ + x and shows the residual is consistent with two-decimal-place accuracy.",
       ],
     },
   ],

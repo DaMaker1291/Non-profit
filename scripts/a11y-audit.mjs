@@ -352,11 +352,19 @@ reset:
     // in an effect (after hydration), and a cold dev compile can paint the server
     // HTML seconds before that — the first version slept 700 ms, read an
     // unhydrated document, and reported three working preferences as broken.
+    // WAIT FOR THE MEASURED SIZE, NOT A CLASS FROM THE OLD DOCUMENT. A reload
+    // can expose the previous document's class before the new one hydrates;
+    // reading only the class made this check flaky (and it then measured 16 px).
     let classOn = false;
-    for (let i = 0; i < 48 && !classOn; i++) {
-      classOn = await page.evaluate(`return ["access-large", "access-xlarge"].some((c) => document.documentElement.classList.contains(c));`);
-      if (!classOn) await sleep(250);
+    let largestFont = 16;
+    for (let i = 0; i < 48; i++) {
+      const state = await page.evaluate(`return { on: document.documentElement.classList.contains("access-xlarge"), font: parseFloat(getComputedStyle(document.documentElement).fontSize) };`);
+      classOn = state.on;
+      largestFont = state.font;
+      if (classOn && largestFont >= 21) break;
+      await sleep(250);
     }
+    void largestFont;
     const after = await readPrefs();
     check(classOn, `the stored preference reaches the document (class ${classOn ? "present" : "NEVER appeared"})`);
     console.log(`   · html classes: "${after.classes}" · stored: ${after.stored}`);

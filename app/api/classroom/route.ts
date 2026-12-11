@@ -30,7 +30,7 @@ import type {
 export const dynamic = "force-dynamic";
 
 interface Body {
-  action?: "start" | "join" | "publish" | "pause" | "resume" | "end" | "submit" | "heartbeat";
+  action?: "start" | "join" | "publish" | "pause" | "resume" | "end" | "submit" | "heartbeat" | "review";
   clsId?: string;
   sessionId?: string;
   id?: string;
@@ -39,6 +39,13 @@ interface Body {
   questionId?: string;
   choiceIndex?: number;
   submissionId?: string;
+  /** Teacher review of one submitted answer. `awarded` is a whole number of
+   *  marks out of the item's own total; `returnToLearner` decides whether the
+   *  pupil can read the note now or the teacher is still working. */
+  awarded?: number;
+  feedback?: string;
+  returnToLearner?: boolean;
+  followUpConceptId?: string | null;
 }
 
 const json = NextResponse.json;
@@ -255,6 +262,68 @@ export async function POST(req: Request): Promise<NextResponse> {
     if (!access.canControl) return json({ error: "not_session_owner" }, { status: 403 });
     const sessionId = body.sessionId ?? "";
     if (!sessionId) return json({ error: "missing session" }, { status: 400 });
+
+    // ── A PERSON MARKS THE WORK, AND THE PUPIL IS TOLD IT WAS A PERSON ────
+    //
+    // The room already had a computer verdict per answer. What it could not do
+    // is the thing a teacher standing in the class actually needs: look at the
+    // answer, change the mark, write the sentence the pupil needs, and send it
+    // back. This is that action, and it is deliberately the ONLY write that
+    // touches another learner's answer — so the audit trail is one field
+    // (`reviewedBy`) rather than a second record.
+    //
+    // PARTIAL CREDIT IS REAL. A choice item is worth one mark here, but the
+    // number is stored rather than assumed, because the same record will carry
+    // a structured item later. A teacher may mark 0 or 1 only; a mark outside
+    // the item's own total is refused rather than clamped silently.
+    //
+    // NOTHING IS INVENTED ABOUT THE PUPIL. The route stores the teacher's own
+    // words and an optional follow-up concept. It does not derive a
+    // misconception from a wrong option, and it does not send a note to the
+    // pupil before the teacher says to.
+    if (body.action === "review") {
+      if (!body.submissionId) return json({ error: "missing submission" }, { status: 400 });
+      const feedback = typeof body.feedback === "string" ? body.feedback.trim().slice(0, 900) : "";
+      const returnToLearner = body.returnToLearner === true;
+      const followUp = typeof body.followUpConceptId === "string" && body.followUpConceptId !== ""
+        ? body.followUpConceptId
+        : null;
+      if (followUp) {
+        // The follow-up is work this class may actually be set, computed by the
+        // same resolver the picker and the publish door use.
+        const allowed = access.cls.subject
+          ? assignableConcepts(access.cls.subject, access.cls.specificationId ?? null, access.cls.levelId ?? null)
+          : [];
+        if (!allowed.includes(followUp)) {
+          return json({ error: "follow_up_not_in_course" }, { status: 400 });
+        }
+      }
+      if (typeof body.awarded !== "number" || !Number.isInteger(body.awarded)) {
+        return json({ error: "awarded_must_be_a_whole_number" }, { status: 400 });
+      }
+      const updated = await withClassroomSession(sessionId, (session) => {
+        if (session.clsId !== access.cls.id) return { error: "not found" as const, status: 404 as const };
+        const sub = session.submissions.find((s) => s.submissionId === body.submissionId);
+        if (!sub) return { error: "submission_not_found" as const, status: 404 as const };
+        const marks = typeof sub.marks === "number" && sub.marks > 0 ? sub.marks : 1;
+        if (body.awarded! < 0 || body.awarded! > marks) {
+          return { error: "awarded_out_of_range" as const, status: 400 as const };
+        }
+        sub.marks = marks;
+        sub.awarded = body.awarded!;
+        sub.feedback = feedback;
+        sub.reviewState = returnToLearner ? "returned" : "reviewed";
+        sub.reviewedAt = Date.now();
+        sub.reviewedBy = access.accountId ?? "";
+        if (followUp) sub.followUpConceptId = followUp;
+        else delete sub.followUpConceptId;
+        session.version += 1;
+        return { session };
+      });
+      if (!updated) return json({ error: "not found" }, { status: 404 });
+      if ("error" in updated) return json({ error: updated.error }, { status: updated.status });
+      return json({ session: view(updated.session, access) });
+    }
 
     if (body.action === "publish") {
       if (!access.cls.subject) return json({ error: "class has no course" }, { status: 400 });

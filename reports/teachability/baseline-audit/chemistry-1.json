@@ -1,0 +1,506 @@
+{
+  "group": "chemistry-1",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full dossier read for all 8 concepts; simulated first-time learner with the declared prerequisites; equations balanced, formulae and units checked, particle-level claims checked; no teacher review, learner trial or learning outcome claimed.",
+  "lessons": [
+    {
+      "conceptId": "atoms-elements",
+      "subject": "chemistry",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE learner beginning atomic structure who can read simple symbols and has met the idea that matter is made of particles.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked Ar(Cl) = (3 × 35 + 1 × 37) / 4 = 35.5, Ar = 0.80 × 10 + 0.20 × 11 = 10.2, 2H2 + O2 → 2H2O atom balance, Na = 11p/12n/11e mass 23, and Al = 13p/14n/13e mass 27; all are correct. The distinction between mass number and relative atomic mass is also correct.",
+        "objectives": "Three measurable objectives: count protons/neutrons/electrons in an atom or ion, explain element identity and isotopes, and calculate a weighted relative atomic mass.",
+        "prerequisites": "The record declares no concept ids, while d1/d2 ask for atoms, elements, protons and electrons. The explanation introduces these terms, so a beginner is not abandoned, but the check gives no bridge if the learner cannot answer.",
+        "explanation": "The proton-count identity, isotope argument and weighted-average derivation are built from concrete examples; 'No single chlorine atom has a mass of 35.5' directly addresses the common confusion.",
+        "depth": "Covers atomic structure, ions, isotopes, relative atomic mass and the difference from mass number, with the reasoning behind each.",
+        "workedExamples": "w1 explains each particle count and the neutrality check; w2 translates 3:1 into fractions, weights the isotopes and checks that 35.5 lies between 35 and 37.",
+        "guidedPractice": "p1-p3 cover particle counting, a three-isotope weighted mean and the average-versus-single-atom explanation, with specific hints and feedback.",
+        "independentPractice": "a1 and a3 are substantial, but a2 is a one-step atomic-number recall and no independent item asks for the particle count of an ion, although objective 1 includes ions.",
+        "feedback": "Guided feedback names the exact confusion, for example treating all three particle counts as the same kind of information; assessment marking criteria name the reasoning.",
+        "misconceptions": "m1 mass number versus relative atomic mass, m2 neutral atoms have no charges, and m3 an element can be decomposed; each gives the belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "a1 tests isotope reasoning, a2 tests proton count and a3 tests weighted mean, but objective 1's ion case is not assessed; a learner can pass without counting particles in an ion.",
+        "transfer": "t1 uses a meteorite magnesium sample with a different isotope abundance and asks what changes and what does not; it tests identity versus average mass rather than repeating the chlorine numbers.",
+        "retrieval": "Three spaced items at next-day, week-later and month-later cover particle charges, the average/mass-number distinction and ion formation.",
+        "stageAppropriateness": "Gold/charcoal, chlorine and aluminium examples fit KS3-GCSE; the weighted mean is appropriately stretched without unnecessary quantum detail.",
+        "accessibility": "Screen-reader, colour-vision, dyslexia and motor alternatives are declared, including particle counts in words, but no screen-reader or assistive-technology test is recorded.",
+        "teacherUsability": "A teacher gets objectives, diagnostic answers, worked answers and misconceptions, but no suggested lesson sequence, questions to ask or differentiation notes.",
+        "offline": "The core teaching, examples, practice and assessment are local text and figures; no external site, video or model is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The proton count is used consistently as the element's identity, and the isotope explanation follows from it.",
+        "The relative-atomic-mass calculation is derived as a weighted mean and checked against the two isotope masses."
+      ],
+      "defects": [
+        "No assessment item covers the ion case in objective 1.",
+        "The prior-knowledge check has no bridge for a learner who cannot answer d1/d2.",
+        "Teacher guidance is not provided beyond the learner page."
+      ],
+      "requiredFixes": [
+        "Add an assessment item such as: an atom has 12 protons, 12 neutrons and 10 electrons; state the element, the ion charge and the particle counts.",
+        "Add a short bridge for d1/d2, or declare the atomic vocabulary as prior knowledge with a link to a supporting lesson.",
+        "Add teacher questions and a suggested sequence, including where to pause for the isotope average."
+      ],
+      "noviceWalkthrough": "A beginner can follow the gold/charcoal hook into the proton-count idea and the chlorine average; the first loss is the prior-knowledge check, which asks for atom vocabulary but offers no teaching if the answer is missing. The lesson then teaches that vocabulary, so the loss is recoverable; the assessment gap is the ion case.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "compounds-mixtures",
+      "subject": "chemistry",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows atoms and elements and is learning to classify substances and choose a separation method.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the particle definitions, 2H2 + O2 → 2H2O and CaCO3 → CaO + CO2 balances, the filtration/residue/filtrate description, the boiling-point effect of an impurity and the Rf definition; all are correct. The alloy and pure-substance examples are also sound.",
+        "objectives": "Three measurable objectives: classify from particles and composition, choose a physical separation and explain why a compound needs a chemical reaction, and use melting point/chromatography evidence for purity.",
+        "prerequisites": "Atoms-elements is declared and checked with d1/d2, including conservation. The lesson then uses chemical bonds and formulae; these are introduced in the explanation, but no separate check confirms the learner can read a formula.",
+        "explanation": "The particle-model distinction, the iron/sulfur contrast and the 'pure has a scientific meaning' section build the classification from evidence rather than a list of definitions.",
+        "depth": "Covers elements, compounds, mixtures, alloys, four separation methods, purity, melting range and chromatography, including the limits of a single spot.",
+        "workedExamples": "w1 distinguishes pure water from salt solution by boiling range and residue; w2 sequences dissolving, filtration, washing and evaporation, explaining the property each step uses.",
+        "guidedPractice": "p1-p3 classify four substances, separate sand and salt, and interpret a sharp versus broad melting range, with specific feedback.",
+        "independentPractice": "a1 is a substantial compound/mixture explanation, but a2 and a3 are one-line recalls and a4 only tests boiling range; no independent item asks the learner to choose a method or interpret chromatography.",
+        "feedback": "Guided feedback corrects the exact error, such as 'Filtering will not remove dissolved salt'; the assessment relies on marking criteria rather than per-answer feedback.",
+        "misconceptions": "m1 compound as a mixture, m2 state decides class, m3 everyday purity, and m4 filtering a compound; each gives a belief, why it fails, a correction and a contrast.",
+        "assessmentAlignment": "a2/a3 test classification and filtration and a4 tests boiling range, but objective 3 also names chromatography, which no assessment item tests.",
+        "transfer": "t1 asks the learner to evaluate a student who treats thermal decomposition as evidence of a mixture; it requires distinguishing chemical change from physical separation in an unfamiliar case.",
+        "retrieval": "Three spaced items cover bonding, a separation method and the melting-range reason; all are aligned with the objectives.",
+        "stageAppropriateness": "Sea water, alloys, orange juice and chromatography fit KS3-GCSE; the lesson is long but the sections are concrete and the vocabulary is defined.",
+        "accessibility": "Screen-reader, colour-vision, dyslexia and motor alternatives are declared, including particle diagrams in words and equations read as word equations; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions, but no suggested sequence, questions or differentiation notes.",
+        "offline": "No external dependency; all teaching and assessment are local."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The compound/mixture distinction is made operational through particle diagrams, properties and separation evidence.",
+        "The iron/sulfur contrast and the chromatography limitation prevent 'pure' and 'separated' from becoming slogans."
+      ],
+      "defects": [
+        "No assessment item tests chromatography, although objective 3 names it.",
+        "Independent practice is mostly recall after a substantial constructed item.",
+        "No teacher sequence or differentiation guidance."
+      ],
+      "requiredFixes": [
+        "Add an assessment item that gives two chromatograms or Rf values and asks which sample is pure and why a single spot is not absolute proof.",
+        "Replace one one-line recall with a method-choice item, such as separating a soluble salt from an insoluble solid and naming the property each step uses.",
+        "Add a teacher sequence and two differentiation prompts."
+      ],
+      "noviceWalkthrough": "A beginner can follow sea water into the particle distinction and the iron/sulfur test; the first loss is reading a formula such as H2O, which the lesson explains but does not check. The assessment then skips chromatography, so a learner can finish without using the purity evidence the objective promises.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "periodic-table",
+      "subject": "chemistry",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows atomic number and shell configurations and is learning to read groups, periods and trends.",
+      "scores": {
+        "accuracy": 2,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked period/group for Na (2,8,1), Cl (2,8,7), Ca (2,8,2) and K (2,8,8,1), the Ar/K ordering by proton number, the group 1 and group 7 trends, and the formulae NaCl, MgCl2, CaO and 2K + 2H2O → 2KOH + H2; all are correct. The sentence 'The group number of a main-group element is the number of electrons in its outer shell' is then qualified for group 0 only after the general rule, so it is ambiguous for the noble gases and should be stated as an exception in the same sentence.",
+        "objectives": "Three measurable objectives: use proton number and configuration for group/period, explain group 1 and group 7 reactivity trends by distance and shielding, and derive an ionic formula from group numbers.",
+        "prerequisites": "Atoms-elements and electron-shells are declared; d1-d3 check atomic number, sodium's configuration and the importance of the outer shell. These are the right prerequisites.",
+        "explanation": "The proton-number ordering, the argon/potassium counter-example and the two opposite group trends are explained as consequences of structure, not lists to memorise.",
+        "depth": "Covers ordering, groups, periods, both reactivity trends, ion formation and formula prediction, with a transfer to astatine.",
+        "workedExamples": "w1 derives MgCl2 from electron transfer; w2 compares potassium and sodium using shell distance and shielding, with a reason for each move.",
+        "guidedPractice": "p1-p3 read a configuration, compare chlorine and bromine, and derive CaO, with specific feedback.",
+        "independentPractice": "a1 is a substantial Na/K explanation and a2 tests CaCl2, but a3 only asks for the group from 2,8,7; no independent item asks for the period as well, and no item tests the argon/potassium ordering.",
+        "feedback": "Guided feedback names the direction error in group 7 and the group/period confusion; assessment marking criteria are specific but not per-answer.",
+        "misconceptions": "m1 group versus shells, m2 all group 1 metals react identically, and m3 noble gases are rare or heavy; each explains why the belief fails and gives a contrast.",
+        "assessmentAlignment": "a1 tests the trend, a2 tests formula derivation and a3 tests group from configuration, but objective 1's period reading is not assessed and the argon/potassium ordering is only in transfer.",
+        "transfer": "t1 defends proton-number ordering against argon/potassium and predicts astatine's reactivity from its position below iodine; both require the model, not recall.",
+        "retrieval": "Three spaced items cover group versus period, the group 7 trend and MgO's formula.",
+        "stageAppropriateness": "Sodium/potassium demonstrations and group trends fit KS3-GCSE; the astatine prediction is an appropriate stretch.",
+        "accessibility": "Configurations are read as shell counts, groups/periods are labelled in words and formulae use real subscripts; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions, but no suggested sequence, demonstration prompts or differentiation notes.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The argon/potassium counter-example makes the proton-number ordering a prediction rather than a fact to memorise.",
+        "The two group trends are explained with the same distance-and-shielding mechanism in opposite directions."
+      ],
+      "defects": [
+        "The group-number rule is stated before the group 0 exception, so it reads as false for noble gases.",
+        "No assessment item asks for the period from a configuration.",
+        "No teacher demonstration or sequence guidance."
+      ],
+      "requiredFixes": [
+        "Rewrite the rule: for groups 1, 2, 6 and 7 the group number equals the outer-electron count; group 0 has a full outer shell and is not read as zero outer electrons.",
+        "Add an assessment item: an element has configuration 2,8,7; state its group and period and explain both.",
+        "Add teacher prompts for the sodium/potassium demonstration and a note on the argon/potassium ordering."
+      ],
+      "noviceWalkthrough": "A beginner can follow the sodium/potassium hook into the group/period reading and the MgCl2 derivation. The first loss is the group-number rule when group 0 appears: the general sentence says group number equals outer electrons, but group 0 has eight. The lesson later states the full-shell case, but the rule should be qualified where it is introduced.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "electron-shells",
+      "subject": "chemistry",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows atomic number and is learning shell configurations, groups and ion charges.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked K = 2,8,8,1, Ca = 2,8,8,2, Cl = 2,8,7, Na+ = 2,8, Cl− = 2,8,8, Mg2+, O2−, Al2O3 and 2Na + Cl2 → 2NaCl; all configurations, charges, formulae and the equation are correct.",
+        "objectives": "Three measurable objectives: write configurations for the first 20 elements and read period/group, explain group similarity, and predict an ion charge and derive a formula.",
+        "prerequisites": "Atoms-elements is declared; d1/d2 check atomic number and electron location. The lesson uses no unannounced prerequisite beyond those.",
+        "explanation": "The shell-filling sequence, the full-shell stability argument and the charge-balance derivation are built from sodium, chlorine and aluminium oxide examples.",
+        "depth": "Covers configurations, period/group, ion formation, charge balance and formulae, with the first-20 limitation stated.",
+        "workedExamples": "w1 derives calcium's 2,8,8,2, period 4 and group 2 and its ion; w2 compares sodium and chlorine and explains each ion from proton/electron counts.",
+        "guidedPractice": "p1-p3 cover potassium's configuration and ion, argon versus chlorine reactivity, and Al2O3 from charge balance, with specific feedback.",
+        "independentPractice": "a1 explains Na/K similarity and trend, a2 writes chlorine's configuration and a3 gives aluminium's ion charge; no independent item asks for period from configuration or derives a formula from charges.",
+        "feedback": "Guided feedback corrects the exact errors: a ninth electron in the third shell, total electrons versus outer electrons, and guessing a formula instead of balancing charge.",
+        "misconceptions": "m1 third shell overfill, m2 ions form by gaining/losing protons, and m3 group equals shells; each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a2 tests configuration and a3 tests ion charge, but objective 1's period/group reading is only implicit and objective 3's formula derivation is not independently assessed at all. The guided p3 formula does not substitute for a scored item.",
+        "transfer": "t1 gives unnamed X (2,8,2) and Y (2,8,7) and asks for the formula, bonding type and reasoning; it requires reading configurations rather than recalling named ions.",
+        "retrieval": "Three spaced items cover shell capacities, group similarity and magnesium ion formation.",
+        "stageAppropriateness": "Sodium/chlorine/argon and calcium examples fit KS3-GCSE; the first-20 limitation is honest and the charge balance is appropriately stretched.",
+        "accessibility": "Configurations are read as number sequences and alternatives are declared for colour-vision, dyslexia and motor needs; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions, but no suggested sequence, questions or differentiation notes.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "hardFailures": [
+        "Assessment alignment: objective 3 requires deriving a formula from charge balance and objective 1 requires period/group from configuration, but a1/a2/a3 test only trend, configuration and ion charge. No scored item asks for a formula or for the period/group reading."
+      ],
+      "strengths": [
+        "The shell-filling rule and the ion-charge derivation are connected to proton/electron counts rather than memorised.",
+        "The Al2O3 charge-balance guided item makes the formula method visible."
+      ],
+      "defects": [
+        "No scored item tests the formula objective.",
+        "No scored item asks for period/group from a configuration.",
+        "No teacher sequence or differentiation guidance."
+      ],
+      "requiredFixes": [
+        "Add a scored item: an element has configuration 2,8,2; state its group and period and the charge on its ion.",
+        "Add a scored item: derive the formula of aluminium oxide from Al3+ and O2− and check the total charge.",
+        "Add teacher prompts for the shell-filling sequence and a split for the ion/formula section."
+      ],
+      "noviceWalkthrough": "A beginner can follow the 2,8,1 shell sequence and the sodium/chlorine ion comparison. The first loss is the assessment: the lesson teaches formula derivation in p3 and t1, but the scored items never ask for it, so a learner can finish without demonstrating objective 3.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "ionic-bonding",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A GCSE learner who knows electron configurations and is learning ionic lattices, formulae and properties.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked Na+ (11p/10e), Cl− (17p/18e), Mg2+, Al3+, O2−, NaCl, MgCl2, Al2O3, Ca(NO3)2, the 2 × 3+ = 3 × 2− charge check, the six-neighbour NaCl lattice, and the solid/melt/aqueous conductivity explanation; all are correct. The Fe2+/Fe3+ and Cu+/Cu2+ transition-metal exception is also correct.",
+        "objectives": "Four measurable objectives: derive ion charges from outer electrons, balance charges for a formula and explain the ratio, explain lattice properties, and distinguish ionic from simple molecular substances.",
+        "prerequisites": "Atoms-elements and electron-shells are declared; d1/d2 check sodium's configuration and noble-gas stability. These are the right foundations.",
+        "explanation": "The lattice argument, the formula-unit distinction and the conductivity explanation are developed from the particle level and connected to observable properties.",
+        "depth": "Covers ion formation, lattice structure, charge balance, polyatomic ions, melting point, brittleness, conductivity and solubility limits.",
+        "workedExamples": "w1 explains electron transfer, the NaCl ratio and why there is no discrete molecule; w2 derives Al2O3 from the lowest common multiple and checks the charge.",
+        "guidedPractice": "p1-p3 cover CaO, MgCl2 and the brittleness/conductivity contrast, with specific feedback.",
+        "independentPractice": "a1 asks for Al2O3 and a2 counts oxide electrons, but a3 only tests conductivity. No independent item tests high melting point, brittleness or the molecular contrast in objective 4.",
+        "feedback": "Guided feedback names the exact charge-balance error and the difference between fixed and mobile ions; assessment marking criteria are specific.",
+        "misconceptions": "m1 ionic bond as a single link/molecule, m2 solid salt conducts, m3 AlO, and m4 weak ionic attractions; each explains why the belief fails and gives a contrast.",
+        "assessmentAlignment": "The scored set tests formula, ion electrons and conductivity, but objective 3 also requires high melting point and brittleness, and objective 4 requires a comparison with a simple molecular substance. None of those is scored.",
+        "transfer": "t1 applies charge balance and lattice reasoning to MgO and explains its high melting point, but it does not ask for the objective 4 contrast with a simple molecular substance, so the transfer is narrower than the objective.",
+        "retrieval": "Three spaced items cover ion charges, solid versus dissolved conductivity, and Fe2O3/FeO; all are accurate and aligned.",
+        "stageAppropriateness": "The sodium/chlorine hook, lattice diagrams and property explanations fit GCSE; the transition-metal exception is appropriately noted.",
+        "accessibility": "Electron transfer and charge checks are read as sentences, ions are labelled by charge and positive/negative words, and all answers are typed; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions, but no suggested sequence, demonstration or differentiation notes.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "hardFailures": [
+        "Assessment alignment: objective 3 requires high melting point, brittleness and conductivity, and objective 4 requires a simple-molecular contrast, but a1/a2/a3 test only formula, ion electrons and conductivity. The scored assessment does not test the stated properties or the molecular comparison."
+      ],
+      "strengths": [
+        "The lattice/formula-unit explanation directly attacks the NaCl-molecule misconception.",
+        "The charge-balance derivation is worked twice and checked arithmetically."
+      ],
+      "defects": [
+        "No scored item tests brittleness or high melting point.",
+        "No scored item contrasts an ionic solid with a simple molecular substance.",
+        "Transfer is limited to another ionic oxide; it does not test objective 4.",
+        "No teacher sequence or differentiation guidance."
+      ],
+      "requiredFixes": [
+        "Add a scored explanation of why an ionic crystal is brittle when a layer shifts, and why it has a high melting point.",
+        "Add a scored comparison: sodium chloride versus carbon dioxide or water, naming the particles and the mobile charge carriers.",
+        "Extend t1 or add a transfer that asks why solid CO2 does not conduct while molten NaCl does.",
+        "Add a teacher sequence and a demonstration note for the lattice/conductivity model."
+      ],
+      "noviceWalkthrough": "A beginner can follow the sodium/chlorine electron transfer into the lattice and the Al2O3 charge balance. The first loss is the assessment: the lesson teaches brittleness and the molecular contrast, but the scored items only ask for formula, electron count and conductivity, so a learner can finish without demonstrating half of objectives 3 and 4.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "covalent-bonding",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A GCSE learner who knows electron configurations and is learning shared pairs, molecular structures and giant covalent networks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked H2O's two bonding pairs and two lone pairs, CO2's two double bonds (four shared pairs), N2's triple bond, the bond-order length/strength order, diamond's 3-D network, graphite's layers and delocalised electron, SiO2's network ratio, and the intermolecular-force explanation of boiling; all are correct. The hydrochloric acid distinction is also correct.",
+        "objectives": "Four measurable objectives: explain a shared pair and predict bond counts, interpret dot-and-cross/displayed formulae and bond order, explain simple-molecular properties, and explain diamond/graphite/SiO2 from structure.",
+        "prerequisites": "Electron-shells and atoms-elements are declared; d1/d2 check oxygen's configuration and the two routes to a full shell. These are the right foundations.",
+        "explanation": "The shared-pair bookkeeping, the bond-order argument and the two-level (inside/between molecules) explanation are developed with concrete examples; the diamond/graphite contrast is structural rather than a list.",
+        "depth": "Covers single/double/triple bonds, dot-and-cross counting, molecular versus giant covalent structures, allotropes and the limits of the model.",
+        "workedExamples": "w1 accounts for every outer electron in H2O; w2 contrasts diamond and CO2 by identifying which forces are overcome, not by repeating the melting points.",
+        "guidedPractice": "p1-p3 cover NH3's lone pair, CO2's shared pairs and the water/methane boiling contrast, with specific feedback.",
+        "independentPractice": "a1-a4 cover methane/ammonia, N2's shared electrons, the boiling force and diamond/graphite; the set is substantial and aligned.",
+        "feedback": "Guided feedback is specific, but the scored items are constructed/short-answer with marking criteria; there is no per-option or per-step feedback for a wrong answer.",
+        "misconceptions": "m1 covalent as electron transfer, m2 double bond as two rotatable singles, m3 boiling breaks covalent bonds, and m4 graphite conducts by moving ions; each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a1 tests bond counts and lone pairs, a2 tests triple-bond electrons, a3 tests the boiling force and a4 tests the giant-structure properties; all four objectives are represented.",
+        "transfer": "t1 uses a workshop with diamond, graphite and dry ice and asks for structure, property and charge carrier; it requires choosing the model for each material, not repeating one example.",
+        "retrieval": "Four spaced items cover N2, graphite/diamond conductivity, boiling and SiO2; all are accurate and aligned.",
+        "stageAppropriateness": "The content is GCSE-level and the language is precise, but 1,608 explanation words plus six representations and four objectives is too much for one sitting; it needs a split or a teacher sequence.",
+        "accessibility": "Formulae and dot-and-cross counts are stated in words, colours are not the only cue and answers can be typed; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions, but no suggested split, questions or differentiation notes; the length makes teacher planning necessary.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The electron bookkeeping in H2O and CO2 is unusually explicit.",
+        "The diamond/graphite/SiO2 comparison is driven by structure and charge carriers, not names."
+      ],
+      "defects": [
+        "The lesson is overloaded for one sitting: four objectives, 1,608 explanation words and six representations.",
+        "No scored item gives per-step feedback on a wrong bond count.",
+        "No teacher sequence or split."
+      ],
+      "requiredFixes": [
+        "Split the lesson into two sittings: shared pairs/bond order, then simple molecular versus giant covalent structures, or provide an explicit two-part teacher sequence.",
+        "Add one wrong-answer explanation for a common bond-count error, such as counting CO2's two oxygens as two bonds rather than four shared pairs.",
+        "Add teacher questions and a differentiation route for the dot-and-cross diagram."
+      ],
+      "noviceWalkthrough": "A beginner can follow the H2 shared pair and the H2O electron count. The first loss is load: after the dot-and-cross section the lesson continues into bond order, intermolecular forces, diamond, graphite and SiO2 without a pause or a check. The content is accurate, but a first-time learner needs the split the lesson does not provide.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "metallic-bonding",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A GCSE learner who knows ionic lattices and is learning metallic structure, conductivity, malleability and alloys.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 2,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked Na/Mg/Al electron contributions, Na+ and Mg2+ melting-point reasoning, the metallic lattice and electron sea, the brass/steel/solder examples, and the alloy layer explanation; these are correct. But the explanation says 'A metal atom has relatively few outer electrons and a large, positively charged nucleus.' The nucleus is tiny; it is the positive charge that is relatively large. That is a false structural statement.",
+        "objectives": "Four measurable objectives: describe the metallic lattice, explain conductivity, explain malleability/ductility and explain alloy hardness and variable composition.",
+        "prerequisites": "Atoms-elements and ionic-bonding are declared; d1/d2 check ionic conductivity and sodium ion formation. These are the right contrasts.",
+        "explanation": "The electron-sea model, the layer-sliding explanation and the alloy distortion are strong, but the 'large nucleus' sentence is a factual error and the lesson is long.",
+        "depth": "Covers the lattice, conductivity, thermal conduction, malleability, ductility, substitutional/interstitial alloys and material trade-offs.",
+        "workedExamples": "w1 explains Mg's higher melting point from 2+ charge and two electrons; w2 explains brass hardness and retained conductivity, separating the two properties.",
+        "guidedPractice": "p1-p3 compare copper with NaCl, explain steel's carbon distortion and compare Na/Mg melting points, with specific feedback.",
+        "independentPractice": "a1 tests brass hardness, a2 counts aluminium's outer electrons and a3 explains conductivity and bending; no independent item tests the alloy-as-mixture/variable-composition part of objective 4.",
+        "feedback": "Guided feedback names the charge-carrier and layer errors; assessment marking criteria are specific but not per-answer.",
+        "misconceptions": "m1 metallic as ionic, m2 soft because bonds are weak, m3 alloy as a fixed compound, and m4 delocalised electrons have escaped; each explains why the belief fails and gives a contrast.",
+        "assessmentAlignment": "a1/a2/a3 cover lattice charge carriers, alloy hardness and conductivity/bending, but objective 4's 'alloy is a mixture with variable composition' is not independently assessed; t1 mentions it only in transfer.",
+        "transfer": "t1 applies alloy hardening and variable composition to an aircraft frame and weighs conductivity against strength, mass and corrosion; it is a genuine unfamiliar material choice.",
+        "retrieval": "Three spaced items cover the lattice, bending versus ionic cleavage and steel's variable composition.",
+        "stageAppropriateness": "Copper wire, steel bridge, brass and solder fit GCSE; the material trade-off is appropriately applied.",
+        "accessibility": "The lattice and alloy layers are described in words, charges are labelled, and all answers are typed; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions, but no suggested sequence, demonstration or differentiation notes.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "hardFailures": [
+        "Subject accuracy: the explanation says 'A metal atom has relatively few outer electrons and a large, positively charged nucleus.' The nucleus is not large; the positive charge is. This is a false structural claim in the core explanation."
+      ],
+      "strengths": [
+        "The layer-sliding model explains malleability without calling metallic bonds weak.",
+        "The alloy section separates hardness from conductivity and treats composition as variable."
+      ],
+      "defects": [
+        "The 'large nucleus' sentence is inaccurate.",
+        "No independent item tests the alloy-as-mixture/variable-composition objective.",
+        "No teacher sequence or demonstration guidance."
+      ],
+      "requiredFixes": [
+        "Replace 'a large, positively charged nucleus' with 'a nucleus with a relatively large positive charge' or 'a small, highly charged nucleus'.",
+        "Add a scored item: explain why brass is a mixture rather than a compound with the formula CuZn.",
+        "Add teacher prompts for the layer-sliding demonstration and a note on the alloy composition."
+      ],
+      "noviceWalkthrough": "A beginner can follow the copper wire and electron-sea model into conductivity and bending. The first loss is the first explanation sentence: 'a large, positively charged nucleus' gives a false picture of the nucleus and conflicts with the tiny-nucleus model the learner may already have.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "moles-calcs",
+      "subject": "chemistry",
+      "stage": 2,
+      "intendedLearner": "A GCSE learner who knows formulae, proportion and unit conversion and is learning mole calculations, concentration and limiting reactants.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 2,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked Mr(NaOH) = 40, 8.0/40 = 0.20 mol, 25.0 cm3 = 0.0250 dm3 and 0.100 × 0.0250 = 0.00250 mol, Mr(C3H8) = 44 and 4.4/44 = 0.10 mol, 0.10 × 4 = 0.40 mol water = 7.2 g, and the limiting-reactant quotients 4.0/2 = 2.0 and 1.0/1 = 1.0; all arithmetic is correct. But the lesson says 'The relative formula mass, Mᵣ ... is the mass of one mole in grams per mole' and writes 'Mᵣ = 40 g/mol'. Relative formula mass is dimensionless; molar mass has units g/mol. The numerical value is the same, but the unit statement is wrong.",
+        "objectives": "Four measurable objectives: explain the mole and convert mass/moles, calculate amount from concentration and volume, use equation coefficients for product amount, and identify the limiting reactant.",
+        "prerequisites": "Atoms-elements, compounds-mixtures and proportion are declared; d1-d3 check formulae, fixed composition and limiting ingredients. These are the right foundations.",
+        "explanation": "The count-versus-mass idea, the unit-check method, the mole ratio and the limiting-reactant quotient are explained clearly, but the Mᵣ/molar-mass unit error runs through the explanation and representations.",
+        "depth": "Covers Avogadro's number, molar mass, concentration, cm3/dm3 conversion, equation ratios, limiting reactants and excess, with checks.",
+        "workedExamples": "w1 converts mass to moles and back; w2 converts cm3 to dm3 and checks the magnitude; w3 identifies the limiting reactant and the excess, with every step explained.",
+        "guidedPractice": "p1-p3 cover CaCO3's formula mass, a concentration from amount/volume and a propane-to-CO2 ratio, with specific feedback.",
+        "independentPractice": "a1 repeats the 8.0 g NaOH conversion, a2 repeats the 25.0 cm3 concentration and a3 tests limiting reactant; no independent item asks for a product mass from a mass of reactant, so objective 3 is only partly assessed.",
+        "feedback": "Guided feedback names the oxygen subscript and the cm3 conversion errors; assessment marking criteria are specific but not per-answer.",
+        "misconceptions": "m1 mole as a mass, m2 coefficients as mass ratio, m3 limiting as smallest amount, and m4 cm3 used directly; each explains why the belief fails and gives a contrast.",
+        "assessmentAlignment": "a1 tests mass-to-moles, a2 tests concentration and a3 tests limiting reactant, but objective 3's full mass-to-product calculation is not scored; the lesson's propane worked example and transfer are not enough.",
+        "transfer": "t1 uses calcium carbonate with excess acid to calculate a CO2 mass, applying the full mass-to-mole-to-ratio-to-mass chain in a different reaction.",
+        "retrieval": "Three spaced items cover the mole/mass distinction, a concentration calculation and a limiting-reactant calculation.",
+        "stageAppropriateness": "The mole, concentration and limiting reactant are GCSE quantitative chemistry; the worked sequence and unit checks fit the stage.",
+        "accessibility": "Formulae are read with units, limiting reactant is named in words as well as by quotient, and answers are typed; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions, but no suggested sequence, calculation board plan or differentiation notes.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "hardFailures": [
+        "Subject accuracy: 'The relative formula mass, Mᵣ ... is the mass of one mole in grams per mole' and 'Mᵣ = 40 g/mol' confuse relative formula mass (dimensionless) with molar mass (g/mol). The arithmetic is right, but the unit/quantity statement is wrong and is repeated in the representations.",
+        "Assessment alignment: objective 3 requires a mass-to-product calculation, but no scored item asks for one; a3 tests limiting reactant, not the full product-mass chain."
+      ],
+      "strengths": [
+        "The mole is introduced as a count and the mass bridge is derived, not asserted.",
+        "The limiting-reactant quotient is explained alongside the intuitive stoichiometric check."
+      ],
+      "defects": [
+        "Relative formula mass is given the unit g/mol; it is dimensionless.",
+        "No scored item asks for a product mass from a reactant mass.",
+        "No teacher sequence or board plan."
+      ],
+      "requiredFixes": [
+        "Rewrite the quantity distinction: relative formula mass Mᵣ is a dimensionless ratio; molar mass M has units g/mol and is numerically equal to Mᵣ in g/mol. Use M in n = m/M, not Mᵣ with units.",
+        "Add a scored item such as: 10.0 g of CaCO3 reacts with excess acid; calculate the mass of CO2 produced.",
+        "Add a teacher board plan for the four-line calculation layout and a differentiation route for the limiting-reactant quotient."
+      ],
+      "noviceWalkthrough": "A beginner can follow the count-versus-mass hook and the 8.0 g NaOH example. The first loss is the unit statement: the lesson says relative formula mass is 40 g/mol, so a learner may carry the wrong quantity into later work. The arithmetic still works numerically, but the concept is mislabelled.",
+      "status": "correction-required"
+    }
+  ]
+}

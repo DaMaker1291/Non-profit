@@ -248,7 +248,7 @@ md.push("> This pack covers generated multiple-choice and numeric items. The met
 md.push("");
 md.push("## What the reviewer is asked to do");
 md.push("");
-md.push("For each concept: read every item below, answer the seven questions, and record the result. That is the whole ask — no repository reading, no setup.");
+md.push("For each concept: read every item below and answer the seven questions. The project records your result in `audit/item-reviews.json`; you do not edit the repository. This pack is a later queue — the first classroom cycle reviews one lesson at `/lesson-review/fractions`.");
 md.push("");
 CHECKLIST.forEach((q, i) => md.push(`${i + 1}. ${q}`));
 md.push("");

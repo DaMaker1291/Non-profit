@@ -1,0 +1,178 @@
+{
+  "group": "maths-4",
+  "reviewer": "Remediation pass against reports/teachability/audit/maths-4.json",
+  "method": "Read the audit and the full dossiers; edited the actual lesson sources; recomputed every changed answer; no teacher review or learner trial is claimed.",
+  "filesChanged": [
+    "lib/lessons/authored/maths-data-charts.ts",
+    "lib/lessons/authored/maths-surds.ts",
+    "lib/lessons/authored/maths-gaps-1.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "vectors",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-vectors.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The audit's non-essential request to add a midpoint-proof item to the main assessment remains for a later improvement pass."
+      ]
+    },
+    {
+      "conceptId": "probability-basics",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-probability-basics.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The audit's non-essential request for one scored constructed item remains for a later improvement pass."
+      ]
+    },
+    {
+      "conceptId": "tree-diagrams",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-tree-diagrams.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": ["No assistive-technology test has been run; no accessibility claim is made."]
+    },
+    {
+      "conceptId": "averages",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-averages.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The audit's non-essential request for additional combined/reverse-mean independent items remains for a later improvement pass."
+      ]
+    },
+    {
+      "conceptId": "data-charts",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-data-charts.ts"],
+      "changes": [
+        "Corrected the r1 caption: a baseline of 10 gives heights 2 and −7 for the values 12 and 3, not 2 and 0. The caption now states that a bar baseline cannot sit above the smallest value and does not offer a false reversal example."
+      ],
+      "hardFailuresAddressed": [
+        "r1 caption stated a false alternative for a truncated baseline."
+      ],
+      "remaining": [
+        "No screen-reader or keyboard test was run; the lesson's accessibility alternatives remain declarations, not tested evidence."
+      ]
+    },
+    {
+      "conceptId": "scatter-correlation",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-scatter-correlation.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": ["No assistive-technology test has been run; no accessibility claim is made."]
+    },
+    {
+      "conceptId": "surds",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-surds.ts"],
+      "changes": [
+        "Corrected m2: the explanation now says to square a coefficient to move it inside a root and to take the square root to bring a square factor out; it no longer says the inverse operation is division.",
+        "Added assessment a4: rationalise 5/(2 + √3), choose the conjugate, expand the denominator, and check the result 10 − 5√3 numerically."
+      ],
+      "hardFailuresAddressed": [
+        "m2 contained a false explanation of moving a coefficient into and out of a square root."
+      ],
+      "remaining": [
+        "No assistive-technology test has been run; the accessibility alternatives are declarations, not tested evidence."
+      ]
+    },
+    {
+      "conceptId": "completing-square",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-completing-square.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The audit's non-essential request for extra independent items remains for a later improvement pass."
+      ]
+    },
+    {
+      "conceptId": "polynomials",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-1.ts"],
+      "changes": [
+        "Added a complete long-division explanation for (x³ − 2x² − 5x + 6) ÷ (x − 1), including the match, multiply, subtract and bring-down moves and the multiplication check.",
+        "Replaced w1's one-line quotient statement with explicit division steps and a check.",
+        "Strengthened p2's hint with the first division move and the expected working line.",
+        "Added misconception m3: a non-zero remainder cannot be absorbed into the quotient; x² + 1 divided by x − 1 gives quotient x + 1 and remainder 2.",
+        "Added assessment a4: divide x³ − 2x² − 5x + 6 by x − 1, state quotient x² − x − 6 and remainder 0, and check by multiplication.",
+        "Fixed t1: changed the cuboid volume from 120 to 40, kept x = 3, and replaced the contradictory model answer with x³ + 2x² − x − 42 = 0, (x − 3)(x² + 5x + 14), discriminant −31, dimensions 5 cm × 4 cm × 2 cm.",
+        "Updated the transfer marking criteria to include the division, the negative discriminant and the volume check."
+      ],
+      "hardFailuresAddressed": [
+        "t1 was internally inconsistent: volume 120 at x = 3 was false and the model answer computed −80.",
+        "Objective 2 (divide a cubic by a linear factor) was stated but never taught.",
+        "The assessment did not test algebraic division."
+      ],
+      "remaining": [
+        "The teacher-usability score may remain below 2 because the authored lesson has no separate teacher-facing sequence field; the application's generated teacher guide should be checked before any classroom claim.",
+        "No assistive-technology test has been run; no accessibility claim is made."
+      ]
+    },
+    {
+      "conceptId": "binomial",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-1.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The audit's non-essential request for a direct expansion assessment item remains for a later improvement pass."
+      ]
+    },
+    {
+      "conceptId": "trig-rule",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-1.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The audit's non-essential request for a fully worked ambiguous-case example remains for a later improvement pass."
+      ]
+    },
+    {
+      "conceptId": "circle-area-arc",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "sourceFiles": ["lib/lessons/authored/maths-gaps-1.ts"],
+      "changes": [
+        "No essential-dimension gap or hard failure. Left unchanged in this pass."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The audit's non-essential request for a short sector-area derivation remains for a later improvement pass."
+      ]
+    }
+  ],
+  "verification": {
+    "typecheck": "npm run typecheck passed.",
+    "focusedChecks": [
+      "node scripts/gap-lessons-check.mjs: 1087 passed, 0 failed.",
+      "node scripts/data-charts-lesson-check.mjs: 113 passed, 0 failed.",
+      "node scripts/secondary-maths-lesson-check.mjs: 465 passed, 1 unrelated pre-existing failure on transformations version 1.0.0."
+    ],
+    "dossiersRegenerated": true,
+    "reAudit": "Not performed in this pass; the audit JSON was not edited and no score is claimed as improved. A fresh content audit is required."
+  }
+}

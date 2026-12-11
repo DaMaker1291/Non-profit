@@ -67,7 +67,7 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
     {
       heading: "Tangent and secant: the tangent squared",
       paragraphs: [
-        "From an external point P, a tangent touches the circle at T and a secant meets the circle at A and B, with A nearer P. Then PT² = PA × PB, where PA is the external part and PB is the whole secant. The tangent length is squared because the two tangent segments from P are equal; the similarity ratio reduces to that single product.",
+        "From an external point P, a tangent touches the circle at T and a secant meets the circle at A and B, with A nearer P. Then PT² = PA × PB, where PA is the external part and PB is the whole secant. The square comes from the secant similarity: the tangent is the repeated side in the limiting case where the two intersections of the secant coincide at T. The equal-tangent property explains why two tangents drawn from P have the same length, but the square itself comes from that similarity, not from equal tangents alone.",
         "The secant must be measured as the whole length from P to the far intersection, not only the part outside the circle. For an external part of 4 and a total of 9, the product is 36 and the tangent is 6. Using 4 × 5 would incorrectly use the internal chord instead of the whole secant.",
       ],
     },
@@ -100,7 +100,7 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
     },
     {
       id: "r3",
-      kind: "maths.graph",
+      kind: "maths.expression",
       body:
         "The alternate segment theorem moves an angle from the tangent-chord boundary to the opposite arc. The two angles are equal.",
       notation: "angle between tangent and chord = angle in the alternate segment",
@@ -154,6 +154,29 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
         },
       ],
       answer: "PT = 6 cm.",
+    },
+    {
+      id: "w3",
+      prompt:
+        "Two tangents PA and PB are drawn from an external point P to a circle. Angle APB = 40°. Find angle PAB and the angle between tangent PA and chord AB.",
+      steps: [
+        {
+          move: "PA and PB are equal tangents, so triangle APB is isosceles with PA = PB.",
+          why:
+            "The two tangent lengths from the same external point are equal, so the base angles opposite them are equal.",
+        },
+        {
+          move: "The base angles are (180° − 40°) / 2 = 70°, so angle PAB = 70°.",
+          why:
+            "The angle sum of a triangle is 180°, and the two base angles are equal because the triangle is isosceles.",
+        },
+        {
+          move: "The angle between tangent PA and chord AB is 70°. By the alternate segment theorem, the angle in the alternate segment is also 70°.",
+          why:
+            "The tangent-chord angle equals the angle in the alternate segment. The equal-tangent step supplies the 70° angle that the theorem moves.",
+        },
+      ],
+      answer: "Angle PAB = 70° and the angle in the alternate segment is 70°.",
     },
   ],
   misconceptions: [
@@ -225,25 +248,25 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Chords AB and CD intersect at P. PA = 4 cm, PB = 6 cm and PC = 3 cm. Find PD.",
-      modelAnswer: "8 cm",
+        "Chords AB and CD intersect at P. PA = 5 cm, PB = 8 cm and PC = 4 cm. Find PD.",
+      modelAnswer: "10 cm",
       marking: [
         "Applies PA × PB = PC × PD.",
-        "Computes 24 ÷ 3 = 8.",
+        "Computes 40 ÷ 4 = 10.",
       ],
-      check: { accepted: ["8", "8 cm", "8cm"] },
+      check: { accepted: ["10", "10 cm", "10cm"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "From an external point, a tangent has length t and a secant has external part 4 cm and whole length 9 cm. Find t.",
-      modelAnswer: "6 cm",
+        "From an external point, a tangent has length t and a secant has external part 5 cm and whole length 20 cm. Find t.",
+      modelAnswer: "10 cm",
       marking: [
-        "Uses t² = 4 × 9.",
-        "Takes the positive square root of 36.",
+        "Uses t² = 5 × 20.",
+        "Takes the positive square root of 100.",
       ],
-      check: { accepted: ["6", "6 cm", "6cm"] },
+      check: { accepted: ["10", "10 cm", "10cm"] },
     },
     {
       id: "a3",
@@ -251,11 +274,24 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       prompt:
         "Explain how the intersecting-chords theorem and the tangent-secant theorem both come from similar triangles, and why one uses a product of two parts while the other uses a tangent squared.",
       modelAnswer:
-        "Joining the endpoints of the chords or secants creates triangles with equal angles, so corresponding sides are in proportion. Cross-multiplying the ratio gives the product of the parts. For two tangents from the same external point, the two tangent lengths are equal, so the two factors in the product are the same and the rule becomes the tangent squared.",
+        "Joining the endpoints of the chords or secants creates triangles with equal angles, so corresponding sides are in proportion. Cross-multiplying the ratio gives the product of the parts. For the tangent-secant case, the tangent is the repeated side in the limiting similarity, so the product of the two coincident tangent factors becomes a square. Equal tangents explain equal lengths, not the square by themselves.",
       marking: [
         "Identifies similar triangles as the source of the ratio.",
         "Explains the product of chord parts from cross-multiplying.",
-        "Explains that equal tangents make the two factors equal, giving a square.",
+        "Explains the square from the repeated tangent side in the similarity, not from equal tangents alone.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "Two tangents PA and PB are drawn from an external point P to a circle. Angle APB = 50°. Find angle PAB and the angle in the alternate segment.",
+      modelAnswer:
+        "PA = PB, so triangle APB is isosceles. The base angles are (180° − 50°)/2 = 65°. Angle PAB = 65°, and by the alternate segment theorem the angle in the alternate segment is also 65°.",
+      marking: [
+        "Uses equal tangents to make triangle APB isosceles.",
+        "Computes the base angle as 65°.",
+        "Applies the alternate segment theorem to get 65°.",
       ],
     },
   ],
@@ -265,13 +301,14 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       prompt:
         "A circular arch has a horizontal span AB of 12 m. A vertical strut through a point P on the span, 3 m from A, meets the arch at C and the circle again at D. CP = 4 m. Find CD and the radius, stating the theorem you use and why the strut is not a diameter.",
       whyItTransfers:
-        "The lesson applies chord products. The arch embeds two chords in a physical structure, so the learner must identify the parts measured from the crossing point and use the product rule before interpreting the result as a diameter and radius.",
+        "The lesson applies chord products. The arch embeds two chords in a physical structure, so the learner must identify the parts measured from the crossing point, use the product rule, and then find the centre from the perpendicular bisector rather than assuming the chord is a diameter.",
       answer:
-        "AP = 3 m and PB = 9 m, so the intersecting-chords theorem gives CP × PD = AP × PB: 4 × PD = 27, so PD = 6.75 m. Then CD = 4 + 6.75 = 10.75 m, and the radius is 5.375 m. The strut is not a diameter because P is 3 m from A, not at the midpoint of the span; a diameter would cross AB at its midpoint.",
+        "AP = 3 m and PB = 9 m, so the intersecting-chords theorem gives CP × PD = AP × PB: 4 × PD = 27, so PD = 6.75 m. Then CD = 4 + 6.75 = 10.75 m. CD is a chord, not a diameter, so its half is not the radius. The centre lies on the perpendicular bisector of AB, at x = 6. Let the centre be (6, k). Equating its distances to A and C: 36 + k² = 9 + (4 − k)² = 25 − 8k + k², so 36 = 25 − 8k and k = −1.375. The radius is √(36 + 1.375²) ≈ 6.16 m. The strut is not a diameter because P is 3 m from A, not at the midpoint of the span.",
       marking: [
         "Identifies the intersecting-chords theorem.",
-        "Uses AP = 3 and PB = 9 to find PD = 6.75 m.",
-        "Adds CP and PD for the chord, halves it for the radius, and explains why the strut is not central.",
+        "Uses AP = 3 and PB = 9 to find PD = 6.75 m and CD = 10.75 m.",
+        "Does not halve CD; locates the centre from the perpendicular bisector and computes a radius of about 6.16 m.",
+        "Explains why the strut is not a diameter.",
       ],
     },
   ],
@@ -411,6 +448,16 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       caption:
         "The first remainder is the least significant digit. Reading the remainders in the order produced would reverse the number.",
     },
+    {
+      id: "r4",
+      kind: "maths.expression",
+      body:
+        "Every hexadecimal digit is exactly one four-bit pattern. The table below is the bridge between the two notations; the leading zeros in a nibble are part of the pattern, not decoration.",
+      notation:
+        "0 = 0000   1 = 0001   2 = 0010   3 = 0011\n4 = 0100   5 = 0101   6 = 0110   7 = 0111\n8 = 1000   9 = 1001   A = 1010   B = 1011\nC = 1100   D = 1101   E = 1110   F = 1111",
+      caption:
+        "Group binary digits in fours from the right, then replace each group with its hex digit. 1010 1100 becomes AC; C3 becomes 1100 0011. Two hex digits make one byte because 2 × 4 = 8 bits.",
+    },
   ],
   workedExamples: [
     {
@@ -523,37 +570,50 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Convert 1011₂ to base 10.",
-      modelAnswer: "11",
+      prompt: "Convert 1101₂ to base 10.",
+      modelAnswer: "13",
       marking: [
         "Expands the places 8, 4, 2 and 1.",
-        "Adds 8 + 2 + 1.",
+        "Adds 8 + 4 + 0 + 1 = 13.",
       ],
-      check: { accepted: ["11", "eleven"] },
+      check: { accepted: ["13", "thirteen"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "Convert 2A₁₆ to base 10.",
-      modelAnswer: "42",
+      prompt: "Convert 3B₁₆ to base 10.",
+      modelAnswer: "59",
       marking: [
-        "Treats A as 10.",
-        "Computes 2 × 16 + 10.",
+        "Treats B as 11.",
+        "Computes 3 × 16 + 11 = 59.",
       ],
-      check: { accepted: ["42", "forty-two", "forty two"] },
+      check: { accepted: ["59", "fifty-nine", "fifty nine"] },
     },
     {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how place value works in base 5, and use it to convert 132₅ to base 10 and 42 to base 5.",
+        "Explain why one hexadecimal digit represents four binary digits. Then convert 1010 1100₂ to hexadecimal and C3₁₆ to binary.",
       modelAnswer:
-        "In base 5 the places are powers of five: 25, 5 and 1. The digit 132 means 1 × 25 + 3 × 5 + 2 = 42. To convert 42 back, divide repeatedly by 5: 42 = 8 remainder 2, 8 = 1 remainder 3, 1 = 0 remainder 1. Reading the remainders upward gives 132.",
+        "Because 16 = 2⁴, one hexadecimal place covers four binary places. Group binary digits in fours from the right: 1010 1100 becomes AC. Conversely, each hex digit expands to four bits: C = 1100 and 3 = 0011, so C3 = 1100 0011.",
       marking: [
-        "States the place values as powers of five.",
-        "Expands 132₅ to 42.",
-        "Uses repeated division and reads the remainders upward.",
+        "Explains the link 16 = 2⁴.",
+        "Groups 1010 1100 from the right and gets AC.",
+        "Expands C to 1100 and 3 to 0011, keeping the leading zeros.",
       ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt: "Convert 50 to base 4. Show the remainders.",
+      modelAnswer:
+        "50 ÷ 4 = 12 remainder 2; 12 ÷ 4 = 3 remainder 0; 3 ÷ 4 = 0 remainder 3. Reading upward gives 302₄. Check: 3 × 16 + 0 × 4 + 2 = 50.",
+      marking: [
+        "Divides repeatedly by 4 and records the remainders.",
+        "Reads the remainders upward to get 302.",
+        "Checks by expanding 302₄ back to 50.",
+      ],
+      check: { accepted: ["302", "302₄", "302_4"] },
     },
   ],
   transfer: [
@@ -706,6 +766,16 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       caption:
         "The two expressions have identical truth columns. A truth table proves the equivalence by covering all four rows.",
     },
+    {
+      id: "r4",
+      kind: "maths.expression",
+      body:
+        "A truth table is a grid with one row per combination of inputs. The table below is the complete four-row table for two propositions; read across a row to evaluate each compound statement.",
+      notation:
+        "P  Q  |  P AND Q  |  P OR Q  |  P → Q\nT  T  |    T      |    T     |    T\nT  F  |    F      |    T     |    F\nF  T  |    F      |    T     |    T\nF  F  |    F      |    F     |    T",
+      caption:
+        "The AND column is true only in the first row. The OR column is true in the first three rows. The implication is false only in the second row, where P is true and Q is false. A screen reader can read each row as a sentence: P true, Q false, P AND Q false, P OR Q true, P implies Q false.",
+    },
   ],
   workedExamples: [
     {
@@ -727,6 +797,12 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
           move: "The compound proposition is true only in the TT row.",
           why:
             "That is the only row where both P and Q hold. The other three rows each contain at least one false.",
+        },
+        {
+          move:
+            "Write the table: P Q | P AND Q; T T | T; T F | F; F T | F; F F | F.",
+          why:
+            "The grid lists every combination, so the single true row for P AND Q is visible without guessing.",
         },
       ],
       answer: "P AND Q is true only when both P and Q are true.",
@@ -750,6 +826,12 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
           move: "The FT and FF rows are true because the premise is false; the implication is vacuously satisfied.",
           why:
             "A false premise cannot produce the forbidden combination. The statement does not claim that P is true, only what follows if it is.",
+        },
+        {
+          move:
+            "Write the table: P Q | P → Q; T T | T; T F | F; F T | T; F F | T.",
+          why:
+            "The grid makes the single false row for P → Q visible and confirms that every row with a false premise is true.",
         },
       ],
       answer:
@@ -821,13 +903,13 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "If P is true and Q is false, what is the truth value of P → Q?",
-      modelAnswer: "false",
+      prompt: "If P is false and Q is true, what is the truth value of P → Q?",
+      modelAnswer: "true",
       marking: [
-        "Recalls that implication fails when the premise is true and the conclusion is false.",
-        "Applies it to the given row.",
+        "Recalls that implication fails only when the premise is true and the conclusion is false.",
+        "Recognises that a false premise makes this implication vacuously true.",
       ],
-      check: { accepted: ["false", "False", "no"] },
+      check: { accepted: ["true", "True", "yes"] },
     },
     {
       id: "a2",
@@ -858,6 +940,19 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
         "Lists all four input combinations.",
         "Evaluates both compound propositions row by row.",
         "Shows identical output columns and concludes equivalence.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "Write the converse of “if it is a square, then it is a rectangle”, and say whether the converse is true.",
+      modelAnswer:
+        "The converse is “if it is a rectangle, then it is a square”. It is false: a non-square rectangle is a counterexample.",
+      marking: [
+        "Swaps the premise and conclusion.",
+        "States that the converse is false.",
+        "Gives a non-square rectangle as a counterexample.",
       ],
     },
   ],

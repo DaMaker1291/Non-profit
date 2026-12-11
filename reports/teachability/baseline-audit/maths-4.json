@@ -1,0 +1,725 @@
+{
+  "group": "maths-4",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full dossier read for all 12 lessons; simulated first-time learner walkthrough with declared prerequisites; no teacher review, learner trial or outcome evidence.",
+  "lessons": [
+    {
+      "conceptId": "vectors",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "GCSE Higher learner who knows coordinates; objectives 1–3 are accessible to Foundation, objective 4 (vector proof) is Higher only.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked component sums, AB = B − A, scalar multiples and the midpoint proof: for A(4,2), B(2,6), M(2,1), N(1,3), MN = (−1,2) = ½AB = (−2,4).",
+        "objectives": "Five action objectives; each evidence statement names a check, e.g. (6,−9) = 3(2,−3) and parallel but not equal.",
+        "prerequisites": "Coordinates diagnostic d1–d4 checks plotting, signed changes and midpoint before vectors.",
+        "explanation": "Explains displacement versus point, tip-to-tail addition, zero resultant, reverse journeys and proof; the algebra is connected to geometry.",
+        "depth": "Includes vector proof and the distance/displacement distinction, not only column arithmetic.",
+        "workedExamples": "Four examples with a reason for every move; w4 checks the resultant against C − A and states the reverse.",
+        "guidedPractice": "Five prompts with one-step hints and specific feedback; p2 names the wrong-order error.",
+        "independentPractice": "Assessment has three short and two constructed items, but no main-assessment item for the midpoint proof.",
+        "feedback": "Guided and misconception feedback explains the actual slip (length addition, reversed AB, one-component scalar).",
+        "misconceptions": "Six beliefs including adding lengths, AB order, multiplying one component, parallel meaning same direction, and start-dependent coordinates.",
+        "assessmentAlignment": "a1–a5 test components, scalar multiplication and parallelism; objective 4 is assessed only through t1, not the main assessment.",
+        "transfer": "t1 requires a midpoint calculation, MN = ½AB and a general argument, not a repeated numerical item.",
+        "retrieval": "x1–x5 are spaced next-day, week-later and month-later with varied operations.",
+        "stageAppropriateness": "Declares Foundation and Higher, but vector proof is a Higher objective; the Foundation claim is too broad.",
+        "accessibility": "Five alternatives, including spoken component order and a no-drag route; no assistive-technology test was run.",
+        "teacherUsability": "Answers and misconceptions are complete, but there is no suggested board sequence or questioning plan.",
+        "offline": "All teaching, figures and practice are in the page; no external dependency."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "Proof is taught as algebra with a reason for each equality.",
+        "The misconception set separates displacement from position and parallel from equal."
+      ],
+      "defects": [
+        "The declared Foundation level overstates access to objective 4.",
+        "The main assessment does not test the proof objective."
+      ],
+      "requiredFixes": [
+        "Mark vector proof as Higher or an extension, and adjust the declared level.",
+        "Add one midpoint-proof item to the main assessment."
+      ],
+      "noviceWalkthrough": "A novice with coordinates follows the point-versus-displacement opening and the first two worked examples. The first likely loss is the midpoint proof in t1: the page proves it in the explanation, but the main practice never asks for one, so the learner meets the general argument only at the transfer task.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "probability-basics",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "KS3 to GCSE Foundation/Higher learner; fractions and percentages are checked, no prior probability assumed.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 36 ordered dice outcomes, 7/36, 7/8 and 3/8, 4/5, 9/10, 671/1296 and the 1/12 base-rate example; all correct.",
+        "objectives": "Three objectives cover sample space, addition rules and independence; each evidence statement names a specific probability.",
+        "prerequisites": "Checks fractions of a set and percentages before probability; no probability prerequisite is assumed.",
+        "explanation": "Builds sample space, relative frequency, complement, exclusivity versus independence, general addition and trees; explains why each rule applies.",
+        "depth": "Includes overlapping events, base rates and dependent draws, not only the standard formulas.",
+        "workedExamples": "Five examples with reasons and checks; w4 compares replacement and non-replacement directly.",
+        "guidedPractice": "Five prompts with hints; p4 changes the second denominator and explains the complement.",
+        "independentPractice": "Scored assessment is four short items plus one constructed a1 that is explicitly unscored reflection, so independent scored evidence is narrower.",
+        "feedback": "Feedback names the double count, the changed denominator and the at-least/exactly distinction; model answers give full reasoning.",
+        "misconceptions": "Seven beliefs including overlap double counting, exclusive = independent, at-least = exactly, and applying a power formula to dependent draws.",
+        "assessmentAlignment": "a2–a5 test complements, independence, exclusive events and neither; t1 tests base rate; a1 is reflection only.",
+        "transfer": "t1 requires a two-way table and a prevalence change, not a formula substitution.",
+        "retrieval": "x1–x3 are spaced and cover complements, independence and at least one.",
+        "stageAppropriateness": "Declared KS3–GCSE, but general addition, independent trials and trees go beyond a first KS3 introduction; the range is broad.",
+        "accessibility": "Five alternatives, including spoken event names and typed answers; no screen-reader run.",
+        "teacherUsability": "Complete answers and misconceptions; no explicit lesson sequence or board questions.",
+        "offline": "Text, tables and described figures are local; no external dependency."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The sample-space idea is taught before any formula.",
+        "The lesson separates mutually exclusive from independent with a concrete card example."
+      ],
+      "defects": [
+        "The stage label spans KS3 to GCSE and the later content is much harder than the opening.",
+        "The main constructed assessment is unscored, so scored independent work is mostly short items."
+      ],
+      "requiredFixes": [
+        "Name the intended tier or split the KS3 and GCSE outcomes.",
+        "Add one scored constructed item on independence or the addition rule."
+      ],
+      "noviceWalkthrough": "A novice understands the 30-student overlap and the sample-space count. The first likely loss is the jump from the two-dice sample space to the general addition rule and then to the test base rate in t1; the page explains both, but the base-rate task is a large step from the worked examples.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "tree-diagrams",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "GCSE learner who knows basic probability and complements; this lesson adds two-stage trees, dependence and path addition.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked spinner paths 1/9, 2/9, 2/9, 4/9; bag 5/14, 25/28; coin 7/8 and dice 11/36, 5/18; all correct.",
+        "objectives": "Five objectives cover tree construction, path multiplication, path addition, complements and dependent denominators.",
+        "prerequisites": "Four checks include a coin, a bag, a complement and the sum-to-1 rule; appropriate.",
+        "explanation": "Explains stage ordering, conditional branch probabilities, and/or rules, dependent denominators and complement; connects each rule to a path.",
+        "depth": "Includes dependent draws, independence testing and the node-total check, not only independent trees.",
+        "workedExamples": "Four examples with reasons; w2 explicitly compares with-replacement and without-replacement.",
+        "guidedPractice": "Five prompts with hints; p4 uses the blue-blue complement and warns against adding 5/8 and 4/7.",
+        "independentPractice": "Assessment has three short and two constructed items; all are aligned, though the constructed items are the main independent evidence.",
+        "feedback": "Feedback explains multiplication versus addition and the changed denominator, with specific wrong values.",
+        "misconceptions": "Six beliefs including replacing without replacement, adding along a path, multiplying alternative paths and treating every tree as independent.",
+        "assessmentAlignment": "a1–a5 test path multiplication, dependent trees, exactly two heads and independent/dependent distinction.",
+        "transfer": "t1 moves to two dice with six branches, distinguishes at least/exactly and chooses the complement.",
+        "retrieval": "x1–x5 are spaced and include a changed denominator and a new bag.",
+        "stageAppropriateness": "Stage 2 and GCSE level match the two-stage, dependent-probability demand.",
+        "accessibility": "Five alternatives, including a spoken tree and typed values; no AT test.",
+        "teacherUsability": "Complete answers and a clear path routine; no separate classroom plan.",
+        "offline": "All diagrams are described and no external resource is required."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The \"and multiplies, or adds\" rule is taught through paths rather than memorised.",
+        "Dependent and independent trees are contrasted with the same bag example."
+      ],
+      "defects": [
+        "No teacher-facing questioning sequence.",
+        "No assistive-technology test was run."
+      ],
+      "requiredFixes": [
+        "Add a short teacher board sequence and expected pupil responses.",
+        "Run a screen-reader/keyboard check before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A novice sees why the four spinner paths total 1 and can follow red then blue. The first likely loss is the branch probability after a draw: the page gives the remaining counts, but a learner who has only met independent trees may still copy the first denominator; p3 and w2 target that, but the first explanation of conditional branches is compact.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "averages",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "KS3/GCSE Foundation learner who can add and divide; no prior statistics assumed.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the pay example (mean 400, median 250), 12/15/15/18/40 (20,15,15,28), frequency table, combined means 74 and 71, and all practice values.",
+        "objectives": "Three objectives cover calculation, choice of average and reverse/combined means, each with specific evidence.",
+        "prerequisites": "Addition and division checks feed directly into rebuilding totals and dividing.",
+        "explanation": "Explains mean as total shared, median as position, mode as frequency, range as spread, and weighted combined means; why each behaves differently.",
+        "depth": "Includes outliers, skew, categorical data, frequency tables and the unequal-group mean error.",
+        "workedExamples": "Three examples with reasons; w3 contrasts the correct combined mean with the unweighted 72.5.",
+        "guidedPractice": "Three prompts with hints; p3 explicitly rebuilds the total before subtracting.",
+        "independentPractice": "Assessment is one constructed and two short items; good coverage but limited independent item count.",
+        "feedback": "Feedback names the specific confusion (middle versus mean, largest value versus mode, 14 + 6 versus 14 × 6).",
+        "misconceptions": "Three strong beliefs: mean = middle, median from unsorted data, and mean always fairest with an outlier.",
+        "assessmentAlignment": "a1 tests all four summaries and choice; a2 tests frequency mean; a3 tests reverse mean; t1 tests combined means and outlier reasoning.",
+        "transfer": "t1 requires converting two means to totals, weighting by group size, then reasoning about a new outlier and a recommendation.",
+        "retrieval": "x1–x3 are spaced and include reverse mean, median/range/mode and a frequency table.",
+        "stageAppropriateness": "Stage 1 and KS3–Foundation match the demand; the combined-mean extension is appropriately challenging.",
+        "accessibility": "Five alternatives, including ordered data and spoken formulas; no AT test.",
+        "teacherUsability": "Clear answers and misconceptions; no explicit lesson plan.",
+        "offline": "Text and tables are local; no external dependency."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The mean is taught as a total shared out, not as the middle.",
+        "Choosing an average is treated as part of the answer, with an outlier context."
+      ],
+      "defects": [
+        "Only three guided prompts and three assessment items; limited independent practice.",
+        "No teacher-facing sequence."
+      ],
+      "requiredFixes": [
+        "Add one or two independent items on combined or reverse means.",
+        "Add a short teacher questioning sequence."
+      ],
+      "noviceWalkthrough": "A novice can follow the pay example and the mean/median distinction immediately. The first likely loss is the frequency-table median: the page explains cumulative frequencies, but p2 expects the learner to locate the fifth and sixth values with only a hint; w2 demonstrates it, so the support exists.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "data-charts",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "KS3/GCSE Foundation learner who knows averages; this lesson adds chart choice, scale criticism and pie angles.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the 32→36 change (4, 12.5%, 2/6 bars), the 60-learner pie angles and the 200-learner angles; the main arithmetic is correct. But r1 caption says a baseline of 10 would make values 12 and 3 \"2 and 0\"; it actually makes them 2 and −7, so the stated alternative is false.",
+        "objectives": "Three objectives cover chart choice, honest reading and construction; evidence is specific.",
+        "prerequisites": "Mean and reverse-mean checks connect to totals and shares.",
+        "explanation": "Explains chart type by data type, zero baseline for bars, pie shares, and total/scale/missing criticism.",
+        "depth": "Includes truncated axes, shares versus counts across totals, and chart-choice reasoning, not only construction.",
+        "workedExamples": "Three examples with reasons; w3 separates the printed values from the drawn bar heights.",
+        "guidedPractice": "Three prompts with hints; p3 repeats the truncated-axis comparison with new numbers.",
+        "independentPractice": "Assessment has one constructed, two short and one structured item; good coverage.",
+        "feedback": "Feedback names the chart-choice reason and the baseline/heights distinction.",
+        "misconceptions": "Three beliefs: pie angle always means count, any data can be a line, and a labelled truncated axis is honest.",
+        "assessmentAlignment": "a1–a4 test pie angles, share-to-count, true difference and table completion; t1 tests count versus share.",
+        "transfer": "t1 compares two schools with different totals and asks which headline and chart fit, then reverses the claim.",
+        "retrieval": "x1–x3 are spaced and cover chart choice, pie share and zero baseline.",
+        "stageAppropriateness": "Stage 1 and KS3–Foundation match the demand.",
+        "accessibility": "Five alternatives, including a table/list route; no AT test.",
+        "teacherUsability": "Clear answers and a three-question reading routine; no separate classroom plan.",
+        "offline": "All charts are described in text and no external resource is required."
+      },
+      "hardFailures": [
+        "r1 caption states a false alternative: values 12 and 3 on a baseline of 10 give bar heights 2 and −7, not 2 and 0."
+      ],
+      "strengths": [
+        "The truncated-axis example makes the visual lie concrete.",
+        "Pie charts are taught as shares, with the total printed beside them."
+      ],
+      "defects": [
+        "The r1 caption has an incorrect second example.",
+        "No teacher sequence or AT test."
+      ],
+      "requiredFixes": [
+        "Correct r1: a baseline of 10 gives 2 and −7, which is invalid; do not claim 2 and 0 for these values. If an order-reversal example is wanted, use a valid baseline and values.",
+        "Add a screen-reader/keyboard check before claiming accessibility."
+      ],
+      "noviceWalkthrough": "A novice follows the 32/36 truncated-axis story and the pie-angle method. The first likely loss is r1: the caption offers \"2 and 0\" as a possible truncation, which does not follow from the numbers; a learner trying to reproduce it will be confused about what the baseline does.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "scatter-correlation",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "GCSE learner who knows straight-line graphs and basic charts; this lesson adds correlation, line of best fit and causation.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked gradient 5, intercept 48, predictions 70.5 and 108, the 50/70 gradient, the −0.9 coefficient and the firefighter common-cause example.",
+        "objectives": "Five objectives cover direction/strength, line equation, interpolation/extrapolation, causation and outliers.",
+        "prerequisites": "Chart choice and straight-line checks include gradient and substitution.",
+        "explanation": "Explains points as individuals, direction versus strength, line fitting, interpolation, outlier leverage and causal alternatives.",
+        "depth": "Distinguishes association from causation and includes reverse causation, common cause and chance.",
+        "workedExamples": "Four examples with reasons; w3 checks a contextual bound as well as the arithmetic.",
+        "guidedPractice": "Five prompts with hints; p4 explains the leverage of a low outlier at high x.",
+        "independentPractice": "Assessment has three short and three constructed items; strong coverage, though most are short.",
+        "feedback": "Feedback explains direction versus strength, extrapolation and outlier leverage with the learner's likely error.",
+        "misconceptions": "Six beliefs including correlation = causation, line through endpoints, equal reliability outside range, negative = no relationship.",
+        "assessmentAlignment": "a1–a7 test gradient, causation, prediction, outliers and graph/read-off; t1 tests a policy conclusion.",
+        "transfer": "t1 requires competing explanations and a stronger study design, not another line calculation.",
+        "retrieval": "x1–x5 are spaced and cover gradient, substitution, causation, interpolation and outliers.",
+        "stageAppropriateness": "Stage 2 and GCSE match the demand; the causal reasoning is appropriately challenging.",
+        "accessibility": "Five alternatives, including data tables and spoken trend descriptions; no AT test.",
+        "teacherUsability": "Clear answers and a five-question reading routine; no separate classroom plan.",
+        "offline": "All data and figures are described locally; no external dependency."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "Correlation and causation are separated with several competing explanations.",
+        "The line is a model, with interpolation and extrapolation tied to the observed range."
+      ],
+      "defects": [
+        "No teacher-facing lesson sequence.",
+        "No assistive-technology test was run."
+      ],
+      "requiredFixes": [
+        "Add a short teacher questioning sequence for the causation discussion.",
+        "Run an AT check before making an accessibility claim."
+      ],
+      "noviceWalkthrough": "A novice sees the rising cloud and can follow the gradient calculation. The first likely loss is the line of best fit: \"choose two points on the line\" is stated, but a learner may not see how to place a line through a cloud; the worked example supplies points rather than showing the placement decision.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "surds",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "GCSE Higher learner who knows indices; this lesson adds simplification, like surds and rationalising.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 2,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked √72=6√2, √18+√8=5√2, 6/√3=2√3, 1/(3+√2)=(3−√2)/7, √98=7√2, 10/√5=2√5 and the conjugate area 3. But m2 says the coefficient's \"inverse operation is division ... when it is brought back out\"; 2√5 = √20 requires squaring 2, not dividing.",
+        "objectives": "Four objectives cover meaning, simplification, addition/multiplication and rationalising, with exact evidence.",
+        "prerequisites": "Squaring, square factors and coefficient meaning are checked before the rules.",
+        "explanation": "Derives the product rule by squaring, teaches like surds and conjugate rationalisation, and checks values numerically.",
+        "depth": "Includes conjugate rationalisation and a proof-style derivation, not only simplification drills.",
+        "workedExamples": "Three examples with reasons; w3 checks the rationalisation numerically.",
+        "guidedPractice": "Three prompts with hints and specific feedback; p3 explains why the denominator is 2.",
+        "independentPractice": "Assessment has two short and one constructed item; adequate but limited.",
+        "feedback": "Feedback explains the radicand error, the largest square factor and the conjugate multiplier.",
+        "misconceptions": "Three strong beliefs (root of a sum, moving a coefficient by adding, multiplying a two-term denominator by the surd), but m2's explanation contains the error above.",
+        "assessmentAlignment": "a1–a3 test simplification, an incorrect sum and one-term rationalisation; the two-term conjugate is only in w3/t1.",
+        "transfer": "t1 multiplies conjugate binomials and explains why the area is rational while the sides are not.",
+        "retrieval": "x1–x3 are spaced and include simplification, addition and a two-term rationalisation.",
+        "stageAppropriateness": "Stage 3, GCSE Higher; the demand matches the declared level.",
+        "accessibility": "Four alternatives, including spoken roots and typed answers; no AT test.",
+        "teacherUsability": "Clear answers and numerical checks; no separate classroom plan.",
+        "offline": "Text and notation are local; no external dependency."
+      },
+      "hardFailures": [
+        "m2 says moving a coefficient back out is division, but 2√5 = √20 requires squaring the coefficient. The correction later says \"square it\", so the lesson contradicts itself."
+      ],
+      "strengths": [
+        "The product rule is derived by squaring rather than asserted.",
+        "Rationalising is checked numerically before and after."
+      ],
+      "defects": [
+        "m2 contains a false explanation of the coefficient operation.",
+        "No AT test or teacher sequence."
+      ],
+      "requiredFixes": [
+        "Replace \"inverse operation is division\" with \"square the coefficient to move it inside; take the square root to bring a square factor out\", and make the contrast consistent.",
+        "Add a direct two-term rationalisation assessment item."
+      ],
+      "noviceWalkthrough": "A novice follows the exact-versus-approximate opening and √72. The first likely loss is m2: the sentence about division contradicts the worked move, so a learner trying to remember how to move 2 inside the root is given two incompatible instructions.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "completing-square",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "GCSE Higher learner who can expand and factorise quadratics; this lesson adds completed-square form, turning points and solving.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked x²+6x+5=(x+3)²−4, x²−8x+11=(x−4)²−5, x²+4x+1 roots −2±√3, x²+10x+7=(x+5)²−18, x²−4x+1=(x−2)²−3 and the theatre maximum £20,000 at £20.",
+        "objectives": "Three objectives cover rewriting, reading the turning point and solving; evidence names exact checks.",
+        "prerequisites": "Expanding (x+3)² and solving a factorised quadratic are checked before the method.",
+        "explanation": "Uses the patio area model to explain halving, squaring and adding/subtracting the corner; connects the form to turning points and roots.",
+        "depth": "Includes maximum/minimum, the derivation of the quadratic formula and a negative leading coefficient in t1.",
+        "workedExamples": "Three examples with reasons; w1 checks x=0, w2 handles a negative half, w3 takes both roots.",
+        "guidedPractice": "Three prompts with hints; p3 isolates the square and takes both roots.",
+        "independentPractice": "Assessment has two short and two constructed items; adequate but limited.",
+        "feedback": "Feedback names the missing middle term, the forgotten original constant and the wrong sign inside the bracket.",
+        "misconceptions": "Three strong beliefs: (x+3)²=x²+9, dropping the original constant, and losing the sign of the half.",
+        "assessmentAlignment": "a1–a4 test the added number, minimum value, the expansion error and the turning point/axis.",
+        "transfer": "t1 factors a negative leading coefficient, finds a maximum and interprets pounds; it explains why the factor is removed first.",
+        "retrieval": "x1–x3 are spaced and include writing form, solving and reading a turning point.",
+        "stageAppropriateness": "Stage 3, GCSE Higher; the patio model and the symbolic form are appropriately sequenced.",
+        "accessibility": "Five alternatives, including spoken brackets and a read-only figure; no AT test.",
+        "teacherUsability": "Clear answers and a four-move method; no separate classroom plan.",
+        "offline": "Text and figure descriptions are local; no external dependency."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The area model gives a reason for halving and for the added/subtracted square.",
+        "The turning-point sign rules are separated and checked."
+      ],
+      "defects": [
+        "Only four assessment items and three guided prompts.",
+        "No teacher sequence or AT test."
+      ],
+      "requiredFixes": [
+        "Add one independent item with a negative x coefficient and one solving item.",
+        "Add a short teacher board sequence."
+      ],
+      "noviceWalkthrough": "A novice can follow the patio picture and x²+6x+5. The first likely loss is the sign of the half in x²−8x+11: the page warns about it, but the learner has only seen a positive half in the first worked example; w2 addresses it directly.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "polynomials",
+      "subject": "maths",
+      "stage": 4,
+      "intendedLearner": "GCSE Higher learner who can expand and factorise quadratics; the factor theorem and algebraic division are new.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 2,
+        "prerequisites": 3,
+        "explanation": 1,
+        "depth": 2,
+        "workedExamples": 1,
+        "guidedPractice": 1,
+        "independentPractice": 1,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 1,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "w1 and w2 factor theorem arithmetic is correct, but t1 says the volume is 120 and asks to show x = 3 is a solution; at x = 3 the expression is 40, and the model answer itself computes 27+18−3−122 = −80. The task is internally contradictory.",
+        "objectives": "Three objectives are clear, but objective 2 requires dividing a cubic; the lesson never teaches the division method.",
+        "prerequisites": "Expansion and root checks are appropriate and checked.",
+        "explanation": "Explains degree, remainder and factor theorem, but the division step is only \"divide it out\"; there is no long or synthetic division move a novice can follow.",
+        "depth": "Factor-theorem reasoning is sound; algebraic division is asserted rather than developed, so the declared depth is not reached.",
+        "workedExamples": "w1 and w2 substitute to find a root, then state the quotient with no division steps and no multiplication check; the learner cannot reproduce the method.",
+        "guidedPractice": "p2 says \"Divide by x−2\" and gives the quotient; the hint does not supply the missing division procedure.",
+        "independentPractice": "Assessment has no item that asks the learner to divide a cubic; objective 2 is untested.",
+        "feedback": "Feedback explains signs and roots, but cannot repair a division error because no division is shown.",
+        "misconceptions": "The sign and degree beliefs are good; there is no misconception about the division/remainder step.",
+        "assessmentAlignment": "a1–a3 test factor theorem, a root sign and the remainder theorem; objective 2 division is absent, and t1 is wrong.",
+        "transfer": "t1 is unsolvable as written; the prompt and model answer disagree, so it cannot test transfer.",
+        "retrieval": "x1–x3 are spaced but thin: factor from a root, maximum root count, quotient degree.",
+        "stageAppropriateness": "Declared Higher, but the missing division method makes the actual demand lower than the objective claims.",
+        "accessibility": "Standard alternatives; no AT test.",
+        "teacherUsability": "A teacher would have to supply the core division demonstration; the page has no board sequence or division example.",
+        "offline": "Text-only and local; no external dependency."
+      },
+      "hardFailures": [
+        "t1 is internally inconsistent: volume 120 with x = 3 is false, and the model answer computes −80.",
+        "Objective 2 (divide a cubic by a linear factor) is not taught: the quotient is stated without division steps.",
+        "The assessment does not test algebraic division, so objective 2 is unassessed."
+      ],
+      "strengths": [
+        "The factor theorem is connected to the remainder theorem.",
+        "The root-sign misconception is precise and well contrasted."
+      ],
+      "defects": [
+        "The transfer task is wrong.",
+        "Algebraic division is missing from explanation, worked examples and assessment.",
+        "The lesson is only 412 teaching words for a Higher-stage method."
+      ],
+      "requiredFixes": [
+        "Fix t1: either change the volume to 40 and keep x = 3 (dimensions 5, 4, 2; quotient x²+5x+14 has no real roots) or change the root to x = 4 and the volume to 90 (dimensions 6, 5, 3; quotient x²+6x+23 has no real roots). Update the model answer and the \"other roots\" sentence.",
+        "Add a fully worked long-division example for (x³−2x²−5x+6) ÷ (x−1): x², subtract x³−x², bring down, −x, subtract, −6, remainder 0; show the multiplication check.",
+        "Add a main-assessment item that asks for the quotient and remainder, and add a misconception about a non-zero remainder."
+      ],
+      "noviceWalkthrough": "A novice follows the degree and factor-theorem explanation and can substitute x = 1. The first loss is immediate at \"divide it out\": no division is shown, so objective 2 is a procedure the learner has never seen. Later, t1 contradicts itself, so even a learner who can divide cannot trust the answer.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "binomial",
+      "subject": "maths",
+      "stage": 4,
+      "intendedLearner": "GCSE Higher learner who knows indices and polynomial expansion; this lesson adds Pascal/combinations and a first-order approximation.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 2,
+        "assessmentAlignment": 2,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked (x+2)³, (2x−1)³, (x+1)⁴, the coefficient 9, the constant 1 and (1.01)⁵≈1.05 with the omitted term positive.",
+        "objectives": "Three objectives cover expansion, a single coefficient and the first-order approximation.",
+        "prerequisites": "Degree and index-law checks are appropriate.",
+        "explanation": "Explains choosing b from r brackets, Pascal, C(n,r), alternating signs and the approximation condition; only 411 words, so the derivation is compact.",
+        "depth": "Covers the general term and approximation, but not a formal proof of the binomial theorem.",
+        "workedExamples": "Two full expansions with reasons and signs; enough for the stated objectives.",
+        "guidedPractice": "Three prompts with hints; p2 explains C(3,1) and p3 warns that 1.05 is an approximation.",
+        "independentPractice": "Assessment has two short and one constructed item; limited but aligned.",
+        "feedback": "Feedback names the missing cross terms, the wrong Pascal row and the omitted x² term.",
+        "misconceptions": "Two beliefs: cubing each part, and using the wrong Pascal row; both are well explained.",
+        "assessmentAlignment": "a1–a3 test a coefficient, a constant and the symmetry/exponent reasoning; no direct expansion item.",
+        "transfer": "t1 applies the first-order approximation to growth and states the small-r condition, but does not ask for a numerical error.",
+        "retrieval": "x1–x3 are spaced and cover row 4, term count and alternating signs.",
+        "stageAppropriateness": "Stage 4, GCSE Higher; the demand matches.",
+        "accessibility": "Standard alternatives; no AT test.",
+        "teacherUsability": "Clear answers and a compact pattern; no separate classroom plan.",
+        "offline": "Text and notation are local; no external dependency."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The coefficient is explained as counting choices, not as a magic row.",
+        "Signs and the approximation condition are explicitly checked."
+      ],
+      "defects": [
+        "Only 411 teaching words for a Higher-stage pattern; the general term is stated but not derived in detail.",
+        "No main-assessment expansion item."
+      ],
+      "requiredFixes": [
+        "Add a direct expansion assessment item, e.g. (x−3)³.",
+        "Expand the derivation of C(n,r) with one concrete counting example."
+      ],
+      "noviceWalkthrough": "A novice can follow row 3 and (x+2)³. The first likely loss is the general term ΣC(n,r)a^(n−r)b^r: it appears after the concrete pattern, but the connection between \"choose r factors\" and the formula is only one paragraph, so a learner may memorise the symbol without being able to use it for a new n.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "trig-rule",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "GCSE Higher learner who knows right-triangle trigonometry and Pythagoras; this lesson adds sine/cosine rules and the area formula.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 2,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked b=8sin75/sin40≈12.0, c²=49+81−63=67, c≈8.19, 7sin90/sin30=14, c²=13 for 3/4/60°, area 12, and the two solar-panel areas 1.24/1.77 m².",
+        "objectives": "Three objectives cover rule choice, cosine rule and area with the included angle.",
+        "prerequisites": "Sine ratio and Pythagoras checks are appropriate and checked.",
+        "explanation": "Explains side-angle labelling, the matching sine-rule pair, cosine rule as Pythagoras with a correction, and the included-angle area; only 362 words, so the ambiguous case is brief.",
+        "depth": "Covers the ambiguous case and the area condition, but not a derivation of either rule.",
+        "workedExamples": "Two examples with reasons; w2 checks the third side against the other two.",
+        "guidedPractice": "Three prompts with hints; p2 explains the cosine correction.",
+        "independentPractice": "Assessment has two short and one constructed item; adequate but limited.",
+        "feedback": "Feedback names the mismatched pair, the wrong correction sign and the included-angle condition.",
+        "misconceptions": "Two beliefs: any side with any angle, and cosine rule always gives the longest side; both are precise.",
+        "assessmentAlignment": "a1–a3 test sine rule, cosine rule and rule choice with reasons.",
+        "transfer": "t1 compares two included angles, computes both areas and explains why a third side alone is not the formula input.",
+        "retrieval": "x1–x3 are spaced and cover the sine rule, cosine-rule choice and the area formula.",
+        "stageAppropriateness": "Stage 3, GCSE Higher; the demand matches.",
+        "accessibility": "Standard alternatives; no AT test.",
+        "teacherUsability": "Clear answers and a rule-choice routine; no separate classroom plan.",
+        "offline": "Text and notation are local; no external dependency."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "Rule choice is taught from the information pattern, not by trial.",
+        "The cosine rule is connected to Pythagoras at 90°."
+      ],
+      "defects": [
+        "Only 362 teaching words; the sine-rule ambiguous case is stated in one short paragraph.",
+        "No derivation of either rule."
+      ],
+      "requiredFixes": [
+        "Add a fully worked ambiguous-case example with both possible triangles.",
+        "Add a short derivation or justification of the cosine rule for the declared stage."
+      ],
+      "noviceWalkthrough": "A novice can label a side with its opposite angle and follow w1. The first likely loss is the ambiguous case: the page says an acute solution may have an obtuse partner, but gives no worked triangle, so a learner has no procedure for deciding between the two.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "circle-area-arc",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "GCSE learner who knows the area and circumference of a circle; this lesson adds sectors, arcs and perimeter.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 2,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the 60°/r=6 area 6π, arc 2π, perimeter 12+2π, the 90°/r=4 area 4π, the 36°/r=10 arc 2π, and the track lap 160+60π and area 4800+900π.",
+        "objectives": "Three objectives cover sector area/arc, sector perimeter and the fraction check.",
+        "prerequisites": "Circle area and circumference checks are appropriate and checked.",
+        "explanation": "Explains the angle fraction, applies it to area and circumference, separates arc from perimeter, and checks against the whole circle; 378 words, concise.",
+        "depth": "Covers the fraction structure and the composite track, but no arc-sector derivation beyond the fraction.",
+        "workedExamples": "Two examples with reasons; w2 adds the two radii explicitly.",
+        "guidedPractice": "Three prompts with hints; p3 uses a semicircle and the diameter.",
+        "independentPractice": "Assessment has two short and one constructed item; adequate but limited.",
+        "feedback": "Feedback distinguishes area from arc and arc from perimeter with the exact units.",
+        "misconceptions": "Two beliefs: sector area uses circumference, and perimeter is just the arc; both are well contrasted.",
+        "assessmentAlignment": "a1–a3 test sector area, arc length and the fraction/perimeter explanation.",
+        "transfer": "t1 decomposes a track into a rectangle and a circle and keeps boundary and area separate.",
+        "retrieval": "x1–x3 are spaced and cover the fraction, arc formula and perimeter parts.",
+        "stageAppropriateness": "Stage 2, GCSE; the demand matches.",
+        "accessibility": "Standard alternatives; no AT test.",
+        "teacherUsability": "Clear answers and a fraction routine; no separate classroom plan.",
+        "offline": "Text and notation are local; no external dependency."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "One fraction idea is used for both area and circumference.",
+        "Arc length and perimeter are separated with a physical slice."
+      ],
+      "defects": [
+        "Only 378 teaching words; no derivation of the sector formulas.",
+        "No teacher sequence or AT test."
+      ],
+      "requiredFixes": [
+        "Add a short derivation of the sector area from the circle area.",
+        "Add a classroom sequence and an AT check."
+      ],
+      "noviceWalkthrough": "A novice follows the pizza slice and the 60° fraction. The first likely loss is the perimeter of the general sector: the page states arc + 2r, but a learner may still report only the arc when the sector is described without a picture; p3 and w2 address it.",
+      "status": "ready-for-qualified-educator-review"
+    }
+  ]
+}

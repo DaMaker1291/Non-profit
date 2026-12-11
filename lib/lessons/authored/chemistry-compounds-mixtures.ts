@@ -363,6 +363,34 @@ export const CHEMISTRY_COMPOUNDS_MIXTURES: AuthoredLesson = {
         ],
       },
     },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Two ink samples are tested by chromatography in the same solvent. Sample A gives one spot at Rf 0.62. Sample B gives two spots, at Rf 0.62 and Rf 0.41. State which sample is the pure substance and explain why one spot is strong evidence but not absolute proof of purity.",
+      modelAnswer:
+        "Sample A is the pure substance because it gives one spot, while sample B gives two spots and is therefore a mixture. A single spot is strong evidence that only one substance is present, but it is not absolute proof: two different substances can have the same Rf in one solvent, and a substance that is colourless or does not absorb in the detection method may not be seen. Repeating the test in a second solvent, or using another detection method, makes the conclusion stronger.",
+      marking: [
+        "Identifies sample A as pure and sample B as a mixture.",
+        "Uses the number of spots as the evidence, not the height of the spots.",
+        "Explains that one spot can hide two substances with the same Rf in that solvent.",
+        "Suggests a second solvent or another detection method to strengthen the conclusion.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "A mixture contains ethanol and water. Explain how distillation could separate them and why filtration would not work. Name the physical property each method depends on.",
+      modelAnswer:
+        "Ethanol and water are both liquids that dissolve in each other, so they form one liquid phase. Distillation separates them because they have different boiling points: the mixture is warmed, the more volatile component boils first, and its vapour is condensed and collected. Filtration would not work because both components are in the same liquid phase and there are no undissolved solid particles for a filter to trap; filtration depends on a difference in particle size and solubility.",
+      marking: [
+        "Chooses distillation and identifies the difference in boiling point.",
+        "Describes evaporation and condensation as the two stages.",
+        "Rejects filtration because both substances are dissolved in one liquid phase.",
+        "Names the property filtration depends on: particle size or insolubility.",
+      ],
+    },
   ],
 
   transfer: [

@@ -51,7 +51,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       {
         id: "d2",
         question:
-          "What does this print?\\nscore = 40\\nscore = score + 5\\nprint(score)",
+          "What does this print?\nscore = 40\nscore = score + 5\nprint(score)",
         answer:
           "45. The old value 40 is read, 5 is added, and the result is stored back in score before it is printed.",
         targets: ["variables"],
@@ -104,7 +104,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       body:
         "This program classifies a temperature into one of three labels. The tests are ordered from the highest threshold downwards, so a hot day cannot be caught by the warm branch first.",
       notation:
-        "temperature = 26\\nif temperature >= 30:\\n    print(\\\"hot\\\")\\nelif temperature >= 20:\\n    print(\\\"warm\\\")\\nelse:\\n    print(\\\"cool\\\")",
+        "temperature = 26\nif temperature >= 30:\n    print(\"hot\")\nelif temperature >= 20:\n    print(\"warm\")\nelse:\n    print(\"cool\")",
       caption:
         "Only one branch can run. If the first condition is true, the elif and else are skipped entirely.",
     },
@@ -114,7 +114,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       body:
         "Trace the program with temperature = 26. The first comparison is false, the second is true, and the else is skipped because a branch has already run.",
       notation:
-        "temperature = 26 · 26 >= 30 = False · 26 >= 20 = True · output = \\\"warm\\\"",
+        "temperature = 26 · 26 >= 30 = False · 26 >= 20 = True · output = \"warm\"",
       caption:
         "The trace records the value of each test, not just the final print. That is how the branch is justified.",
     },
@@ -124,7 +124,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       body:
         "Five tests cover the two boundaries and the three regions. The values 30 and 20 are the important ones: they are where an incorrect operator changes the branch.",
       notation:
-        "35 → \\\"hot\\\" · 30 → \\\"hot\\\" · 29 → \\\"warm\\\" · 20 → \\\"warm\\\" · 19 → \\\"cool\\\"",
+        "35 → \"hot\" · 30 → \"hot\" · 29 → \"warm\" · 20 → \"warm\" · 19 → \"cool\"",
       caption:
         "Testing only 26 would pass even if the boundary operators were wrong. The boundary tests are what distinguish a correct classifier from a plausible one.",
     },
@@ -134,7 +134,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       body:
         "This program is meant to print one label, but a temperature of 35 prints both warm and hot. The two if statements are independent, so the first one does not stop the second from running.",
       notation:
-        "temperature = 35\\nif temperature >= 20:\\n    print(\\\"warm\\\")\\nif temperature >= 30:\\n    print(\\\"hot\\\")\\n\\n# repair: use elif so only one branch runs\\nif temperature >= 30:\\n    print(\\\"hot\\\")\\nelif temperature >= 20:\\n    print(\\\"warm\\\")\\nelse:\\n    print(\\\"cool\\\")",
+        "temperature = 35\nif temperature >= 20:\n    print(\"warm\")\nif temperature >= 30:\n    print(\"hot\")\n\n# repair: use elif so only one branch runs\nif temperature >= 30:\n    print(\"hot\")\nelif temperature >= 20:\n    print(\"warm\")\nelse:\n    print(\"cool\")",
       caption:
         "The bug is not the comparison; it is the independence of the two branches and the order of the thresholds.",
     },
@@ -144,7 +144,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "Trace this program and state its output:\\ntemperature = 18\\nif temperature >= 30:\\n    print(\\\"hot\\\")\\nelif temperature >= 20:\\n    print(\\\"warm\\\")\\nelse:\\n    print(\\\"cool\\\")",
+        "Trace this program and state its output:\ntemperature = 18\nif temperature >= 30:\n    print(\"hot\")\nelif temperature >= 20:\n    print(\"warm\")\nelse:\n    print(\"cool\")",
       steps: [
         {
           move: "Evaluate the first condition: 18 >= 30 is False.",
@@ -168,7 +168,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
     {
       id: "w2",
       prompt:
-        "This program should print one label for any temperature, but 35 prints two:\\ntemperature = 35\\nif temperature >= 20:\\n    print(\\\"warm\\\")\\nif temperature >= 30:\\n    print(\\\"hot\\\")\\nExplain the bug and repair it.",
+        "This program should print one label for any temperature, but 35 prints two:\ntemperature = 35\nif temperature >= 20:\n    print(\"warm\")\nif temperature >= 30:\n    print(\"hot\")\nExplain the bug and repair it.",
       steps: [
         {
           move:
@@ -237,7 +237,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Trace this program for n = 7 and state the output:\\nn = 7\\nif n > 10:\\n    print(\\\"large\\\")\\nelif n > 5:\\n    print(\\\"medium\\\")\\nelse:\\n    print(\\\"small\\\")",
+        "Trace this program for n = 7 and state the output:\nn = 7\nif n > 10:\n    print(\"large\")\nelif n > 5:\n    print(\"medium\")\nelse:\n    print(\"small\")",
       hint:
         "Evaluate n > 10 first. If it is false, evaluate n > 5 before deciding on the else.",
       answer:
@@ -252,7 +252,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "A score of exactly 50 should count as a pass. The program uses if score > 50: print(\\\"pass\\\"). What is wrong, and how do you repair it?",
+        "A score of exactly 50 should count as a pass. The program uses if score > 50: print(\"pass\"). What is wrong, and how do you repair it?",
       hint:
         "Decide which side of the boundary 50 belongs to, then choose > or >=.",
       answer:
@@ -267,7 +267,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "Why can this program print two labels for one value?\\nif temperature >= 20:\\n    print(\\\"warm\\\")\\nif temperature >= 30:\\n    print(\\\"hot\\\")",
+        "Why can this program print two labels for one value?\nif temperature >= 20:\n    print(\"warm\")\nif temperature >= 30:\n    print(\"hot\")",
       hint:
         "Does the first if stop the second one from being tested?",
       answer:
@@ -288,7 +288,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       prompt:
         "Write a Python program that reads a score and prints excellent for a score of 90 or more, pass for a score of 50 or more but below 90, and retry for anything below 50. Use if, elif and else, and make sure the boundaries 90 and 50 are included in the correct branches.",
       modelAnswer:
-        "score = int(input(\\\"Score: \\\"))\\nif score >= 90:\\n    print(\\\"excellent\\\")\\nelif score >= 50:\\n    print(\\\"pass\\\")\\nelse:\\n    print(\\\"retry\\\")",
+        "score = int(input(\"Score: \"))\nif score >= 90:\n    print(\"excellent\")\nelif score >= 50:\n    print(\"pass\")\nelse:\n    print(\"retry\")",
       marking: [
         "Tests the higher boundary first, so a score of 95 is not caught by the pass branch.",
         "Uses >= for both 90 and 50 so the boundary values are included in the intended branches.",
@@ -308,7 +308,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "What is printed by this program?\\nn = 20\\nif n > 20:\\n    print(\\\"over\\\")\\nelif n == 20:\\n    print(\\\"exactly\\\")\\nelse:\\n    print(\\\"under\\\")",
+        "What is printed by this program?\nn = 20\nif n > 20:\n    print(\"over\")\nelif n == 20:\n    print(\"exactly\")\nelse:\n    print(\"under\")",
       modelAnswer: "exactly",
       marking: [
         "Evaluates n > 20 as false for n = 20.",
@@ -353,7 +353,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       whyItTransfers:
         "The lesson uses numeric thresholds. Here the conditions are equality tests on strings, and the final case is an unrecognised input rather than a numeric range. The same if/elif/else structure applies, but the learner must choose equality rather than ordering and must include a fallback that is not a threshold.",
       answer:
-        "colour = input(\\\"Colour: \\\")\\nif colour == \\\"red\\\":\\n    print(\\\"stop\\\")\\nelif colour == \\\"amber\\\":\\n    print(\\\"ready\\\")\\nelif colour == \\\"green\\\":\\n    print(\\\"go\\\")\\nelse:\\n    print(\\\"unknown\\\") The branches are equality tests, so their order does not create overlapping ranges; the else handles every value that is not one of the three recognised colours.",
+        "colour = input(\"Colour: \")\nif colour == \"red\":\n    print(\"stop\")\nelif colour == \"amber\":\n    print(\"ready\")\nelif colour == \"green\":\n    print(\"go\")\nelse:\n    print(\"unknown\") The branches are equality tests, so their order does not create overlapping ranges; the else handles every value that is not one of the three recognised colours.",
       marking: [
         "Uses == for string comparisons, not =.",
         "Uses elif so exactly one label is printed.",

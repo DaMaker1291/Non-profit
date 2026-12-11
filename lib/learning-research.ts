@@ -125,6 +125,15 @@ export interface ResearchSource {
   readonly creator: string;
   readonly institution: string;
   readonly url: string;
+  /** Only where the source itself carries one. A DOI guessed from a citation
+   *  style or a search result is worse than an absent DOI. */
+  readonly doi?: string | null;
+  /** The design as stated by the source. Absent means the method was not
+   *  established at the inspection depth; it does not mean "no method". */
+  readonly method?: string;
+  /** Only where peer review is established. Absent is recorded as
+   *  "not recorded", never silently upgraded to "peer reviewed". */
+  readonly peerReview?: "peer-reviewed" | "not-recorded";
   readonly format: SourceFormat;
   readonly published: string | null;
   /** ISO date this project actually looked at it. Required when inspected. */
@@ -292,6 +301,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     ageRange: "12–14",
     licence: { name: "Open access journal (EJCEEL)", url: "https://ejceel.com/index.php/journal/about", reuse: "reference-only" },
     attribution: "EJCEEL 2(6), 2024",
+    method: "Written pre-test plus learner interviews; 63 Basic 7 learners in one Ghanaian district.",
     inspection: "inspected",
     depth: "full-text",
     whatWasInspected:
@@ -316,6 +326,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     ageRange: "9–10 (studied)",
     licence: { name: "Open access (PMC), author manuscript", url: null, reuse: "reference-only" },
     attribution: "Bailey et al., 2016, PMC5018237",
+    method: "Error-coding of nine fraction-ordering problems, with number-line estimation and part-whole measures; 227 at-risk fourth-graders.",
     inspection: "inspected",
     depth: "section",
     whatWasInspected:
@@ -332,7 +343,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     title: "Young students' constructions of fractions",
     creator: "K. Newstead & H. Murray",
     institution: "Mathematics Learning and Teaching Initiative (PME proceedings)",
-    url: "http://academic.sun.ac.za/mathed/malati/files/fractions98.pdf",
+    url: "https://academic.sun.ac.za/mathed/malati/files/fractions98.pdf",
     format: "research-paper",
     published: iso(1998, 7, 1),
     accessedOn: ACCESSED,
@@ -340,6 +351,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     ageRange: "9–12",
     licence: { name: "Conference proceedings (author copy)", url: null, reuse: "reference-only" },
     attribution: "Newstead & Murray, PME 22 (1998)",
+    method: "Written tests in three languages with 370 Grade 4 and 382 Grade 6 learners, plus a misconception table.",
     inspection: "inspected",
     depth: "section",
     whatWasInspected:
@@ -463,6 +475,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     ageRange: "secondary",
     licence: { name: "All rights reserved (institutional repository)", url: null, reuse: "reference-only" },
     attribution: "University of Canterbury, 2015",
+    method: "Response-split table for a secondary sample (N = 110), with a discussion of the proton-identity item.",
     inspection: "inspected",
     depth: "section",
     whatWasInspected:
@@ -480,6 +493,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     creator: "H.-J. Schmidt",
     institution: "Journal of Research in Science Teaching (Wiley)",
     url: "https://onlinelibrary.wiley.com/doi/abs/10.1002/tea.10076",
+    doi: "10.1002/tea.10076",
     format: "research-paper",
     published: iso(2003, 3, 1),
     accessedOn: ACCESSED,
@@ -487,6 +501,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     ageRange: "16–18",
     licence: { name: "Publisher copyright (Wiley)", url: "https://onlinelibrary.wiley.com/terms-and-conditions", reuse: "reference-only" },
     attribution: "Schmidt, J. Res. Sci. Teach. 40 (2003) 257–277",
+    method: "Reported in the abstract only: multiple-choice test with six interviews, 3074 senior high students.",
     inspection: "inspected",
     depth: "abstract",
     whatWasInspected:
@@ -504,6 +519,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     creator: "Journal of Chemical Education",
     institution: "American Chemical Society",
     url: "https://pubs.acs.org/doi/10.1021/ed083p1712",
+    doi: "10.1021/ed083p1712",
     format: "research-paper",
     published: iso(2006, 11, 1),
     accessedOn: ACCESSED,
@@ -511,6 +527,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     ageRange: "15–16",
     licence: { name: "Publisher copyright (ACS)", url: null, reuse: "reference-only" },
     attribution: "J. Chem. Educ. 2006, 83, 1712",
+    method: "Reported in the abstract only: diagnostic multiple-choice test with 157 tenth-grade students.",
     inspection: "inspected",
     depth: "abstract",
     whatWasInspected:
@@ -536,6 +553,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     ageRange: "teacher education",
     licence: { name: "ERIC full text (publicly accessible)", url: "https://eric.ed.gov", reuse: "reference-only" },
     attribution: "ERIC EJ1426889",
+    method: "Draw-and-write task; organelle-frequency table, N≈153 drawings.",
     inspection: "inspected",
     depth: "section",
     whatWasInspected:
@@ -584,6 +602,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     ageRange: "16–18",
     licence: { name: "Proceedings open access", url: null, reuse: "reference-only" },
     attribution: "Atlantis Press, 2021",
+    method: "Four-tier diagnostic test with one cohort; misconception-by-subconcept table.",
     inspection: "inspected",
     depth: "section",
     whatWasInspected:
@@ -776,6 +795,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     creator: "Physics Education (IOP)",
     institution: "IOP Publishing",
     url: "https://iopscience.iop.org/article/10.1088/1361-6552/ac03fe",
+    doi: "10.1088/1361-6552/ac03fe",
     format: "research-paper",
     published: "2021-06-17",
     accessedOn: ACCESSED,
@@ -799,6 +819,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     creator: "Physical Review Physics Education Research",
     institution: "APS",
     url: "https://link.aps.org/doi/10.1103/PhysRevPhysEducRes.20.020128",
+    doi: "10.1103/PhysRevPhysEducRes.20.020128",
     format: "research-paper",
     published: "2024-10-11",
     accessedOn: ACCESSED,
@@ -1464,6 +1485,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     creator: "Sutarto, Dwi Hastuti, Tomi Listiawan, Sutopo, Aan Komariah & Mohammadreza Dabirnia",
     institution: "Education Research International",
     url: "https://onlinelibrary.wiley.com/doi/full/10.1155/2021/6581653",
+    doi: "10.1155/2021/6581653",
     format: "research-paper",
     published: iso(2021, 1, 1),
     accessedOn: iso(2026, 11, 27),

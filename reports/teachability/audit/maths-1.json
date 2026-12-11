@@ -1,0 +1,815 @@
+{
+  "group": "maths-1",
+  "reviewer": "OpenMind content audit (AI-assisted, fresh re-audit)",
+  "method": "Full read of the current 12 dossiers after remediation; simulated first-time learner walkthrough with the declared prerequisites; every prior hard failure checked against the current text; arithmetic recomputed; no teacher review, learner trial or outcome evidence claimed.",
+  "lessons": [
+    {
+      "conceptId": "place-value",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS2-KS3 learner beginning written number who can count and recognise digits but has not been taught column value.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 452 = 400 + 50 + 2, 3,040 = 3,000 + 40, 4,099 < 4,100, 6,084 < 6,408 and 1,050 < 1,500; every stated answer is correct.",
+        "objectives": "Three measurable objectives: compare by the highest differing column, write expanded form, and explain a one-place left shift.",
+        "prerequisites": "The lesson now names counting to ten and comparing small groups in d1/d2, gives a counters or one-for-one matching bridge in each expected answer, and tells the learner to use it before the first explanation. No earlier genome concept exists, so this is an honest foundation bridge rather than a link to a lesson that does not exist.",
+        "explanation": "'In four hundred and fifty-two, the digit four does not mean four. It sits in the hundreds column, so it means four hundreds' builds the idea from the column rather than from a definition.",
+        "depth": "Covers column value, the ten-to-one relationship, the zero placeholder and why length does not decide size; decimal columns are correctly left to the decimals lesson.",
+        "workedExamples": "w1 compares 452 and 425 by the highest differing column; w2 explains the zero in 3,040 as structural, with a reason for every move.",
+        "guidedPractice": "p1-p3 cover digit value, expanded form with two empty columns, and 4,099 versus 4,100; each hint moves one step and each feedback names the column.",
+        "independentPractice": "a3 moves the 5 in 452 one place left and asks for the new value and the column reason; a4 compares 6,084 with 6,408, an unfamiliar middle-column comparison. Together with a1/a2 they are no longer copies of the worked examples.",
+        "feedback": "Feedback names the exact column: 'Count the columns from the right: ones, tens, hundreds', and a3/a4 marking names the reasoning, not only the answer.",
+        "misconceptions": "m1 attacks length as a proxy for size and m2 attacks deleting a zero; both give the wrong belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "a1 reads/writes a number, a2 explains why 999 < 1,000, a3 tests objective 3 (the one-place shift) and a4 tests comparison by the highest differing column. All three objectives now have a scored item.",
+        "transfer": "t1 uses a till and receipt (1,050 versus 1,500) and asks for the deciding column, not a repeat of the worksheet numbers.",
+        "retrieval": "Three spaced items (next-day, week-later, month-later); x3 uses 30,407 and asks for the value of the 3.",
+        "stageAppropriateness": "Base-ten blocks, spoken prices and KS2-KS3 vocabulary fit the declared stage without talking down to the learner.",
+        "accessibility": "Declares screen-reader, dyslexia and colour-vision alternatives, including column headings announced before digits; no assistive-technology test is recorded, so this is designed support rather than verified access.",
+        "teacherUsability": "Objectives, diagnostic answers, worked answers and misconceptions are usable by a teacher; there is no recorded classroom trial of the sequence.",
+        "offline": "The core teaching is text and local figures; no external site, video or model is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Prior knowledge was declared as none, yet the lesson depended on counting, digit recognition and comparison, and the check gave no bridge.",
+          "resolved": true,
+          "evidence": "d1 and d2 now probe counting and comparison, their expected answers give a concrete bridge, and the introduction tells the learner to complete the bridge and return. The prior hard failure is removed."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The zero-placeholder explanation and the 3,040/3,400 comparison are unusually clear.",
+        "Misconceptions are taught as reasoning, with contrast pairs rather than rules to memorise."
+      ],
+      "defects": [
+        "No assistive-technology test or classroom trial exists for the declared alternatives.",
+        "The foundation has no earlier genome concept to link to; the bridge is written into the diagnostic rather than provided as a separate lesson."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "A learner who can count to ten follows the column explanation and the zero example and can explain why 3,040 is not 340. A learner who cannot yet do d1 or d2 now meets an explicit counters bridge and a route back into the same explanation, so the first loss is addressed rather than assumed away.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "addition",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS2-KS3 learner who knows place value and is learning a written addition method.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 47 + 25 = 72, 68 + 27 = 95, 198 + 203 = 401, 276 + 158 = 434, 397 + 205 = 602, 76 + 48 = 124 and 198 + 205 = 403. The corrected transfer now computes 200 + 205 + 200 = 605, subtracts the two below 200 and the three below 200, and gets 600.",
+        "objectives": "Three measurable objectives: carry in a written sum, use commutativity to reorder, and check by estimation and adding back.",
+        "prerequisites": "Place-value remains declared; d3 now probes the single-digit facts 7 + 5 and 8 + 7, says they are assumed, and gives a counters/ten-frame route if they are missing. The introduction also names counting and addition facts.",
+        "explanation": "'Twelve ones is one ten and two ones, so the ten is exchanged for a single ten in the next column' explains carrying as an exchange rather than a trick.",
+        "depth": "Connects the written method, base-ten exchange, commutativity, compensation and estimation; the coverage is strong for the stage.",
+        "workedExamples": "w1 explains each carry and checks the size; w2 uses 198 + 203 as 200 - 2 and 200 + 3, with the reason for each adjustment.",
+        "guidedPractice": "p1-p3 cover carrying, estimation and compensation, with hints and specific feedback.",
+        "independentPractice": "a1 is a new sum (76 + 48), a2 explains the 612 error, a3 tests reordering by adjustment (198 + 205 = 403), and a4 rejects 5,092 by estimating about 600. The set now covers the objectives instead of repeating the worked example.",
+        "feedback": "Feedback names the missed exchange: '6 plus 8 is 14, so 4 stays and one ten carries into the tens column'.",
+        "misconceptions": "m1 teaches the 612 error as writing twelve ones in a one-digit column; m2 teaches losing the carried ten; both explain why the wrong answer is a different quantity.",
+        "assessmentAlignment": "a1 tests carrying, a2 tests explaining it, a3 tests reordering, and a4 tests estimation and rejection. All three objectives are assessed.",
+        "transfer": "The badges context asks for a method choice and the corrected total 600; the old false '3 below 400' shortcut is gone.",
+        "retrieval": "Three spaced items; x3 correctly carries twice in 276 + 158.",
+        "stageAppropriateness": "The concrete turnstile/stadium context and column language fit KS2-KS3.",
+        "accessibility": "Declares screen-reader, dyslexia and motor alternatives, including an announced carry and a carry button; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; the teaching and practice are self-contained."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Transfer t1 said 198 and 197 were 3 below 400 in total; they are 5 below.",
+          "resolved": true,
+          "evidence": "t1 now rounds 198 and 197 to 200, gets 605, subtracts 2 and 3 to get 600, and states the adjustment direction correctly. The arithmetic checks."
+        },
+        {
+          "failure": "Addition facts and counting were assumed but only place-value was declared and checked.",
+          "resolved": true,
+          "evidence": "d3 probes 7 + 5 and 8 + 7 and gives a counters/ten-frame bridge; the introduction names both assumed skills."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "Carrying is taught as an exchange of ten ones for one ten, with a clear base-ten picture.",
+        "The 612 misconception and the lost-carry misconception are both diagnosed with specific reasoning."
+      ],
+      "defects": [
+        "No assistive-technology or classroom test is recorded.",
+        "The lesson still relies on the learner being able to use counters for the bridge if facts are missing."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The exchange and the 47 + 25 counterexample give a beginner a real reason for carrying. A learner without 7 + 5 is now given a concrete bridge; the corrected 600 transfer no longer teaches a false shortcut.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "subtraction",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS2-KS3 learner who knows place value and addition and is learning a written subtraction method.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 63 - 28 = 35, 300 - 47 = 253, 81 - 46 = 35, 147 - 89 = 58, 500 - 268 = 232, 400 - 86 = 314, 74 - 58 = 16 and 402 - 158 = 244; all stated answers are correct.",
+        "objectives": "Three measurable objectives: exchange in a written subtraction, choose between taking away and finding the difference, and check by adding back and estimating.",
+        "prerequisites": "Place-value and addition are now both declared. d3 probes 35 + 28 = 63 and gives a counters or column route if the addition is missing. The introduction names the addition check as an assumed skill.",
+        "explanation": "The opening now distinguishes 'how many are not blue' (63 - 23 = 40) from 'how many more red than blue' (40 - 23 = 17) and says they are different subtractions. The exchange explanation remains strong.",
+        "depth": "Connects subtraction as removal, as gap, as inverse of addition, with decomposition and estimation.",
+        "workedExamples": "w1 handles the empty tens column with two exchanges; w2 explains the exchange and checks by adding back, with a reason for each move.",
+        "guidedPractice": "p1-p3 cover exchanging, estimation and an addition check, with specific feedback.",
+        "independentPractice": "a1 is a new sum (400 - 86), a2 explains the reversed-column error, a3 chooses 74 - 58 for a comparison, and a4 rejects 444 as larger than the start before giving 244. The items are independent and cover the objectives.",
+        "feedback": "'Twelve ones minus seven is five, and four tens minus three is one' names the exact exchange and result.",
+        "misconceptions": "m1 teaches reversing digits in a column; m2 teaches an answer larger than the start; both explain why the error changes the meaning.",
+        "assessmentAlignment": "a1 tests exchange, a2 tests the error explanation, a3 tests the difference reading, and a4 tests estimation and impossibility. All three objectives are assessed.",
+        "transfer": "t1 uses a journey and asks why counting on equals taking away; the 58 km answer and the gap reasoning are correct.",
+        "retrieval": "Three spaced items; x3 uses 500 - 268 and describes both exchanges.",
+        "stageAppropriateness": "The jar/marbles context and column layout fit KS2-KS3.",
+        "accessibility": "Declares screen-reader, dyslexia and colour-vision alternatives, including before/after values for an exchange; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The introduction said the red/blue questions used the same two numbers and the same calculation.",
+          "resolved": true,
+          "evidence": "The hook now computes 63 - 23 = 40 and 40 - 23 = 17 and explicitly says these are different subtractions. The confusion is removed."
+        },
+        {
+          "failure": "Addition was assumed for every check but was neither declared nor checked.",
+          "resolved": true,
+          "evidence": "Addition is declared, d3 probes 35 + 28, and the expected answer gives a route to rebuild it."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The two-exchange example 300 - 47 is explicit and correct.",
+        "The reversal misconception and the addition check are taught with reasons."
+      ],
+      "defects": [
+        "No assistive-technology or classroom test is recorded.",
+        "The bridge for a learner who cannot add 35 + 28 still depends on counters or a written sum."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The exchange is clear and the 300 - 47 example teaches the hard case. The opening now separates the two subtractions, so a novice can tell which numbers the 'how many more' question uses; the addition check has a named route if it is missing.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "multiplication",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS2-KS3 learner who knows place value and addition and is learning multiplication as equal groups.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 23 x 4 = 92, 23 x 14 = 322, 34 x 12 = 408, 0.5 x 0.5 = 0.25, 68 x 7 = 476, 36 x 17 = 612 and 27 x 43 = 1,161; all correct. r3 no longer claims four equal drawn jumps: it explicitly says the grouped notation is four twenties plus four threes.",
+        "objectives": "Three measurable objectives: split a two-digit product, use partial products with the tens row shifted, and predict when a product is smaller.",
+        "prerequisites": "Place-value and addition are declared. d3 probes 7 x 8 and 230 + 92 and gives a five-eights-plus-two-eights or column-addition route; d4 probes the 20 + 3 split. The introduction names times tables and column addition as assumed.",
+        "explanation": "'The second row is multiplied by the tens digit, so every digit in it is ten times larger' explains the shift as place value, not a layout rule.",
+        "depth": "Connects equal groups, rectangle area, place-value splitting, partial products and the size effect of a multiplier below one.",
+        "workedExamples": "w1 splits 23 into 20 + 3 and explains the carry; w2 explains why 23 x 10 is 230 and why the second row shifts.",
+        "guidedPractice": "p1-p3 cover a two-digit product, the shifted row, and a size prediction without calculating.",
+        "independentPractice": "a1 is a new product (36 x 17), a2 explains the missing shift, a3 predicts the size of 0.6 x 0.8, and a4 is an unfamiliar product (27 x 43). The set is independent and covers all objectives.",
+        "feedback": "'The 1 in 12 is worth ten, so 34 times it is 340, not 34' names the exact place-value error.",
+        "misconceptions": "m1 teaches the missing shift with 23 x 14 = 115; m2 teaches 'multiplication always grows' with 0.5 x 0.5; both explain why the belief fails.",
+        "assessmentAlignment": "a1 tests the two-digit method, a2 the shift, a3 the size prediction and a4 an unfamiliar product. All three objectives are assessed.",
+        "transfer": "t1 asks whether 400 tiles cover a 12 x 34 floor; the 408 answer and the 'eight short' decision are correct.",
+        "retrieval": "Three spaced items; x3 uses 18 x 24 = 432 and asks for both partial products.",
+        "stageAppropriateness": "The chair-array and tiling contexts fit KS2-KS3.",
+        "accessibility": "Declares screen-reader, dyslexia and motor alternatives, including labelled partial products; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Addition facts and times tables were assumed but only place-value was checked.",
+          "resolved": true,
+          "evidence": "d3/d4 now probe 7 x 8, 230 + 92 and 20 + 3, and give explicit routes to build each fact. The introduction names both assumed skills."
+        },
+        {
+          "failure": "r3 drew grouped jumps while the caption called them four equal jumps of 23.",
+          "resolved": true,
+          "evidence": "The caption now states that the grouped jumps are not four jumps of 23 drawn to scale, and labels them as four twenties plus four threes."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The area model and the shifted partial product are connected explicitly.",
+        "The 'multiplying can make a number smaller' misconception is taught with 0.5 x 0.5."
+      ],
+      "defects": [
+        "r3 remains a grouped notation rather than a true scaled number line; it is honest but weaker as a visual.",
+        "No assistive-technology or classroom test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The rectangle and the 230/92 partial products make the method understandable. A learner without times tables or 230 + 92 now meets a named bridge, and the r3 caption no longer describes jumps the picture does not draw.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "division",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS2-KS3 learner who knows place value and multiplication and is learning sharing and grouping.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 156 / 4 = 39, 47 / 0.5 = 94, 96 / 8 = 12, 13 / 4 = 3.25, 84 / 7 = 12, 1,250 / 25 = 50, 252 / 7 = 36, 36 / 0.5 = 72 and 263 / 6 = 43 remainder 5; all correct. r3 now draws 0, 39, 78, 117, 156, four equal jumps of 39.",
+        "objectives": "Three measurable objectives: carry a remainder in a written division, distinguish sharing from grouping, and predict/check a quotient.",
+        "prerequisites": "Place-value, multiplication and subtraction are declared. d3 probes 4 x 39 and d4 probes 15 - 12, each with a concrete or split route. The introduction names both assumptions.",
+        "explanation": "'The remainder carried from one column is not discarded: it is converted into ten of the next column down' explains the method as place value rather than a procedure.",
+        "depth": "Connects sharing, grouping, place-value exchange, the inverse relationship and the effect of a divisor below one.",
+        "workedExamples": "w1 explains each column share and remainder; w2 explains 47 / 0.5 as a grouping question and checks 94 x 0.5 = 47.",
+        "guidedPractice": "p1-p3 cover a two-digit division, a sharing remainder and a size prediction, with specific feedback.",
+        "independentPractice": "a1 is 252 / 7, a2 explains why 36 / 0.5 = 72, a3 distinguishes sharing from grouping with a remainder, and a4 is a non-exact division 263 / 6 = 43 r5. The set is independent and covers all objectives.",
+        "feedback": "'Nine tens shared into eight gives one ten each and one ten left, which is sixteen ones' names the carried remainder.",
+        "misconceptions": "m1 teaches 'division always makes smaller'; m2 teaches dropping a remainder or writing 3.1; both explain why the belief fails.",
+        "assessmentAlignment": "a1 tests the written method, a2 the size effect, a3 the sharing/grouping distinction and a4 a non-exact quotient. All three objectives are assessed.",
+        "transfer": "t1 asks whether 1,250 sheets answer a booklet question or a year-group sharing question; both quotients and the meaning of a remainder are correct.",
+        "retrieval": "Three spaced items; x3 asks for 42 full boxes and interprets the 5-book remainder.",
+        "stageAppropriateness": "The coach/minibus and sweet-sharing contexts fit KS2-KS3.",
+        "accessibility": "Declares screen-reader, dyslexia and motor alternatives, including separate quotient and remainder entry; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "r3 claimed four jumps of 39 but drew 40, 40, 40 and 36.",
+          "resolved": true,
+          "evidence": "r3 now draws 0 -> 39 -> 78 -> 117 -> 156, and the caption says each jump is one group of 39."
+        },
+        {
+          "failure": "Multiplication facts and subtraction were assumed but not declared or checked.",
+          "resolved": true,
+          "evidence": "Multiplication and subtraction are declared; d3 probes 4 x 39 with a split route and d4 probes 15 - 12 with counters."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The remainder-as-tens explanation is clear and correct.",
+        "Sharing and grouping are distinguished with the same numbers and different meanings."
+      ],
+      "defects": [
+        "The t1 wording 'which question can the paper not answer twice' is awkward, though the mathematical answer is correct.",
+        "No assistive-technology or classroom test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The long-division explanation and the remainder-as-tens move are strong. The number-line picture now shows four actual 39s, and a learner without multiplication or subtraction has a named route back.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "negatives",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE learner who knows place value, simple fractions and fraction addition, and is learning signed numbers.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked -6 + 9 = 3, 3 - (-6) = 9, -9 < -4 < 0 < 2, (-2) x (-3) = 6, -2/3 + 1/4 = -5/12, -3/4 / 2/5 = -15/8 and -3/4 < -2/3. The new a7 check 9 + (-6) = 3 is correct, and the new a6 order is correct.",
+        "objectives": "Four measurable objectives: order a mixed set on the line, subtract a negative with direction reasoning, decide the sign of a product/quotient, and operate on negative fractions.",
+        "prerequisites": "Place value, fractions and fraction-ops are declared. n1-n4 check digit value, distance from zero, fraction comparison and fraction addition, and each route names the prerequisite lesson. This covers the arithmetic the lesson uses.",
+        "explanation": "The car-park position model, debt interpretation and fixed-second-factor pattern explain why the sign rules work. The fraction section reads a negative fraction as a position and derives operations from the common denominator.",
+        "depth": "Connects ordering, signed moves, repeated direction reversal and negative fractions as positions, so the rules are rebuildable rather than memorised.",
+        "workedExamples": "w1 explains undoing a leftward move; w2 continues the pattern through (-1) x (-3) = 3 and (-2) x (-3) = 6; w3-w5 justify fraction addition, division and comparison. Every move has a reason.",
+        "guidedPractice": "p1-p6 cover ordering, subtracting a negative, a signed product, ordering negative fractions, adding fractions and multiplying fractions. Hints move one step and feedback names the likely slip.",
+        "independentPractice": "a1-a7 now include signed addition, product sign, fraction addition, fraction division, fraction comparison, mixed-set ordering and a constructed subtraction with a direction explanation and a check. The set is substantial and independent.",
+        "feedback": "Feedback is subject-specific, for example 'Three with a move of six to the left removed travels six to the right instead, arriving at nine'. a7 marking names the direction change and the check.",
+        "misconceptions": "m1 ordering by digits, m2 subtracting a negative always reduces, m3 adding tops and bottoms, m4 dividing by a fraction without the reciprocal. Each gives the wrong belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "The previously missing objectives are now scored: a6 orders -4, 2, -9 and 0, and a7 evaluates 3 - (-6), explains the direction and checks 9 + (-6) = 3. a2 and a4 test the sign rules, and a3/a5 test negative fractions. All four objectives have scored evidence.",
+        "transfer": "t1 uses a mountain temperature and a pupil's 7 - 3 error; t2 uses a submarine and negative fractions. Both require a signed reading rather than a repeated calculation.",
+        "retrieval": "Five spaced items cover subtracting a negative, product sign and negative fractions at next-day, week-later and month-later intervals.",
+        "stageAppropriateness": "The car-park and debt contexts fit KS3; the negative-fraction objectives stretch to GCSE appropriately. The two-sitting plan is explicit.",
+        "accessibility": "Screen-reader, dyslexia and motor alternatives are declared, including direction-based announcements and typed signed numbers. No assistive-technology test is recorded, so this is not a tested claim.",
+        "teacherUsability": "Objectives, diagnostic answers, worked answers and misconceptions are usable. No classroom test or recorded teacher review exists; the generated teacher guide is not learner evidence.",
+        "offline": "All teaching, figures, practice and assessment are local. No external link is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment alignment: the scored assessment did not test objective 1 (ordering a mixed set) or objective 2 (subtracting a negative).",
+          "resolved": true,
+          "evidence": "a6 is a scored ordering item for -4, 2, -9, 0; a7 is a scored constructed subtraction of a negative with direction reasoning and an addition check. Both are distinct from the guided items p1 and p2."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The position/debt model makes every sign rule derivable from one picture.",
+        "a6 and a7 close the assessment gap with independent items, not reworded guided practice.",
+        "The corrected w2 pattern now derives (-2) x (-3) = 6 line by line."
+      ],
+      "defects": [
+        "No assistive-technology test or classroom test is recorded.",
+        "The lesson is long and needs the stated two-sitting split."
+      ],
+      "requiredFixes": [
+        "Test the screen-reader and signed-number entry route before claiming accessibility.",
+        "Record a qualified teacher's review of the full lesson."
+      ],
+      "noviceWalkthrough": "A beginner can start at the car-park floor, read left to right on the line, and follow the debt model to 5 - (-3) = 8. The fixed-factor pattern now reaches 6 without a jump. In assessment, a6 asks for an order and a7 asks for a subtraction with a reason and a check, so the learner must use the two ideas that were previously only practised.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "fractions",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS2-KS3 learner who knows division and multiplication and is beginning fractions.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 3/4 = 6/8, 3/8 < 2/5 (15/40 < 16/40), 2/3 = 8/12, 3/5 < 5/8 (24/40 < 25/40), 7/12 = 49/84 > 4/7 = 48/84, 1/2 + 1/2 = 1 and 5/8 is between 1/2 and 1. The corrected x1 now says seven twelfths is larger, with the correct eighty-fourths.",
+        "objectives": "Three measurable objectives: compare by piece size, write an equivalent fraction with a reason, and place a fraction on the number line.",
+        "prerequisites": "Division and multiplication are declared. d3 probes 3 x 4 and 2 x 4 and gives an equal-groups route for making equivalent fractions. The introduction names multiplication as assumed.",
+        "explanation": "The bottom-number-as-size and top-number-as-count explanation is sustained and answers the common '8 is bigger than 4' error before it appears.",
+        "depth": "Connects fractions, equivalence, comparison, number-line position and decimal/percentage notation.",
+        "workedExamples": "w1 converts to fortieths and compares; w2 subtracts 9/12 from 10/12 and explains the difference in twelfths.",
+        "guidedPractice": "p1-p3 cover comparison, equivalence and ordering three fractions, with common-denominator hints.",
+        "independentPractice": "a1-a5 cover comparison, the 1/2 + 1/2 error, a shaded bar diagram, equivalence and a number-line placement. The set is substantial and no longer omits objective 3.",
+        "feedback": "Guided feedback is specific, and the corrected x1 no longer tells a learner who says seven twelfths is larger that they are wrong.",
+        "misconceptions": "m1 denominator size, m2 comparing tops, m3 adding tops and bottoms; each gives the wrong belief, why it fails and a contrast.",
+        "assessmentAlignment": "a1 tests comparison, a2 tests the added-denominator error, a3 tests the bar model, a4 tests equivalence and a5 tests number-line position. All three objectives are assessed.",
+        "transfer": "t1 compares 3/5 of Class A with 5/8 of Class B and asks for a method; the 25/40 versus 24/40 conclusion is correct.",
+        "retrieval": "x1 is now correct: 7/12 = 49/84 and 4/7 = 48/84, so seven twelfths is larger. x2 and x3 are correct.",
+        "stageAppropriateness": "Pizza/bar models and short fraction sentences fit KS2-KS3.",
+        "accessibility": "Declares screen-reader, dyslexia, motor and colour-vision alternatives, including spoken fractions and patterned shading; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Retrieval x1 claimed four sevenths was larger than seven twelfths; 7/12 = 49/84 and 4/7 = 48/84.",
+          "resolved": true,
+          "evidence": "x1 now states seven twelfths is larger and prints the correct eighty-fourths; the answer is consistent with the common-denominator method."
+        },
+        {
+          "failure": "Equivalent fractions required multiplication, but only division was declared and checked.",
+          "resolved": true,
+          "evidence": "Multiplication is declared, d3 probes 3 x 4 and 2 x 4, and the expected answer gives an equal-groups route."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The denominator-as-piece-size explanation is clear and directly addresses the common error.",
+        "The bar model and number line connect equivalence to a visual amount rather than a rule."
+      ],
+      "defects": [
+        "No assistive-technology or classroom test is recorded.",
+        "The lesson remains long for one sitting, though the separate fraction-ops lesson takes the operations next."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The bar and number-line explanation teaches a beginner why 1/8 is smaller than 1/4. The earlier false retrieval answer is corrected, and a learner without multiplication facts now meets a named equal-groups bridge before equivalent fractions.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "fraction-ops",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "A KS2-KS3 learner who knows what a fraction is and is learning the four operations.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 1/3 + 1/4 = 7/12, 2/3 / 1/6 = 4, 3 1/3 + 2 1/2 = 5 5/6, 4 1/5 - 2 3/4 = 1 9/20, 3 3/4 / 2/3 = 5 5/8, 2 1/3 x 3/4 = 1 3/4, 2/3 x 3/5 = 2/5 and 3/2 x 8/3 = 4; all correct.",
+        "objectives": "Objective 2 now states the condition: a product of two positive proper fractions is smaller than either factor, while a factor above one can make the product larger. The other three objectives remain measurable and accurate.",
+        "prerequisites": "Fractions is declared and checked with f1/f2; this is a genuine prerequisite route to the named lesson.",
+        "explanation": "The common-denominator and 'how many fit' explanations remain strong. The multiplication-size rule is now correctly qualified and reconciled with the 3/2 x 8/3 = 4 example.",
+        "depth": "Covers the four operations, improper/mixed numbers and the size effects of multiplication and division; deep for the stage.",
+        "workedExamples": "w4 is new: it classifies 2/3 x 3/5 as a proper-fraction product and 3/2 x 8/3 as one with a factor above one, computes both, and states the conditional rule. The earlier contradiction is gone.",
+        "guidedPractice": "p1-p4 cover addition, multiplication, division and mixed-number multiplication, with specific hints and feedback.",
+        "independentPractice": "a1-a5 cover addition, the added-denominator error, subtraction of mixed numbers, division of a mixed number by a fraction, and multiplication of a mixed number. The set is substantial.",
+        "feedback": "'If you wrote three twentieths, only the bottom changed — that makes the fraction five times smaller' is specific and corrective.",
+        "misconceptions": "m1 adding tops and bottoms, m2 dividing tops and bottoms, m3 multiplying mixed parts separately; each explains why the error fails and gives a contrast.",
+        "assessmentAlignment": "a1 tests addition, a2 tests the addition error, a3 tests mixed subtraction, a4 tests division by a fraction, and a5 tests mixed multiplication. All four objectives are assessed.",
+        "transfer": "t1 contrasts 4 x 2/3 with 4 / 2/3 and asks which operation the loaf question uses; the 6-loaf answer is correct.",
+        "retrieval": "Four spaced items; x4 uses 3 2/5 x 5/17 = 1 and exposes the common factor.",
+        "stageAppropriateness": "Recipe and baker contexts fit KS2-KS3; mixed numbers and division by a fraction are appropriately stretched.",
+        "accessibility": "Declares screen-reader, dyslexia and motor alternatives, including spoken fractions and separate numerator/denominator entry; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The lesson said multiplying fractions always gives an answer smaller than either factor, while its own 1 1/2 x 2 2/3 = 4 example is larger than both.",
+          "resolved": true,
+          "evidence": "The objective, explanation, summary, m3 and new w4 now state the condition: a product of two positive proper fractions is smaller than either, but a factor above one can make the product larger. The 3/2 x 8/3 = 4 case is explicitly reconciled."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The common-denominator and 'how many fit' explanations give the operations real meaning.",
+        "The mixed-number assessment items are substantial and well marked.",
+        "w4 now teaches the size rule as a conditional relationship rather than a slogan."
+      ],
+      "defects": [
+        "No assistive-technology or classroom test is recorded.",
+        "The lesson is long; the page does not split it into two sittings."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "A learner follows the proper-fraction examples and understands 'of a part'. The earlier conflict at 1 1/2 x 2 2/3 = 4 is now resolved by w4, which compares a proper-fraction product with an improper-fraction product and states when each size result applies.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "factors-primes",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "A KS2-KS3 learner who knows multiplication and division and is learning factors, primes, HCF and LCM.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 36 = 2^2 x 3^2, HCF(24, 36) = 12, LCM(24, 36) = 72, HCF x LCM = 864, 60 = 2^2 x 3 x 5, HCF(18, 30) = 6, LCM(18, 30) = 90, 15/20 LCM = 60 and 60/120/180 as the first three common multiples; all correct. t2 now correctly says 08:35 is not a departure and the buses have made two and one journeys.",
+        "objectives": "Four measurable objectives: factor/multiple and factor pairs, prime factorisation, HCF/LCM from primes, and uniqueness of prime factorisation.",
+        "prerequisites": "Multiplication and division are declared and checked with 7 x 8 = 56 and 56 / 7 = 8; the page links to both.",
+        "explanation": "The factor/multiple direction, the factor tree and the HCF/LCM prime powers are explained as consequences of multiplication, not lists to memorise.",
+        "depth": "Covers factor pairs, primes, factor trees, index notation, HCF/LCM and the uniqueness argument; strong for the stage.",
+        "workedExamples": "w1 factorises 36, w2 derives HCF/LCM from primes and checks the product, w3 applies LCM to two bells with a correct 10:12 answer.",
+        "guidedPractice": "p1-p4 cover factor pairs, prime factorisation, HCF/LCM and a packing context, with specific feedback.",
+        "independentPractice": "a1-a8 cover prime factors, index form, factor/multiple choice, common factors, HCF/LCM, prime-factor HCF/LCM, uniqueness and rejecting 35 as a common multiple. The set is substantial.",
+        "feedback": "'6 is a common factor but not the greatest, so it does not use the largest possible pack' names the exact distinction.",
+        "misconceptions": "m1 1 is prime, m2 multiple/factor reversal, m3 HCF 6 instead of 12, m4 LCM 864 instead of 72; each explains why the belief fails.",
+        "assessmentAlignment": "a1/a2 test prime factorisation, a3 factor versus multiple, a4 common factors, a5 HCF/LCM, a6 prime-factor HCF/LCM, a7 uniqueness, and a8 rejects 35 and lists common multiples. All four objectives are assessed.",
+        "transfer": "t1 packs 48 red and 60 blue pens with HCF 12 and 9 boxes, correct. t2 gives 09:00 and now correctly explains why 08:35 is not a departure: at 08:35 neither bus leaves, and the schedules have not met.",
+        "retrieval": "Three spaced items; x3 checks HCF x LCM = 16 x 24 with 8 x 48 = 384.",
+        "stageAppropriateness": "Factors and primes fit KS2-KS3, but the uniqueness objective is still a sketch of the fundamental theorem and needs teacher support at this stage; it is honestly labelled by the depth of the argument rather than presented as a full proof.",
+        "accessibility": "Declares screen-reader, dyslexia and motor alternatives, including factor trees as multiplication lines and both index/word forms; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "t2 said 15 + 20 = 35 was when each bus had made one more journey; at 08:35 neither bus departs.",
+          "resolved": true,
+          "evidence": "t2 now states that 08:35 is not a departure at all, that the buses have made two and one journeys respectively, and that 35 is the sum of one interval from each schedule. a8 adds a scored rejection of 35 and the first three common multiples."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The HCF/LCM method is derived from prime factors and checked with the product identity.",
+        "The 1-is-prime, factor/multiple reversal, HCF and LCM misconceptions are all specific.",
+        "The corrected bus transfer now models two independent schedules rather than adding intervals."
+      ],
+      "defects": [
+        "No assistive-technology or classroom test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The factor tree and HCF/LCM sequence is clear, and the 24/36 example is fully checked. The corrected t2 now explains why 35 is not a common multiple, and a8 gives the learner a scored chance to make that distinction rather than only read it.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "decimals",
+      "subject": "maths",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE learner who knows place value and fractions and is learning decimal notation and recurring decimals.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 0.3 = 3/10, 0.07 = 7/100, 0.09 < 0.1, 0.3 x 0.2 = 0.06, 0.4 x 0.3 = 0.12, 5/12 = 0.41666..., 0.41666... = 5/12, 0.272727... = 3/11, 0.999... = 1 and the terminating/recurring denominator rule; all stated mathematics is correct.",
+        "objectives": "Four measurable objectives: read/compare decimals, convert to fractions, multiply decimals, and convert recurring decimals/decide termination.",
+        "prerequisites": "Place-value, fractions and division are declared. d3 probes 3/10 and 0.25 with a route to the named lessons; d4 probes 5 / 12 and gives a long-division route. The introduction names both assumptions.",
+        "explanation": "The point-as-column-boundary, trailing/inner zero distinction and recurring-block argument are clear and connected.",
+        "depth": "Covers decimal place value, comparison, multiplication, termination and recurring-to-fraction conversion, including 0.999... = 1.",
+        "workedExamples": "w1 compares 0.09/0.1 by columns; w2 multiplies 0.4 x 0.3 and checks the size; w3 and w4 derive 5/12 both ways with every step explained.",
+        "guidedPractice": "p1-p5 cover digit value, comparison, multiplication, 1/6 and 0.444...; hints and feedback are specific.",
+        "independentPractice": "a1-a8 cover multiplication, comparison, recurring-to-fraction, fraction-to-recurring, termination, 0.999..., a mixed recurring decimal, and decimal-to-fraction conversion. The set is substantial.",
+        "feedback": "'The 7 is not worth seven tenths. The tenths column holds the 2' names the exact column error.",
+        "misconceptions": "m1 digit-string comparison, m2 multiplication always grows, m3 0.999... < 1, m4 recurring means irrational; each explains why the belief fails.",
+        "assessmentAlignment": "a1 tests multiplication, a2 comparison, a3 recurring-to-fraction, a4 fraction-to-recurring, a5 termination, a6 0.999..., a7 a mixed recurring decimal, and a8 both directions of decimal/fraction conversion. Objective 2 now has a scored item and a4's accepted forms all show the recurrence.",
+        "transfer": "t1 uses medicine labels for 0.5 versus 0.45; t2 explains why three 1/3 shares shown as 0.33 do not lose a penny; both require the notation and rounding distinction.",
+        "retrieval": "Five spaced items cover comparison, multiplication, 0.305/0.35, 0.363636... and terminating/recurring denominators.",
+        "stageAppropriateness": "Decimal columns and recurring notation fit KS3-GCSE; the 0.999... proof is appropriately stretchy.",
+        "accessibility": "Declares screen-reader, dyslexia and motor alternatives, including column-by-column announcements and pre-placed points; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Fractions and division were unacknowledged prerequisites; only place-value was declared and checked.",
+          "resolved": true,
+          "evidence": "fractions and division are declared; d3 probes fraction/decimal conversion and d4 probes 5 / 12, each with a route to the named lesson."
+        },
+        {
+          "failure": "Objective 2 (decimal to fraction) had no assessment item, and a4 accepted truncated forms that did not show the repeating part.",
+          "resolved": true,
+          "evidence": "a8 asks for 0.07 as a fraction and 3/10 as a decimal. a4's accepted answers all include an ellipsis or a recurrence label, so a truncated decimal alone no longer passes."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The recurring-decimal algebra is derived twice, in both directions, with clear reasons.",
+        "The 0.999... = 1 and denominator-prime-factor explanations are unusually complete."
+      ],
+      "defects": [
+        "The lesson is long and has no suggested two-sitting split.",
+        "No assistive-technology or classroom test is recorded."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The column explanation and the two-way 5/12 derivation teach a beginner why the point moves and why the decimal recurs. A learner without fractions or division now meets a named route, and a8 closes the conversion objective that was previously unassessed.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "percentages",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "A KS2-KS4 learner who knows fractions and decimals and is learning percentage change.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 15% of 40 = 6, 30% of 80 = 24, 250 x 1.12 = 280, 36 / 0.75 = 48, 68 / 0.85 = 80, 48 / 0.8 = 60, 40 x 1.2 x 0.8 = 38.40, 0.85 x 0.9 = 0.765 and 12.5% of 80 = 10; all correct.",
+        "objectives": "Three measurable objectives: convert between forms, find a percentage of an amount, and apply/reverse a change with a multiplier.",
+        "prerequisites": "Fractions and decimals are declared and checked with pc1/pc2, and the page links to both.",
+        "explanation": "The fixed hundred-part, multiplier and reverse-by-division explanations are clear and connected.",
+        "depth": "Covers conversion, percentage-of-amount, successive changes and reverse percentages; good depth for the stage.",
+        "workedExamples": "w1 finds 15% of 40 by multiplier and chunks; w2 reverses a 20% discount with a check; w3 now converts 85% to a decimal and a simplified fraction and explains why the value is unchanged.",
+        "guidedPractice": "p1-p3 cover 30% of 80, a 12% increase and a reverse 25% discount, with specific feedback.",
+        "independentPractice": "a1 finds 18% of 50, a2 explains successive rise/fall, a3 converts 85% to 0.85 and 17/20, and a4 reverses a 15% discount from £68. The set now covers all objectives independently.",
+        "feedback": "'A quarter off leaves three quarters, so £36 is seventy-five per cent of the original' is specific and corrective.",
+        "misconceptions": "m1 adding 20% of the discounted price; m2 equal rise/fall; both explain why the percentage is applied to the wrong whole.",
+        "assessmentAlignment": "a1 tests percentage-of-amount, a2 successive change, a3 conversion, and a4 reverse percentage. All three objectives are assessed.",
+        "transfer": "t1 compares 15% then 10% with a single 25%; the 0.765 versus 0.75 conclusion is correct.",
+        "retrieval": "Three spaced items cover conversion, 12.5% and a 15% increase.",
+        "stageAppropriateness": "Discounts and prices fit KS2-KS4; reverse percentages are appropriately stretchy.",
+        "accessibility": "Declares screen-reader, dyslexia and motor alternatives, including naming the whole and pre-supplied units; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The assessment did not test conversion between fractions, decimals and percentages, or reverse percentages, although both were stated objectives.",
+          "resolved": true,
+          "evidence": "a3 adds 85% = 0.85 = 17/20; a4 adds a reverse 15% discount from £68 to £80. w3 also teaches the conversion explicitly."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The multiplier model makes successive and reverse changes one idea rather than separate rules.",
+        "The equal-rise-and-fall misconception is explained with the different wholes."
+      ],
+      "defects": [
+        "No assistive-technology or classroom test is recorded.",
+        "The independent set is now complete but still only four items for three objectives."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The percentage-as-share and multiplier explanations are followable. The conversion and reverse-change objectives now have both teaching and scored items, so a learner cannot pass the lesson while avoiding two of its three stated skills.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "ratio",
+      "subject": "maths",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows fractions, division and multiplication and is learning ratio notation and sharing.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 18 : 24 = 3 : 4, 84 / 7 = 12 and 5 x 12 = 60, 2 x 12 = 24, 45 / 9 = 5 and 4 x 5 = 20, 5 x 5 = 25, 1.5 m : 50 cm = 150 : 50 = 3 : 1, 72 / 9 = 8 and 5 x 8 = 40, 4 x 8 = 32, 1.2 x 5/2 = 3 and 4 x 2/5 = 1.6; all correct.",
+        "objectives": "Three measurable objectives: interpret a ratio as parts of a whole, simplify/form an equivalent ratio, and divide a quantity in a ratio including different units.",
+        "prerequisites": "Fractions, division and multiplication are declared. d1/d2 probe the fraction-of-a-whole idea, d3 probes 84 / 7, and d4 probes 5 x 12, each with a route to the named lesson.",
+        "explanation": "The part-to-part versus part-to-whole distinction, the scaling rule and the bar model are explained as one structure rather than three procedures.",
+        "depth": "Covers ratio notation, equivalence, simplifying, sharing, different units and limiting quantities; strong for the stage.",
+        "workedExamples": "w1 simplifies and converts to fractions of the whole; w2 shares £84 in 5 : 2 and checks the reconstruction; w3 converts metres and centimetres before simplifying.",
+        "guidedPractice": "p1-p3 cover simplifying, sharing and a recipe context, with specific feedback.",
+        "independentPractice": "a1 simplifies, a2 explains the 3/2 error, a3 shares 72 in 5 : 4, a4 simplifies 1.5 m : 50 cm, and a5 solves a limiting-reagent-style paint problem. The set is independent and covers all objectives.",
+        "feedback": "Feedback names the wrong whole and the correct sum of parts, for example 'Dividing 45 by four or by five would use one share as though it were the whole'.",
+        "misconceptions": "m1 part-to-part versus part-to-whole, m2 adding rather than scaling, m3 simplifying different units; each explains why the belief fails and gives a contrast.",
+        "assessmentAlignment": "a1 tests simplifying, a2 tests the whole, a3 tests sharing, a4 tests different units, and a5 tests scaling from a part. All three objectives are assessed.",
+        "transfer": "t1 uses a concrete mix with a limiting ingredient; the 600 kg sand, 150 kg left and 187.5 kg cement are correct, and the ratio is kept fixed.",
+        "retrieval": "Three spaced items cover simplifying, sharing and finding shares from a whole.",
+        "stageAppropriateness": "The squash, recipe and paint contexts fit KS3-GCSE Foundation; the limiting-quantity task is appropriately stretchy.",
+        "accessibility": "Declares screen-reader, dyslexia, motor and colour-vision alternatives, including ratios read as words and a labelled bar model; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson supplies objectives, diagnostic answers, worked answers and misconceptions; no classroom test is recorded.",
+        "offline": "No external dependency; all teaching is local."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Division and multiplication were assumed but not declared or checked.",
+          "resolved": true,
+          "evidence": "Both are declared; d3 probes 84 / 7 and d4 probes 5 x 12, and each expected answer gives a concrete or split route. The introduction names them."
+        },
+        {
+          "failure": "The assessment did not test the 'whole' objective or the different-units objective.",
+          "resolved": true,
+          "evidence": "a2 tests the 3/2 whole error; a4 tests 1.5 m : 50 cm; a5 tests scaling from a part. All three objectives now have a scored item."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The part-to-part versus part-to-whole distinction is taught before any sharing procedure.",
+        "The bar model and the unit conversion share one structure, so the lesson is not a list of ratio tricks."
+      ],
+      "defects": [
+        "No assistive-technology or classroom test is recorded.",
+        "The limiting-quantity item in a5 is demanding for the declared Foundation stage; it is a transfer task rather than a first teaching example."
+      ],
+      "requiredFixes": [],
+      "noviceWalkthrough": "The squash hook makes the wrong whole visible, and the bar model keeps the parts concrete. The learner practises simplifying, sharing and unit conversion before meeting the limiting-quantity transfer, and every objective has a scored item.",
+      "status": "ready-for-qualified-educator-review"
+    }
+  ]
+}

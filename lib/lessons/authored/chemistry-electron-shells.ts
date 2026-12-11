@@ -215,7 +215,7 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
       id: "m3",
       belief: "The group number is the number of electron shells.",
       whyItFails:
-        "The period is the number of occupied shells, because rows correspond to shells being filled. The group is the number of outer-shell electrons, because columns correspond to the outer-shell count. Confusing them swaps a row for a column.",
+        "The period is the number of occupied shells, because rows correspond to shells being filled. For groups 1, 2, 6 and 7, the group number is the outer-shell electron count; group 0 is the full-shell exception. Confusing group and period swaps a column for a row.",
       correction:
         "Read down for shells and across for outer electrons. Sodium has three shells and one outer electron, so it is period 3, group 1.",
       contrast: {
@@ -308,6 +308,35 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
       ],
       check: { accepted: ["3+", "+3", "al3+", "al 3+"] },
     },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "Aluminium forms Al³⁺ ions and chlorine forms Cl⁻ ions. Derive the formula of aluminium chloride from charge balance.",
+      modelAnswer: "AlCl₃",
+      marking: [
+        "Uses one Al³⁺ ion and three Cl⁻ ions.",
+        "Checks that the total positive charge, 3+, equals the total negative charge, 3 × 1− = 3−.",
+        "Writes the simplest whole-number ratio as AlCl₃.",
+      ],
+      check: {
+        accepted: ["AlCl₃", "AlCl3", "alcl3"],
+      },
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "An element has the configuration 2,8,2. State its group and period, and predict the charge on its ion. Explain each answer from the configuration.",
+      modelAnswer:
+        "The element is in group 2 and period 3. It has two electrons in its outer shell, so it is in group 2; it has three occupied shells, so it is in period 3. It will lose its two outer electrons to reach a full shell below, leaving 12 protons and 10 electrons, so its ion has a charge of 2+. The element is magnesium, and the ion is Mg²⁺.",
+      marking: [
+        "States group 2 from the two outer-shell electrons.",
+        "States period 3 from the three occupied shells.",
+        "Predicts a 2+ charge because two electrons are lost.",
+        "Explains the charge from the proton/electron imbalance rather than from the group number alone.",
+      ],
+    },
   ],
 
   transfer: [
@@ -353,7 +382,7 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
 
   summary: [
     "Electrons fill shells in the order 2, 8, 8, 2 for the first 20 elements; the configuration is the list of electrons per shell.",
-    "The period is the number of occupied shells and the group is the number of outer-shell electrons.",
+    "The period is the number of occupied shells. For groups 1, 2, 6 and 7, the group number is the outer-shell electron count; group 0 is the full-shell exception.",
     "A full outer shell is stable, which is why noble gases are unreactive; other atoms gain or lose electrons to reach one.",
     "Ion charge is the imbalance between protons and electrons, and an ionic formula is the smallest ratio that cancels the charges.",
   ],

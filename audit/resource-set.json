@@ -1,0 +1,5616 @@
+{
+  "status": "pass",
+  "version": "openmind.resource-set/1.0",
+  "concepts": 136,
+  "totals": {
+    "resources": 1396,
+    "external": 281,
+    "internal": 1115,
+    "referenceOnly": 134,
+    "reviewedRecords": 0,
+    "learnerFacing": 985,
+    "citationRecords": 134,
+    "externalTeaching": 147,
+    "verifiedExternal": 257,
+    "uninspectedExternal": 24,
+    "recordsWithEducationalReview": 0,
+    "recordsWithTeacherReview": 0
+  },
+  "usable": {
+    "byUse": {
+      "learner": 985,
+      "teacher": 355,
+      "research": 56,
+      "provenance": 0
+    },
+    "teacherOnly": 277,
+    "coreWithoutExternal": 136,
+    "printableRecords": 408,
+    "savedOfflinePacks": 12,
+    "curriculumEntries": 78,
+    "curriculumSources": 2,
+    "reviewedCurriculumEntries": 0,
+    "mappedConcepts": 59,
+    "unmappedConcepts": 77,
+    "researchPapers": 20,
+    "researchPaperRecords": 25,
+    "researchReadRecords": 26
+  },
+  "verification": {
+    "discovered": {
+      "verified": 1396,
+      "notChecked": 0,
+      "notApplicable": 0,
+      "blocked": 0
+    },
+    "sourceOpened": {
+      "verified": 281,
+      "notChecked": 0,
+      "notApplicable": 1115,
+      "blocked": 0
+    },
+    "contentInspected": {
+      "verified": 1372,
+      "notChecked": 24,
+      "notApplicable": 0,
+      "blocked": 0
+    },
+    "relevanceEvaluated": {
+      "verified": 1372,
+      "notChecked": 24,
+      "notApplicable": 0,
+      "blocked": 0
+    },
+    "technicalAccess": {
+      "verified": 195,
+      "notChecked": 80,
+      "notApplicable": 1115,
+      "blocked": 6
+    },
+    "rightsRecorded": {
+      "verified": 1396,
+      "notChecked": 0,
+      "notApplicable": 0,
+      "blocked": 0
+    },
+    "licenceIdentified": {
+      "verified": 1308,
+      "notChecked": 88,
+      "notApplicable": 0,
+      "blocked": 0
+    },
+    "educationalReview": {
+      "verified": 0,
+      "notChecked": 1396,
+      "notApplicable": 0,
+      "blocked": 0
+    },
+    "teacherReview": {
+      "verified": 0,
+      "notChecked": 1396,
+      "notApplicable": 0,
+      "blocked": 0
+    }
+  },
+  "licenceStates": {
+    "verified": 1115,
+    "identified": 193,
+    "unknown": 88
+  },
+  "permissionStates": {
+    "reuse-permitted": 1115,
+    "link-only": 1,
+    "reference-only": 56,
+    "citation-only": 78,
+    "permission-required": 88,
+    "reuse-prohibited": 58
+  },
+  "researchMetadata": {
+    "papers": 20,
+    "fullTextRead": 2,
+    "abstractOrSectionRead": 18,
+    "doiRecorded": 5,
+    "methodRecorded": 8,
+    "populationRecorded": 20,
+    "peerReviewRecorded": 0
+  },
+  "linkCheck": {
+    "checkedAt": "2026-12-10T00:01:54.016Z",
+    "uniqueUrls": 193,
+    "ok": 186,
+    "blocked": 5,
+    "broken": 0,
+    "failed": 2
+  },
+  "examResources": [
+    {
+      "id": "aqa-gcse-mathematics",
+      "awardingBody": "AQA",
+      "pageKind": "finder",
+      "qualification": "GCSE Mathematics",
+      "subject": "Mathematics",
+      "level": "GCSE (Foundation and Higher)",
+      "year": null,
+      "session": null,
+      "paperType": "Official question papers, mark schemes and examiner reports, by subject and series",
+      "sourcePage": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes",
+      "directResource": null,
+      "markSchemes": "Published with the papers in the same finder.",
+      "examinerReports": "Listed in the same finder where the board has published one.",
+      "specimenPapers": "Published by AQA where a specification has no past papers yet.",
+      "lastAccessCheck": "2026-12-09",
+      "accessRestriction": "Most papers stay public for three years; the most recent series may be held back for mock examinations.",
+      "limitations": [
+        "A finder is not a mapping to OpenMind concepts. It does not establish that this lesson covers the paper's topics.",
+        "The available series and papers change. Re-check the page before using it in a scheme of work."
+      ],
+      "rights": {
+        "holder": "AQA Education",
+        "status": "Official reference; link only",
+        "mayLink": true,
+        "mayDownload": false,
+        "mayRehost": false,
+        "mayRedistribute": false,
+        "mayAdapt": false,
+        "note": "AQA's copyright and intellectual-property policy governs reuse. A public paper is not a licence to copy it."
+      },
+      "classification": {
+        "official": true,
+        "materialKinds": [
+          "official-past-papers",
+          "official-mark-schemes",
+          "official-examiner-reports"
+        ],
+        "originalOpenMind": false,
+        "topicLevelCoverage": "not-established"
+      }
+    },
+    {
+      "id": "aqa-a-level-mathematics",
+      "awardingBody": "AQA",
+      "pageKind": "finder",
+      "qualification": "A-Level Mathematics",
+      "subject": "Mathematics",
+      "level": "A-Level",
+      "year": null,
+      "session": null,
+      "paperType": "Official question papers, mark schemes and examiner reports, by subject and series",
+      "sourcePage": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes",
+      "directResource": null,
+      "markSchemes": "Published with the papers in the same finder.",
+      "examinerReports": "Listed in the same finder where the board has published one.",
+      "specimenPapers": "Published by AQA for the current specification.",
+      "lastAccessCheck": "2026-12-09",
+      "accessRestriction": "The most recent series may be held back for mock examinations; older papers remain public for a limited period.",
+      "limitations": [
+        "A-Level content goes beyond the OpenMind concept mapped to this route; a paper is not evidence of concept-level coverage.",
+        "The finder lists available series; it does not promise that every year is public."
+      ],
+      "rights": {
+        "holder": "AQA Education",
+        "status": "Official reference; link only",
+        "mayLink": true,
+        "mayDownload": false,
+        "mayRehost": false,
+        "mayRedistribute": false,
+        "mayAdapt": false,
+        "note": "AQA's copyright and intellectual-property policy governs reuse. Do not copy a paper into OpenMind."
+      },
+      "classification": {
+        "official": true,
+        "materialKinds": [
+          "official-past-papers",
+          "official-mark-schemes",
+          "official-examiner-reports"
+        ],
+        "originalOpenMind": false,
+        "topicLevelCoverage": "not-established"
+      }
+    },
+    {
+      "id": "pearson-gcse-mathematics",
+      "awardingBody": "Pearson Edexcel",
+      "pageKind": "finder",
+      "qualification": "GCSE Mathematics",
+      "subject": "Mathematics",
+      "level": "GCSE (Foundation and Higher)",
+      "year": null,
+      "session": null,
+      "paperType": "Official past papers and mark schemes, by qualification and series",
+      "sourcePage": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
+      "directResource": null,
+      "markSchemes": "Published beside the papers; some recent papers are padlocked for students.",
+      "examinerReports": "Available; the most recent session's reports are for registered centres.",
+      "specimenPapers": "Published by Pearson for current specifications.",
+      "lastAccessCheck": "2026-12-09",
+      "accessRestriction": "Papers from the most recent 12 months (the page also says nine months in one place) are for teachers and exams officers of registered centres. Students can use the older public library.",
+      "limitations": [
+        "Some material is not public. Do not present a locked paper as available to every learner.",
+        "OpenMind has no Edexcel-specific specification record; this is a board route for a learner who sits it."
+      ],
+      "rights": {
+        "holder": "Pearson Education",
+        "status": "Official reference; link only",
+        "mayLink": true,
+        "mayDownload": false,
+        "mayRehost": false,
+        "mayRedistribute": false,
+        "mayAdapt": false,
+        "note": "Pearson's terms govern the papers. A padlock is an access control, not a reuse licence."
+      },
+      "classification": {
+        "official": true,
+        "materialKinds": [
+          "official-past-papers",
+          "official-mark-schemes",
+          "official-examiner-reports"
+        ],
+        "originalOpenMind": false,
+        "topicLevelCoverage": "not-established"
+      }
+    },
+    {
+      "id": "ocr-gcse-mathematics",
+      "awardingBody": "OCR",
+      "pageKind": "finder",
+      "qualification": "GCSE Mathematics",
+      "subject": "Mathematics",
+      "level": "GCSE (Foundation and Higher)",
+      "year": null,
+      "session": null,
+      "paperType": "Official past papers, mark schemes, examiner reports and practice materials",
+      "sourcePage": "https://www.ocr.org.uk/qualifications/past-paper-finder",
+      "directResource": null,
+      "markSchemes": "Published in the same finder.",
+      "examinerReports": "Published in the same finder.",
+      "specimenPapers": "Published by OCR for current specifications.",
+      "lastAccessCheck": "2026-12-09",
+      "accessRestriction": "OCR's past-paper policy controls which sessions are public; the latest series may be withheld for schools to use as unseen material.",
+      "limitations": [
+        "The finder's availability changes with OCR's policy. A link is not a promise that a session is public.",
+        "OpenMind has no OCR-specific specification record; this is a board route for a learner who sits it."
+      ],
+      "rights": {
+        "holder": "Cambridge OCR",
+        "status": "Official reference; link only",
+        "mayLink": true,
+        "mayDownload": false,
+        "mayRehost": false,
+        "mayRedistribute": false,
+        "mayAdapt": false,
+        "note": "OCR's terms and past-paper policy apply. OpenMind links only."
+      },
+      "classification": {
+        "official": true,
+        "materialKinds": [
+          "official-past-papers",
+          "official-mark-schemes",
+          "official-examiner-reports"
+        ],
+        "originalOpenMind": false,
+        "topicLevelCoverage": "not-established"
+      }
+    },
+    {
+      "id": "cambridge-igcse-mathematics-0580",
+      "awardingBody": "Cambridge International",
+      "pageKind": "qualification-paper-page",
+      "qualification": "Cambridge IGCSE Mathematics (0580)",
+      "subject": "Mathematics",
+      "level": "IGCSE (Core and Extended)",
+      "year": "2024 papers; 2025 specimen papers listed",
+      "session": "June 2024; 2025 specimen",
+      "paperType": "Official question papers, mark schemes, examiner reports and specimen papers",
+      "sourcePage": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/past-papers/",
+      "directResource": null,
+      "markSchemes": "Published beside each listed paper.",
+      "examinerReports": "Published for the listed session.",
+      "specimenPapers": "2025 specimen papers and mark schemes are listed.",
+      "lastAccessCheck": "2026-12-09",
+      "accessRestriction": "A selection is public; registered Cambridge International Schools get a wider range through the School Support Hub.",
+      "limitations": [
+        "The page names 2024 papers and 2025 specimens on the check date; it is a selection, not a complete archive.",
+        "The IGCSE Core and Extended tiers are not the same demand; do not give an Extended paper to a Core candidate without checking."
+      ],
+      "rights": {
+        "holder": "Cambridge University Press & Assessment",
+        "status": "Official reference; link only",
+        "mayLink": true,
+        "mayDownload": false,
+        "mayRehost": false,
+        "mayRedistribute": false,
+        "mayAdapt": false,
+        "note": "Cambridge's terms govern the papers. The public listing is not a reuse permission."
+      },
+      "classification": {
+        "official": true,
+        "materialKinds": [
+          "official-past-papers",
+          "official-mark-schemes",
+          "official-examiner-reports",
+          "official-specimen-papers"
+        ],
+        "originalOpenMind": false,
+        "topicLevelCoverage": "not-established"
+      }
+    },
+    {
+      "id": "cambridge-igcse-computer-science-0478",
+      "awardingBody": "Cambridge International",
+      "pageKind": "qualification-paper-page",
+      "qualification": "Cambridge IGCSE Computer Science (0478)",
+      "subject": "Computer Science",
+      "level": "IGCSE",
+      "year": "2024 papers; 2023 and 2029 specimen papers listed",
+      "session": "June 2024; 2023 and 2029 specimens",
+      "paperType": "Official question papers, mark schemes, examiner reports and specimen papers",
+      "sourcePage": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/",
+      "directResource": null,
+      "markSchemes": "Published beside each listed paper.",
+      "examinerReports": "Published for the listed session.",
+      "specimenPapers": "2023 and 2029 specimen papers and mark schemes are listed.",
+      "lastAccessCheck": "2026-12-09",
+      "accessRestriction": "A selection is public; registered schools get wider access through the School Support Hub.",
+      "limitations": [
+        "The public listing is a selection. It is not the complete set a school can reach.",
+        "A past paper is not a curriculum mapping; no OpenMind concept is claimed to cover a whole paper."
+      ],
+      "rights": {
+        "holder": "Cambridge University Press & Assessment",
+        "status": "Official reference; link only",
+        "mayLink": true,
+        "mayDownload": false,
+        "mayRehost": false,
+        "mayRedistribute": false,
+        "mayAdapt": false,
+        "note": "Cambridge's terms govern the papers. Link only; do not rehost a paper or a mark scheme."
+      },
+      "classification": {
+        "official": true,
+        "materialKinds": [
+          "official-past-papers",
+          "official-mark-schemes",
+          "official-examiner-reports",
+          "official-specimen-papers"
+        ],
+        "originalOpenMind": false,
+        "topicLevelCoverage": "not-established"
+      }
+    },
+    {
+      "id": "cbse-class-x-mathematics-sample-papers",
+      "awardingBody": "Central Board of Secondary Education (CBSE)",
+      "pageKind": "finder",
+      "qualification": "CBSE Class X",
+      "subject": "Mathematics",
+      "level": "Class X",
+      "year": "2025-26; earlier years archived",
+      "session": null,
+      "paperType": "Official sample question papers and marking schemes",
+      "sourcePage": "https://www.cbse.gov.in/cbsenew/samplepaper.html",
+      "directResource": null,
+      "markSchemes": "Marking schemes are published with the sample papers.",
+      "examinerReports": "Not offered on this page.",
+      "specimenPapers": "The sample papers are the board's specimen material.",
+      "lastAccessCheck": "2026-12-09",
+      "accessRestriction": "Public PDFs on the CBSE site; no account recorded.",
+      "limitations": [
+        "These are SAMPLE question papers, not past board examination papers. Do not call them past papers.",
+        "The page offers sample papers by year and class; it does not establish topic-level coverage of an OpenMind lesson."
+      ],
+      "rights": {
+        "holder": "Central Board of Secondary Education",
+        "status": "Official reference; link only",
+        "mayLink": true,
+        "mayDownload": false,
+        "mayRehost": false,
+        "mayRedistribute": false,
+        "mayAdapt": false,
+        "note": "CBSE's terms apply. A sample paper is not a past board paper and is not licensed for rehosting."
+      },
+      "classification": {
+        "official": true,
+        "materialKinds": [
+          "official-specimen-papers",
+          "official-mark-schemes"
+        ],
+        "originalOpenMind": false,
+        "topicLevelCoverage": "not-established"
+      }
+    }
+  ],
+  "routes": {
+    "workedExample": 136,
+    "visual": 136,
+    "model": 10,
+    "video": 0,
+    "secondExplanation": 136,
+    "research": 10,
+    "curriculum": 59,
+    "worksheet": 136,
+    "teacherGuide": 136,
+    "answerKey": 136,
+    "offline": 12,
+    "assessmentBlueprint": 5
+  },
+  "bySubject": {
+    "maths": {
+      "concepts": 68,
+      "resources": 740,
+      "withResearch": 6,
+      "withCurriculum": 59,
+      "withModel": 6,
+      "withVideo": 0
+    },
+    "physics": {
+      "concepts": 18,
+      "resources": 175,
+      "withResearch": 1,
+      "withCurriculum": 0,
+      "withModel": 1,
+      "withVideo": 0
+    },
+    "chemistry": {
+      "concepts": 16,
+      "resources": 154,
+      "withResearch": 1,
+      "withCurriculum": 0,
+      "withModel": 1,
+      "withVideo": 0
+    },
+    "biology": {
+      "concepts": 16,
+      "resources": 156,
+      "withResearch": 1,
+      "withCurriculum": 0,
+      "withModel": 1,
+      "withVideo": 0
+    },
+    "computing": {
+      "concepts": 18,
+      "resources": 171,
+      "withResearch": 1,
+      "withCurriculum": 0,
+      "withModel": 1,
+      "withVideo": 0
+    }
+  },
+  "byType": {
+    "core-lesson": 136,
+    "lesson": 188,
+    "diagram": 136,
+    "simulation": 11,
+    "practice": 136,
+    "worksheet": 141,
+    "assessment": 144,
+    "teacher-guide": 136,
+    "answer-key": 136,
+    "research-paper": 25,
+    "reference": 16,
+    "curriculum-source": 78,
+    "revision-guide": 49,
+    "offline-pack": 12,
+    "video": 9,
+    "reading": 13,
+    "tutorial": 27,
+    "activity": 2,
+    "article": 1
+  },
+  "byRole": {
+    "start": 136,
+    "work-through": 136,
+    "see": 146,
+    "try": 148,
+    "teach": 408,
+    "examine": 141,
+    "explore": 147,
+    "go-further": 134
+  },
+  "gaps": [
+    {
+      "id": "place-value",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "addition",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "addition",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "addition",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "subtraction",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "subtraction",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "subtraction",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "multiplication",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "multiplication",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "multiplication",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "division",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "division",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "division",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "negatives",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "fractions",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "fraction-ops",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "factors-primes",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "decimals",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "percentages",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "percentages",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "percentages",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "ratio",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "ratio",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "ratio",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "proportion",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "proportion",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "proportion",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "rounding",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "rounding",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "rounding",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "order-ops",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "order-ops",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "order-ops",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "indices-intro",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "indices-intro",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "indices-intro",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "standard-form",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "standard-form",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "standard-form",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "algebra-expressions",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "algebra-expressions",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "algebra-expressions",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "algebra-expand",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "algebra-expand",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "algebra-expand",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "linear-equations",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "linear-equations",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "linear-equations",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "inequalities",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "inequalities",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "inequalities",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "simultaneous",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "simultaneous",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "simultaneous",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "coordinates",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "coordinates",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "coordinates",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "straight-lines",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "straight-lines",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "straight-lines",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "quadratics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "quadratics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "quadratics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "sim-equations-quad",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "sim-equations-quad",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "sim-equations-quad",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "sim-equations-quad",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "sequences",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "sequences",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "sequences",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "functions",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "functions",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "functions",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "trig-ratios",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "trig-ratios",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "trig-ratios",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "trig-identity",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "trig-identity",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "trig-identity",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "circle-theorems",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "circle-theorems",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "circle-theorems",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "pythagoras",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "pythagoras",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "pythagoras",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "angles-lines",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "angles-lines",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "angles-lines",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "area-perimeter",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "area-perimeter",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "area-perimeter",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "volume",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "volume",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "volume",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "transformations",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "transformations",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "transformations",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "vectors",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "vectors",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "vectors",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "probability-basics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "probability-basics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "probability-basics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "tree-diagrams",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "tree-diagrams",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "tree-diagrams",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "averages",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "averages",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "averages",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "data-charts",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "data-charts",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "data-charts",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "scatter-correlation",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "scatter-correlation",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "scatter-correlation",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "surds",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "surds",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "surds",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "completing-square",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "completing-square",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "completing-square",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "polynomials",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "polynomials",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "polynomials",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "binomial",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "binomial",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "binomial",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "binomial",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "trig-rule",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "trig-rule",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "trig-rule",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "circle-area-arc",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "circle-area-arc",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "circle-area-arc",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "mixture-problems",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "mixture-problems",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "mixture-problems",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "growth-decay",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "growth-decay",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "growth-decay",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "logs",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "logs",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "logs",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "logs",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "calculus-diff",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "calculus-diff",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "calculus-diff",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "calculus-diff",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "calculus-int",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "calculus-int",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "calculus-int",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "calculus-int",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "kinematics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "kinematics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "kinematics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "kinematics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "proof",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "proof",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "proof",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "matrices-intro",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "matrices-intro",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "matrices-intro",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "matrices-intro",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "sets-venn",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "sets-venn",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "sets-venn",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "financial-maths",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "financial-maths",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "financial-maths",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "bounds",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "bounds",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "bounds",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "loci-constructions",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "loci-constructions",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "loci-constructions",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "bearings",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "bearings",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "bearings",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "proportional-graphs",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "proportional-graphs",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "proportional-graphs",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "quadratic-graphs",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "quadratic-graphs",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "quadratic-graphs",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "algebraic-fractions",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "algebraic-fractions",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "algebraic-fractions",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "iteration",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "iteration",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "iteration",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "circle-geometry-adv",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "circle-geometry-adv",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "circle-geometry-adv",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "circle-geometry-adv",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "number-bases",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "number-bases",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "number-bases",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "number-bases",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "logic-maths",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "logic-maths",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "logic-maths",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "forces-basics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "forces-basics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "forces-basics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "forces-basics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "motion-graphs",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "motion-graphs",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "motion-graphs",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "motion-graphs",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "newton-laws",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "newton-laws",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "newton-laws",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "newton-laws",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "momentum",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "momentum",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "momentum",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "momentum",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "energy-conservation",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "energy-conservation",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "energy-conservation",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "energy-conservation",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "work-power",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "work-power",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "work-power",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "work-power",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "waves-basics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "waves-basics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "waves-basics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "waves-basics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "light-optics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "light-optics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "light-optics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "light-optics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "sound-acoustics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "sound-acoustics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "sound-acoustics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "sound-acoustics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "electricity-circuits",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "electricity-circuits",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "magnetism",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "magnetism",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "magnetism",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "magnetism",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "em-induction",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "em-induction",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "em-induction",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "em-induction",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "thermal-physics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "thermal-physics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "thermal-physics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "thermal-physics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "pressure-fluids",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "pressure-fluids",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "pressure-fluids",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "pressure-fluids",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "radioactivity",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "radioactivity",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "radioactivity",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "radioactivity",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "astrophysics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "astrophysics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "astrophysics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "astrophysics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "atoms-nucleus",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "atoms-nucleus",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "atoms-nucleus",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "atoms-nucleus",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "gravity-fields",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "gravity-fields",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "gravity-fields",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "gravity-fields",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "atoms-elements",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "atoms-elements",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "compounds-mixtures",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "compounds-mixtures",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "compounds-mixtures",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "compounds-mixtures",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "periodic-table",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "periodic-table",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "periodic-table",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "periodic-table",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "electron-shells",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "electron-shells",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "electron-shells",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "electron-shells",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "ionic-bonding",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "ionic-bonding",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "ionic-bonding",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "ionic-bonding",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "covalent-bonding",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "covalent-bonding",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "covalent-bonding",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "covalent-bonding",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "metallic-bonding",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "metallic-bonding",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "metallic-bonding",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "metallic-bonding",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "moles-calcs",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "moles-calcs",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "moles-calcs",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "moles-calcs",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "equations-stoich",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "equations-stoich",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "equations-stoich",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "equations-stoich",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "rates-reaction",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "rates-reaction",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "rates-reaction",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "rates-reaction",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "energy-changes",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "energy-changes",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "energy-changes",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "energy-changes",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "acids-bases",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "acids-bases",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "acids-bases",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "acids-bases",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "electrolysis",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "electrolysis",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "electrolysis",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "electrolysis",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "organic-intro",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "organic-intro",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "organic-intro",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "organic-intro",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "equilibria",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "equilibria",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "equilibria",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "equilibria",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "analysis-tests",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "analysis-tests",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "analysis-tests",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "analysis-tests",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "cells",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "cells",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "microscopy",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "microscopy",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "microscopy",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "microscopy",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "enzymes",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "enzymes",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "enzymes",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "enzymes",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "digestion",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "digestion",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "digestion",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "digestion",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "circulation",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "circulation",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "circulation",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "circulation",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "breathing-gas",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "breathing-gas",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "breathing-gas",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "breathing-gas",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "diffusion",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "diffusion",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "diffusion",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "diffusion",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "photosynthesis",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "photosynthesis",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "photosynthesis",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "photosynthesis",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "respiration",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "respiration",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "respiration",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "respiration",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "nervous-system",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "nervous-system",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "nervous-system",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "nervous-system",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "hormones",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "hormones",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "hormones",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "hormones",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "genetics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "genetics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "genetics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "genetics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "evolution",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "evolution",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "evolution",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "evolution",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "ecosystems",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "ecosystems",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "ecosystems",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "ecosystems",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "biodiversity",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "biodiversity",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "biodiversity",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "biodiversity",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "immune-health",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "immune-health",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "immune-health",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "immune-health",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "what-is-code",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "what-is-code",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "what-is-code",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "what-is-code",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "variables",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "variables",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "variables",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "variables",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "conditionals",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "conditionals",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "conditionals",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "conditionals",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "loops",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "loops",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "loops",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "loops",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "lists-arrays",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "lists-arrays",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "lists-arrays",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "lists-arrays",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "functions-code",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "functions-code",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "functions-code",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "functions-code",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "dictionaries",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "dictionaries",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "dictionaries",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "dictionaries",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "algorithms-search",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "algorithms-search",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "algorithms-sort",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "algorithms-sort",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "algorithms-sort",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "algorithms-sort",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "recursion",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "recursion",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "recursion",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "recursion",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "complexity",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "complexity",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "complexity",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "complexity",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "binary-data",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "binary-data",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "binary-data",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "binary-data",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "networks",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "networks",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "networks",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "networks",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "cybersecurity",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "cybersecurity",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "cybersecurity",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "cybersecurity",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "databases-sql",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "databases-sql",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "databases-sql",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "databases-sql",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "web-stack",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "web-stack",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "web-stack",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "web-stack",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "ai-basics",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "ai-basics",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "ai-basics",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "ai-basics",
+      "gap": "No published curriculum mapping names this concept yet."
+    },
+    {
+      "id": "statistics-data",
+      "gap": "No interactive model is recorded for this concept."
+    },
+    {
+      "id": "statistics-data",
+      "gap": "No verified video is recorded for this concept."
+    },
+    {
+      "id": "statistics-data",
+      "gap": "No inspected research paper or reference text is recorded for this concept."
+    },
+    {
+      "id": "statistics-data",
+      "gap": "No published curriculum mapping names this concept yet."
+    }
+  ],
+  "sets": [
+    {
+      "conceptId": "place-value",
+      "subject": "maths",
+      "title": "Place value",
+      "total": 15,
+      "external": 6,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "research-paper": 2,
+        "reference": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No verified video is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "addition",
+      "subject": "maths",
+      "title": "Addition",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "subtraction",
+      "subject": "maths",
+      "title": "Subtraction",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "multiplication",
+      "subject": "maths",
+      "title": "Multiplication",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "division",
+      "subject": "maths",
+      "title": "Division",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "negatives",
+      "subject": "maths",
+      "title": "Negative numbers",
+      "total": 16,
+      "external": 6,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 2,
+        "assessment": 1,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "research-paper": 2,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No verified video is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "fractions",
+      "subject": "maths",
+      "title": "Fractions",
+      "total": 21,
+      "external": 11,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 2,
+        "assessment": 1,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "research-paper": 3,
+        "reference": 2,
+        "video": 2,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No verified video is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "fraction-ops",
+      "subject": "maths",
+      "title": "Fraction arithmetic",
+      "total": 16,
+      "external": 7,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "research-paper": 3,
+        "reference": 2,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No verified video is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "factors-primes",
+      "subject": "maths",
+      "title": "Factors, multiples & primes",
+      "total": 14,
+      "external": 5,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "research-paper": 3,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No verified video is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "decimals",
+      "subject": "maths",
+      "title": "Decimals",
+      "total": 17,
+      "external": 7,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 2,
+        "assessment": 1,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "research-paper": 2,
+        "reference": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No verified video is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "percentages",
+      "subject": "maths",
+      "title": "Percentages",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 2,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "ratio",
+      "subject": "maths",
+      "title": "Ratio",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "proportion",
+      "subject": "maths",
+      "title": "Proportion",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "rounding",
+      "subject": "maths",
+      "title": "Rounding & estimation",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "order-ops",
+      "subject": "maths",
+      "title": "Order of operations",
+      "total": 12,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "indices-intro",
+      "subject": "maths",
+      "title": "Index laws",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "standard-form",
+      "subject": "maths",
+      "title": "Standard form",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "algebra-expressions",
+      "subject": "maths",
+      "title": "Algebraic expressions",
+      "total": 11,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 2,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "algebra-expand",
+      "subject": "maths",
+      "title": "Expanding & factorising",
+      "total": 12,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "linear-equations",
+      "subject": "maths",
+      "title": "Linear equations",
+      "total": 13,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 2,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "inequalities",
+      "subject": "maths",
+      "title": "Inequalities",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "simultaneous",
+      "subject": "maths",
+      "title": "Simultaneous equations",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "coordinates",
+      "subject": "maths",
+      "title": "Coordinates & graphs",
+      "total": 12,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "straight-lines",
+      "subject": "maths",
+      "title": "Straight line graphs",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "quadratics",
+      "subject": "maths",
+      "title": "Quadratic equations",
+      "total": 13,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 2,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "sim-equations-quad",
+      "subject": "maths",
+      "title": "Simultaneous with quadratics",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "sequences",
+      "subject": "maths",
+      "title": "Sequences",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "functions",
+      "subject": "maths",
+      "title": "Functions & notation",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "trig-ratios",
+      "subject": "maths",
+      "title": "Trigonometry",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "trig-identity",
+      "subject": "maths",
+      "title": "Trig identities & graphs",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "circle-theorems",
+      "subject": "maths",
+      "title": "Circle theorems",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "pythagoras",
+      "subject": "maths",
+      "title": "Pythagoras' theorem",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "angles-lines",
+      "subject": "maths",
+      "title": "Angles & polygons",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "area-perimeter",
+      "subject": "maths",
+      "title": "Area & perimeter",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "volume",
+      "subject": "maths",
+      "title": "Volume & surface area",
+      "total": 12,
+      "external": 4,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 3,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "transformations",
+      "subject": "maths",
+      "title": "Transformations",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "vectors",
+      "subject": "maths",
+      "title": "Vectors",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "probability-basics",
+      "subject": "maths",
+      "title": "Probability",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "tree-diagrams",
+      "subject": "maths",
+      "title": "Tree diagrams & combined events",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "averages",
+      "subject": "maths",
+      "title": "Averages & spread",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "data-charts",
+      "subject": "maths",
+      "title": "Data representation",
+      "total": 12,
+      "external": 4,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "scatter-correlation",
+      "subject": "maths",
+      "title": "Correlation & regression basics",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "surds",
+      "subject": "maths",
+      "title": "Surds",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "completing-square",
+      "subject": "maths",
+      "title": "Completing the square",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "polynomials",
+      "subject": "maths",
+      "title": "Polynomials & factor theorem",
+      "total": 12,
+      "external": 4,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "reading": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "binomial",
+      "subject": "maths",
+      "title": "Binomial expansion",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "trig-rule",
+      "subject": "maths",
+      "title": "Sine & cosine rules",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "circle-area-arc",
+      "subject": "maths",
+      "title": "Arcs, sectors & circles",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "mixture-problems",
+      "subject": "maths",
+      "title": "Word problems & modelling",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "growth-decay",
+      "subject": "maths",
+      "title": "Exponential growth & decay",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "logs",
+      "subject": "maths",
+      "title": "Logarithms",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "calculus-diff",
+      "subject": "maths",
+      "title": "Differentiation",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "calculus-int",
+      "subject": "maths",
+      "title": "Integration",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "kinematics",
+      "subject": "maths",
+      "title": "Kinematics",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "proof",
+      "subject": "maths",
+      "title": "Proof & reasoning",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "matrices-intro",
+      "subject": "maths",
+      "title": "Matrices",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "sets-venn",
+      "subject": "maths",
+      "title": "Sets & Venn diagrams",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "financial-maths",
+      "subject": "maths",
+      "title": "Financial mathematics",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "reading": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "bounds",
+      "subject": "maths",
+      "title": "Error bounds & limits of accuracy",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "loci-constructions",
+      "subject": "maths",
+      "title": "Loci & constructions",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "bearings",
+      "subject": "maths",
+      "title": "Bearings & navigation",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "proportional-graphs",
+      "subject": "maths",
+      "title": "Proportional graphs",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "quadratic-graphs",
+      "subject": "maths",
+      "title": "Quadratic graphs",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "algebraic-fractions",
+      "subject": "maths",
+      "title": "Algebraic fractions",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "iteration",
+      "subject": "maths",
+      "title": "Numerical iteration",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "circle-geometry-adv",
+      "subject": "maths",
+      "title": "Advanced circle geometry",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 2,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "number-bases",
+      "subject": "maths",
+      "title": "Number bases & binary",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "activity": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "logic-maths",
+      "subject": "maths",
+      "title": "Logic & truth tables",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 1,
+        "curriculum-source": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept."
+      ]
+    },
+    {
+      "conceptId": "forces-basics",
+      "subject": "physics",
+      "title": "Forces",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "motion-graphs",
+      "subject": "physics",
+      "title": "Motion",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "newton-laws",
+      "subject": "physics",
+      "title": "Newton's laws",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "momentum",
+      "subject": "physics",
+      "title": "Momentum & collisions",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "energy-conservation",
+      "subject": "physics",
+      "title": "Energy",
+      "total": 10,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 2,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "work-power",
+      "subject": "physics",
+      "title": "Work, power & efficiency",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "waves-basics",
+      "subject": "physics",
+      "title": "Waves",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "light-optics",
+      "subject": "physics",
+      "title": "Light & optics",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "sound-acoustics",
+      "subject": "physics",
+      "title": "Sound",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "electricity-circuits",
+      "subject": "physics",
+      "title": "Circuits",
+      "total": 20,
+      "external": 10,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "simulation": 2,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 2,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1,
+        "reference": 1,
+        "research-paper": 4,
+        "video": 2
+      },
+      "gaps": [
+        "No verified video is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "magnetism",
+      "subject": "physics",
+      "title": "Magnetism",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "em-induction",
+      "subject": "physics",
+      "title": "Electromagnetic induction",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "thermal-physics",
+      "subject": "physics",
+      "title": "Thermal physics",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "pressure-fluids",
+      "subject": "physics",
+      "title": "Pressure & density",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "radioactivity",
+      "subject": "physics",
+      "title": "Radioactivity",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "astrophysics",
+      "subject": "physics",
+      "title": "Space & astrophysics",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "atoms-nucleus",
+      "subject": "physics",
+      "title": "Atomic structure",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "gravity-fields",
+      "subject": "physics",
+      "title": "Gravity & orbits",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "atoms-elements",
+      "subject": "chemistry",
+      "title": "Atoms & elements",
+      "total": 18,
+      "external": 9,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 2,
+        "assessment": 2,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "reference": 1,
+        "research-paper": 3,
+        "video": 2
+      },
+      "gaps": [
+        "No verified video is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "compounds-mixtures",
+      "subject": "chemistry",
+      "title": "Compounds & mixtures",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "periodic-table",
+      "subject": "chemistry",
+      "title": "The periodic table",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "electron-shells",
+      "subject": "chemistry",
+      "title": "Electron configuration",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "ionic-bonding",
+      "subject": "chemistry",
+      "title": "Ionic bonding",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "covalent-bonding",
+      "subject": "chemistry",
+      "title": "Covalent bonding",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "metallic-bonding",
+      "subject": "chemistry",
+      "title": "Metals & alloys",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "moles-calcs",
+      "subject": "chemistry",
+      "title": "The mole & calculations",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "equations-stoich",
+      "subject": "chemistry",
+      "title": "Chemical equations",
+      "total": 10,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "rates-reaction",
+      "subject": "chemistry",
+      "title": "Rates of reaction",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "energy-changes",
+      "subject": "chemistry",
+      "title": "Energy changes & bonding",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "acids-bases",
+      "subject": "chemistry",
+      "title": "Acids, bases & salts",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "electrolysis",
+      "subject": "chemistry",
+      "title": "Electrolysis",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "organic-intro",
+      "subject": "chemistry",
+      "title": "Organic chemistry",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "equilibria",
+      "subject": "chemistry",
+      "title": "Reversible reactions & equilibrium",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "tutorial": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "analysis-tests",
+      "subject": "chemistry",
+      "title": "Chemical analysis",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "cells",
+      "subject": "biology",
+      "title": "Cells",
+      "total": 19,
+      "external": 9,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 2,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 2,
+        "research-paper": 3,
+        "reference": 1,
+        "video": 2
+      },
+      "gaps": [
+        "No verified video is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "microscopy",
+      "subject": "biology",
+      "title": "Microscopy",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "enzymes",
+      "subject": "biology",
+      "title": "Enzymes",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "digestion",
+      "subject": "biology",
+      "title": "Digestion",
+      "total": 10,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 2,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "circulation",
+      "subject": "biology",
+      "title": "Circulatory system",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "breathing-gas",
+      "subject": "biology",
+      "title": "Gas exchange",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "diffusion",
+      "subject": "biology",
+      "title": "Diffusion, osmosis & transport",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "photosynthesis",
+      "subject": "biology",
+      "title": "Photosynthesis",
+      "total": 10,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "offline-pack": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "respiration",
+      "subject": "biology",
+      "title": "Respiration",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "nervous-system",
+      "subject": "biology",
+      "title": "Nervous system",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "hormones",
+      "subject": "biology",
+      "title": "Hormones & homeostasis",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "genetics",
+      "subject": "biology",
+      "title": "Genetics & inheritance",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "evolution",
+      "subject": "biology",
+      "title": "Evolution & selection",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "ecosystems",
+      "subject": "biology",
+      "title": "Ecosystems & cycles",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "biodiversity",
+      "subject": "biology",
+      "title": "Biodiversity & human impact",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "immune-health",
+      "subject": "biology",
+      "title": "Health, disease & immunity",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "what-is-code",
+      "subject": "computing",
+      "title": "What is code?",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "variables",
+      "subject": "computing",
+      "title": "Variables & types",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "conditionals",
+      "subject": "computing",
+      "title": "Conditionals",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "loops",
+      "subject": "computing",
+      "title": "Loops",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "lists-arrays",
+      "subject": "computing",
+      "title": "Lists & arrays",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "functions-code",
+      "subject": "computing",
+      "title": "Functions & decomposition",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "dictionaries",
+      "subject": "computing",
+      "title": "Dictionaries & hashing",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reference": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "algorithms-search",
+      "subject": "computing",
+      "title": "Searching algorithms",
+      "total": 15,
+      "external": 6,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "simulation": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "reference": 3,
+        "reading": 1,
+        "video": 1
+      },
+      "gaps": [
+        "No verified video is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "algorithms-sort",
+      "subject": "computing",
+      "title": "Sorting algorithms",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "recursion",
+      "subject": "computing",
+      "title": "Recursion",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reference": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "complexity",
+      "subject": "computing",
+      "title": "Computational thinking & Big-O",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "binary-data",
+      "subject": "computing",
+      "title": "Binary & data representation",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "activity": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "networks",
+      "subject": "computing",
+      "title": "Networks & the internet",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "cybersecurity",
+      "subject": "computing",
+      "title": "Cybersecurity",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "databases-sql",
+      "subject": "computing",
+      "title": "Databases",
+      "total": 10,
+      "external": 2,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "web-stack",
+      "subject": "computing",
+      "title": "How the web works",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "article": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "ai-basics",
+      "subject": "computing",
+      "title": "AI & machine learning",
+      "total": 9,
+      "external": 1,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "reading": 1
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    },
+    {
+      "conceptId": "statistics-data",
+      "subject": "computing",
+      "title": "Data analysis & statistics",
+      "total": 11,
+      "external": 3,
+      "byType": {
+        "core-lesson": 1,
+        "lesson": 1,
+        "diagram": 1,
+        "practice": 1,
+        "worksheet": 1,
+        "assessment": 1,
+        "teacher-guide": 1,
+        "answer-key": 1,
+        "revision-guide": 1,
+        "reference": 2
+      },
+      "gaps": [
+        "No interactive model is recorded for this concept.",
+        "No verified video is recorded for this concept.",
+        "No inspected research paper or reference text is recorded for this concept.",
+        "No published curriculum mapping names this concept yet."
+      ]
+    }
+  ]
+}

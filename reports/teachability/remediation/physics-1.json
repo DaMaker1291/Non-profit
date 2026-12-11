@@ -1,0 +1,195 @@
+{
+  "group": "physics-1",
+  "filesChanged": [
+    "lib/lessons/authored/physics-forces.ts",
+    "lib/lessons/authored/physics-motion.ts",
+    "lib/lessons/authored/physics-energy.ts",
+    "lib/lessons/authored/physics-waves.ts",
+    "lib/lessons/authored/physics-gaps-1.ts",
+    "lib/lessons/authored/physics-gaps-2.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "forces-basics",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/physics-forces.ts"],
+      "changes": [
+        "Replaced the diagnostic that asked for the lesson's own target ideas with checks of the prior vocabulary (what a force is, what a newton measures, what mass means) and added a route to the first explanation if the learner cannot answer.",
+        "Added a scored free-body diagram item (a4) that asks the learner to match weight, normal contact force, pull and friction to the four arrows, with magnitudes in newtons.",
+        "Kept the existing terminal-velocity, F = ma and unit items unchanged."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "Objective 1 now has a diagram assessment and objective 3 has a calculation, but the lesson still needs a fresh content re-audit.",
+        "No assistive-technology test is recorded; accessibility remains a declared alternative, not tested evidence.",
+        "No teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "motion-graphs",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/physics-motion.ts"],
+      "changes": [
+        "Removed the bare '36' accepted answer from a2, so the distance item requires the metre unit the prompt asks for.",
+        "Replaced a5, which repeated a4's graph-plotting task, with a signed-area displacement/distance item using +6 m/s and −4 m/s stages.",
+        "Added a6, a scored flat-line interpretation item contrasting a flat distance–time line at 40 m with a flat velocity–time line at 6 m/s."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The new signed-area and flat-line items need a fresh content re-audit.",
+        "No assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "newton-laws",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-1.ts"],
+      "changes": [
+        "Corrected transfer t1: thrust produces a resultant force, so the second law explains the acceleration; the first law applies only when thrust and drag balance.",
+        "Replaced a1 with an 800 kg car, 3,000 N driving force and 400 N resistance (a = 3.25 m/s²) and a2 with an 8 kg mass (W = 78.4 N), so neither repeats the worked examples.",
+        "Removed the bare '3' and '49' accepted answers; the marked responses now include the units.",
+        "Added a4, a third-law pair about a swimmer pushing water backwards, with the body each force acts on and the reason the pair does not cancel."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy: the false first-law explanation in t1.",
+        "Assessment independence: a1 and a2 repeated w1 and w2 exactly.",
+        "Assessment alignment: bare numbers were accepted for quantities with units."
+      ],
+      "remaining": [
+        "The replacement items need a fresh content re-audit.",
+        "No assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "momentum",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-1.ts"],
+      "changes": [
+        "Replaced d2, which asked for the lesson's target conservation idea before teaching, with a prerequisite check of the effect of a resultant force (Newton's second law).",
+        "Replaced a1 with a 3 kg trolley at 4 m/s hitting a stationary 2 kg trolley (v = 2.4 m/s) and a2 with a 0.4 kg ball stopped in 0.05 s (F = 48 N), so neither repeats w1 or w2.",
+        "Removed bare '2' and '200' accepted answers and required the velocity and force units.",
+        "Added a4, a separation collision where the 0.10 kg trolley rebounds at −0.40 m/s and the 0.30 kg trolley must be found as +0.80 m/s in the original direction."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment independence: a1 and a2 repeated the two worked examples exactly.",
+        "Assessment alignment: bare numbers were accepted for a velocity and a force."
+      ],
+      "remaining": [
+        "The new separation item and prerequisite check need a fresh content re-audit.",
+        "No assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "energy-conservation",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/physics-energy.ts"],
+      "changes": [
+        "Replaced the two diagnostics that tested the lesson's target ideas with arithmetic prerequisites: decimal multiplication and squaring, declared against the existing `multiplication` and `indices-intro` concepts.",
+        "Added a4, a scored gravitational-potential-energy calculation (4.0 kg lifted 3.0 m gives 117.6 J), so objective 2 is assessed for both GPE and KE."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The new prerequisite route and GPE item need a fresh content re-audit.",
+        "The existing hydroelectric transfer already uses both GPE and KE, so no separate transfer item was added.",
+        "No assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "work-power",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-1.ts"],
+      "changes": [
+        "Replaced a1 with a 5 kg mass lifted 2.0 m (98 J) and a2 with an independent 900 J in 6.0 s power item (150 W); a2 no longer depends on a1 or repeats w1.",
+        "Removed bare '29.4' and '58.8' accepted answers and required the joule and watt units.",
+        "Added a4, a scored efficiency calculation using 375 J useful from 500 J input (0.75, below 1)."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment independence: a1 repeated w1 and a2 was built on the same 29.4 J.",
+        "Assessment alignment: bare numbers were accepted for work and power."
+      ],
+      "remaining": [
+        "The replacement calculations need a fresh content re-audit.",
+        "No assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "waves-basics",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/physics-waves.ts"],
+      "changes": [
+        "Replaced the diagnostic that tested the rope wave's target behaviour with a prior-vocabulary check of oscillation and a declared division prerequisite check.",
+        "Added a4, a scored transverse/longitudinal classification item using a rope wave and a sound wave.",
+        "Added a5, a same-medium frequency-doubling item that requires the new frequency, unchanged speed and halved wavelength."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The classification and medium/frequency items need a fresh content re-audit.",
+        "No assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "light-optics",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-2.ts"],
+      "changes": [
+        "Replaced a1 with a glass critical angle (n = 1.50, C ≈ 41.8°) and a2 with a 15 cm object distance and 10 cm focal length (v = 30 cm), so neither repeats w1 or w2.",
+        "Removed bare '48.8' and '15' accepted answers and required the degree and centimetre units.",
+        "Added a4, a scored reflection/refraction item: a 35° mirror ray reflects at 35°, and a ray entering glass at 40° bends towards the normal because it slows down."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment independence: a1 and a2 repeated the two worked examples exactly.",
+        "Assessment alignment: bare numbers were accepted for an angle and a distance."
+      ],
+      "remaining": [
+        "The replacement items need a fresh content re-audit and a text description of the ray diagrams before any accessibility claim.",
+        "No assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "sound-acoustics",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-2.ts"],
+      "changes": [
+        "Replaced a1 with a 0.8 s echo (136 m) and a2 with a 250 Hz wavelength at 340 m/s (1.36 m), so neither repeats w1 or w2.",
+        "Removed bare '102' and '2' accepted answers and required the metre unit.",
+        "Added a4, a scored pitch/amplitude item: louder at unchanged pitch means larger amplitude, unchanged frequency and unchanged wavelength."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment independence: a1 and a2 repeated the two worked examples exactly.",
+        "Assessment alignment: bare numbers were accepted for a distance and a wavelength."
+      ],
+      "remaining": [
+        "The replacement items need a fresh content re-audit and a demonstration/transcript check before any accessibility claim.",
+        "No assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    },
+    {
+      "conceptId": "magnetism",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/physics-gaps-2.ts"],
+      "changes": [
+        "Taught Fleming's left-hand rule in a new representation r4 (field first finger, current second finger, thumb force) before any direction question, and extended objective 3 to require the direction prediction.",
+        "Replaced a1 with a 0.20 m wire at 4 A in 0.25 T (0.20 N) and a2 with a 0.30 m wire in 0.6 T experiencing 0.9 N (5 A), so neither repeats w1 or w2.",
+        "Removed bare '0.3' and '3' accepted answers and required the newton and ampere units.",
+        "Added a4, a scored field-line/compass item, and a5, a scored Fleming direction item (current left-to-right, field into page, force upwards)."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 1 had no assessment item, and a1/a2 repeated the worked examples exactly.",
+        "Explanation/depth: Fleming's rule was named but not taught before a direction task."
+      ],
+      "remaining": [
+        "The field-line and direction items need a fresh content re-audit.",
+        "A magnetic-field diagram description is still absent and no assistive-technology test is recorded; no teacher review or learner evidence."
+      ]
+    }
+  ],
+  "verification": {
+    "tsc": "npx tsc --noEmit exits 0.",
+    "lessonContract": "esbuild bundle plus lessonVerify.auditLesson reports 0 contract problems for all ten concepts; no assessment prompt is an exact duplicate of a worked-example prompt.",
+    "scienceFigures": "node scripts/science-figure-check.mjs: 121 assertions passed.",
+    "clarity": "node scripts/lesson-clarity-check.mjs: 16 checks passed, 0 defects across 136 lessons and plans.",
+    "interactions": "node scripts/lesson-interactions-check.mjs: 25 passed, 0 failed (includes diagram labelling).",
+    "marking": "node scripts/assessment-marking-check.mjs: 80 passed, 0 failed.",
+    "reAudit": "Not performed. These lessons remain at their previous audit status until a fresh content review scores them."
+  }
+}

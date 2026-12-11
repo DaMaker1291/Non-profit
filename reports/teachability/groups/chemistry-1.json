@@ -1,0 +1,62 @@
+{
+  "group": "chemistry-1",
+  "subject": "chemistry",
+  "lessons": [
+    {
+      "conceptId": "atoms-elements",
+      "title": "Atoms & elements",
+      "subject": "chemistry",
+      "stage": 0,
+      "dossier": "dossiers/atoms-elements.md"
+    },
+    {
+      "conceptId": "compounds-mixtures",
+      "title": "Compounds & mixtures",
+      "subject": "chemistry",
+      "stage": 1,
+      "dossier": "dossiers/compounds-mixtures.md"
+    },
+    {
+      "conceptId": "periodic-table",
+      "title": "The periodic table",
+      "subject": "chemistry",
+      "stage": 1,
+      "dossier": "dossiers/periodic-table.md"
+    },
+    {
+      "conceptId": "electron-shells",
+      "title": "Electron configuration",
+      "subject": "chemistry",
+      "stage": 1,
+      "dossier": "dossiers/electron-shells.md"
+    },
+    {
+      "conceptId": "ionic-bonding",
+      "title": "Ionic bonding",
+      "subject": "chemistry",
+      "stage": 2,
+      "dossier": "dossiers/ionic-bonding.md"
+    },
+    {
+      "conceptId": "covalent-bonding",
+      "title": "Covalent bonding",
+      "subject": "chemistry",
+      "stage": 2,
+      "dossier": "dossiers/covalent-bonding.md"
+    },
+    {
+      "conceptId": "metallic-bonding",
+      "title": "Metals & alloys",
+      "subject": "chemistry",
+      "stage": 2,
+      "dossier": "dossiers/metallic-bonding.md"
+    },
+    {
+      "conceptId": "moles-calcs",
+      "title": "The mole & calculations",
+      "subject": "chemistry",
+      "stage": 2,
+      "dossier": "dossiers/moles-calcs.md"
+    }
+  ]
+}

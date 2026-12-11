@@ -328,7 +328,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
           { id: "g1", label: "Gas taken in from the air", accepted: ["carbon dioxide", "CO2", "carbon dioxide gas"] },
           { id: "g2", label: "Reactant taken in from the soil", accepted: ["water", "H2O"] },
           { id: "g3", label: "Organelle where photosynthesis happens", accepted: ["chloroplast", "chloroplasts"] },
-          { id: "g4", label: "Carbohydrate product", accepted: ["glucose", "sugar", "starch"] },
+          { id: "g4", label: "Carbohydrate product", accepted: ["glucose", "sugar"] },
           { id: "g5", label: "Gas released", accepted: ["oxygen", "O2", "oxygen gas"] },
         ],
       },
@@ -373,7 +373,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       prompt:
         "A rate-versus-light-intensity graph rises steeply at low light and then becomes flat at 12 mm³ of oxygen per minute above 20 arbitrary units of light. State which factor limits the rate above 20 units, and explain why adding more light does not increase it.",
       modelAnswer:
-        "Above 20 units, light is no longer the limiting factor; the plateau is set by another factor such as carbon dioxide concentration or temperature. The light-dependent stage is already supplying as much as the next stage can use, so extra light cannot raise the overall rate. The graph is read by looking at the flat section: the variable on the horizontal axis has stopped being the bottleneck.",
+        "Above 20 units, light is no longer the limiting factor; the plateau is set by another factor such as carbon dioxide concentration or temperature. The light-capturing reactions are already supplying as much as the reactions that use their products can handle, so extra light cannot raise the overall rate. The graph is read by looking at the flat section: the variable on the horizontal axis has stopped being the bottleneck.",
       marking: [
         "Reads the plateau as light no longer limiting the rate.",
         "Names another limiting factor, such as carbon dioxide concentration or temperature.",

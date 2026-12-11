@@ -224,6 +224,39 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
       answer:
         "Antibiotics target bacterial structures and processes, which influenza viruses do not have, so they do not treat the viral infection. Unnecessary use still exposes bacteria in the body to selection: resistant bacteria survive and reproduce, so the bacterial population becomes more resistant. The patient carries that population; the patient does not become resistant.",
     },
+    {
+      id: "w3",
+      prompt:
+        "A graph shows antibody concentration in the blood after a first exposure to a pathogen and after a second exposure to the same pathogen. The first curve rises slowly, peaks at a low concentration and then falls. The second curve rises sooner, peaks higher and falls sooner. Explain what causes each part of the two curves.",
+      steps: [
+        {
+          move:
+            "Explain the delay before the first curve rises.",
+          why:
+            "The immune system must find a rare B lymphocyte whose receptor fits the antigen. That cell then divides and differentiates into plasma cells before enough antibody is secreted to show on the graph. The delay is the time needed for selection, clonal expansion and differentiation.",
+        },
+        {
+          move:
+            "Explain why the first peak is low and why the curve then falls.",
+          why:
+            "The first response produces a relatively small number of plasma cells, so the peak antibody concentration is modest. As the pathogen is cleared, the antigen stimulus falls, plasma cells stop secreting and antibody is broken down, so the concentration falls.",
+        },
+        {
+          move:
+            "Explain why the second curve starts sooner and peaks higher.",
+          why:
+            "Memory B cells specific to the antigen remain after the first exposure. On the second exposure they divide and differentiate more quickly and in larger numbers, so antibody appears sooner and reaches a higher peak. This is the secondary response.",
+        },
+        {
+          move:
+            "Connect the curve to protection, not to a permanent constant level of antibody.",
+          why:
+            "The second response clears the pathogen before it causes the same level of illness, so the person may have no symptoms or milder ones. Antibody concentration falls again after the pathogen is cleared; protection comes from memory cells being ready to respond, not from antibody staying permanently high.",
+        },
+      ],
+      answer:
+        "The first delay is the time to select a matching B lymphocyte and produce plasma cells; the low peak reflects the small first response, and the fall follows clearance of the antigen. Memory B cells make the second response start sooner, produce more plasma cells and reach a higher antibody peak, so the pathogen is cleared faster. Protection is due to memory cells, not to a permanently high antibody level.",
+    },
   ],
 
   misconceptions: [
@@ -392,6 +425,34 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
         "Explains that the virus replicates using host-cell machinery, so the antibiotic cannot attack it.",
         "Describes selection: resistant bacteria survive and reproduce while susceptible bacteria die.",
         "States that the bacterial population becomes resistant, not the patient's body.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Name two groups of pathogen and, for one named bacterial disease, explain how a non-specific defence and a specific immune response each help. Make clear which defence is non-specific and which is specific.",
+      modelAnswer:
+        "Pathogens include bacteria, viruses, fungi and protoctists. For a bacterial infection such as tuberculosis, the skin and mucous membranes are non-specific barriers that stop many pathogens entering. If bacteria reach the lungs, phagocytes can engulf them without recognising one particular antigen, which is also non-specific. The specific response begins when a B lymphocyte with a matching receptor binds a bacterial antigen, divides into plasma cells and secretes antibodies that fit that antigen. Antibodies may neutralise toxins or mark the bacteria for phagocytosis. Memory cells remain, so a later exposure to the same bacterium produces a faster secondary response.",
+      marking: [
+        "Names at least two pathogen groups (for example bacteria and viruses).",
+        "Identifies a non-specific defence and explains that it does not depend on one antigen.",
+        "Identifies a specific response involving a matching B lymphocyte, plasma cells and antibodies.",
+        "Explains how the specific response helps against the named bacterial disease.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "Explain how a vaccine produces immunity without causing the disease, and why a booster dose can raise protection. Include antigens, plasma cells, antibodies and memory cells.",
+      modelAnswer:
+        "A vaccine contains an antigen from the pathogen, or instructions for making it, in a form that cannot cause the full disease. The antigen is recognised by a B lymphocyte with a matching receptor. That cell divides and differentiates into plasma cells, which secrete antibodies specific to the antigen, and some lymphocytes become memory cells. If the real pathogen later enters the body, the memory cells respond quickly and produce a larger antibody response, so the pathogen is cleared before it causes serious illness. A booster dose exposes the immune system to the antigen again, increasing the number of memory cells and the antibody response, which can raise or prolong protection. The vaccine does not give the disease because the antigen is harmless or the pathogen is inactivated; immunity takes time to develop.",
+      marking: [
+        "Explains that the vaccine presents a harmless antigen that cannot cause the full disease.",
+        "Describes B-lymphocyte selection, plasma cells and specific antibody production.",
+        "Explains that memory cells produce a faster, larger response on later exposure.",
+        "Explains how a booster increases memory or antibody protection, and that immunity is not instant.",
       ],
     },
   ],

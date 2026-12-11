@@ -39,7 +39,7 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
   ],
 
   priorKnowledge: {
-    conceptIds: ["place-value"],
+    conceptIds: ["place-value", "addition"],
     check: [
       {
         id: "d1",
@@ -53,22 +53,29 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
         answer: "Ten ones, because one ten is ten ones written in one symbol.",
         targets: ["place-value"],
       },
+      {
+        id: "d3",
+        question: "What is 35 plus 28?",
+        answer:
+          "63. The check at the end of a subtraction adds the answer back, so this fact must be available. If it is not, add the tens and ones separately with counters or a written sum, then return to the subtraction.",
+        targets: ["addition"],
+      },
     ],
   },
 
   introduction: {
     hook:
-      "A jar holds 63 marbles. Forty of them are red and twenty-three are blue. Working out how many are not blue can be done by counting back, and working out how many more red than blue can be done from the same two numbers: subtraction answers both questions.",
+      "A jar holds 63 marbles: 40 are red and 23 are blue. How many are not blue? That is 63 minus 23, leaving 40. How many more red than blue? That is 40 minus 23, leaving 17. Both are subtraction, but they are not the same subtraction: the first takes blue away from the whole jar, while the second compares the red and blue groups. Naming which amounts are being compared is the first decision.",
     why:
-      "Subtraction is the inverse of addition, which is why it can be checked by adding back. The written method mirrors the addition method with one new move: when a column does not hold enough to take away from, one of the next column's tens is exchanged for ten ones. Nothing is created or destroyed, and the amount is unchanged.",
+      "Subtraction is the inverse of addition, which is why it can be checked by adding back. The written method mirrors the addition method with one new move: when a column does not hold enough to take away from, one of the next column's tens is exchanged for ten ones. Nothing is created or destroyed, and the amount is unchanged. The addition check is not an optional flourish: it assumes you can add 35 and 28, so the third opening question checks that prerequisite and gives a route to rebuild it if needed.",
   },
 
   explanation: [
     {
       heading: "Two questions, one calculation",
       paragraphs: [
-        "Sixty-three take away twenty-three asks how much is left when one amount is removed from another. The number of red marbles is found that way. Sixty-three minus forty asks something slightly different: how much further apart are the two amounts, which here is twenty-three, and is the same calculation with the parts named the other way round.",
-        "Both readings give the same answer because subtraction counts the gap between two amounts. That is why a 'how many more' question and a 'how many left' question can share a calculation, and why the difference is the more general way to read the operation. Choosing the reading is the step that tells you whether the answer needs a unit, a sign or a comparison.",
+        "Sixty-three take away twenty-three asks how much is left when the blue marbles are removed from the whole jar. The forty red marbles are found that way. The question 'how many more red than blue?' is not 63 minus 40. It compares the red group with the blue group: 40 minus 23, which is 17. The two questions use different pairs of amounts.",
+        "Both readings are subtraction because each finds a gap or a remainder, but the reading decides which amounts are the pair. 'How many left' starts from the whole and removes one part. 'How many more' starts from the larger part and removes the smaller part. That is why a 'how many more' question and a 'how many left' question can look alike and still require different subtractions; choosing the reading is the step that tells you which numbers to use.",
       ],
     },
     {
@@ -232,13 +239,13 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Work out 300 minus 47.",
-      modelAnswer: "253",
+      prompt: "Work out 400 minus 86.",
+      modelAnswer: "314",
       marking: [
-        "Exchanges a hundred for ten tens before the ones column is reduced.",
-        "Gives an answer below three hundred, as taking away must.",
+        "Exchanges a hundred for ten tens, then one ten for ten ones, before reducing the ones column.",
+        "Gives an answer below four hundred, as taking away must.",
       ],
-      check: { accepted: ["253"] },
+      check: { accepted: ["314"] },
     },
     {
       id: "a2",
@@ -251,6 +258,32 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
         "Identifies that reversing the digits in a column changes which amount is being subtracted.",
         "Describes the exchange of one ten for ten ones, with the tens count falling by one.",
         "Gives 35 and supports it with an addition check.",
+      ],
+    },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "A jar has 74 red counters and 58 blue counters. (a) Write the subtraction that answers 'how many more red than blue?' (b) Solve it.",
+      modelAnswer:
+        "(a) 74 minus 58. The comparison starts from the red group, not from the whole. (b) 16 more red counters. Exchange one ten for ten ones: 14 minus 8 is 6, and 6 tens minus 5 tens is 1 ten, giving 16.",
+      marking: [
+        "Chooses 74 minus 58, not 74 minus 16 or 132 minus 74.",
+        "Explains that the comparison uses the two groups, not the whole and one group.",
+        "Gives 16 and checks it by adding 16 and 58 to get 74.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A learner says 402 minus 158 is 444. Explain why the answer is impossible, then give the correct answer.",
+      modelAnswer:
+        "Taking 158 away from 402 must leave less than 402, because an amount is being removed. 444 is larger than the starting number, so it cannot be a subtraction result here. The correct answer is 244: exchange a hundred for ten tens and one ten for ten ones, then subtract.",
+      marking: [
+        "States that subtraction must reduce the starting amount when a positive amount is removed.",
+        "Rejects 444 because it is larger than 402.",
+        "Gives 244 and supports it by adding 244 and 158 to get 402.",
       ],
     },
   ],

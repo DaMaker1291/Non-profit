@@ -58,14 +58,16 @@ const ES: AuthoredLesson = {
       {
         id: "d1",
         question: "Cuenta desde el 8 de uno en uno. ¿Qué viene después del 9?",
-        answer: "Diez: diez unidades se escriben como un 1 en la columna siguiente.",
-        targets: ["place-value"],
+        answer:
+          "Diez: diez unidades se escriben como un 1 en la columna siguiente. Si contar hasta diez no está seguro, cuenta diez fichas en voz alta antes de empezar.",
+        targets: [],
       },
       {
         id: "d2",
         question: "¿Qué es mayor, 7 o 2?",
-        answer: "Siete. Importa porque la misma pregunta sobre cifras dentro de un número tiene otra respuesta.",
-        targets: ["place-value"],
+        answer:
+          "Siete. Si comparar cantidades de una cifra no está seguro, pon siete fichas junto a dos y empárejalas: las cinco sin pareja muestran que siete es mayor.",
+        targets: [],
       },
     ],
   },
@@ -74,7 +76,7 @@ const ES: AuthoredLesson = {
     hook:
       "Una dependienta lee una etiqueta en voz alta como «cuarenta y cinco», no como «cuatro y cinco». Las dos cifras son las mismas manchas en el papel; lo único que las convirtió en un precio fue el lugar donde están.",
     why:
-      "Un número escrito no es una lista de cifras. Cada posición es una columna con un valor fijo, y la cifra que la ocupa dice cuántas hay de esa columna. Esa sola regla explica por qué diez símbolos pueden escribir cualquier número.",
+      "Un número escrito no es una lista de cifras. Cada posición es una columna con un valor fijo, y la cifra que la ocupa dice cuántas hay de esa columna. Esa sola regla explica por qué diez símbolos pueden escribir cualquier número. Las dos comprobaciones iniciales no son un examen: si contar hasta diez o comparar dos grupos pequeños no está seguro, haz el puente corto que aparece en cada respuesta y vuelve a la primera explicación.",
   },
 
   explanation: [
@@ -278,6 +280,32 @@ const ES: AuthoredLesson = {
         "Concluye que 1.000 es mayor, de forma coherente con el razonamiento.",
       ],
     },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "En 452, se mueve el 5 un lugar a la izquierda. Indica su nuevo valor y explica por qué cambió por ese factor.",
+      modelAnswer:
+        "Pasa a valer 500 en lugar de 50. El 5 se mueve de la columna de las decenas a la de las centenas. Cada columna vale diez veces la de su derecha, así que la misma cifra un lugar más a la izquierda vale diez veces más: cinco decenas pasan a ser cinco centenas.",
+      marking: [
+        "Da 500, no 50 ni 5.",
+        "Explica el cambio como un paso de las decenas a las centenas.",
+        "Enuncia la relación de diez a uno entre columnas contiguas.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "¿Cuál es mayor, 6.084 o 6.408? Explica nombrando la columna más alta que difiere, no contando cifras.",
+      modelAnswer:
+        "6.408 es mayor. Los dos tienen 6 unidades de millar, así que esa columna no decide. Las centenas difieren: 4 centenas frente a 0 centenas, y 400 es más que 80 + 4. Por tanto, la columna más alta que difiere hace que 6.408 sea mayor.",
+      marking: [
+        "Alinea los números por columnas y observa que las unidades de millar coinciden.",
+        "Identifica las centenas como la columna más alta que difiere.",
+        "Concluye 6.408 y descarta contar cifras como razón.",
+      ],
+    },
   ],
 
   transfer: [
@@ -419,14 +447,16 @@ const FR: AuthoredLesson = {
       {
         id: "d1",
         question: "Compte à partir de 8, de un en un. Qu'y a-t-il après 9 ?",
-        answer: "Dix : dix unités s'écrivent 1 dans la colonne suivante.",
-        targets: ["place-value"],
+        answer:
+          "Dix : dix unités s'écrivent 1 dans la colonne suivante. Si compter jusqu'à dix n'est pas sûr, compte dix jetons à voix haute avant de commencer.",
+        targets: [],
       },
       {
         id: "d2",
         question: "Quel est le plus grand, 7 ou 2 ?",
-        answer: "Sept. Cela compte parce que la même question posée sur des chiffres dans un nombre a une autre réponse.",
-        targets: ["place-value"],
+        answer:
+          "Sept. Si comparer deux petites quantités n'est pas sûr, place sept jetons à côté de deux et associe-les un à un : les cinq sans paire montrent que sept est plus grand.",
+        targets: [],
       },
     ],
   },
@@ -435,7 +465,7 @@ const FR: AuthoredLesson = {
     hook:
       "Une vendeuse lit une étiquette à voix haute « quarante-cinq », et non « quatre et cinq ». Les deux chiffres sont les mêmes taches sur le papier ; seul leur emplacement en a fait un prix.",
     why:
-      "Un nombre écrit n'est pas une liste de chiffres. Chaque position est une colonne de valeur fixe, et le chiffre qui l'occupe dit combien il y en a. Cette seule règle explique pourquoi dix symboles suffisent à écrire n'importe quel nombre.",
+      "Un nombre écrit n'est pas une liste de chiffres. Chaque position est une colonne de valeur fixe, et le chiffre qui l'occupe dit combien il y en a. Cette seule règle explique pourquoi dix symboles suffisent à écrire n'importe quel nombre. Les deux vérifications initiales ne sont pas un examen : si compter jusqu'à dix ou comparer deux petits groupes n'est pas sûr, fais le petit pont indiqué dans chaque réponse, puis reviens à la première explication.",
   },
 
   explanation: [
@@ -634,6 +664,32 @@ const FR: AuthoredLesson = {
         "Affirme que les colonnes ont des valeurs différentes et ne comptent pas pareil.",
         "Identifie la colonne des unités de mille comme supérieure aux centaines, dizaines et unités réunies.",
         "Conclut que 1 000 est plus grand, de façon cohérente avec le raisonnement.",
+      ],
+    },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "Dans 452, on déplace le 5 d'un rang vers la gauche. Indique sa nouvelle valeur et explique pourquoi elle a changé de ce facteur.",
+      modelAnswer:
+        "Il vaut désormais 500 au lieu de 50. Le 5 passe de la colonne des dizaines à celle des centaines. Chaque colonne vaut dix fois celle de droite, donc le même chiffre un rang plus à gauche vaut dix fois plus : cinq dizaines deviennent cinq centaines.",
+      marking: [
+        "Donne 500, et non 50 ou 5.",
+        "Explique le changement comme un passage des dizaines aux centaines.",
+        "Énonce la relation de dix à un entre colonnes voisines.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Quel est le plus grand, 6 084 ou 6 408 ? Explique en nommant la colonne la plus haute qui diffère, sans compter les chiffres.",
+      modelAnswer:
+        "6 408 est plus grand. Les deux ont 6 unités de mille, donc cette colonne ne tranche pas. Les centaines diffèrent : 4 centaines contre 0 centaine, et 400 est plus que 80 + 4. La colonne la plus haute qui diffère rend donc 6 408 plus grand.",
+      marking: [
+        "Aligne les nombres par colonnes et remarque que les unités de mille sont égales.",
+        "Identifie les centaines comme la colonne la plus haute qui diffère.",
+        "Conclut 6 408 et écarte le comptage des chiffres comme raison.",
       ],
     },
   ],

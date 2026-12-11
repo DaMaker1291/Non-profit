@@ -1,0 +1,182 @@
+{
+  "group": "maths-3",
+  "status": "corrections-applied-pending-re-audit",
+  "verification": "npm run typecheck passes; compile-engines rebuilds; lesson-verify auditLesson reports 0 problems for quadratics, sequences, functions, transformations and pythagoras. These are contract checks, not a re-audit of teaching quality.",
+  "filesChanged": [
+    "lib/lessons/authored/maths-quadratics.ts",
+    "lib/lessons/authored/maths-sequences.ts",
+    "lib/lessons/authored/maths-functions.ts",
+    "lib/lessons/authored/maths-transformations.ts",
+    "lib/lessons/authored/maths-pythagoras.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "quadratics",
+      "statusBefore": "correction-required",
+      "changed": true,
+      "sourceFiles": ["lib/lessons/authored/maths-quadratics.ts"],
+      "changes": [
+        "Changed the declared level from Foundation-to-Higher to Key Stage 4, GCSE Higher so the discriminant and completing-the-square objectives do not promise Foundation coverage.",
+        "Added worked example w3: discriminant of x² − 6x + 10, Δ = −4, no real roots, with the completed-square check (x − 3)² + 1.",
+        "Added guided practice p4: discriminant of 2x² + 3x + 5, Δ = −31, no real roots, with feedback that distinguishes a negative discriminant from negative roots.",
+        "Added assessment a5: rectangle 2 m longer than wide with area 35 m²; forms x² + 2x − 35 = 0, solves x = 5 or −7, rejects −7, and checks 5 × 7 = 35.",
+        "Bumped the lesson version to 1.1.0."
+      ],
+      "hardFailuresAddressed": [
+        "The declared Foundation-to-Higher stage was misleading for Higher-tier discriminant and completing-the-square content; the declaration is now GCSE Higher."
+      ],
+      "remaining": [
+        "Re-audit needed to confirm the new worked example, guided item and modelling assessment lift the relevant scores.",
+        "No generic parabola figure kind exists; the graph connection is still prose plus the completed-square check."
+      ]
+    },
+    {
+      "conceptId": "sequences",
+      "statusBefore": "correction-required",
+      "changed": true,
+      "sourceFiles": ["lib/lessons/authored/maths-sequences.ts"],
+      "changes": [
+        "Declared algebra-expressions as a prerequisite instead of leaving conceptIds empty.",
+        "Added a direct reading of 4n as 4 × n in the introduction, so the notation is taught before the nth-term rule uses it.",
+        "Updated the source comment that said the lesson had no prerequisite.",
+        "Bumped the lesson version to 1.1.0."
+      ],
+      "hardFailuresAddressed": [
+        "The lesson depended on algebraic notation and targeted algebra-expressions in d1 but declared no prerequisite; the dependency is now declared and supported by the diagnostic."
+      ],
+      "remaining": [
+        "Re-audit needed to confirm the prerequisite evidence and the bridge sentence.",
+        "The diagnostic still has no separate remedial branch; the lesson points the learner to the notation reading in the introduction."
+      ]
+    },
+    {
+      "conceptId": "functions",
+      "statusBefore": "correction-required",
+      "changed": true,
+      "sourceFiles": ["lib/lessons/authored/maths-functions.ts"],
+      "changes": [
+        "Rewrote the Fahrenheit transfer answer: solve C = (5/9)(F − 32) for F by multiplying by 9/5 and adding 32, giving F = (9/5)C + 32.",
+        "Corrected the composition checks in the same answer: C(F(C)) = C and F(C(F)) = F.",
+        "Changed the practical domain to the inverse's input, C ≥ −273.15, and noted the Fahrenheit equivalent.",
+        "Updated the marking criterion from 'swaps the variables' to 'solves for F'.",
+        "Bumped the lesson version to 1.1.0."
+      ],
+      "hardFailuresAddressed": [
+        "The transfer derivation called F = (5/9)(C − 32) the swapped equation and then claimed it solved to F = (9/5)C + 32; the answer now derives the inverse correctly."
+      ],
+      "remaining": [
+        "Re-audit needed to confirm the corrected transfer and domain statement.",
+        "The lesson still has no separate route if the rearrangement prerequisite check fails."
+      ]
+    },
+    {
+      "conceptId": "transformations",
+      "statusBefore": "correction-required",
+      "changed": true,
+      "sourceFiles": ["lib/lessons/authored/maths-transformations.ts"],
+      "changes": [
+        "Changed the declared level from Key Stage 3 to GCSE Foundation and Higher to Key Stage 4, GCSE Higher.",
+        "Bumped the lesson version to 1.1.0."
+      ],
+      "hardFailuresAddressed": [
+        "The declared Foundation-to-Higher stage was misleading because negative/fractional scale factors and composition are Higher-tier content; the lesson now declares GCSE Higher."
+      ],
+      "remaining": [
+        "Re-audit needed to confirm the stage declaration now matches the objectives.",
+        "No coordinate-grid figure kind exists in the lesson-figure contract; the required grid diagrams are not added in this pass."
+      ]
+    },
+    {
+      "conceptId": "pythagoras",
+      "statusBefore": "internally-audited",
+      "changed": true,
+      "sourceFiles": ["lib/lessons/authored/maths-pythagoras.ts"],
+      "changes": [
+        "Added a labelled right-triangle figure to representation r1, showing the right angle, the hypotenuse opposite it, the two legs, and the marked acute angle.",
+        "Bumped the lesson version to 1.1.0."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No full square-on-the-sides figure kind exists; the new figure names the hypotenuse but does not draw the squares.",
+        "Re-audit needed to decide whether the figure changes the representation/accessibility evidence."
+      ]
+    },
+    {
+      "conceptId": "sim-equations-quad",
+      "statusBefore": "internally-audited",
+      "changed": false,
+      "sourceFiles": ["lib/lessons/authored/maths-sim-equations-quad.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No generic line-and-parabola graph figure kind exists; the three intersection cases remain prose plus notation. No hard failure or essential gap."
+      ]
+    },
+    {
+      "conceptId": "trig-identity",
+      "statusBefore": "internally-audited",
+      "changed": false,
+      "sourceFiles": ["lib/lessons/authored/maths-trig-identity.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No unit-circle or trigonometric-graph figure kind exists; the required figures are not added in this pass. No hard failure or essential gap."
+      ]
+    },
+    {
+      "conceptId": "circle-theorems",
+      "statusBefore": "internally-audited",
+      "changed": false,
+      "sourceFiles": ["lib/lessons/authored/maths-circle-theorems.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No generic circle theorem figure kind exists; theorem diagrams are not added in this pass. No hard failure or essential gap."
+      ]
+    },
+    {
+      "conceptId": "angles-lines",
+      "statusBefore": "internally-audited",
+      "changed": false,
+      "sourceFiles": ["lib/lessons/authored/maths-angles-lines.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No generic parallel-line or polygon figure kind exists; the required diagrams are not added in this pass. No hard failure or essential gap."
+      ]
+    },
+    {
+      "conceptId": "area-perimeter",
+      "statusBefore": "internally-audited",
+      "changed": false,
+      "sourceFiles": ["lib/lessons/authored/maths-area-perimeter.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No triangle/trapezium/compound-shape figure kind exists; the required diagrams are not added in this pass. No hard failure or essential gap."
+      ]
+    },
+    {
+      "conceptId": "volume",
+      "statusBefore": "internally-audited",
+      "changed": false,
+      "sourceFiles": ["lib/lessons/authored/maths-volume.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No cuboid-net/cylinder-net/prism figure kind exists; the required diagrams are not added in this pass. No hard failure or essential gap."
+      ]
+    },
+    {
+      "conceptId": "trig-ratios",
+      "statusBefore": "ready-for-qualified-educator-review",
+      "changed": false,
+      "sourceFiles": ["lib/lessons/authored/maths-trig-ratios.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No hard failure or essential gap found; no edit made in this pass."
+      ]
+    }
+  ]
+}

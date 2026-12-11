@@ -56,6 +56,12 @@ export type ReviewCriterionId = (typeof REVIEW_CRITERIA)[number]["id"];
 export const REVIEW_ROLES = ["subject-teacher", "curriculum-lead", "accessibility-reviewer"] as const;
 export type ReviewRole = (typeof REVIEW_ROLES)[number];
 
+/** Shared by the browser form and the server so one rule has one owner. */
+export const REVIEW_NOTE_MIN = 10;
+export const REVIEW_APPROVAL_NOTE_MIN = 20;
+export const REVIEW_QUALIFICATION_MIN = 8;
+export const REVIEW_SCOPE_MIN = 8;
+
 export type ReviewDecision = "approved" | "changes-requested";
 export type FindingSeverity = "blocking" | "major" | "minor";
 

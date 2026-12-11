@@ -43,18 +43,17 @@ export const PHYSICS_FORCES: AuthoredLesson = {
     check: [
       {
         id: "d1",
-        question:
-          "Two people push a box from opposite sides, each with 30 N. Describe the motion of the box.",
+        question: "What does a force measure, and what unit is it measured in?",
         answer:
-          "The forces cancel, so the resultant is zero. If the box is already still it stays still; if it is already moving it continues at a constant speed in a straight line.",
-        targets: ["forces-basics"],
+          "A force is a push or a pull on an object, measured in newtons. If you cannot say this yet, read the first explanation, which builds the idea from a push and a pull, then return to the lesson.",
+        targets: [],
       },
       {
         id: "d2",
-        question: "What is the difference between mass and weight?",
+        question: "What does a mass of 2 kg tell you, and how is mass different from a force?",
         answer:
-          "Mass is the amount of matter, measured in kilograms, and does not change with location. Weight is the force of gravity on that mass, measured in newtons, and changes with the gravitational field strength.",
-        targets: ["forces-basics"],
+          "Mass is the amount of matter in an object, measured in kilograms. It is not a force and is not measured in newtons; the lesson uses mass in F = ma. If this is unfamiliar, read the section on units before continuing.",
+        targets: [],
       },
     ],
   },
@@ -309,6 +308,45 @@ export const PHYSICS_FORCES: AuthoredLesson = {
         "States that force is measured in newtons.",
         "Explains that the number alone does not identify the quantity or allow a check.",
       ],
+    },
+    {
+      id: "a4",
+      kind: "diagram",
+      prompt:
+        "A box is pulled to the right with 30 N while friction acts to the left with 10 N. Its weight is 20 N and the normal contact force is 20 N. Match each force label to the arrow that shows it.",
+      modelAnswer:
+        "The weight arrow points downwards and is labelled 20 N. The normal contact force points upwards and is labelled 20 N. The pull points to the right and is labelled 30 N. Friction points to the left and is labelled 10 N.",
+      marking: [
+        "Places weight downwards and the normal contact force upwards, both 20 N.",
+        "Places the 30 N pull to the right and the 10 N friction to the left.",
+        "Keeps every force on the box and includes a magnitude in newtons.",
+      ],
+      diagram: {
+        width: 340,
+        height: 240,
+        caption:
+          "A box with four force arrows: one upwards, one downwards, one to the right and one to the left. Numbered positions mark the tip of each arrow. Match the four force labels to those positions.",
+        shapes: [
+          { kind: "rect", x: 130, y: 100, width: 80, height: 50 },
+          { kind: "line", x1: 170, y1: 100, x2: 170, y2: 30 },
+          { kind: "line", x1: 170, y1: 150, x2: 170, y2: 220 },
+          { kind: "line", x1: 210, y1: 125, x2: 300, y2: 125 },
+          { kind: "line", x1: 130, y1: 125, x2: 40, y2: 125 },
+          { kind: "text", x: 158, y: 130, text: "box", size: 12 },
+        ],
+        targets: [
+          { id: "up", x: 170, y: 24 },
+          { id: "down", x: 170, y: 226 },
+          { id: "right", x: 306, y: 125 },
+          { id: "left", x: 34, y: 125 },
+        ],
+        labels: [
+          { id: "normal", text: "Normal contact force 20 N upwards", targetId: "up" },
+          { id: "weight", text: "Weight 20 N downwards", targetId: "down" },
+          { id: "pull", text: "Pull 30 N to the right", targetId: "right" },
+          { id: "friction", text: "Friction 10 N to the left", targetId: "left" },
+        ],
+      },
     },
   ],
 

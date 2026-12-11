@@ -36,16 +36,15 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
     check: [
       {
         id: "d1",
-        question: "What are the charges of a proton, a neutron and an electron?",
-        answer:
-          "A proton is positive, a neutron is neutral and an electron is negative.",
+        question: "What is electric current?",
+        answer: "The rate of flow of electric charge, measured in amperes.",
         targets: ["electricity-circuits"],
       },
       {
         id: "d2",
-        question: "Why is an atom electrically neutral?",
+        question: "What is the unit of electric charge, and what does a current of 2 A mean?",
         answer:
-          "It has equal numbers of positive protons and negative electrons, so the charges cancel.",
+          "Charge is measured in coulombs; 2 A means 2 coulombs of charge pass a point each second.",
         targets: ["electricity-circuits"],
       },
     ],
@@ -60,6 +59,7 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
     {
       heading: "The nucleus and the shells",
       paragraphs: [
+        "Start with the particles, because the rest of the lesson uses their charges. A proton has charge +1, a neutron has no charge, and an electron has charge −1. An atom is neutral when its numbers of protons and electrons are equal. These charges are the bridge from the current and charge you met in circuits to the nuclear model; if they are new, learn them here before using the diagnostic check.",
         "An atom has a tiny, dense nucleus made of protons and neutrons, surrounded by electrons in shells. The nucleus is positively charged because of the protons; the neutrons add mass but no charge. Electrons are negatively charged and occupy most of the atom's volume, but contribute very little to its mass. The positive charge of the protons is balanced by an equal number of electrons in a neutral atom.",
         "The nuclear model replaced earlier models because of scattering evidence. In the gold-foil experiment, most alpha particles passed through, some were deflected and a few bounced back. That pattern is consistent with a small, dense, positive nucleus and mostly empty space, not with a uniformly spread positive charge. The model is an idealisation: it ignores the internal structure of protons and neutrons and treats the nucleus as a cluster of particles.",
       ],
@@ -223,21 +223,23 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "How many protons does a carbon-14 atom have?",
-      modelAnswer: "6 protons",
+      prompt:
+        "A nitrogen-15 atom has atomic number 7 and mass number 15. How many protons does it have?",
+      modelAnswer: "7 protons",
       marking: [
-        "Uses the atomic number of carbon.",
-        "States 6 protons.",
+        "Uses the atomic number, not the mass number.",
+        "States 7 protons.",
       ],
-      check: { accepted: ["6", "6 protons", "six"] },
+      check: { accepted: ["7", "7 protons", "seven"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "How many neutrons does a carbon-14 atom have?",
+      prompt:
+        "A nitrogen-15 atom has atomic number 7 and mass number 15. How many neutrons does it have?",
       modelAnswer: "8 neutrons",
       marking: [
-        "Subtracts the atomic number 6 from the mass number 14.",
+        "Subtracts the atomic number 7 from the mass number 15.",
         "States 8 neutrons.",
       ],
       check: { accepted: ["8", "8 neutrons", "eight"] },
@@ -254,6 +256,18 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
         "Connects the pattern to a small dense positive nucleus.",
         "Explains that isotopes share an electron arrangement and differ in neutrons.",
       ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A sample of chlorine is 75% chlorine-35 and 25% chlorine-37. Calculate its relative atomic mass.",
+      modelAnswer: "35.5",
+      marking: [
+        "Multiplies each isotope mass by its fractional abundance: 0.75 × 35 and 0.25 × 37.",
+        "Adds the contributions to get 35.5.",
+      ],
+      check: { accepted: ["35.5", "35.5 u", "35.5 amu"] },
     },
   ],
   transfer: [
@@ -524,25 +538,25 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "A 80 g sample has a half-life of 5 days. How much remains after 15 days?",
-      modelAnswer: "10 g",
+        "A 120 g sample has a half-life of 8 days. How much remains after 32 days?",
+      modelAnswer: "7.5 g",
       marking: [
-        "Counts three half-lives.",
-        "Halves 80 g three times to get 10 g.",
+        "Counts 32/8 = 4 half-lives.",
+        "Halves 120 g four times to get 7.5 g.",
       ],
-      check: { accepted: ["10 g", "10g", "10"] },
+      check: { accepted: ["7.5 g", "7.5g", "7.5"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A source has an activity of 800 Bq and a half-life of 2 hours. What is its activity after 6 hours?",
-      modelAnswer: "100 Bq",
+        "A source has an activity of 2,400 Bq and a half-life of 3 hours. What is its activity after 12 hours?",
+      modelAnswer: "150 Bq",
       marking: [
-        "Counts three half-lives.",
-        "Halves 800 Bq three times to get 100 Bq.",
+        "Counts 12/3 = 4 half-lives.",
+        "Halves 2,400 Bq four times to get 150 Bq.",
       ],
-      check: { accepted: ["100 Bq", "100Bq", "100"] },
+      check: { accepted: ["150 Bq", "150Bq", "150"] },
     },
     {
       id: "a3",
@@ -556,6 +570,18 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
         "Contrasts gamma's weak interaction with its greater penetration.",
         "Explains that the remaining fraction encodes the number of half-lives elapsed.",
       ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A source starts with an activity of 640 Bq and has a half-life of 6 hours. How long does it take for the activity to fall to 40 Bq?",
+      modelAnswer: "24 hours",
+      marking: [
+        "Counts the halvings: 640 → 320 → 160 → 80 → 40, which is four half-lives.",
+        "Multiplies 4 by 6 hours to get 24 hours.",
+      ],
+      check: { accepted: ["24 hours", "24 h", "24h", "24"] },
     },
   ],
   transfer: [
@@ -639,9 +665,9 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
     check: [
       {
         id: "d1",
-        question: "What is Newton's law of gravitation in words?",
+        question: "State Newton's second law and explain what a resultant force does to a moving object.",
         answer:
-          "Every mass attracts every other mass with a force proportional to the product of the masses and inversely proportional to the square of their separation.",
+          "F = ma: a resultant force changes the object's velocity, giving an acceleration in the direction of the force. A perpendicular resultant force changes direction without changing speed.",
         targets: ["newton-laws"],
       },
       {
@@ -677,7 +703,7 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
       heading: "Orbits are continuous free fall",
       paragraphs: [
         "A satellite in a circular orbit moves sideways fast enough that the Earth's surface curves away beneath it at the same rate it falls. Gravity provides the centripetal force, changing the direction of the velocity without changing its magnitude. The satellite is in free fall, which is why objects inside it appear weightless relative to the spacecraft.",
-        "A geostationary satellite has a period of 24 hours and orbits above the equator in the same direction as Earth's rotation, so it stays above one point. A lower orbit has a shorter period because the required centripetal force is larger at a smaller radius. The model assumes a circular orbit and a spherical Earth; real orbits are slightly elliptical and are perturbed by the Moon, the Sun and Earth's uneven mass distribution.",
+        "A geostationary satellite has a period of 24 hours and orbits above the equator in the same direction as Earth's rotation, so it stays above one point. A lower orbit has a shorter period because the gravitational field is stronger there, giving a larger centripetal acceleration and therefore a higher orbital speed; the satellite covers a smaller circumference at that higher speed, so the period falls. The model assumes a circular orbit and a spherical Earth; real orbits are slightly elliptical and are perturbed by the Moon, the Sun and Earth's uneven mass distribution.",
       ],
     },
   ],
@@ -825,25 +851,26 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is the weight of a 100 kg astronaut at Earth's surface, where g = 9.8 N/kg?",
-      modelAnswer: "980 N",
+      prompt:
+        "Calculate the gravitational force between Earth (6.0 × 10²⁴ kg) and the Moon (7.4 × 10²² kg) when their centres are 3.8 × 10⁸ m apart. Take G = 6.67 × 10⁻¹¹ N m²/kg². Give your answer to two significant figures.",
+      modelAnswer: "2.1 × 10²⁰ N",
       marking: [
-        "Uses W = mg.",
-        "Multiplies 100 by 9.8 to get 980 N.",
+        "Uses F = Gm₁m₂/r² and squares the separation.",
+        "Computes about 2.05 × 10²⁰ N, reported as 2.1 × 10²⁰ N.",
       ],
-      check: { accepted: ["980 N", "980N", "980"] },
+      check: { accepted: ["2.1 × 10²⁰ N", "2.1 x 10^20 N", "2.05 × 10²⁰ N", "2.05 x 10^20 N"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "At twice Earth's radius from the centre, what is the gravitational field strength? Take the surface value as 9.8 N/kg.",
-      modelAnswer: "2.45 N/kg",
+        "At three Earth radii from the centre, what is the gravitational field strength? Take the surface value as 9.8 N/kg.",
+      modelAnswer: "1.1 N/kg",
       marking: [
-        "Uses the inverse-square law.",
-        "Divides 9.8 by 4 to get 2.45 N/kg.",
+        "Uses the inverse-square law: tripling r makes r² nine times larger.",
+        "Divides 9.8 by 9 to get about 1.09 N/kg, reported as 1.1 N/kg.",
       ],
-      check: { accepted: ["2.45 N/kg", "2.45 N kg^-1", "2.45"] },
+      check: { accepted: ["1.1 N/kg", "1.09 N/kg", "1.1 N kg^-1", "1.1"] },
     },
     {
       id: "a3",
@@ -1128,25 +1155,25 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "A satellite orbits at 4.22 × 10⁷ m with a period of 86,400 s. Calculate its orbital speed to two significant figures.",
-      modelAnswer: "3.1 × 10³ m/s",
+        "A satellite orbits at 7.0 × 10⁶ m with a period of 5,800 s. Calculate its orbital speed to two significant figures.",
+      modelAnswer: "7.6 × 10³ m/s",
       marking: [
-        "Uses v = 2πr/T.",
-        "Computes about 3.1 × 10³ m/s.",
+        "Uses v = 2πr/T with the radius, not the diameter.",
+        "Computes about 7,583 m/s, reported as 7.6 × 10³ m/s.",
       ],
-      check: { accepted: ["3.1 × 10³ m/s", "3.1 x 10^3 m/s", "3,100 m/s", "3100 m/s"] },
+      check: { accepted: ["7.6 × 10³ m/s", "7.6 x 10^3 m/s", "7,600 m/s", "7600 m/s"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A galaxy is 100 Mpc away. Using H₀ = 70 km/s/Mpc, what is its recession speed?",
-      modelAnswer: "7,000 km/s",
+        "A galaxy is 180 Mpc away. Using H₀ = 70 km/s/Mpc, what is its recession speed?",
+      modelAnswer: "12,600 km/s",
       marking: [
         "Uses v = H₀d.",
-        "Multiplies 70 by 100 to get 7,000 km/s.",
+        "Multiplies 70 by 180 to get 12,600 km/s.",
       ],
-      check: { accepted: ["7,000 km/s", "7000 km/s", "7000"] },
+      check: { accepted: ["12,600 km/s", "12600 km/s", "12600"] },
     },
     {
       id: "a3",
@@ -1159,6 +1186,31 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
         "Links redshift to increasing wavelength and recession.",
         "States Hubble's law and the distance–speed relationship.",
         "Explains that the pattern is the same from any galaxy, so there is no centre.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A galaxy is observed with a recession speed of 9,800 km/s. Using H₀ = 70 km/s/Mpc, estimate its distance.",
+      modelAnswer: "140 Mpc",
+      marking: [
+        "Rearranges Hubble's law to d = v/H₀.",
+        "Divides 9,800 by 70 to get 140 Mpc.",
+      ],
+      check: { accepted: ["140 Mpc", "140Mpc", "140"] },
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Explain the end states of a Sun-like star and a star twenty times more massive than the Sun. Why does mass decide the outcome?",
+      modelAnswer:
+        "A Sun-like star becomes a red giant, sheds its outer layers and leaves a white dwarf. A star about twenty times the Sun's mass can fuse heavier elements, explode as a supernova and leave a neutron star or, if enough mass remains, a black hole. A more massive star has stronger gravitational compression and can reach the temperatures needed for further fusion, so it does not simply cool as a white dwarf. Mass decides how far fusion proceeds and how much of the core survives.",
+      marking: [
+        "Describes the Sun-like path: red giant, outer layers shed, white dwarf.",
+        "Describes the massive-star path: heavier fusion, supernova, neutron star or black hole.",
+        "Explains that greater mass gives stronger compression and allows further fusion, so the end state branches by mass.",
       ],
     },
   ],

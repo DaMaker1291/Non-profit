@@ -2,15 +2,15 @@ import type { AuthoredLesson } from "../../lesson-contract";
 
 // A SEQUENCE IS A RULE ATTACHED TO POSITIONS, NOT A LIST TO CONTINUE BY FEEL.
 //
-// The concept is stage 1 and has no declared prerequisite, so the lesson probes
-// the arithmetic it needs instead of inventing a graph edge. The central move is
+// The concept is stage 1 and declares algebraic notation as its prerequisite,
+// because position-to-term rules use it from the first explanation. The central move is
 // the distinction between a term-to-term rule (what changes from one term to the
 // next) and a position-to-term rule (what the nth term is). The second is what
 // makes a distant term reachable without listing every term before it.
 export const MATHS_SEQUENCES: AuthoredLesson = {
   contract: "openmind.lesson/1.0",
   conceptId: "sequences",
-  version: "1.0.0",
+  version: "1.1.0",
   subject: "maths",
   curriculum: {
     reference:
@@ -43,9 +43,10 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
   ],
 
   priorKnowledge: {
-    // `sequences` declares no prerequisites. The checks probe substitution and
-    // subtraction, the two moves the lesson cannot proceed without.
-    conceptIds: [],
+    // Position-to-term rules use algebraic notation from the first explanation:
+    // 4n means 4 × n. The check confirms that reading before the lesson relies
+    // on it, so the dependency is declared rather than silently assumed.
+    conceptIds: ["algebra-expressions"],
     check: [
       {
         id: "d1",
@@ -68,7 +69,7 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
     hook:
       "A theatre has 20 seats in the first row, 23 in the second, 26 in the third and 29 in the fourth. You could add three seats row by row until you reach row 30, but that is twenty-six additions. The position-to-term rule is faster: the number of seats is 3n + 17, so row 30 has 3 × 30 + 17 = 107 seats. The pattern is not a list to continue by memory; it is a rule that turns a position into a term.",
     why:
-      "Sequences are the first place algebra is used to describe a pattern rather than solve an equation. The term-to-term rule answers what happens next, and the position-to-term rule answers what happens at any position. Learners often stop at the first and then try to count their way to a distant term, which is both slow and easy to lose. This lesson separates the two rules, derives the nth term from the common difference, and uses the same position idea for geometric and quadratic patterns so that 'sequence' does not become a synonym for 'add the same number'.",
+      "Sequences are the first place algebra is used to describe a pattern rather than solve an equation. The term-to-term rule answers what happens next, and the position-to-term rule answers what happens at any position. Learners often stop at the first and then try to count their way to a distant term, which is both slow and easy to lose. This lesson separates the two rules, derives the nth term from the common difference, and uses the same position idea for geometric and quadratic patterns so that 'sequence' does not become a synonym for 'add the same number'. If 4n is unfamiliar, read it as 4 × n: the letter n stands for the position number, and the coefficient tells you how many copies of that position the rule uses.",
   },
 
   explanation: [

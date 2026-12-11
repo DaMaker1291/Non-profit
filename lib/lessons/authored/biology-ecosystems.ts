@@ -17,7 +17,7 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
   curriculum: {
     reference:
       "GCSE Biology, ecology: ecosystems, trophic levels, energy transfer and material cycles",
-    level: "Key Stage 3 to GCSE",
+    level: "Key Stage 4 (GCSE)",
     note:
       "Scope cited against the published ecology subject content. No specification, examination question, textbook or external lesson text is reproduced.",
   },
@@ -391,6 +391,20 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
         "Explains that removing producers reduces photosynthesis and therefore the energy entering the community.",
         "Names a lasting effect, such as nutrient loss, erosion, reduced decomposition or slow recovery of carbon storage.",
         "Uses the distinction between energy flow and matter cycling rather than treating the fire as a complete cycle.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A woodland contains 40 oak trees, 300 beetles, 12 woodpeckers, fungi and bacteria, plus soil, light, temperature and rainfall. Use the terms population, community, habitat and ecosystem to describe the woodland, and classify two of the listed factors as biotic or abiotic.",
+      modelAnswer:
+        "The 12 woodpeckers form one population: members of the same species in the same area. The oak trees, beetles, woodpeckers, fungi and bacteria together form the community: all the populations of different species living there. The habitat is the place where an organism lives, including the physical conditions and the resources it uses, such as the trees and soil in this woodland. The ecosystem is the community together with its non-living environment and the interactions between them. Light, temperature, soil and rainfall are abiotic factors because they are non-living; the oak trees, beetles, woodpeckers, fungi and bacteria are biotic factors because they are living organisms. A feeding relationship, such as woodpeckers eating beetles, is also a biotic interaction.",
+      marking: [
+        "Defines population as one species in one area and applies it to the woodpeckers or another named species.",
+        "Defines community as all populations of different species and applies it to the woodland.",
+        "Defines habitat as the place and conditions where an organism lives, and ecosystem as the community plus the non-living environment.",
+        "Classifies at least two factors correctly as biotic or abiotic and gives a reason.",
       ],
     },
   ],

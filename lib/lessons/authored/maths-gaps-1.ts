@@ -75,7 +75,8 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
     {
       heading: "Division lowers the degree one step at a time",
       paragraphs: [
-        "Once one factor is known, divide it out. For a cubic, the quotient is quadratic; factorise or use the quadratic formula on that. The division can be long division or synthetic division, but the principle is the same: match the leading term, subtract, bring down the next term, repeat. The quotient's degree is one less than the original, which is why each known factor makes the remaining problem smaller.",
+        "Once one factor is known, divide it out. Long division makes every move reproducible. Divide x³ − 2x² − 5x + 6 by x − 1. Match the leading terms: x³ ÷ x = x², so write x² in the quotient. Multiply x²(x − 1) = x³ − x² and subtract from the dividend; the x³ terms cancel and −2x² − (−x²) = −x². Bring down −5x, so the working line is −x² − 5x. Divide −x² by x to get −x, multiply −x(x − 1) = −x² + x, and subtract: −5x − x = −6x. Bring down +6. Divide −6x by x to get −6, multiply −6(x − 1) = −6x + 6, and subtract: the remainder is 0. The quotient is x² − x − 6, and multiplying (x − 1)(x² − x − 6) returns the original cubic.",
+        "For a cubic, the quotient is quadratic; factorise it or use the quadratic formula on it. The quotient's degree is one less than the original, which is why each known factor makes the remaining problem smaller. The subtraction is the step that is easiest to lose: when you subtract a negative term, you add its positive. Writing the multiplication check underneath catches both a sign slip and a missing term before the quotient is used.",
         "A remainder that is not zero is still useful. It says the tested value is not a root, and its size is how far the polynomial is from zero there. If a guessed factor leaves a remainder, do not adjust the quotient to absorb it; the guess is wrong. Check the next candidate or use the graph to choose a better one. The arithmetic is diagnostic, not something to force.",
       ],
     },
@@ -122,15 +123,35 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
             "The factor theorem says a zero value at x = 1 is exactly what makes x − 1 a factor. The substitution is the test, not a guess.",
         },
         {
-          move: "Divide P by x − 1 to get the quadratic x² − x − 6.",
+          move: "Set out the long division: x³ − 2x² − 5x + 6 divided by x − 1. Match the leading term: x³ ÷ x = x², so write x² above the division.",
           why:
-            "The quotient has degree two because dividing a cubic by a linear factor removes one power. The remaining roots are the roots of this quadratic.",
+            "The quotient's first term must multiply x to give x³. Matching the leading term is what makes the subtraction cancel the highest power.",
+        },
+        {
+          move: "Multiply x²(x − 1) = x³ − x² and subtract: the working line becomes −x² − 5x. Bring down the −5x term.",
+          why:
+            "Subtracting removes the x³ term and reduces the remaining degree by one. Bringing down the next term keeps every term of the original accounted for.",
+        },
+        {
+          move: "Divide −x² by x to get −x. Multiply −x(x − 1) = −x² + x and subtract: the working line becomes −6x + 6. Bring down +6.",
+          why:
+            "Each quotient term is chosen so that the highest remaining term cancels. Subtracting −x² + x is the same as adding x² − x, which is why the signs must be written carefully.",
+        },
+        {
+          move: "Divide −6x by x to get −6. Multiply −6(x − 1) = −6x + 6 and subtract: the remainder is 0, so the quotient is x² − x − 6.",
+          why:
+            "A zero remainder is the division form of the factor theorem. The quotient has degree two, so its roots are the remaining roots of the cubic.",
+        },
+        {
+          move: "Check by multiplying: (x − 1)(x² − x − 6) = x³ − 2x² − 5x + 6.",
+          why:
+            "The multiplication check reconstructs the original polynomial. It catches a sign error or an omitted term that a plausible-looking quotient can hide.",
         },
         {
           move: "Factorise x² − x − 6 as (x − 3)(x + 2), so P(x) = (x − 1)(x − 3)(x + 2).",
           why:
             "The two numbers must multiply to −6 and add to −1. The complete factorisation names the roots 1, 3 and −2.",
-        },
+        }
       ],
       answer: "P(x) = (x − 1)(x − 3)(x + 2), with roots 1, 3 and −2.",
     },
@@ -183,6 +204,18 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
         right: "It is a cubic, so there are at most three real roots; this one crosses once.",
       },
     },
+    {
+      id: "m3",
+      belief: "If a division leaves a remainder, the quotient can absorb it by adding the remainder to the constant term.",
+      whyItFails:
+        "The division identity is P(x) = (x − a)Q(x) + R, with R kept separate. Adding R to Q changes the product by (x − a)R, not by R. For example, dividing x² + 1 by x − 1 gives quotient x + 1 and remainder 2, because (x − 1)(x + 1) = x² − 1. Writing the quotient as x + 2 gives (x − 1)(x + 2) = x² + x − 2, which is not x² + 1.",
+      correction:
+        "Write the identity with R separate: P(x) = (x − a)Q(x) + R. A zero remainder is the factor condition. A non-zero remainder means x − a is not a factor, and the remainder is P(a), not a correction to the quotient.",
+      contrast: {
+        wrong: "x² + 1 divided by x − 1 is x + 2 with no remainder.",
+        right: "x² + 1 divided by x − 1 is x + 1 remainder 2, so x − 1 is not a factor.",
+      },
+    },
   ],
   guidedPractice: [
     {
@@ -199,7 +232,7 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
     {
       id: "p2",
       prompt: "Factorise x³ − 4x² + x + 6 completely, given that x = 2 is a root.",
-      hint: "Divide by x − 2, then factorise the quadratic quotient.",
+      hint: "First divide x³ by x to get x². Multiply x²(x − 2) and subtract; the next working line should be −2x² + x + 6. Repeat for the next quotient term, then factorise the quadratic quotient.",
       answer: "P(x) = (x − 2)(x − 3)(x + 1), with roots 2, 3 and −1.",
       feedback: {
         correct: "You reduced the cubic to a quadratic and found its two roots.",
@@ -257,20 +290,36 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
         "Explains that a non-zero remainder means the factor is not exact.",
       ],
     },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Divide x³ − 2x² − 5x + 6 by x − 1. State the quotient and the remainder, and check your answer by multiplying.",
+      modelAnswer:
+        "The quotient is x² − x − 6 and the remainder is 0. The division steps are x³ ÷ x = x²; subtract x²(x − 1) = x³ − x² to leave −x² − 5x; divide −x² by x to get −x; subtract −x(x − 1) = −x² + x to leave −6x + 6; divide −6x by x to get −6; subtract −6(x − 1) = −6x + 6 to leave 0. Check: (x − 1)(x² − x − 6) = x³ − 2x² − 5x + 6.",
+      marking: [
+        "Matches the leading term x³ ÷ x = x² and subtracts x²(x − 1).",
+        "Continues the division to obtain −x and −6 in the quotient.",
+        "States quotient x² − x − 6 and remainder 0.",
+        "Multiplies the quotient by x − 1 to recover the original cubic.",
+      ],
+    },
   ],
   transfer: [
     {
       id: "t1",
       prompt:
-        "A cuboid has length x + 2, width x + 1 and height x − 1. Its volume is 120 cm³. Show that x = 3 is a solution, find the dimensions, and explain why the other roots of the volume equation are rejected.",
+        "A cuboid has length x + 2, width x + 1 and height x − 1. Its volume is 40 cm³. Show that x = 3 is a solution, find the dimensions, and explain why the cubic has no other positive real solution.",
       whyItTransfers:
-        "The lesson factors polynomials with given roots. The cuboid supplies the polynomial from a geometric context and adds a domain restriction, so the learner must both factor and reject values that cannot be lengths.",
+        "The lesson factors polynomials with given roots. The cuboid supplies the polynomial from a geometric context and adds a domain restriction, so the learner must factor, interpret the quotient and reject values that cannot be lengths.",
       answer:
-        "The volume is (x + 2)(x + 1)(x − 1) = x³ + 2x² − x − 2. Setting it equal to 120 gives x³ + 2x² − x − 122 = 0. At x = 3, 27 + 18 − 3 − 122 = −80, so 3 is not a solution; the correct factor is found by testing divisors of 122. The dimensions must be positive, so any negative or too-small root is rejected even if it satisfies the cubic.",
+        "The volume is (x + 2)(x + 1)(x − 1) = x³ + 2x² − x − 2. Setting it equal to 40 gives x³ + 2x² − x − 42 = 0. At x = 3, 27 + 18 − 3 − 42 = 0, so x − 3 is a factor. Dividing gives x³ + 2x² − x − 42 = (x − 3)(x² + 5x + 14). The quotient has discriminant 5² − 4 × 1 × 14 = 25 − 56 = −31, which is negative, so it has no real roots. Therefore x = 3 is the only real solution and the dimensions are 5 cm, 4 cm and 2 cm; their product is 40 cm³. A negative root would also be rejected because a length must be positive, but here there is no other real root to reject.",
       marking: [
-        "Expands the volume expression and forms the cubic equation.",
-        "Tests a candidate root by substitution rather than assuming it works.",
-        "Rejects roots that make a dimension zero or negative.",
+        "Expands the volume expression and forms x³ + 2x² − x − 42 = 0.",
+        "Substitutes x = 3 and shows the result is zero.",
+        "Divides by x − 3 and obtains the quotient x² + 5x + 14.",
+        "Uses the negative discriminant to show that the quotient has no real roots.",
+        "States the dimensions 5 cm, 4 cm and 2 cm with units and checks the volume.",
       ],
     },
   ],

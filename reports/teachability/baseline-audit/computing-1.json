@@ -1,0 +1,574 @@
+{
+  "group": "computing-1",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full dossier read for all nine concepts; simulated first-time learner with the declared prerequisites; code, traces, outputs and assessment alignment checked by hand; no teacher review, learner trial or learning outcome claimed.",
+  "lessons": [
+    {
+      "conceptId": "what-is-code",
+      "subject": "computing",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE beginner who can read simple arithmetic and follow a short sequence, but has not written or traced a program.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked range(1, 6) summing 1 to 5 to 15, the faulty range(1, 5) to 10, and the n = 0 / n = 1 tests; every stated output is correct.",
+        "objectives": "Three measurable objectives: predict output, trace variables line by line, and find and repair a fault by comparing the trace.",
+        "prerequisites": "The record declares none and checks sequence order and a mathematical variable; the checks activate useful ideas, but a learner who cannot answer either is given no bridge before the explanation.",
+        "explanation": "The sequence, named-storage, selection/iteration and trace sections build one idea at a time from a calculator and a recipe; the faulty range is explained as a different program, not a rough approximation.",
+        "depth": "Covers execution order, assignment state, exclusive range bounds, tracing and debugging, and adds normal, boundary and invalid test cases.",
+        "workedExamples": "w1 reasons each range value and trace row; w2 localises the fault to the exclusive bound, repairs it and re-traces the result.",
+        "guidedPractice": "p1-p3 give range counting, accumulator tracing and boundary repair, with hints that move one step and feedback that names the exclusive bound.",
+        "independentPractice": "a1 is a new even-sum program and a3 is an ordering task, but a2 explains the run-but-wrong idea and a4 matches vocabulary only; the set is thinner than the guided practice.",
+        "feedback": "Guided feedback is specific about the exclusive bound, but the assessment gives criteria and a model answer rather than immediate feedback on a wrong attempt.",
+        "misconceptions": "m1-m3 teach computer intent, running versus correct, and assignment versus equality; each gives the belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "a1 tests a new loop, a2 tests the run-but-wrong idea, and a3/a4 test ordering and vocabulary. No scored item asks the learner to find and repair a fault, which is objective 3.",
+        "transfer": "t1 moves the trace-and-boundary method to a vending machine and asks for a boundary test, not a reworded counting loop.",
+        "retrieval": "Three spaced items cover range, = versus ==, and an off-by-one diagnosis.",
+        "stageAppropriateness": "The six-line Python program, trace and KS3-GCSE vocabulary fit the declared stage without talking down to the learner.",
+        "accessibility": "Screen-reader, low-vision, dyslexia and motor alternatives are specific to code and traces; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, diagnostic answers, worked answers and misconceptions are usable, but there is no suggested lesson structure, questions to ask or differentiation note.",
+        "offline": "The teaching, code and tests are all local; no external site, video or model is required."
+      },
+      "hardFailures": [
+        "Assessment alignment: objective 3 asks the learner to find and repair a fault, but no scored item does so. a1 writes a new even-sum program, a2 explains why a running program can be wrong, a3 orders steps and a4 matches terms."
+      ],
+      "strengths": [
+        "The faulty range is used as a contrast pair, so the exclusive upper bound is taught rather than announced.",
+        "The trace is taught as the debugging method, connecting the table to a named line rather than a guessed output."
+      ],
+      "defects": [
+        "The assessment does not test the debugging objective.",
+        "The prerequisite checks have no teaching route if a learner cannot order steps or recognise a variable.",
+        "There is no teacher-facing lesson structure or assistive-technology evidence."
+      ],
+      "requiredFixes": [
+        "Add a scored debugging item: a faulty loop with a trace, the line to change, the repaired line and the new output.",
+        "Add a short bridge for sequence order and variable-as-storage, or state that the lesson is the first teaching of both and remove the implication that they are prerequisites.",
+        "Add teacher questions, expected responses and differentiation for the trace."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the calculator hook and w1, and the trace makes the fault visible. The first loss is a1: they have not been asked to repair a faulty program in the assessment, so the debugging objective is not demonstrated; the teacher has no prompts for the first trace.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "variables",
+      "subject": "computing",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE beginner who has read a short program and knows that instructions run in order, but has not studied data types or reassignment.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked x = 5, y = x + 2, x = y + y to 14; age = input(12) then age + 1 to TypeError; a2 to 7, a3 len('12') + 3 to 5, and a4 to int(input(...)); all stated answers are correct.",
+        "objectives": "Three measurable objectives: predict value and type after reassignment, trace a program in a table, and diagnose a string-versus-number TypeError.",
+        "prerequisites": "what-is-code is declared and checked with the definition of a program and instruction order; the check is relevant and the prerequisite is taught earlier.",
+        "explanation": "The name-as-storage, right-to-left assignment, type-at-the-operation and trace sections build the model from a game score and a string concatenation; the TypeError is explained as evidence about the value.",
+        "depth": "Covers assignment, reassignment, integers/floats/strings/booleans, explicit conversion, local copy behavior for simple values and state tracing.",
+        "workedExamples": "w1 traces every line and explains why x is overwritten; w2 identifies input as a string, explains the TypeError and repairs the boundary with int().",
+        "guidedPractice": "p1-p3 cover copied values, string concatenation and a type error, with hints and feedback that name the type or the copy point.",
+        "independentPractice": "a1 is a new double-the-score program; a2 and a3 are one-line recall close to the worked examples, and a4 is a type-error repair; the set is adequate but not broad.",
+        "feedback": "Guided feedback names the copy or the type, but the assessment relies on marking criteria and a model answer rather than immediate feedback on a wrong attempt.",
+        "misconceptions": "m1-m3 teach assignment versus comparison, input returning a string, and variables not staying linked; each gives a belief, a failure and a contrast.",
+        "assessmentAlignment": "a1 tests value tracing, a2 tests reassignment, a3 tests string length, and a4 tests the input type error. The three objectives are covered, though a2 and a3 are close to the examples.",
+        "transfer": "t1 moves the input type error to a comparison and asks for a repair and an error-handling caveat, not another arithmetic example.",
+        "retrieval": "Three spaced items cover = versus ==, input conversion and a short trace.",
+        "stageAppropriateness": "The game score, input age and string examples fit KS3-GCSE; no unnecessary formal type theory is introduced.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are specific to code and traces; no assistive-technology test is recorded.",
+        "teacherUsability": "The lesson has objectives, answers and misconceptions, but no suggested structure, questions to ask, expected responses or differentiation.",
+        "offline": "All teaching and code are local; the Python examples can be run in any environment without a network."
+      },
+      "hardFailures": [],
+      "strengths": [
+        "The distinction between a variable's name and its stored value is made concrete through the copied-value example.",
+        "The input boundary is taught as a type boundary, which is the most common beginner error in this shape."
+      ],
+      "defects": [
+        "Teacher guidance is absent.",
+        "a2 and a3 are recall items close to the worked examples and do not add a new trace.",
+        "Accessibility alternatives are declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "Add teacher questions, expected responses and a short lesson sequence for the trace and the input boundary.",
+        "Replace a2 or a3 with a new trace where a variable is overwritten twice and its type changes.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner follows the score hook, w1 and the input example; the copied-value idea is the point at which names stop being labels for one shared box. The first loss is a3, which asks for len('12') + 3 without a preceding explanation of len, although the model answer assumes it.",
+      "status": "internally-audited"
+    },
+    {
+      "conceptId": "conditionals",
+      "subject": "computing",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE learner who knows variables and assignment and is beginning selection and Boolean conditions.",
+      "scores": {
+        "accuracy": 2,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 1,
+        "depth": 3,
+        "workedExamples": 2,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the temperature classifier: 35 and 30 give hot, 20 and 29 give warm, 19 and 18 give cool; the two-independent-if bug gives both warm and hot at 35. The logic is correct, but the displayed code is not executable as shown.",
+        "objectives": "Three measurable objectives: write a complete if/elif/else, trace which branch runs, and diagnose a boundary or ordering bug.",
+        "prerequisites": "variables is declared and checked with assignment versus comparison and a short trace; the check is relevant, though d2 itself contains the literal newline escape defect.",
+        "explanation": "The prose explains ordering, reachability and boundaries well, but the central code listing is one string containing the characters backslash-n; the authored-lesson renderer prints block.notation raw inside a pre element, so the learner sees a single line rather than a Python program. The same escaped newlines appear in d2, a2, a4 and the debug listing.",
+        "depth": "Covers Boolean conditions, if/elif/else, independent-if bugs, boundary ownership and unreachable branches; the conceptual scope is strong.",
+        "workedExamples": "w1 and w2 reason correctly about the branch order and the two-if bug, but the code shown in the dossier is not line-separated, so the moves cannot be followed against the listing as displayed.",
+        "guidedPractice": "p1-p3 cover a trace, a boundary repair and the two-if bug, with feedback that names the first true branch and the independence of the conditions.",
+        "independentPractice": "a1-a4 cover writing a three-way classifier, tracing an equality boundary, explaining elif versus if, and repairing a two-if program; the set is substantial.",
+        "feedback": "Guided feedback explains the boundary and the skipped branch in subject-specific language; assessment criteria name the higher-boundary-first and elif requirements.",
+        "misconceptions": "m1-m3 teach = versus ==, elif versus a second if, and test order; each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a1 tests writing the classifier, a2 tests the equality boundary, a3 tests elif versus if, and a4 tests the two-if repair. All three objectives are covered.",
+        "transfer": "t1 moves from numeric thresholds to string equality and an unknown fallback, with a clear explanation of why order is less hazardous for equality tests.",
+        "retrieval": "Three spaced items cover = versus ==, when else runs, and why the higher threshold must come first.",
+        "stageAppropriateness": "The thermostat, traffic light and score examples fit KS3-GCSE; the boundary and reachability reasoning is appropriately demanding.",
+        "accessibility": "Screen-reader, colour-vision, dyslexia and motor alternatives are specific, but the literal newline characters would be read aloud as backslash-n and the code cannot be followed line by line.",
+        "teacherUsability": "The objectives, answers and misconceptions are usable, but there is no suggested structure, questions to ask or differentiation; the broken code listing would also need a teacher workaround.",
+        "offline": "All teaching and code are local; no external site or model is required."
+      },
+      "hardFailures": [
+        "Examples are not presented as readable code: the source stores the classifier, debug listing and several prompts as one string with the characters backslash-n, and components/authored-lesson.tsx prints block.notation raw in a pre element. A learner sees 'temperature = 26\\nif temperature >= 30:' on one line, not an executable program."
+      ],
+      "strengths": [
+        "The ordering and reachability explanation is precise: the higher threshold must come first, and a later branch can be dead rather than erroneous.",
+        "The two-independent-if bug and the boundary operator are both taught with contrast pairs and complete reasoning."
+      ],
+      "defects": [
+        "The central code representation is broken by escaped newlines in the source.",
+        "The same defect appears in the diagnostic and assessment prompts, so it is not a single cosmetic line.",
+        "Teacher guidance is absent."
+      ],
+      "requiredFixes": [
+        "Replace every double-escaped newline in lib/lessons/authored/computing-conditionals.ts with a real line break (or decode it in the renderer) and verify the rendered pre element and prompts in a browser.",
+        "Add teacher questions, expected responses and differentiation for the boundary and two-if examples.",
+        "Add an assistive-technology check after the code is line-separated."
+      ],
+      "noviceWalkthrough": "The hook and the prose explain why order matters, and w2's two-label bug is understandable in words. The first loss is r1: the code is a single line containing backslash-n, so a beginner cannot see the indentation or run the program; the defect repeats in the assessment.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "loops",
+      "subject": "computing",
+      "stage": 0,
+      "intendedLearner": "A KS3-GCSE learner who knows variables and assignment and is beginning for and while loops.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked range(1, 6) sum 15, range(1, 4) sum 6, range(3, 8) five passes, the while counter 0..2, a1 even sum 30, a2 2,3,4, a3 three passes and the infinite-loop repair; all stated outputs are correct.",
+        "objectives": "Three measurable objectives: choose for or while with a reason, trace loop state, and repair an off-by-one or non-terminating loop.",
+        "prerequisites": "variables is declared and checked with an assignment and a reassignment trace; both are relevant and taught earlier.",
+        "explanation": "The known-sequence versus condition, the accumulator identity and the boundary sections build loops from a register and a running total; the while-loop termination risk is explained as a missing state change.",
+        "depth": "Covers for/while choice, accumulation, off-by-one errors, empty ranges, boundary tests, infinite loops and trace-based debugging.",
+        "workedExamples": "w1 reasons the range and each accumulator row; w2 identifies the unchanging count, explains why the condition never falsifies and re-traces the repair.",
+        "guidedPractice": "p1-p3 cover range counting, accumulator tracing and an infinite-loop repair, with specific feedback about the exclusive bound and the missing update.",
+        "independentPractice": "a1 is a new even-sum program; a2/a3 test range and while counting but are close to the guided examples; a4 repeats the infinite-loop repair from w2 and p3.",
+        "feedback": "Guided feedback names the exclusive bound and the missing update; assessment criteria describe the accumulator and boundary checks.",
+        "misconceptions": "m1-m3 teach inclusive ranges, while loops as inherently infinite, and loops as automatic sums; each gives a belief, a failure, a correction and a contrast.",
+        "assessmentAlignment": "a1 tests accumulation, a2/a3 test range and while counts, and a4 tests non-termination. No scored item asks the learner to choose between for and while or justify the choice, which is objective 1.",
+        "transfer": "t1 moves to a sentinel-driven input loop and asks why for is unsuitable, what condition ends it and what must change inside the body.",
+        "retrieval": "Three spaced items cover loop choice, range values and an accumulator trace.",
+        "stageAppropriateness": "The register, times-table and sentinel examples fit KS3-GCSE; the boundary and infinite-loop reasoning is appropriately demanding.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are specific to loops and traces; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but there is no suggested structure, questions to ask or differentiation.",
+        "offline": "All teaching and code are local; no external dependency is required."
+      },
+      "hardFailures": [
+        "Assessment alignment: objective 1 asks the learner to choose between for and while and justify the choice, but no scored item does so. The only loop-choice reasoning is in transfer t1, outside the assessment."
+      ],
+      "strengths": [
+        "The accumulator is taught through its identity value (0 for a sum, 1 for a product), which explains the starting value rather than asserting it.",
+        "The while-loop termination condition is presented as a state change the body must cause, not as syntax to memorise."
+      ],
+      "defects": [
+        "The loop-choice objective is unassessed.",
+        "a2/a3 are close to the guided examples and a4 repeats the infinite-loop case.",
+        "Teacher guidance and assistive-technology evidence are absent."
+      ],
+      "requiredFixes": [
+        "Add a scored item that gives two tasks and asks for for or while with a one-sentence reason.",
+        "Replace a2/a3 with a new trace on a different range and a count-the-passes item, and make a4 a different non-termination bug such as a condition that never becomes true.",
+        "Add teacher questions and a differentiation route for the boundary cases."
+      ],
+      "noviceWalkthrough": "A beginner follows the register hook and w1's trace, and the accumulator identity explains why the total starts at zero. The first loss is the assessment: the lesson teaches how to choose a loop, but the scored work only traces and repairs loops, so the choice remains untested.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "lists-arrays",
+      "subject": "computing",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows variables and loops and is beginning ordered collections and indexing.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 1,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked indices 0..3, scores[4] raising IndexError, append returning None, [10, 7, 2, 9], 311 versus 239, [3, 8, 5, 3] and count_above([12, 18, 9, 25, 21], 15) = 3; all stated outputs are correct.",
+        "objectives": "Three measurable objectives: access and update by index, traverse with a correct length, and choose a list or fixed-size array.",
+        "prerequisites": "variables and loops are declared and checked, but a1 asks the learner to repair a function with def, a parameter and return. Functions are a separate stage-1 concept and are not declared, taught or checked here.",
+        "explanation": "The index-as-offset, traversal, in-place method return and list-versus-array sections build one model from a stack of papers; the distinction between length and last index is explicit.",
+        "depth": "Covers zero-based indexing, negative indices, IndexError, direct and index traversal, append/assignment/slicing, in-place mutation and fixed-size arrays.",
+        "workedExamples": "w1 traces direct iteration; w2 localises the start-at-1 bug by the 72 difference, explains the repair and warns against adding 72 to the total.",
+        "guidedPractice": "p1-p3 cover index reading, append plus assignment, and an off-by-one traversal, with feedback that names the position and the upper bound.",
+        "independentPractice": "a1 is a new count-above task, a2 appends a copied value, a3 explains IndexError and a4 sums a list; the set covers indexing and traversal but a1 adds an untaught function shape.",
+        "feedback": "Guided feedback names the skipped first item and the invalid bound; assessment criteria name the strict comparison and the return.",
+        "misconceptions": "m1-m3 teach first-index-is-1, append-returns-a-list and length-as-last-index; each gives a belief, a failure, a correction and a contrast.",
+        "assessmentAlignment": "a2-a4 test indexing, append and traversal, but objective 3 (choose list versus array) is tested only in transfer t1, not in the scored assessment. a1 also uses a function shape the lesson has not taught.",
+        "transfer": "t1 moves to weather readings, asks for a count-above function, an empty-list result and a reason a fixed array is unsuitable; it is a genuine application.",
+        "retrieval": "Three spaced items cover valid indices, append's None return and when to use an index loop.",
+        "stageAppropriateness": "The paper stack and scores fit KS3-GCSE; the array-versus-list distinction is appropriate, though the function-shaped assessment is ahead of the declared stage.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are specific to indices and code; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but there is no suggested structure, questions to ask or differentiation.",
+        "offline": "All teaching, code and tests are local; no external dependency is required."
+      },
+      "hardFailures": [
+        "Essential prior knowledge: a1 requires a function definition with def, a parameter and a return value, but functions-code is a separate stage-1 concept and is not declared or checked here.",
+        "Assessment alignment: objective 3 (choose between a Python list and a fixed-size array) is not assessed; it appears only in transfer t1."
+      ],
+      "strengths": [
+        "The length-versus-last-index distinction is taught through a concrete off-by-one trace, not a rule to memorise.",
+        "append's None return is shown as a bug that destroys the list, which makes in-place mutation visible."
+      ],
+      "defects": [
+        "a1 assumes functions that the lesson does not teach.",
+        "The list-versus-array objective is unassessed.",
+        "Teacher guidance and assistive-technology evidence are absent."
+      ],
+      "requiredFixes": [
+        "Rewrite a1 as a plain loop-and-accumulator script without def, or declare functions-code as a prerequisite and add a check and route.",
+        "Add a scored item that asks which structure fits a growing set of readings and why a fixed array does not.",
+        "Add teacher prompts and differentiation for the first index and the append return value."
+      ],
+      "noviceWalkthrough": "A beginner follows the index offset and the 311/239 trace, and the append bug is clear. The first loss is a1: it asks them to repair a function with a parameter and a return before functions have been taught, so the assessment tests a different prerequisite from the one declared.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "functions-code",
+      "subject": "computing",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows variables and conditionals and is beginning functions, parameters, return values and scope.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked add_ten(3) to 13 then 23, apply_discount(80, 25) to 60.0 with a printed None when return is missing, subtract(10, 4) to 6, subtract(4, 10) to -6, rectangle_area(6, 4) to 24 and total([4, 6]) to 57; all stated values are correct.",
+        "objectives": "Three measurable objectives: define and trace a function with parameters and a return, distinguish print from return, and explain local scope and decomposition.",
+        "prerequisites": "variables and conditionals are declared and checked with reassignment and an if body; both are relevant and taught earlier.",
+        "explanation": "The definition-versus-call, argument binding, local scope and decomposition sections build from a trip cost and a nested area call; the printed-None defect makes the return boundary concrete.",
+        "depth": "Covers parameters and arguments, return versus print, local scope, nested calls, contract testing and decomposition into named helpers.",
+        "workedExamples": "w1 traces a nested call through both bindings; w2 explains the two outputs of a print-only function and repairs the return.",
+        "guidedPractice": "p1-p3 cover nested calls, a missing return and reversed arguments, with feedback that names the call boundary and the binding.",
+        "independentPractice": "a1-a5 cover return repair, a two-call output, local scope, a rectangle function and a NameError repair; the set is substantial but a1-a2 are close to the worked examples.",
+        "feedback": "Guided feedback names the missing return and the argument order; assessment criteria name the caller-owned result and the return.",
+        "misconceptions": "m1-m3 teach print-as-return, definition-as-execution and locals leaking out; each gives a belief, a failure, a correction and a contrast.",
+        "assessmentAlignment": "a1-a5 test return, parameters, local scope and a NameError, but objective 3's decomposition into smaller named functions is tested only in transfer t1. No scored item asks the learner to design and compose a helper.",
+        "transfer": "t1 moves to a cinema total and asks for a helper plus a booking fee, with a maintenance explanation; it is a genuine decomposition task.",
+        "retrieval": "Three spaced items cover parameter versus argument, print versus return and local scope.",
+        "stageAppropriateness": "The trip cost, discount and cinema examples fit KS3-GCSE; local scope is introduced with a concrete call rather than a formal environment model.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are specific to calls and traces; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but there is no suggested structure, questions to ask or differentiation.",
+        "offline": "All teaching and code are local; no external dependency is required."
+      },
+      "hardFailures": [
+        "Assessment alignment: objective 3 includes decomposing a calculation into smaller named functions, but the scored assessment never asks the learner to define a helper and compose it. Only transfer t1 does so."
+      ],
+      "strengths": [
+        "Print versus return is taught through the two-output None bug, which a learner can observe rather than memorise.",
+        "Local scope is explained as a consequence of the call boundary, with the caller-owned result as the repair."
+      ],
+      "defects": [
+        "The decomposition objective is unassessed.",
+        "a1 and a2 repeat the worked examples closely.",
+        "Teacher guidance and assistive-technology evidence are absent."
+      ],
+      "requiredFixes": [
+        "Add a scored code item that requires a helper function and a caller that composes its return value, with a test for the composed result.",
+        "Replace a2 with a new trace where a function is called twice with different arguments and a local name is rebound.",
+        "Add teacher prompts and a differentiation route for return versus print."
+      ],
+      "noviceWalkthrough": "A beginner follows the trip hook and w1's nested call, and the printed-None example makes the return boundary visible. The first loss is the assessment: the lesson teaches decomposition, but the scored work only repairs single functions, so the learner never has to design a helper.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "dictionaries",
+      "subject": "computing",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who knows lists and loops and is beginning key-value lookup, get and frequency counting.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 1,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked scores['Lin'] = 10, get('Sam', 0) = 0, len 2, the pen/book count 2/1/2, the KeyError repair and stock 5 then 8; all stated values are correct.",
+        "objectives": "Three measurable objectives: create/access/update and explain KeyError, count with get, and choose a dictionary or list with a limitation.",
+        "prerequisites": "lists-arrays is declared and checked with index access and a membership scan, but a1 defines def word_count(words) and returns a dictionary. Functions are a separate stage-1 concept and are not declared, taught or checked here.",
+        "explanation": "The key-as-label, missing-key decision, frequency-count and structure-choice sections build from a school office; get's default is explained as a semantic choice about absence, not an error-catching trick.",
+        "depth": "Covers key-value mapping, unique and hashable keys, KeyError, get/default/membership, frequency counting, iteration and list-versus-dictionary trade-offs.",
+        "workedExamples": "w1 traces the frequency count and len; w2 contrasts bracket access, get and membership, and explains when to create the key.",
+        "guidedPractice": "p1-p3 cover an update plus get, a letter count and a missing-key += repair, with feedback that names the default and the absence.",
+        "independentPractice": "a1 is a new word-count function, a2 tests get/len, a3 contrasts bracket and get, a4 chooses a structure and a5 repairs a replacement; the set is broad but a1 uses untaught function syntax.",
+        "feedback": "Guided feedback names the missing key and the default; assessment criteria name the distinct-key count and the lookup choice.",
+        "misconceptions": "m1-m3 teach positional lookup, missing-key-as-zero and duplicate-key assignment; each gives a belief, a failure, a correction and a contrast.",
+        "assessmentAlignment": "a1 tests counting, a2 tests get and len, a3 tests bracket versus get, a4 tests dictionary choice and a5 tests replacement. All three objectives are covered.",
+        "transfer": "t1 moves to a sentence word count with lowercasing and splitting, and asks why len(counts) is not the word count; it is a genuine new application.",
+        "retrieval": "Three spaced items cover key versus index, the get repair and when a list is better.",
+        "stageAppropriateness": "The school office and stock examples fit KS3-GCSE; hashable keys are named without turning the lesson into a data-structures theory lecture.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are specific to dictionaries and traces; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but there is no suggested structure, questions to ask or differentiation.",
+        "offline": "All teaching and code are local; no external dependency is required."
+      },
+      "hardFailures": [
+        "Essential prior knowledge: a1 requires def, a parameter and return to build word_count, but functions-code is a separate stage-1 concept and is not declared, taught or checked in this lesson."
+      ],
+      "strengths": [
+        "The distinction between a missing key and a stored zero is taught through get, membership and the frequency count.",
+        "The frequency count is derived from the meaning of absence, not presented as a syntax trick."
+      ],
+      "defects": [
+        "a1 assumes functions that the lesson has not taught.",
+        "a2 and a3 are close to the guided examples.",
+        "Teacher guidance and assistive-technology evidence are absent."
+      ],
+      "requiredFixes": [
+        "Rewrite a1 as a script that counts and prints without def, or declare functions-code as a prerequisite and add a check and route.",
+        "Replace a2 with a new count on a different word list and a3 with a case where a key exists with value 0.",
+        "Add teacher prompts and differentiation for missing keys versus stored zeros."
+      ],
+      "noviceWalkthrough": "A beginner follows the school-office hook and the get trace, and the KeyError repair is concrete. The first loss is a1: it asks for a function with def and return before functions have been taught, so the assessment's syntax is a hidden prerequisite.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "algorithms-search",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A KS3-GCSE learner who knows lists, conditionals and loops and is beginning linear and binary search.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the binary trace for 23: mid 4 (16), then mid 7 (56), then mid 5 (23), three comparisons; 38 at index 6 after four comparisons; 1,000 items in ten comparisons; 50 million in about 26; all stated values are correct.",
+        "objectives": "Three measurable objectives: trace linear and binary search with bounds, explain sorted and halving, and write/test a search with edge cases.",
+        "prerequisites": "lists-arrays and conditionals are declared and checked with first/last indices, a Boolean condition and a while termination; all are relevant and taught earlier.",
+        "explanation": "The loop-with-two-exits, halving, sorted-precondition and off-by-one sections build from a dictionary search and a low/high trace; the sorted requirement is argued from what a middle comparison can justify.",
+        "depth": "Covers linear search, binary bounds, comparison counts, the sorted precondition, sort-cost trade-off and five edge cases.",
+        "workedExamples": "w1 traces low/high/mid for 38 and explains why high becomes 6; w2 explains why a one-item range is skipped and gives the corrected condition and updates.",
+        "guidedPractice": "p1-p3 cover a two-step trace, the comparison count for 1,024 and the decision to sort a 50-name list; feedback names the halving and the discarded half.",
+        "independentPractice": "a1 writes a contains function, a2 counts 1,000 comparisons, a3 explains the sorted requirement and a4 repairs the loop; the set covers code, count and repair but no trace.",
+        "feedback": "Guided feedback names the middle and the discarded half; assessment criteria name the bounds, the shrink and the empty list.",
+        "misconceptions": "m1-m3 teach binary search on unsorted data, checking every item and passing on one normal example; each gives a belief, a failure, a correction and a contrast.",
+        "assessmentAlignment": "a2-a4 test comparison count, the sorted precondition and a bounds repair, but objective 1's bounds trace is not assessed. a1 also asks for a boolean contains function, while objective 3's evidence says a function returning the index or -1.",
+        "transfer": "t1 moves to 50 million ordered usernames and an unordered rival, asking for a comparison count and a case where maintaining order is not worth it.",
+        "retrieval": "Three spaced items cover linear versus binary, bound updates and a comparison estimate for 8,000 items.",
+        "stageAppropriateness": "The dictionary and website examples fit KS3-GCSE; the comparison growth is introduced with powers of two rather than formal logarithms.",
+        "accessibility": "Screen-reader, dyslexia, low-vision and motor alternatives are specific to code and traces; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but there is no suggested structure, questions to ask or differentiation.",
+        "offline": "All teaching and code are local; no external dependency is required."
+      },
+      "hardFailures": [
+        "Assessment alignment: objective 1 asks the learner to trace both searches and record low, high and mid, but no scored item asks for a trace; a2 counts comparisons, a3 explains sorting and a4 repairs a loop.",
+        "Assessment alignment: a1 asks for a boolean contains function, while objective 3's evidence says the function returns the index or -1, so the assessed contract differs from the stated objective."
+      ],
+      "strengths": [
+        "The sorted precondition is argued from what a middle comparison can justify, not presented as a rule.",
+        "The bounds trace and the low < high bug make the off-by-one visible at the exact final item."
+      ],
+      "defects": [
+        "The trace objective is unassessed.",
+        "The assessed function contract differs from objective 3.",
+        "Teacher guidance and assistive-technology evidence are absent."
+      ],
+      "requiredFixes": [
+        "Add a scored trace item for a target in the middle and a missing target, recording low, high, mid and the comparison count.",
+        "Change a1 to return the index or -1, or change objective 3 and its evidence to a boolean membership function.",
+        "Add teacher prompts and differentiation for the final one-item range."
+      ],
+      "noviceWalkthrough": "A beginner follows the dictionary hook and w1's three-step trace, and w2 explains why the last item is skipped. The first loss is a1: the lesson teaches an index-returning search, but the assessment asks for a boolean function, so the contract changes without explanation.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "algorithms-sort",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows linear and binary search and is beginning bubble sort, merge sort and growth comparisons.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the first bubble pass [4, 2, 3, 1] to [2, 3, 1, 4], the merge [1, 3, 5] with [2, 4, 6] to [1, 2, 3, 4, 5, 6], 3 comparisons on [3, 1, 2] with early exit, 5 fixed after the first pass on [5, 1, 4, 2], and n(n − 1)/2 = 6 for four items; all stated values are correct.",
+        "objectives": "Three measurable objectives: trace bubble and merge sort, explain O(n²) versus O(n log n) by comparisons, and choose a sort using size, memory and stability.",
+        "prerequisites": "algorithms-search is declared and checked with linear worst case and the binary sorted precondition; both are relevant, but merge sort's recursion and Big-O are introduced here rather than checked as prior knowledge.",
+        "explanation": "The bubble invariant, merge fronts, divide-and-conquer levels and growth-not-stopwatch sections build the two algorithms from a pile of papers; the distinction between Big-O and a benchmark is explicit.",
+        "depth": "Covers bubble passes and early exit, merge splitting and merging, comparison counts, Big-O growth, stability, memory and algorithm choice.",
+        "workedExamples": "w1 records the list after each bubble swap and fixes 4 at the end; w2 shows each front comparison in the merge and explains why the remaining tail is copied.",
+        "guidedPractice": "p1-p3 count adjacent pairs, trace a first pass and choose a sort under a memory constraint; feedback names the neighbour rule and the in-place alternative.",
+        "independentPractice": "a1-a3 cover bubble comparison count, the fixed maximum and a code repair; they do not ask for a merge trace, a growth argument or a stability choice.",
+        "feedback": "Guided feedback names the adjacent-pair count and the fixed maximum; assessment criteria name the copy, the early exit and the pure function.",
+        "misconceptions": "m1-m3 teach merge-sort-always-wins, Big-O-as-runtime and stability through equal keys; each gives a belief, a failure, a correction and a contrast.",
+        "assessmentAlignment": "a1-a3 test only bubble-sort mechanics. Objective 1's merge trace, objective 2's growth comparison and objective 3's stability/memory choice have no scored item; they appear only in teaching, guided practice or transfer.",
+        "transfer": "t1 moves to a million library loans with equal due dates, asking for a stable O(n log n) choice and the memory cost; it is a genuine design question.",
+        "retrieval": "Three spaced items cover one bubble pass, merge levels and stability.",
+        "stageAppropriateness": "The exam-paper and library examples fit KS4; the growth comparison and stability trade-off are appropriately demanding, though the lesson does not check prior recursion.",
+        "accessibility": "Screen-reader, dyslexia and motor alternatives are generic but relevant; no low-vision or assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, but there is no suggested structure, questions to ask or differentiation.",
+        "offline": "All teaching and code are local; no external dependency is required."
+      },
+      "hardFailures": [
+        "Assessment alignment: the scored assessment tests only bubble-sort mechanics. It does not test objective 1's merge-sort trace, objective 2's O(n²) versus O(n log n) comparison argument, or objective 3's stability/memory choice."
+      ],
+      "strengths": [
+        "The bubble invariant and the merge front argument explain why each algorithm works, rather than listing steps.",
+        "The lesson separates Big-O growth from a stopwatch and makes stability and memory part of the choice."
+      ],
+      "defects": [
+        "Two of the three objectives and the merge half of the first objective are unassessed.",
+        "a1-a3 are all bubble-sort items and do not establish independent merge or growth reasoning.",
+        "Teacher guidance and assistive-technology evidence are absent."
+      ],
+      "requiredFixes": [
+        "Add a scored merge-sort trace for a four- or six-item list showing the halves and merged result.",
+        "Add a scored comparison-growth item, such as doubling the input for bubble and merge, and a stability/memory choice item.",
+        "Add teacher prompts and differentiation for the merge and Big-O sections."
+      ],
+      "noviceWalkthrough": "A beginner follows the paper-pile hook, w1's bubble pass and w2's merge fronts. The first loss is the assessment: it asks only bubble questions, so the learner never has to demonstrate the merge trace or the growth/stability reasoning that the lesson's objectives promise.",
+      "status": "correction-required"
+    }
+  ]
+}

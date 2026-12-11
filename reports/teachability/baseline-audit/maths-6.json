@@ -1,0 +1,529 @@
+{
+  "group": "maths-6",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full dossier read for all 8 lessons; simulated first-time learner walkthrough with the declared prerequisites; mathematical checks recomputed by hand; no teacher review, learner trial or outcome evidence.",
+  "lessons": [
+    {
+      "conceptId": "bearings",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "GCSE learner who has met the trig-rule prerequisite and can choose between the sine and cosine rules when told which information is available.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 1,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 1,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 1,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "The reverse-bearing rule and w2 are correct, but transfer t1 is wrong: it says 'the bearing is approximately 110° − 46° = 064°', while resolving the two 12 km and 9 km legs gives a bearing of about 336° from the first boat to the second.",
+        "objectives": "Three precise objectives with observable evidence: 045°, 060° back to 240°, and a cosine-rule distance.",
+        "prerequisites": "Names 'trig-rule' and asks two useful checks about sine/cosine choice and the bearing convention; it gives no short reteach route if the learner fails them.",
+        "explanation": "Explains north, clockwise and reverse bearings clearly, but objective 1 says 'Measure and state a bearing' and the lesson provides no diagram, protractor or measurement exercise; it only says 'draw a north line at the point' in prose.",
+        "depth": "Explains why a reverse bearing is 180° and why bearings become triangle angles, but the quadrant ambiguity is handled only by an instruction to sketch.",
+        "workedExamples": "w1 and w2 give numbered moves with reasons and correct arithmetic; neither shows a measured bearing or a protractor placement.",
+        "guidedPractice": "p1–p3 practise recall and conversion, but none asks the learner to measure a bearing on a diagram, which is the first objective.",
+        "independentPractice": "The assessment and transfer require independent conversion and triangle work, although the transfer answer is wrong.",
+        "feedback": "Feedback names the correct move and likely slip, for example '135° + 180° = 315°'; it is specific enough to correct the error.",
+        "misconceptions": "Two relevant beliefs, doubling and anticlockwise, each with why it fails, a correction and a contrast; the horizontal-reference error named in the explanation has no misconception card.",
+        "assessmentAlignment": "a1/a2 test objectives 1–2 and a3 explains conversion. Objective 3, using the cosine rule in a navigation problem, has no assessment item, and a1 accepts '45' even though the objective and marking require three digits.",
+        "transfer": "The lifeboat context is a genuine transfer, but its final bearing of 064° is incorrect; the line from the first boat to the second points about 24° west of north, i.e. 336°.",
+        "retrieval": "Three spaced prompts cover the convention, the reverse bearing and the included angle.",
+        "stageAppropriateness": "The declared KS4 level and trig-rule prerequisite fit a GCSE Higher learner.",
+        "accessibility": "The alternative for screen-reader users claims every expression is stated in words, but the missing diagram means there is no measurement support to describe; no assistive-technology test is recorded.",
+        "teacherUsability": "There are no teacher notes, timing, classroom questions or differentiation; a teacher can read the text but must invent the lesson around it.",
+        "offline": "The core teaching has no third-party dependency and can be printed or cached; no offline pack is declared for this lesson."
+      },
+      "hardFailures": [
+        "Transfer t1 gives 064° for the bearing from the first boat to the second; the correct bearing is about 336°.",
+        "Objective 1 requires measuring a bearing, but the lesson has no diagram, protractor or measurement practice.",
+        "The assessment does not test objective 3 (cosine-rule navigation), and a1 accepts a non-three-digit answer."
+      ],
+      "strengths": [
+        "The convention and reverse-bearing explanation is clear and correctly sequenced.",
+        "w2 applies the cosine rule correctly with a reason for each step.",
+        "The two misconception cards are relevant and well contrasted."
+      ],
+      "defects": [
+        "The transfer bearing is computed from the wrong side of north.",
+        "A measurement objective is taught only in prose, with no figure or protractor task.",
+        "The graded assessment omits the cosine-rule objective.",
+        "a1 accepts 45 as a bearing although the lesson requires 045."
+      ],
+      "requiredFixes": [
+        "Correct t1 to a bearing of approximately 336° and show the vector or triangle check.",
+        "Add a labelled bearing diagram and a guided protractor/measurement task.",
+        "Add an assessment item that requires the cosine rule for a navigation distance.",
+        "Remove bare '45' from a1 accepted answers, or state that the three-digit form is the only full-credit answer."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the north/clockwise convention and the reverse-bearing rule, and w1/w2 make the triangle method plausible. They first get lost at objective 1: they are told to measure a bearing but never see a diagram or a protractor placement. They get lost again in the transfer, where the answer points to the wrong side of north.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "proportional-graphs",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "GCSE learner who knows y = kx and straight-line gradients and is meeting direct and inverse proportion graphs for the first time.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 1,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 2,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 2,
+        "transfer": 2,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked the direct and inverse constants, the graph descriptions, the ratio/product tests and the factory transfer; all definitions, values and arithmetic are correct.",
+        "objectives": "Three measurable objectives: find k and predict y, use y = k/x, and choose a model from a description.",
+        "prerequisites": "Names 'proportion' and 'straight-lines' and checks both with appropriate questions; no short reteach route is provided.",
+        "explanation": "The text explains the shapes and the constant tests, but the core diagnostic is visual and no graph is rendered: r3 is the string 'direct: y = 1.5x; inverse: y = 24/x', not a plotted line or hyperbola. A first-time learner cannot see the distinction the objective asks them to recognise.",
+        "depth": "Explains why direct has a constant ratio and inverse a constant product, why the origin matters, and how units help choose a model; it does not develop the asymptotic behaviour beyond words.",
+        "workedExamples": "w1 and w2 substitute the known pair, find k and apply it with a reason for each move; the arithmetic is correct.",
+        "guidedPractice": "p1 and p2 practise both constants, and p3 requires a model choice with a reason; hints and feedback are specific.",
+        "independentPractice": "The assessment asks for k, an inverse value and a model-choice explanation; the transfer combines both models.",
+        "feedback": "Feedback names the correct calculation and a likely wrong value, for example 'k = 4, not 36' and 'y = 4, not 16'.",
+        "misconceptions": "Covers the straight-line-with-intercept error and the any-decreasing-graph error, each with a correction and contrast.",
+        "assessmentAlignment": "a1–a3 test all three objectives, including the model choice in a3; the transfer also uses both models.",
+        "transfer": "The factory combines direct output and inverse time; the constants and answers are correct and the explanation of opposite movement is sound.",
+        "retrieval": "Three spaced prompts cover the direct graph, the inverse constant and the table test.",
+        "stageAppropriateness": "The KS4 level is right; the learner needs the declared proportion and straight-line knowledge but is not asked for advanced calculus.",
+        "accessibility": "The visual objective has no actual plot and the screen-reader alternative is generic; a learner who cannot see a curve is given prose but no equivalent exploration or table of plotted points.",
+        "teacherUsability": "No teacher notes, board examples, timing or differentiation are provided; the page is a learner text.",
+        "offline": "The teaching is self-contained and has no external dependency, so it can be cached or printed."
+      },
+      "hardFailures": [
+        "The lesson asks the learner to recognise direct and inverse graphs but never shows a plotted line or hyperbola; r3 is only a notation string."
+      ],
+      "strengths": [
+        "The ratio/product distinction and the origin condition are explained accurately.",
+        "The worked examples are short, correct and give the reason for each step.",
+        "The factory transfer combines both models in a genuinely new context."
+      ],
+      "defects": [
+        "No rendered graph despite a graph-recognition objective.",
+        "Accessibility alternatives are generic and do not provide a non-visual route to the graph.",
+        "No teacher guidance or classroom questions."
+      ],
+      "requiredFixes": [
+        "Add a plotted direct line through the origin and an inverse hyperbola, with labelled points and a caption.",
+        "Add a table or point-plot alternative so the graph distinction is available without sight.",
+        "Add a short teacher note with board examples and a common-error prompt."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the algebra and the ratio/product tests, and the worked examples make k concrete. They first get lost at 'the graph is the quickest diagnostic': the lesson never shows the line or the hyperbola, so they must imagine the very thing they are asked to recognise. The text is a good explanation of the formulas but not yet a complete lesson on the graphs.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "quadratic-graphs",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "GCSE Higher learner who can factorise quadratics and complete the square, and is learning to connect those forms to a parabola.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 2,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked w1, w2 and the ball transfer: roots 1 and 3, vertex (2, −1), roots 1 and −5, vertex (−2, −9), and maximum 20 m at 2 s are all correct; the discriminant values are correct.",
+        "objectives": "Three precise objectives: sketch from roots/vertex/intercept, find the vertex from completed square, and use the discriminant to count roots.",
+        "prerequisites": "Names 'quadratics' and 'completing-square' and asks appropriate diagnostic questions; no reteach route is provided.",
+        "explanation": "The structure-to-sketch argument is strong: coefficient, roots, vertex, intercept, symmetry and inequality reading are connected. The lesson still never renders a parabola, so the visual object is described rather than shown.",
+        "depth": "Explains why completing the square gives the vertex and why the discriminant matches the crossings; the symmetry check is a useful conceptual link.",
+        "workedExamples": "w1 and w2 show each move with a reason and the correct answer; the ball transfer also completes the square correctly.",
+        "guidedPractice": "p1–p3 cover roots, vertex and discriminant with hints and specific feedback.",
+        "independentPractice": "The assessment asks for roots, a vertex coordinate and an explanation; the transfer asks for roots and a maximum in context.",
+        "feedback": "Feedback identifies the sign error and the factor pair, for example 'The roots are 2 and 3, not −2 and −3'.",
+        "misconceptions": "Covers the sign of the vertex coordinate and the false claim that no real roots means no vertex, both with corrections and contrasts.",
+        "assessmentAlignment": "a1/a2 test roots and vertex, and a3 explains the sketch. Objective 3, the discriminant, is assessed only in guided p3; no graded item or transfer item requires it, so a learner can pass the assessment without using it.",
+        "transfer": "The ball context is a genuine application and the maximum and roots are correct; it does not test the discriminant.",
+        "retrieval": "Three spaced prompts cover opening direction, axis of symmetry and the discriminant's meaning.",
+        "stageAppropriateness": "The KS4 Higher level and the factorising/completing-square prerequisites fit the intended learner.",
+        "accessibility": "There is no rendered graph or described figure, and the accessibility alternatives are generic; no screen-reader or enlargement test is recorded.",
+        "teacherUsability": "No teacher notes, timing, board sketch or differentiation are included; a teacher must build the classroom sequence.",
+        "offline": "The core teaching is self-contained and can be printed or cached."
+      },
+      "hardFailures": [
+        "The graded assessment does not test objective 3 (the discriminant); a learner can pass every graded item without using it."
+      ],
+      "strengths": [
+        "The algebra-to-sketch sequence is coherent and accurate.",
+        "Both misconception cards are relevant and clearly corrected.",
+        "The ball transfer gives the roots and vertex real meaning."
+      ],
+      "defects": [
+        "No rendered parabola despite a sketching objective.",
+        "The discriminant objective is only formatively practised, not independently assessed.",
+        "No teacher guidance or classroom sketch."
+      ],
+      "requiredFixes": [
+        "Add a labelled parabola sketch or generated figure for w1 and the transfer.",
+        "Add a graded discriminant item that asks how many times a given quadratic crosses the x-axis.",
+        "Add a teacher note with a board sketch sequence and a common sign error."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the factorising and completing-the-square steps, and the symmetry check makes the vertex feel necessary rather than memorised. They first get lost at the absence of a picture: the lesson says 'sketch' but never shows a parabola, so the link from the algebra to the shape remains verbal. They can answer the roots and vertex items, but the discriminant objective is only practised in a guided prompt and is not independently tested.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "algebraic-fractions",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "GCSE Higher learner who can add numerical fractions, factorise a difference of squares, and solve a linear equation.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 2,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked the difference-of-squares cancellation, the common denominator, the domain restrictions, the equation solution and the rate transfer; all values and restrictions are correct.",
+        "objectives": "Three precise objectives: factorise before cancelling with the restriction, add with a common denominator and domain, and solve with an extraneous-solution check.",
+        "prerequisites": "Names 'fraction-ops' and 'algebra-expand' and checks numerical addition and difference of squares; no short reteach route is provided.",
+        "explanation": "Explains why term-by-term cancellation is invalid, why the cancelled factor creates a hole, how to build a common denominator from factors and why multiplying through can introduce a candidate; the sequence is logical and accurate.",
+        "depth": "Connects simplification, domain, equation solving and extraneous roots; the distinction between the original and simplified expression is the conceptual core and is sustained.",
+        "workedExamples": "w1 and w2 show each move with a reason; w1 states the restriction and w2 states both excluded values.",
+        "guidedPractice": "p1–p3 cover cancellation, addition and solving, with hints and feedback that name the likely slip.",
+        "independentPractice": "a1/a2 ask for simplification and addition; a3 asks for an explanation; the transfer applies the domain to a rate model.",
+        "feedback": "Feedback is specific about the factorisation and the domain, for example 'Do not cancel the 4 and 2 separately'.",
+        "misconceptions": "Covers term-by-term cancellation and the false belief that multiplying by a denominator cannot change the solution set; both have why, correction and contrast.",
+        "assessmentAlignment": "The objectives require the restriction, but a1 accepts bare 'x-3' and 'x − 3' with no x ≠ −3, and a2 accepts the fraction without x ≠ 0, −1. The assessment therefore marks a domain-free answer correct and does not test the stated objective fully.",
+        "transfer": "The rate model gives the restriction physical meaning and the solution v = 45 km/h is correct; the explanation of v = 5 as a model breakdown is sound.",
+        "retrieval": "Three spaced prompts cover factorising before cancelling, the least common denominator and extraneous solutions.",
+        "stageAppropriateness": "The KS4 Higher level and the declared fraction/algebra prerequisites fit the intended learner.",
+        "accessibility": "The alternatives are generic and there is no screen-reader test; the notation-heavy expressions are stated in words only in the boilerplate.",
+        "teacherUsability": "No teacher notes, timing, board examples or differentiation are provided.",
+        "offline": "The teaching is self-contained and can be printed or cached."
+      },
+      "hardFailures": [
+        "The assessment marks a domain-free answer correct: a1 accepts 'x-3' and 'x − 3' although objective 1 and the marking criteria require x ≠ −3; a2 similarly accepts the fraction without its excluded values."
+      ],
+      "strengths": [
+        "The explanation of why cancelling a term is invalid is precise and uses a numerical counterexample.",
+        "The domain restriction is treated as part of the mathematics, not a footnote.",
+        "The transfer gives the restriction a real physical meaning."
+      ],
+      "defects": [
+        "Accepted-answer lists under-enforce the domain.",
+        "The assessment does not require the restriction that the objective names.",
+        "No teacher guidance or accessibility test."
+      ],
+      "requiredFixes": [
+        "Remove bare 'x-3' and 'x − 3' from a1 accepted answers; require the restriction in the marked answer.",
+        "Make a2's prompt ask for the domain and its marking require x ≠ 0, −1.",
+        "Add a teacher note on the domain and a screen-reader check of the fraction notation."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the factorising, the common denominator and the extraneous-solution warning; the numerical counterexample for term-by-term cancellation is especially clear. They first get lost at the assessment, where the objective says to state the restriction but the accepted answers show that leaving it out still earns full credit. That contradiction teaches the opposite of the lesson.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "iteration",
+      "subject": "maths",
+      "stage": 4,
+      "intendedLearner": "GCSE Higher learner who understands function notation and why some equations cannot be factorised, and is meeting numerical iteration for the first time.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 2,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "w1 and w2 are correct: x1 = 3, x2 = 4 and the fixed point 5; x1 ≈ 2.621, x2 ≈ 2.591. But r2 says 'Starting at 2 gives about 2.621, then 2.585, then 2.596'; ∛(20 − 2.621) ≈ 2.590, so 2.585 is wrong and contradicts w2.",
+        "objectives": "Three precise objectives: generate approximations, explain convergence and solve to a stated accuracy with a check.",
+        "prerequisites": "Names 'quadratics' and 'functions' and checks function notation and why factorising can fail; no short reteach route is provided.",
+        "explanation": "The fixed-point, convergence and accuracy explanation is clear and conceptually sound; the conflicting r2 sequence is a factual defect inside the explanation.",
+        "depth": "Explains why different rearrangements can behave differently and links convergence to the gradient near the fixed point; this is appropriately deeper than a procedure.",
+        "workedExamples": "w1 and w2 substitute each previous value and explain why the output becomes the next input; the arithmetic is correct.",
+        "guidedPractice": "p1–p3 cover two iteration steps, the meaning of convergence and why to check the original equation, with hints and specific feedback.",
+        "independentPractice": "a1/a2 ask for single steps and a3 asks for an explanation; the transfer applies a non-linear population model.",
+        "feedback": "Feedback names the reuse of x0 and the meaning of a limit, for example 'Do not reuse x0 for the second step'.",
+        "misconceptions": "Covers the belief that any rearrangement converges and the belief that two equal rounded values prove exactness, both with why and correction.",
+        "assessmentAlignment": "Objective 3 requires solving x³ + x = 20 to a stated accuracy and checking the result. No graded item asks for that: a1/a2 are single steps, a3 is an explanation, and the transfer is a different population model.",
+        "transfer": "The population model is a genuine non-linear transfer; p1 = 162 and p2 ≈ 244.4 are correct, and the response correctly refuses to assume convergence.",
+        "retrieval": "Three spaced prompts cover the fixed point, the sign of convergence and why rearrangements differ.",
+        "stageAppropriateness": "The KS4 Higher level and the function/quadratic prerequisites fit the intended learner.",
+        "accessibility": "The alternatives are generic and no assistive-technology test is recorded; the iteration notation is not given a non-visual equivalent beyond the prose.",
+        "teacherUsability": "No teacher notes, timing, calculator guidance or differentiation are included.",
+        "offline": "The teaching is self-contained and can be printed or cached; a calculator is needed for the cube roots, which is a normal classroom tool."
+      },
+      "hardFailures": [
+        "Representation r2 contains a wrong value: it says 2.585 where ∛(20 − 2.621) ≈ 2.590, contradicting w2's 2.591.",
+        "The assessment does not test objective 3: no graded item asks the learner to solve x³ + x = 20 to a stated accuracy and check the result."
+      ],
+      "strengths": [
+        "The fixed-point and convergence explanation is conceptually strong.",
+        "The misconception cards distinguish algebraic equivalence from iteration stability.",
+        "The non-linear population transfer is a genuine extension."
+      ],
+      "defects": [
+        "A wrong intermediate value in r2.",
+        "The accuracy-and-check objective is not independently assessed.",
+        "No teacher guidance or accessibility test."
+      ],
+      "requiredFixes": [
+        "Correct r2 to the sequence 2.621, 2.590, 2.592 (or recompute all values consistently with w2).",
+        "Add an assessment item that solves x³ + x = 20 to two decimal places and checks the residual.",
+        "Add teacher notes on calculator use and a screen-reader check of the iteration notation."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the feedback loop and the worked steps, and the convergence explanation gives the method a reason. They first get lost at r2, where the sequence jumps to 2.585 and then 2.596 while the worked example says 2.591; a learner checking their own calculator will think they are wrong. They can do the single steps, but the lesson never asks them to complete the accuracy-and-check objective independently.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "circle-geometry-adv",
+      "subject": "maths",
+      "stage": 4,
+      "intendedLearner": "GCSE Higher learner who knows the basic circle theorems and is learning the intersecting-chords, tangent-secant and alternate-segment results.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 2,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 1,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "The chord and tangent-secant product rules are stated correctly, but transfer t1 is wrong: it says 'then CD = 4 + 6.75 = 10.75 m, and the radius is 5.375 m'. CD is not a diameter (the lesson says so), so half of it is not the radius. With A(0,0), B(12,0), P(3,0), C(3,4), D(3,−6.75), the center (6,−1.375) gives a radius of about 6.16 m.",
+        "objectives": "Three precise objectives: intersecting chords, tangent-secant, and a multi-step alternate-segment/equal-tangent problem.",
+        "prerequisites": "Names 'circle-theorems' and checks the semicircle angle and equal tangents; no short reteach route is provided.",
+        "explanation": "States the three theorems and their similar-triangle source. The sentence 'The tangent length is squared because the two tangent segments from P are equal' is imprecise: the product comes from the secant similarity, not merely from the two tangents being equal.",
+        "depth": "Explains why the products come from similarity and why naming the theorem at each step matters; the alternate-segment result is stated rather than proved.",
+        "workedExamples": "w1 and w2 are correct and give reasons; there is no worked example of the alternate-segment/equal-tangent objective, only a statement of the theorem.",
+        "guidedPractice": "p1/p2 practise the two product rules and p3 recalls the alternate-segment theorem; none chains the theorems in a multi-step angle problem.",
+        "independentPractice": "a1/a2 are independent length calculations; a3 asks for an explanation; the transfer asks for a radius and is wrong.",
+        "feedback": "Feedback names the product rule and the whole-secant error, for example 'The whole secant is 64/4 = 16 cm'.",
+        "misconceptions": "Covers the sum-instead-of-product error and the external-part-only secant error, each with why and correction.",
+        "assessmentAlignment": "Objective 3 (alternate segment and equal tangents in a multi-step angle problem) has no assessment item; a1/a2 are length products and a3 is a similarity explanation.",
+        "transfer": "The arch context is a genuine transfer, but the radius answer is wrong because the lesson halves a chord that it has just said is not a diameter.",
+        "retrieval": "Three spaced prompts cover the chord product, the tangent-secant rule and the alternate-segment theorem.",
+        "stageAppropriateness": "The KS4 Higher level and the circle-theorems prerequisite fit the intended learner.",
+        "accessibility": "There is no diagram of the chords, tangent or alternate segment, and the alternatives are generic; no assistive-technology test is recorded.",
+        "teacherUsability": "No teacher notes, diagrams, timing or differentiation are included; a teacher must draw every figure.",
+        "offline": "The teaching is self-contained and can be printed or cached."
+      },
+      "hardFailures": [
+        "Transfer t1 gives a radius of 5.375 m by halving a chord that the same answer says is not a diameter; the correct radius is about 6.16 m.",
+        "Objective 3 (alternate segment and equal tangents in a multi-step angle problem) is not assessed.",
+        "The explanation of the tangent-secant theorem gives an imprecise reason for the square."
+      ],
+      "strengths": [
+        "The two product rules are stated correctly and applied correctly in w1/w2.",
+        "The misconception cards are relevant and the whole-secant contrast is clear.",
+        "The transfer identifies a genuine structural context, even though its final value is wrong."
+      ],
+      "defects": [
+        "The arch radius is mathematically wrong.",
+        "The transfer contradicts its own statement that the strut is not a diameter.",
+        "The alternate-segment/equal-tangent objective has no worked example or assessment.",
+        "No diagrams or teacher guidance."
+      ],
+      "requiredFixes": [
+        "Correct t1: CD = 10.75 m, but the radius is not CD/2; use the perpendicular bisectors or coordinates to get about 6.16 m, and do not call CD a diameter.",
+        "Add a worked multi-step alternate-segment/equal-tangent example and a matching assessment item.",
+        "Rewrite the tangent-secant explanation so the square comes from the secant similarity, not from the equal-tangent property alone.",
+        "Add labelled diagrams for each theorem and a teacher note."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the two product rules and the worked substitutions, and the misconception contrasts make the whole-secant error visible. They first get lost at the transfer: the lesson says the strut is not a diameter, then halves its length for the radius. A learner who trusts the lesson will learn a false rule. The alternate-segment objective is named but never worked or assessed.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "number-bases",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "GCSE learner who understands base-10 place value and is meeting binary and hexadecimal for the first time.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 2,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked 1011₂ = 11, 2A₁₆ = 42, 42 = 101010₂ = 132₅, 1111 0000₂ = F0₁₆ and #2A5C = 2A/5C with 5C = 92; all values and groupings are correct.",
+        "objectives": "Three precise objectives: expand base 2/16 to base 10, convert by repeated division, and convert hex/binary in four-bit groups.",
+        "prerequisites": "Names 'place-value' and checks the meaning of a digit and why base 10 uses 0–9; no short reteach route is provided.",
+        "explanation": "Explains powers of the base, allowed digits, repeated division and the 16 = 2⁴ bridge; the progression from place value to conversion is logical and accurate.",
+        "depth": "Connects the base to its place values and explains why hex groups four bits; it does not discuss fractional bases or signed representations, which is appropriate at this stage.",
+        "workedExamples": "w1 expands 1011₂ and w2 converts 42 to base 2 and base 5 with reasons; both are correct and show the remainders in reverse order.",
+        "guidedPractice": "p1–p3 cover binary-to-decimal, decimal-to-binary and binary-to-hex with hints and specific feedback.",
+        "independentPractice": "a1/a2 ask for base-10 conversions and a3 asks for a base-5 explanation; the transfer uses a colour code.",
+        "feedback": "Feedback names the place-value expansion and the reversal of remainders, for example 'Reading upward gives 1010'.",
+        "misconceptions": "Covers reading 1011₂ as one thousand and eleven and reading remainders in the order produced, each with why and correction.",
+        "assessmentAlignment": "Objective 3 (hex/binary grouping) is practised only in guided p3 and the transfer; a3 asks for base-5 conversion, so no graded assessment item tests the hex grouping objective.",
+        "transfer": "The colour-code context is a genuine transfer; #2A5C converts correctly to 0010 1010 and 0101 1100, and 5C = 92.",
+        "retrieval": "Three spaced prompts cover binary place values, repeated division and the 16 = 2⁴ reason.",
+        "stageAppropriateness": "The KS4 level and place-value prerequisite fit the intended learner.",
+        "accessibility": "The alternatives are generic and no screen-reader test is recorded; the subscripts and grouped bits are not given a structured non-visual table.",
+        "teacherUsability": "No teacher notes, timing, board table or differentiation are provided.",
+        "offline": "The teaching is self-contained and can be printed or cached."
+      },
+      "hardFailures": [
+        "The graded assessment does not test objective 3 (hex/binary grouping); a3 is a base-5 conversion, and the only hex grouping is guided p3 and the transfer."
+      ],
+      "strengths": [
+        "The place-value explanation generalises cleanly from base 10.",
+        "The repeated-division worked example shows the remainder reversal with a correct check.",
+        "The colour-code transfer is a real use of hexadecimal."
+      ],
+      "defects": [
+        "The hex/binary grouping objective is not independently assessed.",
+        "No visual place-value table or teacher guidance.",
+        "Generic accessibility alternatives."
+      ],
+      "requiredFixes": [
+        "Add a graded item that converts a binary string to hex and a hex pair to binary.",
+        "Add a place-value table or figure to make the grouping visible.",
+        "Add a teacher note with a board table and the remainder-order error."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the place-value expansion and the repeated-division method, and the worked examples check the answers by expanding back. They first get lost at the hex grouping: the explanation states 16 = 2⁴ and p3 shows one example, but the graded assessment never asks them to use it. The lesson teaches the idea and then tests a different conversion.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "logic-maths",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "GCSE learner who knows set intersection and union and is learning truth tables, implication and logical equivalence.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 1,
+        "guidedPractice": 2,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 2,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked the AND/OR/NOT truth conditions, the one false row for implication, the converse counterexample, the contrapositive and De Morgan's law; the security-rule translation and contrapositive are correct.",
+        "objectives": "Three precise objectives: complete a four-row truth table, distinguish implication from converse, and test equivalence with a truth table.",
+        "prerequisites": "Names 'sets-venn' and checks intersection and union; the connection to AND/OR is appropriate, but no short reteach route is provided.",
+        "explanation": "Explains propositions, connectives, the asymmetry of implication and truth-table equivalence clearly; the lesson's central object, the truth table, is described in prose rather than displayed.",
+        "depth": "Explains why implication is vacuously true with a false premise and why a truth table is a finite proof; this is appropriately deep for GCSE.",
+        "workedExamples": "w1/w2 say 'list the four combinations' and 'evaluate AND on each row', but no truth-table grid is shown; the learner must assemble the table from prose, despite objective 1 asking them to complete one.",
+        "guidedPractice": "p1–p3 check OR, implication and the row count with hints and specific feedback.",
+        "independentPractice": "a1/a2 ask for a truth value and the contrapositive; a3 asks for a truth-table equivalence argument in prose.",
+        "feedback": "Feedback identifies the inclusive OR and the false row for implication, for example 'OR is true when at least one input is true'.",
+        "misconceptions": "Covers false-Q implication and the converse error, each with why, correction and contrast.",
+        "assessmentAlignment": "Objective 2 includes distinguishing the converse, but a2 asks for the contrapositive and no graded item asks for the converse; the only converse treatment is misconception m2.",
+        "transfer": "The security rule is a genuine application of AND, NOT and implication; the false case and contrapositive are correct.",
+        "retrieval": "Three spaced prompts cover AND, the false implication row and the contrapositive.",
+        "stageAppropriateness": "The KS4 level and sets prerequisite fit the intended learner.",
+        "accessibility": "No truth-table grid is rendered, so there is no table structure for a screen reader; the alternatives are generic and no assistive-technology test is recorded.",
+        "teacherUsability": "No teacher notes, board table, timing or differentiation are provided; a teacher must build the table.",
+        "offline": "The teaching is self-contained and can be printed or cached."
+      },
+      "hardFailures": [
+        "The worked examples do not display a truth table, although objective 1 is to complete one; w1 and w2 describe the rows only in prose.",
+        "The graded assessment does not test the converse, although objective 2 requires distinguishing it from the implication."
+      ],
+      "strengths": [
+        "The implication explanation is accurate and uses a strong promise analogy.",
+        "The De Morgan equivalence and the security-rule transfer are correct.",
+        "The misconception cards directly address the two hardest ideas."
+      ],
+      "defects": [
+        "No rendered truth-table grid in the explanation, worked examples or assessment.",
+        "The converse objective is explained but not independently assessed.",
+        "No teacher guidance or accessibility test."
+      ],
+      "requiredFixes": [
+        "Add a four-row truth-table grid for w1, w2 and a3, with labelled input and output columns.",
+        "Add a graded item that asks for the converse of a given implication and whether it is equivalent.",
+        "Add teacher notes with a board table and a screen-reader table description."
+      ],
+      "noviceWalkthrough": "A first-time learner can follow the promise analogy and the one-false-row rule, and the De Morgan example is convincing in prose. They first get lost at the truth table itself: the objective says to complete a four-row table, but the lesson never shows one, so the learner has to invent the layout while also learning the logic. They can answer the single truth-value items, but the converse objective is only explained, not tested.",
+      "status": "correction-required"
+    }
+  ]
+}

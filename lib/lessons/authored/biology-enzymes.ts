@@ -308,6 +308,34 @@ export const BIOLOGY_ENZYMES: AuthoredLesson = {
       ],
       check: { accepted: ["3", "three", "3 times", "a factor of 3"] },
     },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Catalase breaks hydrogen peroxide into water and oxygen, but it does not break down urea. Explain why catalase can act on one substance and not the other, using the active site.",
+      modelAnswer:
+        "An enzyme is specific because its active site has a particular shape and pattern of charges. Hydrogen peroxide has a shape that allows it to bind to catalase's active site and form an enzyme-substrate complex, so the reaction can happen. Urea has a different shape and does not make the same contacts, so it cannot bind to catalase's active site and is not converted. The difference is not that catalase chooses one substance; it is that only one substrate fits the active site.",
+      marking: [
+        "States that the active site has a specific shape and charge pattern.",
+        "Explains that hydrogen peroxide binds because it is complementary to the active site.",
+        "Explains that urea cannot bind because its shape is not complementary.",
+        "Concludes that specificity comes from the fit between substrate and active site, not from the enzyme choosing.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A graph of reaction rate against substrate concentration rises and then becomes flat. Explain why the plateau happens, and state one change that would raise the plateau.",
+      modelAnswer:
+        "At low substrate concentration, many active sites are empty, so adding more substrate increases the number of enzyme-substrate complexes and the rate rises. At the plateau, every active site is occupied for as much of the time as possible, so adding more substrate cannot increase the rate; the enzyme concentration is now limiting. Adding more enzyme would provide more active sites and raise the plateau, provided other conditions such as temperature and pH stayed suitable.",
+      marking: [
+        "Explains the rise as more substrate colliding with and occupying active sites.",
+        "Explains the plateau as all active sites being occupied, so substrate concentration is no longer limiting.",
+        "Identifies enzyme concentration as the limiting factor at the plateau.",
+        "States that adding more enzyme would raise the plateau.",
+      ],
+    },
   ],
 
   transfer: [

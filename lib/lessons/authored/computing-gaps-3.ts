@@ -231,13 +231,15 @@ export const COMPUTING_RECURSION = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is factorial(5)?",
-      modelAnswer: "120",
+      prompt:
+        "Trace factorial(4) from the first call to the base case and back. Record each pending multiplication, the value returned at each level, and the final result.",
+      modelAnswer:
+        "factorial(4) calls factorial(3) with pending 4 × ?; factorial(3) calls factorial(2) with pending 3 × ?; factorial(2) calls factorial(1) with pending 2 × ?; factorial(1) calls factorial(0) with pending 1 × ?; factorial(0) returns 1. The unwind is 1 × 1 = 1, 2 × 1 = 2, 3 × 2 = 6, 4 × 6 = 24. The final result is 24.",
       marking: [
-        "Multiplies 5 × 4 × 3 × 2 × 1.",
-        "Includes the base case factorial(0) = 1 without changing the product.",
+        "Records the descent to factorial(0) and the pending multiplication at each level.",
+        "Unwinds in the correct order: 1, 1, 2, 6, 24.",
+        "States that the final result is 24, not merely the last intermediate value.",
       ],
-      check: { accepted: ["120", "one hundred and twenty"] },
     },
     {
       id: "a2",
@@ -269,6 +271,19 @@ export const COMPUTING_RECURSION = defineGapLesson({
           { name: "factorial of five", expectedStdout: "120" },
         ],
       },
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A program must process 2,000,000 log lines one after another. Would you use recursion or iteration? Justify the choice using stack depth, memory and readability.",
+      modelAnswer:
+        "Use iteration. A recursive call for every line would create up to 2,000,000 pending frames, which can exhaust the call stack; a loop keeps one frame and constant stack space. The data is a flat sequence, so recursion adds no structural clarity here. Recursion would be reasonable only for a naturally nested structure with bounded depth.",
+      marking: [
+        "Chooses iteration for the long linear sequence.",
+        "Explains stack depth or memory as the reason, not simply that loops are faster.",
+        "Contrasts this with a nested or bounded-depth problem where recursion could be clearer.",
+      ],
     },
   ],
   transfer: [
@@ -544,13 +559,13 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is the mean of 4, 6, 8 and 10?",
-      modelAnswer: "7",
+      prompt: "What is the mean of 5, 9, 11 and 15?",
+      modelAnswer: "10",
       marking: [
-        "Adds the values to 28 and divides by 4.",
+        "Adds the values to 40 and divides by 4.",
         "Reports the mean, not the median or the range.",
       ],
-      check: { accepted: ["7", "seven"] },
+      check: { accepted: ["10", "ten"] },
     },
     {
       id: "a2",
@@ -567,20 +582,22 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
       id: "a3",
       kind: "code",
       prompt:
-        "Complete summarise(values) so it returns the count, mean and median. Return None for mean and median when the list is empty, and average the two middle values for an even count.",
+        "Complete summarise(values) for a new data set. It must return the count, mean, median and range. Return None for mean, median and range when the list is empty, and average the two middle values for an even count. Print the result for [3, 5, 8, 10, 40].",
       modelAnswer:
-        "Handle the empty list first, sort a copy for the median, use the middle item for an odd count and the average of the two middle items for an even count, and divide the sum by the count for the mean.",
+        "Handle the empty list first. For a non-empty list, count the values, sum them for the mean, sort a copy for the median, choose the middle item or average the two middle items, and subtract the smallest from the largest for the range. The result for [3, 5, 8, 10, 40] is count 5, mean 13.2, median 8 and range 37.",
       marking: [
-        "Handles the empty list without dividing by zero.",
+        "Handles the empty list without dividing by zero or subtracting from None.",
         "Computes the median correctly for both odd and even counts.",
+        "Computes the range as the largest minus the smallest, not as the mean deviation.",
+        "Returns count 5, mean 13.2, median 8 and range 37 for the stated data set.",
       ],
       code: {
         starterCode:
-          "def summarise(values):\n    # Return count, mean and median.\n    return {\"count\": 0, \"mean\": None, \"median\": None}\n\nprint(summarise([4, 6, 8, 10]))\n",
+          "def summarise(values):\n    # Return count, mean, median and range.\n    return {\"count\": 0, \"mean\": None, \"median\": None, \"range\": None}\n\nprint(summarise([3, 5, 8, 10, 40]))\n",
         tests: [
           {
-            name: "even count has mean 7 and median 7",
-            expectedStdout: "{'count': 4, 'mean': 7.0, 'median': 7.0}",
+            name: "new data set has mean 13.2, median 8 and range 37",
+            expectedStdout: "{'count': 5, 'mean': 13.2, 'median': 8, 'range': 37}",
           },
         ],
       },
@@ -596,6 +613,20 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
         "Reads the drawn heights as 4,000 and 8,000, or states that the second bar looks twice as tall.",
         "Calculates the true difference as 4,000 and the percentage as 16.7% of 24,000.",
         "Explains that the truncated axis makes a 16.7% difference look like a doubling because readers compare bar lengths.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "For the data set 3, 5, 8, 10, 40, identify the outlier. Choose the mean or the median as the better summary of a typical value and justify the choice using the effect of the outlier.",
+      modelAnswer:
+        "The value 40 is an outlier: it is far above the other four values. The mean is (3 + 5 + 8 + 10 + 40) ÷ 5 = 66 ÷ 5 = 13.2, which is larger than four of the five values because the outlier pulls it up. The median is the middle value, 8, which is not pulled by the extreme value. The median is therefore the better summary of a typical value here, although the outlier should be investigated rather than deleted; the mean is still useful when the total matters.",
+      marking: [
+        "Identifies 40 as the outlier and explains that it is far above the rest.",
+        "Computes the mean 13.2 and the median 8.",
+        "Chooses the median as the better typical value because the mean is pulled up by the outlier.",
+        "Does not recommend silently deleting the outlier.",
       ],
     },
   ],
@@ -750,7 +781,7 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
       body:
         "The test checks the rendered output for a small data set. It treats the HTML string as the product, so escaping and structure can be observed without a browser.",
       notation:
-        "rows = [(\"Ada\", 82), (\"Ben\", 79)]\nhtml = render_rows(rows)\nassert \"<li>Ada: 82</li>\" in html\nassert \"<li>Ben: 79</li>\" in html\nassert html.count(\"<li>\") == 2\n# A name containing < must be escaped before it reaches the page.",
+        "from html import escape\n\ndef render_rows(rows):\n    items = \"\".join(\"<li>\" + escape(name) + \": \" + str(score) + \"</li>\" for name, score in rows)\n    return \"<ul>\" + items + \"</ul>\"\n\nrows = [(\"Ada\", 82), (\"Ben\", 79)]\nhtml = render_rows(rows)\nassert \"<li>Ada: 82</li>\" in html\nassert \"<li>Ben: 79</li>\" in html\nassert html.count(\"<li>\") == 2\n# A name containing < is escaped by escape() before it reaches the page.",
       caption:
         "The count checks that the loop rendered every row, and the escaping note names the injection risk that a string-building renderer must handle.",
     },
@@ -896,23 +927,47 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
     },
     {
       id: "a3",
+      kind: "short-answer",
+      prompt:
+        "A pupil submits a sign-up form. Put these events in order and name where the client-server boundary is crossed: browser sends POST /api/signup, client checks the email format, server validates and inserts the row, server returns 201 Created, browser updates the DOM to show confirmation.",
+      modelAnswer:
+        "The client checks the email format first for fast feedback, then the browser sends POST /api/signup with the body. The boundary is crossed when that request leaves the browser and reaches the server. The server validates again, inserts the row and returns 201 Created; the browser receives the response and updates the DOM. The client check is not the authority because the request can be edited or sent without the page.",
+      marking: [
+        "Orders client check, POST request, server validation/insert, 201 response, DOM update.",
+        "Places the client-server boundary at the request leaving the browser and reaching the server.",
+        "Explains that the server repeats validation because the client can be bypassed.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A developer removes the server-side email check because the browser already validates the form. Explain the security consequence and name one server-side check that must remain.",
+      modelAnswer:
+        "The browser check can be disabled, edited or bypassed by sending an HTTP request directly, so removing the server check lets invalid or malicious values reach the database. The server must validate the email format and the request body before inserting, and it must also authenticate the caller and enforce permissions. Client validation is only a usability shortcut; the server remains the authority for stored data.",
+      marking: [
+        "Explains that client validation can be bypassed or skipped.",
+        "Names server-side validation of the submitted value as a required check.",
+        "Recognises that validation is separate from authentication/authorisation and that the server owns stored data.",
+      ],
+    },
+    {
+      id: "a5",
       kind: "code",
       prompt:
-        "Complete render_rows(rows) so it returns an HTML unordered list with one list item per row, showing “name: score”. The caller prints the returned string.",
+        "Complete escape_html(text) so it encodes &, < and > before text is inserted into a page. Print the escaped form of <b>Ada & Ben</b>.",
       modelAnswer:
-        "Build an opening ul tag, loop over the rows appending an li for each name and score, close the ul and return the string rather than printing inside the loop.",
+        "Replace & with &amp; first, then < with &lt; and > with &gt;. The order matters: replacing < first and then replacing & would double-encode the ampersand in &lt;. The result is &lt;b&gt;Ada &amp; Ben&lt;/b&gt;.",
       marking: [
-        "Produces one list item per input row inside a single unordered list.",
-        "Returns the HTML string rather than printing each row separately.",
+        "Escapes & first, then < and >, avoiding double-encoding.",
+        "Produces the expected escaped string for the stated input.",
+        "Connects output encoding to preventing markup injection, not merely formatting.",
       ],
       code: {
         starterCode:
-          "def render_rows(rows):\n    # Return a complete <ul> with one <li> per row.\n    return \"\"\n\nprint(render_rows([(\"Ada\", 82), (\"Ben\", 79)]))\n",
+          "def escape_html(text):\n    # Encode &, < and >, taking care with the order.\n    return text\n\nprint(escape_html(\"<b>Ada & Ben</b>\"))\n",
         tests: [
-          {
-            name: "two rows become two list items",
-            expectedStdout: "<ul><li>Ada: 82</li><li>Ben: 79</li></ul>",
-          },
+          { name: "markup and ampersand are escaped", expectedStdout: "&lt;b&gt;Ada &amp; Ben&lt;/b&gt;" },
         ],
       },
     },

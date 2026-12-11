@@ -314,14 +314,14 @@ export const BIOLOGY_MICROSCOPY: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A cell is 40 µm wide and appears 80 mm wide in a micrograph. Calculate the magnification.",
-      modelAnswer: "2000",
+        "A cell is 25 µm wide and appears 75 mm wide in a micrograph. Calculate the magnification.",
+      modelAnswer: "3000",
       marking: [
-        "Converts 80 mm to 80,000 µm before dividing.",
-        "Divides image size by actual size to get 2,000, not 0.0005.",
+        "Converts 75 mm to 75,000 µm before dividing.",
+        "Divides image size by actual size to get 3,000, not 0.00033.",
       ],
       check: {
-        accepted: ["2000", "2,000", "×2000", "x2000", "2000x"],
+        accepted: ["3000", "3,000", "×3000", "x3000", "3000x"],
       },
     },
     {
@@ -365,6 +365,36 @@ export const BIOLOGY_MICROSCOPY: AuthoredLesson = {
           "it is more portable",
           "it can be used without a vacuum",
         ],
+      },
+    },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "A specimen is 12 µm across and is viewed at a magnification of ×400. Calculate the image size in micrometres and convert it to millimetres.",
+      modelAnswer: "4,800 µm, which is 4.8 mm",
+      marking: [
+        "Rearranges the equation as image size = magnification × actual size.",
+        "Calculates 400 × 12 = 4,800 µm.",
+        "Converts 4,800 µm to 4.8 mm by dividing by 1,000.",
+      ],
+      check: {
+        accepted: ["4800", "4,800", "4800 µm", "4,800 µm", "4.8 mm", "4.8mm"],
+      },
+    },
+    {
+      id: "a6",
+      kind: "short-answer",
+      prompt:
+        "A structure appears 36 mm long in a micrograph taken at a magnification of ×1,200. Calculate its actual length in micrometres.",
+      modelAnswer: "30 µm",
+      marking: [
+        "Converts 36 mm to 36,000 µm before dividing.",
+        "Rearranges the equation as actual size = image size ÷ magnification.",
+        "Calculates 36,000 ÷ 1,200 = 30 µm and states the unit.",
+      ],
+      check: {
+        accepted: ["30", "30 µm", "30 um", "30 micrometres", "30 micrometers"],
       },
     },
   ],

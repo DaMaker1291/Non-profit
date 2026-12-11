@@ -247,8 +247,9 @@ export const MATHS_ROUNDING: AuthoredLesson = {
       marking: [
         "Keeps exactly two decimal places in the answer.",
         "Rounds the hundredths up because the third decimal place is 9.",
+        "Rejects 0.650 as a three-decimal-place answer, even though it has the same value as 0.65, because it does not show the accuracy asked for.",
       ],
-      check: { accepted: ["0.65", ".65", "0.650"] },
+      check: { accepted: ["0.65", ".65"] },
     },
     {
       id: "a2",
@@ -261,6 +262,32 @@ export const MATHS_ROUNDING: AuthoredLesson = {
         "Identifies that the wrong digit was used to decide.",
         "Names the tens digit as the one that reports the distance.",
         "Gives 4,800 and supports it with the distances to each neighbouring hundred.",
+      ],
+    },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "A pupil wants a quick estimate of 48 × 21. Should the pupil round both numbers to the nearest ten or to the nearest hundred? Explain which choice gives a more useful estimate and why.",
+      modelAnswer:
+        "Round both to the nearest ten: 48 becomes 50 and 21 becomes 20, giving 50 × 20 = 1,000. This is close to the exact 1,008 and keeps the size of both factors. Rounding to the nearest hundred would give 0 × 0 = 0 for 48 and 21, which destroys the estimate. The accuracy must match the size of the numbers and the purpose of the estimate.",
+      marking: [
+        "Chooses the nearest ten rather than the nearest hundred.",
+        "Gives the estimate 50 × 20 = 1,000 (or a correct equivalent).",
+        "Explains that rounding these numbers to hundreds loses their size and makes the estimate useless.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A pupil rounds 2.49 to 2.5 and then multiplies by 4, getting 10. The exact product is 9.96. Explain why the rounded calculation is larger, and state whether the estimate is still useful.",
+      modelAnswer:
+        "2.49 was rounded up to 2.5, so the rounded factor is larger than the exact factor. Multiplying by 4 keeps that increase, giving 10 instead of 9.96. The difference is 0.04, which is small, so the estimate is useful for checking the size of the answer, but it must not be reported as the exact product. Rounding changes the value of the later calculation, not only the look of the number.",
+      marking: [
+        "Identifies that 2.49 was rounded up, so the rounded factor is larger.",
+        "Explains that the increase is carried into the product, giving 10 rather than 9.96.",
+        "States that the estimate is useful for a size check but is not the exact answer.",
       ],
     },
   ],

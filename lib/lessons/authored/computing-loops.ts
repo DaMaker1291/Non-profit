@@ -292,39 +292,53 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "What does this loop print?\nfor i in range(2, 5):\n    print(i)",
-      modelAnswer: "2, 3, 4",
+      prompt:
+        "Trace this loop and state the final total: total = 0; for n in range(4, 9): total = total + n; print(total).",
+      modelAnswer:
+        "range(4, 9) produces 4, 5, 6, 7 and 8. The running total is 4, then 9, then 15, then 22, then 30. The output is 30.",
       marking: [
-        "Lists 2, 3 and 4.",
-        "Excludes 5 because it is the stop value.",
+        "Lists 4, 5, 6, 7 and 8.",
+        "Traces the running total to 30 rather than adding the endpoints.",
       ],
-      check: {
-        accepted: ["2 3 4", "2, 3, 4", "2\n3\n4", "234"],
-      },
+      check: { accepted: ["30", "thirty"] },
     },
     {
       id: "a3",
       kind: "short-answer",
       prompt:
-        "How many times does the body run?\nx = 0\nwhile x < 3:\n    x = x + 1",
-      modelAnswer: "3",
+        "How many times does the body run? x = 1; while x < 10: x = x + 2. Trace the value of x at the start of each pass.",
+      modelAnswer:
+        "The body runs five times, with x equal to 1, 3, 5, 7 and 9 at the start of the passes. After the fifth pass x becomes 11, so x < 10 is false and the loop stops.",
       marking: [
-        "Counts the passes for x = 0, 1 and 2.",
-        "Recognises that the loop stops when x reaches 3.",
+        "Lists the starting values 1, 3, 5, 7 and 9.",
+        "States that the loop stops when x becomes 11, giving five passes.",
       ],
-      check: { accepted: ["3", "three"] },
+      check: { accepted: ["5", "five"] },
     },
     {
       id: "a4",
       kind: "short-answer",
       prompt:
-        "This loop prints 0 forever: count = 0, then while count < 5: print(count). Identify the missing statement, explain why the condition never becomes false, and write the repair.",
+        "This loop is meant to count down from 10 to 1 but never stops: count = 10; while count > 0: print(count); count = count + 1. Explain why the update never makes the condition false, and write the repaired update.",
       modelAnswer:
-        "The body never changes count, so count stays 0 and count < 5 remains true on every pass; the loop cannot reach its exit. Add count = count + 1 inside the loop, after print(count), so the values 0, 1, 2, 3 and 4 are printed and count becomes 5, which makes the condition false. The update must be in the loop body, not after it.",
+        "The condition checks count > 0, but the body increases count, so count moves away from zero and the condition stays true forever. The update must move toward the exit: count = count - 1, so the printed values fall from 10 to 1 and then count becomes 0, making the condition false.",
       marking: [
-        "Identifies that count is never updated inside the loop.",
-        "Explains that the condition therefore stays true and the loop does not terminate.",
-        "Places count = count + 1 inside the body and shows the expected output 0 to 4.",
+        "Identifies that count increases while the condition requires it to fall to zero.",
+        "Explains that the update moves away from the exit rather than toward it.",
+        "Gives count = count - 1 as the repair and names the expected final value 0.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "For each task, choose a for loop or a while loop and give one reason: (a) print every name in a list of 30 names; (b) keep asking for a password until the correct one is entered.",
+      modelAnswer:
+        "(a) A for loop, because the program processes a known sequence of 30 names and does not need a separate termination condition. (b) A while loop, because the number of attempts is unknown and the loop must continue until the input satisfies a condition.",
+      marking: [
+        "Chooses for for the known list and while for the password.",
+        "Gives the known sequence or known count as the reason for for.",
+        "Gives the unknown number of attempts or input-dependent condition as the reason for while.",
       ],
     },
   ],

@@ -1,0 +1,643 @@
+{
+  "group": "physics-2",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full current dossier read for all nine concepts; simulated first-time learner with the declared prerequisites; arithmetic, units, graphs, stage claims and assessment independence checked against the current lesson text. Prior hard failures were checked individually against the remediation record. No teacher review, learner trial or learning outcome is claimed.",
+  "lessons": [
+    {
+      "conceptId": "electricity-circuits",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS3-GCSE learner who knows energy transfer and power and is learning current, potential difference and resistance.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 2,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked V = IR, 12/3 = 4 Ω, 6 + 6 = 12 Ω, 12/12 = 1 A, 6 V + 6 V = 12 V, 2 Ω and 6 Ω in parallel giving 6 A and 2 A, and Q = It = 3 × 20 = 60 C; every stated value is correct.",
+        "objectives": "Three measurable objectives: rearrange V = IR; predict what is shared in series and parallel from conservation; explain the brightness difference. Each has a stated evidence condition.",
+        "prerequisites": "Energy conservation and power are declared and checked by d1/d2. The lesson then defines current, potential difference and resistance before using them. The check does not include charge, but the explanation defines it before the Q = It item.",
+        "explanation": "The two-currency model — charge flows and is conserved, energy per charge is transferred — is used consistently to derive the series and parallel rules rather than list them.",
+        "depth": "Connects conservation, resistance as opposition, the constant-temperature assumption, filament behaviour and combination circuits.",
+        "workedExamples": "w1 rearranges before substituting and keeps the ohm; w2 finds total resistance, current and each potential difference, then checks that 6 V + 6 V = 12 V.",
+        "guidedPractice": "p1-p3 cover a direct V calculation, three identical series bulbs and two parallel branches; each hint moves one step and each feedback names the error.",
+        "independentPractice": "a2 uses new 4 Ω and 8 Ω values but the same series method as w2; a3 is a three-part structured calculation and a4 is a diagram. The numerical independent evidence is limited by the familiar method.",
+        "feedback": "Feedback names the quantity and the exact error: 'If you halved the voltage between the branches, you treated a parallel circuit as though it were series.'",
+        "misconceptions": "m1 current used up, m2 voltage the same everywhere in series and m3 parallel bulbs dimming are each corrected with a conservation argument and a contrast pair.",
+        "assessmentAlignment": "a1 tests the series/parallel explanation, a2 tests the series calculation, a3 tests V = IR and Q = It, and a4 tests circuit symbols. All three objectives are covered, but a2 is close to w2, so the numerical evidence is not fully independent.",
+        "transfer": "t1 uses car headlights and a plausible wrong explanation; the learner must separate branch current from total current and explain why the first bulb is unchanged.",
+        "retrieval": "Three spaced items cover parallel branch currents, the meaning of a voltmeter reading and the filament graph; x3 also names the assumption that has failed.",
+        "stageAppropriateness": "The two-currency model, worked algebra and circuit reasoning fit KS3-GCSE; the analogy is concrete without being childish.",
+        "accessibility": "Declares screen-reader, low-vision, dyslexia and motor alternatives, including circuit descriptions and text equivalents; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, diagnostic answers, worked answers, misconception contrasts and assessment criteria are usable; no suggested lesson structure or differentiation notes are supplied in the dossier.",
+        "offline": "All teaching, figures and practice are local; no video, external site or interactive model is required."
+      },
+      "priorStatus": "ready-for-qualified-educator-review",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The charge/energy distinction is sustained across explanation, misconception and transfer.",
+        "w2's 6 V + 6 V check makes the conservation rule visible rather than asserted.",
+        "a3 gives a three-part structured assessment with method marks."
+      ],
+      "defects": [
+        "a2 repeats the series method of w2 with different values, so the numerical independent evidence is limited.",
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "Add one independent combination circuit whose total resistance is not obtained by simply adding two values in the same layout as w2.",
+        "Record an assistive-technology check before claiming accessibility in practice."
+      ],
+      "noviceWalkthrough": "A learner who knows energy and power follows the two-currency explanation and can derive why current is common in series and voltage is common in parallel. The first loss is a2, which repeats the worked series method, so a learner can succeed by recall rather than by choosing the method in a new circuit.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "magnetism",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows forces and units and is learning magnetic fields, electromagnets and the motor effect.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked F = BIL at 0.5 × 2 × 0.3 = 0.3 N, I = 0.6/(0.4 × 0.5) = 3 A, 0.25 × 4 × 0.20 = 0.20 N, 0.9/(0.6 × 0.30) = 5 A, 0.4 × 3 × 0.2 = 0.24 N and 0.8 × 1.5 × 0.02 = 0.024 N; correct. The Fleming direction in a5 is also consistent: field into the page and current to the right give an upward force.",
+        "objectives": "Three measurable objectives: describe poles and field lines; calculate F = BIL; explain current-created fields and the motor, including Fleming's rule. Each has an evidence condition.",
+        "prerequisites": "forces-basics is declared and d2 checks the newton. d1 asks about magnetic poles, which is the lesson's own first objective rather than a forces-basics check; the lesson teaches poles after the diagnostic, so no undeclared prerequisite is assumed, but the diagnostic is not a clean prerequisite measure.",
+        "explanation": "The unifying idea — moving charge creates a field and a field exerts a force on moving charge — is stated and used for electromagnets and the motor effect. Fleming's left-hand rule is now taught in r4 before it is assessed.",
+        "depth": "Covers fields, electromagnets, F = BIL, the direction of the force and the motor, with the model's limits stated.",
+        "workedExamples": "w1 substitutes F = BIL with units; w2 rearranges before substituting and explains why the denominator is force per ampere.",
+        "guidedPractice": "p1-p3 cover a force calculation, proportionality and the motor's opposite forces; hints and feedback are specific.",
+        "independentPractice": "a1 and a2 now use new values (0.20 m, 4 A, 0.25 T; 0.30 m, 0.6 T, 0.9 N), so the learner must choose and apply the method rather than copy w1/w2. a3, a4 and a5 are independent conceptual and direction tasks.",
+        "feedback": "Feedback explains the relationship rather than only giving the answer: 'F = BIL is linear in I, so doubling the current doubles the force if B and L stay the same.'",
+        "misconceptions": "m1 unpowered wire in a field and m2 crossing field lines/farthest lines strongest are both corrected with a physical reason and a contrast.",
+        "assessmentAlignment": "a4 tests poles, field lines and compass alignment; a1/a2 test the two numerical uses of F = BIL with new values; a5 tests Fleming's rule; a3 tests electromagnets and the commutator. All three objectives are assessed independently.",
+        "transfer": "t1 uses a loudspeaker, alternating current and a force calculation; the learner must connect changing current direction to vibration and state an assumption.",
+        "retrieval": "Three spaced items cover poles, the motor effect and the commutator.",
+        "stageAppropriateness": "The field model, F = BIL, Fleming's rule and the motor explanation fit KS4; the lesson avoids unsupported vector notation.",
+        "accessibility": "Declares screen-reader, motor and dyslexia alternatives; no magnetic-field diagram description or assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers, misconception contrasts and criteria are usable; no lesson sequence, demonstration notes or differentiation plan is supplied in the dossier.",
+        "offline": "All teaching and practice are local; no external simulation or video is needed."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment did not test objective 1, and a1/a2 repeated the worked examples exactly.",
+          "resolved": true,
+          "evidence": "a1 is now 0.20 m, 4 A and 0.25 T, a2 is 0.30 m, 0.6 T and 0.9 N, a4 assesses poles, field lines and compass alignment, and a5 assesses Fleming's rule."
+        },
+        {
+          "failure": "Fleming's left-hand rule was named but not taught, so the direction of the force was not independently usable.",
+          "resolved": true,
+          "evidence": "r4 now teaches first finger field, second finger current and thumb force, with a worked direction, and a5 asks the learner to apply it to a new orientation."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The moving-charge unifying idea is clear and connects electromagnets to the motor effect.",
+        "m1 and m2 are genuine misconceptions with physical explanations, not just corrections.",
+        "a4 and a5 now assess the field-line and direction objectives that the earlier assessment missed."
+      ],
+      "defects": [
+        "d1 asks for the target pole behaviour rather than a forces-basics fact; it is an elicitation, not a prerequisite check.",
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "Replace d1 with a forces-basics check (for example, identifying a force as a push or pull and its unit), or add a short pole bridge before the diagnostic.",
+        "Add a demonstration sequence for field lines and the motor, with questions and expected responses.",
+        "Record an assistive-technology check."
+      ],
+      "noviceWalkthrough": "A learner who knows forces follows the field-line explanation and can calculate F = BIL from the worked examples. The first loss is now only a diagnostic irritation: d1 asks about poles before they are taught. The lesson then teaches poles, Fleming's rule and the motor, and the assessment now asks for all three rather than repeating the two calculations.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "em-induction",
+      "subject": "physics",
+      "stage": 3,
+      "intendedLearner": "A KS4 learner who knows circuits and magnetism and is learning electromagnetic induction, generators and transformers.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 300 × 75/1,500 = 15 V, 600 × 0.8 = 480 W and 480/240 = 2 A, 240 × 100/1,200 = 20 V, 23 × 2 = 46 W, 46/230 = 0.2 A, 400 kV × 500 A = 200 MW and 200 MW/25 kV = 8,000 A; correct.",
+        "objectives": "Three measurable objectives: explain changing-flux induction and its factors; use the turns ratio; use power conservation. Each has an evidence condition.",
+        "prerequisites": "Magnetism and circuits are declared and checked: d1 checks the motor effect and d2 checks P = VI. Both are used directly by the lesson and no untaught prerequisite is assumed.",
+        "explanation": "The change-not-presence idea is stated at the start and used to explain generators, transformers and the failure with DC.",
+        "depth": "Connects induction, generators, the turns ratio, power conservation, DC failure and grid transmission losses.",
+        "workedExamples": "w1 applies the turns ratio with a step-down check; w2 finds secondary power first and then the primary current, explaining the inverse voltage/current trade.",
+        "guidedPractice": "p1-p3 cover a turns-ratio calculation, the rate-of-change reasoning and a power-conservation current; feedback names the inverse error.",
+        "independentPractice": "a1 now uses 1,500/75 turns and 300 V; a2 is a step-up case with an unknown primary current; a3 is a prose explanation. The learner must choose the ratio or the power method in a new case.",
+        "feedback": "Feedback is specific: 'The ratio is 50/500 = 0.1, so the secondary voltage is 10 V, not 1,000 V.'",
+        "misconceptions": "m1 DC in a transformer and m2 step-up increases power are both corrected with flux-change and power-conservation reasoning.",
+        "assessmentAlignment": "a1 tests the turns ratio, a2 tests power conservation in a step-up transformer, and a3 tests induction, DC failure and the power trade. All three objectives are assessed with independent numerical values.",
+        "transfer": "t1 chains a step-up transformer with transmission, power, current and I²R heating; the learner must conserve power and explain the loss reduction.",
+        "retrieval": "Three spaced items cover the requirement for change, the turns ratio and the DC failure.",
+        "stageAppropriateness": "The flux model, transformer equations and grid application fit KS4; the lesson states the ideal-transformer assumptions.",
+        "accessibility": "Declares generic alternatives; there is no non-visual description of the changing-flux setup and no assistive-technology test.",
+        "teacherUsability": "The lesson is usable as a text, with answers and criteria, but gives no demonstration sequence, questions or differentiation in the dossier.",
+        "offline": "All teaching and practice are local; no external simulation or video is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The numerical assessment repeated w1 and w2 exactly; the only independent item was prose, so it did not establish independent calculation.",
+          "resolved": true,
+          "evidence": "a1 is now a new step-down case (1,500/75 turns, 300 V), a2 is a new step-up case (240 V to 600 V, 0.8 A), and both require a method choice and calculation."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The change-not-presence idea is the correct central explanation and is reused consistently.",
+        "w2's power-first sequence makes the voltage/current trade visible.",
+        "The grid transfer is a genuine application, not a reworded example."
+      ],
+      "defects": [
+        "No subject-specific demonstration notes.",
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "No subject-specific demonstration notes.",
+        "Add an assistive-technology check."
+      ],
+      "noviceWalkthrough": "A learner follows the change-not-presence explanation and the two worked calculations. The assessment now asks for a new step-down ratio, a step-up power calculation and a prose explanation, so the learner must choose the method rather than recall the worked numbers.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "thermal-physics",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows energy conservation and is learning heat transfer, specific heat capacity and latent heat.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 2 × 4,200 × 10 = 84,000 J, 0.5 × 334,000 = 167,000 J, 3 × 4,200 × 10 = 126,000 J, 0.25 × 334,000 = 83,500 J, 0.3 × 334,000 = 100,200 J, 0.3 × 4,200 × 20 = 25,200 J and 100,200 + 25,200 = 125,400 J; all correct.",
+        "objectives": "Three measurable objectives: distinguish temperature/heat and the three transfers; use E = mcΔT; use E = mL. Each has an evidence condition.",
+        "prerequisites": "Energy conservation is declared and d1 checks it. d2 asks for the temperature/heat distinction, which is the lesson's own first objective; the lesson teaches that distinction after the check, so no undeclared prerequisite is assumed, but d2 is not a clean prerequisite measure.",
+        "explanation": "The store-versus-transfer distinction is stated first and used to separate specific heat from latent heat; the mechanisms are matched to their physical process.",
+        "depth": "Connects particle kinetic energy, conduction/convection/radiation, specific heat, latent heat, assumptions and coastal climate.",
+        "workedExamples": "w1 identifies ΔT rather than the final temperature; w2 uses E = mL and explains why the temperature stays constant.",
+        "guidedPractice": "p1-p3 cover a specific-heat calculation, conduction comparison and latent heat of vaporisation; feedback names the wrong quantity.",
+        "independentPractice": "a1, a2 and a4 use new values and a4 combines melting and heating, so the learner must choose E = mL and E = mcΔT in sequence. a3 is an independent conceptual comparison.",
+        "feedback": "Feedback is specific: 'Using 25 °C as the change would overcount' and 'Boiling is a state change, so use E = mL.'",
+        "misconceptions": "m1 energy always raises temperature and m2 cold metal has no thermal energy are both corrected with particle/transfer reasoning and a contrast.",
+        "assessmentAlignment": "a1 tests E = mcΔT with a new temperature change, a2 tests E = mL with a new mass, a4 tests both equations in one two-stage problem and a3 tests the conceptual distinction. All three objectives are assessed.",
+        "transfer": "t1 supplies power over time, requires energy = power × time, then a rearrangement of E = mcΔT and an explanation of heat loss.",
+        "retrieval": "Three spaced items cover the temperature/heat distinction, the equation and the constant temperature during melting.",
+        "stageAppropriateness": "Particle language, the two equations and the idealisation statements fit KS4.",
+        "accessibility": "Declares generic alternatives; no assistive-technology test and no non-visual description of the transfer mechanisms.",
+        "teacherUsability": "Answers, criteria and misconception contrasts are usable; no demonstration sequence, questions or differentiation in the dossier.",
+        "offline": "All teaching is local; no video or simulation is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The numerical assessment repeated w1 and w2 exactly, so it did not establish independent use of either equation; the only independent item was prose.",
+          "resolved": true,
+          "evidence": "a1 is now 3 kg heated from 18 °C to 28 °C, a2 is 0.25 kg of ice melted, and a4 requires both E = mL and E = mcΔT with new values."
+        },
+        {
+          "failure": "The assessment did not require the learner to choose between E = mcΔT and E = mL.",
+          "resolved": true,
+          "evidence": "a4 explicitly melts 0.3 kg of ice and then heats the water by 20 °C, so the learner must use both equations and add the stages."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The store/transfer distinction is the right organising idea and prevents equation selection by keyword.",
+        "w2 explains why the temperature is constant during a state change.",
+        "The heater transfer combines power, energy and specific heat in a realistic sequence."
+      ],
+      "defects": [
+        "d2 prompts the lesson's target distinction rather than a pure energy-conservation check.",
+        "No subject-specific demonstration notes.",
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "Replace d2 with an energy-conservation check and move the temperature/heat elicitation after the first explanation.",
+        "No subject-specific demonstration notes.",
+        "Add an assistive-technology check."
+      ],
+      "noviceWalkthrough": "A learner follows the store/transfer distinction and both worked equations. The assessment now uses new values and a two-stage ice-and-water problem, so the learner must decide which equation applies rather than match the worked example.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "pressure-fluids",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows forces and units and is learning pressure, density, fluid pressure and hydraulics.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 600/0.02 = 30,000 Pa, 1,000 × 9.8 × 5 = 49,000 Pa, 480/0.04 = 12,000 Pa, 1,000 × 9.8 × 3.5 = 34,300 Pa, 60/0.005 = 12,000 Pa and 12,000 × 0.15 = 1,800 N; also checked 150/0.002 = 75,000 Pa, 75,000 × 0.08 = 6,000 N and 60/6,000 = 0.01 m. All correct.",
+        "objectives": "Three measurable objectives: use P = F/A and explain area; use P = ρgh; use equal pressure in a hydraulic system. Each has an evidence condition.",
+        "prerequisites": "forces-basics is declared and d1/d2 now check weight and the mass-weight distinction, which that lesson teaches. The introduction adds a bridge that defines pressure and density before the formulas are used.",
+        "explanation": "The force-spread idea is used to derive P = F/A and then the weight-of-column idea for P = ρgh; hydraulics is derived from equal pressure. The bridge makes the two definitions explicit.",
+        "depth": "Connects pressure, contact area, fluid depth, density, gauge versus total pressure and work conservation in hydraulics.",
+        "workedExamples": "w1 keeps the perpendicular-force condition; w2 identifies the pressure due to water and distinguishes it from total pressure.",
+        "guidedPractice": "p1-p3 cover a force/area calculation, a depth calculation and a hydraulic force; feedback names the wrong operation or quantity.",
+        "independentPractice": "a1, a2 and a4 use new values; a3 is an independent explanation. The hydraulic objective now has its own numerical item.",
+        "feedback": "Feedback is specific: 'The pressure is 30/0.01 = 3,000 Pa. On 0.06 m², the force is 180 N, not 30 N.'",
+        "misconceptions": "m1 pressure depends only on force and m2 total volume determines pressure are both corrected with the formula and a same-depth comparison.",
+        "assessmentAlignment": "a1 tests P = F/A, a2 tests P = ρgh, a3 tests both explanations, and a4 tests the hydraulic force. All three objectives are assessed with new values.",
+        "transfer": "t1 adds work conservation to a car lift, so the learner must find pressure, output force and output distance and state an assumption.",
+        "retrieval": "Three spaced items cover the definition, depth dependence and hydraulic force multiplication.",
+        "stageAppropriateness": "The stiletto/dam/car-lift contexts and the two equations fit KS4; the gauge/total distinction is appropriately precise.",
+        "accessibility": "Declares generic alternatives; no non-visual description of the hydraulic system and no assistive-technology test.",
+        "teacherUsability": "Answers, criteria and contrasts are usable; no demonstration sequence, apparatus notes or differentiation in the dossier.",
+        "offline": "All teaching is local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The prerequisite check asked for the lesson's own target definitions (pressure and density), not the declared forces-basics knowledge.",
+          "resolved": true,
+          "evidence": "d1 now asks for the weight of a 10 kg mass and d2 for the mass-weight distinction; the introduction also defines pressure and density before use."
+        },
+        {
+          "failure": "The assessment repeated w1/w2 exactly and did not test the hydraulic objective.",
+          "resolved": true,
+          "evidence": "a1 is now 480 N over 0.04 m², a2 is water at 3.5 m and a4 is a new hydraulic force item (60 N on 0.005 m² to 0.15 m²)."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The derivation of P = ρgh from the weight of the column makes the formula meaningful.",
+        "w2 distinguishes gauge pressure from total pressure, a point many lessons blur.",
+        "The hydraulic transfer connects force multiplication to work conservation."
+      ],
+      "defects": [
+        "No subject-specific demonstration notes.",
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "No subject-specific demonstration notes.",
+        "Add an assistive-technology check."
+      ],
+      "noviceWalkthrough": "A learner who knows force and area follows the pressure explanation and the dam derivation. The diagnostic now checks weight and mass, the definitions are built before use, and the assessment asks for new pressure, depth and hydraulic values.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "radioactivity",
+      "subject": "physics",
+      "stage": 3,
+      "intendedLearner": "A KS4 learner who knows atomic structure and exponential decay and is learning radiation, nuclear changes and half-life.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 80 → 40 → 20 → 10 g, 800 → 400 → 200 → 100 Bq, 120/16 = 7.5 g, 2,400/16 = 150 Bq, 640 → 320 → 160 → 80 → 40 Bq (four half-lives) and 4 × 6 = 24 h; alpha (A−4, Z−2), beta (A same, Z+1) and gamma (no change) are correct. The neutrino omission is stated honestly.",
+        "objectives": "Three measurable objectives: describe the three radiations and penetration; use half-life; explain random individual decay versus statistical samples. Each has an evidence condition.",
+        "prerequisites": "atoms-nucleus and growth-decay are declared and checked with isotope and exponential-decay questions; both are used directly and no untaught prerequisite is assumed.",
+        "explanation": "Ionisation and penetration are linked, nuclear changes are explained as conservation, and the individual/crowd distinction is stated before the half-life calculation.",
+        "depth": "Covers alpha/beta/gamma, nuclear equations, half-life, activity, carbon dating and the statistical model.",
+        "workedExamples": "w1 counts half-lives before halving; w2 applies the same structure to activity and explains the becquerel.",
+        "guidedPractice": "p1-p3 cover a mass half-life, the paper shield and the random/statistical distinction; feedback names the error.",
+        "independentPractice": "a1 is a new mass problem, a2 a new activity problem, a4 an elapsed-time problem and a3 an independent explanation. The learner must reverse the halving or count a new number of half-lives.",
+        "feedback": "Feedback is specific: '9 years is three half-lives, so 5 g remains. Subtracting 20 g per half-life would be wrong.'",
+        "misconceptions": "m1 all material gone after two half-lives and m2 a nucleus ages are both corrected with the halving/randomness reasoning and a contrast.",
+        "assessmentAlignment": "a1 and a2 test the half-life calculation with new mass and activity values, a4 tests elapsed time, and a3 tests radiation types and dating. All three objectives are assessed.",
+        "transfer": "t1 reverses the half-life calculation to find a time, then asks why carbon dating fails at about 50,000 years; it requires a new direction of reasoning.",
+        "retrieval": "Three spaced items cover the radiation types, the half-life definition and randomness.",
+        "stageAppropriateness": "The nuclear changes, half-life and statistical language fit KS4; the neutrino omission is stated honestly.",
+        "accessibility": "Declares generic alternatives; no non-visual representation of penetration or assistive-technology test.",
+        "teacherUsability": "Answers, criteria and contrasts are usable; no demonstration/source-handling notes or differentiation in the dossier.",
+        "offline": "All teaching is local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The half-life assessment repeated w1 and w2 exactly; the only independent item was prose, so it did not establish independent half-life calculation.",
+          "resolved": true,
+          "evidence": "a1 is now 120 g with an 8-day half-life over 32 days, a2 is 2,400 Bq with a 3-hour half-life over 12 hours, and a4 is an elapsed-time problem (640 Bq to 40 Bq)."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The random-individual/statistical-sample distinction is explicit and revisited in retrieval.",
+        "The nuclear changes are presented as conservation, not as three disconnected facts.",
+        "The carbon-dating transfer reverses the calculation and asks about a real limitation."
+      ],
+      "defects": [
+        "No subject-specific demonstration notes.",
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "No subject-specific demonstration notes.",
+        "Add an assistive-technology check."
+      ],
+      "noviceWalkthrough": "A learner follows the ionisation/penetration link and the half-life halving sequence. The assessment now asks for new mass, activity and elapsed-time cases, so the learner must set up the halving rather than repeat the worked values.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "astrophysics",
+      "subject": "physics",
+      "stage": 3,
+      "intendedLearner": "A KS4 learner who knows gravity and wave properties and is learning orbits, stellar life cycles and redshift.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 2π × 4.22 × 10⁷/86,400 ≈ 3.07 × 10³ m/s, 70 × 100 = 7,000 km/s, 2π × 7.0 × 10⁶/5,800 ≈ 7.58 × 10³ m/s, 70 × 180 = 12,600 km/s and 9,800/70 = 140 Mpc; correct. The stellar end states and the no-centre expansion explanation are accurate at KS4.",
+        "objectives": "Three measurable objectives: explain orbits and radius/speed; describe the mass-dependent stellar life cycle; use Hubble's law and explain the evidence. Each has an evidence condition.",
+        "prerequisites": "gravity-fields and waves-basics are declared and checked with centripetal-force and redshift questions; both are used directly and no untaught prerequisite is assumed.",
+        "explanation": "Gravity-as-centripetal, the mass branches of stellar evolution and redshift-as-evidence are each explained rather than listed.",
+        "depth": "Connects circular motion, stellar fusion and death, the Doppler shift, Hubble's law and the no-centre interpretation.",
+        "workedExamples": "w1 computes the circumference before dividing by the period; w2 applies Hubble's law and interprets the units.",
+        "guidedPractice": "p1-p3 cover radius, Hubble constant and a Sun-like star's end; feedback corrects the inverse/ratio errors.",
+        "independentPractice": "a1 uses a new radius and period, a2 a new distance, a4 a distance from redshift, a5 the stellar life cycle and a3 the conceptual explanation. Every item is independent of the worked values.",
+        "feedback": "Feedback is specific: 'Multiply speed by period to get the circumference, then divide by 2π' and 'The Hubble constant is speed divided by distance.'",
+        "misconceptions": "m1 expansion from a centre and m2 every old star becomes a black hole are both corrected with the no-privileged-centre and mass-threshold reasoning.",
+        "assessmentAlignment": "a1 tests the orbital-speed objective, a2 and a4 test Hubble's law in both directions, a3 tests redshift and the no-centre interpretation, and a5 tests the stellar life cycle by mass. All three objectives are assessed.",
+        "transfer": "t1 reverses Hubble's law to find distance and asks about its limits for very distant galaxies; it requires a new rearrangement and a limitation.",
+        "retrieval": "Three spaced items cover the orbit force, Hubble's law and the mass-dependent end state.",
+        "stageAppropriateness": "The algebra, stellar terminology and expansion evidence fit KS4; the lesson avoids claiming a centre or a simple explosion.",
+        "accessibility": "Declares generic alternatives; no non-visual description of the redshift spectrum or assistive-technology test.",
+        "teacherUsability": "Answers, criteria and contrasts are usable; no demonstration, graph-reading questions or differentiation in the dossier.",
+        "offline": "All teaching is local; no external video or simulation is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The stellar life-cycle objective had no assessment item, and a1/a2 repeated w1/w2 exactly.",
+          "resolved": true,
+          "evidence": "a5 now asks for the end states of a Sun-like and a twenty-solar-mass star and why mass decides; a1/a2/a4 use new orbital and redshift values."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The no-centre explanation of expansion is correct and explicitly contrasted with the explosion misconception.",
+        "The stellar life cycle is branched by mass rather than presented as one sequence.",
+        "The distance-from-redshift item now tests the inverse use of Hubble's law."
+      ],
+      "defects": [
+        "No subject-specific demonstration notes.",
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "Add an assistive-technology check and a non-visual description of the redshift spectrum."
+      ],
+      "noviceWalkthrough": "A learner follows the orbit/gravity and redshift explanations. The assessment now asks for a new orbital speed, both directions of Hubble's law and the stellar end states, so the learner cannot pass by repeating the two worked calculations.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "atoms-nucleus",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows electrical charge and neutral atoms and is learning the nuclear model, atomic number and isotopes.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked carbon-14 6p/8n/6e, uranium-238 92p/146n, nitrogen-15 7p/8n, +Ze nuclear charge and the chlorine weighted mean 0.75 × 35 + 0.25 × 37 = 35.5; correct. The gold-foil interpretation and isotope chemistry are accurate at KS4.",
+        "objectives": "Three measurable objectives: describe the nuclear model and particle properties; use Z and A; explain isotopes and their chemistry. Each has an evidence condition.",
+        "prerequisites": "electricity-circuits is declared and d1/d2 now check current and charge, which that lesson teaches. The first explanation supplies a particle-charge bridge (proton +1, neutron 0, electron −1, neutrality) before the model uses those charges.",
+        "explanation": "The scattering evidence is used to justify the nuclear model; Z, A and isotope chemistry are derived from the model rather than asserted.",
+        "depth": "Connects the history of the model, nuclear notation, isotopes, weighted relative atomic mass and the limits of the model.",
+        "workedExamples": "w1 and w2 derive proton and neutron counts from Z and A, and check the nucleon total.",
+        "guidedPractice": "p1-p3 cover mass number, neutron number and the empty-space evidence; hints and feedback are specific.",
+        "independentPractice": "a1/a2 use nitrogen-15 rather than the carbon-14 of w1, a3 is a new explanation of the gold-foil evidence and isotope chemistry, and a4 is a new isotope-abundance calculation.",
+        "feedback": "Feedback names the operation: 'Neutrons = 35 − 17 = 18. Adding would give the nucleon total, not the neutron count.'",
+        "misconceptions": "m1 mass number versus relative atomic mass and m2 isotopes as different elements are both corrected with single-atom/sample and electron-arrangement reasoning.",
+        "assessmentAlignment": "a1/a2 test the Z/A objective with a new nuclide, a3 tests the nuclear-model evidence and isotope chemistry, and a4 tests isotope abundance. All three objectives are assessed.",
+        "transfer": "t1 moves from one atom to a natural abundance mixture and asks for a weighted mean and an assumption; it is a genuine change of representation.",
+        "retrieval": "Three spaced items cover Z, A and the isotope definition.",
+        "stageAppropriateness": "The nuclear model, notation and isotope chemistry fit KS4; the weighted mean is appropriately stretchy.",
+        "accessibility": "Declares generic alternatives; no non-visual description of the nuclear model and no assistive-technology test.",
+        "teacherUsability": "Answers, criteria and contrasts are usable; no lesson sequence, model/diagram notes or differentiation in the dossier.",
+        "offline": "All teaching is local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The declared prerequisite was electricity-circuits, but d1/d2 tested atomic particle charges and neutrality, which that lesson does not teach; the actual prerequisite was undeclared and no bridge was offered.",
+          "resolved": true,
+          "evidence": "d1/d2 now ask about current and charge from electricity-circuits, and the first explanation adds a particle-charge bridge before the nuclear model uses proton and electron charges."
+        },
+        {
+          "failure": "a1/a2 repeated the carbon-14 counts from w1.",
+          "resolved": true,
+          "evidence": "a1/a2 now use nitrogen-15 (7 protons, 8 neutrons), and a4 adds an isotope-abundance calculation."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The gold-foil evidence is used to justify the model rather than presented as a story to memorise.",
+        "The mass-number/relative-atomic-mass distinction is precise and correctly exemplified with chlorine.",
+        "The weighted-mean transfer moves from one atom to a sample."
+      ],
+      "defects": [
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "Add an assistive-technology check and a non-visual description of the nuclear model."
+      ],
+      "noviceWalkthrough": "A learner who knows current and charge follows the bridge to particle charges, then the scattering evidence and the Z/A bookkeeping. The assessment now uses a different nuclide and includes isotope abundance, so the learner cannot pass by recalling the carbon-14 counts.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "gravity-fields",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows Newton's laws and proportion and is learning gravitation, field strength and orbits.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 100 × 9.8 = 980 N, 9.8/4 = 2.45 N/kg, GM/r² ≈ 8.1 N/kg, 500 × 8.1 ≈ 4,050 N, and the Earth-Moon force 6.67 × 10⁻¹¹ × 6.0 × 10²⁴ × 7.4 × 10²²/(3.8 × 10⁸)² ≈ 2.05 × 10²⁰ N, reported as 2.1 × 10²⁰ N; 9.8/9 ≈ 1.09 N/kg. The lower-orbit sentence now says the stronger field gives a larger centripetal acceleration and higher orbital speed, so the smaller circumference is covered at that higher speed and the period falls; this is the correct causal direction at KS4.",
+        "objectives": "Three measurable objectives: use F = Gm₁m₂/r²; explain the inverse-square field; explain orbits as continuous free fall. Each has an evidence condition.",
+        "prerequisites": "newton-laws and proportion are declared and d1/d2 now check Newton's second law and inverse-square proportion. Both are used by the lesson, and the force law is taught after the check.",
+        "explanation": "The force law, field strength and free-fall orbit are explained, and the lower-orbit causal sentence has been corrected so it no longer says the required centripetal force is the cause.",
+        "depth": "Connects the force law, field strength, weight, inverse-square reasoning, orbits, geostationary satellites and the assumptions of the model.",
+        "workedExamples": "w1 uses W = mg with units; w2 applies the inverse-square ratio and checks the astronaut's weight at twice the radius.",
+        "guidedPractice": "p1-p3 cover weight, tripling distance and the sideways-velocity explanation; feedback corrects the one-third/one-ninth error.",
+        "independentPractice": "a1 is now an Earth-Moon force-law calculation, a2 a field-strength value at three Earth radii and a3 a conceptual explanation. The learner must choose the force law or the inverse-square ratio rather than repeat w1/w2.",
+        "feedback": "Feedback is specific: 'Tripling the distance makes the denominator nine times larger, so the force is one ninth, not one third.'",
+        "misconceptions": "m1 no gravity in orbit and m2 doubling distance halves force are both corrected with free-fall and inverse-square reasoning.",
+        "assessmentAlignment": "a1 tests F = Gm₁m₂/r² with new masses and distance, a2 tests inverse-square field strength, and a3 tests field strength, apparent weightlessness and geostationary orbit. All three objectives are assessed.",
+        "transfer": "t1 uses GM/r² at a non-surface distance, finds the force and explains why a perpendicular force changes direction but not speed; it is a genuine new application.",
+        "retrieval": "Three spaced items cover the law, the inverse-square change and the orbit explanation.",
+        "stageAppropriateness": "The algebra, inverse-square reasoning and orbit model fit KS4; the geostationary detail is appropriately stretchy.",
+        "accessibility": "Declares generic alternatives; no non-visual description of the field/orbit diagram and no assistive-technology test.",
+        "teacherUsability": "Answers, criteria and contrasts are usable; no demonstration, graph or differentiation notes in the dossier.",
+        "offline": "All teaching is local; no external simulation is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "The prerequisite check asked for the lesson's own target law, not the declared Newton's-laws knowledge, and offered no bridge.",
+          "resolved": true,
+          "evidence": "d1 now asks for Newton's second law and the effect of a resultant force; d2 checks inverse-square proportion. The force law is taught after the check."
+        },
+        {
+          "failure": "The assessment never tested objective 1 (the force law), and a1/a2 repeated w1/w2.",
+          "resolved": true,
+          "evidence": "a1 is now an Earth-Moon F = Gm₁m₂/r² calculation, a2 is field strength at three Earth radii, and a3 is conceptual."
+        },
+        {
+          "failure": "The lower-orbit sentence gave a misleading causal explanation of the period.",
+          "resolved": true,
+          "evidence": "The sentence now says the stronger field gives a larger centripetal acceleration and higher orbital speed; the smaller circumference is covered at that higher speed, so the period falls."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The free-fall explanation of apparent weightlessness is correct and explicitly contrasted with 'no gravity'.",
+        "The inverse-square ratio in w2 is a clear, checkable application.",
+        "The satellite transfer combines field strength, force and circular motion."
+      ],
+      "defects": [
+        "No subject-specific demonstration notes.",
+        "Accessibility is declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "No subject-specific demonstration notes.",
+        "Add an assistive-technology check and a non-visual description of the orbit diagram."
+      ],
+      "noviceWalkthrough": "A learner follows the force-law and inverse-square explanations and can calculate weight. The diagnostic now checks Newton's second law and proportion, the lower-orbit explanation is correct, and the assessment asks for a new force-law calculation and an inverse-square field value.",
+      "status": "ready-for-qualified-educator-review"
+    }
+  ]
+}

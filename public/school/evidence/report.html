@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#126b68">
+  <meta name="description" content="A local learning gain report for OpenMind School. Pre and post scores, gain, class counts and honest limits.">
+  <title>Learning gain report · OpenMind School</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../lesson.css">
+  <link rel="stylesheet" href="../school.css">
+  <link rel="stylesheet" href="../teacher/teacher.css">
+  <link rel="stylesheet" href="./evidence.css">
+</head>
+<body class="evidence-report-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../">OpenMind School <small data-i18n="evidence.reportBrandSmall">Learning gain report · local only</small></a>
+      <div class="header-actions">
+        <a class="btn secondary small" href="../teacher/" data-i18n="evidence.teacherTools">Teacher tools</a>
+        <a class="btn secondary small" href="../" data-i18n="evidence.allLessons">All lessons</a>
+      </div>
+    </div>
+  </header>
+  <main class="page report-page-main" id="report-main" tabindex="-1">
+    <div class="no-print report-controls">
+      <label class="field" for="report-lesson"><span data-i18n="evidence.lessonLabel">Lesson</span><select class="input" id="report-lesson"></select></label>
+      <button type="button" class="btn" id="print-report" data-i18n="evidence.printReport">Print report</button>
+    </div>
+    <p class="report-audience">Anyone using this device can see these scores. Answers are not shown.</p>
+    <article class="report-sheet" id="gain-report" aria-live="polite">
+      <div class="card soft"><p class="eyebrow" data-i18n="lesson.loadingEyebrow">Loading</p><p data-i18n="evidence.loadingReport">Reading the local evidence.</p></div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner"><p data-i18n="evidence.reportFooter">No account. No tracking. No learner data leaves this device.</p></div>
+  </footer>
+  <script src="../content/en.js" defer></script>
+  <script src="../school-i18n.js" defer></script>
+  <script src="../school-class.js" defer></script>
+  <script src="../school-evidence.js" defer></script>
+  <script src="./tests.js" defer></script>
+  <script src="./report.js" defer></script>
+</body>
+</html>

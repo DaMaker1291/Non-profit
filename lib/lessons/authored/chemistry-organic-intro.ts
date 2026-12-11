@@ -76,7 +76,7 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
     hook:
       "A candle burns, a plastic bottle holds water, and a car travels on petrol. All three depend on compounds of carbon, and the carbon atoms in them can join into chains of almost any length. The same element that makes diamond also makes the gas methane and the polymer in a shopping bag. What changes is not the element but the arrangement.",
     why:
-      "Organic chemistry is not a separate kind of chemistry with a new periodic table. It is the chemistry of carbon's four bonds. Once a learner can see a carbon skeleton and count its bonds, the formulas, the fractions of crude oil, the cracking equations and the polymer repeat units stop being separate facts. They become the same structural idea at different scales.",
+      "Organic chemistry is not a separate kind of chemistry with a new periodic table. It is the chemistry of carbon's four bonds. Once a learner can see a carbon skeleton and count its bonds, the formulas, the fractions of crude oil, the cracking equations and the polymer repeat units stop being separate facts. They become the same structural idea at different scales. This lesson is designed in two sittings: structure, alkanes and alkenes first, then crude oil, cracking and polymers. A natural pause is after the bromine-water test, before fractional distillation.",
   },
 
   explanation: [
@@ -422,6 +422,62 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
         "Identifies ethene as the monomer and its C=C bond as the site of addition.",
         "Writes the poly(ethene) repeat unit as –CH₂–CH₂– with continuation bonds.",
         "Explains that addition polymerisation eliminates no small molecule.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Butane and 2-methylpropane are isomers with the formula C₄H₁₀. Explain why they have the same molecular formula but different structures, describe the branch in 2-methylpropane, and represent cyclohexane, C₆H₁₂, as a ring. Check that every carbon in each structure has four bonds.",
+      modelAnswer:
+        "Butane is a straight chain: CH₃–CH₂–CH₂–CH₃. 2-Methylpropane has the same four carbons and ten hydrogens, but one carbon is joined to three methyl groups instead of forming a straight chain: CH₃–CH(CH₃)–CH₃. The molecular formula counts the atoms; the structural formula shows how they are joined, so the same formula can describe more than one arrangement. Cyclohexane is a six-carbon ring in which each carbon is joined to two neighbouring carbons and two hydrogens: a ring of six CH₂ groups, C₆H₁₂. In every structure each carbon has four single bonds.",
+      marking: [
+        "Uses C₄H₁₀ for both butane and 2-methylpropane and explains that isomers have the same atoms in a different arrangement.",
+        "Describes or represents the branch in 2-methylpropane as a methyl group attached to a carbon in the chain.",
+        "Represents cyclohexane as a six-carbon ring with formula C₆H₁₂.",
+        "Checks that every carbon has four bonds in the straight chain, the branch and the ring.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Bromine water is added separately to hexane and to hexene. State the observation for each and explain the difference using the C=C bond. Explain why the test is not simply a colour test for 'alkene' in every possible situation.",
+      modelAnswer:
+        "Hexene decolourises bromine water: the orange-brown colour disappears because the C=C bond undergoes an addition reaction, and the bromine atoms add across the double bond to give a colourless product. Hexane does not decolourise bromine water rapidly in the dark; it remains orange-brown because it has only single C–C bonds and no C=C bond for addition. The test is evidence for unsaturation, not a universal label: an alkene will decolourise it, but the observation must be interpreted with the structure and conditions, and other reactive substances can also change the colour.",
+      marking: [
+        "States that hexene decolourises bromine water and hexane does not rapidly decolourise it.",
+        "Explains the decolourisation as addition across the C=C bond, producing a colourless product.",
+        "Links the absence of a rapid reaction in hexane to its lack of a C=C bond.",
+        "Treats the test as evidence for unsaturation with conditions and limitations, not as an infallible label.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "Explain why a long-chain fraction of crude oil condenses lower in a fractionating column than a short-chain fraction. Explain also why fractional distillation separates the mixture but does not chemically change the hydrocarbons.",
+      modelAnswer:
+        "Longer hydrocarbon chains have stronger intermolecular forces, so more energy is needed to separate the molecules and they have higher boiling points. In the fractionating column the temperature is higher near the bottom and lower near the top. The longer chains condense at the higher temperature lower down; the shorter chains stay gaseous longer and condense higher up where it is cooler. Fractional distillation separates by boiling point and condensation. It does not break the covalent bonds within the hydrocarbon molecules, so the fractions contain the same hydrocarbons that were present in the crude oil, simply separated from one another.",
+      marking: [
+        "Links longer chains to stronger intermolecular forces and higher boiling points.",
+        "Places the longer-chain fraction lower in the column because the bottom is hotter.",
+        "Explains that shorter chains condense higher up where the temperature is lower.",
+        "Distinguishes physical separation by boiling point from a chemical reaction that breaks covalent bonds.",
+      ],
+    },
+    {
+      id: "a7",
+      kind: "constructed-response",
+      prompt:
+        "Chloroethene, CH₂=CHCl, undergoes addition polymerisation. Write the repeat unit of the polymer and explain why no small molecule is eliminated. Name the polymer.",
+      modelAnswer:
+        "The repeat unit is –CH₂–CHCl–, with continuation bonds on both sides. The C=C bond opens and each chloroethene unit joins to its neighbours by new single bonds; the chlorine atom stays attached to the carbon where it started. No small molecule is eliminated because every atom of the monomer is incorporated into the polymer chain. The polymer is poly(chloroethene), commonly called PVC.",
+      marking: [
+        "Opens the C=C bond and writes –CH₂–CHCl– as the repeat unit with continuation bonds.",
+        "Keeps the chlorine atom attached to the carbon skeleton rather than removing it.",
+        "Explains that no small molecule is eliminated and all monomer atoms remain in the polymer.",
+        "Names the polymer poly(chloroethene) or PVC.",
       ],
     },
   ],

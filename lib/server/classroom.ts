@@ -11,6 +11,7 @@
 // this record and sends a new snapshot whenever `version` moves.
 import { readClassroomSessionsJson, withLock, writeClassroomSessionsJson } from "./store";
 import type {
+  ClassroomReviewState,
   ClassroomSession,
   ClassroomSessionView,
   ClassroomSubmission,
@@ -137,13 +138,34 @@ export function classroomSessionView(
     : [];
   const byLearner = new Map(currentSubs.map((s) => [s.learnerId, s]));
   const mine = opts.learnerId ? byLearner.get(opts.learnerId) ?? null : null;
-  const toView = (s: ClassroomSubmission): ClassroomSubmissionView => ({
-    submissionId: s.submissionId,
-    activityVersion: s.activityVersion,
-    choiceIndex: s.choiceIndex,
-    correct: s.correct,
-    at: s.at,
-  });
+  /** A choice item is worth one mark. The record may predate teacher review,
+   *  so the default is applied here rather than written back into the store. */
+  const marksOf = (s: ClassroomSubmission): number =>
+    typeof s.marks === "number" && Number.isFinite(s.marks) && s.marks > 0 ? s.marks : 1;
+  const reviewOf = (s: ClassroomSubmission): ClassroomReviewState =>
+    s.reviewState === "reviewed" || s.reviewState === "returned" ? s.reviewState : "unmarked";
+  const toView = (s: ClassroomSubmission): ClassroomSubmissionView => {
+    const marks = marksOf(s);
+    const reviewState = reviewOf(s);
+    const teacherMarked = reviewState !== "unmarked" && typeof s.awarded === "number" && Number.isFinite(s.awarded);
+    return {
+      submissionId: s.submissionId,
+      activityVersion: s.activityVersion,
+      choiceIndex: s.choiceIndex,
+      correct: s.correct,
+      at: s.at,
+      awarded: teacherMarked ? Math.max(0, Math.min(marks, s.awarded as number)) : s.correct ? marks : 0,
+      marks,
+      // The server states the provenance itself rather than borrowing a
+      // presentation helper: this module's job is the wire shape.
+      markSource: reviewState === "unmarked" ? "computer" : "teacher",
+      reviewState,
+      feedback: reviewState === "returned" && s.feedback ? s.feedback : null,
+      reviewedAt: typeof s.reviewedAt === "number" ? s.reviewedAt : null,
+      followUpConceptId: s.followUpConceptId ?? null,
+      correctChoiceIndex: activity ? activity.question.answer : 0,
+    };
+  };
   const participants = opts.canControl
     ? session.participants.map((p) => {
       const sub = byLearner.get(p.learnerId);
@@ -153,6 +175,15 @@ export function classroomSessionView(
         lastSeenAt: p.lastSeenAt,
         submitted: !!sub,
         correct: sub ? sub.correct : null,
+        submissionId: sub ? sub.submissionId : null,
+        choiceIndex: sub ? sub.choiceIndex : null,
+        awarded: sub && reviewOf(sub) !== "unmarked" && typeof sub.awarded === "number"
+          ? Math.max(0, Math.min(marksOf(sub), sub.awarded))
+          : undefined,
+        marks: sub ? marksOf(sub) : undefined,
+        feedback: sub ? sub.feedback ?? null : null,
+        reviewState: sub ? reviewOf(sub) : undefined,
+        followUpConceptId: sub ? sub.followUpConceptId ?? null : null,
       };
     })
     : session.participants
@@ -195,6 +226,7 @@ export function classroomSessionView(
       participants: session.participants.length,
       submitted: currentSubs.length,
       correct: currentSubs.filter((s) => s.correct).length,
+      reviewed: currentSubs.filter((s) => reviewOf(s) !== "unmarked").length,
     },
     canControl: opts.canControl,
     startedAt: session.startedAt,

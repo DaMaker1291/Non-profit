@@ -298,12 +298,22 @@ print(stock["pens"])  # 10`,
       id: "a1",
       kind: "code",
       prompt:
-        "Repair this frequency counter so it counts every word without crashing. It should print 3 for pen and 2 for the number of distinct words.",
+        "Repair this frequency counter so it counts every word without crashing. It should print 3 for pen and 2 for the number of distinct words. Do not use a function; write the counting loop directly.",
       modelAnswer:
-        "def word_count(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\nresult = word_count([\"pen\", \"book\", \"pen\", \"pen\"])\nprint(result[\"pen\"])\nprint(len(result))",
+        `words = ["pen", "book", "pen", "pen"]
+counts = {}
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+print(counts["pen"])
+print(len(counts))`,
       code: {
         starterCode:
-          "def word_count(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts[word] + 1\n    return counts\n\nresult = word_count([\"pen\", \"book\", \"pen\", \"pen\"])\nprint(result[\"pen\"])\nprint(len(result))",
+          `words = ["pen", "book", "pen", "pen"]
+counts = {}
+for word in words:
+    counts[word] = counts[word] + 1
+print(counts["pen"])
+print(len(counts))`,
         timeoutMs: 12000,
         tests: [
           {
@@ -315,35 +325,36 @@ print(stock["pens"])  # 10`,
       marking: [
         "Uses get(word, 0) or a membership check so the first occurrence is handled.",
         "Stores the incremented count back under the same key.",
-        "Returns the completed dictionary rather than printing inside the counting loop.",
-        "Prints 3 for pen and 2 for len(result), showing the difference between occurrences and distinct keys.",
+        "Updates the dictionary inside the loop rather than defining a helper function.",
+        "Prints 3 for pen and 2 for len(counts), showing the difference between occurrences and distinct keys.",
       ],
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "What is printed?\nscores = {\"Ada\": 8, \"Lin\": 10}\nprint(scores[\"Lin\"])\nprint(scores.get(\"Sam\", 0))\nprint(len(scores))",
-      modelAnswer: "10\n0\n2",
+        "What is printed? scores = {'Ada': 8, 'Lin': 10, 'Sam': 0}; print(scores['Sam']); print(scores.get('Kai', 0)); print(len(scores))",
+      modelAnswer: "0\n0\n3",
       marking: [
-        "Reads Lin's stored value of 10.",
-        "Returns 0 for Sam without adding a third key.",
-        "Reports len(scores) as 2, the number of distinct keys.",
+        "Reads Sam's stored value of 0 rather than treating 0 as missing.",
+        "Returns 0 for the absent Kai without adding a fourth key.",
+        "Reports len(scores) as 3, the number of distinct keys.",
       ],
-      check: { accepted: ["10\n0\n2", "10 0 2"] },
+      check: { accepted: ["0\n0\n3", "0 0 3"] },
     },
     {
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Explain the difference between scores[\"Kai\"] and scores.get(\"Kai\", 0) when Kai is not in the dictionary.",
+        "What is printed? stock = {'ink': 0}; print(stock.get('ink', 5)); print(stock.get('pen', 5))",
       modelAnswer:
-        "scores[\"Kai\"] raises KeyError because the key is absent. scores.get(\"Kai\", 0) returns 0 without adding Kai; the second argument is a default for a missing key. Use bracket access when absence is an error and get when zero is the intended meaning.",
+        "The first line prints 0, because ink exists with the stored value 0; the default 5 is not used when the key exists. The second line prints 5, because pen is absent and get returns the supplied default without adding the key.",
       marking: [
-        "States that bracket access raises KeyError for a missing key.",
-        "States that get returns the supplied default and does not insert the key.",
-        "Connects the choice to the intended meaning of absence.",
+        "Prints 0 for ink because the stored value is 0, not missing.",
+        "Prints 5 for pen because the key is absent.",
+        "Distinguishes a stored zero from a missing key.",
       ],
+      check: { accepted: ["0\n5", "0 5"] },
     },
     {
       id: "a4",
@@ -377,16 +388,16 @@ print(stock["pens"])  # 10`,
     {
       id: "t1",
       prompt:
-        "Write a function word_count(text) that returns a dictionary mapping each lowercase word in a sentence to the number of times it appears. Assume words are separated by spaces and punctuation has already been removed. Then explain why the dictionary's length is not the same as the number of words in the sentence.",
+        "A shelf scanner has already produced this list of product codes: codes = ['A1', 'B2', 'A1', 'A1']. Write a loop, not a function, that builds a dictionary of how many times each code appears. Print the count for A1 and the number of distinct codes, then explain why those two numbers differ.",
       whyItTransfers:
-        "The lesson counts a supplied list of words. Here the learner must split an unfamiliar sentence into tokens, normalise the case, reuse the frequency pattern and interpret the result. The last question tests the occurrence-versus-distinct-key distinction in a new context.",
+        "The lesson counts a supplied list of words. Here the items are product codes and the output is a stock count. The learner must reuse the dictionary-update pattern and interpret the difference between total scans and distinct codes, rather than repeat the words from the lesson.",
       answer:
-        "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\nprint(word_count(\"the cat and the dog\"))\n\nThe function returns {\"the\": 2, \"cat\": 1, \"and\": 1, \"dog\": 1}, whose length is 4. The sentence has five words, because \"the\" occurs twice. len(counts) counts distinct keys, not occurrences.",
+        "codes = ['A1', 'B2', 'A1', 'A1']\ncounts = {}\nfor code in codes:\n    counts[code] = counts.get(code, 0) + 1\nprint(counts['A1'])\nprint(len(counts))\n\nThe program prints 3 for A1 and 2 for the number of distinct codes. There are four scans in total, but A1 was scanned three times and B2 once, so the dictionary has two keys. len(counts) counts distinct keys, not occurrences.",
       marking: [
-        "Splits the text into words and lowercases them before counting.",
-        "Uses get(word, 0) or an equivalent explicit initial count for unseen words.",
-        "Stores the updated count under the word and returns the dictionary.",
-        "Explains that length counts distinct keys, not total occurrences.",
+        "Builds a dictionary and updates it inside the loop without a function definition.",
+        "Uses get(code, 0) or an equivalent check so the first scan is handled.",
+        "Prints 3 for A1 and 2 for the number of distinct codes.",
+        "Explains that length counts distinct keys, not total scans.",
       ],
     },
   ],

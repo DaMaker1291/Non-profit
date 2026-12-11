@@ -1,0 +1,143 @@
+{
+  "group": "biology-2",
+  "reviewer": "OpenMind content remediation (AI-assisted)",
+  "method": "Read the group audit and dossiers; corrected the recorded hard failures and essential-dimension gaps in the lesson source. No teacher review or learner testing is claimed.",
+  "filesChanged": [
+    "lib/lessons/authored/biology-evolution.ts",
+    "lib/lessons/authored/biology-genetics.ts",
+    "lib/lessons/authored/biology-nervous-system.ts",
+    "lib/lessons/authored/biology-ecosystems.ts",
+    "lib/lessons/authored/biology-hormones.ts",
+    "lib/lessons/authored/biology-immune-health.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "respiration",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/biology-respiration.ts"],
+      "changed": false,
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No hard failure or essential-dimension gap was recorded. The audit's remaining feedback, teacher-guidance and assistive-technology items are non-essential and were not changed in this pass."
+      ]
+    },
+    {
+      "conceptId": "nervous-system",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-nervous-system.ts"],
+      "changed": true,
+      "changes": [
+        "Changed the declared curriculum level from 'Key Stage 3 to GCSE' to 'Key Stage 4 (GCSE)' so the lesson no longer claims a KS3 route it does not provide. The reflex, synapse and reaction-time content is unchanged and remains GCSE-level."
+      ],
+      "hardFailuresAddressed": [
+        "Educational stage misleading: the lesson now declares GCSE only, matching its 1,509-word explanation and its saltatory-conduction, demyelination and reaction-time objectives."
+      ],
+      "remaining": [
+        "The lesson remains long for one sitting and still needs a teacher-selected split or a shorter KS3 alternative; that is now an explicit limitation rather than a false stage claim.",
+        "Short-answer items still lack error-specific feedback and no assistive-technology test is recorded."
+      ]
+    },
+    {
+      "conceptId": "hormones",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/biology-hormones.ts"],
+      "changed": true,
+      "changes": [
+        "Added assessment item a5 comparing nervous and endocrine coordination, with a model answer and four marking criteria, so objective 1 is assessed.",
+        "Named the posterior pituitary explicitly for ADH release and corrected the related explanation, guided answer, retrieval answer and transfer answer.",
+        "Corrected the ADH wording to say it is made in the hypothalamus and released from the posterior pituitary."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The lesson is still long and needs teacher selection; non-essential feedback and assistive-technology testing remain outstanding."
+      ]
+    },
+    {
+      "conceptId": "genetics",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-genetics.ts"],
+      "changed": true,
+      "changes": [
+        "Added worked example w3: it defines gene, allele, genotype and phenotype using Pp, then traces the homologous chromosomes through meiosis I and II to four haploid gametes (two P, two p).",
+        "Added assessment a5 on gene/allele/genotype/phenotype and why a purple Pp plant can produce a white offspring.",
+        "Added assessment a6 on meiosis, haploid gametes and why halving is necessary for the 3:1 monohybrid expectation."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objectives 1 and 2 now have direct assessment items (a5 terminology, a6 meiosis/haploid gametes)."
+      ],
+      "remaining": [
+        "The lesson still needs a fresh content re-audit; no teacher review or learner test exists.",
+        "Non-essential feedback and assistive-technology testing remain outstanding."
+      ]
+    },
+    {
+      "conceptId": "evolution",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-evolution.ts"],
+      "changed": true,
+      "changes": [
+        "Rewrote worked example w1 to include a next-generation sample (1,600 R in 4,000 alleles = 0.40).",
+        "Separated selection within the generation (0.10 to 0.40 among survivors) from evolution across generations (0.10 in the parental generation to 0.40 in the next generation).",
+        "Updated the answer and reasoning so the evolution conclusion is supported by inherited change, not by the survivors' frequency alone."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy/conceptual: w1 no longer treats a within-generation allele-frequency shift as evolution; it now requires the next generation and distinguishes selection from evolution.",
+        "Worked example w1 no longer states a conclusion the data do not support."
+      ],
+      "remaining": [
+        "A fresh content re-audit is needed to confirm the revised example; no teacher or learner evidence exists.",
+        "Non-essential feedback and assistive-technology testing remain outstanding."
+      ]
+    },
+    {
+      "conceptId": "ecosystems",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-ecosystems.ts"],
+      "changed": true,
+      "changes": [
+        "Changed the declared curriculum level from 'Key Stage 3 to GCSE' to 'Key Stage 4 (GCSE)'.",
+        "Added assessment a5 on population, community, habitat, ecosystem and biotic/abiotic factors, with a model answer and four marking criteria."
+      ],
+      "hardFailuresAddressed": [
+        "Educational stage misleading: the lesson now declares GCSE only, matching its 1,785-word explanation and nitrogen-cycle, keystone-species and inverted-pyramid content."
+      ],
+      "remaining": [
+        "The lesson is still too long for one sitting and needs a teacher-selected split; objective 1 is now assessed.",
+        "Non-essential feedback and assistive-technology testing remain outstanding."
+      ]
+    },
+    {
+      "conceptId": "biodiversity",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/biology-biodiversity.ts"],
+      "changed": false,
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No hard failure or essential-dimension gap was recorded. The audit's remaining feedback, teacher-guidance and assistive-technology items are non-essential and were not changed in this pass."
+      ]
+    },
+    {
+      "conceptId": "immune-health",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/biology-immune-health.ts"],
+      "changed": true,
+      "changes": [
+        "Added worked example w3 explaining the primary and secondary antibody curves: the lag, the low first peak, the fall after clearance, and the faster, higher memory response.",
+        "Added assessment a5 on pathogen groups and non-specific versus specific defence for a named bacterial disease.",
+        "Added assessment a6 on how a vaccine produces immunity without causing disease, including antigens, plasma cells, antibodies, memory cells and boosters."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The audit's assessment-alignment gap is addressed. A fresh content re-audit is needed; no teacher review or learner test exists.",
+        "Non-essential feedback and assistive-technology testing remain outstanding."
+      ]
+    }
+  ],
+  "verification": {
+    "typecheck": "npx tsc --noEmit passed after the changes.",
+    "lessonContract": "lesson-verify.auditLesson reported zero problems for all eight biology-2 lessons after compilation.",
+    "reaudit": "Not performed. The lessons remain at their previous status until a fresh full-content review scores them."
+  }
+}

@@ -25067,7 +25067,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "stage-specific variants",
     "home.educatorReviewed": "educator-reviewed lessons",
     "home.learnerTested": "learner-tested lessons",
-    "home.validationNote": "The {plans} lesson plans include generated supplemental coverage. Every lesson is a general-audience base lesson: no educator review, stage-specific variant or learner trial is claimed.",
+    "home.subjectRange": "Maths covers primary to A-level; chemistry is a GCSE-level strand. These totals measure different ranges, not like-for-like courses.",
+    "home.validationNote": "The {plans} lesson plans across all five subjects include generated supplemental coverage. Every lesson is a general-audience base lesson: no educator review, stage-specific variant or learner trial is claimed.",
   },
   es: {
     "home.validation": "Qué está validado — y qué no",
@@ -25075,7 +25076,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "variantes por etapa",
     "home.educatorReviewed": "lecciones revisadas por docentes",
     "home.learnerTested": "lecciones probadas con estudiantes",
-    "home.validationNote": "Los {plans} planes de lección incluyen cobertura suplementaria generada. Todas las lecciones son lecciones base de público general: no se afirma ninguna revisión docente, variante por etapa ni prueba con estudiantes.",
+    "home.subjectRange": "Matemáticas abarca de primaria a bachillerato; química es una rama de nivel GCSE. Los totales miden rangos distintos, no cursos equivalentes.",
+    "home.validationNote": "Los {plans} planes de lección de las cinco asignaturas incluyen cobertura suplementaria generada. Todas las lecciones son lecciones base de público general: no se afirma ninguna revisión docente, variante por etapa ni prueba con estudiantes.",
   },
   fr: {
     "home.validation": "Ce qui est validé — et ce qui ne l'est pas",
@@ -25083,7 +25085,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "variantes par étape",
     "home.educatorReviewed": "leçons relues par un enseignant",
     "home.learnerTested": "leçons testées avec des élèves",
-    "home.validationNote": "Les {plans} plans de leçon comprennent une couverture supplémentaire générée. Chaque leçon est une leçon de base pour public général : aucune relecture par un enseignant, variante par étape ou expérimentation avec des élèves n'est affirmée.",
+    "home.subjectRange": "Les mathématiques vont du primaire au lycée ; la chimie est un domaine de niveau GCSE. Ces totaux mesurent des niveaux différents, pas des cours équivalents.",
+    "home.validationNote": "Les {plans} plans de leçon des cinq matières comprennent une couverture supplémentaire générée. Chaque leçon est une leçon de base pour public général : aucune relecture par un enseignant, variante par étape ou expérimentation avec des élèves n'est affirmée.",
   },
   pt: {
     "home.validation": "O que está validado — e o que não está",
@@ -25091,7 +25094,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "variantes por etapa",
     "home.educatorReviewed": "lições revistas por docentes",
     "home.learnerTested": "lições testadas com alunos",
-    "home.validationNote": "Os {plans} planos de aula incluem cobertura suplementar gerada. Todas as lições são lições base para público geral: não se afirma qualquer revisão docente, variante por etapa ou teste com alunos.",
+    "home.subjectRange": "A matemática vai do primário ao secundário; a química é uma área de nível GCSE. Os totais medem intervalos diferentes, não cursos equivalentes.",
+    "home.validationNote": "Os {plans} planos de aula das cinco disciplinas incluem cobertura suplementar gerada. Todas as lições são lições base para público geral: não se afirma qualquer revisão docente, variante por etapa ou teste com alunos.",
   },
   ar: {
     "home.validation": "ما تم التحقق منه — وما لم يتم",
@@ -25099,7 +25103,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "نسخ خاصة بالمراحل",
     "home.educatorReviewed": "دروس راجعها معلمون",
     "home.learnerTested": "دروس جُرّبت مع متعلمين",
-    "home.validationNote": "تتضمن {plans} خطط دروس تغطية تكميلية مولّدة. كل درس هو درس أساسي لجمهور عام: لا يُدّعى أي مراجعة من معلم أو نسخة خاصة بمرحلة أو تجربة مع متعلمين.",
+    "home.subjectRange": "تغطي الرياضيات المرحلة الابتدائية حتى الثانوية؛ والكيمياء مجال بمستوى GCSE. تقيس هذه المجاميع نطاقات مختلفة، لا مقررات متكافئة.",
+    "home.validationNote": "تتضمن {plans} خطط الدروس في المواد الخمس تغطية تكميلية مولّدة. كل درس هو درس أساسي لجمهور عام: لا يُدّعى أي مراجعة من معلم أو نسخة خاصة بمرحلة أو تجربة مع متعلمين.",
   },
   sw: {
     "home.validation": "Kinachothibitishwa — na kisichothibitishwa",
@@ -25107,7 +25112,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "matoleo ya hatua mahususi",
     "home.educatorReviewed": "masomo yaliyopitiwa na walimu",
     "home.learnerTested": "masomo yaliyojaribiwa na wanafunzi",
-    "home.validationNote": "Mipango {plans} ya masomo inajumuisha mafunzo ya ziada yaliyotengenezwa. Kila somo ni somo la msingi la hadhira ya jumla: hakuna mapitio ya mwalimu, toleo la hatua mahususi au jaribio la wanafunzi linalodaiwa.",
+    "home.subjectRange": "Hisabati inashughulikia elimu ya msingi hadi sekondari; kemia ni eneo la GCSE. Jumla hizi zinapima wigo tofauti, si kozi zinazolingana.",
+    "home.validationNote": "Mipango {plans} ya masomo katika masomo yote matano inajumuisha mafunzo ya ziada yaliyotengenezwa. Kila somo ni somo la msingi la hadhira ya jumla: hakuna mapitio ya mwalimu, toleo la hatua mahususi au jaribio la wanafunzi linalodaiwa.",
   },
   hi: {
     "home.validation": "क्या सत्यापित है — और क्या नहीं",
@@ -25115,7 +25121,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "चरण-विशिष्ट संस्करण",
     "home.educatorReviewed": "शिक्षकों द्वारा समीक्षित पाठ",
     "home.learnerTested": "शिक्षार्थियों के साथ परखे गए पाठ",
-    "home.validationNote": "{plans} पाठ योजनाओं में उत्पन्न पूरक सामग्री शामिल है। हर पाठ सामान्य दर्शकों के लिए आधार पाठ है: किसी शिक्षक समीक्षा, चरण-विशिष्ट संस्करण या शिक्षार्थी परीक्षण का दावा नहीं किया गया है।",
+    "home.subjectRange": "गणित प्राथमिक से उच्च माध्यमिक तक है; रसायन विज्ञान GCSE स्तर का क्षेत्र है। ये कुल अलग-अलग दायरे मापते हैं, समान पाठ्यक्रम नहीं।",
+    "home.validationNote": "{plans} पाठ योजनाओं में, सभी पाँच विषयों में, उत्पन्न पूरक सामग्री शामिल है। हर पाठ सामान्य दर्शकों के लिए आधार पाठ है: किसी शिक्षक समीक्षा, चरण-विशिष्ट संस्करण या शिक्षार्थी परीक्षण का दावा नहीं किया गया है।",
   },
   id: {
     "home.validation": "Apa yang tervalidasi — dan apa yang tidak",
@@ -25123,7 +25130,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "varian khusus tahap",
     "home.educatorReviewed": "pelajaran yang ditinjau pendidik",
     "home.learnerTested": "pelajaran yang diuji dengan pelajar",
-    "home.validationNote": "Rencana pelajaran {plans} mencakup cakupan tambahan yang dihasilkan. Setiap pelajaran adalah pelajaran dasar untuk audiens umum: tidak ada klaim tinjauan pendidik, varian khusus tahap, atau uji pelajar.",
+    "home.subjectRange": "Matematika mencakup sekolah dasar hingga menengah atas; kimia adalah bidang tingkat GCSE. Total ini mengukur rentang berbeda, bukan kursus yang setara.",
+    "home.validationNote": "Rencana pelajaran {plans} di kelima mata pelajaran mencakup cakupan tambahan yang dihasilkan. Setiap pelajaran adalah pelajaran dasar untuk audiens umum: tidak ada klaim tinjauan pendidik, varian khusus tahap, atau uji pelajar.",
   },
   tl: {
     "home.validation": "Ano ang na-validate — at ano ang hindi",
@@ -25131,7 +25139,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "partikular na bersyon ng yugto",
     "home.educatorReviewed": "araling sinuri ng guro",
     "home.learnerTested": "araling sinubukan ng mag-aaral",
-    "home.validationNote": "Kasama sa {plans} na plano ng aralin ang nabuong karagdagang saklaw. Bawat aralin ay batayang aralin para sa pangkalahatang madla: walang sinasabing pagsusuri ng guro, partikular na bersyon ng yugto, o pagsubok ng mag-aaral.",
+    "home.subjectRange": "Saklaw ng matematika ang elementarya hanggang sekondarya; ang kimika ay larangang GCSE. Ang mga kabuuan ay sumusukat ng magkaibang saklaw, hindi magkatulad na kurso.",
+    "home.validationNote": "Kasama sa {plans} na plano ng aralin sa limang asignatura ang nabuong karagdagang saklaw. Bawat aralin ay batayang aralin para sa pangkalahatang madla: walang sinasabing pagsusuri ng guro, partikular na bersyon ng yugto, o pagsubok ng mag-aaral.",
   },
   ur: {
     "home.validation": "کیا تصدیق شدہ ہے — اور کیا نہیں",
@@ -25139,7 +25148,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "مرحلے کے مخصوص نسخے",
     "home.educatorReviewed": "اساتذہ کی نظرثانی شدہ اسباق",
     "home.learnerTested": "سیکھنے والوں کے ساتھ آزمائے گئے اسباق",
-    "home.validationNote": "{plans} سبق کی منصوبوں میں تیار کردہ اضافی مواد شامل ہے۔ ہر سبق عام سامعین کے لیے بنیادی سبق ہے: کسی استاد کی نظرثانی، مرحلے کے مخصوص نسخے یا سیکھنے والوں کی آزمائش کا دعویٰ نہیں کیا گیا۔",
+    "home.subjectRange": "ریاضی ابتدائی سے اعلیٰ ثانوی تک ہے؛ کیمسٹری GCSE سطح کا شعبہ ہے۔ یہ مجموعے مختلف دائرے ناپتے ہیں، برابر کورس نہیں۔",
+    "home.validationNote": "{plans} سبق کی منصوبوں میں، پانچوں مضامین میں، تیار کردہ اضافی مواد شامل ہے۔ ہر سبق عام سامعین کے لیے بنیادی سبق ہے: کسی استاد کی نظرثانی، مرحلے کے مخصوص نسخے یا سیکھنے والوں کی آزمائش کا دعویٰ نہیں کیا گیا۔",
   },
   fa: {
     "home.validation": "چه چیزی اعتبارسنجی شده — و چه چیزی نه",
@@ -25147,7 +25157,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "نسخه‌های ویژهٔ مرحله",
     "home.educatorReviewed": "درس‌های بازبینی‌شده توسط آموزگاران",
     "home.learnerTested": "درس‌های آزمایش‌شده با یادگیرندگان",
-    "home.validationNote": "طرح‌های درس {plans} شامل پوشش تکمیلی تولیدشده است. هر درس یک درس پایه برای مخاطب عمومی است: هیچ بازبینی آموزگار، نسخهٔ ویژهٔ مرحله یا آزمایش یادگیرنده ادعا نمی‌شود.",
+    "home.subjectRange": "ریاضی از دبستان تا دبیرستان را پوشش می‌دهد؛ شیمی یک حوزهٔ سطح GCSE است. این مجموع‌ها دامنه‌های متفاوت را می‌سنجند، نه دوره‌های هم‌ارز.",
+    "home.validationNote": "طرح‌های درس {plans} در هر پنج درس شامل پوشش تکمیلی تولیدشده است. هر درس یک درس پایه برای مخاطب عمومی است: هیچ بازبینی آموزگار، نسخهٔ ویژهٔ مرحله یا آزمایش یادگیرنده ادعا نمی‌شود.",
   },
   de: {
     "home.validation": "Was geprüft ist — und was nicht",
@@ -25155,7 +25166,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "stufenspezifische Fassungen",
     "home.educatorReviewed": "von Lehrkräften geprüfte Lektionen",
     "home.learnerTested": "mit Lernenden getestete Lektionen",
-    "home.validationNote": "Die {plans} Unterrichtspläne enthalten generierte ergänzende Abdeckung. Jede Lektion ist eine Basislektion für ein allgemeines Publikum: Es wird keine Prüfung durch Lehrkräfte, keine stufenspezifische Fassung und kein Test mit Lernenden behauptet.",
+    "home.subjectRange": "Mathematik reicht von der Grundschule bis zur Oberstufe; Chemie ist ein Bereich auf GCSE-Niveau. Diese Summen messen unterschiedliche Bereiche, keine gleichwertigen Kurse.",
+    "home.validationNote": "Die {plans} Unterrichtspläne in allen fünf Fächern enthalten generierte ergänzende Abdeckung. Jede Lektion ist eine Basislektion für ein allgemeines Publikum: Es wird keine Prüfung durch Lehrkräfte, keine stufenspezifische Fassung und kein Test mit Lernenden behauptet.",
   },
   ja: {
     "home.validation": "検証済みのこと — そうでないこと",
@@ -25163,7 +25175,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "段階別の版",
     "home.educatorReviewed": "教育者によるレビュー済みレッスン",
     "home.learnerTested": "学習者で試したレッスン",
-    "home.validationNote": "{plans} 件の授業計画には生成された補足範囲が含まれます。すべてのレッスンは一般向けの基本レッスンです。教育者によるレビュー、段階別の版、学習者による試行は主張していません。",
+    "home.subjectRange": "数学は初等教育から高校まで、化学は GCSE レベルの分野です。合計は異なる範囲を数えており、同等のコースではありません。",
+    "home.validationNote": "{plans} 件の授業計画は5科目すべてで生成された補足範囲が含まれます。すべてのレッスンは一般向けの基本レッスンです。教育者によるレビュー、段階別の版、学習者による試行は主張していません。",
   },
   zh: {
     "home.validation": "哪些已验证 — 哪些没有",
@@ -25171,7 +25184,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "阶段专属版本",
     "home.educatorReviewed": "教育者审核过的课程",
     "home.learnerTested": "学习者试用过的课程",
-    "home.validationNote": "{plans} 份课程计划包含生成的补充内容。每门课程都是面向普通受众的基准课程：不声称教育者审核、阶段专属版本或学习者试用。",
+    "home.subjectRange": "数学涵盖小学到高中；化学是 GCSE 层面的领域。这些总数衡量的是不同范围，不是同等课程。",
+    "home.validationNote": "{plans} 份课程计划涵盖五个科目，包含生成的补充内容。每门课程都是面向普通受众的基准课程：不声称教育者审核、阶段专属版本或学习者试用。",
   },
   bn: {
     "home.validation": "কী যাচাই করা হয়েছে — আর কী হয়নি",
@@ -25179,7 +25193,8 @@ const VALIDATION_STRINGS: Record<string, Dict> = {
     "home.stageVariants": "স্তরভিত্তিক সংস্করণ",
     "home.educatorReviewed": "শিক্ষক-পর্যালোচিত পাঠ",
     "home.learnerTested": "শিক্ষার্থীদের সঙ্গে পরীক্ষিত পাঠ",
-    "home.validationNote": "{plans}টি পাঠ পরিকল্পনায় উৎপন্ন সম্পূরক কভারেজ রয়েছে। প্রতিটি পাঠ সাধারণ দর্শকের জন্য ভিত্তি পাঠ: কোনো শিক্ষক পর্যালোচনা, স্তরভিত্তিক সংস্করণ বা শিক্ষার্থী পরীক্ষার দাবি করা হয় না।",
+    "home.subjectRange": "গণিত প্রাথমিক থেকে উচ্চ মাধ্যমিক পর্যন্ত; রসায়ন GCSE স্তরের একটি ক্ষেত্র। এই মোটগুলি ভিন্ন পরিসর মাপে, সমমানের কোর্স নয়।",
+    "home.validationNote": "{plans}টি পাঠ পরিকল্পনা পাঁচটি বিষয়ে উৎপন্ন সম্পূরক কভারেজ রয়েছে। প্রতিটি পাঠ সাধারণ দর্শকের জন্য ভিত্তি পাঠ: কোনো শিক্ষক পর্যালোচনা, স্তরভিত্তিক সংস্করণ বা শিক্ষার্থী পরীক্ষার দাবি করা হয় না।",
   },
 };
 

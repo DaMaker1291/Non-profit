@@ -1,0 +1,193 @@
+{
+  "group": "computing-2",
+  "agent": "computing-2 remediation subagent",
+  "status": "content-changed-pending-re-audit",
+  "note": "Actual lesson source was edited. These lessons remain at their prior audit status until a fresh 17-dimension content review. No teacher review, learner trial or assistive-technology test is claimed.",
+  "filesChanged": [
+    "lib/lessons/authored/computing-gaps-1.ts",
+    "lib/lessons/authored/computing-gaps-2.ts",
+    "lib/lessons/authored/computing-gaps-3.ts",
+    "lib/lessons/authored/computing-binary.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "recursion",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-3.ts"],
+      "changes": [
+        "Replaced the factorial(5) value-recall assessment with a constructed stack trace of factorial(4), including pending multiplications and the unwind.",
+        "Added a scored choice between recursion and iteration for a 2,000,000-line linear task, justified by stack depth and memory.",
+        "Kept the existing factorial code assessment and the base-case item."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: the assessment now tests the trace objective and the recursion-versus-iteration objective."
+      ],
+      "remaining": [
+        "Short-answer feedback is still model-answer only; the lesson does not yet explain a named wrong answer for every prose item.",
+        "No teacher review, learner trial or assistive-technology test."
+      ]
+    },
+    {
+      "conceptId": "complexity",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-1.ts"],
+      "changes": [
+        "Relabelled the curriculum as A-level / Key Stage 5 and stated that formal Big-O is not presented as GCSE content.",
+        "Added a direct explanation of O(1), O(n), O(log n) and O(n²) as upper bounds, including what is discarded and why.",
+        "Replaced the repeated binary-search and nested-loop questions with a new n²/2 comparison question, a graph-abstraction task and a large-input algorithm-choice task.",
+        "Added a code assessment for n + n² work to retain the Computing code-assessment requirement."
+      ],
+      "hardFailuresAddressed": [
+        "Educational stage was misleading: now declared A-level / Key Stage 5.",
+        "Assessment alignment: the assessment now covers classification, abstraction/decomposition and an algorithm choice at a stated input size."
+      ],
+      "remaining": [
+        "The lesson is still long for one sitting; no teacher split is recorded.",
+        "No assistive-technology test or human review."
+      ]
+    },
+    {
+      "conceptId": "binary-data",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-binary.ts"],
+      "changes": [
+        "Replaced the 202 conversion item that repeated guided practice with 1001 0111 = 151.",
+        "Added a full binary-addition item (0101 1100 + 0011 0110 = 1001 0010) with the right-nibble carry and a denary check.",
+        "Kept the existing hexadecimal, overflow and formatting items."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: the assessment now tests conversion on a new value and a full addition with carries."
+      ],
+      "remaining": [
+        "Short-answer feedback is model-answer only.",
+        "No assistive-technology test or human review."
+      ]
+    },
+    {
+      "conceptId": "networks",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-2.ts"],
+      "changes": [
+        "Replaced the target-testing d2 with a binary-data question about byte width and fixed-width addresses.",
+        "Added an explicit sentence that an IP address is a fixed-width binary number with network and host parts.",
+        "Replaced the packetize/reassemble assessment that repeated r1 with a DNS/TCP/TLS/HTTP ordering task and a latency/jitter diagnosis.",
+        "Added a new code assessment that finds the first missing packet sequence number, rather than repeating reassembly."
+      ],
+      "hardFailuresAddressed": [
+        "Prerequisite handling: d2 now tests the declared binary-data prerequisite and the lesson supplies an IP-width bridge.",
+        "Assessment alignment: the assessment now tests the DNS/HTTP trace and latency-versus-bandwidth objectives."
+      ],
+      "remaining": [
+        "No teacher review, learner trial or assistive-technology test."
+      ]
+    },
+    {
+      "conceptId": "cybersecurity",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-2.ts"],
+      "changes": [
+        "Replaced the password-policy code task that repeated r1 with a threat/vulnerability/defence scenario and a proportionate-control/residual-risk scenario.",
+        "Added a code assessment that returns a redacted copy of a record without mutating the caller's dictionary."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objectives 1 and 3 are now scored with a scenario and a residual-risk judgement."
+      ],
+      "remaining": [
+        "Short-answer feedback is model-answer only.",
+        "No teacher review, learner trial or assistive-technology test."
+      ]
+    },
+    {
+      "conceptId": "databases-sql",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-2.ts"],
+      "changes": [
+        "Replaced the Python filter that was presented as SQL with a written SELECT using WHERE, a boundary comparison and ORDER BY.",
+        "Added a foreign-key/referential-integrity explanation item and a composite-index read/write trade-off item.",
+        "Added a code assessment that returns a parameterised SQL query and its parameter tuple, not a pasted id."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: the assessment now tests SQL writing, foreign keys and index choice; no Python filter is marked as SQL."
+      ],
+      "remaining": [
+        "The SQL is assessed as prose, not executed against a database.",
+        "No teacher review, learner trial or assistive-technology test."
+      ]
+    },
+    {
+      "conceptId": "web-stack",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-3.ts"],
+      "changes": [
+        "Replaced the render_rows code task that repeated r3 with an ordered HTTP request/response trace that names the client-server boundary.",
+        "Added a client-versus-server validation scenario.",
+        "Added a code assessment for output escaping, which is a different task from the render representation."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objectives 2 and 3 are now scored with a trace and a validation scenario."
+      ],
+      "remaining": [
+        "No live browser or server test was run; the HTTP trace is a teaching representation.",
+        "No teacher review, learner trial or assistive-technology test."
+      ]
+    },
+    {
+      "conceptId": "ai-basics",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-1.ts"],
+      "changes": [
+        "Replaced r3, which called the hand-written classify rule a learned-model test, with a weighted-score/threshold test and a caption that distinguishes fitted weights from a rule list.",
+        "Replaced the rule-based code assessment with a rule-versus-learned evidence question and a false-positive/false-negative cost question.",
+        "Added a code assessment that counts false positives and false negatives in a prediction list."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy: the representation no longer presents a rule-based function as a learned model.",
+        "Assessment alignment: objectives 1 and 3 are now scored; no assessment repeats r1."
+      ],
+      "remaining": [
+        "The weights are illustrative, not produced by a training run; the caption says so but a learner may still need the teacher to stress it.",
+        "No teacher review, learner trial or assistive-technology test."
+      ]
+    },
+    {
+      "conceptId": "statistics-data",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-3.ts"],
+      "changes": [
+        "Replaced the summarise task that repeated r1 with a new data set [3, 5, 8, 10, 40] and required the range as well as count, mean and median.",
+        "Updated the code test to expect count 5, mean 13.2, median 8 and range 37."
+      ],
+      "hardFailuresAddressed": [
+        "The assessed code task no longer copies r1's function and data; it requires an additional summary and a written interpretation in the marking."
+      ],
+      "remaining": [
+        "Short-answer feedback is model-answer only.",
+        "No assistive-technology test or human review."
+      ]
+    },
+    {
+      "conceptId": "algorithms-sort",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-gaps-1.ts"],
+      "changes": [
+        "Added a scored merge-sort trace for [3, 1, 4, 2], including the halves and the merge comparisons.",
+        "Added a scored growth comparison using 6/28 bubble comparisons and 8/24 merge comparisons at 4/8 items.",
+        "Added a scored stability-and-memory choice for exam entries with equal surnames."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: the assessment now tests merge sort, growth and stability/memory, not only bubble-sort mechanics."
+      ],
+      "remaining": [
+        "The merge trace is prose-marked, not executed.",
+        "No teacher review, learner trial or assistive-technology test."
+      ]
+    }
+  ],
+  "verification": {
+    "typecheck": "npm run typecheck passed",
+    "contract": "lessonVerify.auditLesson reported 0 problems for all 10 changed concepts",
+    "repetition": "No scored assessment prompt exactly repeats a worked-example or guided-practice prompt in the 10 concepts",
+    "python": "The added Python solutions were run and produced the expected outputs: 12 110; count 5/mean 13.2/median 8/range 37; 2; redacted record; parameterised SQL and (7,); escaped HTML; (1, 1)",
+    "engine_note": "scripts/verify-engines.mjs still reports failures outside this group (variables, functions-code, loops, dictionaries, algebraic-fractions, number-bases and several physics lessons). None of the 10 concepts above appears in those failures."
+  }
+}

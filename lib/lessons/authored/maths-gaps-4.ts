@@ -232,29 +232,28 @@ export const MATHS_SETS_VENN = defineGapLesson({
     },
   ],
   assessment: [
-    {
+        {
       id: "a1",
       kind: "short-answer",
-      prompt:
-        "A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7}. How many elements are in A ∪ B?",
-      modelAnswer: "7",
+      prompt: "A = {2, 4, 6, 8} and B = {6, 8, 10}. How many elements are in A ∪ B?",
+      modelAnswer: "5",
       marking: [
-        "Combines the sets without repeating 4 and 5.",
-        "Counts the seven distinct elements.",
+        "Combines the sets without repeating 6 and 8.",
+        "Counts the five distinct elements 2, 4, 6, 8, 10.",
       ],
-      check: { accepted: ["7", "seven"] },
+      check: { accepted: ["5", "five"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Using the same sets, how many elements are in A ∩ B?",
-      modelAnswer: "2",
+        "In a class of 30, 17 pupils like tea, 14 like coffee and 6 like both. How many like neither?",
+      modelAnswer: "5",
       marking: [
-        "Identifies the shared elements 4 and 5.",
-        "Counts two elements rather than the four elements of A or B alone.",
+        "Finds the union as 17 + 14 − 6 = 25.",
+        "Subtracts the union from 30 to get 5.",
       ],
-      check: { accepted: ["2", "two"] },
+      check: { accepted: ["5", "five"] },
     },
     {
       id: "a3",
@@ -267,6 +266,20 @@ export const MATHS_SETS_VENN = defineGapLesson({
         "Explains the double count of the intersection.",
         "Subtracts the intersection once to correct it.",
         "Supports the rule with a numerical survey example.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "In a class of 30, 17 pupils like tea, 14 like coffee and 6 like both. Find the number who like exactly one drink and the number who like neither. Explain why “exactly one” is not the same as the union.",
+      modelAnswer:
+        "Only tea is 17 − 6 = 11 and only coffee is 14 − 6 = 8, so exactly one is 11 + 8 = 19. The union is 17 + 14 − 6 = 25, which includes the 6 who like both. The number who like neither is 30 − 25 = 5. “Exactly one” excludes the overlap; the union includes it, so the two counts answer different questions.",
+      marking: [
+        "Subtracts the overlap from each group: 17 − 6 = 11 and 14 − 6 = 8.",
+        "Adds to get 19 for exactly one.",
+        "Computes the union 25 and the neither count 5.",
+        "Explains that the union includes the overlap while exactly one excludes it.",
       ],
     },
   ],
@@ -552,36 +565,61 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is the amount after simple interest on £500 at 4% for three years?",
-      modelAnswer: "560",
+      prompt: "What is the amount after simple interest on £1,200 at 5% for three years?",
+      modelAnswer: "1380",
       marking: [
-        "Computes the annual interest as £20.",
-        "Adds three years of interest to the principal.",
+        "Computes the annual interest as £60.",
+        "Adds three years of interest, £180, to the principal.",
       ],
-      check: { accepted: ["560", "£560", "560 pounds"] },
+      check: { accepted: ["1380", "£1380", "1380 pounds", "1,380"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "What is the amount after compound interest on £500 at 4% for three years, to the nearest penny?",
-      modelAnswer: "562.43",
+      prompt: "What is the amount after compound interest on £1,200 at 5% for three years, to the nearest penny?",
+      modelAnswer: "1389.15",
       marking: [
-        "Uses the multiplier 1.04 raised to 3.",
-        "Rounds to two decimal places.",
+        "Uses the multiplier 1.05 raised to 3.",
+        "Rounds £1,389.15 to two decimal places.",
       ],
-      check: { accepted: ["562.43", "£562.43", "562.43 pounds"] },
+      check: { accepted: ["1389.15", "£1389.15", "1389.15 pounds", "1,389.15"] },
     },
     {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why compound interest eventually grows faster than simple interest, using the £500 at 4% example. State what happens to the gap over time.",
+        "Explain why compound interest eventually grows faster than simple interest, using the £1,200 at 5% example. State what happens to the gap over time.",
       modelAnswer:
-        "Simple interest pays 4% of the original £500 each year, so it adds £20 every year. Compound interest adds the interest to the balance, so the next 4% is taken from a larger amount. After three years the compound amount is £562.43 against £560 simple, a gap of £2.43. The gap grows each year because the interest itself begins to earn interest.",
+        "Simple interest pays 5% of the original £1,200 each year, so it adds £60 every year and the amount is £1,380 after three years. Compound interest adds the interest to the balance, so the next 5% is taken from a larger amount: 1200 × 1.05³ = £1,389.15. The gap is £9.15 after three years and grows each year because the interest itself begins to earn interest.",
       marking: [
         "Explains that simple interest uses the original principal.",
         "Explains that compound interest uses the current balance.",
         "Uses the numerical example and states that the gap grows over time.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt: "A £12,000 car loses 15% of its value each year. What is its value after two years, to the nearest pound?",
+      modelAnswer: "8670",
+      marking: [
+        "Uses the multiplier 0.85 for each year.",
+        "Computes 12000 × 0.85² = 8670, not 12000 − 2 × 1800 = 8400.",
+      ],
+      check: { accepted: ["8670", "£8670", "8670 pounds", "8,670"] },
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "A £5,000 loan is offered at 4% simple interest for 3 years, or at 3.5% compound interest for 3 years with an £80 arrangement fee. Compute both total repayments and state which offer is cheaper. Show the fee in the total.",
+      modelAnswer:
+        "Simple: interest = 5000 × 0.04 × 3 = £600, so the total is £5,600. Compound: 5000 × 1.035³ = £5,543.59, and adding the £80 fee gives £5,623.59. The simple-interest offer is cheaper by £23.59. The comparison must use the total repayment including the fee, not the headline rates alone.",
+      marking: [
+        "Computes the simple-interest total as £5,600.",
+        "Computes compound interest as £5,543.59 and adds the £80 fee to get £5,623.59.",
+        "Compares the totals and identifies the simple offer as cheaper by £23.59.",
+        "Shows that the fee is included rather than comparing only the interest rates.",
       ],
     },
   ],
@@ -593,7 +631,7 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       whyItTransfers:
         "The lesson computes interest in isolation. The loan adds a fee and two different structures, so the learner must compute total cost rather than compare headline rates and must state an assumption about repayment timing.",
       answer:
-        "Simple: interest = 9000 × 0.06 × 4 = £2,160, total £11,160. Compound: 9000 × 1.055⁴ ≈ £11,154.77, plus the £150 fee gives about £11,304.77. The simple-interest loan is cheaper by about £144.77. The comparison assumes no repayments are made until the end and the fee is paid upfront.",
+        "Simple: interest = 9000 × 0.06 × 4 = £2,160, total £11,160. Compound: 9000 × 1.055⁴ = £11,149.42, plus the £150 fee gives £11,299.42. The simple-interest loan is cheaper by about £139.42. The comparison assumes no repayments are made until the end and the fee is paid upfront.",
       marking: [
         "Computes simple interest on the original principal.",
         "Computes compound interest with 1.055⁴ and adds the fee.",
@@ -852,24 +890,25 @@ export const MATHS_BOUNDS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is the upper bound of 12 rounded to the nearest whole number?",
-      modelAnswer: "12.5",
+      prompt: "What is the upper bound of 7.4 rounded to one decimal place?",
+      modelAnswer: "7.45",
       marking: [
-        "Adds half a unit to the reported value.",
-        "Recognises that the upper bound is excluded.",
+        "Adds half of 0.1, which is 0.05, to the reported value.",
+        "Recognises that 7.45 is excluded from the interval.",
       ],
-      check: { accepted: ["12.5", "12.5 cm", "12.5 centimetres"] },
+      check: { accepted: ["7.45", "7.45 cm", "7.45 centimetres"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "What is the lower bound of 12 rounded to the nearest whole number?",
-      modelAnswer: "11.5",
+      prompt:
+        "Two lengths are 8.6 cm and 3.2 cm, each measured to one decimal place. What is the maximum possible difference between them, in centimetres?",
+      modelAnswer: "5.50",
       marking: [
-        "Subtracts half a unit from the reported value.",
-        "Includes the lower boundary in the interval.",
+        "Uses the upper bound 8.65 and the lower bound 3.15.",
+        "Subtracts to get 5.50 cm, not 8.6 − 3.2 = 5.4 cm.",
       ],
-      check: { accepted: ["11.5", "11.5 cm", "11.5 centimetres"] },
+      check: { accepted: ["5.5", "5.50", "5.5 cm", "5.50 cm"] },
     },
     {
       id: "a3",
@@ -882,6 +921,32 @@ export const MATHS_BOUNDS = defineGapLesson({
         "Explains that both terms of a sum push the result in the same direction.",
         "Explains that subtracting a smaller amount makes a difference larger.",
         "Gives a numerical comparison that supports the rule.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A rectangle is 6 cm by 3 cm, each measured to the nearest centimetre. What is the upper bound of its area in cm²?",
+      modelAnswer: "22.75",
+      marking: [
+        "Uses the upper bounds 6.5 cm and 3.5 cm.",
+        "Multiplies 6.5 × 3.5 = 22.75 cm² rather than 6 × 3 = 18 cm².",
+      ],
+      check: { accepted: ["22.75", "22.75 cm²", "22.75 square centimetres"] },
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Two lengths are reported as 8.6 cm and 3.2 cm, each to one decimal place. Their sum is reported as 11.8 cm. Write the error interval for the sum and explain why the single value 11.8 cm is an incomplete answer.",
+      modelAnswer:
+        "The lower bounds are 8.55 and 3.15, so the lower bound of the sum is 11.70 cm. The upper bounds are 8.65 and 3.25, so the upper bound is 11.90 cm. The sum therefore lies in 11.70 ≤ s < 11.90 cm. The value 11.8 cm is consistent with that interval, but it hides the uncertainty: the true sum could be 11.71 or 11.89. Reporting the error interval states what is actually known from the measurements.",
+      marking: [
+        "Adds the lower bounds to get 11.70 cm.",
+        "Adds the upper bounds to get 11.90 cm and uses a strict upper inequality.",
+        "Writes the interval 11.70 ≤ s < 11.90 cm.",
+        "Explains that the single value hides the measurement uncertainty.",
       ],
     },
   ],

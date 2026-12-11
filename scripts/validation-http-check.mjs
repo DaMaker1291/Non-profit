@@ -152,6 +152,26 @@ check(asLearner.status === 403 && asLearner.body?.error === "teacher_role_requir
 const blank = await call("/api/lesson-review", { method: "POST", cookie: teacher.cookie, body: { lessonId: lesson.conceptId } });
 check(blank.status === 422 && Array.isArray(blank.body?.problems) && blank.body.problems.length > 0, `a blank form is refused with its reasons (${blank.status}, ${blank.body?.problems?.length ?? 0} problems)`);
 
+const changeNoFinding = await call("/api/lesson-review", {
+  method: "POST",
+  cookie: teacher.cookie,
+  body: { ...submission, decision: "changes-requested", findings: [], notes: "HTTP fixture: changes requested with no finding." },
+});
+check(
+  changeNoFinding.status === 422 && changeNoFinding.body?.problems?.some((p) => p.code === "changes_need_finding"),
+  `a change request without a finding is refused (${changeNoFinding.status})`,
+);
+
+const shortApproval = await call("/api/lesson-review", {
+  method: "POST",
+  cookie: teacher.cookie,
+  body: { ...submission, decision: "approved", findings: [], notes: "1234567890" },
+});
+check(
+  shortApproval.status === 422 && shortApproval.body?.problems?.some((p) => p.code === "approval_notes_short"),
+  `an approval with 10-19 characters of notes is refused (${shortApproval.status})`,
+);
+
 const stale = await call("/api/lesson-review", {
   method: "POST",
   cookie: teacher.cookie,

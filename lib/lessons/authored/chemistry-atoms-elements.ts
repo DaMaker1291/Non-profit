@@ -47,14 +47,14 @@ export const CHEMISTRY_ATOMS_ELEMENTS: AuthoredLesson = {
         question: "What is everything around you made of, at the smallest chemical level?",
         answer:
           "Matter is made of atoms, and an element is a substance made of one type of atom.",
-        targets: ["atoms-elements"],
+        targets: [],
       },
       {
         id: "d2",
         question: "What is the difference between a proton and an electron?",
         answer:
           "A proton has a positive charge and sits in the nucleus; an electron has a negative charge and occupies a shell around the nucleus.",
-        targets: ["atoms-elements"],
+        targets: [],
       },
     ],
   },
@@ -288,14 +288,17 @@ export const CHEMISTRY_ATOMS_ELEMENTS: AuthoredLesson = {
     },
     {
       id: "a2",
-      kind: "short-answer",
-      prompt: "How many protons are in an atom with atomic number 17?",
-      modelAnswer: "17",
+      kind: "constructed-response",
+      prompt:
+        "An atom has 12 protons, 12 neutrons and 10 electrons. Name the element and state the ion charge. Explain how the charge follows from the particle counts.",
+      modelAnswer:
+        "The element is magnesium, because 12 protons identify magnesium. The particle has 12 protons (+12), 10 electrons (−10) and 12 neutrons (0), so its net charge is +2: it is the Mg²⁺ ion. The neutron count does not affect the charge.",
       marking: [
-        "States 17, because the atomic number is the proton count.",
-        "Does not confuse the atomic number with the mass number.",
+        "Names magnesium from the 12 protons, not from the 12 neutrons.",
+        "States 12 protons, 12 neutrons and 10 electrons.",
+        "Calculates the net charge as +2 and identifies the particle as Mg²⁺.",
+        "Explains that losing two electrons produced the positive charge while the proton count stayed the same.",
       ],
-      check: { accepted: ["17", "seventeen"] },
     },
     {
       id: "a3",

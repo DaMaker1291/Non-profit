@@ -5,25 +5,28 @@ learner group are chosen (below); no reviewer has been recruited, nobody has bee
 enrolled, and no measurement has been taken. The review pack that decision
 produces is generated, not written: [REVIEW_PACK.md](REVIEW_PACK.md).
 
+The first classroom cycle uses **one** lesson from this pack, not all of it.
+The teacher materials for that cycle are in [pilot/README.md](pilot/README.md).
+
 ## The owner's decisions (October 2026)
 
 | Question | Decision |
 |---|---|
 | Which pathway | **UK GCSE Mathematics**, both tiers — the most reviewable route: a published specification and reviewers who are easy to find |
-| Which reviewer | **To be recruited.** The pack exists so that the first teacher who says yes can start in one sitting, with no setup and no repository to read |
+| Which reviewer | **To be recruited.** The first cycle needs one teacher to review `fractions` in one sitting; the full 21-concept bank is a later queue |
 | Which learners | **One Year 10 class, mixed tier** — a mixed class is why the pack draws every item at BOTH tier targets |
 | Sign-off | The project owner |
 | The ceiling baseline's stale floors | **Left as they are.** A floor below reality still catches a regression, and the absolute checks on reached tiers are live |
 
-What that decision changes for the reviewer: 15 concepts and 154 items, computed
+What that decision changes for the reviewer: 21 concepts and 228 items, computed
 from the prerequisite graph, every item at a seed they can reproduce. What it
 does not change: nothing about the mapping has been reviewed, and this page still
 proposes rather than measures.
 
 ## Why a pilot rather than more verification
 
-The automated side now has a measured boundary: 5 of 135 concepts have their
-answer re-derived from the prompt, 130 are structurally checked only, and 0 have
+The automated side now has a measured boundary: 5 of 136 concepts have their
+answer re-derived from the prompt, 131 are structurally checked only, and 0 have
 been read by a qualified person
 ([VERIFICATION_COVERAGE.md](VERIFICATION_COVERAGE.md)). More checks would widen
 what the software can see. They cannot answer whether a student learns, which is
@@ -35,10 +38,14 @@ the only question that decides whether any of it matters.
 |---|---|---|
 | Subject | **Maths** | The concepts with independent verification (fractions, surds, completing-square, mixture-problems, circle-area-arc) are maths, so the reviewed set and the verified set overlap. |
 | Course | **UK GCSE Mathematics, Foundation AND Higher** (70 of the 71 offered countries now have a national route, and `npm run curriculum-gate` asserts the picker offers every one of them; this route has a full grade ladder and two tiers) | A single declared course drives all six layers, so the pilot measures one coherent thing. A mixed-tier class sits both tiers, so the pack draws items at both targets. |
-| Concepts | **14**, chosen from the genome's own prerequisite graph rather than by taste — see below | Small enough for a teacher to read every item; large enough for a before/after. |
+| Concepts | **21**, chosen from the genome's own prerequisite graph rather than by taste — see below | A review queue one teacher can work through; the first classroom cycle uses one lesson from it. |
 | Items | Every item a student meets in those concepts, **reviewed by a teacher before use** | Review is the layer that does not exist; this is how it comes into existence. |
 | Duration | 3–4 weeks, two sessions a week | Long enough to include a delayed retention check. |
 | Size | One class, one teacher | A pilot that finds problems is doing its job; a large one cannot be read. |
+
+The first classroom cycle is **one lesson plus a delayed check**, not the 3–4
+week bank review above. The teacher materials are in
+[pilot/README.md](pilot/README.md).
 
 ## The cluster, measured (not hand-picked)
 
@@ -52,19 +59,19 @@ the pack stops describing the bank):
 C · the pathway, both ends closed
   anchors             completing-square, surds   (the algebra tail)
                       fractions, percentages     (the foundations front)
-  concepts            15   (stages 0-3)
-  in GCSE Higher      12   · NOT in it: order-ops, negatives (stage-0 arithmetic,
-                            served as prerequisites rather than as course content)
+  concepts            21   (stages 0-3)
+  in GCSE Higher      21   · in Foundation 19 (the two stage-3 concepts are Higher only)
   prompt-derived       3   — already re-derived from the prompt
-  misconception set   15/15 · every concept names the slip it targets
-  to review            15 concepts of items
+  misconception set   21/21 · every concept names the slip it targets
+  to review            21 concepts of items
 ```
 
 Why this one: it contains the concepts whose answers are already independently
 verified, its prerequisites are all real edges in the graph (no invented
-ordering), 12 of 15 sit inside the course a teacher would recognise, and the
-review burden is 15 concepts rather than 135. A teacher can read every item a
-student meets in this pathway in one sitting.
+ordering), all 21 sit inside the course a teacher would recognise, and the
+review burden is 21 concepts rather than 136. The first classroom cycle uses one
+of them, so a teacher can review that lesson before teaching it; the full pack is
+a later review queue, not a single sitting.
 
 **The front was added after the tail was complete, and the reason is the review
 itself.** An earlier version anchored only the algebra tail, so a reviewer read
@@ -79,7 +86,11 @@ The alternative — all five verified concepts and their prerequisites — is 16
 concepts and 3 subjects' worth of context for one reviewer; the strand above is
 the same evidence with a smaller surface.
 
-## The three measurements, and what each needs
+## The later bank cycle: three measurements, and what each needs
+
+The first classroom cycle uses the paper measures in
+[pilot/FORMS.md](pilot/FORMS.md), including paper Form B for initial competence.
+The three measurements below describe the later 21-concept bank cycle.
 
 1. **Initial competence** — the diagnostic already produces a per-concept
    baseline server-side before any teaching (`learnSession` baseline), so this
@@ -121,12 +132,17 @@ That was a real hole, not a theoretical one — `scatter-correlation` plots the
 data itself, so its points appear in no prompt, and the argument that "the stem
 says everything the picture says" was measured and found false.
 
-Does not exist: a **review workflow** (marking an item as teacher-reviewed, with
-a name and a date, and having the ledger record it), a **consent and permission
-flow**, and any **outcome instrument** beyond the product's own questions. Those
-three are prerequisites, and they are small compared with what is already built.
+The **lesson review route** now exists: it records six checks against the exact
+lesson version and content hash, with the reviewer's account and a date. The
+paper forms are the first cycle's outcome instrument. Still missing: a **consent
+and permission flow** and an **independently validated outcome instrument**.
+Neither has been used with a class.
 
-## The review checklist a teacher uses
+## The later bank review checklist (not the first cycle)
+
+This seven-question checklist is for the 21-concept, 228-item bank. The first
+classroom cycle uses the six lesson checks at
+`/lesson-review/fractions`, not this list.
 
 Per concept, at 12–20 draws covering every family the generator can serve:
 
@@ -153,8 +169,10 @@ or a date` and `review names a concept the bank does not generate`, exit 1.
 
 - Learner data stays in the local store; the pilot adds no collection beyond what
   the product already keeps per learner.
-- The impact report is aggregate by construction (`containsIndividualData:
-  false`) and is the only thing that leaves the class.
+- For the later bank cycle, the impact report is aggregate by construction
+  (`containsIndividualData: false`) and is the only product data that leaves the
+  class. The first cycle sends the class record and the anonymised paper slips
+  named in [pilot/README.md](pilot/README.md).
 - Reviewers see items and outcomes, not names.
 - **A pilot that improves scores proves the pilot**, not the platform: no result
   from one class in one subject is reported as evidence that OpenMind works for
@@ -163,10 +181,14 @@ or a date` and `review names a concept the bank does not generate`, exit 1.
 
 ## What the owner still has to decide
 
-1. **Who the reviewer is.** The pack is ready; the person is not. The ask is one
-   sitting: read every item below, answer the seven questions, record it against
-   the concept with a name and a date.
-2. **Whether the review workflow is built first** (my recommendation: yes — the
-   record already works (`audit/item-reviews.json`, validated by `verify:q`), and
-   a review that leaves no trace changes no published figure).
+1. **Who the reviewer is.** The first cycle's pack is ready; the person is not.
+   The ask is one lesson: read
+   [`pilot/LESSON_PACK_fractions.md`](pilot/LESSON_PACK_fractions.md), use the
+   seven questions as notes, and record the six checks at
+   `/lesson-review/fractions`. The 21-concept, 228-item bank is a later
+   queue; the project records its items in `audit/item-reviews.json`, so a
+   teacher does not edit the repository.
+2. **Whether the later bank review starts now** (my recommendation: no — the
+   first cycle is one lesson. The lesson review route exists; the 21-concept,
+   228-item bank is a later queue).
 3. **Who signs off on consent** for the class, before any learner is enrolled.

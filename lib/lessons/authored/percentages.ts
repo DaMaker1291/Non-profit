@@ -185,6 +185,28 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
       ],
       answer: "£60",
     },
+    {
+      id: "w3",
+      prompt: "Write 85% as a decimal and as a fraction in simplest form, and explain why all three names describe the same amount.",
+      steps: [
+        {
+          move: "Write the percentage over one hundred: 85% = 85/100.",
+          why:
+            "Percent means per hundred, so the denominator is fixed at one hundred before any simplifying.",
+        },
+        {
+          move: "Divide by 100 to write the decimal: 85/100 = 0.85.",
+          why:
+            "Dividing by one hundred moves every digit two columns right, so 85 ones become 8 tenths and 5 hundredths.",
+        },
+        {
+          move: "Simplify the fraction by dividing top and bottom by 5: 85/100 = 17/20.",
+          why:
+            "The value is unchanged because both the count and the part size are divided by the same number. 17/20 is the same share of the whole as 85/100, just with larger pieces.",
+        },
+      ],
+      answer: "85% = 0.85 = 17/20",
+    },
   ],
 
   misconceptions: [
@@ -275,6 +297,32 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
         "States that the fall is taken from the raised price.",
         "Uses the multipliers 1.2 and 0.8 and their product 0.96.",
       ],
+    },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "Write 85% as a decimal and as a fraction in simplest form. Explain why the three forms are the same value.",
+      modelAnswer:
+        "85% = 85/100 = 0.85 = 17/20. The percent form counts hundredths, the decimal records the same hundredths in place value, and 17/20 is the same share with both count and part size divided by five. None of the three changes the amount.",
+      marking: [
+        "Gives 0.85.",
+        "Simplifies 85/100 to 17/20 by dividing both parts by 5.",
+        "Explains that the forms differ in notation, not in value.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "After a 15% discount, a bicycle costs £68. Work out the price before the discount.",
+      modelAnswer: "£80",
+      marking: [
+        "Recognises £68 as 85% of the original, not 100% minus £68.",
+        "Divides by 0.85: 68 ÷ 0.85 = 80.",
+        "Checks that 80 × 0.85 = 68.",
+      ],
+      check: { accepted: ["80", "£80", "80 pounds"] },
     },
   ],
 

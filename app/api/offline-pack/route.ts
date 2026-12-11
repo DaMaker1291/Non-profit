@@ -78,8 +78,20 @@ function buildPack(me: Me, conceptId: string): OfflinePack | null {
   const language = teachingLanguages(conceptId).includes(requestedLanguage) ? requestedLanguage : "en";
   const teachingTranslated = language === requestedLanguage;
   const questionsTranslated = requestedLanguage === "en";
-  const rawPlan = planFor(conceptId, language) ?? authoredOfflinePlan(conceptId);
+  const authored = authoredLessonFor(conceptId, "en");
+  // THE AUTHORED WORKED EXAMPLES ARE PART OF THE TEACHING, NOT AN EXTRA.
+  // A plan record carries the explanation and the traps, but not always the
+  // worked examples; the authored contract does. For `fractions` the plan's
+  // examples were empty, so the offline pack taught the idea and then gave the
+  // learner practice without a single modelled step. Merge them when the pack
+  // is English (the authored contract is English); never inject English steps
+  // into a translated plan.
+  const authoredPlan = language === "en" && authored ? authoredOfflinePlan(conceptId) : null;
+  const rawPlan = planFor(conceptId, language) ?? authoredPlan;
   if (!rawPlan) return null;
+  const workedExamples = ((rawPlan.workedExamples ?? []).length > 0
+    ? rawPlan.workedExamples
+    : authoredPlan?.workedExamples) ?? [];
   // Normalise the two plan shapes (a generated LessonPlan and an authored one)
   // to the exact offline payload. This is the original route's translation,
   // kept in one place now that the list measures the same object.
@@ -90,14 +102,13 @@ function buildPack(me: Me, conceptId: string): OfflinePack | null {
     traps: rawPlan.traps.map((t) => ({ move: t.move, why: t.why })),
     usedFor: rawPlan.usedFor,
     figure: rawPlan.figure ?? null,
-    workedExamples: (rawPlan.workedExamples ?? []).map((w) => ({
+    workedExamples: workedExamples.map((w) => ({
       prompt: w.prompt,
       steps: [...w.steps],
       answer: w.answer,
     })),
   };
 
-  const authored = authoredLessonFor(conceptId, "en");
   const assessments = authored ? offlineAssessmentItems(authored) : [];
   const concept = getConcept(conceptId);
   const questions = [0, 1, 2]

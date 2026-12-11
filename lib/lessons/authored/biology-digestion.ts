@@ -397,6 +397,34 @@ export const BIOLOGY_DIGESTION: AuthoredLesson = {
       ],
       check: { accepted: ["162", "162 mm2", "162 mm²", "162mm2", "162mm²"] },
     },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "A piece of bread is chewed into many small pieces but is not yet absorbed. Explain what mechanical digestion has achieved, what chemical digestion must still do, and why both are needed before absorption can happen.",
+      modelAnswer:
+        "Chewing is mechanical digestion: it breaks the bread into smaller pieces and increases the surface area exposed to enzymes, but it does not change the starch molecules into substances the body can absorb. Chemical digestion must hydrolyse the starch. Amylase breaks starch down to maltose, and maltase breaks maltose down to glucose. Glucose is small and soluble enough to be absorbed through the villi. Without the chemical step, the bread remains a large carbohydrate molecule even if it is in tiny pieces, so mechanical digestion alone cannot produce absorbable molecules.",
+      marking: [
+        "States that chewing increases surface area but does not change the molecules.",
+        "Names amylase and states that it hydrolyses starch to maltose.",
+        "Names maltase or the final hydrolysis of maltose to glucose.",
+        "Explains that small soluble molecules are needed for absorption, so chemical digestion is also required.",
+      ],
+    },
+    {
+      id: "a7",
+      kind: "constructed-response",
+      prompt:
+        "A tumour blocks the bile duct, so bile cannot reach the small intestine. Explain why this affects both the digestion of fat and the activity of pancreatic lipase.",
+      modelAnswer:
+        "Bile emulsifies large fat droplets into many smaller droplets. That increases the surface area of fat exposed to lipase, so without bile, lipase acts more slowly even though it is still present. Bile also neutralises the acidic chyme that leaves the stomach. Pancreatic lipase has an optimum at a higher pH, so without neutralisation the small intestine remains too acidic and the lipase works less effectively. The two effects together reduce fat digestion, so more fat leaves in the faeces and fat-soluble vitamins may also be absorbed less well.",
+      marking: [
+        "Explains that bile emulsifies fat and increases the surface area available to lipase.",
+        "Explains that bile neutralises acidic chyme.",
+        "Links neutralisation to pancreatic lipase working at its optimum pH.",
+        "Concludes that both effects reduce fat digestion when the bile duct is blocked.",
+      ],
+    },
   ],
 
   transfer: [

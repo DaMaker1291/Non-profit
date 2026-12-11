@@ -1,0 +1,366 @@
+{
+  "parts": [
+    {
+      "conceptId": "ai-basics",
+      "subject": "computing",
+      "stage": 3,
+      "intendedLearner": "GCSE Computer Science learner who can read simple Python and understands averages and nested loops.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the weighted score 0.4 × 3 + 0.5 × 1 − 0.3 × 0 = 1.7, the threshold labels, and the count_errors example (1 false positive, 1 false negative); all are correct.",
+        "objectives": "The three objectives are measurable: distinguish rule-based from learned, explain training/features/labels and overfitting, and identify false positives and false negatives by cost.",
+        "prerequisites": "Complexity and statistics-data are named and checked with a nested-loop question and a mean-versus-spread question; the questions are relevant, though no short re-teaching route is supplied if either check fails.",
+        "explanation": "The lesson explains why the same output can come from a written rule or fitted weights, what a train/test split tests, and why a threshold encodes a cost decision rather than a natural boundary.",
+        "depth": "It develops the mechanism (features, weights, threshold), the evaluation idea (held-out data, leakage, overfitting), and the ethical/engineering consequence (bias and unequal error costs) rather than listing AI vocabulary.",
+        "workedExamples": "w1 checks both parts of an AND rule and identifies a false negative; w2 orders labelled scores, chooses a separating threshold, and classifies a new score, with a reason for every move.",
+        "guidedPractice": "p1-p3 cover mechanism evidence, overfitting, and the false-negative/false-positive trade-off; each hint moves one step and the feedback names the reasoning error.",
+        "independentPractice": "a1-a5 include new short-answer items and a code exercise, but most independent evidence is short recall or one code function; there is no longer unfamiliar problem beyond the transfer.",
+        "feedback": "Guided feedback is specific, and assessment marking criteria name the reasoning, but the short-answer items do not provide per-item wrong-answer feedback.",
+        "misconceptions": "m1 attacks anthropomorphism and m2 attacks 'more data is always better'; both give the wrong belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "a1 tests training data, a2 tests a false positive, a3 tests rule-versus-learned with evidence, a4 tests both error types and the threshold trade-off, and a5 tests counting errors; all three objectives are scored.",
+        "transfer": "t1 moves from spam to a clinic, changes the cost of each error, and requires a confusion matrix or sensitivity rather than a repeated spam calculation.",
+        "retrieval": "x1-x3 are spaced next-day, week-later and month-later items on feature versus label, train/test, and bias.",
+        "stageAppropriateness": "The spam and clinic contexts, threshold language and confusion-matrix reasoning fit GCSE Computer Science without requiring calculus or model-training mathematics.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are stated, including prose descriptions of traces, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for ai-basics passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, code and assessment are local; no external video, site or model is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "r3 claimed to test a learned model but called the rule-based classifier.",
+          "resolved": true,
+          "evidence": "r3 now defines learned_score with weights 0.4, 0.5 and −0.3 and label(score, threshold), and the assertions match the arithmetic."
+        },
+        {
+          "failure": "a3 repeated r1 and objectives 1 and 3 had no scored item.",
+          "resolved": true,
+          "evidence": "a3 asks the learner to distinguish the two filters and name evidence; a4 scores false positives, false negatives and the threshold trade-off."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The rule-versus-learned distinction is taught through evidence and change behaviour, not through a definition.",
+        "The threshold is presented as a cost decision, which connects the mathematics to deployment."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the spam hook, the explicit rule, the weighted-score trace and the threshold example. The first likely loss is the jump from a score to a cost decision, but w2 and a4 supply concrete cases. The learner can explain why training accuracy is not deployment accuracy after the train/test section.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "complexity",
+      "subject": "computing",
+      "stage": 3,
+      "intendedLearner": "A-level Computer Science learner who can read Python functions and has met sorting and search algorithms.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked pair_count(4)=16, halving_steps(16)=4, halving_steps(1024)=10, the binary-search trace, and the corrected worst case of 4 comparisons for 8 items; all are correct.",
+        "objectives": "The objectives name classification from growth, decomposition/abstraction, and an algorithm choice justified by input size, memory and growth class.",
+        "prerequisites": "algorithms-sort and functions-code are named and checked with merge-sort growth and return-value questions; the merge-sort check is close to the target but still tests the prerequisite idea.",
+        "explanation": "The lesson derives O(1), O(n), O(log n), O(n log n) and O(n²) from code shapes, explains that Big-O is an upper bound on growth rather than a stopwatch, and separates time from memory.",
+        "depth": "It connects decomposition, abstraction, operation counts, dominant terms, input range and memory cost, and treats complexity as an engineering decision.",
+        "workedExamples": "w1 counts linear-search comparisons, w2 corrects the binary-search worst case to 4 and explains the final one-item probe, and w3 adds a linear and quadratic pass and keeps the dominant term.",
+        "guidedPractice": "p1-p3 cover halving, nested loops and abstraction; each hint targets the next decision and the feedback explains the growth reasoning.",
+        "independentPractice": "a1-a4 include classification, abstraction, an algorithm-choice comparison and a code exercise, but the set is mostly short answers and one code task rather than a longer unfamiliar problem.",
+        "feedback": "Guided feedback is specific and assessment marking criteria name the reasoning; the short-answer items do not carry per-item wrong-answer feedback.",
+        "misconceptions": "m1 distinguishes an upper bound from an exact operation count, and m2 explains why faster hardware does not rescue exponential growth; both include a correction and contrast.",
+        "assessmentAlignment": "a1 scores O(n²) growth, a2 scores abstraction/decomposition, a3 scores an algorithm choice at a stated input size, and a4 scores adding linear and quadratic work; all three objectives are covered.",
+        "transfer": "t1 moves to a factorial route-planning problem, requires recognition that the growth is worse than polynomial, and asks what a heuristic gives up.",
+        "retrieval": "x1-x3 are spaced items on O(1), a linear-plus-quadratic pass, and the memory cost that time complexity omits.",
+        "stageAppropriateness": "Formal Big-O, upper bounds and space complexity are declared as A-level/Key Stage 5, which matches the content.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are stated, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for complexity passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The lesson, code and traces are self-contained; no external dependency is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "GCSE/KS4 was claimed for formal Big-O classification and bounds.",
+          "resolved": true,
+          "evidence": "The curriculum now declares A-level Computer Science and Key Stage 5, and the explanation explicitly says 'This is A-level notation'."
+        },
+        {
+          "failure": "a1/a2 repeated worked examples and objective 2/3 had no scored item.",
+          "resolved": true,
+          "evidence": "a1 uses a new all-pairs comparison, a2 asks for abstraction detail, a3 asks for a large-input algorithm choice, and a4 is a new n+n² code task."
+        },
+        {
+          "failure": "w2 claimed 3 comparisons was the worst case for 8 items.",
+          "resolved": true,
+          "evidence": "w2 now gives 4, explains the interval sizes 8, 4, 2, 1 and distinguishes log₂ 8 = 3 halvings from the final probe."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The corrected worst-case count is explained rather than asserted, and the same distinction is carried into the trace caption.",
+        "The lesson treats complexity as an engineering choice about input range, memory and latency, not as notation to memorise."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but not tested with assistive technology.",
+        "Independent practice is mostly short answers; one longer unfamiliar algorithm-choice task would strengthen it."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run.",
+        "Add one longer unfamiliar problem that requires comparing two algorithms with memory and input-size constraints."
+      ],
+      "noviceWalkthrough": "A learner who knows functions and sorting can follow the code shapes and the operation counts. The first likely loss is the jump from 'log₂ 8 = 3' to a worst case of 4; w2 now explains the final probe. The transfer to factorial growth is harder but is supported by the growth-class contrast.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "binary-data",
+      "subject": "computing",
+      "stage": 1,
+      "intendedLearner": "Key Stage 3 to GCSE learner who understands denary place value and can read simple Python.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked 156 = 1001 1100, 202 = 1100 1010, 1011 0110 = 182, 0010 1101 = 45, 182 + 45 = 227 = 1110 0011, 1001 0111 = 151, and 202 = CA; all are correct.",
+        "objectives": "The objectives are precise: convert both ways with place values and a check, add with carries and explain overflow, and explain hexadecimal as two nibbles for a byte.",
+        "prerequisites": "number-bases is named and checked with a denary place-value question and 10³; the check is relevant, though no short re-teaching route is supplied if it fails.",
+        "explanation": "The lesson separates bit patterns, values and encodings, derives place values, explains carries and overflow, and explains why hexadecimal is a human shorthand rather than a storage format.",
+        "depth": "It covers byte range, conversion, addition, overflow, hexadecimal, encoding and the distinction between a pattern and its meaning, with boundary cases.",
+        "workedExamples": "w1 converts 156 with a place-value check, and w2 adds two bytes with a denary estimate, a nibble carry and a final check; both explain why each move is valid.",
+        "guidedPractice": "p1-p3 cover conversion in both directions and four-bit overflow, with hints and feedback that name the exact place-value or carry error.",
+        "independentPractice": "a1-a6 include a code function, conversion, overflow, hexadecimal, a formatting repair and a full byte addition; the set is substantial and includes new values.",
+        "feedback": "Guided feedback is specific and assessment marking criteria are detailed; the short-answer items do not provide per-item wrong-answer feedback.",
+        "misconceptions": "m1 attacks reading binary digits as denary, m2 attacks hexadecimal as the machine's internal language, and m3 attacks the 256-value off-by-one; all give corrections and contrasts.",
+        "assessmentAlignment": "a1 scores hexadecimal code, a2 conversion, a3 overflow explanation, a4 hexadecimal conversion, a5 formatting repair, and a6 full binary addition with a carry; all three objectives are covered.",
+        "transfer": "t1 applies the byte boundary to a sensor reading of 300 and asks for the wrapped value, the meaning change and a safe response; it is a genuine new context.",
+        "retrieval": "x1-x3 are spaced items on place values, two-digit hexadecimal and the 256-pattern/255-maximum distinction.",
+        "stageAppropriateness": "The concrete photo and text hook, place-value method and byte boundary fit Key Stage 3 to GCSE; the code is optional but readable.",
+        "accessibility": "Screen-reader, dyslexia, colour-vision and motor alternatives are stated, including prose traces and no colour-only meaning; no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for binary-data passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, code and tests are local; no external dependency is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "a2 repeated p2 and no scored item asked for full byte addition with carries.",
+          "resolved": true,
+          "evidence": "a2 now asks for 1001 0111 = 151, and a6 asks for 0101 1100 + 0011 0110 with the right-nibble carry and a denary check."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The lesson keeps pattern, value and encoding separate, which is the conceptual root of most data-representation errors.",
+        "Overflow is taught as a lost ninth column with a concrete 255 + 1 example, not as a definition."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but not tested with assistive technology.",
+        "The short-answer items do not give per-item wrong-answer feedback."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run.",
+        "Add wrong-answer feedback to the short-answer items."
+      ],
+      "noviceWalkthrough": "A learner who knows denary place value can follow the 128-to-1 columns, the subtraction method and the carry trace. The first likely loss is overflow, but the 255 + 1 example and a3/a6 make the lost ninth column concrete. The code exercise is optional and does not block the core teaching.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "cybersecurity",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "GCSE Computer Science learner who understands networks and basic Boolean logic.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the password-policy trace, the phishing/MFA trace, the hashing-versus-encryption distinction and the parameterised-query explanation; no incorrect security claim was found.",
+        "objectives": "The objectives separate threat/vulnerability/defence, hashing versus encryption, and proportionate defence with residual risk; each is observable.",
+        "prerequisites": "networks and logic-maths are named and checked with DNS and AND questions; the checks are relevant, though no short re-teaching route is supplied.",
+        "explanation": "The lesson models an attack path, explains why defences are local, distinguishes one-way hashing from reversible encryption, and treats input as data rather than code.",
+        "depth": "It connects threat modelling, password storage, injection, defence layering and residual risk, rather than listing security terms.",
+        "workedExamples": "w1 explains salted slow hashing and why decryption is unnecessary; w2 explains how string concatenation creates injection and why parameterisation removes the structural risk.",
+        "guidedPractice": "p1-p3 cover password reuse, salting and a disproportionate email block; hints and feedback name the attack path and the cost of the control.",
+        "independentPractice": "a1-a5 include hashing, phishing, a threat/vulnerability/defence scenario, a proportionate-choice scenario and a redaction code task; most are short answers.",
+        "feedback": "Guided feedback is specific and marking criteria name the reasoning; short-answer items do not give per-item wrong-answer feedback.",
+        "misconceptions": "m1 attacks treating encryption and hashing as synonyms, and m2 attacks 'a firewall is enough'; both give a correction and a contrast.",
+        "assessmentAlignment": "a1 scores hashing, a2 scores phishing, a3 scores threat/vulnerability/defence plus residual risk, a4 scores a proportionate choice, and a5 scores redaction; all three objectives are covered.",
+        "transfer": "t1 moves to a charity laptop with a budget and asks for risk reduction per pound plus residual risk; it is a genuine new context.",
+        "retrieval": "x1-x3 are spaced items on threat versus vulnerability, salting and parameterised SQL.",
+        "stageAppropriateness": "The school-account and charity contexts and the residual-risk reasoning fit GCSE Computer Science without requiring cryptographic mathematics.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are stated, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for cybersecurity passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, code and assessment are local; no external dependency is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "a3 repeated r1 and objectives 1 and 3 had no scored item.",
+          "resolved": true,
+          "evidence": "a3 now asks the learner to label the threat, vulnerability and defence in a credential-stuffing scenario and name residual risk; a4 asks for a proportionate control and its remaining risk."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The attack-path model makes 'a firewall is not enough' a reasoned claim rather than a slogan.",
+        "The lesson consistently asks what a control does not cover, which is the difference between a checklist and a security argument."
+      ],
+      "defects": [
+        "Accessibility alternatives are declared but not tested with assistive technology.",
+        "Short-answer items do not give per-item wrong-answer feedback."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check or state that none has been run.",
+        "Add wrong-answer feedback to the short-answer items."
+      ],
+      "noviceWalkthrough": "A beginner can follow the phishing hook and the attack-path trace, and the hashing/encryption contrast is concrete. The first likely loss is the distinction between a threat and a vulnerability, but a3 forces the learner to label both in one scenario. The residual-risk idea is repeated in w1, p3, a3, a4 and t1.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "statistics-data",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "GCSE Computer Science learner who can compute an average and traverse a Python list.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 1,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the mean and median of [10, 12, 12, 14, 100] (29.6 and 12), the even-median 2.5, and the [3, 5, 8, 10, 40] summary (count 5, mean 13.2, median 8, range 37); all are correct.",
+        "objectives": "The objectives cover summary choice, a program that computes from data, and sampling bias or a misleading chart; each names observable evidence.",
+        "prerequisites": "averages and lists-arrays are named and checked with a mean/empty-list question and a list-traversal question; the checks are relevant, though no short re-teaching route is supplied.",
+        "explanation": "The lesson explains what each summary answers, how shape and outliers change the choice, why chart type is an argument, and why sample selection limits the claim.",
+        "depth": "It connects mean/median/range, skew and outliers, chart baselines, sampling bias and correlation versus causation, rather than teaching formulas alone.",
+        "workedExamples": "w1 computes mean and median for a symmetric set; w2 uses a skewed set to show why the median is more representative and what to investigate.",
+        "guidedPractice": "p1-p3 cover an even median, a mean/median gap and a truncated axis; hints and feedback name the specific reasoning.",
+        "independentPractice": "a1-a4 include short answers, a code summary and a chart interpretation, but the independent set is small and a1 reuses the worked example's data.",
+        "feedback": "Guided feedback is specific and marking criteria name the steps; short-answer items do not give per-item wrong-answer feedback.",
+        "misconceptions": "m1 attacks 'the mean is always best' and m2 attacks 'a larger sample is always more trustworthy'; both give the correction and a contrast.",
+        "assessmentAlignment": "a3 assesses the code objective, a4 assesses a misleading chart, but a1 asks for the mean of 4, 6, 8, 10, which is exactly w1's data, and no scored item asks the learner to identify an outlier or choose a summary for a new skewed set. Objective 1 therefore lacks independent scored evidence for its central judgement.",
+        "transfer": "t1 moves to a self-selected revision-app sample and asks for two threats to the conclusion plus a stronger measurement; it is a genuine new context.",
+        "retrieval": "x1-x3 are spaced items on mean versus median, sample bias and correlation versus causation.",
+        "stageAppropriateness": "The class-test and salary contexts and the code summary fit GCSE Computer Science; the statistical ideas are introduced without inferential formulas.",
+        "accessibility": "Screen-reader, motor and dyslexia alternatives are stated, but no assistive-technology test is recorded.",
+        "teacherUsability": "The generated teacher run sheet for statistics-data passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, code and assessment are local; no external dependency is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [
+        {
+          "failure": "a3 repeated an earlier worked example's data.",
+          "resolved": true,
+          "evidence": "a3 now uses [3, 5, 8, 10, 40] and asks for count, mean, median and range, including the empty-list case."
+        }
+      ],
+      "hardFailures": [
+        "Assessment alignment: a1 asks for the mean of 4, 6, 8 and 10, which is exactly w1's data and answer. It is the only scored mean item, so it tests recall of the worked example rather than independent computation. No scored item asks the learner to identify an outlier or choose a summary for a new skewed set, although objective 1 is about choosing the summary that answers the question."
+      ],
+      "strengths": [
+        "The lesson keeps calculation and judgement together: every summary is tied to the question it answers.",
+        "The outlier and truncated-axis examples make the consequence of a misleading summary concrete."
+      ],
+      "defects": [
+        "a1 repeats w1's data and is the only scored mean item.",
+        "Objective 1's outlier identification and summary-choice judgement are not independently scored.",
+        "Accessibility alternatives are declared but not tested with assistive technology."
+      ],
+      "requiredFixes": [
+        "Replace a1 with a new data set and ask for the mean and a one-sentence interpretation.",
+        "Add a scored item that gives a new skewed set with an extreme value, asks the learner to identify the outlier and choose the more representative summary with a reason.",
+        "Record an assistive-technology check or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the two-class hook and compute the mean and median in w1/w2. The first likely loss is why the median is preferred for a skewed set; w2 and m1 explain it, but the assessment does not ask the learner to make that choice on a new set. The code section is well supported by the trace and tests.",
+      "status": "correction-required",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

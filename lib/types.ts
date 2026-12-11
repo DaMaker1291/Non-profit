@@ -1205,6 +1205,12 @@ export interface ClassroomParticipant {
   lastSeenAt: number;
 }
 
+/** A person's verdict on one answer. `unmarked` means only the computer has
+ *  marked it; `reviewed` means the teacher marked it but has not sent it back;
+ *  `returned` means the pupil can read it. A returned review is what makes
+ *  "feedback available" true. */
+export type ClassroomReviewState = "unmarked" | "reviewed" | "returned";
+
 export interface ClassroomSubmission {
   learnerId: string;
   handle: string;
@@ -1214,6 +1220,22 @@ export interface ClassroomSubmission {
   choiceIndex: number;
   correct: boolean;
   at: number;
+  /** The mark a PERSON gave. Absent until a teacher reviews the answer, so the
+   *  computer's `correct` is never dressed as a teacher's decision. */
+  awarded?: number;
+  /** Marks available for this item. Absent on records written before teacher
+   *  review existed; the view defaults it to 1, which is what a choice item is
+   *  worth. */
+  marks?: number;
+  /** The teacher's own words. Free text, bounded at the route. */
+  feedback?: string;
+  reviewState?: ClassroomReviewState;
+  reviewedAt?: number;
+  /** The TEACHER ACCOUNT that reviewed it — an audit trail, not a pupil field. */
+  reviewedBy?: string;
+  /** An activity the teacher chose for the pupil next. Must be a concept this
+   *  class may be taught; the route refuses anything else. */
+  followUpConceptId?: string;
 }
 
 export interface ClassroomActivity {
@@ -1264,6 +1286,19 @@ export interface ClassroomParticipantView {
   lastSeenAt: number;
   submitted: boolean;
   correct: boolean | null;
+  /** Present only to the teacher: the record they are marking, the answer it
+   *  holds, and the mark and note they have already written. A pupil never
+   *  receives a peer row, and the id is what the review action names — never a
+   *  handle, which a roster can hold two of. */
+  submissionId?: string | null;
+  choiceIndex?: number | null;
+  awarded?: number;
+  marks?: number;
+  feedback?: string | null;
+  reviewState?: ClassroomReviewState;
+  /** What the teacher chose for this pupil next, so the review panel shows
+   *  the follow-up already set instead of a blank picker on a second visit. */
+  followUpConceptId?: string | null;
 }
 
 export interface ClassroomSubmissionView {
@@ -1272,6 +1307,20 @@ export interface ClassroomSubmissionView {
   choiceIndex: number;
   correct: boolean;
   at: number;
+  /** The mark that counts: the teacher's when a person has reviewed it, else
+   *  the computer's. `markSource` says which, so a screen cannot imply a
+   *  person agreed when only the computer has marked. */
+  awarded: number;
+  marks: number;
+  markSource: "computer" | "teacher";
+  reviewState: ClassroomReviewState;
+  /** The teacher's note, shown to the pupil only once it is returned. */
+  feedback: string | null;
+  reviewedAt: number | null;
+  followUpConceptId: string | null;
+  /** The correct option, revealed to the pupil ONLY after their own answer
+   *  exists. Before submission the key is not in the wire shape at all. */
+  correctChoiceIndex: number;
 }
 
 export interface ClassroomSessionView {
@@ -1290,7 +1339,10 @@ export interface ClassroomSessionView {
   };
   /** The teacher gets every participant; a pupil sees only their own row. */
   participants: ClassroomParticipantView[];
-  counts: { participants: number; submitted: number; correct: number };
+  /** `reviewed` counts answers a person has marked. It is separate from
+   *  `correct`, which is the computer's count: a class can be 8 correct and
+   *  0 reviewed. */
+  counts: { participants: number; submitted: number; correct: number; reviewed: number };
   canControl: boolean;
   startedAt: number;
   updatedAt: number;

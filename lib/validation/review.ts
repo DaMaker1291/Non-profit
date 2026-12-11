@@ -20,8 +20,12 @@
 import { createHash } from "node:crypto";
 import type { AuthoredLesson, ReviewRecord as LessonReviewRecord } from "../lesson-contract";
 import {
+  REVIEW_APPROVAL_NOTE_MIN,
   REVIEW_CRITERIA,
+  REVIEW_NOTE_MIN,
+  REVIEW_QUALIFICATION_MIN,
   REVIEW_ROLES,
+  REVIEW_SCOPE_MIN,
   type EducatorReviewRecord,
   type EducatorReviewSubmission,
   type ImprovementTask,
@@ -149,10 +153,10 @@ export function reviewInputProblems(
   if (typeof body.reviewRole !== "string" || !REVIEW_ROLE_IDS.has(body.reviewRole)) {
     out.push({ code: "review_role", message: "choose subject teacher, curriculum lead or accessibility reviewer" });
   }
-  if (text(body.qualifications).length < 8) {
+  if (text(body.qualifications).length < REVIEW_QUALIFICATION_MIN) {
     out.push({ code: "qualifications_short", message: "record the reviewer's relevant qualifications or experience" });
   }
-  if (text(body.scope).length < 8) {
+  if (text(body.scope).length < REVIEW_SCOPE_MIN) {
     out.push({ code: "scope_short", message: "say what part of the lesson and curriculum the review covers" });
   }
   if (body.decision !== "approved" && body.decision !== "changes-requested") {
@@ -177,12 +181,12 @@ export function reviewInputProblems(
   }
 
   const notes = text(body.notes);
-  if (notes.length < 10) out.push({ code: "notes_short", message: "write at least 10 characters of review notes" });
-  if (body.decision === "approved" && notes.length < 20) {
-    out.push({ code: "approval_notes_short", message: "approval notes must say what was checked" });
+  if (notes.length < REVIEW_NOTE_MIN) out.push({ code: "notes_short", message: `write at least ${REVIEW_NOTE_MIN} characters of review notes` });
+  if (body.decision === "approved" && notes.length < REVIEW_APPROVAL_NOTE_MIN) {
+    out.push({ code: "approval_notes_short", message: `approval notes must say what was checked (at least ${REVIEW_APPROVAL_NOTE_MIN} characters)` });
   }
-  if (body.decision === "changes-requested" && notes.length < 10 && (!Array.isArray(body.findings) || body.findings.length === 0)) {
-    out.push({ code: "changes_need_finding", message: "changes requested needs a finding or a note" });
+  if (body.decision === "changes-requested" && (!Array.isArray(body.findings) || body.findings.length === 0)) {
+    out.push({ code: "changes_need_finding", message: "changes requested needs at least one finding" });
   }
 
   // A review record may only come from a human teaching account. The route

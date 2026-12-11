@@ -223,25 +223,39 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate the critical angle for water with refractive index 1.33, giving your answer in degrees.",
-      modelAnswer: "48.8°",
+        "Calculate the critical angle for glass with refractive index 1.50, giving your answer in degrees.",
+      modelAnswer: "41.8°",
       marking: [
-        "Uses sin C = 1/n.",
-        "Takes the inverse sine of 0.752 to get about 48.8°.",
+        "Uses sin C = 1/n and substitutes 1/1.50 = 0.667.",
+        "Takes the inverse sine of 0.667 to get about 41.8° with the degree unit.",
       ],
-      check: { accepted: ["48.8°", "48.8", "49°", "48.8 degrees"] },
+      check: { accepted: ["41.8°", "41.8 degrees", "42°"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "An object is 30 cm from a converging lens of focal length 10 cm. Find the image distance.",
-      modelAnswer: "15 cm",
+        "An object is 15 cm from a converging lens of focal length 10 cm. Find the image distance, giving the unit.",
+      modelAnswer: "30 cm",
       marking: [
         "Rearranges the lens equation to 1/v = 1/f − 1/u.",
-        "Computes 1/10 − 1/30 = 1/15, so v = 15 cm.",
+        "Computes 1/10 − 1/15 = 1/30, so v = 30 cm with the unit.",
       ],
-      check: { accepted: ["15 cm", "15cm", "15"] },
+      check: { accepted: ["30 cm", "30cm"] },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A ray of light hits a plane mirror at 35° to the normal and reflects. A second ray passes from air into glass at 40° to the normal and slows down. State the angle of reflection for the first ray and state whether the second ray bends towards or away from the normal. Explain each answer in one sentence.",
+      modelAnswer:
+        "The angle of reflection is 35°, because the angle of reflection equals the angle of incidence and both are measured from the normal. The ray entering glass bends towards the normal because it slows down in the denser medium; a change of speed at an angled boundary causes the bend.",
+      marking: [
+        "States 35° for the angle of reflection.",
+        "States that the ray entering glass bends towards the normal.",
+        "Explains the mirror result by equal angles from the normal.",
+        "Explains the refraction by the decrease in wave speed.",
+      ],
     },
     {
       id: "a3",
@@ -526,25 +540,38 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "An echo returns after 0.6 s. If sound travels at 340 m/s, how far away is the wall?",
-      modelAnswer: "102 m",
+        "An echo returns after 0.8 s. If sound travels at 340 m/s, how far away is the wall? Give the unit.",
+      modelAnswer: "136 m",
       marking: [
-        "Calculates the round-trip distance as 204 m.",
-        "Halves it to get 102 m.",
+        "Calculates the round-trip distance as 340 × 0.8 = 272 m.",
+        "Halves it to get 136 m with the unit.",
       ],
-      check: { accepted: ["102 m", "102m", "102"] },
+      check: { accepted: ["136 m", "136m"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A 170 Hz sound travels at 340 m/s. What is its wavelength?",
-      modelAnswer: "2 m",
+        "A 250 Hz sound travels at 340 m/s. What is its wavelength? Give the unit.",
+      modelAnswer: "1.36 m",
       marking: [
         "Rearranges v = fλ to λ = v/f.",
-        "Divides 340 by 170 to get 2 m.",
+        "Divides 340 by 250 to get 1.36 m with the unit.",
       ],
-      check: { accepted: ["2 m", "2m", "2"] },
+      check: { accepted: ["1.36 m", "1.36m"] },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A note is made louder without changing its pitch. State which wave quantity has increased, which quantity has stayed the same, and what happens to the sound's wavelength if the speed in the air is unchanged.",
+      modelAnswer:
+        "The amplitude has increased, which makes the sound louder. The frequency has stayed the same, so the pitch is unchanged. Since the speed in the same air is unchanged and v = fλ, the wavelength is also unchanged.",
+      marking: [
+        "Identifies amplitude as the quantity that increased.",
+        "Identifies frequency as unchanged, so pitch is unchanged.",
+        "States that wavelength stays the same when frequency and speed are unchanged.",
+      ],
     },
     {
       id: "a3",
@@ -629,9 +656,9 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
     },
     {
       statement:
-        "Explain how a current creates a magnetic field and how a motor uses the force on a coil.",
+        "Explain how a current creates a magnetic field and how a motor uses the force on a coil, including the direction of the force predicted by Fleming's left-hand rule.",
       evidence:
-        "The learner describes the field around a straight wire and the pair of forces that turns a coil in a motor.",
+        "The learner describes the field around a straight wire, uses Fleming's left-hand rule to predict the force direction, and describes the pair of forces that turns a coil in a motor.",
     },
   ],
   priorKnowledge: {
@@ -707,6 +734,15 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
       notation: "B: T · I: A · L: m · F: N",
       caption:
         "One tesla is one newton per ampere metre. A tesla is a large unit; a strong permanent magnet may have a field of about 1 T.",
+    },
+    {
+      id: "r4",
+      kind: "physics.model",
+      body:
+        "Fleming's left-hand rule gives the direction of the force on a current-carrying wire. Point the first finger in the direction of the magnetic field (north to south), the second finger in the direction of the conventional current, and the thumb gives the direction of the force. The three directions are mutually perpendicular.",
+      notation: "first finger: field · second finger: current · thumb: force",
+      caption:
+        "For a wire carrying current from left to right in a field pointing away from you, the thumb points upwards. Reversing the current reverses the force; reversing the field also reverses it. The rule gives direction only; F = BIL gives the size.",
     },
   ],
   workedExamples: [
@@ -826,25 +862,50 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "A 0.3 m wire carries 2 A perpendicular to a 0.5 T field. Calculate the force.",
-      modelAnswer: "0.3 N",
+        "A 0.20 m wire carries 4 A perpendicular to a 0.25 T field. Calculate the force, giving the unit.",
+      modelAnswer: "0.20 N",
       marking: [
         "Uses F = BIL.",
-        "Multiplies 0.5, 2 and 0.3 to get 0.3 N.",
+        "Multiplies 0.25, 4 and 0.20 to get 0.20 N with the unit.",
       ],
-      check: { accepted: ["0.3 N", "0.3N", "0.3"] },
+      check: { accepted: ["0.20 N", "0.2 N", "0.20N", "0.2N"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A 0.5 m wire in a 0.4 T field experiences 0.6 N. Calculate the current.",
-      modelAnswer: "3 A",
+        "A 0.30 m wire in a 0.6 T field experiences a force of 0.9 N. Calculate the current, giving the unit.",
+      modelAnswer: "5 A",
       marking: [
         "Rearranges F = BIL to I = F/(BL).",
-        "Divides 0.6 by 0.2 to get 3 A.",
+        "Divides 0.9 by (0.6 × 0.30) = 0.18 to get 5 A with the unit.",
       ],
-      check: { accepted: ["3 A", "3A", "3"] },
+      check: { accepted: ["5 A", "5A"] },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Describe the direction of the magnetic field lines around a bar magnet and explain how a compass needle aligns with the field. State why field lines never cross.",
+      modelAnswer:
+        "Field lines leave the north pole and enter the south pole outside the magnet. A compass needle is a small magnet, so its north pole points along the field line in the direction the field acts. Field lines never cross because a compass at a crossing would have to point in two directions at once; the field has one direction at each point.",
+      marking: [
+        "States that field lines leave north and enter south outside the magnet.",
+        "Explains that the compass needle aligns with the local field direction.",
+        "Explains that crossing lines would require two field directions at one point.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "A wire carries conventional current from left to right. The magnetic field points away from the viewer, into the page. Use Fleming's left-hand rule to state the direction of the force on the wire.",
+      modelAnswer: "Vertically upwards",
+      marking: [
+        "Places the first finger into the page for the field and the second finger to the right for the current.",
+        "Reads the thumb as pointing vertically upwards.",
+      ],
+      check: { accepted: ["upwards", "upward", "vertically upwards", "up"] },
     },
     {
       id: "a3",

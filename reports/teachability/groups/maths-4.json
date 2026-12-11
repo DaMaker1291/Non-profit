@@ -1,0 +1,90 @@
+{
+  "group": "maths-4",
+  "subject": "maths",
+  "lessons": [
+    {
+      "conceptId": "vectors",
+      "title": "Vectors",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/vectors.md"
+    },
+    {
+      "conceptId": "probability-basics",
+      "title": "Probability",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/probability-basics.md"
+    },
+    {
+      "conceptId": "tree-diagrams",
+      "title": "Tree diagrams & combined events",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/tree-diagrams.md"
+    },
+    {
+      "conceptId": "averages",
+      "title": "Averages & spread",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/averages.md"
+    },
+    {
+      "conceptId": "data-charts",
+      "title": "Data representation",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/data-charts.md"
+    },
+    {
+      "conceptId": "scatter-correlation",
+      "title": "Correlation & regression basics",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/scatter-correlation.md"
+    },
+    {
+      "conceptId": "surds",
+      "title": "Surds",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/surds.md"
+    },
+    {
+      "conceptId": "completing-square",
+      "title": "Completing the square",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/completing-square.md"
+    },
+    {
+      "conceptId": "polynomials",
+      "title": "Polynomials & factor theorem",
+      "subject": "maths",
+      "stage": 4,
+      "dossier": "dossiers/polynomials.md"
+    },
+    {
+      "conceptId": "binomial",
+      "title": "Binomial expansion",
+      "subject": "maths",
+      "stage": 4,
+      "dossier": "dossiers/binomial.md"
+    },
+    {
+      "conceptId": "trig-rule",
+      "title": "Sine & cosine rules",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/trig-rule.md"
+    },
+    {
+      "conceptId": "circle-area-arc",
+      "title": "Arcs, sectors & circles",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/circle-area-arc.md"
+    }
+  ]
+}

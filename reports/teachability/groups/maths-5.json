@@ -1,0 +1,90 @@
+{
+  "group": "maths-5",
+  "subject": "maths",
+  "lessons": [
+    {
+      "conceptId": "mixture-problems",
+      "title": "Word problems & modelling",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/mixture-problems.md"
+    },
+    {
+      "conceptId": "growth-decay",
+      "title": "Exponential growth & decay",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/growth-decay.md"
+    },
+    {
+      "conceptId": "logs",
+      "title": "Logarithms",
+      "subject": "maths",
+      "stage": 5,
+      "dossier": "dossiers/logs.md"
+    },
+    {
+      "conceptId": "calculus-diff",
+      "title": "Differentiation",
+      "subject": "maths",
+      "stage": 5,
+      "dossier": "dossiers/calculus-diff.md"
+    },
+    {
+      "conceptId": "calculus-int",
+      "title": "Integration",
+      "subject": "maths",
+      "stage": 5,
+      "dossier": "dossiers/calculus-int.md"
+    },
+    {
+      "conceptId": "kinematics",
+      "title": "Kinematics",
+      "subject": "maths",
+      "stage": 4,
+      "dossier": "dossiers/kinematics.md"
+    },
+    {
+      "conceptId": "proof",
+      "title": "Proof & reasoning",
+      "subject": "maths",
+      "stage": 4,
+      "dossier": "dossiers/proof.md"
+    },
+    {
+      "conceptId": "matrices-intro",
+      "title": "Matrices",
+      "subject": "maths",
+      "stage": 5,
+      "dossier": "dossiers/matrices-intro.md"
+    },
+    {
+      "conceptId": "sets-venn",
+      "title": "Sets & Venn diagrams",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/sets-venn.md"
+    },
+    {
+      "conceptId": "financial-maths",
+      "title": "Financial mathematics",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/financial-maths.md"
+    },
+    {
+      "conceptId": "bounds",
+      "title": "Error bounds & limits of accuracy",
+      "subject": "maths",
+      "stage": 3,
+      "dossier": "dossiers/bounds.md"
+    },
+    {
+      "conceptId": "loci-constructions",
+      "title": "Loci & constructions",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/loci-constructions.md"
+    }
+  ]
+}

@@ -225,25 +225,25 @@ export const PHYSICS_EM_INDUCTION = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "A transformer has 1,200 primary turns, 100 secondary turns and a 240 V primary. Find the secondary voltage.",
-      modelAnswer: "20 V",
+        "A transformer has 1,500 primary turns, 75 secondary turns and a 300 V primary. Find the secondary voltage.",
+      modelAnswer: "15 V",
       marking: [
         "Uses Vs = Vp × Ns/Np.",
-        "Computes 240 × 100/1,200 = 20 V.",
+        "Computes 300 × 75/1,500 = 15 V and recognises a step-down result.",
       ],
-      check: { accepted: ["20 V", "20V", "20"] },
+      check: { accepted: ["15 V", "15V", "15"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "An ideal transformer has a 230 V primary and a 23 V secondary delivering 2 A. Find the primary current.",
-      modelAnswer: "0.2 A",
+        "An ideal transformer steps 240 V up to 600 V. The secondary circuit draws 0.8 A. Find the primary current.",
+      modelAnswer: "2 A",
       marking: [
-        "Finds the secondary power as 46 W.",
-        "Divides by 230 V to get 0.2 A.",
+        "Finds the secondary power as 600 × 0.8 = 480 W.",
+        "Uses power conservation and divides 480 W by 240 V to get 2 A.",
       ],
-      check: { accepted: ["0.2 A", "0.2A", "0.2", "200 mA"] },
+      check: { accepted: ["2 A", "2A", "2"] },
     },
     {
       id: "a3",
@@ -528,25 +528,25 @@ export const PHYSICS_THERMAL_PHYSICS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate the energy needed to heat 2 kg of water by 10 °C. Take c = 4,200 J/kg°C.",
-      modelAnswer: "84,000 J",
+        "Calculate the energy needed to heat 3 kg of water from 18 °C to 28 °C. Take c = 4,200 J/kg°C.",
+      modelAnswer: "126,000 J",
       marking: [
-        "Uses E = mcΔT.",
-        "Multiplies 2, 4,200 and 10 to get 84,000 J.",
+        "Finds the temperature change as 28 − 18 = 10 °C, not 28 °C.",
+        "Uses E = mcΔT and computes 3 × 4,200 × 10 = 126,000 J.",
       ],
-      check: { accepted: ["84,000 J", "84000 J", "84 kJ", "84000"] },
+      check: { accepted: ["126,000 J", "126000 J", "126 kJ", "126000"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Calculate the energy needed to melt 0.5 kg of ice. The specific latent heat of fusion is 334,000 J/kg.",
-      modelAnswer: "167,000 J",
+        "Calculate the energy needed to melt 0.25 kg of ice at 0 °C. The specific latent heat of fusion is 334,000 J/kg.",
+      modelAnswer: "83,500 J",
       marking: [
-        "Uses E = mL.",
-        "Multiplies 0.5 by 334,000 to get 167,000 J.",
+        "Chooses E = mL because the temperature is constant during melting.",
+        "Multiplies 0.25 by 334,000 to get 83,500 J.",
       ],
-      check: { accepted: ["167,000 J", "167000 J", "167 kJ", "167000"] },
+      check: { accepted: ["83,500 J", "83500 J", "83.5 kJ", "83500"] },
     },
     {
       id: "a3",
@@ -559,6 +559,19 @@ export const PHYSICS_THERMAL_PHYSICS = defineGapLesson({
         "Defines specific heat capacity per kilogram per degree.",
         "Defines specific latent heat per kilogram for a state change.",
         "Explains that the energy changes particle arrangement, not average kinetic energy.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A metal spoon is left in hot soup. (a) Name the main process that heats the spoon and explain it in terms of particles or free electrons. (b) A 0.3 kg block of ice at 0 °C is melted and the water is then heated to 20 °C. Calculate the total energy needed. Take L = 334,000 J/kg and c = 4,200 J/kg°C.",
+      modelAnswer:
+        "(a) Conduction. Particles at the hot end vibrate more and collide with neighbouring particles, passing energy along; in a metal, free electrons also carry energy quickly. (b) Melting: E = mL = 0.3 × 334,000 = 100,200 J. Heating the melted water: E = mcΔT = 0.3 × 4,200 × 20 = 25,200 J. Total = 100,200 + 25,200 = 125,400 J. The temperature stays at 0 °C during melting, then rises during the heating stage.",
+      marking: [
+        "Names conduction and explains energy transfer by particle collisions or free electrons.",
+        "Uses E = mL for melting and gets 100,200 J.",
+        "Uses E = mcΔT for the temperature change, adds the two stages and gets 125,400 J.",
       ],
     },
   ],
@@ -642,16 +655,15 @@ export const PHYSICS_PRESSURE_FLUIDS = defineGapLesson({
     check: [
       {
         id: "d1",
-        question: "What is pressure?",
-        answer:
-          "Force per unit area, measured in pascals; one pascal is one newton per square metre.",
+        question: "What is the weight of a 10 kg mass where g = 9.8 N/kg?",
+        answer: "W = mg = 10 × 9.8 = 98 N. Weight is a force, not a mass.",
         targets: ["forces-basics"],
       },
       {
         id: "d2",
-        question: "What is density?",
+        question: "What is the difference between mass and weight?",
         answer:
-          "Mass per unit volume, measured in kilograms per cubic metre.",
+          "Mass is the amount of matter, measured in kilograms; weight is the gravitational force on that mass, measured in newtons and equal to mg.",
         targets: ["forces-basics"],
       },
     ],
@@ -660,7 +672,7 @@ export const PHYSICS_PRESSURE_FLUIDS = defineGapLesson({
     hook:
       "A stiletto heel and a flat shoe can exert the same force on a floor, but the heel dents wood while the flat shoe does not. The difference is the area over which the force is spread. In a fluid, pressure grows with depth: a dam must be thicker at the bottom because the water pressure there is greater. Hydraulic brakes use the same principle to multiply a small force into a large one.",
     why:
-      "Pressure links force to area, and in fluids it links depth to density. The two formulas look different but share the same idea: force spread over an area. P = F/A is direct; P = ρgh comes from the weight of the fluid column above a point. Hydraulics uses equal pressure at the same height to trade force for area. This lesson keeps the area and depth dependencies separate and checks the units at each step.",
+      "Pressure links force to area, and in fluids it links depth to density. The two formulas look different but share the same idea: force spread over an area. P = F/A is direct; P = ρgh comes from the weight of the fluid column above a point. Hydraulics uses equal pressure at the same height to trade force for area. This lesson keeps the area and depth dependencies separate and checks the units at each step. Two definitions are built here rather than assumed: pressure is force per unit area, and density is mass per unit volume. If either is new, the first explanation section builds it from force, area and mass before the formulas are used.",
   },
   explanation: [
     {
@@ -830,25 +842,25 @@ export const PHYSICS_PRESSURE_FLUIDS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "A force of 600 N acts on an area of 0.02 m². Calculate the pressure.",
-      modelAnswer: "30,000 Pa",
+      prompt: "A force of 480 N acts on an area of 0.04 m². Calculate the pressure.",
+      modelAnswer: "12,000 Pa",
       marking: [
-        "Uses P = F/A.",
-        "Divides 600 by 0.02 to get 30,000 Pa.",
+        "Uses P = F/A with the perpendicular force and contact area.",
+        "Divides 480 by 0.04 to get 12,000 Pa.",
       ],
-      check: { accepted: ["30,000 Pa", "30000 Pa", "30 kPa", "30000"] },
+      check: { accepted: ["12,000 Pa", "12000 Pa", "12 kPa", "12000"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Calculate the pressure due to water at 5 m depth. Use ρ = 1,000 kg/m³ and g = 9.8 N/kg.",
-      modelAnswer: "49,000 Pa",
+        "Calculate the pressure due to water at 3.5 m depth. Use ρ = 1,000 kg/m³ and g = 9.8 N/kg.",
+      modelAnswer: "34,300 Pa",
       marking: [
-        "Uses P = ρgh.",
-        "Multiplies 1,000, 9.8 and 5 to get 49,000 Pa.",
+        "Uses P = ρgh with the vertical depth, not the volume.",
+        "Multiplies 1,000, 9.8 and 3.5 to get 34,300 Pa.",
       ],
-      check: { accepted: ["49,000 Pa", "49000 Pa", "49 kPa", "49000"] },
+      check: { accepted: ["34,300 Pa", "34300 Pa", "34.3 kPa", "34300"] },
     },
     {
       id: "a3",
@@ -862,6 +874,18 @@ export const PHYSICS_PRESSURE_FLUIDS = defineGapLesson({
         "Explains that fluid pressure depends on the weight of the column above.",
         "States that depth, density and g determine the pressure, not total volume.",
       ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A hydraulic system has an input piston of area 0.005 m² and an output piston of area 0.15 m². A force of 60 N is applied to the input. Find the output force.",
+      modelAnswer: "1,800 N",
+      marking: [
+        "Finds the transmitted pressure as 60/0.005 = 12,000 Pa.",
+        "Multiplies by 0.15 m² to get 1,800 N, using equal pressure.",
+      ],
+      check: { accepted: ["1,800 N", "1800 N", "1.8 kN", "1800"] },
     },
   ],
   transfer: [

@@ -161,6 +161,16 @@ self.addEventListener("fetch", (event) => {
       } catch {
         const cached = await cache.match(event.request);
         if (cached) return cached;
+        // THE OFFLINE LESSON IS ONE ROUTE, NOT ONE QUERY STRING. A downloaded
+        // lesson may be opened at `?concept=<id>` without that exact document
+        // ever having been fetched (the download changed the address with
+        // replaceState). The shell is public and cached; serve it and let the
+        // page read the query and the learner's local pack. Falling through to
+        // `/offline` would leave the lesson for the plan page.
+        if (url.pathname === "/offline/study") {
+          const shell = await cache.match("/offline/study");
+          if (shell) return shell;
+        }
         // "You're offline. That's okay." — land on the offline plan, which
         // renders from the last downloaded snapshot with no connection.
         for (const p of FALLBACKS) {

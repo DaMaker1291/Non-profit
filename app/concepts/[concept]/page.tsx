@@ -8,11 +8,11 @@ import LessonStudio from "@/components/lesson-studio";
 import PublicLessonAccountCta from "@/components/public-lesson-account-cta";
 import PublicLessonProgress from "@/components/public-lesson-progress";
 import SpeakButton from "@/components/speak-button";
-import { TeachingSources } from "@/components/teaching-sources";
+import { LessonResourceSet } from "@/components/lesson-resource-set";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import { gradableAssessmentRefs } from "@/lib/lesson-assessment";
 import { planFor } from "@/lib/lesson-plans";
-import { teachingSourcesFor } from "@/lib/teaching-sources";
+import { lessonResourceSet } from "@/lib/resource-set";
 import { PUBLIC_REVIEW_THRESHOLD } from "@/lib/public-progress";
 import { CONCEPTS, getConcept } from "@/lib/genome";
 import { authoredLessonFor } from "@/lib/lessons/authored";
@@ -118,7 +118,10 @@ export default async function PublicLessonPage(
   const base = siteOrigin();
   const subjectName = subjectLabel(c.subject);
   const assessmentItems = gradableAssessmentRefs(lesson);
-  const hasTeachingSources = teachingSourcesFor(c.id).length > 0;
+  const resourceSet = lessonResourceSet(c.id);
+  const hasTeachingSources = resourceSet?.resources.some(
+    (resource) => resource.origin === "external-teaching" && resource.id.startsWith("second:"),
+  ) ?? false;
 
   const prerequisites = c.prereqs
     .map((id) => getConcept(id))
@@ -244,7 +247,7 @@ export default async function PublicLessonPage(
 
       <AuthoredLessonReading lesson={lesson} learnerId={null} anonymous complete />
 
-      <TeachingSources conceptId={c.id} />
+      <LessonResourceSet conceptId={c.id} />
 
       {/* THE RESULT COMES AFTER THE WORK. The route used to show a reading
           checkpoint above the lesson and a second, unconditional Next link at

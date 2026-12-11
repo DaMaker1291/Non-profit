@@ -133,6 +133,40 @@ ok(event.score?.awarded === gapPartial.awarded && event.score?.max === gapPartia
   `the event carries the partial score (${event.score?.awarded}/${event.score?.max})`);
 ok(event.chosen === -1, "the event says this was typed/structured, not a picked option");
 
+// ── COMPLETION: THE SCREEN'S OWN COUNT, NOT A STORED "DONE" FLAG ──────────
+const progressPack = { questions: [{ id: "q1" }, { id: "q2" }], assessments: [gapItem] };
+const emptyProgress = offline.offlinePackProgress(progressPack, null);
+ok(emptyProgress.total === 3 && emptyProgress.answered === 0 && emptyProgress.complete === false,
+  `an untouched pack is 0/3, not complete (${emptyProgress.answered}/${emptyProgress.total})`);
+const partialProgress = offline.offlinePackProgress(progressPack, {
+  answers: { q1: { correct: true }, [gapItem.id]: { correct: true, awarded: 5, marks: 5 } },
+});
+ok(partialProgress.answered === 2 && partialProgress.complete === false,
+  `two of three activities is not complete (${partialProgress.answered}/${partialProgress.total})`);
+ok(partialProgress.correct === 2 && partialProgress.marksAwarded === 5 && partialProgress.marksAvailable === 5,
+  "the completion count keeps the marked score separate from the activity count");
+const missingAuthoredProgress = offline.offlinePackProgress(progressPack, {
+  answers: { q1: { correct: true }, q2: { correct: true } },
+});
+ok(missingAuthoredProgress.answered === 2 && missingAuthoredProgress.complete === false,
+  "all generated questions without the marked item is still not complete");
+const fullProgress = offline.offlinePackProgress(progressPack, {
+  answers: {
+    q1: { correct: true }, q2: { correct: false },
+    [gapItem.id]: { correct: true, awarded: 5, marks: 5 },
+  },
+});
+ok(fullProgress.complete === true && fullProgress.answered === 3 && fullProgress.correct === 2,
+  `all three answered is complete, with one wrong not hidden (${fullProgress.correct}/${fullProgress.total} correct)`);
+const partialMarkProgress = offline.offlinePackProgress(progressPack, {
+  answers: {
+    q1: { correct: true }, q2: { correct: true },
+    [gapItem.id]: { correct: false, awarded: 3, marks: 5 },
+  },
+});
+ok(partialMarkProgress.complete === true && partialMarkProgress.marksAwarded === 3 && partialMarkProgress.marksAvailable === 5,
+  "a partially marked assessment completes the pack without claiming full marks");
+
 console.log(`\noffline authored assessment: ${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);
 console.log("✓ deterministic authored formats are packaged and marked offline with the online rule; prose and code are excluded.");

@@ -1,0 +1,75 @@
+{
+  "group": "maths-2",
+  "filesChanged": [
+    "lib/lessons/authored/maths-proportion.ts",
+    "lib/lessons/authored/rounding.ts",
+    "lib/lessons/authored/maths-straight-lines.ts",
+    "lib/lessons/authored/order-ops.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "proportion",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-proportion.ts"],
+      "changes": [
+        "Rewrote misconception m3: 3, 6, 9, 12 is now correctly described as having equal steps and a constant quotient of 3, so it happens to be proportional; 5, 8, 11, 14 is the contrasting equal-step sequence whose quotients change.",
+        "The explanation now states explicitly that equal steps alone cannot decide and that the quotient test decides."
+      ],
+      "hardFailuresAddressed": [
+        "The self-contradictory m3 sentence that said the quotient changes and then showed every quotient is 3."
+      ],
+      "remaining": [
+        "Needs re-audit of the revised misconception wording.",
+        "No teacher review or learner evidence exists."
+      ]
+    },
+    {
+      "conceptId": "rounding",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/rounding.ts"],
+      "changes": [
+        "Removed 0.650 from a1's accepted answers, leaving 0.65 and .65.",
+        "Added a marking criterion that rejects 0.650 as a three-decimal-place answer that does not show the requested accuracy."
+      ],
+      "hardFailuresAddressed": [
+        "The assessment key accepted 0.650 for a question that asks for two decimal places and whose marking requires exactly two."
+      ],
+      "remaining": [
+        "Needs re-audit of the assessment alignment after the key correction.",
+        "No teacher review, assistive-technology test or learner evidence exists."
+      ]
+    },
+    {
+      "conceptId": "straight-lines",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/maths-straight-lines.ts"],
+      "changes": [
+        "Qualified the parallel-line claim: lines with the same gradient and different intercepts are parallel; if both gradient and intercept are equal, the equations describe the same line with every point shared."
+      ],
+      "hardFailuresAddressed": [
+        "The unqualified claim that two lines with the same m never meet, which is false for coincident lines."
+      ],
+      "remaining": [
+        "Needs re-audit of the corrected explanation.",
+        "No teacher review or learner evidence exists."
+      ]
+    },
+    {
+      "conceptId": "order-ops",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/order-ops.ts"],
+      "changes": [
+        "Added an explanation paragraph that defines a power as repeated multiplication and works through 2³.",
+        "Added worked example w3: 3 + 2³ × 2 = 19, with a reason for the power, the multiplication and the addition.",
+        "Added assessment item a3: 5 + 3 × 2² = 17, with two marking criteria and a deterministic accepted answer."
+      ],
+      "hardFailuresAddressed": [
+        "Powers were named in the advertised order and in the curriculum reference but were not exemplified or assessed."
+      ],
+      "remaining": [
+        "Needs re-audit to confirm the powers objective is now taught and assessed.",
+        "No teacher review or learner evidence exists."
+      ]
+    }
+  ]
+}

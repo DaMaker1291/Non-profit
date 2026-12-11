@@ -347,15 +347,15 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Aluminium forms Al³⁺ and oxygen forms O²⁻. Write the formula of aluminium oxide.",
-      modelAnswer: "Al₂O₃",
+        "Magnesium forms Mg²⁺ and nitrogen forms N³⁻. Deduce the formula of magnesium nitride and check that it is electrically neutral. Show the charge balance.",
+      modelAnswer: "Mg₃N₂",
       marking: [
-        "Uses two aluminium ions and three oxide ions.",
-        "Checks that the total positive charge, 2 × 3+ = 6+, equals the total negative charge, 3 × 2− = 6−.",
-        "Writes the formula in the simplest whole-number ratio.",
+        "Finds the lowest common multiple of the charges, 6.",
+        "Uses three Mg²⁺ ions (3 × 2+ = 6+) and two N³⁻ ions (2 × 3− = 6−).",
+        "Writes Mg₃N₂ in the simplest whole-number ratio and states that the total charge is zero.",
       ],
       check: {
-        accepted: ["Al₂O₃", "Al2O3"],
+        accepted: ["Mg₃N₂", "Mg3N2"],
       },
     },
     {
@@ -385,6 +385,48 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
         "Explains that fixed ions cannot carry a current even though they are charged.",
         "Explains that melting releases the ions and makes them mobile.",
         "Links mobile ions to conduction, rather than saying that electrons are freed.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Explain why a crystal of sodium chloride has a high melting point and why it is brittle when struck. Refer to the lattice and the charges in your answer.",
+      modelAnswer:
+        "Sodium chloride is a giant ionic lattice of Na⁺ and Cl⁻ ions. Each ion is attracted to several ions of opposite charge in every direction, so melting requires enough energy to overcome many strong electrostatic attractions throughout the lattice; that is why the melting point is high. When the crystal is struck, layers of ions can shift. If the shift brings ions of the same charge opposite one another, the electrostatic repulsion pushes the layers apart and the crystal cleaves. The brittleness is therefore a consequence of the ordered arrangement of charges, not of weak bonds.",
+      marking: [
+        "Describes the giant lattice and the many electrostatic attractions in all directions.",
+        "Links the high melting point to overcoming many strong attractions, not to breaking a few bonds.",
+        "Explains that a shift can bring like charges together.",
+        "Links the resulting repulsion to cleavage and brittleness.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Compare sodium chloride with carbon dioxide. Name the particles in each substance, compare their melting or boiling behaviour, and explain which one conducts electricity when molten or dissolved and why.",
+      modelAnswer:
+        "Sodium chloride is a giant ionic lattice of Na⁺ and Cl⁻ ions. Its particles are ions held by strong electrostatic attractions in all directions, so it has a high melting point. Solid sodium chloride does not conduct because the ions are fixed, but molten or dissolved sodium chloride conducts because the ions become mobile charge carriers. Carbon dioxide is a simple molecular substance made of discrete CO₂ molecules. The forces between molecules are weak, so CO₂ has a low sublimation point; the covalent bonds inside each molecule are not broken during boiling. Pure carbon dioxide does not conduct because it has no free ions or delocalised electrons. The key difference is a lattice of mobile ions versus discrete molecules with no mobile charge carriers.",
+      marking: [
+        "Names ions in sodium chloride and molecules in carbon dioxide.",
+        "Contrasts the strong lattice attractions with the weak intermolecular forces.",
+        "Explains that molten or dissolved sodium chloride conducts because its ions are mobile.",
+        "Explains that carbon dioxide does not conduct because it has no free ions or delocalised electrons.",
+      ],
+    },
+    {
+      id: "a6",
+      kind: "constructed-response",
+      prompt:
+        "Magnesium has the electron configuration 2,8,2 and oxygen has 2,6. State the ion each forms, explain the electron transfer, and give the charge on each ion.",
+      modelAnswer:
+        "Magnesium loses its two outer electrons to reach the stable configuration 2,8, so it forms Mg²⁺. Oxygen needs two electrons to complete its outer shell of six, so it gains two electrons and forms O²⁻. The two electrons lost by magnesium are the two gained by oxygen, so the charges balance: one Mg²⁺ for each O²⁻. The ions are held together by electrostatic attraction in the ionic lattice.",
+      marking: [
+        "States that magnesium loses two electrons and forms Mg²⁺.",
+        "States that oxygen gains two electrons and forms O²⁻.",
+        "Explains the transfer in terms of achieving a stable outer shell.",
+        "Gives the charges and shows that 2+ and 2− balance.",
       ],
     },
   ],

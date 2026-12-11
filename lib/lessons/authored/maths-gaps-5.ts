@@ -36,16 +36,18 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
     check: [
       {
         id: "d1",
-        question: "What is the set of points at a fixed distance from a single point?",
+        question:
+          "A rectangular garden is 8 m long and 5 m wide. What is its area, and what is its perimeter?",
         answer:
-          "A circle centred on that point, with the fixed distance as its radius.",
+          "Area = 8 × 5 = 40 m². Perimeter = 2(8 + 5) = 26 m.",
         targets: ["area-perimeter"],
       },
       {
         id: "d2",
-        question: "What is the angle bisector of an angle?",
+        question:
+          "Two straight lines cross. One of the four angles is 40°. What are the other three angles, and why?",
         answer:
-          "The line that divides the angle into two equal angles; every point on it is equidistant from the two arms.",
+          "The vertically opposite angle is 40°. The other two are 140° each, because angles on a straight line add to 180°.",
         targets: ["angles-lines"],
       },
     ],
@@ -106,6 +108,16 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       notation: "5 m from a wall: two parallel lines; 3 m from a tap: a circle; solution = intersections",
       caption:
         "The circle may meet each parallel line twice, once or not at all. The number of intersections is part of the answer.",
+    },
+    {
+      id: "r4",
+      kind: "maths.expression",
+      body:
+        "A compass-and-straight-edge construction is a sequence of equal-distance steps, not a measured guess. The sequence below builds the perpendicular bisector of AB.",
+      notation:
+        "1. Open the compass to more than half of AB.\n2. With the point on A, draw an arc above and below AB.\n3. With the same radius and the point on B, draw arcs cutting the first pair at X and Y.\n4. Draw the straight line through X and Y.\n5. Check: XA = XB and YA = YB; the line meets AB at its midpoint at 90°.",
+      caption:
+        "The equal radius is what guarantees XA = XB and YA = YB. The straight edge only joins the two intersections; it does not measure. A learner who cannot draw with a compass can follow the same equal-distance argument from the written sequence.",
     },
   ],
   workedExamples: [
@@ -226,25 +238,27 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "What is the name of the locus of points equidistant from two fixed points?",
-      modelAnswer: "perpendicular bisector",
+        "A point is exactly 6 cm from a fixed point P. Describe its locus and state whether the point 3 cm from P is included.",
+      modelAnswer:
+        "A circle of radius 6 cm centred on P. The point 3 cm from P is not included, because it is not exactly 6 cm away.",
       marking: [
-        "Names the line that crosses the segment at its midpoint at a right angle.",
-        "Recognises that every point on it is the same distance from both endpoints.",
+        "Names a circle centred on P.",
+        "Uses radius 6 cm and distinguishes exactly from within.",
+        "Rejects the 3 cm point because it does not satisfy the equality.",
       ],
-      check: { accepted: ["perpendicular bisector", "the perpendicular bisector"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "What is the name of the locus of points equidistant from the two arms of an angle?",
-      modelAnswer: "angle bisector",
+        "A point is equidistant from two intersecting lines. How many locus lines are there, and what are they called?",
+      modelAnswer:
+        "Two angle bisectors: one for each pair of vertically opposite angles formed by the lines.",
       marking: [
-        "Names the line that divides the angle into two equal parts.",
-        "Connects it to equal perpendicular distances from the arms.",
+        "States that there are two locus lines.",
+        "Names them as angle bisectors.",
+        "Connects each bisector to equal perpendicular distances from the two lines.",
       ],
-      check: { accepted: ["angle bisector", "the angle bisector", "bisector"] },
     },
     {
       id: "a3",
@@ -257,6 +271,33 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
         "Explains the equal distances using the midpoint and right triangles.",
         "Describes the equal-radius arcs from both endpoints.",
         "Connects the two arc intersections to the perpendicular bisector.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "A point must be within 3 m of a straight wall and within 4 m of a post. Describe the region and name both boundary loci.",
+      modelAnswer:
+        "The wall condition gives the strip within 3 m of the wall, bounded by two parallel lines. The post condition gives the disc of radius 4 m around the post, bounded by a circle. The region is the overlap of the strip and the disc. Its boundary is the parts of the two parallel lines that lie inside the disc, together with the circle arc that lies inside the strip.",
+      marking: [
+        "Names the two parallel lines for the wall condition.",
+        "Names the circle of radius 4 m as the boundary of the post condition.",
+        "Intersects the strip with the disc and describes which boundary pieces remain.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Describe, step by step, how to construct the angle bisector of ∠ABC with compasses and a straight edge. Explain why the same radius must be used from D and E, and why the ray BF bisects the angle.",
+      modelAnswer:
+        "Step 1: place the compass point at B and draw an arc that cuts BA at D and BC at E. Step 2: with the compass point at D, draw an arc inside the angle; with the same radius and the compass point at E, draw a second arc that cuts the first at F. Step 3: draw the ray BF. The same radius from D and E makes DF = EF, while BD = BE because they are radii of the first arc. Triangles BDF and BEF therefore have three pairs of equal sides, so they are congruent and the angles at B are equal. BF is the angle bisector. Every point on BF is equidistant from the two arms of the angle.",
+      marking: [
+        "Draws an arc from B cutting both arms at D and E.",
+        "Draws equal-radius arcs from D and E intersecting at F.",
+        "Draws BF and states that it is the bisector.",
+        "Explains congruence or equal distances to justify why the angles are equal.",
       ],
     },
   ],
@@ -347,9 +388,10 @@ export const MATHS_BEARINGS = defineGapLesson({
       },
       {
         id: "d2",
-        question: "What does a three-figure bearing measure?",
+        question:
+          "In a triangle, two sides are 8 cm and 5 cm and the angle between them is 60°. Which rule finds the third side, and why?",
         answer:
-          "The clockwise angle from north, written with three digits so 45° is 045°.",
+          "The cosine rule: c² = a² + b² − 2ab cos C, because two sides and the included angle are known.",
         targets: ["trig-rule"],
       },
     ],
@@ -410,6 +452,34 @@ export const MATHS_BEARINGS = defineGapLesson({
       notation: "c² = a² + b² − 2ab cos C",
       caption:
         "For sides 8 km and 5 km with an included angle of 60°, c² = 64 + 25 − 40 = 49, so the distance is 7 km.",
+    },
+    {
+      id: "r4",
+      kind: "maths.expression",
+      body:
+        "Measuring a bearing is a physical sequence. The north line is the reference, and the protractor is placed so that its zero is on north.",
+      notation:
+        "1. Draw a vertical north line through the point.\n2. Place the protractor centre on the point, with 0° on the north line.\n3. Read clockwise from north.\n4. Write the angle with three digits, between 000° and 360°.",
+      caption:
+        "If the measured angle is 45°, the bearing is written 045°. A protractor read anticlockwise gives the wrong direction even when the number looks plausible.",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "east",
+          yLabel: "north",
+          xMin: 0,
+          xMax: 6,
+          yMin: 0,
+          yMax: 6,
+          points: [
+            { x: 0, y: 0 },
+            { x: 2.87, y: 4.1 },
+          ],
+          line: { gradient: 1.428, intercept: 0 },
+        },
+        caption:
+          "A is at the origin and B is the point 5 km away on a bearing of 035°. The ray from A to B makes 35° with the north axis, turning clockwise toward east. The plotted point is approximately (2.87 east, 4.10 north); the positive ray is the bearing direction, not the whole infinite line.",
+      },
     },
   ],
   workedExamples: [
@@ -521,6 +591,19 @@ export const MATHS_BEARINGS = defineGapLesson({
           "Both are measured from the same north line, so the angle between them is 120° − 40° = 80°.",
       },
     },
+    {
+      id: "p4",
+      prompt:
+        "On paper, draw a point A and a north line through it. Draw a ray 35° clockwise from north and measure the angle with a protractor. Write the bearing.",
+      hint: "Place the protractor centre on A and its 0° mark on the north line, then read clockwise.",
+      answer:
+        "The ray is 35° clockwise from north, so the bearing is 035°. The leading zero keeps the three-digit bearing format.",
+      feedback: {
+        correct: "You measured from north, clockwise, and wrote three digits.",
+        incorrect:
+          "The angle is 35°, but a bearing is written 035° to show that it is measured clockwise from north. Starting from the horizontal would give a different direction.",
+      },
+    },
   ],
   assessment: [
     {
@@ -532,19 +615,19 @@ export const MATHS_BEARINGS = defineGapLesson({
         "Measures clockwise from north.",
         "Writes the angle with three digits.",
       ],
-      check: { accepted: ["045", "045°", "45°", "45"] },
+      check: { accepted: ["045", "045°"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A ship sails from A to B on a bearing of 060°. What is the bearing from B to A?",
-      modelAnswer: "240°",
+        "A ship sails from A to B on a bearing of 130°. What is the bearing from B to A?",
+      modelAnswer: "310°",
       marking: [
         "Adds 180° for the reverse direction.",
         "Keeps the result in the range 000° to 360°.",
       ],
-      check: { accepted: ["240", "240°"] },
+      check: { accepted: ["310", "310°"] },
     },
     {
       id: "a3",
@@ -559,6 +642,19 @@ export const MATHS_BEARINGS = defineGapLesson({
         "Converts the result back using the north line and clockwise direction.",
       ],
     },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "Two boats leave the same port. One travels 10 km on a bearing of 040° and the other 7 km on a bearing of 100°. Find the distance between them.",
+      modelAnswer:
+        "The included angle is 100° − 40° = 60°. c² = 10² + 7² − 2(10)(7) cos 60° = 100 + 49 − 70 = 79, so c = √79 ≈ 8.89 km.",
+      marking: [
+        "Uses the difference of the bearings as the included angle.",
+        "Applies the cosine rule with sides 10 and 7 and angle 60°.",
+        "Gives the positive square root, about 8.89 km.",
+      ],
+    },
   ],
   transfer: [
     {
@@ -568,11 +664,11 @@ export const MATHS_BEARINGS = defineGapLesson({
       whyItTransfers:
         "The lesson uses a simple two-bearing triangle. The lifeboat problem asks for both a distance and a return bearing, so the learner must use the cosine rule and then convert an interior angle back to a compass direction.",
       answer:
-        "The included angle is 110° − 50° = 60°. The distance squared is 12² + 9² − 2 × 12 × 9 × cos 60° = 144 + 81 − 108 = 117, so the distance is √117 ≈ 10.8 km. To find the bearing from the first boat to the second, use the sine rule for the angle at the first boat: sin θ / 9 = sin 60° / 10.8, so θ ≈ 46°. The second boat lies to the left of the first boat's outbound direction, so the bearing is approximately 110° − 46° = 064°.",
+        "The included angle is 110° − 50° = 60°. The distance squared is 12² + 9² − 2 × 12 × 9 × cos 60° = 144 + 81 − 108 = 117, so the distance is √117 ≈ 10.8 km. To find the bearing from the first boat to the second, use the sine rule for the angle at the first boat: sin θ / 9 = sin 60° / 10.8, so θ ≈ 46°. The first boat's direction back to the harbour is the reverse of 110°, which is 290°. The second boat lies 46° clockwise from that return direction, so the bearing is 290° + 46° = 336°, not 110° − 46°. A sketch with north lines at both boats confirms that the second boat is west of north from the first.",
       marking: [
         "Uses the difference of bearings as the included angle.",
         "Applies the cosine rule and gets about 10.8 km.",
-        "Uses the sine rule and converts the interior angle back to a three-digit bearing.",
+        "Uses the sine rule, then adds the angle to the reverse bearing 290° to get about 336°.",
       ],
     },
   ],
@@ -689,7 +785,28 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
         "Direct proportion has a constant ratio and a graph through the origin. The gradient is the constant of proportionality.",
       notation: "y = kx; y/x = k",
       caption:
-        "For y = 6 when x = 4, k = 1.5. The point (10, 15) lies on the same line because 15/10 = 1.5.",
+        "For y = 6 when x = 4, k = 1.5. The point (10, 15) lies on the same line because 15/10 = 1.5. The plotted points are (0, 0), (2, 3), (4, 6), (6, 9) and (10, 15).",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "x",
+          yLabel: "y",
+          xMin: 0,
+          xMax: 10,
+          yMin: 0,
+          yMax: 16,
+          points: [
+            { x: 0, y: 0 },
+            { x: 2, y: 3 },
+            { x: 4, y: 6 },
+            { x: 6, y: 9 },
+            { x: 10, y: 15 },
+          ],
+          line: { gradient: 1.5, intercept: 0 },
+        },
+        caption:
+          "A straight line through the origin. Every plotted point has y/x = 1.5, so doubling x doubles y. The line would not pass through the origin if the relationship had a fixed starting cost.",
+      },
     },
     {
       id: "r2",
@@ -698,7 +815,29 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
         "Inverse proportion has a constant product. The graph is a hyperbola and neither axis is reached.",
       notation: "y = k/x; xy = k",
       caption:
-        "For y = 6 when x = 4, k = 24. When x = 8, y = 3, and 8 × 3 = 24.",
+        "For y = 6 when x = 4, k = 24. When x = 8, y = 3, and 8 × 3 = 24. The plotted points are (1, 24), (2, 12), (3, 8), (4, 6), (6, 4), (8, 3) and (12, 2).",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "x",
+          yLabel: "y",
+          xMin: 0,
+          xMax: 12,
+          yMin: 0,
+          yMax: 25,
+          points: [
+            { x: 1, y: 24 },
+            { x: 2, y: 12 },
+            { x: 3, y: 8 },
+            { x: 4, y: 6 },
+            { x: 6, y: 4 },
+            { x: 8, y: 3 },
+            { x: 12, y: 2 },
+          ],
+        },
+        caption:
+          "The points curve toward both axes but never reach either: as x grows, y shrinks, and the product xy stays 24. A straight decreasing line would eventually cross an axis and would not have a constant product.",
+      },
     },
     {
       id: "r3",
@@ -826,25 +965,25 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "y is directly proportional to x and y = 6 when x = 4. What is the constant of proportionality?",
-      modelAnswer: "1.5",
+        "y is directly proportional to x and y = 8 when x = 5. What is the constant of proportionality?",
+      modelAnswer: "1.6",
       marking: [
         "Uses k = y/x.",
-        "Divides 6 by 4 to get 1.5.",
+        "Divides 8 by 5 to get 1.6.",
       ],
-      check: { accepted: ["1.5", "3/2", "1.5"] },
+      check: { accepted: ["1.6", "8/5"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "y is inversely proportional to x and y = 6 when x = 4. What is y when x = 8?",
-      modelAnswer: "3",
+        "y is inversely proportional to x and y = 10 when x = 3. What is y when x = 5?",
+      modelAnswer: "6",
       marking: [
-        "Finds the constant product 24.",
-        "Divides 24 by 8 to get 3.",
+        "Finds the constant product 30.",
+        "Divides 30 by 5 to get 6.",
       ],
-      check: { accepted: ["3", "three"] },
+      check: { accepted: ["6", "six"] },
     },
     {
       id: "a3",

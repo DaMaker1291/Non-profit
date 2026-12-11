@@ -268,12 +268,12 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
         "A list has 1,024 items and is sorted. Explain how many comparisons a binary search needs in the worst case, and why.",
       hint: "How many times can you halve 1,024 before one item remains?",
       answer:
-        "Ten comparisons, because halving 1,024 ten times leaves one item, and two to the tenth power is 1,024.",
+        "Eleven comparisons in the worst case. Ten halvings reduce 1,024 items to one item, but that final item still needs a comparison. The count is the smallest k with 2^k ≥ 1,025, which is 11. The growth class is O(log n).",
       feedback: {
         correct:
-          "You connected the number of halvings to the power of two rather than guessing a fraction of the list.",
+          "You counted the halvings and included the final comparison on the one remaining item.",
         incorrect:
-          "The answer is not half the list. Each comparison removes half of what remains, so the count is the number of halvings, not the size of the list.",
+          "Ten halvings leave one item, but the search still has to compare that item. The worst case is 11 comparisons, not 10, and not half the list.",
       },
     },
     {
@@ -297,20 +297,51 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
       id: "a1",
       kind: "code",
       prompt:
-        "Write a function contains(items, target) that returns True when target is in the sorted list items and False otherwise. Use binary search, and include the case where the list is empty.",
+        "Write a function find_index(items, target) that returns the index of target in the sorted list, or -1 when it is absent. Use binary search, and include the empty-list case. The program should print 3, then -1, then 0 for the three calls shown.",
       modelAnswer:
-        "def contains(items, target):\n    low = 0\n    high = len(items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return True\n        if items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return False\n\nAn empty list gives high = -1, so the loop does not run and the function returns False.",
+        `def find_index(items, target):
+    low = 0
+    high = len(items) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if items[mid] == target:
+            return mid
+        if items[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+print(find_index([1, 3, 5, 7], 7))
+print(find_index([], 1))
+print(find_index([1, 3, 5, 7], 1))`,
       marking: [
         "Uses low and high bounds and a loop that includes the case low equals high.",
+        "Returns the middle index when the target is found, not True.",
         "Moves the correct bound past the middle so the range shrinks.",
-        "Returns False after the loop and handles the empty list without an index error.",
+        "Returns -1 after the loop and handles the empty list without an index error.",
       ],
       code: {
         starterCode:
-          "def contains(items, target):\n    low = 0\n    high = len(items) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return True\n        if items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return False\n\nprint(contains([1, 3, 5, 7], 7))\nprint(contains([], 1))\nprint(contains([1, 3, 5, 7], 1))",
+          `def find_index(items, target):
+    low = 0
+    high = len(items) - 1
+    while low < high:
+        mid = (low + high) // 2
+        if items[mid] == target:
+            return True
+        if items[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return False
+
+print(find_index([1, 3, 5, 7], 7))
+print(find_index([], 1))
+print(find_index([1, 3, 5, 7], 1))`,
         tests: [{
-          name: "finds both ends of a sorted list and refuses an empty list",
-          expectedStdout: "True\nFalse\nTrue",
+          name: "returns the index or -1 and handles an empty list",
+          expectedStdout: "3\n-1\n0",
         }],
       },
     },
@@ -350,6 +381,20 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
         "Identifies that low < high excludes the case where low equals high and one item remains.",
         "Explains that the final item is never compared, so a present target can be reported absent.",
         "Gives while low <= high and high = mid - 1 as the repair, with the range still shrinking.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "Trace binary search for target 23 in the sorted list [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]. Record low, high, mid and the value at mid at each step. Then trace target 20 and state how many comparisons are made before the function reports it absent.",
+      modelAnswer:
+        "For 23: low 0, high 9, mid 4, value 16, so low becomes 5. Then low 5, high 9, mid 7, value 56, so high becomes 6. Then low 5, high 6, mid 5, value 23, found after 3 comparisons. For 20: the same first two steps (16 then 56), then low 5, high 6, mid 5, value 23, which is too large, so high becomes 4. Now low 5 is greater than high 4, so the loop ends and the function reports absent after 3 comparisons.",
+      marking: [
+        "Records low, high and mid for every step, not only the final index.",
+        "Updates low to mid + 1 when the middle value is too small and high to mid - 1 when it is too large.",
+        "Finds 23 at index 5 after 3 comparisons.",
+        "Traces 20 to an empty range and states that it is absent after 3 comparisons.",
       ],
     },
   ],

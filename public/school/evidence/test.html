@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#126b68">
+  <meta name="description" content="A short pre or post test for an OpenMind School lesson. Local, offline and separate from the lesson.">
+  <title>Pre or post test · OpenMind School</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="../lesson.css">
+  <link rel="stylesheet" href="../school.css">
+  <link rel="stylesheet" href="./evidence.css">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(window.localStorage.getItem("openmind:school:reader:v1") || "null");
+        var r = document.documentElement;
+        if (p && typeof p.size === "number" && p.size > 0) r.setAttribute("data-reader-size", String(Math.min(2, p.size)));
+        if (p && p.easy) r.setAttribute("data-reader-easy", "on");
+        if (p && p.oneIdea) r.setAttribute("data-one-idea", "on");
+      } catch (e) { /* the defaults are readable */ }
+    })();
+  </script>
+</head>
+<body class="evidence-page">
+  <a class="skip-link" href="#test-main" data-i18n="evidence.testSkip">Skip to the test</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../">OpenMind School <small data-i18n="evidence.brandSmall">Evidence · local only</small></a>
+      <div class="header-actions">
+        <a class="btn secondary small" href="../" data-i18n="evidence.allLessons">All lessons</a>
+        <a class="btn secondary small" href="./report.html" data-i18n="evidence.reportLink">Learning gain report</a>
+      </div>
+    </div>
+  </header>
+  <main class="page evidence-page-main" id="test-main" tabindex="-1">
+    <section class="reader-tools" id="reader-tools" aria-label="Reading tools"></section>
+    <p class="eyebrow" id="test-eyebrow" data-i18n="evidence.testEyebrow">Before the lesson</p>
+    <h1 id="test-title" data-i18n="evidence.testTitle">Pre test</h1>
+    <p class="lead" id="test-intro" data-i18n="evidence.testIntro">A short test before the lesson. It uses different numbers from the lesson.</p>
+    <p class="small muted" id="test-learner" hidden></p>
+    <div class="card soft evidence-note" id="test-note" role="note" hidden></div>
+    <div id="test-body">
+      <div class="card soft"><p class="eyebrow" data-i18n="lesson.loadingEyebrow">Loading</p><p data-i18n="evidence.loadingTest">Reading the local test.</p></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p data-i18n="evidence.testFooter">No account. No tracking. The answers stay on this phone. A teacher can print the class report.</p>
+    </div>
+  </footer>
+  <script src="../content/en.js" defer></script>
+  <script src="../school-i18n.js" defer></script>
+  <script src="../school-a11y.js" defer></script>
+  <script src="../school-class.js" defer></script>
+  <script src="../school-evidence.js" defer></script>
+  <script src="./tests.js" defer></script>
+  <script src="./test.js" defer></script>
+</body>
+</html>

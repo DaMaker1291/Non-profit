@@ -1,0 +1,608 @@
+{
+  "group": "physics-1",
+  "reviewer": "OpenMind content audit (AI-assisted, fresh re-audit)",
+  "method": "Full current dossiers read after remediation; all prior hard failures checked against the current text; arithmetic, units, graph readings and assessment independence recomputed; simulated first-time learner walkthrough. No teacher review, learner trial or learning outcome claimed.",
+  "lessons": [
+    {
+      "conceptId": "forces-basics",
+      "subject": "physics",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner beginning forces who can read a simple diagram and use a formula.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 6.0 − 2.0 = 4.0 N, 4.0/2.0 = 2.0 m/s², 0.50 × 9.8 = 4.9 N and 6.0/2.0 = 3.0 m/s² in the unit caption; no error found.",
+        "objectives": "Three measurable objectives: draw/read a free-body diagram, explain balanced forces at constant velocity, and calculate a resultant and F = ma with units.",
+        "prerequisites": "Declares no concept ids. d1 and d2 now check prior vocabulary (what a force measures, what mass means), and each answer gives a route to the first explanation if the learner cannot answer; a genuine bridge, though the vocabulary is not a named lesson.",
+        "explanation": "The book-on-a-table hook and 'forces explain changes in motion, not motion itself' build the idea before the vocabulary; free-body diagrams, the resultant, F = ma, weight and terminal velocity are then developed in order.",
+        "depth": "Covers contact and non-contact forces, interaction pairs, free-body diagrams, balanced forces, F = ma, weight, units and terminal velocity; strong for the stage.",
+        "workedExamples": "w1 subtracts friction before dividing by mass; w2 derives weight and then acceleration. Every move has a physical reason and the units are kept visible.",
+        "guidedPractice": "p1 finds a resultant, p2 uses steady speed to infer zero resultant, p3 uses a = F/m; hints move one step and feedback names the exact error.",
+        "independentPractice": "a1 explains terminal velocity, a2 calculates acceleration, a3 explains why a bare force value is incomplete, and a4 labels a free-body diagram. The set is varied, though a2 is still close to w1's procedure.",
+        "feedback": "Specific and corrective: 'Adding the two forces would only be right if they pointed the same way. Here they oppose each other.'",
+        "misconceptions": "m1 balanced-means-rest, m2 motion-needs-a-force, m3 mass/weight; each gives the belief, why it fails, the correction and a contrast pair.",
+        "assessmentAlignment": "a4 now assesses objective 1's diagram, a1 assesses objective 2, a2 assesses objective 3, and a3 tests the unit requirement. Every objective has scored evidence.",
+        "transfer": "t1 applies resultant-force reasoning to a water surface in an accelerating train; a genuine unfamiliar context with correct physics.",
+        "retrieval": "Three spaced items (next-day, week-later, month-later) cover constant speed, F = ma and a ball at the top of its flight.",
+        "stageAppropriateness": "The book, trolley and skydiver contexts fit KS3-GCSE; the train transfer is an extension, not the core.",
+        "accessibility": "Declares screen-reader, colour-vision, dyslexia and motor alternatives, and the free-body diagram is described as a list of forces. No assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, diagnostic answers, worked answers and misconceptions are usable, and the generated teacher guide supplies a lesson sequence and group tasks. No classroom test is recorded.",
+        "offline": "Core teaching, practice and assessment are local text; no video, external site or model is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The free-body diagram and terminal-velocity explanation make the central distinction concrete.",
+        "The new a4 diagram item closes the gap between the first objective and the scored assessment."
+      ],
+      "defects": [
+        "The prerequisite vocabulary is not a named lesson, so the bridge depends on the lesson's own first explanation.",
+        "No assistive-technology test, learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the book and trolley examples, can explain why balanced forces do not mean rest, and now labels the four forces in a4. The only residual loss is that the prior-vocabulary check points back into the lesson rather than to a separate prerequisite lesson.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "motion-graphs",
+      "subject": "physics",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner who can read coordinates and calculate a gradient, meeting the declared forces and straight-line checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 8/4 = 2 m/s, 6/3 = 2 m/s, 14/10 = 1.4 m/s, 8/4 = 2 m/s², 16 + 48 = 64 m, 12 × 4 = 48 m, ½ × 6 × 12 = 36 m, total 84 m; a5 gives +12 − 12 = 0 m displacement and 24 m distance. All correct.",
+        "objectives": "Three measurable objectives: read distance–time gradient and distinguish instantaneous from average speed, read velocity–time gradient and area including negative values, and explain both flat-line meanings.",
+        "prerequisites": "Declares forces-basics and straight-lines; d1 checks gradient and d2 checks average speed, both true prerequisites with the relevant lessons named.",
+        "explanation": "Axes-first reading separates the two graph types; gradient, area, signed displacement and average speed are developed from that distinction.",
+        "depth": "Covers gradient as speed/acceleration, area as displacement, signed velocity, average speed versus average velocity and the straight-line model's assumptions.",
+        "workedExamples": "w1 separates three stages and calculates total distance, displacement and average speed; w2 uses a triangle and rectangle and explains each area.",
+        "guidedPractice": "g1-g3 cover distance–time stages, braking and a three-stage velocity–time graph; feedback names ignoring the stop or the flat stage.",
+        "independentPractice": "a1-a6 include a train, a triangular area, a lap, a plotted line, a signed-area item and a flat-line comparison. The set is varied, though a4 remains a plotting task close to the guided graph work.",
+        "feedback": "Specific: 'If you averaged the two moving speeds and ignored the stop, you would overstate the average. The average uses the whole 8 s.'",
+        "misconceptions": "m1 height-is-speed, m2 flat-velocity-means-stopped, m3 negative-acceleration-means-slowing; each explains the sign and the contrast.",
+        "assessmentAlignment": "a1-a5 test gradient, area, average speed and signed displacement; a6 now directly assesses objective 3's two flat-line meanings, and a2 no longer accepts a bare '36'.",
+        "transfer": "t1 applies graph reading to a ball thrown vertically; gradient, axis crossing and signed areas are interpreted correctly.",
+        "retrieval": "Three spaced items cover distance–time gradient, a velocity–time calculation and the two flat-line meanings.",
+        "stageAppropriateness": "Bus, walker and cyclist contexts fit KS3-GCSE; signed area and average velocity are appropriately stretchy.",
+        "accessibility": "Graphs are described as ordered stages and calculations are written in words; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives, answers and misconceptions are usable, and the generated teacher guide supplies a sequence and group tasks. No classroom test is recorded.",
+        "offline": "All teaching and assessment are local; no external model or video is required."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The axes-first explanation prevents confusion between the two graph types.",
+        "a6 now makes the flat-line distinction a scored objective rather than a misconception-only idea."
+      ],
+      "defects": [
+        "a4 remains a plotting task close to the guided graph work.",
+        "No assistive-technology test, learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the bus story and the two-stage cyclist example, and a6 now asks them to explain both flat lines. The only residual weakness is that a4 still asks for a graph the guided practice already modelled.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "newton-laws",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who can find a resultant force and read a velocity–time gradient, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 3,000 − 400 = 2,600 N, 2,600/800 = 3.25 m/s², 8 × 9.8 = 78.4 N and 5 × 9.8 = 49 N. The rocket transfer now says thrust gives a resultant and the second law explains the acceleration; the first law applies only when thrust and drag balance. Correct.",
+        "objectives": "Three measurable objectives: use F = ma, distinguish mass from weight and calculate W = mg, and identify third-law pairs acting on different bodies.",
+        "prerequisites": "Declares forces-basics and motion-graphs; d1 checks resultant force and d2 checks velocity–time gradient, with the prerequisite lessons named.",
+        "explanation": "The three laws are separated clearly: no resultant means no change in velocity, F = ma uses the resultant, and third-law pairs act on different bodies.",
+        "depth": "Covers all three laws, resultant force, mass/weight, field strength and the different-body condition; strong for KS4.",
+        "workedExamples": "w1 subtracts resistance before applying F = ma; w2 derives weight and keeps mass unchanged on the Moon, with a reason for every move.",
+        "guidedPractice": "p1 F = ma, p2 W = mg, p3 identifies the book–Earth pair; hints and feedback are specific.",
+        "independentPractice": "a1 uses an 800 kg car and a new resultant, a2 uses an 8 kg mass, a3 explains mass/weight and third-law cancellation, and a4 uses a swimmer's push on the water. The set is independent, though a1 is still a structured calculation close to w1.",
+        "feedback": "Specific: 'The acceleration is 6/2 = 3 m/s², not 12 m/s². Dividing by mass is the correct rearrangement.'",
+        "misconceptions": "m1 constant velocity needs a forward force and m2 third-law forces cancel; both name the wrong belief, why it fails and the different-body correction.",
+        "assessmentAlignment": "a1 assesses F = ma, a2 assesses W = mg, a3 assesses mass/weight and third-law reasoning, and a4 assesses a third-law pair on a new pair of bodies. All objectives are scored and the units are required.",
+        "transfer": "t1 now correctly combines the third-law pair, the resultant on the rocket and the second law, and explains why decreasing mass raises acceleration.",
+        "retrieval": "Three spaced items cover F = ma, mass versus weight and why third-law pairs do not cancel.",
+        "stageAppropriateness": "Car, trolley, book, swimmer and rocket contexts fit KS4; the Earth pair is appropriately demanding.",
+        "accessibility": "Declares screen-reader, motor and dyslexia alternatives; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives and answers are usable, and the generated teacher guide supplies a sequence and group tasks. No classroom test is recorded.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Subject accuracy: transfer t1 wrongly attributed continued acceleration under thrust to the first law.",
+          "resolved": true,
+          "evidence": "The current t1 says the thrust gives a resultant force and the second law explains the acceleration; the first law applies only if thrust and drag balance."
+        },
+        {
+          "failure": "Assessment independence: a1 and a2 repeated w1 and w2 exactly.",
+          "resolved": true,
+          "evidence": "a1 now uses an 800 kg car, 3,000 N and 400 N; a2 uses 8 kg. Neither repeats the worked-example numbers."
+        },
+        {
+          "failure": "Assessment alignment: bare '3' and '49' were accepted although units were required.",
+          "resolved": true,
+          "evidence": "a1 accepts only 3.25 m/s² forms and a2 accepts only 78.4 N forms; the unit is part of the marked response."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The three laws are kept distinct, especially the different-body condition for third-law pairs.",
+        "The new a4 uses a different third-law pair from p3, so recall of the book example is not enough."
+      ],
+      "defects": [
+        "No assistive-technology test, learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the three-law structure and the car and swimmer examples. The assessment now asks for new values and a new third-law pair, so a learner cannot pass by recalling w1 or p3.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "momentum",
+      "subject": "physics",
+      "stage": 3,
+      "intendedLearner": "A KS4 learner who can use F = ma and has met Newton's laws, meeting the declared check.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 3 × 4 = 12 kg m/s, 12/5 = 2.4 m/s, 0.4 × 6 = 2.4 kg m/s, 2.4/0.05 = 48 N, 0.10 × 2.0 = 0.20 and 0.20 = 0.10 × (−0.40) + 0.30v gives v = +0.80 m/s. All correct.",
+        "objectives": "Three measurable objectives: calculate p = mv with its unit, conserve momentum in a join-together collision, and use FΔt = Δp to explain airbags.",
+        "prerequisites": "Declares newton-laws; d1 checks F = ma and d2 now checks the effect of a resultant force, a true prerequisite rather than the lesson's own conservation target.",
+        "explanation": "Momentum as a vector, conservation for a system and impulse as force times time are built in that order, with the sign convention stated.",
+        "depth": "Covers vector momentum, join-together collisions, impulse, airbags and the no-external-resultant assumption; good for KS4.",
+        "workedExamples": "w1 keeps the before/after bookkeeping visible; w2 derives the negative momentum change and the 200 N stopping force with each move explained.",
+        "guidedPractice": "p1 calculates p, p2 conserves momentum, p3 explains the time–force trade-off; hints and feedback are specific.",
+        "independentPractice": "a1 uses a 3 kg trolley and a 2 kg stationary trolley, a2 uses a 0.4 kg ball stopped in 0.05 s, a4 is a separation collision, and a3 is conceptual. The calculation set is independent, though a1 still follows the join-together structure of w1.",
+        "feedback": "Specific: 'The total momentum is 12 kg m/s and the combined mass is 4 kg, so v = 3 m/s, not 4 m/s.'",
+        "misconceptions": "m1 momentum conserved for each object and m2 airbag reduces momentum change; each explains why the belief fails and gives the correct system/impulse reasoning.",
+        "assessmentAlignment": "a1 assesses conservation, a2 assesses impulse, a4 assesses a separation collision with direction, and a3 assesses the two concepts together. Units are required in the marked answers.",
+        "transfer": "t1 uses a rifle recoil with opposite signs and a stated assumption, a genuine transfer from a join-together collision to an explosion.",
+        "retrieval": "Three spaced items cover p = mv, conservation and the time–force relationship.",
+        "stageAppropriateness": "Trolley, ball and airbag contexts fit KS4; the rifle recoil is an appropriate extension.",
+        "accessibility": "Declares screen-reader, motor and dyslexia alternatives; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives and answers are usable, and the generated teacher guide supplies a sequence and group tasks. No classroom test is recorded.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment independence: a1 and a2 repeated w1 and w2 exactly.",
+          "resolved": true,
+          "evidence": "a1 uses 3 kg at 4 m/s into 2 kg, and a2 uses 0.4 kg at 6 m/s stopped in 0.05 s; neither repeats the worked-example values."
+        },
+        {
+          "failure": "Assessment alignment: bare '2' and '200' were accepted for a velocity and a force.",
+          "resolved": true,
+          "evidence": "a1 accepts only 2.4 m/s forms and a2 only 48 N forms; the unit is part of the marked answer."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The vector sign convention is explicit and used consistently.",
+        "The new a4 adds a separation collision, so the learner cannot rely only on the join-together template."
+      ],
+      "defects": [
+        "No assistive-technology test, learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the trolley bookkeeping and the airbag explanation. The assessment now uses new masses, a new time and a separation case, so a correct answer requires the method rather than recall.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "energy-conservation",
+      "subject": "physics",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner beginning energy stores who can multiply and divide with units.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 2 × 9.8 × 1.5 = 29.4 J, 0.20 × 25/2 = 2.5 J, 0.50 × 9.8 × 1.8 = 8.82 J, v = 5.94 m/s, 60 × 9.8 × 12 = 7,056 J, v = 15.3 m/s, 0.25 × 64/2 = 8 J and 4.0 × 9.8 × 3.0 = 117.6 J. All correct.",
+        "objectives": "Three measurable objectives: name the changing store and transfer, calculate GPE and KE with units, and use conservation to explain slowing without claiming energy is destroyed.",
+        "prerequisites": "Declares multiplication and indices-intro; d1 checks decimal multiplication and d2 checks squaring, with practice routes named. These are genuine prerequisites for the formulas.",
+        "explanation": "The store-and-transfer model is built from a roller coaster, then GPE, KE and conservation are developed as one accounting idea; dissipation is explicit.",
+        "depth": "Covers kinetic, gravitational, elastic, thermal, chemical and nuclear stores, GPE, KE, conservation, dissipation and reference levels; strong for the stage.",
+        "workedExamples": "w1 and w2 derive the energy loss, set it equal to the kinetic gain and take the square root, with the closed-system assumption stated.",
+        "guidedPractice": "p1 GPE, p2 KE and p3 a lost-energy explanation; hints and feedback name the exact mistake, such as using speed instead of its square.",
+        "independentPractice": "a1 explains an up-and-down transfer, a2 calculates KE, a4 calculates GPE, and a3 explains a stationary book. Both formulas now have an independent item, though a2 and a4 remain single-step calculations.",
+        "feedback": "Specific: 'If you multiplied by 5 rather than by 25, you used the speed instead of its square.'",
+        "misconceptions": "m1 energy used up, m2 heavier always more KE and m3 stationary means no energy; each gives the belief, why it fails and a contrast.",
+        "assessmentAlignment": "a1/a3 assess store-and-transfer reasoning, a2 assesses KE, and a4 now assesses GPE; every objective has scored evidence.",
+        "transfer": "t1 follows the reservoir through the turbine and generator and accounts for thermal and sound transfers; a genuine longer-chain application.",
+        "retrieval": "Three spaced items cover the conservation statement, a GPE calculation and a bouncing ball losing height.",
+        "stageAppropriateness": "Roller coaster, book and ball contexts fit KS3-GCSE; the square relationship is appropriately demanding.",
+        "accessibility": "The roller coaster is described as stores and transfers and equations are stated in words; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives and answers are usable, and the generated teacher guide supplies a sequence and group tasks. No classroom test is recorded.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The store-and-transfer model is sustained across GPE, KE and dissipation.",
+        "The light-fast versus heavy-slow comparison is a strong misconception probe."
+      ],
+      "defects": [
+        "No assistive-technology test, learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the roller coaster and both energy calculations. The diagnostics now check the arithmetic the formulas need, and a4 asks for GPE rather than leaving it to the worked example.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "work-power",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows conservation of energy and GPE, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 2 × 9.8 = 19.6 N, 19.6 × 1.5 = 29.4 J, 29.4/0.5 = 58.8 W, 150/200 = 0.75, 5 × 9.8 = 49 N, 49 × 2.0 = 98 J, 900/6.0 = 150 W, 375/500 = 0.75, and 30 × 9.8 × 5 = 1,470 J, 147 W, 147/200 = 0.735. All correct.",
+        "objectives": "Three measurable objectives: calculate work with W = Fs, calculate power with P = W/t, and calculate efficiency with an account of the wasted energy.",
+        "prerequisites": "Declares energy-conservation; d1 checks conservation and d2 checks GPE, both true prerequisites, and the lesson is named.",
+        "explanation": "Work as force times displacement in the force's direction, power as a rate and efficiency as useful output over input are separated and connected to units.",
+        "depth": "Covers work, power, efficiency, the perpendicular-force case, P = Fv and the assumptions behind a snapshot efficiency; strong for KS4.",
+        "workedExamples": "w1 derives weight then work; w2 calculates efficiency and accounts for the 50 J; each move has a physical reason.",
+        "guidedPractice": "p1 W = Fs, p2 P = W/t, p3 efficiency; hints and feedback are specific.",
+        "independentPractice": "a1 uses a 5 kg mass lifted 2.0 m, a2 uses 900 J in 6.0 s, a4 calculates efficiency from 375 J/500 J, and a3 explains the perpendicular-force and conservation points. The calculations are independent, though each remains a single-step substitution.",
+        "feedback": "Specific: 'Work is 50 × 4 = 200 J. Dividing by distance would give a force, not work.'",
+        "misconceptions": "m1 carrying horizontally does work against gravity and m2 more power always means more work; each corrects the belief with a counterexample.",
+        "assessmentAlignment": "a1 assesses work, a2 assesses power, a4 assesses efficiency, and a3 assesses the conceptual objective. All three objectives now have scored evidence and the units are required.",
+        "transfer": "t1 combines mgh with a rate and then compares useful power with input power; the 1,470 J, 147 W and 73.5% values are correct.",
+        "retrieval": "Three spaced items cover work, power and efficiency.",
+        "stageAppropriateness": "Lifting, carrying and motor contexts fit KS4; the pump transfer is an appropriate application.",
+        "accessibility": "Declares screen-reader, motor and dyslexia alternatives; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives and answers are usable, and the generated teacher guide supplies a sequence and group tasks. No classroom test is recorded.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment independence: a1 repeated w1 and a2 was built on the same 29.4 J.",
+          "resolved": true,
+          "evidence": "a1 now uses a 5 kg mass lifted 2.0 m, a2 uses 900 J in 6.0 s, and a4 adds an independent efficiency calculation."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The distinction between work and effort is concrete and correct.",
+        "The efficiency explanation accounts for the wasted energy rather than treating it as loss."
+      ],
+      "defects": [
+        "The scored calculations are each one-step substitutions, so the independent set is not strongly multi-step.",
+        "No assistive-technology test, learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the ladder and motor examples and can distinguish work from power. The assessment now uses new values and adds an efficiency item, so the learner must choose the relationship rather than recall the worked example.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "waves-basics",
+      "subject": "physics",
+      "stage": 1,
+      "intendedLearner": "A KS3-GCSE learner beginning waves who can divide and use a formula.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 12/6 = 2 Hz, 1/2 = 0.5 s, 2 × 1.5 = 3.0 m/s, 170 × 2.0 = 340 m/s, 680/340 = 2.0 s, 3.0 × 10^8 / 6.0 × 10^14 = 5.0 × 10^-7 m and 50 × 4 = 200 m/s. All correct.",
+        "objectives": "Three measurable objectives: classify transverse/longitudinal by oscillation direction, read amplitude/wavelength/frequency and use v = fλ, and explain how medium-set speed and source-set frequency change wavelength.",
+        "prerequisites": "Declares division; d1 checks the meaning of oscillation and d2 checks speed = distance/time, with a route to the first explanation if oscillation is unfamiliar. The arithmetic prerequisite is named, but the route is the lesson itself.",
+        "explanation": "The crowd-wave hook separates oscillation from travel, then transverse/longitudinal, the three measurements and v = fλ are built as one pattern.",
+        "depth": "Covers particle oscillation versus energy transfer, wave types, amplitude, wavelength, frequency, period, v = fλ and medium/source roles; strong for the stage.",
+        "workedExamples": "w1 derives frequency, period and speed in order; w2 uses v = fλ and then distance/speed, with a reason for each step.",
+        "guidedPractice": "g1 frequency/period/speed, g2 light wavelength with standard form, g3 air-to-water change; hints and feedback are specific.",
+        "independentPractice": "a1 explains particle motion and amplitude/loudness, a2 calculates speed, a3 explains sound versus light in a vacuum, a4 classifies two waves, and a5 changes frequency in the same medium. The set is varied and independent.",
+        "feedback": "Specific: 'A common slip is to divide wavelength by frequency. The wave equation multiplies them.'",
+        "misconceptions": "m1 louder means higher frequency, m2 wave carries the medium, m3 higher frequency always increases speed; each gives the correct contrast.",
+        "assessmentAlignment": "a4 now assesses objective 1, a2 assesses the wave equation, a5 directly assesses objective 3, and a1/a3 test the particle and medium ideas. Every objective has scored evidence.",
+        "transfer": "t1 uses P and S earthquake waves and the arrival gap; it applies the wave quantities to a genuine unfamiliar context.",
+        "retrieval": "Three spaced items cover frequency, a speed calculation and sound versus light in space.",
+        "stageAppropriateness": "Rope, stadium and sound contexts fit KS3-GCSE; standard form in g2 is appropriately stretchy.",
+        "accessibility": "Waves are described by direction of oscillation and travel, with no colour dependence; no assistive-technology test is recorded.",
+        "teacherUsability": "Objectives and answers are usable, and the generated teacher guide supplies a sequence and group tasks. No classroom test is recorded.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "internally-audited",
+      "hardFailureResolution": [],
+      "hardFailures": [],
+      "strengths": [
+        "The oscillation-versus-travel distinction is taught before the vocabulary.",
+        "a5 now makes the medium/source relation a scored calculation and explanation."
+      ],
+      "defects": [
+        "The prerequisite bridge for oscillation is the lesson's own explanation rather than a separate route.",
+        "No assistive-technology test, learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the crowd wave and the rope example, and now classifies a rope and a sound wave in a4 and changes frequency in a5. The only residual limit is that the oscillation check points forward into the lesson rather than to a separate prerequisite.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "light-optics",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows v = fλ and can use sine, meeting the declared waves and trigonometry checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked sin C = 1/1.33 = 0.752, C ≈ 48.8°; 1/1.50 = 0.667, C ≈ 41.8°; 1/10 − 1/30 = 1/15, v = 15 cm; 1/10 − 1/15 = 1/30, v = 30 cm; 1.45/1.50 = 0.967, C ≈ 75.2°. All correct.",
+        "objectives": "Three measurable objectives: apply reflection and explain refraction by a speed change, calculate the critical angle, and use the lens equation and interpret the image.",
+        "prerequisites": "Declares waves-basics and trig-ratios; d1 checks v = fλ and d2 checks sin 30° = 0.5, both true prerequisites with the relevant lessons named.",
+        "explanation": "Reflection, refraction and total internal reflection are connected to speed change, and the lens equation is introduced as the thin-lens model with its assumptions.",
+        "depth": "Covers the law of reflection, refractive index, critical angle, total internal reflection, the lens equation and magnification; strong for KS4.",
+        "workedExamples": "w1 calculates the critical angle with the inverse sine; w2 rearranges the lens equation with a common denominator and interprets the magnification.",
+        "guidedPractice": "p1 reflection, p2 air-to-glass bending, p3 lens image distance; hints and feedback are specific.",
+        "independentPractice": "a1 uses glass n = 1.50, a2 uses u = 15 cm and f = 10 cm, a4 classifies reflection/refraction, and a3 explains the three concepts. The calculations are independent, though both are single-step substitutions after rearrangement.",
+        "feedback": "Specific: 'The angle of reflection equals the angle of incidence, both measured from the normal. It is 30°, not 60°.'",
+        "misconceptions": "m1 any slanted ray bends and m2 total internal reflection when entering a denser medium; both explain the speed/direction condition.",
+        "assessmentAlignment": "a4 now assesses objective 1, a1 assesses objective 2, a2 assesses objective 3, and a3 assesses the explanations. Every objective has scored evidence and the units are required.",
+        "transfer": "t1 applies the critical-angle relationship to a fibre core and cladding and correctly explains why a lower cladding index confines more light.",
+        "retrieval": "Three spaced items cover reflection, the lens equation and the condition for total internal reflection.",
+        "stageAppropriateness": "Mirror, water and lens contexts fit KS4; the fibre transfer is an appropriate extension.",
+        "accessibility": "Declares screen-reader, motor and dyslexia alternatives; no ray-diagram description specific to this lesson or assistive-technology test is recorded.",
+        "teacherUsability": "Objectives and answers are usable, and the generated teacher guide supplies a sequence and group tasks. No classroom test is recorded.",
+        "offline": "All teaching and assessment are local; no external dependency."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment independence: a1 and a2 repeated w1 and w2 exactly.",
+          "resolved": true,
+          "evidence": "a1 now uses glass n = 1.50 and a2 uses u = 15 cm with f = 10 cm; neither repeats the worked-example values."
+        },
+        {
+          "failure": "Assessment alignment: bare '48.8' and '15' were accepted for an angle and a distance.",
+          "resolved": true,
+          "evidence": "a1 accepts degree forms of 41.8° and a2 accepts 30 cm forms; the unit is part of the marked answer."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The speed-change explanation gives the ray rules a physical cause.",
+        "a4 now asks for both a reflection angle and a refraction direction, so objective 1 is scored."
+      ],
+      "defects": [
+        "There is no text description of the ray diagrams, and no assistive-technology test is recorded.",
+        "No separate learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Add a text description of the ray diagrams and record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the straw and mirror hook and both worked equations. The assessment now uses new values and adds a reflection/refraction item, so the learner must choose and interpret the relationship rather than recall the examples.",
+      "status": "ready-for-qualified-educator-review"
+    },
+    {
+      "conceptId": "sound-acoustics",
+      "subject": "physics",
+      "stage": 2,
+      "intendedLearner": "A KS4 learner who knows the wave equation and transverse/longitudinal waves, meeting the declared check.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Rechecked 340 × 0.6 = 204 m, 204/2 = 102 m; 340 × 0.8 = 272 m, 272/2 = 136 m; 340/250 = 1.36 m; 340/170 = 2 m; 500 × 0.68 = 340 m/s; open-pipe λ = 2L = 1.0 m, f = 340 Hz. All correct.",
+        "objectives": "Three measurable objectives: explain sound as a longitudinal wave needing a medium, use d = vt/2 for an echo, and use v = fλ for sound.",
+        "prerequisites": "Declares waves-basics; d1 checks transverse/longitudinal and d2 checks frequency, both true prerequisites, and the lesson is named.",
+        "explanation": "The particle picture, frequency/pitch, amplitude/loudness and echo halving are built in sequence, with standing waves introduced as an extension.",
+        "depth": "Covers mechanical waves, compressions/rarefactions, pitch, loudness, echoes, the factor of two and standing waves in pipes; strong for KS4.",
+        "workedExamples": "w1 calculates the round trip then halves it; w2 rearranges v = fλ and checks the unit; every move has a reason.",
+        "guidedPractice": "p1 vacuum, p2 echo 68 m, p3 v = fλ 340 m/s; hints and feedback are specific.",
+        "independentPractice": "a1 uses 0.8 s and 340 m/s, a2 uses 250 Hz, a4 asks for the amplitude/frequency/wavelength relation, and a3 explains the medium and echo. The calculations are independent, though each is a single-step substitution after rearrangement.",
+        "feedback": "Specific: 'The total path is 136 m, so the reflector is 68 m away. Forgetting to halve gives double the distance.'",
+        "misconceptions": "m1 sound through a vacuum and m2 echo time used directly; each gives the belief, why it fails, the correction and a contrast.",
+        "assessmentAlignment": "a1 assesses the echo relationship, a2 assesses v = fλ, a4 assesses pitch/amplitude and the unchanged wavelength, and a3 assesses the medium requirement. Every objective has scored evidence.",
+        "transfer": "t1 applies the wave equation and a standing-wave boundary condition to an open pipe; the 340 Hz result is correct and an assumption is stated.",
+        "retrieval": "Three spaced items cover the medium, pitch and echo distance.",
+        "stageAppropriateness": "Bell jar, echo and pipe contexts fit KS4; the standing-wave extension is appropriately stretchy.",
+        "accessibility": "Declares screen-reader, motor and dyslexia alternatives; no audio example, transcript or assistive-technology test is recorded.",
+        "teacherUsability": "Objectives and answers are usable, and the generated teacher guide supplies a sequence and group tasks. No classroom test is recorded.",
+        "offline": "All teaching and assessment are local; no external audio or video is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailureResolution": [
+        {
+          "failure": "Assessment independence: a1 and a2 repeated w1 and w2 exactly.",
+          "resolved": true,
+          "evidence": "a1 now uses a 0.8 s echo and a2 uses 250 Hz; neither repeats the worked-example values."
+        },
+        {
+          "failure": "Assessment alignment: bare '102' and '2' were accepted for a distance and a wavelength.",
+          "resolved": true,
+          "evidence": "a1 accepts only 136 m forms and a2 only 1.36 m forms; the unit is part of the marked answer."
+        }
+      ],
+      "hardFailures": [],
+      "strengths": [
+        "The particle picture is connected to the vacuum and echo calculations.",
+        "a4 now directly assesses pitch, loudness, frequency and wavelength together."
+      ],
+      "defects": [
+        "No audio example or transcript is provided, and no assistive-technology test is recorded.",
+        "No separate learner evidence is recorded."
+      ],
+      "requiredFixes": [
+        "Add an audio-free demonstration description or transcript and record an assistive-technology check before claiming accessibility.",
+        "Obtain qualified educator review and learner evidence; no content correction is required."
+      ],
+      "noviceWalkthrough": "A beginner follows the bell jar and echo examples and can explain why the round trip is halved. The assessment now uses new values and asks directly about amplitude, frequency and wavelength, so recall of the worked examples is not enough.",
+      "status": "ready-for-qualified-educator-review"
+    }
+  ]
+}

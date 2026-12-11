@@ -100,7 +100,7 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
     },
     {
       id: "r3",
-      kind: "maths.graph",
+      kind: "maths.expression",
       body:
         "A work-rate problem adds rates, not times. If one painter finishes in 4 hours and another in 6, their combined rate is the sum of the fractions of the job done per hour.",
       notation: "1/4 + 1/6 = 5/12 job per hour, so the time is 12/5 = 2.4 hours",
@@ -228,25 +228,26 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Three more than twice a number is 17. What is the number?",
-      modelAnswer: "7",
+      prompt:
+        "A 15% salt solution has a total volume of 24 litres. How many litres of pure salt must be added to make the mixture 25% salt?",
+      modelAnswer: "3.2",
       marking: [
-        "Forms 2x + 3 = 17 rather than doubling the sum.",
-        "Solves to x = 7 and checks it in the sentence.",
+        "Finds the original salt as 15% of 24 = 3.6 litres.",
+        "Solves 3.6 + x = 0.25(24 + x) to get x = 3.2 litres.",
       ],
-      check: { accepted: ["7", "seven"] },
+      check: { accepted: ["3.2", "3.2 litres", "16/5"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Twenty litres of 30% juice is mixed with pure juice until it is 50%. How many litres of pure juice are added?",
-      modelAnswer: "8",
+        "A number is multiplied by four, then seven is subtracted. The result is 29. Find the number.",
+      modelAnswer: "9",
       marking: [
-        "Uses 6 litres of concentrate in the original mixture.",
-        "Solves 6 + x = 0.5(20 + x) to get x = 8.",
+        "Forms 4x − 7 = 29, preserving the order of the operations.",
+        "Adds 7 and divides by 4 to get x = 9.",
       ],
-      check: { accepted: ["8", "8 litres", "eight"] },
+      check: { accepted: ["9", "nine"] },
     },
     {
       id: "a3",
@@ -406,7 +407,7 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
     },
     {
       id: "r3",
-      kind: "maths.graph",
+      kind: "maths.expression",
       body:
         "Exponential growth curves upward because the increase is proportional to the current amount. Exponential decay approaches zero without reaching it in the model.",
       notation: "y = 1200 × 1.05ˣ versus y = 1200 + 60x",
@@ -504,7 +505,7 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       id: "p2",
       prompt: "A population of 1,200 grows by 5% per year. What is the multiplier after 10 years?",
       hint: "Use 1.05 raised to 10, not 1.05 × 10.",
-      answer: "1.05¹⁰ ≈ 1.6289, so the population is about 1,955.",
+      answer: "1.05¹⁰ ≈ 1.6289. The multiplier is about 1.6289; multiplying by 1,200 gives the population.",
       feedback: {
         correct: "You raised the multiplier to the number of years.",
         incorrect:
@@ -528,37 +529,50 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "£500 grows at 4% compound interest for three years. What is the amount to the nearest penny?",
-      modelAnswer: "562.43",
+        "£750 grows at 3.5% compound interest for four years. What is the amount to the nearest penny?",
+      modelAnswer: "860.64",
       marking: [
-        "Uses the multiplier 1.04 raised to 3.",
-        "Rounds the result to two decimal places and includes the correct magnitude.",
+        "Uses the multiplier 1.035 raised to 4.",
+        "Rounds £860.642... to £860.64.",
       ],
-      check: { accepted: ["562.43", "£562.43", "562.43 pounds"] },
+      check: { accepted: ["860.64", "£860.64", "860.64 pounds"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "An 80 g sample has a half-life of 5 years. How many grams remain after 15 years?",
-      modelAnswer: "10",
+        "A 64 g sample has a half-life of 7 years. How many grams remain after 21 years?",
+      modelAnswer: "8",
       marking: [
-        "Counts three half-lives in 15 years.",
-        "Multiplies 80 by (1/2)³ rather than subtracting a fixed amount.",
+        "Counts three half-lives in 21 years.",
+        "Multiplies 64 by (1/2)³ to get 8 g.",
       ],
-      check: { accepted: ["10", "10 g", "10 grams", "ten"] },
+      check: { accepted: ["8", "8 g", "8 grams", "eight"] },
     },
     {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain the difference between simple interest and compound interest on £500 at 4% for three years. Include both amounts and say why the gap grows with time.",
+        "Explain the difference between simple interest and compound interest on £750 at 3.5% for four years. Include both amounts and say why the gap grows with time.",
       modelAnswer:
-        "Simple interest pays 4% of the original £500 each year, so the total is 500 + 3 × 20 = £560. Compound interest applies 4% to the current balance, giving 500 × 1.04³ = £562.43. The gap is £2.43 after three years and grows because each year's interest is added to the base for the next year, so later interest is earned on earlier interest.",
+        "Simple interest pays 3.5% of the original £750 each year, so the total interest is 750 × 0.035 × 4 = £105 and the amount is £855. Compound interest applies 3.5% to the current balance, giving 750 × 1.035⁴ = £860.64. The gap is £5.64 after four years and grows because each year's interest is added to the base for the next year, so later interest is earned on earlier interest.",
       marking: [
-        "Computes simple interest as three fixed payments of £20.",
-        "Computes compound interest with the multiplier 1.04³.",
+        "Computes simple interest as four fixed payments of £26.25.",
+        "Computes compound interest with the multiplier 1.035⁴.",
         "Explains that the gap grows because interest is earned on earlier interest.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A 120 g sample halves every 20 years. A learner says that after 60 years none remains because 3 × 40 = 120. Explain the error and give the correct remaining mass.",
+      modelAnswer:
+        "The sample loses half of what remains in each 20-year interval, not a fixed 40 g. After one half-life 60 g remains, after two 30 g, and after three 15 g. The calculation is 120 × (1/2)³ = 15 g. The sample approaches zero but does not reach it in three half-lives, so subtracting three fixed 40 g amounts is the wrong model.",
+      marking: [
+        "Identifies that each half-life removes half of the current mass, not a fixed 40 g.",
+        "Counts three half-lives in 60 years and applies (1/2)³.",
+        "Computes 15 g and explains why the mass does not reach zero.",
       ],
     },
   ],
@@ -611,10 +625,10 @@ export const MATHS_LOGS = defineGapLesson({
   conceptId: "logs",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: logarithms and solving exponential equations",
+    reference: "A-level Mathematics, algebra and functions: logarithms and solving exponential equations",
     level: "Key Stage 5",
     note:
-      "Scope cites the published advanced mathematics subject content for logarithms and exponential equations. The examples are original.",
+      "Scope cites the A-level mathematics subject content for logarithms and exponential equations, not GCSE Mathematics. The examples are original.",
   },
   objectives: [
     {
@@ -704,7 +718,7 @@ export const MATHS_LOGS = defineGapLesson({
     },
     {
       id: "r3",
-      kind: "maths.graph",
+      kind: "maths.expression",
       body:
         "The graph of y = log x is the reflection of y = 10ˣ in the line y = x. It grows without bound but ever more slowly and is undefined at x = 0.",
       notation: "y = log₁₀ x; domain x > 0; y = 0 at x = 1",
@@ -818,13 +832,13 @@ export const MATHS_LOGS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is log₂ 32?",
-      modelAnswer: "5",
+      prompt: "What is log₅ 125?",
+      modelAnswer: "3",
       marking: [
-        "Expresses 32 as 2⁵.",
-        "Reads the exponent as the logarithm.",
+        "Expresses 125 as 5³.",
+        "Reads the exponent 3 as the logarithm.",
       ],
-      check: { accepted: ["5", "five"] },
+      check: { accepted: ["3", "three"] },
     },
     {
       id: "a2",
@@ -849,6 +863,17 @@ export const MATHS_LOGS = defineGapLesson({
         "Connects the added exponents to the sum of the logarithms.",
         "States that the arguments must be positive and supplies a numerical check.",
       ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt: "Solve 5ˣ = 80, giving x to three significant figures.",
+      modelAnswer: "2.72",
+      marking: [
+        "Takes logarithms of both sides to get x log 5 = log 80.",
+        "Divides log 80 by log 5 and rounds 2.7227... to 2.72.",
+      ],
+      check: { accepted: ["2.72", "x = 2.72"] },
     },
   ],
   transfer: [
@@ -900,10 +925,10 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
   conceptId: "calculus-diff",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, calculus: differentiation, gradients and stationary points",
+    reference: "A-level Mathematics, calculus: differentiation, gradients and stationary points",
     level: "Key Stage 5",
     note:
-      "Scope cites the published advanced mathematics subject content for differentiation and its applications. The examples are original.",
+      "Scope cites the A-level mathematics subject content for differentiation and its applications, not GCSE Mathematics. The examples are original.",
   },
   objectives: [
     {
@@ -955,7 +980,8 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       heading: "The derivative is the gradient at a point",
       paragraphs: [
         "For a straight line, the gradient is the same everywhere. For a curve, the gradient changes, so “the gradient” only makes sense at a chosen point. The derivative is the limit of the gradient between two nearby points as the gap shrinks. It gives the gradient of the tangent, which is the instantaneous rate of change.",
-        "The power rule follows from that limit: the derivative of xⁿ is n times x to the power n − 1 for a constant n. A constant term differentiates to zero because a horizontal line has zero gradient. A constant multiplier stays in front. These rules let a polynomial be differentiated term by term, which is enough for the curves in this lesson.",
+        "The power rule follows from that limit. For f(x) = xⁿ, the difference quotient is ((x + h)ⁿ − xⁿ)/h. Expanding (x + h)ⁿ gives xⁿ + n xⁿ⁻¹ h plus terms containing h² and higher powers. Subtract xⁿ, divide by h, and the terms with h² still contain a factor h; letting h approach zero leaves n xⁿ⁻¹. For n = 2 the quotient is ((x + h)² − x²)/h = 2x + h, which tends to 2x. That is the derivation, not a pattern imposed on examples.",
+        "A constant term differentiates to zero because a horizontal line has zero gradient. A constant multiplier stays in front. These rules let a polynomial be differentiated term by term, which is enough for the curves in this lesson.",
       ],
     },
     {
@@ -991,6 +1017,26 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       notation: "dy/dx = 0 at x = 2; y = 3x² − 12x + 5 has a minimum at (2, −7)",
       caption:
         "The second derivative is 6, which is positive, so the curve is concave up and the stationary point is a minimum.",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "x",
+          yLabel: "y",
+          xMin: 0,
+          xMax: 4,
+          yMin: -10,
+          yMax: 12,
+          points: [
+            { x: 0, y: 5 },
+            { x: 1, y: -4 },
+            { x: 2, y: -7 },
+            { x: 3, y: -4 },
+            { x: 4, y: 5 },
+          ],
+        },
+        caption:
+          "The curve y = 3x² − 12x + 5 falls to a lowest point at (2, −7), where the tangent is horizontal, then rises. The plotted points make the turning point visible; the second derivative confirms it is a minimum.",
+      },
     },
     {
       id: "r3",
@@ -1138,24 +1184,24 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "For y = 3x² − 4x + 1, what is the gradient at x = 2?",
-      modelAnswer: "8",
+      prompt: "For y = 2x³ − 5x² + x, what is the gradient at x = 2?",
+      modelAnswer: "5",
       marking: [
-        "Differentiates to 6x − 4.",
-        "Substitutes x = 2 to get 8.",
+        "Differentiates to 6x² − 10x + 1.",
+        "Substitutes x = 2 to get 24 − 20 + 1 = 5.",
       ],
-      check: { accepted: ["8", "eight"] },
+      check: { accepted: ["5", "five"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "At what x-coordinate is the stationary point of y = 3x² − 12x + 5?",
-      modelAnswer: "2",
+      prompt: "At what x-coordinate is the stationary point of y = x² − 8x + 3?",
+      modelAnswer: "4",
       marking: [
-        "Differentiates to 6x − 12.",
-        "Solves 6x − 12 = 0.",
+        "Differentiates to 2x − 8.",
+        "Solves 2x − 8 = 0 to get x = 4.",
       ],
-      check: { accepted: ["2", "two", "x = 2"] },
+      check: { accepted: ["4", "four", "x = 4"] },
     },
     {
       id: "a3",
@@ -1169,6 +1215,17 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
         "Explains that a point of inflection can also have zero gradient.",
         "Uses y = x³ to show no sign change and classifies it as an inflection.",
       ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt: "A rectangle has perimeter 16 cm. What is its maximum possible area in cm²?",
+      modelAnswer: "16",
+      marking: [
+        "Writes the sides as x and 8 − x, so the area is x(8 − x).",
+        "Differentiates to 8 − 2x, solves x = 4, and computes 4 × 4 = 16 cm².",
+      ],
+      check: { accepted: ["16", "16 cm²", "16 square centimetres"] },
     },
   ],
   transfer: [

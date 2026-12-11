@@ -1,0 +1,161 @@
+{
+  "group": "biology-1",
+  "reviewer": "OpenMind content remediation (AI-assisted)",
+  "method": "Targeted edits to the eight biology-1 lesson sources, using the full-content audit and dossiers. New assessment items were written against the stated objectives; arithmetic, units and answer keys were recalculated. Each changed lesson was compiled and passed lessonVerify.auditLesson with no contract problems. No fresh 17-dimension re-audit, teacher review or learner test was performed.",
+  "filesChanged": [
+    "lib/lessons/authored/biology-cells.ts",
+    "lib/lessons/authored/biology-microscopy.ts",
+    "lib/lessons/authored/biology-enzymes.ts",
+    "lib/lessons/authored/biology-digestion.ts",
+    "lib/lessons/authored/biology-circulation.ts",
+    "lib/lessons/authored/biology-breathing-gas.ts",
+    "lib/lessons/authored/biology-diffusion.ts",
+    "lib/lessons/authored/biology-photosynthesis.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "cells",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-cells.ts"],
+      "changes": [
+        "Added a scored constructed-response item a4: a spherical cell doubles in diameter; explain the surface-area-to-volume effect and why diffusion alone becomes insufficient.",
+        "Taught ribosomes as protein-assembling structures in representation r1 instead of naming them without a function."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 3 (why most cells stay small) is now scored by a4, which requires the surface-area-to-volume reason rather than recall."
+      ],
+      "remaining": [
+        "No fresh 17-dimension re-audit; the new item must be checked in context.",
+        "No assistive-technology test, named teacher review or learner trial.",
+        "The automatic teacher guide still needs a teacher's judgement in a real class."
+      ]
+    },
+    {
+      "conceptId": "microscopy",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-microscopy.ts"],
+      "changes": [
+        "Replaced a2 with a different magnification calculation: 25 µm actual and 75 mm image gives ×3,000, not the worked example's ×2,000.",
+        "Added a5: calculate image size from magnification × actual size, with a micrometre-to-millimetre conversion (400 × 12 µm = 4,800 µm = 4.8 mm).",
+        "Added a6: calculate actual size from image size ÷ magnification with a conversion (36 mm ÷ 1,200 = 30 µm)."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: all three forms of the magnification equation are now scored.",
+        "Assessment independence: a2 no longer repeats the worked example's values, ratio or answer."
+      ],
+      "remaining": [
+        "The density of TEM/SEM and scale-bar detail remains closer to GCSE Higher than the lower end of the declared KS3-GCSE range.",
+        "No fresh 17-dimension re-audit, assistive-technology test, teacher review or learner trial."
+      ]
+    },
+    {
+      "conceptId": "enzymes",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-enzymes.ts"],
+      "changes": [
+        "Added a4: catalase breaks hydrogen peroxide but not urea; explain active-site specificity.",
+        "Added a5: explain the substrate-concentration plateau and state that adding enzyme raises it.",
+        "The existing d1 protein/ribosome check is now supported by the cells lesson, which teaches that ribosomes assemble proteins."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 1 (specificity) is scored by a4 and objective 3 (substrate saturation) by a5."
+      ],
+      "remaining": [
+        "The prerequisite check still relies on the learner's earlier cells lesson; no separate bridge is added.",
+        "No fresh 17-dimension re-audit, assistive-technology test, teacher review or learner trial."
+      ]
+    },
+    {
+      "conceptId": "digestion",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-digestion.ts"],
+      "changes": [
+        "Added a6: chewed bread is mechanically reduced but not absorbable until amylase and maltase hydrolyse the starch; explain why both digestion types are needed.",
+        "Added a7: a blocked bile duct reduces fat digestion and pancreatic lipase activity; explain emulsification and neutralisation."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 1 (mechanical versus chemical digestion) is scored by a6, and objective 2's pH/bile reasoning by a7."
+      ],
+      "remaining": [
+        "a2-a4 are still recall items; a1, a5, a6 and a7 carry the reasoning demand.",
+        "No fresh 17-dimension re-audit, assistive-technology test, teacher review or learner trial."
+      ]
+    },
+    {
+      "conceptId": "circulation",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-circulation.ts"],
+      "changes": [
+        "Replaced a2 with a rearrangement: cardiac output 5.2 L/min and stroke volume 65 mL gives a heart rate of 80 bpm.",
+        "Added a5: identify artery, vein and capillary from wall, lumen, valves and total cross-sectional area, and explain each structure-function link."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 2 (vessel structure) is scored by a5.",
+        "Assessment independence: a2 no longer copies guided practice p2's 80 mL × 75 bpm and 6.0 L/min."
+      ],
+      "remaining": [
+        "The lesson remains dense at the upper end of its KS3-GCSE claim, especially the coronary and cardiac-cycle detail.",
+        "No fresh 17-dimension re-audit, assistive-technology test, teacher review or learner trial."
+      ]
+    },
+    {
+      "conceptId": "breathing-gas",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-breathing-gas.ts"],
+      "changes": [
+        "Replaced a4 with 18 breaths/min × 0.45 L = 8.1 L/min, which no longer repeats w1's 6.0 L/min answer.",
+        "Added a5: a yeast cell in sealed dough respires and exchanges gases but does not ventilate; explain the three processes separately.",
+        "Added a6: pulmonary fibrosis thickens alveolar walls; predict the diffusion effect and why faster breathing cannot fully compensate."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 1's ventilation/gas exchange/respiration distinction is scored by a5, and objective 3's disease prediction by a6.",
+        "Assessment independence: a4 uses different values and a different answer from the worked example."
+      ],
+      "remaining": [
+        "No fresh 17-dimension re-audit, assistive-technology test, teacher review or learner trial."
+      ]
+    },
+    {
+      "conceptId": "diffusion",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/biology-diffusion.ts"],
+      "changes": [
+        "Added a4: explain why random particle motion produces a net high-to-low flow even though individual particles move both ways.",
+        "Replaced a1's root-hair context with a freshwater amoeba: osmosis in, contractile vacuole out, and active transport of mineral ions against the gradient.",
+        "Expanded d2's expected answer to name respiration as the process that uses oxygen and produces carbon dioxide, so the check is not a bare assumption."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 1's random-motion cause of net diffusion is scored by a4.",
+        "Assessment independence: a1 no longer reuses guided practice p3's root-hair scenario."
+      ],
+      "remaining": [
+        "The respiration prerequisite is still named in the check rather than taught as a full bridge.",
+        "No fresh 17-dimension re-audit, assistive-technology test, teacher review or learner trial."
+      ]
+    },
+    {
+      "conceptId": "photosynthesis",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/biology-photosynthesis.ts"],
+      "changes": [
+        "Removed starch from a3 g4's accepted answers; glucose/sugar is the direct carbohydrate product, while starch is the storage form named in the explanation.",
+        "Replaced a5's untaught 'light-dependent stage' with 'the light-capturing reactions', using the lesson's own language."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No hard failure was recorded, but a fresh re-audit is still required before any status change.",
+        "No assistive-technology test, teacher review or learner trial."
+      ]
+    }
+  ],
+  "verification": {
+    "typecheck": "The eight biology-1 lessons passed npm run typecheck and lessonVerify.auditLesson after the edits. A later global rerun failed in the unrelated `lib/lessons/authored/chemistry-moles-calcs.ts` (TS1005, comma expected), owned by parallel work; that file was not touched here.",
+    "contractAudit": "8/8 changed lessons passed lessonVerify.auditLesson with no problems.",
+    "notDone": [
+      "No fresh 17-dimension content re-audit.",
+      "No qualified educator review.",
+      "No learner trial, independent post-test or delayed retention evidence.",
+      "No assistive-technology testing."
+    ]
+  }
+}

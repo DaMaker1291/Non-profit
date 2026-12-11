@@ -1,0 +1,69 @@
+{
+  "group": "computing-1",
+  "subject": "computing",
+  "lessons": [
+    {
+      "conceptId": "what-is-code",
+      "title": "What is code?",
+      "subject": "computing",
+      "stage": 0,
+      "dossier": "dossiers/what-is-code.md"
+    },
+    {
+      "conceptId": "variables",
+      "title": "Variables & types",
+      "subject": "computing",
+      "stage": 0,
+      "dossier": "dossiers/variables.md"
+    },
+    {
+      "conceptId": "conditionals",
+      "title": "Conditionals",
+      "subject": "computing",
+      "stage": 0,
+      "dossier": "dossiers/conditionals.md"
+    },
+    {
+      "conceptId": "loops",
+      "title": "Loops",
+      "subject": "computing",
+      "stage": 0,
+      "dossier": "dossiers/loops.md"
+    },
+    {
+      "conceptId": "lists-arrays",
+      "title": "Lists & arrays",
+      "subject": "computing",
+      "stage": 1,
+      "dossier": "dossiers/lists-arrays.md"
+    },
+    {
+      "conceptId": "functions-code",
+      "title": "Functions & decomposition",
+      "subject": "computing",
+      "stage": 1,
+      "dossier": "dossiers/functions-code.md"
+    },
+    {
+      "conceptId": "dictionaries",
+      "title": "Dictionaries & hashing",
+      "subject": "computing",
+      "stage": 1,
+      "dossier": "dossiers/dictionaries.md"
+    },
+    {
+      "conceptId": "algorithms-search",
+      "title": "Searching algorithms",
+      "subject": "computing",
+      "stage": 2,
+      "dossier": "dossiers/algorithms-search.md"
+    },
+    {
+      "conceptId": "algorithms-sort",
+      "title": "Sorting algorithms",
+      "subject": "computing",
+      "stage": 2,
+      "dossier": "dossiers/algorithms-sort.md"
+    }
+  ]
+}

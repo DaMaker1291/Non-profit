@@ -9,6 +9,7 @@ import { authoredLessonFor } from "@/lib/lessons/authored";
 import { teacherGuideFor } from "@/lib/teacher-guide";
 import { TeacherGuideSheet } from "@/components/teacher-guide-sheet";
 import { PrintButton } from "@/components/print-button";
+import { lessonResourceSet } from "@/lib/resource-set";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +58,7 @@ export default async function PrintableTeacherGuidePage({
   }
 
   const guide = teacherGuideFor(lesson, meta?.title ?? concept, context);
+  const resources = lessonResourceSet(concept);
   return (
     <main className="print-page page-shell">
       <div className="print-toolbar print-hide">
@@ -65,7 +67,7 @@ export default async function PrintableTeacherGuidePage({
         <Link className="btn ghost" href={`/teach/${subject}/${concept}?context=${guide.context.id}`}>Teacher-led mode</Link>
         <PrintButton label="Print / save guide as PDF" />
       </div>
-      <TeacherGuideSheet guide={guide} />
+      <TeacherGuideSheet guide={guide} resources={resources ?? undefined} />
     </main>
   );
 }

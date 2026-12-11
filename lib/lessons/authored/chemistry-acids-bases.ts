@@ -60,6 +60,14 @@ export const CHEMISTRY_ACIDS_BASES: AuthoredLesson = {
           "In the solid, the ions are held in fixed positions and cannot move. When it dissolves, the ions separate and become mobile, so they can carry charge through the solution.",
         targets: ["ionic-bonding"],
       },
+      {
+        id: "d3",
+        question:
+          "Calcium ions are Ca²⁺ and nitrate ions are NO₃⁻. Write the formula of calcium nitrate and explain why two nitrate ions are needed.",
+        answer:
+          "The formula is Ca(NO₃)₂. One Ca²⁺ ion has a 2+ charge and each nitrate ion has a 1− charge, so two nitrate ions are needed to balance the charge. The brackets show that both nitrate groups belong to the compound.",
+        targets: ["ionic-bonding"],
+      },
     ],
   },
 
@@ -330,6 +338,34 @@ export const CHEMISTRY_ACIDS_BASES: AuthoredLesson = {
           "K₂SO₄",
         ],
       },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "Classify ammonia, sodium hydroxide and calcium carbonate as an acid, a base or an alkali. For each substance, give the proton-transfer reason and state whether it is an alkali. One of the three is a base but not an alkali.",
+      modelAnswer:
+        "Ammonia is a base because it accepts a proton: NH₃ + H⁺ → NH₄⁺. When it dissolves in water it gives an alkaline solution, so it is also an alkali. Sodium hydroxide is a base because OH⁻ accepts a proton to form water: OH⁻ + H⁺ → H₂O; it is soluble, so it is an alkali too. Calcium carbonate is a base because the carbonate ion accepts protons: CO₃²⁻ + 2H⁺ → CO₂ + H₂O. It does not dissolve to give an alkaline solution, so it is a base but not an alkali. None of the three is an acid, because none donates a proton in these reactions.",
+      marking: [
+        "Classifies ammonia as a base by proton acceptance and recognises that its solution is alkaline.",
+        "Classifies sodium hydroxide as a base and an alkali, using OH⁻ accepting H⁺.",
+        "Classifies calcium carbonate as a base but not an alkali because it is insoluble, and uses carbonate accepting H⁺.",
+        "Does not classify any of the three as an acid or use the presence of OH in a formula as the definition of a base.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Write the balanced equation for the reaction between sulfuric acid and sodium hydroxide. Then write the ionic equation and identify the spectator ions. Explain how the charges show that two hydroxide ions are needed for each sulfuric acid molecule.",
+      modelAnswer:
+        "H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O. The ionic equation is H⁺ + OH⁻ → H₂O. Sodium ions, Na⁺, and sulfate ions, SO₄²⁻, are spectators because they appear unchanged on both sides. Sulfuric acid can donate two H⁺ ions, and each hydroxide ion accepts one H⁺, so two OH⁻ ions are needed. The sulfate ion has a 2− charge, so two Na⁺ ions are needed to balance it in Na₂SO₄. Atoms and charges balance on both sides.",
+      marking: [
+        "Writes H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O with all atoms balanced.",
+        "Writes the ionic equation H⁺ + OH⁻ → H₂O.",
+        "Identifies Na⁺ and SO₄²⁻ as spectator ions and explains that they are unchanged.",
+        "Uses the two protons on sulfuric acid and the 2− charge on sulfate to justify two hydroxide ions and two sodium ions.",
+      ],
     },
   ],
 

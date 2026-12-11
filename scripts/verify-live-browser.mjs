@@ -137,6 +137,27 @@ async function noHorizontalOverflow(p, label) {
     `${label} fits the ${size.innerWidth}px viewport without sideways scrolling`, JSON.stringify(size));
 }
 
+/** Measure the same screen at each width the release checklist names. A phone
+ *  is not a narrow desktop window: the override sets `mobile` below 800 so the
+ *  layout is the one a phone actually gets. */
+async function atEachWidth(browser, p, label, widths) {
+  for (const width of widths) {
+    await browser.send("Emulation.setDeviceMetricsOverride", {
+      width, height: 900, deviceScaleFactor: 1, mobile: width < 800,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    await noHorizontalOverflow(p, `${label} at ${width}px`);
+  }
+  await browser.send("Emulation.setDeviceMetricsOverride", {
+    width: 1280, height: 900, deviceScaleFactor: 1, mobile: false,
+  });
+  await new Promise((resolve) => setTimeout(resolve, 200));
+}
+
+/** One review row, by position. The panel is a list, and the walk marks the
+ *  first pupil's answer. */
+const reviewRow = (index) => `document.querySelectorAll("[data-live-review-row]")[${index}]`;
+
 try {
   section("A teacher, a class and two pupils, all with real accounts");
   const teacher = await account("teacher", "live_teacher");
@@ -169,7 +190,7 @@ try {
     await openClass(t, cls);
     await openLiveTab(t);
     await t.clickExpr(exactButton("Start live class"), "Start live class");
-    await t.waitFor(`return (document.body.innerText || "").includes("Live — waiting for the teacher to publish an activity.");`, "the started room", 20000);
+    await t.waitFor(`return (document.body.innerText || "").includes("Publish a reviewed lesson above");`, "the started room", 20000);
     check(true, "the room starts and waits for an activity");
     await noHorizontalOverflow(t, "the teacher's live room");
 
@@ -182,7 +203,9 @@ try {
       await finishPupil(p);
       await p.goto(`${BASE}/classroom`);
       await p.waitFor(`return (document.body.innerText || "").includes("Live Class");`, `${name}'s class`, 25000);
-      await p.waitFor(`return (document.body.innerText || "").includes("waiting for the teacher to publish") || (document.body.innerText || "").includes("Join live activity");`, `${name}'s live room`, 25000);
+      await p.waitFor(`return !!document.querySelector('[data-live-state="waiting-for-teacher"]') || !!document.querySelector("[data-live-state]");`, `${name}'s live room`, 25000);
+      check(await p.evaluate(`return (document.querySelector("[data-live-state]")?.innerText || "").length > 20;`),
+        `${name} is told what the room is waiting for`);
     }
     check(aBrowser.port !== bBrowser.port, "the two pupils are separate browser processes");
     check(!(await a.evaluate(`return (document.body.innerText || "").includes("Publish activity");`)), "a pupil has no teacher control");
@@ -195,14 +218,14 @@ try {
       // button in the same tick that the loading branch was replaced.
       let present = false;
       try {
-        await p.waitFor(`return !!${exactButton("Join live activity")};`, `${name}'s join control`, 20000);
+        await p.waitFor(`return !!${exactButton("Join this class")};`, `${name}'s join control`, 20000);
         present = true;
       } catch { present = false; }
       check(present, `${name} is offered the join control`);
       if (present) {
-        await p.clickExpr(exactButton("Join live activity"), "Join live activity");
+        await p.clickExpr(exactButton("Join this class"), "Join this class");
         try {
-          await p.waitFor(`return !${exactButton("Join live activity")};`, `${name}'s join to take effect`, 15000);
+          await p.waitFor(`return !${exactButton("Join this class")};`, `${name}'s join to take effect`, 15000);
         } catch (e) {
           console.error(`    ${name} classroom responses:`, JSON.stringify(browser.responses));
           console.error(`    ${name} exceptions:`, JSON.stringify(browser.exceptions));
@@ -245,40 +268,82 @@ try {
       console.log(`    ${name} DOM: ${JSON.stringify(diag)}`);
       check(diag.choices > 0, `${name} has answer choices rendered`);
       await p.clickExpr(`document.querySelector("[data-live-activity] button.btn.ghost")`, "a live answer option");
-      await p.clickExpr(exactButton("Submit answer"), "Submit answer");
-      await p.waitFor(`return /recorded\\./.test(document.querySelector("[data-live-activity]")?.innerText || "");`, "the submission confirmation", 25000);
+      check(await p.evaluate(`return (document.querySelector("[data-live-state]")?.getAttribute("data-live-state") || "") === "in-progress";`),
+        `${name} sees the answer held in progress before sending`);
+      await p.clickExpr(exactButton("Send my answer"), "Send my answer");
+      await p.waitFor(`return !!document.querySelector("[data-live-receipt]");`, `${name}'s receipt`, 25000);
+      check(await p.evaluate(`return (document.querySelector("[data-live-state]")?.getAttribute("data-live-state") || "") === "answer-submitted";`),
+        `${name} is told the answer was sent and not yet reviewed`);
     }
     await t.waitFor(`return (document.body.innerText || "").includes("2 submitted");`, "the teacher's live participation count", 30000);
     check(true, "the teacher sees both submissions without reloading");
 
-    section("Pause and end reach the pupil screens through the stream");
-    await t.clickExpr(exactButton("Pause submissions"), "Pause submissions");
-    for (const p of [a, b]) {
-      await p.waitFor(`return (document.body.innerText || "").includes("Paused — submissions are closed.");`, "the paused pupil screen", 25000);
-    }
-    check(true, "both pupils see the pause without a reload");
-    await t.clickExpr(exactButton("End class"), "End class");
-    for (const p of [a, b]) {
-      await p.waitFor(`return (document.body.innerText || "").includes("This live class has ended.");`, "the ended pupil screen", 25000);
-    }
-    check(true, "both pupils see the end without a reload");
+    section("The teacher marks one answer and returns a note");
+    await t.waitFor(`return document.querySelectorAll("[data-live-review-row]").length === 2;`, "the review rows", 25000);
+    check(await t.evaluate(`return (document.body.innerText || "").includes("2 submitted answers need your review");`),
+      "the teacher is told how much of the room still needs a person");
 
-    section("The teacher refreshes; the room and its results remain on the server");
+    const NOTE = "Your choice is right. Now say the reason out loud to your partner.";
+    await t.clickExpr(`[...${reviewRow(0)}.querySelectorAll("button")].find(b => (b.textContent || "").trim() === "1 / 1")`, "a full mark");
+    await t.typeInto(`${reviewRow(0)}.querySelector("textarea")`, NOTE, "the feedback note");
+    await t.clickExpr(`${reviewRow(0)}.querySelector('input[type="checkbox"]')`, "send this feedback now");
+    await t.clickExpr(`[...${reviewRow(0)}.querySelectorAll("button")].find(b => (b.textContent || "").trim() === "Save review")`, "Save review");
+    await t.waitFor(`return (document.body.innerText || "").includes("1 reviewed by you");`, "the reviewed count", 20000);
+    check(true, "the teacher's mark is recorded on the room");
+
+    await a.waitFor(`return !!document.querySelector("[data-live-feedback]");`, "pupil A's returned feedback", 30000);
+    check(await a.evaluate(`return (document.querySelector("[data-live-feedback]")?.innerText || "").includes(${JSON.stringify(NOTE)});`),
+      "pupil A receives the teacher's own words without a reload");
+    check(await a.evaluate(`return (document.querySelector("[data-live-state]")?.getAttribute("data-live-state") || "") === "feedback-available";`),
+      "pupil A's state changes to feedback ready");
+    check(await a.evaluate(`return (document.body.innerText || "").includes("Marked by your teacher");`),
+      "the mark is attributed to the teacher, not the computer");
+    check(!(await b.evaluate(`return !!document.querySelector("[data-live-feedback]");`)),
+      "pupil B receives no note meant for another pupil");
+    check(await b.evaluate(`return (document.querySelector("[data-live-state]")?.getAttribute("data-live-state") || "") === "answer-submitted";`),
+      "and pupil B's state still says no person has reviewed it");
+    await atEachWidth(aBrowser, a, "the pupil's feedback panel", [320, 375, 430, 768, 1024, 1440]);
+    await atEachWidth(teacherBrowser, t, "the teacher's review panel", [768, 1024, 1440]);
+
+    section("Closing submissions keeps the pupils' answers; ending is visible on every screen");
+    await t.clickExpr(exactButton("Close submissions"), "Close submissions");
+    await t.waitFor(`return !!${exactButton("Reopen submissions")};`, "the reopen control", 20000);
+    check(true, "the teacher's control flips to Reopen submissions");
+    for (const [name, p] of [["pupil A", a], ["pupil B", b]]) {
+      check(await p.evaluate(`return !!document.querySelector("[data-live-receipt]");`),
+        `${name} keeps their submitted answer on screen after the close`);
+    }
+    await t.clickExpr(exactButton("End class"), "End class");
+    for (const [name, p] of [["pupil A", a], ["pupil B", b]]) {
+      await p.waitFor(`return !!document.querySelector('[data-live-state="session-ended"]');`, `${name}'s ended state`, 25000);
+      check(true, `${name} sees the session ended without a reload`);
+    }
+
+    section("The teacher refreshes; the room, its marks and its note remain on the server");
     await t.goto(`${BASE}/teacher`);
     await openClass(t, cls);
     await openLiveTab(t);
-    await t.waitFor(`return (document.body.innerText || "").includes("This live class has ended.");`, "the persisted ended room", 25000);
+    await t.waitFor(`return (document.body.innerText || "").includes("Room version");`, "the persisted ended room", 25000);
     check((await t.evaluate(`return (document.body.innerText || "").includes("2 submitted");`)), "the refreshed teacher page still shows two submissions");
+    check((await t.evaluate(`return (document.body.innerText || "").includes("1 reviewed by you");`)), "and the reviewed count survives the reload");
+    check((await t.evaluate(`return (document.querySelector("[data-live-review-row] textarea")?.value || "").includes("say the reason");`)),
+      "and the note the teacher wrote is still in the box");
 
     section("The same pupil signs in on a third device and sees their own submission");
     cBrowser = await open();
     const c = cBrowser.p;
-    await signIn(c, cBrowser.requests, pupils[1]);
+    // THE PUPIL WHO RECEIVED THE NOTE, not the other one. The point of this
+    // check is that the returned feedback is read from the server on a device
+    // that never saw the teacher's browser; signing in as pupil B asserted the
+    // opposite of what the previous section proved.
+    await signIn(c, cBrowser.requests, pupils[0]);
     await finishPupil(c);
     await c.goto(`${BASE}/classroom`);
-    await c.waitFor(`return (document.body.innerText || "").includes("This live class has ended.");`, "the third device's room", 30000);
-    check((await c.evaluate(`return (document.body.innerText || "").includes("Not yet — recorded.") || (document.body.innerText || "").includes("Correct — recorded.");`)),
+    await c.waitFor(`return !!document.querySelector('[data-live-state="session-ended"]');`, "the third device's room", 30000);
+    check(await c.evaluate(`return !!document.querySelector("[data-live-receipt]");`),
       "the third device sees the same pupil's recorded result");
+    check(await c.evaluate(`return (document.querySelector("[data-live-feedback]")?.innerText || "").includes(${JSON.stringify(NOTE)});`),
+      "and the returned feedback, from the server rather than this browser");
 
     console.log(`\n${"─".repeat(58)}`);
     console.log(`LIVE BROWSER: ${passed} passed, ${failed} failed`);

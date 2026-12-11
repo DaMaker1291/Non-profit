@@ -10,10 +10,11 @@
 // video because it spends the learner's time and trust.
 //
 // There is no subject fallback now. An authored `plan.video` must teach the
-// concept; every other lesson has no card. `docs/MEDIA_AND_DIAGRAMS.md` records
-// that twenty-one lessons have an exact-concept video and the rest do not. This module
-// chooses only WHICH verified source to offer; `scripts/media-check.mjs` checks
-// the claim, the length, captions and link-only shape.
+// concept; every other lesson has no card. Five plans name a candidate video,
+// but none has been watched in this build, so `lib/resource-set.ts` composes
+// none of them. This module chooses only WHICH verified source to offer;
+// `scripts/media-check.mjs` checks the claim, the length, captions and
+// link-only shape.
 // ─────────────────────────────────────────────────────────────────────────────
 import type { LessonPlan } from "./lesson-plans";
 

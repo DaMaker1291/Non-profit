@@ -276,6 +276,14 @@ export function Landing({
             })}
           </tbody>
         </table>
+        {/* THE TOTALS ARE NOT LIKE-FOR-LIKE. Maths carries primary, GCSE and
+            A-level concepts; chemistry carries the GCSE core. A raw 68 beside a
+            raw 16 reads as neglect unless the page says which range each one
+            covers. The sentence is translated, because it changes what the
+            table means. */}
+        <p className="small muted" style={{ marginTop: 8 }}>
+          {t("home.subjectRange")}
+        </p>
         {/* THE SCALE, IN THE READER'S LANGUAGE. This sentence was English on a
             page whose every other word was translated, and it was the only
             thing telling a reader what the numbers mean. */}

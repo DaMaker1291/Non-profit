@@ -1,0 +1,797 @@
+{
+  "group": "maths-5",
+  "reviewer": "OpenMind content audit (AI-assisted)",
+  "method": "Full dossier read for all 12 concepts; simulated first-time learner with declared prerequisites; checked arithmetic, stage claims and assessment independence; no teacher review, learner trial or learning outcome claimed.",
+  "lessons": [
+    {
+      "conceptId": "mixture-problems",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "Key Stage 4 learner who can solve a linear equation and use a ratio, meeting the declared prerequisite check.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked the mixture equation 6 + x = 0.5(20 + x) gives 8, the work-rate 1/4 + 1/6 = 5/12 gives 2.4 hours, and the ticket transfer gives 40 adults and 80 children with £760; all correct.",
+        "objectives": "Three measurable objectives, each with explicit evidence such as writing 2x + 3 = 17 and naming x as the number.",
+        "prerequisites": "Names linear-equations and ratio and checks both, but a learner who fails the check is given no short re-teaching route.",
+        "explanation": "Explains the unknown, conservation and the story check, but it is 351 words and the third representation is labelled a graph while containing only a rate equation.",
+        "depth": "Covers translation, conservation and domain; the two-unknown system appears only in the transfer, not in the main teaching.",
+        "workedExamples": "Two examples with reasons and a substitution check; w2 explicitly checks 14 litres in 28 litres.",
+        "guidedPractice": "Three prompts with hints and specific feedback, including the rates-versus-times error.",
+        "independentPractice": "p3 and the ticket transfer are new, but the scored a1 and a2 repeat w1 and w2.",
+        "feedback": "Guided feedback names the exact error; the assessment items carry no wrong-answer explanation.",
+        "misconceptions": "Two named beliefs with why-fails and a contrast; the 2(x + 3) error is explicitly tested.",
+        "assessmentAlignment": "a1 is exactly w1 and a2 is exactly w2; only a3 is new. Copying the model answers can pass the scored items, so independence is not assessed.",
+        "transfer": "The ticket problem adds a second unknown and both count and cost constraints; genuinely different.",
+        "retrieval": "Three prompts at next-day, week-later and month-later intervals match the summary.",
+        "stageAppropriateness": "KS4 content and the declared Key Stage 4 level agree; no misleading stage label.",
+        "accessibility": "Generic alternatives only; r3 is a maths.graph block with no graph, so the visual claim has no accessible drawing.",
+        "teacherUsability": "No teacher questions, expected responses, differentiation or lesson structure beyond the learner text.",
+        "offline": "All teaching is text and local figures; no external dependency, but no offline-specific check."
+      },
+      "hardFailures": [
+        "Scored assessment repeats the worked examples: a1 is w1 and a2 is w2, so the assessment cannot establish independent understanding.",
+        "The r3 representation is labelled maths.graph but contains only the rate equation 1/4 + 1/6 = 5/12; no graph is provided."
+      ],
+      "strengths": [
+        "The opening juice story makes the unknown and the conservation idea concrete.",
+        "Worked example w2 checks the answer against the new mixture, not just the algebra.",
+        "Guided feedback explicitly corrects adding times instead of rates."
+      ],
+      "defects": [
+        "a1 and a2 repeat the worked examples.",
+        "No prerequisite re-teaching route for a failed diagnostic.",
+        "r3 is the wrong representation kind and draws no graph.",
+        "No teacher guidance or differentiation."
+      ],
+      "requiredFixes": [
+        "Replace a1 and a2 with new mixture and translation items using different values, including one non-routine case.",
+        "Change r3 to maths.expression or supply an actual plotted graph.",
+        "Add a short prerequisite route for linear equations and ratio, and teacher prompts with expected responses."
+      ],
+      "noviceWalkthrough": "The pizza hook and w2 are followable. The first loss is the transfer's move from one unknown to two; the scored assessment repeats the examples, so it cannot show whether the learner can make that move.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "growth-decay",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "Key Stage 4 Higher learner who can use a percentage multiplier and an index, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked 500 x 1.04^3 = 562.43, 80 x (1/2)^3 = 10, 1200 x 1.05^10 is about 1955, and the medicine threshold t is about 10.2 hours; all correct.",
+        "objectives": "Three measurable objectives covering multiplier, decay and half-life interpretation.",
+        "prerequisites": "Names indices-intro and percentages and checks both; no route is given if the check is failed.",
+        "explanation": "Explains the multiplier, recursion and half-life, but r3 claims a graph and supplies only two equations; the visual is missing.",
+        "depth": "Covers growth, decay and model assumptions; the medicine inequality is solved only in the transfer, with logs introduced there.",
+        "workedExamples": "w1 and w2 give reasons and compare the correct result with the wrong simple-subtraction model.",
+        "guidedPractice": "Three prompts with feedback; p2 asks for the multiplier but its answer also gives the population.",
+        "independentPractice": "p3 and the medicine transfer are new, but a1 and a2 repeat w1 and w2.",
+        "feedback": "Guided feedback explains 0.12 versus 0.88; the assessment has no per-answer explanation.",
+        "misconceptions": "The simple-versus-compound error and the three-half-lives-remove-everything error are both repaired.",
+        "assessmentAlignment": "a1 is w1 and a2 is w2 exactly; only a3 is new, so the scored set mostly checks recall of the examples.",
+        "transfer": "The medicine problem adds an inequality, a safety threshold and a linear-model comparison.",
+        "retrieval": "Three spaced prompts, including the fraction remaining after four half-lives.",
+        "stageAppropriateness": "GCSE Higher growth and decay matches the declared Key Stage 4 Higher level.",
+        "accessibility": "r3 says the graph curves and flattens but the dossier contains no plotted figure or figure caption.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching with local equations; no external dependency."
+      },
+      "hardFailures": [
+        "Scored assessment repeats the worked examples: a1 is w1 and a2 is w2.",
+        "The r3 maths.graph representation has no graph, so the claimed visual teaching is absent."
+      ],
+      "strengths": [
+        "The opening town-population contrast makes compounding visible.",
+        "The half-life example explicitly rejects subtracting a fixed amount.",
+        "The medicine transfer is a strong application, not a reworded example."
+      ],
+      "defects": [
+        "a1 and a2 repeat the worked examples.",
+        "p2 asks for a multiplier but answers with a population as well.",
+        "r3 has no plotted graph.",
+        "No prerequisite re-teaching route and no teacher guidance."
+      ],
+      "requiredFixes": [
+        "Replace a1 and a2 with different rates, periods and a decay item.",
+        "Make p2 ask for the multiplier first and the population second.",
+        "Supply an actual graph or change r3 to an expression block.",
+        "Add a prerequisite route and teacher prompts."
+      ],
+      "noviceWalkthrough": "The hook and w1 make the recursion clear. The first loss is r3: the text says 'the graph' but no graph appears, so the shape is only asserted. The scored items then repeat the examples.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "logs",
+      "subject": "maths",
+      "stage": 5,
+      "intendedLearner": "Key Stage 5 learner who knows index laws and has met exponential growth, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 2,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 1,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked log2 32 = 5, log3(1/9) = -2, 3^2.727 is about 20, 2^5.64 is about 50, and 3 log 40 / log 2 is about 15.97 hours; all correct.",
+        "objectives": "Three measurable objectives from definition to equation solving to laws and domain.",
+        "prerequisites": "Checks 2^5 and why subtracting the base cannot solve an exponential equation; valid, but no re-teaching route.",
+        "explanation": "Defines the logarithm as an exponent and derives the laws from indices; 357 words is compact for a first KS5 lesson, and r3's graph is not drawn.",
+        "depth": "Covers definition, laws and change of base; natural logarithms, graph transformations and inverse-function reasoning are absent.",
+        "workedExamples": "Two examples with reasons; neither exercises the domain restriction in an equation.",
+        "guidedPractice": "Three prompts with specific feedback; p3 brings the exponent down and checks the result lies between two powers.",
+        "independentPractice": "p3 and the bacteria transfer are new; a1 repeats w1, while a2 and a3 are new.",
+        "feedback": "Guided feedback explains the exponent and the product law; the assessment has no wrong-answer explanation.",
+        "misconceptions": "log(a + b) = log a + log b and the logarithm of a negative are both repaired with numerical contrasts.",
+        "assessmentAlignment": "a1 is w1 exactly; a2 and a3 are new, so the set has independent evidence but one free recall item.",
+        "transfer": "The bacteria model requires forming 500 x 2^(t/3) = 20,000 before taking logs; genuinely different.",
+        "retrieval": "Three spaced prompts cover identities, the quotient law and the domain.",
+        "stageAppropriateness": "The curriculum line says 'GCSE Mathematics ... logarithms' while the declared level is Key Stage 5. Logarithms are A-level content, not GCSE Mathematics; the stage claim is misleading.",
+        "accessibility": "The graph block is only a formula and a caption; no plotted figure or specific non-visual description of the curve.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching; no external dependency."
+      },
+      "hardFailures": [
+        "Educational stage is misleading: the curriculum reference claims GCSE Mathematics while the lesson is declared Key Stage 5 and logarithms are A-level content.",
+        "The r3 graph representation has no graph, so the domain restriction is described but not shown."
+      ],
+      "strengths": [
+        "The exponent definition is exact and immediately usable.",
+        "The laws are derived from index laws rather than listed as magic rules.",
+        "The bacteria transfer is a strong application of the model."
+      ],
+      "defects": [
+        "GCSE curriculum label conflicts with KS5 content.",
+        "r3 has no plotted graph.",
+        "a1 repeats w1.",
+        "No teacher guidance or prerequisite re-teaching."
+      ],
+      "requiredFixes": [
+        "Correct the curriculum reference to A-level Mathematics (or Further Mathematics as appropriate).",
+        "Supply a plotted log graph or change r3 to an expression block.",
+        "Replace a1 with a new evaluation and add teacher prompts."
+      ],
+      "noviceWalkthrough": "The 'what power?' definition lands. The first loss is the jump from the definition to the index-law proof, which assumes fluency with indices; the missing graph leaves the domain restriction verbal.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "calculus-diff",
+      "subject": "maths",
+      "stage": 5,
+      "intendedLearner": "Key Stage 5 learner who knows function notation and index laws, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 1,
+        "depth": 1,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 1,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked 3x^2 - 4x + 1 differentiates to 6x - 4, gradient 8 at x = 2, 3x^2 - 12x + 5 has a minimum at (2, -7), perimeter 20 gives a 5 x 5 maximum of 25, and the wall pen gives 15 x 30 with area 450; all correct.",
+        "objectives": "Three measurable objectives covering the power rule, stationary points and constrained optimisation.",
+        "prerequisites": "Checks f(2) and x^5 / x^2; valid, but no re-teaching route for a learner who fails.",
+        "explanation": "Says 'The power rule follows from that limit' but never shows the limit or a difference quotient. A first-time learner is told the rule, not taught why it works.",
+        "depth": "No first-principles derivation, no limit notation and no product or chain rule; procedural coverage only, despite the KS5 claim.",
+        "workedExamples": "Three examples with reasons; w2 checks the y-coordinate and second derivative, and w3 states the domain.",
+        "guidedPractice": "Three prompts with hints and specific feedback; p3 repeats the constrained-area pattern.",
+        "independentPractice": "p3 and the wall-pen transfer are new, but a1 and a2 repeat w1 and w2.",
+        "feedback": "Guided feedback names the dropped-exponent error; the assessment has no wrong-answer explanation.",
+        "misconceptions": "The missing multiplier and zero-derivative-is-not-enough errors are both repaired.",
+        "assessmentAlignment": "a1 is w1 and a2 is w2's x-coordinate; only a3 is new, so the scored set mostly checks recall.",
+        "transfer": "The wall pen changes the constraint and asks for a comparison with a four-sided pen; genuinely different.",
+        "retrieval": "Three spaced prompts cover the power rule, second derivative and the constant term.",
+        "stageAppropriateness": "The curriculum line says 'GCSE Mathematics, calculus: differentiation' while the declared level is Key Stage 5. Differentiation is A-level/Further Mathematics, not GCSE Mathematics; the stage claim is misleading.",
+        "accessibility": "r2 is a maths.graph block with no plotted graph; the tangent/stationary-point visual is only a caption.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching; no external dependency."
+      },
+      "hardFailures": [
+        "Educational stage is misleading: GCSE Mathematics is claimed for A-level differentiation.",
+        "Explanation is insufficient for the stated concept: the power rule is asserted, not derived from the limit the lesson says it comes from.",
+        "Scored assessment repeats the worked examples: a1 is w1 and a2 is w2's value."
+      ],
+      "strengths": [
+        "The ball-height hook makes the changing gradient concrete.",
+        "The second-derivative classification is explained with a sign change, not just a rule.",
+        "The wall-pen transfer is a genuine re-modelling task."
+      ],
+      "defects": [
+        "No difference-quotient derivation or limit working.",
+        "GCSE label conflicts with KS5 content.",
+        "a1 and a2 repeat the worked examples.",
+        "r2 has no plotted graph; no teacher guidance."
+      ],
+      "requiredFixes": [
+        "Correct the curriculum reference to A-level Mathematics.",
+        "Add a difference-quotient derivation of the power rule and a plotted tangent/stationary-point graph.",
+        "Replace a1 and a2 with new functions and a new stationary point.",
+        "Add teacher prompts and a prerequisite route."
+      ],
+      "noviceWalkthrough": "The gradient idea and w1 are clear. The first loss is the power rule: it appears by assertion, so a learner can compute but cannot explain why. The stage label then contradicts the A-level demand.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "calculus-int",
+      "subject": "maths",
+      "stage": 5,
+      "intendedLearner": "Key Stage 5 learner who can differentiate a polynomial, meeting the declared prerequisite check.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 1,
+        "explanation": 1,
+        "depth": 1,
+        "workedExamples": 2,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 1,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked the integral of 3x^2 from 0 to 2 is 8, the integral of 2x from 1 to 3 is 8, the velocity integral 3t^2 from 0 to 4 is 64, and the factory integral is 900; all correct.",
+        "objectives": "Three measurable objectives covering the reverse rule, definite integrals and accumulated change.",
+        "prerequisites": "d1 differentiates x^3 + x^2 + 7, which is valid. d2 asks what a definite integral's limits represent, which is the lesson's own target, not prior knowledge; a first-time learner cannot answer it before the teaching.",
+        "explanation": "Says the fundamental theorem 'explains why' area and antiderivatives agree, but asserts it; there is no accumulation or limiting-sum argument. The reverse rule is explained, but the bridge is not.",
+        "depth": "The reverse rule and definite integral are covered, but the fundamental theorem is stated rather than derived and there is no non-trivial signed-area example.",
+        "workedExamples": "Two examples with reasons; w2 uses a lower limit of 0, which makes the subtraction trivial and hides the general procedure.",
+        "guidedPractice": "Three prompts with specific feedback; p3 applies the integral to velocity.",
+        "independentPractice": "The factory transfer is new, but a1 and a2 repeat w2 and w1.",
+        "feedback": "Guided feedback explains the reverse rule and units; the assessment has no wrong-answer explanation.",
+        "misconceptions": "The missing denominator and the C-versus-definite-integral errors are both repaired.",
+        "assessmentAlignment": "a1 is w2 and a2 is w1; only a3 is new, so the scored set mostly checks recall.",
+        "transfer": "The factory rate integral is a genuine accumulation problem and distinguishes rate from total.",
+        "retrieval": "Three spaced prompts cover the reverse rule, definite integral meaning and the constant.",
+        "stageAppropriateness": "The curriculum line says GCSE Mathematics calculus while the declared level is Key Stage 5. Integration is A-level/Further Mathematics, not GCSE Mathematics; the stage claim is misleading.",
+        "accessibility": "r3 is a maths.graph block with no plotted area or curve; the signed-area idea is only text.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching; no external dependency."
+      },
+      "hardFailures": [
+        "Prior-knowledge check tests the lesson's target: d2 asks about definite-integral limits before the lesson teaches them.",
+        "Educational stage is misleading: GCSE Mathematics is claimed for A-level integration.",
+        "Explanation is insufficient for the stated concept: the fundamental theorem is asserted, not explained.",
+        "Scored assessment repeats the worked examples: a1 is w2 and a2 is w1."
+      ],
+      "strengths": [
+        "The speedometer/accumulation hook makes the purpose of integration concrete.",
+        "The distinction between signed area and total distance is stated correctly.",
+        "The factory transfer is a strong rate-to-total application."
+      ],
+      "defects": [
+        "d2 is a target-content question, not a prerequisite check.",
+        "No derivation or demonstration of the fundamental theorem.",
+        "GCSE label conflicts with KS5 content.",
+        "a1 and a2 repeat the worked examples; r3 has no graph; no teacher guidance."
+      ],
+      "requiredFixes": [
+        "Replace d2 with a prior derivative or graph-area question.",
+        "Correct the curriculum reference to A-level Mathematics.",
+        "Add an accumulation/fundamental-theorem explanation and a plotted area example.",
+        "Replace a1 and a2 with a non-zero lower limit and a new polynomial; add teacher prompts."
+      ],
+      "noviceWalkthrough": "The car/velocity hook helps. The first loss is d2, which asks the new idea before any teaching; then the fundamental theorem is asserted. The learner can follow the rule but cannot explain why area and antiderivative are the same.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "kinematics",
+      "subject": "maths",
+      "stage": 4,
+      "intendedLearner": "Key Stage 5 learner who can interpret a straight-line gradient and the area of a trapezium, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 1,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked 10 + 4 x 4 = 26 m/s, 10 x 4 + 0.5 x 4 x 16 = 72 m, 0 = 400 - 10s gives 40 m, and the reaction phase 24 + 75 = 99 m; all correct.",
+        "objectives": "Three measurable objectives covering equation choice, graph interpretation and sign checks.",
+        "prerequisites": "Checks gradient and trapezium area, which are genuine prerequisites; no re-teaching route is supplied.",
+        "explanation": "Explains the equations, the velocity-time graph and the sign convention; r2 is a maths.graph block but no velocity-time graph is plotted.",
+        "depth": "Covers equation selection, graph reasoning and signs; constant acceleration is stated as the limit.",
+        "workedExamples": "Two examples with a sign convention and a plausibility check on the stopping distance.",
+        "guidedPractice": "Three prompts with specific feedback, including the negative-acceleration sign.",
+        "independentPractice": "The reaction-time transfer is new, but a1 and a2 repeat w1.",
+        "feedback": "Guided feedback explains the negative sign and the area/gradient distinction; the assessment has no per-answer explanation.",
+        "misconceptions": "Negative acceleration always means slowing, and area equals acceleration, are both repaired.",
+        "assessmentAlignment": "a1 and a2 are w1 exactly; only a3 is new, so the scored set mostly checks recall.",
+        "transfer": "The reaction phase plus braking phase is genuinely different and requires splitting the motion.",
+        "retrieval": "Three spaced prompts cover gradient, the equation without t and the constant-acceleration assumption.",
+        "stageAppropriateness": "The curriculum line says GCSE Mathematics mechanics while the declared level is Key Stage 5. SUVAT kinematics is A-level Mathematics/Physics, not GCSE Mathematics; the stage claim is misleading.",
+        "accessibility": "r2's velocity-time graph is only a formula and caption; no plotted graph or specific non-visual description.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching; no external dependency."
+      },
+      "hardFailures": [
+        "Educational stage is misleading: GCSE Mathematics is claimed for A-level kinematics.",
+        "Scored assessment repeats the worked example: a1 and a2 are w1."
+      ],
+      "strengths": [
+        "The train hook links average velocity to the area under the graph.",
+        "The sign convention is explained before substitution, not after an error.",
+        "The two-phase reaction/braking transfer is a strong application."
+      ],
+      "defects": [
+        "GCSE label conflicts with KS5 content.",
+        "r2 has no plotted velocity-time graph.",
+        "a1 and a2 repeat w1.",
+        "No teacher guidance or prerequisite re-teaching."
+      ],
+      "requiredFixes": [
+        "Correct the curriculum reference to A-level Mathematics/Physics.",
+        "Supply a plotted velocity-time graph or change r2 to an expression block.",
+        "Replace a1 and a2 with a deceleration and a different-sign problem.",
+        "Add teacher prompts and a prerequisite route."
+      ],
+      "noviceWalkthrough": "The train hook and w1 are clear. The first loss is the missing graph: the lesson's central visual is described but not drawn. The scored items then repeat w1.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "proof",
+      "subject": "maths",
+      "stage": 4,
+      "intendedLearner": "Key Stage 4 Higher learner who can form algebraic expressions and understands a universal statement, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked (2m + 1) + (2n + 1) = 2(m + n + 1), n^2 + (n + 1)^2 = 2(n^2 + n) + 1, and the 11 counterexample (2 + 9, 3 + 8, 5 + 6, 7 + 4); all correct.",
+        "objectives": "Three measurable objectives covering algebraic representation, counterexample and method choice.",
+        "prerequisites": "Checks 2n and the meaning of a universal statement; valid, but no re-teaching route.",
+        "explanation": "Explains direct proof, disproof and exhaustion with clear boundaries; 355 words is appropriate for GCSE Higher.",
+        "depth": "Covers the three methods and precise conclusions; proof by contradiction is outside the stated scope.",
+        "workedExamples": "Two algebraic proofs with explicit reasons for each move and a final structural check.",
+        "guidedPractice": "Three prompts with specific feedback, including the product-of-two-odds proof.",
+        "independentPractice": "The prime-sum transfer is new, but a1 and a2 repeat p1 and p2, and a3 repeats w2.",
+        "feedback": "Guided feedback corrects overclaiming from examples; the assessment has no per-answer explanation.",
+        "misconceptions": "Examples prove all and one counterexample proves never are both repaired with precise conclusions.",
+        "assessmentAlignment": "All three scored items repeat guided or worked tasks: a1 is p1, a2 is p2, a3 is w2. No independent scored item remains.",
+        "transfer": "The prime-sum claim tests disproof, scope and the difference between examples and a proof.",
+        "retrieval": "Three spaced prompts cover even form, counterexample and exhaustion.",
+        "stageAppropriateness": "GCSE Higher algebraic proof matches the declared Key Stage 4 Higher level.",
+        "accessibility": "Text-only algebra with every expression also stated in words; no diagram is required.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching; no external dependency."
+      },
+      "hardFailures": [
+        "Scored assessment has no independent item: a1 and a2 repeat guided practice and a3 repeats w2."
+      ],
+      "strengths": [
+        "The odd-square hook makes the difference between examples and proof concrete.",
+        "The algebra is fully reasoned, not just displayed.",
+        "The precision about what one counterexample establishes is strong."
+      ],
+      "defects": [
+        "All scored assessment items repeat earlier tasks.",
+        "No teacher guidance or prerequisite re-teaching.",
+        "The transfer claim uses a number-theory conjecture; the lesson does not discuss its difficulty, but the disproof is complete."
+      ],
+      "requiredFixes": [
+        "Replace a1 with a new parity expression, a2 with a new universal claim, and a3 with a new direct proof or finite exhaustion case.",
+        "Add teacher prompts and a prerequisite route."
+      ],
+      "noviceWalkthrough": "The hook and w1 are clear; the algebra is followable. The assessment then repeats p1, p2 and w2, so a learner can succeed by recall rather than by proving a new statement.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "matrices-intro",
+      "subject": "maths",
+      "stage": 5,
+      "intendedLearner": "Key Stage 5 learner who understands vectors and simultaneous equations, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 3,
+        "independentPractice": 1,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 1,
+        "retrieval": 3,
+        "stageAppropriateness": 1,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked AB = [[4, 2], [10, 4]], det [[2, 3], [1, 4]] = 5, the inverse (1/5)[[4, -3], [-1, 2]], and the non-commutativity example; all correct.",
+        "objectives": "Three measurable objectives covering multiplication, determinant and invertibility.",
+        "prerequisites": "Checks vector translation and simultaneous-equation meaning; valid, though the lesson's inverse use of simultaneous equations is only mentioned.",
+        "explanation": "Explains row-by-column composition, area scaling and inverses; 353 words is compact, and the inverse is a formula without a worked calculation.",
+        "depth": "Covers multiplication, determinant and inverse; determinant multiplicativity is used in transfer but never taught.",
+        "workedExamples": "Multiplication and determinant examples with reasons; no worked inverse calculation.",
+        "guidedPractice": "Three prompts with feedback, including the reciprocal determinant.",
+        "independentPractice": "The graphics transfer requires det(AB) = det(A)det(B) and rotation/reflection determinants, neither taught; a1 and a2 repeat w2 and w1.",
+        "feedback": "Guided feedback is specific; the assessment has no wrong-answer explanation.",
+        "misconceptions": "Non-commutativity and every-matrix-has-an-inverse are both repaired.",
+        "assessmentAlignment": "a1 is w2, a2 is w1 and a3 is new; two of three scored items are recall.",
+        "transfer": "The graphics pipeline is a good context, but it depends on the untaught determinant product law and on rotation/reflection determinants.",
+        "retrieval": "Three spaced prompts cover determinant, identity and non-commutativity.",
+        "stageAppropriateness": "The curriculum line says GCSE Mathematics matrices while the declared level is Key Stage 5. Matrices are A-level/Further Mathematics, not GCSE Mathematics; the stage claim is misleading.",
+        "accessibility": "Formula-based teaching with generic text alternatives; no transformation diagram, but no essential external media.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching; no external dependency."
+      },
+      "hardFailures": [
+        "Educational stage is misleading: GCSE Mathematics is claimed for A-level matrices.",
+        "Transfer requires determinant multiplicativity and rotation/reflection determinants that the lesson never teaches.",
+        "Scored assessment mostly repeats the worked examples: a1 is w2 and a2 is w1."
+      ],
+      "strengths": [
+        "The rotate-then-reflect hook makes non-commutativity concrete.",
+        "The row-by-column rule is explained as composition, not just a procedure.",
+        "The determinant is given a clear area and orientation meaning."
+      ],
+      "defects": [
+        "GCSE label conflicts with KS5 content.",
+        "No worked inverse calculation.",
+        "Transfer depends on untaught determinant and transformation properties.",
+        "a1 and a2 repeat worked examples; no teacher guidance."
+      ],
+      "requiredFixes": [
+        "Correct the curriculum reference to A-level/Further Mathematics.",
+        "Add a worked inverse calculation and teach det(AB) = det(A)det(B) before the transfer.",
+        "Replace a1 and a2 with a new multiplication and a new determinant.",
+        "Add a transformation diagram and teacher prompts."
+      ],
+      "noviceWalkthrough": "Row-column multiplication is clear. The first loss is the inverse: the formula appears without a worked example. The transfer then asks for a determinant product rule that was never taught.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "sets-venn",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "Key Stage 4 learner who knows basic probability and mutually exclusive events, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked A union B has 7 elements, A intersection B has 2, neither has 1; 18 + 12 - 5 = 25 with 5 neither; 12 + 9 - 4 = 17 with 8 neither; and the club overlap 15 with exactly one 70 and probability 7/12; all correct.",
+        "objectives": "Three measurable objectives covering notation, the addition rule and word-problem translation.",
+        "prerequisites": "Checks certainty and mutually exclusive events; valid, but no re-teaching route.",
+        "explanation": "Explains the four regions, fill-from-the-overlap and the either/only-one distinction; 360 words is sufficient for GCSE.",
+        "depth": "Covers two-set union, intersection, complement and probability; three-set diagrams are outside the stated scope.",
+        "workedExamples": "Two examples with a clear region-filling order and a check that the regions sum to the total.",
+        "guidedPractice": "Three prompts with specific feedback, including the neither group.",
+        "independentPractice": "The club transfer solves for the overlap and asks exactly one; a1 and a2 repeat w1.",
+        "feedback": "Guided feedback explains the double count; the assessment has no wrong-answer explanation.",
+        "misconceptions": "Always-add and or-means-exclusive are both repaired with the inclusive reading.",
+        "assessmentAlignment": "a1 and a2 are w1 exactly; only a3 is new, so the scored set mostly checks recall.",
+        "transfer": "The neither-count survey requires solving for the overlap and distinguishing exactly one from the union.",
+        "retrieval": "Three spaced prompts cover intersection, complement and the subtraction reason.",
+        "stageAppropriateness": "GCSE set notation and Venn diagrams match the declared Key Stage 4 level.",
+        "accessibility": "The Venn figure carries a caption describing all four regions; generic text alternatives are present.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text and a local figure; no external dependency."
+      },
+      "hardFailures": [
+        "Scored assessment repeats the worked example: a1 and a2 are w1."
+      ],
+      "strengths": [
+        "The 30-pupil survey hook makes the double count visible.",
+        "Filling the overlap first is taught as a procedure with a reason.",
+        "The exactly-one versus union distinction is explicit."
+      ],
+      "defects": [
+        "a1 and a2 repeat w1.",
+        "No teacher guidance or prerequisite re-teaching.",
+        "The Venn figure is the only visual; no set-notation diagram for complement."
+      ],
+      "requiredFixes": [
+        "Replace a1 and a2 with a new survey and a complement/only-one item.",
+        "Add teacher prompts and a prerequisite route."
+      ],
+      "noviceWalkthrough": "The survey hook and the four-region explanation are clear. The assessment repeats the example sets, so a learner can answer by recalling w1 rather than by building a new diagram.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "financial-maths",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "Key Stage 4 learner who can find a percentage and use a multiplier, meeting the declared checks.",
+      "scores": {
+        "accuracy": 1,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 1,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 1,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked the simple amount £560 and compound amount £562.43; the transfer loan is wrong: 9000 x 1.055^4 = £11,149.42, not £11,154.77, so the total with the £150 fee is £11,299.42 and the stated £144.77 gap is wrong (the correct gap against £11,160 is about £139.42).",
+        "objectives": "Three measurable objectives covering simple/compound interest, depreciation and total-cost comparison.",
+        "prerequisites": "Checks 15% of £80 and the 0.85 multiplier; valid, but no re-teaching route.",
+        "explanation": "Explains simple versus compound, depreciation and total loan cost; 361 words is clear and stage-appropriate.",
+        "depth": "Covers the structures and compares total cost; effective annual rate is mentioned but not calculated.",
+        "workedExamples": "w1 and w2 are correct and show the difference between linear and repeated change.",
+        "guidedPractice": "Three prompts with specific feedback, including the depreciation base.",
+        "independentPractice": "The loan transfer is new but its answer is wrong; a1 and a2 repeat w1 and w2.",
+        "feedback": "Guided feedback is specific; the assessment has no per-answer explanation.",
+        "misconceptions": "Interest-on-interest and fixed-amount depreciation are both repaired.",
+        "assessmentAlignment": "a1 is w1 and a2 is w2; only a3 is new, so the scored set mostly checks recall.",
+        "transfer": "The loan/fee comparison is a good task, but the arithmetic is wrong, so it cannot be used as teaching or assessment.",
+        "retrieval": "Three spaced prompts cover simple vs compound, depreciation and total repayment.",
+        "stageAppropriateness": "GCSE finance matches the declared Key Stage 4 level.",
+        "accessibility": "The scatter figure has a caption describing the flattening curve; generic text alternatives are present.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text and a local figure; no external dependency."
+      },
+      "hardFailures": [
+        "Core accuracy: the transfer loan arithmetic is wrong (9000 x 1.055^4 = £11,149.42, not £11,154.77), so the stated cheaper option and £144.77 gap are false.",
+        "Scored assessment repeats the worked examples: a1 is w1 and a2 is w2."
+      ],
+      "strengths": [
+        "The two-account hook makes the simple/compound distinction concrete.",
+        "The depreciation example explicitly rejects fixed-amount subtraction.",
+        "Total repayment including fees is the right comparison principle."
+      ],
+      "defects": [
+        "The loan transfer contains a wrong compound amount and wrong comparison.",
+        "a1 and a2 repeat w1 and w2.",
+        "No teacher guidance or prerequisite re-teaching."
+      ],
+      "requiredFixes": [
+        "Correct 9000 x 1.055^4 to £11,149.42, the total with fee to £11,299.42, and the gap to about £139.42.",
+        "Replace a1 and a2 with new rates/periods and a depreciation item.",
+        "Add teacher prompts and a prerequisite route."
+      ],
+      "noviceWalkthrough": "The savings-account hook and w1/w2 are clear. The transfer's wrong total would teach a false comparison, and the scored items repeat the examples.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "bounds",
+      "subject": "maths",
+      "stage": 3,
+      "intendedLearner": "Key Stage 4 Higher learner who can round to a given accuracy, meeting the declared checks.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 2,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked 11.5 <= x < 12.5, the 4.95 to 5.05 side, perimeter 19.8 to 20.2, area 15.75 to 24.75, and the rod interval 49.5 <= x < 50.5; all correct.",
+        "objectives": "Three measurable objectives covering error intervals, combination rules and reporting.",
+        "prerequisites": "Checks rounding and nearest-whole meaning; valid, but no re-teaching route.",
+        "explanation": "Explains the interval first, then the operation rules and the reporting consequence; 359 words is sufficient for GCSE Higher.",
+        "depth": "Covers sum, difference, product and quotient; division-by-zero and negative-quantity bound cases are not covered, but the stated scope is positive measurements.",
+        "workedExamples": "Two examples with interval-first reasoning and a perimeter check.",
+        "guidedPractice": "Three prompts with specific feedback, including the lower-bound product.",
+        "independentPractice": "The rod transfer compares the lower bound with a threshold; a1 and a2 repeat w1.",
+        "feedback": "Guided feedback is specific; the assessment has no wrong-answer explanation.",
+        "misconceptions": "The 12.4 upper bound and upper-minus-upper errors are both repaired.",
+        "assessmentAlignment": "a1 and a2 are w1 exactly; only a3 is new, so the scored set mostly checks recall.",
+        "transfer": "The supplier guarantee uses the lower bound against a requirement; genuinely different.",
+        "retrieval": "Three spaced prompts cover the interval, product bounds and the excluded upper bound.",
+        "stageAppropriateness": "GCSE Higher bounds matches the declared Key Stage 4 Higher level.",
+        "accessibility": "Text and interval notation with generic alternatives; no diagram is required.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching; no external dependency."
+      },
+      "hardFailures": [
+        "Scored assessment repeats the worked example: a1 and a2 are w1."
+      ],
+      "strengths": [
+        "The table-measurement hook makes the interval idea concrete.",
+        "The difference rule is explained by the direction of subtraction, not memorised.",
+        "The supplier guarantee is a strong real-world transfer."
+      ],
+      "defects": [
+        "a1 and a2 repeat w1.",
+        "No teacher guidance or prerequisite re-teaching.",
+        "No coverage of negative quantities or division by an interval containing zero."
+      ],
+      "requiredFixes": [
+        "Replace a1 and a2 with a new precision and a difference/product bound.",
+        "Add teacher prompts and a prerequisite route; optionally state the positive-quantity restriction for product/quotient rules explicitly."
+      ],
+      "noviceWalkthrough": "The table hook and interval-first method are clear. The assessment repeats the worked interval, so it tests recall rather than a new bound calculation.",
+      "status": "correction-required"
+    },
+    {
+      "conceptId": "loci-constructions",
+      "subject": "maths",
+      "stage": 2,
+      "intendedLearner": "Key Stage 4 learner who can find areas and use angle facts, meeting the declared prerequisites.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 1,
+        "explanation": 2,
+        "depth": 2,
+        "workedExamples": 2,
+        "guidedPractice": 3,
+        "independentPractice": 2,
+        "feedback": 2,
+        "misconceptions": 2,
+        "assessmentAlignment": 1,
+        "transfer": 2,
+        "retrieval": 3,
+        "stageAppropriateness": 2,
+        "accessibility": 1,
+        "teacherUsability": 1,
+        "offline": 2
+      },
+      "evidence": {
+        "accuracy": "Checked the fixed-distance circle, the two parallel lines, the perpendicular bisector, the two angle bisectors for intersecting lines, and the circle/parallel-line intersections; all correct.",
+        "objectives": "Three measurable objectives covering locus description, compass construction and combined regions.",
+        "prerequisites": "d1 asks for the locus at a fixed distance and d2 asks for the angle bisector: both are the lesson's own objectives, not the declared prior knowledge of area/perimeter and angles. A first-time learner cannot answer them before teaching.",
+        "explanation": "Explains boundary versus region, equal-distance bisectors and combining loci; 376 words is clear, but there is no construction diagram.",
+        "depth": "Covers points, lines, bisectors and combined regions; the compass construction is described in words but not shown.",
+        "workedExamples": "Two descriptions with reasons; the perpendicular-bisector construction has no drawing or step diagram, so the physical method is hard to follow.",
+        "guidedPractice": "Three prompts with specific feedback, including both angle bisectors and the intersection of regions.",
+        "independentPractice": "The drone transfer combines inequalities; a1 and a2 repeat p1 and p2 vocabulary.",
+        "feedback": "Guided feedback is specific; the assessment has no per-answer explanation.",
+        "misconceptions": "Filled circle for exact distance and any midpoint line are both repaired.",
+        "assessmentAlignment": "a1 and a2 repeat the guided names, and a3 is the only new item; the scored set is mostly recall.",
+        "transfer": "The drone region uses an exclusion boundary and a maximum-distance disc; it tests inequality regions, not just names.",
+        "retrieval": "Three spaced prompts cover the parallel lines, perpendicular bisector and intersection method.",
+        "stageAppropriateness": "GCSE loci and constructions match the declared Key Stage 4 level.",
+        "accessibility": "The lesson's core objective is a compass-and-straight-edge construction. The motor alternative says 'no dragging, drawing or timed pointer movement is required' but supplies no non-drawing route, and there is no labelled construction diagram.",
+        "teacherUsability": "No teacher questions, expected responses or differentiation.",
+        "offline": "Text-only teaching; the physical construction needs compasses and paper, which is offline but not device-dependent."
+      },
+      "hardFailures": [
+        "Prior-knowledge check tests the lesson's targets: d1 asks for the fixed-distance locus and d2 for the angle bisector before either is taught.",
+        "Scored assessment mostly repeats guided practice: a1 and a2 repeat p1 and p2."
+      ],
+      "strengths": [
+        "The gardener hook distinguishes a boundary from a region.",
+        "The equal-distance reasoning behind both bisectors is explained, not just named.",
+        "The drone transfer tests inequality regions rather than vocabulary."
+      ],
+      "defects": [
+        "d1 and d2 are target-content questions, not prerequisite checks.",
+        "No construction diagram or non-drawing alternative.",
+        "a1 and a2 repeat guided practice; no teacher guidance."
+      ],
+      "requiredFixes": [
+        "Replace d1 and d2 with area/perimeter and angle-fact questions that are genuinely prior.",
+        "Add a labelled compass-construction diagram and a non-drawing alternative (for example a described or interactive construction).",
+        "Replace a1 and a2 with a new locus description and a new region problem; add teacher prompts."
+      ],
+      "noviceWalkthrough": "The gardener hook is clear. The first loss is the prerequisite check, which asks the two target ideas before teaching them; the construction is then described but never drawn, so a learner cannot see the compass steps.",
+      "status": "correction-required"
+    }
+  ]
+}

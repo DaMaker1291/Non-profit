@@ -81,7 +81,7 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "You cannot count 6.02 × 10²³ particles one at a time, but you can weigh a sample. The mole is the bridge between those two actions: it is a fixed number of particles, chosen so that one mole of a substance has a mass in grams equal to its relative formula mass. That lets a chemist turn a mass on a balance into a number of reacting particles, and then back into a mass of product.",
+      "You cannot count 6.02 × 10²³ particles one at a time, but you can weigh a sample. The mole is the bridge between those two actions: it is a fixed number of particles. The mass of one mole in grams is numerically equal to the substance's relative formula mass; this mass is the molar mass, measured in grams per mole. That lets a chemist turn a mass on a balance into a number of reacting particles, and then back into a mass of product.",
     why:
       "Every quantitative chemistry calculation depends on the same move: get the amount in moles before you use a ratio. A mass, a solution volume and a balanced equation cannot be compared directly. The mole gives them a common currency. It also decides what a reaction can make: the reactant that runs out first caps the product, no matter how much of the other reactant is present.",
   },
@@ -91,16 +91,16 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
       heading: "A mole is a count that can be weighed",
       paragraphs: [
         "A mole is the amount of substance containing 6.02 × 10²³ particles. That number is Avogadro's constant. It is not a mass, a volume or a concentration; it is a count, written in a unit large enough to be useful because atoms and molecules are exceedingly small.",
-        "The number is chosen so that one mole of a substance has a mass in grams equal to its relative formula mass. One mole of carbon-12 has a mass of 12 g, one mole of water has a mass of about 18 g, and one mole of sodium hydroxide has a mass of 40 g. Each sample contains the same number of formula units, even though the masses differ.",
+        "The number is chosen so that the mass of one mole in grams is numerically equal to the relative formula mass of the substance. One mole of carbon-12 has a mass of 12 g, one mole of water has a mass of about 18 g, and one mole of sodium hydroxide has a mass of 40 g. Each sample contains the same number of formula units, even though the masses differ.",
         "The relative formula mass, Mᵣ, is found by adding the relative atomic masses of every atom in the formula. For NaOH, Mᵣ = 23 + 16 + 1 = 40. For CO₂, Mᵣ = 12 + 2 × 16 = 44. The subscript belongs only to the atom before it, so the 2 in CO₂ doubles oxygen and does not double carbon.",
-        "The relationship is n = m ÷ Mᵣ, where n is the amount in moles, m is the mass in grams and Mᵣ is the mass of one mole in grams per mole. The unit check is grams divided by grams per mole, which leaves moles. Multiplying mass by Mᵣ instead would produce a quantity with units of grams squared per mole, which cannot be an amount of substance.",
+        "The relative formula mass Mᵣ is a dimensionless ratio: it is found by adding relative atomic masses, so it has no unit. The molar mass M is the mass of one mole, measured in g/mol; its numerical value equals Mᵣ. The relationship is n = m ÷ M, where n is the amount in moles, m is the mass in grams and M is the molar mass in g/mol. The unit check is grams divided by grams per mole, which leaves moles. Writing Mᵣ with a unit of g/mol, or multiplying mass by Mᵣ, confuses a ratio with a mass and produces an impossible unit.",
       ],
     },
     {
       heading: "Work in moles, then convert back to the unit asked for",
       paragraphs: [
         "Most questions give one quantity and ask for another. Convert the given quantity into moles first, use the chemical relationship, and convert the result into the requested unit at the end. This order keeps the coefficients and the arithmetic separate, so a mistake in one does not hide inside the other.",
-        "For 8.0 g of sodium hydroxide: Mᵣ = 23 + 16 + 1 = 40 g/mol, so n = 8.0 ÷ 40 = 0.20 mol. To reverse it, m = n × Mᵣ = 0.20 × 40 = 8.0 g. The reverse calculation is the check: it returns the mass in the question. If it does not, the molar mass or the division was wrong.",
+        "For 8.0 g of sodium hydroxide: Mᵣ = 23 + 16 + 1 = 40, so the molar mass is M = 40 g/mol and n = 8.0 ÷ 40 = 0.20 mol. To reverse it, m = n × M = 0.20 × 40 = 8.0 g. The reverse calculation is the check: it returns the mass in the question. If it does not, the molar mass or the division was wrong.",
         "A solution question gives concentration and volume instead of mass. Concentration is the amount of solute per cubic decimetre of solution, measured in mol/dm³. One cubic decimetre is 1000 cm³, so a volume in cm³ must be divided by 1000 before it is used. The relationship is n = c × V, with V in dm³.",
         "For 25.0 cm³ of 0.100 mol/dm³ sodium hydroxide: V = 25.0 ÷ 1000 = 0.0250 dm³, then n = 0.100 × 0.0250 = 0.00250 mol. Using 25 instead of 0.0250 would give 2.5 mol, a thousand times too large and physically impossible for that small volume. The unit conversion is part of the calculation, not an optional polish.",
         "The same logic works in reverse. To find a concentration, divide the amount by the volume in dm³: c = n ÷ V. To find a volume, divide the amount by the concentration: V = n ÷ c. Write the unit beside each substitution, because a number that is plausible in one unit can be absurd in another.",
@@ -140,10 +140,10 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "The mole relationship converts a measured mass into an amount. The relative formula mass is the mass of one mole, so it is the conversion factor between grams and moles.",
-      notation: "n = m ÷ Mᵣ        m = n × Mᵣ        units: g ÷ (g/mol) = mol",
+        "The mole relationship converts a measured mass into an amount. The molar mass is the mass of one mole, so it is the conversion factor between grams and moles; its numerical value equals the dimensionless relative formula mass.",
+      notation: "n = m ÷ M        m = n × M        M in g/mol        Mᵣ is dimensionless",
       caption:
-        "For sodium hydroxide, Mᵣ = 23 + 16 + 1 = 40 g/mol. 8.0 g ÷ 40 g/mol = 0.20 mol, and 0.20 mol × 40 g/mol = 8.0 g.",
+        "For sodium hydroxide, Mᵣ = 23 + 16 + 1 = 40, so M = 40 g/mol. 8.0 g ÷ 40 g/mol = 0.20 mol, and 0.20 mol × 40 g/mol = 8.0 g.",
     },
     {
       id: "r2",
@@ -162,7 +162,7 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
       notation:
         "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O       1 mol : 5 mol : 3 mol : 4 mol",
       caption:
-        "4.4 g of propane is 0.10 mol because Mᵣ(C₃H₈) = 44 g/mol. The 1:4 ratio then gives 0.40 mol of water, which has a mass of 7.2 g.",
+        "4.4 g of propane is 0.10 mol because Mᵣ(C₃H₈) = 44, so its molar mass M = 44 g/mol. The 1:4 ratio then gives 0.40 mol of water, which has a mass of 7.2 g.",
     },
     {
       id: "r4",
@@ -196,11 +196,11 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
           move:
             "Calculate the relative formula mass by adding every atom in the formula.",
           why:
-            "NaOH contains one sodium, one oxygen and one hydrogen: 23 + 16 + 1 = 40. The relative formula mass is 40 g/mol, the mass of one mole.",
+            "NaOH contains one sodium, one oxygen and one hydrogen: 23 + 16 + 1 = 40. The relative formula mass is 40 (dimensionless); the molar mass is 40 g/mol, the mass of one mole.",
         },
         {
           move:
-            "Divide the mass by the relative formula mass: n = 8.0 ÷ 40.",
+            "Divide the mass by the molar mass: n = m ÷ M = 8.0 ÷ 40.",
           why:
             "The unit check is grams ÷ grams per mole = moles. Dividing by the molar mass converts a weighable mass into an amount of particles.",
         },
@@ -212,7 +212,7 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
         },
       ],
       answer:
-        "Mᵣ(NaOH) = 23 + 16 + 1 = 40 g/mol. 8.0 g ÷ 40 g/mol = 0.20 mol. The mass of 0.20 mol is 0.20 × 40 = 8.0 g.",
+        "Mᵣ(NaOH) = 23 + 16 + 1 = 40, so M = 40 g/mol. 8.0 g ÷ 40 g/mol = 0.20 mol. The mass of 0.20 mol is 0.20 mol × 40 g/mol = 8.0 g.",
     },
     {
       id: "w2",
@@ -341,7 +341,7 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
       hint:
         "Add one calcium, one carbon and three oxygens. Then divide the mass by the total.",
       answer:
-        "Mᵣ(CaCO₃) = 40 + 12 + 3 × 16 = 100 g/mol. n = 10.0 ÷ 100 = 0.10 mol.",
+        "Mᵣ(CaCO₃) = 40 + 12 + 3 × 16 = 100, so M = 100 g/mol. n = 10.0 ÷ 100 = 0.10 mol.",
       feedback: {
         correct:
           "Correct. The three oxygens contribute 48, so the molar mass is 100 g/mol and 10.0 g is 0.10 mol.",
@@ -367,11 +367,11 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "For C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, 0.10 mol of propane burns completely. Calculate the amount of carbon dioxide formed and its mass. Use Mᵣ(CO₂) = 44 g/mol.",
+        "For C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, 0.10 mol of propane burns completely. Calculate the amount of carbon dioxide formed and its mass. Use M(CO₂) = 44 g/mol.",
       hint:
         "The coefficient of CO₂ is 3, while propane's coefficient is 1. Apply that ratio before converting to mass.",
       answer:
-        "The ratio of propane to carbon dioxide is 1:3, so 0.10 mol of propane gives 0.30 mol of CO₂. Its mass is 0.30 × 44 = 13.2 g.",
+        "The ratio of propane to carbon dioxide is 1:3, so 0.10 mol of propane gives 0.30 mol of CO₂. Its mass is 0.30 mol × 44 g/mol = 13.2 g.",
       feedback: {
         correct:
           "Correct. Multiply by 3 for the mole ratio, then by 44 for the mass.",
@@ -386,30 +386,30 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate the amount in moles in 8.0 g of sodium hydroxide, NaOH. Use Mᵣ = 40 g/mol.",
-      modelAnswer: "0.20 mol",
+        "Calculate the amount in moles in 5.0 g of calcium carbonate, CaCO₃. Use M = 100 g/mol.",
+      modelAnswer: "0.050 mol",
       marking: [
-        "Uses n = mass ÷ relative formula mass.",
-        "Substitutes 8.0 g and 40 g/mol.",
-        "Gives 0.20 mol with the unit.",
+        "Uses n = mass ÷ molar mass.",
+        "Substitutes 5.0 g and 100 g/mol; the unit g/mol belongs to the molar mass M.",
+        "Gives 0.050 mol with the unit.",
       ],
       check: {
-        accepted: ["0.20 mol", "0.2 mol", "0.20", "0.2"],
+        accepted: ["0.050 mol", "0.05 mol", "0.050", "0.05"],
       },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Calculate the amount of solute in 25.0 cm³ of a 0.100 mol/dm³ solution. Give your answer in moles.",
-      modelAnswer: "0.00250 mol",
+        "Calculate the amount of solute in 40.0 cm³ of a 0.250 mol/dm³ solution. Give your answer in moles and show the volume conversion.",
+      modelAnswer: "0.0100 mol",
       marking: [
-        "Converts 25.0 cm³ to 0.0250 dm³.",
-        "Uses n = c × V.",
-        "Gives 0.00250 mol with the unit.",
+        "Converts 40.0 cm³ to 0.0400 dm³ by dividing by 1,000.",
+        "Uses n = c × V = 0.250 × 0.0400.",
+        "Gives 0.0100 mol with the unit.",
       ],
       check: {
-        accepted: ["0.00250 mol", "0.0025 mol", "0.00250", "0.0025"],
+        accepted: ["0.0100 mol", "0.01 mol", "0.0100", "0.01"],
       },
     },
     {
@@ -426,13 +426,38 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
         "Explains that 2.0 mol of hydrogen remains because only that amount reacted.",
       ],
     },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "12.0 g of magnesium reacts completely with excess hydrochloric acid: Mg + 2HCl → MgCl₂ + H₂. Calculate the mass of hydrogen formed. Use M(Mg) = 24 g/mol and M(H₂) = 2 g/mol.",
+      modelAnswer:
+        "The amount of magnesium is n = m ÷ M = 12.0 g ÷ 24 g/mol = 0.50 mol. The equation gives one mole of H₂ for every mole of Mg, so 0.50 mol of H₂ forms. Its mass is m = n × M = 0.50 mol × 2 g/mol = 1.0 g. The acid is in excess, so magnesium is the limiting reactant.",
+      marking: [
+        "Converts 12.0 g of Mg to 0.50 mol using its molar mass.",
+        "Applies the 1:1 Mg-to-H₂ mole ratio to obtain 0.50 mol of H₂.",
+        "Converts 0.50 mol of H₂ to 1.0 g using M(H₂) = 2 g/mol.",
+        "Identifies magnesium as limiting because the acid is in excess.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt: "What is the mass of 0.25 mol of carbon dioxide, CO₂? Use M(CO₂) = 44 g/mol.",
+      modelAnswer: "11 g",
+      marking: [
+        "Uses m = n × M.",
+        "Substitutes 0.25 mol and 44 g/mol to get 11 g with the unit.",
+      ],
+      check: { accepted: ["11 g", "11g", "11", "eleven grams"] },
+    },
   ],
 
   transfer: [
     {
       id: "t1",
       prompt:
-        "A student has 10.0 g of calcium carbonate, CaCO₃, and excess hydrochloric acid. The reaction is CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O. Calculate the mass of carbon dioxide that can be produced. Use Mᵣ(CaCO₃) = 100 g/mol and Mᵣ(CO₂) = 44 g/mol.",
+        "A student has 10.0 g of calcium carbonate, CaCO₃, and excess hydrochloric acid. The reaction is CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O. Calculate the mass of carbon dioxide that can be produced. Use M(CaCO₃) = 100 g/mol and M(CO₂) = 44 g/mol.",
       whyItTransfers:
         "The lesson used propane combustion to join mass, moles and a balanced-equation ratio. Here the learner must apply the same chain to a different reaction with a 1:1 gas ratio and an excess reactant, rather than repeating the propane numbers.",
       answer:
@@ -474,8 +499,8 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
   ],
 
   summary: [
-    "A mole is 6.02 × 10²³ particles; its mass in grams is the relative formula mass of the substance.",
-    "Convert mass to moles with n = m ÷ Mᵣ, and convert a solution volume to dm³ before using n = c × V.",
+    "A mole is 6.02 × 10²³ particles; one mole has a mass in grams equal to the numerical value of the relative formula mass, and that mass is the molar mass in g/mol.",
+    "Convert mass to moles with n = m ÷ M, where M is the molar mass in g/mol; convert a solution volume to dm³ before using n = c × V.",
     "A balanced equation's coefficients give a mole ratio, not a mass ratio; convert every mass to moles first.",
     "The limiting reactant has the smallest amount divided by its coefficient. It caps the product; the other reactant is in excess.",
   ],

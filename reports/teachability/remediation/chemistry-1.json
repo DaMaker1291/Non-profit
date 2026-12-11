@@ -1,0 +1,146 @@
+{
+  "group": "chemistry-1",
+  "filesChanged": [
+    "lib/lessons/authored/chemistry-atoms-elements.ts",
+    "lib/lessons/authored/chemistry-compounds-mixtures.ts",
+    "lib/lessons/authored/chemistry-periodic-table.ts",
+    "lib/lessons/authored/chemistry-electron-shells.ts",
+    "lib/lessons/authored/chemistry-ionic-bonding.ts",
+    "lib/lessons/authored/chemistry-metallic-bonding.ts",
+    "lib/lessons/authored/chemistry-moles-calcs.ts"
+  ],
+  "verification": {
+    "typecheck": "npm run typecheck passed",
+    "contract": "lessonVerify.auditLesson reported 0 problems for all 8 concepts",
+    "reAudit": false,
+    "note": "This is a source correction record, not a fresh content audit, teacher review or learner test."
+  },
+  "lessons": [
+    {
+      "conceptId": "atoms-elements",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/chemistry-atoms-elements.ts"],
+      "changes": [
+        "Replaced the one-step proton-count recall a2 with a constructed-response ion item: 12 protons, 12 neutrons and 10 electrons; name the element, state the charge and explain it.",
+        "Removed the two self-targeting diagnostic links; the opening now teaches the atom vocabulary the readiness questions probe, so the check is not a claim that the target is its own prerequisite."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "A qualified teacher has not reviewed the new ion item.",
+        "No assistive-technology testing has been done for the particle descriptions."
+      ]
+    },
+    {
+      "conceptId": "compounds-mixtures",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/chemistry-compounds-mixtures.ts"],
+      "changes": [
+        "Added a5: two chromatograms, identify the pure sample and explain why one spot is strong evidence but not absolute proof.",
+        "Added a6: separate ethanol and water by distillation, explain why filtration fails, and name the property each method uses.",
+        "Kept the existing classification, filtration and boiling-range items so the new items test different objectives rather than repeat a worked example."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The new chromatography item needs a qualified chemistry teacher's check of the Rf interpretation and marking.",
+        "No assistive-technology testing has been done."
+      ]
+    },
+    {
+      "conceptId": "periodic-table",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/chemistry-periodic-table.ts"],
+      "changes": [
+        "Rewrote the group-number rule so the group 0 full-shell exception is stated where the rule is introduced, not only later.",
+        "Replaced the group-only a3 with a constructed-response item requiring both group and period from 2,8,7 and an explanation of each.",
+        "Corrected the summary so it no longer says without qualification that group equals outer-shell electrons."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "The argon/potassium ordering and astatine prediction still rely on transfer and teacher questioning; a teacher should check that the proton-number defence is secure.",
+        "No assistive-technology testing has been done."
+      ]
+    },
+    {
+      "conceptId": "electron-shells",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-electron-shells.ts"],
+      "changes": [
+        "Added a4: derive AlCl3 from Al3+ and Cl- by charge balance, with a charge check.",
+        "Added a5: from 2,8,2 state group, period and ion charge, and explain each from the configuration.",
+        "Qualified the group-number statement in the misconception correction and summary for the group 0 full-shell exception."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 1 (period/group) and objective 3 (formula derivation) now have scored items a5 and a4 instead of only guided practice or transfer."
+      ],
+      "remaining": [
+        "The new items need a fresh content re-audit and a qualified teacher's review.",
+        "No assistive-technology testing has been done."
+      ]
+    },
+    {
+      "conceptId": "ionic-bonding",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-ionic-bonding.ts"],
+      "changes": [
+        "Added a4: explain high melting point and brittleness from the giant ionic lattice, including like-charge repulsion when layers shift.",
+        "Added a5: compare sodium chloride (ions, mobile when molten/dissolved) with carbon dioxide (discrete molecules, weak intermolecular forces, no free charge carriers), including conductivity.",
+        "Kept the existing formula, oxide-electron and conductivity items so the new items cover the previously unassessed objectives rather than repeating them."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 3 (high melting point and brittleness) and objective 4 (simple-molecular contrast) are now independently scored in a4 and a5."
+      ],
+      "remaining": [
+        "The CO2 comparison needs a teacher's check of the sublimation wording at the school's pressure conditions.",
+        "No fresh content re-audit, teacher review or learner test has been done."
+      ]
+    },
+    {
+      "conceptId": "covalent-bonding",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/chemistry-covalent-bonding.ts"],
+      "changes": [],
+      "hardFailuresAddressed": [],
+      "remaining": [
+        "No hard failure or essential dimension below 2 was recorded, so the lesson source was left unchanged in this pass.",
+        "The audit's non-essential concerns remain: the lesson is long for one sitting and needs an explicit two-part teacher sequence, plus a per-step wrong-answer explanation for a CO2 bond-count error.",
+        "No assistive-technology testing has been done."
+      ]
+    },
+    {
+      "conceptId": "metallic-bonding",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-metallic-bonding.ts"],
+      "changes": [
+        "Corrected the false structural sentence: the nucleus is small and highly charged, not large.",
+        "Added a4: explain why brass is a mixture with variable composition rather than a fixed compound such as CuZn, while retaining metallic bonding.",
+        "Adjusted the marking criteria so they do not describe the alloy as lacking chemical bonding; the distinction is the absence of a fixed formula."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy: the 'large, positively charged nucleus' error is removed."
+      ],
+      "remaining": [
+        "A fresh content re-audit should check the new alloy item and the corrected sentence.",
+        "No teacher review or assistive-technology testing has been done."
+      ]
+    },
+    {
+      "conceptId": "moles-calcs",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/chemistry-moles-calcs.ts"],
+      "changes": [
+        "Separated relative formula mass (dimensionless, Mᵣ) from molar mass (g/mol, M) throughout the explanation, worked example, representation, guided practice, assessment and transfer.",
+        "Rewrote n = m ÷ Mᵣ as n = m ÷ M and corrected every unit substitution that had attached g/mol to Mᵣ.",
+        "Added a4: 12.0 g Mg with excess HCl, calculate the mass of H2 through mass -> moles -> ratio -> mass, with a limiting-reactant check.",
+        "Updated the summary and representation so they state the numerical equality without giving Mᵣ a unit."
+      ],
+      "hardFailuresAddressed": [
+        "Subject accuracy: the Mᵣ/molar-mass unit confusion is corrected throughout.",
+        "Assessment alignment: objective 3 now has a scored full mass-to-product calculation in a4, using a reaction different from the transfer."
+      ],
+      "remaining": [
+        "A fresh content re-audit must verify every remaining Mᵣ/M use and the new a4 marking.",
+        "No teacher review, learner test or assistive-technology testing has been done."
+      ]
+    }
+  ]
+}

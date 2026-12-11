@@ -102,7 +102,7 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "An animal cell has a membrane that controls what enters and leaves, a cytoplasm where reactions happen, a nucleus that holds the genetic instructions, and mitochondria that release energy from glucose, so that each part of the cell has a job rather than merely a name.",
+        "An animal cell has a membrane that controls what enters and leaves, a cytoplasm where reactions happen, a nucleus that holds the genetic instructions, mitochondria that release energy from glucose, and ribosomes that assemble proteins, so that each part has a job rather than merely a name.",
       notation: "membrane · cytoplasm · nucleus · mitochondria · ribosomes",
       caption:
         "The membrane is the boundary, not the wall of a room: it chooses what crosses. A cell whose membrane lost that control would fill with whatever surrounded it and lose the substances it needs.",
@@ -318,6 +318,20 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       check: {
         accepted: ["mitochondrion", "mitochondria", "the mitochondrion", "the mitochondria"],
       },
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A spherical cell doubles in diameter. Its surface area becomes four times larger, but its volume becomes eight times larger. Explain why this makes it harder for the cell to obtain oxygen and remove waste by diffusion alone.",
+      modelAnswer:
+        "Diffusion takes in oxygen and removes waste across the cell membrane, so the rate depends on the surface area available. The cell's need for oxygen and its production of waste depend on its volume, because every part of the cytoplasm is respiring. When the diameter doubles, the surface area rises by a factor of four but the volume rises by a factor of eight, so there is only half as much membrane area for each unit of volume. The membrane can no longer supply enough oxygen or remove waste fast enough for the whole cell, so diffusion alone is insufficient and the cell must stay small or become flattened or folded.",
+      marking: [
+        "States that surface area becomes four times larger while volume becomes eight times larger.",
+        "Links the surface area to the rate of exchange and the volume to the cell's oxygen demand and waste production.",
+        "Concludes that the surface-area-to-volume ratio halves, so diffusion alone cannot serve the whole cell.",
+        "Uses the idea to explain why most cells stay small or have a flattened or folded shape.",
+      ],
     },
   ],
 

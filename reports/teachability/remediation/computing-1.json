@@ -1,0 +1,134 @@
+{
+  "group": "computing-1",
+  "owner": "Computing 1 fixes",
+  "method": "Source edits to the actual lesson files; no audit report, register, teacher review or learner evidence was created. Code snippets were run where a runnable assessment or model answer was added.",
+  "filesChanged": [
+    "lib/lessons/authored/computing-what-is-code.ts",
+    "lib/lessons/authored/computing-variables.ts",
+    "lib/lessons/authored/computing-conditionals.ts",
+    "lib/lessons/authored/computing-loops.ts",
+    "lib/lessons/authored/computing-lists.ts",
+    "lib/lessons/authored/computing-functions.ts",
+    "lib/lessons/authored/computing-dictionaries.ts",
+    "lib/lessons/authored/computing-searching.ts"
+  ],
+  "lessons": [
+    {
+      "conceptId": "what-is-code",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-what-is-code.ts"],
+      "changes": [
+        "Added assessment a5: trace a faulty range(2, 8, 2) loop, identify the exclusive-bound line, repair it to range(2, 10, 2), and state the corrected output 20.",
+        "The new item is scored and aligned with objective 3 (find and repair a fault)."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: objective 3 had no scored debugging item."
+      ],
+      "remaining": ["Fresh 17-dimension re-audit required.", "No teacher review, learner test or assistive-technology test."]
+    },
+    {
+      "conceptId": "variables",
+      "statusBefore": "internally-audited",
+      "sourceFiles": ["lib/lessons/authored/computing-variables.ts"],
+      "changes": [
+        "Replaced a3 with a new trace where x changes from string '4' to integer 4 to integer 8 to string '80'.",
+        "Removed the untaught len() call that the previous a3 assumed."
+      ],
+      "hardFailuresAddressed": [],
+      "remaining": ["Fresh 17-dimension re-audit required.", "Teacher usability and untested accessibility remain non-essential gaps."]
+    },
+    {
+      "conceptId": "conditionals",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-conditionals.ts"],
+      "changes": [
+        "Replaced all 66 double-escaped newline sequences in code listings and prompts with real line breaks.",
+        "Normalised over-escaped quotes in the code so the displayed classifier is executable Python, not print(\\\"hot\\\").",
+        "Compiled and ran the rendered classifier: it prints warm for temperature 26. The guided trace prompt now has seven real line breaks."
+      ],
+      "hardFailuresAddressed": [
+        "Examples were not readable or executable code because of literal backslash-n sequences."
+      ],
+      "remaining": ["Fresh 17-dimension re-audit required.", "Teacher usability and assistive-technology evidence remain outstanding."]
+    },
+    {
+      "conceptId": "loops",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-loops.ts"],
+      "changes": [
+        "Added a5: choose for or while for a known list and a password loop, with a reason for each.",
+        "Replaced a2 with a new trace of range(4, 9) giving 30.",
+        "Replaced a3 with a new while trace starting at 1 with step 2, giving five passes.",
+        "Replaced a4 with a different non-termination bug where count moves away from the exit; repair is count = count - 1.",
+        "Corrected a2's check key value to the answer 30."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: the for-versus-while objective was unassessed."
+      ],
+      "remaining": ["Fresh 17-dimension re-audit required.", "Teacher usability and assistive-technology evidence remain outstanding."]
+    },
+    {
+      "conceptId": "lists-arrays",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-lists.ts"],
+      "changes": [
+        "Rewrote a1 as a plain loop-and-counter script with no def, parameter or return, so it no longer assumes functions-code.",
+        "Added a5: choose a list or fixed-size array for a growing weather-station record, with a reason and a limitation.",
+        "Tested the model script: it prints 3."
+      ],
+      "hardFailuresAddressed": [
+        "Essential prior knowledge: a1 required functions that were not declared or taught.",
+        "Assessment alignment: choosing a list versus a fixed-size array was unassessed."
+      ],
+      "remaining": ["Fresh 17-dimension re-audit required.", "Teacher usability and assistive-technology evidence remain outstanding."]
+    },
+    {
+      "conceptId": "functions-code",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-functions.ts"],
+      "changes": [
+        "Added a6: define a ticket_cost helper and make total_cost compose its return value with the booking fee; the code test expects 57.",
+        "Replaced a2 with a new two-call trace where the local parameter is rebound and the caller's x remains 5; output is 5, 10, 20.",
+        "Tested the composed model program: it prints 57."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: decomposition into a helper was unassessed."
+      ],
+      "remaining": ["Fresh 17-dimension re-audit required.", "Teacher usability and assistive-technology evidence remain outstanding."]
+    },
+    {
+      "conceptId": "dictionaries",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-dictionaries.ts"],
+      "changes": [
+        "Rewrote a1 as a direct counting loop with no def or return, so it no longer assumes functions-code.",
+        "Replaced a2 with a new count that includes a stored zero and an absent key: output 0, 0, 3.",
+        "Replaced a3 with a stored-zero versus missing-key contrast: get('ink', 5) returns 0 and get('pen', 5) returns 5.",
+        "Tested the model counter: it prints 3 and 2."
+      ],
+      "hardFailuresAddressed": [
+        "Essential prior knowledge: a1 required functions that were not declared or taught."
+      ],
+      "remaining": ["Fresh 17-dimension re-audit required.", "Teacher usability and assistive-technology evidence remain outstanding."]
+    },
+    {
+      "conceptId": "algorithms-search",
+      "statusBefore": "correction-required",
+      "sourceFiles": ["lib/lessons/authored/computing-searching.ts"],
+      "changes": [
+        "Rewrote a1 to return the index or -1 instead of a boolean, matching objective 3 and its evidence.",
+        "Added a5: trace binary search for 23 and for the absent 20, recording low, high, mid, the value at mid and the comparison count.",
+        "Tested the model search function: outputs 3, -1, 0 for the three calls."
+      ],
+      "hardFailuresAddressed": [
+        "Assessment alignment: the bounds trace was unassessed.",
+        "Assessment alignment: a1's boolean contract differed from objective 3's index-or--1 contract."
+      ],
+      "remaining": ["Fresh 17-dimension re-audit required.", "Teacher usability and assistive-technology evidence remain outstanding."]
+    }
+  ],
+  "notTouched": [
+    "algorithms-sort is owned by the computing-2 remediation because it shares computing-gaps-1.ts.",
+    "No audit JSON, register, contract, index or shared component was edited."
+  ]
+}

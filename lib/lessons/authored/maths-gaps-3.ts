@@ -6,10 +6,10 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
   conceptId: "calculus-int",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, calculus: integration and areas under curves",
+    reference: "A-level Mathematics, calculus: integration and areas under curves",
     level: "Key Stage 5",
     note:
-      "Scope cites the published advanced mathematics subject content for integration and the fundamental theorem. The examples are original.",
+      "Scope cites the A-level mathematics subject content for integration and the fundamental theorem, not GCSE Mathematics. The examples are original.",
   },
   objectives: [
     {
@@ -22,7 +22,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       statement:
         "Evaluate a definite integral by subtracting the antiderivative at the lower limit from its value at the upper limit.",
       evidence:
-        "The learner evaluates the integral of 3x² from 0 to 2 as 8, showing the substitution at both limits.",
+        "The learner evaluates the integral of 3x² from 1 to 3 as 26, showing the substitution at both limits.",
     },
     {
       statement:
@@ -43,9 +43,9 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       },
       {
         id: "d2",
-        question: "What does a definite integral's limits represent?",
+        question: "What is the gradient of y = x² at x = 3?",
         answer:
-          "The lower and upper x-values between which accumulated change or area is measured.",
+          "Differentiate to get 2x, then substitute x = 3: the gradient is 6.",
         targets: ["calculus-diff"],
       },
     ],
@@ -68,7 +68,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       heading: "A definite integral is a difference of boundary values",
       paragraphs: [
         "To evaluate the integral from a to b, find an antiderivative F, then compute F(b) − F(a). The notation with limits is a instruction to subtract, not a multiplication. The result is a number, not a function, and its units are the units of the integrand multiplied by the units of x. For a velocity in metres per second integrated over seconds, the result is metres.",
-        "The fundamental theorem explains why area and antiderivatives are the same idea. The accumulated area from a to x changes at a rate equal to the height of the curve at x. The derivative of the accumulation function is the original function, so the accumulation is an antiderivative. This is the bridge between the two halves of calculus, not a coincidence of notation.",
+        "The fundamental theorem explains why area and antiderivatives are the same idea. Let A(x) be the accumulated area from a to x. Increasing x by a small amount h adds a thin strip of height about f(x) and width h, so A(x + h) − A(x) ≈ f(x)h. Divide by h and let h shrink: the derivative of A is f(x). That is, the accumulation function is an antiderivative of the height function. The definite integral from a to b is therefore A(b) − A(a): the total accumulation is the antiderivative's change across the interval. This is the bridge between the two halves of calculus, not a coincidence of notation.",
       ],
     },
     {
@@ -106,6 +106,26 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       notation: "velocity v = 3t²; displacement from t = 0 to 4 is ∫₀⁴ 3t² dt = 64",
       caption:
         "The area under the velocity graph is 64 metres. The gradient of the velocity graph at a point would instead give acceleration.",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "time t (s)",
+          yLabel: "velocity v (m/s)",
+          xMin: 0,
+          xMax: 4,
+          yMin: 0,
+          yMax: 50,
+          points: [
+            { x: 0, y: 0 },
+            { x: 1, y: 3 },
+            { x: 2, y: 12 },
+            { x: 3, y: 27 },
+            { x: 4, y: 48 },
+          ],
+        },
+        caption:
+          "The points lie on v = 3t². The area beneath them from t = 0 to 4 is the displacement, 64 m; the gradient at a point is the acceleration, not the distance.",
+      },
     },
   ],
   workedExamples: [
@@ -133,7 +153,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
     },
     {
       id: "w2",
-      prompt: "Evaluate the definite integral of 3x² from x = 0 to x = 2.",
+      prompt: "Evaluate the definite integral of 3x² from x = 1 to x = 3.",
       steps: [
         {
           move: "Find an antiderivative: x³.",
@@ -141,17 +161,17 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
             "The derivative of x³ is 3x², so x³ is the function whose accumulated change we need.",
         },
         {
-          move: "Evaluate at the upper limit: 2³ = 8.",
+          move: "Evaluate at the upper limit: 3³ = 27.",
           why:
-            "The upper limit gives the total accumulation from the chosen starting point to x = 2.",
+            "The upper limit gives the accumulation up to x = 3, measured from the same fixed starting point used below.",
         },
         {
-          move: "Evaluate at the lower limit: 0³ = 0, then subtract to get 8.",
+          move: "Evaluate at the lower limit: 1³ = 1, then subtract to get 26.",
           why:
-            "Subtracting removes the accumulation before x = 0, leaving the part between the two limits.",
+            "Subtracting removes the accumulation before x = 1. A lower limit of zero would hide this subtraction because its antiderivative is also zero.",
         },
       ],
-      answer: "The definite integral is 8.",
+      answer: "The definite integral is 26.",
     },
   ],
   misconceptions: [
@@ -219,24 +239,24 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is the definite integral of 3x² from x = 0 to x = 2?",
-      modelAnswer: "8",
+      prompt: "What is the definite integral of 4x from x = 1 to x = 2?",
+      modelAnswer: "6",
       marking: [
-        "Uses x³ as the antiderivative.",
-        "Evaluates 2³ − 0³ = 8.",
+        "Uses 2x² as the antiderivative.",
+        "Evaluates 2(2²) − 2(1²) = 8 − 2 = 6.",
       ],
-      check: { accepted: ["8", "eight"] },
+      check: { accepted: ["6", "six"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "What is the indefinite integral of 3x² + 2x? Include the constant.",
-      modelAnswer: "x³ + x² + C",
+      prompt: "What is the indefinite integral of 6x² − 2x? Include the constant.",
+      modelAnswer: "2x³ − x² + C",
       marking: [
         "Raises each power by one and divides by the new power.",
         "Includes the constant of integration.",
       ],
-      check: { accepted: ["x³ + x² + C", "x^3 + x^2 + C", "x³+x²+C", "x^3+x^2+c"] },
+      check: { accepted: ["2x³ - x² + C", "2x^3 - x^2 + C", "2x³−x²+C", "2x^3-x^2+c"] },
     },
     {
       id: "a3",
@@ -249,6 +269,19 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
         "Explains that many functions share the same derivative because constants vanish.",
         "Shows the same constant cancelling in a definite integral.",
         "Gives a correct numerical example of the definite integral.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "A velocity v(t) is measured in metres per second. Explain what ∫₀⁴ v(t) dt represents, including its units, and why differentiating v gives a different quantity.",
+      modelAnswer:
+        "The definite integral accumulates velocity over the interval from t = 0 to t = 4. Velocity multiplied by time gives displacement, so the integral is the displacement in metres; if the velocity is negative, the integral counts that part as negative displacement. Differentiating v gives the rate of change of velocity, which is acceleration in metres per second squared. Integration accumulates a rate into a total over an interval, while differentiation turns a quantity into its instantaneous rate of change.",
+      marking: [
+        "Identifies the integral as accumulated displacement, not velocity at one instant.",
+        "States the unit as metres and distinguishes signed displacement from total distance.",
+        "Explains that differentiating velocity gives acceleration, with the correct unit.",
       ],
     },
   ],
@@ -302,10 +335,10 @@ export const MATHS_KINEMATICS = defineGapLesson({
   conceptId: "kinematics",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, mechanics: kinematics with constant acceleration",
+    reference: "A-level Mathematics/Physics, mechanics: kinematics with constant acceleration",
     level: "Key Stage 5",
     note:
-      "Scope cites the published mechanics subject content for motion with constant acceleration. The examples are original.",
+      "Scope cites the A-level mathematics and physics subject content for motion with constant acceleration, not GCSE Mathematics. The examples are original.",
   },
   objectives: [
     {
@@ -393,6 +426,26 @@ export const MATHS_KINEMATICS = defineGapLesson({
       notation: "u = 10 m/s, v = 26 m/s, t = 4 s; area = ½(10 + 26) × 4 = 72 m",
       caption:
         "The trapezium's parallel sides are the initial and final velocities. Its area is the distance travelled, not the average velocity alone.",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "time t (s)",
+          yLabel: "velocity v (m/s)",
+          xMin: 0,
+          xMax: 4,
+          yMin: 0,
+          yMax: 30,
+          points: [
+            { x: 0, y: 10 },
+            { x: 1, y: 14 },
+            { x: 2, y: 18 },
+            { x: 3, y: 22 },
+            { x: 4, y: 26 },
+          ],
+        },
+        caption:
+          "The velocity rises by 4 m/s each second, so the gradient is 4 m/s². The area under the line from 0 to 4 s is the trapezium ½(10 + 26) × 4 = 72 m.",
+      },
     },
     {
       id: "r3",
@@ -518,25 +571,25 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "A cyclist starts at 10 m/s and accelerates at 4 m/s² for 4 s. What is the final velocity in m/s?",
-      modelAnswer: "26",
+        "A car starts at 12 m/s and accelerates at 2.5 m/s² for 6 s. What is its final velocity in m/s?",
+      modelAnswer: "27",
       marking: [
         "Uses v = u + at.",
-        "Adds 10 and 16 to get 26 m/s.",
+        "Adds 12 and 15 to get 27 m/s.",
       ],
-      check: { accepted: ["26", "26 m/s", "twenty six"] },
+      check: { accepted: ["27", "27 m/s", "twenty seven"] },
     },
     {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Using the same cyclist, what distance is travelled in the 4 s?",
-      modelAnswer: "72",
+        "For the same car, what distance is travelled in the 6 s?",
+      modelAnswer: "117",
       marking: [
         "Uses s = ut + ½at².",
-        "Computes 40 + 32 = 72 m.",
+        "Computes 72 + 45 = 117 m.",
       ],
-      check: { accepted: ["72", "72 m", "seventy two"] },
+      check: { accepted: ["117", "117 m", "one hundred and seventeen"] },
     },
     {
       id: "a3",
@@ -815,36 +868,50 @@ export const MATHS_PROOF = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Write an expression for an odd integer in terms of an integer n.",
-      modelAnswer: "2n + 1",
+      prompt: "Write an expression for an even integer in terms of an integer n.",
+      modelAnswer: "2n",
       marking: [
-        "Uses the definition of odd as one more than a multiple of 2.",
+        "Uses the definition of even as a multiple of 2.",
         "States that n is an integer.",
       ],
-      check: { accepted: ["2n + 1", "2n+1", "2n plus 1"] },
+      check: { accepted: ["2n", "2 n", "2n where n is an integer"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "Give a counterexample to “n² is odd for every integer n”.",
-      modelAnswer: "2",
+      prompt: "Give a counterexample to “n² is even for every integer n”.",
+      modelAnswer: "1",
       marking: [
-        "Chooses an integer whose square is even.",
+        "Chooses an integer whose square is odd.",
         "Recognises that one valid exception disproves the universal claim.",
       ],
-      check: { accepted: ["2", "n = 2", "two"] },
+      check: { accepted: ["1", "n = 1", "one"] },
     },
     {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Prove that the sum of the squares of two consecutive integers is odd. State clearly why your algebra covers every pair.",
+        "Prove that the product of two even integers is divisible by 4. State clearly why your algebra covers every pair of even integers.",
       modelAnswer:
-        "Let the integers be n and n + 1. Their squares sum to n² + (n + 1)² = 2n² + 2n + 1 = 2(n² + n) + 1. Since n² + n is an integer, the result is one more than twice an integer, which is the definition of odd. The letter n represents an arbitrary integer, so the argument covers every consecutive pair.",
+        "Let the even integers be 2m and 2n for integers m and n. Their product is (2m)(2n) = 4mn. Since mn is an integer, the product is 4 times an integer, which is exactly the definition of divisible by 4. The letters m and n represent arbitrary integers, so the argument covers every pair of even integers.",
       marking: [
-        "Represents the consecutive integers as n and n + 1.",
-        "Expands and collects to 2n² + 2n + 1.",
-        "Factors to 2(n² + n) + 1 and explains why this is odd for every n.",
+        "Represents the two even integers as 2m and 2n.",
+        "Multiplies to 4mn and identifies 4 as a factor.",
+        "Explains why the representation covers every pair of even integers.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "For each statement, choose direct algebraic proof, proof by exhaustion, or disproof by counterexample. Justify the choice and carry it out. (i) n² + n is even for every integer n. (ii) Every odd integer from 3 to 7 is prime. (iii) Every prime number is odd.",
+      modelAnswer:
+        "(i) Direct algebraic proof: n² + n = n(n + 1), the product of consecutive integers. One of them is even, so the product is even for every integer n. (ii) Exhaustion: the odd integers from 3 to 7 are 3, 5 and 7, and each is prime. The list is finite and complete, so checking all three proves the statement. (iii) Counterexample: 2 is prime and is not odd, so the universal statement is false. One valid counterexample is enough. The method must match the shape of the claim: algebra for all integers, exhaustion only for a finite complete list, and a counterexample to disprove a universal claim.",
+      marking: [
+        "Chooses direct algebraic proof for (i) and factorises n(n + 1), explaining why one factor is even (1 mark).",
+        "Chooses exhaustion for (ii) and checks the complete finite list 3, 5, 7 (1 mark).",
+        "Chooses counterexample for (iii) and gives 2 as a prime that is not odd (1 mark).",
+        "Explains why each method is appropriate rather than only giving the answers (1 mark).",
       ],
     },
   ],
@@ -898,10 +965,10 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
   conceptId: "matrices-intro",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, matrices and transformations",
+    reference: "A-level/Further Mathematics, matrices and transformations",
     level: "Key Stage 5",
     note:
-      "Scope cites the published advanced mathematics subject content for matrices, determinants and transformations. The examples are original.",
+      "Scope cites the A-level and Further Mathematics subject content for matrices, determinants and transformations, not GCSE Mathematics. The examples are original.",
   },
   objectives: [
     {
@@ -961,6 +1028,7 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
       paragraphs: [
         "For a 2×2 matrix with rows (a, b) and (c, d), the determinant is ad − bc. Its absolute value is the factor by which the transformation scales area. A determinant of 5 means a unit square maps to a shape with area 5; a determinant of 0.5 shrinks areas by half. The sign records whether orientation is preserved or reversed.",
         "A negative determinant means the transformation reflects the plane, reversing clockwise and anticlockwise. A zero determinant means the image collapses to a line or a point: area becomes zero, distinct inputs can share an output, and the transformation cannot be undone. That is why the inverse formula divides by the determinant and fails when it is zero.",
+        "Determinants multiply when transformations are composed: det(AB) = det(A)det(B). If A doubles area and B triples it, applying B and then A scales area by six. A rotation matrix has determinant 1 because it preserves area and orientation; a reflection matrix has determinant −1 because it preserves area but reverses orientation. A rotation followed by a reflection therefore has determinant −1. The product rule is a consequence of composition, not a separate fact to memorise.",
       ],
     },
     {
@@ -1048,6 +1116,33 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
       ],
       answer: "det A = 5; areas scale by 5, orientation is preserved, and A is invertible.",
     },
+    {
+      id: "w3",
+      prompt: "Find the inverse of A = [[2, 3], [1, 4]] and check one entry of the product A A⁻¹.",
+      steps: [
+        {
+          move: "Compute the determinant: 2×4 − 3×1 = 5.",
+          why:
+            "The determinant is non-zero, so the inverse exists. If it were zero, the formula would divide by zero and the transformation would not be reversible.",
+        },
+        {
+          move: "Swap the diagonal entries and negate the off-diagonal entries: [[4, −3], [−1, 2]].",
+          why:
+            "This rearrangement is the cofactor pattern for a 2×2 matrix. It is derived from solving the two simultaneous equations that undo the transformation.",
+        },
+        {
+          move: "Divide every entry by the determinant: A⁻¹ = (1/5)[[4, −3], [−1, 2]] = [[4/5, −3/5], [−1/5, 2/5]].",
+          why:
+            "Scaling by the reciprocal determinant makes the product with A the identity. The inverse must undo both the rotation and the area scaling.",
+        },
+        {
+          move: "Check the top-left entry of A A⁻¹: 2(4/5) + 3(−1/5) = 8/5 − 3/5 = 1. The top-right is 2(−3/5) + 3(2/5) = 0, as the identity requires.",
+          why:
+            "A check against the identity catches a sign or division error in the inverse. The calculation confirms the formula before it is used to solve a system.",
+        },
+      ],
+      answer: "A⁻¹ = [[4/5, −3/5], [−1/5, 2/5]], and A A⁻¹ = I.",
+    },
   ],
   misconceptions: [
     {
@@ -1115,25 +1210,25 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is the determinant of [[2, 3], [1, 4]]?",
-      modelAnswer: "5",
+      prompt:
+        "For A = [[3, 1], [2, 4]] and B = [[1, 2], [5, 0]], what is the top-left entry of AB?",
+      modelAnswer: "8",
       marking: [
-        "Computes 2×4 − 3×1.",
-        "Subtracts the off-diagonal product rather than adding it.",
+        "Dots the first row of A with the first column of B.",
+        "Computes 3×1 + 1×5 = 8.",
       ],
-      check: { accepted: ["5", "five"] },
+      check: { accepted: ["8", "eight"] },
     },
     {
       id: "a2",
       kind: "short-answer",
-      prompt:
-        "For A = [[1, 2], [3, 4]] and B = [[2, 0], [1, 1]], what is the top-left entry of AB?",
-      modelAnswer: "4",
+      prompt: "What is the determinant of [[4, 2], [3, 5]]?",
+      modelAnswer: "14",
       marking: [
-        "Dots the first row of A with the first column of B.",
-        "Computes 1×2 + 2×1 = 4.",
+        "Computes 4×5 − 2×3.",
+        "Subtracts the off-diagonal product rather than adding it.",
       ],
-      check: { accepted: ["4", "four"] },
+      check: { accepted: ["14", "fourteen"] },
     },
     {
       id: "a3",
@@ -1146,6 +1241,34 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
         "Identifies the determinant as an area-scaling factor.",
         "Explains that zero area means a collapse to a line or point.",
         "Connects the lost information to the impossibility of an inverse.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "constructed-response",
+      prompt:
+        "For A = [[3, 1], [2, 4]] and B = [[1, 2], [5, 0]], compute the full products AB and BA. Show one row-by-column calculation for each, and explain why the two results differ.",
+      modelAnswer:
+        "AB = [[8, 6], [22, 4]]. The top-left entry is 3×1 + 1×5 = 8; the top-right is 3×2 + 1×0 = 6; the bottom-left is 2×1 + 4×5 = 22; the bottom-right is 2×2 + 4×0 = 4. BA = [[7, 9], [15, 5]], because 1×3 + 2×2 = 7 and so on. The products differ because matrix multiplication composes transformations, and applying A then B is not the same as applying B then A. The row of the left matrix is paired with the column of the right matrix, so changing the order changes which entries are combined.",
+      marking: [
+        "Computes AB = [[8, 6], [22, 4]] correctly.",
+        "Computes BA = [[7, 9], [15, 5]] correctly.",
+        "Shows at least one row-by-column calculation rather than only the final matrices.",
+        "Explains non-commutativity by the order of transformations or the row-column pairing.",
+      ],
+    },
+    {
+      id: "a5",
+      kind: "constructed-response",
+      prompt:
+        "Matrix P = [[2, 0], [0, 3]] and matrix Q = [[0, 1], [1, 0]]. Compute each determinant. Interpret the magnitude as an area scale factor and the sign as orientation, and explain what Q does to the plane.",
+      modelAnswer:
+        "det(P) = 2×3 − 0×0 = 6. The transformation multiplies areas by 6 and keeps orientation because the determinant is positive. det(Q) = 0×0 − 1×1 = −1. The magnitude 1 means areas are unchanged, while the negative sign means orientation is reversed: Q swaps the axes, which is a reflection in the line y = x. A determinant of −1 therefore describes a reflection, not an enlargement.",
+      marking: [
+        "Computes det(P) = 6 and det(Q) = −1.",
+        "Interprets 6 as an area scale factor for P and 1 as unchanged area for Q.",
+        "Interprets the negative sign of det(Q) as reversed orientation or a reflection.",
+        "Names what Q does geometrically, such as swapping the axes or reflecting in y = x.",
       ],
     },
   ],

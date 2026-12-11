@@ -1,0 +1,102 @@
+/* Teacher tools: local, printable and offline. */
+.teacher-page { max-width: 1040px; }
+.teacher-page h1 { max-width: 760px; }
+.teacher-page .lead { max-width: 720px; }
+.teacher-page .card { margin-bottom: var(--s3); }
+.teacher-page h2 { margin-top: 0; }
+.teacher-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.teacher-review-card { display: flex; flex-direction: column; gap: var(--s2); }
+.teacher-review-card h3 { margin: 0; font-size: 20px; }
+.teacher-review-card p { margin: 0; }
+.review-state { align-self: flex-start; }
+.review-state[data-reviewed="true"] { color: var(--mark-correct); border-color: var(--mark-correct); }
+.review-form { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: var(--s2); align-items: end; }
+.review-form label { margin: 0; }
+.review-form input { min-height: 44px; }
+.review-form .btn { min-height: 44px; }
+.teacher-answer-link { display: inline-flex; align-items: center; min-height: 44px; }
+.teacher-class-head { display: flex; gap: var(--s2); align-items: end; flex-wrap: wrap; }
+.teacher-class-head label { margin: 0; flex: 1 1 240px; }
+.teacher-class-head select { min-height: 44px; }
+.roster-input { min-height: 132px; }
+.class-status { margin: 0 0 var(--s2); }
+.group-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 var(--s2); }
+.group-tabs .btn { min-height: 44px; }
+.group-tabs .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
+.summary-wrap { overflow-x: auto; }
+.teacher-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.teacher-table th, .teacher-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.teacher-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.teacher-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.teacher-table p { margin: 0; }
+.reteach-list { margin: 0; padding-left: 22px; }
+.reteach-list li { margin: 0 0 var(--s2); }
+.reteach-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-ink); }
+.sheet-page { background: #fff; color: #000; }
+.sheet-page .page { max-width: 210mm; margin: 0 auto; }
+.sheet-page .site-header, .sheet-page .site-footer, .sheet-page .no-print { display: none; }
+.answer-sheet, .progress-sheet { background: #fff; color: #000; }
+.answer-head, .progress-head { border-bottom: 1.5pt solid #000; margin: 0 0 4mm; padding: 0 0 2mm; }
+.answer-head h1, .progress-head h1 { font-size: 18pt; line-height: 1.1; margin: 0 0 1mm; }
+.answer-head p, .progress-head p { margin: 0; font-size: 9pt; overflow-wrap: anywhere; }
+.progress-head .signatures { display: flex; flex-wrap: wrap; gap: 2mm 8mm; }
+.answer-sections { columns: 2; column-gap: 8mm; }
+.answer-section { break-inside: avoid; margin: 0 0 2mm; }
+.answer-section h2 { font-size: 9.5pt; line-height: 1.1; margin: 2mm 0 1mm; padding-bottom: 0.5mm; border-bottom: .6pt solid #000; break-after: avoid; }
+.key-q { break-inside: avoid; margin: 0 0 1.9mm; font-size: 7.1pt; line-height: 1.18; }
+.key-q p { margin: 0; }
+.key-q .key-line { font-weight: 700; }
+.key-q .wrong-line { font-size: 6.5pt; color: #333; }
+.key-q .skill { font-size: 6.3pt; }
+.key-guided { break-inside: avoid; margin: 0 0 2mm; font-size: 7.1pt; }
+.progress-sheet { font-size: 10pt; }
+.progress-sheet .teacher-table { font-size: 9.5pt; }
+.progress-sheet .teacher-table th, .progress-sheet .teacher-table td { padding: 1.8mm 2mm; }
+.progress-sheet .teacher-table th { font-size: 8.5pt; }
+.progress-sheet .teacher-table td { line-height: 1.3; }
+.progress-page + .progress-page { margin-top: 12mm; padding-top: 8mm; border-top: 1px solid var(--line); }
+.progress-page-no { margin: 1mm 0 0; text-align: right; font-size: 9pt; }
+.progress-note { font-size: 7.5pt; margin: 2mm 0; }
+.print-button { min-height: 44px; }
+@media (max-width: 640px) {
+  .teacher-grid, .review-form { grid-template-columns: 1fr; }
+  .answer-sections { columns: 1; }
+  .review-form .btn { width: 100%; }
+  .teacher-table, .teacher-table tbody, .teacher-table tr, .teacher-table td { display: block; width: 100%; }
+  .teacher-table thead { display: none; }
+  .teacher-table tr { margin: 0 0 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .teacher-table td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; padding: 3px 0; border: 0; }
+  .teacher-table td::before { content: attr(data-label); font-size: 11px; line-height: 1.3; letter-spacing: .03em; text-transform: uppercase; color: var(--text-muted); }
+  .teacher-table td.num { white-space: normal; }
+}
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  body { font-size: 8pt; }
+  .site-header, .site-footer, .no-print, .skip-link { display: none !important; }
+  .page { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sheet-page .page { display: block !important; }
+  .answer-sheet,   .progress-sheet { display: block !important; }
+  .progress-sheet .teacher-table { font-size: 9.5pt; }
+  .progress-sheet .teacher-table th { font-size: 8.5pt; }
+  .progress-sheet .teacher-table th, .progress-sheet .teacher-table td { padding: 1.4mm 1.6mm !important; }
+  .progress-sheet .teacher-table td { line-height: 1.25; }
+  .progress-page { break-inside: avoid; page-break-inside: avoid; }
+  .progress-page + .progress-page { break-before: page; page-break-before: always; margin: 0; padding: 0; border: 0; }
+  .progress-page-no { font-size: 8.5pt; }
+  .answer-sections { columns: 3 !important; column-gap: 5mm !important; }
+  .answer-section { display: contents; }
+  .answer-head h1 { font-size: 15pt; }
+  .answer-head p { font-size: 8pt; }
+  .key-q { font-size: 6.2pt !important; line-height: 1.1 !important; margin: 0 0 1.2mm !important; }
+  .key-q .wrong-line { font-size: 5.8pt !important; }
+  .key-q .skill { font-size: 5.6pt !important; }
+  .key-guided { font-size: 6.2pt; }
+  .teacher-table { display: table !important; width: 100% !important; font-size: 6.8pt; }
+  .teacher-table thead { display: table-header-group !important; }
+  .teacher-table tbody { display: table-row-group !important; }
+  .teacher-table tr { display: table-row !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  .teacher-table th, .teacher-table td { display: table-cell !important; padding: 1.1mm 1.2mm !important; border-bottom: 0.4pt solid #000 !important; }
+  .teacher-table td::before { display: none !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+}

@@ -1,0 +1,90 @@
+{
+  "group": "maths-2",
+  "subject": "maths",
+  "lessons": [
+    {
+      "conceptId": "proportion",
+      "title": "Proportion",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/proportion.md"
+    },
+    {
+      "conceptId": "rounding",
+      "title": "Rounding & estimation",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/rounding.md"
+    },
+    {
+      "conceptId": "order-ops",
+      "title": "Order of operations",
+      "subject": "maths",
+      "stage": 0,
+      "dossier": "dossiers/order-ops.md"
+    },
+    {
+      "conceptId": "indices-intro",
+      "title": "Index laws",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/indices-intro.md"
+    },
+    {
+      "conceptId": "standard-form",
+      "title": "Standard form",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/standard-form.md"
+    },
+    {
+      "conceptId": "algebra-expressions",
+      "title": "Algebraic expressions",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/algebra-expressions.md"
+    },
+    {
+      "conceptId": "algebra-expand",
+      "title": "Expanding & factorising",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/algebra-expand.md"
+    },
+    {
+      "conceptId": "linear-equations",
+      "title": "Linear equations",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/linear-equations.md"
+    },
+    {
+      "conceptId": "inequalities",
+      "title": "Inequalities",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/inequalities.md"
+    },
+    {
+      "conceptId": "simultaneous",
+      "title": "Simultaneous equations",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/simultaneous.md"
+    },
+    {
+      "conceptId": "coordinates",
+      "title": "Coordinates & graphs",
+      "subject": "maths",
+      "stage": 1,
+      "dossier": "dossiers/coordinates.md"
+    },
+    {
+      "conceptId": "straight-lines",
+      "title": "Straight line graphs",
+      "subject": "maths",
+      "stage": 2,
+      "dossier": "dossiers/straight-lines.md"
+    }
+  ]
+}

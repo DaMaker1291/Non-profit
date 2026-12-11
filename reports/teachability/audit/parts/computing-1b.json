@@ -1,0 +1,256 @@
+{
+  "parts": [
+    {
+      "conceptId": "lists-arrays",
+      "subject": "computing",
+      "stage": 1,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who can assign variables and write a for loop, and who is meeting lists for the first time.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the arithmetic and traces: 72 + 85 + 64 + 90 = 311, the buggy range(1, len(scores)) gives 85 + 64 + 90 = 239, scores[3] is 90 and scores[4] raises IndexError, [3, 8, 5] with append(values[0]) becomes [3, 8, 5, 3], and the a1 list has exactly three values above 15.",
+        "objectives": "Three measurable objectives: access and update by index; traverse and aggregate; choose list versus fixed array. Each has a concrete evidence statement, including the specific 311/239 output and IndexError boundary.",
+        "prerequisites": "Declares variables and loops, with d1 checking assignment (total becomes 7) and d2 checking that range(3) runs three times. Both are relevant. There is no separate reteach bridge in the dossier for a learner who fails d1 or d2, so this is 2 rather than 3.",
+        "explanation": "The sequence works: index as an offset from zero, valid indices 0 to n − 1, direct traversal versus range(len), append returning None, and the dynamic list versus fixed array trade-off. The sentences explain why the boundary follows from length being a count.",
+        "depth": "Goes beyond syntax to the cost/choice distinction: list lookup by position is linear, a fixed array makes size a promise, and the next lesson's dictionary is previewed. The index/count distinction is sustained through the boundary cases.",
+        "workedExamples": "w1 traces a direct traversal to 221 for three values with a reason for each iteration. w2 diagnoses the 239 error, compares 239 with 311, localises the missing 72, repairs the range and explains why adding 72 to the total would hide rather than fix the bug.",
+        "guidedPractice": "p1 covers positive and negative indices and len; p2 separates append from index assignment; p3 diagnoses range(len(names) + 1) and asks for a repaired loop. Hints move one step and the incorrect feedback names the exact boundary error.",
+        "independentPractice": "a1 is a code repair with a loop and counter; a2 predicts append(values[0]); a3 explains the IndexError and last valid index; a4 traces a total; a5 chooses list versus array. The set is independent of the worked examples and covers all three objectives.",
+        "feedback": "Correct and incorrect feedback is subject-specific. For example, p1's incorrect feedback says: 'items[1] is not the first item; index 0 is. Read the brackets as positions before translating them into first, second and last.' It does not stop at 'try again'.",
+        "misconceptions": "Three relevant misconceptions are taught with belief, reason, correction and contrast: first item at index 1; append returns a new list; length is the last index. Each is tested by an item or representation.",
+        "assessmentAlignment": "a1-a5 assess all three objectives: index access and IndexError (a1, a2, a3), traversal/aggregation (a1, a4), and list versus array with growth (a5). The transfer t1 is additional application, not the only evidence.",
+        "transfer": "t1 uses daily temperature readings, a strict threshold, an empty list and a growing collection. It reuses traversal and comparison but adds the empty-list boundary and the array decision, and it explicitly requires a loop and counter rather than a function.",
+        "retrieval": "Three spaced items cover valid indices (next day), the append-returns-None error (week later) and when an index loop is needed (month later). The spacing and the change of surface make this genuine retrieval, not a repeat of the same sitting.",
+        "stageAppropriateness": "The language (offset, boundary, in place) and the contexts (test scores, names, weather readings) fit Key Stage 3 to GCSE. The lesson avoids talking down to the learner and does not require prior functions.",
+        "accessibility": "Four alternatives are declared: screen-reader line-by-line code, dyslexia-friendly one statement per line, non-colour index labels, and a motor alternative with no dragging. No assistive-technology test is recorded, so this is 2, not 3.",
+        "teacherUsability": "The generated teacher run sheet for lists-arrays passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "The teaching, code listings, traces and assessment are local. No external site, video or model is required, so the core lesson survives without a connection."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The index-as-offset explanation and the 311/239 contrast make the off-by-one error visible rather than a rule to memorise.",
+        "The repair in w2 explains why compensating the total is not a fix, which teaches debugging rather than answer-getting.",
+        "The transfer now uses a loop and counter, so it no longer requires the later functions lesson."
+      ],
+      "defects": [
+        "No assistive-technology test is recorded for the declared accessibility alternatives."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check, or state explicitly that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner who knows variables and loops can follow the first explanation: scores[0] is 72 because the index is an offset. The 311/239 trace makes the boundary concrete, and the repair is followable. The first likely loss is the difference between a method that changes the list and a method that returns a new value; m2 and r4 address it directly, so the learner has a route back. The empty-list transfer is the hardest step, but the answer explicitly says the counter stays at 0 and no index is read.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "dictionaries",
+      "subject": "computing",
+      "stage": 1,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who knows lists, indices and loops, and who is meeting key-value lookup for the first time.",
+      "scores": {
+        "accuracy": 3,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked every stated output: w1 prints 2, 1, 2; a2 prints 0, 0, 3; a3 prints 0 then 5; the [pen, book, pen, pen] counter prints 3 then 2; stock 3 followed by assignment 5 then stock + 5 gives 10. The missing-key and stored-zero distinction is correct.",
+        "objectives": "Three measurable objectives: create/access/update and explain KeyError; iterate and count with get(key, 0) + 1; choose dictionary versus list. Each has a concrete evidence statement, including the repeated-word count and the absent-key case.",
+        "prerequisites": "Declares lists-arrays and checks d1 (values[1] is the second item) and d2 (membership is a linear scan). These are relevant, but the dossier has no separate reteach route for a learner who fails either check, so this is 2.",
+        "explanation": "The key-versus-index distinction is built from the school-register analogy and then made precise. The missing-key decision, the get default versus a stored zero, and the frequency-count pattern are each explained as a meaning choice, not a syntax trick.",
+        "depth": "Covers key uniqueness and hashability, the difference between absence and a false-looking value, iteration over keys/values/items, frequency counting, and the list-versus-dictionary trade-off. That is substantial for the stage without drifting into hash-table internals.",
+        "workedExamples": "w1 traces the count dictionary step by step and explains why len is 2 while the sum of counts is 3. w2 contrasts bracket access, get with a default, membership and explicit insertion, with a reason for choosing each.",
+        "guidedPractice": "p1 separates lookup, update and get; p2 traces a frequency count and a missing key; p3 diagnoses `inventory['book'] += 1` and repairs it with get. Hints are one-step and the incorrect feedback names the missing-key read.",
+        "independentPractice": "a1 is a code repair that must not use a function; a2 and a3 test stored zero versus missing; a4 asks for a structure choice; a5 diagnoses replacement versus addition. The set is independent of the worked examples and covers all objectives.",
+        "feedback": "Feedback is specific: p3's incorrect branch says 'The dictionary literal contains only pen. Reading inventory[\"book\"] on the right-hand side raises KeyError; use get with 0 to define the initial stock.' This explains the cause and the repair.",
+        "misconceptions": "Three misconceptions are taught with belief, why it fails, correction and contrast: numeric indexing of a dictionary; missing keys returning 0/None; assignment creating a duplicate key. Each is exercised by an item.",
+        "assessmentAlignment": "a1 assesses counting and distinct keys; a2/a3 assess stored zero versus missing; a4 assesses dictionary versus list choice; a5 assesses update versus replacement. The objectives are all covered by scored items.",
+        "transfer": "t1 uses product codes from a shelf scanner, asks for a loop rather than a function, prints the count for A1 and the number of distinct codes, and explains why four scans produce two keys. It is a new context with the same mechanism, not a copied sentence.",
+        "retrieval": "Three spaced items cover key access versus position (next day), the missing-key increment error (week later) and when a list is better (month later). The answers are short but require the central distinction.",
+        "stageAppropriateness": "The register, stock and word-count contexts fit Key Stage 3 to GCSE. The lesson uses precise terms (key, value, hashable, distinct) and explains them, without assuming a data-structures course.",
+        "accessibility": "Declares screen-reader pair-by-pair reading, dyslexia-friendly one statement per line, non-colour key/value labels and a typing-only motor route. No assistive-technology test is recorded, so 2.",
+        "teacherUsability": "The generated teacher run sheet for dictionaries passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All teaching, code, traces and assessment are local. No external resource is needed for the core concept."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [],
+      "strengths": [
+        "The absence-versus-zero distinction is taught as a semantic decision, not as a trick to avoid an error.",
+        "The transfer now builds a frequency dictionary with a loop and no function, so it no longer assumes the later functions lesson.",
+        "The count example makes len(dictionary) versus total occurrences visible."
+      ],
+      "defects": [
+        "No assistive-technology test is recorded for the declared alternatives."
+      ],
+      "requiredFixes": [
+        "Record an assistive-technology check, or state explicitly that none has been run."
+      ],
+      "noviceWalkthrough": "A learner who knows lists can follow the contrast: scores[\"Lin\"] names a record, while scores[1] would look for a key 1. The get explanation makes the first frequency count safe. The first likely loss is the difference between a stored 0 and a missing key, because both print 0 in a total; a3 and m2 bring that difference back into view. The transfer's four scans versus two keys is a fair next step, and the answer explains the distinction rather than only printing the numbers.",
+      "status": "ready-for-qualified-educator-review",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "algorithms-search",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 3 to GCSE learner who knows lists, conditionals and loops, and who is learning linear and binary search.",
+      "scores": {
+        "accuracy": 2,
+        "objectives": 3,
+        "prerequisites": 3,
+        "explanation": 3,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 2,
+        "independentPractice": 3,
+        "feedback": 2,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the traces and counts. The 23 trace (mid 4, then 7, then 5) is correct, the 38 trace reaches index 6 after four comparisons, and the empty/single/first/last/missing cases match the code. However, guided practice p2 says 1,024 items need ten comparisons; the worst case is 11 because the final one-item interval still needs a comparison.",
+        "objectives": "Three measurable objectives: trace both searches with bounds; explain the sorted precondition and halving; write and test a binary search with edge cases. Evidence names the exact list, target and comparison count.",
+        "prerequisites": "Declares lists-arrays and conditionals, with d1 on zero-based indices, d2 on true/false conditions and d3 on loop termination. The three checks are relevant and usable; the lesson also refers back to the list boundary.",
+        "explanation": "The explanation builds from a linear scan to the two bounds, explains why a comparison discards half, and treats the sorted requirement as an argument rather than a rule. The bounds section names the common off-by-one failures.",
+        "depth": "Covers the cost comparison, the sorted precondition, the role of sorting many searches, and the five boundary cases. It goes beyond a code listing to algorithm choice.",
+        "workedExamples": "w1 traces target 38 through four comparisons with a reason for each bound update. w2 diagnoses `while low < high`, explains why the final item is never compared, and repairs both the condition and the high update.",
+        "guidedPractice": "p1 traces two steps correctly; p3 weighs sorting against one linear scan correctly. p2 is wrong: it says 1,024 items need ten comparisons, but the worst case is 11. The incorrect feedback repeats the same halving-only reasoning, so the practice can teach the error.",
+        "independentPractice": "a1 is a code assessment with empty, first and last cases; a2 asks for the worst case on 1,000 items (ten is correct); a3 explains the sorted precondition; a4 repairs the bound; a5 traces 23 and 20. The set is independent and substantial.",
+        "feedback": "Most feedback is specific, but p2's incorrect feedback says the count is the number of halvings, which is the source of the wrong answer. A learner who follows it is confirmed in the error rather than corrected.",
+        "misconceptions": "Three misconceptions are taught with belief, reason, correction and contrast: binary search works on any list; it checks every item; a normal example is enough. Each is tested by an item or the edge-case discussion.",
+        "assessmentAlignment": "a1-a5 assess tracing, the sorted precondition, the comparison count, the bounds repair and a second trace. The objectives are covered, although a2 uses 1,000 where ten is correct; the error is confined to p2.",
+        "transfer": "t1 compares 50 million ordered names with registration order, asks for the comparison counts and names when the slower approach is better. It requires a design judgement, not a repeated trace.",
+        "retrieval": "Three spaced items cover linear versus binary trade-offs (next day), why a bound moves past the middle (week later) and an 8,000-item estimate (month later). The 8,000 answer of thirteen is correct.",
+        "stageAppropriateness": "The contexts and vocabulary fit Key Stage 3 to GCSE. The logarithmic argument is explained through halving and powers of two, not assumed from a formula.",
+        "accessibility": "Declares screen-reader trace narration, dyslexia-friendly code lines, low-vision enlargement with a table alternative and a typing-only motor route. No assistive-technology test is recorded, so 2.",
+        "teacherUsability": "The generated teacher run sheet for algorithms-search passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All code, traces and assessment are local; no external site or video is needed."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [
+        "Subject accuracy: guided practice p2 states that a binary search of 1,024 items needs ten comparisons. The worst case is 11: the interval sizes 1,024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1 require eleven probes. The incorrect feedback repeats the halving-only reasoning, so the practice teaches an off-by-one error."
+      ],
+      "strengths": [
+        "The bounds trace and the five edge cases make the off-by-one failure visible.",
+        "The sorted precondition is argued from what a comparison can justify, not asserted as a rule.",
+        "The transfer asks for an engineering judgement about when sorting is not worth its cost."
+      ],
+      "defects": [
+        "Guided practice p2 gives the wrong worst-case count for 1,024 items and its feedback confirms the error.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Correct p2 to 11 comparisons for 1,024 items and rewrite the feedback to explain that the final one-item interval still needs a probe; keep the 1,000-item assessment answer of ten, which is correct because 1,000 < 1,024.",
+        "Record an assistive-technology check, or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the move from checking every word to opening the dictionary in the middle, and the 23 trace makes the bounds concrete. The first loss is the comparison count at an exact power of two: p2 tells the learner that 1,024 needs ten comparisons, but the final one-item range still has to be checked, so the answer is 11. That error is isolated from the otherwise correct code and traces, but it is a real misconception the lesson would plant.",
+      "status": "correction-required",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    },
+    {
+      "conceptId": "algorithms-sort",
+      "subject": "computing",
+      "stage": 2,
+      "intendedLearner": "A Key Stage 4 learner who can trace a search and read a loop, and who is learning bubble sort and merge sort.",
+      "scores": {
+        "accuracy": 2,
+        "objectives": 3,
+        "prerequisites": 2,
+        "explanation": 2,
+        "depth": 3,
+        "workedExamples": 3,
+        "guidedPractice": 3,
+        "independentPractice": 3,
+        "feedback": 3,
+        "misconceptions": 3,
+        "assessmentAlignment": 3,
+        "transfer": 3,
+        "retrieval": 3,
+        "stageAppropriateness": 3,
+        "accessibility": 2,
+        "teacherUsability": 2,
+        "offline": 3
+      },
+      "evidence": {
+        "accuracy": "Checked the counts. Bubble sort worst case 6 on 4 items and 28 on 8 is correct. Merge sort worst case 5 on 4 and 17 on 8 is correct: T(2) = 1, T(4) = 1 + 1 + 3 = 5, T(8) = 5 + 5 + 7 = 17. The assessment a5 now uses those counts correctly. The explanation still says doubling a merge-sorted input 'a little more than doubles the work', which contradicts 5 to 17 (3.4 times) and the a5 wording.",
+        "objectives": "Three measurable objectives: trace bubble and merge sort; explain the n² versus n log n comparison growth; choose a sort using size, memory and stability. Evidence names the list, the passes and the comparison counts.",
+        "prerequisites": "Declares algorithms-search and checks linear and binary search. Merge sort also assumes recursion and list splitting; the lesson teaches the split-and-merge idea, but it does not name recursion as prior knowledge or check it. That is a 2, not a 3.",
+        "explanation": "The bubble invariant, the merge fronts and the Big-O-as-growth idea are explained well. The sentence 'Doubling a merge-sorted input a little more than doubles the work' is the weak point: at the lesson's own 4-to-8 scale the factor is 3.4, and n log n does not grow almost linearly.",
+        "depth": "Covers the bubble invariant, early exit, merge fronts, recursion levels, memory cost, stability and the small-input crossover. This is strong for Key Stage 4.",
+        "workedExamples": "w1 traces one bubble pass with the maximum travelling right; w2 merges two three-item lists and names each front comparison. Both have reasons for each move and checkable answers.",
+        "guidedPractice": "p1 counts adjacent pairs; p2 traces a first pass; p3 weighs a million records against memory. Hints are one-step and the feedback names the cost trade-off rather than only the answer.",
+        "independentPractice": "a1 counts bubble comparisons; a2 identifies the fixed maximum; a3 repairs a pure bubble sort; a4 traces merge sort; a5 explains the growth with corrected counts; a6 explains stability. The set covers all objectives independently.",
+        "feedback": "Feedback is specific. p3's incorrect branch says bubble sort's n² comparisons dominate at a million records while merge sort's extra array is a real cost, so an in-place n log n alternative may be the answer. It does not stop at 'wrong'.",
+        "misconceptions": "Two misconceptions are taught with belief, reason, correction and contrast: merge sort always wins; Big-O predicts seconds. Both are tied to a decision the learner must make.",
+        "assessmentAlignment": "a1-a6 assess bubble tracing, merge tracing, code repair, growth, stability and algorithm choice. All three objectives have scored evidence; a5 now uses the corrected 5/17 counts.",
+        "transfer": "t1 asks for a stable sort of one million loan records, explains why stability matters and names the memory cost. It changes scale and adds a second key, so it is genuine transfer.",
+        "retrieval": "Three spaced items cover the bubble-pass guarantee (next day), the log n levels of merge sort (week later) and stability (month later). The answers are short but target the mechanism.",
+        "stageAppropriateness": "The exam-paper and library contexts fit Key Stage 4, and the Big-O discussion is qualitative enough for GCSE while still naming the growth classes. The lesson does not drift into formal proofs.",
+        "accessibility": "Declares screen-reader prose for traces, a typing-only motor route and dyslexia-friendly short lines. No assistive-technology test is recorded, so 2.",
+        "teacherUsability": "The generated teacher run sheet for algorithms-sort passes the document check in reports/teachability/teacher-guide-check.json: objectives, a six-step sequence, four differentiated groups with checks, prior questions with answers, explanation headings, a worked example, misconceptions, guided practice, assessment prompts with marks, an exit ticket, follow-up prompts, preparation and board work. The earlier 1 recorded that the reviewer dossier omitted this guide. 2 means usable on paper; no classroom trial is claimed.",
+        "offline": "All code, traces and assessment are local; no external resource is required."
+      },
+      "priorStatus": "correction-required",
+      "hardFailures": [
+        "Subject accuracy: the explanation says 'Doubling a merge-sorted input a little more than doubles the work, because n log n grows almost linearly.' At the lesson's own 4-to-8 scale the worst case rises from 5 to 17, a factor of 3.4, not 'a little more than double'. The sentence contradicts assessment a5, which now says the factor is below 4 but above 2 at small n. A learner meets two different accounts of the same growth."
+      ],
+      "strengths": [
+        "The bubble and merge traces are correct and give a reason for each front choice.",
+        "The corrected a5 uses the real worst-case counts (6, 28, 5, 17) and explains the factor carefully.",
+        "The stability and memory trade-off is applied to a concrete library decision."
+      ],
+      "defects": [
+        "The explanation's 'a little more than doubles' sentence conflicts with the corrected 5-to-17 assessment and is mathematically misleading at the scale used.",
+        "No assistive-technology test is recorded."
+      ],
+      "requiredFixes": [
+        "Rewrite the growth paragraph to match a5: doubling from 4 to 8 raises merge sort's worst case from 5 to 17 (3.4 times), which is below bubble sort's roughly fourfold rise; for very large n the factor approaches 2 because n log n is only slightly superlinear, but 'almost linear' and 'a little more than double' are wrong at this scale.",
+        "Record an assistive-technology check, or state that none has been run."
+      ],
+      "noviceWalkthrough": "A beginner can follow the bubble pass and the merge of two sorted lists, and the 6-versus-5 comparison count is concrete. The first loss is the growth paragraph: after seeing 5 become 17 in the assessment, the learner reads that merge sort 'a little more than doubles' when the input doubles, which is not what the numbers show. The idea of n log n is still reachable, but the explanation and the assessment must tell the same story before the learner can trust either.",
+      "status": "correction-required",
+      "previousTeacherUsability": 1,
+      "teacherGuideEvidence": "reports/teachability/teacher-guide-check.json"
+    }
+  ]
+}

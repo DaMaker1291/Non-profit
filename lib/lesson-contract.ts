@@ -288,6 +288,11 @@ export interface AssessmentItem {
   /** What earns credit. At least two criteria: a single criterion rewards a
    *  final number and cannot see the reasoning. */
   readonly marking: readonly string[];
+  /** Answer-specific feedback shown after marking. `correct` explains why the
+   *  learner's method worked; `incorrect` names the likely error and the repair.
+   *  Optional because a constructed response is marked against criteria, where
+   *  part-level `why` notes already carry the feedback. */
+  readonly feedback?: { readonly correct: string; readonly incorrect: string };
   /** A DETERMINISTIC answer key, for the items where one exists.
    *
    *  Present only on a short-answer item whose answer is a value, a formula or

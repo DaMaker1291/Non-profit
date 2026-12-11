@@ -40,7 +40,7 @@ export const MATHS_DIVISION: AuthoredLesson = {
   ],
 
   priorKnowledge: {
-    conceptIds: ["place-value"],
+    conceptIds: ["place-value", "multiplication", "subtraction"],
     check: [
       {
         id: "d1",
@@ -54,6 +54,20 @@ export const MATHS_DIVISION: AuthoredLesson = {
         answer: "The amount stays the same while its form changes, so the ten becomes ten ones.",
         targets: ["place-value"],
       },
+      {
+        id: "d3",
+        question: "What is 4 multiplied by 39?",
+        answer:
+          "156. The division check multiplies the quotient by the divisor, so this product is assumed. If it is not secure, split 39 into 30 and 9: four thirties are 120 and four nines are 36, giving 156.",
+        targets: ["multiplication"],
+      },
+      {
+        id: "d4",
+        question: "What is 15 minus 12?",
+        answer:
+          "3. The written method subtracts the shared part from each column to find the remainder. If this is not secure, take twelve counters from fifteen and count what is left before returning.",
+        targets: ["subtraction"],
+      },
     ],
   },
 
@@ -61,7 +75,7 @@ export const MATHS_DIVISION: AuthoredLesson = {
     hook:
       "A coach has 156 players and four minibuses of the same size. Two questions sound different and are answered by the same calculation: how many players fit in each bus, and how many buses of four players each could be filled. The answer, 39, is the same; what it describes is not.",
     why:
-      "Division undoes multiplication, so every division can be checked by multiplying. The written method works left to right because place value does: the hundreds are shared first, and what is left over is carried into the tens as tens. A remainder is not a decimal and not a mistake; it is the amount that could not be shared into a whole group.",
+      "Division undoes multiplication, so every division can be checked by multiplying. The written method works left to right because place value does: the hundreds are shared first, and what is left over is carried into the tens as tens. A remainder is not a decimal and not a mistake; it is the amount that could not be shared into a whole group. The lesson assumes multiplication facts and simple subtraction for that check. The third and fourth opening questions probe them and name a route back if either is missing.",
   },
 
   explanation: [
@@ -109,10 +123,10 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Counting in fours from zero to one hundred and fifty-six, and counting the jumps.",
-      notation: "0 → 40 → 80 → 120 → 156",
+      body: "Four equal jumps of thirty-nine from zero to one hundred and fifty-six.",
+      notation: "0 → 39 → 78 → 117 → 156",
       caption:
-        "Four jumps of thirty-nine, shown here as grouped jumps, reach 156. Grouping asks how many groups of four fit, and the jumps are the answer.",
+        "Each jump is one group of thirty-nine, and four equal jumps reach 156. The number of jumps is the quotient; the size of each jump is the divisor's partner in the check 4 × 39 = 156.",
     },
   ],
 
@@ -232,26 +246,50 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Work out 156 divided by 4.",
-      modelAnswer: "39",
+      prompt: "Work out 252 divided by 7.",
+      modelAnswer: "36",
       marking: [
-        "Exchanges the hundred for ten tens before sharing the tens column.",
+        "Exchanges the two hundreds for twenty tens, making twenty-five tens to share.",
         "Converts the remainder from the tens column into ones rather than dropping it.",
       ],
-      check: { accepted: ["39"] },
+      check: { accepted: ["36"] },
     },
     {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner says 47 divided by 0.5 must be smaller than 47, because division makes numbers smaller, and writes 23.5. Explain what is wrong and give the correct answer.",
+        "A learner says 36 divided by 0.5 must be smaller than 36, because division makes numbers smaller, and writes 18. Explain what is wrong and give the correct answer.",
       modelAnswer:
-        "Division asks how many of the divisor fit into the amount, so the quotient is smaller only when the divisor is greater than one. A half fits into every whole twice, so 47 wholes contain 94 halves and the answer is 94. The learner has halved 47 instead of counting halves, and multiplying 94 by 0.5 returns 47, which checks the correct answer.",
+        "Division asks how many of the divisor fit into the amount, so the quotient is smaller only when the divisor is greater than one. A half fits into every whole twice, so 36 wholes contain 72 halves and the answer is 72. The learner has halved 36 instead of counting halves, and multiplying 72 by 0.5 returns 36, which checks the correct answer.",
       marking: [
         "States that division by a number below one gives a larger quotient.",
         "Explains the grouping reading: two halves fit in each whole.",
-        "Gives 94 and checks it by multiplying by 0.5.",
+        "Gives 72 and checks it by multiplying by 0.5.",
       ],
+    },
+    {
+      id: "a3",
+      kind: "constructed-response",
+      prompt:
+        "A class has 96 pencils. One pupil says 'share them into 8 equal pots' and another says 'make packs of 8'. Both get 12. Explain what each question means and how a remainder would be interpreted in each case.",
+      modelAnswer:
+        "Sharing into 8 pots asks how many pencils go in each pot: 12 per pot. Making packs of 8 asks how many packs can be filled: 12 packs. If there were 100 pencils, sharing into 8 pots would give 12 each with 4 left to distribute, while packs of 8 would give 12 full packs with 4 pencils not enough for another pack. The calculation is the same; the meaning of the remainder is not.",
+      marking: [
+        "Distinguishes sharing (known number of parts) from grouping (known part size).",
+        "Gives 12 in both readings.",
+        "Interprets a remainder differently: a leftover amount versus an unfilled group.",
+      ],
+    },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt: "Work out 263 divided by 6, giving the quotient and remainder.",
+      modelAnswer: "43 remainder 5",
+      marking: [
+        "Shares the tens and converts the remainder into ones.",
+        "Gives 43 with 5 left, and checks 43 × 6 + 5 = 263.",
+      ],
+      check: { accepted: ["43 remainder 5", "43 r 5", "43r5"] },
     },
   ],
 

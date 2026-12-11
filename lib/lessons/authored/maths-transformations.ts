@@ -14,12 +14,12 @@ import type { AuthoredLesson } from "../../lesson-contract";
 export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
   contract: "openmind.lesson/1.0",
   conceptId: "transformations",
-  version: "1.0.0",
+  version: "1.1.0",
   subject: "maths",
   curriculum: {
     reference:
       "GCSE Mathematics, geometry and measures: translation, rotation, reflection and enlargement on a coordinate grid, including fractional and negative scale factors",
-    level: "Key Stage 3 to GCSE Foundation and Higher",
+    level: "Key Stage 4, GCSE Higher",
     note:
       "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the design-transfer task are original. No specification, textbook or examination text is reproduced.",
   },
