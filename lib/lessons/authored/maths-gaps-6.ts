@@ -582,7 +582,7 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
         "States both excluded values, x = 0 and x = 2.",
       ],
       check: {
-        accepted: [
+        accepted: [ "(2x − 2)/(x(x − 2)), x ≠ 0, x ≠ 2", "(2x-2)/(x(x-2)), x≠0, x≠2",
           "(2x - 2)/(x(x - 2)), x ≠ 0, 2",
           "(2x − 2)/(x(x − 2)), x ≠ 0, 2",
           "(2x-2)/(x(x-2)), x≠0, x≠2",

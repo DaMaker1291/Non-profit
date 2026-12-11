@@ -97,7 +97,7 @@ check(index.lessons[1].href === "lesson.html?lesson=equivalent/lesson.json", "th
 check(index.lessons[1].data === "equivalent/lesson.json", "the index names the equivalent data");
 check(exists(`${ROOT}/${index.lessons[1].data}`), "the indexed equivalent data exists");
 check(exists(`${ROOT}/fractions/index.html`), "the direct fractions page still exists");
-check(index.cacheName === "openmind-school-v2", "the index uses the current root cache");
+check(index.cacheName === "openmind-school-v3", "the index uses the current root cache");
 check(index.cacheName === renderer.cacheName && index.cacheName === lessonData2.renderer.cacheName, "every lesson uses the root cache");
 check(index.lessons[0].storageKey === renderer.storageKey, "the index and fractions lesson use the same storage key");
 check(index.lessons[1].storageKey === lessonData2.renderer.storageKey, "the index and equivalent lesson use the same storage key");
@@ -107,7 +107,7 @@ check(index.lessons.every((lesson) => lesson.status === "unreviewed"), "both les
 section("language packs and fallback");
 check(index.language === "en" && manifest.language === "en", "the content index and manifest name English");
 check(contentEn === englishPackText(englishPack), "the English pack matches the lesson files");
-check(englishPack.language === "en" && englishPack.lessons["fractions-foundation"] && englishPack.lessons["equivalent-foundations"], "the English pack holds both lessons");
+check(englishPack.language === "en" && !englishPack.lessons && englishPack.ui["home.title"] && englishPack.ui["lesson.correct"], "the English pack holds the UI words and no second copy of the lessons");
 check(contentSw.includes("language: \"sw\"") && contentSw.includes("sample: true") && contentSw.includes("unverified: true"), "the Swahili file is marked as a sample and unverified");
 check(contentSw.includes("Mzungumzaji asilia wa Kiswahili") && contentSw.includes("Sample only") && contentSw.includes("fractions-foundation"), "the Swahili sample says a native speaker must check it");
 check(viewer.includes("language-note") && read(`${ROOT}/lesson.js`).includes("OpenMindI18n.sample(lesson.id)"), "the lesson shows the sample warning only on the sampled lesson");
@@ -379,7 +379,8 @@ check(sw.includes("self.registration.scope"), "the worker resolves URLs from its
 check(sw.includes("lessons.json"), "the worker reads the lesson index");
 check(sw.includes("renderer.assets") || sw.includes("data.renderer"), "the worker reads each lesson's assets");
 check(sw.includes("lesson.data || \"lesson.json\""), "the worker reads the lesson data path from the index");
-check(sw.includes("cacheNewLessons"), "the worker picks up a new lesson from the changed index");
+check(sw.includes("const PAGES = [") && sw.includes("async function cacheAll()"), "a new lesson is cached by opening it and by Save all lessons");
+check(sw.includes("urls.add(base.href)"), "the worker caches each lesson's direct page from its data path, not from a hard-coded name");
 check(sw.includes("urls.add(pageUrl.href)"), "the worker caches the viewer URL");
 check(sw.includes("./lesson.html"), "the shell caches the generic viewer");
 check(home.includes("start.html"), "the home links the start page");
@@ -406,7 +407,7 @@ check(!installShell.includes("evidence/test.html") && !installShell.includes("ev
 check(sw.includes("event.source"), "the worker answers the save-all request");
 check(sw.includes("status: 504"), "the worker has an offline miss response");
 check(renderer.serviceWorker === "../sw.js", "the lesson registers the root worker");
-check(renderer.cacheName === "openmind-school-v2", "the lesson uses the current root cache");
+check(renderer.cacheName === "openmind-school-v3", "the lesson uses the current root cache");
 check(read(`${ROOT}/lesson.js`).includes("unregisterLessonWorker"), "the lesson removes its old per-lesson worker");
 check(read(`${ROOT}/lesson.js`).includes("new URL(SERVICE_WORKER, lessonBase"), "the lesson registers the configured worker from the lesson base");
 check(read(`${ROOT}/lesson.js`).includes("new URL(path, base)"), "the lesson checks its assets from the lesson base");
@@ -449,75 +450,72 @@ check(!/\/api\//.test(schoolJs), "the home makes no API call");
 check(!/document\.cookie/.test(schoolJs), "the home sets no cookie");
 
 section("first-visit transfer");
-const urls = new Map();
-const add = (url, file) => {
-  if (!urls.has(url)) urls.set(url, file);
+/* THE LIST IS READ FROM THE WORKER, NOT RETYPED HERE.
+
+   The first visit is exactly what sw.js puts in SHELL. A second copy in this
+   file is how the two drift: the budget would describe files the worker no
+   longer caches. A new first-visit file is a one-line change in the worker,
+   and this check then measures it, cost included. */
+const shellBlock = sw.match(/const SHELL = \[([\s\S]*?)\];/);
+check(!!shellBlock, "the worker declares its first-visit shell");
+const shellFiles = shellBlock ? [...shellBlock[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]) : [];
+check(shellFiles.length >= 8, `the first-visit shell lists its files (${shellFiles.length})`);
+const fileFor = (entry) => {
+  const clean = entry.replace(/^\.\//, "");
+  if (!clean || clean === ".") return `${ROOT}/index.html`;
+  // A directory URL is served by its index page, so that is the file to weigh.
+  if (clean.endsWith("/")) return `${ROOT}/${clean}index.html`;
+  return `${ROOT}/${clean}`;
 };
-add("/school/", `${ROOT}/index.html`);
-add("/school/index.html", `${ROOT}/index.html`);
-add("/school/school.css", `${ROOT}/school.css`);
-add("/school/school.js", `${ROOT}/school.js`);
-add("/school/lessons.json", `${ROOT}/lessons.json`);
-add("/school/manifest.webmanifest", `${ROOT}/manifest.webmanifest`);
-add("/school/icons/icon-192.png", `${ROOT}/icons/icon-192.png`);
-add("/school/icons/icon-512.png", `${ROOT}/icons/icon-512.png`);
-add("/school/lesson.css", `${ROOT}/lesson.css`);
-add("/school/lesson.js", `${ROOT}/lesson.js`);
-add("/school/school-review.js", `${ROOT}/school-review.js`);
-add("/school/school-i18n.js", `${ROOT}/school-i18n.js`);
-add("/school/school-a11y.js", `${ROOT}/school-a11y.js`);
-add("/school/school-evidence.js", `${ROOT}/school-evidence.js`);
-add("/school/content/en.js", `${ROOT}/content/en.js`);
-add("/school/content/sw.js", `${ROOT}/content/sw.js`);
-add("/school/lesson.html", `${ROOT}/lesson.html`);
-add("/school/placement.html", `${ROOT}/placement.html`);
-add("/school/placement.js", `${ROOT}/placement.js`);
-add("/school/review.html", `${ROOT}/review.html`);
-add("/school/review.js", `${ROOT}/review.js`);
-add("/school/school-teacher.js", `${ROOT}/school-teacher.js`);
-add("/school/school-class.js", `${ROOT}/school-class.js`);
-add("/school/teacher/", `${ROOT}/teacher/index.html`);
-add("/school/teacher/teacher.css", `${ROOT}/teacher/teacher.css`);
-add("/school/teacher/teacher.js", `${ROOT}/teacher/teacher.js`);
-add("/school/teacher/teacher-data.js", `${ROOT}/teacher/teacher-data.js`);
-add("/school/teacher/answer-key.html", `${ROOT}/teacher/answer-key.html`);
-add("/school/teacher/answer-key.js", `${ROOT}/teacher/answer-key.js`);
-add("/school/teacher/progress.html", `${ROOT}/teacher/progress.html`);
-add("/school/teacher/progress.js", `${ROOT}/teacher/progress.js`);
-add("/school/sw.js", `${ROOT}/sw.js`);
-add("/school/fractions/", `${ROOT}/fractions/index.html`);
-add("/school/fractions/index.html", `${ROOT}/fractions/index.html`);
-add("/school/fractions/lesson.json", `${ROOT}/fractions/lesson.json`);
-add("/school/equivalent/lesson.json", `${ROOT}/equivalent/lesson.json`);
+const urls = new Map();
+for (const entry of shellFiles) {
+  const path = new URL(entry, "http://school.test/school/").pathname;
+  if (!urls.has(path)) urls.set(path, fileFor(entry));
+}
+check([...urls.values()].every((file) => exists(file)), "every first-visit file exists");
 let raw = 0;
 let gzip = 0;
 let pngRaw = 0;
 let textGzip = 0;
 const seen = new Set();
+const perFile = [];
 for (const [url, file] of urls) {
   const bytes = fs.readFileSync(file);
   const key = `${bytes.length}:${bytes.subarray(0, 64).toString("hex")}`;
   if (seen.has(key)) continue;
   seen.add(key);
   raw += bytes.length;
+  let cost;
   if (file.endsWith(".png")) {
     pngRaw += bytes.length;
-    gzip += bytes.length;
+    cost = bytes.length;
   } else {
-    const zipped = zlib.gzipSync(bytes, { level: 9 });
-    textGzip += zipped.length;
-    gzip += zipped.length;
+    cost = zlib.gzipSync(bytes, { level: 9 }).length;
+    textGzip += cost;
   }
+  gzip += cost;
+  perFile.push([url.replace("/school/", ""), cost]);
 }
 const kb = (n) => (n / 1024).toFixed(1);
-const piece8Baseline = 127.2 * 1024;
-check(gzip - piece8Baseline <= 15 * 1024, `piece 9 grows the first visit by at most 15 KiB gzip (${kb(gzip - piece8Baseline)} KiB, ${gzip - piece8Baseline} bytes)`);
-console.log(`   piece 8 baseline: ${kb(piece8Baseline)} KiB; change: ${kb(gzip - piece8Baseline)} KiB (${gzip - piece8Baseline} bytes)`);
+perFile.sort((a, b) => b[1] - a[1]);
+console.log(`   first visit, gzip, biggest first: ${perFile.slice(0, 8).map(([name, cost]) => `${name || "/"} ${kb(cost)} KiB`).join("; ")}`);
 console.log(`   unique files: ${seen.size}`);
 console.log(`   raw: ${kb(raw)} KiB`);
 console.log(`   gzip text: ${kb(textGzip)} KiB; PNG raw: ${kb(pngRaw)} KiB; total: ${kb(gzip)} KiB`);
-check(gzip < 400 * 1024, `first visit is under 400 KB gzip (${kb(gzip)} KiB)`);
-check(raw < 1024 * 1024, `first visit is under 1 MB raw (${kb(raw)} KiB)`);
+const FIRST_VISIT_BUDGET = 60 * 1024;
+check(gzip < FIRST_VISIT_BUDGET, `the first visit is under 60 KiB gzip (${kb(gzip)} KiB)`);
+check(raw < 400 * 1024, `the first visit is under 400 KB raw (${kb(raw)} KiB)`);
+
+section("no lesson is downloaded before it is opened");
+const firstVisitFiles = [...urls.values()].concat([...urls.keys()]);
+const earlyLesson = firstVisitFiles.filter((value) => /lesson\.json$|\/lesson\.js$|\/lesson\.html$|icon-512\.png$|content\/sw\.js$/.test(value));
+check(earlyLesson.length === 0, `the first visit carries no lesson page, no lesson data and no second language pack${earlyLesson.length ? ` (${earlyLesson.join(", ")})` : ""}`);
+check(!englishPack.lessons, "the English pack carries UI words only, not a second copy of both lessons");
+check(englishPack.ui["home.title"] && englishPack.ui["lesson.correct"], "the English pack still carries the UI words every page needs");
+check(sw.includes("const PAGES = [") && sw.includes("./lesson.html") && sw.includes("./teacher/"), "the worker still lists the pages it caches when they are opened");
+check(sw.includes("await cacheShell();") && !sw.includes("await cacheAll();\n    if (firstInstall)"), "install caches the home shell, not every lesson");
+check(/fetch\(request\)[\s\S]*cache\.put\(request, response\.clone\(\)\)/.test(sw), "a page fetched normally is cached when it is opened");
+check(sw.includes('event.data.type !== "CACHE_ALL"') && /cacheAll\(\)/.test(sw), "Save all lessons still caches every page and every lesson");
 
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exitCode = 1;

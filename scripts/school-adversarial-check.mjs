@@ -273,7 +273,7 @@ try {
   await p.waitFor("return !!document.querySelector('#app');", "a lesson page for state setup");
   await p.evaluate(`localStorage.setItem(${JSON.stringify(stateKey)}, JSON.stringify({
     v: 1, lessonId: "fractions-foundation", lessonVersion: ${JSON.stringify(lessonData.version)},
-    stepId: "guided-one-step", cursors: {}, answers: {}, hintUsed: {}, gate: { answers: {}, index: 0, submitted: false },
+    stepId: "guided-one-step", cursors: {}, page: { "guided-one-step": 99 }, answers: {}, hintUsed: {}, gate: { answers: {}, index: 0, submitted: false },
     reviewReturn: null, mastery: null, completed: false, skillMisses: {}, reveal: {}, preSkipped: true, retry: null, slow: null, updatedAt: Date.now()
   })); return true;`);
   await p.goto(LESSON);
@@ -341,7 +341,7 @@ try {
   check(await p.evaluate("return !!document.querySelector('#reteach-list') && !!document.querySelector('a[href*=\"answer-key\"]');"), "the reteach list and an answer-key link are present");
   await p.goto(ANSWER + "?lesson=fractions-foundation");
   await p.waitFor("return !!document.querySelector('#answer-sheet .key-q');", "the answer key");
-  check(await p.evaluate("return document.querySelectorAll('#answer-sheet .key-q').length === 19;"), "the answer key has all 19 questions");
+  check(await p.evaluate("return document.querySelectorAll('#answer-sheet .key-q').length === 21;"), "the answer key has all 21 questions");
   await p.goto(PROGRESS);
   await p.waitFor("return !!document.querySelector('#progress-sheet .teacher-table tbody tr');", "the progress sheet");
   const progress = await p.evaluate(`return { rows: document.querySelectorAll('#progress-sheet tbody tr').length, text: document.body.innerText };`);
@@ -377,7 +377,7 @@ try {
   const answerPrintVisible = await p.evaluate(`const el = document.querySelector('#answer-sheet');
     let node = el;
     while (node) { if (getComputedStyle(node).display === 'none') return false; node = node.parentElement; }
-    return !!el && document.querySelectorAll('#answer-sheet .key-q').length === 19;`);
+    return !!el && document.querySelectorAll('#answer-sheet .key-q').length === 21;`);
   await send("Emulation.setEmulatedMedia", { media: "screen" });
   check(answerPrintVisible, "the answer key is visible in print, not a blank sheet");
   const progressPages = await printPage("progress", PROGRESS, async () => {
@@ -483,6 +483,14 @@ try {
   await sleep(320);
   await p.evaluate("document.querySelectorAll('.option')[0].click(); return true;");
   await sleep(320);
+  // The first visit caches the home shell only; a lesson is kept when it is
+  // opened. Wait for that save (it is a download, so it takes a moment on the
+  // throttled connection) before the signal is cut, then prove it opens.
+  for (let i = 0; i < 40; i++) {
+    const saved = await p.evaluateAsync(`caches.open("openmind-school-v3").then((c) => c.match(${JSON.stringify(served)})).then(Boolean)`).catch(() => false);
+    if (saved) break;
+    await sleep(400);
+  }
   await setNetworkOffline(send, true);
   let cut = { app: false, text: "" };
   try {
@@ -512,6 +520,9 @@ try {
       retry: null, slow: null, updatedAt: Date.now(), ...extra
     };
     if (cursor != null && state.cursors) state.cursors[stepId] = cursor;
+    // A teaching step is several screens; the answer box is on its last one.
+    if (!state.page) state.page = {};
+    state.page[stepId] = 99;
     await p.evaluate(`localStorage.setItem(${JSON.stringify(firstKey)}, ${JSON.stringify(JSON.stringify(state))}); return true;`);
     await p.goto(LESSON);
     await p.waitFor(stepId === "guided-one-step" ? "return !!document.querySelector('#guided-input');" : "return !!document.querySelector('.option');", "a question for the brute-force pass", 20000);

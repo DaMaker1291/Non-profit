@@ -58,22 +58,22 @@ copySchool("public/school", V1);
 // proves the waiting/activation mechanism, not today's version number.
 for (const file of ["lessons.json", "fractions/lesson.json", "equivalent/lesson.json"]) {
   const full = path.join(V1, file);
-  fs.writeFileSync(full, fs.readFileSync(full, "utf8").replaceAll("openmind-school-v2", "openmind-school-v1"));
+  fs.writeFileSync(full, fs.readFileSync(full, "utf8").replaceAll("openmind-school-v3", "openmind-school-v1"));
 }
 fs.writeFileSync(
   path.join(V1, "sw.js"),
-  fs.readFileSync(path.join(V1, "sw.js"), "utf8").replace('const VERSION = "v2";', 'const VERSION = "v1";'),
+  fs.readFileSync(path.join(V1, "sw.js"), "utf8").replace('const VERSION = "v3";', 'const VERSION = "v1";'),
 );
 markVersion(V1, 1);
 copySchool(V1, V2);
 markVersion(V2, 2);
 for (const file of ["lessons.json", "fractions/lesson.json", "equivalent/lesson.json"]) {
   const full = path.join(V2, file);
-  fs.writeFileSync(full, fs.readFileSync(full, "utf8").replaceAll("openmind-school-v1", "openmind-school-v2"));
+  fs.writeFileSync(full, fs.readFileSync(full, "utf8").replaceAll("openmind-school-v1", "openmind-school-v3"));
 }
 fs.writeFileSync(
   path.join(V2, "sw.js"),
-  fs.readFileSync(path.join(V2, "sw.js"), "utf8").replace('const VERSION = "v1";', 'const VERSION = "v2";'),
+  fs.readFileSync(path.join(V2, "sw.js"), "utf8").replace('const VERSION = "v1";', 'const VERSION = "v3";'),
 );
 
 let root = V1;
@@ -141,7 +141,7 @@ try {
   await p.waitFor("return !!document.querySelector('#lesson-list .lesson-card');", "the v1 home after the server switch");
   check(await waitForWaiting(p), "the v2 worker is waiting");
   check(await p.evaluate("return document.querySelector('meta[name=\"school-version\"]').content === '1';"), "the open home stays on v1");
-  check(await p.evaluateAsync("caches.keys().then((keys) => keys.includes('openmind-school-v2'))"), "the v2 cache was fetched in the background");
+  check(await p.evaluateAsync("caches.keys().then((keys) => keys.includes('openmind-school-v3'))"), "the v2 cache was fetched in the background");
   check(await p.evaluateAsync("caches.keys().then((keys) => keys.includes('openmind-school-v1'))"), "the v1 cache is still the active one");
 
   section("the lesson is not changed mid-lesson");
@@ -159,7 +159,7 @@ try {
     await p2.waitFor("return !!document.querySelector('#lesson-list .lesson-card');", "the v2 home");
     await p2.evaluateAsync("navigator.serviceWorker.ready.then(() => true)");
     check(await p2.evaluate("return document.querySelector('meta[name=\"school-version\"]').content === '2';"), "the next open serves v2");
-    check(await p2.evaluateAsync("caches.keys().then((keys) => keys.includes('openmind-school-v2'))"), "the v2 cache is active");
+    check(await p2.evaluateAsync("caches.keys().then((keys) => keys.includes('openmind-school-v3'))"), "the v2 cache is active");
     check(await p2.evaluateAsync("caches.keys().then((keys) => !keys.includes('openmind-school-v1'))"), "the v1 cache was deleted");
     check(await p2.evaluate("return (localStorage.getItem('openmind:school:fractions:v1') || '').includes('start-d1');"), "the saved answer survived the update");
   } finally {

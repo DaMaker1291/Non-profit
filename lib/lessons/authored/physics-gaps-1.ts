@@ -572,7 +572,7 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
         "Writes 0.20 = 0.10 × (−0.40) + 0.30v and solves for v = +0.80 m/s.",
         "States that the 0.30 kg trolley moves in the original direction of the 0.10 kg trolley.",
       ],
-      check: { accepted: ["+0.80 m/s", "+0.8 m/s", "0.80 m/s in the original direction", "0.8 m/s in the original direction", "0.80 m/s to the right"] },
+      check: { accepted: [ "+0.80 m/s, in the original direction of the 0.10 kg trolley", "0.80 m/s, in the original direction of the 0.10 kg trolley","+0.80 m/s", "+0.8 m/s", "0.80 m/s in the original direction", "0.8 m/s in the original direction", "0.80 m/s to the right"] },
     },
     {
       id: "a3",
@@ -885,7 +885,7 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
         "Uses efficiency = useful output / total input.",
         "Divides 375 by 500 to get 0.75 and states that 0.75 < 1.",
       ],
-      check: { accepted: ["0.75", "75%", "0.75 (75%)"] },
+      check: { accepted: [ "0.75, which is below 1", "0.75 (below 1)", "75%, below 1","0.75", "75%", "0.75 (75%)"] },
     },
     {
       id: "a3",

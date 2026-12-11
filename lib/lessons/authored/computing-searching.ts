@@ -268,7 +268,7 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
         "A list has 1,024 items and is sorted. Explain how many comparisons a binary search needs in the worst case, and why.",
       hint: "How many times can you halve 1,024 before one item remains?",
       answer:
-        "Eleven comparisons in the worst case. Ten halvings reduce 1,024 items to one item, but that final item still needs a comparison. The count is the smallest k with 2^k ≥ 1,025, which is 11. The growth class is O(log n).",
+        "Eleven comparisons in the worst case. Ten halvings reduce 1,024 items to one item, but that final item still needs a comparison. The count is the smallest k for which two raised to the power k reaches at least 1,025, which is 11. The growth class is logarithmic in the number of items.",
       feedback: {
         correct:
           "You counted the halvings and included the final comparison on the one remaining item.",

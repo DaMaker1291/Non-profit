@@ -259,10 +259,25 @@
     installBtn.hidden = !deferredPrompt;
   }
 
+  /* THE NOTE MUST NOT PROMISE MORE THAN THE CACHE HOLDS.
+
+     The first visit caches the home shell only; a lesson is saved when it is
+     opened, or when the learner presses Save all lessons. So "saved" is a
+     question about the LESSON FILES, not about the cache existing: a home that
+     opens with no signal and a lesson that does not is the one state this note
+     must never call saved. */
   function cacheStatus() {
     if (!index || !index.cacheName || !("caches" in window)) return;
-    caches.has(index.cacheName).then(function (has) {
-      if (has) setConnection("Saved on this phone. It opens with no signal.", "saved");
+    caches.open(index.cacheName).then(function (cache) {
+      var lessons = index.lessons || [];
+      return Promise.all(lessons.map(function (lesson) {
+        var dataUrl = new URL(lesson.data || "lesson.json", new URL(lesson.href, window.location.href)).href;
+        return cache.match(dataUrl).then(Boolean);
+      })).then(function (saved) {
+        var all = saved.length > 0 && saved.every(Boolean);
+        if (all) setConnection("Saved on this phone. It opens with no signal.", "saved");
+        else setConnection("The home is saved. Tap Save all lessons to save the lessons for no signal.", "");
+      });
     }).catch(function () { /* the save button still works */ });
   }
 

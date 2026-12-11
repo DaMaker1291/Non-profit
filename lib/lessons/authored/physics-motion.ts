@@ -389,7 +389,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
         "Adds the signed areas to get displacement 0 m.",
         "Adds the sizes of the two areas to get distance 24 m with the unit.",
       ],
-      check: { accepted: ["displacement 0 m, distance 24 m", "0 m and 24 m", "0 m, 24 m"] },
+      check: { accepted: [ "Displacement = 0 m; distance = 24 m", "displacement 0 m and distance 24 m", "0 m displacement, 24 m distance","displacement 0 m, distance 24 m", "0 m and 24 m", "0 m, 24 m"] },
     },
     {
       id: "a6",

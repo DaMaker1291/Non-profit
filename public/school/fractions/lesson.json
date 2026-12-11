@@ -4,7 +4,7 @@
     "A lesson is a list of steps. Each step has one type: teach, worked_example, guided_practice, independent_practice, check, or mastery_gate.",
     "A teach step has body paragraphs and may have one figure. Keep sentences short. Define a word in the same sentence where it first appears.",
     "A worked_example step shows every step and says why the step is allowed. A guided_practice step shows the working and leaves exactly one blank.",
-          "A question has: id, concept, skill, prompt, answer, hint, explanation. A choice question also has four options: one correct and three wrong. Every wrong option needs a misconception id and a why sentence. A number question has wrongAnswers with the same fields.",
+    "A question has: id, concept, skill, prompt, answer, hint, explanation. A choice question also has four options: one correct and three wrong. Every wrong option needs a misconception id and a why sentence. A number question has wrongAnswers with the same fields.",
     "A misconception tag must fit the option. If the tag says a bigger bottom means a bigger fraction, the tagged wrong option must be the one with the bigger bottom. Do not tag the other option.",
     "The print block has check, teach, worked, stuck, and practiceIds. It is one A4 page. Print it and count the pages after any edit.",
     "The misconception id must exist in the misconceptions map. The label says what the learner believes. The repair says what to do next.",
@@ -14,10 +14,30 @@
   ],
   "renderer": {
     "storageKey": "openmind:school:fractions:v1",
-    "cacheName": "openmind-school-v2",
+    "cacheName": "openmind-school-v3",
     "serviceWorker": "../sw.js",
-    "assets": ["./", "./index.html", "./lesson.json", "../lesson.css", "../lesson.js", "../school-review.js", "../school-evidence.js"],
-    "mainSteps": ["teach-parts", "teach-compare", "worked-compare", "guided-one-step", "practice", "mastery"]
+    "assets": [
+      "./",
+      "./index.html",
+      "./lesson.json",
+      "../lesson.css",
+      "../lesson.js",
+      "../school-review.js",
+      "../school-evidence.js"
+    ],
+    "mainSteps": [
+      "teach-parts",
+      "teach-size",
+      "teach-compare",
+      "teach-common",
+      "teach-equivalent",
+      "worked-compare",
+      "guided-one-step",
+      "solo-same",
+      "transfer",
+      "practice",
+      "mastery"
+    ]
   },
   "id": "fractions-foundation",
   "version": "1.0.0",
@@ -33,7 +53,12 @@
   "readingTarget": "Grade 4 to 5",
   "teacherNote": "This lesson is for learners who are below Class 10 level. It teaches one idea: the bottom number names the size of a piece, not an amount. It is not a full fractions unit.",
   "graph": {
-    "teaches": ["read-parts", "compare-same", "compare-different", "equivalent"],
+    "teaches": [
+      "read-parts",
+      "compare-same",
+      "compare-different",
+      "equivalent"
+    ],
     "requires": [
       {
         "skill": "prerequisite-division",
@@ -44,7 +69,10 @@
     ],
     "placement": {
       "passMark": 2,
-      "questionIds": ["start-d1", "start-d2"],
+      "questionIds": [
+        "start-d1",
+        "start-d2"
+      ],
       "rule": "A learner starts at the highest lesson whose entry questions they pass."
     }
   },
@@ -237,7 +265,11 @@
           "prompt": "What is 12 divided by 3?",
           "hint": "Share 12 counters into 3 equal groups. How many counters are in one group?",
           "options": [
-            { "id": "a", "text": "4", "correct": true },
+            {
+              "id": "a",
+              "text": "4",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3",
@@ -268,7 +300,11 @@
           "prompt": "Two bars are the same size. One is cut into 4 equal pieces. The other is cut into 8 equal pieces. You take one piece from each bar. Which piece is bigger?",
           "hint": "Draw two bars of the same length. Cut one into 4 parts. Cut the other into 8 parts. Look at one part from each.",
           "options": [
-            { "id": "a", "text": "The piece from the bar cut into 4", "correct": true },
+            {
+              "id": "a",
+              "text": "The piece from the bar cut into 4",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "The piece from the bar cut into 8",
@@ -311,8 +347,16 @@
         "kind": "bars",
         "caption": "Both bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though 8 is bigger than 4.",
         "bars": [
-          { "label": "1/4", "parts": 4, "shaded": 1 },
-          { "label": "1/8", "parts": 8, "shaded": 1 }
+          {
+            "label": "1/4",
+            "parts": 4,
+            "shaded": 1
+          },
+          {
+            "label": "1/8",
+            "parts": 8,
+            "shaded": 1
+          }
         ]
       },
       "next": "repair-check"
@@ -327,41 +371,41 @@
       "onFail": "repair",
       "isRepairCheck": true,
       "questions": [
+        {
+          "id": "repair-d1",
+          "kind": "choice",
+          "concept": "division",
+          "skill": "prerequisite-division",
+          "prompt": "What is 12 divided by 4?",
+          "hint": "Share 12 counters into 4 equal groups. How many counters are in one group?",
+          "options": [
             {
-      "id": "repair-d1",
-      "kind": "choice",
-      "concept": "division",
-      "skill": "prerequisite-division",
-      "prompt": "What is 12 divided by 4?",
-      "hint": "Share 12 counters into 4 equal groups. How many counters are in one group?",
-      "options": [
-        {
-          "id": "a",
-          "text": "3",
-          "correct": true
+              "id": "a",
+              "text": "3",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "4",
+              "misconception": "answer-is-divisor",
+              "why": "4 is the number of groups, not the number in each group. Put 12 counters into 4 equal groups and count one group."
+            },
+            {
+              "id": "c",
+              "text": "6",
+              "misconception": "division-as-halving",
+              "why": "6 is half of 12. Dividing by 4 makes 4 equal groups, not 2."
+            },
+            {
+              "id": "d",
+              "text": "8",
+              "misconception": "division-as-subtraction",
+              "why": "8 is 12 minus 4. Division asks how many are in each of 4 equal groups, not what is left after one take-away."
+            }
+          ],
+          "answer": "a",
+          "explanation": "12 counters shared into 4 equal groups give 3 counters in each group. So 12 divided by 4 is 3."
         },
-        {
-          "id": "b",
-          "text": "4",
-          "misconception": "answer-is-divisor",
-          "why": "4 is the number of groups, not the number in each group. Put 12 counters into 4 equal groups and count one group."
-        },
-        {
-          "id": "c",
-          "text": "6",
-          "misconception": "division-as-halving",
-          "why": "6 is half of 12. Dividing by 4 makes 4 equal groups, not 2."
-        },
-        {
-          "id": "d",
-          "text": "8",
-          "misconception": "division-as-subtraction",
-          "why": "8 is 12 minus 4. Division asks how many are in each of 4 equal groups, not what is left after one take-away."
-        }
-      ],
-      "answer": "a",
-      "explanation": "12 counters shared into 4 equal groups give 3 counters in each group. So 12 divided by 4 is 3."
-    },
         {
           "id": "repair-d2",
           "kind": "choice",
@@ -370,7 +414,11 @@
           "prompt": "What does 3/4 mean?",
           "hint": "Read the bottom first: how many equal pieces? Then read the top: how many pieces do you have?",
           "options": [
-            { "id": "a", "text": "3 pieces, and each piece is one quarter of the same whole", "correct": true },
+            {
+              "id": "a",
+              "text": "3 pieces, and each piece is one quarter of the same whole",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "4 pieces, and each piece is one third of the same whole",
@@ -404,7 +452,18 @@
       "body": [
         "The bottom number is the denominator. It tells you how many equal pieces the whole was cut into.",
         "The top number is the numerator. It tells you how many of those pieces you have.",
-        "In 3/4, the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'.",
+        "In 3/4, the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'."
+      ],
+      "next": "teach-size",
+      "nextLabel": "Compare fractions"
+    },
+    {
+      "id": "teach-size",
+      "type": "teach",
+      "title": "More cuts make smaller pieces",
+      "eyebrow": "The size of one piece",
+      "intro": "The bottom number is a size, not an amount.",
+      "body": [
         "The pieces must be equal. If they are not equal, one bottom number cannot describe them all.",
         "A bigger bottom number means more cuts. More cuts make each piece smaller. This is true only when the whole stays the same size.",
         "So 1/8 is smaller than 1/4. The 8 is bigger, but it counts more, smaller pieces. The 4 counts fewer, larger pieces."
@@ -413,11 +472,20 @@
         "kind": "bars",
         "caption": "Both bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though 8 is bigger than 4.",
         "bars": [
-          { "label": "1/4", "parts": 4, "shaded": 1 },
-          { "label": "1/8", "parts": 8, "shaded": 1 }
+          {
+            "label": "1/4",
+            "parts": 4,
+            "shaded": 1
+          },
+          {
+            "label": "1/8",
+            "parts": 8,
+            "shaded": 1
+          }
         ]
       },
-      "next": "teach-compare"
+      "next": "teach-compare",
+      "nextLabel": "Compare fractions"
     },
     {
       "id": "teach-compare",
@@ -427,17 +495,37 @@
       "intro": "You can compare fractions when you know the piece size.",
       "body": [
         "Same bottom means same size pieces. Compare the tops. 3/8 is less than 5/8 because 3 is less than 5.",
-        "You can also add fractions with the same bottom: add the tops and keep the bottom. 1/5 + 1/5 = 2/5. Do not add the bottoms.",
-        "When the bottoms are different, the pieces are different sizes. You cannot compare the tops yet. 1/8 and 1/4 are not two counts of the same piece.",
+        "When the bottoms are different, the pieces are different sizes. You cannot compare the tops yet. 1/8 and 1/4 are not two counts of the same piece."
+      ],
+      "next": "teach-common",
+      "nextLabel": "Make the pieces the same size"
+    },
+    {
+      "id": "teach-common",
+      "type": "teach",
+      "title": "Make the pieces the same size",
+      "eyebrow": "The method",
+      "intro": "Compare counts only when the pieces are the same size.",
+      "body": [
         "One way is to make the pieces the same size. This is a common denominator. A common denominator is the same bottom number for both fractions.",
         "For 1/4 and 1/8, use eighths. 1/4 = 2/8. Now compare 2/8 and 1/8. 2 is more than 1, so 1/4 is more than 1/8.",
-        "For 2/3 and 3/4, use twelfths. Twelfths means 12 equal pieces. 2/3 = 8/12 and 3/4 = 9/12. So 2/3 is less than 3/4.",
-        "Another check is to compare each fraction with 1/2. A fraction is less than 1/2 when the top is less than half the bottom. 3/8 is less than 1/2 because 3 is less than 4.",
-        "Equivalent fractions are different ways to write the same amount. 1/2 = 2/4 = 3/6. Multiply the top and the bottom by the same number. The amount does not change.",
-        "To simplify, divide the top and the bottom by the same number. A fraction is in its simplest form when no number greater than 1 divides both parts. 6/8 = 3/4 because 6 ÷ 2 = 3 and 8 ÷ 2 = 4.",
-        "A fraction is one number. A number line shows numbers in order. This number line goes from 0 to 1. 3/4 sits between 0 and 1 on the number line. It is closer to 1 than to 0."
+        "For 2/3 and 3/4, use twelfths. Twelfths means 12 equal pieces. 2/3 = 8/12 and 3/4 = 9/12. So 2/3 is less than 3/4."
       ],
-      "next": "worked-compare"
+      "next": "teach-equivalent",
+      "nextLabel": "Same amount, more pieces"
+    },
+    {
+      "id": "teach-equivalent",
+      "type": "teach",
+      "title": "Same amount, more pieces",
+      "eyebrow": "Equivalent fractions",
+      "intro": "One amount can have many names.",
+      "body": [
+        "Equivalent fractions are different ways to write the same amount. 1/2 = 2/4 = 3/6. Multiply the top and the bottom by the same number. The amount does not change.",
+        "To simplify, divide the top and the bottom by the same number. A fraction is in its simplest form when no number greater than 1 divides both parts. 6/8 = 3/4 because 6 ÷ 2 = 3 and 8 ÷ 2 = 4."
+      ],
+      "next": "worked-compare",
+      "nextLabel": "See a worked example"
     },
     {
       "id": "worked-compare",
@@ -449,8 +537,16 @@
         "kind": "bars",
         "caption": "Both bars are the same size. The top bar is 3/4. The bottom bar is 5/8. Cut the top bar into eighths and it becomes 6/8. 6/8 is more than 5/8, so 3/4 is more than 5/8.",
         "bars": [
-          { "label": "3/4", "parts": 4, "shaded": 3 },
-          { "label": "5/8", "parts": 8, "shaded": 5 }
+          {
+            "label": "3/4",
+            "parts": 4,
+            "shaded": 3
+          },
+          {
+            "label": "5/8",
+            "parts": 8,
+            "shaded": 5
+          }
         ]
       },
       "steps": [
@@ -498,7 +594,12 @@
       ],
       "label": "The missing top number",
       "answer": "8",
-      "choices": ["4", "6", "8", "9"],
+      "choices": [
+        "4",
+        "6",
+        "8",
+        "9"
+      ],
       "hint": "The bottom 3 becomes 12. What do you multiply 3 by to get 12? Do the same to the top 2.",
       "wrongAnswers": [
         {
@@ -520,7 +621,100 @@
       "explanation": "2/3 = 8/12. Now compare 8/12 and 9/12. 8 is less than 9, so 2/3 is less than 3/4.",
       "concept": "fractions",
       "skill": "compare-different",
-      "next": "practice"
+      "next": "solo-same",
+      "nextLabel": "Your turn on your own"
+    },
+    {
+      "id": "solo-same",
+      "type": "independent_practice",
+      "title": "On your own",
+      "eyebrow": "One question, same kind",
+      "intro": "This is the same kind of question as the one you just did.",
+      "next": "transfer",
+      "nextLabel": "One that looks different",
+      "questions": [
+        {
+          "id": "s1",
+          "kind": "choice",
+          "concept": "fractions",
+          "skill": "compare-different",
+          "prompt": "Which is bigger: 5/6 or 7/9?",
+          "hint": "Make the pieces the same size. Eighteenths work: 5/6 = ?/18 and 7/9 = ?/18.",
+          "options": [
+            {
+              "id": "a",
+              "text": "5/6",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "7/9",
+              "misconception": "bigger-denominator-means-bigger-fraction",
+              "why": "You read 9 as bigger than 6, so you chose 7/9. But 5/6 is 15/18 and 7/9 is 14/18. 15/18 is bigger."
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "misconception": "different-denominators-equal",
+              "why": "Use eighteenths: 5/6 = 15/18 and 7/9 = 14/18. They are not equal."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "Use eighteenths. 5/6 = 15/18 and 7/9 = 14/18. 15/18 is bigger."
+            }
+          ],
+          "answer": "a",
+          "explanation": "Use eighteenths: 5/6 = 15/18 and 7/9 = 14/18. 15 is more than 14, so 5/6 is bigger."
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "type": "independent_practice",
+      "title": "A different question",
+      "eyebrow": "One question, new look",
+      "intro": "This one does not look the same. Read it before you choose.",
+      "next": "practice",
+      "nextLabel": "Go to practice",
+      "questions": [
+        {
+          "id": "t1",
+          "kind": "choice",
+          "concept": "fractions",
+          "skill": "equivalent",
+          "prompt": "Two bars are the same size. The first is cut into 4 equal pieces and you take 3. The second is cut into 8 equal pieces and you take 6. Who has more?",
+          "hint": "Write both amounts with the same piece size. 3/4 = ?/8.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The same amount",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "The first bar",
+              "misconception": "counts-fewer-pieces",
+              "why": "Fewer pieces is not more. 3/4 is 6/8, and the second learner took 6/8."
+            },
+            {
+              "id": "c",
+              "text": "The second bar",
+              "misconception": "bigger-denominator-means-bigger-fraction",
+              "why": "8 is more cuts, not more amount. 6/8 is the same as 3/4."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "The bars are the same size. 3/4 = 6/8, so you can compare them."
+            }
+          ],
+          "answer": "a",
+          "explanation": "3/4 = 6/8. The second learner took 6/8. Both took the same amount."
+        }
+      ]
     },
     {
       "id": "practice",
@@ -537,7 +731,11 @@
           "prompt": "A bar is cut into 5 equal pieces. You have 2 of them. What fraction do you have?",
           "hint": "The bottom number is the number of equal pieces. The top is the number you have.",
           "options": [
-            { "id": "a", "text": "2/5", "correct": true },
+            {
+              "id": "a",
+              "text": "2/5",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "5/2",
@@ -568,7 +766,11 @@
           "prompt": "What does the 8 in 5/8 tell you?",
           "hint": "The bottom number names the size of a piece. It tells you how many equal pieces are in the whole.",
           "options": [
-            { "id": "a", "text": "The whole was cut into 8 equal pieces", "correct": true },
+            {
+              "id": "a",
+              "text": "The whole was cut into 8 equal pieces",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "You have 8 pieces",
@@ -599,7 +801,11 @@
           "prompt": "Which is bigger: 3/8 or 5/8?",
           "hint": "Same bottom means the pieces are the same size. Compare the tops.",
           "options": [
-            { "id": "a", "text": "5/8", "correct": true },
+            {
+              "id": "a",
+              "text": "5/8",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3/8",
@@ -630,7 +836,11 @@
           "prompt": "Which is smaller: 7/10 or 4/10?",
           "hint": "The pieces are both tenths. Compare the tops. The question asks for the smaller one.",
           "options": [
-            { "id": "a", "text": "4/10", "correct": true },
+            {
+              "id": "a",
+              "text": "4/10",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "7/10",
@@ -661,7 +871,11 @@
           "prompt": "Which is smaller: 1/8 or 1/4?",
           "hint": "Draw two bars of the same size. Cut one into 8 equal pieces and one into 4. Look at one piece from each.",
           "options": [
-            { "id": "a", "text": "1/8", "correct": true },
+            {
+              "id": "a",
+              "text": "1/8",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "1/4",
@@ -689,35 +903,35 @@
           "kind": "choice",
           "concept": "fractions",
           "skill": "compare-different",
-                "prompt": "Which is bigger: 2/3 or 5/8?",
-      "hint": "Make the pieces the same size. Use twenty-fourths: 2/3 = ?/24 and 5/8 = ?/24.",
-      "options": [
-        {
-          "id": "a",
-          "text": "2/3",
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": "5/8",
-          "misconception": "bigger-denominator-means-bigger-fraction",
-          "why": "You read 8 as bigger than 3, so you chose 5/8. But 5/8 is 15/24 and 2/3 is 16/24. 16/24 is bigger."
-        },
-        {
-          "id": "c",
-          "text": "They are equal",
-          "misconception": "different-denominators-equal",
-          "why": "Different bottoms mean different-sized pieces. 2/3 = 16/24 and 5/8 = 15/24, so they are not equal."
-        },
-        {
-          "id": "d",
-          "text": "You cannot tell",
-          "misconception": "gives-up-without-comparing",
-          "why": "Use twenty-fourths. 2/3 = 16/24 and 5/8 = 15/24. 16/24 is bigger."
-        }
-      ],
-      "answer": "a",
-      "explanation": "Use twenty-fourths: 2/3 = 16/24 and 5/8 = 15/24. 16 is more than 15, so 2/3 is bigger."
+          "prompt": "Which is bigger: 2/3 or 5/8?",
+          "hint": "Make the pieces the same size. Use twenty-fourths: 2/3 = ?/24 and 5/8 = ?/24.",
+          "options": [
+            {
+              "id": "a",
+              "text": "2/3",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "5/8",
+              "misconception": "bigger-denominator-means-bigger-fraction",
+              "why": "You read 8 as bigger than 3, so you chose 5/8. But 5/8 is 15/24 and 2/3 is 16/24. 16/24 is bigger."
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "misconception": "different-denominators-equal",
+              "why": "Different bottoms mean different-sized pieces. 2/3 = 16/24 and 5/8 = 15/24, so they are not equal."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "Use twenty-fourths. 2/3 = 16/24 and 5/8 = 15/24. 16/24 is bigger."
+            }
+          ],
+          "answer": "a",
+          "explanation": "Use twenty-fourths: 2/3 = 16/24 and 5/8 = 15/24. 16 is more than 15, so 2/3 is bigger."
         },
         {
           "id": "p7",
@@ -726,31 +940,31 @@
           "skill": "equivalent",
           "prompt": "Which fraction is the same amount as 1/2?",
           "hint": "Multiply the top and the bottom by the same number. Try 3: 1 × 3 and 2 × 3.",
-                "options": [
-        {
-          "id": "a",
-          "text": "3/6",
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": "2/3",
-          "misconception": "adds-one-to-both",
-          "why": "2/3 is not the same as 1/2. Adding 1 to the top and bottom changes the amount. Multiplying both by 3 gives 3/6."
-        },
-        {
-          "id": "c",
-          "text": "1/3",
-          "misconception": "changes-only-bottom",
-          "why": "1/3 changes only the bottom. The top stays 1, but the pieces are smaller, so the amount changed."
-        },
-        {
-          "id": "d",
-          "text": "3/4",
-          "misconception": "adds-one-to-both",
-          "why": "3/4 adds 2 to the top and 2 to the bottom. Adding the same number to both changes the amount. 1/2 = 3/6."
-        }
-      ],
+          "options": [
+            {
+              "id": "a",
+              "text": "3/6",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "2/3",
+              "misconception": "adds-one-to-both",
+              "why": "2/3 is not the same as 1/2. Adding 1 to the top and bottom changes the amount. Multiplying both by 3 gives 3/6."
+            },
+            {
+              "id": "c",
+              "text": "1/3",
+              "misconception": "changes-only-bottom",
+              "why": "1/3 changes only the bottom. The top stays 1, but the pieces are smaller, so the amount changed."
+            },
+            {
+              "id": "d",
+              "text": "3/4",
+              "misconception": "adds-one-to-both",
+              "why": "3/4 adds 2 to the top and 2 to the bottom. Adding the same number to both changes the amount. 1/2 = 3/6."
+            }
+          ],
           "answer": "a",
           "explanation": "1/2 = 3/6 because 1 × 3 = 3 and 2 × 3 = 6. Both parts are multiplied by the same number, so the amount is the same."
         },
@@ -762,7 +976,11 @@
           "prompt": "Simplify 6/8.",
           "hint": "Find a number that divides both 6 and 8. 2 divides both. Divide the top and the bottom by 2.",
           "options": [
-            { "id": "a", "text": "3/4", "correct": true },
+            {
+              "id": "a",
+              "text": "3/4",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "6/8",
@@ -793,7 +1011,11 @@
           "prompt": "Which fraction is less than 1/2?",
           "hint": "Compare the top with half the bottom. 3/8: half of 8 is 4. Is 3 less than 4?",
           "options": [
-            { "id": "a", "text": "3/8", "correct": true },
+            {
+              "id": "a",
+              "text": "3/8",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "5/8",
@@ -834,7 +1056,11 @@
           "skill": "read-parts",
           "prompt": "A whole is cut into 6 equal pieces. You have 4 of them. What fraction do you have?",
           "options": [
-            { "id": "a", "text": "4/6", "correct": true },
+            {
+              "id": "a",
+              "text": "4/6",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "6/4",
@@ -864,7 +1090,11 @@
           "skill": "compare-same",
           "prompt": "Which is smaller: 5/9 or 2/9?",
           "options": [
-            { "id": "a", "text": "2/9", "correct": true },
+            {
+              "id": "a",
+              "text": "2/9",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "5/9",
@@ -892,34 +1122,34 @@
           "kind": "choice",
           "concept": "fractions",
           "skill": "compare-different",
-                "prompt": "Which is bigger: 3/4 or 7/10?",
-      "options": [
-        {
-          "id": "a",
-          "text": "3/4",
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": "7/10",
-          "misconception": "bigger-denominator-means-bigger-fraction",
-          "why": "You read 10 as bigger than 4, so you chose 7/10. But 7/10 is 14/20 and 3/4 is 15/20. 15/20 is bigger."
-        },
-        {
-          "id": "c",
-          "text": "They are equal",
-          "misconception": "different-denominators-equal",
-          "why": "Use twentieths: 3/4 = 15/20 and 7/10 = 14/20. They are not equal."
-        },
-        {
-          "id": "d",
-          "text": "You cannot tell",
-          "misconception": "gives-up-without-comparing",
-          "why": "Use twentieths. 3/4 = 15/20 and 7/10 = 14/20. 15/20 is bigger."
-        }
-      ],
-      "answer": "a",
-      "explanation": "Use twentieths: 3/4 = 15/20 and 7/10 = 14/20. 15 is more than 14, so 3/4 is bigger."
+          "prompt": "Which is bigger: 3/4 or 7/10?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3/4",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "7/10",
+              "misconception": "bigger-denominator-means-bigger-fraction",
+              "why": "You read 10 as bigger than 4, so you chose 7/10. But 7/10 is 14/20 and 3/4 is 15/20. 15/20 is bigger."
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "misconception": "different-denominators-equal",
+              "why": "Use twentieths: 3/4 = 15/20 and 7/10 = 14/20. They are not equal."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "Use twentieths. 3/4 = 15/20 and 7/10 = 14/20. 15/20 is bigger."
+            }
+          ],
+          "answer": "a",
+          "explanation": "Use twentieths: 3/4 = 15/20 and 7/10 = 14/20. 15 is more than 14, so 3/4 is bigger."
         },
         {
           "id": "m4",
@@ -928,7 +1158,11 @@
           "skill": "equivalent",
           "prompt": "Which fraction is equal to 2/5?",
           "options": [
-            { "id": "a", "text": "4/10", "correct": true },
+            {
+              "id": "a",
+              "text": "4/10",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3/6",
@@ -956,34 +1190,34 @@
           "kind": "choice",
           "concept": "fractions",
           "skill": "compare-different",
-        "prompt": "Which is smaller: 2/3 or 3/4?",
-      "options": [
-        {
-          "id": "a",
-          "text": "2/3",
-          "correct": true
-        },
-        {
-          "id": "b",
-                        "text": "3/4",
+          "prompt": "Which is smaller: 2/3 or 3/4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2/3",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "3/4",
               "misconception": "reads-question-backwards",
               "why": "3/4 is bigger. The question asks for the smaller fraction. 2/3 = 8/12 and 3/4 = 9/12, so 2/3 is smaller."
-        },
-        {
-          "id": "c",
-          "text": "They are equal",
-          "misconception": "different-denominators-equal",
-          "why": "Use twelfths: 2/3 = 8/12 and 3/4 = 9/12. They are not equal."
-        },
-        {
-          "id": "d",
-          "text": "You cannot tell",
-          "misconception": "gives-up-without-comparing",
-          "why": "Use twelfths. 2/3 = 8/12 and 3/4 = 9/12. 8/12 is smaller."
-        }
-      ],
-      "answer": "a",
-      "explanation": "Use twelfths: 2/3 = 8/12 and 3/4 = 9/12. 8 is less than 9, so 2/3 is smaller."
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "misconception": "different-denominators-equal",
+              "why": "Use twelfths: 2/3 = 8/12 and 3/4 = 9/12. They are not equal."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "Use twelfths. 2/3 = 8/12 and 3/4 = 9/12. 8/12 is smaller."
+            }
+          ],
+          "answer": "a",
+          "explanation": "Use twelfths: 2/3 = 8/12 and 3/4 = 9/12. 8 is less than 9, so 2/3 is smaller."
         },
         {
           "id": "m6",
@@ -992,7 +1226,11 @@
           "skill": "read-parts",
           "prompt": "A learner says 1/5 + 1/5 = 2/10. What is wrong?",
           "options": [
-            { "id": "a", "text": "They added the bottoms. The pieces stay fifths, so the answer is 2/5.", "correct": true },
+            {
+              "id": "a",
+              "text": "They added the bottoms. The pieces stay fifths, so the answer is 2/5.",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "Nothing. 2/10 is right.",
@@ -1016,11 +1254,227 @@
           "explanation": "The bottoms name the piece size. Both fractions are fifths, so the pieces are already the same size. 1/5 + 1/5 = 2/5. The bottoms are not added."
         }
       ],
-      "next": null
+      "next": null,
+      "retryQuestions": [
+        {
+          "id": "n1",
+          "kind": "choice",
+          "concept": "fractions",
+          "skill": "read-parts",
+          "prompt": "A whole is cut into 9 equal pieces. You have 5 of them. What fraction do you have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5/9",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "9/5",
+              "misconception": "top-bottom-swap",
+              "why": "The whole was cut into 9 pieces, and you have 5. The top is 5 and the bottom is 9."
+            },
+            {
+              "id": "c",
+              "text": "4/9",
+              "misconception": "counts-missing",
+              "why": "4/9 counts the pieces you did not take. You have 5 pieces, so the top is 5."
+            },
+            {
+              "id": "d",
+              "text": "5/4",
+              "misconception": "wrong-whole",
+              "why": "The whole has 9 equal pieces, not 4. The bottom number must be 9."
+            }
+          ],
+          "answer": "a",
+          "explanation": "The whole is cut into 9 equal pieces. You have 5 of them, so the fraction is 5/9."
+        },
+        {
+          "id": "n2",
+          "kind": "choice",
+          "concept": "fractions",
+          "skill": "compare-same",
+          "prompt": "Which is smaller: 6/11 or 3/11?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3/11",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "6/11",
+              "misconception": "reads-question-backwards",
+              "why": "6/11 is bigger. The question asks for the smaller fraction. 3 elevenths is less than 6 elevenths."
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "misconception": "same-denominator-equal",
+              "why": "The bottoms are the same, but the tops are different. 3 is less than 6."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "Both fractions count elevenths. 3 is less than 6, so 3/11 is smaller."
+            }
+          ],
+          "answer": "a",
+          "explanation": "Both fractions count elevenths. 3 is less than 6, so 3/11 is smaller."
+        },
+        {
+          "id": "n3",
+          "kind": "choice",
+          "concept": "fractions",
+          "skill": "compare-different",
+          "prompt": "Which is bigger: 4/5 or 7/9?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4/5",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "7/9",
+              "misconception": "bigger-denominator-means-bigger-fraction",
+              "why": "You read 9 as bigger than 5, so you chose 7/9. But 4/5 is 36/45 and 7/9 is 35/45. 36/45 is bigger."
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "misconception": "different-denominators-equal",
+              "why": "Use forty-fifths: 4/5 = 36/45 and 7/9 = 35/45. They are not equal."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "Use forty-fifths. 4/5 = 36/45 and 7/9 = 35/45. 36/45 is bigger."
+            }
+          ],
+          "answer": "a",
+          "explanation": "Use forty-fifths: 4/5 = 36/45 and 7/9 = 35/45. 36 is more than 35, so 4/5 is bigger."
+        },
+        {
+          "id": "n4",
+          "kind": "choice",
+          "concept": "fractions",
+          "skill": "equivalent",
+          "prompt": "Which fraction is equal to 3/4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "9/12",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "4/5",
+              "misconception": "adds-one-to-both",
+              "why": "4/5 adds 1 to the top and 1 to the bottom. Adding the same number to both changes the amount. 3/4 = 9/12."
+            },
+            {
+              "id": "c",
+              "text": "3/12",
+              "misconception": "changes-only-bottom",
+              "why": "Only the bottom was multiplied by 3. The top must be multiplied by 3 too: 3 × 3 = 9."
+            },
+            {
+              "id": "d",
+              "text": "6/4",
+              "misconception": "changes-only-top",
+              "why": "Only the top was multiplied by 2. The bottom must be multiplied by 2 too: 4 × 2 = 8."
+            }
+          ],
+          "answer": "a",
+          "explanation": "3/4 = 9/12 because 3 × 3 = 9 and 4 × 3 = 12. Both parts are multiplied by the same number."
+        },
+        {
+          "id": "n5",
+          "kind": "choice",
+          "concept": "fractions",
+          "skill": "compare-different",
+          "prompt": "Which is smaller: 3/5 or 5/8?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3/5",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "5/8",
+              "misconception": "reads-question-backwards",
+              "why": "5/8 is bigger. The question asks for the smaller fraction. 3/5 = 24/40 and 5/8 = 25/40."
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "misconception": "different-denominators-equal",
+              "why": "Use fortieths: 3/5 = 24/40 and 5/8 = 25/40. They are not equal."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "Use fortieths. 3/5 = 24/40 and 5/8 = 25/40. 24/40 is smaller."
+            }
+          ],
+          "answer": "a",
+          "explanation": "Use fortieths: 3/5 = 24/40 and 5/8 = 25/40. 24 is less than 25, so 3/5 is smaller."
+        },
+        {
+          "id": "n6",
+          "kind": "choice",
+          "concept": "fractions",
+          "skill": "read-parts",
+          "prompt": "A learner says 1/3 + 1/3 = 2/6. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They added the bottoms. The pieces stay thirds, so the answer is 2/3.",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Nothing. 2/6 is right.",
+              "misconception": "adds-denominators",
+              "why": "1/3 + 1/3 is two thirds. 2/6 is one third, which is only one of the fractions being added."
+            },
+            {
+              "id": "c",
+              "text": "The answer is 2/0.",
+              "misconception": "subtracts-denominators",
+              "why": "The bottoms are not subtracted. Both pieces are thirds, so the answer stays in thirds."
+            },
+            {
+              "id": "d",
+              "text": "The answer is 2/9.",
+              "misconception": "multiplies-denominators",
+              "why": "The bottoms name the piece size, not counts to multiply. Both pieces are thirds, so the answer is 2/3."
+            }
+          ],
+          "answer": "a",
+          "explanation": "The bottoms name the piece size. Both fractions are thirds, so the pieces are already the same size. 1/3 + 1/3 = 2/3."
+        }
+      ]
     }
   ],
   "print": {
-    "practiceIds": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9"],
+    "practiceIds": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8",
+      "p9"
+    ],
     "check": "Ask: What is 12 divided by 3? (4) Two bars are the same size. One is cut into 4 equal pieces, the other into 8. You take one piece from each. Which piece is bigger? (the quarter.) If either answer is unsure, cut two paper bars and do the repair before the lesson.",
     "teach": [
       "A fraction is a part of one whole. The bottom number is the denominator: it tells how many equal pieces the whole was cut into. The top number is the numerator: it counts the pieces you have.",
@@ -1037,5 +1491,12 @@
       "Cut two same-size bars. Cut one into 4 and one into 8. Take one piece from each. The eighth is smaller.",
       "If a learner adds the bottoms, ask: did the size of one piece change? The bottom is a size, not a count."
     ]
+  },
+  "skillHints": {
+    "prerequisite-division": "This asks you to share an amount into equal groups.",
+    "read-parts": "This asks you to read a fraction. The bottom is the cuts. The top is the count.",
+    "compare-same": "This asks you to compare two fractions with the same bottom.",
+    "compare-different": "This asks you to compare two fractions with different bottoms.",
+    "equivalent": "This asks you to compare two amounts written with different pieces."
   }
 }

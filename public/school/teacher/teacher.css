@@ -3,14 +3,23 @@
 .teacher-page h1 { max-width: 760px; }
 .teacher-page .lead { max-width: 720px; }
 .teacher-page .card { margin-bottom: var(--s3); }
+/* The cards are 1040px for the class table; the prose is not. */
+.teacher-page .card > p, .teacher-page .lead { max-width: 29em; }
 .teacher-page h2 { margin-top: 0; }
 .teacher-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
 .teacher-review-card { display: flex; flex-direction: column; gap: var(--s2); }
 .teacher-review-card h3 { margin: 0; font-size: 20px; }
 .teacher-review-card p { margin: 0; }
-.review-state { align-self: flex-start; }
+.review-state { align-self: flex-start; border-radius: 8px; white-space: normal; text-align: left; padding: 4px 10px; line-height: 1.35; }
 .review-state[data-reviewed="true"] { color: var(--mark-correct); border-color: var(--mark-correct); }
-.review-form { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: var(--s2); align-items: end; }
+/* Three columns inside a half-width card left the name field at ~8px and the
+   date field on top of its label. The button takes its own row. */
+.review-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); align-items: end; }
+.review-form .btn { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 900px) {
+  .review-form { grid-template-columns: 1fr; }
+  .review-form .btn { justify-self: stretch; width: 100%; }
+}
 .review-form label { margin: 0; }
 .review-form input { min-height: 44px; }
 .review-form .btn { min-height: 44px; }
@@ -24,9 +33,9 @@
 .group-tabs .btn { min-height: 44px; }
 .group-tabs .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
 .summary-wrap { overflow-x: auto; }
-.teacher-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.teacher-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .teacher-table th, .teacher-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
-.teacher-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.teacher-table th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
 .teacher-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .teacher-table p { margin: 0; }
 .reteach-list { margin: 0; padding-left: 22px; }
@@ -63,7 +72,7 @@
 .progress-note { font-size: 7.5pt; margin: 2mm 0; }
 .print-button { min-height: 44px; }
 @media (max-width: 640px) {
-  .teacher-grid, .review-form { grid-template-columns: 1fr; }
+  .teacher-grid { grid-template-columns: 1fr; }
   .answer-sections { columns: 1; }
   .review-form .btn { width: 100%; }
   .teacher-table, .teacher-table tbody, .teacher-table tr, .teacher-table td { display: block; width: 100%; }
@@ -104,3 +113,4 @@
   .teacher-table td::before { display: none !important; }
   a { color: #000 !important; text-decoration: none !important; }
 }
+

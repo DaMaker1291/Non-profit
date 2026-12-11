@@ -35,6 +35,12 @@ const UI = {
   "lesson.commonSlip": "Common slip: ",
   "lesson.tryThis": "Try this instead:",
   "lesson.hint": "Hint",
+  "lesson.hintOf": "Hint {n} of {m}",
+  "lesson.hintNext": "Hint {n} of {m}",
+  "lesson.nextStep": "Next step:",
+  "lesson.goToStep": "Go to {where}",
+  "lesson.repeatSet": "You have answered every exit question once. This set repeats questions you have seen.",
+  "lesson.oneQuestionDone": "One question done",
   "lesson.answer": "Answer:",
   "lesson.working": "Working:",
   "lesson.worksheet": "Worksheet",
@@ -325,32 +331,24 @@ const UI = {
 
 function readJson(file) { return JSON.parse(fs.readFileSync(file, "utf8")); }
 
-function textOnly(value, key = "") {
-  if (Array.isArray(value)) return value.map((item) => textOnly(item));
-  if (value && typeof value === "object") {
-    const out = {};
-    for (const [name, child] of Object.entries(value)) {
-      if (name === "renderer" || name === "authorGuide") continue;
-      out[name] = textOnly(child, name);
-    }
-    return out;
-  }
-  return value;
-}
+/* THE ENGLISH PACK HOLDS UI WORDS ONLY.
 
+   It used to carry a full copy of both lessons (every paragraph, every
+   question, every explanation) so that `OpenMindI18n.lesson(data)` had a pack
+   to merge. That copy was 60 KB of lesson text the learner already downloads
+   from `lesson.json`, on the one file every page loads first — so a phone in a
+   village paid for both lessons twice before opening either.
+
+   English is the source language: the lesson file IS its text. Leaving
+   `lessons` out means `lesson(data)` returns the data unchanged, and a
+   translation pack still merges its own steps over it, because that merge
+   reads the pack's `lessons`, not this one's. */
 export function buildEnglishPack() {
-  const index = readJson(path.join(ROOT, "lessons.json"));
-  const lessons = {};
-  for (const entry of index.lessons || []) {
-    const data = readJson(path.join(ROOT, entry.data));
-    lessons[data.id] = textOnly(data);
-  }
   return {
     language: "en",
     name: "English",
     status: "source",
-    ui: UI,
-    lessons
+    ui: UI
   };
 }
 
@@ -366,7 +364,7 @@ if (isCli) {
   if (write) {
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     fs.writeFileSync(OUT, text);
-    console.log(`wrote ${OUT}: ${Object.keys(buildEnglishPack().lessons).length} lessons`);
+    console.log(`wrote ${OUT}: ${Object.keys(UI).length} UI words, no lesson text`);
   } else {
     const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : "";
     if (current !== text) {

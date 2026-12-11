@@ -42,9 +42,7 @@
   </header>
 
   <main class="page" id="lesson-main" tabindex="-1">
-    <section class="reader-tools" id="reader-tools" aria-label="Reading tools"></section>
-
-    <div class="lesson-meta">
+    <div class="lesson-meta lesson-meta-page">
       <span id="lesson-meta" data-i18n="lesson.meta"></span>
       <span class="dot" aria-hidden="true">·</span>
       <span id="online-state" data-i18n="lesson.online"></span>
@@ -72,6 +70,10 @@
         <p data-i18n="lesson.loadingBody"></p>
       </div>
     </div>
+
+    <!-- The lesson comes first. The reading tools sit BELOW it, so a learner
+         meets the teaching on the first phone screen instead of five controls. -->
+    <section class="reader-tools" id="reader-tools" aria-label="Reading tools"></section>
 
     <p class="small muted" id="storage-note" role="note" data-i18n="lesson.storage"></p>
     <noscript>

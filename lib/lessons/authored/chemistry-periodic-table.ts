@@ -322,6 +322,18 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
         "Does not count the total number of electrons (17) as the period.",
       ],
     },
+    {
+      id: "a4",
+      kind: "short-answer",
+      prompt:
+        "An atom of magnesium has the electron configuration 2,8,2. How many electrons are in its outer shell?",
+      modelAnswer: "2",
+      marking: [
+        "Reads the outer shell as the last number in the configuration.",
+        "States 2, not 12 (the total electron count) or 3 (the number of occupied shells).",
+      ],
+      check: { accepted: ["2", "two", "2 electrons", "two electrons"] },
+    },
   ],
 
   transfer: [

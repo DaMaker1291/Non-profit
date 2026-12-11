@@ -2,13 +2,33 @@
   "schema": "openmind.school-lesson/1.0",
   "renderer": {
     "storageKey": "openmind:school:equivalent:v1",
-    "cacheName": "openmind-school-v2",
+    "cacheName": "openmind-school-v3",
     "serviceWorker": "../sw.js",
-    "assets": ["./lesson.json", "../lesson.css", "../lesson.js", "../school-review.js", "../school-evidence.js"],
-    "mainSteps": ["teach-parts", "teach-compare", "worked-compare", "guided-one-step", "practice", "mastery"]
+    "assets": [
+      "./lesson.json",
+      "../lesson.css",
+      "../lesson.js",
+      "../school-review.js",
+      "../school-evidence.js"
+    ],
+    "mainSteps": [
+      "teach-parts",
+      "teach-same",
+      "teach-compare",
+      "teach-why",
+      "teach-simplify",
+      "teach-traps",
+      "worked-compare",
+      "worked-simplify",
+      "guided-one-step",
+      "solo-same",
+      "transfer",
+      "practice",
+      "mastery"
+    ]
   },
   "id": "equivalent-foundations",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "unreviewed",
   "conceptId": "equivalent-fractions",
   "subject": "maths",
@@ -17,11 +37,14 @@
   "title": "Equivalent fractions: same amount, more pieces",
   "shortTitle": "Equivalent fractions",
   "objective": "Write the same amount with different pieces. Check a pair. Multiply or divide both parts by the same number.",
-  "timeMinutes": 20,
+  "timeMinutes": 30,
   "readingTarget": "Grade 4 to 5",
-  "teacherNote": "This is a short follow-on lesson. It assumes the learner can compare fractions with different bottoms. It teaches one idea: multiplying or dividing both parts by the same number keeps the amount. It is not a full fractions unit.",
+  "teacherNote": "This is a short follow-on lesson. It assumes the learner can compare fractions with different bottoms. It teaches one idea in six short screens: what a fraction is, why two fractions can name the same amount, how to make an equivalent fraction, why multiplying both parts keeps the value, how to simplify, and where learners go wrong. It is not a full fractions unit.",
   "graph": {
-    "teaches": ["equivalent-names", "multiply-both"],
+    "teaches": [
+      "equivalent-names",
+      "multiply-both"
+    ],
     "requires": [
       {
         "lesson": "fractions-foundation",
@@ -33,7 +56,10 @@
     ],
     "placement": {
       "passMark": 2,
-      "questionIds": ["eq-start-1", "eq-start-2"],
+      "questionIds": [
+        "eq-start-1",
+        "eq-start-2"
+      ],
       "rule": "A learner starts at the highest lesson whose entry questions they pass."
     }
   },
@@ -130,7 +156,11 @@
           "prompt": "Which is bigger: 2/3 or 3/5?",
           "hint": "Make both bottoms 15. Multiply the top and bottom of each fraction by the same number.",
           "options": [
-            { "id": "a", "text": "2/3", "correct": true },
+            {
+              "id": "a",
+              "text": "2/3",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3/5",
@@ -161,7 +191,11 @@
           "prompt": "Which is smaller: 3/4 or 5/8?",
           "hint": "Write 3/4 in eighths. Multiply the top and bottom by 2.",
           "options": [
-            { "id": "a", "text": "5/8", "correct": true },
+            {
+              "id": "a",
+              "text": "5/8",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3/4",
@@ -216,7 +250,11 @@
           "prompt": "Which fraction is equal to 1/2?",
           "hint": "Multiply the top and the bottom by 2: 1 × 2 = 2, 2 × 2 = 4.",
           "options": [
-            { "id": "a", "text": "2/4", "correct": true },
+            {
+              "id": "a",
+              "text": "2/4",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "2/3",
@@ -247,7 +285,11 @@
           "prompt": "Which fraction is equal to 2/3?",
           "hint": "Multiply both parts by 2: 2 × 2 = 4, 3 × 2 = 6.",
           "options": [
-            { "id": "a", "text": "4/6", "correct": true },
+            {
+              "id": "a",
+              "text": "4/6",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3/4",
@@ -275,32 +317,133 @@
     {
       "id": "teach-parts",
       "type": "teach",
-      "title": "Equivalent means the same amount",
+      "title": "A fraction is a part of a whole",
       "eyebrow": "The idea",
       "body": [
-        "Equivalent fractions look different. They name the same amount.",
-        "The whole stays the same. More cuts make smaller pieces. More small pieces can still fill the same part.",
-        "1/2 = 2/4 = 4/8. Each pair covers the same half of the bar."
+        "A fraction names a part of one whole thing. The whole can be a bar, a pizza or a page.",
+        "The bottom number says how many equal pieces the whole is cut into.",
+        "The top number says how many of those pieces you take. In 3/4 you take 3 of the 4 pieces.",
+        "More cuts make smaller pieces. The whole does not change size."
       ],
       "figure": {
         "kind": "bars",
         "bars": [
-          { "label": "1/2", "parts": 2, "shaded": 1 },
-          { "label": "2/4", "parts": 4, "shaded": 2 }
+          {
+            "label": "3/4",
+            "parts": 4,
+            "shaded": 3
+          }
         ],
-        "caption": "The shaded part is the same length. The pieces are different sizes."
+        "caption": "The whole bar is cut into 4 equal pieces. 3 of them are shaded."
+      },
+      "next": "teach-same"
+    },
+    {
+      "id": "teach-same",
+      "type": "teach",
+      "title": "Two names, one amount",
+      "eyebrow": "Same amount",
+      "body": [
+        "1/2 and 2/4 look different. They name the same amount of the bar.",
+        "Cut every half into two. Now you have four quarters, and you shaded two of them.",
+        "2 quarters fill the same length as 1 half. So 1/2 = 2/4 = 4/8."
+      ],
+      "figure": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "1/2",
+            "parts": 2,
+            "shaded": 1
+          },
+          {
+            "label": "2/4",
+            "parts": 4,
+            "shaded": 2
+          }
+        ],
+        "caption": "Both bars are the same length. 1/2 is 1 big piece. 2/4 is 2 smaller pieces."
       },
       "next": "teach-compare"
     },
     {
       "id": "teach-compare",
       "type": "teach",
-      "title": "Multiply or divide both parts",
+      "title": "Make an equivalent fraction",
       "eyebrow": "The rule",
       "body": [
-        "Choose a factor. Multiply the top and the bottom by it. 2/3 = 8/12 because 2 × 4 = 8 and 3 × 4 = 12.",
-        "To simplify, divide both parts by the same number. 6/8 = 3/4 because both are divided by 2.",
-        "Do not add the same number to both parts. 1/2 is not 2/3. Adding changes the amount."
+        "Pick a number. Multiply the top and the bottom by that number.",
+        "To write 2/3 with 12 pieces: 3 × 4 = 12, so multiply the top by 4 too. 2 × 4 = 8.",
+        "2/3 = 8/12. Both parts were multiplied by the same 4.",
+        "Dividing both parts reverses it: 8/12 = 2/3, because both are divided by 4."
+      ],
+      "next": "teach-why",
+      "figure": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "2/3",
+            "parts": 3,
+            "shaded": 2
+          },
+          {
+            "label": "8/12",
+            "parts": 12,
+            "shaded": 8
+          }
+        ],
+        "caption": "The same length, cut into 3 pieces and into 12."
+      }
+    },
+    {
+      "id": "teach-why",
+      "type": "teach",
+      "title": "Why the amount does not change",
+      "eyebrow": "Why it works",
+      "body": [
+        "Cut every piece into 4 and you have 4 times as many pieces.",
+        "Each new piece is a quarter of the old size. So 4 small pieces fill 1 old piece.",
+        "More pieces, smaller pieces. The shaded length stays the same."
+      ],
+      "next": "teach-simplify"
+    },
+    {
+      "id": "teach-simplify",
+      "type": "teach",
+      "title": "Simplify: divide both parts",
+      "eyebrow": "Make it simpler",
+      "body": [
+        "Many fractions name the same amount. We like the smallest numbers.",
+        "Divide the top and the bottom by the same number. 6 ÷ 2 = 3 and 8 ÷ 2 = 4, so 6/8 = 3/4.",
+        "3/4 is simplest, because no number except 1 divides both 3 and 4."
+      ],
+      "figure": {
+        "kind": "bars",
+        "bars": [
+          {
+            "label": "6/8",
+            "parts": 8,
+            "shaded": 6
+          },
+          {
+            "label": "3/4",
+            "parts": 4,
+            "shaded": 3
+          }
+        ],
+        "caption": "6 of 8 pieces and 3 of 4 pieces shade the same length."
+      },
+      "next": "teach-traps"
+    },
+    {
+      "id": "teach-traps",
+      "type": "teach",
+      "title": "Where learners go wrong",
+      "eyebrow": "Watch out",
+      "body": [
+        "Adding the same number to both parts changes the amount. 1/2 is not 2/3.",
+        "Changing only the top gives a different amount. 1/2 is not 1/4.",
+        "A bigger bottom means smaller pieces, not a bigger fraction. 1/8 is less than 1/4."
       ],
       "next": "worked-compare"
     },
@@ -311,11 +454,43 @@
       "eyebrow": "Watch one",
       "prompt": "Write 2/3 with 12 pieces.",
       "steps": [
-        { "text": "The new bottom is 12. The old bottom is 3.", "why": "The question names the new piece size." },
-        { "text": "3 × 4 = 12, so the factor is 4.", "why": "The bottom was multiplied by 4." },
-        { "text": "2 × 4 = 8. The new top is 8.", "why": "Multiply the top by the same factor." }
+        {
+          "text": "The new bottom is 12. The old bottom is 3.",
+          "why": "The question names the new piece size."
+        },
+        {
+          "text": "3 × 4 = 12, so the factor is 4.",
+          "why": "The bottom was multiplied by 4."
+        },
+        {
+          "text": "2 × 4 = 8. The new top is 8.",
+          "why": "Multiply the top by the same factor."
+        }
       ],
       "answer": "2/3 = 8/12.",
+      "next": "worked-simplify"
+    },
+    {
+      "id": "worked-simplify",
+      "type": "worked_example",
+      "title": "Worked example: simplify 18/24",
+      "eyebrow": "Watch one more",
+      "prompt": "Write 18/24 in its simplest form.",
+      "steps": [
+        {
+          "text": "Find a number that divides both 18 and 24. 6 works.",
+          "why": "Both parts must be divided by the same number."
+        },
+        {
+          "text": "18 ÷ 6 = 3 and 24 ÷ 6 = 4. So 18/24 = 3/4.",
+          "why": "The top and the bottom were both divided by 6."
+        },
+        {
+          "text": "Check: 3 × 6 = 18 and 4 × 6 = 24.",
+          "why": "Multiplying back returns the fraction you started with."
+        }
+      ],
+      "answer": "18/24 = 3/4 in its simplest form.",
       "next": "guided-one-step"
     },
     {
@@ -350,7 +525,100 @@
       "explanation": "1 × 4 = 4, so 1/2 = 4/8.",
       "concept": "equivalent-fractions",
       "skill": "equivalent-names",
-      "next": "practice"
+      "next": "solo-same",
+      "nextLabel": "Your turn on your own"
+    },
+    {
+      "id": "solo-same",
+      "type": "independent_practice",
+      "title": "On your own",
+      "eyebrow": "One question, same kind",
+      "intro": "This is the same kind of question as the one you just did.",
+      "next": "transfer",
+      "nextLabel": "One that looks different",
+      "questions": [
+        {
+          "id": "eq-s1",
+          "kind": "choice",
+          "concept": "equivalent",
+          "skill": "equivalent-names",
+          "prompt": "Which fraction is equal to 3/5?",
+          "hint": "Multiply the top and the bottom by the same number. Try 2: 3 × 2 and 5 × 2.",
+          "options": [
+            {
+              "id": "a",
+              "text": "6/10",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "4/6",
+              "misconception": "adds-one-to-both",
+              "why": "4/6 adds 1 to the top and 1 to the bottom. Adding the same number to both changes the amount. 3/5 = 6/10."
+            },
+            {
+              "id": "c",
+              "text": "3/10",
+              "misconception": "changes-only-bottom",
+              "why": "Only the bottom was multiplied by 2. The top must be multiplied by 2 too: 3 × 2 = 6."
+            },
+            {
+              "id": "d",
+              "text": "6/5",
+              "misconception": "changes-only-top",
+              "why": "Only the top was multiplied by 2. The bottom must be multiplied by 2 too: 5 × 2 = 10."
+            }
+          ],
+          "answer": "a",
+          "explanation": "3/5 = 6/10 because 3 × 2 = 6 and 5 × 2 = 10. Both parts are multiplied by the same number."
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "type": "independent_practice",
+      "title": "A different question",
+      "eyebrow": "One question, new look",
+      "intro": "This one does not look the same. Read it before you choose.",
+      "next": "practice",
+      "nextLabel": "Go to practice",
+      "questions": [
+        {
+          "id": "eq-t1",
+          "kind": "choice",
+          "concept": "equivalent",
+          "skill": "equivalent-names",
+          "prompt": "Two bars are the same size. The first is cut into 3 equal pieces and you take 2. The second is cut into 6 equal pieces and you take 4. Who has more?",
+          "hint": "Write both amounts with the same piece size. 2/3 = ?/6.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The same amount",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "The second bar",
+              "misconception": "bigger-denominator-means-bigger-fraction",
+              "why": "6 is more cuts, not more amount. 4/6 is the same as 2/3."
+            },
+            {
+              "id": "c",
+              "text": "The first bar",
+              "misconception": "smaller-denominator-means-bigger-fraction",
+              "why": "Fewer cuts make bigger pieces, but you took fewer of them. 2/3 = 4/6."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "The bars are the same size. 2/3 = 4/6, so you can compare them."
+            }
+          ],
+          "answer": "a",
+          "explanation": "2/3 = 4/6. The second learner took 4/6. Both took the same amount."
+        }
+      ]
     },
     {
       "id": "practice",
@@ -367,7 +635,11 @@
           "prompt": "Which fraction is equal to 3/4?",
           "hint": "Multiply the top and the bottom by 2.",
           "options": [
-            { "id": "a", "text": "6/8", "correct": true },
+            {
+              "id": "a",
+              "text": "6/8",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "4/5",
@@ -398,7 +670,11 @@
           "prompt": "Which fraction is equal to 4/6 in simplest form?",
           "hint": "Both 4 and 6 can be divided by 2.",
           "options": [
-            { "id": "a", "text": "2/3", "correct": true },
+            {
+              "id": "a",
+              "text": "2/3",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "2/6",
@@ -429,7 +705,11 @@
           "prompt": "Which pair is equivalent?",
           "hint": "Check both parts. Are they multiplied by the same number?",
           "options": [
-            { "id": "a", "text": "1/2 and 3/6", "correct": true },
+            {
+              "id": "a",
+              "text": "1/2 and 3/6",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "1/2 and 2/3",
@@ -460,7 +740,11 @@
           "prompt": "Which fraction is equal to 2/5?",
           "hint": "Multiply the top and bottom by 2.",
           "options": [
-            { "id": "a", "text": "4/10", "correct": true },
+            {
+              "id": "a",
+              "text": "4/10",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3/6",
@@ -500,7 +784,11 @@
           "skill": "equivalent-names",
           "prompt": "Which fraction is equal to 5/6?",
           "options": [
-            { "id": "a", "text": "10/12", "correct": true },
+            {
+              "id": "a",
+              "text": "10/12",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "6/7",
@@ -530,7 +818,11 @@
           "skill": "multiply-both",
           "prompt": "Which fraction is equal to 8/12 in simplest form?",
           "options": [
-            { "id": "a", "text": "2/3", "correct": true },
+            {
+              "id": "a",
+              "text": "2/3",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "4/6",
@@ -560,7 +852,11 @@
           "skill": "equivalent-names",
           "prompt": "Which pair is equivalent?",
           "options": [
-            { "id": "a", "text": "2/3 and 6/9", "correct": true },
+            {
+              "id": "a",
+              "text": "2/3 and 6/9",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "2/3 and 3/4",
@@ -590,7 +886,11 @@
           "skill": "compare-different",
           "prompt": "Which is bigger: 3/5 or 5/8?",
           "options": [
-            { "id": "a", "text": "5/8", "correct": true },
+            {
+              "id": "a",
+              "text": "5/8",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3/5",
@@ -620,7 +920,11 @@
           "skill": "multiply-both",
           "prompt": "Which fraction is equal to 7/14 in simplest form?",
           "options": [
-            { "id": "a", "text": "1/2", "correct": true },
+            {
+              "id": "a",
+              "text": "1/2",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "7/2",
@@ -650,7 +954,11 @@
           "skill": "equivalent-names",
           "prompt": "Which statement is true?",
           "options": [
-            { "id": "a", "text": "3/4 = 9/12", "correct": true },
+            {
+              "id": "a",
+              "text": "3/4 = 9/12",
+              "correct": true
+            },
             {
               "id": "b",
               "text": "3/4 = 4/5",
@@ -673,6 +981,212 @@
           "answer": "a",
           "explanation": "3 × 3 = 9 and 4 × 3 = 12, so 3/4 = 9/12."
         }
+      ],
+      "retryQuestions": [
+        {
+          "id": "eq-n1",
+          "kind": "choice",
+          "concept": "equivalent",
+          "skill": "equivalent-names",
+          "prompt": "Which fraction is equal to 4/5?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8/10",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "5/6",
+              "misconception": "adds-one-to-both",
+              "why": "5/6 adds 1 to the top and 1 to the bottom. Adding the same number to both changes the amount. 4/5 = 8/10."
+            },
+            {
+              "id": "c",
+              "text": "8/5",
+              "misconception": "changes-only-top",
+              "why": "Only the top was multiplied by 2. The bottom must be multiplied by 2 too: 5 × 2 = 10."
+            },
+            {
+              "id": "d",
+              "text": "4/10",
+              "misconception": "changes-only-bottom",
+              "why": "Only the bottom was multiplied by 2. The top must be multiplied by 2 too: 4 × 2 = 8."
+            }
+          ],
+          "answer": "a",
+          "explanation": "4/5 = 8/10 because 4 × 2 = 8 and 5 × 2 = 10. Both parts are multiplied by the same number."
+        },
+        {
+          "id": "eq-n2",
+          "kind": "choice",
+          "concept": "equivalent",
+          "skill": "multiply-both",
+          "prompt": "Which fraction is equal to 6/9 in simplest form?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2/3",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "3/9",
+              "misconception": "divides-top-only",
+              "why": "You divided only the top. Divide both the top and the bottom by 3: 6 ÷ 3 = 2 and 9 ÷ 3 = 3."
+            },
+            {
+              "id": "c",
+              "text": "6/3",
+              "misconception": "divides-bottom-only",
+              "why": "You divided only the bottom. Divide both parts by 3: 6 ÷ 3 = 2 and 9 ÷ 3 = 3."
+            },
+            {
+              "id": "d",
+              "text": "6/9",
+              "misconception": "cannot-simplify",
+              "why": "6 and 9 are both divisible by 3. 6/9 is not in its simplest form. Divide both by 3 to get 2/3."
+            }
+          ],
+          "answer": "a",
+          "explanation": "6 and 9 are both divisible by 3. 6 ÷ 3 = 2 and 9 ÷ 3 = 3, so 6/9 = 2/3."
+        },
+        {
+          "id": "eq-n3",
+          "kind": "choice",
+          "concept": "equivalent",
+          "skill": "equivalent-names",
+          "prompt": "Which pair is equivalent?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3/4 and 9/12",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "3/4 and 4/5",
+              "misconception": "adds-one-to-both",
+              "why": "Adding 1 to both parts changes the amount. 3/4 = 9/12, not 4/5."
+            },
+            {
+              "id": "c",
+              "text": "2/5 and 3/6",
+              "misconception": "adds-one-to-both",
+              "why": "Adding 1 to both parts changes the amount. 2/5 = 4/10, not 3/6."
+            },
+            {
+              "id": "d",
+              "text": "1/3 and 2/3",
+              "misconception": "changes-only-top",
+              "why": "Only the top changed. The amount changed too. 1/3 = 2/6, not 2/3."
+            }
+          ],
+          "answer": "a",
+          "explanation": "3/4 = 9/12 because 3 × 3 = 9 and 4 × 3 = 12. Both parts are multiplied by the same number."
+        },
+        {
+          "id": "eq-n4",
+          "kind": "choice",
+          "concept": "equivalent",
+          "skill": "compare-different",
+          "prompt": "Which is bigger: 4/7 or 5/9?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4/7",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "5/9",
+              "misconception": "bigger-denominator-means-bigger-fraction",
+              "why": "You read 9 as bigger than 7, so you chose 5/9. But 4/7 is 36/63 and 5/9 is 35/63. 36/63 is bigger."
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "misconception": "different-denominators-equal",
+              "why": "Use sixty-thirds: 4/7 = 36/63 and 5/9 = 35/63. They are not equal."
+            },
+            {
+              "id": "d",
+              "text": "You cannot tell",
+              "misconception": "gives-up-without-comparing",
+              "why": "Use sixty-thirds. 4/7 = 36/63 and 5/9 = 35/63. 36/63 is bigger."
+            }
+          ],
+          "answer": "a",
+          "explanation": "Use sixty-thirds: 4/7 = 36/63 and 5/9 = 35/63. 36 is more than 35, so 4/7 is bigger."
+        },
+        {
+          "id": "eq-n5",
+          "kind": "choice",
+          "concept": "equivalent",
+          "skill": "multiply-both",
+          "prompt": "Which fraction is equal to 9/12 in simplest form?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3/4",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "9/4",
+              "misconception": "divides-bottom-only",
+              "why": "You divided only the bottom. Divide both parts by 3: 9 ÷ 3 = 3 and 12 ÷ 3 = 4."
+            },
+            {
+              "id": "c",
+              "text": "3/12",
+              "misconception": "divides-top-only",
+              "why": "You divided only the top. Divide both the top and the bottom by 3: 9 ÷ 3 = 3 and 12 ÷ 3 = 4."
+            },
+            {
+              "id": "d",
+              "text": "18/12",
+              "misconception": "changes-only-top",
+              "why": "Only the top was multiplied. The amount changed. 9/12 = 3/4."
+            }
+          ],
+          "answer": "a",
+          "explanation": "9 and 12 are both divisible by 3. 9 ÷ 3 = 3 and 12 ÷ 3 = 4, so 9/12 = 3/4."
+        },
+        {
+          "id": "eq-n6",
+          "kind": "choice",
+          "concept": "equivalent",
+          "skill": "equivalent-names",
+          "prompt": "Which statement is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2/5 = 4/10",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "2/5 = 3/6",
+              "misconception": "adds-one-to-both",
+              "why": "Adding 1 to both parts changes the amount. 2/5 = 4/10, not 3/6."
+            },
+            {
+              "id": "c",
+              "text": "3/4 = 4/5",
+              "misconception": "adds-one-to-both",
+              "why": "Adding 1 to both parts changes the amount. 3/4 = 9/12, not 4/5."
+            },
+            {
+              "id": "d",
+              "text": "1/2 = 2/3",
+              "misconception": "adds-one-to-both",
+              "why": "Adding 1 to both parts changes the amount. 1/2 = 3/6, not 2/3."
+            }
+          ],
+          "answer": "a",
+          "explanation": "2/5 = 4/10 because 2 × 2 = 4 and 5 × 2 = 10. Both parts are multiplied by the same number."
+        }
       ]
     }
   ],
@@ -692,6 +1206,16 @@
       "Ask: what was the bottom multiplied by?",
       "Check the factor on the bottom, then use it on the top."
     ],
-    "practiceIds": ["eq-p1", "eq-p2", "eq-p3", "eq-p4"]
+    "practiceIds": [
+      "eq-p1",
+      "eq-p2",
+      "eq-p3",
+      "eq-p4"
+    ]
+  },
+  "skillHints": {
+    "compare-different": "This asks you to compare two fractions with different bottoms.",
+    "equivalent-names": "This asks you to compare two amounts written with different pieces.",
+    "multiply-both": "This asks you to multiply or divide the top and the bottom by the same number."
   }
 }

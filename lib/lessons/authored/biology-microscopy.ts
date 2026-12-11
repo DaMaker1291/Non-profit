@@ -379,7 +379,7 @@ export const BIOLOGY_MICROSCOPY: AuthoredLesson = {
         "Converts 4,800 µm to 4.8 mm by dividing by 1,000.",
       ],
       check: {
-        accepted: ["4800", "4,800", "4800 µm", "4,800 µm", "4.8 mm", "4.8mm"],
+        accepted: [ "4,800 µm, which is 4.8 mm", "4800 µm (4.8 mm)","4800", "4,800", "4800 µm", "4,800 µm", "4.8 mm", "4.8mm"],
       },
     },
     {

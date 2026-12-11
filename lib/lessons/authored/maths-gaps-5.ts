@@ -300,6 +300,28 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
         "Explains congruence or equal distances to justify why the angles are equal.",
       ],
     },
+    {
+      id: "a6",
+      kind: "short-answer",
+      prompt:
+        "A point moves so that it is always exactly 4 cm from a fixed point Q. Name the shape of its locus.",
+      modelAnswer: "A circle of radius 4 cm centred on Q.",
+      marking: [
+        "Names a circle centred on Q, not a disc, a square or a straight line.",
+        "Keeps the radius at 4 cm, because the condition is exactly 4 cm rather than within 4 cm.",
+      ],
+      check: {
+        accepted: [
+          "circle",
+          "a circle",
+          "the circle",
+          "circumference",
+          "a circle of radius 4 cm",
+          "a circle of radius 4 cm centred on q",
+          "a circle of radius 4 cm centered on q",
+        ],
+      },
+    },
   ],
   transfer: [
     {

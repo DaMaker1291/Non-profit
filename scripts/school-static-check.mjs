@@ -92,7 +92,7 @@ try {
   const workers = await p.evaluateAsync("navigator.serviceWorker.getRegistrations().then((rs) => rs.map((r) => ({ scope: r.scope, active: !!r.active, waiting: !!r.waiting, installing: !!r.installing })))");
   check(workers.some((worker) => worker.active && worker.scope.endsWith("/school/")), `the served copy has an active worker for /school/${workers.length ? ` (${JSON.stringify(workers)})` : ""}`);
   const cache = await p.evaluateAsync("caches.keys()");
-  check(Array.isArray(cache) && cache.includes("openmind-school-v2"), `the served copy has the versioned school cache${Array.isArray(cache) ? ` (${cache.join(", ")})` : ""}`);
+  check(Array.isArray(cache) && cache.includes("openmind-school-v3"), `the served copy has the versioned school cache${Array.isArray(cache) ? ` (${cache.join(", ")})` : ""}`);
   const manifest = await send("Page.getAppManifest");
   check(manifest && manifest.url && manifest.data && manifest.errors.length === 0, "the served copy has a valid web app manifest");
   const install = await send("Page.getInstallabilityErrors");

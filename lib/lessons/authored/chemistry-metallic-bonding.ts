@@ -365,7 +365,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
         "Does not claim that carbon is strong in isolation or that steel is a compound.",
       ],
       check: {
-        accepted: [
+        accepted: [ "The carbon atoms are much smaller than the iron atoms. They fit between the iron layers and distort the regular arrangement, so the layers cannot slide over one another as easily. That resistance to sliding makes steel harder than pure iron. The carbon does not act as a separate strong material; it changes how the iron layers move.", "carbon atoms fit between the iron layers and stop them sliding over one another",
           "carbon atoms are smaller and distort the iron layers",
           "the atoms are different sizes",
           "different-sized atoms",

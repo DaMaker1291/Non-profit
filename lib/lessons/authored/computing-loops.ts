@@ -300,7 +300,7 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
         "Lists 4, 5, 6, 7 and 8.",
         "Traces the running total to 30 rather than adding the endpoints.",
       ],
-      check: { accepted: ["30", "thirty"] },
+      check: { accepted: [ "range(4, 9) produces 4, 5, 6, 7 and 8. The running total is 4, then 9, then 15, then 22, then 30. The output is 30.", "the output is 30","30", "thirty"] },
     },
     {
       id: "a3",
@@ -313,7 +313,7 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
         "Lists the starting values 1, 3, 5, 7 and 9.",
         "States that the loop stops when x becomes 11, giving five passes.",
       ],
-      check: { accepted: ["5", "five"] },
+      check: { accepted: [ "The body runs five times, with x equal to 1, 3, 5, 7 and 9 at the start of the passes. After the fifth pass x becomes 11, so x < 10 is false and the loop stops.", "five times, with x equal to 1, 3, 5, 7 and 9","5", "five"] },
     },
     {
       id: "a4",

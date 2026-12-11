@@ -83,6 +83,37 @@ const choosePlacement = (page, opt) => click(
 // correct; the walk waits 320 ms so each tap is a real second action.
 const nextQuestion = async (page) => { await sleep(320); return click(page, `document.querySelector('[data-action="next-question"]')`, "next question"); };
 const next = async (page) => { await sleep(320); return click(page, `document.querySelector('[data-action="next"]')`, "next"); };
+// A teaching step is several screens now. Press the same button until the
+// text of the next step is on screen.
+const advanceTo = async (page, text) => {
+  for (let i = 0; i < 40; i++) {
+    if (await page.evaluate(`return (document.body.innerText || '').includes(${JSON.stringify(text)});`)) return;
+    await next(page);
+    await sleep(120);
+  }
+  throw new Error(`never reached "${text}"`);
+};
+
+// Turn the pages of the current teaching step until the sentence is on screen.
+const sawText = async (page, text) => {
+  for (let i = 0; i < 20; i++) {
+    if (await page.evaluate(`return (document.body.innerText || '').includes(${JSON.stringify(text)});`)) return true;
+    const label = await page.evaluate(`const b=document.querySelector('[data-action="next"]'); return b ? (b.textContent||'').trim() : '';`);
+    if (label !== "Continue") return false;
+    await next(page);
+    await sleep(120);
+  }
+  return false;
+};
+const untilInput = async (page) => {
+  for (let i = 0; i < 20; i++) {
+    if (await page.evaluate("return !!document.querySelector('#guided-input');")) return;
+    await next(page);
+    await sleep(120);
+  }
+  throw new Error("the guided answer box never appeared");
+};
+
 
 async function answerGate(page, plan) {
   for (const [id, opt] of plan) {
@@ -195,11 +226,10 @@ try {
   await nextQuestion(p);
   await choose(p, "start-d2", "a");
   await nextQuestion(p);
-  await next(p);
-  await next(p);
-  await next(p);
-  await waitText(p, "Mfano uliofanywa");
-  check(await p.evaluate("return (document.body.innerText || '').includes('Sehemu hizi zina vitengo tofauti');"), "?lang=sw changes the worked example");
+  // The lesson now teaches one idea per screen, so the worked example sits
+  // behind many screens. Walk forward until it is on screen.
+  await advanceTo(p, "Mfano uliofanywa");
+  check(await sawText(p, "Sehemu hizi zina vitengo tofauti"), "?lang=sw changes the worked example");
   await p.evaluate("document.body.setAttribute('data-print', 'worksheet'); return true;");
   const swWorksheetPages = await pdfPages(WORKSHEET_PDF, send);
   check(swWorksheetPages === 1, `the fractions worksheet is one A4 page (found ${swWorksheetPages})`);
@@ -254,18 +284,18 @@ try {
   await widthChecks(p, "teacher page", send);
   await screenshot(p, 320, `${SHOTS}/school-teacher-320.png`, send);
   await p.goto(ANSWER2);
-  await p.waitFor("return document.querySelectorAll('#answer-sheet [data-q]').length === 14;", "the equivalent answer key");
+  await p.waitFor("return document.querySelectorAll('#answer-sheet [data-q]').length === 16;", "the equivalent answer key");
   check(await p.evaluate("return (document.body.innerText || '').includes('Answer:') && (document.body.innerText || '').includes('Wrong:');"), "the answer key shows answers and wrong-option misconceptions");
   await widthChecks(p, "answer key", send);
   await screenshot(p, 320, `${SHOTS}/school-answer-key-320.png`, send);
   const answer2Pages = await pdfPages(ANSWER_PDF, send);
   check(answer2Pages === 1, `the equivalent answer key is one A4 page (found ${answer2Pages})`);
   await p.goto(ANSWER1);
-  await p.waitFor("return document.querySelectorAll('#answer-sheet [data-q]').length === 19;", "the fractions answer key");
+  await p.waitFor("return document.querySelectorAll('#answer-sheet [data-q]').length === 21;", "the fractions answer key");
   const answer1Pages = await pdfPages(ANSWER_PDF, send);
   check(answer1Pages === 1, `the fractions answer key is one A4 page (found ${answer1Pages})`);
   await p.goto(FILE_ANSWER);
-  await p.waitFor("return document.querySelectorAll('#answer-sheet [data-q]').length === 14;", "the file:// answer key");
+  await p.waitFor("return document.querySelectorAll('#answer-sheet [data-q]').length === 16;", "the file:// answer key");
   const filePages = await pdfPages(ANSWER_PDF, send);
   check(filePages === 1, `the file:// answer key prints one A4 page (found ${filePages})`);
   await p.goto(TEACHER);
@@ -318,19 +348,24 @@ try {
   await choose(p, "eq-start-2", "a");
   await nextQuestion(p);
   await waitText(p, "2 of 2");
-  await next(p);
-  await waitText(p, "Equivalent means the same amount");
-  await next(p);
-  await waitText(p, "Multiply or divide both parts");
-  await next(p);
-  await waitText(p, "Worked example");
-  await next(p);
-  await waitText(p, "Fill one step");
+  await advanceTo(p, "A fraction is a part of a whole");
+  await advanceTo(p, "Two names, one amount");
+  await advanceTo(p, "Make an equivalent fraction");
+  await advanceTo(p, "Worked example");
+  await advanceTo(p, "Fill one step");
+  await untilInput(p);
   await p.typeInto("document.querySelector('#guided-input')", "4", "the new top");
   await click(p, "document.querySelector('[data-action=\"guided-check\"]')", "Check my step");
-  await waitText(p, "Go to practice");
-  await next(p);
-  await waitText(p, "Your turn");
+  await waitText(p, "Your turn on your own");
+  await advanceTo(p, "On your own");
+  await choose(p, "eq-s1", "a");
+  await waitText(p, "Correct");
+  await nextQuestion(p);
+  await advanceTo(p, "A different question");
+  await choose(p, "eq-t1", "a");
+  await waitText(p, "Correct");
+  await nextQuestion(p);
+  await advanceTo(p, "Your turn");
   for (const id of ["eq-p1", "eq-p2", "eq-p3", "eq-p4"]) {
     await choose(p, id, "a");
     await waitText(p, "Correct");
@@ -338,8 +373,7 @@ try {
   }
   await waitText(p, "Practice summary");
   check(await p.evaluate("return (document.body.innerText || '').includes('4 of 4');"), "all four practice answers are marked");
-  await next(p);
-  await waitText(p, "Exit check");
+  await advanceTo(p, "Exit check");
   check(await p.evaluate("return !!document.querySelector('#gate-next') && document.querySelector('#gate-next').disabled;"), "the gate cannot be skipped before an answer");
   check(await p.evaluate("return !document.querySelector('[data-action=\"hint\"]');"), "the gate has no hint control");
 
@@ -396,13 +430,16 @@ try {
     section("second gate failure");
     await click(p2, "document.querySelector('[data-action=\"retry-gate\"]')", "Try the exit check again");
     await waitText(p2, "Exit check");
+    // The second attempt is the second six: a learner cannot pass by
+    // remembering the first set.
+    check(await p2.evaluate("return !!document.querySelector('[data-q=\"eq-n1\"]') && !document.querySelector('[data-q=\"eq-m1\"]');"), "the second attempt serves questions the learner has not answered");
     await answerGate(p2, [
-      ["eq-m1", "a"],
-      ["eq-m2", "b"],
-      ["eq-m3", "a"],
-      ["eq-m4", "b"],
-      ["eq-m5", "a"],
-      ["eq-m6", "b"],
+      ["eq-n1", "b"],
+      ["eq-n2", "a"],
+      ["eq-n3", "b"],
+      ["eq-n4", "a"],
+      ["eq-n5", "a"],
+      ["eq-n6", "b"],
     ]);
     await waitText(p2, "Not yet");
     check(await p2.evaluate("return (document.body.innerText || '').includes('3 of 6');"), "the second gate attempt fails again");
@@ -471,7 +508,16 @@ try {
     check(await p2.evaluate("return document.querySelector('#class-body tr[data-learner=\"l1\"] td:nth-child(3)').textContent.includes('Write the same amount');"), "the summary shows the mastered skill labels");
     const reteach = await p2.evaluate("return document.querySelector('#reteach-list').innerText;");
     check(await p2.evaluate("return document.querySelectorAll('#reteach-list li').length >= 2;"), "the reteach list names two or three skills");
-    check(reteach.includes("Compare fractions with different bottoms") && reteach.includes("Multiply or divide both parts"), "the reteach list names the skills the walk failed");
+    // The skills the walk got wrong on the second gate attempt, read from the
+    // lesson itself, so this stays true when the questions change.
+    const eqLesson = JSON.parse(fs.readFileSync("public/school/equivalent/lesson.json", "utf8"));
+    const eqPool = [];
+    for (const step of eqLesson.steps) eqPool.push(...(step.questions || []), ...(step.retryQuestions || []));
+    const missed = ["eq-n1", "eq-n3", "eq-n6"].map((id) => {
+      const q = eqPool.find((x) => x.id === id);
+      return ((eqLesson.skills || {})[q.skill] || {}).label || q.skill;
+    });
+    check(missed.every((label) => reteach.includes(label)), `the reteach list names the skills the walk failed (${reteach.replace(/\s+/g, " ").trim()})`);
     check(reteach.includes("3 learners"), "the reteach list ranks a skill failed by three learners first");
     const reteachHref = await p2.evaluate("return document.querySelector('#reteach-list a').href;");
     check(reteachHref.includes('/school/lesson.html') && !reteachHref.includes('/school/teacher/lesson.html'), "the reteach link opens the lesson, not a page under teacher/");
@@ -487,7 +533,7 @@ try {
     const progressPages = await pdfPages(PROGRESS_PDF, s2);
     check(progressPages >= 1, `the class progress sheet prints (${progressPages} A4 page${progressPages === 1 ? "" : "s"})`);
     await p2.goto(FILE_ANSWER, async () => { await setNetworkOffline(s2, true); });
-    await p2.waitFor("return document.querySelectorAll('#answer-sheet [data-q]').length === 14;", "the file:// answer key with the network off");
+    await p2.waitFor("return document.querySelectorAll('#answer-sheet [data-q]').length === 16;", "the file:// answer key with the network off");
     const fileOfflinePages = await pdfPages(ANSWER_PDF, s2);
     check(fileOfflinePages === 1, `the file:// answer key prints with the network off (${fileOfflinePages} page)`);
     await s2("Page.removeScriptToEvaluateOnNewDocument", { identifier: futureScript.identifier });

@@ -613,7 +613,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
         "Reads the remainders upward to get 302.",
         "Checks by expanding 302₄ back to 50.",
       ],
-      check: { accepted: ["302", "302₄", "302_4"] },
+      check: { accepted: [ "50 ÷ 4 = 12 remainder 2; 12 ÷ 4 = 3 remainder 0; 3 ÷ 4 = 0 remainder 3. Reading upward gives 302₄. Check: 3 × 16 + 0 × 4 + 2 = 50.", "302 base 4","302", "302₄", "302_4"] },
     },
   ],
   transfer: [

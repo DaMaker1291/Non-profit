@@ -307,7 +307,7 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Trace this program and state its final value and type: x = '4'; x = int(x); x = x * 2; x = str(x) + '0'; print(x).",
+        "Trace this program and state its final value and type: x = '4'; x = int(x); x = x + x; x = str(x) + '0'; print(x).",
       modelAnswer:
         "After line 1 x is the string '4'. int(x) changes it to the integer 4. Doubling gives the integer 8. str(x) + '0' converts 8 to the string '8' and joins '0', so the final value is the string '80', and the program prints 80.",
       marking: [
@@ -316,7 +316,7 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
         "States that the final output is 80 as a string, not the number 80.",
       ],
       check: {
-        accepted: [
+        accepted: [ "After line 1 x is the string '4'. int(x) changes it to the integer 4. Doubling gives the integer 8. str(x) + '0' converts 8 to the string '8' and joins '0', so the final value is the string '80', and the program prints 80.", "80, as a string",
           "80 as a string",
           "string '80'",
           "the string '80'",

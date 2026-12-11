@@ -4,7 +4,8 @@
 //
 // This walk proves the parts a static check cannot:
 //   · the home lists the indexed lesson and the manifest is installable;
-//   · the root worker caches the home, the lesson and its files;
+//   · the first visit caches the home shell ONLY; a lesson is cached when it
+//     is opened, and Save all lessons caches every page and every lesson;
 //   · the home and the lesson have no sideways scroll at 320 and 768;
 //   · primary controls are usable at 320, and the page does not shift;
 //   · after a browser close and reopen, with the network cut, the home opens,
@@ -190,11 +191,21 @@ try {
   check(await p.evaluate("return !!document.querySelector('#install-app');"), "an install control exists in the DOM");
   check(await p.evaluate("return !document.querySelector('input[type=password], input[type=email]');"), "the home asks for no account");
   check(await p.evaluate("return document.cookie === '';"), "the home sets no cookie");
+  // THE NOTE MUST NOT PROMISE MORE THAN THE CACHE HOLDS. After the first visit
+  // the home opens with no signal but no lesson does, so the note asks for the
+  // deliberate Save-all step instead of saying the school is saved.
+  let noteText = "";
+  for (let i = 0; i < 40 && !noteText; i++) {
+    noteText = await p.evaluate("return (document.querySelector('#connection-note') || {}).textContent || '';");
+    if (!noteText) await sleep(100);
+  }
+  check(/Save all lessons/.test(noteText), `the first visit asks for Save all lessons (${noteText.slice(0, 60)})`);
+  check(!/It opens with no signal/.test(noteText), "the first visit does not claim the lessons are saved");
 
   const swInfo = await p.evaluateAsync(`
     navigator.serviceWorker.ready.then(async (registration) => {
       const names = await caches.keys();
-      const cache = await caches.open("openmind-school-v2");
+      const cache = await caches.open("openmind-school-v3");
       const keys = await cache.keys();
       return {
         scope: registration.scope,
@@ -207,18 +218,27 @@ try {
   `);
   check(swInfo.active, "the root worker is active");
   check(swInfo.scope === new URL("school/", ORIGIN).href, `the worker scope is /school/ (${swInfo.scope})`);
-  check(swInfo.names.includes("openmind-school-v2"), "the versioned school cache exists");
-  check(swInfo.urls.some((url) => url.endsWith("/school/")), "the cache holds the home URL");
-  check(swInfo.urls.some((url) => url.endsWith("/school/fractions/")), "the cache holds the direct lesson URL");
-  check(swInfo.urls.some((url) => url.includes("/school/lesson.html?lesson=fractions/lesson.json")), "the cache holds the viewer URL");
-  check(swInfo.urls.some((url) => url.endsWith("/school/fractions/lesson.json")), "the cache holds the lesson data");
-  check(swInfo.urls.some((url) => url.includes("/school/lesson.html?lesson=equivalent/lesson.json")), "the cache holds the second viewer URL");
-  check(swInfo.urls.some((url) => url.endsWith("/school/equivalent/lesson.json")), "the cache holds the second lesson data");
-  check(swInfo.urls.some((url) => url.endsWith("/school/school-review.js")), "the cache holds the review store");
-  check(swInfo.urls.some((url) => url.endsWith("/school/placement.html")), "the cache holds the placement page");
-  check(swInfo.urls.some((url) => url.endsWith("/school/icons/icon-512.png")), "the cache holds the 512px icon");
-  check(swInfo.urls.some((url) => url.endsWith("/school/lesson.css")), "the cache holds the shared lesson CSS");
-  check(swInfo.urls.some((url) => url.endsWith("/school/lesson.js")), "the cache holds the shared lesson JS");
+  check(swInfo.names.includes("openmind-school-v3"), "the versioned school cache exists");
+  // THE FIRST VISIT IS THE HOME SHELL. A lesson is paid for by the learner
+  // who opens it, so after the first page load there is no lesson page and no
+  // lesson data in the cache. This is the contract the payload budget rests on.
+  const cached = (suffix) => swInfo.urls.some((url) => url.endsWith(suffix));
+  check(cached("/school/"), "the cache holds the home URL");
+  check(cached("/school/school.css") && cached("/school/school.js"), "the cache holds the home stylesheet and its script");
+  check(cached("/school/content/en.js") && cached("/school/school-i18n.js"), "the cache holds the UI words and the language loader");
+  check(cached("/school/lesson.css"), "the home loads the shared lesson CSS, so the cache holds it");
+  check(cached("/school/icons/icon-192.png"), "the cache holds the 192px icon the home shows");
+  check(cached("/school/lessons.json"), "the cache holds the lesson index");
+  check(cached("/school/school-review.js") && cached("/school/school-class.js"), "the cache holds the stores the home page uses");
+  check(!cached("/school/lesson.html") && !cached("/school/lesson.js"), "the first visit carries no lesson page");
+  check(!swInfo.urls.some((url) => url.endsWith("lesson.json")), "the first visit carries no lesson data");
+  check(!cached("/school/icons/icon-512.png"), "the first visit does not carry the 512px icon, which only an install asks for");
+  // Every link on the first screen must work with no signal, so the pages the
+  // home links to are part of the shell. Lesson pages are not: they are paid
+  // for by the learner who opens them.
+  check(cached("/school/start.html") && cached("/school/placement.html") && cached("/school/review.html"), "the first visit carries the pages the home links to");
+  check(!cached("/school/teacher/") && !cached("/school/teacher/teacher-data.js"), "the first visit carries no teacher page and no answer key");
+  check(!cached("/school/evidence/test.html"), "the first visit carries no evidence page; Save all lessons does that");
   await attachWorkers();
 
   const manifestInfo = await send("Page.getAppManifest");
@@ -247,6 +267,13 @@ try {
   await screenshot(768, `${SHOTS}/school-home-768.png`);
 
   section("save all and open the lesson");
+  // WHAT THE FIRST VISIT COSTS, measured at the wire before the deliberate
+  // Save-all download. The static check measures the same set gzipped; this is
+  // the browser's own count, so a file added to the home page shows up here.
+  let firstVisitBytes = 0;
+  for (const [key, bytes] of encoded) if (requestUrls.has(key)) firstVisitBytes += bytes;
+  console.log(`   first visit at the wire: ${(firstVisitBytes / 1024).toFixed(1)} KiB (uncompressed; this server does not gzip)`);
+  check(firstVisitBytes > 0 && firstVisitBytes < 200 * 1024, `the first visit transfers under 200 KiB uncompressed (${(firstVisitBytes / 1024).toFixed(1)} KiB)`);
   await click("document.querySelector('#save-all')", "Save all lessons");
   await p.waitFor("return (document.querySelector('#connection-note') || {}).textContent.includes('Saved');", "the saved note");
   check(await p.evaluate("return (document.querySelector('#connection-note') || {}).textContent.includes('Saved');"), "Save all lessons reports the school is saved");
@@ -257,14 +284,21 @@ try {
   // report.js is last in OFFLINE_EXTRAS, so its presence means all six are in.
   let extrasSaved = false;
   for (let i = 0; i < 100 && !extrasSaved; i++) {
-    extrasSaved = await p.evaluateAsync("caches.open('openmind-school-v2').then((cache) => cache.match(location.origin + '/school/evidence/report.js')).then(Boolean)");
+    extrasSaved = await p.evaluateAsync("caches.open('openmind-school-v3').then((cache) => cache.match(location.origin + '/school/evidence/report.js')).then(Boolean)");
     if (!extrasSaved) await sleep(100);
   }
   check(extrasSaved, "Save all lessons finished caching the evidence extras");
-  const savedKeys = await p.evaluateAsync('caches.open("openmind-school-v2").then((cache) => cache.keys()).then((keys) => keys.map((key) => key.url))');
+  const savedKeys = await p.evaluateAsync('caches.open("openmind-school-v3").then((cache) => cache.keys()).then((keys) => keys.map((key) => key.url))');
   check(savedKeys.some((url) => url.endsWith("/school/evidence/test.html")), "Save all lessons caches the pre/post test page");
   check(savedKeys.some((url) => url.endsWith("/school/evidence/tests.js")), "Save all lessons caches the test bank");
   check(savedKeys.some((url) => url.endsWith("/school/evidence/report.html")), "Save all lessons caches the gain report page");
+  // SAVE ALL IS THE DELIBERATE OFFLINE STEP, so it caches what the first visit
+  // deliberately left out: every lesson, the lesson page, and the pages a
+  // learner or a teacher opens next.
+  check(savedKeys.some((url) => url.endsWith("/school/fractions/lesson.json")) && savedKeys.some((url) => url.endsWith("/school/equivalent/lesson.json")), "Save all lessons caches both lessons' data");
+  check(savedKeys.some((url) => url.endsWith("/school/lesson.html")) && savedKeys.some((url) => url.endsWith("/school/lesson.js")), "Save all lessons caches the lesson page and its script");
+  check(savedKeys.some((url) => url.endsWith("/school/placement.html")) && savedKeys.some((url) => url.endsWith("/school/teacher/")), "Save all lessons caches the placement and teacher pages");
+  check(savedKeys.some((url) => url.endsWith("/school/fractions/")), "Save all lessons caches each lesson's direct URL");
 
   await p.goto(LESSON);
   await waitText("Before we start");
@@ -367,8 +401,19 @@ try {
   check(httpRequests.some((url) => url.endsWith("/school/manifest.webmanifest")), "the walk fetched the manifest");
   let browserBytes = 0;
   for (const [key, bytes] of encoded) if (requestUrls.has(key)) browserBytes += bytes;
+  // The biggest transfers, so a budget failure names the files that caused it
+  // instead of only the total.
+  const ranked = [...requestUrls.entries()]
+    .map(([key, url]) => [url.replace(ORIGIN, ""), encoded.get(key) || 0])
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8);
+  console.log(`   biggest transfers: ${ranked.map(([url, bytes]) => `${url} ${(bytes / 1024).toFixed(1)} KiB`).join("; ")}`);
   console.log(`   browser network: ${(browserBytes / 1024).toFixed(1)} KiB encoded body data`);
-  check(browserBytes > 0 && browserBytes < 400 * 1024, `the browser transferred under 400 KB (${(browserBytes / 1024).toFixed(1)} KiB)`);
+  // Save all lessons is the one deliberate download of the whole pack, so the
+  // whole-walk total is that download plus the pages this walk opened. It is
+  // held under 1 MB, and the first visit above is held to its own budget.
+  check(browserBytes > 0 && browserBytes < 1024 * 1024, `the whole walk, including Save all lessons, transferred under 1 MB (${(browserBytes / 1024).toFixed(1)} KiB)`);
+  check(browserBytes > firstVisitBytes, "Save all lessons is a real download, not a no-op");
   check(pageErrors.length === 0, `no uncaught page exception${pageErrors.length ? ` (${pageErrors[0]})` : ""}`);
 
   section("result");

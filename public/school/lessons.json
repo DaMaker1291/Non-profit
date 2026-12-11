@@ -2,9 +2,33 @@
   "version": 2,
   "language": "en",
   "updated": "2026-12-11",
-  "cacheName": "openmind-school-v2",
+  "cacheName": "openmind-school-v3",
   "lessons": [
-    { "id": "fractions-foundation", "title": "Fractions: the bottom number is a size", "shortTitle": "Fractions", "subject": "Maths", "timeMinutes": 45, "href": "lesson.html?lesson=fractions/lesson.json", "data": "fractions/lesson.json", "description": "Read a fraction, compare two fractions, and explain why 1/8 is smaller than 1/4.", "status": "unreviewed", "version": "1.0.0", "storageKey": "openmind:school:fractions:v1" },
-    { "id": "equivalent-foundations", "title": "Equivalent fractions: same amount, more pieces", "shortTitle": "Equivalent fractions", "subject": "Maths", "timeMinutes": 20, "href": "lesson.html?lesson=equivalent/lesson.json", "data": "equivalent/lesson.json", "description": "Write the same amount with different pieces. Multiply or divide both parts by the same number, and simplify a fraction.", "status": "unreviewed", "version": "0.1.0", "storageKey": "openmind:school:equivalent:v1" }
+    {
+      "id": "fractions-foundation",
+      "title": "Fractions: the bottom number is a size",
+      "shortTitle": "Fractions",
+      "subject": "Maths",
+      "timeMinutes": 45,
+      "href": "lesson.html?lesson=fractions/lesson.json",
+      "data": "fractions/lesson.json",
+      "description": "Read a fraction, compare two fractions, and explain why 1/8 is smaller than 1/4.",
+      "status": "unreviewed",
+      "version": "1.0.0",
+      "storageKey": "openmind:school:fractions:v1"
+    },
+    {
+      "id": "equivalent-foundations",
+      "title": "Equivalent fractions: same amount, more pieces",
+      "shortTitle": "Equivalent fractions",
+      "subject": "Maths",
+      "timeMinutes": 30,
+      "href": "lesson.html?lesson=equivalent/lesson.json",
+      "data": "equivalent/lesson.json",
+      "description": "Write the same amount with different pieces. Multiply or divide both parts by the same number, and simplify a fraction.",
+      "status": "unreviewed",
+      "version": "0.2.0",
+      "storageKey": "openmind:school:equivalent:v1"
+    }
   ]
 }

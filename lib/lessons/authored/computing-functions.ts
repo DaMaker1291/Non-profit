@@ -321,7 +321,7 @@ print(subtotal)       # NameError`,
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Trace this program and state the three printed values: def double(n): n = n * 2; return n. Then x = 5; y = double(x); z = double(y); print(x); print(y); print(z).",
+        "Trace this program and state the three printed values: def double(n): n = n + n; return n. Then x = 5; y = double(x); z = double(y); print(x); print(y); print(z).",
       modelAnswer:
         "The first call binds n to 5, doubles the local n to 10 and returns 10, so y is 10. The second call binds n to 10, doubles it to 20 and returns 20, so z is 20. The caller's x is unchanged at 5. The output is 5, 10 and 20 on separate lines.",
       marking: [
@@ -329,7 +329,7 @@ print(subtotal)       # NameError`,
         "Shows that reassigning the local n does not change the caller's x.",
         "Gives the three outputs 5, 10 and 20 in order.",
       ],
-      check: { accepted: ["5\n10\n20", "5 10 20", "5, 10, 20"] },
+      check: { accepted: [ "The first call binds n to 5, doubles the local n to 10 and returns 10, so y is 10. The second call binds n to 10, doubles it to 20 and returns 20, so z is 20. The caller's x is unchanged at 5. The output is 5, 10 and 20 on separate lines.", "5, 10 and 20","5\n10\n20", "5 10 20", "5, 10, 20"] },
     },
     {
       id: "a3",
@@ -373,7 +373,7 @@ print(subtotal)       # NameError`,
       id: "a6",
       kind: "code",
       prompt:
-        "Complete this program by defining a helper function ticket_cost(children, adults) that returns children * 8 + adults * 12. Then make total_cost call the helper and add a 5-pound booking fee. The program should print 57 for 2 children and 3 adults.",
+        "Complete this program by defining a helper function ticket_cost(children, adults) that returns eight times the number of children plus twelve times the number of adults. Then make total_cost call the helper and add a 5-pound booking fee. The program should print 57 for 2 children and 3 adults.",
       modelAnswer:
         `def ticket_cost(children, adults):
     return children * 8 + adults * 12

@@ -1,0 +1,25 @@
+/* THE PRINT SHEETS, READ ON A SCREEN.
+   The answer key and the progress sheet are A4 layouts: 7pt in two or three
+   columns. That is right on paper and unreadable on a 375px phone, where a
+   teacher who wants to check one answer had to print the page first. These
+   rules are SCREEN ONLY — @media print in teacher.css is untouched, so the
+   printed sheet is still the dense one it was designed to be.
+   They live in their own file because they are not part of the first visit:
+   the home page and a lesson never load this. */
+
+@media screen {
+  .answer-sections { columns: 1; }
+  .answer-head h1 { font-size: 24px; line-height: 1.2; }
+  .answer-head p { font-size: 15px; }
+  .answer-section h2 { font-size: 18px; line-height: 1.25; margin: 22px 0 8px; }
+  .key-q { font-size: 15px; line-height: 1.55; margin: 0 0 16px; }
+  .key-q .wrong-line { font-size: 14px; }
+  .key-q .skill { font-size: 13px; }
+  .key-guided { font-size: 15px; line-height: 1.55; }
+  .answer-head p, .key-q p, .key-guided p { max-width: 29em; }
+  .progress-sheet { font-size: 15px; }
+  .progress-sheet .teacher-table { font-size: 14px; }
+  .progress-sheet .teacher-table th { font-size: 13px; }
+  .progress-note { font-size: 13px; }
+  .progress-sheet p, .progress-note { max-width: 29em; }
+}

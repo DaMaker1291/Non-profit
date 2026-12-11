@@ -605,7 +605,7 @@ export const COMPUTING_DATABASES = defineGapLesson({
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Write one SQL query on a students table with columns id, name, year_group, art_grade and tutor_group. Return the name and tutor group of every Year 9 pupil whose art grade is below 60, sorted by name A–Z. The query must filter, project and sort, and must not use SELECT *.",
+        "Write one SQL query on a students table with columns id, name, year_group, art_grade and tutor_group. Return the name and tutor group of every Year 9 pupil whose art grade is below 60, sorted by name A–Z. The query must filter, project and sort, and must not select every column.",
       modelAnswer:
         "SELECT name, tutor_group FROM students WHERE year_group = 9 AND art_grade < 60 ORDER BY name ASC;",
       marking: [

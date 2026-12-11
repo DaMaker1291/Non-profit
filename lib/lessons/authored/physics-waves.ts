@@ -331,7 +331,7 @@ export const PHYSICS_WAVES: AuthoredLesson = {
         "Classifies the rope wave as transverse because its oscillation is perpendicular to travel.",
         "Classifies the sound wave as longitudinal because its oscillation is parallel to travel.",
       ],
-      check: { accepted: ["transverse and longitudinal", "rope transverse, sound longitudinal", "transverse, longitudinal"] },
+      check: { accepted: [ "Rope wave: transverse; sound wave: longitudinal", "rope: transverse, sound: longitudinal","transverse and longitudinal", "rope transverse, sound longitudinal", "transverse, longitudinal"] },
     },
     {
       id: "a5",

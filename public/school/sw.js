@@ -1,8 +1,15 @@
 /* THE SCHOOL SERVICE WORKER.
 
-   One worker owns /school/. It caches the home shell, the lesson index, and
-   every lesson listed in that index. The lesson's own `renderer.assets` says
-   which files it needs, so adding a lesson is a data file plus one index line.
+   One worker owns /school/. The first visit caches the HOME SHELL and nothing
+   else: the home page, its stylesheet and stores, the index, the icon and the
+   UI words. A lesson is cached when it is OPENED, and the pages a teacher
+   reaches are cached when a teacher opens them. `Save all lessons` is the
+   deliberate offline step and caches every page and every lesson at once.
+
+   Why the split: a phone in a village paid for both lessons twice before
+   opening either — once in the lesson files, once in the English language
+   pack — on the first page load. The home shell is about 34 KiB gzip; the
+   lessons are paid for one at a time, by the learner who opens them.
 
    Cache-first is right for a classroom with no signal. A new version installs
    in the background and WAITS: it does not call skipWaiting, so a learner who
@@ -12,34 +19,52 @@
    The first install is the exception: there is no old worker to protect, so it
    activates at once. That is also the migration path from the old per-lesson
    worker, which the lesson page unregisters. */
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "openmind-school-" + VERSION;
 const ROOT = self.registration.scope;
 const INDEX_URL = new URL("./lessons.json", ROOT).href;
+/* THE FIRST VISIT. Everything the home page loads, plus every page the home
+   links to, so a link on the first screen works with no signal. It carries no
+   lesson page, no lesson data, no evidence page and no 512 px icon (the
+   browser asks for that only when a learner installs the app). */
 const SHELL = [
   "./",
   "./index.html",
   "./school.css",
+  "./lesson.css",
   "./school.js",
   "./lessons.json",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./lesson.css",
-  "./lesson.js",
+  "./content/en.js",
+  "./school-i18n.js",
   "./school-teacher.js",
   "./school-class.js",
   "./school-review.js",
-  "./school-evidence.js",
-  "./school-i18n.js",
-  "./school-a11y.js",
-  "./content/en.js",
-  "./content/sw.js",
-  "./lesson.html",
+  "./start.html",
   "./placement.html",
   "./placement.js",
   "./review.html",
   "./review.js",
+  "./sw.js"
+];
+
+/* THE PAGES A LEARNER OR A TEACHER OPEN.
+
+   Each is fetched and cached the first time it is opened, because the fetch
+   handler below caches every same-origin GET it serves. They are not on the
+   first visit: a learner who never opens the teacher page does not pay for it,
+   and a learner who never opens a second lesson does not pay for it either. */
+const PAGES = [
+  "./lesson.html",
+  "./lesson.js",
+  "./school-a11y.js",
+  "./school-evidence.js",
+  "./content/sw.js",
+  // The teacher page carries the answer key for both lessons, which is lesson
+  // content: it is cached when a teacher opens it, not on a learner's first
+  // visit. The home's Teacher tools link is the one link that needs a signal
+  // once; after that it works offline.
   "./teacher/",
   "./teacher/teacher.css",
   "./teacher/teacher.js",
@@ -47,8 +72,7 @@ const SHELL = [
   "./teacher/answer-key.html",
   "./teacher/answer-key.js",
   "./teacher/progress.html",
-  "./teacher/progress.js",
-  "./sw.js"
+  "./teacher/progress.js"
 ];
 
 /* THE TEST AND REPORT ARE SAVED ON REQUEST, NOT ON INSTALL.
@@ -95,28 +119,62 @@ async function fetchJson(url) {
   return response.json();
 }
 
+/* READ EACH LESSON ONCE, AND KEEP WHAT WAS READ.
+
+   `Save all lessons` used to fetch every lesson file twice: once to read
+   `renderer.assets`, then again because the URL list it returned was fetched
+   by `cache.addAll`. On a slow link that doubled the two biggest files in the
+   pack (measured: 59.7 KiB and 39.2 KiB each fetched twice). The data is
+   stored while it is parsed, and `cacheAll` skips anything already stored. */
 async function allAssets() {
   const index = await fetchJson(INDEX_URL);
-  const urls = new Set(SHELL.map((file) => new URL(file, ROOT).href));
+  const cache = await caches.open(CACHE);
+  const urls = new Set(SHELL.concat(PAGES).map((file) => new URL(file, ROOT).href));
   for (const lesson of index.lessons || []) {
     const pageUrl = new URL(lesson.href, ROOT);
     const dataUrl = new URL(lesson.data || "lesson.json", pageUrl);
     const base = new URL(".", dataUrl);
-    const data = await fetchJson(dataUrl);
     urls.add(pageUrl.href);
     urls.add(dataUrl.href);
-    for (const asset of (data.renderer && data.renderer.assets) || []) {
-      urls.add(new URL(asset, base).href);
+    // The lesson's own directory serves the direct page. Derived from the data
+    // path, so the worker still names no lesson: a new lesson is one index line.
+    urls.add(base.href);
+    try {
+      const response = await fetch(dataUrl.href, { cache: "no-store" });
+      if (response && response.ok) {
+        await cache.put(dataUrl.href, await plain(response.clone()));
+        const data = await response.json();
+        for (const asset of (data.renderer && data.renderer.assets) || []) {
+          urls.add(new URL(asset, base).href);
+        }
+      }
+    } catch (error) {
+      /* A lesson that cannot be read must not stop the rest. */
     }
   }
   return Array.from(urls);
 }
 
+async function cacheShell() {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(SHELL.map((file) => new URL(file, ROOT).href));
+  return SHELL.length;
+}
+
 async function cacheAll() {
   const urls = await allAssets();
   const cache = await caches.open(CACHE);
-  await cache.addAll(urls);
-  return urls.length;
+  let count = 0;
+  for (const url of urls) {
+    // Anything already stored is not downloaded again: the lesson files were
+    // fetched once by allAssets above, and the shell by the install step.
+    if (await cache.match(url)) { count += 1; continue; }
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response || !response.ok) throw new Error("HTTP " + (response ? response.status : "no response") + " for " + url);
+    await cache.put(url, await plain(response));
+    count += 1;
+  }
+  return count;
 }
 
 async function cacheExtras() {
@@ -133,38 +191,12 @@ async function cacheExtras() {
   return count;
 }
 
-// A new lesson is a data file and one index line. When the index changes, this
-// caches the new lesson in the background without waiting for a new worker
-// version. Shell code changes still need a VERSION bump.
-async function cacheNewLessons(cache, response) {
-  let index;
-  try { index = await response.json(); } catch (error) { return; }
-  for (const lesson of index.lessons || []) {
-    try {
-      const pageUrl = new URL(lesson.href, ROOT);
-      const dataUrl = new URL(lesson.data || "lesson.json", pageUrl);
-      if (await cache.match(dataUrl.href)) continue;
-      const dataResponse = await fetch(dataUrl.href, { cache: "no-store" });
-      if (!dataResponse.ok) continue;
-      const data = await dataResponse.clone().json();
-      await cache.put(dataUrl.href, dataResponse.clone());
-      const base = new URL(".", dataUrl);
-      const urls = [pageUrl.href, ...((data.renderer && data.renderer.assets) || []).map((asset) => new URL(asset, base).href)];
-      for (const url of urls) {
-        if (await cache.match(url)) continue;
-        const assetResponse = await fetch(url, { cache: "no-store" });
-        if (assetResponse.ok) await cache.put(url, assetResponse);
-      }
-    } catch (error) {
-      /* One new lesson must not break the home page. */
-    }
-  }
-}
-
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const firstInstall = !self.registration.active;
-    await cacheAll();
+    // The home shell only. A lesson or a teacher page is cached when it is
+    // opened, or when the learner presses Save all lessons.
+    await cacheShell();
     if (firstInstall) await self.skipWaiting();
   })());
 });
@@ -204,7 +236,6 @@ self.addEventListener("fetch", (event) => {
         const fresh = await fetch(request, { cache: "no-store" });
         if (fresh && fresh.ok) {
           cache.put(INDEX_URL, fresh.clone()).catch(() => {});
-          event.waitUntil(cacheNewLessons(cache, fresh.clone()));
           return fresh;
         }
       } catch (error) {

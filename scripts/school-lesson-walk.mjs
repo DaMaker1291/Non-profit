@@ -66,14 +66,54 @@ const waitText = (text) => p.waitFor(
   `return (document.body.innerText || "").toLowerCase().includes(${JSON.stringify(text.toLowerCase())});`,
   text,
 );
-const click = async (expr, what) => { const result = await p.clickExpr(expr, what); await sleep(320); return result; };
+// The page ignores a tap within 250 ms of the previous step action, so every
+// tap waits first: it is a deliberate second action, not a double tap.
+const click = async (expr, what) => { await sleep(320); const result = await p.clickExpr(expr, what); await sleep(320); return result; };
 const choose = (q, opt) => click(
   `document.querySelector('[data-action="choose"][data-q="${q}"][data-option="${opt}"]')`,
   `${q} option ${opt}`,
 );
 // The page ignores a step tap within 250 ms of the previous one. That guard is
 // correct; the walk waits 320 ms so each tap is a real second action.
-const next = async (what) => { await sleep(320); return click(`document.querySelector('[data-action="next"]')`, what); };
+// A teaching step is several screens now: the same button turns the page
+// until the last one, where its label names the next step. So "next(label)"
+// presses Continue until the button says the label, then presses it.
+const next = async (what) => {
+  for (let i = 0; i < 40; i++) {
+    const label = await p.evaluate(`const b=document.querySelector('[data-action="next"]'); return b ? (b.textContent||'').trim() : '';`);
+    if (!label) throw new Error(`no next button while looking for "${what}"`);
+    await sleep(320);
+    await click(`document.querySelector('[data-action="next"]')`, label === what ? what : `Continue (${label})`);
+    if (label === what) return;
+    await sleep(120);
+  }
+  throw new Error(`never reached the "${what}" button`);
+};
+
+// A teaching step is several screens. Turn its pages until the sentence the
+// check is about is on screen, so the assertion is about the lesson, not about
+// which page happens to be open.
+const sawText = async (text) => {
+  for (let i = 0; i < 20; i++) {
+    if (await p.evaluate(`return (document.body.innerText || '').includes(${JSON.stringify(text)});`)) return true;
+    const label = await p.evaluate(`const b=document.querySelector('[data-action="next"]'); return b ? (b.textContent||'').trim() : '';`);
+    if (label !== "Continue") return false;
+    await sleep(320);
+    await click(`document.querySelector('[data-action="next"]')`, "Continue");
+  }
+  return false;
+};
+// The guided step shows its given working one line per screen, so the answer
+// box is on the last screen. Turn pages until it is there.
+const untilInput = async () => {
+  for (let i = 0; i < 20; i++) {
+    if (await p.evaluate("return !!document.querySelector('#guided-input');")) return;
+    await sleep(320);
+    await click(`document.querySelector('[data-action="next"]')`, "Continue to the answer box");
+    await sleep(120);
+  }
+  throw new Error("the guided answer box never appeared");
+};
 const nextQuestion = async () => { await sleep(320); return click(`document.querySelector('[data-action="next-question"]')`, "the next question button"); };
 
 async function loadFresh() {
@@ -142,8 +182,8 @@ try {
   check(await p.evaluate("return document.body.innerText.includes('Go to the short repair');"), "a failed check offers the repair, not the main lesson");
   await click(`document.querySelector('[data-action="go"][data-next="repair"]')`, "Go to the short repair");
   await waitText("Repair: division and equal pieces");
-  check(await p.evaluate("return document.body.innerText.includes('12 divided by 3 means 12 shared into 3 equal groups');"), "the repair teaches the division prerequisite");
-  check(await p.evaluate("return document.body.innerText.includes('One eighth is smaller than one quarter');"), "the repair teaches the same-whole comparison");
+  check(await sawText("12 divided by 3 means 12 shared into 3 equal groups"), "the repair teaches the division prerequisite");
+  check(await sawText("One eighth is smaller than one quarter"), "the repair teaches the same-whole comparison");
 
   section("the full path");
   await loadFresh();
@@ -155,20 +195,42 @@ try {
   await p.waitFor("return document.body.innerText.includes('2 of 2');", "the passed check");
   await next("Start the lesson");
   await waitText("A fraction counts equal pieces");
-  check(await p.evaluate("return document.body.innerText.includes('The bottom number is the denominator');"), "the first teach step defines denominator");
+  check(await sawText("The bottom number is the denominator"), "the first teach step defines denominator");
+  await next("Compare fractions");
+  await waitText("More cuts make smaller pieces");
+  check(await sawText("One eighth is smaller than one quarter"), "the second teach step is one idea: more cuts, smaller pieces");
   await next("Compare fractions");
   await waitText("Compare the pieces");
-  check(await p.evaluate("return document.body.innerText.includes('common denominator');"), "the second teach step defines common denominator");
+  check(await sawText("Same bottom means same size pieces"), "the third teach step compares pieces of the same size");
+  await next("Make the pieces the same size");
+  await waitText("Make the pieces the same size");
+  check(await sawText("common denominator"), "the fourth teach step defines common denominator");
+  await next("Same amount, more pieces");
+  await waitText("Same amount, more pieces");
+  check(await sawText("Equivalent fractions are different ways to write the same amount"), "the fifth teach step is one idea: equivalent fractions");
   await next("See a worked example");
   await waitText("Worked example: compare 3/4 and 5/8");
-  check(await p.evaluate("return document.body.innerText.includes('Multiplying both parts by 2');"), "the worked example explains the conversion");
-  check(await p.evaluate("return document.body.innerText.includes('Why:');"), "every worked step gives a reason");
+  check(await sawText("Multiplying both parts by 2"), "the worked example explains the conversion");
+  check(await sawText("Why:"), "every worked step gives a reason");
   await next("Try one step");
   await waitText("Fill one step");
+  await untilInput();
   await p.typeInto("document.querySelector('#guided-input')", "8", "the missing top number");
   await click(`document.querySelector('[data-action="guided-check"]')`, "Check my step");
-  await waitText("Go to practice");
+  await waitText("Your turn on your own");
   check(await p.evaluate("return document.body.innerText.includes('8 is less than 9');"), "the guided step completes the comparison after the correct blank");
+  await next("Your turn on your own");
+  await waitText("On your own");
+  check(await p.evaluate("return document.body.innerText.includes('same kind of question');"), "the solo question says it is the same kind as the guided one");
+  await choose("s1", "a");
+  await waitText("Correct");
+  await nextQuestion();
+  await next("One that looks different");
+  await waitText("A different question");
+  check(await p.evaluate("return document.body.innerText.includes('does not look the same');"), "the transfer question says it looks different");
+  await choose("t1", "a");
+  await waitText("Correct");
+  await nextQuestion();
   await next("Go to practice");
   await waitText("Your turn");
 
@@ -181,7 +243,8 @@ try {
   await choose("p1", "b");
   await waitText("Common slip");
   check(await p.evaluate("return document.body.innerText.includes('The right answer is');"), "a wrong practice answer shows the right answer");
-  check(await p.evaluate("return document.body.innerText.includes('Try this instead:');"), "a wrong practice answer shows a repair");
+  check(await p.evaluate("return document.body.innerText.includes('Next step:');"), "a wrong practice answer shows the next step");
+  check(await p.evaluate("return !!document.querySelector('[data-action=\"go\"][data-next=\"teach-parts\"]');"), "a wrong answer can jump to the step that repairs it");
   await nextQuestion();
   for (const id of practice.slice(1)) {
     if (id === "p7") {
@@ -222,7 +285,10 @@ try {
   await click(`document.querySelector('[data-action="retry-gate"]')`, "Try the exit check again");
   await waitText("Exit check");
 
-  for (const id of ["m1", "m2", "m3", "m4", "m5", "m6"]) {
+  // The retry serves the second six, not the six the learner just answered.
+  check(await p.evaluate("return !!document.querySelector('[data-q=\"n1\"]');"), "the retry gate serves a question the learner has not answered");
+  check(await p.evaluate("return !document.querySelector('[data-q=\"m1\"]');"), "the retry gate does not repeat the first set");
+  for (const id of ["n1", "n2", "n3", "n4", "n5", "n6"]) {
     await choose(id, "a");
     await p.waitFor("return !!document.querySelector('#gate-next:not([disabled])');", `${id} chosen`);
     await click(`document.querySelector('[data-action="gate-next"]')`, `next after ${id}`);
@@ -239,7 +305,7 @@ try {
   await p.waitFor("return (document.querySelector('#save-note') || {}).textContent.includes('Saved');", "the saved note");
   check(await p.evaluate("return 'serviceWorker' in navigator;"), "the browser supports the scoped worker");
   const cacheNames = await p.evaluateAsync("caches.keys()");
-  check(cacheNames.includes("openmind-school-v2"), "the school cache exists");
+  check(cacheNames.includes("openmind-school-v3"), "the school cache exists");
   await p.goto(BASE);
   await p.waitFor("return !!navigator.serviceWorker.controller;", "the page to be controlled by its worker");
   await p.evaluate("localStorage.clear(); return true;");

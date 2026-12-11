@@ -315,6 +315,18 @@ function solveChoice(prompt, options) {
     return options.find((o) => { const f = fraction(o.text); return f && valueOf(f) < limit; }) || null;
   }
 
+  // Two bars, two cuts, one question: the transfer item. A person reads the
+  // two amounts and compares them, so the walk does the same.
+  if (/two bars are the same size/i.test(p) && /who has more/i.test(p)) {
+    const taken = [...p.matchAll(/cut into (\d+) equal pieces and you take (\d+)/gi)]
+      .map((x) => ({ n: toNumber(x[2]), d: toNumber(x[1]) }));
+    if (taken.length === 2) {
+      if (same(valueOf(taken[0]), valueOf(taken[1]))) return pickText(options, (t) => /same amount/i.test(t)) || null;
+      const first = valueOf(taken[0]) > valueOf(taken[1]);
+      return pickText(options, (t) => (first ? /first/i.test(t) : /second/i.test(t))) || null;
+    }
+  }
+
   if (/what is wrong/i.test(p) || /learner says/i.test(p)) {
     return pickText(options, (t) => /added the bottoms/i.test(t)) || pickText(options, (t) => /pieces stay/i.test(t)) || null;
   }

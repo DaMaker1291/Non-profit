@@ -444,7 +444,7 @@ export const MATHS_KINEMATICS = defineGapLesson({
           ],
         },
         caption:
-          "The velocity rises by 4 m/s each second, so the gradient is 4 m/s². The area under the line from 0 to 4 s is the trapezium ½(10 + 26) × 4 = 72 m.",
+          "The velocity rises by 4 m/s each second, so the gradient of the straight line is the acceleration, 4 m/s². The area under the line from 0 to 4 s is the trapezium ½(10 + 26) × 4 = 72 m, so the distance travelled is 72 m.",
       },
     },
     {

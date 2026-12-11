@@ -23,6 +23,9 @@
   var STORAGE_KEY = "openmind:school:lesson:v1";
   var CACHE_NAME = "openmind-school-lesson-v1";
   var SERVICE_WORKER = "../sw.js";
+  // The URL the learner actually opened, captured before any redirect, so the
+  // offline copy answers that exact address on the next visit.
+  var ENTRY_URL = window.location.href;
   var ASSETS = ["./", "./index.html", "./lesson.json", "../lesson.css", "../lesson.js"];
   var MAIN_STEPS = [];
 
@@ -128,7 +131,8 @@
 
   function questionById(id) {
     for (var i = 0; i < lesson.steps.length; i++) {
-      var qs = lesson.steps[i].questions || [];
+      var step = lesson.steps[i];
+      var qs = (step.questions || []).concat(step.retryQuestions || []);
       for (var j = 0; j < qs.length; j++) {
         if (qs[j].id === id) return qs[j];
       }
@@ -361,6 +365,110 @@
     return out;
   }
 
+  // ── one idea per screen ───────────────────────────────────────────────────
+  // A teaching screen carries about four lines of prose at 360 px and no more.
+  // Prose is cut at sentence boundaries and packed up to this many characters,
+  // which is what four lines holds on the smallest phone this app supports.
+  var PAGE_CHARS = 120;
+
+  function packPages(sentences, budget) {
+    var pages = [];
+    var current = "";
+    for (var i = 0; i < sentences.length; i++) {
+      var s = String(sentences[i] || "").trim();
+      if (!s) continue;
+      if (current && current.length + 1 + s.length > budget) {
+        pages.push(current);
+        current = s;
+      } else {
+        current = current ? current + " " + s : s;
+      }
+    }
+    if (current) pages.push(current);
+    return pages;
+  }
+
+  /** Where this screen sits in its step. The screen-line check reads it, so a
+   *  test can walk every screen of a lesson without copying the packing rule. */
+  function pageMarker(page, total) {
+    return '<span id="page-marker" hidden data-page="' + page + '" data-pages="' + total + '"></span>';
+  }
+
+  function pageIndex(step) {
+    if (!state.page) state.page = {};
+    var n = state.page[step.id];
+    return typeof n === "number" && n > 0 ? n : 0;
+  }
+
+  /** The screens of a teach step: the lead line, then the idea in four-line
+   *  pages. The lead keeps its own screen so a page never mixes two voices. */
+  function teachPages(step) {
+    var pages = [];
+    if (step.intro) pages.push({ lead: step.intro });
+    var sentences = [];
+    for (var i = 0; i < (step.body || []).length; i++) {
+      var parts = splitSentences(step.body[i]);
+      for (var j = 0; j < parts.length; j++) sentences.push(parts[j]);
+    }
+    var chunks = packPages(sentences, PAGE_CHARS);
+    for (var c = 0; c < chunks.length; c++) pages.push({ text: chunks[c] });
+    return pages.length ? pages : [{ text: "" }];
+  }
+
+  /** The screens of a worked example: the prompt, then each step with its why
+   *  packed into four-line pages, then the answer. */
+  function workedPages(step) {
+    var pages = [];
+    if (step.prompt) pages.push({ lead: step.prompt });
+    for (var i = 0; i < (step.steps || []).length; i++) {
+      var item = step.steps[i];
+      var sentences = splitSentences(item.text);
+      if (item.why) {
+        var why = splitSentences(item.why);
+        for (var w = 0; w < why.length; w++) {
+          // The reason keeps its label, so a learner always sees which line is
+          // the working and which line says why the working is allowed.
+          sentences.push(w === 0 ? T("lesson.why") + why[w] : why[w]);
+        }
+      }
+      var chunks = packPages(sentences, PAGE_CHARS);
+      for (var c = 0; c < chunks.length; c++) pages.push({ text: chunks[c], n: i + 1, why: c === chunks.length - 1 });
+    }
+    if (step.answer) pages.push({ answer: step.answer });
+    return pages.length ? pages : [{ text: "" }];
+  }
+
+  function guidedPages(step) {
+    var pages = [];
+    if (step.prompt) pages.push({ lead: step.prompt });
+    var shown = step.shown || [];
+    for (var i = 0; i < shown.length; i++) pages.push({ shown: shown[i], n: i + 1 });
+    if (!pages.length) pages.push({ shown: "" });
+    return pages;
+  }
+
+  function stepPageCount(step) {
+    if (!step) return 1;
+    if (step.type === "teach") return teachPages(step).length;
+    if (step.type === "worked_example") return workedPages(step).length;
+    if (step.type === "guided_practice") return guidedPages(step).length;
+    return 1;
+  }
+
+  /** Turn the page of the current step. False on the last page, so the caller
+   *  moves to the next step instead. */
+  function advancePage(step) {
+    var count = stepPageCount(step);
+    var page = pageIndex(step);
+    if (page + 1 >= count) return false;
+    if (!state.page) state.page = {};
+    state.page[step.id] = page + 1;
+    saveState();
+    render();
+    try { window.scrollTo(0, 0); } catch (e) { /* old browser */ }
+    return true;
+  }
+
   function slowSteps(q) {
     var list = [];
     var answered = state.answers[q.id];
@@ -387,9 +495,11 @@
       lessonVersion: "",
       stepId: "start-check",
       cursors: { "start-check": 0, "repair-check": 0, practice: 0 },
+      page: {},
       answers: {},
       hintUsed: {},
-      gate: { answers: {}, index: 0, submitted: false, score: 0, passed: false, failedSkills: [] },
+      gate: { answers: {}, index: 0, submitted: false, score: 0, passed: false, failedSkills: [], seen: {}, set: [], repeat: false },
+      hintLevel: {},
       reviewReturn: null,
       mastery: null,
       completed: false,
@@ -425,8 +535,12 @@
             if (!state.answers) state.answers = {};
             if (!state.hintUsed) state.hintUsed = {};
             if (!state.gate) state.gate = { answers: {}, index: 0, submitted: false, score: 0, passed: false, failedSkills: [] };
+            if (!state.gate.seen) state.gate.seen = {};
+            if (!state.gate.set) state.gate.set = [];
+            if (!state.hintLevel) state.hintLevel = {};
             if (!state.skillMisses) state.skillMisses = {};
             if (!state.reveal) state.reveal = {};
+            if (!state.page) state.page = {};
             if (!("retry" in state)) state.retry = null;
             if (!("slow" in state)) state.slow = null;
             if (!("preSkipped" in state)) state.preSkipped = false;
@@ -479,6 +593,8 @@
   // ── step navigation ───────────────────────────────────────────────────────
   function go(id) {
     state.stepId = id;
+    if (!state.page) state.page = {};
+    state.page[id] = 0;
     saveState();
     render();
     try { window.scrollTo(0, 0); } catch (e) { /* old browser */ }
@@ -535,8 +651,11 @@
       }
       if (figure.bars[0]) parts.push(bar(y1, figure.bars[0]));
       if (figure.bars[1]) parts.push(bar(y2, figure.bars[1]));
+      // One bar does not need the height of two: the empty band under it read
+      // as a broken picture on a phone.
+      var boxH = figure.bars[1] ? 120 : 62;
       return '<figure class="figure">' +
-        '<svg viewBox="0 0 ' + width + " 120" + '" aria-hidden="true" focusable="false">' + parts.join("") + "</svg>" +
+        '<svg viewBox="0 0 ' + width + " " + boxH + '" aria-hidden="true" focusable="false">' + parts.join("") + "</svg>" +
         "<figcaption>" + math(figure.caption) + "</figcaption></figure>";
     }
     return "";
@@ -560,13 +679,105 @@
       '<span class="option-mark" aria-hidden="true">' + mark + "</span></button>";
   }
 
-  function hintHtml(q) {
-    if (!q.hint) return "";
-    if (state.hintUsed[q.id]) {
-      return '<div class="hint-box" id="hint-box" tabindex="-1"><strong>' + esc(T("lesson.hint")) + '</strong><p>' + math(q.hint) + "</p></div>";
+  /* A PICTURE BESIDE EVERY INSTRUCTION. A learner who cannot read the English
+     still has to know what to do, so each step and each question carries one
+     drawn action: no words inside the drawing, one action per drawing. The
+     kind is chosen from the skill the question tests, so a new question gets
+     the right picture without new data. */
+  var PICTURES = {
+    share: '<circle cx="14" cy="20" r="5"/><circle cx="32" cy="20" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="14" cy="44" r="5"/><circle cx="32" cy="44" r="5"/><circle cx="50" cy="44" r="5"/>',
+    read: '<rect x="6" y="24" width="52" height="18" rx="2"/><path d="M19 24v18M32 24v18M45 24v18"/><rect x="6" y="24" width="13" height="18" rx="2" class="pic-fill"/>',
+    size: '<rect x="6" y="14" width="52" height="14" rx="2"/><path d="M19 14v14M32 14v14M45 14v14"/><rect x="6" y="14" width="13" height="14" rx="2" class="pic-fill"/><rect x="6" y="38" width="52" height="14" rx="2"/><path d="M12.5 38v14M19 38v14M25.5 38v14M32 38v14M38.5 38v14M45 38v14M51.5 38v14"/><rect x="6" y="38" width="6.5" height="14" rx="1" class="pic-fill"/>',
+    compare: '<rect x="6" y="16" width="40" height="12" rx="2"/><rect x="6" y="16" width="30" height="12" rx="2" class="pic-fill"/><rect x="6" y="38" width="40" height="12" rx="2"/><rect x="6" y="38" width="20" height="12" rx="2" class="pic-fill"/><path d="M52 18l6 14-6 14"/>',
+    same: '<rect x="6" y="14" width="52" height="14" rx="2"/><path d="M19 14v14M32 14v14M45 14v14"/><rect x="6" y="14" width="39" height="14" rx="2" class="pic-fill"/><rect x="6" y="38" width="52" height="14" rx="2"/><path d="M12.5 38v14M19 38v14M25.5 38v14M32 38v14M38.5 38v14M45 38v14M51.5 38v14"/><rect x="6" y="38" width="39" height="14" rx="2" class="pic-fill"/>',
+    write: '<rect x="8" y="10" width="34" height="44" rx="3"/><path d="M15 22h20M15 31h20M15 40h12"/><path d="M46 40l10-10 6 6-10 10-8 2z"/>',
+    tap: '<rect x="10" y="26" width="44" height="22" rx="4"/><path d="M32 6v14"/><circle cx="32" cy="24" r="4" class="pic-fill"/>',
+    steps: '<path d="M12 12h40M12 30h40M12 48h26"/><path d="M44 42l6 6 6-6"/>',
+    flag: '<path d="M16 6v52"/><path d="M16 10h32l-6 10 6 10H16z" class="pic-fill"/>'
+  };
+  function pictureHtml(kind) {
+    var body = PICTURES[kind] || PICTURES.read;
+    return '<svg class="step-pic" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + body + "</svg>";
+  }
+  function skillPicture(skill) {
+    if (skill === "prerequisite-division") return "share";
+    if (skill === "read-parts") return "read";
+    if (skill === "compare-same" || skill === "compare-different") return "compare";
+    return "same";
+  }
+  function stepPicture(step) {
+    if (step.picture) return step.picture;
+    if (step.type === "check") return "tap";
+    if (step.type === "worked_example") return "steps";
+    if (step.type === "guided_practice") return "write";
+    if (step.type === "independent_practice") return "write";
+    if (step.type === "mastery_gate") return "flag";
+    return "read";
+  }
+  function leadHtml(text, kind) {
+    if (!text) return "";
+    return '<div class="lead-row">' + pictureHtml(kind) + '<p class="lead">' + math(text) + "</p></div>";
+  }
+
+  /* THREE HINTS, NEVER THE ANSWER. Hint 1 names the kind of problem, hint 2 is
+     the authored first move, hint 3 is the first line of the working. The
+     ladder stops there: a learner can still get it wrong, and that is the
+     point of an exit check. */
+  // Letters and digits only, so a fraction drawn as a stack and the same
+  // fraction typed as 3/4 compare equal.
+  function flatText(value) {
+    return String(value == null ? "" : value).toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+  function hintAnswerText(q) {
+    if (q.kind === "choice") {
+      var o = optionById(q, q.answer);
+      return o ? o.text : "";
     }
-    return '<p><button type="button" class="btn secondary small" data-action="hint" data-q="' + esc(q.id) +
-      '">' + esc(T("lesson.hint")) + "</button></p>";
+    return q.answer == null ? "" : String(q.answer);
+  }
+  function hintSteps(q) {
+    var list = [];
+    var kind = lesson.skillHints && lesson.skillHints[q.skill];
+    if (kind) list.push(kind);
+    if (q.hint) list.push(q.hint);
+    // The third rung is the first line of the working, but never a line that
+    // prints the answer itself: the third hint must still leave work to do.
+    var answer = flatText(hintAnswerText(q));
+    var sentences = splitSentences(q.explanation);
+    var line = null;
+    for (var i = 0; i < sentences.length; i++) {
+      var flat = flatText(sentences[i]);
+      if (answer.length < 3 || flat.indexOf(answer) === -1) { line = sentences[i]; break; }
+    }
+    if (!line && sentences.length) {
+      // Every line of the working prints the answer, so the third rung keeps
+      // the blank: the learner still has to fill it in.
+      var raw = sentences[0];
+      var answerText = hintAnswerText(q);
+      if (answerText && raw.indexOf(answerText) !== -1) raw = raw.split(answerText).join("?");
+      line = raw;
+    }
+    if (line && flatText(line) !== flatText(list[list.length - 1])) list.push(line);
+    return list.slice(0, 3);
+  }
+  function hintLevel(q) {
+    return Math.min(hintSteps(q).length, (state.hintLevel && state.hintLevel[q.id]) || 0);
+  }
+  function hintHtml(q) {
+    var steps = hintSteps(q);
+    if (!steps.length) return "";
+    var level = hintLevel(q);
+    var html = "";
+    if (level > 0) {
+      html += '<div class="hint-box" id="hint-box" tabindex="-1"><strong>' + esc(Tf("lesson.hintOf", { n: level, m: steps.length })) + "</strong>";
+      for (var i = 0; i < level; i++) html += "<p>" + math(steps[i]) + "</p>";
+      html += "</div>";
+    }
+    if (level < steps.length) {
+      html += '<p><button type="button" class="btn secondary small" data-action="hint" data-q="' + esc(q.id) + '">' +
+        esc(Tf("lesson.hintNext", { n: level + 1, m: steps.length })) + "</button></p>";
+    }
+    return html;
   }
 
   function feedbackHtml(q, answered) {
@@ -589,7 +800,13 @@
       var m = lesson.misconceptions[wrong.misconception];
       html += '<div class="slip"><p><strong>' + esc(T("lesson.commonSlip")) + esc(m.label) + "</strong></p>" +
         "<p>" + math(wrong.why) + "</p>" +
-        "<p><b>" + esc(T("lesson.tryThis")) + "</b> " + math(m.repair) + "</p></div>";
+        "<p><b>" + esc(T("lesson.nextStep")) + "</b> " + math(m.repair) + "</p>";
+      var repairSkill = lesson.skills && lesson.skills[q.skill];
+      if (repairSkill && repairSkill.repairStep && state.stepId !== repairSkill.repairStep && !repairMode) {
+        html += '<p><button type="button" class="btn secondary small" data-action="go" data-next="' + esc(repairSkill.repairStep) +
+          '">' + esc(Tf("lesson.goToStep", { where: repairSkill.label })) + "</button></p>";
+      }
+      html += "</div>";
     }
     if (!answered.correct && !repairMode && state.stepId !== "slow" &&
         state.skillMisses && state.skillMisses[q.skill] >= 2) {
@@ -608,12 +825,10 @@
     } else {
       html += '<p class="lesson-meta"><span>' + esc(skillLabel(q)) + "</span></p>";
     }
-    html += '<h3 class="question-prompt" id="q-prompt" tabindex="-1">' + math(q.prompt) + "</h3>";
+    html += '<div class="prompt-row">' + pictureHtml(skillPicture(q.skill)) +
+      '<h3 class="question-prompt" id="q-prompt" tabindex="-1">' + math(q.prompt) + "</h3></div>";
     html += attemptHistoryHtml(q, answered);
-    if (!answered && opts.showHint) html += hintHtml(q);
-    if (answered && opts.showHint && state.hintUsed[q.id]) {
-      html += '<div class="hint-box" id="hint-box" tabindex="-1"><strong>' + esc(T("lesson.hint")) + '</strong><p>' + math(q.hint) + "</p></div>";
-    }
+    if (opts.showHint) html += hintHtml(q);
     html += '<div class="options" role="group" aria-labelledby="q-prompt">';
     var display = displayOptions(q);
     for (var i = 0; i < display.length; i++) {
@@ -631,7 +846,7 @@
     var i = state.cursors[step.id] || 0;
     var html = '<p class="eyebrow">' + esc(step.eyebrow) + "</p>" +
       '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>" +
-      '<p class="lead">' + math(step.intro) + "</p>";
+      leadHtml(step.intro, stepPicture(step));
 
     if (i >= qs.length) {
       var score = correctCount(qs, state.answers);
@@ -673,6 +888,7 @@
   // ── teach and worked example ──────────────────────────────────────────────
   function nextLabel(step) {
     if (state.reviewReturn === "mastery") return T("lesson.backExit");
+    if (step.nextLabel) return step.nextLabel;
     if (step.id === "repair") return T("lesson.checkRepair");
     if (step.id === "teach-parts") return T("lesson.compareFractions");
     if (step.id === "teach-compare") return T("lesson.seeWorked");
@@ -683,19 +899,18 @@
   function renderTeach(step) {
     var html = '<p class="eyebrow">' + esc(step.eyebrow) + "</p>" +
       '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>";
-    if (step.intro) html += '<p class="lead">' + math(step.intro) + "</p>";
-    html += '<div class="card">';
     var one = document.documentElement.getAttribute("data-one-idea") === "on" && step.body.length > 1;
-    var all = !!(state.all && state.all[step.id]);
-    var shown = one ? Math.max(1, Math.min(step.body.length, state.reveal[step.id] || 1)) : step.body.length;
-    // One idea at a time shows the current idea only. “Show all ideas” is the
-    // deliberate way to see the earlier ones; the progress line says where the
-    // learner is, so the screen never becomes a wall of text by default.
-    var first = one && !all ? shown - 1 : 0;
-    for (var i = first; i < shown; i++) {
-      html += '<p class="lesson-idea"' + (one && !all ? ' id="idea-' + (i + 1) + '" tabindex="-1"' : "") + '>' + math(step.body[i]) + "</p>";
-    }
-    if (one && !all) {
+    if (one) {
+      // Reading tools: one paragraph at a time, with the earlier ideas behind
+      // a deliberate “Show all ideas”.
+      if (step.intro) html += leadHtml(step.intro, stepPicture(step));
+      html += '<div class="card">';
+      var all = !!(state.all && state.all[step.id]);
+      var shown = Math.max(1, Math.min(step.body.length, state.reveal[step.id] || 1));
+      var first = all ? 0 : shown - 1;
+      for (var i = first; i < shown; i++) {
+        html += '<p class="lesson-idea"' + (all ? "" : ' id="idea-' + (i + 1) + '" tabindex="-1"') + '>' + math(step.body[i]) + "</p>";
+      }
       html += '<p class="idea-progress">' + esc(Tf("lesson.oneIdeaProgress", { n: shown, m: step.body.length })) + "</p>";
       if (shown < step.body.length) {
         html += '<div class="actions">' +
@@ -703,25 +918,44 @@
           '<button type="button" class="btn secondary small" data-action="idea-all" data-step="' + esc(step.id) + '">' + esc(T("lesson.oneIdeaAll")) + "</button>" +
           "</div>";
       }
+      html += figureHtml(step.figure);
+      html += "</div>";
+      html += '<div class="actions"><button type="button" class="btn" data-action="next">' + esc(nextLabel(step)) + "</button></div>";
+      return html;
     }
-    html += figureHtml(step.figure);
+    // Default: one page of prose at a time. The step title stays, so the
+    // learner always knows which idea they are on and how much is left.
+    var pages = teachPages(step);
+    var page = Math.min(pageIndex(step), pages.length - 1);
+    var current = pages[page];
+    html += pageMarker(page, pages.length);
+    if (current.lead) html += leadHtml(current.lead, stepPicture(step));
+    html += '<div class="card">';
+    if (current.text) html += '<p class="lesson-idea">' + math(current.text) + "</p>";
+    if (page === 0) html += figureHtml(step.figure);
     html += "</div>";
-    html += '<div class="actions"><button type="button" class="btn" data-action="next">' + esc(nextLabel(step)) + "</button></div>";
+    html += '<div class="actions"><button type="button" class="btn" data-action="next">' +
+      esc(page < pages.length - 1 ? T("lesson.continue") : nextLabel(step)) + "</button></div>";
     return html;
   }
 
   function renderWorked(step) {
     var html = '<p class="eyebrow">' + esc(step.eyebrow) + "</p>" +
-      '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>" +
-      '<p class="lead">' + math(step.prompt) + "</p>" +
-      '<div class="card">' + figureHtml(step.figure) + '<ol class="steps">';
-    for (var i = 0; i < step.steps.length; i++) {
-      html += "<li>" + math(step.steps[i].text) + '<span class="why">' + esc(T("lesson.why")) + math(step.steps[i].why) + "</span></li>";
+      '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>";
+    var pages = workedPages(step);
+    var page = Math.min(pageIndex(step), pages.length - 1);
+    var current = pages[page];
+    html += pageMarker(page, pages.length);
+    if (current.lead) html += leadHtml(current.lead, stepPicture(step));
+    html += '<div class="card">';
+    if (page === 0) html += figureHtml(step.figure);
+    if (current.text) {
+      html += '<ol class="steps" start="' + (current.n || 1) + '"><li>' + math(current.text) + "</li></ol>";
     }
-    html += "</ol>";
-    if (step.answer) html += '<p class="answer-line">' + esc(T("lesson.answer")) + " " + math(step.answer) + "</p>";
+    if (current.answer) html += '<p class="answer-line">' + esc(T("lesson.answer")) + " " + math(current.answer) + "</p>";
     html += "</div>";
-    html += '<div class="actions"><button type="button" class="btn" data-action="next">' + esc(nextLabel(step)) + "</button></div>";
+    html += '<div class="actions"><button type="button" class="btn" data-action="next">' +
+      esc(page < pages.length - 1 ? T("lesson.continue") : nextLabel(step)) + "</button></div>";
     return html;
   }
 
@@ -730,13 +964,20 @@
     var previous = state.answers[step.id] || null;
     var done = previous && previous.correct;
     var html = '<p class="eyebrow">' + esc(step.eyebrow) + "</p>" +
-      '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>" +
-      '<p class="lead">' + math(step.prompt) + "</p>" +
-      '<div class="card"><ol class="steps">';
-    for (var i = 0; i < step.shown.length; i++) {
-      html += "<li>" + math(step.shown[i]) + "</li>";
+      '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>";
+    var pages = guidedPages(step);
+    var page = Math.min(pageIndex(step), pages.length - 1);
+    var last = page >= pages.length - 1;
+    var current = pages[page];
+    html += pageMarker(page, pages.length);
+    if (current.lead) html += leadHtml(current.lead, stepPicture(step));
+    html += '<div class="card">';
+    if (current.shown) html += '<ol class="steps" start="' + (current.n || 1) + '"><li>' + math(current.shown) + "</li></ol>";
+    if (!last) {
+      html += "</div>";
+      html += '<div class="actions"><button type="button" class="btn" data-action="next">' + esc(T("lesson.continue")) + "</button></div>";
+      return html;
     }
-    html += "</ol>";
     if (done) {
       html += '<p class="answer-line">' + math(step.explanation) + "</p>";
     } else {
@@ -750,11 +991,7 @@
           (wrong ? '<div class="slip"><p><strong>' + esc(T("lesson.commonSlip")) + esc(lesson.misconceptions[wrong.misconception].label) + "</strong></p><p>" +
             math(wrong.why) + "</p></div>" : "") + "</div>";
       }
-      if (state.hintUsed[step.id]) {
-        html += '<div class="hint-box" id="hint-box" tabindex="-1"><strong>' + esc(T("lesson.hint")) + '</strong><p>' + math(step.hint) + "</p></div>";
-      } else {
-        html += '<p><button type="button" class="btn secondary small" data-action="hint" data-q="' + esc(step.id) + '">' + esc(T("lesson.hint")) + "</button></p>";
-      }
+      html += hintHtml(step);
       html += guidedHistoryHtml(step, previous);
       if (Array.isArray(step.choices) && step.choices.length) {
         html += '<div class="guided-choices" role="group" aria-label="' + esc(step.label) + '">';
@@ -766,24 +1003,27 @@
         }
         html += '</div><p class="small muted guided-help">' + esc(T("lesson.guidedTap")) + "</p>";
       }
+      // The picture stays beside the box the learner fills, so the action is
+      // still shown on the screen where the action happens.
+      html += '<div class="prompt-row">' + pictureHtml(stepPicture(step)) + "</div>";
       html += '<label class="field" for="guided-input"><span>' + esc(step.label) + "</span>" +
         '<input class="input" id="guided-input" type="text" inputmode="numeric" autocomplete="off" value="' +
         esc(previous ? previous.value : "") + '"' + (previous && !previous.correct ? ' aria-invalid="true"' : "") + "></label>" +
         '<div class="actions"><button type="button" class="btn" data-action="guided-check" data-step="' + esc(step.id) + '">' + esc(T("lesson.checkMyStep")) + '</button></div>';
     }
     html += "</div>";
-    if (done) html += '<div class="actions"><button type="button" class="btn" data-action="next">' + esc(T("lesson.goPractice")) + '</button></div>';
+    if (done) html += '<div class="actions"><button type="button" class="btn" data-action="next">' + esc(nextLabel(step)) + '</button></div>';
     return html;
   }
 
   // ── independent practice ──────────────────────────────────────────────────
   function renderPractice(step) {
     var qs = step.questions;
-    var i = state.cursors.practice || 0;
+    var i = state.cursors[step.id] || 0;
     var html = '<p class="eyebrow">' + esc(step.eyebrow) + "</p>" +
       '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>";
     if (i < qs.length) {
-      html += '<p class="lead">' + math(step.intro) + "</p>" + dots(qs, state.answers, i);
+      html += leadHtml(step.intro, stepPicture(step)) + dots(qs, state.answers, i);
       var q = qs[i];
       var answered = state.answers[q.id] || null;
       html += '<div class="card">' + questionView(q, {
@@ -793,9 +1033,16 @@
         showHint: true
       }) + "</div>";
       if (answered) {
-        html += '<div class="actions"><button type="button" class="btn" data-action="next-question" data-step="practice">' +
-          (i + 1 === qs.length ? esc(T("lesson.seeSummary")) : esc(T("lesson.nextQuestion"))) + "</button></div>";
+        html += '<div class="actions"><button type="button" class="btn" data-action="next-question" data-step="' + esc(step.id) + '">' +
+          (i + 1 === qs.length ? esc(step.next ? nextLabel(step) : T("lesson.seeSummary")) : esc(T("lesson.nextQuestion"))) + "</button></div>";
       }
+      return html;
+    }
+    if (step.next && qs.length === 1) {
+      var done = correctCount(qs, state.answers);
+      html += '<div class="card soft"><p class="eyebrow">' + esc(T("lesson.oneQuestionDone")) + '</p>' +
+        '<p class="score">' + done + esc(T("lesson.of")) + qs.length + "</p>" +
+        '<div class="actions"><button type="button" class="btn" data-action="next">' + esc(nextLabel(step)) + "</button></div></div>";
       return html;
     }
     var score = correctCount(qs, state.answers);
@@ -818,22 +1065,66 @@
   }
 
   // ── mastery gate ──────────────────────────────────────────────────────────
+  /* MASTERY IS MARKED ON QUESTIONS THE LEARNER HAS NOT ANSWERED. The gate has
+     a pool: the first six items plus a second six. An attempt takes six the
+     learner has not answered in this lesson, in practice or in an earlier
+     attempt. Only when the whole pool is used does a set repeat, and the
+     screen says so instead of quietly counting a remembered answer. */
+  function gateQuestions(step) {
+    if (state.gate.set && state.gate.set.length) {
+      var pool = step.questions.concat(step.retryQuestions || []);
+      var out = [];
+      for (var i = 0; i < state.gate.set.length; i++) {
+        for (var j = 0; j < pool.length; j++) {
+          if (pool[j].id === state.gate.set[i]) { out.push(pool[j]); break; }
+        }
+      }
+      if (out.length) return out;
+    }
+    return step.questions;
+  }
+
+  function chooseGateSet(step) {
+    var pool = step.questions.concat(step.retryQuestions || []);
+    var seen = state.gate.seen || {};
+    var fresh = [];
+    var rest = [];
+    for (var i = 0; i < pool.length; i++) {
+      var q = pool[i];
+      if (seen[q.id] || state.answers[q.id]) rest.push(q);
+      else fresh.push(q);
+    }
+    var want = step.questions.length;
+    var set = fresh.slice(0, want);
+    var repeat = false;
+    if (set.length < want) {
+      repeat = true;
+      set = set.concat(rest.slice(0, want - set.length));
+    }
+    state.gate.set = [];
+    for (var j = 0; j < set.length; j++) state.gate.set.push(set[j].id);
+    state.gate.repeat = repeat;
+    return set;
+  }
+
   function gateScore() {
     var step = stepById("mastery");
+    var qs = gateQuestions(step);
     var n = 0;
-    for (var i = 0; i < step.questions.length; i++) {
-      var picked = state.gate.answers[step.questions[i].id];
-      if (picked && picked === step.questions[i].answer) n++;
+    for (var i = 0; i < qs.length; i++) {
+      var picked = state.gate.answers[qs[i].id];
+      if (picked && picked === qs[i].answer) n++;
     }
     return n;
   }
 
   function gateFailedSkills() {
     var step = stepById("mastery");
+    var qs = gateQuestions(step);
     var seen = {};
     var list = [];
-    for (var i = 0; i < step.questions.length; i++) {
-      var q = step.questions[i];
+    for (var i = 0; i < qs.length; i++) {
+      var q = qs[i];
       if (state.gate.answers[q.id] !== q.answer && !seen[q.skill]) {
         seen[q.skill] = true;
         list.push(q.skill);
@@ -844,11 +1135,14 @@
 
   function submitGate() {
     var step = stepById("mastery");
+    var qs = gateQuestions(step);
     var score = gateScore();
-    var needed = Math.ceil(step.questions.length * step.passMark);
+    var needed = Math.ceil(qs.length * step.passMark);
     var pass = score >= needed;
-    for (var i = 0; i < step.questions.length; i++) {
-      var q = step.questions[i];
+    if (!state.gate.seen) state.gate.seen = {};
+    for (var i = 0; i < qs.length; i++) {
+      var q = qs[i];
+      state.gate.seen[q.id] = true;
       noteAnswer(q, state.gate.answers[q.id] === q.answer);
     }
     state.gate.submitted = true;
@@ -859,7 +1153,7 @@
     state.mastery = {
       passed: pass,
       score: score,
-      total: step.questions.length,
+      total: qs.length,
       needed: needed,
       attempts: attempts + 1,
       at: Date.now()
@@ -870,7 +1164,7 @@
         lessonId: lesson.id,
         title: lesson.shortTitle || lesson.title,
         score: score,
-        total: step.questions.length,
+        total: qs.length,
         passed: pass,
         failedSkills: state.gate.failedSkills,
         skills: ((lesson.graph && lesson.graph.teaches) || []).map(function (id) {
@@ -884,7 +1178,8 @@
   }
 
   function gateResult(step) {
-    var total = step.questions.length;
+    var qs = gateQuestions(step);
+    var total = qs.length;
     var needed = Math.ceil(total * step.passMark);
     var pass = state.gate.passed;
     var rule = lesson.masteryRule || {};
@@ -929,8 +1224,8 @@
         html += "<p><b>" + esc(names.length > 1 ? T("lesson.missingSkills") : T("lesson.missingSkillOne")) + "</b> " + esc(names.join(", ")) + "</p>";
       }
       html += '<p><b>' + esc(T("lesson.goBackTo")) + '</b></p><ul class="review-list">';
-      for (var i = 0; i < step.questions.length; i++) {
-        var q = step.questions[i];
+      for (var i = 0; i < qs.length; i++) {
+        var q = qs[i];
         if (state.gate.answers[q.id] !== q.answer) {
           html += "<li>" + esc(Tf("lesson.question", { n: i + 1 })) + esc(skillLabel(q)) + "</li>";
         }
@@ -966,7 +1261,8 @@
     if (state.gate.submitted) {
       return gateResult(step);
     }
-    var qs = step.questions;
+    if (!state.gate.set || !state.gate.set.length) chooseGateSet(step);
+    var qs = gateQuestions(step);
     var i = state.gate.index || 0;
     if (i >= qs.length) {
       submitGate();
@@ -978,8 +1274,9 @@
     var rule = lesson.masteryRule || {};
     var html = '<p class="eyebrow">' + esc(step.eyebrow) + "</p>" +
       '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>" +
-      '<p class="lead">' + math(step.intro) + "</p>" +
+      leadHtml(step.intro, stepPicture(step)) +
       '<p class="small muted">' + esc(T("lesson.masteryRule")) + esc(rule.evidence || (needed + " of " + qs.length + " correct, no hints.")) + "</p>" +
+      (state.gate.repeat ? '<p class="small muted">' + esc(T("lesson.repeatSet")) + "</p>" : "") +
       dots(qs, state.gate.answers, i) +
       '<div class="card">' + questionView(q, {
         index: i + 1,
@@ -1239,7 +1536,7 @@
 
     if (step && step.type === "mastery_gate") {
       if (state.gate.submitted) return;
-      var current = step.questions[state.gate.index];
+      var current = gateQuestions(step)[state.gate.index];
       if (!current || current.id !== qid) return;
       state.gate.answers[qid] = optionId;
       saveState();
@@ -1321,7 +1618,8 @@
   }
 
   function retryGate() {
-    state.gate = { answers: {}, index: 0, submitted: false, score: 0, passed: false, failedSkills: [] };
+    var seen = state.gate.seen || {};
+    state.gate = { answers: {}, index: 0, submitted: false, score: 0, passed: false, failedSkills: [], seen: seen, set: [], repeat: false };
     state.completed = false;
     saveState();
     focusId = "step-title";
@@ -1505,6 +1803,32 @@
     });
   }
 
+  // THE LESSON THAT IS OPEN IS THE LESSON THAT IS KEPT. The first visit caches
+  // the home shell only, so this lesson's own files are fetched and stored the
+  // first time it is opened, and no other lesson is downloaded. That is what
+  // makes a lesson open with the signal cut on the very next visit.
+  function autoSaveOpenedLesson() {
+    if (!("caches" in window) || !("serviceWorker" in navigator)) return;
+    if (!navigator.onLine) return;
+    var base = lessonBase || window.location.href;
+    navigator.serviceWorker.ready.then(function () {
+      return caches.open(CACHE_NAME).then(function (cache) {
+        var urls = ASSETS.map(function (path) { return new URL(path, base).href; });
+        if (ENTRY_URL && urls.indexOf(ENTRY_URL) === -1) urls.unshift(ENTRY_URL);
+        return Promise.all(urls.map(function (url) {
+          return cache.match(url).then(function (hit) {
+            if (hit) return true;
+            return cache.add(url).then(function () { return true; }).catch(function () { return false; });
+          });
+        }));
+      });
+    }).then(function (hits) {
+      var complete = true;
+      for (var i = 0; i < hits.length; i++) if (!hits[i]) complete = false;
+      if (complete) setSaveNote(T("lesson.savedPhone"), "saved");
+    }).catch(function () { /* the Save button still works */ });
+  }
+
   function updateOnlineNote() {
     var el = document.getElementById("online-state");
     if (!el) return;
@@ -1532,6 +1856,7 @@
     }).then(function (registration) {
       if (registration.update) registration.update().catch(function () { /* offline is fine */ });
       cacheCheck();
+      autoSaveOpenedLesson();
     }).catch(function () {
       setSaveNote(T("lesson.offlineUnavailable"), "error");
     });
@@ -1565,16 +1890,23 @@
       choose(el.getAttribute("data-q"), el.getAttribute("data-option"));
     } else if (action === "hint") {
       var qid = el.getAttribute("data-q");
+      var hintTarget = questionById(qid) || stepById(qid);
+      var ladder = hintTarget ? hintSteps(hintTarget) : [];
+      if (!state.hintLevel) state.hintLevel = {};
+      state.hintLevel[qid] = Math.min(ladder.length, (state.hintLevel[qid] || 0) + 1);
       state.hintUsed[qid] = true;
       saveState();
       focusId = "hint-box";
       render();
     } else if (action === "next") {
       var step = stepById(state.stepId);
+      // A teaching step is several screens. The same button turns the page
+      // until the last one, then it moves to the next step.
+      if (step && advancePage(step)) return;
       if (step && (step.type === "teach" || step.type === "worked_example")) nextFromTeach(step);
       else if (step && step.type === "check") go("teach-parts");
-      else if (step && step.type === "guided_practice") go("practice");
-      else if (step && step.type === "independent_practice") go("mastery");
+      else if (step && step.type === "guided_practice") go(step.next || "practice");
+      else if (step && step.type === "independent_practice") go(step.next || "mastery");
     } else if (action === "next-question") {
       // The feedback draws the Next control under the finger that just answered.
       // A second tap that quick is the same tap, not a deliberate request to move

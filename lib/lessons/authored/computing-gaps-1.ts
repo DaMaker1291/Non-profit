@@ -1008,6 +1008,18 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
         ],
       },
     },
+    {
+      id: "a5",
+      kind: "short-answer",
+      prompt:
+        "A loop halves n until it reaches 1. How many iterations does it run for n = 64?",
+      modelAnswer: "6",
+      marking: [
+        "Counts the halvings: 64 → 32 → 16 → 8 → 4 → 2 → 1.",
+        "States 6, matching log₂ 64, not 64 or 32.",
+      ],
+      check: { accepted: ["6", "six", "6 steps", "six steps", "6 iterations"] },
+    },
   ],
   transfer: [
     {

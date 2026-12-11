@@ -617,7 +617,7 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
     },
     {
       id: "a5",
-      kind: "constructed-response",
+      kind: "short-answer",
       prompt:
         "For the data set 3, 5, 8, 10, 40, identify the outlier. Choose the mean or the median as the better summary of a typical value and justify the choice using the effect of the outlier.",
       modelAnswer:

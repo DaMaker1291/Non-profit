@@ -1,5 +1,6 @@
 /* Pre/post test and learning gain report. Uses the lesson tokens and controls. */
-.evidence-page-main { max-width: 720px; }
+.evidence-page-main { max-width: 640px; }
+.evidence-page-main p, .report-page-main p { max-width: 29em; }
 .evidence-page-main h1 { max-width: 100%; }
 .evidence-note { margin: 0 0 var(--s3); }
 .evidence-note[hidden] { display: none !important; }
@@ -20,8 +21,8 @@
 .evidence-page .frac > span:first-child::after { content: "/"; }
 .evidence-label { display: flex; gap: 8px; align-items: baseline; margin: 0 0 2px; }
 .evidence-number { font-family: var(--mono); font-weight: 700; color: var(--accent-ink); }
-.evidence-prompt { font-family: var(--font-read); font-size: calc(18px * var(--reader-scale)); line-height: 1.35; }
-.evidence-skill { display: block; margin: 0 0 10px; font-size: calc(12px * var(--reader-scale)); color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; }
+.evidence-prompt { font-family: var(--font-read); font-size: calc(18px * var(--reader-scale)); line-height: 1.65; }
+.evidence-skill { display: block; margin: 0 0 10px; font-size: calc(13px * var(--reader-scale)); color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; }
 .evidence-help {
   margin: 0 0 12px;
   padding: 10px 12px;
@@ -29,8 +30,8 @@
   border-left: 3px solid var(--accent-line);
   border-radius: 8px;
   color: var(--text-soft);
-  font-size: calc(14px * var(--reader-scale));
-  line-height: 1.5;
+  font-size: calc(16px * var(--reader-scale));
+  line-height: 1.6;
 }
 .evidence-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
 .evidence-choice {
@@ -55,10 +56,10 @@
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 .evidence-type { margin: 0; }
-.evidence-type > span { display: block; margin: 0 0 4px; font-size: calc(12px * var(--reader-scale)); font-weight: 600; color: var(--text-soft); }
+.evidence-type > span { display: block; margin: 0 0 4px; font-size: calc(13px * var(--reader-scale)); font-weight: 600; color: var(--text-soft); }
 .evidence-input { width: 100%; min-height: 44px; border-color: var(--text-muted); font-size: calc(20px * var(--reader-scale)); }
 .evidence-optional { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 var(--s3); }
-.evidence-optional span { color: var(--text-soft); font-size: calc(14px * var(--reader-scale)); }
+.evidence-optional span { color: var(--text-soft); font-size: calc(15px * var(--reader-scale)); }
 
 .evidence-saved, .evidence-blocked { margin: 0; }
 .evidence-saved h2, .evidence-blocked h2 { margin-top: 0; }
@@ -76,18 +77,19 @@
 @media (min-width: 900px) { .report-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .report-stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--s2) var(--s3); }
 .report-stat b { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.2; }
-.report-stat span { display: block; font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-.report-table { width: 100%; border-collapse: collapse; font-size: calc(14px * var(--reader-scale)); }
+.report-stat span { display: block; font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+.report-table { width: 100%; border-collapse: collapse; font-size: calc(15px * var(--reader-scale)); }
 .report-table th, .report-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.report-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.report-table th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
 .report-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .report-table .above { color: var(--mark-correct); font-weight: 700; }
 .report-table .inside { color: var(--mark-caution); font-weight: 700; }
 .report-table .missing { color: var(--text-muted); }
 .report-limits { margin: var(--s3) 0 0; padding: var(--s3); background: var(--surface-sunken); border-left: 4px solid var(--mark-caution); border-radius: 8px; }
-.report-limits h2 { margin-top: 0; font-size: 16px; }
-.report-limits p { margin: 0 0 8px; font-size: 14px; }
-.report-audience { margin: 0 0 var(--s2); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.report-limits h2 { margin-top: 0; font-size: 18px; }
+.report-limits p { margin: 0 0 8px; font-size: 15px; }
+.report-audience { margin: 0 0 var(--s2); font-size: 16px; font-weight: 600; line-height: 1.5; max-width: 29em; }
+.report-head p, .report-limits p { max-width: 29em; }
 .report-limits p:last-child { margin-bottom: 0; }
 .report-empty { margin: 0; }
 .report-empty h2 { margin-top: 0; }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="OpenMind School teacher pack. One A4 page per lesson: the outline, the answers, and a sheet for the pre test and post test marks. Black and white, offline.">
+  <title>Teacher pack · OpenMind School</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+  <link rel="stylesheet" href="./pack.css">
+</head>
+<body class="pack-page">
+  <main class="pack-shell" id="pack-main">
+    <div class="no-print pack-tools">
+      <a class="btn secondary" href="./">Teacher tools</a>
+      <button type="button" class="btn" id="print-pack">Print teacher pack</button>
+      <span class="pack-pick" id="pack-pick"></span>
+    </div>
+    <p class="no-print pack-hint" id="pack-hint" role="note"></p>
+    <article class="pack-sheet" id="pack-sheet" aria-live="polite" aria-busy="true">
+      <p class="pack-loading">Loading the lesson from this phone.</p>
+    </article>
+  </main>
+  <script src="./pack.js" defer></script>
+</body>
+</html>

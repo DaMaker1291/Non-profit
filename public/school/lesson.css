@@ -57,7 +57,8 @@
   --font-read: "Charter", "Bitstream Charter", "Sitka Text", "Iowan Old Style",
     "Palatino Linotype", Palatino, Cambria, Georgia, "Noto Serif", serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --prose-max: 720px;
+  /* ~70 characters at 18px. 720px set 86, which read as a wall. */
+  --prose-max: 560px;
 }
 
 * { box-sizing: border-box; }
@@ -67,8 +68,8 @@ body {
   background: var(--paper);
   color: var(--text);
   font-family: var(--font);
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 18px;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -121,7 +122,7 @@ a.brand:hover { color: var(--accent-ink); }
 .brand small {
   display: block;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -129,7 +130,7 @@ a.brand:hover { color: var(--accent-ink); }
 }
 .header-actions { display: flex; align-items: center; gap: var(--s1); flex-wrap: wrap; }
 .save-note {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-muted);
   margin: 0;
   max-width: 260px;
@@ -146,21 +147,25 @@ a.brand:hover { color: var(--accent-ink); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s1);
+  gap: 6px;
+  row-gap: 4px;
   flex-wrap: wrap;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 .lesson-meta .dot { color: var(--text-muted); }
+/* The page meta is one line of facts: space-between pushed the dot to the
+   right edge on its own. The question meta keeps space-between. */
+.lesson-meta-page { justify-content: flex-start; }
 
 .progress-wrap { margin: 18px 0 24px; }
 .progress-label {
   display: flex;
   justify-content: space-between;
   gap: var(--s1);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-muted);
   margin: 0 0 6px;
 }
@@ -184,7 +189,7 @@ a.brand:hover { color: var(--accent-ink); }
   gap: 10px;
   margin: 0 0 12px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -198,7 +203,7 @@ a.brand:hover { color: var(--accent-ink); }
   border-radius: 1px;
   background: var(--ui-strong);
 }
-h1, h2, h3 { color: var(--text); }
+h1, h2, h3 { color: var(--text); overflow-wrap: break-word; }
 h1 {
   font-family: var(--font-read);
   font-size: clamp(27px, 6vw, 36px);
@@ -218,17 +223,30 @@ h3 {
   line-height: 1.35;
   margin: 0 0 12px;
 }
+/* A picture beside every instruction: one drawn action, no words inside. */
+.lead-row { display: flex; align-items: flex-start; gap: 12px; }
+.lead-row .lead { margin: 0 0 var(--s3); }
+.step-pic { flex: 0 0 52px; width: 52px; height: 52px; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.step-pic .pic-fill { fill: currentColor; fill-opacity: 0.22; }
+.prompt-row { display: flex; align-items: flex-start; gap: 10px; }
+.prompt-row .question-prompt { flex: 1; min-width: 0; }
+.prompt-row .step-pic { margin-top: 2px; }
+@media (max-width: 420px) {
+  .step-pic { flex-basis: 44px; width: 44px; height: 44px; }
+}
+
 .lead {
   font-family: var(--font-read);
-  font-size: 19px;
-  line-height: 1.55;
+  font-size: 20px;
+  line-height: 1.6;
   color: var(--text-soft);
   margin: 0 0 var(--s3);
 }
-p { margin: 0 0 12px; }
-.small { font-size: 13.5px; }
+/* A long word must break, not push the page sideways at 320px. */
+p { margin: 0 0 12px; overflow-wrap: break-word; }
+li, figcaption, .option-text { overflow-wrap: break-word; }
+.small { font-size: 16px; max-width: 29em; }
 .muted { color: var(--text-muted); }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -271,7 +289,7 @@ p { margin: 0 0 12px; }
   background: var(--accent);
   color: var(--text-on-strong);
   font-family: var(--font);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 650;
   cursor: pointer;
   text-decoration: none;
@@ -285,7 +303,7 @@ p { margin: 0 0 12px; }
   box-shadow: none;
 }
 .btn.secondary:hover { background: var(--surface-sunken); border-color: var(--ui-strong); color: var(--text); }
-.btn.small { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+.btn.small { min-height: 44px; padding: 8px 14px; font-size: 16px; }
 .btn:disabled, .btn[aria-disabled="true"] {
   background: var(--surface-sunken);
   border-color: var(--line);
@@ -303,39 +321,40 @@ p { margin: 0 0 12px; }
 .actions .btn { flex: 0 1 auto; }
 
 .question { margin-top: var(--s2); }
-.question-prompt { margin-bottom: var(--s2); }
+/* A prompt is often one stacked fraction: 35px tall at 21px text. */
+.question-prompt { margin-bottom: var(--s2); line-height: 1.75; }
 .options { display: grid; gap: 10px; margin: 0 0 var(--s2); }
 .option {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 52px;
-  padding: 13px 14px;
+  min-height: 56px;
+  padding: 14px 16px;
   text-align: start;
   background: var(--surface);
   color: var(--text);
   border: 1.5px solid var(--line);
   border-radius: var(--radius-input);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.7;
   cursor: pointer;
 }
 .option:hover:not([aria-disabled="true"]) { border-color: var(--ui-strong); background: var(--surface-sunken); }
 .option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 4px var(--accent-soft); }
 .option-letter {
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1.5px solid var(--line);
   border-radius: 6px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -357,7 +376,7 @@ p { margin: 0 0 12px; }
   border: 1px solid var(--line);
   border-radius: 999px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
@@ -371,7 +390,7 @@ p { margin: 0 0 12px; }
   margin: 0 0 var(--s2);
 }
 .hint-box p { margin: 4px 0 0; }
-.hint-box strong { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mark-caution); }
+.hint-box strong { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mark-caution); }
 
 .feedback {
   border: 1.5px solid var(--line-soft);
@@ -387,7 +406,7 @@ p { margin: 0 0 12px; }
   display: block;
   margin-bottom: 4px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -410,36 +429,39 @@ p { margin: 0 0 12px; }
   border-radius: var(--radius-card);
   background: var(--surface);
 }
-.figure svg { display: block; width: 100%; height: auto; }
-.figure figcaption { margin-top: 8px; font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
-.bar-label { font-family: var(--mono); font-size: 12px; fill: var(--text); }
+.figure svg { display: block; width: 100%; max-width: 440px; height: auto; margin-inline: auto; }
+.figure figcaption { margin-top: 10px; font-size: 16px; color: var(--text-soft); line-height: 1.6; }
+.bar-label { font-family: var(--mono); font-size: 14px; fill: var(--text); }
 .bar-outline { fill: none; stroke: var(--ui-strong); stroke-width: 1.6; }
 .bar-piece { fill: var(--surface); stroke: var(--line); stroke-width: 1.1; }
 .bar-shaded { fill: var(--accent); stroke: var(--accent-ink); stroke-width: 1.1; }
-.bar-caption { font-family: var(--font); font-size: 12px; fill: var(--text-muted); }
 
+/* A stacked fraction must fit its line: measured 35px in a 28px line before
+   this rule, so its denominator printed over the line below. */
 .frac {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  vertical-align: -0.42em;
-  line-height: 1.05;
-  font-size: 0.94em;
-  margin: 0 0.08em;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1.08;
+  font-size: 0.74em;
+  margin: 0 0.05em;
   text-align: center;
+  white-space: nowrap;
 }
 .frac > span:first-child {
   border-bottom: 1.5px solid currentColor;
-  padding: 0 0.18em;
+  padding: 0 0.12em;
 }
-.frac > span:last-child { padding: 0 0.18em; }
+.frac > span:last-child { padding: 0 0.12em; }
 
 .field { display: block; margin: 0 0 var(--s2); }
 .field > span {
   display: block;
   margin-bottom: 6px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -504,7 +526,7 @@ p { margin: 0 0 12px; }
   font-size: 12px;
   font-weight: 700;
 }
-.steps .why { display: block; margin-top: 4px; color: var(--text-muted); font-size: 14px; }
+.steps .why { display: block; margin-top: 4px; color: var(--text-soft); font-size: 15px; }
 .answer-line {
   margin-top: var(--s2);
   padding: 12px 14px;
@@ -560,7 +582,7 @@ p { margin: 0 0 12px; }
   gap: var(--s2);
   flex-wrap: wrap;
   align-items: center;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-muted);
 }
 .site-footer p { margin: 0; max-width: 420px; }
@@ -576,21 +598,23 @@ p { margin: 0 0 12px; }
    It is hidden on the phone and printed as one A4 page. Two columns keep the
    check-first note, teaching notes, 16 items and the answers on one sheet. */
 .print-sheet, .worksheet-sheet { display: none; }
-.language-note { border-left: 4px solid #a15c00; background: #fff4df; color: #4a2a00; padding: 10px 12px; border-radius: 8px; font-size: 14px; margin: 0 0 14px; }
+.language-note { border-left: 4px solid #a15c00; background: #fff4df; color: #4a2a00; padding: 10px 12px; border-radius: 8px; font-size: 15px; margin: 0 0 14px; }
 .evidence-callout { margin: 0 0 var(--s3); border-left: 4px solid var(--accent); }
 .evidence-callout h2 { margin-top: 0; }
 .evidence-callout p { margin-bottom: 0; }
 .evidence-callout .actions { margin-top: var(--s2); }
 
 @media (max-width: 480px) {
-  .page { padding: 20px 12px 40px; }
-  .card { padding: 18px 14px; }
+  .page { padding: 20px 14px 40px; }
+  .card { padding: 18px 16px; }
   .site-header-inner { padding: 12px; }
   .brand { font-size: 18px; }
   .save-note { display: block; max-width: none; width: 100%; }
   .site-footer-inner { padding: 16px 12px; }
-  .option { font-size: 15.5px; padding: 12px; }
+  /* 17px, not 15.5: the option is the text a learner must read to answer. */
+  .option { padding: 12px 14px; }
   .actions .btn { flex: 1 1 100%; }
+  .reader-bar { padding: 10px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -607,18 +631,19 @@ p { margin: 0 0 12px; }
 html[data-reader-size="1"] { --reader-scale: 1.16; }
 html[data-reader-size="2"] { --reader-scale: 1.34; }
 
-body { font-size: calc(17px * var(--reader-scale)); }
-.lead { font-size: calc(19px * var(--reader-scale)); }
-.small { font-size: calc(13.5px * var(--reader-scale)); }
-.option { font-size: calc(16px * var(--reader-scale)); }
+body { font-size: calc(18px * var(--reader-scale)); }
+.lead { font-size: calc(20px * var(--reader-scale)); }
+.small { font-size: calc(16px * var(--reader-scale)); }
+.option { font-size: calc(17px * var(--reader-scale)); }
 .input { font-size: calc(20px * var(--reader-scale)); }
-.btn { font-size: calc(15px * var(--reader-scale)); }
-.btn.small { font-size: calc(14px * var(--reader-scale)); }
-.eyebrow, .lesson-meta, .progress-label, .save-note, .field > span, .badge, .feedback .verdict { font-size: calc(12px * var(--reader-scale)); }
-.feedback .verdict { font-size: calc(11.5px * var(--reader-scale)); }
-.steps .why { font-size: calc(14px * var(--reader-scale)); }
-.figure figcaption { font-size: calc(13.5px * var(--reader-scale)); }
-.answer-line, .hint-box p, .feedback p { font-size: calc(16px * var(--reader-scale)); }
+.btn { font-size: calc(17px * var(--reader-scale)); }
+.btn.small { font-size: calc(16px * var(--reader-scale)); }
+.eyebrow, .field > span, .badge { font-size: calc(13px * var(--reader-scale)); }
+.lesson-meta, .progress-label, .save-note { font-size: calc(14px * var(--reader-scale)); }
+.feedback .verdict { font-size: calc(13px * var(--reader-scale)); }
+.steps .why { font-size: calc(15px * var(--reader-scale)); }
+.figure figcaption { font-size: calc(16px * var(--reader-scale)); }
+.answer-line, .hint-box p, .feedback p { font-size: calc(17px * var(--reader-scale)); }
 h1 { font-size: calc(clamp(27px, 6vw, 36px) * var(--reader-scale)); }
 h2 { font-size: calc(clamp(22px, 4.6vw, 28px) * var(--reader-scale)); }
 h3 { font-size: calc(clamp(18px, 3.4vw, 21px) * var(--reader-scale)); }
@@ -633,13 +658,13 @@ html[data-reader-easy="on"] body {
   word-spacing: 0.09em;
   line-height: 1.9;
 }
-html[data-reader-easy="on"] .page { --prose-max: 620px; }
+html[data-reader-easy="on"] .page { --prose-max: 560px; }
 html[data-reader-easy="on"] p, html[data-reader-easy="on"] li { text-align: left; }
 html[data-reader-easy="on"] .card { padding: calc(var(--s3) * 1.15); }
 html[data-reader-easy="on"] .option { line-height: 1.65; }
 html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
 
-.reader-tools { margin: 0 0 22px; }
+.reader-tools { margin: 18px 0 22px; }
 .reader-bar {
   display: flex;
   flex-wrap: wrap;
@@ -651,24 +676,24 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
   background: var(--surface);
 }
 .reader-bar-title {
-  flex: 0 0 100%;
-  margin: 0 0 2px;
+  flex: 0 1 auto;
+  margin: 0 6px 0 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 .reader-bar .btn { min-height: 44px; padding: 8px 12px; }
-.reader-size { font-size: 13px; color: var(--text-soft); }
+.reader-size { font-size: 15px; color: var(--text-soft); }
 .reader-state {
   display: inline-block;
   min-width: 30px;
   padding: 1px 6px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
   text-transform: lowercase;
@@ -677,7 +702,7 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
 .reader-bar .btn[aria-pressed="true"] .reader-state { border-color: var(--ui-strong); background: var(--surface); }
 .reader-bar .btn[aria-pressed="true"]::before { content: "✓ "; font-weight: 700; }
 .reader-bar .btn:disabled { opacity: 1; }
-.reader-status { flex: 0 0 100%; margin: 2px 0 0; font-size: 13px; min-height: 1.3em; color: var(--text-soft); }
+.reader-status { flex: 0 0 100%; margin: 2px 0 0; font-size: 15px; min-height: 1.3em; color: var(--text-soft); }
 .reader-status[data-state="ok"] { color: var(--mark-correct); }
 .reader-status[data-state="error"] { color: var(--mark-wrong); font-weight: 600; }
 .reader-status[data-state="error"]::before { content: "! "; }
@@ -696,7 +721,7 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
   border-radius: 10px;
   background: var(--surface-sunken);
 }
-.attempt-history p { margin: 0 0 4px; font-size: calc(14px * var(--reader-scale)); overflow-wrap: anywhere; }
+.attempt-history p { margin: 0 0 4px; font-size: calc(15px * var(--reader-scale)); overflow-wrap: anywhere; }
 .attempt-history p:last-child { margin: 0; }
 
 /* The slower route: one idea per screen, with a numbered step. */
@@ -712,7 +737,7 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
 .slow-progress {
   margin: 0 0 8px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--text-muted);
 }
@@ -728,23 +753,18 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
   display: block;
   margin: 0 0 6px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
-.slow-step p { margin: 0; font-size: calc(18px * var(--reader-scale)); line-height: 1.6; }
+.slow-step p { margin: 0; font-size: calc(18px * var(--reader-scale)); line-height: 1.7; }
 .slow-step .why { display: block; margin-top: 6px; color: var(--text-muted); }
 
 /* One idea at a time: the renderer prints only the ideas revealed so far. */
-.idea-progress { margin: 0 0 8px; font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+.idea-progress { margin: 0 0 8px; font-family: var(--mono); font-size: 13px; color: var(--text-muted); }
 .lesson-idea { margin: 0 0 var(--s2); }
 .lesson-idea:last-child { margin-bottom: 0; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
-}
 
 @page { size: A4 portrait; margin: 9mm; }
 

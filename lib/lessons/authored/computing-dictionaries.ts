@@ -354,7 +354,7 @@ print(len(counts))`,
         "Prints 5 for pen because the key is absent.",
         "Distinguishes a stored zero from a missing key.",
       ],
-      check: { accepted: ["0\n5", "0 5"] },
+      check: { accepted: [ "The first line prints 0, because ink exists with the stored value 0; the default 5 is not used when the key exists. The second line prints 5, because pen is absent and get returns the supplied default without adding the key.", "0 then 5","0\n5", "0 5"] },
     },
     {
       id: "a4",

@@ -110,6 +110,25 @@ const next = async () => {
   await click(p, `document.querySelector('[data-action="next"]')`, "next");
   await settleStep();
 };
+// A teaching step is several screens now. Press the same button until the
+// text of the next step is on screen.
+const advanceTo = async (text) => {
+  for (let i = 0; i < 40; i++) {
+    if (await p.evaluate(`return (document.body.innerText || '').includes(${JSON.stringify(text)});`)) return;
+    await next();
+    await sleep(120);
+  }
+  throw new Error(`never reached "${text}"`);
+};
+const untilInput = async () => {
+  for (let i = 0; i < 20; i++) {
+    if (await p.evaluate("return !!document.querySelector('#guided-input');")) return;
+    await next();
+    await sleep(120);
+  }
+  throw new Error("the guided answer box never appeared");
+};
+
 
 async function passFractionsGate() {
   await p.goto(LESSON1);
@@ -121,27 +140,31 @@ async function passFractionsGate() {
   await waitCorrect();
   await nextQuestion();
   await waitText(p, "2 of 2");
-  await next();
-  await waitText(p, "A fraction counts equal pieces");
-  await next();
-  await waitText(p, "Compare the pieces");
-  await next();
-  await waitText(p, "Worked example");
-  await next();
-  await waitText(p, "Fill one step");
+  await advanceTo("A fraction counts equal pieces");
+  await advanceTo("More cuts make smaller pieces");
+  await advanceTo("Compare the pieces");
+  await advanceTo("Make the pieces the same size");
+  await advanceTo("Same amount, more pieces");
+  await advanceTo("Worked example");
+  await advanceTo("Fill one step");
+  await untilInput();
   await p.typeInto("document.querySelector('#guided-input')", "8", "the missing top number");
   await click(p, `document.querySelector('[data-action="guided-check"]')`, "check my step");
   await settleStep();
-  await waitText(p, "Go to practice");
-  await next();
-  await waitText(p, "Your turn");
+  await waitText(p, "Your turn on your own");
+  await advanceTo("On your own");
+  await choose("s1", "a");
+  await nextQuestion();
+  await advanceTo("A different question");
+  await choose("t1", "a");
+  await nextQuestion();
+  await advanceTo("Your turn");
   for (const id of ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9"]) {
     await choose(id, "a");
     await nextQuestion();
   }
   await waitText(p, "Practice summary");
-  await next();
-  await waitText(p, "Exit check");
+  await advanceTo("Exit check");
   for (const id of ["m1", "m2", "m3", "m4", "m5", "m6"]) {
     await choose(id, "a");
     await p.waitFor("return !!document.querySelector('#gate-next:not([disabled])');", `${id} chosen`);
@@ -324,7 +347,7 @@ try {
   await screenshot(1440, `${SHOTS}/school-evidence-lesson-pre-1440.png`);
   await p.evaluate(`
     localStorage.setItem('openmind:school:equivalent:v1:learner:l3', JSON.stringify({
-      v: 1, lessonId: 'equivalent-foundations', lessonVersion: '0.1.0', stepId: 'mastery',
+      v: 1, lessonId: 'equivalent-foundations', lessonVersion: '0.2.0', stepId: 'mastery',
       startedAt: 1800000010000, updatedAt: 1800000011000, completed: true,
       gate: { answers: {}, index: 6, submitted: true, score: 6, passed: true, failedSkills: [] },
       mastery: { passed: true, score: 6, total: 6, needed: 5, attempts: 1, at: 1800000011000 }
