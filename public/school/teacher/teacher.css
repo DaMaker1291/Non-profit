@@ -34,7 +34,11 @@
 .reteach-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-ink); }
 .sheet-page { background: #fff; color: #000; }
 .sheet-page .page { max-width: 210mm; margin: 0 auto; }
-.sheet-page .site-header, .sheet-page .site-footer, .sheet-page .no-print { display: none; }
+.sheet-page .site-header, .sheet-page .site-footer { display: none; }
+/* The print and back controls are SCREEN controls. Hiding .no-print here hid
+   them on screen too, so the answer key and progress pages had no visible
+   Print button and no way back to the teacher page. Print still hides them
+   with the @media print rule below. */
 .answer-sheet, .progress-sheet { background: #fff; color: #000; }
 .answer-head, .progress-head { border-bottom: 1.5pt solid #000; margin: 0 0 4mm; padding: 0 0 2mm; }
 .answer-head h1, .progress-head h1 { font-size: 18pt; line-height: 1.1; margin: 0 0 1mm; }
