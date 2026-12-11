@@ -250,6 +250,17 @@ try {
   await click("document.querySelector('#save-all')", "Save all lessons");
   await p.waitFor("return (document.querySelector('#connection-note') || {}).textContent.includes('Saved');", "the saved note");
   check(await p.evaluate("return (document.querySelector('#connection-note') || {}).textContent.includes('Saved');"), "Save all lessons reports the school is saved");
+  // The note already says “Saved on this phone” when the install shell is in
+  // the cache, so it can appear before the Save-all message has fetched the
+  // extras. Wait for the cache entry itself, then take the snapshot.
+  // waitFor cannot await a Promise, so poll the Cache API with evaluateAsync.
+  // report.js is last in OFFLINE_EXTRAS, so its presence means all six are in.
+  let extrasSaved = false;
+  for (let i = 0; i < 100 && !extrasSaved; i++) {
+    extrasSaved = await p.evaluateAsync("caches.open('openmind-school-v2').then((cache) => cache.match(location.origin + '/school/evidence/report.js')).then(Boolean)");
+    if (!extrasSaved) await sleep(100);
+  }
+  check(extrasSaved, "Save all lessons finished caching the evidence extras");
   const savedKeys = await p.evaluateAsync('caches.open("openmind-school-v2").then((cache) => cache.keys()).then((keys) => keys.map((key) => key.url))');
   check(savedKeys.some((url) => url.endsWith("/school/evidence/test.html")), "Save all lessons caches the pre/post test page");
   check(savedKeys.some((url) => url.endsWith("/school/evidence/tests.js")), "Save all lessons caches the test bank");

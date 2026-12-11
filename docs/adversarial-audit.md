@@ -9,8 +9,8 @@ Two hats, in order. Hat 1: get stuck, not finish. Hat 2: run a class of 60 and p
 | Check | Result |
 | --- | --- |
 | Static pages and print sheets | **21 passed, 0 failed** |
-| Shell check | **295 passed, 0 failed**; first visit **141.2 KiB gzip**; growth over the 127.2 KiB piece 8 baseline **14,306.2 bytes (14.0 KiB)**; **1,053.8 bytes under the 15 KiB cap** |
-| Shell walk | **81 passed, 0 failed** |
+| Shell check | **298 passed, 0 failed**; first visit **141.5 KiB gzip**; growth over the 127.2 KiB piece 8 baseline **14,675.2 bytes (14.3 KiB)**; **684.8 bytes under the 15 KiB cap** |
+| Shell walk | **88 passed, 0 failed** |
 | Mastery walk | **160 passed, 0 failed** |
 | Lesson walk | **55 passed, 0 failed**; lesson data check: all structural checks passed |
 | Update | **13 passed, 0 failed** |
@@ -121,9 +121,26 @@ The teacher probe seeded 60 roster learners and 60 local results (45 with a post
 | Worksheet | 1 / 1 |
 | Start page | 1 / 1 |
 
+### Round 3: the independent audit found one requirement gap
+
+5. **Save all lessons did not cache the pre or post test, or the gain report.** The worker cached the lesson and teacher pages, but the test and report pages were cached only if a learner had opened them online. After the documented flow — load, Save all, go offline — the test showed the home fallback, not the form. Fixed in `75e16ca`: six evidence files (`test.html`, `test.js`, `tests.js`, `evidence.css`, `report.html`, `report.js`) are an `OFFLINE_EXTRAS` list fetched only by the Save-all message. They are not in the install shell, so the first visit keeps its weight cap. The shell walk now opens the pre test and the gain report with the network cut, after clearing the lesson place (the pre test is correctly refused after a lesson starts).
+
+Two harness defects were found and fixed with it. `waitFor` cannot await a Promise, so the new cache check returned `{}` at once and raced the worker; it now polls with `evaluateAsync`. Chrome's bundled Google Docs Offline extension reported its own failure to `docs.google.com` while the walk was offline; extension targets are now left out of the offline cut and extension-initiated requests are not counted as the product leaving its origin.
+
+### Final live numbers after Round 3
+
+| Live check | Result |
+| --- | --- |
+| Shell walk, including the offline test and report | **88 passed, 0 failed** |
+| Mastery walk | **160 passed, 0 failed** |
+| Evidence check | **61 passed, 0 failed** |
+| Lesson walk | **55 passed, 0 failed** |
+| Teacher probe | **87 passed, 0 failed** |
+| Print buttons (answer key, progress, report) | **3 passed, 0 failed**, each called `window.print` |
+
 ### First visit weight on the live site
 
-The live files were measured with gzip level 9 on the same 34 unique files the shell check uses: **446.1 KiB raw**, **99.5 KiB text gzip + 41.7 KiB PNG raw = 141.2 KiB gzip**. Growth over the 127.2 KiB piece-8 baseline is **14,306 bytes (14.0 KiB)**, **1,054 bytes under the 15 KiB cap**.
+The live files were measured with gzip level 9 on the same 34 unique files the shell check uses: **447.4 KiB raw**, **99.8 KiB text gzip + 41.7 KiB PNG raw = 141.5 KiB gzip**. Growth over the 127.2 KiB piece-8 baseline is **14,675 bytes (14.3 KiB)**, **685 bytes under the 15 KiB cap**. The Save-all extras are not part of this number; they are fetched only when the learner asks for them.
 
 ### Local suite, re-run after the fixes
 
@@ -133,5 +150,7 @@ Static 21/0; adversarial 64/0/0; update 13/0; blind learner 1,653/0 with 38 hesi
 
 - **A device that cached the old worker may need one reload.** The first navigation still goes through the old worker, which can fail once before the new worker installs. No real device has been through this transition.
 - **The main OpenMind home does not link to `/school/`.** The school is reachable by its URL and from its own pages, but not from the Next app's navigation. This is a product decision and was not changed.
+- **The OpenMind home was smoke-tested only.** It rendered at 320 and 1440 px, had no sideways scroll, all 20 unique links resolved, no request returned 4xx/5xx and no exception was thrown. Its search field, overflow menus and keyboard order were not walked; the Next app's own `verify:a11y` and `verify:ui` are the full checks for that surface.
+- **The live 60-learner probe is not committed.** The 60-learner, report and print checks ran from a temp script. The repo's adversarial check already covers 60 learners and all prints at file://; the live run is evidence, not a maintained gate.
 - **The unchanged limits:** no real phone, no real A4 printer, no real class, no real learning gain, no named teacher review (both lessons are still `unreviewed`), and no Android, iPhone, Safari, 1 GB or 2G run.
 - **The redirect rules are host-specific.** A host that strips the slash from a directory index must keep it or the school's relative paths break; this fix belongs in `vercel.json` for this host.
