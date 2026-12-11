@@ -83,11 +83,11 @@
       "repair": "Share 12 counters into 3 equal groups. Count one group. The count is the answer."
     },
     "division-as-halving": {
-      "label": "Dividing by 3 means halving.",
+      "label": "Dividing by a number always halves it.",
       "repair": "Halving is dividing by 2. Dividing by 3 makes 3 equal groups, not 2."
     },
     "division-as-subtraction": {
-      "label": "12 divided by 3 means 12 minus 3.",
+      "label": "Dividing by a number means subtracting it once.",
       "repair": "Subtraction takes away once. Division asks how many groups of 3 fit into 12."
     },
     "bigger-denominator-means-bigger-fraction": {
@@ -99,7 +99,7 @@
       "repair": "The bottom is the number of cuts. Fewer cuts make each piece bigger. 1/4 is bigger than 1/8."
     },
     "more-pieces-same-size": {
-      "label": "More pieces do not make each piece bigger.",
+      "label": "More pieces keep each piece the same size.",
       "repair": "The bar did not grow. More equal pieces means each piece is smaller."
     },
     "whole-not-fixed": {
@@ -107,7 +107,7 @@
       "repair": "A fraction compares a part with its own whole. Both wholes must be the same size."
     },
     "top-bottom-swap": {
-      "label": "The top number says how many pieces you have.",
+      "label": "You swapped the top and bottom numbers.",
       "repair": "The top number counts the pieces you have. The bottom number names the size of one piece."
     },
     "mixed-number-confusion": {
@@ -151,7 +151,7 @@
       "repair": "The same top is not enough. If the bottoms differ, the pieces are different sizes. Make the pieces the same size before you compare."
     },
     "gives-up-without-comparing": {
-      "label": "You cannot compare fractions with different bottoms without a calculator.",
+      "label": "You cannot compare fractions without a calculator.",
       "repair": "You can compare them on paper. Make the pieces the same size, or compare each fraction with 1/2 first."
     },
     "different-denominators-equal": {
@@ -183,8 +183,8 @@
       "repair": "4 is the number you multiply by. 2 × 4 = 8, so the box is 8."
     },
     "cannot-simplify": {
-      "label": "6/8 is already in its simplest form.",
-      "repair": "6 and 8 are both divisible by 2. Divide both by 2: 6/8 = 3/4."
+      "label": "This fraction is already in its simplest form.",
+      "repair": "Look for a common factor greater than 1. 6 and 8 share 2, so 6/8 = 3/4."
     },
     "divides-top-only": {
       "label": "You can simplify by dividing only the top.",
@@ -211,12 +211,12 @@
       "repair": "The top counts the pieces you have. If you have 4 of 6, the top is 4."
     },
     "wrong-whole": {
-      "label": "The bottom number is the number of pieces you have.",
-      "repair": "The bottom number is the number of equal pieces. The top number is the number you have."
+      "label": "The bottom number is the number of pieces left.",
+      "repair": "The bottom number is how many equal pieces are in the whole. The top number is the number you have."
     },
     "top-not-compared-to-half": {
-      "label": "The top number alone tells you if a fraction is less than 1/2.",
-      "repair": "Compare the top with half the bottom. 3/8 is less than 1/2 because 3 is less than half of 8."
+      "label": "If the top is less than the bottom, the fraction is less than 1/2.",
+      "repair": "Compare the top with half the bottom. In 5/8, half of 8 is 4. 5 is more than 4, so 5/8 is more than 1/2."
     }
   },
   "steps": [
@@ -405,7 +405,7 @@
         "The bottom number is the denominator. It tells you how many equal pieces the whole was cut into.",
         "The top number is the numerator. It tells you how many of those pieces you have.",
         "In 3/4, the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'.",
-        "The pieces must be equal. The parts must be equal. If they are not, the bottom number does not name every piece size.",
+        "The pieces must be equal. If they are not equal, one bottom number cannot describe them all.",
         "A bigger bottom number means more cuts. More cuts make each piece smaller. This is true only when the whole stays the same size.",
         "So 1/8 is smaller than 1/4. The 8 is bigger, but it counts more, smaller pieces. The 4 counts fewer, larger pieces."
       ],
@@ -434,8 +434,8 @@
         "For 2/3 and 3/4, use twelfths. Twelfths means 12 equal pieces. 2/3 = 8/12 and 3/4 = 9/12. So 2/3 is less than 3/4.",
         "Another check is to compare each fraction with 1/2. A fraction is less than 1/2 when the top is less than half the bottom. 3/8 is less than 1/2 because 3 is less than 4.",
         "Equivalent fractions are different ways to write the same amount. 1/2 = 2/4 = 3/6. Multiply the top and the bottom by the same number. The amount does not change.",
-        "To simplify, divide the top and the bottom by the same number. A fraction is in its simplest form when no number divides both parts. 6/8 = 3/4 because 6 ÷ 2 = 3 and 8 ÷ 2 = 4.",
-        "A fraction is one number. A number line is a line with 0 at one end and 1 at the other. 3/4 sits between 0 and 1 on the number line. It is closer to 1 than to 0."
+        "To simplify, divide the top and the bottom by the same number. A fraction is in its simplest form when no number greater than 1 divides both parts. 6/8 = 3/4 because 6 ÷ 2 = 3 and 8 ÷ 2 = 4.",
+        "A fraction is one number. A number line shows numbers in order. This number line goes from 0 to 1. 3/4 sits between 0 and 1 on the number line. It is closer to 1 than to 0."
       ],
       "next": "worked-compare"
     },
@@ -956,7 +956,7 @@
           "kind": "choice",
           "concept": "fractions",
           "skill": "compare-different",
-                "prompt": "Which is smaller: 2/3 or 3/4?",
+        "prompt": "Which is smaller: 2/3 or 3/4?",
       "options": [
         {
           "id": "a",
@@ -965,9 +965,9 @@
         },
         {
           "id": "b",
-          "text": "3/4",
-          "misconception": "bigger-denominator-means-bigger-fraction",
-          "why": "You read 4 as bigger than 3, so you chose 3/4. But 3/4 is 9/12 and 2/3 is 8/12. 8/12 is smaller."
+                        "text": "3/4",
+              "misconception": "reads-question-backwards",
+              "why": "3/4 is bigger. The question asks for the smaller fraction. 2/3 = 8/12 and 3/4 = 9/12, so 2/3 is smaller."
         },
         {
           "id": "c",

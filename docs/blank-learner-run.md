@@ -34,7 +34,7 @@ _No class, no learner, no saved answer, network off. Takes the optional pre test
 
 ### Step 3 — Before the lesson: Fractions
 
-- **Said:** “Optional pre test Before the lesson: Fractions This test is optional. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePre test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 14:22.Back to the lessonOpen learning gain report”
+- **Said:** “Optional pre test Before the lesson: Fractions This test is optional. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePre test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 15:27.Back to the lessonOpen learning gain report”
 - **Did:** “went back to the lesson”
 - **Noted:** The pre test was saved.
 
@@ -69,7 +69,7 @@ _No class, no learner, no saved answer, network off. Takes the optional pre test
 ### Step 9 — Repair: division and equal pieces
 
 - **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Short repairYour place is saved on this phone Short repairRepair: division and equal piecesThese are the two ideas the lesson needs. It takes three minutes.12 divided by 3 means 12 shared into 3 equal groups. Each group has 4. Division asks how many are in one group. It does not ask what is left after a take-away.A fraction is a part of one whole. The whole is the one thing you cut. It can be a bar, a pizza, or a length.Cut the whole into equal pieces. Equal means the same size. Four parts that are not equal are not fourths.The bottom number tells you how many equal pieces the whole was cut into. If you cut a bar into 4 equal pieces, each piece is one quarter.The top number tells you how many pieces you have. 3/4 means 3 pieces, and each piece is one quarter.Cut the same bar into 8 equal pieces. Each piece is one eighth. One eighth is smaller than one quarter. The bar did not get bigger. It was cut into more pieces.Both bars are the same size. The … (the screen continues)”
-- **Did:** “pressed “Check the repair””, then “pressed “Check the repair””
+- **Did:** “pressed “Check the repair””
 
 ### Step 10 — Check the repair
 
@@ -99,7 +99,7 @@ _No class, no learner, no saved answer, network off. Takes the optional pre test
 
 ### Step 15 — A fraction counts equal pieces
 
-- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 1 of 6Your place is saved on this phone The ideaA fraction counts equal piecesA fraction is two numbers doing two different jobs.The bottom number is the denominator. It tells you how many equal pieces the whole was cut into.The top number is the numerator. It tells you how many of those pieces you have.In 3/4 , the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'.The pieces must be equal. The parts must be equal. If they are not, the bottom number does not name every piece size.A bigger bottom number means more cuts. More cuts make each piece smaller. This is true only when the whole stays the same size.So 1/8 is smaller than 1/4 . The 8 is bigger, but it counts more, smaller pieces. The 4 counts fewer, larger pieces.Both bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though … (the screen continues)”
+- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 1 of 6Your place is saved on this phone The ideaA fraction counts equal piecesA fraction is two numbers doing two different jobs.The bottom number is the denominator. It tells you how many equal pieces the whole was cut into.The top number is the numerator. It tells you how many of those pieces you have.In 3/4 , the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'.The pieces must be equal. If they are not equal, one bottom number cannot describe them all.A bigger bottom number means more cuts. More cuts make each piece smaller. This is true only when the whole stays the same size.So 1/8 is smaller than 1/4 . The 8 is bigger, but it counts more, smaller pieces. The 4 counts fewer, larger pieces.Both bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though 8 is bigger than 4.Compa … (the screen continues)”
 - **Did:** “pressed “Compare fractions””
 - **Hesitated:** The word “twelfths” is on screen here for the first time.
 
@@ -293,7 +293,7 @@ _No class, no learner, no saved answer, network off. Takes the optional pre test
 
 ### Step 53 — After the lesson: Fractions
 
-- **Said:** “After the exit check After the lesson: Fractions Do this after you pass the exit check. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePost test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 14:22.Back to the lessonOpen learning gain report”
+- **Said:** “After the exit check After the lesson: Fractions Do this after you pass the exit check. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePost test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 15:27.Back to the lessonOpen learning gain report”
 - **Did:** “opened the learning gain report”
 - **Noted:** The post test was saved.
 
@@ -322,7 +322,7 @@ _The same start, with Bigger text, Easy reading and Read aloud. The settings mus
 
 ### Step 3 — Before the lesson: Fractions
 
-- **Said:** “Optional pre test Before the lesson: Fractions This test is optional. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePre test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 14:23.Back to the lessonOpen learning gain report”
+- **Said:** “Optional pre test Before the lesson: Fractions This test is optional. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePre test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 15:27.Back to the lessonOpen learning gain report”
 - **Did:** “went back to the lesson”
 - **Noted:** The pre test was saved.
 
@@ -357,8 +357,8 @@ _The same start, with Bigger text, Easy reading and Read aloud. The settings mus
 ### Step 9 — Repair: division and equal pieces
 
 - **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Short repairYour place is saved on this phone Short repairRepair: division and equal piecesThese are the two ideas the lesson needs. It takes three minutes.12 divided by 3 means 12 shared into 3 equal groups. Each group has 4. Division asks how many are in one group. It does not ask what is left after a take-away.Idea 1 of 6Next ideaShow all ideasBoth bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though 8 is bigger than 4.Check the repair Your place and your answers are saved on this phone. No account. No signal needed.”
-- **Did:** “pressed “Next idea””, then “pressed “Next idea””
-- **Noted:** One idea at a time: I read this one, then asked for the next. One idea at a time: I read this one, then asked for the next.
+- **Did:** “pressed “Next idea””
+- **Noted:** One idea at a time: I read this one, then asked for the next.
 
 ### Step 10 — Repair: division and equal pieces
 
@@ -436,7 +436,7 @@ _The same start, with Bigger text, Easy reading and Read aloud. The settings mus
 
 ### Step 23 — A fraction counts equal pieces
 
-- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 1 of 6Your place is saved on this phone The ideaA fraction counts equal piecesA fraction is two numbers doing two different jobs.The pieces must be equal. The parts must be equal. If they are not, the bottom number does not name every piece size.Idea 4 of 6Next ideaShow all ideasBoth bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though 8 is bigger than 4.Compare fractions Your place and your answers are saved on this phone. No account. No signal needed.”
+- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 1 of 6Your place is saved on this phone The ideaA fraction counts equal piecesA fraction is two numbers doing two different jobs.The pieces must be equal. If they are not equal, one bottom number cannot describe them all.Idea 4 of 6Next ideaShow all ideasBoth bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though 8 is bigger than 4.Compare fractions Your place and your answers are saved on this phone. No account. No signal needed.”
 - **Did:** “pressed “Next idea””
 - **Noted:** One idea at a time: I read this one, then asked for the next.
 
@@ -502,13 +502,13 @@ _The same start, with Bigger text, Easy reading and Read aloud. The settings mus
 
 ### Step 34 — Compare the pieces
 
-- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 2 of 6Your place is saved on this phone The methodCompare the piecesYou can compare fractions when you know the piece size.To simplify, divide the top and the bottom by the same number. A fraction is in its simplest form when no number divides both parts. 6/8 = 3/4 because 6 ÷ 2 = 3 and 8 ÷ 2 = 4.Idea 9 of 10Next ideaShow all ideasSee a worked example Your place and your answers are saved on this phone. No account. No signal needed.”
+- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 2 of 6Your place is saved on this phone The methodCompare the piecesYou can compare fractions when you know the piece size.To simplify, divide the top and the bottom by the same number. A fraction is in its simplest form when no number greater than 1 divides both parts. 6/8 = 3/4 because 6 ÷ 2 = 3 and 8 ÷ 2 = 4.Idea 9 of 10Next ideaShow all ideasSee a worked example Your place and your answers are saved on this phone. No account. No signal needed.”
 - **Did:** “pressed “Next idea””
 - **Noted:** One idea at a time: I read this one, then asked for the next.
 
 ### Step 35 — Compare the pieces
 
-- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 2 of 6Your place is saved on this phone The methodCompare the piecesYou can compare fractions when you know the piece size.A fraction is one number. A number line is a line with 0 at one end and 1 at the other. 3/4 sits between 0 and 1 on the number line. It is closer to 1 than to 0.Idea 10 of 10See a worked example Your place and your answers are saved on this phone. No account. No signal needed.”
+- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 2 of 6Your place is saved on this phone The methodCompare the piecesYou can compare fractions when you know the piece size.A fraction is one number. A number line shows numbers in order. This number line goes from 0 to 1. 3/4 sits between 0 and 1 on the number line. It is closer to 1 than to 0.Idea 10 of 10See a worked example Your place and your answers are saved on this phone. No account. No signal needed.”
 - **Did:** “pressed “See a worked example””
 
 ### Step 36 — Worked example: compare 3/4 and 5/8
@@ -696,7 +696,7 @@ _The same start, with Bigger text, Easy reading and Read aloud. The settings mus
 
 ### Step 72 — After the lesson: Fractions
 
-- **Said:** “After the exit check After the lesson: Fractions Do this after you pass the exit check. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePost test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 14:23.Back to the lessonOpen learning gain report”
+- **Said:** “After the exit check After the lesson: Fractions Do this after you pass the exit check. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePost test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 15:28.Back to the lessonOpen learning gain report”
 - **Did:** “opened the learning gain report”
 - **Noted:** The post test was saved.
 
@@ -731,7 +731,7 @@ _Fails the same skill twice in practice. Takes the slower route: one worked exam
 
 ### Step 3 — Before the lesson: Fractions
 
-- **Said:** “Optional pre test Before the lesson: Fractions This test is optional. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePre test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 14:23.Back to the lessonOpen learning gain report”
+- **Said:** “Optional pre test Before the lesson: Fractions This test is optional. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePre test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 15:28.Back to the lessonOpen learning gain report”
 - **Did:** “went back to the lesson”
 - **Noted:** The pre test was saved.
 
@@ -796,7 +796,7 @@ _Fails the same skill twice in practice. Takes the slower route: one worked exam
 
 ### Step 15 — A fraction counts equal pieces
 
-- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 1 of 6Your place is saved on this phone The ideaA fraction counts equal piecesA fraction is two numbers doing two different jobs.The bottom number is the denominator. It tells you how many equal pieces the whole was cut into.The top number is the numerator. It tells you how many of those pieces you have.In 3/4 , the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'.The pieces must be equal. The parts must be equal. If they are not, the bottom number does not name every piece size.A bigger bottom number means more cuts. More cuts make each piece smaller. This is true only when the whole stays the same size.So 1/8 is smaller than 1/4 . The 8 is bigger, but it counts more, smaller pieces. The 4 counts fewer, larger pieces.Both bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though … (the screen continues)”
+- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 1 of 6Your place is saved on this phone The ideaA fraction counts equal piecesA fraction is two numbers doing two different jobs.The bottom number is the denominator. It tells you how many equal pieces the whole was cut into.The top number is the numerator. It tells you how many of those pieces you have.In 3/4 , the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'.The pieces must be equal. If they are not equal, one bottom number cannot describe them all.A bigger bottom number means more cuts. More cuts make each piece smaller. This is true only when the whole stays the same size.So 1/8 is smaller than 1/4 . The 8 is bigger, but it counts more, smaller pieces. The 4 counts fewer, larger pieces.Both bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though 8 is bigger than 4.Compa … (the screen continues)”
 - **Did:** “pressed “Compare fractions””
 - **Hesitated:** The word “twelfths” is on screen here for the first time.
 
@@ -829,7 +829,7 @@ _Fails the same skill twice in practice. Takes the slower route: one worked exam
 
 ### Step 21 — Your turn
 
-- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 5 of 6Your place is saved on this phone Nine questionsYour turnAnswer one question at a time. You get the reason as soon as you choose. Use the hint if you are stuck.Question 1 of 9Read a fractionA bar is cut into 5 equal pieces. You have 2 of them. What fraction do you have? 2/3 2/5 5/2 3/5 Not yetThe right answer is 2/5 .The whole is cut into 5 equal pieces. You have 2 of them. The fraction is 2/5 .Common slip: The bottom number is the number of pieces you have.The whole has 5 equal pieces, not 3. The bottom number must be 5.Try this instead: The bottom number is the number of equal pieces. The top number is the number you have.A slower wayYou have found this idea hard twice. We can go slower, together.Go slower: show meNext question Your place and your answers are saved on this phone. No account. No signal needed.”
+- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 5 of 6Your place is saved on this phone Nine questionsYour turnAnswer one question at a time. You get the reason as soon as you choose. Use the hint if you are stuck.Question 1 of 9Read a fractionA bar is cut into 5 equal pieces. You have 2 of them. What fraction do you have? 2/3 2/5 5/2 3/5 Not yetThe right answer is 2/5 .The whole is cut into 5 equal pieces. You have 2 of them. The fraction is 2/5 .Common slip: The bottom number is the number of pieces left.The whole has 5 equal pieces, not 3. The bottom number must be 5.Try this instead: The bottom number is how many equal pieces are in the whole. The top number is the number you have.A slower wayYou have found this idea hard twice. We can go slower, together.Go slower: show meNext question Your place and your answers are saved on this phone. No account. No signal needed.”
 - **Did:** “pressed “Go slower: show me””
 - **Noted:** I have missed this skill twice. The page offers a slower way.
 
@@ -1083,7 +1083,7 @@ _Fails the same skill twice in practice. Takes the slower route: one worked exam
 
 ### Step 70 — After the lesson: Fractions
 
-- **Said:** “After the exit check After the lesson: Fractions Do this after you pass the exit check. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePost test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 14:24.Back to the lessonOpen learning gain report”
+- **Said:** “After the exit check After the lesson: Fractions Do this after you pass the exit check. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePost test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 15:28.Back to the lessonOpen learning gain report”
 - **Did:** “opened the learning gain report”
 - **Noted:** The post test was saved.
 
@@ -1164,7 +1164,7 @@ _Reads the first screen literally: no typing at all, and no click on anything th
 
 ### Step 13 — A fraction counts equal pieces
 
-- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 1 of 6Your place is saved on this phone The ideaA fraction counts equal piecesA fraction is two numbers doing two different jobs.The bottom number is the denominator. It tells you how many equal pieces the whole was cut into.The top number is the numerator. It tells you how many of those pieces you have.In 3/4 , the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'.The pieces must be equal. The parts must be equal. If they are not, the bottom number does not name every piece size.A bigger bottom number means more cuts. More cuts make each piece smaller. This is true only when the whole stays the same size.So 1/8 is smaller than 1/4 . The 8 is bigger, but it counts more, smaller pieces. The 4 counts fewer, larger pieces.Both bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though … (the screen continues)”
+- **Said:** “Maths · 45 minutes Offline. This lesson is on your phone. Fractions: the bottom number is a size There is no timer. Take as long as you need. By the end, you can Read a fraction. Compare two fractions. Explain why 1/8 is smaller than 1/4. Step 1 of 6Your place is saved on this phone The ideaA fraction counts equal piecesA fraction is two numbers doing two different jobs.The bottom number is the denominator. It tells you how many equal pieces the whole was cut into.The top number is the numerator. It tells you how many of those pieces you have.In 3/4 , the whole was cut into 4 equal pieces. You have 3 of them. Say it as 'three quarters'.The pieces must be equal. If they are not equal, one bottom number cannot describe them all.A bigger bottom number means more cuts. More cuts make each piece smaller. This is true only when the whole stays the same size.So 1/8 is smaller than 1/4 . The 8 is bigger, but it counts more, smaller pieces. The 4 counts fewer, larger pieces.Both bars are the same size. The top bar is cut into 4 equal pieces and 1 is shaded. The bottom bar is cut into 8 equal pieces and 1 is shaded. One eighth is smaller than one quarter, even though 8 is bigger than 4.Compa … (the screen continues)”
 - **Did:** “pressed “Compare fractions””
 - **Hesitated:** The word “equivalent” is on screen here for the first time. The word “twelfths” is on screen here for the first time. The word “simplest form” is on screen here for the first time.
 
@@ -1359,7 +1359,7 @@ _Reads the first screen literally: no typing at all, and no click on anything th
 
 ### Step 51 — After the lesson: Fractions
 
-- **Said:** “After the exit check After the lesson: Fractions Do this after you pass the exit check. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePost test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 14:24.Back to the lessonOpen learning gain report”
+- **Said:** “After the exit check After the lesson: Fractions Do this after you pass the exit check. It uses different numbers from the lesson. Correct answers are not shown. This phone · no class saved Saved on this phonePost test savedYour answers are saved. Correct answers are not shown. The score and the gain stay on this phone.Saved 11 Dec, 15:29.Back to the lessonOpen learning gain report”
 - **Did:** “opened the learning gain report”
 - **Noted:** The post test was saved.
 
@@ -1369,6 +1369,8 @@ _Reads the first screen literally: no typing at all, and no click on anything th
 - **Did:** “read the report”
 
 <!-- BLIND-RUN:END -->
+
+
 
 
 
@@ -1401,10 +1403,11 @@ claim.
 | 3 · fails twice | 71 | deliberate misses on “Read a fraction”, the slower route twice | same result; the earlier try stayed above the retry |
 | 4 · literal, no typing | 52 | Start learning on the first screen, two entry-check guesses, the short repair, the teaching, a tapped guided choice, practice, exit check, a tapped post test | pre test skipped, post 9/9, report “No pre test”, no gain to compare |
 
-The final checks: **1,615 passed, 0 failed, 38 hesitations recorded**. The first
-visit grew by **10.6 KiB gzip (10,813.2 bytes)**, from 127.2 KiB to 137.8
-KiB. The cap is 15 KiB. The shell check passed 295 checks, the static check 20,
-the evidence check 61, and the lesson data check passed. No commit, deploy or
+The final checks: **1,653 passed, 0 failed, 38 hesitations recorded**. The first
+visit grew by **13.2 KiB gzip (13,482.2 bytes)**, from 127.2 KiB to 140.4
+KiB. The cap is 15 KiB. The shell check passed 295 checks, the static check 21,
+the evidence check 61, the adversarial check 64/0/0, the mastery walk 160/0,
+the shell walk 81/0, the lesson walk 55/0 and the update test 13/0. No deploy or
 Next build was run.
 
 The solver reached 9/9 on the post test by reading the words on the screen. That
@@ -1439,13 +1442,14 @@ screen reads “Part 2 of 4 · Part 1 of 2”.
 means 12 equal pieces.” before it uses the word.
 6. **“Simplify” and “simplest form” were tested before they were taught.** The
 teach step now says to divide the top and the bottom by the same number, and
-defines simplest form as no number dividing both parts. The practice feedback
-for 6/8 reinforces it. The test item was not changed.
+defines simplest form as no number greater than 1 dividing both parts. The
+practice feedback for 6/8 reinforces it. The test items, answers, marking rule
+and gain rule were not changed; three help lines were clarified in a later pass.
 7. **The exit check asked about 1/5 + 1/5 before addition was taught.** The
 teach step now says: add the tops and keep the bottom, 1/5 + 1/5 = 2/5, and do
 not add the bottoms. The exit-check item is unchanged.
 8. **“Number line” was used without a definition.** The teach step now says a
-number line is a line with 0 at one end and 1 at the other.
+number line shows numbers in order and this one goes from 0 to 1.
 9. **The decimal check assumed decimals.** It now begins “If you know
 decimals,” so a learner who does not can skip it without thinking the lesson
 requires it.

@@ -60,7 +60,7 @@ window.OpenMindTests = {
         {
           id: "ft9", skill: "Equivalent fractions", prompt: "Write 6/10 in its simplest form.", answer: "3/5",
           choices: ["5/3", "3/5", "6/5", "3/10"],
-          help: "Equivalent means the same amount. Simplest form has no number that divides both parts. 8/12 = 2/3 because 8÷4=2 and 12÷4=3."
+          help: "Equivalent means the same amount. Simplest form has no number greater than 1 that divides both parts. 8/12 = 2/3 because 8÷4=2 and 12÷4=3."
         }
       ]
     },
@@ -108,12 +108,12 @@ window.OpenMindTests = {
         {
           id: "et7", skill: "Same amount, different pieces", prompt: "Write 9/12 in its simplest form.", answer: "3/4",
           choices: ["4/3", "3/4", "9/12", "2/3"],
-          help: "Simplest form has no number that divides both parts. 10/12 = 5/6 because 10÷2=5 and 12÷2=6."
+          help: "Simplest form has no number greater than 1 that divides both parts. 10/12 = 5/6 because 10÷2=5 and 12÷2=6."
         },
         {
           id: "et8", skill: "Multiply or divide both parts", prompt: "Write 10/15 in its simplest form.", answer: "2/3",
           choices: ["3/2", "10/15", "2/3", "3/5"],
-          help: "Simplest form has no number that divides both parts. 15/25 = 3/5 because 15÷5=3 and 25÷5=5."
+          help: "Simplest form has no number greater than 1 that divides both parts. 15/25 = 3/5 because 15÷5=3 and 25÷5=5."
         },
         {
           id: "et9", skill: "Same amount, different pieces", prompt: "Are 2/3 and 6/9 equal? Write yes or no.", answer: "yes", accept: ["y"],

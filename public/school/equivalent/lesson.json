@@ -63,6 +63,14 @@
       "label": "A bigger bottom number means a bigger fraction.",
       "repair": "The whole stays the same. More equal pieces means each piece is smaller. Compare the size of one piece, not the number of pieces."
     },
+    "smaller-denominator-means-smaller-fraction": {
+      "label": "A smaller bottom number means a smaller fraction.",
+      "repair": "Fewer cuts make each piece bigger, not smaller. 1/4 is bigger than 1/8. Compare the amounts: 3/4 = 6/8, and 6/8 is bigger than 5/8."
+    },
+    "smaller-denominator-means-bigger-fraction": {
+      "label": "A smaller bottom number always makes the fraction bigger.",
+      "repair": "The bottom alone does not decide. Compare the amounts: 3/5 = 24/40 and 5/8 = 25/40, so 5/8 is bigger."
+    },
     "different-denominators-equal": {
       "label": "Fractions with different bottoms are equal.",
       "repair": "Different bottoms mean different-sized pieces. Compare the amounts, not the numbers."
@@ -85,15 +93,15 @@
     },
     "uses-wrong-factor": {
       "label": "Multiply the top by a different number from the bottom.",
-      "repair": "The bottom 3 is multiplied by 4 to make 12. Multiply the top 2 by the same 4."
+      "repair": "Multiply the top and bottom by the same number. If the bottom 2 is multiplied by 4 to make 8, the top 1 must also be multiplied by 4."
     },
-    "copies-other-fraction": {
-      "label": "Copy the top of the other fraction.",
-      "repair": "9/12 is 3/4. The box is the top of 2/3 in twelfths, so use 2 × 4."
+    "writes-bottom-as-top": {
+      "label": "You wrote the new bottom as the top.",
+      "repair": "The bottom 2 becomes 8. Multiply the top 1 by the same 4: 1/2 = 4/8."
     },
     "cannot-simplify": {
-      "label": "6/8 is already in its simplest form.",
-      "repair": "6 and 8 are both divisible by 2. Divide both by 2: 6/8 = 3/4."
+      "label": "This fraction is already in its simplest form.",
+      "repair": "Look for a common factor greater than 1. In 4/6, 2 divides both parts, so 4/6 = 2/3."
     },
     "divides-top-only": {
       "label": "You can simplify by dividing only the top.",
@@ -157,8 +165,8 @@
             {
               "id": "b",
               "text": "3/4",
-              "misconception": "bigger-denominator-means-bigger-fraction",
-              "why": "8 is bigger than 4, but eighths are smaller pieces. 3/4 = 6/8, and 5/8 is smaller than 6/8."
+              "misconception": "smaller-denominator-means-smaller-fraction",
+              "why": "4 is smaller than 8, but that does not make the fraction smaller. Fewer cuts make bigger pieces: 3/4 = 6/8, and 6/8 is bigger than 5/8."
             },
             {
               "id": "c",
@@ -224,8 +232,8 @@
             {
               "id": "d",
               "text": "3/4",
-              "misconception": "changes-only-top",
-              "why": "Only the top changed. The bottom must change by the same factor: 2 × 2 = 4."
+              "misconception": "adds-one-to-both",
+              "why": "You added 2 to both parts. Adding changes the amount. Multiply both parts by 2 instead: 1/2 = 2/4."
             }
           ],
           "answer": "a",
@@ -249,8 +257,8 @@
             {
               "id": "c",
               "text": "4/5",
-              "misconception": "changes-only-top",
-              "why": "Only the top was multiplied by 2. The bottom must be multiplied by 2 as well: 3 × 2 = 6."
+              "misconception": "adds-one-to-both",
+              "why": "You added 2 to both parts. 2/3 and 4/5 are not equal. Multiply both parts by 2 instead: 2/3 = 4/6."
             },
             {
               "id": "d",
@@ -330,13 +338,13 @@
         },
         {
           "value": "8",
-          "misconception": "copies-other-fraction",
-          "why": "8 is the new bottom. The top must be 1 × 4 = 4."
+          "misconception": "writes-bottom-as-top",
+          "why": "8 is the new bottom, not the top. The top must be 1 × 4 = 4."
         },
         {
           "value": "6",
-          "misconception": "adds-one-to-both",
-          "why": "You changed the parts by adding, not multiplying. Both parts must be multiplied by 4."
+          "misconception": "uses-wrong-factor",
+          "why": "You multiplied the top by 6 and the bottom by 4. Use the same factor: 1 × 4 = 4 and 2 × 4 = 8."
         }
       ],
       "explanation": "1 × 4 = 4, so 1/2 = 4/8.",
@@ -586,8 +594,8 @@
             {
               "id": "b",
               "text": "3/5",
-              "misconception": "bigger-denominator-means-bigger-fraction",
-              "why": "Eighths are smaller pieces, but you have 5 of them. 3/5 = 24/40 and 5/8 = 25/40, so 5/8 is bigger."
+              "misconception": "smaller-denominator-means-bigger-fraction",
+              "why": "5 is smaller than 8, but that does not make 3/5 bigger. Compare the amounts: 3/5 = 24/40 and 5/8 = 25/40, so 5/8 is bigger."
             },
             {
               "id": "c",
@@ -681,7 +689,7 @@
       "The top 2 is multiplied by the same 4 to make 8. 2/3 = 8/12."
     ],
     "stuck": [
-      "Ask which part is being cut, not how many pieces there are.",
+      "Ask: what was the bottom multiplied by?",
       "Check the factor on the bottom, then use it on the top."
     ],
     "practiceIds": ["eq-p1", "eq-p2", "eq-p3", "eq-p4"]

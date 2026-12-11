@@ -77,10 +77,10 @@
   .page { padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .sheet-page .page { display: block !important; }
   .answer-sheet,   .progress-sheet { display: block !important; }
-  .progress-sheet .teacher-table { font-size: 9.5pt; }
-  .progress-sheet .teacher-table th { font-size: 8.5pt; }
-  .progress-sheet .teacher-table th, .progress-sheet .teacher-table td { padding: 1.4mm 1.6mm !important; }
-  .progress-sheet .teacher-table td { line-height: 1.25; }
+  .progress-sheet .teacher-table { font-size: 8.5pt; }
+  .progress-sheet .teacher-table th { font-size: 8pt; }
+  .progress-sheet .teacher-table th, .progress-sheet .teacher-table td { padding: 1.0mm 1.4mm !important; }
+  .progress-sheet .teacher-table td { line-height: 1.2; }
   .progress-page { break-inside: avoid; page-break-inside: avoid; }
   .progress-page + .progress-page { break-before: page; page-break-before: always; margin: 0; padding: 0; border: 0; }
   .progress-page-no { font-size: 8.5pt; }
