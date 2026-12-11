@@ -4,6 +4,8 @@
     { "source": "/school", "destination": "/school/index.html", "permanent": false },
     { "source": "/school/", "destination": "/school/index.html", "permanent": false },
     { "source": "/school/teacher", "destination": "/school/teacher/index.html", "permanent": false },
-    { "source": "/school/teacher/", "destination": "/school/teacher/index.html", "permanent": false }
+    { "source": "/school/teacher/", "destination": "/school/teacher/index.html", "permanent": false },
+    { "source": "/school/fractions", "destination": "/school/fractions/index.html", "permanent": false },
+    { "source": "/school/fractions/", "destination": "/school/fractions/index.html", "permanent": false }
   ]
 }
