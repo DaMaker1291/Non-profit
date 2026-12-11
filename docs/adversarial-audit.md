@@ -9,12 +9,12 @@ Two hats, in order. Hat 1: get stuck, not finish. Hat 2: run a class of 60 and p
 | Check | Result |
 | --- | --- |
 | Static pages and print sheets | **21 passed, 0 failed** |
-| Shell check | **295 passed, 0 failed**; first visit **139.9 KiB gzip**; growth over the 127.2 KiB piece 8 baseline **13,040.2 bytes (12.7 KiB)**; **2.3 KiB under the 15 KiB cap** |
+| Shell check | **295 passed, 0 failed**; first visit **141.2 KiB gzip**; growth over the 127.2 KiB piece 8 baseline **14,306.2 bytes (14.0 KiB)**; **1,053.8 bytes under the 15 KiB cap** |
 | Shell walk | **81 passed, 0 failed** |
 | Mastery walk | **160 passed, 0 failed** |
 | Lesson walk | **55 passed, 0 failed**; lesson data check: all structural checks passed |
 | Update | **13 passed, 0 failed** |
-| Blind learner | **1,666 passed, 0 failed, 38 hesitations** |
+| Blind learner | **1,653 passed, 0 failed, 38 hesitations** |
 | Adversarial harness | **64 passed, 0 failed, 0 open** |
 | Pre/post evidence | **61 passed, 0 failed** |
 | Lesson structure (last recorded) | 1,078 words, 131 sentences, 8.2 words per sentence, 0 over 20; 152.3 KiB raw, 33.8 KiB gzip; 1.4 s first render, 2.6 s full |
@@ -80,4 +80,58 @@ Two hats, in order. Hat 1: get stuck, not finish. Hat 2: run a class of 60 and p
 - **The 28/32 progress split is tuned to the current 15-review class head.** A much longer review or signature block could need the split re-measured; the page-2 fit is checked by the adversarial harness.
 - **The class report has no teacher sign-in — accepted by decision.** It carries the visible line and shows scores, not answers. This is not open for a later pass.
 
-No commit, deploy, push or Next build was made.
+No commit, deploy, push or Next build was made for that piece.
+
+## Live deployment sweep (11 December 2026)
+
+The live site is `https://non-profit-bay.vercel.app/`. `/api/health` names the commit the deployment serves. At the start of this sweep it served `448b04e1b4358984fc252509dcb2ca13c08cfcf4`, the same commit as `main`. The site deploys from `main` on each push. No new account or project was made, and wrangler was not used.
+
+The school is a static app under `/school/`. `/school/` is a directory index, not a Next route. Vercel strips the trailing slash (`/school/` → `/school`), so relative paths such as `./content/en.js` resolved above `/school/`. The first live shell walk found this break at once.
+
+### Round 1: defects found and fixed
+
+1. **`/school/` and `/school/teacher/` rendered blank.** The host's 308 redirect removed the slash, so every `./` asset path was 404. Fixed with explicit redirects to each directory's `index.html` in `vercel.json` (`bc18fa5`); the same rule for the fractions page followed in `78d3e89`. `.html` pages and API routes are unchanged.
+2. **A cold reopen failed with `ERR_FAILED`, even online.** The service worker had cached `/school/` through that redirect chain. The stored response carried `redirected: true`, and Chrome will not render a redirected response for a top-level navigation. Fixed in `public/school/sw.js` (`d96d94d`): a rebuilt response clears the flag, and extensionless directory URLs pass through to the host redirect so the document keeps the correct base path. The cache name stays `v2` because the cached content did not change.
+3. **`/school/fractions/` rendered blank.** The same slash cause on the standalone fractions page. The redirect in item 1 fixes it.
+4. **The answer key and progress pages hid their own controls.** `teacher.css` hid `.no-print` on screen as well as in print, so the Print button and the Teacher tools link were invisible. The pages were a dead end and the Print button could not be reached. Fixed in `a8d8a94`; print still hides the controls.
+
+A pre-test width check first failed because the probe's learner had already taken the pre test. The page was correct (it showed the result, not a form), so the probe was changed to use a learner with no pre test. This was not a product defect.
+
+### Round 2: clean
+
+| Live check | Result |
+| --- | --- |
+| Shell walk (home, 320/768, save all, offline cold start, print) | **81 passed, 0 failed** |
+| Mastery walk (both lessons, gates, teacher, review, offline) | **160 passed, 0 failed** |
+| Evidence check (pre/post, report, six widths) | **61 passed, 0 failed** |
+| Lesson walk (fractions, six widths, repair, offline, PDF) | **55 passed, 0 failed** |
+| Teacher probe (60 learners, report, every print, widths, links) | **87 passed, 0 failed** |
+| OpenMind home (320/1440, links, requests, exceptions) | **9 checks passed** |
+
+The teacher probe seeded 60 roster learners and 60 local results (45 with a post test, 15 without). This exercises the report at class size; it is not a real class run. The home check found no broken link, no 4xx/5xx request and no exception. Its inline prose and table links are below 24 px; they are inside text and fall under the WCAG 2.2 inline exception, so they are not counted as tap-target defects.
+
+### Print, at 320 px and 1440 px
+
+| Sheet | Pages |
+| --- | --- |
+| Answer key (19 items) | 1 / 1 |
+| 60-row progress sheet | 2 / 2 |
+| 60-learner gain report | 2 / 2 |
+| Lesson teacher sheet | 1 / 1 |
+| Worksheet | 1 / 1 |
+| Start page | 1 / 1 |
+
+### First visit weight on the live site
+
+The live files were measured with gzip level 9 on the same 34 unique files the shell check uses: **446.1 KiB raw**, **99.5 KiB text gzip + 41.7 KiB PNG raw = 141.2 KiB gzip**. Growth over the 127.2 KiB piece-8 baseline is **14,306 bytes (14.0 KiB)**, **1,054 bytes under the 15 KiB cap**.
+
+### Local suite, re-run after the fixes
+
+Static 21/0; adversarial 64/0/0; update 13/0; blind learner 1,653/0 with 38 hesitations; shell check 295/0. The nine pre-test items, the nine post-test items, the marking rule and the gain formula were not changed. The edits in this sweep are routing, the service worker and CSS only.
+
+### Still open after this sweep
+
+- **A device that cached the old worker may need one reload.** The first navigation still goes through the old worker, which can fail once before the new worker installs. No real device has been through this transition.
+- **The main OpenMind home does not link to `/school/`.** The school is reachable by its URL and from its own pages, but not from the Next app's navigation. This is a product decision and was not changed.
+- **The unchanged limits:** no real phone, no real A4 printer, no real class, no real learning gain, no named teacher review (both lessons are still `unreviewed`), and no Android, iPhone, Safari, 1 GB or 2G run.
+- **The redirect rules are host-specific.** A host that strips the slash from a directory index must keep it or the school's relative paths break; this fix belongs in `vercel.json` for this host.
