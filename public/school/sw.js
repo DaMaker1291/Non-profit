@@ -51,6 +51,28 @@ const SHELL = [
   "./sw.js"
 ];
 
+/* A REDIRECTED RESPONSE CANNOT BE RETURNED TO A NAVIGATION.
+
+   On a host that redirects `/school/` to `/school` and then to
+   `/school/index.html` (Vercel does), `cache.addAll` follows both hops and
+   stores the final page under the requested `/school/` key. The stored
+   response still carries `redirected: true`, and Chrome refuses to render a
+   redirected response that a worker hands to a top-level navigation — the
+   page fails with ERR_FAILED, even with the network up. The same happens to
+   a fetched response that followed the redirect. Rebuilding the response
+   from its body clears that flag while keeping the status and headers, so
+   the cached page can be served at the URL the learner opened. */
+async function plain(response) {
+  if (!response || !response.redirected) return response;
+  if (response.status < 200 || response.status > 599) return response;
+  const body = await response.blob();
+  return new Response(body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+}
+
 async function fetchJson(url) {
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) throw new Error("HTTP " + response.status + " for " + url);
@@ -135,6 +157,13 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf("/api/") === 0) return;
+  // AN EXTENSIONLESS URL WITHOUT ITS SLASH IS THE SERVER'S TO REDIRECT. If the
+  // worker answered `/school` or `/school/teacher`, the document URL would stay
+  // slashless while the page's relative links resolved one level too high. Let
+  // those two navigations reach the network, where the host redirects to the
+  // real page; every link in the app uses the trailing-slash form, which the
+  // worker below serves from the cache.
+  if (request.mode === "navigate" && !url.pathname.endsWith("/") && !/\.[^/]+$/.test(url.pathname)) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
@@ -151,10 +180,10 @@ self.addEventListener("fetch", (event) => {
       } catch (error) {
         /* offline: use the saved index below */
       }
-      const saved = await cache.match(INDEX_URL);
+      const saved = await plain(await cache.match(INDEX_URL));
       if (saved) return saved;
     }
-    const hit = await cache.match(request);
+    const hit = await plain(await cache.match(request));
     if (hit) return hit;
     // A lesson opened with ?repair=... or ?return=... is the same shell page.
     // The query is read by the page, not sent to a server, so fall back to the
@@ -162,15 +191,15 @@ self.addEventListener("fetch", (event) => {
     // and offline.
     const clean = new URL(request.url);
     clean.search = "";
-    const cleanHit = await cache.match(clean.href);
+    const cleanHit = await plain(await cache.match(clean.href));
     if (cleanHit) return cleanHit;
     try {
       const response = await fetch(request);
       if (response && response.ok) cache.put(request, response.clone()).catch(() => {});
-      return response;
+      return plain(response);
     } catch (error) {
       if (request.mode === "navigate") {
-        const home = await cache.match(new URL("./index.html", ROOT).href);
+        const home = await plain(await cache.match(new URL("./index.html", ROOT).href));
         if (home) return home;
       }
       return new Response("", { status: 504, statusText: "Not saved" });
