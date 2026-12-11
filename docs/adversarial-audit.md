@@ -144,7 +144,7 @@ The live files were measured with gzip level 9 on the same 34 unique files the s
 
 ### Local suite, re-run after the fixes
 
-Static 21/0; adversarial 64/0/0; update 13/0; blind learner 1,653/0 with 38 hesitations; shell check 295/0. The nine pre-test items, the nine post-test items, the marking rule and the gain formula were not changed. The edits in this sweep are routing, the service worker and CSS only.
+Static 21/0; adversarial 64/0/0; update 13/0; blind learner 1,653/0 with 38 hesitations; shell check 298/0; shell walk 88/0. The nine pre-test items, the nine post-test items, the marking rule and the gain formula are unchanged: `git diff 448b04e..HEAD` on `tests.js` and both lesson files is empty. The product edits in this sweep are routing, the service worker, CSS and the sheet controls only.
 
 ### Still open after this sweep
 
