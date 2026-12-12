@@ -19,6 +19,7 @@
 // learner who is already placed — and holds no curriculum data at all.
 // ─────────────────────────────────────────────────────────────────────────────
 import Link from "next/link";
+import MyLessons from "@/components/my-lessons";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { LanguagePicker, useAppState, useI18n, useProfile } from "@/lib/client";
@@ -204,6 +205,8 @@ export function Landing({
           </ol>
         </aside>
       </div>
+
+      <MyLessons />
 
       {/* THE PROOF STRIP. A visitor's first question is "is this real?", and the
           answer is numbers nobody typed in: the ideas in the map, the subjects

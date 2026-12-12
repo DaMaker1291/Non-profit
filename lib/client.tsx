@@ -14,6 +14,7 @@ import {
 import { LANGS, isRtl, langMeta, translator } from "./i18n";
 import { clearKioskSession } from "./kiosk-session";
 import { clearOfflineLearner } from "./offline-pack";
+import { clearStoredLessons } from "./lesson-store";
 import { RECORDED_EVENT } from "./recorded-work";
 
 // ── Identity on this device ─────────────────────────────────────────────────
@@ -263,6 +264,10 @@ export async function signIn(email: string, password: string): Promise<AccountSe
 }
 
 export async function signOut(): Promise<void> {
+  // A SAVED LESSON BELONGS TO THE LEARNER WHO SAVED IT. The durable store is
+  // separate from localStorage, so the hand-back below has to clear it too.
+  const previous = loadLocalProfileId();
+  if (previous) void clearStoredLessons(previous).catch(() => { /* store already gone */ });
   // A HAND-BACK MUST WORK WITH NO NETWORK. The logout call is best-effort:
   // the local identity, packs and drafts are forgotten even when the server
   // cannot be reached. `markSignedOut` is what stops the still-valid server

@@ -268,6 +268,15 @@ export interface SendOptions {
  * Throws `ApiError` for a status the caller did not tolerate. An empty body
  * returns `{}` so callers never have to null-check a 200.
  */
+/** Fetch one same-origin asset as bytes. The lesson download needs the audio
+ *  files themselves, not JSON, but it still goes through the transport seam so
+ *  a server-less build can serve them its own way. */
+export async function fetchAssetBlob(path: string): Promise<Blob> {
+  const res = await fetch(buildUrl(path, undefined, "none", "GET"), { credentials: "same-origin" });
+  if (!res.ok) throw new ApiError(res.status, "asset_failed", `HTTP ${res.status}`);
+  return res.blob();
+}
+
 export async function send<T>(path: string, opts: SendOptions = {}): Promise<T> {
   const method = opts.method ?? "GET";
   const policy = opts.capability ?? capabilityFor(path, method);

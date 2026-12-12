@@ -53,6 +53,7 @@ import RecentAnswers from "@/components/recent-answers";
 import ExamCountdown from "@/components/exam-countdown";
 import Momentum from "@/components/momentum";
 import { Loading } from "@/components/states";
+import MyLessons from "@/components/my-lessons";
 import { decide, decisionContextFrom } from "@/lib/decision";
 import { ctitle } from "@/lib/content-i18n";
 import type { PathStep, ProfileState } from "@/lib/types";
@@ -229,6 +230,7 @@ export default function LearnerHome() {
           {t(hasRecordedWork(state) ? "dash.hi" : "dash.hello")}
           {p.handle ? `, ${p.handle}` : ""}
         </h1>
+      <MyLessons />
 
       {/* 1b: WHAT I OWE — before what the engine recommends.
 

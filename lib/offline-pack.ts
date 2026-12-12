@@ -8,6 +8,21 @@
 import type { FigureSpec, Question, SubjectId } from "./types";
 import type { AssessmentItem } from "./lesson-contract";
 import type { StructuredGrade } from "./structured-items";
+import type { AudioLessonFigure } from "./lesson-audio-frames";
+
+/** One spoken frame, kept as DATA so a device with no connection can draw it
+ *  and play its saved audio. `audio` is the original path; the stored Blob is
+ *  keyed by `id` in IndexedDB (see lib/lesson-store.ts). */
+export interface OfflineAudioFrame {
+  readonly id: string;
+  readonly eyebrow: string;
+  readonly caption: string;
+  readonly speech: string;
+  readonly notation?: string;
+  readonly figure: AudioLessonFigure;
+  readonly audio: string;
+  readonly bytes?: number;
+}
 
 export interface OfflinePlan {
   objective: string;
@@ -45,6 +60,11 @@ export interface OfflinePack {
    *  page's marked assessment. The authored key travels with the learner-scoped
    *  pack, because a device with no connection cannot ask the server to mark. */
   assessments?: AssessmentItem[];
+  /** Every spoken frame, with its picture and the words it says. Added by the
+   *  per-lesson download; older packs simply have none. */
+  frames?: OfflineAudioFrame[];
+  /** Sum of the stored audio files, when the server measured them. */
+  audioBytes?: number;
 }
 
 export interface OfflineAnswer {
@@ -163,6 +183,18 @@ export function clearOfflineLearner(learnerId: string | null): void {
       if (k && prefixes.some((p) => k.startsWith(p))) keys.push(k);
     }
     for (const k of keys) s.removeItem(k);
+  } catch { /* storage blocked */ }
+}
+
+/** Remove ONE lesson's pack and draft. The device-level hand-back still uses
+ *  clearOfflineLearner; this is the per-lesson delete a learner expects from a
+ *  list that names one lesson. */
+export function removeOfflinePack(learnerId: string, conceptId: string): void {
+  const s = storage();
+  if (!s) return;
+  try {
+    s.removeItem(packKey(learnerId, conceptId));
+    s.removeItem(draftKey(learnerId, conceptId));
   } catch { /* storage blocked */ }
 }
 

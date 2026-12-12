@@ -14,15 +14,17 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import OfflineAuthoredAssessment from "@/components/offline-authored-assessment";
+import LessonAudioPlayer, { type AudioPlayerFrame } from "@/components/lesson-audio-player";
+import { FigureGraphic } from "@/components/question-figure";
 import { loadLocalProfileId, loadLocalProfileSecret, signOut } from "@/lib/client";
 import { EVIDENCE_DOOR, offlinePack, offlinePackList } from "@/lib/api/client";
 import {
-  clearOfflineLearner,
   loadOfflineDraft,
   loadOfflinePack,
   localOfflinePacks,
   newOfflineSubmissionId,
   offlineEvent,
+  removeOfflinePack,
   saveOfflineDraft,
   saveOfflinePack,
   type OfflineAnswer,
@@ -33,6 +35,14 @@ import { enqueueAnswer, flushQueue, postAnswer, queueSummary, setSyncScope } fro
 import { offlineAssessmentEvent, offlinePackProgress, type OfflineMark } from "@/lib/offline-assessment";
 import type { AssessmentItem } from "@/lib/lesson-contract";
 import type { Question } from "@/lib/types";
+import { deleteStoredLesson, getStoredLesson } from "@/lib/lesson-store";
+
+function sizeText(bytes: number | null): string {
+  if (!bytes || !Number.isFinite(bytes)) return "";
+  return bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
 
 interface ListedConcept { id: string; title: string; subject: string | null; review: string; bytes?: number }
 
@@ -56,6 +66,10 @@ function OfflineStudy() {
   const [secret, setSecret] = useState<string | null>(null);
   const [conceptId, setConceptId] = useState("");
   const [pack, setPack] = useState<OfflinePack | null>(null);
+  const [audio, setAudio] = useState<Record<string, Blob> | null>(null);
+  const [savedBytes, setSavedBytes] = useState<number | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [playerFrames, setPlayerFrames] = useState<AudioPlayerFrame[]>([]);
   const [draft, setDraft] = useState<OfflineDraft | null>(null);
   const [concepts, setConcepts] = useState<ListedConcept[]>([]);
   const [online, setOnline] = useState(true);
@@ -152,20 +166,62 @@ function OfflineStudy() {
    * `/offline/study` so "Choose another lesson" reaches the picker.
    */
   useEffect(() => {
+    let alive = true;
     setConceptId(routeConcept);
+    setLoaded(false);
     if (!learnerId || !routeConcept) {
       setPack(null);
       setDraft(null);
+      setAudio(null);
+      setSavedBytes(null);
+      setLoaded(true);
       return;
     }
-    const local = loadOfflinePack(learnerId, routeConcept)
-      ?? localOfflinePacks(learnerId).find((p) => p.conceptId === routeConcept)
-      ?? null;
-    setPack(local);
-    setDraft(local ? loadOfflineDraft(learnerId, routeConcept) : null);
-    setMessage("");
-    setError("");
+    // THE DURABLE STORE FIRST: it is the only copy that holds the audio and
+    // survives the browser deciding to clear a cache. The older localStorage
+    // pack is still read, so a lesson saved before this change is not lost.
+    void (async () => {
+      const stored = await getStoredLesson(learnerId, routeConcept).catch(() => null);
+      if (!alive) return;
+      const local = stored?.pack
+        ?? loadOfflinePack(learnerId, routeConcept)
+        ?? localOfflinePacks(learnerId).find((p) => p.conceptId === routeConcept)
+        ?? null;
+      setPack(local);
+      setAudio(stored?.audio ?? null);
+      setSavedBytes(stored?.bytes ?? null);
+      setDraft(local ? loadOfflineDraft(learnerId, routeConcept) : null);
+      setMessage("");
+      setError("");
+      setLoaded(true);
+    })();
+    return () => { alive = false; };
   }, [learnerId, routeConcept]);
+
+  // Object URLs for the saved Blobs. They are revoked when the pack changes or
+  // the page closes; a frame with no Blob keeps its path and shows the player's
+  // own "audio did not load" fallback rather than a blank control.
+  useEffect(() => {
+    const frames = pack?.frames ?? [];
+    if (frames.length === 0) { setPlayerFrames([]); return; }
+    const made: string[] = [];
+    const next: AudioPlayerFrame[] = frames.map((frame) => {
+      const blob = audio?.[frame.id];
+      const url = blob ? URL.createObjectURL(blob) : frame.audio;
+      if (blob) made.push(url);
+      return {
+        id: frame.id,
+        eyebrow: frame.eyebrow,
+        caption: frame.caption,
+        speech: frame.speech,
+        notation: frame.notation,
+        audio: url,
+        figure: frame.figure,
+      };
+    });
+    setPlayerFrames(next);
+    return () => { for (const url of made) URL.revokeObjectURL(url); };
+  }, [pack, audio]);
 
   /** Switch packs from the local store, without a route fetch. A Next link to a
    *  query-string page asks the router for a payload the offline cache may not
@@ -354,6 +410,34 @@ function OfflineStudy() {
     );
   }
 
+  if (!loaded) {
+    return (
+      <main className="container narrow page" style={{ paddingTop: 40 }}>
+        <p className="lead">Opening the lesson on this phone…</p>
+      </main>
+    );
+  }
+
+  // A LESSON THAT WAS NEVER SAVED IS A SENTENCE, NOT A BLANK PAGE. Opened from
+  // a bookmark with no connection, the page says which lesson is missing and
+  // what to do on the next connection.
+  if (!pack && routeConcept && !online) {
+    return (
+      <main className="container narrow page" style={{ paddingTop: 40 }}>
+        <p className="eyebrow">Offline learning</p>
+        <h1>This lesson is not on this phone</h1>
+        <p className="lead">
+          It was not saved before the connection went. Nothing is lost. Connect to the internet,
+          open the lesson and press <b>Save lesson for offline</b>.
+        </p>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <Link href="/" className="btn ghost">← Home</Link>
+          <Link href="/offline/study" className="btn ghost">Lessons on this phone</Link>
+        </div>
+      </main>
+    );
+  }
+
   if (!pack) {
     return (
       <main className="container narrow page" style={{ paddingTop: 40 }}>
@@ -412,6 +496,11 @@ function OfflineStudy() {
           : ""}
       </p>
       <p className="small muted">{pack.review.replace(/-/g, " ")} · {pack.rights.basis} ({pack.rights.licence})</p>
+      {savedBytes ? (
+        <p className="small" data-offline-size>
+          Saved on this phone · {sizeText(savedBytes)} · {playerFrames.length} spoken frames
+        </p>
+      ) : null}
       <p className="small muted" data-pack-language={pack.language}>
         Teaching: {pack.language.toUpperCase()}
         {pack.requestedLanguage && pack.requestedLanguage !== pack.language
@@ -462,12 +551,27 @@ function OfflineStudy() {
       {message && <p className="small" role="status">{message}</p>}
       {error && <p className="small" role="alert" style={{ color: "var(--margin-red)" }}>{error}</p>}
 
+      {playerFrames.length > 0 && (
+        <section className="card" style={{ marginTop: 16 }} data-offline-audio>
+          <p className="eyebrow" style={{ margin: 0 }}>Listen · {playerFrames.length} spoken frames</p>
+          <LessonAudioPlayer frames={playerFrames} label={`Listen to ${pack.title}`} />
+          <p className="small muted" style={{ margin: "8px 0 0" }}>
+            English, computer voice. Every sound and picture is on this phone, so none of this uses data.
+          </p>
+        </section>
+      )}
+
       <section id="offline-teaching" className="card" style={{ marginTop: 16 }}>
         <p className="eyebrow">What this builds</p>
         <p><b>{pack.plan.objective}</b></p>
         <p>{pack.plan.intuition}</p>
         {pack.plan.idea.map((p, i) => <p key={i}>{p}</p>)}
-        {pack.plan.figure && <p className="small muted">{pack.plan.figure.caption}</p>}
+        {pack.plan.figure && (
+          <figure style={{ margin: "10px 0 0" }}>
+            <FigureGraphic spec={pack.plan.figure.spec} />
+            <figcaption className="small muted" style={{ marginTop: 4 }}>{pack.plan.figure.caption}</figcaption>
+          </figure>
+        )}
         {pack.plan.traps.map((t, i) => (
           <p key={i} className="small"><b>{t.move}</b> — {t.why}</p>
         ))}
@@ -496,6 +600,7 @@ function OfflineStudy() {
           return (
             <div key={q.id} className="card soft" style={{ marginBottom: 12 }} data-offline-question={q.id}>
               <p style={{ fontWeight: 650 }}>{qi + 1}. {q.prompt}</p>
+              {q.figure && <div style={{ margin: "6px 0" }}><FigureGraphic spec={q.figure} /></div>}
               <div style={{ display: "grid", gap: 6 }}>
                 {q.choices.map((c, i) => (
                   <button
@@ -581,10 +686,19 @@ function OfflineStudy() {
         <button
           className="btn ghost small"
           onClick={() => {
-            clearOfflineLearner(learnerId);
+            // THIS LESSON ONLY. The old control said "this lesson" while
+            // clearing every pack the learner had; a delete must remove what it
+            // names.
+            if (learnerId) {
+              removeOfflinePack(learnerId, pack.conceptId);
+              void deleteStoredLesson(learnerId, pack.conceptId).catch(() => { /* already gone */ });
+            }
             setPack(null);
+            setAudio(null);
+            setSavedBytes(null);
             setDraft(null);
-            setMessage("This learner's downloaded packs and drafts were removed from this device.");
+            setMessage("This lesson was removed from this device.");
+            window.dispatchEvent(new Event("openmind:lesson-saved"));
           }}
         >Remove this lesson from this device</button>
         {/* A SHARED HANDSET MUST BE HANDED BACK EVEN WITH NO NETWORK. The

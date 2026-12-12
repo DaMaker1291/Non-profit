@@ -26,7 +26,7 @@
 // learner's own record — this file only carries the question and the answer.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { ApiError, buildUrl, capabilityFor, postAnswer, probe, send, type Probe, type Query } from "./transport";
+import { ApiError, buildUrl, capabilityFor, fetchAssetBlob, postAnswer, probe, send, type Probe, type Query } from "./transport";
 import { announceRecorded } from "../recorded-work";
 import { newSubmissionId } from "../sync-queue";
 import { ensureSecret, rememberOnDevice, writeProfileId, writeSecret } from "./identity";
@@ -1259,6 +1259,24 @@ export function offlinePackList(id: string, secret: string | null): Promise<Offl
 
 export function offlinePack(id: string, secret: string | null, concept: string): Promise<Record<string, unknown>> {
   return send<Record<string, unknown>>("/api/offline-pack", { query: { concept, id, secret: secret ?? undefined } });
+}
+
+/** The exact data cost of one lesson: pack JSON plus its checked-in audio. */
+export interface OfflineLessonMeta {
+  conceptId: string;
+  jsonBytes: number;
+  audioBytes: number;
+  totalBytes: number;
+  frames: { id: string; bytes: number }[];
+}
+
+export function offlinePackMeta(id: string, secret: string | null, concept: string): Promise<OfflineLessonMeta> {
+  return send<OfflineLessonMeta>("/api/offline-pack", { query: { meta: "1", concept, id, secret: secret ?? undefined } });
+}
+
+/** One saved lesson's audio file, fetched through the transport seam. */
+export function lessonAudioBlob(path: string): Promise<Blob> {
+  return fetchAssetBlob(path);
 }
 
 /** ONE member's evidence in detail — the "what can this student demonstrate?"

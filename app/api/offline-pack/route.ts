@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { authorisedProfile } from "@/lib/server/auth";
 import { newId } from "@/lib/server/store";
 import { getConcept } from "@/lib/genome";
@@ -8,6 +10,7 @@ import { planFor, teachingLanguages } from "@/lib/lesson-plans";
 import { languageProfile } from "@/lib/language-profile";
 import { AUTHORED_LESSONS, authoredLessonFor } from "@/lib/lessons/authored";
 import { offlineAssessmentItems } from "@/lib/offline-assessment";
+import { audioFramesFor } from "@/lib/lesson-audio-frames";
 import type { OfflinePack } from "@/lib/offline-pack";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +40,13 @@ const OFFLINE_IDS: readonly string[] = Array.from(new Set([
 ]));
 
 type Me = NonNullable<Awaited<ReturnType<typeof authorisedProfile>>>;
+
+/** Bytes of a checked-in audio file. A missing file is 0 here: the download
+ *  then fails at that frame with its own message, and the size shown is never
+ *  inflated by a guess. */
+function audioBytes(path: string): number {
+  try { return statSync(join(process.cwd(), "public", path)).size; } catch { return 0; }
+}
 
 /** A compact offline plan from the authored contract. It is deliberately a
  *  translation of the same fields the printed sheet uses, not a new summary. */
@@ -110,6 +120,21 @@ function buildPack(me: Me, conceptId: string): OfflinePack | null {
   };
 
   const assessments = authored ? offlineAssessmentItems(authored) : [];
+  // EVERY SPOKEN FRAME, WITH ITS PICTURE AND ITS WORDS. The audio itself is
+  // fetched separately by the download control and kept as a Blob; this is the
+  // manifest the reader needs to draw the frame before any file is played.
+  const frames = authored
+    ? audioFramesFor(authored, planFor(conceptId)?.figure ?? null).map((frame) => ({
+        id: frame.id,
+        eyebrow: frame.eyebrow,
+        caption: frame.caption,
+        speech: frame.speech,
+        notation: frame.notation,
+        figure: frame.figure,
+        audio: frame.audio,
+        bytes: audioBytes(frame.audio),
+      }))
+    : [];
   const concept = getConcept(conceptId);
   const questions = [0, 1, 2]
     .map((i) => generateQuestion(conceptId, `offline:${me.profile.id}:${conceptId}:${i}`))
@@ -136,6 +161,8 @@ function buildPack(me: Me, conceptId: string): OfflinePack | null {
     plan,
     questions,
     assessments,
+    frames,
+    audioBytes: frames.reduce((sum, frame) => sum + (frame.bytes ?? 0), 0),
   };
 }
 
@@ -180,5 +207,21 @@ export async function GET(req: Request): Promise<NextResponse> {
     }
     return NextResponse.json({ error: "no complete lesson" }, { status: 404 });
   }
-  return NextResponse.json(pack);
+
+  // THE SIZE BEFORE THE DOWNLOAD. JSON bytes plus the measured audio files; the
+  // control prints this exact figure before a learner spends data.
+  if (url.searchParams.get("meta") === "1") {
+    const audio = (pack.frames ?? []).reduce((sum, frame) => sum + (frame.bytes ?? 0), 0);
+    const json = Buffer.byteLength(JSON.stringify(pack), "utf8");
+    return NextResponse.json({
+      conceptId,
+      jsonBytes: json,
+      audioBytes: audio,
+      totalBytes: json + audio,
+      frames: (pack.frames ?? []).map((frame) => ({ id: frame.id, bytes: frame.bytes ?? 0 })),
+    }, { headers: { "Cache-Control": "no-store" } });
+  }
+
+  // The pack carries the answer key: it must never sit in a shared HTTP cache.
+  return NextResponse.json(pack, { headers: { "Cache-Control": "no-store" } });
 }

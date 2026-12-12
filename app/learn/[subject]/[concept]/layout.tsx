@@ -8,6 +8,7 @@
 // carries the frame-by-frame teaching, printed words and progress.
 import type { ReactNode } from "react";
 import QuickListen from "@/components/quick-listen";
+import LessonDownload from "@/components/lesson-download";
 import { LessonResourceSet } from "@/components/lesson-resource-set";
 import { getConcept } from "@/lib/genome";
 import { authoredLessonFor } from "@/lib/lessons/authored";
@@ -39,6 +40,9 @@ export default async function ConceptLayout({
           <QuickListen src={first} />
         </div>
       ) : null}
+      <div className="container" style={{ paddingTop: first ? 0 : 18 }}>
+        <LessonDownload subject={subject} conceptId={concept} title={known?.title ?? concept} />
+      </div>
       {children}
       <div className="page-shell" style={{ maxWidth: 900, paddingTop: 0 }}>
         <LessonResourceSet conceptId={concept} surface="learn" />
