@@ -204,7 +204,7 @@
     if (!window.OpenMindEvidence || !lesson || repairMode || (state && state.preSkipped)) return "";
     var pre = window.OpenMindEvidence.preFor(lesson.id);
     var started = window.OpenMindEvidence.lessonStarted(lesson.id, STORAGE_KEY);
-    var start = '<button type="button" class="btn" data-action="skip-pre">' + esc(T("lesson.preSkip")) + '</button>';
+    var start = '<button type="button" class="btn secondary" data-action="skip-pre">' + esc(T("lesson.preSkip")) + '</button>';
     if (pre) {
       return '<div class="card soft evidence-callout"><p class="eyebrow">' + esc(T("lesson.evidenceBefore")) + '</p>' +
         '<p>' + esc(T("lesson.evidencePre")) + '</p>' +
@@ -969,7 +969,14 @@
     if (current.lead) html += leadHtml(current.lead, stepPicture(step));
     html += '<div class="card">';
     if (current.text) html += '<p class="lesson-idea">' + math(current.text) + "</p>";
-    if (page === 0) html += figureHtml(step.figure);
+    var drawn = stepPicture(step);
+    if (page === 0 && step.figure) html += figureHtml(step.figure);
+    else if (page === 0 && !drawn) html += '<div class="prompt-row">' + pictureHtml("read") + "</div>";
+    // EVERY TEACHING SCREEN CARRIES A DRAWING. The figure and the drawn action
+    // were on the first page only, so pages two onward were words alone — the
+    // play-through walk counted 38 of them, and a learner who cannot read well
+    // had nothing to look at on most of the lesson.
+    else html += '<div class="prompt-row">' + pictureHtml(drawn || "read") + "</div>";
     html += "</div>";
     html += '<div class="actions"><button type="button" class="btn" data-action="next">' +
       esc(page < pages.length - 1 ? T("lesson.continue") : nextLabel(step)) + "</button></div>";
@@ -995,6 +1002,9 @@
       html += '<ol class="steps" start="' + (current.n || 1) + '"><li>' + math(current.text || "") +
         (current.why ? '<span class="why">' + math(T("lesson.why") + current.why) + "</span>" : "") + "</li></ol>";
     }
+    // A worked page that carries no numbered move still shows the action it
+    // asks for, so no page of the lesson is words alone.
+    if (!current.text && !current.why) html += '<div class="prompt-row">' + pictureHtml(stepPicture(step) || "write") + "</div>";
     if (current.answer) html += '<p class="answer-line">' + esc(T("lesson.answer")) + " " + math(current.answer) + "</p>";
     html += "</div>";
     html += '<div class="actions"><button type="button" class="btn" data-action="next">' +
@@ -1318,7 +1328,6 @@
     var html = '<p class="eyebrow">' + esc(step.eyebrow) + "</p>" +
       '<h2 id="step-title" tabindex="-1">' + esc(step.title) + "</h2>" +
       leadHtml(step.intro, stepPicture(step)) +
-      '<p class="small muted">' + esc(T("lesson.masteryRule")) + esc(rule.evidence || (needed + " of " + qs.length + " correct, no hints.")) + "</p>" +
       (state.gate.repeat ? '<p class="small muted">' + esc(T("lesson.repeatSet")) + "</p>" : "") +
       dots(qs, state.gate.answers, i) +
       '<div class="card">' + questionView(q, {
@@ -1328,7 +1337,10 @@
         showHint: false,
         hideResult: true
       }) + "</div>";
-    html += '<div class="actions"><button type="button" class="btn" id="gate-next" data-action="gate-next"' + (picked ? "" : " disabled") + ">" +
+    // The rule is guidance, not the question: under the item it cannot push
+    // the question the learner must read below the fold of a phone.
+    html += '<p class="small muted">' + esc(T("lesson.masteryRule")) + esc(rule.evidence || (needed + " of " + qs.length + " correct, no hints.")) + "</p>" +
+      '<div class="actions"><button type="button" class="btn" id="gate-next" data-action="gate-next"' + (picked ? "" : " disabled") + ">" +
       (i + 1 === qs.length ? esc(T("lesson.finishExit")) : esc(T("lesson.nextQuestion"))) + "</button></div>";
     if (!picked) html += '<p class="small muted">' + esc(T("lesson.chooseOne")) + '</p>';
     return html;
@@ -1532,7 +1544,11 @@
     if (progressBar) progressBar.setAttribute("aria-valuenow", String(percent));
 
     var html = "";
-    if (step.id === "start-check" && !repairMode) html += evidenceCard();
+    // THE OPTIONAL TEST SITS BELOW THE FIRST QUESTIONS, NOT ABOVE THEM. The
+    // callout was 400px of text before the lesson's own question, so at 360px
+    // the first question began at 877px and a learner had to scroll past an
+    // optional test to find what the screen was actually asking.
+    var callout = (step.id === "start-check" && !repairMode) ? evidenceCard() : "";
     if (repairMode) html += repairBanner();
     // The saved-place note comes AFTER the step, not above it: the learner
     // came here to read, and the reset is the second action.
@@ -1553,6 +1569,7 @@
     else if (step.type === "mastery_gate") html += renderMastery(step);
     else if (step.type === "slow") html += renderSlow();
     else html += '<p>' + esc(T("lesson.unknownStep")) + '</p>';
+    html += callout;
     html += resumeNote;
 
     app.innerHTML = html;

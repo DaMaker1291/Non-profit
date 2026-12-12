@@ -280,6 +280,25 @@ function solveChoice(prompt, options) {
   m = p.match(/^what does (\d+)\s*\/\s*(\d+) mean\?/i);
   if (m) return pickText(options, (t) => t.includes(`${m[1]} pieces`) && /whole/i.test(t)) || pickText(options, (t) => t.includes(`${m[1]} pieces`)) || null;
 
+  // Two cuts on one bar, in the shorter wording the lesson now uses: “Cut a bar
+  // into 4 and another into 8. Take one piece from each. Which is bigger?”
+  m = p.match(/cut a bar into (\d+)[\s\S]*?another into (\d+)/i);
+  if (m && /which (?:is )?bigger/i.test(p)) {
+    const cuts = [toNumber(m[1]), toNumber(m[2])];
+    const fewer = Math.min(...cuts);
+    return pickText(options, (t) => t.includes(`cut into ${fewer}`)) || null;
+  }
+
+  // “One bar: 4 pieces, you take 3. Another: 8 pieces, you take 6. Who has more?”
+  m = p.match(/one bar:\s*(\d+) pieces,? you take (\d+)[\s\S]*?another:\s*(\d+) pieces,? you take (\d+)/i);
+  if (m && /who has more/i.test(p)) {
+    const a = { n: toNumber(m[2]), d: toNumber(m[1]) };
+    const b = { n: toNumber(m[4]), d: toNumber(m[3]) };
+    if (same(valueOf(a), valueOf(b))) return pickText(options, (t) => /same amount/i.test(t)) || null;
+    const want = valueOf(a) > valueOf(b) ? a : b;
+    return options.find((o) => { const f = fraction(o.text); return f && f.n === want.n && f.d === want.d; }) || null;
+  }
+
   if (/which piece is bigger/i.test(p) && /cut into (\d+) equal pieces[\s\S]*cut into (\d+) equal pieces/i.test(p)) {
     const cuts = [...p.matchAll(/cut into (\d+) equal pieces/gi)].map((x) => toNumber(x[1]));
     const smaller = Math.min(...cuts);

@@ -26,7 +26,7 @@ import path from "node:path";
 const BASE = process.env.SCHOOL_BASE ?? "http://127.0.0.1:8099/school/";
 const SHOTS = "screenshots/design/school-format";
 const REPORT = "/tmp/school-format-audit.json";
-const WIDTHS = [375, 768, 1280];
+const WIDTHS = [320, 375, 430, 768, 1024, 1440];
 
 const MEASURE = `(() => {
   const vw = window.innerWidth;
@@ -67,16 +67,40 @@ const MEASURE = `(() => {
   out.measure = prose.map((el) => ({ sel: label(el), chars: charsPerLine(el), width: Math.round(el.clientWidth), text: (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 50) }))
     .sort((a, b) => b.chars - a.chars).slice(0, 8);
 
+  // TEXT A PERSON MUST READ, AND HOW SMALL IT IS. Any run of twelve characters
+  // or more below 14px is a fault at every width; below 13px is a fault
+  // anywhere. The teaching itself (a claim, a step, an option, a question) must
+  // reach 16px, because a 14-year-old on a 360px phone reads it at arm's length.
+  const TEACHING = ".lesson-idea, .lead, ol.steps li, .question-prompt, .option-text, figcaption, .feedback p, .hint-box p, .answer-line";
+  // A PRINT SHEET IS MEASURED AS PRINT. The progress and answer-key pages are
+  // A4 proofs set in points, and their on-screen 9pt is the sheet's own size,
+  // not a reading screen's. Exempting them here is what lets the type rule be
+  // strict everywhere a learner or teacher actually reads.
+  const PRINT_SURFACE = ".progress-sheet, .answer-sheet, .answer-key-sheet, .print-sheet, .worksheet-sheet";
   out.small = scope.filter((el) => {
     if (el.children.length > 0) return false;
+    if (el.closest(PRINT_SURFACE)) return false;
     const st = cs(el);
     const size = parseFloat(st.fontSize);
-    return size > 0 && size < 16 && (el.textContent || "").trim().length > 12;
-  }).slice(0, 10).map((el) => ({ sel: label(el), px: +parseFloat(cs(el).fontSize).toFixed(1), text: (el.textContent || "").trim().slice(0, 40) }));
+    return size > 0 && size < 16 && (el.textContent || "").trim().length >= 12;
+  }).slice(0, 12).map((el) => ({
+    sel: label(el), px: +parseFloat(cs(el).fontSize).toFixed(1),
+    teaching: !!el.closest(TEACHING),
+    text: (el.textContent || "").trim().slice(0, 40),
+  }));
 
-  const ratios = scope.filter((el) => shown(el) && (el.textContent || "").trim().length > 40 && el.children.length === 0)
-    .map((el) => { const st = cs(el); const size = parseFloat(st.fontSize); const lh = st.lineHeight === "normal" ? size * 1.2 : parseFloat(st.lineHeight); return +((lh / size) || 0).toFixed(2); });
-  out.minLineRatio = ratios.length ? Math.min(...ratios) : null;
+  // LEADING IS A BODY-TEXT RULE. A display heading set at 1.15 is a typographic
+  // choice, not a defect; a paragraph a learner reads for a minute is.
+  const ratios = scope.filter((el) => shown(el) && (el.textContent || "").trim().length > 40 && el.children.length === 0
+      && !/^(H1|H2|H3|H4|BUTTON|A|STRONG|B|SUMMARY|TH)$/.test(el.tagName))
+    .map((el) => {
+      const st = cs(el); const size = parseFloat(st.fontSize);
+      const lh = st.lineHeight === "normal" ? size * 1.2 : parseFloat(st.lineHeight);
+      return { ratio: +((lh / size) || 0).toFixed(2), sel: label(el), text: (el.textContent || "").trim().slice(0, 40) };
+    })
+    .sort((a, b) => a.ratio - b.ratio);
+  out.minLineRatio = ratios.length ? ratios[0].ratio : null;
+  out.tightLines = ratios.filter((x) => x.ratio < 1.4).slice(0, 6);
 
   out.targets = scope.filter((el) => /^(a|button|select|input|textarea)$/.test(el.tagName))
     .map((el) => { const r = el.getBoundingClientRect(); return { sel: label(el), w: Math.round(r.width), h: Math.round(r.height), text: (el.textContent || "").trim().slice(0, 24) }; })
@@ -142,16 +166,33 @@ async function shot(name, width, height) {
   return file;
 }
 
+// A STATE IS WRITTEN ONLY ONCE THE SITE'S OWN ORIGIN IS COMMITTED. Writing it
+// straight after a navigation can land on a document that is not the site yet
+// — or on a network error page, which has no storage at all — and `localStorage`
+// then throws SecurityError, which is what failed a whole run at its first
+// lesson view. The retry is the fix: a harness race must not read as a page fault.
+async function seedState(state) {
+  const write = `localStorage.setItem(${JSON.stringify(state.key)}, ${JSON.stringify(JSON.stringify(state.value))}); return true;`;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await p.goto(BASE + "index.html");
+    if (!(await p.waitFor(`return location.protocol === "http:" && document.readyState === "complete";`, "the site's own origin", 8000))) continue;
+    try {
+      if (await p.evaluate(write)) return true;
+    } catch { /* the origin was still not committed: retry */ }
+  }
+  throw new Error(`could not write ${state.key}: the page never reached the site's own origin`);
+}
+
 async function audit(name, url, width, { before, state } = {}) {
   await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 800 });
-  if (state) {
-    await p.goto(BASE + "index.html");
-    await p.evaluate(`localStorage.setItem(${JSON.stringify(state.key)}, ${JSON.stringify(JSON.stringify(state.value))}); return true;`);
-  }
+  if (state) await seedState(state);
   await p.goto(url);
   if (state) {
     // A state written for the OTHER lesson is left alone. Re-writing after the
     // load covers a page whose own script cleared localStorage.
+    if (!(await p.waitFor(`return location.protocol === "http:";`, "the lesson's own origin", 8000))) {
+      throw new Error(`could not seed ${state.key} on ${url}: the page never reached the site's own origin`);
+    }
     await p.evaluate(`localStorage.setItem(${JSON.stringify(state.key)}, ${JSON.stringify(JSON.stringify(state.value))}); return true;`);
     await p.goto(url);
   }
@@ -167,14 +208,25 @@ async function audit(name, url, width, { before, state } = {}) {
   if (m.doc > m.view) faults.push(`SIDEWAYS ${m.doc}>${m.view}`);
   if (m.outside.length) faults.push(`OUTSIDE ${m.outside.map((o) => o.sel + "@" + o.right).join(", ")}`);
   if (m.overflow.length) faults.push(`OVERFLOW ${m.overflow.map((o) => o.sel + "+" + o.by).join(", ")}`);
-  const wide = m.measure.filter((x) => x.chars > 72);
+  // A LINE OF PROSE IS READABLE BETWEEN 45 AND 75 CHARACTERS. The bar is 76, so
+  // a line one character over the range is caught and a line at the top of it is
+  // not: this was 72, which failed the placement page at 74 — inside the range.
+  const wide = m.measure.filter((x) => x.chars > 76);
   if (wide.length) faults.push(`MEASURE ${wide.map((x) => x.sel + ":" + x.chars + "ch").join(", ")}`);
+  // REAL FAULTS ONLY. Every rule below names what it caught and where, and the
+  // run exits non-zero when any view carries one. The old run said "153 of 153
+  // views with at least one fault" because a 13px label counted the same as a
+  // sideways scroll; a gate nobody can pass is a gate nobody reads.
   const tiny = m.small.filter((x) => x.px < 14);
-  if (tiny.length) faults.push(`TINY ${tiny.map((x) => x.sel + ":" + x.px).join(", ")}`);
+  const tiniest = m.small.filter((x) => x.px < 13);
+  const teachingTiny = m.small.filter((x) => x.teaching && x.px < 16);
+  if (tiny.length) faults.push(`TINY ${tiny.map((x) => x.sel + ":" + x.px + 'px "' + x.text + '"').join(" | ")}`);
+  if (tiniest.length) faults.push(`TINY-UNDER-13 ${tiniest.map((x) => x.sel + ":" + x.px).join(", ")}`);
+  if (teachingTiny.length) faults.push(`TEACHING-UNDER-16 ${teachingTiny.map((x) => x.sel + ":" + x.px).join(", ")}`);
   if (m.targets.length) faults.push(`TARGET ${m.targets.map((t) => t.sel + ":" + t.w + "x" + t.h).join(", ")}`);
   if (m.overlaps.length) faults.push(`OVERLAP ${m.overlaps.map((o) => o.a + "/" + o.b).join(", ")}`);
   if (m.fracOverflow.length) faults.push(`FRAC ${m.fracOverflow.map((o) => o.text + "+" + o.over + "px").join(", ")}`);
-  if (m.minLineRatio !== null && m.minLineRatio < 1.4) faults.push(`LEADING ${m.minLineRatio}`);
+  if (m.minLineRatio !== null && m.minLineRatio < 1.4) faults.push(`LEADING ${m.minLineRatio} (${m.tightLines.map((x) => x.sel + ' "' + x.text + '"').join(" | ")})`);
   findings.push({ name, width, faults, gaps: m.gaps, doc: m.doc, view: m.view, measure: m.measure.slice(0, 3) });
   return row;
 }
@@ -289,6 +341,9 @@ try {
     for (const fault of f.faults) console.log(`   · ${fault}`);
   }
   console.log(`\n${findings.length} views measured, ${dirty} with at least one fault. Report: ${REPORT}`);
+  // A FAULT IS A FAULT: the audit fails the build now, instead of printing a
+  // number nobody acts on.
+  if (dirty) process.exitCode = 1;
 } catch (error) {
   console.error(`\n✗ ${error.message}`);
   process.exitCode = 1;

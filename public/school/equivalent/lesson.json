@@ -144,7 +144,7 @@
       "type": "check",
       "title": "Before we start",
       "eyebrow": "Two questions, not a test",
-      "intro": "These questions check that you can compare fractions with different bottoms. If one is not secure, you get a short repair first.",
+      "intro": "Two questions compare fractions with different bottoms. A wrong answer starts a short repair.",
       "passMark": 2,
       "onFail": "repair",
       "questions": [
@@ -237,7 +237,7 @@
       "type": "check",
       "title": "Check the repair",
       "eyebrow": "Two quick checks",
-      "intro": "Choose the fraction that keeps the same amount. If both are right, you can start the lesson.",
+      "intro": "Choose the fraction with the same amount. Both right, and the lesson starts.",
       "passMark": 2,
       "onFail": "repair",
       "isRepairCheck": true,
@@ -588,7 +588,7 @@
           "kind": "choice",
           "concept": "equivalent",
           "skill": "equivalent-names",
-          "prompt": "Two bars are the same size. The first is cut into 3 equal pieces and you take 2. The second is cut into 6 equal pieces and you take 4. Who has more?",
+          "prompt": "One bar: 3 pieces, you take 2. Another: 6 pieces, you take 4. Who has more?",
           "hint": "Write both amounts with the same piece size. 2/3 = ?/6.",
           "options": [
             {
@@ -774,7 +774,7 @@
       "type": "mastery_gate",
       "title": "Exit check",
       "eyebrow": "No hints",
-      "intro": "Six questions. You need 5 correct. This is the mastery check, so it has no hints.",
+      "intro": "Six questions. You need 5 of 6 to pass. There are no hints. A miss sends you back to the idea you missed.",
       "passMark": 0.8,
       "questions": [
         {

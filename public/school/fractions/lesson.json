@@ -253,7 +253,7 @@
       "type": "check",
       "title": "Before we start",
       "eyebrow": "Two questions, not a test",
-      "intro": "These two questions check the ideas this lesson builds on. If one is not sure, you will get a short repair first. That is the lesson doing its job, not a failure.",
+      "intro": "Two questions check the ideas you need. A wrong answer starts a short repair.",
       "passMark": 2,
       "onFail": "repair",
       "questions": [
@@ -297,7 +297,7 @@
           "kind": "choice",
           "concept": "fractions",
           "skill": "read-parts",
-          "prompt": "Two bars are the same size. One is cut into 4 equal pieces. The other is cut into 8 equal pieces. You take one piece from each bar. Which piece is bigger?",
+          "prompt": "Cut a bar into 4 and another into 8. Take one piece from each. Which is bigger?",
           "hint": "Draw two bars of the same length. Cut one into 4 parts. Cut the other into 8 parts. Look at one part from each.",
           "options": [
             {
@@ -366,7 +366,7 @@
       "type": "check",
       "title": "Check the repair",
       "eyebrow": "Two quick questions",
-      "intro": "Both answers need to be right before the main lesson. If one is wrong, read the repair again.",
+      "intro": "Both answers must be right to start. If one is wrong, read the repair again.",
       "passMark": 2,
       "onFail": "repair",
       "isRepairCheck": true,
@@ -684,7 +684,7 @@
           "kind": "choice",
           "concept": "fractions",
           "skill": "equivalent",
-          "prompt": "Two bars are the same size. The first is cut into 4 equal pieces and you take 3. The second is cut into 8 equal pieces and you take 6. Who has more?",
+          "prompt": "One bar: 4 pieces, you take 3. Another: 8 pieces, you take 6. Who has more?",
           "hint": "Write both amounts with the same piece size. 3/4 = ?/8.",
           "options": [
             {
@@ -1046,7 +1046,7 @@
       "type": "mastery_gate",
       "title": "Exit check",
       "eyebrow": "No hints",
-      "intro": "Six questions. You need 5 correct out of 6 to pass. There are no hints here. If you do not pass, the lesson sends you back. It shows the idea you missed.",
+      "intro": "Six questions. You need 5 of 6 to pass. There are no hints. A miss sends you back to the idea you missed.",
       "passMark": 0.8,
       "questions": [
         {
