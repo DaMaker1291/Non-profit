@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+// ─────────────────────────────────────────────────────────────────────────────
+// THE AUDIO-FIRST LESSONS, CHECKED AS A LEARNER MEETS THEM.
+//
+// Five subjects now have audio: maths, chemistry, physics, biology and computing. This
+// is the gate the request asks for, and it is deliberately about the FRAMES,
+// not about a script having run:
+//   • every concept in those subjects has an authored lesson and a diagram,
+//   • every frame has at most two sentences, a picture and its own audio file,
+//   • every audio file exists in public/ (so it is in the build) and is not
+//     empty,
+//   • every lesson's audio is under 2.5 MB at 32 kbps mono,
+//   • the spoken text says the meaning, never the symbols or a filename,
+//   • the chemistry placement check is six spoken questions and can be skipped,
+//   • each subject has its own spoken marked-check instructions,
+//   • the player offers play, play all, pause, next, back and a progress line,
+//     starts only on a tap, and falls back to text plus device speech,
+//   • each subject's first lesson comes from the course, and the route is
+//     cached for offline use.
+//
+// It reads the REAL compiled frames (lib/lesson-audio-frames.ts), so a change
+// to the frame builder cannot pass by leaving this list behind.
+//
+// Run: node scripts/lesson-audio-check.mjs
+// ─────────────────────────────────────────────────────────────────────────────
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { compileEngines } from "./compile-engines.mjs";
+
+const require = createRequire(import.meta.url);
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+compileEngines();
+
+const CFG = require("../.verify/lesson-audio-config.js");
+const N = require("../.verify/lesson-audio.js");
+const F = require("../.verify/lesson-audio-frames.js");
+const C = require("../.verify/chemistry-placement.js");
+const P = require("../.verify/lesson-plans.js");
+const A = require("../.verify/lessons/authored/index.js");
+const G = require("../.verify/genome.js");
+
+const CONFIG = CFG.LESSON_AUDIO_CONFIG;
+const SUBJECTS = CFG.AUDIO_SUBJECTS;
+let passed = 0;
+const failures = [];
+function ok(condition, label) {
+  if (condition) passed += 1;
+  else failures.push(label);
+}
+
+/** A public path is in the build when the file is in public/. Next serves that
+ *  directory at the site root, so this is the file a phone downloads. */
+function publicFile(urlPath) {
+  return join(ROOT, "public", urlPath.replace(/^\//, ""));
+}
+
+// ── 1. The spoken text says the meaning, not the symbols ─────────────────────
+const SPEECH_CASES = [
+  ["2e⁻", "two electrons"],
+  ["H₂O", "H two O"],
+  ["CO₂", "C O two"],
+  ["5 − 3", "minus"],
+  ["2H2 + O2 → 2H2O", "gives"],
+  ["Mg²⁺", "magnesium two plus"],
+  ["NaCl", "sodium chlorine"],
+  ["See lib/questions.ts for the answer.", "See for the answer"],
+];
+for (const [input, expected] of SPEECH_CASES) {
+  const spoken = N.spokenText(input);
+  ok(spoken.includes(expected), `speech: "${input}" says "${expected}" (got "${spoken}")`);
+}
+ok(!/⁻|₂|→|₃/.test(N.spokenText("2e⁻ H₂O CO₂ →")), "speech: no symbol survives into the voice");
+ok(!/questions\.ts|\.ts\b/.test(N.spokenText("See lib/questions.ts and src/app.tsx")), "speech: a file name or path is never read");
+ok(!/```|`/.test(N.spokenText("`const x = 1` and ```py\nprint(1)\n```")), "speech: code is never read");
+ok(N.sentenceCount("One. Two.") === 2 && N.sentenceCount("2.6. The answer") === 1, "speech: a decimal does not end a sentence");
+ok(F.shortCaption("One short sentence. Two short sentences. Three sentences are too many.", 30).split(".").length <= 3, "speech: a frame caption is trimmed to two sentences");
+
+// ── 2. Every subject, every lesson, every frame ─────────────────────────────
+let totalFrames = 0;
+let totalLessons = 0;
+const sizes = [];
+
+for (const subject of SUBJECTS) {
+  const concepts = G.CONCEPTS.filter((c) => c.subject === subject);
+  ok(concepts.length > 0, `${subject}: the genome has concepts`);
+  for (const concept of concepts) {
+    totalLessons += 1;
+    const lesson = A.AUTHORED_BY_CONCEPT[concept.id];
+    const plan = P.planFor(concept.id);
+    ok(Boolean(lesson), `${subject}/${concept.id}: an authored lesson exists`);
+    if (!lesson) continue;
+    const figure = F.audioFigureFor(lesson, plan?.figure ?? null);
+    ok(Boolean(figure?.spec), `${subject}/${concept.id}: the lesson has a diagram for every frame`);
+    if (!figure) continue;
+
+    const frames = F.audioFramesFor(lesson, figure);
+    totalFrames += frames.length;
+    ok(frames.length >= 12, `${subject}/${concept.id}: the audio lesson is a sequence (${frames.length} frames)`);
+    ok(frames.length <= 24, `${subject}/${concept.id}: the audio lesson is paced (${frames.length} frames)`);
+
+    let bytes = 0;
+    for (const frame of frames) {
+      const where = `${subject}/${concept.id}/${frame.id}`;
+      ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+      ok(N.wordCount(frame.caption) <= CONFIG.maxWords + 8, `${where}: the caption is short (${N.wordCount(frame.caption)} words)`);
+      ok(Boolean(frame.figure?.spec?.kind), `${where}: has a picture or diagram`);
+      ok(frame.audio.startsWith(`${CFG.audioRoot(subject)}/`), `${where}: audio is a checked-in public file`);
+      const file = publicFile(frame.audio);
+      ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+      if (existsSync(file)) {
+        const size = statSync(file).size;
+        bytes += size;
+        ok(size > 0, `${where}: audio is not empty`);
+      }
+      ok(frame.speech.length > 0, `${where}: has spoken text`);
+      ok(!/⁻|₂|→/.test(frame.speech), `${where}: the voice reads meaning, not symbols`);
+      if (frame.readNotation === false && frame.notation) {
+        // A code listing is shown, never read. The whole listing is the probe:
+        // if the voice contains all of it, the listing was spoken. (The caption
+        // may quote one value from the code; that is teaching, not a listing.)
+        ok(!frame.speech.includes(frame.notation), `${where}: code is shown, not read aloud`);
+      }
+    }
+    ok(bytes > 0, `${subject}/${concept.id}: audio bytes measured`);
+    ok(bytes <= CONFIG.maxLessonBytes, `${subject}/${concept.id}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
+    sizes.push({ subject, concept: concept.id, frames: frames.length, bytes });
+  }
+}
+ok(totalLessons === 136, `the five audio subjects have their full authored set (${totalLessons} lessons)`);
+ok(totalFrames >= totalLessons * 12, `the audio-first route is complete (${totalFrames} frames)`);
+
+// ── 3. The placement check and each subject's spoken instructions ───────────
+ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);
+for (const question of C.CHEMISTRY_PLACEMENT) {
+  ok(question.options.length >= 2, `placement ${question.id}: has options`);
+  ok(question.answer >= 0 && question.answer < question.options.length, `placement ${question.id}: the key is one of the options`);
+  const file = publicFile(question.audio);
+  ok(existsSync(file), `placement ${question.id}: the question is spoken (${question.audio})`);
+}
+const sampleCourse = ["atoms-elements", "electron-shells", "ionic-bonding", "moles-calcs"];
+ok(C.placementStart(0, sampleCourse) === "atoms-elements", "placement: a low score starts at the course opening");
+ok(C.placementStart(6, sampleCourse) === "moles-calcs", "placement: a high score moves the start forward");
+ok(C.placementStart(6, ["atoms-elements"]) === null, "placement: a start outside the course is refused");
+
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject));
+  ok(existsSync(audioFile), `${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject)})`);
+  const spoken = CFG.markedCheckInstructions(subject);
+  ok(spoken.includes(subject), `${subject}: its instructions name the subject`);
+  ok(N.spokenText(spoken).length > 0, `${subject}: the instructions have spoken text`);
+}
+
+// ── 4. The player and the routes, in the source that ships them ─────────────
+const player = readFileSync(join(ROOT, "components", "lesson-audio-player.tsx"), "utf8");
+const subjectLesson = readFileSync(join(ROOT, "components", "subject-lesson.tsx"), "utf8");
+const checkInstructions = readFileSync(join(ROOT, "components", "subject-check-instructions.tsx"), "utf8");
+const startCard = readFileSync(join(ROOT, "components", "subject-start.tsx"), "utf8");
+const conceptPage = readFileSync(join(ROOT, "app", "learn", "[subject]", "[concept]", "page.tsx"), "utf8");
+const subjectPage = readFileSync(join(ROOT, "app", "learn", "[subject]", "page.tsx"), "utf8");
+const sw = readFileSync(join(ROOT, "public", "sw.js"), "utf8");
+
+for (const label of ["Play all", "Pause", "Back", "Next", "audio-progress", "audio-caption", "onError"]) {
+  ok(player.includes(label), `player: offers ${label}`);
+}
+ok(!/autoPlay/.test(player), "player: audio starts only when the learner taps play");
+ok(player.includes("SpeakButton"), "player: a missing file falls back to the text and device read-aloud");
+ok(player.includes("did not load"), "player: a missing file says so instead of showing a broken player");
+ok(subjectLesson.includes("audioFramesFor") && subjectLesson.includes("LessonAudioPlayer"), "the shared lesson component renders the shared player");
+ok(subjectLesson.includes("markedCheckAudio") && subjectLesson.includes("markedCheckInstructions"), "the lesson speaks the marked-check instructions for its own subject");
+ok(checkInstructions.includes("markedCheckAudio") && checkInstructions.includes("type AudioSubject"), "the practice view speaks the instructions for its subject");
+ok(startCard.includes("AudioSubject") && startCard.includes("courseIds") && startCard.includes("startId"), "the entry card takes the subject and the course's start");
+ok(startCard.includes("placementScore") && startCard.includes("placementStart"), "the chemistry placement check is wired");
+ok(startCard.includes("Skip"), "the placement check can be skipped");
+ok(startCard.includes("/curriculum"), "the entry card asks for a course before the first lesson");
+ok(conceptPage.includes("SubjectLesson") && conceptPage.includes("isAudioSubject"), "the lesson route renders the audio lesson for every audio subject");
+ok(conceptPage.includes("SubjectCheckInstructions"), "the practice view speaks the check instructions");
+ok(subjectPage.includes("SubjectStart") && subjectPage.includes("isAudioSubject"), "each audio subject's route starts from the course");
+const swPlain = sw.replace(/\\\//g, "/");
+ok(swPlain.includes("/audio/(?:maths|chemistry|physics|biology|computing)/"), "offline: every subject's audio is cached by the service worker");
+ok(sw.includes("OFFLINE_LESSON") && /maths\|chemistry\|physics\|biology\|computing/.test(sw), "offline: every audio subject's lesson page is served after the first visit");
+
+// ── 5. Report the real size of every lesson ─────────────────────────────────
+console.log("Audio-first lessons, per lesson:");
+console.log("lesson                                     frames    MB");
+for (const row of sizes) {
+  console.log(`${`${row.subject}/${row.concept}`.padEnd(42)} ${String(row.frames).padStart(4)} ${(row.bytes / (1024 * 1024)).toFixed(2).padStart(7)}`);
+}
+const all = sizes.reduce((n, row) => n + row.bytes, 0);
+console.log(`\n${sizes.length} lessons, ${totalFrames} frames, ${(all / (1024 * 1024)).toFixed(2)} MB, limit ${(CONFIG.maxLessonBytes / (1024 * 1024)).toFixed(2)} MB per lesson`);
+
+console.log(`\nLesson audio: ${passed} passed, ${failures.length} failed`);
+if (failures.length > 0) {
+  for (const failure of failures.slice(0, 50)) console.error(`  ✗ ${failure}`);
+  if (failures.length > 50) console.error(`  … and ${failures.length - 50} more`);
+  process.exit(1);
+}
+console.log("✓ every frame in every audio subject has two sentences, a diagram and its own audio, in the build");

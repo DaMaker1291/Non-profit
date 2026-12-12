@@ -280,6 +280,13 @@ export const ENGINE_SOURCES = [
   // the suite asserts that a Spanish studio never falls back to English chrome.
   "lib/lesson-studio-i18n.ts",
   "lib/lesson-storyboard.ts",
+  // THE AUDIO-FIRST LESSON. The renderer and the gate must measure the SAME
+  // frames a learner hears, and the voice normaliser is asserted on the real
+  // authored chemistry text — so both compile with the lessons they describe.
+  "lib/lesson-audio-config.ts",
+  "lib/lesson-audio.ts",
+  "lib/lesson-audio-frames.ts",
+  "lib/chemistry-placement.ts",
   "lib/session.ts",
   // THE MOTIVATIONAL FOLD (lib/momentum.ts). Compiled with the engines because
   // what it claims is a FACT ABOUT THE RECORD — which days hold an answer, and

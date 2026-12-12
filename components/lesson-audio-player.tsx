@@ -1,0 +1,256 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// THE SHARED AUDIO PLAYER FOR A LESSON.
+//
+// One large play button per frame, play all, pause, next, back, and a progress
+// line. The same two sentences the voice says are printed under the picture, so
+// a deaf learner reads what a hearing learner hears, and a learner in a quiet
+// place is not asked to play anything.
+//
+// THREE PROMISES THIS COMPONENT KEEPS:
+//   1. NOTHING PLAYS BY ITSELF. There is no autoplay and no effect that starts
+//      sound; every start is a tap.
+//   2. A MISSING FILE IS NOT A BROKEN PLAYER. If the audio fails, the frame
+//      says so once and offers the device's own read-aloud on the text. The
+//      lesson is never dead because one file is missing.
+//   3. THE CONTROLS COME FIRST. On a 360 px phone the play button sits above
+//      the paragraph, so the learner does not scroll past the text to find the
+//      one thing the lesson is built around.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useEffect, useRef, useState } from "react";
+import type { FigureSpec } from "@/lib/types";
+import { speak, stopSpeaking } from "@/lib/access";
+import SpeakButton from "@/components/speak-button";
+import MathText from "@/components/math-text";
+import { FigureGraphic } from "@/components/question-figure";
+import { LessonFigure } from "@/components/lesson-figure";
+import type { AudioLessonFigure } from "@/lib/lesson-audio-frames";
+
+export interface AudioPlayerFrame {
+  readonly id: string;
+  readonly eyebrow: string;
+  readonly caption: string;
+  readonly speech: string;
+  readonly audio: string;
+  readonly notation?: string;
+  readonly figure?: AudioLessonFigure;
+}
+
+function clock(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return "0:00";
+  const whole = Math.floor(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+export default function LessonAudioPlayer({
+  frames,
+  lang = "en",
+  label = "Listen to the lesson",
+}: {
+  frames: readonly AudioPlayerFrame[];
+  lang?: string;
+  label?: string;
+}) {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [token, setToken] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const wantPlay = useRef(false);
+  const playAll = useRef(false);
+
+  const current = frames[Math.min(index, frames.length - 1)] ?? null;
+  const broke = current ? Boolean(failed[current.id]) : true;
+
+  // One effect for every "start this frame" request: load the file, then play
+  // only if a tap asked for it. `preload="none"` keeps a lesson from downloading
+  // ten minutes of audio a learner never taps.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.pause();
+    try { audio.load(); } catch { /* a browser without media support falls to the text */ }
+    setElapsed(0);
+    setDuration(0);
+    if (wantPlay.current) {
+      void audio.play().catch(() => {
+        wantPlay.current = false;
+        setPlaying(false);
+      });
+    }
+  }, [index, token]);
+
+  // Leaving the lesson stops the sound. A learner who navigates away must never
+  // keep hearing a frame they can no longer see.
+  useEffect(() => () => {
+    audioRef.current?.pause();
+    stopSpeaking();
+  }, []);
+
+  if (!current) return null;
+
+  const requestPlay = () => {
+    wantPlay.current = true;
+    setPlaying(true);
+    setToken((value) => value + 1);
+  };
+
+  const startFrame = () => {
+    if (broke) {
+      speak(current.speech, lang);
+      return;
+    }
+    const audio = audioRef.current;
+    if (!audio) {
+      speak(current.speech, lang);
+      return;
+    }
+    if (audio.paused) {
+      wantPlay.current = true;
+      void audio.play().then(() => setPlaying(true)).catch(() => {
+        setFailed((was) => ({ ...was, [current.id]: true }));
+        speak(current.speech, lang);
+      });
+    }
+  };
+
+  const pause = () => {
+    wantPlay.current = false;
+    playAll.current = false;
+    audioRef.current?.pause();
+    stopSpeaking();
+    setPlaying(false);
+  };
+
+  const go = (delta: number) => {
+    wantPlay.current = false;
+    stopSpeaking();
+    setPlaying(false);
+    setIndex((value) => Math.max(0, Math.min(frames.length - 1, value + delta)));
+  };
+
+  const startAll = () => {
+    playAll.current = true;
+    wantPlay.current = true;
+    setPlaying(true);
+    setIndex(0);
+    setToken((value) => value + 1);
+  };
+
+  const onEnded = () => {
+    if (playAll.current && index < frames.length - 1) {
+      wantPlay.current = true;
+      setIndex((value) => value + 1);
+      return;
+    }
+    playAll.current = false;
+    wantPlay.current = false;
+    setPlaying(false);
+  };
+
+  const percent = Math.round(((index + 1) / Math.max(1, frames.length)) * 100);
+
+  return (
+    <div className="audio-lesson" role="region" aria-label={label} lang={lang}>
+      <audio
+        ref={audioRef}
+        src={current.audio}
+        preload="none"
+        playsInline
+        onTimeUpdate={(event) => setElapsed(event.currentTarget.currentTime)}
+        onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+        onEnded={onEnded}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => setFailed((was) => ({ ...was, [current.id]: true }))}
+      />
+
+      <div className="audio-frame-head">
+        <span className="audio-step">{current.eyebrow}</span>
+        <span className="audio-count">Frame {index + 1} of {frames.length}</span>
+      </div>
+
+      {/* THE CONTROLS COME BEFORE THE PARAGRAPH: the play button is the first
+          thing on the frame, not something below the text on a phone. */}
+      <div className="audio-controls">
+        <button
+          type="button"
+          className="audio-play"
+          onClick={() => (playing ? pause() : startFrame())}
+          aria-label={playing ? "Pause this frame" : "Play this frame"}
+        >
+          <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
+          <span>{playing ? "Pause" : "Play"}</span>
+        </button>
+        <div className="audio-small-controls">
+          <button type="button" className="audio-btn" onClick={() => go(-1)} disabled={index === 0}>
+            ← Back
+          </button>
+          <button type="button" className="audio-btn" onClick={startAll}>
+            ▶ Play all
+          </button>
+          <button type="button" className="audio-btn" onClick={pause} disabled={!playing}>
+            Pause
+          </button>
+          <button type="button" className="audio-btn" onClick={() => go(1)} disabled={index >= frames.length - 1}>
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <div
+        className="audio-progress"
+        role="progressbar"
+        aria-valuemin={1}
+        aria-valuemax={frames.length}
+        aria-valuenow={index + 1}
+        aria-label={`Frame ${index + 1} of ${frames.length}`}
+      >
+        <span style={{ width: `${percent}%` }} />
+      </div>
+      <p className="audio-time small muted">
+        {clock(elapsed)} of {clock(duration)} · {percent}% of the lesson
+      </p>
+
+      {broke ? (
+        <p className="audio-fallback" role="note">
+          This frame&apos;s audio did not load. The words are below, and you can hear them with this
+          device&apos;s read-aloud. The rest of the lesson still works.
+          {" "}
+          <SpeakButton text={current.speech} lang={lang} label="Read this frame aloud" fallback />
+        </p>
+      ) : null}
+
+      {/* THE SAME TWO SENTENCES THE VOICE SAYS. */}
+      <p className="audio-caption">
+        <MathText text={current.caption} />
+      </p>
+
+      {current.notation ? (
+        <p className="audio-notation math-notation" lang={lang}>
+          <MathText text={current.notation} />
+        </p>
+      ) : null}
+
+      {current.figure ? (
+        <div className="audio-figure" aria-hidden="true">
+          {current.figure.render === "lesson" ? (
+            <LessonFigure spec={current.figure.spec} caption={current.figure.caption} showCaption={false} />
+          ) : (
+            <FigureGraphic spec={current.figure.spec} />
+          )}
+        </div>
+      ) : null}
+
+      <p className="audio-hint small muted">
+        {index < frames.length - 1
+          ? "Tap Next when you are ready, or Play all to hear the whole lesson."
+          : "That is the end of the spoken lesson. The full teaching, flashcards, quick check and marked check are below."}
+      </p>
+    </div>
+  );
+}

@@ -12,7 +12,7 @@
 // remain cacheable.
 // When nothing is cached (first visit, then offline), navigations fall back
 // to the cached /offline plan — never a bare network error, never a throw.
-const CACHE = "openmind-v4";
+const CACHE = "openmind-v6";
 const FALLBACKS = ["/offline", "/offline/study", "/"];
 
 /** Paths whose response may contain answers, a roster or a learner's record. */
@@ -33,7 +33,15 @@ const PRIVATE = [
   /^\/onboarding(?:\/|$)/,
 ];
 
+/** THE AUDIO-FIRST LESSON PAGES ARE THE ONE /learn SET THAT MUST SURVIVE
+ *  OFFLINE. They are public authored teaching, rendered as audio-first frames;
+ *  the marked practice and the learner's record are fetched from /api/*, which
+ *  is never cached. Their audio files are checked into public/ and cached
+ *  below, so a phone that has opened a lesson once can hear it with no network. */
+const OFFLINE_LESSON = /^\/learn\/(?:maths|chemistry|physics|biology|computing)(?:\/|$)/;
+
 function isPrivate(pathname) {
+  if (OFFLINE_LESSON.test(pathname)) return false;
   return PRIVATE.some((re) => re.test(pathname));
 }
 
@@ -133,6 +141,26 @@ self.addEventListener("fetch", (event) => {
   // the dominant cost and the bytes are already on the device. Cache-first here
   // removes that wait; a deploy publishes new hashes, so correctness is carried
   // by the filename rather than by the fetch.
+  // LESSON AUDIO IS CONTENT-ADDRESSED BY ITS OWN NAME and checked in, so a hit
+  // is never stale. Cache-first is what makes the second listen cost no data.
+  if (/^\/audio\/(?:maths|chemistry|physics|biology|computing)\//.test(url.pathname)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        const hit = await cache.match(event.request);
+        if (hit) return hit;
+        try {
+          const res = await fetch(event.request);
+          if (mayStore(res)) await cache.put(event.request, res.clone());
+          return res;
+        } catch {
+          return new Response("", { status: 504, statusText: "lesson audio unavailable offline" });
+        }
+      })(),
+    );
+    return;
+  }
+
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(
       (async () => {

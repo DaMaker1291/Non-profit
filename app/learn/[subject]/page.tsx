@@ -45,6 +45,8 @@ import { hasRecordedWorkInSubject } from "@/lib/learner-work";
 import { bandKey } from "@/components/dims";
 import { SubjectTheoryMap } from "@/components/subject-theory-map";
 import NextStep from "@/components/next-step";
+import SubjectStart from "@/components/subject-start";
+import { isAudioSubject } from "@/lib/lesson-audio-config";
 import { fill } from "@/lib/i18n";
 import type { SubjectId } from "@/lib/types";
 
@@ -101,6 +103,9 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
     : null;
   const inCourse = active ? coverageOf(active).filter((c) => c.subject === subject) : null;
   const listed = inCourse ?? all;
+  /** The ids a chemistry placement may choose from. A start outside the course
+   *  is refused rather than offered. */
+  const courseIds = inCourse ? inCourse.map((c) => c.id) : [];
 
   // "Measured" means the learner's own record holds at least one answer — never
   // a mastery threshold. Counting by the score would describe untouched
@@ -330,6 +335,20 @@ export default function SubjectPage({ params }: { params: Promise<{ subject: str
             </Link>
           )}
         </p>
+      )}
+
+      {/* THE ROUTE STARTS FROM THE COURSE, NOT THE LIST. For the four audio-first
+          subjects, the course and year group choose the opening lesson. A
+          chemistry placement check may move it; with no course chosen the card
+          asks for the course before offering a first lesson. */}
+      {isAudioSubject(subject) && (
+        <SubjectStart
+          subject={subject}
+          hasCourse={Boolean(active)}
+          courseIds={courseIds}
+          startId={startId}
+          lang={lang}
+        />
       )}
 
       {/* ONE CANONICAL CARD, measured or not. It is the same component Home

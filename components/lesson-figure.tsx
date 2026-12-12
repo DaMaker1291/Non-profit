@@ -639,12 +639,17 @@ export function LessonFigure({
   spec,
   caption,
   showPaths = true,
+  showCaption = true,
 }: {
   spec: LessonFigureSpec;
   caption: string;
   /** Hide the leaf totals when the drawing is an assessment surface rather than
    *  a worked representation. The branch probabilities stay visible. */
   showPaths?: boolean;
+  /** FALSE where the caller already prints the same words, as the audio player
+   *  does: the frame's caption is the voice's caption, and printing it twice
+   *  under one drawing says the sentence twice. */
+  showCaption?: boolean;
 }) {
   return (
     <div className="authored-figure" data-figure={spec.kind} style={{ marginTop: 12 }}>
@@ -672,9 +677,11 @@ export function LessonFigure({
           <Bar spec={spec} />
         )}
       </div>
-      <p className="reading small muted authored-figure-cap" style={{ marginTop: 8 }}>
-        {caption}
-      </p>
+      {showCaption ? (
+        <p className="reading small muted authored-figure-cap" style={{ marginTop: 8 }}>
+          {caption}
+        </p>
+      ) : null}
     </div>
   );
 }

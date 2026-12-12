@@ -1,0 +1,206 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// A LESSON A LEARNER CAN HEAR — FOR EVERY SUBJECT WITH AUDIO.
+//
+// The authored lessons teach with four to six idea paragraphs, four
+// representations, two worked examples, three traps and a summary. That is the
+// right depth to READ and the wrong shape to meet first if reading is slow.
+//
+// This module turns one authored lesson into a short audio-first sequence. It
+// is SUBJECT-AGNOSTIC: the subject comes from the lesson itself, and the path is
+// `/audio/<subject>/...`. Maths, chemistry, physics, biology and computing use
+// the same builder, so a change to one cannot leave the others behind. The
+// maths lesson TEXT is untouched: only its audio frames are derived.
+//
+// Every frame carries:
+//   • at most two short sentences on screen and in the voice (the same words),
+//   • the concept's own diagram,
+//   • its own audio file, rendered ahead of time.
+//
+// It invents no teaching. Each frame is a trimmed sentence pair from the real
+// lesson; the full authored reading, worked examples, flashcards, quick check,
+// marked assessment and misconception contrast stay below on the page.
+//
+// PURE. The renderer and the gate both call this, so the frame a learner hears
+// and the frame a check measures cannot be two different sequences.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import type { AuthoredLesson } from "./lesson-contract";
+import type { LessonFigureSpec } from "./lesson-figure";
+import type { FigureSpec } from "./types";
+import { firstSentences } from "./lesson-storyboard";
+import { LESSON_AUDIO_CONFIG, lessonAudioPath } from "./lesson-audio-config";
+import { sentenceCount, spokenText, wordCount } from "./lesson-audio";
+
+export type AudioLessonFigure =
+  /** A plan or question figure, drawn by components/question-figure. */
+  | { readonly render: "question"; readonly spec: FigureSpec; readonly caption: string }
+  /** An authored lesson figure (venn, tree, bar, …), drawn by
+   *  components/lesson-figure. The two systems are deliberately separate: a
+   *  lesson figure must not leak into a served question. */
+  | { readonly render: "lesson"; readonly spec: LessonFigureSpec; readonly caption: string };
+
+/** What a caller has to hand: the plan's figure, an already-chosen audio
+ *  figure, or nothing. */
+type FigureInput = { readonly spec: FigureSpec; readonly caption: string } | AudioLessonFigure | null | undefined;
+
+export type AudioFrameKind = "start" | "idea" | "see" | "example" | "trap" | "recap";
+
+export interface AudioLessonFrame {
+  readonly id: string;
+  readonly kind: AudioFrameKind;
+  readonly eyebrow: string;
+  /** The two sentences shown under the picture and spoken by the voice. */
+  readonly caption: string;
+  /** What the voice says, after the notation normaliser. */
+  readonly speech: string;
+  /** A formula or equation shown with the frame. Never a third sentence. */
+  readonly notation?: string;
+  /** FALSE when the notation is a code listing or a trace. It is shown, and it
+   *  is never read aloud: a voice that says a variable name is worse than
+   *  silence, and the caption already carries the meaning. */
+  readonly readNotation?: boolean;
+  readonly audio: string;
+  readonly figure: AudioLessonFigure;
+}
+
+const MAX_FRAMES = 24;
+
+/** Two sentences, and no more than the configured word budget. The second
+ *  sentence is dropped rather than cut in half: a half sentence read aloud is
+ *  worse than one whole one. */
+export function shortCaption(text: string, maxWords = LESSON_AUDIO_CONFIG.maxWords): string {
+  const first = firstSentences(text, 1).trim();
+  if (!first) return "";
+  if (wordCount(first) >= maxWords) return trimToClause(first, maxWords + 8);
+  const two = firstSentences(text, 2).trim();
+  if (two && wordCount(two) <= maxWords) return two;
+  return first;
+}
+
+/** A single sentence longer than a frame is CUT AT A CLAUSE, not mid-phrase.
+ *  Some authored sentences are 45 words of conditions separated by commas and
+ *  a semicolon; read aloud whole they are a paragraph, not a frame. The last
+ *  comma/semicolon/colon before the word budget ends a complete clause, so the
+ *  frame stays grammatical and keeps the author's words up to that point. If
+ *  the sentence has no such break, it is left alone and the gate says so. */
+function trimToClause(text: string, limit: number): string {
+  let cut = -1;
+  for (const match of text.matchAll(/[,;:]\s/g)) {
+    const prefix = text.slice(0, match.index).trim();
+    const words = wordCount(prefix);
+    if (words >= 6 && words <= limit) cut = match.index ?? -1;
+  }
+  if (cut < 0) return text;
+  return `${text.slice(0, cut).trim()}.`;
+}
+
+function line(text: string): string {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+/** The picture is the concept's authored diagram, on every frame. It is the one
+ *  drawing the lesson already owns and the caption under it does the naming, so
+ *  a learner who cannot read still has a picture that belongs to the words.
+ *
+ *  A maths plan may deliberately declare no plan figure (the prose-heavy
+ *  lessons: decimals, percentages, probability). Those lessons still OWN an
+ *  authored representation figure, so the builder falls back to it rather than
+ *  refusing the lesson a picture it already has. No figure is invented and no
+ *  lesson word is touched. */
+export function audioFigureFor(lesson: AuthoredLesson, figure: FigureInput): AudioLessonFigure | null {
+  if (figure) {
+    return "render" in figure ? figure : { render: "question", spec: figure.spec, caption: figure.caption };
+  }
+  const authored = lesson.representations.find((block) => block.figure?.spec)?.figure;
+  return authored ? { render: "lesson", spec: authored.spec, caption: authored.caption } : null;
+}
+
+export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput): AudioLessonFrame[] {
+  const figure = audioFigureFor(lesson, planFigure);
+  // A frame without a picture is not an audio-first frame. The caller reports
+  // the lesson instead of rendering a pictureless sequence.
+  if (!figure) return [];
+  const frames: Omit<AudioLessonFrame, "audio" | "speech" | "figure">[] = [];
+  const add = (frame: Omit<AudioLessonFrame, "audio" | "speech" | "figure">) => {
+    const caption = line(frame.caption);
+    if (!caption) return;
+    frames.push({ ...frame, caption });
+  };
+
+  add({ id: "start", kind: "start", eyebrow: "Start here", caption: shortCaption(lesson.introduction.hook) });
+  add({ id: "why", kind: "start", eyebrow: "Why it matters", caption: shortCaption(lesson.introduction.why) });
+
+  lesson.explanation.forEach((section, index) => {
+    add({
+      id: `idea-${index + 1}`,
+      kind: "idea",
+      eyebrow: `The idea · ${index + 1}`,
+      caption: shortCaption(section.paragraphs[0] ?? ""),
+    });
+  });
+
+  lesson.representations.slice(0, 3).forEach((block, index) => {
+    // THE AUTHORED CAPTION, NOT THE WHOLE BODY. A representation body often
+    // opens with a 45-word sentence that lists every part of a diagram; read
+    // aloud it is a paragraph, not a frame. The caption is the one sentence the
+    // author wrote to make the picture teach, so it is the frame.
+    // A COMPUTING LISTING IS SHOWN, NOT SPOKEN. The caption says what the code
+    // does; reading `for i in range(3):` aloud teaches nothing.
+    const readNotation = !/^computing\.(code|trace|test|debug)$/.test(block.kind);
+    add({
+      id: `see-${index + 1}`,
+      kind: "see",
+      eyebrow: "See it",
+      caption: shortCaption(block.caption || block.body),
+      notation: block.notation ? line(block.notation) : undefined,
+      readNotation,
+    });
+  });
+
+  // ONE FRAME PER MOVE. A move and its reason are exactly two sentences, which
+  // is the frame limit — and the reason is the part a learner cannot guess.
+  lesson.workedExamples.slice(0, 2).forEach((example, exampleIndex) => {
+    example.steps.slice(0, 3).forEach((step, stepIndex) => {
+      add({
+        id: `example-${exampleIndex + 1}-${stepIndex + 1}`,
+        kind: "example",
+        eyebrow: exampleIndex === 0 ? "Watch one · move " + (stepIndex + 1) : "Watch another · move " + (stepIndex + 1),
+        caption: shortCaption(`${step.move} ${step.why}`),
+      });
+    });
+  });
+
+  // A TRAP IS THREE SHORT FRAMES, not one long one: the wrong belief, why it
+  // fails, and the correction. Joined together they ran to 48 words in one
+  // frame — two long sentences is not what "short" means to a slow reader.
+  lesson.misconceptions.slice(0, 1).forEach((trap) => {
+    add({ id: "trap-belief", kind: "trap", eyebrow: "Watch out", caption: shortCaption(`“${trap.belief}”`) });
+    add({ id: "trap-why", kind: "trap", eyebrow: "Why that fails", caption: shortCaption(trap.whyItFails) });
+    add({ id: "trap-fix", kind: "trap", eyebrow: "The fix", caption: shortCaption(trap.contrast.right) });
+  });
+
+  lesson.summary.slice(0, 4).forEach((entry, index) => {
+    add({
+      id: `recap-${index + 1}`,
+      kind: "recap",
+      eyebrow: index === 0 ? "Keep this" : `Keep this · ${index + 1}`,
+      caption: shortCaption(entry),
+    });
+  });
+
+  return frames.slice(0, MAX_FRAMES).map((frame) => {
+    const spokenNotation = frame.readNotation === false ? undefined : frame.notation;
+    const speech = spokenText([frame.caption, spokenNotation].filter(Boolean).join(". "));
+    return {
+      ...frame,
+      figure,
+      speech: speech || spokenText(frame.caption),
+      audio: lessonAudioPath(lesson.subject, lesson.conceptId, frame.id),
+    };
+  });
+}
+
+/** The gate's rule, in one place: a frame may show at most this many sentences. */
+export function frameFits(caption: string): boolean {
+  return sentenceCount(caption) <= LESSON_AUDIO_CONFIG.maxSentences;
+}

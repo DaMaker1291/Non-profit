@@ -51,6 +51,10 @@ import PeerTeach from "@/components/peer-teach";
 import LessonWorkedExample from "@/components/lesson-worked-example";
 import LessonStudyTools from "@/components/lesson-study-tools";
 import LessonStudio from "@/components/lesson-studio";
+import SubjectLesson from "@/components/subject-lesson";
+import SubjectCheckInstructions from "@/components/subject-check-instructions";
+import { isAudioSubject } from "@/lib/lesson-audio-config";
+import { audioFigureFor } from "@/lib/lesson-audio-frames";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import LessonView from "@/components/content-platform/lesson-view";
 import { lessonDocumentFor } from "@/lib/content-platform/flagships";
@@ -766,6 +770,10 @@ export default function ConceptPage() {
   // `default` is the plan's own paragraphs, so an unauthored route changes
   // nothing — see lib/lesson-plans.ts#ideaRouteFor.
   const ideaRoute = plan ? ideaRouteFor(plan, evidence) : null;
+  // THE PICTURE A FRAME CARRIES. The plan's own figure when it has one; for the
+  // seven maths plans that deliberately have none, the lesson's authored
+  // representation figure. Nothing is drawn and no lesson word is changed.
+  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, plan?.figure ?? null) : null;
   // WHAT WE KNOW about this concept, from the LEDGER's projection — the same
   // rows Mind and the evidence record read, so "Application: Developing" means
   // the identical thing on all three surfaces. Null while the ledger is in
@@ -926,6 +934,19 @@ export default function ConceptPage() {
           {state.profile.board && <> · {t("onb.board")}: {state.profile.board}</>}
           {state.profile.exam && <> · {t("learn.exam")}: {state.profile.exam}</>}
         </p>
+      )}
+
+      {/* THE SUBJECT'S LESSON, HEARD FIRST — BEFORE ANY CARD ABOUT THE LEARNER.
+          It used to sit below the evidence, prerequisites and study tools, so
+          at 360 px the play button was at y=896 on a 740 px screen: the one
+          control the lesson is built around was a screen and a half down. The
+          audio is the teaching for this route, so it opens the page.
+
+          ONE COMPONENT, FIVE SUBJECTS. The authored lesson carries its own
+          subject, so there is no per-subject copy to fall behind. Maths is in
+          the set for AUDIO ONLY: not one word of its lesson text changes. */}
+      {showing === "read" && isAudioSubject(c.subject) && authoredLesson && audioFigure && (
+        <SubjectLesson lesson={authoredLesson} figure={audioFigure} lang={teachLang} />
       )}
 
       {/* Learning path: what you do next on this concept.
@@ -1841,10 +1862,21 @@ export default function ConceptPage() {
                 {why.scaffold && <p className="small scaffold">{t("target.scaffold")}</p>}
               </details>
             )}
+            {/* THE MARKED CHECK IS SPOKEN BEFORE IT IS ANSWERED. For the four
+                audio-first subjects, and one line of chrome so the question
+                stays high on a phone. */}
+            {isAudioSubject(c.subject) ? <SubjectCheckInstructions subject={c.subject} /> : null}
             <div className="qprompt">
               <PromptText text={q.prompt} figure={q.figure} />
-              {/* The bank is English, so the voice is: see SpeakButton. */}
-              <SpeakButton text={q.prompt} lang="en" />
+              {/* The bank is English, so the voice is: see SpeakButton. For
+                  chemistry the OPTIONS are read too: a learner who cannot read
+                  the prompt can hear it, but still has to choose between four
+                  written answers — so the check would remain unanswerable. */}
+              <SpeakButton
+                text={isAudioSubject(c.subject) ? [q.prompt, ...(q.choices ?? [])].join(". ") : q.prompt}
+                lang="en"
+                label={isAudioSubject(c.subject) ? "Hear the question and the answers" : undefined}
+              />
             </div>
             {/* WHAT THIS QUESTION IS TESTING, said BEFORE it is answered.
 
