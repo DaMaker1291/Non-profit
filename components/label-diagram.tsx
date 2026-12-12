@@ -97,7 +97,7 @@ export default function LabelDiagram({
       <div className="actions" style={{ marginTop: 10, alignItems: "center" }}>
         <button type="button" className="btn" disabled={!allPicked} onClick={() => setMarked(true)}>Check labels</button>
         <span className="small muted" role="status">
-          {marked ? `${correct} of ${block.diagram.parts.length} correct.` : "Practice only — this activity is not recorded."}
+          {marked ? `${correct} of ${block.diagram.parts.length} correct.` : "Practice only — this checks exact label names. It is not marked, recorded or teacher-reviewed."}
         </span>
       </div>
       {marked && (

@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: "%s · OpenMind",
   },
   description:
-    "Free maths, science and computing lessons for low-cost phones. Save one subject, learn without a signal, and get answers marked on the device. 15 languages.",
+    "Free maths, science and computing lessons for low-cost phones. Save one subject, learn without a signal, and get answers marked on the device. The interface is in 15 languages; the lessons are in English.",
   applicationName: "OpenMind",
   keywords: [
     "learning app",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     siteName: "OpenMind",
     title: "OpenMind — free lessons that work without a signal",
     description:
-      "Save one subject, learn without a signal on a low-cost phone, and get answers marked on the device. Free, open source, 15 languages.",
+      "Save one subject, learn without a signal on a low-cost phone, and get answers marked on the device. Free and open source. The interface is in 15 languages; the lessons are in English.",
     url: SITE_URL,
     locale: "en_GB",
   },
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "OpenMind — free lessons that work without a signal",
     description:
-      "Free lessons that keep working without a signal on a low-cost phone. Answers are marked on the device. 15 languages.",
+      "Free lessons that keep working without a signal on a low-cost phone. Answers are marked on the device. Interface in 15 languages; lessons in English.",
   },
   /**
    * INDEXING IS ALLOWED, WITH THE PRIVATE DOORS NAMED. `robots.ts` carries the
@@ -189,7 +189,7 @@ const STRUCTURED_DATA = JSON.stringify({
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: "OpenMind",
-      description: "Free maths, science and computing lessons that work without a signal on a low-cost phone, marked on the device in 15 languages.",
+      description: "Free maths, science and computing lessons that work without a signal on a low-cost phone, marked on the device. Interface in 15 languages; lessons in English.",
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },

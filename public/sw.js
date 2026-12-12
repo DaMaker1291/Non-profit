@@ -66,6 +66,13 @@ function mayStore(response) {
  * learner record and no page behind a private route is cached here; those
  * rules are unchanged.
  */
+/** Store a complete response only. A 206, an opaque reply or a failed put
+ *  must never turn the good network response into an error for the learner. */
+async function cacheQuietly(cache, request, res) {
+  if (res.status !== 200 || !mayStore(res)) return;
+  try { await cache.put(request, res.clone()); } catch { /* uncacheable */ }
+}
+
 async function warmPage(cache, path) {
   try {
     const res = await fetch(path, { cache: "reload" });
@@ -147,11 +154,16 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       (async () => {
         const cache = await caches.open(CACHE);
-        const hit = await cache.match(event.request);
+        // A media element asks for a byte RANGE, and a 206 cannot be stored in
+        // the Cache API. Caching it threw, the catch below answered 504, and a
+        // second visit to a lesson could not play its own audio. The key is the
+        // path, and the file is fetched whole so the stored copy is usable.
+        const cacheKey = url.origin + url.pathname;
+        const hit = await cache.match(cacheKey);
         if (hit) return hit;
         try {
-          const res = await fetch(event.request);
-          if (mayStore(res)) await cache.put(event.request, res.clone());
+          const res = await fetch(cacheKey, { cache: "reload" });
+          await cacheQuietly(cache, cacheKey, res);
           return res;
         } catch {
           return new Response("", { status: 504, statusText: "lesson audio unavailable offline" });
@@ -169,7 +181,7 @@ self.addEventListener("fetch", (event) => {
         if (hit) return hit;
         try {
           const res = await fetch(event.request);
-          if (mayStore(res)) await cache.put(event.request, res.clone());
+          await cacheQuietly(cache, event.request, res);
           return res;
         } catch {
           return new Response("", { status: 504, statusText: "asset unavailable offline" });

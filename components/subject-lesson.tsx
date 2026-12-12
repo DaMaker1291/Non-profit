@@ -72,7 +72,8 @@ export default function SubjectLesson({
       <LessonAudioPlayer frames={frames} lang={lang} label={`Listen to ${lesson.conceptId}`} />
       <p className="small muted audio-intro-note">
         Two sentences, one picture and its own voice for each frame. The same words are printed under
-        the picture. Nothing plays until you tap Play.
+        the picture. The voice is computer-generated and speaks English only. Nothing plays until you
+        tap Play.
       </p>
 
       <div className="audio-marked">

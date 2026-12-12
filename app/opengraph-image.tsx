@@ -99,7 +99,7 @@ export default function OpengraphImage() {
               maxWidth: 920,
             }}
           >
-            Maths · Physics · Chemistry · Biology · Computing — marked on the device, in 15 languages.
+            Maths · Physics · Chemistry · Biology · Computing — marked on the device. Interface in 15 languages; lessons in English.
           </div>
         </div>
 

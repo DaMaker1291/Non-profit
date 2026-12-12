@@ -522,9 +522,27 @@
       "reviewedAt": "2026-12-12",
       "reviewedBy": "Buffy",
       "method": "browser",
-      "viewports": [320, 375, 430, 768, 1024, 1440],
-      "states": ["default", "focus", "empty"],
-      "accessibility": ["keyboard", "focus-visible", "contrast", "labels", "reflow", "touch-targets"],
+      "viewports": [
+        320,
+        375,
+        430,
+        768,
+        1024,
+        1440
+      ],
+      "states": [
+        "default",
+        "focus",
+        "empty"
+      ],
+      "accessibility": [
+        "keyboard",
+        "focus-visible",
+        "contrast",
+        "labels",
+        "reflow",
+        "touch-targets"
+      ],
       "evidence": [
         "screenshots/design/owner-9c41d7a2-320.png",
         "screenshots/design/owner-9c41d7a2-375.png",
@@ -532,6 +550,46 @@
         "screenshots/design/owner-9c41d7a2-768.png",
         "screenshots/design/owner-9c41d7a2-1024.png",
         "screenshots/design/owner-9c41d7a2-1440.png"
+      ]
+    },
+    {
+      "route": "/for-teachers",
+      "file": "app/for-teachers/page.tsx",
+      "screen": "Try one lesson with one class",
+      "surface": "teacher",
+      "grandfathered": false,
+      "status": "reviewed",
+      "reviewedAt": "2026-12-12",
+      "reviewedBy": "Buffy",
+      "method": "browser",
+      "viewports": [
+        320,
+        375,
+        430,
+        768,
+        1024,
+        1440
+      ],
+      "states": [
+        "default",
+        "focus",
+        "hover"
+      ],
+      "accessibility": [
+        "keyboard",
+        "focus-visible",
+        "contrast",
+        "labels",
+        "reflow",
+        "touch-targets"
+      ],
+      "evidence": [
+        "screenshots/design/for-teachers-320.png",
+        "screenshots/design/for-teachers-375.png",
+        "screenshots/design/for-teachers-430.png",
+        "screenshots/design/for-teachers-768.png",
+        "screenshots/design/for-teachers-1024.png",
+        "screenshots/design/for-teachers-1440.png"
       ]
     }
   ]

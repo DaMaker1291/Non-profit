@@ -156,10 +156,13 @@ export default function LessonAudioPlayer({
 
   return (
     <div className="audio-lesson" role="region" aria-label={label} lang={lang}>
+      {/* THE FIRST FRAME ONLY. It is one 50 KB file, fetched while the page
+          hydrates, so the first tap starts sound instead of starting a
+          download. Later frames stay `none` until the learner asks for them. */}
       <audio
         ref={audioRef}
         src={current.audio}
-        preload="none"
+        preload={index === 0 ? "auto" : "none"}
         playsInline
         onTimeUpdate={(event) => setElapsed(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}

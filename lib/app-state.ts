@@ -480,6 +480,9 @@ const ACCESS: Record<string, AccessRequirement> = {
   // route contract stays public rather than pretending a learner session would
   // open it.
   "/owner-9c41d7a2": "public",
+  // A short guide for a teacher deciding whether to try one lesson. It reads no
+  // learner record and must open before anyone has an account.
+  "/for-teachers": "public",
   // THE CLASSROOM DOOR. A handset that has been handed back is nobody's device:
   // it must open to a screen that ASKS for a class code and a PIN, so it has to
   // work with no learner at all. Gating it behind a learner would make the

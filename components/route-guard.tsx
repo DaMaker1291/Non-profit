@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { useI18n, useRouteAccess } from "@/lib/client";
@@ -24,6 +24,7 @@ import { useI18n, useRouteAccess } from "@/lib/client";
 export function RouteGuard({ children }: { children: ReactNode }) {
   const { decision } = useRouteAccess();
   const router = useRouter();
+  const pathname = usePathname();
   const { t } = useI18n();
   const to = decision.action === "redirect" ? decision.to : undefined;
 
@@ -32,6 +33,16 @@ export function RouteGuard({ children }: { children: ReactNode }) {
   }, [to, router]);
 
   if (decision.action === "allow") return <>{children}</>;
+
+  // A LESSON'S FIRST SOUND DOES NOT WAIT FOR THE SESSION PROBE. Its route layout
+  // renders one native audio control on the server; holding that behind the
+  // boot screen made a slow phone wait for the whole app before it could hear
+  // anything. Only the three-segment lesson path is let through here, and only
+  // while booting: the page itself still renders its own loading state, and the
+  // guard decides normally the moment the probe answers.
+  if (decision.action === "boot" && /^\/learn\/[^/]+\/[^/]+\/?$/.test(pathname)) {
+    return <>{children}</>;
+  }
 
   return (
     <main className="container narrow" style={{ paddingTop: 44 }}>

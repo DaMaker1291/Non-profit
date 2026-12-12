@@ -1,33 +1,48 @@
+// THE FIRST SOUND IS SERVER HTML.
+//
+// The lesson page is a client component: until its profile and ledger arrive it
+// renders a loading screen, so a phone on a slow connection can wait a long time
+// before the app's own player exists. This layout is rendered on the server and
+// puts ONE native audio control for frame one above that page. A learner taps it
+// and hears the lesson while the rest is still arriving; the full player below
+// carries the frame-by-frame teaching, printed words and progress.
+import type { ReactNode } from "react";
+import QuickListen from "@/components/quick-listen";
 import { LessonResourceSet } from "@/components/lesson-resource-set";
+import { getConcept } from "@/lib/genome";
+import { authoredLessonFor } from "@/lib/lessons/authored";
+import { planFor } from "@/lib/lesson-plans";
+import { isAudioSubject } from "@/lib/lesson-audio-config";
+import { audioFigureFor, audioFramesFor } from "@/lib/lesson-audio-frames";
 
-/**
- * THE INTERACTIVE LESSON'S SECOND DOOR, RENDERED ON THE SERVER.
- *
- * The lesson itself is a client component: it holds the answer state, the
- * marked practice and the learner's local record. The resource set is not
- * interactive, and importing it into that client component would ship the whole
- * catalogue (the whole composed resource table, and the genome it joins) to every
- * learner's browser. This layout is a server component, so the table stays on the server
- * and the page receives only the HTML for the one concept it is showing.
- *
- * It sits AFTER the lesson rather than over it: the authored teaching is still
- * the main route, and this is the second explanation a learner reaches for when
- * the first one did not land.
- */
-export default async function LearnConceptLayout({
+export default async function ConceptLayout({
   children,
   params,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   params: Promise<{ subject: string; concept: string }>;
 }) {
-  const { concept } = await params;
+  const { subject, concept } = await params;
+  const known = getConcept(concept);
+  const authored = known && known.subject === subject && isAudioSubject(known.subject)
+    ? authoredLessonFor(concept)
+    : null;
+  const figure = authored ? audioFigureFor(authored, planFor(concept)?.figure ?? null) : null;
+  const first = authored && figure ? audioFramesFor(authored, figure)[0]?.audio : undefined;
   return (
-    <main>
+    <>
+      {/* One 50 KB file, asked for at the first byte of HTML rather than after
+          the bundle. React hoists this into <head>. */}
+      {first ? <link rel="preload" as="audio" href={first} type="audio/mp4" fetchPriority="high" /> : null}
+      {first ? (
+        <div className="container" style={{ paddingTop: 18 }}>
+          <QuickListen src={first} />
+        </div>
+      ) : null}
       {children}
       <div className="page-shell" style={{ maxWidth: 900, paddingTop: 0 }}>
         <LessonResourceSet conceptId={concept} surface="learn" />
       </div>
-    </main>
+    </>
   );
 }
