@@ -174,6 +174,11 @@ export function Landing({
             {t("onb.title")} →
           </Link>
         </p>
+        <p className="small" style={{ margin: "6px 0 0" }}>
+          <Link href="/for-teachers" style={{ fontWeight: 650 }}>
+            {t("home.classTrial")} →
+          </Link>
+        </p>
         <DeviceResumeLink steps={resumeSteps} />
         <p className="small muted">
           {t("home.haveProfile")} <Link href="/dashboard">{t("home.goDash")} →</Link>
