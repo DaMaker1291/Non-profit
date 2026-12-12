@@ -1,7 +1,7 @@
 {
   "version": 1,
   "standard": "docs/DESIGN_QUALITY.md",
-  "updated": "2026-12-07",
+  "updated": "2026-12-12",
   "lastFullAudit": null,
   "auditCadenceDays": 30,
   "firstAuditDueBy": "2027-01-06",
@@ -511,6 +511,28 @@
       "surface": "internal",
       "grandfathered": true,
       "status": "unreviewed"
+    },
+    {
+      "route": "/owner-9c41d7a2",
+      "file": "app/owner-9c41d7a2/page.tsx",
+      "screen": "Lesson-open dashboard",
+      "surface": "internal",
+      "grandfathered": false,
+      "status": "reviewed",
+      "reviewedAt": "2026-12-12",
+      "reviewedBy": "Buffy",
+      "method": "browser",
+      "viewports": [320, 375, 430, 768, 1024, 1440],
+      "states": ["default", "focus", "empty"],
+      "accessibility": ["keyboard", "focus-visible", "contrast", "labels", "reflow", "touch-targets"],
+      "evidence": [
+        "screenshots/design/owner-9c41d7a2-320.png",
+        "screenshots/design/owner-9c41d7a2-375.png",
+        "screenshots/design/owner-9c41d7a2-430.png",
+        "screenshots/design/owner-9c41d7a2-768.png",
+        "screenshots/design/owner-9c41d7a2-1024.png",
+        "screenshots/design/owner-9c41d7a2-1440.png"
+      ]
     }
   ]
 }

@@ -1431,6 +1431,25 @@ export function hubStatus(): Promise<{
   return send("/api/hub-status");
 }
 
+/**
+ * One anonymous lesson open.
+ *
+ * NOT a learner door: the id is a random tab token, and the route stores the
+ * subject, lesson and language it is given and nothing else. It presents no
+ * capability and the answer carries no learner data, so it does not belong in
+ * LEARNER_DOORS.
+ */
+export interface UsageOpenInput {
+  sessionId: string;
+  subject: string;
+  conceptId: string;
+  lang: string;
+}
+
+export function recordUsageOpen(input: UsageOpenInput): Promise<{ ok: boolean; counted: boolean }> {
+  return send<{ ok: boolean; counted: boolean }>("/api/usage", { method: "POST", body: { ...input } });
+}
+
 /** The capability the operations above present, exposed for the two places that
  *  genuinely need the raw token (a download link, a diagnostic read). */
 export { ensureSecret };

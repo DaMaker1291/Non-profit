@@ -475,6 +475,11 @@ const ACCESS: Record<string, AccessRequirement> = {
   // at all: the message is often opened on a different device from the one that
   // signed up, which is exactly the case a proof of address exists for.
   "/verify": "public",
+  // The owner dashboard describes lesson OPENS, not a learner. Its own
+  // env-secret gate is the page's, and it exposes no learner record, so the
+  // route contract stays public rather than pretending a learner session would
+  // open it.
+  "/owner-9c41d7a2": "public",
   // THE CLASSROOM DOOR. A handset that has been handed back is nobody's device:
   // it must open to a screen that ASKS for a class code and a PIN, so it has to
   // work with no learner at all. Gating it behind a learner would make the

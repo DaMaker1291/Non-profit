@@ -52,6 +52,7 @@ import LessonWorkedExample from "@/components/lesson-worked-example";
 import LessonStudyTools from "@/components/lesson-study-tools";
 import LessonStudio from "@/components/lesson-studio";
 import SubjectLesson from "@/components/subject-lesson";
+import UsagePing from "@/components/usage-ping";
 import SubjectCheckInstructions from "@/components/subject-check-instructions";
 import { isAudioSubject } from "@/lib/lesson-audio-config";
 import { audioFigureFor } from "@/lib/lesson-audio-frames";
@@ -832,6 +833,9 @@ export default function ConceptPage() {
 
   return (
     <div className="container session-page" style={{ paddingTop: 40 }}>
+      {/* ONE COUNT PER TAB PER LESSON. It sends no cookie and stores no learner
+          fact; a failure is silent, so the lesson never depends on stats. */}
+      <UsagePing subject={subject} conceptId={conceptId} lang={lang} />
       {/* THE PRACTICE SCREEN DOES NOT OPEN WITH A TITLE PAGE.
 
           On a phone this block — eyebrow, H1, blurb, then the four stage chips —
