@@ -115,6 +115,9 @@
     var objective = document.getElementById("lesson-objective");
     var objectiveText = document.getElementById("lesson-objective-text");
     if (objective && objectiveText && data.objective) {
+      // The toggle is already on screen; only its text arrives with the lesson.
+      // Showing the whole row after the load moved everything under it: the
+      // browser measured the page's layout shift at 0.81.
       objectiveText.textContent = data.objective;
       objective.hidden = false;
     }
@@ -370,6 +373,12 @@
   // Prose is cut at sentence boundaries and packed up to this many characters,
   // which is what four lines holds on the smallest phone this app supports.
   var PAGE_CHARS = 120;
+  // A move and the reason it is allowed share one page, so a reason is never
+  // shown with nothing to explain. A longer pair is set entirely in the reason's
+  // smaller type, which still holds four lines at 360 px; past that the move is
+  // shortened, never the reason.
+  var PAGE_PAIR_CHARS = 110;
+  var PAGE_PAIR_COMPACT_CHARS = 150;
 
   function packPages(sentences, budget) {
     var pages = [];
@@ -416,26 +425,54 @@
   }
 
   /** The screens of a worked example: the prompt, then each step with its why
-   *  packed into four-line pages, then the answer. */
+   *  packed into four-line pages, then the answer.
+   *
+   *  A REASON NEVER STANDS ALONE. A learner can stop on any page, so every page
+   *  shows the move it talks about, and the reason follows that move on the same
+   *  page. When a step has more reasons than moves, the last move is shown again
+   *  above the next reason rather than a page carrying a reason with no working. */
   function workedPages(step) {
     var pages = [];
     if (step.prompt) pages.push({ lead: step.prompt });
     for (var i = 0; i < (step.steps || []).length; i++) {
       var item = step.steps[i];
-      var sentences = splitSentences(item.text);
-      if (item.why) {
-        var why = splitSentences(item.why);
-        for (var w = 0; w < why.length; w++) {
-          // The reason keeps its label, so a learner always sees which line is
-          // the working and which line says why the working is allowed.
-          sentences.push(w === 0 ? T("lesson.why") + why[w] : why[w]);
+      var work = splitSentences(item.text);
+      var reasons = item.why ? splitSentences(item.why) : [];
+      var count = Math.max(work.length, reasons.length);
+      for (var k = 0; k < count; k++) {
+        if (k >= reasons.length) {
+          // A move with no reason of its own keeps its own page.
+          if (work[k]) pages.push({ text: work[k], n: i + 1 });
+          continue;
         }
+        // The move this reason explains. Past the last move, the last one is
+        // repeated, so the page still names what it is talking about.
+        var move = work[k] || work[work.length - 1] || "";
+        var pair = pairWhy(move, reasons[k]);
+        pages.push({ text: pair.move, why: pair.why, compact: pair.compact, n: i + 1 });
       }
-      var chunks = packPages(sentences, PAGE_CHARS);
-      for (var c = 0; c < chunks.length; c++) pages.push({ text: chunks[c], n: i + 1, why: c === chunks.length - 1 });
     }
     if (step.answer) pages.push({ answer: step.answer });
     return pages.length ? pages : [{ text: "" }];
+  }
+
+  /** The move and the reason it is allowed, for one page.
+   *
+   *  The reason is rendered inside the numbered move, so a page can never be a
+   *  reason with nothing to explain. When the pair is too long for one screen,
+   *  the whole page is set in the reason's smaller type: the move is still
+   *  above the reason, and nothing is cut. Only a pair that would still run
+   *  past four lines is shortened, and the cut is marked. */
+  function pairWhy(move, reason) {
+    if (!move) return { move: "", why: reason, compact: false };
+    var together = move.length + reason.length;
+    if (together <= PAGE_PAIR_CHARS) return { move: move, why: reason, compact: false };
+    if (together <= PAGE_PAIR_COMPACT_CHARS) return { move: move, why: reason, compact: true };
+    var room = PAGE_PAIR_COMPACT_CHARS - reason.length;
+    var short = String(move).slice(0, Math.max(0, room));
+    var cut = short.lastIndexOf(" ");
+    if (cut > 10) short = short.slice(0, cut) + "…";
+    return { move: short, why: reason, compact: true };
   }
 
   function guidedPages(step) {
@@ -949,8 +986,14 @@
     if (current.lead) html += leadHtml(current.lead, stepPicture(step));
     html += '<div class="card">';
     if (page === 0) html += figureHtml(step.figure);
-    if (current.text) {
-      html += '<ol class="steps" start="' + (current.n || 1) + '"><li>' + math(current.text) + "</li></ol>";
+    if (current.why && current.compact) {
+      // A move and its reason that need more room are one smaller block: the
+      // move stays above the reason, so the page still names what it explains.
+      html += '<ol class="steps" start="' + (current.n || 1) + '"><li><span class="why">' +
+        math((current.text ? current.text + " " : "") + T("lesson.why") + current.why) + "</span></li></ol>";
+    } else if (current.text || current.why) {
+      html += '<ol class="steps" start="' + (current.n || 1) + '"><li>' + math(current.text || "") +
+        (current.why ? '<span class="why">' + math(T("lesson.why") + current.why) + "</span>" : "") + "</li></ol>";
     }
     if (current.answer) html += '<p class="answer-line">' + esc(T("lesson.answer")) + " " + math(current.answer) + "</p>";
     html += "</div>";
@@ -1491,9 +1534,12 @@
     var html = "";
     if (step.id === "start-check" && !repairMode) html += evidenceCard();
     if (repairMode) html += repairBanner();
+    // The saved-place note comes AFTER the step, not above it: the learner
+    // came here to read, and the reset is the second action.
+    var resumeNote = "";
     if (justLoaded && state.updatedAt && step.id !== "start-check" && !slow && !state.completed && !repairMode) {
       var where = step.title;
-      html += '<div class="card soft" style="margin-bottom:18px"><p class="small" style="margin:0 0 6px">' +
+      resumeNote = '<div class="card soft resume-note"><p class="small">' +
         esc(Tf("lesson.savedPlace", { where: where })) + "</p>" +
         '<button type="button" class="btn secondary small" data-action="start-over">' + esc(T("lesson.startAgain")) + '</button></div>';
     }
@@ -1507,6 +1553,7 @@
     else if (step.type === "mastery_gate") html += renderMastery(step);
     else if (step.type === "slow") html += renderSlow();
     else html += '<p>' + esc(T("lesson.unknownStep")) + '</p>';
+    html += resumeNote;
 
     app.innerHTML = html;
     if (repairMode) {

@@ -555,7 +555,7 @@
           "why": "Compare counts only when the pieces are the same size."
         },
         {
-          "text": "Change 3/4 into eighths. Multiply the top and the bottom by 2: 3 × 2 = 6, and 4 × 2 = 8. So 3/4 = 6/8.",
+          "text": "Change 3/4 into eighths. Multiply the top and the bottom by 2. 3 × 2 = 6 and 4 × 2 = 8. So 3/4 = 6/8.",
           "why": "Multiplying both parts by 2 cuts every quarter in half. You have twice as many pieces, and each piece is half as big. The amount is the same."
         },
         {
@@ -564,7 +564,7 @@
         },
         {
           "text": "Compare the tops: 6 is more than 5, so 6/8 is more than 5/8.",
-          "why": "The pieces are the same size, so more pieces means more."
+          "why": "The pieces are the same size, so 6 pieces beat 5."
         },
         {
           "text": "So 3/4 is bigger than 5/8.",

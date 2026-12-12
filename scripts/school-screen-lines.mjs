@@ -116,8 +116,49 @@ const PROSE = `return (() => {
   return { lines, parts };
 })()`;
 
+// ── the layout of one screen, at one width ──────────────────────────────────
+// A screen is not finished because it fits at 360 px. At every width the page
+// must not scroll sideways, nothing may leave its column, no text may be cut
+// off, and a picture must not sit on the words beside it.
+const LAYOUT = `const view = window.innerWidth;
+  const app = document.getElementById("app");
+  const out = { sideways: document.documentElement.scrollWidth - view, wide: [], clipped: [], overlap: [] };
+  const name = (el) => el.tagName.toLowerCase() + (el.className ? "." + String(el.className).split(" ")[0] : "");
+  for (const el of app.querySelectorAll("*")) {
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) continue;
+    if (r.right > view + 1 || r.left < -1) out.wide.push(name(el) + " " + Math.round(r.left) + "→" + Math.round(r.right));
+  }
+  for (const el of app.querySelectorAll("p, li, figcaption, h2, .option")) {
+    if (el.scrollWidth > el.clientWidth + 1) out.clipped.push(name(el) + " " + el.scrollWidth + ">" + el.clientWidth);
+  }
+  for (const row of app.querySelectorAll(".lead-row, .prompt-row")) {
+    const pic = row.querySelector(".step-pic");
+    const text = row.querySelector(".lead, .question-prompt, p");
+    if (pic && text) {
+      const a = pic.getBoundingClientRect(), b = text.getBoundingClientRect();
+      if (a.right > b.left + 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1) out.overlap.push("the picture sits on its text");
+    }
+  }
+  const svg = app.querySelector("figure svg");
+  if (svg) {
+    const box = svg.getBoundingClientRect();
+    const column = svg.closest("figure").getBoundingClientRect();
+    if (box.width > column.width + 1) out.wide.push("figure svg wider than its column");
+  }
+  return out;`;
+
+// The widths every screen is measured at. 320 is the narrowest phone still in
+// use, 1440 a laptop: a page that only works at one width is not finished.
+const WIDTHS = [320, 360, 768, 1440];
+
 await ensureServer();
-const chrome = await launchChrome({ width: WIDTH, height: 760, userDataDir: "/tmp/openmind-school-screen-lines" });
+// A FRESH PROFILE EVERY RUN. The service worker caches the lesson and its
+// stylesheet, so a reused profile measured the copy from the previous run:
+// a page edited between runs was still read as it was before the edit.
+const PROFILE = "/tmp/openmind-school-screen-lines";
+fs.rmSync(PROFILE, { recursive: true, force: true });
+const chrome = await launchChrome({ width: WIDTH, height: 760, userDataDir: PROFILE });
 const { send, close } = chrome;
 const p = pageFor(send);
 
@@ -151,6 +192,8 @@ try {
     let screens = 0;
     let worst = 0;
     let worstWhere = "";
+    let lowestFirst = 0;
+    let lowestFirstWhere = "";
     for (const step of teaching) {
       let total = 1;
       for (let page = 0; page < total; page++) {
@@ -166,9 +209,36 @@ try {
         if (prose.lines > worst) { worst = prose.lines; worstWhere = `${step.id} page ${page + 1}`; }
         check(prose.lines <= MAX_LINES,
           `${entry.id}/${step.id} page ${page + 1}/${total}: ${prose.lines} lines of prose at ${WIDTH}px (max ${MAX_LINES})${prose.lines > MAX_LINES ? ` — ${prose.parts.join(" | ")}` : ""}`);
+        // The teaching must start on the first screen, not below it.
+        if (page === 0) {
+          // The teaching line is the first thing the learner must read: the
+          // lead sentence, the idea, or the numbered move. The saved-place note
+          // is not teaching, so it is never the line this measures.
+          const first = await p.evaluate(`const el = [...document.querySelectorAll("#app .lead, #app .card p.lesson-idea, #app .card li")]
+              .find((node) => !node.closest(".resume-note"));
+            if (!el) return -1;
+            return Math.round(el.getBoundingClientRect().top + window.scrollY);`);
+          if (first >= 0) {
+            if (first > lowestFirst) { lowestFirst = first; lowestFirstWhere = `${step.id} page ${page + 1}`; }
+            check(first < 380,
+              `${entry.id}/${step.id}: the teaching starts at ${first}px, in the top half of a 760px phone`);
+          }
+        }
+        for (const width of WIDTHS) {
+          await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 800 });
+          await sleep(90);
+          const layout = await p.evaluate(LAYOUT);
+          const where = `${entry.id}/${step.id} page ${page + 1}/${total} at ${width}px`;
+          check(layout.sideways <= 0, `${where}: no sideways scroll (${layout.sideways}px)`);
+          check(layout.wide.length === 0, `${where}: nothing leaves its column — ${layout.wide.slice(0, 3).join(" | ")}`);
+          check(layout.clipped.length === 0, `${where}: no cut-off text — ${layout.clipped.slice(0, 3).join(" | ")}`);
+          check(layout.overlap.length === 0, `${where}: ${layout.overlap.slice(0, 2).join(" | ")}`);
+        }
+        await send("Emulation.clearDeviceMetricsOverride");
+        await sleep(60);
       }
     }
-    console.log(`   · ${entry.id}: ${screens} teaching screens, longest ${worst} lines (${worstWhere})`);
+    console.log(`   · ${entry.id}: ${screens} teaching screens, longest ${worst} lines (${worstWhere}); the lowest first teaching line sits at ${lowestFirst}px at ${WIDTH}px (${lowestFirstWhere})`);
     check(screens >= 12, `${entry.id}: the lesson is split into ${screens} teaching screens, not a few long ones`);
   }
 } catch (error) {

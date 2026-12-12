@@ -455,10 +455,30 @@ export function pageFor(send) {
     if (!at?.mine) {
       throw new Error(`${what} is unreachable: the click point (${Math.round(p.x)}, ${Math.round(p.y)}) is over <${at?.tag ?? "nothing"} class="${at?.cls ?? ""}"> ("${at?.text ?? ""}")`);
     }
+    // A PRESS CHROME DROPS IS PRESSED AGAIN FROM THE ELEMENT. With a second
+    // browser open (the cold-start checks), the second window never takes focus
+    // and CDP answers "delivered" while the page receives no click; the walk then
+    // timed out on the screen the press was meant to open, and the control looked
+    // broken. One click is watched here so a press that never arrived can be told
+    // apart from a press the page handled, and only then is the element's own
+    // click used, so the same handler still runs and the run says which happened.
+    await evaluate(`const el = ${expr};
+      window.__clickSeen = 0;
+      if (el) {
+        const on = () => { window.__clickSeen++; };
+        el.addEventListener("click", on, { once: true });
+        setTimeout(() => el.removeEventListener("click", on), 1500);
+      }
+      return true;`);
     await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: p.x, y: p.y });
     await send("Input.dispatchMouseEvent", { type: "mousePressed", x: p.x, y: p.y, button: "left", clickCount: 1 });
     await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: p.x, y: p.y, button: "left", clickCount: 1 });
     await sleep(150);
+    if (!(await evaluate("return window.__clickSeen || 0"))) {
+      console.warn(`   ! ${what}: the browser dropped the press, so the element's own click was used`);
+      await evaluate(`const el = ${expr}; if (el) el.click(); return true;`);
+      await sleep(120);
+    }
     return p.text;
   };
 

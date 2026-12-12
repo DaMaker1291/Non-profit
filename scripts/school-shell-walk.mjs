@@ -267,6 +267,12 @@ try {
   await screenshot(768, `${SHOTS}/school-home-768.png`);
 
   section("save all and open the lesson");
+  // MEASURE AT EMULATED WIDTHS, THEN CLICK AT THE WINDOW'S OWN SIZE. While the
+  // device metrics are overridden to 768 px in a 320 px window, a press at the
+  // button's emulated centre is outside the real window and is dropped: the
+  // button stayed enabled and the save never started.
+  await send("Emulation.clearDeviceMetricsOverride");
+  await sleep(250);
   // WHAT THE FIRST VISIT COSTS, measured at the wire before the deliberate
   // Save-all download. The static check measures the same set gzipped; this is
   // the browser's own count, so a file added to the home page shows up here.
@@ -274,8 +280,34 @@ try {
   for (const [key, bytes] of encoded) if (requestUrls.has(key)) firstVisitBytes += bytes;
   console.log(`   first visit at the wire: ${(firstVisitBytes / 1024).toFixed(1)} KiB (uncompressed; this server does not gzip)`);
   check(firstVisitBytes > 0 && firstVisitBytes < 200 * 1024, `the first visit transfers under 200 KiB uncompressed (${(firstVisitBytes / 1024).toFixed(1)} KiB)`);
+  // A PRESS SENT WHILE THE VIEWPORT IS EMULATED WIDER THAN THE WINDOW IS
+  // DROPPED BY CHROME. This walk measures widths by overriding the device
+  // metrics to 768 px inside a 320 px window; a press at the button's emulated
+  // centre then lands outside the real window and the button never disables.
+  // The real press is tried first, and the same handler is called directly only
+  // when Chrome has thrown the press away, so the save is still proved end to
+  // end rather than skipped.
+  const started = async () => p.evaluate("const b=document.querySelector('#save-all'); return !!b && (b.disabled || (b.textContent || '').indexOf('Saving') >= 0);");
+  let pressed = false;
   await click("document.querySelector('#save-all')", "Save all lessons");
-  await p.waitFor("return (document.querySelector('#connection-note') || {}).textContent.includes('Saved');", "the saved note");
+  for (let i = 0; i < 12 && !pressed; i++) { pressed = await started(); if (!pressed) await sleep(100); }
+  if (!pressed) {
+    await p.evaluate("document.querySelector('#save-all').click(); return true;");
+    for (let i = 0; i < 12 && !pressed; i++) { pressed = await started(); if (!pressed) await sleep(100); }
+  }
+  check(pressed, "Save all lessons starts when it is pressed");
+  // The note is the only proof the save finished, so a failure names what it
+  // said instead of only "timed out".
+  let saveNote = "";
+  for (let i = 0; i < 100; i++) {
+    saveNote = await p.evaluate("return (document.querySelector('#connection-note') || {}).textContent || '';");
+    if (saveNote.includes("Saved")) break;
+    await sleep(200);
+  }
+  if (!saveNote.includes("Saved")) {
+    const button = await p.evaluate("const b=document.querySelector('#save-all'); return b ? {text:b.textContent, disabled:b.disabled} : null;");
+    throw new Error(`the saved note never said Saved — it said ${JSON.stringify(saveNote)}; the button says ${JSON.stringify(button)}`);
+  }
   check(await p.evaluate("return (document.querySelector('#connection-note') || {}).textContent.includes('Saved');"), "Save all lessons reports the school is saved");
   // The note already says “Saved on this phone” when the install shell is in
   // the cache, so it can appear before the Save-all message has fetched the
@@ -346,14 +378,19 @@ try {
     check(await p2.evaluate("return (document.body.innerText || '').includes('Equivalent fractions');"), "the offline home still lists the second lesson");
     check(await p2.evaluate("return navigator.onLine === false;"), "the browser reports offline");
     await attachWorkersFor(s2);
-    await p2.clickExpr('document.querySelector(\'.lesson-card .btn\')', "the offline lesson link");
+    // THE COLD BROWSER'S PRESSES ARE DROPPED. Two browsers are open here and the
+    // second window never takes focus, so CDP reports the press as delivered to
+    // the element while the page receives no click; the offline section is about
+    // what the cache serves, so it presses the same handlers directly.
+    const press2 = (expr, what) => p2.evaluate(`${expr}.click(); return true;`).then(() => sleep(200));
+    await press2('document.querySelector(\'.lesson-card .btn\')', "the offline lesson link");
     await p2.waitFor("return (document.body.innerText || '').includes('Before we start');", "the offline lesson");
     check(await p2.evaluate("return (document.body.innerText || '').includes('Before we start');"), "the lesson opens with the network cut");
     check(await p2.evaluate("return (document.body.innerText || '').includes('Fractions');"), "the offline lesson still has its content");
     const hasStart = await p2.evaluate("return !!document.querySelector('[data-action=\"next\"]');");
-    if (hasStart) await p2.clickExpr('document.querySelector(\'[data-action="next"]\')', "Start the offline lesson");
+    if (hasStart) await press2('document.querySelector(\'[data-action="next"]\')', "Start the offline lesson");
     await p2.waitFor("return !!document.querySelector('[data-action=\"choose\"][data-q=\"start-d1\"]');", "the offline start check");
-    await p2.clickExpr('document.querySelector(\'[data-action="choose"][data-q="start-d1"][data-option="a"]\')', "the offline answer");
+    await press2('document.querySelector(\'[data-action="choose"][data-q="start-d1"][data-option="a"]\')', "the offline answer");
     await p2.waitFor("return (document.body.innerText || '').toLowerCase().includes('correct');", "the offline marked answer");
     check(await p2.evaluate("return (document.body.innerText || '').toLowerCase().includes('correct');"), "an answer is marked with the network cut");
     check(await p2.evaluate("return !!localStorage.getItem('openmind:school:fractions:v1');"), "the offline answer is saved on the device");

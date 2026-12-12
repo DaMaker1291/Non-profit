@@ -274,8 +274,18 @@ li, figcaption, .option-text { overflow-wrap: break-word; }
   border-radius: var(--radius-card);
   margin: 0 0 var(--s3);
 }
-.objective strong { display: block; font-size: 14px; margin-bottom: 2px; }
-.objective p { margin: 0; color: var(--text-soft); }
+.objective summary {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.objective summary::marker { color: var(--accent-ink); }
+.objective[open] summary { margin-bottom: 8px; }
+.objective p { margin: 0 0 6px; color: var(--text-soft); }
+.resume-note { margin-bottom: 18px; }
+.resume-note p { margin: 0 0 6px; }
+.objective p:last-child { margin-bottom: 0; }
 
 .btn {
   display: inline-flex;
@@ -664,6 +674,12 @@ html[data-reader-easy="on"] .card { padding: calc(var(--s3) * 1.15); }
 html[data-reader-easy="on"] .option { line-height: 1.65; }
 html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
 
+/* THE LESSON RESERVES ITS HEIGHT. The lesson arrives a moment after the first
+   paint; a short loading card under a compact header moved the reading tools
+   and the footer a long way down. The browser measured the lesson page's
+   layout shift at 0.44 and at 0.48 with a reserve only on the tools, so the
+   reserved space belongs here, on the card the lesson fills. */
+#app { min-height: 460px; }
 .reader-tools { margin: 18px 0 22px; }
 .reader-bar {
   display: flex;
@@ -835,4 +851,49 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
   .worksheet-sheet .frac { display: inline; vertical-align: baseline; font-size: 1em; margin: 0; }
   .worksheet-sheet .frac > span { display: inline; border: 0; padding: 0; }
   .worksheet-sheet .frac > span:first-child::after { content: "/"; }
+}
+
+/* THE WORDMARK IS A LINK ON EVERY PAGE. The lesson page's compact header
+   makes it 15px tall, and the home, review, placement and teacher pages keep
+   their own header, so the tap target is set here for all of them: the mastery
+   walk measured it at 146x32 on five of those pages. */
+@media (max-width: 640px) {
+  .brand { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* ── A PHONE HEADER THAT LEAVES ROOM FOR THE LESSON ─────────────────────────
+   SCOPED TO THE LESSON PAGE. The same header sits on the test, placement and
+   teacher pages; squeezing it to one line there made the press on the test's
+   save button land on the skip link, so only the lesson page is compacted.
+   The title, the objective card and the progress bar filled the first phone
+   screen, so the teaching began below the fold: measured at 360 px, the first
+   teaching line sat at 700 px. On a phone the header is one line, the objective
+   waits behind its own toggle, and the teaching starts in the top half. */
+@media (max-width: 640px) {
+  .lesson-page .site-header-inner { padding: 4px 12px; gap: 8px; flex-wrap: nowrap; }
+  /* The wordmark is a link, so it keeps a 44px tap target even at 15px. */
+  .lesson-page .brand { font-size: 15px; line-height: 1.2; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+  .brand small { display: none; }
+  .lesson-page .save-note { font-size: 11px; line-height: 1.2; max-width: 116px; width: auto; }
+  .lesson-page .header-actions { gap: 6px; flex-wrap: nowrap; }
+  .lesson-page #save-offline { min-height: 44px; padding: 4px 10px; font-size: 13px; }
+  .lesson-page .page { padding: 8px 14px 40px; }
+  .lesson-page .card { padding: 14px; }
+  .lesson-page .lesson-meta { font-size: 11px; }
+  /* The save note in the header already says whether this lesson is on the
+     phone, so the online line is not repeated on a small screen. */
+  #online-state, .lesson-meta .dot { display: none; }
+  .lesson-page #lesson-title { font-size: calc(clamp(19px, 5.2vw, 23px) * var(--reader-scale)); margin: 0 0 4px; }
+  .lesson-page .progress-wrap { margin: 4px 0 8px; }
+  .lesson-page .progress-label { font-size: 11px; margin: 0 0 3px; }
+  .lesson-page .progress { height: 6px; }
+  .lesson-page .objective { padding: 4px 10px; margin: 0 0 8px; }
+  .objective summary { font-size: 12px; }
+  .lesson-page #app { min-height: 640px; }
+  /* The resume row is one line: the teaching comes first, the reset does not. */
+  .lesson-page .resume-note { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin-bottom: 10px; }
+  .resume-note p { margin: 0; font-size: 13px; flex: 1 1 55%; }
+  .resume-note .btn { min-height: 44px; padding: 4px 10px; font-size: 13px; }
+  #app .eyebrow { margin: 0 0 4px; font-size: 11px; }
+  #app h2 { font-size: calc(clamp(18px, 4.8vw, 21px) * var(--reader-scale)); margin: 0 0 4px; }
 }

@@ -25,7 +25,7 @@
     })();
   </script>
 </head>
-<body data-lesson="">
+<body class="lesson-page" data-lesson="">
   <a class="skip-link" href="#lesson-main" data-i18n="lesson.skip"></a>
 
   <header class="site-header">
@@ -50,12 +50,11 @@
 
     <p class="language-note" id="language-note" role="note" hidden></p>
     <h1 id="lesson-title">Lesson</h1>
-    <p class="small muted" data-i18n="lesson.noTimer"></p>
-
-    <div class="objective" id="lesson-objective" hidden>
-      <strong data-i18n="lesson.objectiveLabel"></strong>
+    <details class="objective" id="lesson-objective">
+      <summary data-i18n="lesson.objectiveLabel"></summary>
       <p id="lesson-objective-text"></p>
-    </div>
+      <p class="small muted" data-i18n="lesson.noTimer"></p>
+    </details>
 
     <div class="progress-wrap">
       <p class="progress-label"><span id="progress-label" data-i18n="lesson.progressStart"></span><span data-i18n="lesson.progressSaved"></span></p>
