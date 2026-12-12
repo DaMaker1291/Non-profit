@@ -37,8 +37,8 @@ export default function ForTeachers() {
         synthetic. Diagram labelling checks exact names and is not marked.
       </p>
       <p className="small" style={{ margin: "6px 0 0" }}>
-        <strong>Test it.</strong> One subject, one lesson. Ask one question before; teach it; ask it
-        again.
+        <strong>Test it.</strong> Set up a free profile, then pick one subject and one lesson. Ask one
+        question before; teach it; ask it again.
       </p>
 
       <p style={{ marginTop: 12 }}>
