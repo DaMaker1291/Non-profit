@@ -3,8 +3,8 @@
 // The reader is deciding whether to put one lesson in front of a class, so the
 // page answers only that: what a lesson is, what the product does, what it does
 // not do yet, and the smallest useful trial. Every limitation is stated on the
-// page rather than left for the reader to discover. It is deliberately short
-// enough to read on one phone screen.
+// page rather than left for the reader to discover. Run-in bold labels and short
+// sentences keep it to one phone screen; five headed sections did not fit.
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 
@@ -17,47 +17,31 @@ export const metadata = pageMetadata({
 
 export default function ForTeachers() {
   return (
-    <main className="container narrow" style={{ paddingTop: 22, paddingBottom: 28 }}>
+    <main className="container narrow" style={{ paddingTop: 20, paddingBottom: 20 }}>
       <p className="eyebrow" style={{ margin: 0 }}>For a teacher or youth worker</p>
-      <h1 style={{ margin: "2px 0 0", fontSize: 30 }}>Try one lesson with one class</h1>
+      <h1 style={{ margin: "2px 0 0", fontSize: 28 }}>Try one lesson with one class</h1>
       <p className="small" style={{ margin: "6px 0 0" }}>
-        Free, open-source lessons for five subjects, built for a low-cost phone.
+        Free, open-source lessons for five subjects on a low-cost phone.
       </p>
 
-      <section style={{ marginTop: 12 }}>
-        <h2 className="section" style={{ margin: 0 }}>A lesson</h2>
-        <p className="small" style={{ margin: "2px 0 0" }}>
-          One idea, short spoken frames with the words on screen, a worked example and a short marked
-          check. About 20 minutes.
-        </p>
-      </section>
+      <p className="small" style={{ margin: "12px 0 0" }}>
+        <strong>A lesson.</strong> One idea, short spoken frames with words on screen, a worked
+        example and a marked check. About 20 minutes.
+      </p>
+      <p className="small" style={{ margin: "6px 0 0" }}>
+        <strong>It does.</strong> Marks answers, gives the next idea, works offline once saved.
+      </p>
+      <p className="small" style={{ margin: "6px 0 0" }}>
+        <strong>Not yet.</strong> No teacher review, no class trial, no evidence results improve.
+        Lessons and audio are English only; the interface is in 15 languages. The voice is
+        synthetic. Diagram labelling checks exact names and is not marked.
+      </p>
+      <p className="small" style={{ margin: "6px 0 0" }}>
+        <strong>Test it.</strong> One subject, one lesson. Ask one question before; teach it; ask it
+        again.
+      </p>
 
-      <section style={{ marginTop: 12 }}>
-        <h2 className="section" style={{ margin: 0 }}>What it does</h2>
-        <p className="small" style={{ margin: "2px 0 0" }}>
-          Marks answers, shows the next idea, and works without a signal once a subject is saved.
-        </p>
-      </section>
-
-      <section style={{ marginTop: 12 }}>
-        <h2 className="section" style={{ margin: 0 }}>What it does not do yet</h2>
-        <p className="small" style={{ margin: "2px 0 0" }}>
-          No teacher has reviewed a lesson. No class has tried it. There is no evidence yet that
-          results improve. Lessons and audio are English only; the interface is in 15 languages. The
-          voice is computer-generated. The diagram labelling activity is exact-match practice, not a
-          marked test.
-        </p>
-      </section>
-
-      <section style={{ marginTop: 12 }}>
-        <h2 className="section" style={{ margin: 0 }}>Test it</h2>
-        <p className="small" style={{ margin: "2px 0 0" }}>
-          Pick one subject and one lesson. Ask one question before it. Teach it, then ask the same
-          question again.
-        </p>
-      </section>
-
-      <p style={{ marginTop: 14 }}>
+      <p style={{ marginTop: 12 }}>
         <Link className="btn" href="/concepts">Choose a lesson →</Link>
       </p>
     </main>
