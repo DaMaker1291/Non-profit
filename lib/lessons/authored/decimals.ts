@@ -22,23 +22,23 @@ export const MATHS_DECIMALS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Read the value of a digit to the right of the decimal point, and compare two decimals by their highest differing column rather than by the length of their digits.",
+        "Say what a digit after the decimal point is worth. Compare two decimals by their first different column, not by how many digits they have.",
       evidence:
         "Given 0.45 and 0.5, the learner says 0.5 is larger because the tenths column holds 5 against 4, and does not argue from 45 being greater than 5.",
     },
     {
-      statement: "Write a decimal as a fraction over ten, a hundred or a thousand, and back again.",
+      statement: "Write a decimal as a fraction over ten, a hundred or a thousand. Turn that fraction back into a decimal.",
       evidence:
         "The learner writes 0.07 as seven hundredths and writes three tenths as 0.3, naming the denominator from the column the digit sits in.",
     },
     {
-      statement: "Multiply two decimals and place the point by reasoning about the size of the answer.",
+      statement: "Multiply two decimals. Place the point by thinking about how big the answer should be.",
       evidence:
         "The learner works out 0.3 multiplied by 0.2 as 0.06 and says the answer is smaller than both factors, because two tenths of three tenths is six hundredths.",
     },
     {
       statement:
-        "Change a recurring decimal into a fraction, and decide from a fraction's denominator whether its decimal terminates or recurs.",
+        "Turn a recurring decimal into a fraction. Use the denominator to say whether a fraction terminates or recurs.",
       evidence:
         "The learner converts 0.272727... to 3/11 by subtracting a shifted copy, and says that 5/12 must recur because 12 has a prime factor of 3 as well as 2.",
     },
@@ -80,45 +80,45 @@ export const MATHS_DECIMALS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Two sprinters' times are printed as 10.9 seconds and 10.45 seconds. The time with more digits, 10.45, is the faster one: 45 hundredths is less than 9 tenths. Counting the digits would have told you the opposite.",
+      "Two runners' times are printed. One is 10.9 seconds. The other is 10.45 seconds. The time with more digits, 10.45, is the faster one. Forty-five hundredths is less than nine tenths. Counting the digits tells you the opposite.",
     why:
-      "A decimal is not a whole number with a decoration on the end. It is the same row of columns place value already gave you, continued past the ones, and the point only marks where the ones column stops. Once that is clear, comparing decimals is comparing columns, and multiplying them is counting columns. The lesson also uses fraction notation and division, so the third and fourth opening questions check that ground; if either is missing, use the fractions or division lesson first and return.",
+      "A decimal is not a whole number with a dot on the end. It is the same row of columns you already know. They carry on past the ones. The decimal point only marks where the ones column stops. Once you see that, comparing decimals means comparing columns. Multiplying them means counting columns. This lesson also uses fractions and division. The last two opening questions check that ground. If either is missing, use the fractions or division lesson first.",
   },
 
   explanation: [
     {
-      heading: "The point marks where the ones end",
+      heading: "The point marks where the ones stop",
       paragraphs: [
-        "Everything to the left of the point counts wholes: ones, tens, hundreds, each column ten times the one on its right. Everything to the right continues the same pattern in the other direction, so the first column past the point counts tenths, the next counts hundredths, and each is a tenth of the column to its left. A decimal number is therefore one row of columns, not two numbers joined by a dot.",
-        "That is why 0.3 can be read as three tenths, not just as “zero point three”: the name should say which column the digit occupies. The digit 3 sits in the tenths column, so it counts three of them, and three tenths is the same amount as the fraction three over ten. The digit has not changed its meaning from whole numbers: it is still a count. What changed is the size of the thing being counted.",
+        "Columns left of the point count wholes: ones, tens, hundreds. Each column is ten times the one on its right. The columns to the right carry on the same pattern. This is place value, carried past the point. The dot is the decimal point. It separates the ones column from the tenths. The first column counts tenths. The next counts hundredths. Each is a tenth of the column on its left. So a decimal is one row of columns. It is not two numbers joined by a dot.",
+        "That is why 0.3 reads as three tenths. It is not just zero point three. The name should say which column the digit sits in. The 3 sits in the tenths column. So it counts three of them. Three tenths is the same amount as the fraction three over ten. The digit has not changed its meaning. It is still a count. What changed is the size of the thing counted. The top number of a fraction is the numerator. The bottom number is the denominator.",
       ],
     },
     {
-      heading: "Trailing zeroes are silent, inner zeroes are not",
+      heading: "A zero at the end is silent",
       paragraphs: [
-        "A zero at the end of a decimal does not change its value, because it counts zero hundredths or zero thousandths and adds nothing. So 0.50 and 0.5 are the same number, and 2.700 is 2.7. Writing the extra zero can be useful when you want both numbers to show the same columns, for instance when adding, but it never changes what the number is worth.",
-        "A zero between the point and a digit is doing the opposite job. In 0.05 the zero in the tenths column says that column is empty, and the 5 counts hundredths, which is five hundredths. Remove that zero and you have 0.5, which is five tenths and ten times larger. The inner zero holds a column open, exactly as the zero in 3,040 does.",
+        "A zero at the end of a decimal changes nothing. It counts zero hundredths or zero thousandths. So 0.50 and 0.5 are the same number. 2.700 is 2.7. The extra zero can help when both numbers must show the same columns. It is useful when you add. It never changes the value.",
+        "A zero between the point and a digit does the opposite job. In 0.05 the zero fills the tenths column. That column is empty. The 5 counts hundredths, so it is five hundredths. Remove that zero and you get 0.5. That is five tenths, ten times larger. The inner zero holds a column open. The zero in 3,040 does the same.",
       ],
     },
     {
-      heading: "Multiplying decimals means counting columns",
+      heading: "Multiply the digits, then count the columns",
       paragraphs: [
-        "When you multiply two decimals, the digits multiply as whole numbers and the columns decide where the point goes. Three tenths multiplied by two tenths asks for two tenths of three tenths: three times two is six, and a tenth of a tenth is a hundredth, so the answer is six hundredths, written 0.06. The number of decimal places in the answer is the total number of decimal places in the two factors.",
-        "The answer is smaller than both factors, which surprises learners who expect multiplication to grow a number. It grows a number only when the multiplier is more than one. Multiplying by a number below one takes a part of the original amount, so a half of a half is a quarter, and two tenths of three tenths is less than three tenths. Checking that direction is how you catch a misplaced point.",
+        "To multiply two decimals, multiply the digits as whole numbers. Then decide where the point goes. Three tenths times two tenths asks for two tenths of three tenths. Three times two is six. A tenth of a tenth is a hundredth. So the answer is six hundredths, 0.06. The answer has as many decimal places as the two factors together.",
+        "The answer is smaller than both factors. That surprises learners who expect multiplication to grow a number. Multiplication grows a number only when the multiplier is more than one. A multiplier below one takes a part of the amount. Half of a half is a quarter. Two tenths of three tenths is less than three tenths. Check that direction to catch a misplaced point.",
       ],
     },
     {
-      heading: "Some fractions never terminate",
+      heading: "Some fractions do not terminate",
       paragraphs: [
-        "Divide 1 by 3 and the remainder is 1 at every step: 10 divided by 3 is 3 remainder 1, then the same division happens again, so the digit 3 repeats forever. The result is written 0.333... or with a dot over the 3. The ellipsis or the dot is not an approximation sign: it records that a fixed block of digits repeats without end. In the same way 1/6 = 0.1666..., where the 6 repeats, and 1/7 = 0.142857142857..., where the six-digit block 142857 cycles.",
-        "Whether a fraction in simplest form terminates is decided by its denominator, not by its numerator. A terminating decimal can always be written with a denominator of 10, 100, 1000 and so on, and those denominators are built only from the primes 2 and 5. So a fraction in simplest form terminates exactly when its denominator has no prime factors other than 2 and 5. 3/8 terminates because 8 = 2 cubed and 3/8 = 0.375. 5/12 recurs because 12 = 2 squared times 3, and no power of ten is divisible by 3. The factor 3 is what forces the division to cycle.",
+        "Divide 1 by 3. The remainder is 1 every time. Ten divided by 3 is 3, remainder 1. Then the same division happens again. So the 3 repeats for ever. We write 0.333... or put a dot over the 3. A decimal that stops is terminating. A decimal that repeats for ever is recurring. The dots are not a sign of an approximate answer. They show that a block repeats with no end. In the same way 1/6 = 0.1666..., where the 6 repeats. And 1/7 = 0.142857142857..., where the six digits 142857 cycle.",
+        "Whether a fraction terminates depends on its denominator. The denominator is the bottom number. A terminating decimal can be written over 10, 100, 1000 and so on. Those numbers are built only from the primes 2 and 5. So a fraction in simplest form terminates only in one case. Its denominator must have no prime factors other than 2 and 5. Take 3/8. 8 is 2 cubed, so 3/8 = 0.375, and it terminates. Take 5/12. 12 is 2 squared times 3. No power of ten divides by 3. So 5/12 recurs. The factor 3 forces the division to cycle.",
       ],
     },
     {
-      heading: "A repeating decimal can be turned into a fraction by subtraction",
+      heading: "A recurring decimal can become a fraction",
       paragraphs: [
-        "The repeating tail is what makes the conversion possible. Take x = 0.272727... and multiply by 100, which moves the point past one whole repeating block: 100x = 27.272727... . Both numbers have the same digits after the point, so subtracting x removes the tail completely: 99x = 27, and x = 27/99 = 3/11. The multiplier is 10 raised to the length of the repeating block, so a two-digit block needs 100 and a one-digit block needs 10.",
-        "When only part of the decimal repeats, shift by the length of the whole repeating section before subtracting. For x = 0.41666..., 100x = 41.666... and 10x = 4.1666... . Subtracting gives 90x = 37.5, so x = 37.5/90 = 375/900 = 5/12. The same argument settles 0.999...: 10x = 9.999..., so 9x = 9 and x = 1. A decimal that repeats is still a rational number. Going on forever does not mean having no fraction; it means the same block of digits occurs again and again.",
+        "The repeating tail makes the conversion possible. Take x = 0.272727... Multiply by 100. That moves the point past one whole block: 100x = 27.272727... Both numbers have the same digits after the point. So subtracting x removes the tail. 99x = 27, and x = 27/99 = 3/11. The multiplier is 10 to the length of the block. A two-digit block needs 100. A one-digit block needs 10.",
+        "Sometimes only part of the decimal repeats. Then shift by the length of the whole repeating section first. Take x = 0.41666... . Then 100x = 41.666... and 10x = 4.1666... . Subtracting gives 90x = 37.5. So x = 37.5/90 = 375/900 = 5/12. The same argument settles 0.999... . 10x = 9.999..., so 9x = 9 and x = 1. A decimal that repeats is still a rational number. Rational means one integer over another. Going on for ever does not mean having no fraction. It means the same block comes again and again.",
       ],
     },
   ],
@@ -127,18 +127,18 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "The same amount written as a decimal and as a fraction, column for column.",
+      body: "The same amount as a decimal and as a fraction, column for column.",
       notation: "0.3 = 3/10   0.07 = 7/100   0.25 = 25/100",
       caption:
-        "One decimal place means tenths, two mean hundredths. The denominator is decided by the column, not by the digit.",
+        "One decimal place means tenths. Two mean hundredths. The denominator is chosen by the column, not by the digit.",
     },
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Two numbers that look similar in digits but sit in different places on the line.",
+      body: "Two numbers with similar digits. They sit in different places on the line.",
       notation: "0.09 — 0.10",
       caption:
-        "Nine hundredths is to the left of ten hundredths. The digits 9 and 1 are misleading; the tenths column, 0 against 1, decides it.",
+        "Nine hundredths is to the left of ten hundredths. The digits 9 and 1 mislead. The tenths column decides: 0 against 1.",
       figure: {
         spec: {
           kind: "number-line",
@@ -154,33 +154,33 @@ export const MATHS_DECIMALS: AuthoredLesson = {
           ],
         },
         caption:
-          "Nine hundredths sits one hundredth to the left of ten hundredths. The scale shows how small that gap is, even though 9 and 1 look far apart.",
+          "Nine hundredths sits one hundredth to the left of ten hundredths. The scale shows how small the gap is. Yet 9 and 1 look far apart. The tenths column decides, not the digits.",
       },
     },
     {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "A square cut into one hundred equal cells. Three tenths of the square is a band of thirty cells, and two tenths of that band is six cells.",
+        "A square cut into one hundred equal cells. Three tenths of the square is a band of thirty cells. Two tenths of that band is six cells.",
       notation: "0.3 × 0.2 = 0.06",
       caption:
-        "Six cells out of a hundred is six hundredths. The picture shows why tenths multiplied by tenths land in the hundredths column.",
+        "Six cells out of a hundred is six hundredths. The picture shows why tenths times tenths land in the hundredths column.",
     },
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Three divisions that never reach a remainder of zero, and the block that repeats.",
+      body: "Three divisions that never reach a remainder of zero. The block that repeats is shown.",
       notation: "1/3 = 0.333...   1/6 = 0.1666...   1/7 = 0.142857142857...",
       caption:
-        "The dots or the ellipsis mark the block that repeats. The length of the block decides what to multiply by when converting back to a fraction.",
+        "The dots or the ellipsis mark the block that repeats. The length of the block decides what to multiply by. That is how you convert back to a fraction.",
     },
     {
       id: "r5",
       kind: "maths.expression",
-      body: "The subtraction that removes the repeating tail, written as an equation.",
+      body: "The subtraction that removes the repeating tail, as an equation.",
       notation: "x = 0.272727...   100x = 27.272727...   99x = 27   x = 27/99 = 3/11",
       caption:
-        "Multiplying by 100 lines up two copies of the repeating block. Subtracting one from the other leaves a whole-number equation with no decimal tail.",
+        "Multiplying by 100 lines up two copies of the repeating block. Subtracting leaves a whole-number equation with no decimal tail.",
     },
   ],
 
@@ -190,19 +190,19 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       prompt: "Which is larger, 0.09 or 0.1? Explain your answer.",
       steps: [
         {
-          move: "Write both numbers with the same number of decimal places, so the columns line up.",
+          move: "Write both numbers with the same number of decimal places. Now the columns line up.",
           why:
-            "Comparing is a column-by-column act, and columns only line up if both numbers show the same ones. Writing 0.1 as 0.10 puts a digit in the hundredths column instead of leaving it blank.",
+            "Comparing works column by column. Columns line up only when both numbers show the same columns. Writing 0.1 as 0.10 puts a digit in the hundredths column.",
         },
         {
           move: "Compare the tenths column first: 0 against 1.",
           why:
-            "The highest column that differs settles the comparison, because a tenth is worth more than any number of hundredths below it. Here it decides the answer immediately.",
+            "The highest column that differs settles the comparison. A tenth is worth more than any number of hundredths below it. Here it decides the answer at once.",
         },
         {
-          move: "Conclude that 0.1 is larger, and check with an amount you know.",
+          move: "So 0.1 is larger. Check it with an amount you know.",
           why:
-            "Ten hundredths is one tenth, which is ten pence against the nine pence of 0.09. The money check agrees with the columns, which is what makes the conclusion trustworthy.",
+            "Ten hundredths is one tenth, which is ten pence against the nine pence of 0.09. The money check agrees with the columns. That makes the conclusion trustworthy.",
         },
       ],
       answer: "0.1 is larger, because its tenths column holds one against zero",
@@ -212,19 +212,19 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       prompt: "Work out 0.4 multiplied by 0.3.",
       steps: [
         {
-          move: "Multiply the digits as though the points were not there: four times three is twelve.",
+          move: "Multiply the digits as if the points were not there. Four times three is twelve.",
           why:
-            "The digits behave exactly as they do in whole-number multiplication. Only the position of the point is in question, so the digits can be done first and placed afterwards.",
+            "The digits behave as they do in whole-number multiplication. Only the point is in question. Do the digits first, then place the point.",
         },
         {
-          move: "Count the decimal places: one in 0.4 and one in 0.3, so the answer needs two.",
+          move: "Count the decimal places. One in 0.4 and one in 0.3, so the answer needs two.",
           why:
-            "A tenth multiplied by a tenth gives a hundredth, so each decimal place in a factor adds one to the answer. Two places is the total here.",
+            "A tenth times a tenth gives a hundredth. Each decimal place in a factor adds one place to the answer. Two places in total here.",
         },
         {
-          move: "Place the point to give 0.12, then check the size against the factors.",
+          move: "Place the point to make 0.12. Then check the size against the factors.",
           why:
-            "Three tenths of four tenths should be a small part of 0.4, and 0.12 is a bit less than half of it. A point placed wrongly would give 1.2, which is larger than both factors and therefore impossible.",
+            "Three tenths of four tenths should be a small part of 0.4. 0.12 is a bit less than half of it. A wrong point gives 1.2, which is larger than both factors. That is impossible.",
         },
       ],
       answer: "0.12",
@@ -234,19 +234,19 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       prompt: "Write 0.41666... as a fraction in its simplest form.",
       steps: [
         {
-          move: "Let x = 0.41666... and multiply by 100, so 100x = 41.666... .",
+          move: "Let x = 0.41666... and multiply by 100. So 100x = 41.666... .",
           why:
-            "The block that repeats is the single digit 6, but the first digit after the point, 4, does not repeat. Multiplying by 100 moves the point past the 4 and the first 6, so the repeating tail begins immediately after the point in 100x.",
+            "The repeating block is the single digit 6. The first digit after the point, 4, does not repeat. Multiplying by 100 moves the point past the 4 and the first 6. In 100x the repeating tail starts at once.",
         },
         {
           move: "Also multiply by 10: 10x = 4.1666... .",
           why:
-            "The two shifted copies must have the same repeating tail, so subtracting one from the other cancels it. 10x is shifted one place, which lines 4.1666... up under 41.666... .",
+            "Both shifted copies must have the same repeating tail. Then subtracting one from the other cancels it. 10x is shifted one place, which lines the tails up.",
         },
         {
-          move: "Subtract: 90x = 37.5, so x = 37.5/90 = 375/900 = 5/12.",
+          move: "Subtract: 90x = 37.5. So x = 37.5/90 = 375/900 = 5/12.",
           why:
-            "41.666... minus 4.1666... is 37.5. Multiplying the numerator and denominator by 10 clears the decimal inside the fraction, and dividing both by 75 simplifies to 5/12. The answer is less than 1 and close to 0.4, which matches the original decimal.",
+            "41.666... minus 4.1666... is 37.5. Multiply the top and bottom by 10 to clear the decimal. Divide both by 75 to simplify. The answer is less than 1 and close to 0.4, which matches.",
         },
       ],
       answer: "5/12",
@@ -256,19 +256,19 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       prompt: "Write 5/12 as a decimal, and say whether it terminates or recurs.",
       steps: [
         {
-          move: "Divide 5 by 12 using long division, keeping the remainders.",
+          move: "Divide 5 by 12 with long division. Keep the remainders.",
           why:
-            "A decimal is the result of division, and long division shows why a decimal either stops or cycles. 50 divided by 12 is 4 remainder 2; bringing down a zero makes 20, and 20 divided by 12 is 1 remainder 8.",
+            "A decimal is the result of division. Long division shows why a decimal stops or cycles. 50 divided by 12 is 4 remainder 2. Bring down a zero to make 20. 20 divided by 12 is 1 remainder 8.",
         },
         {
-          move: "Keep going: 80 divided by 12 is 6 remainder 8, and the remainder 8 has appeared before.",
+          move: "Keep going. 80 divided by 12 is 6 remainder 8. The remainder 8 has appeared before.",
           why:
-            "Once a remainder repeats, every following digit must repeat too, because the same division is being performed again. The decimal does not stop; it cycles: 0.41666... .",
+            "Once a remainder repeats, every digit after it must repeat. The same division is happening again. The decimal does not stop. It cycles: 0.41666... .",
         },
         {
-          move: "Conclude that 5/12 = 0.41666..., which recurs, and check the denominator: 12 = 2 squared times 3, where the factor 3 is neither 2 nor 5.",
+          move: "So 5/12 = 0.41666..., which recurs. Check the denominator. 12 = 2 squared times 3.",
           why:
-            "A terminating decimal needs a denominator made only from 2s and 5s, because those are the only primes in 10, 100 and 1000. No power of ten is a multiple of 12, so the fraction cannot terminate and must recur.",
+            "A terminating decimal needs a denominator built only from 2s and 5s. Those are the only primes in 10, 100 and 1000. The factor 3 is neither. No power of ten is a multiple of 12. So the fraction cannot terminate.",
         },
       ],
       answer: "0.41666..., which recurs",
@@ -280,9 +280,9 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       id: "m1",
       belief: "0.45 is larger than 0.5, because 45 is larger than 5.",
       whyItFails:
-        "The digits are being read as whole numbers, as though both sat in the same column. They do not: 0.45 is forty-five hundredths and 0.5 is fifty hundredths, and fifty is the larger count. Comparing digit strings ignores the columns that give each digit its size.",
+        "The digits are read as whole numbers. That treats both as if they sat in the same column. They do not. 0.45 is forty-five hundredths. 0.5 is fifty hundredths. Fifty is the larger count. Comparing digit strings ignores the columns that give each digit its size.",
       correction:
-        "Give both numbers the same number of decimal places, then compare column by column from the left. Written as 0.45 and 0.50, the tenths column reads 4 against 5 and the question is settled before the hundredths are reached.",
+        "Give both numbers the same number of decimal places. Then compare column by column from the left. As 0.45 and 0.50, the tenths column reads 4 against 5. The question is settled before you reach the hundredths.",
       contrast: {
         wrong: "0.45 is bigger than 0.5 because 45 is bigger than 5",
         right: "0.5 is bigger than 0.45, because five tenths is fifty hundredths",
@@ -290,11 +290,11 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "Multiplying always makes a number bigger, so 0.3 multiplied by 0.2 must be more than 0.3.",
+      belief: "Multiplying always makes a number bigger. So 0.3 times 0.2 must be more than 0.3.",
       whyItFails:
-        "Multiplying grows a number only when the multiplier is greater than one. A multiplier below one takes a part of the original amount, so the answer must be smaller than the number you started with. Expecting growth makes a misplaced point look reasonable.",
+        "Multiplication grows a number only when the multiplier is more than one. A multiplier below one takes a part of the amount. So the answer must be smaller than the number you started with. If you expect growth, a misplaced point looks reasonable.",
       correction:
-        "Read the multiplication as a fraction of an amount: two tenths of three tenths. A tenth of three tenths is three hundredths, so two of them is six hundredths, which is smaller than three tenths. The estimate gives you the size before you place the point.",
+        "Read the multiplication as a fraction of an amount: two tenths of three tenths. A tenth of three tenths is three hundredths. Two of them is six hundredths, which is smaller than three tenths. The estimate gives the size before you place the point.",
       contrast: {
         wrong: "0.3 × 0.2 = 0.6, because three times two is six",
         right: "0.3 × 0.2 = 0.06, because tenths times tenths are hundredths",
@@ -304,9 +304,9 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       id: "m3",
       belief: "0.999... is less than 1, because it begins with 0 and never reaches 1.",
       whyItFails:
-        "The notation does not describe a process that stops just short of 1. It names the single number that the sequence 0.9, 0.99, 0.999, ... approaches. Let x = 0.999... . Then 10x = 9.999..., and subtracting gives 9x = 9, so x = 1. There is no number between 0.999... and 1, so they are the same number written two ways.",
+        "The notation does not describe a process that stops just short of 1. It names the single number that the sequence 0.9, 0.99, 0.999, ... approaches. Let x = 0.999... . Then 10x = 9.999... . Subtracting gives 9x = 9, so x = 1. There is no number between 0.999... and 1. So they are the same number, written two ways.",
       correction:
-        "Treat the repeating decimal as a number, not as an unfinished sum, and use the subtraction argument. If the two numbers were different, their difference would be positive. Every finite truncation falls short of 1 by an amount that shrinks below any positive bound, so no positive difference remains. The algebra makes the equality exact rather than approximate.",
+        "Treat the recurring decimal as a number, not an unfinished sum. Use the subtraction argument. If the two numbers were different, their difference would be positive. Every cut-off copy falls short of 1 by an amount that shrinks below any bound. So no positive difference is left. The algebra makes the equality exact, not approximate.",
       contrast: {
         wrong: "0.999... is just under 1",
         right: "0.999... equals 1",
@@ -314,11 +314,11 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     },
     {
       id: "m4",
-      belief: "A decimal that goes on forever cannot be written as a fraction, so it must be irrational.",
+      belief: "A decimal that goes on forever cannot be a fraction. So it must be irrational.",
       whyItFails:
-        "Going on forever is not the same as having no pattern. A recurring decimal repeats a fixed block, and the subtraction method turns that block into a fraction: 0.272727... = 3/11. Irrational numbers such as the square root of 2 have decimals that neither terminate nor repeat. A repeating decimal is rational by construction.",
+        "Going on for ever is not the same as having no pattern. A recurring decimal repeats a fixed block. The subtraction method turns that block into a fraction: 0.272727... = 3/11. Irrational numbers, such as the square root of 2, neither terminate nor repeat. A recurring decimal is rational by construction.",
       correction:
-        "Look for the repeating block. If there is one, multiply by 10 raised to the block length, subtract the original number, and solve. The result is a fraction of two integers, so the number is rational. Only a decimal with no repeating block can be irrational.",
+        "Look for the repeating block. If there is one, multiply by 10 to the block length. Subtract the original number and solve. The result is one integer over another. That makes it rational. Only a decimal with no repeating block can be irrational.",
       contrast: {
         wrong: "0.333... is irrational because it never ends",
         right: "0.333... equals 1/3, so it is rational",
@@ -634,12 +634,12 @@ export const MATHS_DECIMALS: AuthoredLesson = {
   ],
 
   summary: [
-    "Columns continue past the point: tenths, hundredths, thousandths, each a tenth of the one before.",
-    "Compare decimals column by column, after giving both the same number of decimal places.",
-    "A zero at the end changes nothing; a zero just after the point holds a column open.",
-    "Multiplying decimals: multiply the digits, add the decimal places, then check the size of the answer.",
-    "A fraction in simplest form terminates only when its denominator has no prime factors other than 2 and 5; otherwise its decimal recurs.",
-    "To convert a recurring decimal to a fraction, multiply by a power of ten that aligns one repeating block, then subtract the original and solve.",
+    "Columns carry on past the point: tenths, hundredths, thousandths. Each is a tenth of the one before.",
+    "Compare decimals column by column. First give both the same number of decimal places.",
+    "A zero at the end changes nothing. A zero just after the point holds a column open.",
+    "To multiply decimals, multiply the digits. Add the decimal places. Then check the size of the answer.",
+    "A fraction in simplest form terminates only in one case. Its denominator must have no prime factors except 2 and 5. Otherwise its decimal recurs.",
+    "To turn a recurring decimal into a fraction, multiply to line up one block. Then subtract and solve.",
   ],
 
   accessibility: [

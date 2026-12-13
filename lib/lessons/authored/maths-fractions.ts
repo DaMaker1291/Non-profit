@@ -81,7 +81,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
     {
       heading: "A fraction counts pieces of one size",
       paragraphs: [
-        "In three quarters, the four says the whole was cut into four equal pieces. The three says you have three of them. Read it out loud as three pieces, each a quarter. Then the two numbers stop looking like a sum. The line between them is not a minus sign. It means of. So three quarters means three of the four equal pieces.",
+        "In three quarters, the four says the whole was cut into four equal pieces. That bottom number has a name: the denominator. The three says you have three of them. That top number has a name too: the numerator. Read it out loud as three pieces, each a quarter. Then the two numbers stop looking like a sum. The line between them is not a minus sign. It means of. So three quarters means three of the four equal pieces.",
         "This explains a fact that surprises most people. One eighth is smaller than one quarter. Eight is bigger than four, but the eighth is the smaller piece. The bottom number is not how much you get. It is how many pieces the whole was cut into. Cut the same cake into more pieces. Each piece must be smaller, because the cake did not grow.",
       ],
     },
@@ -472,7 +472,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
   ],
 
   summary: [
-    "The bottom number is the size of each piece. The top number counts the pieces.",
+    "The bottom number is the size of each piece. It is called the denominator. The top number counts the pieces, and it is the numerator.",
     "More pieces means smaller pieces. A bigger bottom number is a smaller fraction.",
     "Multiply the top and the bottom by the same number. You rename the pieces. The amount stays the same.",
     "A fraction is one number at one place on the line. Decimals and percentages are the same place in another notation.",

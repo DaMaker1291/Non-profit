@@ -72,7 +72,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       heading: "The reaction, and where it happens",
       paragraphs: [
         "Photosynthesis takes in carbon dioxide and water. It uses light energy. It builds glucose and releases oxygen. In symbols: six carbon dioxide plus six water give one glucose plus six oxygen. The reaction happens in chloroplasts. Chloroplasts hold chlorophyll, the green pigment that absorbs light. A root cell has no chloroplasts. So roots cannot make sugar. They depend on the leaves.",
-        "The glucose is not only fuel. Some of it is used in respiration. Some is turned into starch and stored. Some becomes cellulose for cell walls. Some is combined with nitrogen to make amino acids. The oxygen comes from splitting water. It leaves the leaf by diffusion.",
+        "The glucose is not only fuel. Some of it is used in respiration. Some is turned into starch and stored. Some becomes cellulose for cell walls. Some is combined with nitrogen to make amino acids. The oxygen comes from splitting water. It does not come from carbon dioxide. That difference carries marks. The oxygen leaves the leaf by diffusion.",
       ],
     },
     {
@@ -199,7 +199,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "m1",
       belief: "Plants photosynthesise instead of respiring, so they only take in carbon dioxide.",
       whyItFails:
-        "Respiration happens in every living cell, all the time. That includes plants, and it includes daylight. Photosynthesis is an extra process. It does not replace respiration. Without respiration, a plant could not release the energy in the glucose it just made.",
+        "Respiration happens in every living cell, all the time. That includes plants, and it includes daylight. Respiration is a controlled series of reactions, in steps. Photosynthesis is an extra process. It does not replace respiration. Without respiration, a plant could not release the energy in the glucose it just made.",
       correction:
         "Both run in the day. Only respiration runs at night. What you measure is the net of the two rates. That is why the direction can reverse.",
       contrast: {

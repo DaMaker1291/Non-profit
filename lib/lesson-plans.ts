@@ -337,7 +337,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Percentages (0.45 is 45%), measurement to a stated precision, ratio and standard form all read decimals, and rounding an answer to one decimal place is a judgement about which column the question cares about. Recurring decimals also decide whether a fraction can be written exactly as a terminating decimal, which matters in measurement and in algebra.",
+      "Percentages read decimals: 0.45 is 45%. Measurement to a stated precision, ratio and standard form read decimals too. Rounding an answer to one decimal place is a choice about the column. Recurring decimals decide whether a fraction can be written exactly as a terminating decimal. That matters in measurement and in algebra.",
     review: "unreviewed",
     // THE WORKED-ON-SCREEN ROUTE. This plan deliberately draws no static figure
     // because the figure vocabulary has no place-value table; a real video is
@@ -466,7 +466,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Percentages (a percentage is a fraction with 100 on the bottom), ratio and proportion, probability added along a tree's branches, and algebraic fractions — x/2 + x/3 needs exactly this shared-denominator move with letters in it.",
+      "Percentages use it. A percentage is a fraction with 100 on the bottom. Ratio and proportion use it. So does probability, when you add along a tree's branches. Algebra uses it too. You solve x/2 + x/3 with exactly this shared-denominator move, with letters in place of numbers.",
     review: "unreviewed",
     // THE PICTURE STATES THE MOVE THE METHOD ASKS FOR. A shaded sector says "this
     // much"; the same shading with the circle cut into six says "four of six",
@@ -513,7 +513,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Simplifying fractions uses the HCF of the numerator and denominator; adding fractions uses the LCM of the denominators. Ratio, probability, algebra with integer factors and every later factorising skill depend on seeing a number as a product of primes.",
+      "Simplifying fractions uses the highest common factor of the numerator and the denominator. Adding fractions uses the lowest common multiple of the denominators. Ratio uses it. Probability uses it. So does algebra with whole-number factors. Every later factorising skill depends on seeing a number as a product of primes.",
     review: "unreviewed",
     provenance: "pilot",
     terms: [
@@ -559,7 +559,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Interest and depreciation, every statistic in a news report, concentration in chemistry and efficiency in physics, and the ratio and proportion work that follows it.",
+      "Interest and depreciation use percentages. So does every statistic in a news report. So do concentration in chemistry and efficiency in physics. So does the ratio and proportion work that comes next.",
     review: "unreviewed",
     video: {
       url: "https://www.khanacademy.org/math/pre-algebra/xb4832e56:percentages/xb4832e56:equivalent-representations-of-percent-problems/v/taking-a-percentage-example",

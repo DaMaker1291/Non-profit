@@ -29,18 +29,18 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Convert between fractions, decimals and percentages, explaining a percent as a part size of one hundred rather than as a separate kind of number.",
+        "Change a fraction, a decimal and a percentage into each other. Say why a percent is a share of one hundred.",
       evidence:
         "The learner explains that 85% and 0.85 and 85/100 are the same value written three ways, and says the denominator is fixed at 100 so two amounts can be compared.",
     },
     {
-      statement: "Find a percentage of an amount, using either ten-per-cent chunks or a single multiplier.",
+      statement: "Find a percentage of an amount. Use ten-per-cent parts or one multiplier.",
       evidence:
         "The learner works out 15% of 40 as 6, either by adding 10% and 5% of 40 or by multiplying 40 by 0.15, and can check the answer against a rough ten per cent.",
     },
     {
       statement:
-        "Use a multiplier to apply and reverse a percentage change, and explain why an increase and an equal decrease do not cancel.",
+        "Use a multiplier to apply a percentage change, and to reverse one. Say why an increase and an equal decrease do not cancel.",
       evidence:
         "The learner finds the original price from £48 after 20% off as £60 by dividing by 0.8, and says that a 20% rise then a 20% fall multiplies by 1.2 and 0.8 to give 0.96 of the start.",
     },
@@ -66,31 +66,31 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Two shops advertise 15% off. One is discounting a £40 item, the other a £400 item. The percentage is identical and the saving is not, because a percentage is not an amount: it is a share whose size is fixed at one hundredth of whatever whole you are talking about.",
+      "Two shops both say 15% off. One takes it off a £40 item. The other takes it off a £400 item. The percentage is the same. The saving is not. A percentage is not an amount. It is a share of a whole, counted in hundredths.",
     why:
-      "That fixed part size is what makes percentages useful in the first place. Half of a small class and half of a large one are different numbers of pupils and the same share, so a comparison of shares needs a common measuring unit. A percent is that unit: one hundredth. Once it is read as a share rather than a number in its own right, converting, finding a percentage and applying a change are all the same skill with different multipliers.",
+      "That is what makes percentages useful. Half of a small class and half of a big class are different numbers. They are the same share. To compare shares, you need one common unit. A percent is that unit: one hundredth of the whole. Read it as a share, not as a number on its own. Then three tasks become one skill. Changing forms, finding a percentage and applying a change all use multipliers.",
   },
 
   explanation: [
     {
-      heading: "A percent is a part size fixed at one hundred",
+      heading: "A percent is a share counted in hundredths",
       paragraphs: [
-        "Percent means per hundred, so a percentage is a fraction whose denominator has already been chosen. Fifteen per cent is fifteen hundredths, which is why 15%, 0.15 and 15/100 are three ways of writing one value rather than three numbers. The fixed denominator is the whole point: because every percentage counts hundredths, two shares taken from different wholes can be compared directly, which is what a league table, a discount and a test score all need.",
-        "Reading a percentage as a share also explains the questions that look strange. Twelve and a half per cent is possible and equals one eighth, because hundredths can be grouped. A percentage above one hundred means more than the whole, which is normal for a price rise and impossible for a proportion of a class. A percentage below one is a very small share, not a very small number: 0.5% of 400 is 2, while 50% of 400 is 200.",
+        "Per cent means per hundred. A percentage is a fraction. Its denominator is always 100. Fifteen per cent is fifteen hundredths. So 15%, 0.15 and 15/100 are one value, not three numbers. The fixed denominator is the point. Every percentage counts hundredths. That lets you compare two shares from different wholes directly. A league table, a discount and a test score all need that.",
+        "Read as a share, the odd-looking questions make sense. Twelve and a half per cent is possible. It equals one eighth, because hundredths can be grouped. A percentage above 100 means more than the whole. That is normal for a price rise. It is impossible for a share of a class. A percentage below one is a very small share, not a very small number. 0.5% of 400 is 2. 50% of 400 is 200.",
       ],
     },
     {
-      heading: "Finding a percentage is multiplying by a share",
+      heading: "A percentage of an amount is a multiplication",
       paragraphs: [
-        "Fifteen per cent of forty means fifteen hundredths of forty, so the calculation is forty multiplied by 0.15, which is 6. The same answer comes from splitting the percentage into parts that are easy to find: ten per cent of forty is 4, five per cent is half of that, 2, and 4 + 2 = 6. Both routes are worth having, because the splitting method needs no calculator and the multiplier method extends to 17% or 3.5% without changing approach.",
-        "The multiplication reading also gives a free check on the size of an answer. Ten per cent is a tenth, so a percentage of an amount must be roughly a tenth of it per ten per cent: 15% of 40 must be near 4, and 6 passes while 60 would not. Percentages of different wholes are not comparable without that step — 15% of a large amount can dwarf 40% of a small one, and only the multiplier tells you which.",
+        "Fifteen per cent of forty means fifteen hundredths of forty. So multiply forty by 0.15. The answer is 6. The same answer comes from easy parts. Ten per cent of forty is 4. Five per cent is half of that, so 2. And 4 + 2 = 6. Both routes are useful. The split route needs no calculator. The multiplier route also works for 17% or 3.5%.",
+        "Multiplication also gives a free size check. Ten per cent is a tenth. So 15% of 40 must be near 4. Six passes the check. Sixty would not. Percentages of different wholes are not comparable without that step. 15% of a big amount can be more than 40% of a small one. Only the multiplier tells you which.",
       ],
     },
     {
-      heading: "Change is a multiplier, so reversing it divides",
+      heading: "A change is a multiplier, so reverse it by dividing",
       paragraphs: [
-        "An increase of twenty per cent multiplies by 1.2, because the original is kept and a fifth of it is added; a decrease of twenty per cent multiplies by 0.8. Writing change as a multiplier makes combined changes mechanical: two changes multiply, so a 20% rise followed by a 20% fall multiplies by 1.2 and then 0.8, giving 0.96 — ninety-six per cent of the start, not one hundred. Forty pounds becomes £48 and then £38.40.",
-        "The same idea answers reverse questions, which is where percentages are most often got wrong. If a coat costs £48 after twenty per cent off, then £48 is eighty per cent of the original, so the original is 48 divided by 0.8, which is £60. Adding twenty per cent of £48 gives £57.60, a price that would discount to £46.08 rather than £48. Dividing by the multiplier is the only route that returns the number the discount started from.",
+        "A percentage increase of twenty per cent multiplies by 1.2. You keep the original and add a fifth. A percentage decrease of twenty per cent multiplies by 0.8. Writing a change as a multiplier makes two changes easy. Multiply the multipliers. A 20% rise then a 20% fall is 1.2 × 0.8. That gives 0.96. So the price ends at ninety-six per cent of the start. Forty pounds becomes £48, then £38.40.",
+        "The same idea answers reverse percentage questions. These are the ones most often got wrong. A coat costs £48 after twenty per cent off. Then £48 is eighty per cent of the original. The original is 48 ÷ 0.8 = £60. Adding twenty per cent of £48 gives £57.60. That price would discount to £46.08, not £48. Dividing by the multiplier is the only route back.",
       ],
     },
   ],
@@ -100,10 +100,10 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "A hundred-square grid with fifteen squares shaded. The grid is the whole, each square is one per cent, and the shaded region is the share.",
+        "A hundred-square grid. Fifteen squares are shaded. The grid is the whole. Each square is one per cent. The shaded part is the share.",
       notation: "15% of 40 = 6",
       caption:
-        "Fifteen squares out of a hundred is fifteen hundredths; applied to forty, each square is worth 0.4 of the amount, and fifteen of them make 6.",
+        "Fifteen squares out of a hundred is fifteen hundredths. Applied to forty, each square is worth 0.4. Fifteen of them make 6.",
       figure: {
         spec: {
           kind: "number-line",
@@ -119,24 +119,24 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
           marks: [{ value: 6, label: "6 = 15% of 40" }],
         },
         caption:
-          "Six is fifteen hundredths of the way from 0 to 40, which is why 6 is 15% of 40. The ticks divide the whole into four parts of ten, so 6 lies between the 0 and 10 ticks, a little past halfway along the first part; the hundred-square grid shades the same share.",
+          "Six is fifteen hundredths of the way from 0 to 40. So 6 is 15% of 40. The ticks cut the whole into four parts of ten. Six lies between 0 and 10, a little past halfway. The hundred-square grid shades the same share.",
       },
     },
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Splitting a percentage into parts that are easy to find without a calculator.",
+      body: "Splitting a percentage into parts that are easy to find. No calculator is needed.",
       notation: "15% of 40 = 10% + 5% = 4 + 2 = 6",
       caption:
-        "Ten per cent is a tenth of the amount and five per cent is half of that, so the split route and the 0.15 multiplier agree.",
+        "Ten per cent is a tenth of the amount. Five per cent is half of that. The split route and the 0.15 multiplier agree.",
     },
     {
       id: "r3",
       kind: "maths.expression",
-      body: "A rise and an equal fall are two multipliers, and multiplying them shows why they do not cancel.",
+      body: "A rise and an equal fall are two multipliers. Multiplying them shows why they do not cancel.",
       notation: "40 × 1.2 × 0.8 = 38.40",
       caption:
-        "The multipliers are applied to different amounts — the second to the raised price — so together they give 0.96 of the start rather than 1.",
+        "The second multiplier acts on the raised price, not on the start. Together they give 0.96 of the start, not 1.",
     },
   ],
 
@@ -146,19 +146,19 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
       prompt: "Work out 15% of 40.",
       steps: [
         {
-          move: "Read the percentage as a share: 15% is 15 hundredths, or 0.15.",
+          move: "Read the percentage as a share. 15% is fifteen hundredths, or 0.15.",
           why:
-            "A percentage is a fraction with the denominator fixed at one hundred, so it converts to a decimal by dividing by one hundred.",
+            "A percentage is a fraction. Its denominator is fixed at 100. Divide by 100 to write the decimal.",
         },
         {
-          move: "Multiply the amount by that share: 40 × 0.15 = 6.",
+          move: "Multiply the amount by that share. 40 × 0.15 = 6.",
           why:
-            "Finding a percentage of an amount is finding that share of it, which is multiplication rather than a separate operation.",
+            "A percentage of an amount is that share of it. The operation is multiplication, not a separate rule.",
         },
         {
-          move: "Check by the split route: 10% of 40 is 4 and 5% is 2, so 4 + 2 = 6, and the answer is 6.",
+          move: "Check with the split route. 10% of 40 is 4. 5% is 2. So 4 + 2 = 6.",
           why:
-            "Two independent routes agreeing, and a result near a tenth per ten per cent, is what makes the answer trustworthy.",
+            "Two routes agree. The answer is also near a tenth per ten per cent. That makes it trustworthy.",
         },
       ],
       answer: "6",
@@ -168,41 +168,41 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
       prompt: "A coat costs £48 after a 20% discount. Work out its price before the discount.",
       steps: [
         {
-          move: "Name what £48 represents: after taking 20% off, it is 80% of the original price.",
+          move: "Name what £48 is. After 20% off, it is 80% of the original price.",
           why:
-            "A discount of twenty per cent leaves eighty per cent, so the price on the label is a share of the original rather than the original itself.",
+            "A discount of twenty per cent leaves eighty per cent. So the label price is a share of the original, not the original.",
         },
         {
-          move: "Write the relationship as a multiplier: original × 0.8 = 48.",
+          move: "Write the link as a multiplier. Original × 0.8 = 48.",
           why:
-            "A percentage decrease is a single multiplication, which is what makes the relationship reversible by division.",
+            "A percentage decrease is one multiplication. That makes the link reversible by division.",
         },
         {
-          move: "Divide to reverse it: 48 ÷ 0.8 = 60, and check that 60 × 0.8 = 48.",
+          move: "Divide to reverse it. 48 ÷ 0.8 = 60. Check that 60 × 0.8 = 48.",
           why:
-            "Dividing by the multiplier returns the amount the discount started from, and the check confirms the £60 price.",
+            "Dividing by the multiplier returns the amount the discount started from. The check confirms the £60 price.",
         },
       ],
       answer: "£60",
     },
     {
       id: "w3",
-      prompt: "Write 85% as a decimal and as a fraction in simplest form, and explain why all three names describe the same amount.",
+      prompt: "Write 85% as a decimal. Write it as a fraction in simplest form. Explain why all three names describe the same amount.",
       steps: [
         {
-          move: "Write the percentage over one hundred: 85% = 85/100.",
+          move: "Write the percentage over one hundred. 85% = 85/100.",
           why:
-            "Percent means per hundred, so the denominator is fixed at one hundred before any simplifying.",
+            "Per cent means per hundred. The denominator is 100 before any simplifying.",
         },
         {
-          move: "Divide by 100 to write the decimal: 85/100 = 0.85.",
+          move: "Divide by 100 to write the decimal. 85/100 = 0.85.",
           why:
-            "Dividing by one hundred moves every digit two columns right, so 85 ones become 8 tenths and 5 hundredths.",
+            "Dividing by 100 moves each digit two columns right. 85 ones become 8 tenths and 5 hundredths.",
         },
         {
-          move: "Simplify the fraction by dividing top and bottom by 5: 85/100 = 17/20.",
+          move: "Simplify by dividing top and bottom by 5. 85/100 = 17/20.",
           why:
-            "The value is unchanged because both the count and the part size are divided by the same number. 17/20 is the same share of the whole as 85/100, just with larger pieces.",
+            "The value stays the same. The count and the part size are both divided by 5. 17/20 is the same share with larger pieces.",
         },
       ],
       answer: "85% = 0.85 = 17/20",
@@ -213,11 +213,11 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
     {
       id: "m1",
       belief:
-        "To find the price before a 20% discount, add 20% of the discounted price: £48 becomes £57.60.",
+        "To find the price before a 20% discount, add 20% of the discounted price. Then £48 becomes £57.60.",
       whyItFails:
-        "Twenty per cent of the discounted price is twenty per cent of a smaller amount, so adding it cannot restore the original. The discount was taken from the original, and £48 is eighty per cent of that original; adding a fifth of £48 gives a price that would itself discount to £46.08, not £48. The percentage has been applied to the wrong whole.",
+        "Twenty per cent of the discounted price comes from a smaller amount. Adding it cannot restore the original. The discount came off the original. £48 is eighty per cent of that original. Adding a fifth of £48 gives a price that would discount to £46.08, not £48. The percentage was applied to the wrong whole.",
       correction:
-        "Decide which amount is the whole before choosing the operation. Going forward multiplies by the multiplier; going back divides by the same multiplier, so £48 divided by 0.8 gives £60.",
+        "Decide which amount is the whole. Then choose the operation. Going forward multiplies by the multiplier. Going back divides by the same multiplier. £48 ÷ 0.8 = £60.",
       contrast: {
         wrong: "48 + 20% of 48 = £57.60",
         right: "48 ÷ 0.8 = £60, because £48 is 80% of the original",
@@ -227,9 +227,9 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
       id: "m2",
       belief: "A 20% rise followed by a 20% fall returns a price to where it started.",
       whyItFails:
-        "The two percentages are taken from different amounts. The rise is twenty per cent of the original, while the fall is twenty per cent of the raised price, which is larger — so the fall removes more than the rise added. Written as multipliers, 1.2 × 0.8 = 0.96, which leaves ninety-six per cent of the start: £40 becomes £48 and then £38.40.",
+        "The two percentages come from different amounts. The rise is twenty per cent of the original. The fall is twenty per cent of the raised price. That price is larger, so the fall removes more than the rise added. As multipliers, 1.2 × 0.8 = 0.96. That leaves ninety-six per cent of the start. £40 becomes £48, then £38.40.",
       correction:
-        "Multiply the multipliers rather than adding or subtracting the percentages. Only a pair whose product is 1 returns the start, and 1.2 × 0.8 is 0.96.",
+        "Multiply the multipliers. Do not add or subtract the percentages. Only a pair whose product is 1 returns the start. 1.2 × 0.8 is 0.96.",
       contrast: {
         wrong: "40 → +20% → 48 → −20% → 40",
         right: "40 × 1.2 × 0.8 = 38.40, because the fall is taken from £48",
@@ -366,10 +366,10 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
   ],
 
   summary: [
-    "A percent is a share with the part size fixed at one hundredth of the whole.",
-    "Finding a percentage is multiplying by that share, and ten-per-cent chunks give a check without a calculator.",
-    "A percentage change is a multiplier: 1.2 for a 20% rise, 0.8 for a 20% fall.",
-    "Reversing a change divides by the multiplier, and successive changes multiply rather than add.",
+    "A percent is a share. Its part size is fixed at one hundredth of the whole. The denominator is always 100.",
+    "A percentage of an amount is a multiplication by that share. Ten-per-cent parts give a check without a calculator.",
+    "A percentage change is a multiplier. 1.2 for a 20% increase. 0.8 for a 20% decrease.",
+    "To reverse a change, divide by the multiplier. Successive changes multiply. They do not add.",
   ],
 
   accessibility: [

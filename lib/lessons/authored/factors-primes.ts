@@ -30,25 +30,25 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Decide whether a number is a factor or a multiple of another, and find all the factor pairs of a whole number.",
+        "Decide whether a number is a factor or a multiple. Find all the factor pairs of a whole number.",
       evidence:
         "The learner lists 1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6 for 36, and explains that 36 is a multiple of 6 while 6 is a factor of 36.",
     },
     {
       statement:
-        "Write a whole number as a product of prime factors, using index notation where appropriate.",
+        "Write a whole number as a product of prime factors. Use index notation for repeats.",
       evidence:
         "The learner breaks 36 into 2 × 2 × 3 × 3 and writes the same product as 2² × 3², saying that every factor left is prime.",
     },
     {
       statement:
-        "Find the highest common factor and lowest common multiple of two numbers from their prime factorisations.",
+        "Find the highest common factor (HCF) and lowest common multiple (LCM) from prime factors.",
       evidence:
         "The learner uses 24 = 2³ × 3 and 36 = 2² × 3² to get HCF = 2² × 3 = 12 and LCM = 2³ × 3² = 72, and explains which powers are chosen in each case.",
     },
     {
       statement:
-        "Explain why a whole number greater than 1 has only one prime factorisation, apart from the order of the factors.",
+        "Explain why a number greater than 1 has only one prime factorisation. The order can change, and nothing else.",
       evidence:
         "The learner says that breaking a composite into smaller factors must stop at primes, and that two different prime products for the same number would contradict the fact that a prime cannot be built from other primes.",
     },
@@ -76,41 +76,41 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A tiler has 36 identical square tiles and wants to arrange them as a rectangle with no gaps. She can make 1 row of 36, 2 rows of 18, 3 rows of 12, 4 rows of 9, or 6 rows of 6. The same 36 tiles keep producing different rectangles: each one is a factor pair, and the number of tiles never changes.",
+      "A tiler has 36 square tiles. She wants a rectangle with no gaps. She can make 1 row of 36. She can make 2 rows of 18. She can also make 3 rows of 12. Or 4 rows of 9. Or 6 rows of 6. The same 36 tiles give different rectangles. Each one is a factor pair. The number of tiles never changes.",
     why:
-      "Factors and multiples are the two directions of one multiplication fact. 6 × 6 = 36 makes 6 a factor of 36 and 36 a multiple of 6. Once those directions are secure, the highest common factor and lowest common multiple are not new rules: they are questions about which prime factors two numbers share, and which primes are needed to build both.",
+      "Factors and multiples are two directions of one multiplication fact. 6 × 6 = 36. So 6 is a factor of 36. And 36 is a multiple of 6. Once you see both directions, HCF and LCM are not new rules. They ask which prime factors two numbers share. And which primes are needed to build both.",
   },
 
   explanation: [
     {
-      heading: "A factor divides; a multiple is made by multiplying",
+      heading: "A factor divides, a multiple is made by multiplying",
       paragraphs: [
-        "A factor of a whole number divides it exactly, leaving no remainder. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36, and they arrive in pairs because a division fact and a multiplication fact describe the same relationship: 4 × 9 = 36, so 4 and 9 are both factors. The factor pairs of 36 are 1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6. The square pair 6 × 6 appears once because both factors are the same number.",
-        "A multiple of 6 is made by multiplying 6 by a whole number: 6, 12, 18, 24, 30, and so on for ever. 36 is a multiple of 6 because 6 × 6 = 36; 6 is a factor of 36. The two words are not interchangeable. A number is a factor of 36 only if it divides 36 exactly; it is a multiple of 6 only if 6 divides it exactly. Asking 'is 9 a multiple of 36?' is therefore a different question from 'is 9 a factor of 36?' — the first is false, the second is true.",
-        "Every whole number greater than 1 has at least two factors: 1 and itself. A prime number has exactly those two factors and no others. 2, 3, 5, 7, 11 and 13 are prime. 1 is not prime because it has only one factor, itself; 4 is not prime because 2 × 2 = 4 adds a third factor; 9 is not prime because 3 × 3 = 9. The number 2 is the only even prime, since every other even number is divisible by 2.",
+        "A factor of a whole number divides it exactly. There is no remainder. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36. They come in pairs. A division fact and a multiplication fact describe the same link. 4 × 9 = 36, so 4 and 9 are both factors. Start with 1 × 36. Then 2 × 18. Then 3 × 12, 4 × 9 and 6 × 6. The pair 6 × 6 appears once. Both factors are the same number.",
+        "A multiple of 6 is 6 times a whole number. The multiples are 6, 12, 18, 24, 30 and so on, for ever. 36 is a multiple of 6, because 6 × 6 = 36. And 6 is a factor of 36. The two words are not the same. A number is a factor of 36 only if it divides 36 exactly. It is a multiple of 6 only if 6 divides it exactly. So 'is 9 a multiple of 36?' is a different question. The answer to that one is false. 'Is 9 a factor of 36?' is true.",
+        "Every whole number greater than 1 has at least two factors. They are 1 and the number itself. A prime number has exactly those two factors. It has no others. 2, 3, 5, 7, 11 and 13 are prime. 1 is not prime, because it has only one factor. 4 is not prime, because 2 × 2 = 4 adds a third factor. 9 is not prime, because 3 × 3 = 9. A number with more than two factors is composite. The number 2 is the only even prime. Every other even number is divisible by 2.",
       ],
     },
     {
-      heading: "Prime factorisation breaks a number until every factor is prime",
+      heading: "Prime factorisation breaks a number into primes",
       paragraphs: [
-        "A factor tree starts with the number and splits it into any factor pair, then splits each composite factor again until only primes remain. For 36: split into 4 × 9; split 4 into 2 × 2; split 9 into 3 × 3. The leaves are 2, 2, 3 and 3, so 36 = 2 × 2 × 3 × 3. A different first split, such as 6 × 6, gives the same leaves, because 6 = 2 × 3 and the two copies produce 2 × 3 × 2 × 3. The order changes; the multiset of prime factors does not.",
-        "Index notation counts repeated factors: 2 × 2 × 3 × 3 = 2² × 3². The index is not a decoration and it is not a different number. It is the compact way to write a repeated multiplication, exactly as 4³ means 4 × 4 × 4. A prime factorisation is finished only when every factor shown is prime. 2 × 2 × 9 is not finished because 9 is composite; 3 × 12 is not finished because 12 is composite.",
-        "The uniqueness is the quiet engine of the whole topic. If 36 could be built from two genuinely different sets of primes, then dividing out the primes the sets share would leave two different products equal to the same number with no common factor — impossible, because a prime cannot be split into other primes. That is why a factor tree may start in many ways and always ends in the same prime factors. It is also why HCF and LCM can be read from the prime factorisations once, without listing every factor of both numbers.",
+        "A factor tree starts with the number. You split it into any factor pair. Then you split each composite factor again. You stop when only primes are left. For 36: split into 4 × 9. Split 4 into 2 × 2. Split 9 into 3 × 3. The leaves are 2, 2, 3 and 3. So 36 = 2 × 2 × 3 × 3. A different first split gives the same leaves. Try 6 × 6. 6 = 2 × 3. The two copies give 2 × 3 × 2 × 3. The order changes. The primes do not.",
+        "Index notation counts repeated factors. 2 × 2 × 3 × 3 = 2² × 3². An index is not decoration. It is not a different number. It is a short way to write a repeated multiplication. It is the same idea as 4³, which means 4 × 4 × 4. A prime factorisation is finished only when every factor is prime. 2 × 2 × 9 is not finished, because 9 is composite. 3 × 12 is not finished, because 12 is composite.",
+        "The uniqueness is the quiet engine of this topic. Suppose 36 had two truly different sets of primes. Divide out the primes the sets share. You would have two different products equal to the same number. And no prime would be left in common. That is impossible, because a prime cannot be split into other primes. So a factor tree can start many ways. It always ends in the same primes. That is also why you can read HCF and LCM from the prime factorisations once. You do not have to list every factor.",
       ],
     },
     {
-      heading: "HCF takes the shared primes; LCM takes every prime at its highest power",
+      heading: "HCF takes shared primes, LCM takes the highest powers",
       paragraphs: [
-        "Write both numbers as prime products and line up the primes. For 24 and 36: 24 = 2 × 2 × 2 × 3 = 2³ × 3, and 36 = 2 × 2 × 3 × 3 = 2² × 3². A common factor can only use primes that appear in both lists, and it cannot use more copies than the number that has fewer. The shared primes are two 2s and one 3, so the HCF is 2² × 3 = 12. The HCF is the largest number that divides both 24 and 36 exactly.",
-        "A common multiple must contain enough primes to build each number. To build 24 it needs three 2s and one 3; to build 36 it needs two 2s and two 3s. Taking the highest power of each prime present gives 2³ × 3² = 8 × 9 = 72, the LCM. The LCM is the smallest number both 24 and 36 divide into. The product 24 × 36 = 864 is also a common multiple, but it contains extra copies of the shared primes; it is not the lowest one.",
-        "For two numbers, HCF × LCM = product of the numbers. Here 12 × 72 = 864 = 24 × 36. That identity is a check, not a method to memorise: it works because the HCF keeps the shared primes and the LCM keeps every prime at its highest power, so between them each prime is counted exactly as often as it appears in the two original numbers. The identity does not extend to three numbers, which is why the prime-factor method is the reliable one.",
+        "Write both numbers as prime products. Line up the primes. Take 24 and 36. For 24: 2 × 2 × 2 × 3 = 2³ × 3. For 36: 2 × 2 × 3 × 3 = 2² × 3². A common factor can use only primes in both lists. It cannot use more copies than the number with fewer. The shared primes are two 2s and one 3. So the highest common factor (HCF) is 2² × 3 = 12. The HCF is the largest number that divides both 24 and 36 exactly.",
+        "A common multiple must contain enough primes to build each number. To build 24 you need three 2s and one 3. To build 36 you need two 2s and two 3s. Take the highest power of each prime. That gives 2³ × 3² = 8 × 9 = 72. That is the lowest common multiple (LCM). The LCM is the smallest number both 24 and 36 divide into. The product 24 × 36 = 864 is also a common multiple. But it has extra copies of the shared primes. So it is not the lowest.",
+        "For two numbers, HCF × LCM = the product of the numbers. Here 12 × 72 = 864 = 24 × 36. That identity is a check. It is not a method to memorise. It works because the HCF keeps the shared primes. The LCM keeps every prime at its highest power. Between them, each prime is counted as often as it appears. The identity does not work for three numbers. That is why the prime-factor method is the reliable one.",
       ],
     },
     {
-      heading: "A context tells you whether the question is a factor question or a multiple question",
+      heading: "The context says factor question or multiple question",
       paragraphs: [
-        "Packing identical boxes from two quantities is a factor question: the number in each box must divide both quantities, and 'greatest possible' asks for the HCF. Two events that repeat and next coincide is a multiple question: the waiting time must be a multiple of both intervals, and 'next together' asks for the LCM. The arithmetic can be identical; the decision is the concept.",
-        "The check is always the same. An HCF answer must divide both original numbers and must not exceed either of them. An LCM answer must be at least as large as both original numbers and must be divisible by both. A learner who writes 864 for the LCM of 24 and 36 has found a common multiple, but not the lowest; a learner who writes 6 for the HCF of 24 and 36 has found a common factor, but not the highest. The words 'highest' and 'lowest' are doing real work, and an answer that satisfies only the weaker condition is not finished.",
+        "Packing identical boxes from two amounts is a factor question. The number in each box must divide both amounts. 'Greatest possible' asks for the HCF. Two events that repeat and meet again is a multiple question. The wait must be a multiple of both intervals. 'Next together' asks for the LCM. The arithmetic can be the same. The decision is the concept.",
+        "The check is always the same. An HCF answer must divide both numbers. It must not be bigger than either. An LCM answer must be at least as big as both. And both numbers must divide it. One learner writes 864 for the LCM of 24 and 36. That is a common multiple, not the lowest. Another writes 6 for the HCF. That is a common factor, not the highest. The words 'highest' and 'lowest' do real work. An answer that meets only the weaker condition is not finished.",
       ],
     },
   ],
@@ -124,36 +124,36 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       notation:
         "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
       caption:
-        "The pairs run out at 6 × 6 because the next factor after 6 would repeat a pair already written. 6 is the square root of 36, which is why the square pair appears only once.",
+        "The pairs stop at 6 × 6. The next factor after 6 would repeat a pair. 6 is the square root of 36. That is why the square pair appears once.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A rectangle 4 tiles wide and 9 tiles tall uses 36 tiles. Rotating it gives 9 wide and 4 tall, the same factor pair in the other order.",
+        "A rectangle 4 tiles wide and 9 tiles tall uses 36 tiles. Turn it round and it is 9 wide and 4 tall. That is the same factor pair in the other order.",
       notation: "4 × 9 = 36",
       caption:
-        "The area is the product of the side lengths. Every factor pair of 36 is a rectangle with those side lengths, so 'factor pair' is a statement about shape as well as arithmetic.",
+        "The area is the product of the two side lengths. Every factor pair of 36 is a rectangle with those sides. So 'factor pair' is about shape as well as arithmetic.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A factor tree for 36. Split 36 into 4 × 9, then split 4 into 2 × 2 and 9 into 3 × 3. The prime leaves are circled in the lesson's written method.",
+        "A factor tree for 36. Split 36 into 4 × 9. Split 4 into 2 × 2. Split 9 into 3 × 3. The prime leaves are circled in the written method.",
       notation:
         "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
       caption:
-        "The factor tree is finished when every leaf is prime. Changing the first split to 6 × 6 gives the same four prime leaves, because 6 = 2 × 3.",
+        "The factor tree is finished when every leaf is prime. Start with 6 × 6 instead. The four prime leaves are the same. 6 = 2 × 3.",
     },
     {
       id: "r4",
       kind: "maths.number-line",
       body:
-        "Multiples of 6 and multiples of 8 marked from zero. The first number on both lists is 24, so 24 is the lowest common multiple.",
+        "Multiples of 6 and multiples of 8, marked from zero. The first number on both lists is 24. So 24 is the lowest common multiple.",
       notation:
         "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nLCM(6, 8) = 24",
       caption:
-        "A common multiple is a number both lists reach. The lowest one is the first meeting point; the product 48 is also common but is not the lowest.",
+        "A common multiple is a number both lists reach. The lowest one is the first meeting point. The product 48 is also common, but it is not the lowest.",
     },
   ],
 
@@ -165,17 +165,17 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
         {
           move: "Split 36 into a factor pair: 4 × 9.",
           why:
-            "Any factor pair is a valid start; the method does not depend on finding the cleverest split.",
+            "Any factor pair is a valid start. The method does not need the cleverest split.",
         },
         {
-          move: "Split 4 into 2 × 2 and 9 into 3 × 3.",
+          move: "Split 4 into 2 × 2. Split 9 into 3 × 3.",
           why:
-            "4 and 9 are composite, so each must be broken further; 2 and 3 are prime and cannot be split.",
+            "4 and 9 are composite. Each must be broken further. 2 and 3 are prime, so they cannot be split.",
         },
         {
-          move: "Collect the prime leaves: 2 × 2 × 3 × 3, so 36 = 2² × 3².",
+          move: "Collect the prime leaves: 2 × 2 × 3 × 3. So 36 = 2² × 3².",
           why:
-            "The index counts how many times each prime appears. There are two 2s and two 3s, so both indices are 2.",
+            "The index counts how many times each prime appears. There are two 2s and two 3s. So both indices are 2.",
         },
       ],
       answer: "36 = 2 × 2 × 3 × 3 = 2² × 3²",
@@ -185,26 +185,26 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       prompt: "Find the HCF and LCM of 24 and 36.",
       steps: [
         {
-          move: "Write both as prime products: 24 = 2³ × 3 and 36 = 2² × 3².",
+          move: "Write both as prime products. 24 = 2³ × 3. And 36 = 2² × 3².",
           why:
-            "The prime factorisation is the common language in which the two numbers can be compared.",
+            "The prime factorisation is a common language. In it, the two numbers can be compared.",
         },
         {
           move:
-            "For the HCF, take the shared primes at the lower power: 2² × 3 = 12.",
+            "For the HCF, take the shared primes at the lower power. That gives 2² × 3 = 12.",
           why:
-            "A common factor cannot use a prime that is missing from one number, and cannot use more copies than the number with fewer. The lower power is the largest shared amount.",
+            "A common factor cannot use a prime missing from one number. It cannot use more copies than the number with fewer. The lower power is the largest shared amount.",
         },
         {
           move:
-            "For the LCM, take every prime at its highest power: 2³ × 3² = 8 × 9 = 72.",
+            "For the LCM, take every prime at its highest power. That gives 2³ × 3² = 8 × 9 = 72.",
           why:
-            "A common multiple must contain enough primes to build each number. The highest power of each prime is exactly what is needed.",
+            "A common multiple must hold enough primes to build each number. The highest power of each prime is exactly what is needed.",
         },
         {
           move: "Check: 12 × 72 = 864 = 24 × 36.",
           why:
-            "For two numbers the HCF and LCM multiply to the product of the numbers. The check catches a wrong power before the answer is used.",
+            "For two numbers, the HCF times the LCM equals the product. The check catches a wrong power before you use the answer.",
         },
       ],
       answer: "HCF = 12; LCM = 72",
@@ -215,19 +215,19 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
         "At 09:00 two bells ring together. One rings every 18 minutes and the other every 24 minutes. When do they next ring together?",
       steps: [
         {
-          move: "Recognise that the waiting time must be a multiple of both 18 and 24.",
+          move: "The wait must be a multiple of both 18 and 24.",
           why:
-            "The first bell rings at multiples of 18 minutes after nine; the second at multiples of 24. They coincide only at a number both lists reach.",
+            "The first bell rings at multiples of 18 minutes after nine. The second rings at multiples of 24. They meet only at a number both lists reach.",
         },
         {
-          move: "Find LCM(18, 24): 18 = 2 × 3² and 24 = 2³ × 3, so the LCM is 2³ × 3² = 72.",
+          move: "Find LCM(18, 24). 18 = 2 × 3² and 24 = 2³ × 3. So the LCM is 2³ × 3² = 72.",
           why:
-            "The highest power of 2 is 2³ and the highest power of 3 is 3²; using lower powers would not build one of the numbers.",
+            "The highest power of 2 is 2³. The highest power of 3 is 3². Lower powers would not build one of the numbers.",
         },
         {
-          move: "Add 72 minutes to 09:00: the next time is 10:12.",
+          move: "Add 72 minutes to 09:00. The next time is 10:12.",
           why:
-            "The LCM is a waiting time in minutes, not a clock time. 60 minutes takes the clock to 10:00, and the remaining 12 minutes take it to 10:12.",
+            "The LCM is a wait in minutes. It is not a clock time. 60 minutes takes the clock to 10:00. The other 12 minutes take it to 10:12.",
         },
       ],
       answer: "10:12",
@@ -239,9 +239,9 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "m1",
       belief: "1 is a prime number, because it has no factors other than 1 and itself.",
       whyItFails:
-        "A prime has exactly two DIFFERENT factors: 1 and the number itself. For 1 those are the same factor, so 1 has only one factor, not two. Treating 1 as prime also breaks the uniqueness of prime factorisation: 36 could then be written as 2² × 3² or 1 × 2² × 3² or 1 × 1 × 2² × 3², and the factorisation would no longer be unique.",
+        "A prime has exactly two different factors. They are 1 and the number itself. For 1, those are the same factor. So 1 has one factor, not two. Treating 1 as prime also breaks uniqueness. 36 could then be 2² × 3². Or 1 × 2² × 3². Or 1 × 1 × 2² × 3². The factorisation would no longer be unique.",
       correction:
-        "The primes start at 2. A prime has exactly two distinct factors, 1 and itself. 1 is neither prime nor composite; it is the unit.",
+        "The primes start at 2. A prime has exactly two different factors, 1 and itself. 1 is not prime and not composite. It is the unit.",
       contrast: {
         wrong: "1 is prime because nothing else divides it",
         right: "2, 3, 5, 7, 11, ... are prime; 1 is not prime",
@@ -251,9 +251,9 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "m2",
       belief: "9 is a multiple of 36 because 36 is bigger than 9.",
       whyItFails:
-        "Being smaller does not make a number a multiple. A multiple of 36 is 36 × a whole number: 36, 72, 108, and so on, all at least 36. 9 is a FACTOR of 36 because 9 × 4 = 36. The relationship has a direction, and reversing it turns a true factor statement into a false multiple statement.",
+        "Being smaller does not make a number a multiple. A multiple of 36 is 36 times a whole number. Those are 36, 72, 108 and so on. All of them are at least 36. 9 is a factor of 36, because 9 × 4 = 36. The link has a direction. Reversing it turns a true factor statement into a false multiple statement.",
       correction:
-        "Ask which number is being multiplied. 9 × 4 = 36 makes 9 a factor of 36 and 36 a multiple of 9. A multiple of 36 must be 36 times a whole number.",
+        "Ask which number is multiplied. 9 × 4 = 36 makes 9 a factor of 36. And 36 is a multiple of 9. A multiple of 36 must be 36 times a whole number.",
       contrast: {
         wrong: "9 is a multiple of 36",
         right: "9 is a factor of 36; 36 is a multiple of 9",
@@ -263,9 +263,9 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "m3",
       belief: "The HCF of 24 and 36 is 6 because 6 is a common factor.",
       whyItFails:
-        "6 does divide both numbers, so it is a common factor — but the question asks for the HIGHEST common factor. 12 also divides both (24 ÷ 12 = 2 and 36 ÷ 12 = 3), and 12 > 6, so 6 cannot be the highest. Stopping at the first common factor found is a search that has not finished.",
+        "6 does divide both numbers. So it is a common factor. But the question asks for the highest common factor. 12 also divides both: 24 ÷ 12 = 2 and 36 ÷ 12 = 3. And 12 is bigger than 6. So 6 cannot be the highest. Stopping at the first common factor is a search that has not finished.",
       correction:
-        "Use the prime factorisations: 24 = 2³ × 3 and 36 = 2² × 3². The shared primes at their lower powers give 2² × 3 = 12. Check that 12 divides both and that no larger common factor exists.",
+        "Use the prime factorisations: 24 = 2³ × 3 and 36 = 2² × 3². Take the shared primes at their lower powers. That gives 2² × 3 = 12. Check that 12 divides both. And check that no larger common factor exists.",
       contrast: {
         wrong: "HCF(24, 36) = 6 because both are even and divisible by 6",
         right: "HCF(24, 36) = 12 = 2² × 3",
@@ -275,9 +275,9 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "m4",
       belief: "The LCM of 24 and 36 is 864 because 24 × 36 = 864.",
       whyItFails:
-        "864 is a common multiple, since both 24 and 36 divide it, but it is not the LOWEST. The product always contains extra copies of the primes the numbers share. Here 24 × 36 counts the shared 2² × 3 twice, while the LCM needs each prime only at its highest power.",
+        "864 is a common multiple. Both 24 and 36 divide it. But it is not the lowest. The product always has extra copies of the primes the numbers share. Here 24 × 36 counts the shared 2² × 3 twice. The LCM needs each prime only at its highest power.",
       correction:
-        "Take the highest power of every prime present: 2³ × 3² = 72. Check that 72 ÷ 24 = 3 and 72 ÷ 36 = 2. The product is an upper bound, not the answer to 'lowest'.",
+        "Take the highest power of every prime present: 2³ × 3² = 72. Check that 72 ÷ 24 = 3 and 72 ÷ 36 = 2. The product is an upper bound. It is not the answer to 'lowest'.",
       contrast: {
         wrong: "LCM(24, 36) = 24 × 36 = 864",
         right: "LCM(24, 36) = 2³ × 3² = 72",
@@ -609,11 +609,11 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
   ],
 
   summary: [
-    "A factor divides a number exactly; a multiple is that number times a whole number.",
-    "Every whole number greater than 1 has at least the factors 1 and itself; a prime has exactly those two distinct factors, and 1 is not prime.",
-    "Prime factorisation breaks a number until every factor is prime; index notation counts repeated primes.",
-    "The HCF uses the shared primes at their lower powers; the LCM uses every prime at its highest power.",
-    "A context decides which one is needed: identical groups use the HCF, repeated events that coincide use the LCM.",
+    "A factor divides a number exactly. A multiple is that number times a whole number.",
+    "A prime has exactly two different factors, 1 and itself. 1 is not prime.",
+    "Prime factorisation breaks a number until every factor is prime. Index notation counts repeated primes.",
+    "The HCF uses the shared primes at the lower powers. The LCM uses every prime at its highest power.",
+    "The context decides. Identical groups use the HCF. Repeat events that meet again use the LCM.",
   ],
 
   accessibility: [
