@@ -634,6 +634,38 @@ function next(state, ledger = { events: [] }) {
     ok(twin.includes("L.arcTo[0].toFixed(2)"),
       `the twin prints the arc endpoint the geometry gives it (${arcTo})`);
   }
+
+  // ── A BEARING IS A DIRECTION FROM NORTH ─────────────────────────────────────
+  //
+  // The ray kind exists so bearings can be SEEN. What it must prove: the leg
+  // points where the bearing says (045° is up and to the right), the arc starts
+  // at north and runs clockwise, a bearing past 180° takes the large-arc path,
+  // and the printed label keeps the three-digit convention.
+  ok(lessonFigures.LESSON_FIGURE_KINDS.includes("ray"),
+    "the lesson-figure vocabulary can draw a bearing");
+  {
+    const r45 = lessonFigures.rayLayout({ kind: "ray", bearing: 45, label: "8 km" });
+    ok(r45.leg[0] > r45.cx && r45.leg[1] < r45.cy,
+      `bearing 045° points up and to the right (${r45.leg[0].toFixed(0)}, ${r45.leg[1].toFixed(0)})`);
+    ok(r45.arc.from[0] === r45.cx && r45.arc.from[1] < r45.cy,
+      "the angle arc starts on the north line");
+    ok(r45.arc.largeArc === false && r45.bearingText === "045°",
+      `the arc takes the short path and the label is three digits (${r45.bearingText})`);
+    const r200 = lessonFigures.rayLayout({ kind: "ray", bearing: 200 });
+    ok(r200.arc.largeArc === true && r200.leg[1] > r200.cy,
+      "a bearing past 180° takes the large-arc path and points below the centre");
+    const back = lessonFigures.rayLayout({ kind: "ray", bearing: 45, backBearing: 225 });
+    ok(back.back && back.back[0] < back.cx && back.back[1] > back.cy,
+      "the return leg is drawn the other way");
+    const lessonRendererRay = fs.readFileSync("components/lesson-figure.tsx", "utf8");
+    const twinRay = fs.readFileSync("docs/app.js", "utf8");
+    ok(lessonRendererRay.includes("rayLayout(spec)"),
+      "the app's lesson renderer takes the bearing's shape from rayLayout");
+    ok(twinRay.includes("E.lessonFigure.rayLayout(spec)"),
+      "the published twin takes the bearing's shape from rayLayout, not a copy of it");
+    ok(fs.readFileSync("scripts/build-static-app.mjs", "utf8").includes('lessonFigure: "lesson-figure"'),
+      "the bundle publishes the lesson-figure geometry the twin calls");
+  }
   const badFigures = [];
   for (const lesson of all) {
     for (const block of lesson.representations) {
@@ -649,6 +681,7 @@ function next(state, ledger = { events: [] }) {
         else if (spec.kind === "vertical-line") lessonFigures.verticalLineLayout(spec);
         else if (spec.kind === "right-triangle") lessonFigures.rightTriangleLessonLayout(spec);
         else if (spec.kind === "pie") lessonFigures.lessonPieLayout(spec);
+        else if (spec.kind === "ray") lessonFigures.rayLayout(spec);
         else if (spec.kind === "axes") {
           if (![spec.xMin, spec.xMax, spec.yMin, spec.yMax].every(Number.isFinite) || spec.xMin >= spec.xMax || spec.yMin >= spec.yMax) {
             throw new Error("axes bounds are not a real plot");

@@ -946,10 +946,40 @@
     return svgWrap(L.width, L.height, parts);
   }
 
+  /** A BEARING FROM NORTH. The arc from the north line to the leg is the
+   *  direction; the geometry is `lib/lesson-figure.ts#rayLayout`, published in
+   *  the bundle so this twin draws the angle the app draws. */
+  function raySvg(spec) {
+    var L = E.lessonFigure.rayLayout(spec);
+    var parts = [];
+    parts.push('<line x1="' + L.cx + '" y1="' + L.cy + '" x2="' + L.north[0] + '" y2="' + L.north[1] +
+      '" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>');
+    parts.push('<text x="' + L.north[0] + '" y="' + (L.north[1] - 6) +
+      '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">N</text>');
+    if (L.back) {
+      parts.push('<line x1="' + L.cx + '" y1="' + L.cy + '" x2="' + L.back[0] + '" y2="' + L.back[1] +
+        '" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="6 5"/>');
+    }
+    parts.push('<line x1="' + L.cx + '" y1="' + L.cy + '" x2="' + L.leg[0] + '" y2="' + L.leg[1] +
+      '" stroke="var(--accent)" stroke-width="2.5"/>');
+    parts.push('<circle cx="' + L.cx + '" cy="' + L.cy + '" r="4" fill="var(--accent)"/>');
+    parts.push('<path d="M ' + L.arc.from[0] + " " + L.arc.from[1] + " A " + L.arc.radius + " " + L.arc.radius +
+      " 0 " + (L.arc.largeArc ? 1 : 0) + " 1 " + L.arc.to[0] + " " + L.arc.to[1] +
+      '" fill="none" stroke="var(--accent)" stroke-width="1.75"/>');
+    parts.push('<text x="' + (L.arc.to[0] + 10) + '" y="' + (L.arc.to[1] - 4) +
+      '" font-size="13" font-weight="700" fill="var(--text)">' + esc(L.bearingText) + '</text>');
+    if (spec.label) {
+      parts.push('<text x="' + L.leg[0] + '" y="' + (L.leg[1] - 8) +
+        '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">' + esc(spec.label) + '</text>');
+    }
+    return svgWrap(L.width, L.height, parts);
+  }
+
   function figureSvg(spec) {
     if (!spec || !spec.kind) return "";
     if (spec.kind === "axes") return axesSvg(spec);
     if (spec.kind === "pie") return pieSvg(spec);
+    if (spec.kind === "ray") return raySvg(spec);
     if (spec.kind === "right-triangle") return rightTriangleSvg(spec);
     if (spec.kind === "number-line") return numberLineSvg(spec);
     if (spec.kind === "balance") return balanceSvg(spec);

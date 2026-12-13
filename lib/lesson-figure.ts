@@ -25,7 +25,7 @@ import { pieLayout, rectangleLayout, type PieLayout, type RectangleSpec } from "
  *  for the renderer, which call it by kind. */
 export { rectangleLayout };
 
-export const LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter", "number-line", "rectangle", "vertical-line", "right-triangle", "pie"] as const;
+export const LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter", "number-line", "rectangle", "vertical-line", "right-triangle", "pie", "ray"] as const;
 export type LessonFigureKind = (typeof LESSON_FIGURE_KINDS)[number];
 
 /** One segment of a part-whole bar. */
@@ -59,6 +59,77 @@ export type LessonPieSpec = {
   /** False prints the label without the angle beside it. */
   showDegrees?: boolean;
 };
+
+/** A BEARING: ONE LINE FROM A NORTH MARK, WITH THE ANGLE COUNTED CLOCKWISE.
+ *
+ *  A bearing is a direction, not a point, so the picture must start at north.
+ *  Three digits are a convention a learner cannot see in a number list; the
+ *  arc from north to the leg is what makes "clockwise from north" a thing you
+ *  can read. The optional back bearing is the return leg, drawn faintly, because
+ *  the commonest slip is to forget it differs by 180°. */
+export type LessonRaySpec = {
+  kind: "ray";
+  /** The bearing, in degrees clockwise from north. */
+  bearing: number;
+  /** The return leg, if the lesson shows it. */
+  backBearing?: number;
+  /** What the leg is worth, e.g. `8 km`. Printed at its end. */
+  label?: string;
+};
+
+export interface RayLayout {
+  readonly width: number;
+  readonly height: number;
+  readonly cx: number;
+  readonly cy: number;
+  /** Where north is, in pixels: the tip of the north line. */
+  readonly north: [number, number];
+  /** The end of the bearing line. */
+  readonly leg: [number, number];
+  /** The end of the return leg, when the spec asks for one. */
+  readonly back?: [number, number];
+  /** The angle arc, from the north line to the leg, clockwise. */
+  readonly arc: {
+    readonly radius: number;
+    readonly from: [number, number];
+    readonly to: [number, number];
+    readonly largeArc: boolean;
+  };
+  /** The bearing as a printed label, in the three-digit convention. */
+  readonly bearingText: string;
+}
+
+export const RAY_SIDE = 240;
+export const RAY_REACH = 0.78;
+
+export function rayLayout(spec: LessonRaySpec): RayLayout {
+  const cx = RAY_SIDE / 2;
+  const cy = RAY_SIDE / 2;
+  const reach = RAY_SIDE * RAY_REACH;
+  const norm = (d: number) => ((Number(d) % 360) + 360) % 360;
+  const bearing = norm(spec.bearing);
+  const point = (deg: number, r: number): [number, number] => [
+    cx + r * Math.sin((deg * Math.PI) / 180),
+    cy - r * Math.cos((deg * Math.PI) / 180),
+  ];
+  const arcRadius = RAY_SIDE * 0.3;
+  return {
+    width: RAY_SIDE,
+    height: RAY_SIDE,
+    cx,
+    cy,
+    north: [cx, cy - reach],
+    leg: point(bearing, reach),
+    ...(spec.backBearing == null ? {} : { back: point(norm(spec.backBearing), reach) }),
+    arc: {
+      radius: arcRadius,
+      from: [cx, cy - arcRadius],
+      to: point(bearing, arcRadius),
+      largeArc: bearing > 180,
+    },
+    bearingText: `${String(Math.round(bearing)).padStart(3, "0")}°`,
+  };
+}
 
 /** The one owner of a pie's geometry, for lessons and questions alike. */
 export function lessonPieLayout(spec: LessonPieSpec): PieLayout {
@@ -115,6 +186,7 @@ export type LessonFigureSpec =
       readonly rows?: readonly LessonBarRow[];
     }
   | LessonPieSpec
+  | LessonRaySpec
   | {
       /** A CLOUD OF PAIRED MEASUREMENTS. One point is one individual or trial,
        *  with a value on each axis. The domain is explicit because the axes are

@@ -104,6 +104,10 @@ const ENTRY = {
   // renderer draws from, so the twin's parabola crosses at its own roots and its
   // area model cannot print 34 for 3 × 4. What app.js adds is the SVG markup.
   figures: "figures",
+  // The LESSON figure geometry (`lib/lesson-figure.ts`). A lesson drawing and a
+  // question drawing must not compute the same arc twice: the sector and the
+  // bearing both come from here, and app.js only adds the SVG markup.
+  lessonFigure: "lesson-figure",
   // Maths formatting, for the same reason: a fraction is drawn stacked on both
   // builds or the published twin sets questions the app does not.
   mathText: "math-text",

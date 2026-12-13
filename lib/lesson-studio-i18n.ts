@@ -171,6 +171,7 @@ const EN_FIGURES: Record<LessonFigureKind, string> = {
   "vertical-line": "Vertical-line test",
   "right-triangle": "Labelled right triangle",
   pie: "Sector of a circle",
+  ray: "Bearing from north",
 };
 
 const ES_FIGURES: Record<LessonFigureKind, string> = {
@@ -183,6 +184,7 @@ const ES_FIGURES: Record<LessonFigureKind, string> = {
   "vertical-line": "Prueba de la recta vertical",
   "right-triangle": "Triángulo rectángulo etiquetado",
   pie: "Sector de un círculo",
+  ray: "Rumbo desde el norte",
 };
 
 const FR_FIGURES: Record<LessonFigureKind, string> = {
@@ -195,6 +197,7 @@ const FR_FIGURES: Record<LessonFigureKind, string> = {
   "vertical-line": "Test de la droite verticale",
   "right-triangle": "Triangle rectangle étiqueté",
   pie: "Secteur d’un cercle",
+  ray: "Relèvement depuis le nord",
 };
 
 const EN: StudioChrome = {

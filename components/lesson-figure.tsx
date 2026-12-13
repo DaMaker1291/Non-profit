@@ -2,6 +2,7 @@ import type { LessonFigureSpec } from "@/lib/lesson-figure";
 import {
   barLayout,
   lessonPieLayout,
+  rayLayout,
   numberLineLayout,
   rightTriangleLessonLayout,
   scatterLayout,
@@ -657,6 +658,35 @@ function Rectangle({ spec }: { spec: Extract<LessonFigureSpec, { kind: "rectangl
   );
 }
 
+/** A BEARING FROM NORTH. The arc is the direction, drawn from the north line
+ *  clockwise to the leg, so "clockwise from north" is a shape and not a rule. */
+function Ray({ spec }: { spec: Extract<LessonFigureSpec, { kind: "ray" }> }) {
+  const L = rayLayout(spec);
+  const arc = `M ${L.arc.from[0]} ${L.arc.from[1]} A ${L.arc.radius} ${L.arc.radius} 0 ${L.arc.largeArc ? 1 : 0} 1 ${L.arc.to[0]} ${L.arc.to[1]}`;
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
+      <line x1={L.cx} y1={L.cy} x2={L.north[0]} y2={L.north[1]} stroke="var(--line)" strokeWidth={1.5} strokeDasharray="4 4" />
+      <text x={L.north[0]} y={L.north[1] - 6} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">
+        N
+      </text>
+      {L.back ? (
+        <line x1={L.cx} y1={L.cy} x2={L.back[0]} y2={L.back[1]} stroke="var(--line)" strokeWidth={1.5} strokeDasharray="6 5" />
+      ) : null}
+      <line x1={L.cx} y1={L.cy} x2={L.leg[0]} y2={L.leg[1]} stroke="var(--accent)" strokeWidth={2.5} />
+      <circle cx={L.cx} cy={L.cy} r={4} fill="var(--accent)" />
+      <path d={arc} fill="none" stroke="var(--accent)" strokeWidth={1.75} />
+      <text x={L.arc.to[0] + 10} y={L.arc.to[1] - 4} fontSize={13} fontWeight={700} fill="var(--text)">
+        {L.bearingText}
+      </text>
+      {spec.label ? (
+        <text x={L.leg[0]} y={L.leg[1] - 8} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">
+          {spec.label}
+        </text>
+      ) : null}
+    </svg>
+  );
+}
+
 /** A SECTOR OF A CIRCLE. The geometry is `lessonPieLayout`, which is the question
  *  figure's own `pieLayout`: two renderers drawing one arc from two copies of
  *  the arithmetic is how a lesson picture starts disagreeing with its caption. */
@@ -746,6 +776,8 @@ export function LessonFigure({
           <Rectangle spec={spec} />
         ) : spec.kind === "pie" ? (
           <Pie spec={spec} />
+        ) : spec.kind === "ray" ? (
+          <Ray spec={spec} />
         ) : (
           <Bar spec={spec} />
         )}
