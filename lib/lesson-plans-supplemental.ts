@@ -1745,7 +1745,7 @@ function buildPlan(conceptId: string): LessonPlan | null {
     // title is QUOTED rather than lower-cased, because that is the only form
     // that stays grammatical for every title in the genome, and the two things
     // the learner will do are stated as verbs.
-    objective: `Explain the idea "${c.title}", then use it in a problem and say why the method works.`,
+    objective: `Explain the idea "${c.title}". Use it in one problem and say why the method works.`,
     intuition: lens.intuition,
     idea,
     traps,

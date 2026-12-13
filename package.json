@@ -87,6 +87,7 @@
     "readiness": "node scripts/international-readiness.mjs",
     "readiness:check": "node scripts/international-readiness.mjs --check",
     "content-gate": "node scripts/content-gate.mjs",
+    "audit:lessons": "node scripts/lesson-full-audit.mjs",
     "audit:options": "node scripts/option-bias-audit.mjs",
     "e2e": "node scripts/e2e-api.mjs",
     "test:isolated": "node scripts/run-isolated-tests.mjs",

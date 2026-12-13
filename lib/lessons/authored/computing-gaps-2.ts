@@ -64,7 +64,7 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
     {
       heading: "A threat needs a route into a system",
       paragraphs: [
-        "A threat is something that can cause harm: a phishing campaign, a stolen laptop, a malicious insiders. A vulnerability is a weakness the threat can use: a reused password, an unpatched server, an input field that trusts whatever it receives. A defence reduces the chance or the impact of the threat reaching the vulnerability. These are different objects, and mixing them produces useless advice such as “the threat is weak passwords” when the password is the vulnerability and the attacker is the threat.",
+        "A threat is something that can cause harm: a phishing campaign, a stolen laptop, a malicious insider. A vulnerability is a weakness the threat can use: a reused password, an unpatched server, an input field that trusts whatever it receives. A defence reduces the chance or the impact of the threat reaching the vulnerability. These are different objects, and mixing them produces useless advice such as “the threat is weak passwords” when the password is the vulnerability and the attacker is the threat.",
         "The route matters because defences are local. A firewall filters network traffic but cannot stop a user typing a password into a fake page. Two-factor authentication helps when a password is stolen but does not repair a server that exposes every record. Good security work starts by drawing the path from attacker to asset, then asks which step is cheapest to block and what remains if that block fails.",
       ],
     },

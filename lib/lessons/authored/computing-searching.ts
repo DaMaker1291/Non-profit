@@ -140,7 +140,7 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
       body:
         "A version that never checks a one-item range: the loop runs while low is less than high, so when the bounds meet the loop exits and returns −1 without comparing the only remaining item. Searching for the last item of a list therefore fails.",
       notation:
-        "while low < high:        # wrong: excludes the final item\n    mid = (low + high) // 2\n    if items[mid] < target:\n        low = mid + 1\n    else:\n        high = mid",
+        "while low < high:        # wrong: excludes the final item\n    mid = (low + high) // 2\n    if items[mid] == target:\n        return mid\n    if items[mid] < target:\n        low = mid + 1\n    else:\n        high = mid",
       caption:
         "The repair is to use low <= high and to move high to mid − 1, so the range can shrink to a single item and that item is still checked.",
     },
@@ -297,7 +297,7 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
       id: "a1",
       kind: "code",
       prompt:
-        "Write a function find_index(items, target) that returns the index of target in the sorted list, or -1 when it is absent. Use binary search, and include the empty-list case. The program should print 3, then -1, then 0 for the three calls shown.",
+        "Write a function find_index(items, target) that returns the index of target in the sorted list, or -1 when it is absent. Use binary search, and include the empty-list case. The program should print 3, then -1, then 0 for the three calls in the starter program.",
       modelAnswer:
         `def find_index(items, target):
     low = 0

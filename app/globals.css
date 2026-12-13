@@ -2481,6 +2481,8 @@ html.access-calm .hand-underline svg path { stroke-dashoffset: 0; }
   margin-inline-start: 6px; flex: none;
 }
 .speak-btn:hover { background: var(--surface-sunken); }
+.label-cues { margin: 0 0 8px; padding-left: 20px; columns: 2; column-gap: 16px; }
+.label-cues li { margin: 2px 0; }
 .access-btn {
   position: fixed;
   bottom: calc(18px + env(safe-area-inset-bottom));
@@ -4237,6 +4239,19 @@ h1 { overflow-wrap: break-word; }
 }
 .speak-btn.with-label span { line-height: 1.2; }
 
+/* ONE THUMB AT 320. A chip, a read-aloud control and a studio tab are all
+   actions; a 30 px target is a miss on a phone. This raises only the height, so
+   the row still fits. */
+@media (max-width: 640px) {
+  .chip { min-height: 44px; }
+  .lesson-studio-tabs .chip { min-height: 44px; }
+  .speak-btn { min-width: 44px; min-height: 44px; }
+  /* The labelled pill sets its own 32px min-height, which outranks the rule
+     above. It must be raised here too or the control is 38px on a phone. */
+  .speak-btn.with-label { width: auto; padding: 0 12px; min-height: 44px; }
+  .label-cues { columns: 1; }
+}
+
 /* ── THE LESSON STUDIO ──────────────────────────────────────────────────────
    One lesson, three ways in: a paced walkthrough, a flashcard deck and one
    quick check. It sits before the long read on purpose, and it is deliberately
@@ -4649,6 +4664,7 @@ h1 { overflow-wrap: break-word; }
 .audio-marked { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line, #d8e1dc); }
 .audio-marked-inline { margin: 0 0 8px; }
 .audio-marked-title { margin: 0; font-weight: 700; }
+.audio-finish { display: inline-flex; margin: 10px 0 2px; min-height: 44px; }
 .audio-hint { margin: 2px 0 0; }
 
 .audio-intro-note { margin: 10px 0 14px; }

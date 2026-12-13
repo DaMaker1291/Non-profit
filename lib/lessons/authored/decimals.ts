@@ -349,7 +349,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     },
     {
       id: "p3",
-      prompt: "Work out 0.5 multiplied by 0.6, and say whether the answer should be smaller than 0.5.",
+      prompt: "Work out 0.5 multiplied by 0.6. Say whether the answer should be smaller than 0.5.",
       hint: "Multiply five by six first, then decide how many decimal places the answer needs.",
       answer: "0.30, which is smaller than 0.5 because six tenths of it is a part of it",
       feedback: {
@@ -395,7 +395,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner says 0.45 must be larger than 0.5 because 45 is bigger than 5. Explain what is wrong with the reasoning, and show the comparison that settles it.",
+        "A learner says 0.45 must be larger than 0.5 because 45 is bigger than 5. Explain what is wrong with the reasoning. Show the comparison that settles it.",
       modelAnswer:
         "The reasoning compares the digits as though they were whole numbers in the same column, but they are not: 0.45 is forty-five hundredths and 0.5 is five tenths, which is fifty hundredths. Written with the same number of decimal places, 0.45 and 0.50, the tenths column reads 4 against 5, so 0.5 is the larger number. The digit count is irrelevant; the column is what gives a digit its value.",
       marking: [
@@ -556,7 +556,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       id: "a8",
       kind: "constructed-response",
       prompt:
-        "Write 0.07 as a fraction in its simplest form, and write 3/10 as a decimal. Explain what the columns tell you in each direction.",
+        "Write 0.07 as a fraction in its simplest form. Write 3/10 as a decimal. Explain what the columns tell you in each direction.",
       modelAnswer:
         "0.07 is 7 hundredths, or 7/100; the 0 in the tenths column says that column is empty and the 7 counts hundredths. 3/10 is 0.3, because the 3 sits in the tenths column, the first column after the point. The point marks where the ones end; the columns after it count tenths and hundredths, so a denominator of 10 or 100 maps directly onto those columns.",
       marking: [
@@ -585,7 +585,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     {
       id: "t2",
       prompt:
-        "A till splits £1 equally between three people. It shows each share as £0.33, and a customer says the till has lost a penny. Explain what the exact share is, why the display is rounded, and whether a penny has been lost.",
+        "A till splits £1 equally between three people. It shows each share as £0.33, and a customer says the till has lost a penny. Explain what the exact share is. Say why the display is rounded. Say whether a penny has been lost.",
       whyItTransfers:
         "The learner must distinguish an exact recurring value from a rounded display, and reason about where the missing fraction of a penny has gone rather than treating the display as the answer.",
       answer:

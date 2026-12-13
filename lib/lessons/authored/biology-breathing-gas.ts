@@ -369,7 +369,7 @@ export const BIOLOGY_BREATHING_GAS: AuthoredLesson = {
       prompt:
         "A yeast cell is in a sealed dough mixture with glucose but no oxygen. State which of these are happening: ventilation, gas exchange and cellular respiration. Explain each decision.",
       modelAnswer:
-        "Cellular respiration is happening: the yeast is releasing energy from glucose, anaerobically, producing ethanol and carbon dioxide. Gas exchange is happening across the yeast cell's membrane: carbon dioxide leaves the cell and glucose enters, moving down their gradients. Ventilation is not happening: ventilation is the bulk movement of air into and out of lungs, and a yeast cell has no lungs or air-filled respiratory system. The cell therefore respires and exchanges gases, but it does not ventilate.",
+        "Cellular respiration is happening: the yeast is releasing energy from glucose, anaerobically, producing ethanol and carbon dioxide. Gas exchange is happening across the yeast cell's membrane: carbon dioxide leaves the cell by diffusion. Glucose is taken in too, but that is nutrient uptake, not gas exchange. Ventilation is not happening: ventilation is the bulk movement of air into and out of lungs, and a yeast cell has no lungs or air-filled respiratory system. The cell therefore respires and exchanges gases, but it does not ventilate.",
       marking: [
         "States that cellular respiration is happening and names the release of energy from glucose.",
         "States that gas exchange occurs across the cell membrane, with carbon dioxide leaving.",

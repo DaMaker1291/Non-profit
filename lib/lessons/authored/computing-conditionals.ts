@@ -286,9 +286,9 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       id: "a1",
       kind: "code",
       prompt:
-        "Write a Python program that reads a score and prints excellent for a score of 90 or more, pass for a score of 50 or more but below 90, and retry for anything below 50. Use if, elif and else, and make sure the boundaries 90 and 50 are included in the correct branches.",
+        "Repair this program: the calls with 90 and 50 print the wrong labels. Include each boundary in its correct branch.",
       modelAnswer:
-        "score = int(input(\"Score: \"))\nif score >= 90:\n    print(\"excellent\")\nelif score >= 50:\n    print(\"pass\")\nelse:\n    print(\"retry\")",
+        "def label(score):\n    if score >= 90:\n        return \"excellent\"\n    elif score >= 50:\n        return \"pass\"\n    else:\n        return \"retry\"\n\nprint(label(90))\nprint(label(50))\nprint(label(49))",
       marking: [
         "Tests the higher boundary first, so a score of 95 is not caught by the pass branch.",
         "Uses >= for both 90 and 50 so the boundary values are included in the intended branches.",

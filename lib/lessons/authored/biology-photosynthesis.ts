@@ -299,7 +299,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       prompt:
         "A student claims that a plant placed in a sealed lit container will eventually stop photosynthesising because it uses up all the carbon dioxide. Explain what will actually happen and why the claim is only partly right.",
       modelAnswer:
-        "Photosynthesis will slow and eventually stop as carbon dioxide concentration falls, because carbon dioxide becomes the limiting factor. But the plant continues to respire, releasing carbon dioxide, so a small concentration remains and a low rate may persist. The claim is right that carbon dioxide becomes limiting, but wrong that the plant's photosynthesis simply ends at a clean boundary.",
+        "Photosynthesis will slow as carbon dioxide concentration falls, because carbon dioxide becomes the limiting factor. The plant also respires and releases carbon dioxide, so a small concentration remains in the sealed container. Photosynthesis then continues at the same rate as respiration, which is the compensation point, and there is no net exchange of carbon dioxide or oxygen. The claim is right that carbon dioxide becomes limiting, but wrong that photosynthesis stops completely.",
       marking: [
         "Identifies carbon dioxide as the factor that becomes limiting.",
         "States that respiration continues and releases carbon dioxide.",

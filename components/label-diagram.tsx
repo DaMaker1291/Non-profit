@@ -46,6 +46,21 @@ export default function LabelDiagram({
     <section className="card" data-label-diagram style={{ marginBottom: 18 }}>
       <p className="eyebrow" style={{ margin: 0 }}>Label the diagram</p>
       <p className="small" style={{ margin: "6px 0 8px" }}>{block.prompt}</p>
+      {/* WHERE EACH CALLOUT SITS. The picture alone left four numbered dots
+          with nothing to tell a learner which one was the edge. These cues are
+          position and shape only: they never name the label, so choosing the
+          word still has to come from the lesson. */}
+      <ol className="label-cues small muted">
+        {block.diagram.parts.map((p, i) => {
+          const cue =
+            p.shape === "membrane" ? "the outer edge"
+            : p.shape === "cytoplasm" ? "the jelly inside"
+            : p.shape === "nucleus" ? "the round centre"
+            : p.shape === "mitochondrion" ? "the bean-shaped body"
+            : null;
+          return cue ? <li key={p.id}>{i + 1}: {cue}</li> : null;
+        })}
+      </ol>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"

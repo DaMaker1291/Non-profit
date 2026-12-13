@@ -205,6 +205,17 @@ export default function LessonAudioPlayer({
         </div>
       </div>
 
+      {/* THE NEXT ACTION, IN THE ROW THE THUMB IS ALREADY ON. At the end of the
+          sound the learner's question is "now what?", and an answer below the
+          picture on a 320px screen can sit off-screen. The link replaces the
+          disabled Next button's promise at the same height, and it goes to the
+          one marked check rather than to the top of a reference page. */}
+      {index === frames.length - 1 && (
+        <a className="btn audio-finish" href="#lesson-assessment">
+          Next: try the check ↓
+        </a>
+      )}
+
       <div
         className="audio-progress"
         role="progressbar"
@@ -252,8 +263,9 @@ export default function LessonAudioPlayer({
       <p className="audio-hint small muted">
         {index < frames.length - 1
           ? "Tap Next when you are ready, or Play all to hear the whole lesson."
-          : "That is the end of the spoken lesson. The full teaching, flashcards, quick check and marked check are below."}
+          : "That is the end of the spoken lesson."}
       </p>
+
     </div>
   );
 }

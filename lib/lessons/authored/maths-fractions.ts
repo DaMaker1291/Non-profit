@@ -389,13 +389,13 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
           { id: "t1", x: 60, y: 65 },
           { id: "t2", x: 300, y: 65 },
           { id: "t3", x: 180, y: 125 },
-          { id: "t4", x: 60, y: 18 },
+          { id: "t4", x: 140, y: 18 },
         ],
         labels: [
-          { id: "l1", text: "One equal part, which is one quarter of the bar", targetId: "t1" },
-          { id: "l2", text: "The part that is not shaded, also one quarter", targetId: "t2" },
-          { id: "l3", text: "The denominator: the whole cut into four equal parts", targetId: "t3" },
-          { id: "l4", text: "The numerator: the number of shaded quarters", targetId: "t4" },
+          { id: "l1", text: "A single shaded part: one quarter of the bar", targetId: "t1" },
+          { id: "l2", text: "The unshaded part: the final quarter", targetId: "t2" },
+          { id: "l3", text: "Below the bar: the whole cut into four equal parts, the denominator", targetId: "t3" },
+          { id: "l4", text: "Above the bar: the shaded parts counted, three, the numerator", targetId: "t4" },
         ],
       },
     },
@@ -403,7 +403,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "a4",
       kind: "short-answer",
       prompt:
-        "Write a fraction equivalent to two thirds with denominator twelve. Explain why the value has not changed.",
+        "Write a fraction equivalent to two thirds with denominator twelve.",
       modelAnswer: "8/12",
       marking: [
         "Multiplies the denominator by four to reach twelve.",

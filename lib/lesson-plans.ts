@@ -301,7 +301,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
   decimals: {
     conceptId: "decimals",
     objective:
-      "Read 0.45 aloud as 45 hundredths, put a list of decimals in size order, multiply two of them without losing the point, and change a recurring decimal into a fraction.",
+      "Read a decimal aloud by its place value. Order decimals, multiply them and change a recurring decimal into a fraction.",
     intuition:
       "Two prices on a shelf: £0.50 and £0.45. The second one has MORE digits, and the first is worth more — 50p beats 45p. That is the whole difficulty of decimals in one comparison: the digits are not the amount, their position is. A decimal continues the place-value system whole numbers already use, past a point and into tenths, hundredths and thousandths, so the column a digit sits in decides what it counts.",
     idea: [

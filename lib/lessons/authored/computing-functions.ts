@@ -119,7 +119,7 @@ print(apply_discount(80, 25))`,
       body:
         "Trace a nested call. The inner function runs first and its return value replaces the inner call in the outer expression.",
       notation:
-        "total_area(3, 4, 5) → bind width = 3, height = 4, count = 5 · area(3, 4) → 3 × 4 = 12 · 12 × count(5) = 60 · total_area returns 60",
+        "total_area(3, 4, 5) → bind width = 3, height = 4, count = 5 · area(3, 4) → 3 × 4 = 12 · 12 × 5 = 60, because count = 5 · total_area returns 60",
       caption:
         "The outer function does not need to know how area works; it needs the contract area returns a number.",
     },

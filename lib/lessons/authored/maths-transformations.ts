@@ -312,7 +312,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
         },
         {
           move:
-            "The image is A′(1, −1), B′(1, −3), C′(2, −1). Lengths and angles are unchanged and the order of the vertices is still clockwise.",
+            "The image is A′(1, −1), B′(1, −3), C′(2, −1). Lengths and angles are unchanged and the order of the vertices still turns the same way, anticlockwise.",
           why:
             "A rotation is a rigid motion and preserves orientation, unlike a reflection. The distances from the origin are unchanged.",
         },
@@ -529,7 +529,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       prompt:
         "Triangle ABC has vertices A(1, 1), B(3, 1) and C(1, 2). Its image has vertices A′(1, −1), B′(1, −3) and C′(2, −1). Describe fully the single transformation that maps ABC to A′B′C′. Explain how your description accounts for every vertex.",
       modelAnswer:
-        "The transformation is a rotation of 90° clockwise about the origin (0, 0). The rule (x, y) → (y, −x) gives A(1, 1) → (1, −1), B(3, 1) → (1, −3) and C(1, 2) → (2, −1), which are exactly A′, B′ and C′. Lengths and angles are unchanged and the order of the vertices is still clockwise, so it is a rotation rather than a reflection. The distances from the origin are unchanged: A and A′ are both √2 from the origin.",
+        "The transformation is a rotation of 90° clockwise about the origin (0, 0). The rule (x, y) → (y, −x) gives A(1, 1) → (1, −1), B(3, 1) → (1, −3) and C(1, 2) → (2, −1), which are exactly A′, B′ and C′. Lengths and angles are unchanged and the order of the vertices still turns the same way, so it is a rotation rather than a reflection. The distances from the origin are unchanged: A and A′ are both √2 from the origin.",
       marking: [
         "Names a rotation, not a reflection or translation.",
         "Gives the angle 90° and the direction clockwise.",

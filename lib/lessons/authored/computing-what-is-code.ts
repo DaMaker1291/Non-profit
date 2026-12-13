@@ -276,7 +276,7 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "a1",
       kind: "code",
       prompt:
-        "Write a program that prints the total of the even numbers from 2 to 10 inclusive. Then give the trace of the running total for at least two iterations, and state the output.",
+        "The starter program stops at 8. Repair it to total the even numbers from 2 to 10. Then give the trace for two iterations.",
       modelAnswer:
         "total = 0\nfor n in range(2, 11, 2):\n    total = total + n\nprint(total)\n\nThe trace is: n = 2 gives total 2; n = 4 gives total 6; and so on to n = 10, which gives 30. The output is 30.",
       marking: [
@@ -287,7 +287,7 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       ],
       code: {
         starterCode:
-          "total = 0\nfor n in range(2, 11, 2):\n    total = total + n\nprint(total)",
+          "total = 0\nfor n in range(2, 8, 2):\n    total = total + n\nprint(total)",
         tests: [{ name: "the total includes 10", expectedStdout: "30" }],
       },
     },

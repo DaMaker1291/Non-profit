@@ -584,7 +584,7 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       whyItTransfers:
         "The lesson uses annual and half-life examples. The medicine adds a safety threshold and an hourly rate, so the learner must solve an inequality with a repeated multiplier and compare it with the wrong linear model.",
       answer:
-        "The remaining amount is 200 × 0.85ᵗ. Solve 200 × 0.85ᵗ < 40, so 0.85ᵗ < 0.2. Taking logs gives t > log(0.2)/log(0.85) ≈ 10.2 hours. A linear model subtracting 30 mg per hour would predict about 5.3 hours, but the body removes a percentage of what remains, so the true decay slows and the safe time is later.",
+        "The remaining amount is 200 × 0.85ᵗ. Solve 200 × 0.85ᵗ < 40, so 0.85ᵗ < 0.2. Taking logs gives t > log(0.2)/log(0.85) ≈ 9.9 hours. A linear model subtracting 30 mg per hour would predict about 5.3 hours, but the body removes a percentage of what remains, so the true decay slows and the safe time is later.",
       marking: [
         "Writes the repeated-decay expression with multiplier 0.85.",
         "Solves the inequality using logarithms or systematic trial.",

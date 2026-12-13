@@ -276,7 +276,7 @@ export const CHEMISTRY_ATOMS_ELEMENTS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain, using atomic structure, why two atoms of the same element can have different mass numbers but the same chemical properties.",
+        "Explain why two atoms of one element can have different mass numbers. Use atomic structure in your answer.",
       modelAnswer:
         "Both atoms have the same number of protons, which is what defines the element. They differ in the number of neutrons, so their mass numbers differ; these variants are isotopes. Chemical properties depend on the electron arrangement, which is determined by the proton count, so isotopes with the same number of electrons behave the same chemically even though their masses differ.",
       marking: [
@@ -318,7 +318,7 @@ export const CHEMISTRY_ATOMS_ELEMENTS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A magnesium sample from a meteorite has a relative atomic mass of 24.5, different from the 24.3 of magnesium on Earth. Explain whether the meteorite sample is still magnesium and why its chemical behaviour is unchanged.",
+        "A magnesium sample from a meteorite has a relative atomic mass of 24.5, different from the 24.3 of magnesium on Earth. Explain whether the meteorite sample is still magnesium. Say why its chemical behaviour is unchanged.",
       whyItTransfers:
         "The lesson calculates a relative atomic mass from a stated ratio. Here the abundance is different and the learner must decide what that changes and what it does not. The reasoning transfers to any sample from an unfamiliar source and tests whether isotope abundance has been confused with element identity.",
       answer:

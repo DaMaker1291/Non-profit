@@ -284,7 +284,7 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why a sperm cell has many mitochondria and a large tail, while a red blood cell has neither, even though both are specialised cells.",
+        "Explain why a sperm cell needs many mitochondria and a tail. Explain why a red blood cell needs neither.",
       modelAnswer:
         "Both cells are specialised for a particular job, so their structures differ. A sperm cell must travel to the egg, so it has a tail for movement and many mitochondria to release the energy that movement requires. A red blood cell must carry oxygen, so it has a biconcave shape for a large surface area and loses its nucleus to make room for haemoglobin. It does not need to move itself or divide, so a tail and a large number of mitochondria would take up space that is better used for haemoglobin.",
       marking: [
@@ -323,7 +323,7 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A spherical cell doubles in diameter. Its surface area becomes four times larger, but its volume becomes eight times larger. Explain why this makes it harder for the cell to obtain oxygen and remove waste by diffusion alone.",
+        "A spherical cell doubles in diameter. Its surface area becomes four times larger, but its volume becomes eight times larger. Explain why this makes diffusion alone insufficient for oxygen and waste.",
       modelAnswer:
         "Diffusion takes in oxygen and removes waste across the cell membrane, so the rate depends on the surface area available. The cell's need for oxygen and its production of waste depend on its volume, because every part of the cytoplasm is respiring. When the diameter doubles, the surface area rises by a factor of four but the volume rises by a factor of eight, so there is only half as much membrane area for each unit of volume. The membrane can no longer supply enough oxygen or remove waste fast enough for the whole cell, so diffusion alone is insufficient and the cell must stay small or become flattened or folded.",
       marking: [
@@ -339,7 +339,7 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A single-celled organism lives in a pond and is much larger than a typical cell. It has a flattened, plate-like shape and many small contractile vacuoles that pump water out. Explain how its shape and its vacuoles help it survive, using the idea of surface area and volume.",
+        "A single-celled organism lives in a pond and is much larger than a typical cell. It has a flattened, plate-like shape and many small contractile vacuoles that pump water out. Explain how its shape and vacuoles help it survive. Use surface area and volume in your answer.",
       whyItTransfers:
         "The organism is not a cell from a textbook diagram, and no structure is labelled for the learner. The same surface-area reasoning has to be applied to an unfamiliar shape and to a problem, water balance, that the lesson did not name.",
       answer:

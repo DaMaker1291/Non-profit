@@ -68,7 +68,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A bus leaves a stop, waits at a red light, then travels steadily along a straight road. Its distance–time graph climbs, goes flat, then climbs again. The same journey drawn as velocity against time looks completely different: the bus speeds up, travels at a steady velocity, then slows to a stop.",
+      "A bus leaves a stop, waits at a red light, then travels steadily along a straight road. Its distance–time graph climbs, goes flat, then climbs again. The same journey drawn as velocity against time looks completely different: the bus speeds up, slows to a stop at the light, waits, then speeds up again and travels at a steady velocity.",
     why:
       "A graph is a compact story about motion, but only if you know which question each axis answers. The gradient of a distance–time graph tells you how quickly position changes; the gradient of a velocity–time graph tells you how quickly velocity changes; the area under a velocity–time graph tells you how far the object has moved. Keeping those three readings separate is the whole of this topic, and it stops a learner from memorising formulas they cannot apply to an unfamiliar graph.",
   },
@@ -389,7 +389,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
         "Adds the signed areas to get displacement 0 m.",
         "Adds the sizes of the two areas to get distance 24 m with the unit.",
       ],
-      check: { accepted: [ "Displacement = 0 m; distance = 24 m", "displacement 0 m and distance 24 m", "0 m displacement, 24 m distance","displacement 0 m, distance 24 m", "0 m and 24 m", "0 m, 24 m"] },
+      check: { accepted: [ "Displacement = 0 m; distance = 24 m", "displacement 0 m and distance 24 m", "0 m displacement, 24 m distance","displacement 0 m, distance 24 m", "0 m and 24 m", "0 m, 24 m", "24 m and 0 m", "24 m, 0 m", "distance 24 m and displacement 0 m"] },
     },
     {
       id: "a6",

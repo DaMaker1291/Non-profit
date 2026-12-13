@@ -235,7 +235,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       hint: "The thousands are equal. Move one column right and compare again.",
       answer: "4,100 is larger; the hundreds column decides it",
       feedback: {
-        correct: "Nine hundred and ninety-nine versus one hundred is decided in the hundreds column.",
+        correct: "Both numbers have four thousands. 4,099 has no hundreds and 4,100 has one hundred, so the hundreds column decides.",
         incorrect: "Compare column by column from the left, not digit by digit within the number.",
       },
     },
@@ -245,7 +245,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Write 3,040 as a number with no comma and no spaces.",
+      prompt: "Write 3,040 as a number.",
       // A short-answer item's answer IS its key: "3040" is the whole answer, and
       // padding it into a sentence would be writing for the gate rather than for
       // the learner. The marking notes are what a person would still look at —

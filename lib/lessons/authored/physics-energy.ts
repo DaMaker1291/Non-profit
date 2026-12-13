@@ -323,7 +323,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
         "Uses GPE = m × g × h.",
         "Substitutes 4.0, 9.8 and 3.0 and gives 117.6 J with the unit.",
       ],
-      check: { accepted: ["117.6 J", "117.6J", "118 J"] },
+      check: { accepted: ["117.6 J", "117.6J", "118 J", "117.6", "118", "118.0", "118.0 J"] },
     },
     {
       id: "a3",

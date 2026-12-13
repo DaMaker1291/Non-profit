@@ -1,0 +1,3767 @@
+{
+  "generatedBy": "scripts/lesson-full-audit.mjs",
+  "at": "2026-12-13T00:40:58.809Z",
+  "lessons": 136,
+  "lessonsWithFaults": 23,
+  "lessonsWithLongInstructions": 132,
+  "totals": {
+    "instruction_long": 437,
+    "check_duplicate_key": 36,
+    "audio_caption_long": 1
+  },
+  "bySubject": {
+    "maths": {
+      "lessons": 68,
+      "withFaults": 7,
+      "faults": 183
+    },
+    "physics": {
+      "lessons": 18,
+      "withFaults": 2,
+      "faults": 63
+    },
+    "chemistry": {
+      "lessons": 16,
+      "withFaults": 6,
+      "faults": 84
+    },
+    "biology": {
+      "lessons": 16,
+      "withFaults": 3,
+      "faults": 75
+    },
+    "computing": {
+      "lessons": 18,
+      "withFaults": 5,
+      "faults": 69
+    }
+  },
+  "rows": [
+    {
+      "conceptId": "place-value",
+      "title": "Place value",
+      "subject": "maths",
+      "audioFrames": 20,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "13 words: State its new value and explain why the value changed by that factor."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Use place value to explain which is larger and why the digits alone do not settle it."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "23 words: Read and write any number by what each digit is actually worth, and explain what multiplying or dividing by ten does to it."
+        }
+      ]
+    },
+    {
+      "conceptId": "addition",
+      "title": "Addition",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "20 words: Explain what they have done and what the correct answer is, in a way that shows why the carry exists."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "15 words: Use an estimate to explain why that answer is impossible, then give the correct total."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "13 words: Estimate 397 plus 205, then say whether an answer of 6,020 is plausible."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "21 words: Work out the total in a way you could do without writing a column sum, and explain the adjustment you made."
+        }
+      ]
+    },
+    {
+      "conceptId": "subtraction",
+      "title": "Subtraction",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "20 words: Explain what has gone wrong and what the correct answer is, referring to the amounts rather than to a rule."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Work out how much of the journey remains, and explain why counting on from 89 gives the same answer as taking 89 from 147."
+        }
+      ]
+    },
+    {
+      "conceptId": "multiplication",
+      "title": "Multiplication",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "16 words: Work out 34 multiplied by 12, and say why the second row starts one column left."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Use a multiplication you can justify to decide whether the van holds enough, and explain how you know your answer is the right size."
+        }
+      ]
+    },
+    {
+      "conceptId": "division",
+      "title": "Division",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "15 words: Explain what each question means and how a remainder would be interpreted in each case."
+        }
+      ]
+    },
+    {
+      "conceptId": "negatives",
+      "title": "Negative numbers",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a7",
+          "detail": "14 words: Work out 3 − (−6) and explain why the answer is larger than 3."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "18 words: Read, compare and calculate with numbers below zero, including negative fractions, and know which way the answer goes."
+        }
+      ]
+    },
+    {
+      "conceptId": "fractions",
+      "title": "Fractions",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "16 words: Explain why one eighth is smaller than one quarter, even though eight is larger than four."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "13 words: Decide without turning either fraction into a percentage, and say how you know."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "22 words: Read a fraction as a number, compare two of them, and say why 1/8 is smaller than 1/4 when 8 is bigger."
+        }
+      ]
+    },
+    {
+      "conceptId": "fraction-ops",
+      "title": "Fraction arithmetic",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "16 words: Work out how many full batches can be made and how much flour is left over."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "15 words: Show your working and give your answer as a mixed number in its simplest form."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "15 words: Give the correct number of loaves and explain which operation the question actually asked for."
+        }
+      ]
+    },
+    {
+      "conceptId": "factors-primes",
+      "title": "Factors, multiples & primes",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "20 words: Write 36 as a product of its prime factors in index form, using a raised index for a repeated factor."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "13 words: Use prime factorisations to find the HCF and LCM of 24 and 36."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a7",
+          "detail": "20 words: Explain why a whole number greater than 1 has only one prime factorisation, apart from the order of the factors."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a8",
+          "detail": "19 words: Explain why 35 is not a common multiple and give the first three common multiples of 15 and 20."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "33 words: Decide whether a number is a factor or a multiple, write a whole number as a product of primes, and use the prime factorisations to find the HCF and LCM of two numbers."
+        }
+      ]
+    },
+    {
+      "conceptId": "decimals",
+      "title": "Decimals",
+      "subject": "maths",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": []
+    },
+    {
+      "conceptId": "percentages",
+      "title": "Percentages",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "29 words: Find a percentage of an amount, work out a percentage change, and explain why a 20% rise followed by a 20% fall does not return to where you started."
+        }
+      ]
+    },
+    {
+      "conceptId": "ratio",
+      "title": "Ratio",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "14 words: Explain what is wrong and write the two shares as fractions of the whole."
+        }
+      ]
+    },
+    {
+      "conceptId": "proportion",
+      "title": "Proportion",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": []
+    },
+    {
+      "conceptId": "rounding",
+      "title": "Rounding & estimation",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "15 words: Explain why the rounded calculation is larger, and state whether the estimate is still useful."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "13 words: Estimate 397 multiplied by 21, and say whether 8,337 is a plausible answer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "22 words: Explain what accuracy each paper chose, and which is more useful to a reader deciding whether the event filled a 13,000-seat stadium."
+        }
+      ]
+    },
+    {
+      "conceptId": "order-ops",
+      "title": "Order of operations",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "20 words: Explain what is wrong, give the correct value, and say what would have to change for 35 to be right."
+        }
+      ]
+    },
+    {
+      "conceptId": "indices-intro",
+      "title": "Index laws",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"12x7\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "14 words: Explain why a⁰ = 1 for a ≠ 0, and why a⁻² = 1/a²."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "14 words: Explain why the answer is not 3n, and why the total is not 3⁵."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "18 words: Use the index laws to multiply, divide and simplify powers — and say why each law is true."
+        }
+      ]
+    },
+    {
+      "conceptId": "standard-form",
+      "title": "Standard form",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "14 words: Explain why this is not in standard form, and give the correct standard-form answer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "14 words: Calculate (2.4 × 10³) × (5 × 10⁴), giving your answer in standard form."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "15 words: Calculate (5 × 10⁶) ÷ (2 × 10²) and give the answer in standard form."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "14 words: Test the claim using standard form, and state the ratio to two significant figures."
+        }
+      ]
+    },
+    {
+      "conceptId": "algebra-expressions",
+      "title": "Algebraic expressions",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "25 words: Explain why 3x + 2y cannot be simplified to 5xy, and why 3(x + 4) expands to 3x + 12 rather than 3x + 4."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Write and simplify an expression for its perimeter, then work out the perimeter when x = 8."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "19 words: Write an expression for a situation, simplify it by collecting like terms, and evaluate it for a given value."
+        }
+      ]
+    },
+    {
+      "conceptId": "algebra-expand",
+      "title": "Expanding & factorising",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "22 words: Write expressions for the outer area and the inner area, subtract to get the area of the frame, and expand the result."
+        }
+      ]
+    },
+    {
+      "conceptId": "linear-equations",
+      "title": "Linear equations",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "27 words: Explain why solving 3x + 5 = 20 requires subtracting 5 from both sides before dividing by 3, and why the answer must be checked by substitution."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "15 words: Solve one- and two-step equations, including with unknowns on both sides, and check the answer."
+        }
+      ]
+    },
+    {
+      "conceptId": "inequalities",
+      "title": "Inequalities",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "17 words: Explain what is wrong, give the correct solution, and use a test value to justify the direction."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "13 words: Solve 1 < 3x − 5 ≤ 13 and list the integer solutions."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Write and solve an inequality for the number of boxes b, and state the greatest number that can be loaded."
+        }
+      ]
+    },
+    {
+      "conceptId": "simultaneous",
+      "title": "Simultaneous equations",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "16 words: Explain why adding did not help, state which operation would eliminate y, and solve the pair."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "26 words: Explain what the intersection represents, verify that (3, 5) satisfies both equations, and explain why two straight lines that are not parallel have exactly one intersection."
+        }
+      ]
+    },
+    {
+      "conceptId": "coordinates",
+      "title": "Coordinates & graphs",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "33 words: Explain why (2, 5) is a different point, correct a learner who says (0, 3) lies on the x-axis, and decide by substitution whether (4, 7) lies on y = 2x - 1."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "16 words: Write the coordinates of the point 3 places right and 4 places down from the origin."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "22 words: Complete the table, plot the points on a grid and join them, then read the value of y when x = 1.5."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "16 words: Complete a table for y = 3x - 2 for x = 0, 1 and 2."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "17 words: Describe the lines y = -1 and x = 4, and give the point where they meet."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "25 words: Show that both checkpoints lie on path A, decide which one also lies on path B, and find where the paths cross without drawing them."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Explain what the crossing means, and why comparing the steepness of the two paths from a picture could mislead."
+        }
+      ]
+    },
+    {
+      "conceptId": "straight-lines",
+      "title": "Straight line graphs",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "13 words: Explain why this is wrong, find the correct x-intercept, and state the y-intercept."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "20 words: State its gradient and y-intercept, find its x-intercept, and explain what the gradient means for every 1-unit increase in x."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "14 words: Find the equation of the line with gradient 3 that passes through (2, 11)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "15 words: Find when they meet and where, and explain what the gradients mean in the situation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "24 words: Find the gradient and intercept of a line from its equation or from two points, and say what each number does to the picture."
+        }
+      ]
+    },
+    {
+      "conceptId": "quadratics",
+      "title": "Quadratic equations",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "43 words: Explain why (x + 2)(x + 3) = 0 allows you to conclude that x = −2 or x = −3, but (x + 2)(x + 3) = 6 does not allow you to conclude that x = 4 or x = 3."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "24 words: State its two x-intercepts, use the discriminant to confirm that it has two real roots, and give the equation of its axis of symmetry."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p4",
+          "detail": "17 words: Use the discriminant to decide how many real roots 2x² + 3x + 5 = 0 has."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Find the smallest whole-number width that satisfies the rule, and explain why the negative root is rejected."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "19 words: Solve a quadratic equation by factorising, and know from the equation itself when to reach for the formula instead."
+        }
+      ]
+    },
+    {
+      "conceptId": "sim-equations-quad",
+      "title": "Simultaneous with quadratics",
+      "subject": "maths",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "28 words: Explain what this tells them about the graphs, state the intersection point, and say why “there is only one root” does not mean the method lost an answer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Explain what the two solutions mean, and state the values of n for which the workshop makes a profit."
+        }
+      ]
+    },
+    {
+      "conceptId": "sequences",
+      "title": "Sequences",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "17 words: Find the nth term of 6, 10, 14, 18, and use it to find the 20th term."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "17 words: Find the nth term of 10, 16, 22, 28, and use it to find the 50th term."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Find the nth-term rule for the number of tiles, the number in figure 20, and the first figure that uses more than 100 tiles."
+        }
+      ]
+    },
+    {
+      "conceptId": "functions",
+      "title": "Functions & notation",
+      "subject": "maths",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "20 words: Show by expanding both expressions that the claim is false, and explain what the learner has misunderstood about function notation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "14 words: State the domain of each function: (a) 1/(x − 5), (b) √(x + 3)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Find its inverse, explain what the inverse does, and show that composing the two functions returns the original temperature."
+        }
+      ]
+    },
+    {
+      "conceptId": "trig-ratios",
+      "title": "Trigonometry",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "20 words: Explain the rearrangement error, give the correct value of x, and state one check that would have caught the mistake."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "13 words: Find the acute angle θ for which the 5 cm side is opposite."
+        }
+      ]
+    },
+    {
+      "conceptId": "trig-identity",
+      "title": "Trig identities & graphs",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Find the first two times after midnight when the height is 13 m, and explain why there are two."
+        }
+      ]
+    },
+    {
+      "conceptId": "circle-theorems",
+      "title": "Circle theorems",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": []
+    },
+    {
+      "conceptId": "pythagoras",
+      "title": "Pythagoras' theorem",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "15 words: Explain what is wrong with the method and the answer, and give the correct value."
+        }
+      ]
+    },
+    {
+      "conceptId": "angles-lines",
+      "title": "Angles & polygons",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "20 words: Explain why alternate angles are equal when a transversal crosses two parallel lines, and why co-interior angles add to 180°."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Show that the three interior angles fit exactly, and explain why three regular pentagons cannot meet in the same way."
+        }
+      ]
+    },
+    {
+      "conceptId": "area-perimeter",
+      "title": "Area & perimeter",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"3.6 m2\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a3",
+          "detail": "\"28 cm2\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "20 words: Explain why its area is 1 m², not 100 m², and why its perimeter is 5 m, not 500 m."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "16 words: Find the area of the path and the perimeter of the outside edge of the path."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "14 words: Explain why the path's area is not the lawn's perimeter multiplied by 1 m."
+        }
+      ]
+    },
+    {
+      "conceptId": "volume",
+      "title": "Volume & surface area",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"60 cm3\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a4",
+          "detail": "\"125 cm3 and 150 cm2\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "14 words: Explain why the volume is in cm³ while the surface area is in cm²."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Find how many litres of water fill it, and the area of glass needed for its base and four sides."
+        }
+      ]
+    },
+    {
+      "conceptId": "transformations",
+      "title": "Transformations",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a3",
+          "detail": "\"54 cm2\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Find the single enlargement that maps the original rectangle to the final image, and the final area."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "13 words: Show that the result is the same as a reflection in the y-axis."
+        }
+      ]
+    },
+    {
+      "conceptId": "vectors",
+      "title": "Vectors",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "16 words: Find the resultant displacement and explain why it is not found by adding the distances walked."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "20 words: Justify your answer by finding scalar multiples of a common vector, and state whether they point in the same direction."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "28 words: Find MN and AB, show that MN is parallel to AB and half its length, and explain why the result holds for any triangle, not only this one."
+        }
+      ]
+    },
+    {
+      "conceptId": "probability-basics",
+      "title": "Probability",
+      "subject": "maths",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "25 words: Explain why the draws are dependent, calculate the probability of at least one red, and explain why 1 − (4/7)² would be the wrong calculation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "33 words: Explain why the probability they have the condition is not 90%, calculate it from the 10,000 people, and explain what happens to the answer if 10% of the population had the condition instead."
+        }
+      ]
+    },
+    {
+      "conceptId": "tree-diagrams",
+      "title": "Tree diagrams & combined events",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "15 words: Draw or describe the tree, find P(red then red), and find P(at least one red)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "13 words: Use one example of each and state what changes on the second branches."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "21 words: Draw a tree for the first die and the second die, find P(at least one six), and find P(exactly one six)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "16 words: Explain why the two answers are different and why the complement is useful for the first."
+        }
+      ]
+    },
+    {
+      "conceptId": "averages",
+      "title": "Averages & spread",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "17 words: Explain when the mode is the only sensible average and why the range is not an average."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "14 words: Find the mean, median, mode and range of 6, 9, 9, 12 and 14."
+        }
+      ]
+    },
+    {
+      "conceptId": "data-charts",
+      "title": "Data representation",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "25 words: Calculate the pie angles, explain what the pie does not show, and explain why a bar chart of the same data should start at zero."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "14 words: Calculate the counts and the shares, and say which chart would support each headline."
+        }
+      ]
+    },
+    {
+      "conceptId": "scatter-correlation",
+      "title": "Correlation & regression basics",
+      "subject": "maths",
+      "audioFrames": 24,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "15 words: Explain why it would be wrong to conclude that sending more firefighters causes more damage."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "16 words: Suggest a more plausible explanation and state what kind of evidence would support a causal claim."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "25 words: Explain what an outlier is and describe two different ways it can affect a line of best fit or a conclusion from a scatter graph."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a7",
+          "detail": "16 words: Give the line on the grid, then read a prediction from the line you have drawn."
+        }
+      ]
+    },
+    {
+      "conceptId": "surds",
+      "title": "Surds",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "19 words: Explain why this is wrong, give the correct simplified sum, and describe the test that would catch the error."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Calculate its area exactly, show that the result is a whole number, and explain why the two side lengths cannot both be rational."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "19 words: Simplify, combine and rationalise surds, and say why an exact root can be a better answer than a decimal."
+        }
+      ]
+    },
+    {
+      "conceptId": "completing-square",
+      "title": "Completing the square",
+      "subject": "maths",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "audio_caption_long",
+          "where": "idea-2",
+          "detail": "33 words"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "30 words: Explain why adding 9 and then subtracting 9 preserves the value of x² + 6x + 5, and explain why (x + 3)² is not equal to x² + 9."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "24 words: State its coordinates and the equation of its axis of symmetry, and explain how the completed-square form shows that −4 is the minimum value."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "14 words: Write x² + 10x + 7 in completed-square form and state the minimum value."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "14 words: Write x² − 4x + 1 in completed-square form and state its turning point."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "15 words: Complete the square to find the ticket price that maximises profit and the maximum profit."
+        }
+      ]
+    },
+    {
+      "conceptId": "polynomials",
+      "title": "Polynomials & factor theorem",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "16 words: Explain why evaluating P(a) = 0 proves that x − a is a factor of P(x)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "19 words: Use the remainder theorem in your answer, and explain why a non-zero remainder means the factor test has failed."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "17 words: Factorise x³ − 4x² + x + 6 completely, given that x = 2 is a root."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "22 words: Show that x = 3 is a solution, find the dimensions, and explain why the cubic has no other positive real solution."
+        }
+      ]
+    },
+    {
+      "conceptId": "binomial",
+      "title": "Binomial expansion",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "20 words: Explain why the coefficients in (a + b)ⁿ are symmetric, and why the powers in every term add to n."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Explain how the binomial expansion gives the first-order estimate 1 + nr, and why the estimate becomes unreliable when r is not small."
+        }
+      ]
+    },
+    {
+      "conceptId": "trig-rule",
+      "title": "Sine & cosine rules",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "15 words: Use one example of each and name the information that makes the other rule unsuitable."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "17 words: Find the area of a triangle with sides 6 cm and 8 cm and included angle 30°."
+        }
+      ]
+    },
+    {
+      "conceptId": "circle-area-arc",
+      "title": "Arcs, sectors & circles",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "30 words: Explain why the same fraction θ/360 is used for both sector area and arc length, and why the perimeter of a sector is not the same as its arc length."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "13 words: Find the area of a sector with radius 4 cm and angle 90°."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "14 words: Find the arc length of a sector with radius 10 cm and angle 36°."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "22 words: Calculate the total length of one lap and the area enclosed, explaining which parts use the circle formulas and which do not."
+        }
+      ]
+    },
+    {
+      "conceptId": "mixture-problems",
+      "title": "Word problems & modelling",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "29 words: Explain why you must convert percentages to amounts before solving a mixture problem, and why the final answer must be checked against the story rather than only the equation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Find the number of adult and child tickets, and explain why the answer must be checked for whole-number counts."
+        }
+      ]
+    },
+    {
+      "conceptId": "growth-decay",
+      "title": "Exponential growth & decay",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "16 words: Explain the difference between simple interest and compound interest on £750 at 3.5% for four years."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "22 words: Estimate when the next dose can be taken, and explain why a linear subtraction model would give a different and unsafe answer."
+        }
+      ]
+    },
+    {
+      "conceptId": "logs",
+      "title": "Logarithms",
+      "subject": "maths",
+      "audioFrames": 20,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "16 words: Explain why log(ab) = log a + log b, using the index law for multiplying powers."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "14 words: Solve with logarithms and explain why the answer is not 40 × 3 hours."
+        }
+      ]
+    },
+    {
+      "conceptId": "calculus-diff",
+      "title": "Differentiation",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "19 words: Explain why a zero derivative locates a stationary point but does not by itself prove a maximum or minimum."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "13 words: Write its area as a function of one side and find the maximum."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Find the dimensions that maximise the area and compare the result with a four-sided pen of the same perimeter."
+        }
+      ]
+    },
+    {
+      "conceptId": "calculus-int",
+      "title": "Integration",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "16 words: Explain why an indefinite integral needs a constant of integration but a definite integral does not."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "17 words: Explain what ∫₀⁴ v(t) dt represents, including its units, and why differentiating v gives a different quantity."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "27 words: Find the total production in the first 10 hours and explain why the integral of the rate, not the rate at t = 10, answers the question."
+        }
+      ]
+    },
+    {
+      "conceptId": "kinematics",
+      "title": "Kinematics",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "22 words: Explain why a negative acceleration does not always mean an object is slowing down, and how a velocity-time graph shows the difference."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Calculate the total stopping distance and explain why the reaction distance is added to the braking distance."
+        }
+      ]
+    },
+    {
+      "conceptId": "proof",
+      "title": "Proof & reasoning",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "13 words: Write an expression for an even integer in terms of an integer n."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "15 words: Write an expression for an odd integer and explain why it covers every odd integer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Test the claim for 9, 11 and 15, then explain whether the tests prove or disprove it."
+        }
+      ]
+    },
+    {
+      "conceptId": "matrices-intro",
+      "title": "Matrices",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "19 words: Explain why a 2×2 matrix with determinant zero has no inverse, using the idea of area and distinct inputs."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "13 words: Show one row-by-column calculation for each, and explain why the two results differ."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "21 words: Explain why RF and FR can produce different images, and what the determinant of each product says about area and orientation."
+        }
+      ]
+    },
+    {
+      "conceptId": "sets-venn",
+      "title": "Sets & Venn diagrams",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "13 words: Explain why n(A ∪ B) = n(A) + n(B) − n(A ∩ B)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "14 words: Find the number who like exactly one drink and the number who like neither."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "18 words: Find the number who join both, then the probability that a randomly chosen pupil joins exactly one club."
+        }
+      ]
+    },
+    {
+      "conceptId": "financial-maths",
+      "title": "Financial mathematics",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "16 words: Explain why compound interest eventually grows faster than simple interest, using the £1,200 at 5% example."
+        }
+      ]
+    },
+    {
+      "conceptId": "bounds",
+      "title": "Error bounds & limits of accuracy",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "32 words: Explain why the maximum of a difference uses the upper bound of the first quantity and the lower bound of the second, while the maximum of a sum uses both upper bounds."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "19 words: Write the error interval for the sum and explain why the single value 11.8 cm is an incomplete answer."
+        }
+      ]
+    },
+    {
+      "conceptId": "loci-constructions",
+      "title": "Loci & constructions",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "14 words: Describe its locus and state whether the point 3 cm from P is included."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "26 words: Explain why every point on the perpendicular bisector of AB is equidistant from A and B, and why the construction with equal-radius arcs produces that line."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "18 words: Describe, step by step, how to construct the angle bisector of ∠ABC with compasses and a straight edge."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "20 words: Explain why the same radius must be used from D and E, and why the ray BF bisects the angle."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "21 words: Describe the feasible region, name the two boundary loci, and explain how you would test whether a proposed point is allowed."
+        }
+      ]
+    },
+    {
+      "conceptId": "bearings",
+      "title": "Bearings & navigation",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "32 words: Explain how to find the angle between two routes from the same point when their bearings are given, and why the result is not itself a bearing until you convert it back."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p4",
+          "detail": "14 words: Draw a ray 35° clockwise from north and measure the angle with a protractor."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "18 words: Find the distance between them and the bearing of the second boat from the first, explaining each conversion."
+        }
+      ]
+    },
+    {
+      "conceptId": "proportional-graphs",
+      "title": "Proportional graphs",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "24 words: Explain how the graphs of direct and inverse proportion differ, and how you would use a table of values to decide which model fits."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "18 words: Find the output and time with 9 machines, and explain why the two answers move in opposite directions."
+        }
+      ]
+    },
+    {
+      "conceptId": "quadratic-graphs",
+      "title": "Quadratic graphs",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "14 words: Explain how the roots, vertex and y-intercept together determine the sketch of a quadratic."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "15 words: Find when it hits the ground, its maximum height and the time of that maximum."
+        }
+      ]
+    },
+    {
+      "conceptId": "algebraic-fractions",
+      "title": "Algebraic fractions",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"(2x-2)/(x(x-2)), x≠0, x≠2\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "18 words: Write 1/x + 1/(x − 2) as a single fraction, and state the values that must be excluded."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "28 words: Explain why cancelling a common factor in an algebraic fraction can create a domain restriction, and why a solution obtained after multiplying by a denominator must be checked."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "31 words: Explain the domain restriction, find the speed that gives t = 3 hours, and explain why v = 5 is not a solution even if a calculation seems to approach it."
+        }
+      ]
+    },
+    {
+      "conceptId": "iteration",
+      "title": "Numerical iteration",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "28 words: Explain what convergence means for an iteration and why a rearrangement can fail to converge even when it is algebraically equivalent to the original equation at the root."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "21 words: Use xₙ₊₁ = ∛(20 − xₙ) from x₀ = 2 to solve x³ + x = 20 to two decimal places."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "13 words: Show your successive values and check the final value in the original equation."
+        }
+      ]
+    },
+    {
+      "conceptId": "circle-geometry-adv",
+      "title": "Advanced circle geometry",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "30 words: Explain how the intersecting-chords theorem and the tangent-secant theorem both come from similar triangles, and why one uses a product of two parts while the other uses a tangent squared."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "18 words: Find CD and the radius, stating the theorem you use and why the strut is not a diameter."
+        }
+      ]
+    },
+    {
+      "conceptId": "number-bases",
+      "title": "Number bases & binary",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Convert each pair of hex digits to binary and explain why two hex digits are used for one byte."
+        }
+      ]
+    },
+    {
+      "conceptId": "logic-maths",
+      "title": "Logic & truth tables",
+      "subject": "maths",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"True\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"if not Q then not P\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "19 words: Use a truth table to show that NOT (P AND Q) is equivalent to (NOT P) OR (NOT Q)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "21 words: Write the converse of “if it is a square, then it is a rectangle”, and say whether the converse is true."
+        }
+      ]
+    },
+    {
+      "conceptId": "forces-basics",
+      "title": "Forces",
+      "subject": "physics",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"3 m/s2\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"3.0 m/s2\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "23 words: Explain, in terms of the forces on the skydiver, why the speed becomes steady and why it does not fall back to zero."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "16 words: Explain why stating that a force is 12, without a unit, is not a complete answer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "14 words: Explain this using the forces on a small parcel of water at the surface."
+        }
+      ]
+    },
+    {
+      "conceptId": "motion-graphs",
+      "title": "Motion",
+      "subject": "physics",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "16 words: Describe what the gradient and the area represent in each stage, and calculate the total displacement."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "14 words: Explain why the average speed is 5 m/s but the average velocity is zero."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "19 words: Give the line on the grid, then read the velocity at 3 s from the line you have drawn."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "13 words: Calculate the displacement over the whole 5 s and the total distance travelled."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "15 words: Explain what each flat line means and whether the object is moving in each case."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:g1",
+          "detail": "15 words: Calculate the speed in each stage and the average speed over the whole 8 s."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "22 words: Explain what the gradient represents, why the line crosses the time axis, and why the displacement over the whole flight is zero."
+        }
+      ]
+    },
+    {
+      "conceptId": "newton-laws",
+      "title": "Newton's laws",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"3.25 m/s2\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "15 words: Calculate the weight of an 8 kg mass on Earth, where g = 9.8 N/kg."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "26 words: Name the Newton's third-law pair to that push, state which body each force acts on, and explain why the pair does not cancel on the swimmer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "20 words: Explain the difference between mass and weight, and explain why the forces in a Newton's third-law pair do not cancel."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "16 words: Name the third-law pair to the book's weight and say which body each force acts on."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "25 words: Explain, using all three laws, why the rocket accelerates upwards even though the gas and the rocket exert equal and opposite forces on each other."
+        }
+      ]
+    },
+    {
+      "conceptId": "momentum",
+      "title": "Momentum & collisions",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "14 words: Calculate the velocity of the 0.30 kg trolley after the collision, giving its direction."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "23 words: Explain conservation of momentum in a collision and use the impulse relationship to explain why a crumple zone reduces the force on passengers."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Find the rifle's recoil velocity and explain why the rifle's speed is much smaller than the bullet's."
+        }
+      ]
+    },
+    {
+      "conceptId": "energy-conservation",
+      "title": "Energy",
+      "subject": "physics",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "17 words: Describe the energy transfers during the whole motion, including what happens when air resistance is not ignored."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "17 words: Explain why the ball's speed when it returns is lower than its speed when it was thrown."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "13 words: Explain whether it has energy while it is stationary, and name the store."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "30 words: Trace the energy stores and transfers from the water in the reservoir to the electrical output, and explain why the height of the reservoir and the mass of water matter."
+        }
+      ]
+    },
+    {
+      "conceptId": "work-power",
+      "title": "Work, power & efficiency",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "18 words: Calculate the work done in lifting a 5 kg mass by 2.0 m, taking g = 9.8 N/kg."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "21 words: Explain why carrying a box horizontally does no work against gravity, and why a machine's efficiency cannot be greater than 1."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Calculate the work done per second and the pump's useful power, then find its efficiency if it draws 200 W."
+        }
+      ]
+    },
+    {
+      "conceptId": "waves-basics",
+      "title": "Waves",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "43 words: Describe the motion of the air particles, explain why the sound can travel to a listener but the air does not travel with it, and state what happens to the pitch and loudness if the amplitude is increased while the frequ"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "15 words: Explain why a sound wave cannot travel through a vacuum, while a light wave can."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "19 words: State the new frequency, the new speed and the new wavelength, and explain why the speed does not double."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "25 words: Explain how the wave equation and the different speeds in rock help a scientist use the time gap to estimate the distance to the earthquake."
+        }
+      ]
+    },
+    {
+      "conceptId": "light-optics",
+      "title": "Light & optics",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "15 words: Calculate the critical angle for glass with refractive index 1.50, giving your answer in degrees."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "22 words: State the angle of reflection for the first ray and state whether the second ray bends towards or away from the normal."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "26 words: Explain why light bends when it enters water, why total internal reflection cannot occur when light enters water from air, and what the critical angle represents."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "30 words: Explain why light can be trapped in the core, calculate the critical angle at the core–cladding boundary, and explain why a smaller cladding index would make the fibre more confining."
+        }
+      ]
+    },
+    {
+      "conceptId": "sound-acoustics",
+      "title": "Sound",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "27 words: State which wave quantity has increased, which quantity has stayed the same, and what happens to the sound's wavelength if the speed in the air is unchanged."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "26 words: Explain why sound cannot travel through a vacuum, how an echo can be used to measure a distance, and why the measured time must be halved."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Find the fundamental frequency and explain why the pipe produces a note even though the air is not being blown across a string."
+        }
+      ]
+    },
+    {
+      "conceptId": "electricity-circuits",
+      "title": "Circuits",
+      "subject": "physics",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "22 words: Explain why adding a second identical bulb in parallel does not make the first bulb dimmer, while adding it in series does."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "13 words: Find the current in each branch and the total current from the supply."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Use the parallel rules to explain what is actually happening and why the first bulb is unaffected."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "21 words: Use V = IR to calculate current, voltage or resistance, and apply the series and parallel rules to a simple circuit."
+        }
+      ]
+    },
+    {
+      "conceptId": "magnetism",
+      "title": "Magnetism",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "22 words: Describe the direction of the magnetic field lines around a bar magnet and explain how a compass needle aligns with the field."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "14 words: Use Fleming's left-hand rule to state the direction of the force on the wire."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "22 words: Explain how a current produces a magnetic field, how an electromagnet can be made stronger, and why a motor needs a commutator."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "28 words: Explain how an alternating current makes the cone vibrate, and calculate the force on a 0.02 m length of coil carrying 1.5 A in a 0.8 T field."
+        }
+      ]
+    },
+    {
+      "conceptId": "em-induction",
+      "title": "Electromagnetic induction",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "27 words: Explain why a changing magnetic flux induces a voltage, why a transformer does not work with direct current, and why a step-up transformer does not increase power."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Find the power transmitted, the current at 25 kV before the transformer, and explain why high-voltage transmission reduces heating losses."
+        }
+      ]
+    },
+    {
+      "conceptId": "thermal-physics",
+      "title": "Thermal physics",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "16 words: Calculate the energy needed to heat 3 kg of water from 18 °C to 28 °C."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "13 words: Calculate the energy needed to melt 0.25 kg of ice at 0 °C."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "22 words: Explain the difference between specific heat capacity and specific latent heat, and explain why the temperature stays constant during a state change."
+        }
+      ]
+    },
+    {
+      "conceptId": "pressure-fluids",
+      "title": "Pressure & density",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "36 words: Explain why a stiletto heel can dent a floor while a flat shoe does not, and why the pressure at the bottom of a dam depends on depth rather than on the total volume of water."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "18 words: Find the output force and the distance the output piston moves if the input piston moves 0.4 m."
+        }
+      ]
+    },
+    {
+      "conceptId": "radioactivity",
+      "title": "Radioactivity",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "24 words: Explain why alpha radiation is more ionising but less penetrating than gamma radiation, and why a half-life can be used to date a sample."
+        }
+      ]
+    },
+    {
+      "conceptId": "astrophysics",
+      "title": "Space & astrophysics",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "22 words: Explain how redshift provides evidence for an expanding universe, and why the expansion does not imply that Earth is at the centre."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "18 words: Explain the end states of a Sun-like star and a star twenty times more massive than the Sun."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "14 words: Explain why this estimate is uncertain for very distant galaxies and state an assumption."
+        }
+      ]
+    },
+    {
+      "conceptId": "atoms-nucleus",
+      "title": "Atomic structure",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "20 words: Explain how the gold-foil experiment supports the nuclear model, and why isotopes of an element have the same chemical properties."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "15 words: Calculate its relative atomic mass and explain why the answer is not a whole number."
+        }
+      ]
+    },
+    {
+      "conceptId": "gravity-fields",
+      "title": "Gravity & orbits",
+      "subject": "physics",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "26 words: Calculate the gravitational force between Earth (6.0 × 10²⁴ kg) and the Moon (7.4 × 10²² kg) when their centres are 3.8 × 10⁸ m apart."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "26 words: Explain why the gravitational field strength decreases with distance, why an astronaut in orbit appears weightless, and why a geostationary satellite stays above the same point."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "14 words: Explain why the force does not change the satellite's speed in a circular orbit."
+        }
+      ]
+    },
+    {
+      "conceptId": "atoms-elements",
+      "title": "Atoms & elements",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": []
+    },
+    {
+      "conceptId": "compounds-mixtures",
+      "title": "Compounds & mixtures",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "19 words: Explain the difference between a compound and a mixture, using particle diagrams and one separation method in your answer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "21 words: State which sample is the pure substance and explain why one spot is strong evidence but not absolute proof of purity."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "19 words: Describe the steps needed to obtain dry sand and dry salt, and name the property each step relies on."
+        }
+      ]
+    },
+    {
+      "conceptId": "periodic-table",
+      "title": "The periodic table",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "20 words: Predict which reacts more vigorously with water, and explain the trend using electron configuration, distance from the nucleus and shielding."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "15 words: State its group and its period, and explain how each is read from the configuration."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Explain why this does not break the table's ordering, and predict one property of astatine from its position below iodine in group 7."
+        }
+      ]
+    },
+    {
+      "conceptId": "electron-shells",
+      "title": "Electron configuration",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a4",
+          "detail": "\"AlCl3\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a4",
+          "detail": "\"alcl3\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "15 words: Explain why sodium and potassium react in similar ways, and why potassium reacts more vigorously."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "16 words: Write the electron configuration of potassium (atomic number 19) and state the charge on its ion."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "15 words: Explain why argon (2, 8, 8) is unreactive while chlorine (2, 8, 7) is reactive."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Predict the formula of the compound they form, name the type of bonding, and explain your reasoning."
+        }
+      ]
+    },
+    {
+      "conceptId": "ionic-bonding",
+      "title": "Ionic bonding",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"Mg3N2\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "14 words: Explain why solid sodium chloride does not conduct electricity, but molten sodium chloride does."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "19 words: Explain why a crystal of sodium chloride has a high melting point and why it is brittle when struck."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "24 words: Name the particles in each substance, compare their melting or boiling behaviour, and explain which one conducts electricity when molten or dissolved and why."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "16 words: State the ion each forms, explain the electron transfer, and give the charge on each ion."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "17 words: Explain why an ionic crystal is brittle, and state whether the solid conducts electricity before it melts."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Explain why the formula is MgO, why the melting point is so high, and why the solid is not a collection of MgO molecules."
+        }
+      ]
+    },
+    {
+      "conceptId": "covalent-bonding",
+      "title": "Covalent bonding",
+      "subject": "chemistry",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "19 words: Explain why diamond is hard and does not conduct electricity, while graphite is soft and conducts along its layers."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "14 words: Explain why solid methane does not conduct electricity and why molten sodium chloride does."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "25 words: State the number of bonding pairs and lone pairs on the nitrogen atom, and explain why nitrogen does not form four bonds in this molecule."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "22 words: Explain, in terms of structure and bonding, why diamond is hard, graphite is slippery, and dry ice sublimes at a low temperature."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "13 words: Explain why graphite can conduct electricity while diamond and dry ice do not."
+        }
+      ]
+    },
+    {
+      "conceptId": "metallic-bonding",
+      "title": "Metals & alloys",
+      "subject": "chemistry",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "15 words: Explain why steel is harder than pure iron, using the layer model of metallic structure."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "18 words: Explain why a metal conducts electricity and why it can be bent into a new shape without shattering."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "21 words: Explain why brass is a mixture rather than a compound with the formula CuZn, and why its composition can be varied."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "21 words: Explain why it is neutral, why it is not an ionic compound, and why it conducts heat as well as electricity."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "19 words: Explain why a copper wire conducts electricity in the solid state, while a crystal of sodium chloride does not."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "17 words: Explain why steel is harder, and state why steel is not a compound with the formula FeC."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "26 words: Explain why an alloy is used, why the frame is still a metal rather than a compound, and why conductivity alone would not decide the choice."
+        }
+      ]
+    },
+    {
+      "conceptId": "moles-calcs",
+      "title": "The mole & calculations",
+      "subject": "chemistry",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "13 words: Calculate the amount of solute in 40.0 cm³ of a 0.250 mol/dm³ solution."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "20 words: Calculate the relative formula mass of calcium carbonate, CaCO₃, using Ca = 40, C = 12 and O = 16."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "20 words: Convert between mass, moles and concentration, use a balanced equation's mole ratio, and identify the limiting reagent in a reaction."
+        }
+      ]
+    },
+    {
+      "conceptId": "equations-stoich",
+      "title": "Chemical equations",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "18 words: Explain why this is not a correct balanced equation, even though the hydrogen and oxygen counts now match."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Write a balanced equation for the incomplete combustion of methane to carbon monoxide, and explain why the same fuel can give two different products."
+        }
+      ]
+    },
+    {
+      "conceptId": "rates-reaction",
+      "title": "Rates of reaction",
+      "subject": "chemistry",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "26 words: Explain why measuring mass loss is suitable here, state one precaution that makes the comparison fair, and calculate the mean rate of mass loss in g/s."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "13 words: Explain why the catalysed reaction reaches the same final amount of product sooner."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "28 words: Describe how the gas volume should be measured over time, state two variables that must be controlled, and explain how a mean rate is obtained from the graph."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "17 words: Calculate the initial rate and the mean rate over 90 s, and explain why the graph flattens."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Explain both observations using collision theory and the idea of a rate, rather than saying that the chemical “runs out”."
+        }
+      ]
+    },
+    {
+      "conceptId": "energy-changes",
+      "title": "Energy changes & bonding",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "17 words: Calculate ΔH for H₂ + Br₂ → 2HBr using H–H 436, Br–Br 193 and H–Br 366 kJ/mol."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "26 words: Describe the measurements needed, explain how the heat exchanged and the enthalpy change per mole are calculated, and state one change that would reduce heat loss."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "18 words: State the activation energy and ΔH, then explain what a catalyst changes and what it does not change."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Explain, using ΔH and the surroundings, why the pack cools, and predict the sign of ΔH for the dissolving."
+        }
+      ]
+    },
+    {
+      "conceptId": "acids-bases",
+      "title": "Acids, bases & salts",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a3",
+          "detail": "\"K₂SO₄\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "13 words: Write the balanced equation for the reaction between sulfuric acid and sodium hydroxide."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "16 words: Explain how the charges show that two hydroxide ions are needed for each sulfuric acid molecule."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "18 words: Write the balanced equation for the reaction between nitric acid and calcium hydroxide, and name the salt formed."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "21 words: Explain why dilution is a poor way to solve the problem, and why adding powdered limestone (calcium carbonate) is more effective."
+        }
+      ]
+    },
+    {
+      "conceptId": "electrolysis",
+      "title": "Electrolysis",
+      "subject": "chemistry",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a3",
+          "detail": "\"H₂\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "31 words: Explain why the oxide is dissolved in molten cryolite rather than electrolysed as a pure melt, why the cathode reaction produces aluminium, and why the carbon anodes are gradually used up."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "19 words: Name the product at each electrode and the substance left in solution, and explain why the membrane is needed."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "14 words: Name the product at each electrode, write both half-equations and write the overall equation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "15 words: Explain why concentrated brine gives chlorine at the anode while dilute sodium chloride gives oxygen."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "20 words: Explain how the amount of copper deposited would change if the current were doubled while the time stayed the same."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Explain why aluminium is extracted from a molten electrolyte containing cryolite, while copper is purified from an aqueous copper sulfate electrolyte with copper electrodes."
+        }
+      ]
+    },
+    {
+      "conceptId": "organic-intro",
+      "title": "Organic chemistry",
+      "subject": "chemistry",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"C₅H₁₂, 12\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"C₅H₁₂; 12\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"C₅H₁₂, 12 hydrogen atoms\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"C₅H₁₂; 12 hydrogen atoms.\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"propene, C₃H₆\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"propene C₃H₆\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"propene; C₃H₆\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "23 words: Explain why they have the same molecular formula but different structures, describe the branch in 2-methylpropane, and represent cyclohexane, C₆H₁₂, as a ring."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "13 words: State the observation for each and explain the difference using the C=C bond."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "16 words: Explain why the test is not simply a colour test for 'alkene' in every possible situation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "18 words: Explain why a long-chain fraction of crude oil condenses lower in a fractionating column than a short-chain fraction."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "15 words: Explain also why fractional distillation separates the mixture but does not chemically change the hydrocarbons."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a7",
+          "detail": "15 words: Write the repeat unit of the polymer and explain why no small molecule is eliminated."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Explain why the container is not simply a mixture of propene molecules, and state the repeat unit of the polymer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Use the idea of atom conservation to explain why the mass of polymer formed equals the mass of propene used."
+        }
+      ]
+    },
+    {
+      "conceptId": "equilibria",
+      "title": "Reversible reactions & equilibrium",
+      "subject": "chemistry",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "18 words: State and explain the effect of increasing pressure and of increasing temperature on the equilibrium yield of ammonia."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "13 words: Explain why the mixture can look unchanged while both reactions are still occurring."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "18 words: Explain why 450 °C is a compromise rather than the temperature that gives the highest possible equilibrium yield."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "21 words: Predict the effect of increasing the temperature on the equilibrium yield of the products, and explain using both rate and position."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "18 words: Explain why increasing the pressure has no effect on the equilibrium position of H₂(g) + I₂(g) ⇌ 2HI(g)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "18 words: Predict the effect on the amount of dissolved carbon dioxide, and explain why the drink eventually goes flat."
+        }
+      ]
+    },
+    {
+      "conceptId": "analysis-tests",
+      "title": "Chemical analysis",
+      "subject": "chemistry",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a3",
+          "detail": "\"O₂\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "16 words: Describe a sequence of tests you would use to identify the metal ion and the anion."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "18 words: Explain why the hydrochloric acid makes the result unreliable, and state the acid that should be used instead."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "20 words: Explain why the excess sodium hydroxide is needed and why a white precipitate alone is not enough to identify aluminium."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "31 words: Explain how atomic absorption spectroscopy could be used to measure the lead content, why calibration standards and a blank are needed, and why this is stronger evidence than a flame test."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "16 words: Describe the sequence you would use to test for sulfate, and explain why the order matters."
+        }
+      ]
+    },
+    {
+      "conceptId": "cells",
+      "title": "Cells",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "21 words: Name the parts of an animal and a plant cell, and explain how each part's structure helps it do its job."
+        }
+      ]
+    },
+    {
+      "conceptId": "microscopy",
+      "title": "Microscopy",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "28 words: Explain why an electron microscope can reveal ribosomes inside a cell while a light microscope cannot, even if the light microscope's image is enlarged to the same size."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Choose the appropriate microscope for each sample and justify both choices using resolution, specimen state and the information required."
+        }
+      ]
+    },
+    {
+      "conceptId": "enzymes",
+      "title": "Enzymes",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "15 words: Explain the shape before and after the optimum, referring to collisions, active sites and denaturation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "16 words: Explain why catalase can act on one substance and not the other, using the active site."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "14 words: Explain why the plateau happens, and state one change that would raise the plateau."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "17 words: Predict what happens to its activity if it is moved to pH 7, and explain your prediction."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "23 words: Explain why washing at 60 °C may clean less well than washing at 40 °C, even though hotter water usually dissolves stains faster."
+        }
+      ]
+    },
+    {
+      "conceptId": "digestion",
+      "title": "Digestion",
+      "subject": "biology",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a5",
+          "detail": "\"162 mm²\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a5",
+          "detail": "\"162mm²\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "21 words: Explain what mechanical digestion has achieved, what chemical digestion must still do, and why both are needed before absorption can happen."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a7",
+          "detail": "15 words: Explain why this affects both the digestion of fat and the activity of pancreatic lipase."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "37 words: Put these events in the correct order and explain the cause of each step: lipase hydrolyses fat; bile salts emulsify fat; fatty acids and glycerol are absorbed into the epithelium; fatty acids and glycerol enter the lact"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "23 words: Predict two effects on protein digestion in the stomach, and explain why the patient can still digest some protein in the small intestine."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "19 words: Explain how the damaged villi can cause both problems, even though the patient's stomach and pancreas are working normally."
+        }
+      ]
+    },
+    {
+      "conceptId": "circulation",
+      "title": "Circulatory system",
+      "subject": "biology",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "25 words: Explain why the pain is brought on by exertion, why it improves at rest, and why a stent may help without removing the underlying risk."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "30 words: Explain why this can cause tiredness during feeding, and why blood usually flows from the left ventricle into the right ventricle through the hole rather than in the opposite direction."
+        }
+      ]
+    },
+    {
+      "conceptId": "breathing-gas",
+      "title": "Gas exchange",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a4",
+          "detail": "\"8.1 l/min\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "21 words: Explain how the structure of an alveolus and the process of ventilation together maintain a steep concentration gradient for oxygen diffusion."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "18 words: Predict the effect on the rate of oxygen diffusion and explain why breathing faster cannot fully restore it."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "36 words: Put these events of inhalation into the correct order and explain the link between each pair: air enters the lungs; the diaphragm contracts and flattens; thoracic volume increases; pressure inside the lungs falls below a"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "14 words: State the direction of oxygen diffusion and explain what keeps the blood-side value low."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "21 words: Predict how this affects the rate of oxygen diffusion, even if the patient increases their breathing rate, and explain your prediction."
+        }
+      ]
+    },
+    {
+      "conceptId": "diffusion",
+      "title": "Diffusion, osmosis & transport",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "19 words: Explain why individual particles move in both directions, yet there is still a net movement from high to low."
+        }
+      ]
+    },
+    {
+      "conceptId": "photosynthesis",
+      "title": "Photosynthesis",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "15 words: Explain why the net gas exchange of a leaf changes direction between day and night."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "13 words: Explain what will actually happen and why the claim is only partly right."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "19 words: State which factor limits the rate above 20 units, and explain why adding more light does not increase it."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "14 words: Suggest one change that could increase the rate of photosynthesis, and explain your reasoning."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "18 words: Explain why a variegated leaf with white edges photosynthesises less than an all-green leaf of the same size."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Use the limiting-factor idea to explain why, and suggest why adding nutrients to the lake could make the problem worse rather than better."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "objective",
+          "detail": "16 words: Write the balanced equation for photosynthesis, explain what limits its rate, and interpret a rate-versus-light graph."
+        }
+      ]
+    },
+    {
+      "conceptId": "respiration",
+      "title": "Respiration",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "20 words: Explain why a muscle cell can keep releasing energy during a short sprint even though its oxygen supply is limited."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "18 words: Name the product of anaerobic respiration in yeast that is responsible for the smell of a fermented culture."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "15 words: Explain what is wrong with both statements, and explain why every living cell respires continuously."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "23 words: Explain why the amount of ethanol stops increasing once the yeast has used up all the oxygen and the glucose is also exhausted."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "22 words: Predict how this will affect the patient's ability to sustain exercise, and explain your prediction using the link between structure and function."
+        }
+      ]
+    },
+    {
+      "conceptId": "nervous-system",
+      "title": "Nervous system",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "22 words: Explain the pathway of a spinal withdrawal reflex and why it can produce a protective movement before the person consciously feels pain."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "16 words: Explain why this conclusion is not yet justified and describe how the experiment could be improved."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "18 words: Put these in the order of a spinal withdrawal reflex: motor neurone, receptor, effector, relay neurone, sensory neurone."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "16 words: Describe two features of a fair test and one conclusion that the data would not justify."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Explain why their movements may become slower and weaker, and why a reflex may still be initiated even though the response is impaired."
+        }
+      ]
+    },
+    {
+      "conceptId": "hormones",
+      "title": "Hormones & homeostasis",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "18 words: Explain how this is possible and why the problem is not simply that the pancreas makes no insulin."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "17 words: Use one nervous example and one endocrine example, and explain the differences in speed, duration and reach."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "26 words: Put the following in order and explain the loop: effector response, thermoreceptors detect the fall, coordination centre in the hypothalamus, heat production increases, body temperature rises."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "25 words: Explain how ADH changes across the race and after drinking, why the urine becomes more dilute, and why drinking seawater would not correct the dehydration."
+        }
+      ]
+    },
+    {
+      "conceptId": "genetics",
+      "title": "Genetics & inheritance",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a3",
+          "detail": "\"x and y\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "32 words: Explain how a white-flowered offspring can occur, and explain why the probability of a white offspring is one quarter rather than a guarantee that one in every four offspring will be white."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "29 words: Explain the parents' genotypes, the probability that their next child will be affected, and why the fact that their first three children are unaffected does not change that probability."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "33 words: Explain how meiosis produces haploid gametes from a diploid parent that is heterozygous (Pp), and why this halving is necessary for a monohybrid cross to give a 3 : 1 ratio after fertilisation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "18 words: State its phenotype, whether it is homozygous or heterozygous, and the alleles it can pass to its gametes."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "28 words: Explain how a test cross could help determine the bull's genotype, what results would support each possibility, and why the breeder should not decide from a single calf."
+        }
+      ]
+    },
+    {
+      "conceptId": "evolution",
+      "title": "Evolution & selection",
+      "subject": "biology",
+      "audioFrames": 23,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "20 words: Use the ideas of variation, selection, inheritance and allele frequency, and explain why the antibiotic did not create the resistance."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "16 words: Explain how this difference could have evolved and how the two populations could become separate species."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "20 words: Predict how the allele frequencies will change over many generations and explain why the individual beetles do not change colour."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Explain how this happened, why the pesticide did not create the resistance, and propose two practices that could slow the evolution of resistance."
+        }
+      ]
+    },
+    {
+      "conceptId": "ecosystems",
+      "title": "Ecosystems & cycles",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "16 words: Explain why energy is said to flow through an ecosystem while carbon is said to cycle."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "17 words: Use a named food chain and at least two processes from the carbon cycle in your answer."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "24 words: Name the group of organisms that converts nitrogen gas into a form that plants can use, and state one place where this conversion happens."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "19 words: Explain the effect on the carbon cycle and on the amount of energy available to the remaining food web."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "23 words: Use the terms population, community, habitat and ecosystem to describe the woodland, and classify two of the listed factors as biotic or abiotic."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "17 words: Explain why a pyramid of energy is always upright, while a pyramid of numbers can be inverted."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "13 words: Explain how decomposers make the leaves useful to the plants that grow there."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Explain two ways this could change the downstream food web and the cycling of carbon or nitrogen."
+        }
+      ]
+    },
+    {
+      "conceptId": "biodiversity",
+      "title": "Biodiversity & human impact",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "22 words: Explain which woodland has the greater species diversity and what additional evidence you would collect before calling one woodland better for birds."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "20 words: Explain why the reserve may help but is unlikely to be enough on its own, and propose two additional measures."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "19 words: Suggest why its genetic diversity may now be low, and name one measure that could protect the remaining variation."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "16 words: Predict two changes that may follow downstream and explain why the second one can kill fish."
+        }
+      ]
+    },
+    {
+      "conceptId": "immune-health",
+      "title": "Health, disease & immunity",
+      "subject": "biology",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "29 words: Explain how a phagocyte and a B lymphocyte work together to deal with a bacterial infection, and why memory cells make a second infection with the same bacterium milder."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "15 words: Calculate the percentage reduction in cases in the vaccinated group compared with the unvaccinated group."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "20 words: Explain why antibiotics will not treat the virus and how unnecessary antibiotic use can lead to a resistant bacterial population."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "23 words: Name two groups of pathogen and, for one named bacterial disease, explain how a non-specific defence and a specific immune response each help."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "18 words: Explain how a vaccine produces immunity without causing the disease, and why a booster dose can raise protection."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "13 words: Match each defence to its role: skin, mucus and cilia, stomach acid, phagocyte."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "15 words: Explain why the antibiotic may stop working on a later infection with the same species."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Explain why the existing antibodies may bind less well, why memory cells can still help, and why a vaccine may need to be updated."
+        }
+      ]
+    },
+    {
+      "conceptId": "what-is-code",
+      "title": "What is code?",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "14 words: Explain why a program can run without any error message and still be wrong."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "14 words: Put the steps of this total-finding algorithm in the order a program runs them."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "21 words: Trace the running total after each pass, identify the line to change, give the repaired line, and state the new output."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "21 words: Trace this program and state its output: total = 1 for n in range(1, 4): total = total + n print(total)"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "21 words: Describe how you would find the fault using a trace, and what kind of test would have caught it before release."
+        }
+      ]
+    },
+    {
+      "conceptId": "variables",
+      "title": "Variables & types",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "27 words: Write a program that starts with score = 0, adds 5 to it, doubles the result by adding the score to itself, and prints the final score."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "27 words: Trace this program and state its final value and type: x = '4'; x = int(x); x = x + x; x = str(x) + '0'; print(x)."
+        }
+      ]
+    },
+    {
+      "conceptId": "conditionals",
+      "title": "Conditionals",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "13 words: Repair this program: the calls with 90 and 50 print the wrong labels."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "25 words: Explain why replacing the elif in an if/elif/else chain with a second if can change the program's output, even when the conditions themselves are unchanged."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "14 words: Explain why both branches run and repair the chain so only 'hot' is printed."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p1",
+          "detail": "26 words: Trace this program for n = 7 and state the output: n = 7 if n > 10: print(\"large\") elif n > 5: print(\"medium\") else: print(\"small\")"
+        }
+      ]
+    },
+    {
+      "conceptId": "loops",
+      "title": "Loops",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "17 words: Write a program that adds the even numbers from 2 to 10 inclusive and prints the total."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "22 words: Trace this loop and state the final total: total = 0; for n in range(4, 9): total = total + n; print(total)."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "14 words: Explain why the update never makes the condition false, and write the repaired update."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "20 words: Explain why a for loop is unsuitable, write the while loop's condition, and describe what must change inside the body."
+        }
+      ]
+    },
+    {
+      "conceptId": "lists-arrays",
+      "title": "Lists & arrays",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "17 words: Repair this program so it prints the number of values strictly greater than 15 in the list."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "13 words: Give one reason for your choice and one limitation of the other structure."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "26 words: State what the loop prints for an empty list, and explain why a fixed-size array would be a poor choice if the station keeps adding days."
+        }
+      ]
+    },
+    {
+      "conceptId": "functions-code",
+      "title": "Functions & decomposition",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"5 10 20\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "13 words: Repair this function so it returns the discounted price instead of printing it."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "18 words: Trace this program and state the three printed values: def double(n): n = n + n; return n."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "18 words: Explain why a variable assigned inside a function cannot be read by the caller after the function returns."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "23 words: Complete the function so it returns the area of a rectangle: def rectangle_area(width, height): # your line here What should rectangle_area(6, 4) return?"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "25 words: Complete this program by defining a helper function ticket_cost(children, adults) that returns eight times the number of children plus twelve times the number of adults."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "15 words: Write a function total_cost(children, adults) that returns the total, using at least one helper function."
+        }
+      ]
+    },
+    {
+      "conceptId": "dictionaries",
+      "title": "Dictionaries & hashing",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a2",
+          "detail": "\"0 0 3\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a3",
+          "detail": "\"0 5\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Write a loop, not a function, that builds a dictionary of how many times each code appears."
+        }
+      ]
+    },
+    {
+      "conceptId": "algorithms-search",
+      "title": "Searching algorithms",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "21 words: Write a function find_index(items, target) that returns the index of target in the sorted list, or -1 when it is absent."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "20 words: Trace binary search for target 23 in the sorted list [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p2",
+          "detail": "14 words: Explain how many comparisons a binary search needs in the worst case, and why."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Compare the work each site does for one lookup, and explain one situation in which the rival's approach would be the better choice."
+        }
+      ]
+    },
+    {
+      "conceptId": "algorithms-sort",
+      "title": "Sorting algorithms",
+      "subject": "computing",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "19 words: Repair the bubble sort so it returns a new list in ascending order and leaves the caller's list unchanged."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "18 words: Show the two halves after splitting, the sorted halves, and the comparisons that produce the final merged list."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "17 words: Explain why doubling the input roughly quadruples bubble sort's work but does not quadruple merge sort's work."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "24 words: Explain which property the sort needs, why an unstable sort could break the requirement, and name one cost of choosing a stable merge sort."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "15 words: Explain which algorithm you would choose, why stability matters here, and what cost you accept."
+        }
+      ]
+    },
+    {
+      "conceptId": "recursion",
+      "title": "Recursion",
+      "subject": "computing",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Explain why recursion fits the structure, what the base case is, and one input that would make the recursion unsafe without a depth limit."
+        }
+      ]
+    },
+    {
+      "conceptId": "complexity",
+      "title": "Computational thinking & Big-O",
+      "subject": "computing",
+      "audioFrames": 19,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a2",
+          "detail": "20 words: Name one real-world detail the graph can abstract away and one detail it must keep to answer a fastest-journey query."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "23 words: Compare a linear scan with a binary search, state their growth classes, and choose one with a justification that uses the input size."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "22 words: Complete total_work(n) so it returns the dominant operation count for one O(n) pass followed by a nested O(n²) pass: n + n²."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "practice:p3",
+          "detail": "23 words: Name one detail a graph model of a bus network can hide, and one detail it must keep to answer a journey-time query."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "17 words: Explain why the exhaustive approach is impractical, which complexity idea applies, and what the heuristic gives up."
+        }
+      ]
+    },
+    {
+      "conceptId": "binary-data",
+      "title": "Binary & data representation",
+      "subject": "computing",
+      "audioFrames": 22,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a4",
+          "detail": "\"ca\" is accepted twice"
+        },
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a4",
+          "detail": "\"0xca\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a1",
+          "detail": "20 words: Write a Python function to_hex_byte(value) that returns exactly two upper-case hexadecimal digits for a whole number from 0 to 255."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "17 words: Explain why the sum 1111 1111 + 0000 0001 cannot be stored correctly in one eight-bit byte."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "17 words: Show the carry from the right nibble, give the final byte, and check the result in denary."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "23 words: Explain why the protocol cannot carry that reading, what a careless receiver might store instead, and what the system should do about it."
+        }
+      ]
+    },
+    {
+      "conceptId": "networks",
+      "title": "Networks & the internet",
+      "subject": "computing",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "31 words: Put these steps in the correct order: HTTP GET for /lessons, DNS resolution of school.example, TCP connection and TLS handshake, the server returns 200 with HTML, the browser renders the page."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "22 words: Name the measurement you would take first, explain which property is likely responsible, and say why adding bandwidth may not fix it."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "17 words: Complete sequence_gap(packets) so it returns the first missing sequence number from a list of (sequence, payload) pairs."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "25 words: Explain how packet loss, latency and bandwidth affect each task differently, and propose one network design change that helps the call without assuming more bandwidth."
+        }
+      ]
+    },
+    {
+      "conceptId": "cybersecurity",
+      "title": "Cybersecurity",
+      "subject": "computing",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "14 words: Label the threat, the vulnerability and one defence that would have interrupted the attack."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "19 words: Choose one change, justify it by the risk it reduces, and state one risk that remains after the change."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "17 words: Complete redact_password(record) so it returns a copy of a dictionary with any password value replaced by \"[redacted]\"."
+        }
+      ]
+    },
+    {
+      "conceptId": "databases-sql",
+      "title": "Databases",
+      "subject": "computing",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"where\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "16 words: Write one SQL query on a students table with columns id, name, year_group, art_grade and tutor_group."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "20 words: Explain why student_id is a foreign key, which table it references, and what constraint the database can enforce about it."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a6",
+          "detail": "22 words: Complete student_query(student_id) so it returns a parameterised SQL query and its parameter tuple, rather than pasting the id into the SQL string."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "26 words: Explain which index you would add first, why the order of columns in a composite index matters, and what write cost the school data pipeline accepts."
+        }
+      ]
+    },
+    {
+      "conceptId": "web-stack",
+      "title": "How the web works",
+      "subject": "computing",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "check_duplicate_key",
+          "where": "assessment:a1",
+          "detail": "\"html\" is accepted twice"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a3",
+          "detail": "39 words: Put these events in order and name where the client-server boundary is crossed: browser sends POST /api/signup, client checks the email format, server validates and inserts the row, server returns 201 Created, browser up"
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "16 words: Complete escape_html(text) so it encodes &, < and > before text is inserted into a page."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "29 words: Explain why the school's database is unaffected, why the screenshot is not evidence of a changed mark, and what the server must check when a teacher edits a mark."
+        }
+      ]
+    },
+    {
+      "conceptId": "ai-basics",
+      "title": "AI & machine learning",
+      "subject": "computing",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "24 words: Explain why accuracy alone is not enough to approve it, name the two error types, and describe one measurement you would require before deployment."
+        }
+      ]
+    },
+    {
+      "conceptId": "statistics-data",
+      "title": "Data analysis & statistics",
+      "subject": "computing",
+      "audioFrames": 21,
+      "practiceDraws": 6,
+      "practiceNumeric": 0,
+      "faults": [
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a4",
+          "detail": "22 words: Explain what the chart exaggerates, calculate the true percentage difference between the salaries, and say how the chart could mislead a reader."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "assessment:a5",
+          "detail": "24 words: Choose the mean or the median as the better summary of a typical value and justify the choice using the effect of the outlier."
+        },
+        {
+          "kind": "instruction_long",
+          "where": "transfer:t1",
+          "detail": "15 words: Explain two reasons the conclusion is unsafe and one additional measurement that would strengthen it."
+        }
+      ]
+    }
+  ]
+}

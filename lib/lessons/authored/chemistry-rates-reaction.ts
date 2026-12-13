@@ -173,7 +173,7 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "In an experiment, 0.080 g of magnesium ribbon reacts with excess hydrochloric acid. The mass loss after 20.0 s is 0.080 g. Calculate the mean rate of mass loss in g/s and explain why the instantaneous rate at the start is higher.",
+        "In an experiment, 1.2 g of magnesium ribbon reacts with excess hydrochloric acid. The mass loss after 20.0 s is 0.080 g. Calculate the mean rate of mass loss in g/s and explain why the instantaneous rate at the start is higher.",
       steps: [
         {
           move: "Write the mean rate as the mass change divided by the time interval: 0.080 g ÷ 20.0 s.",
@@ -337,10 +337,10 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
       id: "a1",
       kind: "short-answer",
       prompt:
-        "In an experiment, 0.10 g of magnesium reacts with excess acid and the mass loss after 25 s is 0.10 g. Calculate the mean rate of mass loss in g/s.",
+        "In an experiment, 1.5 g of magnesium reacts with excess acid and the mass loss after 25 s is 0.100 g. Calculate the mean rate of mass loss in g/s.",
       modelAnswer: "0.0040 g/s",
       marking: [
-        "Divides the mass change by the time: 0.10 ÷ 25.",
+        "Divides the mass change by the time: 0.100 ÷ 25.",
         "Reports 0.0040 g/s with both the value and the unit.",
       ],
       check: {

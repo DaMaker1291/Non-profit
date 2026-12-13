@@ -182,7 +182,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
       id: "m1",
       belief: "In the written method, the second partial product is just the ones product written again on the next line.",
       whyItFails:
-        "The second row is multiplied by the tens digit, so every digit in it is ten times larger. Twenty-three multiplied by the 1 in fourteen is two hundred and thirty, not twenty-three. Omitting the shift loses two hundred and makes 23 times 14 come out as 115, which is barely more than a quarter of the true product.",
+        "The second row is multiplied by the tens digit, so every digit in it is ten times larger. Twenty-three multiplied by the 1 in fourteen is two hundred and thirty, not twenty-three. Omitting the shift loses two hundred and makes 23 times 14 come out as 115, which is about a third of the true product.",
       correction:
         "Write a zero in the ones column of the second row, or start it one column to the left, and say aloud that the row is counting tens. The placement is the arithmetic, not a layout preference.",
       contrast: {

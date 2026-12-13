@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import CodeLab from "@/components/code-lab";
+import SpeakButton from "@/components/speak-button";
 import GraphPlot from "@/components/graph-plot";
 import TableAnswer, { type TableView } from "@/components/table-answer";
 import * as api from "@/lib/api/client";
@@ -299,10 +300,13 @@ function AssessmentRow({
 
   return (
     <div style={{ marginTop: 14 }}>
-      <p className="reading" style={{ margin: 0 }}>
-        <strong>{index + 1}.</strong>{" "}
-        <span style={{ whiteSpace: "pre-wrap" }}>{item.prompt}</span>
-      </p>
+      <div style={{ display: "flex", gap: 6, alignItems: "flex-start", flexWrap: "wrap" }}>
+        <p className="reading" style={{ margin: 0, flex: "1 1 220px", minWidth: 0 }}>
+          <strong>{index + 1}.</strong>{" "}
+          <span style={{ whiteSpace: "pre-wrap" }}>{item.prompt}</span>
+        </p>
+        <SpeakButton text={item.prompt} lang="en" label="Read question" />
+      </div>
 
       {codeLab && (
         <div style={{ marginTop: 10 }}>
@@ -547,10 +551,13 @@ function InteractionAssessment({
 
   return (
     <div style={{ marginTop: 14 }} data-interaction-item={item.id} data-interaction-kind={item.kind}>
-      <p className="reading" style={{ margin: 0 }}>
-        <strong>{index + 1}.</strong>{" "}
-        <span style={{ whiteSpace: "pre-wrap" }}>{gapSpec ? "Complete every gap in the sentence." : item.prompt}</span>
-      </p>
+      <div style={{ display: "flex", gap: 6, alignItems: "flex-start", flexWrap: "wrap" }}>
+        <p className="reading" style={{ margin: 0, flex: "1 1 220px", minWidth: 0 }}>
+          <strong>{index + 1}.</strong>{" "}
+          <span style={{ whiteSpace: "pre-wrap" }}>{gapSpec ? "Complete every gap in the sentence." : item.prompt}</span>
+        </p>
+        <SpeakButton text={gapSpec ? `Complete every gap. ${item.prompt}` : item.prompt} lang="en" label="Read question" />
+      </div>
       <p className="reading small muted" style={{ marginTop: 6 }}>
         Each point is marked independently, so a correct part keeps its mark. Every control works
         with a keyboard; nothing has to be dragged.
@@ -942,10 +949,13 @@ function StructuredAssessment({
 
   return (
     <div style={{ marginTop: 14 }} data-structured-item={item.id}>
-      <p className="reading" style={{ margin: 0 }}>
-        <strong>{index + 1}.</strong>{" "}
-        <span style={{ whiteSpace: "pre-wrap" }}>{item.prompt}</span>
-      </p>
+      <div style={{ display: "flex", gap: 6, alignItems: "flex-start", flexWrap: "wrap" }}>
+        <p className="reading" style={{ margin: 0, flex: "1 1 220px", minWidth: 0 }}>
+          <strong>{index + 1}.</strong>{" "}
+          <span style={{ whiteSpace: "pre-wrap" }}>{item.prompt}</span>
+        </p>
+        <SpeakButton text={item.prompt} lang="en" label="Read question" />
+      </div>
       <p className="reading small muted" style={{ marginTop: 6 }}>
         Each part is marked independently. A correct method keeps its mark even when the final
         answer is wrong, and a correct answer earns its own mark even without the working.
