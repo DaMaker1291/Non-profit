@@ -381,19 +381,19 @@ export const MATHS_BEARINGS = defineGapLesson({
   objectives: [
     {
       statement:
-        "Measure and state a bearing as a three-digit angle measured clockwise from north.",
+        "Measure a bearing. Write it as a three-digit angle from north, clockwise.",
       evidence:
         "The learner writes a bearing of 45° as 045° and explains that it is measured from north, not from the horizontal.",
     },
     {
       statement:
-        "Find the reverse bearing by adding or subtracting 180° and explain why the result is the opposite direction.",
+        "Find the back bearing. Add or subtract 180°. Say why the return journey faces the other way.",
       evidence:
         "The learner converts a bearing of 060° from A to B into 240° from B to A.",
     },
     {
       statement:
-        "Use a bearing with the sine or cosine rule to solve a navigation problem.",
+        "Use a bearing with the sine or cosine rule to solve a journey.",
       evidence:
         "Given two sides and the included angle from a port, the learner uses the cosine rule to find the distance and interprets the result.",
     },
@@ -403,47 +403,47 @@ export const MATHS_BEARINGS = defineGapLesson({
     check: [
       {
         id: "d1",
-        question: "When would you use the cosine rule rather than the sine rule?",
+        question: "When do you use the cosine rule instead of the sine rule?",
         answer:
-          "When two sides and the included angle are known, or when all three sides are known and an angle is required.",
+          "Use the cosine rule when you know two sides and the angle between them. Use it when you know all three sides and need an angle.",
         targets: ["trig-rule"],
       },
       {
         id: "d2",
         question:
-          "In a triangle, two sides are 8 cm and 5 cm and the angle between them is 60°. Which rule finds the third side, and why?",
+          "A triangle has sides 8 cm and 5 cm. The angle between them is 60°. Which rule finds the third side, and why?",
         answer:
-          "The cosine rule: c² = a² + b² − 2ab cos C, because two sides and the included angle are known.",
+          "Use the cosine rule. c² = a² + b² − 2ab cos C. You know two sides and the angle between them.",
         targets: ["trig-rule"],
       },
     ],
   },
   introduction: {
     hook:
-      "A ship leaves port on a bearing of 060°. To return, it cannot simply steer 060° again; that would take it further away. The return bearing is 240°, the opposite direction. A bearing is not a slope or an angle from the horizontal; it is a clockwise turn from north, written with three digits so there is no ambiguity.",
+      "A ship leaves port on a bearing of 060°. To go home, it cannot steer 060° again. That would take it further out. The way back is 240°, the opposite direction. A bearing is a turn clockwise from north. It is not a slope. It is not an angle from the flat edge of the page. Write three digits, and nobody can read it two ways.",
     why:
-      "Bearings combine a convention with geometry. The convention is easy to state but easy to break: clockwise, from north, three digits. The geometry is the part that transfers: a there-and-back journey reverses direction by 180°, and a navigation triangle can be solved with the sine or cosine rule. This lesson keeps the convention visible at every step so a correct triangle is not reported with the wrong heading.",
+      "A bearing is one rule plus some geometry. The rule is easy to state and easy to break. Clockwise, from north, three digits. The geometry is what travels to new problems. A journey there and back turns the direction by a half turn. A journey between two places makes a triangle. The sine rule or the cosine rule solves that triangle. This lesson keeps the rule visible at every step. A correct triangle with the wrong heading is still wrong.",
   },
   explanation: [
     {
-      heading: "North is the reference, and clockwise is the direction",
+      heading: "North is the reference line",
       paragraphs: [
-        "A bearing is measured clockwise from north. East is 090°, south is 180° and west is 270°. The three-digit format is not decoration: 045° and 45° mean the same angle, but the leading zero makes clear that the measurement is a bearing rather than an angle from some other line. A bearing is always between 000° and 360°.",
-        "To measure a bearing on a diagram, draw a north line at the point and measure clockwise from it. If the angle given is anticlockwise or measured from another line, convert it before using it. A common error is to measure from the horizontal because the page is wide; the north line, not the page, is the reference.",
+        "A bearing is measured clockwise from north. East is 090°. South is 180°. West is 270°. Always start from north. A wide page makes the flat edge look important. The flat edge is not the reference. Draw a north line through the point. Three digits are part of the answer. 45° and 045° are the same angle. The leading zero says the number is a bearing. A bearing lies between 000° and 360°.",
+        "To measure a bearing, draw a north line at the point. Start at 000° on that line. Turn clockwise and read the angle. If a question gives an anticlockwise angle, convert it. Subtract it from 360°. An anticlockwise turn is a different direction. It is not a smaller bearing. The direction of the turn is part of the meaning.",
       ],
     },
     {
-      heading: "The reverse bearing differs by 180°",
+      heading: "The back bearing is a half turn",
       paragraphs: [
-        "If B is on a bearing of θ from A, then A is on the bearing θ + 180° from B, subtracting 360° if the result exceeds it. The two directions are opposite, so the line between them is the same line traversed in the other direction. For 060°, the reverse is 240°; for 310°, the reverse is 130°.",
-        "The reverse bearing is not always the sum of the two headings in a multi-leg journey. Each leg has its own bearing, and the return bearing applies to that leg. Drawing the north lines at each point prevents the error of carrying one bearing across a turn.",
+        "A journey from A to B has one bearing. The journey from B back to A has another. The two directions are opposite. So the back bearing differs by 180°. The bearing is θ. The back bearing is θ + 180°. If the answer passes 360°, subtract 360°. 060° goes to 240°. 310° goes to 130°. Both journeys use one line. They face opposite ways along it.",
+        "A long journey has several legs. Each leg has its own bearing. The back bearing belongs to one leg only. It is not the sum of the headings. Draw a north line at each point. That stops a bearing being carried across a turn. Two north lines beat one remembered rule.",
       ],
     },
     {
-      heading: "Bearings become triangle problems",
+      heading: "Bearings turn into triangle problems",
       paragraphs: [
-        "A navigation problem often gives two distances from a point and the angle between them, or two bearings and a distance. Convert the bearings into the interior angle of the triangle: the angle between two bearings from the same point is the difference between them. Then use the cosine rule for two sides and the included angle, or the sine rule when a matching pair is available.",
-        "The final bearing must be converted back from the triangle's angle. A triangle may give an interior angle of 40°, but the bearing could be 040°, 140° or 220° depending on which side of north the direction lies. Sketch the north lines and the direction before writing the three-digit answer. The sketch is the check that the triangle's geometry and the compass direction describe the same journey.",
+        "Two routes from one point make a triangle. Two bearings from that point give the angle between them. Subtract the smaller bearing from the larger. That difference is the angle inside the triangle. Then choose a rule. Two sides and the angle between them need the cosine rule. A matching side and angle pair allows the sine rule. The bearings build the triangle. The triangle does not hand the bearings back.",
+        "The triangle gives an angle, not a heading. Convert it back to a bearing. A 40° angle could mean 040°, 140° or 220°. The side of north decides which. Sketch the north line and the direction first. Then write three digits. The sketch is the check. It shows the triangle and the compass describe one journey.",
       ],
     },
   ],
@@ -452,38 +452,38 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The reverse bearing is the opposite direction, so it differs by a half turn.",
+        "The back bearing is the opposite direction. It is a half turn away.",
       notation: "reverse bearing = θ + 180° (mod 360°)",
       caption:
-        "For θ = 060°, the reverse is 240°. For θ = 310°, adding 180° gives 490°, and subtracting 360° gives 130°.",
+        "For 060° the back bearing is 240°. For 310°, add 180° to get 490°. Then subtract 360° to get 130°.",
     },
     {
       id: "r2",
       kind: "maths.graph",
       body:
-        "The angle between two bearings from the same point is the difference between them. That difference is the included angle in the navigation triangle.",
+        "Two bearings from one point give the angle between the routes. That angle is the one inside the triangle.",
       notation: "bearing 030° and bearing 110° ⇒ included angle = 80°",
       caption:
-        "Subtract the smaller bearing from the larger when both are measured from the same north line. The triangle uses the interior angle, not the bearings themselves.",
+        "Both bearings start at the same north line. Subtract the smaller from the larger. The triangle uses that angle, not the bearings.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The cosine rule finds the distance between two positions when the two sides from the starting point and the included angle are known.",
+        "The cosine rule finds the distance between two places. You need two sides and the angle between them.",
       notation: "c² = a² + b² − 2ab cos C",
       caption:
-        "For sides 8 km and 5 km with an included angle of 60°, c² = 64 + 25 − 40 = 49, so the distance is 7 km.",
+        "For sides of 8 km and 5 km with 60° between them. c² = 64 + 25 − 40 = 49. So the distance is 7 km.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Measuring a bearing is a physical sequence. The north line is the reference, and the protractor is placed so that its zero is on north.",
+        "Measuring a bearing is a set of physical steps. The north line is the reference, and zero goes on it.",
       notation:
         "1. Draw a vertical north line through the point.\n2. Place the protractor centre on the point, with 0° on the north line.\n3. Read clockwise from north.\n4. Write the angle with three digits, between 000° and 360°.",
       caption:
-        "If the measured angle is 45°, the bearing is written 045°. A protractor read anticlockwise gives the wrong direction even when the number looks plausible.",
+        "A measured 45° is written 045°. A protractor read anticlockwise gives the wrong direction. The number can still look sensible.",
       figure: {
         spec: {
           kind: "scatter",
@@ -500,7 +500,7 @@ export const MATHS_BEARINGS = defineGapLesson({
           line: { gradient: 1.428, intercept: 0 },
         },
         caption:
-          "A is at the origin and B is the point 5 km away on a bearing of 035°. The ray from A to B makes 35° with the north axis, turning clockwise toward east. The plotted point is approximately (2.87 east, 4.10 north); the positive ray is the bearing direction, not the whole infinite line.",
+          "A is at the origin. B is 5 km away on a bearing of 035°. The ray from A to B makes 35° with north. It turns clockwise toward east. The point is about (2.87 east, 4.10 north). The bearing is the ray, not the whole line.",
       },
     },
   ],
@@ -508,22 +508,22 @@ export const MATHS_BEARINGS = defineGapLesson({
     {
       id: "w1",
       prompt:
-        "A ship sails from A on a bearing of 060° to B. What is the bearing of A from B?",
+        "A ship sails from A to B on a bearing of 060°. What is the bearing of A from B?",
       steps: [
         {
-          move: "The reverse direction is a half turn from the original bearing.",
+          move: "The way back is a half turn from the way out.",
           why:
-            "Travelling from B back to A means facing the opposite way along the same line, so the bearing changes by 180°.",
+            "Coming back means facing the other way along the same line. That is 180°.",
         },
         {
           move: "Add 180° to 060° to get 240°.",
           why:
-            "The result is between 000° and 360°, so no adjustment is needed. It points southwest, opposite the original northeast direction.",
+            "The answer is between 000° and 360°. So no adjustment is needed.",
         },
         {
           move: "Write the answer with three digits: 240°.",
           why:
-            "The three-digit convention distinguishes a bearing from an ordinary angle and keeps the format consistent.",
+            "Three digits keep it a bearing. It is not an ordinary angle.",
         },
       ],
       answer: "The bearing of A from B is 240°.",
@@ -531,22 +531,22 @@ export const MATHS_BEARINGS = defineGapLesson({
     {
       id: "w2",
       prompt:
-        "Two ships leave a port. One sails 8 km on a bearing of 030° and the other 5 km on a bearing of 090°. How far apart are they?",
+        "Two ships leave a port. One sails 8 km on a bearing of 030°. The other sails 5 km on a bearing of 090°. How far apart are they?",
       steps: [
         {
           move: "Find the angle between the two bearings: 090° − 030° = 60°.",
           why:
-            "Both bearings are measured clockwise from the same north line, so their difference is the included angle at the port.",
+            "Both bearings start at the same north line. Their difference is the angle at the port.",
         },
         {
-          move: "Use the cosine rule with sides 8 and 5 and included angle 60°: c² = 64 + 25 − 2 × 8 × 5 × 0.5.",
+          move: "Cosine rule: c² = 64 + 25 − 2 × 8 × 5 × 0.5.",
           why:
-            "The two routes form two sides of a triangle from the port, and the angle between them is known. The cosine rule gives the third side.",
+            "The two routes are two sides of a triangle. The angle between them is known.",
         },
         {
-          move: "c² = 89 − 40 = 49, so c = 7 km.",
+          move: "So c² = 89 − 40 = 49, and c = 7 km.",
           why:
-            "The distance is the positive square root. It lies between the difference and the sum of the two sides, as the triangle inequality requires.",
+            "The distance is the positive root. It lies between 3 and 13, so it passes the triangle check.",
         },
       ],
       answer: "The ships are 7 km apart.",
@@ -555,11 +555,11 @@ export const MATHS_BEARINGS = defineGapLesson({
   misconceptions: [
     {
       id: "m1",
-      belief: "The reverse of a bearing of 060° is 120°, because you add 60° twice.",
+      belief: "The back bearing of 060° is 120°, because you add 60° twice.",
       whyItFails:
-        "Doubling the bearing does not reverse the direction. The opposite direction is a half turn, 180°, so 060° becomes 240°. Adding 60° gives a direction that is only 60° further around, not the way back.",
+        "Doubling a bearing does not reverse it. The opposite direction is a half turn, 180°. So 060° goes to 240°. Adding 60° turns 60° further round. It does not face the way back.",
       correction:
-        "Add or subtract 180° and adjust into the range 000° to 360°. Sketch both north lines to see that the return journey faces the opposite way.",
+        "Add or subtract 180°. Keep the answer between 000° and 360°. Draw both north lines to see the two directions.",
       contrast: {
         wrong: "060° back is 120°",
         right: "060° back is 240°",
@@ -567,11 +567,11 @@ export const MATHS_BEARINGS = defineGapLesson({
     },
     {
       id: "m2",
-      belief: "A bearing can be measured anticlockwise from north if that is the smaller angle.",
+      belief: "You may measure a bearing anticlockwise from north if that angle is smaller.",
       whyItFails:
-        "The convention fixes the direction: clockwise from north. An anticlockwise angle describes a different point unless it is converted. Two people using different conventions can draw the same number in opposite directions.",
+        "The rule fixes the direction. A bearing turns clockwise from north. An anticlockwise angle points somewhere else until you convert it. Two people can draw one number in opposite directions.",
       correction:
-        "Always measure clockwise from the north line. If an angle is given anticlockwise, subtract it from 360° before treating it as a bearing.",
+        "Always measure clockwise from north. If you get an anticlockwise angle, subtract it from 360°.",
       contrast: {
         wrong: "30° anticlockwise from north is 030°.",
         right: "30° anticlockwise from north is 330°.",
@@ -631,7 +631,7 @@ export const MATHS_BEARINGS = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "What is the bearing of a direction 45° clockwise from north?",
+      prompt: "A direction is 45° clockwise from north. What is its bearing?",
       modelAnswer: "045°",
       marking: [
         "Measures clockwise from north.",
@@ -655,9 +655,9 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how to find the angle between two routes from their bearings. Explain why the result is not a bearing until you convert it.",
+        "Explain how to find the angle between two routes from their bearings. Explain why that angle is not yet a bearing.",
       modelAnswer:
-        "Both bearings are measured clockwise from the same north line, so the angle between the routes is the difference between the bearings. That difference is an interior angle of the triangle, not a direction from north. After using the sine or cosine rule, convert the triangle's angle back into a bearing by checking which side of north the direction lies on and writing the clockwise angle from north.",
+        "Both bearings start at the same north line. The angle between the routes is the difference between them. That difference is an angle inside the triangle. It is not a direction from north. After the sine or cosine rule, convert the angle back. Sketch the north line. Write the clockwise angle with three digits.",
       marking: [
         "Uses the difference of the bearings as the included angle.",
         "Distinguishes an interior triangle angle from a bearing.",
@@ -668,9 +668,9 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "a4",
       kind: "short-answer",
       prompt:
-        "Two boats leave the same port. One travels 10 km on a bearing of 040° and the other 7 km on a bearing of 100°. Find the distance between them.",
+        "Two boats leave the same port. One travels 10 km on a bearing of 040°. The other travels 7 km on a bearing of 100°. Find the distance between them.",
       modelAnswer:
-        "The included angle is 100° − 40° = 60°. c² = 10² + 7² − 2(10)(7) cos 60° = 100 + 49 − 70 = 79, so c = √79 ≈ 8.89 km.",
+        "The angle between them is 100° − 40° = 60°. c² = 10² + 7² − 2(10)(7) cos 60°. That gives 100 + 49 − 70 = 79. So c = √79 ≈ 8.89 km.",
       marking: [
         "Uses the difference of the bearings as the included angle.",
         "Applies the cosine rule with sides 10 and 7 and angle 60°.",
@@ -716,9 +716,9 @@ export const MATHS_BEARINGS = defineGapLesson({
   ],
   summary: [
     "A bearing is measured clockwise from north and written with three digits.",
-    "The reverse bearing differs by 180°, adjusted into the range 000° to 360°.",
+    "The back bearing differs by 180°. Adjust it into 000° to 360°.",
     "The angle between two routes from one point is the difference of their bearings.",
-    "After solving the triangle, convert the interior angle back to a bearing using a north-line sketch.",
+    "After the triangle, convert the angle back to a bearing. Use a north-line sketch.",
   ],
 });
 
@@ -734,19 +734,19 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
   objectives: [
     {
       statement:
-        "Recognise a direct-proportion graph as a straight line through the origin and use its constant of proportionality.",
+        "Recognise a direct-proportion graph. It is a straight line through the origin. Use its constant of proportionality.",
       evidence:
         "For y proportional to x with y = 6 when x = 4, the learner finds k = 1.5 and predicts y = 15 when x = 10.",
     },
     {
       statement:
-        "Recognise an inverse-proportion graph as a hyperbola and use y = k/x to solve for an unknown.",
+        "Recognise an inverse-proportion graph. It curves towards both axes. Use y = k/x to find an unknown.",
       evidence:
         "For y inversely proportional to x with y = 6 when x = 4, the learner finds k = 24 and y = 3 when x = 8.",
     },
     {
       statement:
-        "Choose between direct and inverse models from a description of how quantities change together.",
+        "Choose between the two models from how the quantities change together.",
       evidence:
         "The learner explains that speed and time for a fixed distance are inversely proportional while cost and quantity at a fixed price are directly proportional.",
     },
@@ -756,46 +756,46 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
     check: [
       {
         id: "d1",
-        question: "What does it mean for y to be directly proportional to x?",
+        question: "What does it mean when y is directly proportional to x?",
         answer:
-          "y = kx for a constant k; doubling x doubles y, and the graph is a straight line through the origin.",
+          "It means y = kx for some constant k. Double x and y doubles. The graph is a straight line through the origin.",
         targets: ["proportion"],
       },
       {
         id: "d2",
         question: "What is the gradient of a straight line through the origin?",
         answer:
-          "The constant ratio y/x, which is the same at every point on the line.",
+          "It is the constant ratio y/x. That ratio is the same at every point on the line.",
         targets: ["straight-lines"],
       },
     ],
   },
   introduction: {
     hook:
-      "A shop sells notebooks at a fixed price. Twice as many notebooks cost twice as much, and the graph of cost against quantity is a straight line through the origin. A car travelling a fixed distance behaves differently: twice the speed means half the time, and the graph curves toward the axes. Both are proportional relationships, but one multiplies and the other divides.",
+      "A shop sells notebooks at one price. Twice as many notebooks cost twice as much. The graph of cost against number is straight, and it starts at zero. A car on a fixed journey behaves differently. Twice the speed means half the time. That graph curves towards the axes. Both are proportional. One multiplies. The other divides.",
     why:
-      "Direct and inverse proportion are often taught as two formulas without the graph. The graph is the quickest diagnostic: a straight line through the origin is direct; a curve that never touches either axis is inverse. The constant of proportionality is the bridge between the two quantities, and finding it from one pair lets every other pair be predicted. This lesson uses the graph to choose the model, then the constant to compute.",
+      "Direct and inverse proportion are often two formulas to memorise. The graph tells you which one fits. A straight line through the origin is direct. A curve that never touches an axis is inverse. The constant of proportionality links the two quantities. One known pair gives every other pair. This lesson reads the graph first. Then it uses the constant.",
   },
   explanation: [
     {
-      heading: "Direct proportion is a constant ratio",
+      heading: "Direct proportion keeps the ratio fixed",
       paragraphs: [
-        "If y is directly proportional to x, then y/x is constant. The graph is a straight line through the origin because when x is zero, y is zero. The gradient is the constant of proportionality k. Doubling x doubles y; tripling x triples y. The relationship can also be written y = kx.",
-        "A direct-proportion graph that does not pass through the origin is not direct proportion, even if it is a straight line. It may be a linear relationship with a fixed starting cost, but the ratio y/x changes. The origin is part of the definition, not a drawing detail.",
+        "In direct proportion, y divided by x never changes. Call that constant k. Then y = kx. The graph is a straight line. It passes through the origin, because zero of x gives zero of y. The gradient of that line is k. Double x and y doubles. Triple x and y triples. That is what direct proportion means.",
+        "A straight line that misses the origin is not direct proportion. It may have a fixed starting cost. Then the ratio y/x changes as x grows. The origin is part of the definition. It is not a drawing detail. Check two points on the line before you call it direct. A taxi fare with a fixed charge is one example. Its graph starts above zero.",
       ],
     },
     {
-      heading: "Inverse proportion is a constant product",
+      heading: "Inverse proportion keeps the product fixed",
       paragraphs: [
-        "If y is inversely proportional to x, then xy is constant. The graph is a hyperbola that approaches both axes but never touches them: as x grows, y shrinks, and as x approaches zero, y grows without bound. The constant k is the product of the two quantities, and the equation is y = k/x.",
-        "The inverse graph is not a straight line with a negative gradient. A straight line would eventually cross an axis, while the inverse curve never does. Doubling x halves y, which is a different pattern from subtracting a fixed amount. The product test is the quickest numerical check.",
+        "In inverse proportion, x times y never changes. Call that product k. Then y = k/x. The graph is a hyperbola, a curve that bends towards both axes. It never touches an axis. As x grows, y shrinks. As x gets close to zero, y grows without limit.",
+        "The inverse graph is not a straight line falling to the right. A straight line would cross an axis. This curve never does. Doubling x halves y. That is a different pattern from subtracting a fixed amount. Multiply the pair to test it. A fixed journey is the common example. Twice the speed takes half the time.",
       ],
     },
     {
-      heading: "Choose the model from the relationship, not the data alone",
+      heading: "Choose the model from the relationship",
       paragraphs: [
-        "Two points can fit many models. A direct model requires the ratio to stay constant; an inverse model requires the product to stay constant. With several pairs, compute both and see which is stable. With a description, reason about the mechanism: a fixed total distance makes speed and time inverse; a fixed price makes cost and quantity direct.",
-        "The constant has units. In a direct model, k is the amount of y per unit of x. In an inverse model, k is the product of the two quantities and its units are the product of their units. Carrying the units helps distinguish a rate from a total and catches a model that has been inverted. A constant with the wrong units is a warning that the relationship has been misread, even when the arithmetic looks tidy. The units also tell you what a single unit of the constant actually represents.",
+        "Two points can fit more than one model. Direct proportion needs a constant ratio. Inverse proportion needs a constant product. With several pairs, work out both. The one that stays steady is the model. With a description, reason about the cause. A fixed distance makes speed and time inverse. A fixed price makes cost and quantity direct. Ask what happens when one quantity doubles. The answer names the model.",
+        "The constant carries units. In a direct model, k is the amount of y for each unit of x. In an inverse model, k is a product, so its units are multiplied. Units tell a rate from a total. Units also catch an upside-down model. A tidy number with the wrong units is still wrong. The units say what one unit of k means.",
       ],
     },
   ],
@@ -804,10 +804,10 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Direct proportion has a constant ratio and a graph through the origin. The gradient is the constant of proportionality.",
+        "Direct proportion has a fixed ratio and a line through the origin. The gradient is the constant of proportionality.",
       notation: "y = kx; y/x = k",
       caption:
-        "For y = 6 when x = 4, k = 1.5. The point (10, 15) lies on the same line because 15/10 = 1.5. The plotted points are (0, 0), (2, 3), (4, 6), (6, 9) and (10, 15).",
+        "When y = 6 and x = 4, k = 1.5. The point (10, 15) sits on the same line. The plotted points are (0, 0), (2, 3), (4, 6), (6, 9) and (10, 15).",
       figure: {
         spec: {
           kind: "scatter",
@@ -827,17 +827,17 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
           line: { gradient: 1.5, intercept: 0 },
         },
         caption:
-          "A straight line through the origin. Every plotted point has y/x = 1.5, so doubling x doubles y. The line would not pass through the origin if the relationship had a fixed starting cost.",
+          "A straight line through the origin. Every plotted point has y/x = 1.5. So doubling x doubles y. A fixed starting cost would move the line off the origin.",
       },
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Inverse proportion has a constant product. The graph is a hyperbola and neither axis is reached.",
+        "Inverse proportion has a fixed product. The graph bends towards both axes and never touches them.",
       notation: "y = k/x; xy = k",
       caption:
-        "For y = 6 when x = 4, k = 24. When x = 8, y = 3, and 8 × 3 = 24. The plotted points are (1, 24), (2, 12), (3, 8), (4, 6), (6, 4), (8, 3) and (12, 2).",
+        "When y = 6 and x = 4, k = 24. Then x = 8 gives y = 3. The plotted points are (1, 24), (2, 12), (3, 8) and (4, 6). They continue as (6, 4), (8, 3) and (12, 2).",
       figure: {
         spec: {
           kind: "scatter",
@@ -858,39 +858,39 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
           ],
         },
         caption:
-          "The points curve toward both axes but never reach either: as x grows, y shrinks, and the product xy stays 24. A straight decreasing line would eventually cross an axis and would not have a constant product.",
+          "The points curve towards both axes and never reach either. As x grows, y shrinks, and xy stays 24. A falling straight line would cross an axis. It would not keep a constant product.",
       },
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "A direct graph is a straight line through the origin; an inverse graph curves toward both axes without touching them.",
+        "A direct graph is a straight line from the origin. An inverse graph curves towards both axes.",
       notation: "direct: y = 1.5x; inverse: y = 24/x",
       caption:
-        "The direct line doubles both coordinates together. The inverse curve halves the vertical coordinate when the horizontal doubles.",
+        "The direct line doubles both coordinates together. The inverse curve halves the height when the width doubles.",
     },
   ],
   workedExamples: [
     {
       id: "w1",
       prompt:
-        "y is directly proportional to x, and y = 6 when x = 4. Find k and y when x = 10.",
+        "y is directly proportional to x. y = 6 when x = 4. Find k, then find y when x = 10.",
       steps: [
         {
-          move: "Write y = kx and substitute the known pair: 6 = 4k.",
+          move: "Write y = kx. Put in the known pair: 6 = 4k.",
           why:
-            "Direct proportion means the ratio y/x is constant, so one pair is enough to find the constant.",
+            "Direct proportion means y/x is constant. One pair finds the constant.",
         },
         {
-          move: "Solve k = 6/4 = 1.5.",
+          move: "Solve: k = 6/4 = 1.5.",
           why:
-            "The constant is the amount of y for each unit of x. It is also the gradient of the graph.",
+            "The constant is the y for one unit of x. It is also the gradient.",
         },
         {
-          move: "Substitute x = 10: y = 1.5 × 10 = 15.",
+          move: "Put x = 10 in: y = 1.5 × 10 = 15.",
           why:
-            "The same constant applies to every pair. The point (10, 15) lies on the line through the origin.",
+            "The same constant works for every pair. (10, 15) is on the line.",
         },
       ],
       answer: "k = 1.5, and y = 15 when x = 10.",
@@ -898,22 +898,22 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
     {
       id: "w2",
       prompt:
-        "y is inversely proportional to x, and y = 6 when x = 4. Find k and y when x = 8.",
+        "y is inversely proportional to x. y = 6 when x = 4. Find k, then find y when x = 8.",
       steps: [
         {
-          move: "Write y = k/x and substitute: 6 = k/4.",
+          move: "Write y = k/x. Put in the pair: 6 = k/4.",
           why:
-            "Inverse proportion means the product xy is constant, so the known pair gives the constant.",
+            "Inverse proportion means xy is constant. The pair gives it.",
         },
         {
           move: "Multiply by 4: k = 24.",
           why:
-            "The constant is the product of the two quantities. It is not the ratio, which would be 1.5.",
+            "The constant is the product, not the ratio. The ratio here is 1.5.",
         },
         {
-          move: "Substitute x = 8: y = 24/8 = 3.",
+          move: "Put x = 8 in: y = 24/8 = 3.",
           why:
-            "Doubling x from 4 to 8 halves y from 6 to 3, which is the defining behaviour of inverse proportion.",
+            "Doubling x from 4 to 8 halves y from 6 to 3. That is inverse proportion.",
         },
       ],
       answer: "k = 24, and y = 3 when x = 8.",
@@ -922,11 +922,11 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
   misconceptions: [
     {
       id: "m1",
-      belief: "Any straight-line graph represents direct proportion.",
+      belief: "Every straight-line graph shows direct proportion.",
       whyItFails:
-        "Direct proportion requires the line to pass through the origin. A line such as y = 2x + 5 is straight, but y/x changes with x and a zero input gives 5, not 0. The fixed 5 is a starting cost, not a proportional relationship.",
+        "Direct proportion needs the line to pass through the origin. Take y = 2x + 5. It is straight, but y/x changes with x. At x = 0 it gives 5, not 0. That 5 is a starting cost.",
       correction:
-        "Check both the straightness and the origin. If the line does not pass through (0, 0), the relationship is linear but not directly proportional.",
+        "Check the line is straight and passes (0, 0). If it misses the origin, it is linear, not proportional.",
       contrast: {
         wrong: "y = 2x + 5 is direct proportion.",
         right: "y = 2x is direct proportion; y = 2x + 5 is only linear.",
@@ -934,11 +934,11 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
     },
     {
       id: "m2",
-      belief: "Inverse proportion means y decreases as x increases, so any decreasing graph is inverse.",
+      belief: "Inverse proportion means y falls as x rises, so any falling graph is inverse.",
       whyItFails:
-        "A straight line with a negative gradient also decreases, but it eventually crosses the axes and does not have a constant product. Inverse proportion has a constant xy and a curved graph that approaches the axes without touching them.",
+        "A straight line with a negative gradient also falls. It crosses the axes in the end. Its product xy is not constant. Inverse proportion has a fixed product and a curve.",
       correction:
-        "Test the product xy across pairs. If it stays constant, the relationship is inverse; if the difference or ratio is constant instead, it is a different model.",
+        "Multiply each pair. If xy stays the same, the model is inverse. A steady difference or ratio means another model.",
       contrast: {
         wrong: "y = 10 − x is inverse proportion.",
         right: "y = 10/x is inverse proportion.",
@@ -987,7 +987,7 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "y is directly proportional to x and y = 8 when x = 5. What is the constant of proportionality?",
+        "y is directly proportional to x. y = 8 when x = 5. What is the constant of proportionality?",
       modelAnswer: "1.6",
       marking: [
         "Uses k = y/x.",
@@ -999,7 +999,7 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "a2",
       kind: "short-answer",
       prompt:
-        "y is inversely proportional to x and y = 10 when x = 3. What is y when x = 5?",
+        "y is inversely proportional to x. y = 10 when x = 3. What is y when x = 5?",
       modelAnswer: "6",
       marking: [
         "Finds the constant product 30.",
@@ -1011,9 +1011,9 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how direct and inverse proportion graphs differ. Say how a table of values shows which model fits.",
+        "Explain how the two graphs differ. Say how a table of values shows which model fits.",
       modelAnswer:
-        "A direct-proportion graph is a straight line through the origin, and the ratio y/x is constant. An inverse-proportion graph is a curve that approaches both axes, and the product xy is constant. From a table, compute y/x and xy for each pair; if the ratios agree, the model is direct, and if the products agree, it is inverse.",
+        "A direct graph is a straight line through the origin. Its ratio y/x is constant. An inverse graph is a curve that bends towards both axes. Its product xy is constant. From a table, work out y/x and xy for each pair. Equal ratios mean direct. Equal products mean inverse.",
       marking: [
         "Describes the direct graph as a straight line through the origin.",
         "Describes the inverse graph as a curve with a constant product.",
@@ -1059,9 +1059,9 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
     },
   ],
   summary: [
-    "Direct proportion has a constant ratio, y = kx, and a straight-line graph through the origin.",
-    "Inverse proportion has a constant product, y = k/x, and a hyperbola that never touches the axes.",
-    "A straight line with an intercept is linear but not directly proportional.",
-    "Use the mechanism and a table of ratios/products to choose the model, then apply its constant.",
+    "Direct proportion has a fixed ratio, y = kx, and a line through the origin.",
+    "Inverse proportion has a fixed product, y = k/x. Its curve misses both axes.",
+    "A straight line with an intercept is linear, not directly proportional.",
+    "Use the cause or a table of ratios and products to choose the model.",
   ],
 });

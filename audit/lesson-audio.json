@@ -1406,135 +1406,135 @@
       "words": 25
     },
     "chemistry/moles-calcs/start": {
-      "hash": "ea553d5ca2279bd6",
-      "bytes": 26327,
-      "seconds": 6.2,
+      "hash": "a196586cd963938f",
+      "bytes": 25664,
+      "seconds": 6,
       "audio": "/audio/chemistry/moles-calcs/start.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 19
+      "words": 18
     },
     "chemistry/moles-calcs/why": {
-      "hash": "57cc6e6b4dac72c0",
-      "bytes": 47446,
-      "seconds": 11.3,
+      "hash": "7a56e0b55733840f",
+      "bytes": 19893,
+      "seconds": 4.6,
       "audio": "/audio/chemistry/moles-calcs/why.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 32
+      "words": 13
     },
     "chemistry/moles-calcs/idea-1": {
-      "hash": "a8648c042b4bf268",
-      "bytes": 31622,
-      "seconds": 7.5,
+      "hash": "c03f576acf7c1fd0",
+      "bytes": 23648,
+      "seconds": 5.5,
       "audio": "/audio/chemistry/moles-calcs/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 19
+      "words": 15
     },
     "chemistry/moles-calcs/idea-2": {
-      "hash": "8215c4b5a37b39e3",
-      "bytes": 44231,
-      "seconds": 10.5,
+      "hash": "7e5b8ab7f9322d21",
+      "bytes": 23598,
+      "seconds": 5.5,
       "audio": "/audio/chemistry/moles-calcs/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 31
+      "words": 16
     },
     "chemistry/moles-calcs/idea-3": {
-      "hash": "683a394bb0be6392",
-      "bytes": 19370,
-      "seconds": 4.5,
+      "hash": "041900d2a0a7ded3",
+      "bytes": 31663,
+      "seconds": 7.5,
       "audio": "/audio/chemistry/moles-calcs/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 14
+      "words": 25
     },
     "chemistry/moles-calcs/idea-4": {
-      "hash": "c65c262e72eedd8d",
-      "bytes": 19061,
-      "seconds": 4.4,
+      "hash": "10d98f49b4385bee",
+      "bytes": 21129,
+      "seconds": 4.9,
       "audio": "/audio/chemistry/moles-calcs/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 12
+      "words": 16
     },
     "chemistry/moles-calcs/see-1": {
-      "hash": "c52a53d199f49c8d",
-      "bytes": 45311,
-      "seconds": 10.8,
+      "hash": "53816c78201d8343",
+      "bytes": 46175,
+      "seconds": 11,
       "audio": "/audio/chemistry/moles-calcs/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
       "words": 32
     },
     "chemistry/moles-calcs/idea-5": {
-      "hash": "6e57682dac09f61b",
-      "bytes": 53753,
-      "seconds": 12.9,
+      "hash": "eada8527e1043778",
+      "bytes": 15501,
+      "seconds": 3.5,
       "audio": "/audio/chemistry/moles-calcs/idea-5.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 33
+      "words": 9
     },
     "chemistry/moles-calcs/see-2": {
-      "hash": "41c588e8a4da836f",
-      "bytes": 103693,
-      "seconds": 25,
+      "hash": "f61947053a8d75c5",
+      "bytes": 87588,
+      "seconds": 21,
       "audio": "/audio/chemistry/moles-calcs/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 51
+      "words": 40
     },
     "chemistry/moles-calcs/see-3": {
-      "hash": "aac5a1046a644e3c",
-      "bytes": 71227,
-      "seconds": 17,
+      "hash": "e1a765d2130070b6",
+      "bytes": 72501,
+      "seconds": 17.4,
       "audio": "/audio/chemistry/moles-calcs/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
       "words": 47
     },
     "chemistry/moles-calcs/example-1-1": {
-      "hash": "0e2393a7d65e382f",
-      "bytes": 47106,
-      "seconds": 11.2,
+      "hash": "6a28e595515eea1b",
+      "bytes": 30248,
+      "seconds": 7.2,
       "audio": "/audio/chemistry/moles-calcs/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 30
+      "words": 23
     },
     "chemistry/moles-calcs/example-1-2": {
-      "hash": "aa6156bf4e81f386",
-      "bytes": 41582,
-      "seconds": 9.9,
+      "hash": "ed21d4aa0904c59d",
+      "bytes": 26940,
+      "seconds": 6.3,
       "audio": "/audio/chemistry/moles-calcs/example-1-2.m4a",
-      "subject": "chemistry",
-      "conceptId": "moles-calcs",
-      "words": 30
-    },
-    "chemistry/moles-calcs/example-1-3": {
-      "hash": "e262964c9d3ab431",
-      "bytes": 39302,
-      "seconds": 9.3,
-      "audio": "/audio/chemistry/moles-calcs/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
       "words": 19
     },
+    "chemistry/moles-calcs/example-1-3": {
+      "hash": "51b99cdda03dfab7",
+      "bytes": 21591,
+      "seconds": 5,
+      "audio": "/audio/chemistry/moles-calcs/example-1-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 14
+    },
     "chemistry/moles-calcs/example-2-1": {
-      "hash": "5778c03d4cec8d4b",
-      "bytes": 32672,
-      "seconds": 7.7,
+      "hash": "58811676a4b43cac",
+      "bytes": 22947,
+      "seconds": 5.3,
       "audio": "/audio/chemistry/moles-calcs/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 21
+      "words": 13
     },
     "chemistry/moles-calcs/example-2-3": {
-      "hash": "fb4e9bb121b68fbf",
-      "bytes": 26695,
-      "seconds": 6.3,
+      "hash": "4fdf62848f4b1044",
+      "bytes": 24323,
+      "seconds": 5.7,
       "audio": "/audio/chemistry/moles-calcs/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
@@ -1559,13 +1559,13 @@
       "words": 15
     },
     "chemistry/moles-calcs/trap-why": {
-      "hash": "75b4016a8b3f8c74",
-      "bytes": 23215,
-      "seconds": 5.4,
+      "hash": "2079e4b8bcaed92b",
+      "bytes": 24239,
+      "seconds": 5.6,
       "audio": "/audio/chemistry/moles-calcs/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 16
+      "words": 18
     },
     "chemistry/moles-calcs/trap-fix": {
       "hash": "63548ff58ef180da",
@@ -1577,40 +1577,40 @@
       "words": 19
     },
     "chemistry/moles-calcs/recap-1": {
-      "hash": "33f1406b9986c0be",
-      "bytes": 36184,
-      "seconds": 8.6,
+      "hash": "eb376eeb3ea67ba0",
+      "bytes": 31212,
+      "seconds": 7.4,
       "audio": "/audio/chemistry/moles-calcs/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 26
+      "words": 22
     },
     "chemistry/moles-calcs/recap-2": {
-      "hash": "fc9b5f1bc1d3d493",
-      "bytes": 40013,
-      "seconds": 9.5,
+      "hash": "b2dd0039d64130c8",
+      "bytes": 29204,
+      "seconds": 6.9,
       "audio": "/audio/chemistry/moles-calcs/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 32
+      "words": 25
     },
     "chemistry/moles-calcs/recap-3": {
-      "hash": "f6d119aac7f043a4",
-      "bytes": 27168,
-      "seconds": 6.4,
+      "hash": "dc303aa94d1c5f2a",
+      "bytes": 21365,
+      "seconds": 5,
       "audio": "/audio/chemistry/moles-calcs/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 18
+      "words": 17
     },
     "chemistry/moles-calcs/recap-4": {
-      "hash": "8c7fbf236b60cd42",
-      "bytes": 30892,
-      "seconds": 7.3,
+      "hash": "b2aebad8500f0b51",
+      "bytes": 22992,
+      "seconds": 5.3,
       "audio": "/audio/chemistry/moles-calcs/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 21
+      "words": 15
     },
     "chemistry/equations-stoich/start": {
       "hash": "5de1fc1bc03dcb83",
@@ -2018,157 +2018,157 @@
       "words": 27
     },
     "chemistry/energy-changes/start": {
-      "hash": "5bdb0f786b963a90",
-      "bytes": 35646,
-      "seconds": 8.4,
-      "audio": "/audio/chemistry/energy-changes/start.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 28
-    },
-    "chemistry/energy-changes/idea-1": {
-      "hash": "9def76e18aab0c63",
-      "bytes": 14754,
-      "seconds": 3.4,
-      "audio": "/audio/chemistry/energy-changes/idea-1.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 10
-    },
-    "chemistry/energy-changes/why": {
-      "hash": "5572572db65449d3",
-      "bytes": 41900,
-      "seconds": 9.9,
-      "audio": "/audio/chemistry/energy-changes/why.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 28
-    },
-    "chemistry/energy-changes/idea-2": {
-      "hash": "5d2a1aff163d88c8",
-      "bytes": 37457,
-      "seconds": 8.9,
-      "audio": "/audio/chemistry/energy-changes/idea-2.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 26
-    },
-    "chemistry/energy-changes/idea-3": {
-      "hash": "c0469e72130b55eb",
-      "bytes": 18536,
+      "hash": "011762f60645e1ad",
+      "bytes": 18471,
       "seconds": 4.3,
-      "audio": "/audio/chemistry/energy-changes/idea-3.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 14
-    },
-    "chemistry/energy-changes/idea-4": {
-      "hash": "d4cee5dfd0208abb",
-      "bytes": 35356,
-      "seconds": 8.4,
-      "audio": "/audio/chemistry/energy-changes/idea-4.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 25
-    },
-    "chemistry/energy-changes/see-1": {
-      "hash": "eae5001ef9304fdb",
-      "bytes": 87420,
-      "seconds": 20.9,
-      "audio": "/audio/chemistry/energy-changes/see-1.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 41
-    },
-    "chemistry/energy-changes/see-2": {
-      "hash": "8acfe54db0575aa0",
-      "bytes": 58674,
-      "seconds": 13.9,
-      "audio": "/audio/chemistry/energy-changes/see-2.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 28
-    },
-    "chemistry/energy-changes/see-3": {
-      "hash": "71c89398b47b9bc8",
-      "bytes": 47952,
-      "seconds": 11.5,
-      "audio": "/audio/chemistry/energy-changes/see-3.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 31
-    },
-    "chemistry/energy-changes/example-1-1": {
-      "hash": "7ddb60d65d0d7b5f",
-      "bytes": 19473,
-      "seconds": 4.5,
-      "audio": "/audio/chemistry/energy-changes/example-1-1.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 12
-    },
-    "chemistry/energy-changes/example-1-2": {
-      "hash": "beab07c5dc9f93f4",
-      "bytes": 58271,
-      "seconds": 14,
-      "audio": "/audio/chemistry/energy-changes/example-1-2.m4a",
-      "subject": "chemistry",
-      "conceptId": "energy-changes",
-      "words": 31
-    },
-    "chemistry/energy-changes/example-1-3": {
-      "hash": "9852a7bd90efe724",
-      "bytes": 33171,
-      "seconds": 7.8,
-      "audio": "/audio/chemistry/energy-changes/example-1-3.m4a",
+      "audio": "/audio/chemistry/energy-changes/start.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
       "words": 16
     },
-    "chemistry/energy-changes/example-2-1": {
-      "hash": "d8cbf70d6f4ca308",
-      "bytes": 38815,
-      "seconds": 9.2,
-      "audio": "/audio/chemistry/energy-changes/example-2-1.m4a",
+    "chemistry/energy-changes/idea-1": {
+      "hash": "e730bf02a4ffd95c",
+      "bytes": 23354,
+      "seconds": 5.4,
+      "audio": "/audio/chemistry/energy-changes/idea-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 16
+    },
+    "chemistry/energy-changes/why": {
+      "hash": "9e422409cbb97ca7",
+      "bytes": 25990,
+      "seconds": 6.1,
+      "audio": "/audio/chemistry/energy-changes/why.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
       "words": 17
     },
+    "chemistry/energy-changes/idea-2": {
+      "hash": "ba37509364d7ccc2",
+      "bytes": 24171,
+      "seconds": 5.7,
+      "audio": "/audio/chemistry/energy-changes/idea-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 16
+    },
+    "chemistry/energy-changes/idea-3": {
+      "hash": "4c80631abe0bb710",
+      "bytes": 31306,
+      "seconds": 7.4,
+      "audio": "/audio/chemistry/energy-changes/idea-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 24
+    },
+    "chemistry/energy-changes/idea-4": {
+      "hash": "fc1cbe37e4d0c8e3",
+      "bytes": 24328,
+      "seconds": 5.7,
+      "audio": "/audio/chemistry/energy-changes/idea-4.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 17
+    },
+    "chemistry/energy-changes/see-1": {
+      "hash": "bb380406a8ecf3e4",
+      "bytes": 34081,
+      "seconds": 8,
+      "audio": "/audio/chemistry/energy-changes/see-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 23
+    },
+    "chemistry/energy-changes/see-2": {
+      "hash": "043904eee939401b",
+      "bytes": 61033,
+      "seconds": 14.5,
+      "audio": "/audio/chemistry/energy-changes/see-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 33
+    },
+    "chemistry/energy-changes/see-3": {
+      "hash": "436793397f388fa8",
+      "bytes": 37039,
+      "seconds": 8.8,
+      "audio": "/audio/chemistry/energy-changes/see-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 23
+    },
+    "chemistry/energy-changes/example-1-1": {
+      "hash": "ced7880c74665d90",
+      "bytes": 28311,
+      "seconds": 6.7,
+      "audio": "/audio/chemistry/energy-changes/example-1-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 18
+    },
+    "chemistry/energy-changes/example-1-2": {
+      "hash": "18600504c2fdaa2e",
+      "bytes": 38038,
+      "seconds": 9,
+      "audio": "/audio/chemistry/energy-changes/example-1-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 16
+    },
+    "chemistry/energy-changes/example-1-3": {
+      "hash": "be52801210103150",
+      "bytes": 33263,
+      "seconds": 7.8,
+      "audio": "/audio/chemistry/energy-changes/example-1-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 17
+    },
+    "chemistry/energy-changes/example-2-1": {
+      "hash": "b9001f6b01a8166a",
+      "bytes": 57064,
+      "seconds": 13.6,
+      "audio": "/audio/chemistry/energy-changes/example-2-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 32
+    },
     "chemistry/energy-changes/example-2-2": {
-      "hash": "6dd152c54ebd1fa8",
-      "bytes": 63444,
-      "seconds": 15.1,
+      "hash": "254dfc63d9d6e801",
+      "bytes": 55211,
+      "seconds": 13.1,
       "audio": "/audio/chemistry/energy-changes/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 31
+      "words": 28
     },
     "chemistry/energy-changes/trap-belief": {
-      "hash": "e49ef10a9b165d5b",
-      "bytes": 17212,
-      "seconds": 3.9,
+      "hash": "0463cdaafc121a8c",
+      "bytes": 18213,
+      "seconds": 4.2,
       "audio": "/audio/chemistry/energy-changes/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 11
+      "words": 13
     },
     "chemistry/energy-changes/example-2-3": {
-      "hash": "24df7b4493d4707b",
-      "bytes": 35606,
-      "seconds": 8.5,
+      "hash": "d6783a01db2687d1",
+      "bytes": 51919,
+      "seconds": 12.5,
       "audio": "/audio/chemistry/energy-changes/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 11
+      "words": 19
     },
     "chemistry/energy-changes/trap-why": {
-      "hash": "e4c6e448f6ae84bb",
-      "bytes": 26498,
-      "seconds": 6.2,
+      "hash": "0190f36971d7874f",
+      "bytes": 16217,
+      "seconds": 3.7,
       "audio": "/audio/chemistry/energy-changes/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 19
+      "words": 11
     },
     "chemistry/energy-changes/trap-fix": {
       "hash": "7093e193781f6ae5",
@@ -2180,40 +2180,40 @@
       "words": 19
     },
     "chemistry/energy-changes/recap-1": {
-      "hash": "76c6637babb1b7b7",
-      "bytes": 28289,
-      "seconds": 6.6,
+      "hash": "85a41b7380b6abfa",
+      "bytes": 27755,
+      "seconds": 6.5,
       "audio": "/audio/chemistry/energy-changes/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 14
+      "words": 18
     },
     "chemistry/energy-changes/recap-2": {
-      "hash": "800d339d3cbb7631",
-      "bytes": 39908,
-      "seconds": 9.4,
+      "hash": "a67559ce0b0cfda6",
+      "bytes": 14610,
+      "seconds": 3.3,
       "audio": "/audio/chemistry/energy-changes/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 26
+      "words": 8
     },
     "chemistry/energy-changes/recap-3": {
-      "hash": "188f6dd2bcca7e5c",
-      "bytes": 36314,
-      "seconds": 8.6,
+      "hash": "dc7e2eef59ffa0b5",
+      "bytes": 24085,
+      "seconds": 5.6,
       "audio": "/audio/chemistry/energy-changes/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 27
+      "words": 17
     },
     "chemistry/energy-changes/recap-4": {
-      "hash": "af7104757248271e",
-      "bytes": 41056,
-      "seconds": 9.7,
+      "hash": "33fe66cf3ecf185b",
+      "bytes": 35024,
+      "seconds": 8.3,
       "audio": "/audio/chemistry/energy-changes/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 30
+      "words": 28
     },
     "chemistry/acids-bases/start": {
       "hash": "86e46b52fcd4a1ef",
@@ -22781,98 +22781,98 @@
       "words": 14
     },
     "maths/circle-area-arc/start": {
-      "hash": "c461e80fb69228a8",
-      "bytes": 35466,
-      "seconds": 8.4,
+      "hash": "6f128bd131d12b80",
+      "bytes": 20763,
+      "seconds": 4.8,
       "audio": "/audio/maths/circle-area-arc/start.m4a",
-      "subject": "maths",
-      "conceptId": "circle-area-arc",
-      "words": 30
-    },
-    "maths/circle-area-arc/why": {
-      "hash": "0ddff6deec6e73b9",
-      "bytes": 21999,
-      "seconds": 5.1,
-      "audio": "/audio/maths/circle-area-arc/why.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
       "words": 16
     },
+    "maths/circle-area-arc/why": {
+      "hash": "365a1bb33567a3ee",
+      "bytes": 21744,
+      "seconds": 5.1,
+      "audio": "/audio/maths/circle-area-arc/why.m4a",
+      "subject": "maths",
+      "conceptId": "circle-area-arc",
+      "words": 15
+    },
     "maths/circle-area-arc/idea-1": {
-      "hash": "c749ebfc1ac59768",
-      "bytes": 34710,
-      "seconds": 8.2,
+      "hash": "19c31045bdc105ae",
+      "bytes": 20041,
+      "seconds": 4.6,
       "audio": "/audio/maths/circle-area-arc/idea-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 18
+      "words": 12
     },
     "maths/circle-area-arc/idea-2": {
-      "hash": "3e10f9a70d7afa1a",
-      "bytes": 32667,
-      "seconds": 7.7,
+      "hash": "801ce0ccb9ac1139",
+      "bytes": 13131,
+      "seconds": 2.93,
       "audio": "/audio/maths/circle-area-arc/idea-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 25
+      "words": 10
     },
     "maths/circle-area-arc/idea-3": {
-      "hash": "12f2eabc396bbf7b",
-      "bytes": 45561,
-      "seconds": 10.8,
+      "hash": "ae9f868427a72cd3",
+      "bytes": 22295,
+      "seconds": 5.2,
       "audio": "/audio/maths/circle-area-arc/idea-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 35
+      "words": 19
     },
     "maths/circle-area-arc/see-2": {
-      "hash": "f0efee472ee1414c",
-      "bytes": 69540,
-      "seconds": 16.5,
+      "hash": "009be5f109ad0d69",
+      "bytes": 64878,
+      "seconds": 15.4,
       "audio": "/audio/maths/circle-area-arc/see-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 42
+      "words": 38
     },
     "maths/circle-area-arc/see-1": {
-      "hash": "f3da7d0d7404badf",
-      "bytes": 87898,
-      "seconds": 21,
+      "hash": "1ae6c638f03064d7",
+      "bytes": 65074,
+      "seconds": 15.5,
       "audio": "/audio/maths/circle-area-arc/see-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 52
+      "words": 31
     },
     "maths/circle-area-arc/see-3": {
-      "hash": "d8a6a82c5a13c6c0",
-      "bytes": 88552,
-      "seconds": 21.1,
+      "hash": "5ba7f725dd43e0fb",
+      "bytes": 75385,
+      "seconds": 18.1,
       "audio": "/audio/maths/circle-area-arc/see-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 49
+      "words": 39
     },
     "maths/circle-area-arc/example-1-1": {
-      "hash": "abcd5346d807a9be",
-      "bytes": 46521,
-      "seconds": 11.1,
+      "hash": "539e322e809ed19b",
+      "bytes": 29962,
+      "seconds": 7.1,
       "audio": "/audio/maths/circle-area-arc/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 29
+      "words": 15
     },
     "maths/circle-area-arc/example-1-2": {
-      "hash": "837fbd9cab09556d",
-      "bytes": 31521,
-      "seconds": 7.4,
+      "hash": "f5e2f6e21a9a224b",
+      "bytes": 31770,
+      "seconds": 7.5,
       "audio": "/audio/maths/circle-area-arc/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 20
+      "words": 21
     },
     "maths/circle-area-arc/example-1-3": {
-      "hash": "10b35c869c481164",
-      "bytes": 38552,
+      "hash": "fc3d5eb025864949",
+      "bytes": 38803,
       "seconds": 9.2,
       "audio": "/audio/maths/circle-area-arc/example-1-3.m4a",
       "subject": "maths",
@@ -22889,13 +22889,13 @@
       "words": 23
     },
     "maths/circle-area-arc/example-2-2": {
-      "hash": "e413f01281c916dd",
-      "bytes": 38345,
-      "seconds": 9,
+      "hash": "7c786646896c77d6",
+      "bytes": 25549,
+      "seconds": 6,
       "audio": "/audio/maths/circle-area-arc/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 29
+      "words": 20
     },
     "maths/circle-area-arc/trap-belief": {
       "hash": "aa2f6bd6a6942205",
@@ -22907,22 +22907,22 @@
       "words": 11
     },
     "maths/circle-area-arc/example-2-3": {
-      "hash": "9197922ea1a403bb",
-      "bytes": 47963,
-      "seconds": 11.4,
+      "hash": "718836f52a57a7eb",
+      "bytes": 23047,
+      "seconds": 5.4,
       "audio": "/audio/maths/circle-area-arc/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 24
+      "words": 13
     },
     "maths/circle-area-arc/trap-why": {
-      "hash": "6e5d10f9e169ca99",
-      "bytes": 26614,
-      "seconds": 6.3,
+      "hash": "776d51256effaab3",
+      "bytes": 13036,
+      "seconds": 2.91,
       "audio": "/audio/maths/circle-area-arc/trap-why.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 19
+      "words": 10
     },
     "maths/circle-area-arc/trap-fix": {
       "hash": "409a0eb9dd790087",
@@ -22934,17 +22934,17 @@
       "words": 14
     },
     "maths/circle-area-arc/recap-1": {
-      "hash": "e3efd54ff3fe6a8e",
-      "bytes": 30121,
-      "seconds": 7.1,
+      "hash": "0edc297161276f86",
+      "bytes": 30555,
+      "seconds": 7.2,
       "audio": "/audio/maths/circle-area-arc/recap-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 17
+      "words": 19
     },
     "maths/circle-area-arc/recap-2": {
-      "hash": "9e8eddb9dee921d9",
-      "bytes": 40866,
+      "hash": "58c61ee3f085cac3",
+      "bytes": 40962,
       "seconds": 9.7,
       "audio": "/audio/maths/circle-area-arc/recap-2.m4a",
       "subject": "maths",
@@ -22952,22 +22952,22 @@
       "words": 16
     },
     "maths/circle-area-arc/recap-3": {
-      "hash": "93ad67773a772680",
-      "bytes": 18670,
-      "seconds": 4.3,
+      "hash": "ff11ee2b1fe34d0b",
+      "bytes": 19667,
+      "seconds": 4.6,
       "audio": "/audio/maths/circle-area-arc/recap-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 16
+      "words": 18
     },
     "maths/circle-area-arc/recap-4": {
-      "hash": "fce966a55800e2f9",
-      "bytes": 25352,
-      "seconds": 5.9,
+      "hash": "0eaa3ee4acf7d8b4",
+      "bytes": 21461,
+      "seconds": 4.9,
       "audio": "/audio/maths/circle-area-arc/recap-4.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 23
+      "words": 19
     },
     "maths/mixture-problems/start": {
       "hash": "95467e5783175103",
@@ -25229,135 +25229,135 @@
       "words": 14
     },
     "maths/bearings/start": {
-      "hash": "cd55f79d2d44bfbc",
-      "bytes": 39118,
-      "seconds": 9.3,
+      "hash": "cf1693869ea81e6d",
+      "bytes": 30783,
+      "seconds": 7.2,
       "audio": "/audio/maths/bearings/start.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 25
+      "words": 19
     },
     "maths/bearings/why": {
-      "hash": "3149dc666c1c2319",
-      "bytes": 35059,
-      "seconds": 8.3,
+      "hash": "38d54aa2586a69e7",
+      "bytes": 20428,
+      "seconds": 4.7,
       "audio": "/audio/maths/bearings/why.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 21
+      "words": 18
     },
     "maths/bearings/idea-1": {
-      "hash": "6daeaf13d6b5caae",
-      "bytes": 36809,
-      "seconds": 8.7,
+      "hash": "9a45fa83d31a3f12",
+      "bytes": 19798,
+      "seconds": 4.6,
       "audio": "/audio/maths/bearings/idea-1.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 20
+      "words": 11
     },
     "maths/bearings/idea-2": {
-      "hash": "5af5046d26d6d645",
-      "bytes": 44577,
-      "seconds": 10.6,
+      "hash": "b93b689a69862617",
+      "bytes": 18698,
+      "seconds": 4.3,
       "audio": "/audio/maths/bearings/idea-2.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 30
+      "words": 18
     },
     "maths/bearings/idea-3": {
-      "hash": "4d8391227c826621",
-      "bytes": 27596,
-      "seconds": 6.5,
+      "hash": "707531174ca0d193",
+      "bytes": 22200,
+      "seconds": 5.2,
       "audio": "/audio/maths/bearings/idea-3.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 21
+      "words": 18
     },
     "maths/bearings/see-2": {
-      "hash": "ad062740cbc72f6d",
-      "bytes": 59469,
-      "seconds": 14.3,
+      "hash": "97094d9bd15d29da",
+      "bytes": 43089,
+      "seconds": 10.2,
       "audio": "/audio/maths/bearings/see-2.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 39
+      "words": 27
     },
     "maths/bearings/see-1": {
-      "hash": "d635a378bcad19ca",
-      "bytes": 95961,
-      "seconds": 22.9,
+      "hash": "bd95fce34c676270",
+      "bytes": 65425,
+      "seconds": 15.7,
       "audio": "/audio/maths/bearings/see-1.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 38
+      "words": 29
     },
     "maths/bearings/see-3": {
-      "hash": "34a071cb72b87d66",
-      "bytes": 62484,
-      "seconds": 15,
+      "hash": "01d9973c7749a556",
+      "bytes": 59460,
+      "seconds": 14.2,
       "audio": "/audio/maths/bearings/see-3.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 42
+      "words": 41
     },
     "maths/bearings/example-1-1": {
-      "hash": "1d97510bb912ac71",
-      "bytes": 44217,
-      "seconds": 10.5,
+      "hash": "027f3f7db5205dc3",
+      "bytes": 23312,
+      "seconds": 5.4,
       "audio": "/audio/maths/bearings/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 33
+      "words": 22
     },
     "maths/bearings/example-1-3": {
-      "hash": "8986b12b11b1c93c",
-      "bytes": 38677,
-      "seconds": 9.1,
+      "hash": "8060a6db10e5c831",
+      "bytes": 23104,
+      "seconds": 5.4,
       "audio": "/audio/maths/bearings/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "bearings",
+      "words": 14
+    },
+    "maths/bearings/example-1-2": {
+      "hash": "3559c76717923691",
+      "bytes": 40748,
+      "seconds": 9.7,
+      "audio": "/audio/maths/bearings/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "bearings",
+      "words": 19
+    },
+    "maths/bearings/example-2-1": {
+      "hash": "99c8c8d29c0079b4",
+      "bytes": 40504,
+      "seconds": 9.6,
+      "audio": "/audio/maths/bearings/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "bearings",
       "words": 23
     },
-    "maths/bearings/example-1-2": {
-      "hash": "1a161dcc5b2e1f87",
-      "bytes": 47877,
-      "seconds": 11.4,
-      "audio": "/audio/maths/bearings/example-1-2.m4a",
-      "subject": "maths",
-      "conceptId": "bearings",
-      "words": 24
-    },
-    "maths/bearings/example-2-1": {
-      "hash": "a06feed5981c7761",
-      "bytes": 55619,
-      "seconds": 13.3,
-      "audio": "/audio/maths/bearings/example-2-1.m4a",
-      "subject": "maths",
-      "conceptId": "bearings",
-      "words": 35
-    },
     "maths/bearings/example-2-2": {
-      "hash": "159db40984ede9fe",
-      "bytes": 44193,
-      "seconds": 10.5,
+      "hash": "c923ee13ee504839",
+      "bytes": 40061,
+      "seconds": 9.5,
       "audio": "/audio/maths/bearings/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 28
+      "words": 25
     },
     "maths/bearings/trap-belief": {
-      "hash": "6cc2ff5a9675c5fc",
-      "bytes": 28488,
-      "seconds": 6.7,
+      "hash": "ec84b633d10dca62",
+      "bytes": 27084,
+      "seconds": 6.4,
       "audio": "/audio/maths/bearings/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 17
+      "words": 15
     },
     "maths/bearings/example-2-3": {
-      "hash": "65881bd112c3d766",
-      "bytes": 33625,
-      "seconds": 7.9,
+      "hash": "634f381c3196edee",
+      "bytes": 32893,
+      "seconds": 7.8,
       "audio": "/audio/maths/bearings/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "bearings",
@@ -25373,13 +25373,13 @@
       "words": 6
     },
     "maths/bearings/trap-why": {
-      "hash": "e76d2b3a4f060a90",
-      "bytes": 42998,
-      "seconds": 10.3,
+      "hash": "8c5cbb9aa76deb2c",
+      "bytes": 24669,
+      "seconds": 5.8,
       "audio": "/audio/maths/bearings/trap-why.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 23
+      "words": 16
     },
     "maths/bearings/recap-1": {
       "hash": "396ae3916b061ce9",
@@ -25391,13 +25391,13 @@
       "words": 12
     },
     "maths/bearings/recap-2": {
-      "hash": "5069414739f83e5a",
-      "bytes": 32772,
-      "seconds": 7.7,
+      "hash": "6890d30c70020b6e",
+      "bytes": 30673,
+      "seconds": 7.2,
       "audio": "/audio/maths/bearings/recap-2.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 16
+      "words": 15
     },
     "maths/bearings/recap-3": {
       "hash": "3adbe3585cfe96a5",
@@ -25409,157 +25409,157 @@
       "words": 14
     },
     "maths/bearings/recap-4": {
-      "hash": "ce2af75cd6ad6bd8",
-      "bytes": 24274,
-      "seconds": 5.7,
+      "hash": "3628710cde1e3d15",
+      "bytes": 21544,
+      "seconds": 5,
       "audio": "/audio/maths/bearings/recap-4.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 16
+      "words": 14
     },
     "maths/proportional-graphs/start": {
-      "hash": "b32898fa0bd053af",
-      "bytes": 38451,
-      "seconds": 9.1,
+      "hash": "875e9203b512c414",
+      "bytes": 21678,
+      "seconds": 5.1,
       "audio": "/audio/maths/proportional-graphs/start.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 30
-    },
-    "maths/proportional-graphs/why": {
-      "hash": "950b958dd4d872da",
-      "bytes": 18169,
-      "seconds": 4.2,
-      "audio": "/audio/maths/proportional-graphs/why.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 13
-    },
-    "maths/proportional-graphs/idea-2": {
-      "hash": "a9160a8690e845e4",
-      "bytes": 16473,
-      "seconds": 3.8,
-      "audio": "/audio/maths/proportional-graphs/idea-2.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 11
-    },
-    "maths/proportional-graphs/idea-1": {
-      "hash": "ae4de6ec4cd0e3ea",
-      "bytes": 34935,
-      "seconds": 8.3,
-      "audio": "/audio/maths/proportional-graphs/idea-1.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 27
-    },
-    "maths/proportional-graphs/idea-3": {
-      "hash": "250d40ccfa5e1160",
-      "bytes": 34689,
-      "seconds": 8.2,
-      "audio": "/audio/maths/proportional-graphs/idea-3.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 24
-    },
-    "maths/proportional-graphs/see-1": {
-      "hash": "a71f8f1510c47a60",
-      "bytes": 55200,
-      "seconds": 13.2,
-      "audio": "/audio/maths/proportional-graphs/see-1.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 29
-    },
-    "maths/proportional-graphs/see-2": {
-      "hash": "03e7ba03013b54e4",
-      "bytes": 47356,
-      "seconds": 11.3,
-      "audio": "/audio/maths/proportional-graphs/see-2.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 29
-    },
-    "maths/proportional-graphs/see-3": {
-      "hash": "af00b61503dc2e40",
-      "bytes": 51079,
-      "seconds": 12.2,
-      "audio": "/audio/maths/proportional-graphs/see-3.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 26
-    },
-    "maths/proportional-graphs/example-1-1": {
-      "hash": "5bf77a72233f6870",
-      "bytes": 41688,
-      "seconds": 9.9,
-      "audio": "/audio/maths/proportional-graphs/example-1-1.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 28
-    },
-    "maths/proportional-graphs/example-1-2": {
-      "hash": "e40b8cd4f9a674d5",
-      "bytes": 27240,
-      "seconds": 6.4,
-      "audio": "/audio/maths/proportional-graphs/example-1-2.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 18
-    },
-    "maths/proportional-graphs/example-1-3": {
-      "hash": "9875a0ecf62c523a",
-      "bytes": 32306,
-      "seconds": 7.6,
-      "audio": "/audio/maths/proportional-graphs/example-1-3.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 18
-    },
-    "maths/proportional-graphs/example-2-1": {
-      "hash": "2923843bdaf5272a",
-      "bytes": 32889,
-      "seconds": 7.8,
-      "audio": "/audio/maths/proportional-graphs/example-2-1.m4a",
-      "subject": "maths",
-      "conceptId": "proportional-graphs",
-      "words": 22
-    },
-    "maths/proportional-graphs/example-2-2": {
-      "hash": "34accd9490db7b88",
-      "bytes": 24269,
-      "seconds": 5.6,
-      "audio": "/audio/maths/proportional-graphs/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
       "words": 15
     },
+    "maths/proportional-graphs/why": {
+      "hash": "c642e2d075379e3c",
+      "bytes": 24323,
+      "seconds": 5.7,
+      "audio": "/audio/maths/proportional-graphs/why.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 17
+    },
+    "maths/proportional-graphs/idea-2": {
+      "hash": "10898a13c3233559",
+      "bytes": 20564,
+      "seconds": 4.8,
+      "audio": "/audio/maths/proportional-graphs/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 12
+    },
+    "maths/proportional-graphs/idea-1": {
+      "hash": "40bcb023f2373af9",
+      "bytes": 22365,
+      "seconds": 5.2,
+      "audio": "/audio/maths/proportional-graphs/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 13
+    },
+    "maths/proportional-graphs/idea-3": {
+      "hash": "01579301dd11cb4e",
+      "bytes": 20132,
+      "seconds": 4.7,
+      "audio": "/audio/maths/proportional-graphs/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 14
+    },
+    "maths/proportional-graphs/see-1": {
+      "hash": "363304d57bc9e25c",
+      "bytes": 44394,
+      "seconds": 10.6,
+      "audio": "/audio/maths/proportional-graphs/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 25
+    },
+    "maths/proportional-graphs/see-2": {
+      "hash": "62b718c8ff865190",
+      "bytes": 37301,
+      "seconds": 8.9,
+      "audio": "/audio/maths/proportional-graphs/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 24
+    },
+    "maths/proportional-graphs/see-3": {
+      "hash": "eefe476eac2a6729",
+      "bytes": 46165,
+      "seconds": 11,
+      "audio": "/audio/maths/proportional-graphs/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 25
+    },
+    "maths/proportional-graphs/example-1-1": {
+      "hash": "0501b9a286683575",
+      "bytes": 19435,
+      "seconds": 4.5,
+      "audio": "/audio/maths/proportional-graphs/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 12
+    },
+    "maths/proportional-graphs/example-1-2": {
+      "hash": "9b06ed0f1653076a",
+      "bytes": 26376,
+      "seconds": 6.1,
+      "audio": "/audio/maths/proportional-graphs/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 16
+    },
+    "maths/proportional-graphs/example-1-3": {
+      "hash": "21f549b8f90419af",
+      "bytes": 30273,
+      "seconds": 7.1,
+      "audio": "/audio/maths/proportional-graphs/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 19
+    },
+    "maths/proportional-graphs/example-2-1": {
+      "hash": "f9f1f814b2e9fc47",
+      "bytes": 12957,
+      "seconds": 2.89,
+      "audio": "/audio/maths/proportional-graphs/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 9
+    },
+    "maths/proportional-graphs/example-2-2": {
+      "hash": "223ee323e57b1800",
+      "bytes": 24152,
+      "seconds": 5.6,
+      "audio": "/audio/maths/proportional-graphs/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "proportional-graphs",
+      "words": 14
+    },
     "maths/proportional-graphs/example-2-3": {
-      "hash": "8a1c9d0edc662bdd",
-      "bytes": 45505,
-      "seconds": 10.9,
+      "hash": "b8620e66a06f6b6f",
+      "bytes": 31788,
+      "seconds": 7.5,
       "audio": "/audio/maths/proportional-graphs/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 29
+      "words": 22
     },
     "maths/proportional-graphs/trap-belief": {
-      "hash": "5831fdc3b317672c",
-      "bytes": 13113,
-      "seconds": 2.92,
+      "hash": "8353d3aafe3a0a5b",
+      "bytes": 12002,
+      "seconds": 2.62,
       "audio": "/audio/maths/proportional-graphs/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
       "words": 6
     },
     "maths/proportional-graphs/trap-why": {
-      "hash": "470efc59772c75fd",
-      "bytes": 14508,
-      "seconds": 3.3,
+      "hash": "4d5cf366c4b3a171",
+      "bytes": 22738,
+      "seconds": 5.3,
       "audio": "/audio/maths/proportional-graphs/trap-why.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 10
+      "words": 16
     },
     "maths/proportional-graphs/trap-fix": {
       "hash": "f18f1e8bf08eb81e",
@@ -25571,40 +25571,40 @@
       "words": 14
     },
     "maths/proportional-graphs/recap-1": {
-      "hash": "645a1cefe9ce6a47",
-      "bytes": 26140,
-      "seconds": 6.1,
+      "hash": "8df3afc6904d2651",
+      "bytes": 22967,
+      "seconds": 5.3,
       "audio": "/audio/maths/proportional-graphs/recap-1.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 16
+      "words": 15
     },
     "maths/proportional-graphs/recap-2": {
-      "hash": "150cebdf3ad62f92",
-      "bytes": 26524,
-      "seconds": 6.2,
+      "hash": "04273782e2363660",
+      "bytes": 20576,
+      "seconds": 4.8,
       "audio": "/audio/maths/proportional-graphs/recap-2.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 16
+      "words": 13
     },
     "maths/proportional-graphs/recap-3": {
-      "hash": "86c6ae18d3236497",
-      "bytes": 16929,
+      "hash": "11ebbb5096d4b569",
+      "bytes": 17171,
       "seconds": 3.9,
       "audio": "/audio/maths/proportional-graphs/recap-3.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 12
+      "words": 11
     },
     "maths/proportional-graphs/recap-4": {
-      "hash": "e10e52702191c84a",
-      "bytes": 18605,
-      "seconds": 4.3,
+      "hash": "aeaf3b1d2bbb228d",
+      "bytes": 15828,
+      "seconds": 3.6,
       "audio": "/audio/maths/proportional-graphs/recap-4.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 15
+      "words": 14
     },
     "maths/quadratic-graphs/why": {
       "hash": "436fbcb8e211ef64",
@@ -26363,49 +26363,49 @@
       "words": 11
     },
     "maths/number-bases/start": {
-      "hash": "5ab0427ac10fb143",
-      "bytes": 37816,
-      "seconds": 9,
+      "hash": "3f95a0de4534c4d4",
+      "bytes": 23404,
+      "seconds": 5.4,
       "audio": "/audio/maths/number-bases/start.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 26
+      "words": 17
     },
     "maths/number-bases/why": {
-      "hash": "ff16b23f3cf44bc5",
-      "bytes": 14305,
-      "seconds": 3.2,
+      "hash": "09b439fc04e59bae",
+      "bytes": 27478,
+      "seconds": 6.5,
       "audio": "/audio/maths/number-bases/why.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 9
+      "words": 21
     },
     "maths/number-bases/idea-1": {
-      "hash": "fe1232e11b20e800",
-      "bytes": 39412,
-      "seconds": 9.4,
+      "hash": "925360e8f8025251",
+      "bytes": 28956,
+      "seconds": 6.8,
       "audio": "/audio/maths/number-bases/idea-1.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 31
+      "words": 24
     },
     "maths/number-bases/idea-2": {
-      "hash": "ab5de2e9b18eab85",
-      "bytes": 44917,
-      "seconds": 10.7,
+      "hash": "34ace84d53eaa3a7",
+      "bytes": 20792,
+      "seconds": 4.9,
       "audio": "/audio/maths/number-bases/idea-2.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 31
+      "words": 15
     },
     "maths/number-bases/idea-3": {
-      "hash": "039d90869952911f",
-      "bytes": 26964,
-      "seconds": 6.3,
+      "hash": "7bad6958fc8d9283",
+      "bytes": 24979,
+      "seconds": 5.9,
       "audio": "/audio/maths/number-bases/idea-3.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 14
+      "words": 13
     },
     "maths/number-bases/see-1": {
       "hash": "70d6833298baa752",
@@ -26462,22 +26462,22 @@
       "words": 17
     },
     "maths/number-bases/example-2-1": {
-      "hash": "8ce8e88272e5196c",
-      "bytes": 66253,
-      "seconds": 15.8,
+      "hash": "c4d6b1a3f4aad316",
+      "bytes": 21549,
+      "seconds": 4.9,
       "audio": "/audio/maths/number-bases/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 44
+      "words": 12
     },
     "maths/number-bases/example-2-2": {
-      "hash": "95866cb9aa74a8ce",
-      "bytes": 40058,
-      "seconds": 9.5,
+      "hash": "46e890fbccb7d1fc",
+      "bytes": 26140,
+      "seconds": 6.1,
       "audio": "/audio/maths/number-bases/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 28
+      "words": 15
     },
     "maths/number-bases/trap-belief": {
       "hash": "c13e916509e1ecb7",
@@ -26489,13 +26489,13 @@
       "words": 6
     },
     "maths/number-bases/example-2-3": {
-      "hash": "38dbf1e324013a46",
-      "bytes": 43270,
-      "seconds": 10.3,
+      "hash": "994b63e20816532a",
+      "bytes": 20149,
+      "seconds": 4.7,
       "audio": "/audio/maths/number-bases/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 24
+      "words": 11
     },
     "maths/number-bases/trap-why": {
       "hash": "b863564c847bbe84",
@@ -26516,13 +26516,13 @@
       "words": 9
     },
     "maths/number-bases/recap-1": {
-      "hash": "cfb3b3886b6460f6",
-      "bytes": 20743,
-      "seconds": 4.8,
+      "hash": "935f340a34fae4ee",
+      "bytes": 21368,
+      "seconds": 5,
       "audio": "/audio/maths/number-bases/recap-1.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 17
+      "words": 18
     },
     "maths/number-bases/recap-2": {
       "hash": "24ffd0cd1ad430b6",
@@ -27094,8 +27094,8 @@
       "subject": "maths",
       "conceptId": "circle-area-arc",
       "frames": 21,
-      "bytes": 849965,
-      "seconds": 201.10000000000002
+      "bytes": 667170,
+      "seconds": 157.03999999999996
     },
     "maths/mixture-problems": {
       "subject": "maths",
@@ -27185,15 +27185,15 @@
       "subject": "maths",
       "conceptId": "bearings",
       "frames": 21,
-      "bytes": 840557,
-      "seconds": 199.29999999999998
+      "bytes": 631217,
+      "seconds": 148.5
     },
     "maths/proportional-graphs": {
       "subject": "maths",
       "conceptId": "proportional-graphs",
       "frames": 21,
-      "bytes": 639117,
-      "seconds": 150.62
+      "bytes": 516234,
+      "seconds": 120.60999999999999
     },
     "maths/quadratic-graphs": {
       "subject": "maths",
@@ -27227,8 +27227,8 @@
       "subject": "maths",
       "conceptId": "number-bases",
       "frames": 21,
-      "bytes": 697589,
-      "seconds": 164.49999999999997
+      "bytes": 578666,
+      "seconds": 135.7
     },
     "maths/logic-maths": {
       "subject": "maths",
@@ -27290,8 +27290,8 @@
       "subject": "chemistry",
       "conceptId": "moles-calcs",
       "frames": 23,
-      "bytes": 902262,
-      "seconds": 214.10000000000002
+      "bytes": 717813,
+      "seconds": 169.00000000000003
     },
     "chemistry/equations-stoich": {
       "subject": "chemistry",
@@ -27311,8 +27311,8 @@
       "subject": "chemistry",
       "conceptId": "energy-changes",
       "frames": 22,
-      "bytes": 845623,
-      "seconds": 200.09999999999997
+      "bytes": 709354,
+      "seconds": 167.2
     },
     "chemistry/acids-bases": {
       "subject": "chemistry",
@@ -27756,5 +27756,5 @@
       "seconds": 13.5
     }
   },
-  "renderedAt": "2026-12-13T15:08:46.463Z"
+  "renderedAt": "2026-12-13T15:25:13.045Z"
 }

@@ -367,7 +367,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
     },
     {
       statement:
-        "Explain why hexadecimal is a compact notation for binary and convert between the two in groups of four bits.",
+        "Explain why hexadecimal is compact notation for binary. Convert between the two in groups of four bits.",
       evidence:
         "The learner pairs 1010 1010 with AA and explains that each hex digit represents four binary digits.",
     },
@@ -386,37 +386,37 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
         id: "d2",
         question: "Why does a base-10 number use only the digits 0 to 9?",
         answer:
-          "A place can hold at most nine units before it regroups into the next place; ten is the base.",
+          "A place holds at most nine units. At ten it regroups into the next place. Ten is the base.",
         targets: ["place-value"],
       },
     ],
   },
   introduction: {
     hook:
-      "A computer stores the number 11 as 1011. The digits look like a count of ones, but they are place values: 8, 4, 2 and 1. Only the 8, 2 and 1 places are switched on. Hexadecimal compresses the same bits into fewer symbols, which is why colour codes look like #2A5CFF. Base 10 is a convention, not a law of arithmetic.",
+      "A computer stores the number 11 as 1011. Those four digits are not a count of ones. Each one marks a place value: 8, 4, 2 and 1. The 8, the 2 and the 1 are switched on. The 4 is switched off. A base is the size of the group you count in. Base 10 uses groups of ten. Hexadecimal uses groups of sixteen. It packs the same bits into fewer symbols. That is why colour codes look like #2A5CFF.",
     why:
-      "Number bases are place value with a different multiplier. Once that is clear, conversion is not a set of tricks: it is expanding a number into powers of the base, or repeatedly dividing and collecting remainders. Binary and hexadecimal matter because computers use them, and the grouping of four bits per hex digit is a direct consequence of 16 = 2⁴. This lesson builds both directions and the bridge between the two.",
+      "A number base is place value with a different multiplier. Once that is clear, conversion is not a set of tricks. Going one way, you expand the number in powers of the base. Going the other way, you divide again and again and keep the remainders. Binary is base 2. Hexadecimal is base 16. Computers use both. One hex digit covers four bits, because 16 = 2⁴. This lesson builds both directions and the bridge between them.",
   },
   explanation: [
     {
       heading: "Every base is place value",
       paragraphs: [
-        "In base b, the places are powers of b: b⁰, b¹, b², and so on from right to left. The digits allowed are 0 to b − 1. In base 2, only 0 and 1 are allowed; in base 5, 0 to 4; in base 16, 0 to 15, with A to F standing for 10 to 15. The value of a numeral is the sum of each digit times its place value.",
-        "For 1011₂, the places from the right are 1, 2, 4, 8. The digits contribute 1 × 1 + 1 × 2 + 0 × 4 + 1 × 8 = 11. The leading 1 is the most significant digit because it carries the largest place value. Reading the numeral left to right as a decimal number ignores the place values and is the usual first error.",
+        "In base b, the places are powers of b. They are b⁰, b¹, b² and so on, from right to left. The digits you may use run from 0 to b − 1. Base 2 allows only 0 and 1. Base 5 allows 0 to 4. Base 16 allows 0 to 15. There the letters A to F stand for 10 to 15. A digit is one symbol in a numeral. The value is each digit times its place value, added up.",
+        "Take 1011₂. The small 2 is a subscript. It names the base. The places from the right are 1, 2, 4 and 8. The places switched on are 8, 2 and 1. Their total is 11. The zero in the fours place adds nothing. The leading 1 carries the largest place value. It is the most significant digit. Do not read the numeral left to right as a decimal number. That ignores every place value. It is the usual first error.",
       ],
     },
     {
-      heading: "Converting to base 10 is expansion; from base 10 is division",
+      heading: "Expanding goes one way. Division goes the other",
       paragraphs: [
-        "To convert to base 10, expand the numeral in powers of its base and add. For 2A₁₆, A is 10, so the value is 2 × 16 + 10 = 42. For 132₅, the value is 1 × 25 + 3 × 5 + 2 = 42. Different numerals can represent the same number because the base changes, not the quantity.",
-        "To convert from base 10, divide repeatedly by the target base and record the remainders. The remainders, read from the last to the first, are the digits. For 42 in base 2: 42 ÷ 2 = 21 remainder 0; 21 ÷ 2 = 10 remainder 1; 10 ÷ 2 = 5 remainder 0; 5 ÷ 2 = 2 remainder 1; 2 ÷ 2 = 1 remainder 0; 1 ÷ 2 = 0 remainder 1. Reading upward gives 101010.",
+        "To convert into base 10, expand the numeral in powers of its base. Then add. For 2A₁₆, A is 10. So the value is 2 × 16 + 10 = 42. For 132₅, the value is 1 × 25 + 3 × 5 + 2. That gives 42. Two different numerals can name the same number. The base changed, not the quantity. To convert means to rewrite a number in another base.",
+        "To convert out of base 10, divide again and again by the target base. Write down each remainder. A remainder is what is left after the division. The remainders, read from the last to the first, are the digits. Take 42 into base 2. 42 ÷ 2 = 21 remainder 0. 21 ÷ 2 = 10 remainder 1. 10 ÷ 2 = 5 remainder 0. 5 ÷ 2 = 2 remainder 1. 2 ÷ 2 = 1 remainder 0. 1 ÷ 2 = 0 remainder 1. Read upward: 101010.",
       ],
     },
     {
       heading: "Hexadecimal is shorthand for four bits",
       paragraphs: [
-        "Because 16 = 2⁴, each hexadecimal digit corresponds to exactly four binary digits. Group the binary number into fours from the right, pad the leftmost group with leading zeros if needed, and convert each group. 1010 1010 becomes A A, or AA. This is why hex is used for colours, memory addresses and byte values: two hex digits represent one byte.",
-        "The grouping must start at the right, not the left, because the least significant bits define the ones place. Padding on the left preserves the value; padding on the right multiplies it by a power of two. A leading zero in a group is meaningful for the grouping even though it does not change the value.",
+        "16 = 2⁴. So each hexadecimal digit covers exactly four binary digits. A binary digit is one bit. Group the binary number into fours, starting at the right. Pad the leftmost group with leading zeros if you need to. Then convert each group on its own. 1010 1010 becomes A A, which is AA. Eight bits make one byte. So two hex digits name one byte. That is why hex is used for colours, memory addresses and byte values.",
+        "The grouping must start at the right, not at the left. The least significant bits are the ones at the right. They define the ones place. Padding on the left keeps the value the same. Padding on the right multiplies it by a power of two. A leading zero in a group does not change the value. It still matters, because it keeps the groups lined up.",
       ],
     },
   ],
@@ -443,7 +443,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "Repeated division by the target base produces the digits as remainders, read from last to first.",
+        "Repeated division by the target base gives the digits. Each digit is a remainder. Read them from last to first.",
       notation: "42 ÷ 2: remainders 0, 1, 0, 1, 0, 1 ⇒ 101010₂",
       caption:
         "The first remainder is the least significant digit. Reading the remainders in the order produced would reverse the number.",
@@ -452,11 +452,11 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       id: "r4",
       kind: "maths.expression",
       body:
-        "Every hexadecimal digit is exactly one four-bit pattern. The table below is the bridge between the two notations; the leading zeros in a nibble are part of the pattern, not decoration.",
+        "Every hexadecimal digit is one four-bit pattern. The table below joins the two notations. In a group of four, the leading zeros are part of the pattern. They are not decoration. A group of four bits is called a nibble.",
       notation:
         "0 = 0000   1 = 0001   2 = 0010   3 = 0011\n4 = 0100   5 = 0101   6 = 0110   7 = 0111\n8 = 1000   9 = 1001   A = 1010   B = 1011\nC = 1100   D = 1101   E = 1110   F = 1111",
       caption:
-        "Group binary digits in fours from the right, then replace each group with its hex digit. 1010 1100 becomes AC; C3 becomes 1100 0011. Two hex digits make one byte because 2 × 4 = 8 bits.",
+        "Group binary digits in fours from the right. Then replace each group with its hex digit. 1010 1100 becomes AC. C3 becomes 1100 0011. Two hex digits make one byte. That is because 2 × 4 = 8 bits.",
     },
   ],
   workedExamples: [
@@ -467,7 +467,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
         {
           move: "Write the place values from the right: 1, 2, 4, 8.",
           why:
-            "Base 2 uses powers of two. The rightmost place is 2⁰ = 1 and each place to the left doubles.",
+            "Base 2 uses powers of two. The rightmost place is 2⁰ = 1. Each place to the left doubles.",
         },
         {
           move: "Multiply each digit by its place value: 1×8 + 0×4 + 1×2 + 1×1.",
@@ -487,19 +487,21 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       prompt: "Convert 42 to base 2 and to base 5.",
       steps: [
         {
-          move: "Divide 42 repeatedly by 2: 42→21 rem 0; 21→10 rem 1; 10→5 rem 0; 5→2 rem 1; 2→1 rem 0; 1→0 rem 1.",
+          move:
+            "Divide 42 by 2 again and again. 42 gives 21, remainder 0. 21 gives 10, remainder 1. 10 gives 5, remainder 0. 5 gives 2, remainder 1. 2 gives 1, remainder 0. 1 gives 0, remainder 1.",
           why:
             "Each remainder is the digit in the current place. Dividing by the base strips off the least significant digit each time.",
         },
         {
           move: "Read the remainders from last to first: 101010.",
           why:
-            "The first remainder is the ones digit, so the order must be reversed to write the numeral left to right.",
+            "The first remainder is the ones digit. So you must reverse the order to write the numeral.",
         },
         {
-          move: "For base 5, divide by 5: 42 = 8 rem 2; 8 = 1 rem 3; 1 = 0 rem 1. Read upward: 132.",
+          move:
+            "For base 5, divide by 5. 42 gives 8, remainder 2. 8 gives 1, remainder 3. 1 gives 0, remainder 1. Read upward: 132.",
           why:
-            "The same division method works for any base. Check: 1×25 + 3×5 + 2 = 42.",
+            "The same division method works for any base. Check it: 1×25 + 3×5 + 2 = 42.",
         },
       ],
       answer: "42 = 101010₂ = 132₅.",
@@ -510,7 +512,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       id: "m1",
       belief: "1011₂ means one thousand and eleven.",
       whyItFails:
-        "The subscript 2 says the places are powers of two, not powers of ten. Reading the digits as a decimal number ignores the base. The correct value is 11, which is much smaller because the highest place is 8, not 1000.",
+        "The subscript 2 says the places are powers of two, not powers of ten. Reading the digits as a decimal number ignores the base. The correct value is 11. It is much smaller, because the highest place is 8, not 1000.",
       correction:
         "Write the place values above the digits before converting. In base 2, the fourth place from the right is 8, not 1000.",
       contrast: {
@@ -522,7 +524,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       id: "m2",
       belief: "When converting from base 10, read the remainders in the order they appear.",
       whyItFails:
-        "The first division produces the least significant digit, because it is the remainder after removing all higher powers. Reading in that order reverses the number. For 42, the first remainder is 0 (the ones digit), so starting with it would put a zero in the most significant place.",
+        "The first division gives the least significant digit. That is the remainder after the higher powers go. Reading in that order reverses the number. For 42, the first remainder is 0, the ones digit. Starting with it would put a zero in the most significant place.",
       correction:
         "Write the remainders in a column and read from the bottom to the top. Check by expanding the result back to base 10.",
       contrast: {
@@ -595,7 +597,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       prompt:
         "Explain why one hexadecimal digit represents four binary digits. Then convert 1010 1100₂ to hexadecimal and C3₁₆ to binary.",
       modelAnswer:
-        "Because 16 = 2⁴, one hexadecimal place covers four binary places. Group binary digits in fours from the right: 1010 1100 becomes AC. Conversely, each hex digit expands to four bits: C = 1100 and 3 = 0011, so C3 = 1100 0011.",
+        "16 = 2⁴, so one hexadecimal place covers four binary places. Group binary digits in fours, starting at the right. 1010 1100 becomes AC. The other way works too. Each hex digit expands to four bits. C = 1100 and 3 = 0011. So C3 = 1100 0011.",
       marking: [
         "Explains the link 16 = 2⁴.",
         "Groups 1010 1100 from the right and gets AC.",
@@ -654,7 +656,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
     },
   ],
   summary: [
-    "In base b, places are powers of b and digits run from 0 to b − 1.",
+    "In base b, the places are powers of b. The digits run from 0 to b − 1.",
     "Expanding in powers of the base converts to base 10.",
     "Repeated division with remainders read upward converts from base 10.",
     "Hexadecimal groups four bits per digit because 16 = 2⁴.",

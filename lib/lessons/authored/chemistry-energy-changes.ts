@@ -32,25 +32,25 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Classify a reaction as exothermic or endothermic from its temperature change and the sign of its enthalpy change.",
+        "Sort a reaction as exothermic or endothermic. Use the temperature change and the sign of ΔH. Say what the sign describes.",
       evidence:
         "For a hand warmer, a cold pack and the combustion of methane, the learner states whether the surroundings warm or cool, gives the sign of ΔH, and explains that the sign describes the system rather than the thermometer.",
     },
     {
       statement:
-        "Calculate the enthalpy change of a reaction from bond enthalpies and explain why the answer is an estimate.",
+        "Work out ΔH from bond enthalpies. Say why the answer is only an estimate.",
       evidence:
         "For H₂ + Cl₂ → 2HCl, the learner adds the bonds broken (436 + 243 = 679), adds the bonds formed (2 × 432 = 864), reports ΔH = −185 kJ/mol and says that average bond enthalpies make the result approximate.",
     },
     {
       statement:
-        "Use q = m c ΔT to calculate the heat exchanged in a calorimetry experiment, then convert it to an enthalpy change per mole.",
+        "Use q = m c ΔT to find the heat exchanged. Divide it by the moles to get ΔH per mole.",
       evidence:
         "The learner calculates q for a stated mass and temperature rise, converts joules to kilojoules, divides by the amount that reacted, and assigns the sign from whether the water warmed or cooled.",
     },
     {
       statement:
-        "Distinguish activation energy from enthalpy change on a reaction profile and explain what a catalyst changes.",
+        "Tell activation energy apart from ΔH on a reaction profile. Say what a catalyst changes.",
       evidence:
         "The learner marks Eₐ as the climb from reactants to the peak and ΔH as the difference between the reactant and product levels, then states that a catalyst lowers Eₐ without moving either level.",
     },
@@ -62,17 +62,17 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       {
         id: "d1",
         question:
-          "Why does a mixture of hydrogen and oxygen not react at room temperature, even though the reaction releases a great deal of energy?",
+          "Hydrogen and oxygen do not react at room temperature. The reaction releases a lot of energy. Why does it not happen?",
         answer:
-          "The molecules must collide with enough energy to break the bonds that have to break before new bonds can form. At room temperature very few collisions have that energy, so the reaction is extremely slow despite being energetically favourable.",
+          "The molecules must collide first. A collision must carry enough energy to break the bonds. Then new bonds can form. At room temperature very few collisions have that energy. So the reaction is very slow. It still releases energy overall. It is just too slow to see.",
         targets: ["rates-reaction"],
       },
       {
         id: "d2",
         question:
-          "A ball falls and hits the floor, then stops. Has its energy been destroyed? Explain what happened to it.",
+          "A ball falls, hits the floor and stops. Was its energy destroyed? Say where it went.",
         answer:
-          "No. The ball's kinetic store emptied, and the energy was transferred to the thermal store of the ball, floor and air, and to sound. The total energy of the wider system is unchanged.",
+          "No. The ball's kinetic store emptied. The energy moved to the thermal store of the ball, the floor and the air. Some of it became sound. The total energy of the wider system is the same.",
         targets: ["energy-conservation"],
       },
     ],
@@ -80,38 +80,38 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Open a hand warmer and it becomes hot; crack the seal on a cold pack and it becomes cold. Both are chemical reactions, and neither is plugged in. The difference is which way the energy went: the hand warmer's products hold less enthalpy than its reactants, so the difference leaves as heat, while the cold pack's products hold more, so the difference is taken from your hand.",
+      "Open a hand warmer and it gets hot. Crack a cold pack and it gets cold. Both are chemical reactions. Neither is plugged in. The difference is the direction of the energy. In the hand warmer, the products hold less enthalpy than the reactants. The spare energy leaves as heat. In the cold pack, the products hold more. That extra energy comes from your hand.",
     why:
-      "Energy changes are how chemistry pays for itself. A fuel is useful because its combustion releases energy; a cold pack is useful because dissolving a salt absorbs it. The same accounting explains why a reaction profile has a hill before it has a slope, why a catalyst can make a reaction faster without making it release more energy, and why a calorimetry experiment reports a temperature rise that must be divided by the amount that actually reacted. None of those questions can be answered by memorising one definition of exothermic.",
+      "Energy changes are how chemistry pays for itself. A fuel is useful because burning it releases energy. A cold pack is useful because dissolving a salt absorbs energy. The same accounting explains a reaction profile. It explains why the profile has a hill. It explains why a catalyst makes a reaction faster. It does not make the reaction release more energy. It also explains a calorimetry result. A temperature rise must be divided by the amount that reacted. One definition of exothermic cannot answer those questions.",
   },
 
   explanation: [
     {
       heading: "The sign of ΔH says which way the energy went",
       paragraphs: [
-        "Enthalpy is the energy a system holds at constant pressure. A reaction changes that holding: the products may sit at a lower enthalpy than the reactants, or at a higher one. ΔH is the difference, measured as products minus reactants. When the products hold less, the difference is negative and the reaction is exothermic; the energy that left the system warms the surroundings. When the products hold more, ΔH is positive and the reaction is endothermic, taking energy from the surroundings and cooling them.",
-        "The thermometer reads the surroundings, not the system, which is why the sign can feel backwards. An exothermic reaction has a negative ΔH but makes the solution warmer; an endothermic reaction has a positive ΔH but makes it colder. A reaction that feels neither hot nor cold is not necessarily a reaction with no energy change: the enthalpy change may be small, or the reaction may be slow enough that the heat is lost as quickly as it is produced.",
+        "Enthalpy is the energy a system holds at constant pressure. A reaction can change that holding. The products may sit lower than the reactants. They may sit higher. ΔH is the difference. It is products minus reactants. When the products hold less, ΔH is negative. That reaction is exothermic. The energy that left the system warms the surroundings. When the products hold more, ΔH is positive. That reaction is endothermic. It takes energy from the surroundings, so they cool.",
+        "The thermometer reads the surroundings, not the system. That is why the sign can feel backwards. An exothermic reaction has a negative ΔH. It still makes the solution warmer. An endothermic reaction has a positive ΔH. It makes the solution colder. A reaction that feels neither hot nor cold may still change energy. The change may be small. The reaction may also be slow. Heat then leaves as fast as it arrives.",
       ],
     },
     {
       heading: "Breaking bonds costs energy; making bonds pays it back",
       paragraphs: [
-        "A covalent bond is a stable arrangement of shared electrons. Pulling the atoms apart requires energy, so every bond broken in the reactants is a cost. Forming a new bond releases energy, so every bond made in the products is a payment. A reaction is exothermic when the payments exceed the costs. It is not that breaking a bond releases energy; it is that the overall ledger has more coming in than going out.",
-        "Bond enthalpies are averages measured for a particular bond in the gaseous state, so the total is an estimate rather than a precise value. The same O–H bond has slightly different enthalpies in water and in an alcohol, and the tabulated value is an average across many compounds. The method therefore predicts the sign and approximate size of ΔH well, but it cannot replace a calorimeter when an accurate value is needed. The calculation also assumes every bond listed actually breaks, which is true for the atoms but not always for the mechanism.",
+        "A covalent bond is a stable arrangement of shared electrons. Pulling the atoms apart takes energy. So every bond broken in the reactants is a cost. Forming a new bond releases energy. So every bond made in the products is a payment. A reaction is exothermic when the payments are bigger than the costs. Breaking a bond does not release energy. The overall ledger simply has more coming in than going out.",
+        "Bond enthalpies are averages. Each one is measured for a bond in the gaseous state. So the total is an estimate, not an exact value. The same O–H bond has slightly different enthalpies in water and in an alcohol. The table gives an average across many compounds. The method predicts the sign well. It predicts the rough size well too. It cannot replace a calorimeter when an accurate value is needed. The calculation also assumes every listed bond breaks. That is true of the atoms. The mechanism may break different bonds.",
       ],
     },
     {
       heading: "Calorimetry measures the heat, then the mole divides it",
       paragraphs: [
-        "A calorimetry experiment lets the reaction heat or cool a known mass of water. The energy exchanged is the mass of water multiplied by its specific heat capacity and by the temperature change. Specific heat capacity is the energy needed to raise one gram of a substance by one degree Celsius; for water it is about 4.18 joules per gram per degree. The result, q, is the heat for the amount that actually reacted in that experiment, not for a whole mole.",
-        "To report an enthalpy change per mole, divide q by the number of moles that reacted. Convert joules to kilojoules first if the answer is to be in kilojoules per mole, then choose the sign from the direction of the temperature change: the water warming means the reaction released heat, so ΔH is negative. The division is where many answers go wrong, because q itself is a total energy and has no per-mole meaning until it is divided by the amount.",
+        "The container that holds the water is called a calorimeter. A calorimetry experiment lets the reaction heat or cool a known mass of water. The energy exchanged is the water's mass, times its specific heat capacity. Multiply that by the temperature change. Specific heat capacity is the energy needed to raise one gram by one degree Celsius. For water it is about 4.18 joules per gram per degree. The result, q, is the heat for the amount that reacted in that experiment. It is not the heat for a whole mole.",
+        "To report ΔH per mole, divide q by the number of moles that reacted. Convert joules to kilojoules before you report kilojoules per mole. Then choose the sign from the temperature change. If the water warmed, the reaction released heat. So ΔH is negative. The division is where many answers go wrong. q is a total energy. It has no per-mole meaning until it is divided by the amount.",
       ],
     },
     {
       heading: "A profile shows a barrier and a difference",
       paragraphs: [
-        "A reaction profile plots energy against the progress of the reaction. Reactants sit at one level, products at another, and between them is a peak. The climb from the reactants to the peak is the activation energy, the minimum energy colliding particles need for the reaction to begin. The difference between the reactant and product levels is ΔH. These are two different heights, and confusing them is the error the diagram is best at exposing.",
-        "A catalyst provides an alternative route with a lower peak, so more collisions have enough energy and the rate increases. It does not move the reactant or product levels, so ΔH is unchanged. For an exothermic reaction the products sit below the reactants; for an endothermic reaction they sit above. The profile is schematic: it shows the barrier and the difference, not the several steps a real mechanism may contain.",
+        "A reaction profile plots energy against the progress of the reaction. The reactants sit at one level. The products sit at another. Between them is a peak. The climb from the reactants to the peak is the activation energy. That is the least energy colliding particles need to start the reaction. The difference between the two levels is ΔH. Those are two different heights. Confusing them is the error the diagram best exposes.",
+        "A catalyst opens another route. It lowers the peak, so that more collisions have enough energy. The rate then rises. The catalyst does not move the reactant or product levels. So ΔH does not change. For an exothermic reaction the products sit below the reactants. For an endothermic reaction they sit above. The profile is a sketch. It shows the barrier and the difference. It does not show every step of a real mechanism.",
       ],
     },
   ],
@@ -121,37 +121,37 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "The balanced equation fixes how many bonds are broken and how many are formed. One hydrogen molecule and one chlorine molecule break three bonds in total; two hydrogen chloride molecules form two new bonds.",
+        "The balanced equation fixes how many bonds break and how many form. One hydrogen molecule and one chlorine molecule break three bonds in total. Two hydrogen chloride molecules then form two new bonds.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
-        "The equation is balanced: two hydrogen atoms and two chlorine atoms on each side. Using H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol gives ΔH = 679 − 864 = −185 kJ/mol.",
+        "The equation is balanced. Each side has two hydrogen atoms and two chlorine atoms. Use H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol. Then ΔH = 679 − 864 = −185 kJ/mol.",
     },
     {
       id: "r2",
       kind: "chemistry.calculation",
       body:
-        "The calorimetry equation counts the heat gained by the water. The mass must be in grams, the specific heat capacity in joules per gram per degree, and the temperature change in degrees Celsius; the result is in joules.",
+        "The calorimetry equation counts the heat gained by the water. The mass must be in grams. The specific heat capacity must be in joules per gram per degree. The temperature change must be in degrees Celsius. The result is in joules.",
       notation: "q = m × c × ΔT",
       caption:
-        "For 100 g of water warmed by 6.8 °C, q = 100 × 4.18 × 6.8 = 2842.4 J. This is the heat for the amount that reacted, not yet an enthalpy change per mole.",
+        "The water has a mass of 100 g and warms by 6.8 °C. Then q = 100 × 4.18 × 6.8 = 2842.4 J. That is the heat for the amount that reacted. It is not yet an enthalpy change per mole.",
     },
     {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "At the peak, the colliding particles have enough energy for the old bonds to begin breaking. The peak is a transition state, not a stable product. Particles that do not reach it bounce apart unchanged, which is why a reaction can be energetically favourable and still slow.",
+        "At the peak, the colliding particles have enough energy to start breaking the old bonds. The peak is a transition state. It is not a stable product. Particles that do not reach it bounce apart unchanged. That is why a favourable reaction can still be slow.",
       notation: "reactants → transition state → products",
       caption:
-        "The barrier is the activation energy; the difference between the reactant and product levels is ΔH. A catalyst lowers the barrier, not the difference.",
+        "The barrier is the activation energy. The difference between the reactant and product levels is ΔH. A catalyst lowers the barrier. It does not change the difference.",
     },
     {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "The bond ledger is a subtraction, and the order matters. Add every bond broken in the reactants, add every bond formed in the products, then subtract the second total from the first. A negative result means the bonds formed released more than the bonds broken absorbed.",
+        "The bond ledger is a subtraction, and the order matters. Add every bond broken in the reactants. Add every bond formed in the products. Then subtract the second total from the first. A negative result means the bonds formed released more than the bonds broken absorbed.",
       notation: "ΔH = Σ(bonds broken) − Σ(bonds formed)",
       caption:
-        "For H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. The answer is an estimate because the bond enthalpies are averages, not values for this one reaction.",
+        "For H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. The answer is an estimate. Bond enthalpies are averages, not values for this one reaction.",
     },
   ],
 
@@ -159,27 +159,27 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "Calculate ΔH for H₂ + Cl₂ → 2HCl using H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol. State whether the reaction is exothermic or endothermic.",
+        "Work out ΔH for H₂ + Cl₂ → 2HCl. Use H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol. Say whether the reaction is exothermic or endothermic.",
       steps: [
         {
           move: "List the bonds broken in the reactants: one H–H and one Cl–Cl.",
           why:
-            "Bond breaking is the energy cost, so every reactant bond that breaks must be counted before any product bond is considered.",
+            "Bond breaking is the energy cost. Count every reactant bond that breaks before you look at any product bond.",
         },
         {
           move: "Add the bond enthalpies: 436 + 243 = 679 kJ/mol absorbed.",
           why:
-            "These values are averages for the gaseous bonds, so the total estimates the energy needed to separate the reactants into atoms.",
+            "These are averages for gaseous bonds. The total estimates the energy needed to separate the reactants into atoms.",
         },
         {
-          move: "List and add the bonds formed: two H–Cl bonds, so 2 × 432 = 864 kJ/mol released.",
+          move: "List and add the bonds formed: two H–Cl bonds. That is 2 × 432 = 864 kJ/mol released.",
           why:
-            "Two H–Cl bonds form because the balanced equation produces two molecules of hydrogen chloride, not one.",
+            "Two H–Cl bonds form. The balanced equation makes two molecules of hydrogen chloride, not one.",
         },
         {
-          move: "Subtract the energy released from the energy absorbed: ΔH = 679 − 864 = −185 kJ/mol.",
+          move: "Subtract the energy released from the energy absorbed. ΔH = 679 − 864 = −185 kJ/mol.",
           why:
-            "A negative result means the energy released by forming bonds exceeds the energy absorbed by breaking bonds, so the reaction is exothermic.",
+            "A negative result means forming bonds released more than breaking bonds absorbed. So the reaction is exothermic.",
         },
       ],
       answer: "ΔH = −185 kJ/mol, so the reaction is exothermic.",
@@ -187,27 +187,27 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
     {
       id: "w2",
       prompt:
-        "A reaction raises the temperature of 100 g of water by 6.8 °C. The amount reacting is 0.0500 mol. Taking c = 4.18 J/g °C, calculate ΔH per mole.",
+        "A reaction raises the temperature of 100 g of water by 6.8 °C. The amount reacting is 0.0500 mol. Take c = 4.18 J/g °C. Work out ΔH per mole.",
       steps: [
         {
-          move: "Calculate the heat gained by the water: q = 100 × 4.18 × 6.8 = 2842.4 J.",
+          move: "Work out the heat gained by the water: q = 100 × 4.18 × 6.8 = 2842.4 J.",
           why:
-            "The water's mass, specific heat capacity and temperature rise give the energy it absorbed, measured in joules.",
+            "The water's mass, its specific heat capacity and its temperature rise are the inputs. Together they give the energy it absorbed. The unit is joules.",
         },
         {
           move: "Convert the heat to kilojoules: 2842.4 ÷ 1000 = 2.8424 kJ.",
           why:
-            "Enthalpy changes per mole are conventionally reported in kilojoules per mole, so the joule value must be converted first.",
+            "ΔH per mole is usually reported in kilojoules per mole. So convert the joules first.",
         },
         {
           move: "Divide by the amount reacting: 2.8424 ÷ 0.0500 = 56.848 kJ/mol.",
           why:
-            "The experiment measured the heat for 0.0500 mol, not for a whole mole, so the total must be scaled to one mole.",
+            "The experiment measured the heat for 0.0500 mol. It did not measure a whole mole, so scale it to one.",
         },
         {
-          move: "Choose the sign: the water warmed, so the reaction released heat and ΔH = −56.8 kJ/mol.",
+          move: "Choose the sign. The water warmed, so the reaction released heat. That gives ΔH = −56.8 kJ/mol.",
           why:
-            "The thermometer measures the surroundings, so a temperature rise means the system lost enthalpy to them.",
+            "The thermometer measures the surroundings. A rise in temperature means the system lost enthalpy to them.",
         },
       ],
       answer: "ΔH = −56.8 kJ/mol, so the reaction is exothermic.",
@@ -217,11 +217,11 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "Breaking bonds releases energy, because a burning fuel gives out heat.",
+      belief: "Breaking bonds releases energy, which is why a burning fuel gives out heat.",
       whyItFails:
-        "Breaking any bond requires an input of energy; a bond is a stable arrangement, and pulling it apart costs. A fuel burns exothermically because the bonds formed in carbon dioxide and water release more energy than the bonds broken in the fuel and oxygen absorbed. The heat comes from the difference, not from the breaking.",
+        "Breaking any bond takes energy. A bond is a stable arrangement. Pulling it apart costs. A fuel burns exothermically for a different reason. The new bonds in carbon dioxide and water release more energy. The bonds broken in the fuel and oxygen absorbed less. The heat is the difference. It does not come from the breaking.",
       correction:
-        "Write the ledger in two lines: bonds broken are a cost, bonds formed are a payment. The sign of ΔH is the sign of payments minus costs.",
+        "Write the ledger on two lines. Bonds broken are a cost. Bonds formed are a payment. The sign of ΔH is payments minus costs.",
       contrast: {
         wrong: "the bonds in the fuel break and release the heat",
         right:
@@ -230,11 +230,11 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "An exothermic reaction has a positive ΔH because the temperature rises.",
+      belief: "An exothermic reaction has a positive ΔH, because the temperature rises.",
       whyItFails:
-        "The sign of ΔH describes the system, while the temperature describes the surroundings. In an exothermic reaction the system loses enthalpy to the surroundings, so ΔH is negative even though the thermometer reading rises. An endothermic reaction has a positive ΔH and cools the surroundings.",
+        "ΔH describes the system. The temperature describes the surroundings. In an exothermic reaction the system loses enthalpy to the surroundings. So ΔH is negative, even though the thermometer rises. An endothermic reaction has a positive ΔH. It cools the surroundings.",
       correction:
-        "Decide the sign from the direction of the energy transfer, not from the thermometer's direction. Exothermic: energy leaves the system, ΔH is negative.",
+        "Decide the sign from the direction of the energy transfer. Do not read it off the thermometer. Exothermic means energy leaves the system, so ΔH is negative.",
       contrast: {
         wrong: "the mixture got hotter, so ΔH must be positive",
         right:
@@ -243,11 +243,11 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "The q calculated from m c ΔT is already the enthalpy change per mole.",
+      belief: "The q from m c ΔT is already the enthalpy change per mole.",
       whyItFails:
-        "q is the heat exchanged for the amount that actually reacted in that experiment, measured in joules. Enthalpy per mole needs q divided by the number of moles, converted to kilojoules per mole, with the sign taken from the temperature change. Reporting q alone gives a total energy, and its size depends on how much you happened to use.",
+        "q is the heat exchanged for the amount that reacted in that experiment. Its unit is joules. Enthalpy per mole needs q divided by the moles. Then convert to kilojoules per mole. Take the sign from the temperature change. Reporting q alone gives a total energy. That total depends on how much you happened to use.",
       correction:
-        "Carry the units: q is in joules, n is in moles, and q ÷ n is in joules per mole. Convert to kilojoules per mole only after the division.",
+        "Carry the units. q is in joules. n is in moles. q ÷ n is in joules per mole. Convert to kilojoules per mole only after the division.",
       contrast: {
         wrong: "q = 2842.4 J, so ΔH = 2842.4 kJ/mol",
         right:
@@ -309,7 +309,7 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate ΔH for H₂ + Br₂ → 2HBr. Use H–H 436, Br–Br 193 and H–Br 366 kJ/mol.",
+        "Work out ΔH for H₂ + Br₂ → 2HBr. Use H–H 436, Br–Br 193 and H–Br 366 kJ/mol.",
       modelAnswer: "ΔH = −103 kJ/mol",
       marking: [
         "Adds the bonds broken: 436 + 193 = 629 kJ/mol.",
@@ -330,7 +330,7 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A reaction raises the temperature of 50.0 g of water by 4.0 °C. Calculate the heat gained by the water. Take c = 4.18 J/g °C.",
+        "A reaction raises the temperature of 50.0 g of water by 4.0 °C. Work out the heat gained by the water. Take c = 4.18 J/g °C.",
       modelAnswer: "836 J",
       marking: [
         "Uses q = m c ΔT with the mass in grams and the temperature change in degrees.",
@@ -344,9 +344,9 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "A catalyst makes a reaction faster, but the enthalpy change measured with and without the catalyst is the same. Explain why both statements are true.",
+        "A catalyst makes a reaction faster. The enthalpy change with and without the catalyst is the same. Explain why both statements are true.",
       modelAnswer:
-        "A catalyst provides an alternative reaction route with a lower activation energy, so a larger fraction of collisions has enough energy to react and the rate increases. It does not change the energy of the reactants or the products. ΔH is the difference between those two levels, so it is unchanged: the catalyst lowers the barrier between them, not the levels themselves. The catalyst is also not used up, so it can repeat the same alternative route many times.",
+        "A catalyst opens another route. That route has a lower activation energy. So more collisions have enough energy to react. The rate goes up. The catalyst does not change the energy of the reactants or the products. ΔH is the difference between those two levels. So ΔH does not change. The catalyst lowers the barrier between the levels. It does not move the levels. The catalyst is not used up either. So it can repeat the same route many times.",
       marking: [
         "Explains that a catalyst lowers the activation energy by providing an alternative route.",
         "Links the lower barrier to a larger fraction of successful collisions and therefore a faster rate.",
@@ -357,9 +357,9 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A student plans a calorimetry experiment to measure the enthalpy change when zinc reacts with copper(II) sulfate solution. Describe the measurements needed. Explain how to find the heat exchanged, then ΔH per mole. State one change that would reduce heat loss.",
+        "A learner plans a calorimetry experiment. Zinc reacts with copper(II) sulfate solution. Describe the measurements needed. Explain how to find the heat exchanged. Then explain how to find ΔH per mole. State one change that would reduce heat loss.",
       modelAnswer:
-        "Measure a known volume of copper(II) sulfate solution, assume its density is that of water to obtain its mass, and record the initial temperature. Add a known excess of zinc, stir, and record the highest temperature reached. Calculate the heat gained by the solution using q = m c ΔT, with c = 4.18 J/g °C. Find the moles of copper(II) sulfate that reacted from its concentration and volume, then divide q by those moles after converting to kilojoules. The reaction is exothermic, so the solution warms and ΔH is negative: ΔH = −q/n. Use an insulated cup or a lid to reduce heat loss to the surroundings, and add the zinc quickly so the maximum temperature is not missed.",
+        "Measure a known volume of copper(II) sulfate solution. Assume its density is the density of water, so you get its mass. Record the starting temperature. Add a known excess of zinc. Stir. Record the highest temperature reached. Work out the heat gained by the solution with q = m c ΔT, using c = 4.18 J/g °C. Find the moles of copper(II) sulfate that reacted. Use its concentration and volume. Convert q to kilojoules. Divide by those moles. The reaction is exothermic, so the solution warms and ΔH is negative: ΔH = −q/n. Use an insulated cup or a lid. That cuts heat loss to the surroundings. Add the zinc quickly, so the highest temperature is not missed.",
       marking: [
         "Measures the solution volume or mass, the initial temperature and the maximum temperature after adding zinc.",
         "Uses q = m c ΔT with the solution's mass and temperature rise, and converts joules to kilojoules.",
@@ -412,10 +412,10 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
   ],
 
   summary: [
-    "ΔH is products' enthalpy minus reactants' enthalpy: negative for exothermic, positive for endothermic.",
-    "Breaking bonds costs energy and making bonds releases it, so ΔH = bonds broken − bonds formed; average bond enthalpies make the result an estimate.",
-    "Calorimetry gives q = m c ΔT for the amount that reacted; divide by the moles and convert to kilojoules per mole to report ΔH.",
-    "On a reaction profile, Eₐ is the barrier from reactants to the peak and ΔH is the difference between reactant and product levels; a catalyst changes only the barrier.",
+    "ΔH is the products' enthalpy minus the reactants'. It is negative for exothermic and positive for endothermic.",
+    "Breaking bonds costs energy. Making bonds releases it. So ΔH = bonds broken − bonds formed. Average bond enthalpies make that result an estimate.",
+    "Calorimetry gives q = m c ΔT for the amount that reacted. Divide by the moles. Then convert to kilojoules per mole.",
+    "On a profile, Eₐ is the climb from the reactants to the peak. ΔH is the difference between the two levels. A catalyst changes only the climb.",
   ],
 
   accessibility: [

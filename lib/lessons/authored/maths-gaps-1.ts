@@ -959,19 +959,19 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
   objectives: [
     {
       statement:
-        "Calculate the area of a sector and the length of its arc as fractions of the whole circle.",
+        "Find the area of a sector. Find the length of its arc. Do both as a fraction of the whole circle.",
       evidence:
         "For a sector of radius 6 cm and angle 60°, the learner computes the area as 6π cm² and the arc length as 2π cm.",
     },
     {
       statement:
-        "Calculate the perimeter of a sector by combining the arc with the two radii.",
+        "Find the perimeter of a sector. Add the two radii to the arc.",
       evidence:
         "The learner computes the perimeter of the 60° sector as 12 + 2π cm, not 2π alone.",
     },
     {
       statement:
-        "Explain why the fraction θ/360 applies to both area and circumference, and use it to check the answer against the whole circle.",
+        "Say why the fraction θ/360 works for the area and for the circumference. Use it to check each answer against the whole circle.",
       evidence:
         "The learner states that a sector is the same fraction of the circle's area and boundary, and checks that each sector answer is smaller than the full circle.",
     },
@@ -981,44 +981,46 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
     check: [
       {
         id: "d1",
-        question: "What is the area of a circle of radius r?",
-        answer: "πr²; the radius is squared, not doubled.",
+        question: "What is the area of a circle? Its radius is r.",
+        answer:
+          "πr². The radius is squared, not doubled. The radius is the line from the centre to the edge.",
         targets: ["area-perimeter"],
       },
       {
         id: "d2",
         question: "What is the circumference of a circle of radius r?",
-        answer: "2πr, or πd where d is the diameter.",
+        answer:
+          "2πr. It is also πd. The circumference is the distance all the way round. The diameter is twice the radius.",
         targets: ["area-perimeter"],
       },
     ],
   },
   introduction: {
     hook:
-      "A pizza is cut into six equal slices. Each slice is one sixth of the pizza, so it has one sixth of the area and one sixth of the crust. The angle at the centre is 60° because 360° ÷ 6 = 60°. The formula for a sector is that sentence in symbols: the fraction of the circle times the whole area or the whole circumference.",
+      "A pizza is cut into six equal slices. Each slice is one sixth of the pizza. So it has one sixth of the area. It has one sixth of the crust too. The angle at the centre is 60°. That is 360° ÷ 6. A slice with straight sides is called a sector. A sector is the part of a circle between two radii. Each radius is a line from the centre to the edge. One idea covers the area and the crust. Take the fraction of the circle. Then take the same fraction of the whole.",
     why:
-      "Learners often memorise two sector formulas and then mix up which one uses the radius squared. The fraction idea removes the need to remember them separately: a sector is a slice of the same circle, so the same fraction applies to its area and its boundary. The lesson also separates arc length from perimeter, because a slice's edge includes the two straight radii as well as the curved arc.",
+      "Two sector formulas look alike. So learners mix up which one uses the radius squared. The fraction idea removes that need. A sector is a slice of the same circle. So the same fraction applies to its area and to its edge. The lesson also keeps arc length apart from perimeter. A slice's edge includes two straight radii. It is not only the curved arc.",
   },
   explanation: [
     {
-      heading: "The angle at the centre is the fraction of a full turn",
+      heading: "The angle at the centre gives the fraction",
       paragraphs: [
-        "A full turn is 360°, so a sector with centre angle θ is θ/360 of the circle. At 60° the fraction is one sixth; at 90° it is one quarter; at 180° it is one half. The fraction is a ratio of angles, so it has no units. It applies to every one-dimensional measure around the circle and every two-dimensional measure inside it, because the sector is a scaled copy of the whole in the angular direction.",
-        "The arc is the curved part of the sector's boundary. Its length is the same fraction of the circumference: (θ/360) × 2πr. The sector's area is the same fraction of the circle's area: (θ/360) × πr². The formulas differ only in the whole they take a fraction of. Keeping that structure prevents the common mistake of using the circumference formula for an area.",
+        "A full turn is 360°. Angles here are measured in degrees. A sector with centre angle θ is θ/360 of the circle. At 60° the fraction is one sixth. At 90° it is one quarter. At 180° it is one half. The fraction compares two angles. So it has no units. It works for every length around the circle. It works for every area inside it too.",
+        "The arc is the curved part of the edge. Its length is the same fraction of the circumference. The circumference is the distance all the way round. So arc length is (θ/360) × 2πr. The sector's area is the same fraction of the circle's area. So the area is (θ/360) × πr². The two formulas differ only in the whole they take a fraction of. π is the same number for every circle. It is about 3.14.",
       ],
     },
     {
       heading: "Perimeter is not the same as arc length",
       paragraphs: [
-        "A sector's boundary has three parts: the arc and the two radii that meet at the centre. The perimeter is therefore arc length + 2r. A learner who reports only the arc has measured the curved edge and ignored the straight sides. In a real object such as a slice of paper, the straight edges are part of the distance around the shape.",
-        "A semicircle is a useful check because its fraction is one half. Its arc is πr and its perimeter is πr + 2r. A full circle has no straight radii in its boundary, which is why its perimeter is just 2πr. The formula changes at the endpoints because the shape changes, not because the fraction rule stopped working.",
+        "A sector's edge has three parts. One is the arc. The other two are the radii from the centre. So the perimeter is the arc plus 2r. A learner who reports only the arc has measured the curved part. The straight sides are still part of the distance round the shape. A slice of paper shows this clearly.",
+        "A semicircle is a good check. Its angle is 180°, so its fraction is one half. Its arc is πr. Its perimeter is πr + 2r. A full circle has no straight radii in its edge. That is why its perimeter is just 2πr. The formula changes at the ends because the shape changes. The fraction rule still holds.",
       ],
     },
     {
       heading: "Check every sector against the whole circle",
       paragraphs: [
-        "A sector's area must be smaller than πr² and its arc must be shorter than 2πr, unless the angle is 360°. A result larger than the whole circle is impossible. A result equal to the whole circle means the fraction was applied as 1, so check whether the angle was entered in degrees when the formula expects a fraction of 360.",
-        "The units follow the operation. Area is measured in square units because two lengths are multiplied; arc length and perimeter are measured in the same units as the radius. If a radius is given in centimetres, the area is in square centimetres and the perimeter in centimetres. Carrying the units through the calculation catches a formula that multiplies the wrong quantities.",
+        "A sector's area must be smaller than πr². Its arc must be shorter than 2πr. That holds for every angle below 360°. An answer bigger than the whole circle is impossible. An answer equal to the whole circle means the fraction was 1. Check the angle you used.",
+        "The units follow the operation. Area uses square units, because two lengths multiply. Arc length and perimeter use the same unit as the radius. A radius in centimetres gives an area in square centimetres. It gives a perimeter in centimetres. Carrying the units finds a formula that multiplies the wrong things.",
       ],
     },
   ],
@@ -1027,28 +1029,28 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The sector is a fraction of the whole circle. The same fraction multiplies the area and the circumference; only the whole changes.",
+        "A sector is a fraction of the whole circle. The same fraction multiplies the area and the circumference. Only the whole changes.",
       notation: "Area of sector = (θ/360) × πr²\nArc length = (θ/360) × 2πr",
       caption:
-        "For θ = 60° and r = 6, the fraction is one sixth. The area is 6π cm² and the arc is 2π cm, each one sixth of the full measure.",
+        "Here θ = 60° and r = 6. The fraction is one sixth. The area is 6π cm². The arc is 2π cm. Each is one sixth of the full measure.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "The perimeter of a sector adds the two radii to the arc. The arc alone is only the curved part of the boundary.",
+        "The perimeter of a sector adds the two radii to the arc. The arc alone is only the curved part of the edge.",
       notation: "Perimeter of sector = arc length + 2r = (θ/360) × 2πr + 2r",
       caption:
-        "The 60° sector with radius 6 has perimeter 2π + 12 cm. The 12 comes from the two straight edges, not from the arc.",
+        "The 60° sector with radius 6 has perimeter 2π + 12 cm. The 12 comes from the two straight edges. It does not come from the arc.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "A sector's angle is a fraction of a full turn. The fraction is the bridge between the angle and the linear or area measure.",
+        "The angle of a sector is a fraction of a full turn. That fraction links the angle to the length and to the area.",
       notation: "60° / 360° = 1/6; 90° / 360° = 1/4; 180° / 360° = 1/2",
       caption:
-        "The fraction is dimensionless. It can be applied to πr² or 2πr without changing its value, which is why one idea covers both formulas.",
+        "The fraction has no units. It multiplies πr² or 2πr without changing its value. That is why one idea covers both formulas.",
     },
   ],
   workedExamples: [
@@ -1058,19 +1060,19 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
         "Find the area of a sector with radius 6 cm and centre angle 60°. Give the answer in terms of π.",
       steps: [
         {
-          move: "Write the fraction of the circle: 60/360 = 1/6.",
+          move: "Write the fraction: 60/360 = 1/6.",
           why:
-            "The sector's angle is one sixth of a full turn, so its area is one sixth of the circle's area.",
+            "The angle is one sixth of a full turn. So the area is one sixth of the circle's area.",
         },
         {
-          move: "Compute the whole circle's area: π × 6² = 36π cm².",
+          move: "Work out the whole circle's area: π × 6² = 36π cm².",
           why:
-            "The radius is squared, not doubled. The whole area is the amount the fraction will reduce.",
+            "The radius is squared, not doubled. The whole area is what the fraction reduces.",
         },
         {
           move: "Multiply: (1/6) × 36π = 6π cm².",
           why:
-            "The result is smaller than 36π, as a sector must be. The units are square centimetres because it is an area.",
+            "The answer is smaller than 36π, as a sector must be. The unit is square centimetres, because it is an area.",
         },
       ],
       answer: "6π cm², approximately 18.85 cm².",
@@ -1078,7 +1080,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
     {
       id: "w2",
       prompt:
-        "Find the perimeter of the same sector: radius 6 cm and centre angle 60°.",
+        "Find the perimeter of the same sector. The radius is 6 cm and the angle is 60°.",
       steps: [
         {
           move: "Find the arc length: (1/6) × 2π × 6 = 2π cm.",
@@ -1088,12 +1090,12 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
         {
           move: "Add the two radii: 2π + 6 + 6.",
           why:
-            "The sector's boundary includes the two straight edges from the centre to the arc, not only the curved part.",
+            "The edge includes the two straight sides from the centre. It is not only the curved part.",
         },
         {
-          move: "The perimeter is 12 + 2π cm, approximately 18.28 cm.",
+          move: "The perimeter is 12 + 2π cm. That is about 18.28 cm.",
           why:
-            "The straight edges contribute 12 cm and the arc contributes about 6.28 cm. The total is larger than either part.",
+            "The straight sides give 12 cm. The arc gives about 6.28 cm. The total is larger than either part.",
         },
       ],
       answer: "12 + 2π cm, approximately 18.28 cm.",
@@ -1104,9 +1106,9 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "m1",
       belief: "The area of a sector is (θ/360) × 2πr.",
       whyItFails:
-        "2πr is the circumference, a length. Multiplying it by a fraction gives a length, not an area. The area formula must use πr², which has two length factors. The two formulas look similar because both use the same fraction, but their wholes are different.",
+        "2πr is the circumference. That is a length. A fraction of a length is still a length, not an area. Area needs two length factors. So the area formula uses πr². The two formulas look alike because both use the same fraction. Their wholes are different.",
       correction:
-        "Decide whether the question asks for a distance around the edge or a surface inside. Use 2πr for the arc and πr² for the area, then attach the correct units.",
+        "Decide what the question asks for. It asks either for a distance round the edge or for a surface inside. Use 2πr for the arc and πr² for the area. Then attach the right units.",
       contrast: {
         wrong: "Sector area = (60/360) × 2π × 6 = 2π cm",
         right: "Sector area = (60/360) × π × 6² = 6π cm²",
@@ -1116,9 +1118,9 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "m2",
       belief: "The perimeter of a sector is just its arc length.",
       whyItFails:
-        "The arc is only the curved part of the boundary. The sector also has two straight radii from the centre to the ends of the arc. Reporting the arc alone undercounts the distance around the shape.",
+        "The arc is only the curved part of the edge. The sector also has two straight radii. They run from the centre to the ends of the arc. Reporting the arc alone undercounts the distance round the shape.",
       correction:
-        "Add the arc to 2r. For a 60° sector of radius 6, the perimeter is 2π + 12 cm, not 2π cm.",
+        "Add the arc to 2r. A 60° sector of radius 6 has perimeter 2π + 12 cm. It is not 2π cm.",
       contrast: {
         wrong: "Perimeter = 2π cm",
         right: "Perimeter = 2π + 12 cm",
@@ -1165,7 +1167,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "What is the area, in terms of π, of a sector with radius 6 cm and angle 60°?",
+        "Find the area of a sector with radius 6 cm. Its angle is 60°. Give the answer in terms of π.",
       modelAnswer: "6π",
       marking: [
         "Uses the fraction 60/360 = 1/6.",
@@ -1177,7 +1179,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "a2",
       kind: "short-answer",
       prompt:
-        "What is the arc length, in terms of π, of a sector with radius 6 cm and angle 60°?",
+        "Find the arc length of the same sector. Its radius is 6 cm and its angle is 60°. Give the answer in terms of π.",
       modelAnswer: "2π",
       marking: [
         "Uses the same fraction 1/6 on the circumference.",
@@ -1189,9 +1191,9 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why the fraction θ/360 works for area and arc length. Explain why a sector's perimeter is not its arc length.",
+        "Say why the fraction θ/360 works for the area and for the arc length. Say why a sector's perimeter is not just its arc length.",
       modelAnswer:
-        "A sector is the part of the circle swept by an angle θ, so it is θ/360 of the whole circle. That fraction applies to the area πr² and to the circumference 2πr because both are properties of the same whole. The arc is only the curved part of the boundary; the perimeter also includes the two radii from the centre to the ends of the arc, so perimeter = arc + 2r.",
+        "A sector is the part of the circle swept by an angle θ. So it is θ/360 of the whole circle. That fraction applies to the area πr². It also applies to the circumference 2πr. Both are properties of the same whole. The arc is only the curved part of the edge. The perimeter also includes the two radii. They run from the centre to the ends of the arc. So the perimeter is the arc plus 2r.",
       marking: [
         "Explains the sector as the same fraction of the whole circle in both measures.",
         "Names πr² and 2πr as the two wholes the fraction multiplies.",
@@ -1236,9 +1238,9 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
     },
   ],
   summary: [
-    "A sector is θ/360 of the whole circle, so the same fraction applies to area and circumference.",
-    "Sector area is (θ/360) × πr²; arc length is (θ/360) × 2πr.",
-    "The perimeter of a sector is the arc plus the two radii, not the arc alone.",
-    "Check that area is smaller than πr² and arc is shorter than 2πr, and keep square units for area.",
+    "A sector is θ/360 of the whole circle. The same fraction applies to the area and to the circumference.",
+    "Sector area is (θ/360) × πr². Arc length is (θ/360) × 2πr.",
+    "The perimeter of a sector is the arc plus the two radii. It is not the arc alone.",
+    "Check the area against πr² and the arc against 2πr. Keep square units for area.",
   ],
 });

@@ -1,4 +1,4 @@
-# Plain language, twenty-two lessons
+# Plain language, twenty-four lessons, and four thin pages started
 
 Twenty-two authored lessons rewritten for a 12-year-old reading English as a
 second language, in six batches:
@@ -9,6 +9,9 @@ second language, in six batches:
 4. `algebra-expressions`, `coordinates`, `algebra-expand`, `straight-lines`
 5. `completing-square`, `quadratics`, `surds`, `indices-intro`
 6. `linear-equations`, `cells`, `equations-stoich`, `electricity-circuits`
+7. `moles-calcs`, `energy-changes` — the last two full lessons
+8. the first four thin pages: `circle-area-arc`, `bearings`,
+   `proportional-graphs`, `number-bases`
 
 This folder holds each text before and after: `<lesson>-old.md` and
 `<lesson>-new.md`. Figures, notation, worked numbers and every check result are
@@ -40,6 +43,8 @@ unchanged; a script compares those byte for byte, lesson by lesson.
 | cells | 102 → 229 | 72 → 20 | 48 → 15 |
 | equations-stoich | 95 → 181 | 55 → 11 | 43 → 14 |
 | electricity-circuits | 100 → 202 | 68 → 13 | 38 → 15 |
+| moles-calcs | 183 → 314 | 112 → 21 | 33 → 15 |
+| energy-changes | 110 → 219 | 78 → 19 | 49 → 15 |
 
 The sentence count roughly doubles because long sentences were split. No
 teaching sentence is over 15 words. A few counters report more: those runs are
@@ -50,6 +55,31 @@ One sentence stays above the limit in `equations-stoich`: its 27-word a2 model
 answer. That string is also one of the item's accepted answers, and the engine
 marks an answer by comparing the two, so splitting it would change what the item
 accepts. It is left as written and reported here.
+
+## The first four thin pages
+
+The catalogue holds 136 concept pages. Before this pass, 24 had a written plan
+and 112 carried a supplemental plan: real authored teaching, but a generic
+route through it. These four are the first of the 112, in the order the store's
+usage data supports (maths 24 of 40 lesson opens; chemistry 8; biology 8).
+
+| Page | Prose rewritten | Sentence limit met | Plan entry written | Picture the concept needs |
+|---|---|---|---|---|
+| circle-area-arc | yes | yes | no | no — the cards are formulas; a sector picture is missing |
+| bearings | yes | yes | no | partly — a scatter figure, but no north ray |
+| proportional-graphs | yes | yes | no | yes — both models have a scatter figure |
+| number-bases | yes | yes | no | no — a base-2 place-value grid is missing |
+
+So these four are NOT finished lessons. Their teaching and checks are at the
+standard of the 24; their plan entry, their figure where one is missing, and
+their row in the browser walk are not done. The catalogue still records them as
+`supplemental` plans, which is the honest label, and nothing on the page claims
+otherwise. The next step is a plan entry plus a walk row for each, which is a
+separate job from the prose.
+
+Two limit exceptions in this batch, both because the string is also an accepted
+answer: `number-bases` a4 is 21 words, and the earlier `equations-stoich` a2 is
+27 words.
 
 ## The exam words stay, and each one is taught
 
