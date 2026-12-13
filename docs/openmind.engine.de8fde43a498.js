@@ -1,7 +1,7 @@
 /* OpenMind — static build of the engines.
  *
  * GENERATED FILE. Do not edit: run `node scripts/build-static-app.mjs`.
- * Source: 91 modules compiled from lib/ by that script, wired
+ * Source: 92 modules compiled from lib/ by that script, wired
  * into a tiny module registry so one learner journey can run with no server.
  *
  * This file is the SAME engine code the Next server runs. It is here so the
@@ -835,6 +835,8 @@ exports.classroomAction = classroomAction;
 exports.classroomStreamUrl = classroomStreamUrl;
 exports.offlinePackList = offlinePackList;
 exports.offlinePack = offlinePack;
+exports.offlinePackMeta = offlinePackMeta;
+exports.lessonAudioBlob = lessonAudioBlob;
 exports.classMember = classMember;
 exports.classAction = classAction;
 exports.assignments = assignments;
@@ -844,6 +846,7 @@ exports.needAction = needAction;
 exports.rooms = rooms;
 exports.roomAction = roomAction;
 exports.hubStatus = hubStatus;
+exports.recordUsageOpen = recordUsageOpen;
 exports.contentReviews = contentReviews;
 exports.submitContentReview = submitContentReview;
 exports.assessmentCatalog = assessmentCatalog;
@@ -1371,6 +1374,13 @@ function offlinePackList(id, secret) {
 function offlinePack(id, secret, concept) {
     return (0, transport_1.send)("/api/offline-pack", { query: { concept, id, secret: secret ?? undefined } });
 }
+function offlinePackMeta(id, secret, concept) {
+    return (0, transport_1.send)("/api/offline-pack", { query: { meta: "1", concept, id, secret: secret ?? undefined } });
+}
+/** One saved lesson's audio file, fetched through the transport seam. */
+function lessonAudioBlob(path) {
+    return (0, transport_1.fetchAssetBlob)(path);
+}
 /** ONE member's evidence in detail — the "what can this student demonstrate?"
  *  read. The door answers the class's TEACHER only (a member who is not the
  *  teacher is a 403), which is the server's rule, not this call's: a surface
@@ -1407,6 +1417,9 @@ function roomAction(input) {
  *  design: it describes the DEPLOYMENT, never a learner. */
 function hubStatus() {
     return (0, transport_1.send)("/api/hub-status");
+}
+function recordUsageOpen(input) {
+    return (0, transport_1.send)("/api/usage", { method: "POST", body: { ...input } });
 }
 /** Public review records and the questions a reviewer must answer. */
 function contentReviews() {
@@ -1734,6 +1747,7 @@ exports.capabilityFor = capabilityFor;
 exports.buildUrl = buildUrl;
 exports.buildBody = buildBody;
 exports.setApiSender = setApiSender;
+exports.fetchAssetBlob = fetchAssetBlob;
 exports.send = send;
 exports.probe = probe;
 exports.postAnswer = postAnswer;
@@ -1915,6 +1929,15 @@ function setApiSender(next) {
  * Throws `ApiError` for a status the caller did not tolerate. An empty body
  * returns `{}` so callers never have to null-check a 200.
  */
+/** Fetch one same-origin asset as bytes. The lesson download needs the audio
+ *  files themselves, not JSON, but it still goes through the transport seam so
+ *  a server-less build can serve them its own way. */
+async function fetchAssetBlob(path) {
+    const res = await fetch(buildUrl(path, undefined, "none", "GET"), { credentials: "same-origin" });
+    if (!res.ok)
+        throw new ApiError(res.status, "asset_failed", `HTTP ${res.status}`);
+    return res.blob();
+}
 async function send(path, opts = {}) {
     const method = opts.method ?? "GET";
     const policy = opts.capability ?? capabilityFor(path, method);
@@ -10776,6 +10799,7 @@ const en = {
     "home.freeLessons": "Free lessons, no account",
     "home.goDash": "Go to your dashboard",
     "home.teacherCta": "I'm a teacher",
+    "home.classTrial": "Try one lesson with a class",
     "home.h1": "Learn",
     "home.h1em": "anything",
     "home.h1b": ", your way",
@@ -11283,7 +11307,7 @@ const en = {
     "about.contributeTitle": "Contribute",
     "about.privacyTitle": "Privacy",
     "about.licenseTitle": "License",
-    "about.privacyBody": "No emails, no phone numbers, no real names. A handle, an optional country, and learning data that stays yours. Self-host it and the data never leaves your school.",
+    "about.privacyBody": "No emails, no phone numbers, no real names. A handle, an optional country, and learning data that stays yours. Self-host it and the data never leaves your school. We count lesson opens with a random number kept in this browser tab; no cookie, IP address, name or email is stored.",
     "about.genomeTitle": "The Knowledge Genome",
     "about.genomeBody": "Every concept is a node with prerequisites: fractions → algebra → equations → functions → calculus → physics & engineering. The diagnostic maps you onto the graph; the path engine walks it with you. Lessons, questions, translations and misconception patterns are plain data files — the community can grow the genome like Wikipedia grew its articles.",
     "subj.maths": "Mathematics",
@@ -12560,6 +12584,7 @@ const es = {
     "home.freeLessons": "Lecciones gratuitas, sin cuenta",
     "home.goDash": "Ir a tu panel",
     "home.teacherCta": "Soy docente",
+    "home.classTrial": "Probar una lección con una clase",
     "home.h1": "Aprende",
     "home.h1em": "lo que sea",
     "home.h1b": ", a tu manera",
@@ -12951,7 +12976,7 @@ const es = {
     "about.contributeTitle": "Contribuir",
     "about.privacyTitle": "Privacidad",
     "about.licenseTitle": "Licencia",
-    "about.privacyBody": "Sin correos, sin teléfonos, sin nombres reales. Un apodo, un país opcional y datos de aprendizaje que son tuyos. Aloja tú la plataforma y los datos nunca salen de tu escuela.",
+    "about.privacyBody": "Sin correos, sin teléfonos, sin nombres reales. Un apodo, un país opcional y datos de aprendizaje que son tuyos. Aloja tú la plataforma y los datos nunca salen de tu escuela. Contamos las aperturas de lecciones con un número aleatorio que solo se guarda en esta pestaña; no se guarda ninguna cookie, dirección IP, nombre ni correo.",
     "about.genomeTitle": "El Genoma del Conocimiento",
     "about.genomeBody": "Cada concepto es un nodo con prerrequisitos: fracciones → álgebra → ecuaciones → funciones → cálculo → física e ingeniería. El diagnóstico te sitúa en el grafo y el motor de rutas lo recorre contigo. Lecciones, preguntas, traducciones y patrones de ideas erróneas son archivos de datos sencillos: la comunidad puede hacer crecer el genoma como Wikipedia hizo crecer sus artículos.",
     "subj.maths": "Matemáticas",
@@ -14222,6 +14247,7 @@ const fr = {
     "home.freeLessons": "Leçons gratuites, sans compte",
     "home.goDash": "Va à ton tableau de bord",
     "home.teacherCta": "Je suis enseignant·e",
+    "home.classTrial": "Essayer une leçon avec une classe",
     "home.h1": "Apprends",
     "home.h1em": "tout",
     "home.h1b": ", à ta façon",
@@ -14613,7 +14639,7 @@ const fr = {
     "about.contributeTitle": "Contribuer",
     "about.privacyTitle": "Confidentialité",
     "about.licenseTitle": "Licence",
-    "about.privacyBody": "Pas d'e-mails, pas de numéros, pas de vrais noms. Un pseudo, un pays facultatif et des données d'apprentissage qui vous appartiennent. Auto-hébergez-le et les données ne quittent jamais votre école.",
+    "about.privacyBody": "Pas d'e-mails, pas de numéros, pas de vrais noms. Un pseudo, un pays facultatif et des données d'apprentissage qui vous appartiennent. Auto-hébergez-le et les données ne quittent jamais votre école. Nous comptons les ouvertures de leçon avec un nombre aléatoire conservé uniquement dans cet onglet ; aucun cookie, aucune adresse IP, aucun nom ni e-mail n'est enregistré.",
     "about.genomeTitle": "Le Génome du Savoir",
     "about.genomeBody": "Chaque notion est un nœud avec des prérequis : fractions → algèbre → équations → fonctions → calcul → physique et ingénierie. Le diagnostic vous place sur le graphe ; le moteur de parcours l'avance avec vous. Leçons, questions, traductions et schémas d'idées fausses sont de simples fichiers de données — la communauté peut faire croître le génome comme Wikipedia a fait croître ses articles.",
     "subj.maths": "Mathématiques",
@@ -15884,6 +15910,7 @@ const pt = {
     "home.freeLessons": "Aulas gratuitas, sem conta",
     "home.goDash": "Vai ao teu painel",
     "home.teacherCta": "Sou professor",
+    "home.classTrial": "Experimentar uma lição com uma turma",
     "home.h1": "Aprenda",
     "home.h1em": "qualquer coisa",
     "home.h1b": ", do seu jeito",
@@ -16275,7 +16302,7 @@ const pt = {
     "about.contributeTitle": "Contribuir",
     "about.privacyTitle": "Privacidade",
     "about.licenseTitle": "Licença",
-    "about.privacyBody": "Sem e-mails, sem telefones, sem nomes reais. Um apelido, um país opcional e dados de aprendizado que são seus. Hospede você mesmo e os dados nunca saem da sua escola.",
+    "about.privacyBody": "Sem e-mails, sem telefones, sem nomes reais. Um apelido, um país opcional e dados de aprendizado que são seus. Hospede você mesmo e os dados nunca saem da sua escola. Contamos as aberturas de lições com um número aleatório guardado apenas nesta aba; nenhum cookie, endereço IP, nome ou e-mail é guardado.",
     "about.genomeTitle": "O Genoma do Conhecimento",
     "about.genomeBody": "Cada conceito é um nó com pré-requisitos: frações → álgebra → equações → funções → cálculo → física e engenharia. O diagnóstico te situa no grafo; o motor de trilha caminha com você. Lições, perguntas, traduções e padrões de ideias erradas são arquivos de dados simples — a comunidade faz o genoma crescer como a Wikipedia fez seus artigos crescerem.",
     "subj.maths": "Matemática",
@@ -17521,6 +17548,7 @@ const ar = {
     "home.freeLessons": "دروس مجانية، بلا حساب",
     "home.goDash": "اذهب إلى لوحتك",
     "home.teacherCta": "أنا معلم",
+    "home.classTrial": "جرّب درسًا واحدًا مع صف",
     "home.h1": "تعلّم",
     "home.h1em": "أي شيء",
     "home.h1b": "، بطريقتك",
@@ -17912,7 +17940,7 @@ const ar = {
     "about.contributeTitle": "شارك",
     "about.privacyTitle": "الخصوصية",
     "about.licenseTitle": "الترخيص",
-    "about.privacyBody": "لا بريد إلكتروني، لا هواتف، لا أسماء حقيقية. كنية وبلد اختياري وبيانات تعلّم تخصك. شغّله بنفسك وستبقى البيانات داخل مدرستك.",
+    "about.privacyBody": "لا بريد إلكتروني، لا هواتف، لا أسماء حقيقية. كنية وبلد اختياري وبيانات تعلّم تخصك. شغّله بنفسك وستبقى البيانات داخل مدرستك. نعدّ فتح الدروس برقم عشوائي يُحفظ في هذه النافذة فقط؛ لا تُحفظ أي كوكيز أو عنوان IP أو اسم أو بريد.",
     "about.genomeTitle": "جينوم المعرفة",
     "about.genomeBody": "كل مفهوم عقدة له متطلبات سابقة: الكسور → الجبر → المعادلات → الدوال → التفاضل والتكامل → الفيزياء والهندسة. يضعك التشخيص على البيان ويقودك محرّك المسارات فيه. الدروس والأسئلة والترجمات وأنماط المفاهيم الخاطئة ملفات بيانات بسيطة — يمكن للمجتمع أن يُنمّي الجينوم كما نمّت ويكيبيديا مقالاتها.",
     "subj.maths": "الرياضيات",
@@ -19158,6 +19186,7 @@ const sw = {
     "home.freeLessons": "Masomo ya bure, bila akaunti",
     "home.goDash": "Nenda dashibodi yako",
     "home.teacherCta": "Mimi ni mwalimu",
+    "home.classTrial": "Jaribu somo moja na darasa",
     "home.h1": "Jifunze",
     "home.h1em": "kitu chochote",
     "home.h1b": ", kwa njia yako",
@@ -19549,7 +19578,7 @@ const sw = {
     "about.contributeTitle": "Changia",
     "about.privacyTitle": "Faragha",
     "about.licenseTitle": "Leseni",
-    "about.privacyBody": "Hakuna barua pepe, hakuna namba za simu, hakuna majina halisi. Jina la utani, nchi (si lazima) na data ya kujifunza inayokuvua wewe. Ukiihosti mwenyewe, data haondoki shuleni.",
+    "about.privacyBody": "Hakuna barua pepe, hakuna namba za simu, hakuna majina halisi. Jina la utani, nchi (si lazima) na data ya kujifunza inayokuvua wewe. Ukiihosti mwenyewe, data haondoki shuleni. Tunahesabu kufunguliwa kwa masomo kwa nambari nasibu inayohifadhiwa kwenye kichupo hiki tu; hakuna kidakuzi, anwani ya IP, jina au barua pepe inayohifadhiwa.",
     "about.genomeTitle": "Jeni ya Maarifa",
     "about.genomeBody": "Kila dhana ni nondo yenye mahitaji ya awali: vipande → aljebra → milinganyo → kazi → kalkulus → fizia na uhandisi. Utambuzi unakuweka kwenye ramani na injini ya njia inakuongoza. Masomo, maswali, tafsiri na mawazo potofu ni faili rahisi za data — jamii inaweza kulijenga jeni kama Wikipedia ilivyojenga makala zake.",
     "subj.maths": "Hisabati",
@@ -20795,6 +20824,7 @@ const hi = {
     "home.freeLessons": "मुफ़्त पाठ, बिना खाते के",
     "home.goDash": "अपने डैशबोर्ड पर जाएँ",
     "home.teacherCta": "मैं शिक्षक हूँ",
+    "home.classTrial": "एक कक्षा के साथ एक पाठ आज़माएँ",
     "home.h1": "अपने तरीके से",
     "home.h1em": "कुछ भी",
     "home.h1b": " सीखें",
@@ -21186,7 +21216,7 @@ const hi = {
     "about.contributeTitle": "योगदान दें",
     "about.privacyTitle": "गोपनीयता",
     "about.licenseTitle": "लाइसेंस",
-    "about.privacyBody": "कोई ईमेल नहीं, कोई फ़ोन नंबर नहीं, कोई असली नाम नहीं। एक उपनाम, वैकल्पिक देश, और आपका अपना सीखने का डेटा। खुद होस्ट करें तो डेटा कभी स्कूल से बाहर नहीं जाता।",
+    "about.privacyBody": "कोई ईमेल नहीं, कोई फ़ोन नंबर नहीं, कोई असली नाम नहीं। एक उपनाम, वैकल्पिक देश, और आपका अपना सीखने का डेटा। खुद होस्ट करें तो डेटा कभी स्कूल से बाहर नहीं जाता। हम पाठ खुलने की गिनती एक यादृच्छिक संख्या से करते हैं जो केवल इसी टैब में रहती है; कोई कुकी, आईपी पता, नाम या ईमेल संग्रहीत नहीं होता।",
     "about.genomeTitle": "ज्ञान जीनोम",
     "about.genomeBody": "हर अवधारणा एक गाँठ है जिसकी पूर्व-शर्तें हैं: भिन्न → बीजगणित → समीकरण → फलन → कलन → भौतिकी और इंजीनियरिंग। निदान आपको ग्राफ़ पर रखता है और पथ-इंजन आपके साथ चलता है। पाठ, प्रश्न, अनुवाद और गलत धारणाओं के पैटर्न सादी डेटा फ़ाइलें हैं — समुदाय जीनोम को वैसे बढ़ा सकता है जैसे विकिपीडिया अपने लेख बढ़ाता गया।",
     "subj.maths": "गणित",
@@ -22433,6 +22463,7 @@ const id = {
     "home.freeLessons": "Pelajaran gratis, tanpa akun",
     "home.goDash": "Buka dasbormu",
     "home.teacherCta": "Saya guru",
+    "home.classTrial": "Coba satu pelajaran dengan kelas",
     "home.h1": "Belajar",
     "home.h1em": "apa saja",
     "home.h1b": ", dengan caramu",
@@ -22824,7 +22855,7 @@ const id = {
     "about.contributeTitle": "Berkontribusi",
     "about.privacyTitle": "Privasi",
     "about.licenseTitle": "Lisensi",
-    "about.privacyBody": "Tanpa email, tanpa nomor telepon, tanpa nama asli. Satu nama panggilan, negara opsional, dan data belajar yang milik Anda. Jalankan sendiri, dan data tidak pernah keluar dari sekolah Anda.",
+    "about.privacyBody": "Tanpa email, tanpa nomor telepon, tanpa nama asli. Satu nama panggilan, negara opsional, dan data belajar yang milik Anda. Jalankan sendiri, dan data tidak pernah keluar dari sekolah Anda. Kami menghitung pembukaan pelajaran dengan nomor acak yang hanya disimpan di tab ini; tidak ada cookie, alamat IP, nama, atau email yang disimpan.",
     "about.genomeTitle": "Genom Pengetahuan",
     "about.genomeBody": "Setiap konsep adalah simpul dengan prasyarat: pecahan → aljabar → persamaan → fungsi → kalkulus → fisika dan teknik. Diagnostik menempatkan Anda di graf, dan mesin jalur berjalan bersama Anda. Pelajaran, soal, terjemahan, dan pola miskonsepsi adalah berkas data sederhana — komunitas dapat menumbuhkan genom seperti Wikipedia menumbuhkan artikelnya.",
     "subj.maths": "Matematika",
@@ -24070,6 +24101,7 @@ const tl = {
     "home.freeLessons": "Libreng mga aralin, walang account",
     "home.goDash": "Punta sa dashboard mo",
     "home.teacherCta": "Guro ako",
+    "home.classTrial": "Subukan ang isang aralin sa isang klase",
     "home.h1": "Matuto ng",
     "home.h1em": "kahit ano",
     "home.h1b": ", sa paraan mo",
@@ -24461,7 +24493,7 @@ const tl = {
     "about.contributeTitle": "Mag-ambag",
     "about.privacyTitle": "Privacy",
     "about.licenseTitle": "Lisensya",
-    "about.privacyBody": "Walang email, walang numero, walang tunay na pangalan. Isang palayaw, opsyonal na bansa, at data ng pag-aaral na sa iyo. I-host mo mismo, at hindi aalis ang data sa paaralan mo.",
+    "about.privacyBody": "Walang email, walang numero, walang tunay na pangalan. Isang palayaw, opsyonal na bansa, at data ng pag-aaral na sa iyo. I-host mo mismo, at hindi aalis ang data sa paaralan mo. Binibilang namin ang pagbukas ng aralin gamit ang random na numero na nasa tab na ito lamang; walang cookie, IP address, pangalan, o email na itinago.",
     "about.genomeTitle": "Ang Knowledge Genome",
     "about.genomeBody": "Bawat konsepto ay node na may prerequisites: fraksiyon → alhebra → ekwasyon → function → kalkulus → pisika at inhinyerya. Inilalagay ka ng diagnostic sa graph at kasama mong naglalakad ang path engine. Ang mga aralin, tanong, salin, at padron ng maling pagkaunawa ay simpleng data file — lumalaki ang genome tulad ng paglaki ng Wikipedia.",
     "subj.maths": "Matematika",
@@ -25733,6 +25765,7 @@ const de = {
     "home.freeLessons": "Kostenlose Lektionen, ohne Konto",
     "home.goDash": "Zu deinem Dashboard",
     "home.teacherCta": "Ich bin Lehrkraft",
+    "home.classTrial": "ایک کلاس کے ساتھ ایک سبق آزمائیں",
     "home.h1": "Lerne",
     "home.h1em": "alles",
     "home.h1b": ", auf deine Art",
@@ -26183,7 +26216,7 @@ const de = {
     "about.contributeTitle": "Mitwirken",
     "about.privacyTitle": "Privatsphäre",
     "about.licenseTitle": "Lizenz",
-    "about.privacyBody": "Keine E-Mails, keine Telefonnummern, keine echten Namen. Ein Spitzname, ein optionales Land und Lerndaten, die dir gehören. Selbst hosten — dann verlässt die Daten deine Schule nie.",
+    "about.privacyBody": "Keine E-Mails, keine Telefonnummern, keine echten Namen. Ein Spitzname, ein optionales Land und Lerndaten, die dir gehören. Selbst hosten — dann verlässt die Daten deine Schule nie. Wir zählen das Öffnen von Lektionen mit einer Zufallszahl, die nur in diesem Tab gespeichert wird; keine Cookies, IP-Adresse, kein Name und keine E-Mail werden gespeichert.",
     "about.genomeTitle": "Das Knowledge Genome",
     "about.genomeBody": "Jedes Konzept ist ein Knoten mit Voraussetzungen: Brüche → Algebra → Gleichungen → Funktionen → Analysis → Physik & Ingenieurwesen. Die Diagnostik verortet dich im Graphen; die Pfad-Engine geht ihn mit dir. Lektionen, Fragen, Übersetzungen und Missverständnismuster sind einfache Datendateien — die Community kann das Genome wachsen lassen, wie Wikipedia ihre Artikel wachsen ließ.",
     "subj.maths": "Mathematik",
@@ -27429,6 +27462,7 @@ const ja = {
     "home.freeLessons": "無料レッスン、アカウント不要",
     "home.goDash": "ダッシュボードへ",
     "home.teacherCta": "先生です",
+    "home.classTrial": "یک درس را با یک کلاس امتحان کنید",
     "home.h1": "自分のやり方で",
     "home.h1em": "何でも",
     "home.h1b": "学ぶ",
@@ -27879,7 +27913,7 @@ const ja = {
     "about.contributeTitle": "貢献",
     "about.privacyTitle": "プライバシー",
     "about.licenseTitle": "ライセンス",
-    "about.privacyBody": "メールも電話番号も実名もありません。ニックネームと、任意の国、そしてあなたのもののままの学習データ。セルフホストすれば、データは学校の外に出ません。",
+    "about.privacyBody": "メールも電話番号も実名もありません。ニックネームと、任意の国、そしてあなたのもののままの学習データ。セルフホストすれば、データは学校の外に出ません。レッスンの開封は、このタブだけに保存する乱数で数えます。Cookie、IPアドレス、名前、メールアドレスは保存しません。",
     "about.genomeTitle": "ナレッジゲノム",
     "about.genomeBody": "すべての概念は前提つきのノード：分数 → 代数 → 方程式 → 関数 → 微積分 → 物理と工学。診断がグラフ上のあなたの位置を見つけ、パスエンジンが一緒に歩きます。レッスン、問題、翻訳、誤解パターンはすべてプレーンなデータファイル — コミュニティは、ウィキペディアが記事を育てたようにゲノムを育てられます。",
     "subj.maths": "数学",
@@ -29125,6 +29159,7 @@ const zh = {
     "home.freeLessons": "免费课程，无需账户",
     "home.goDash": "前往你的仪表盘",
     "home.teacherCta": "我是老师",
+    "home.classTrial": "Eine Lektion mit einer Klasse testen",
     "home.h1": "用自己的方式",
     "home.h1em": "什么都能",
     "home.h1b": "学",
@@ -29455,7 +29490,7 @@ const zh = {
     "about.license": "MIT 许可。分叉它、翻译它、在学校的服务器上运行它，把你们教育部门的名字放在部署上。",
     "about.contribute": "参与贡献：课程、问题、翻译和误解模式都是普通数据文件——你的第一个 pull request 就能教会一个人阅读。",
     "about.contributeTitle": "参与贡献", "about.privacyTitle": "隐私", "about.licenseTitle": "许可",
-    "about.privacyBody": "不用邮箱、不用手机号、不用真名。一个昵称、一个可选的国家，以及属于你自己的学习数据。自己部署，数据就永远不会离开你的学校。",
+    "about.privacyBody": "不用邮箱、不用手机号、不用真名。一个昵称、一个可选的国家，以及属于你自己的学习数据。自己部署，数据就永远不会离开你的学校。我们用只保存在此标签页的随机数统计课程打开次数；不保存 Cookie、IP 地址、姓名或邮箱。",
     "about.genomeTitle": "知识图谱",
     "about.genomeBody": "每个概念都是一个带前置知识的节点：分数 → 代数 → 方程 → 函数 → 微积分 → 物理与工程。诊断把你定位到图上；路径引擎陪你走完全程。课程、问题、翻译和误解模式都是普通数据文件——社区可以像维基百科长出条目那样培育图谱。",
     "about.chapters": "分部：5 名学生 + 1 位导师 + 一部手机。开一个分部，OpenMind 提供课程、工具和网络。",
@@ -30731,6 +30766,7 @@ const fa = {
     "home.freeLessons": "درس‌های رایگان، بدون حساب",
     "home.goDash": "به داشبوردت برو",
     "home.teacherCta": "من معلم هستم",
+    "home.classTrial": "1つのクラスで1つのレッスンを試す",
     "home.h1": "با روش خودت",
     "home.h1em": "هر چیزی",
     "home.h1b": " را یاد بگیر",
@@ -31061,7 +31097,7 @@ const fa = {
     "about.license": "مجوز MIT. منشعبش کن، ترجمه‌اش کن، روی سرور مدرسه اجرایش کن، نام وزارت خودت را روی استقرار بگذار.",
     "about.contribute": "مشارکت کن: درس‌ها، پرسش‌ها، ترجمه‌ها و الگوهای سوءبرداشت همه فایل دادهٔ ساده‌اند — نخستین پول‌ریکوئست تو می‌تواند به کسی خواندن بیاموزد.",
     "about.contributeTitle": "مشارکت", "about.privacyTitle": "حریم خصوصی", "about.licenseTitle": "مجوز",
-    "about.privacyBody": "نه ایمیل، نه شماره تلفن، نه نام واقعی. یک نام مستعار، یک کشور اختیاری، و دادهٔ یادگیری که مال خودت است. خودت میزبانی کن تا داده هرگز مدرسه‌ات را ترک نکند.",
+    "about.privacyBody": "نه ایمیل، نه شماره تلفن، نه نام واقعی. یک نام مستعار، یک کشور اختیاری، و دادهٔ یادگیری که مال خودت است. خودت میزبانی کن تا داده هرگز مدرسه‌ات را ترک نکند. ما باز شدن درس‌ها را با شماره‌ای تصادفی که فقط در همین زبانه می‌ماند می‌شماریم؛ هیچ کوکی، نشانی IP، نام یا ایمیلی ذخیره نمی‌شود.",
     "about.genomeTitle": "ژنوم دانش",
     "about.genomeBody": "هر مفهوم گره‌ای با پیش‌نیازهاست: کسرها → جبر → معادلات → توابع → حسابان → فیزیک و مهندسی. سنجش تو را روی گراف جای‌گذاری می‌کند؛ موتور مسیر همراهت قدم‌به‌قدم راه می‌رود. درس‌ها، پرسش‌ها، ترجمه‌ها و الگوهای سوءبرداشت فایل‌های دادهٔ ساده‌اند — جامعه می‌تواند ژنوم را همان‌طور که ویکی‌پدیا مقاله‌هایش را رشد داد برویاند.",
     "about.chapters": "شعبه‌ها: ۵ دانش‌آموز + ۱ مربی + یک گوشی. یکی را راه بینداز؛ OpenMind برنامهٔ درسی، ابزارها و شبکه را می‌دهد.",
@@ -32337,6 +32373,7 @@ const ur = {
     "home.freeLessons": "مفت اسباق، بغیر اکاؤنٹ",
     "home.goDash": "اپنے ڈیش بورڈ پر جائیں",
     "home.teacherCta": "میں استاد ہوں",
+    "home.classTrial": "用一个班试一节课",
     "home.h1": "اپنے انداز میں",
     "home.h1em": "کچھ بھی",
     "home.h1b": " سیکھیں",
@@ -32667,7 +32704,7 @@ const ur = {
     "about.license": "MIT لائسنس۔ اسے فورک کریں، ترجمہ کریں، اسکول کے سرور پر چلائیں، اپنے وزارتِ تعلیم کا نام اس پر رکھیں۔",
     "about.contribute": "حصہ ڈالیں: سبق، سوالات، ترجمے اور غالب فہمی کے نمونے سادہ ڈیٹا فائلیں ہیں — آپ کی پہلی پُل ریکوئست کسی کو پڑھنا سکھا سکتی ہے۔",
     "about.contributeTitle": "حصہ داری", "about.privacyTitle": "رازداری", "about.licenseTitle": "لائسنس",
-    "about.privacyBody": "نہ ای میل، نہ فون نمبر، نہ اصل نام۔ ایک نام، ایک اختیاری ملک، اور سیکھنے کا وہ ڈیٹا جو صرف آپ کا ہے۔ خود میزبان بنائیں تو ڈیٹا کبھی اسکول سے باہر نہیں جاتا۔",
+    "about.privacyBody": "نہ ای میل، نہ فون نمبر، نہ اصل نام۔ ایک نام، ایک اختیاری ملک، اور سیکھنے کا وہ ڈیٹا جو صرف آپ کا ہے۔ خود میزبان بنائیں تو ڈیٹا کبھی اسکول سے باہر نہیں جاتا۔ ہم سبق کھلنے کی گنتی صرف اسی ٹیب میں رکھے گئے بےترتیب نمبر سے کرتے ہیں؛ کوئی کوکی، آئی پی پتہ، نام یا ای میل محفوظ نہیں ہوتا۔",
     "about.genomeTitle": "علم کا جینوم",
     "about.genomeBody": "ہر تصور پیش‌شرط والا ایک گرہ ہے: کسریں → الجبرا → مساوات → فنکشن → کیلکولس → فزکس اور انجینئرنگ۔ جانچ آپ کو گراف پر رکھتی ہے؛ راستہ انجن آپ کے ساتھ چلتا ہے۔ سبق، سوالات، ترجمے اور غالب فہمی کے نمونے سادہ ڈیٹا فائلیں ہیں — برادری جینوم کو ویکیپیڈیا کے مضامین کی طرح بڑھا سکتی ہے۔",
     "about.chapters": "شعبے: ۵ طالب علم + ۱ رہنما + ایک فون۔ ایک کھولیں؛ OpenMind نصاب، اوزار اور نیٹ ورک دیتا ہے۔",
@@ -33970,6 +34007,7 @@ exports.bn = {
     "home.freeLessons": "বিনামূল্যে পাঠ, অ্যাকাউন্ট ছাড়াই",
     "home.goDash": "আপনার ড্যাশবোর্ডে যান",
     "home.teacherCta": "আমি শিক্ষক",
+    "home.classTrial": "একটি ক্লাসে একটি পাঠ চেষ্টা করুন",
     "home.h1": "নিজের মতো করে",
     "home.h1em": "যেকোনো কিছু",
     "home.h1b": " শিখুন",
@@ -34384,7 +34422,7 @@ exports.bn = {
     "about.contributeTitle": "অবদান রাখুন",
     "about.privacyTitle": "গোপনীয়তা",
     "about.licenseTitle": "লাইসেন্স",
-    "about.privacyBody": "ইমেল নেই, ফোন নম্বর নেই, আসল নাম নেই। একটি হ্যান্ডেল, ঐচ্ছিক দেশ, আর আপনার নিজের থাকা শেখার তথ্য। নিজেই হোস্ট করলে তথ্য কখনো আপনার স্কুল ছেড়ে যায় না।",
+    "about.privacyBody": "ইমেল নেই, ফোন নম্বর নেই, আসল নাম নেই। একটি হ্যান্ডেল, ঐচ্ছিক দেশ, আর আপনার নিজের থাকা শেখার তথ্য। নিজেই হোস্ট করলে তথ্য কখনো আপনার স্কুল ছেড়ে যায় না। আমরা শুধু এই ট্যাবে রাখা একটি এলোমেলো সংখ্যা দিয়ে পাঠ খোলার সংখ্যা গণনা করি; কোনো কুকি, আইপি ঠিকানা, নাম বা ইমেল সংরক্ষণ করা হয় না।",
     "about.genomeTitle": "নলেজ জিনোম",
     "about.genomeBody": "প্রতিটি ধারণা পূর্বশর্তসহ একটি নোড: ভগ্নাংশ → বীজগণিত → সমীকরণ → ফাংশন → ক্যালকুলাস → পদার্থবিজ্ঞান ও প্রকৌশল। রোগনির্ণয় আপনাকে গ্রাফে বসায়; পথ-ইঞ্জিন আপনার সঙ্গে হাঁটে। পাঠ, প্রশ্ন, অনুবাদ ও ভুল-ধারণার নমুনা সবই সাধারণ ডেটা ফাইল — কমিউনিটি উইকিপিডিয়ার মতো জিনোম বাড়াতে পারে।",
     "common.subject": "বিষয়",
@@ -36555,6 +36593,647 @@ function clearLessonAttempts(learnerId) {
     catch {
         // Nothing to clear, or storage is unavailable.
     }
+}
+
+});
+__def("lesson-figure.js", function (module, exports, require) {
+"use strict";
+// ─────────────────────────────────────────────────────────────────────────────
+// A LESSON'S OWN DRAWINGS, COMPUTED FROM THE NUMBERS THEY TEACH.
+//
+// The authored lesson renderer used to carry only text: a Venn diagram was a
+// sentence listing four counts, and a tree was a line of fractions. That is a
+// description of a picture, not the picture. A learner who needs to see the
+// overlap counted once, or the second branch change because the first counter
+// was not replaced, was being asked to build the drawing in their head.
+//
+// These kinds are deliberately SEPARATE from lib/types.ts#FigureSpec. A
+// question figure must never give away its answer (`question-figure` is
+// aria-hidden and captioned from the spec); a lesson figure is teaching, so its
+// caption is authored prose and it may state the counts. Sharing a union would
+// let a lesson drawing leak into a question, which is the one place a figure
+// must not answer the question it illustrates.
+//
+// Geometry lives here, pure and testable. The renderer maps these numbers to
+// SVG; it does not decide where a region goes or what a path is worth.
+// ─────────────────────────────────────────────────────────────────────────────
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.RTRI_H = exports.RTRI_W = exports.VLINE_H = exports.VLINE_W = exports.SCATTER_H = exports.SCATTER_W = exports.NUMBER_LINE_H = exports.NUMBER_LINE_W = exports.BAR_H = exports.BAR_W = exports.TREE_H = exports.TREE_W = exports.VENN_CY = exports.VENN_R = exports.VENN_H = exports.VENN_W = exports.RAY_REACH = exports.RAY_SIDE = exports.LESSON_FIGURE_KINDS = exports.rectangleLayout = void 0;
+exports.gridLayout = gridLayout;
+exports.rayLayout = rayLayout;
+exports.lessonPieLayout = lessonPieLayout;
+exports.vennLayout = vennLayout;
+exports.treeLayout = treeLayout;
+exports.barLayout = barLayout;
+exports.numberLineLayout = numberLineLayout;
+exports.scatterLayout = scatterLayout;
+exports.verticalLineLayout = verticalLineLayout;
+exports.rightTriangleLessonLayout = rightTriangleLessonLayout;
+const figures_1 = require("./figures");
+Object.defineProperty(exports, "rectangleLayout", { enumerable: true, get: function () { return figures_1.rectangleLayout; } });
+exports.LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter", "number-line", "rectangle", "vertical-line", "right-triangle", "pie", "ray", "grid"];
+function gridLayout(spec) {
+    const base = Math.max(2, Math.round(Number(spec.base) || 10));
+    const digits = (spec.digits ?? []).map((d) => Math.round(Number(d) || 0));
+    const cell = 56;
+    const gap = 6;
+    const pad = 12;
+    const columns = digits.map((digit, i) => {
+        const place = base ** (digits.length - 1 - i);
+        return {
+            digit,
+            place,
+            contribution: digit * place,
+            x: pad + i * (cell + gap),
+            w: cell,
+        };
+    });
+    return {
+        width: pad * 2 + Math.max(1, digits.length) * cell + Math.max(0, digits.length - 1) * gap,
+        height: 116,
+        base,
+        columns,
+        numeral: digits.join(""),
+        expanded: columns.map((c) => String(c.contribution)).join(" + "),
+        total: columns.reduce((n, c) => n + c.contribution, 0),
+    };
+}
+exports.RAY_SIDE = 240;
+exports.RAY_REACH = 0.78;
+function rayLayout(spec) {
+    const cx = exports.RAY_SIDE / 2;
+    const cy = exports.RAY_SIDE / 2;
+    const reach = exports.RAY_SIDE * exports.RAY_REACH;
+    const norm = (d) => ((Number(d) % 360) + 360) % 360;
+    const bearing = norm(spec.bearing);
+    const point = (deg, r) => [
+        cx + r * Math.sin((deg * Math.PI) / 180),
+        cy - r * Math.cos((deg * Math.PI) / 180),
+    ];
+    const arcRadius = exports.RAY_SIDE * 0.3;
+    return {
+        width: exports.RAY_SIDE,
+        height: exports.RAY_SIDE,
+        cx,
+        cy,
+        north: [cx, cy - reach],
+        leg: point(bearing, reach),
+        ...(spec.backBearing == null ? {} : { back: point(norm(spec.backBearing), reach) }),
+        arc: {
+            radius: arcRadius,
+            from: [cx, cy - arcRadius],
+            to: point(bearing, arcRadius),
+            largeArc: bearing > 180,
+        },
+        bearingText: `${String(Math.round(bearing)).padStart(3, "0")}°`,
+    };
+}
+/** The one owner of a pie's geometry, for lessons and questions alike. */
+function lessonPieLayout(spec) {
+    return (0, figures_1.pieLayout)({ ...spec, kind: "pie" });
+}
+// ── Venn ────────────────────────────────────────────────────────────────────
+exports.VENN_W = 360;
+exports.VENN_H = 220;
+exports.VENN_R = 84;
+exports.VENN_CY = 108;
+const VENN_AX = 132;
+const VENN_BX = 228;
+const countOf = (value) => {
+    const n = Math.round(Number(value));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+};
+function vennLayout(spec) {
+    const onlyA = countOf(spec.onlyA);
+    const onlyB = countOf(spec.onlyB);
+    const both = countOf(spec.both);
+    const neither = countOf(spec.neither);
+    const union = onlyA + onlyB + both;
+    return {
+        width: exports.VENN_W,
+        height: exports.VENN_H,
+        circles: [
+            {
+                key: "A", cx: VENN_AX, cy: exports.VENN_CY, r: exports.VENN_R,
+                label: spec.labelA, labelX: VENN_AX - 56, labelY: 30,
+            },
+            {
+                key: "B", cx: VENN_BX, cy: exports.VENN_CY, r: exports.VENN_R,
+                label: spec.labelB, labelX: VENN_BX + 56, labelY: 30,
+            },
+        ],
+        regions: [
+            { key: "onlyA", x: VENN_AX - 48, y: exports.VENN_CY, count: onlyA },
+            { key: "onlyB", x: VENN_BX + 48, y: exports.VENN_CY, count: onlyB },
+            { key: "both", x: (VENN_AX + VENN_BX) / 2, y: exports.VENN_CY, count: both },
+            { key: "neither", x: exports.VENN_W - 34, y: exports.VENN_H - 18, count: neither },
+        ],
+        onlyA, onlyB, both, neither, union, total: union + neither,
+    };
+}
+// ── tree ────────────────────────────────────────────────────────────────────
+// WIDE ENOUGH FOR A LEAF LABEL AT THE PHONE'S TYPE SIZE. A path label is
+// left-anchored at the leaf (x = 332) and reads `Blue 6/20`; at the narrow
+// screen's 26-unit type it ends near x = 452, which the old 440-unit frame cut.
+// The extra 30 units are drawing margin, not a bigger diagram: the tree still
+// scales to the card, and the label is inside the frame it is measured against.
+exports.TREE_W = 470;
+exports.TREE_H = 270;
+const TREE_ROOT_X = 24;
+const TREE_FIRST_X = 178;
+const TREE_LEAF_X = 332;
+const TREE_TOP = 38;
+const TREE_BOTTOM = 232;
+function probabilityText(probability, display) {
+    if (display && display.trim())
+        return display.trim();
+    const percent = probability * 100;
+    return `${Math.round(percent * 10) / 10}%`;
+}
+function treeLayout(spec) {
+    const totalLeaves = Math.max(1, spec.first.reduce((n, branch) => n + branch.second.length, 0));
+    const leafGap = totalLeaves > 1 ? (TREE_BOTTOM - TREE_TOP) / (totalLeaves - 1) : 0;
+    const rootY = (TREE_TOP + TREE_BOTTOM) / 2;
+    const paths = [];
+    const leavesByFirst = [];
+    let leafIndex = 0;
+    for (const branch of spec.first) {
+        const leaves = [];
+        for (const next of branch.second) {
+            const y = totalLeaves === 1 ? rootY : TREE_TOP + leafIndex * leafGap;
+            const probability = branch.probability * next.probability;
+            paths.push({
+                first: branch.label,
+                second: next.label,
+                probability,
+                label: `${next.label} ${probabilityText(probability, next.pathDisplay)}`,
+                leafX: TREE_LEAF_X,
+                leafY: y,
+            });
+            leaves.push({ x: TREE_LEAF_X, y });
+            leafIndex += 1;
+        }
+        leavesByFirst.push(leaves);
+    }
+    const firstNodes = spec.first.map((branch, index) => {
+        const leaves = leavesByFirst[index] ?? [];
+        const y = leaves.length > 0
+            ? (leaves[0].y + leaves[leaves.length - 1].y) / 2
+            : totalLeaves === 1 ? rootY : TREE_TOP + (index + 0.5) * ((TREE_BOTTOM - TREE_TOP) / Math.max(1, spec.first.length));
+        return {
+            x: TREE_FIRST_X,
+            y,
+            label: `${branch.label} ${probabilityText(branch.probability, branch.display)}`,
+            probability: branch.probability,
+        };
+    });
+    const edges = [];
+    spec.first.forEach((branch, index) => {
+        const first = firstNodes[index];
+        edges.push({
+            fromX: TREE_ROOT_X, fromY: rootY, toX: first.x, toY: first.y,
+            label: probabilityText(branch.probability, branch.display),
+        });
+        branch.second.forEach((next, secondIndex) => {
+            const leaf = leavesByFirst[index]?.[secondIndex];
+            if (!leaf)
+                return;
+            edges.push({
+                fromX: first.x, fromY: first.y, toX: leaf.x, toY: leaf.y,
+                label: probabilityText(next.probability, next.display),
+            });
+        });
+    });
+    return {
+        width: exports.TREE_W,
+        height: exports.TREE_H,
+        rootX: TREE_ROOT_X,
+        rootY,
+        firstNodes,
+        edges,
+        paths,
+        totalProbability: paths.reduce((total, path) => total + path.probability, 0),
+    };
+}
+// ── bar ─────────────────────────────────────────────────────────────────────
+//
+// A part-whole bar is the reusable representation behind ratio, proportion and
+// percentage work. The widths are computed from the units, so the drawing can
+// never say 3:2 while occupying three boxes and two boxes of a seven-box whole.
+exports.BAR_W = 420;
+exports.BAR_H = 118;
+const BAR_PAD = 22;
+const BAR_TOP = 44;
+const BAR_THICKNESS = 38;
+/** One bar plus its total label, with breathing room before the next one. */
+const BAR_ROW_STEP = 94;
+function barLayout(spec) {
+    const width = exports.BAR_W - BAR_PAD * 2;
+    // A row is one whole bar. `parts` is the single-row spelling every existing
+    // lesson uses; `rows` is the comparison spelling. Normalising here means the
+    // renderer and the checks have one shape to read, and a one-row spec cannot
+    // take a different path from a two-row one.
+    const specs = spec.rows && spec.rows.length > 0
+        ? spec.rows
+        : [{ parts: spec.parts ?? [], totalLabel: spec.totalLabel }];
+    const rows = specs.map((row, index) => {
+        const parts = row.parts
+            .map((part) => ({
+            label: part.label,
+            units: Math.max(0, Math.round(Number(part.units))),
+            shade: part.shade === true,
+        }))
+            .filter((part) => part.units > 0);
+        const total = parts.reduce((sum, part) => sum + part.units, 0);
+        const y = BAR_TOP + index * BAR_ROW_STEP;
+        const bar = { x: BAR_PAD, y, w: width, h: BAR_THICKNESS };
+        let cursor = 0;
+        const placed = total === 0
+            ? []
+            : parts.map((part) => {
+                const x = BAR_PAD + (cursor / total) * width;
+                const partWidth = (part.units / total) * width;
+                cursor += part.units;
+                return { ...part, x, width: partWidth, labelX: x + partWidth / 2 };
+            });
+        const ticks = total <= 1
+            ? []
+            : Array.from({ length: total - 1 }, (_, cut) => BAR_PAD + ((cut + 1) / total) * width);
+        return {
+            bar,
+            total,
+            parts: placed,
+            ticks,
+            totalLabel: row.totalLabel?.trim() || `${total} equal parts`,
+            totalY: y + BAR_THICKNESS + 20,
+        };
+    });
+    const first = rows[0] ?? {
+        bar: { x: BAR_PAD, y: BAR_TOP, w: width, h: BAR_THICKNESS },
+        total: 0,
+        parts: [],
+        ticks: [],
+        totalLabel: "",
+        totalY: BAR_TOP + BAR_THICKNESS + 20,
+    };
+    return {
+        width: exports.BAR_W,
+        height: Math.max(exports.BAR_H, (rows.at(-1)?.totalY ?? exports.BAR_H) + 10),
+        bar: first.bar,
+        total: first.total,
+        parts: first.parts,
+        ticks: first.ticks,
+        totalLabel: first.totalLabel,
+        rows,
+    };
+}
+// ── number line ─────────────────────────────────────────────────────────────
+//
+// A number line is a scale, so every position must come from a value and the
+// same `xOf` must place the ticks, the marks and the arrow. A hand-placed dot
+// could agree with the text today and drift from it after an edit; this layout
+// cannot.
+exports.NUMBER_LINE_W = 440;
+exports.NUMBER_LINE_H = 154;
+// WIDE ENOUGH FOR THE LARGEST TICK AT THE PHONE'S TYPE SIZE. A number line's
+// extreme ticks are centred on the axis ends, and the narrow-screen rule sets
+// SVG type to 26 units: `3,000` is then about 75 units wide, so a 30-unit pad
+// put half of it outside the viewBox. The frame is the drawing's edge, and a
+// tick clipped by it is a number the learner cannot finish reading.
+const NUMBER_LINE_PAD = 46;
+const NUMBER_LINE_AXIS_Y = 96;
+const NUMBER_LINE_JUMP_Y = 48;
+/** A tick's own value, without locale punctuation: an author supplies a label
+ *  when the lesson spells a number in its language (3.040 / 3 040). */
+function numberLineText(value) {
+    if (Math.abs(value) < 1e-10)
+        return "0";
+    return String(Number(value.toFixed(6)));
+}
+function numberLineTicks(spec) {
+    if (spec.ticks && spec.ticks.length > 0)
+        return [...spec.ticks].sort((a, b) => a.value - b.value);
+    return axisTicks(spec.min, spec.max, 8).map((value) => ({ value }));
+}
+function numberLineLayout(spec) {
+    const { min, max } = spec;
+    if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) {
+        throw new Error("number-line figure needs a finite, increasing domain");
+    }
+    const width = exports.NUMBER_LINE_W;
+    const xOf = (value) => NUMBER_LINE_PAD + ((value - min) / (max - min)) * (width - NUMBER_LINE_PAD * 2);
+    const inRange = (value) => Number.isFinite(value) && value >= min - 1e-9 && value <= max + 1e-9;
+    const ticks = numberLineTicks(spec).map((entry, index) => {
+        if (!inRange(entry.value))
+            throw new Error(`number-line tick ${index} lies outside the declared domain`);
+        const x = xOf(entry.value);
+        return {
+            value: entry.value,
+            label: entry.label?.trim() || numberLineText(entry.value),
+            x,
+            tickY: NUMBER_LINE_AXIS_Y + 5,
+            labelY: NUMBER_LINE_AXIS_Y + 22,
+        };
+    });
+    const marks = (spec.marks ?? []).map((mark, index) => {
+        if (!inRange(mark.value))
+            throw new Error(`number-line mark ${index} lies outside the declared domain`);
+        return {
+            value: mark.value,
+            label: mark.label?.trim() || numberLineText(mark.value),
+            tone: mark.tone ?? "accent",
+            x: xOf(mark.value),
+            y: NUMBER_LINE_AXIS_Y,
+            labelY: NUMBER_LINE_AXIS_Y - 16,
+        };
+    });
+    let jump = null;
+    if (spec.jump) {
+        const { from, to } = spec.jump;
+        if (!inRange(from) || !inRange(to))
+            throw new Error("number-line jump lies outside the declared domain");
+        if (Math.abs(to - from) < 1e-12)
+            throw new Error("number-line jump must move between two different values");
+        const x1 = xOf(from);
+        const x2 = xOf(to);
+        jump = {
+            x1,
+            y1: NUMBER_LINE_JUMP_Y,
+            x2,
+            y2: NUMBER_LINE_JUMP_Y,
+            label: spec.jump.label?.trim() || `${to > from ? "+" : "−"}${numberLineText(Math.abs(to - from))}`,
+            labelX: (x1 + x2) / 2,
+            labelY: NUMBER_LINE_JUMP_Y - 12,
+        };
+    }
+    return {
+        width,
+        height: exports.NUMBER_LINE_H,
+        axis: {
+            x1: NUMBER_LINE_PAD,
+            y1: NUMBER_LINE_AXIS_Y,
+            x2: width - NUMBER_LINE_PAD,
+            y2: NUMBER_LINE_AXIS_Y,
+        },
+        ticks,
+        marks,
+        jump,
+    };
+}
+// ── scatter ─────────────────────────────────────────────────────────────────
+//
+// A scatter graph is not a bar chart with dots. The axes are continuous, so a
+// point's position is a pair of measurements and the cloud's shape is the
+// teaching. The domain is explicit so the picture cannot silently rescale an
+// outlier away, and the fitted line is clipped to the plot so a model outside
+// the observed range is not drawn as though it had been observed.
+exports.SCATTER_W = 360;
+exports.SCATTER_H = 250;
+// Wide enough for a tick label in the narrow container's enlarged type. The
+// first depreciation plot printed "000" because `10,000` began left of the
+// viewBox and was clipped; the margin is part of the drawing, not decoration.
+const SCATTER_LEFT = 88;
+const SCATTER_RIGHT = 12;
+const SCATTER_TOP = 18;
+const SCATTER_BOTTOM = 52;
+function axisTicks(min, max, target) {
+    const span = max - min;
+    const rough = span / Math.max(1, target);
+    const power = 10 ** Math.floor(Math.log10(rough));
+    const normal = rough / power;
+    const step = (normal <= 1 ? 1 : normal <= 2 ? 2 : normal <= 5 ? 5 : 10) * power;
+    const first = Math.ceil(min / step - 1e-9) * step;
+    const ticks = [];
+    for (let value = first; value <= max + 1e-9; value += step) {
+        ticks.push(Math.abs(value) < step * 1e-9 ? 0 : Number(value.toFixed(10)));
+    }
+    return ticks;
+}
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+function scatterLayout(spec) {
+    const { xMin, xMax, yMin, yMax } = spec;
+    if (![xMin, xMax, yMin, yMax].every(Number.isFinite) || xMax <= xMin || yMax <= yMin) {
+        throw new Error("scatter figure needs a finite, increasing domain on both axes");
+    }
+    if (!Array.isArray(spec.points) || spec.points.length === 0) {
+        throw new Error("scatter figure needs at least one plotted point");
+    }
+    const plot = {
+        x: SCATTER_LEFT,
+        y: SCATTER_TOP,
+        w: exports.SCATTER_W - SCATTER_LEFT - SCATTER_RIGHT,
+        h: exports.SCATTER_H - SCATTER_TOP - SCATTER_BOTTOM,
+    };
+    const xToPixel = (x) => plot.x + ((x - xMin) / (xMax - xMin)) * plot.w;
+    const yToPixel = (y) => plot.y + (1 - (y - yMin) / (yMax - yMin)) * plot.h;
+    const points = spec.points.map((point, index) => {
+        if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) {
+            throw new Error(`scatter point ${index} is not a finite pair`);
+        }
+        if (point.x < xMin || point.x > xMax || point.y < yMin || point.y > yMax) {
+            throw new Error(`scatter point ${index} (${point.x}, ${point.y}) lies outside the declared domain`);
+        }
+        return { x: point.x, y: point.y, cx: xToPixel(point.x), cy: yToPixel(point.y) };
+    });
+    let line = null;
+    if (spec.line) {
+        const gradient = Number(spec.line.gradient);
+        const intercept = Number(spec.line.intercept);
+        if (!Number.isFinite(gradient) || !Number.isFinite(intercept)) {
+            throw new Error("scatter line needs a finite gradient and intercept");
+        }
+        const xEps = (xMax - xMin) * 1e-9;
+        const yEps = (yMax - yMin) * 1e-9;
+        const candidates = [];
+        const add = (x, y) => {
+            if (!Number.isFinite(x) || !Number.isFinite(y))
+                return;
+            if (x < xMin - xEps || x > xMax + xEps || y < yMin - yEps || y > yMax + yEps)
+                return;
+            const boundedX = clamp(x, xMin, xMax);
+            const boundedY = clamp(y, yMin, yMax);
+            if (candidates.some((point) => Math.abs(point.x - boundedX) < xEps && Math.abs(point.y - boundedY) < yEps))
+                return;
+            candidates.push({ x: boundedX, y: boundedY, cx: xToPixel(boundedX), cy: yToPixel(boundedY) });
+        };
+        // The line meets a rectangle at up to two edges. Checking all four edge
+        // intersections and keeping those inside the plot also handles a horizontal
+        // line and a line that enters through a corner.
+        add(xMin, gradient * xMin + intercept);
+        add(xMax, gradient * xMax + intercept);
+        if (Math.abs(gradient) > 1e-12) {
+            add((yMin - intercept) / gradient, yMin);
+            add((yMax - intercept) / gradient, yMax);
+        }
+        if (candidates.length >= 2) {
+            candidates.sort((a, b) => a.x - b.x || a.y - b.y);
+            const start = candidates[0];
+            const end = candidates[candidates.length - 1];
+            if (Math.hypot(end.cx - start.cx, end.cy - start.cy) > 0.5) {
+                line = { gradient, intercept, start, end };
+            }
+        }
+    }
+    return {
+        width: exports.SCATTER_W,
+        height: exports.SCATTER_H,
+        plot,
+        xMin,
+        xMax,
+        yMin,
+        yMax,
+        xTicks: axisTicks(xMin, xMax, 8).map((value) => ({ value, position: xToPixel(value) })),
+        yTicks: axisTicks(yMin, yMax, 6).map((value) => ({ value, position: yToPixel(value) })),
+        points,
+        line,
+    };
+}
+// ── vertical-line test ──────────────────────────────────────────────────────
+//
+// The two panels are the same test on two graphs: y = x² is a function, while
+// x = y² is its inverse relation and is not. The test line is deliberately the
+// SAME x in both panels, so the learner compares the crossings rather than two
+// unrelated pictures. The result words are computed from the number of
+// intersections, which is why the drawing cannot say "once" over two dots.
+exports.VLINE_W = 360;
+exports.VLINE_H = 344;
+const VLINE_TOP = 24;
+const VLINE_PANEL_H = 150;
+const VLINE_PANEL_GAP = 22;
+const VLINE_PLOT_X = 38;
+const VLINE_PLOT_W = 304;
+const VLINE_PLOT_H = 112;
+const verticalPath = (points) => points.map((point, index) => `${index === 0 ? "M" : "L"}${point.cx.toFixed(2)} ${point.cy.toFixed(2)}`).join(" ");
+/** The vertical-line test for y = x² and x = y².
+ *
+ *  `probe` must be positive: at x = 0 the sideways parabola touches the line
+ *  once (at its vertex), which would make the picture agree with the wrong
+ *  verdict. It must also stay inside both plotted domains. */
+function verticalLineLayout(spec) {
+    const probe = Number(spec.probe);
+    if (!Number.isFinite(probe) || probe <= 0 || probe > 2) {
+        throw new Error("vertical-line figure needs a probe greater than 0 and at most 2");
+    }
+    const panel = (key, title, top, xMin, xMax, yMin, yMax, sample, start, end) => {
+        const plot = { x: VLINE_PLOT_X, y: top, w: VLINE_PLOT_W, h: VLINE_PLOT_H };
+        const px = (x) => plot.x + ((x - xMin) / (xMax - xMin)) * plot.w;
+        const py = (y) => plot.y + (1 - (y - yMin) / (yMax - yMin)) * plot.h;
+        const points = Array.from({ length: 81 }, (_, index) => {
+            const value = start + ((end - start) * index) / 80;
+            const { x, y } = sample(value);
+            return { x, y, cx: px(x), cy: py(y) };
+        });
+        const crossings = [];
+        if (key === "function") {
+            const y = probe * probe;
+            if (y >= yMin && y <= yMax)
+                crossings.push({ x: probe, y, cx: px(probe), cy: py(y) });
+        }
+        else {
+            for (const y of [-Math.sqrt(probe), Math.sqrt(probe)]) {
+                if (y >= yMin && y <= yMax)
+                    crossings.push({ x: probe, y, cx: px(probe), cy: py(y) });
+            }
+            crossings.sort((a, b) => a.y - b.y);
+        }
+        const count = crossings.length;
+        const countWord = count === 1 ? "once" : count === 2 ? "twice" : `${count} times`;
+        const passes = count === 1;
+        const probeLabelX = px(probe) + 6;
+        // Accepted probes can sit near the right edge (up to x = 2). Put that
+        // label on the inside of its own line so it cannot leave the viewBox.
+        const probeLabelAnchor = px(probe) > plot.x + plot.w - 50 ? "end" : "start";
+        return {
+            key,
+            title,
+            plot,
+            curve: verticalPath(points),
+            xAxis: { x1: plot.x, y1: py(0), x2: plot.x + plot.w, y2: py(0) },
+            yAxis: { x1: px(0), y1: plot.y, x2: px(0), y2: plot.y + plot.h },
+            probe: {
+                x1: px(probe), y1: plot.y, x2: px(probe), y2: plot.y + plot.h,
+                labelX: probeLabelX, labelY: plot.y + 14, label: `x = ${probe}`,
+                labelAnchor: probeLabelAnchor,
+            },
+            crossings,
+            result: {
+                text: `cuts ${countWord} · ${passes ? "a function" : "not a function"}`,
+                x: exports.VLINE_W / 2,
+                y: plot.y + plot.h + 24,
+                passes,
+            },
+        };
+    };
+    return {
+        width: exports.VLINE_W,
+        height: exports.VLINE_H,
+        probe,
+        panels: [
+            panel("function", "y = x²", VLINE_TOP, -2.1, 2.1, -0.5, 4.5, (x) => ({ x, y: x * x }), -2, 2),
+            panel("relation", "x = y²", VLINE_TOP + VLINE_PANEL_H + VLINE_PANEL_GAP, -0.5, 4.5, -2.1, 2.1, (y) => ({ x: y * y, y }), -2, 2),
+        ],
+    };
+}
+// ── labelled right triangle ─────────────────────────────────────────────────
+//
+// The diagram is deliberately not the question figure: a question hides the
+// side it asks for with `?`, while this figure exists to NAME every side. The
+// labels are attached to the sides they describe and the angle arc marks the
+// chosen acute vertex, so a learner can see that opposite/adjacent are relative
+// to that angle and the hypotenuse is not.
+// Wider than the vertical-line frame because the side names sit OUTSIDE the
+// triangle. At 360 the right-hand "opposite" ran past the viewBox on the
+// signed-in lesson's 174px card; the extra 20 units are label room, not shape.
+exports.RTRI_W = 380;
+exports.RTRI_H = 286;
+const RTRI_BASE_Y = 232;
+const RTRI_LEFT = 56;
+const RTRI_RIGHT = 280;
+const RTRI_TOP = 64;
+function rightTriangleLessonLayout(_spec) {
+    const a = { x: RTRI_LEFT, y: RTRI_BASE_Y };
+    const b = { x: RTRI_RIGHT, y: RTRI_BASE_Y };
+    const c = { x: b.x, y: RTRI_TOP };
+    const adjacentMid = { x: (a.x + b.x) / 2, y: RTRI_BASE_Y };
+    const oppositeMid = { x: b.x, y: (b.y + c.y) / 2 };
+    const hypotenuseMid = { x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 };
+    const rightDepth = 16;
+    return {
+        width: exports.RTRI_W,
+        height: exports.RTRI_H,
+        vertices: { a, b, c },
+        outline: `${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y}`,
+        rightAngle: `M ${b.x - rightDepth} ${b.y} L ${b.x - rightDepth} ${b.y - rightDepth} L ${b.x} ${b.y - rightDepth}`,
+        angleArc: `M ${a.x + 30} ${a.y} A 30 30 0 0 0 ${a.x + 24} ${a.y - 18}`,
+        angleLabel: {
+            text: "θ",
+            x: a.x + 34,
+            y: a.y - 12,
+            anchor: "start",
+        },
+        sides: {
+            adjacent: {
+                label: "adjacent", x: adjacentMid.x, y: RTRI_BASE_Y + 26, anchor: "middle",
+                x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+            },
+            opposite: {
+                label: "opposite",
+                // Four units, not eight: the name keeps a real margin at the signed-in
+                // lesson's 174px card while still starting outside the marked side.
+                x: b.x + 4,
+                y: oppositeMid.y + 5,
+                anchor: "start",
+                x1: b.x, y1: b.y, x2: c.x, y2: c.y,
+            },
+            hypotenuse: {
+                label: "hypotenuse",
+                x: hypotenuseMid.x - 8,
+                y: hypotenuseMid.y - 8,
+                anchor: "end",
+                x1: a.x, y1: a.y, x2: c.x, y2: c.y,
+            },
+        },
+    };
 }
 
 });
@@ -39566,7 +40245,7 @@ function buildPlan(conceptId) {
         // title is QUOTED rather than lower-cased, because that is the only form
         // that stays grammatical for every title in the genome, and the two things
         // the learner will do are stated as verbs.
-        objective: `Explain the idea "${c.title}", then use it in a problem and say why the method works.`,
+        objective: `Explain the idea "${c.title}". Use it in one problem and say why the method works.`,
         intuition: lens.intuition,
         idea,
         traps,
@@ -39732,7 +40411,7 @@ const PILOT_LESSON_PLANS = {
     // pictures.
     decimals: {
         conceptId: "decimals",
-        objective: "Read 0.45 aloud as 45 hundredths, put a list of decimals in size order, multiply two of them without losing the point, and change a recurring decimal into a fraction.",
+        objective: "Read a decimal aloud by its place value. Order decimals, multiply them and change a recurring decimal into a fraction.",
         intuition: "Two prices on a shelf: £0.50 and £0.45. The second one has MORE digits, and the first is worth more — 50p beats 45p. That is the whole difficulty of decimals in one comparison: the digits are not the amount, their position is. A decimal continues the place-value system whole numbers already use, past a point and into tenths, hundredths and thousandths, so the column a digit sits in decides what it counts.",
         idea: [
             "Read the point as the word \"and\": 0.45 is 4 tenths and 5 hundredths, which is 45/100. Everything to the right of the point is a fraction whose denominator is a power of ten, and each step further right divides the value by ten again — tenths, then hundredths, then thousandths. A digit's position is doing exactly the work it does in 452, where the 4 means 400, except now it continues into amounts smaller than one.",
@@ -39766,7 +40445,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The ellipsis means the 3s continue without end, which is exactly 1/3. Dividing 1 by 3 leaves remainder 1 at every step, so the digit 3 repeats forever. Rounding to 0.33 would be an approximation, but the recurring decimal is exact.",
             },
         ],
-        usedFor: "Percentages (0.45 is 45%), measurement to a stated precision, ratio and standard form all read decimals, and rounding an answer to one decimal place is a judgement about which column the question cares about. Recurring decimals also decide whether a fraction can be written exactly as a terminating decimal, which matters in measurement and in algebra.",
+        usedFor: "Percentages read decimals: 0.45 is 45%. Measurement to a stated precision, ratio and standard form read decimals too. Rounding an answer to one decimal place is a choice about the column. Recurring decimals decide whether a fraction can be written exactly as a terminating decimal. That matters in measurement and in algebra.",
         review: "unreviewed",
         // THE WORKED-ON-SCREEN ROUTE. This plan deliberately draws no static figure
         // because the figure vocabulary has no place-value table; a real video is
@@ -39783,7 +40462,7 @@ const PILOT_LESSON_PLANS = {
     },
     fractions: {
         conceptId: "fractions",
-        objective: "Read a fraction as a number, compare two of them, and say why 1/8 is smaller than 1/4 when 8 is bigger.",
+        objective: "Read a fraction as a number. Compare two fractions. Say why 1/8 is smaller than 1/4, although 8 is bigger.",
         intuition: "Two chocolate bars, identical. One is broken into four pieces, the other into eight, and you are handed one piece of each. The eight-piece bar gave you the SMALLER piece even though 8 is the bigger number — because the number underneath the fraction is not how much you get, it is how many pieces the bar was cut into. Every fraction question starts by asking which of those two things the number is doing.",
         idea: [
             "A fraction counts equal pieces of one whole. In 3/4 the bottom number, 4, says the whole was cut into four equal pieces; the top number, 3, says how many of them you have. Say it out loud that way — \"three pieces, each a quarter\" — and the notation stops being two numbers stacked up.",
@@ -39817,7 +40496,7 @@ const PILOT_LESSON_PLANS = {
                 why: "That holds only while both fractions are taken from the SAME whole. 3/5 of a short bar can be a shorter piece than 1/5 of a long one — cut two bars of different lengths and check. A fraction describes a share of a particular whole, so the first question is always what the whole is; a comparison that never names its whole is not yet a comparison.",
             },
         ],
-        usedFor: "Percentages and decimals are fractions in another notation, ratio compares two of them, and probability is one: the chance of a six is 1/6, which is a fraction before it is ever a percentage.",
+        usedFor: "Percentages and decimals are fractions in another notation. Ratio compares two fractions. Probability is a fraction too: the chance of a six is 1/6. That is a fraction before it is ever a percentage.",
         review: "unreviewed",
         // THE SECOND ROUTE FOR A LEARNER THE FIRST ROUTE DID NOT REACH. Measured
         // need, not a hunch: `fractions` is a stage-0 concept and the first
@@ -39849,7 +40528,7 @@ const PILOT_LESSON_PLANS = {
         // these slices fill it.
         figure: {
             spec: { kind: "pie", sectorDegrees: 270, label: "3/4", slices: 4 },
-            caption: "Three quarters of one whole: the circle is the 1, and the shaded part is three of its four equal slices. A quarter is one slice, so three of them are 3/4 — and four of them would fill the circle exactly.",
+            caption: "Three quarters of one whole. The circle is the 1. The shaded part is three of its four equal slices. A quarter is one slice. Three of them make 3/4. Four of them would fill the circle.",
         },
     },
     // ── THE LINK BETWEEN THE TWO, AND THE MOST-HIT BELIEF IN THE BANK ────────
@@ -39886,7 +40565,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The whole parts may be added directly, but the fraction parts are counted in halves and thirds, so they need a shared size first: 3/6 + 2/6 = 5/6, giving 3 5/6. The 2/5 comes from adding halves to thirds as if the bottoms were quantities — the same slip as 1/2 + 1/3 = 2/5.",
             },
         ],
-        usedFor: "Percentages (a percentage is a fraction with 100 on the bottom), ratio and proportion, probability added along a tree's branches, and algebraic fractions — x/2 + x/3 needs exactly this shared-denominator move with letters in it.",
+        usedFor: "Percentages use it. A percentage is a fraction with 100 on the bottom. Ratio and proportion use it. So does probability, when you add along a tree's branches. Algebra uses it too. You solve x/2 + x/3 with exactly this shared-denominator move, with letters in place of numbers.",
         review: "unreviewed",
         // THE PICTURE STATES THE MOVE THE METHOD ASKS FOR. A shaded sector says "this
         // much"; the same shading with the circle cut into six says "four of six",
@@ -39900,7 +40579,7 @@ const PILOT_LESSON_PLANS = {
     },
     "factors-primes": {
         conceptId: "factors-primes",
-        objective: "Decide whether a number is a factor or a multiple, write a whole number as a product of primes, and use the prime factorisations to find the HCF and LCM of two numbers.",
+        objective: "Decide whether a number is a factor or a multiple. Write a whole number as a product of primes. Use both prime factorisations to find the HCF and LCM.",
         intuition: "A tiler has 36 identical square tiles and arranges them as a rectangle with no gaps. She can make 1 row of 36, 2 rows of 18, 3 rows of 12, 4 rows of 9, or 6 rows of 6. Nothing about the tiles changed; each arrangement is a factor pair. Turn the same multiplication around and 36 is a multiple of 6 — the two words describe the two directions of one fact.",
         idea: [
             "A factor of a number divides it exactly, leaving no remainder. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36. They come in pairs because a multiplication fact and a division fact say the same thing: 4 × 9 = 36, so 4 and 9 are both factors. The pair 6 × 6 appears once because the two factors are the same. A multiple of 6 is made by multiplying 6 by a whole number: 6, 12, 18, 24, 30, and so on. 36 is a multiple of 6; 6 is a factor of 36. The relationship has a direction, and swapping the words changes the truth.",
@@ -39928,7 +40607,7 @@ const PILOT_LESSON_PLANS = {
                 why: "864 is a common multiple, since both numbers divide it, but it is not the LOWEST. The product counts the shared primes twice. Taking each prime at its highest power gives 2³ × 3² = 72, and 72 ÷ 24 = 3 and 72 ÷ 36 = 2. The product is an upper bound, not the answer to 'lowest'.",
             },
         ],
-        usedFor: "Simplifying fractions uses the HCF of the numerator and denominator; adding fractions uses the LCM of the denominators. Ratio, probability, algebra with integer factors and every later factorising skill depend on seeing a number as a product of primes.",
+        usedFor: "Simplifying fractions uses the highest common factor of the numerator and the denominator. Adding fractions uses the lowest common multiple of the denominators. Ratio uses it. Probability uses it. So does algebra with whole-number factors. Every later factorising skill depends on seeing a number as a product of primes.",
         review: "unreviewed",
         provenance: "pilot",
         terms: [
@@ -39947,7 +40626,7 @@ const PILOT_LESSON_PLANS = {
     },
     percentages: {
         conceptId: "percentages",
-        objective: "Find a percentage of an amount, work out a percentage change, and explain why a 20% rise followed by a 20% fall does not return to where you started.",
+        objective: "Find a percentage of an amount. Work out a percentage change. Explain why a 20% rise then a 20% fall changes the amount.",
         intuition: "A shop raises a £100 jacket by 20%, and the price tag now reads £120. A month later it takes 20% off — and the tag reads £96, not £100. Nobody made a mistake and nothing was hidden: the second 20% was taken off a bigger number, because the first one had already changed what \"the price\" is. Percentages always act on whatever the amount is NOW, and almost every percentage error is a question about which amount that is.",
         idea: [
             "Per cent means \"per hundred\", so a percentage is a fraction with 100 on the bottom. 45% = 45/100 = 0.45, and 7% = 0.07. Writing the percentage as a decimal is not a shortcut, it is the definition: it is the number you can multiply by.",
@@ -39971,7 +40650,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The change is measured against the amount before it happened, which was 80: 12/80 = 15%. Dividing by the new value understates every increase and overstates every decrease, and the error is largest exactly where percentages matter most — big changes.",
             },
         ],
-        usedFor: "Interest and depreciation, every statistic in a news report, concentration in chemistry and efficiency in physics, and the ratio and proportion work that follows it.",
+        usedFor: "Interest and depreciation use percentages. So does every statistic in a news report. So do concentration in chemistry and efficiency in physics. So does the ratio and proportion work that comes next.",
         review: "unreviewed",
         video: {
             url: "https://www.khanacademy.org/math/pre-algebra/xb4832e56:percentages/xb4832e56:equivalent-representations-of-percent-problems/v/taking-a-percentage-example",
@@ -39990,7 +40669,7 @@ const PILOT_LESSON_PLANS = {
     },
     negatives: {
         conceptId: "negatives",
-        objective: "Read, compare and calculate with numbers below zero, including negative fractions, and know which way the answer goes.",
+        objective: "Read, compare and calculate with numbers below zero. Include negative fractions, and know which way the answer goes.",
         intuition: "An underground car park already uses this idea. You are parked on level −2 and you drive up four floors. You do not arrive at 5: you arrive at 3, because you started below street level and passing zero changes nothing about the counting. Every rule about negatives is that one picture — a number line where zero is not a wall you stop at, but a line you can walk straight past.",
         idea: [
             "A negative number is an amount below zero. −4 sits the same distance from zero as 4 does, on the other side, which is why the sign is the only thing separating them: the distance of −4 from zero is 4, exactly as it is for 4. The sign says direction, not size.",
@@ -40022,7 +40701,7 @@ const PILOT_LESSON_PLANS = {
                 why: "Dividing by two fifths asks how many two-fifths fit, so the second fraction is inverted: −3/4 × 5/2 = −15/8. Multiplying by 2/5 instead would make the result smaller and would reverse the operation.",
             },
         ],
-        usedFor: "Coordinates, gradients and inequalities all stand on this: a point below the axis, a line falling to the right, or any inequality you multiply by −1. Negative fractions carry the same reading into ratio, probability and algebraic fractions.",
+        usedFor: "Coordinates, gradients and inequalities stand on this. A point below the axis. A line falling to the right. Any inequality you multiply by −1. Negative fractions carry the same reading into ratio, probability and algebraic fractions.",
         review: "unreviewed",
         // THE ADVANCED ROUTE. A learner whose evidence shows mastery of the moves is
         // handed the same picture as an ALGEBRA (numbers are positions, operations are
@@ -40058,7 +40737,7 @@ const PILOT_LESSON_PLANS = {
     // order they must land, traps that say WHY the wrong move fails.
     "place-value": {
         conceptId: "place-value",
-        objective: "Read and write any number by what each digit is actually worth, and explain what multiplying or dividing by ten does to it.",
+        objective: "Read and write any number by what each digit is worth. Explain what multiplying or dividing by ten does to it.",
         intuition: "A bus goes past with the number 45 on the front. A price tag reads £45. The digits are the same, but each digit's value comes from its column, not from its shape: move the 4 one place to the left and it is worth ten times as much. That is why 405 and 45 are not the same amount of anything.",
         idea: [
             "Every column is ten times the column on its right. So 452 is not \"four, five, two\": it is 4 hundreds + 5 tens + 2 ones = 400 + 50 + 2. The digit 4 is worth 400 here, 40 in 45, and 4 in 4 — the same symbol, three different amounts.",
@@ -40092,7 +40771,7 @@ const PILOT_LESSON_PLANS = {
             "Zero holds a column open; 405 is not 45.",
             "Multiplying by 10 moves the digits one column left; the decimal point stays put.",
         ],
-        usedFor: "Column addition and subtraction, long multiplication and division, decimals, rounding and standard form all read the columns this way.",
+        usedFor: "Column addition and subtraction read the columns this way. So do long multiplication and division. So do decimals, rounding and standard form.",
         review: "unreviewed",
         video: {
             url: "https://www.youtube.com/watch?v=wx2gI8iwMCA",
@@ -40142,7 +40821,7 @@ const PILOT_LESSON_PLANS = {
             "Partition by place value: 23 × 4 = 80 + 12 = 92.",
             "The second row of a long multiplication is TENS, so it is shifted; estimate to check.",
         ],
-        usedFor: "Division, fractions, ratio and proportion, area, algebra (3x means 3 times x) and every formula that multiplies a rate by a time.",
+        usedFor: "Division and fractions use it. So do ratio and proportion, and area. So does algebra, where 3x means 3 times x. So does every formula that multiplies a rate by a time.",
         review: "unreviewed",
         // THE ARRAY IS THE IDEA. Four rows of three is the picture the intuition
         // opens with, and the same rectangle on its side is why 4 × 3 = 3 × 4 — a
@@ -40182,7 +40861,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The power binds to 3 alone and the minus is applied afterwards: −(3²) = −9. If the negative is meant to be squared, it has to be bracketed as (−3)², which is why that bracket gets written.",
             },
         ],
-        usedFor: "Every formula you meet later — substituting into 3x² + 2, evaluating a physics equation, simplifying an expression — is this order applied to letters instead of numbers.",
+        usedFor: "Every formula you meet later uses this order. That includes substituting into 3x² + 2. It includes evaluating a physics equation. It includes simplifying an expression. Letters replace the numbers, and the order stays the same.",
         review: "unreviewed",
         video: {
             url: "https://www.youtube.com/watch?v=eoYThjIAhOc",
@@ -40196,7 +40875,7 @@ const PILOT_LESSON_PLANS = {
     },
     "algebra-expressions": {
         conceptId: "algebra-expressions",
-        objective: "Write an expression for a situation, simplify it by collecting like terms, and evaluate it for a given value.",
+        objective: "Write an expression for a situation. Simplify it by collecting like terms. Evaluate it for a given value.",
         intuition: "A letter is a label on a box you have not opened. \"3x + 2\" says: three boxes of the same size, and two loose counters. You can merge boxes with boxes — 2x + 3x is five boxes — but a box cannot be added to a counter, which is exactly why 3x + 2y stays as it is.",
         idea: [
             "A term is built from a coefficient and a letter part: in 5x the 5 multiplies the x. 5x means x + x + x + x + x. It does not mean 5 followed by x, and it does not mean 5 + x.",
@@ -40219,7 +40898,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The power belongs to x alone. With x = 3, 2x² = 2 × 9 = 18, while (2x)² = 36. Whenever the coefficient is meant to be squared too, the bracket has to be written.",
             },
         ],
-        usedFor: "Solving equations, expanding and factorising, and every formula in science: once you can read 3x + 2 as a quantity, the rest of algebra is the same language.",
+        usedFor: "Solving equations uses this. So do expanding and factorising. So does every formula in science. Read 3x + 2 as one quantity, and the rest of algebra uses the same language.",
         review: "unreviewed",
         // THE AREA MODEL OF EXPANSION. "Every term inside is multiplied" is a rule a
         // learner can recite and still not apply; a rectangle whose corner cell is
@@ -40259,7 +40938,7 @@ const PILOT_LESSON_PLANS = {
                 why: "Two points are enough to fix a straight line, so a curve on a linear equation means a mistake in the table. Checking one plotted point by substituting its x into the equation catches it before the line is drawn.",
             },
         ],
-        usedFor: "Straight-line graphs, gradients, quadratics and every graph in science: this is where algebra becomes something you can see.",
+        usedFor: "Straight-line graphs use this. So do gradients and quadratics. So does every graph in science. Here algebra becomes something you can see.",
         review: "unreviewed",
         // THE POINTS AND THE LINE THEY MAKE. A table of values plus a rule is how
         // the idea is taught; the picture is what makes "constant step in x, constant
@@ -40305,7 +40984,7 @@ const PILOT_LESSON_PLANS = {
                 why: "Those numbers multiply to 6 but add to 7, and the middle term says 5. Both clues have to hold at once; check by expanding the pair back and seeing whether you recover the expression you started with.",
             },
         ],
-        usedFor: "Quadratics, completing the square, the quadratic formula and any area problem with an unknown side — this is the multiplication that all of them are built on.",
+        usedFor: "Quadratics use this. So do completing the square and the quadratic formula. So does any area problem with an unknown side. All of them build on this multiplication.",
         review: "unreviewed",
         // THE FOUR BEDS OF THE GARDEN. "Every term meets every term" is a rule a
         // learner can recite and still leave a cross piece out; the grid makes the
@@ -40323,7 +41002,7 @@ const PILOT_LESSON_PLANS = {
     },
     "straight-lines": {
         conceptId: "straight-lines",
-        objective: "Find the gradient and intercept of a line from its equation or from two points, and say what each number does to the picture.",
+        objective: "Find a line's gradient and intercept from its equation or two points. Say what each number does to the picture.",
         intuition: "A taxi fare is a fixed charge to get in plus a price per mile: 3 + 2d. Change d and the fare changes at a steady rate; that rate is the whole line. Every straight line is a starting value plus a rate — and a graph is the fare chart you could read without doing the arithmetic again.",
         idea: [
             "y = mx + c carries two numbers. m is the gradient — how much y changes for each 1 across — and c is the value of y when x is 0, which is where the line crosses the vertical axis.",
@@ -40347,7 +41026,7 @@ const PILOT_LESSON_PLANS = {
                 why: "c is the value at x = 0, so 4 is where it crosses the VERTICAL axis. The horizontal crossing solves 2x + 4 = 0, which is x = −2. Substituting 0 for x, and separately 0 for y, tells you which is which without memorising anything.",
             },
         ],
-        usedFor: "Distance–time and velocity–time graphs, every rate in science, simultaneous equations solved by graphs, and finding the equation of a line through two given points.",
+        usedFor: "Distance–time graphs use this. So do velocity–time graphs. So does every rate in science. So do simultaneous equations solved by graphs, and the equation of a line through two points.",
         review: "unreviewed",
         // THE TRIANGLE IS THE DEFINITION. `m = rise ÷ run` is a sentence a learner can
         // recite while reading a steep line as shallow; drawn on the line, the two
@@ -40396,7 +41075,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The half of −6 is −3, not +3, so the bracket is (x − 3)². Expanding your answer is the test: (x + 3)² − 4 gives x² + 6x + 5 — the wrong sign on the middle term, which the expansion makes obvious in one line.",
             },
         ],
-        usedFor: "Turning points and curve sketching, maximum and minimum problems, solving quadratics that do not factorise, and the derivation of the quadratic formula itself.",
+        usedFor: "Curve sketching uses this. So do turning points. So do maximum and minimum problems. So does solving a quadratic that will not factorise. So does the derivation of the quadratic formula.",
         review: "unreviewed",
         // THE MISSING CORNER, DRAWN. x² + 6x is a square with two strips and a notch;
         // the 9 is the piece that closes it, and it has to READ as the added piece
@@ -40415,7 +41094,7 @@ const PILOT_LESSON_PLANS = {
     },
     quadratics: {
         conceptId: "quadratics",
-        objective: "Solve a quadratic equation by factorising, and know from the equation itself when to reach for the formula instead.",
+        objective: "Solve a quadratic equation by factorising. Know from the equation itself when to use the formula.",
         intuition: "A ball thrown upwards is at 6 metres on the way up and again on the way down. \"When is it 6 metres high?\" has two answers, and that is not a quirk of the ball — it is what a quadratic equation is: the same value reached twice, before and after the turning point. A quadratic can have two solutions, one, or none, and the equation itself tells you which.",
         idea: [
             "Put it in standard form first: everything on one side, zero on the other. x² + 5x = −6 becomes x² + 5x + 6 = 0. Factorising only works against zero, because the whole method rests on a product being zero — so this rearrangement is the first step, not tidying up.",
@@ -40443,7 +41122,7 @@ const PILOT_LESSON_PLANS = {
                 why: "It is information: the parabola sits entirely above or below the axis, so there is no real x making the expression zero. Say so, and support it with the sign of a — that is a complete answer, not a failed one.",
             },
         ],
-        usedFor: "Curve sketching, where a line meets a curve, maximum-area and optimisation problems, and any \"when does it reach\" question in physics — the two roots are the two times.",
+        usedFor: "Curve sketching uses this. So does a line meeting a curve. So do maximum-area and optimisation problems. So does any \"when does it reach\" question in physics. The two roots are the two times.",
         review: "unreviewed",
         // THE CROSSINGS ARE THE ROOTS, DRAWN. The plan's last idea says a sketch is a
         // check on the algebra; this is that sketch, computed from the same
@@ -40463,7 +41142,7 @@ const PILOT_LESSON_PLANS = {
     },
     surds: {
         conceptId: "surds",
-        objective: "Simplify, combine and rationalise surds, and say why an exact root can be a better answer than a decimal.",
+        objective: "Simplify, combine and rationalise surds. Say why an exact root can beat a decimal answer.",
         intuition: "Draw a square one metre by one metre and measure its diagonal. The length is real — you can cut a piece of string for it — but no fraction names it exactly. That length is √2, and a surd is how mathematics writes a number it can point at precisely but cannot write as a decimal that stops.",
         idea: [
             "A surd is a root of a number that is not a perfect square, kept in root form. √2 is about 1.41421356, and the digits never end and never repeat, so any decimal you write is an approximation — while √2 is the number itself. That is the whole reason surds are kept rather than evaluated.",
@@ -40491,7 +41170,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The roots are different sizes, so they do not combine — the same reason 3x + 5y is not 8xy. Numerically √2 + √3 ≈ 3.146 while √5 ≈ 2.236, and one decimal place of checking shows the sum is not the root of the sum.",
             },
         ],
-        usedFor: "Pythagoras and trig questions that need exact lengths, the quadratic formula (whose answers are often surds), circle geometry, and any calculation where rounding early would compound the error.",
+        usedFor: "Pythagoras and trig questions that need exact lengths use this. So does the quadratic formula, whose answers are often surds. So does circle geometry. So does any calculation where rounding early would compound the error.",
         review: "unreviewed",
         // THE SIMPLIFICATION IS A TILING. "Pull out the largest square factor" is a
         // procedure; a square of area 50 that is exactly 25 squares of area 2, five
@@ -40505,7 +41184,7 @@ const PILOT_LESSON_PLANS = {
     },
     "indices-intro": {
         conceptId: "indices-intro",
-        objective: "Use the index laws to multiply, divide and simplify powers — and say why each law is true.",
+        objective: "Use the index laws to multiply, divide and simplify powers. Say why each law is true.",
         intuition: "a³ is shorthand, not a new operation: it is a × a × a. Almost every index law is just counting how many copies of a you have written down, which is why the laws are simple — multiplying two powers does not need a rule so much as a tally.",
         idea: [
             "aᵐ means m copies of a multiplied together, so a⁵ = a × a × a × a × a. The base is the a; the index is the 5. The index counts copies, and it is not a value — a⁵ is not 5a.",
@@ -40529,7 +41208,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The power binds to the a alone, and the 2 is not inside it. With a = 2, 2a³ is 2 × 8 = 16, while (2a)³ is 2 × 2 × 2 × 8 = 64 — so a bracket has to be written whenever the coefficient was meant to be cubed too.",
             },
         ],
-        usedFor: "Standard form, growth and decay, surds and quadratic formulae all rest on these laws — and they are the difference between manipulating algebra and guessing at it.",
+        usedFor: "Standard form rests on these laws. So do growth and decay. So do surds. So do quadratic formulae. These laws are the difference between working with algebra and guessing at it.",
         review: "unreviewed",
         video: {
             url: "https://www.youtube.com/watch?v=XZRQhkii0h0",
@@ -40543,7 +41222,7 @@ const PILOT_LESSON_PLANS = {
     },
     "linear-equations": {
         conceptId: "linear-equations",
-        objective: "Solve one- and two-step equations, including with unknowns on both sides, and check the answer.",
+        objective: "Solve one- and two-step equations, including with unknowns on both sides. Check the answer.",
         intuition: "The equals sign is a balance beam. 3x + 5 = 20 says: three identical bags plus five weights balance twenty weights. Whatever you take off one pan you must take off the other, or the beam tips and the two sides are no longer equal — which is the whole reason the rules of solving work.",
         idea: [
             "An equation is a claim: these two expressions are equal. Solving means finding the value of x that makes the claim true. A value that breaks the balance is not a solution, however tidy the working looked.",
@@ -40567,7 +41246,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The 3 multiplies both terms inside the bracket, so the left side is 3x + 6, not 3x + 2. Missing it gives 3x + 2 = 15, x = 13/3 — an answer that a single check by substitution would have refused.",
             },
         ],
-        usedFor: "Formulae, simultaneous equations, rearranging, and every \"find the value of\" question in maths and science; also the discipline of checking an answer by substituting it back.",
+        usedFor: "Formulae use this. So does rearranging. So do simultaneous equations. So does every \"find the value of\" question in maths and science. It also teaches the habit of checking an answer by substituting it back.",
         review: "unreviewed",
         // THE BALANCE, AS COUNTS. 3x + 5 = 20 drawn as three bags and five weights
         // against twenty weights: the picture supplies the reason the operation is
@@ -40586,7 +41265,7 @@ const PILOT_LESSON_PLANS = {
     // the CBSE English-medium classroom, not translated from a UK worksheet.
     cells: {
         conceptId: "cells",
-        objective: "Name the parts of an animal and a plant cell, and explain how each part's structure helps it do its job.",
+        objective: "Name the parts of an animal and a plant cell. Explain how each part's structure helps it do its job.",
         intuition: "A brick wall and a living factory look equally solid from a distance, and only one of them is doing anything. A cell is the smallest piece of a living thing that can carry out all the processes of life: it takes in materials, releases energy, makes what it needs and gets rid of waste. Most cells are too small to see without a microscope, which is why the idea feels abstract until you look at one.",
         idea: [
             "A cell is the basic structural and functional unit of life. Every living organism is made of one cell (a bacterium) or many cells (a plant, an animal, you). The cell is not a container with parts floating in it by accident: each part, or organelle, has a job, and the shape of the part is tied to that job.",
@@ -40637,7 +41316,7 @@ const PILOT_LESSON_PLANS = {
                 why: "A mature human red blood cell loses its nucleus during development. That leaves more space for haemoglobin, so each cell can carry more oxygen. The absence is a specialisation, not a mistake in the diagram.",
             },
         ],
-        usedFor: "Photosynthesis, respiration, gas exchange and transport all depend on cell structure: chloroplasts, mitochondria, membranes and surface area are the same ideas used again in every later biology lesson.",
+        usedFor: "Photosynthesis and respiration depend on cell structure. So do gas exchange and transport. Chloroplasts, mitochondria, membranes and surface area come back in every later biology lesson.",
         recap: [
             "A cell is the smallest unit that carries out all the processes of life; its parts are organelles with specific jobs.",
             "Animal and plant cells share a membrane, cytoplasm, nucleus and mitochondria; plant cells also have a wall, chloroplasts and a large vacuole.",
@@ -40658,7 +41337,7 @@ const PILOT_LESSON_PLANS = {
     // things a learner is asked to use, not merely recall.
     photosynthesis: {
         conceptId: "photosynthesis",
-        objective: "Write the balanced equation for photosynthesis, explain what limits its rate, and interpret a rate-versus-light graph.",
+        objective: "Write the balanced equation for photosynthesis. Explain what limits its rate. Interpret a rate-versus-light graph.",
         intuition: "A leaf is a solar-powered factory with no chimney. It takes carbon dioxide in through tiny pores, draws water up from the roots, and uses light energy to build glucose — while releasing oxygen that every animal, including you, needs. The mass of a tree does not come mostly from the soil; it comes mostly from carbon dioxide in the air. That is the surprising idea this lesson makes visible.",
         idea: [
             "Photosynthesis is the process by which plants, algae and some bacteria use light energy to convert carbon dioxide and water into glucose and oxygen. The balanced symbol equation is 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Read it as six carbon dioxide molecules plus six water molecules, using light energy and chlorophyll, forming one glucose molecule and six oxygen molecules.",
@@ -40709,7 +41388,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The equations look like reverses, but the processes are not interchangeable. Photosynthesis stores energy in glucose using light; respiration releases that energy in a controlled series of reactions. They happen in different organelles and are active at different times.",
             },
         ],
-        usedFor: "Every food chain begins with photosynthesis, and the carbon and oxygen cycles are its large-scale consequences. Respiration, ecosystems and climate change all depend on the rate at which plants fix carbon.",
+        usedFor: "Every food chain starts with photosynthesis. The carbon cycle and the oxygen cycle are its large effects. Respiration, ecosystems and climate change all depend on how fast plants fix carbon.",
         recap: [
             "Photosynthesis uses light energy to turn carbon dioxide and water into glucose and oxygen: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.",
             "Chloroplasts contain chlorophyll; the leaf's broad, thin shape and stomata make gas exchange and light capture efficient.",
@@ -40795,7 +41474,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The coefficients describe the ratio in which the substances react; they do not create extra mass. Four hydrogen atoms and two oxygen atoms are rearranged into two water molecules, and the total mass is unchanged.",
             },
         ],
-        usedFor: "Every later chemistry calculation — moles, concentrations, limiting reagents, electrolysis and energy changes — starts from a balanced equation, because the coefficients are the ratio in which particles react.",
+        usedFor: "Every later chemistry calculation starts from a balanced equation. That covers moles and concentrations. It covers limiting reagents. It covers electrolysis and energy changes. The coefficients are the ratio in which particles react.",
         recap: [
             "A balanced equation has the same number of each kind of atom on both sides; only coefficients may be changed.",
             "State symbols record solid, liquid, gas or aqueous form and are part of the chemistry, not decoration.",
@@ -40824,7 +41503,7 @@ const PILOT_LESSON_PLANS = {
     // learner must actually calculate with.
     "electricity-circuits": {
         conceptId: "electricity-circuits",
-        objective: "Use V = IR to calculate current, voltage or resistance, and apply the series and parallel rules to a simple circuit.",
+        objective: "Use V = IR to calculate current, voltage or resistance. Apply the series and parallel rules to a simple circuit.",
         intuition: "A circuit is a closed path with a pump, a flow and a narrow place. The battery is the pump that gives charge energy; current is the rate at which charge flows; resistance is the narrowness that turns some of that energy into heat. The analogy is useful only up to a point — charge is not water, and it is not used up as it goes round — so the lesson replaces the picture with the quantities as soon as they are defined.",
         idea: [
             "Electric current is the rate of flow of electric charge: I = Q/t, measured in amperes (A), where one ampere is one coulomb per second. Conventional current is drawn from the positive terminal to the negative terminal, even though electrons move the other way. An ammeter measures current and is connected in series, because the same current must pass through it and the component.",
@@ -40879,7 +41558,7 @@ const PILOT_LESSON_PLANS = {
                 why: "A voltmeter has a very high resistance and is connected in parallel, so it measures the potential difference across the component without diverting much current. An ammeter has a very low resistance and goes in series. Swapping them gives a reading that is not the quantity asked for.",
             },
         ],
-        usedFor: "Household wiring, fuses, the heating effect, electrical power bills and the transmission of electricity all use these rules; later electromagnetism and electronics depend on them.",
+        usedFor: "Household wiring uses these rules. So do fuses and the heating effect. So do power bills and the transmission of electricity. Later electromagnetism and electronics depend on them too.",
         recap: [
             "Current is charge flow per second, voltage is energy per unit charge, and resistance is the opposition that links them: V = IR.",
             "Series: same current, voltages add, resistances add. Parallel: same voltage, currents add, total resistance is less than the smallest branch.",
@@ -41077,7 +41756,7 @@ const ENERGY_SECTIONS = [
 const CHEMISTRY_AUTHORED_PLANS = {
     "moles-calcs": {
         conceptId: "moles-calcs",
-        objective: "Convert between mass, moles and concentration, use a balanced equation's mole ratio, and identify the limiting reagent in a reaction.",
+        objective: "Convert between mass, moles and concentration. Use a balanced equation's mole ratio. Identify the limiting reagent.",
         intuition: "A recipe for one cake uses two eggs for every 200 g of flour. If you have 400 g of flour but only two eggs, the eggs limit how many cakes you can make — the flour is in excess. Chemistry has the same arithmetic: a balanced equation gives the ratio, and the reactant that runs out first decides how much product forms. The mole is the unit that makes the recipe countable.",
         idea: MOLES_SECTIONS.flatMap((section) => section.body),
         sections: MOLES_SECTIONS,
@@ -71857,6 +72536,7 @@ exports.WORLD_COUNTRIES = [
     subjectAtlas: require("./subject-atlas.js"),
     prompt: require("./prompt.js"),
     figures: require("./figures.js"),
+    lessonFigure: require("./lesson-figure.js"),
     mathText: require("./math-text.js"),
     answer: require("./answer.js"),
     i18n: require("./i18n.js"),
@@ -71876,7 +72556,7 @@ exports.WORLD_COUNTRIES = [
     contentGraph: require("./content-graph.js"),
     papers: require("./papers.js"),
     access: require("./access.js"),
-      meta: { modules: 91 },
+      meta: { modules: 92 },
     };
   });
   return __req("__entry__.js");

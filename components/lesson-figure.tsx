@@ -1,6 +1,7 @@
 import type { LessonFigureSpec } from "@/lib/lesson-figure";
 import {
   barLayout,
+  gridLayout,
   lessonPieLayout,
   rayLayout,
   numberLineLayout,
@@ -658,6 +659,33 @@ function Rectangle({ spec }: { spec: Extract<LessonFigureSpec, { kind: "rectangl
   );
 }
 
+/** A PLACE-VALUE GRID. One column per place, with what that place is WORTH
+ *  printed above its digit: 1011 in base 2 reads as 8 + 0 + 2 + 1. */
+function Grid({ spec }: { spec: Extract<LessonFigureSpec, { kind: "grid" }> }) {
+  const L = gridLayout(spec);
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
+      {L.columns.map((c) => (
+        <g key={`col-${c.place}`}>
+          <text x={c.x + c.w / 2} y={20} textAnchor="middle" fontSize={12.5} fill="var(--text-muted)">
+            {c.place}
+          </text>
+          <rect x={c.x} y={32} width={c.w} height={44} rx={6} fill="var(--surface-sunken)" stroke="var(--line)" strokeWidth={1.25} />
+          <text x={c.x + c.w / 2} y={62} textAnchor="middle" fontSize={22} fontWeight={700} fill="var(--text)">
+            {c.digit}
+          </text>
+        </g>
+      ))}
+      <text x={L.width / 2} y={100} textAnchor="middle" fontSize={13} fill="var(--text)">
+        {`${L.expanded} = ${L.total}`}
+      </text>
+      <text x={L.width / 2} y={114} textAnchor="middle" fontSize={11.5} fill="var(--text-muted)">
+        {`base ${L.base}`}
+      </text>
+    </svg>
+  );
+}
+
 /** A BEARING FROM NORTH. The arc is the direction, drawn from the north line
  *  clockwise to the leg, so "clockwise from north" is a shape and not a rule. */
 function Ray({ spec }: { spec: Extract<LessonFigureSpec, { kind: "ray" }> }) {
@@ -778,6 +806,8 @@ export function LessonFigure({
           <Pie spec={spec} />
         ) : spec.kind === "ray" ? (
           <Ray spec={spec} />
+        ) : spec.kind === "grid" ? (
+          <Grid spec={spec} />
         ) : (
           <Bar spec={spec} />
         )}

@@ -666,6 +666,30 @@ function next(state, ledger = { events: [] }) {
     ok(fs.readFileSync("scripts/build-static-app.mjs", "utf8").includes('lessonFigure: "lesson-figure"'),
       "the bundle publishes the lesson-figure geometry the twin calls");
   }
+
+  // ── PLACE VALUE IS COLUMNS ─────────────────────────────────────────────────
+  //
+  // The grid exists so base 2 can be read, not only written. What it must prove:
+  // each column prints what its place is worth, the digits keep their order, and
+  // the printed sum is the numeral's base-10 value.
+  ok(lessonFigures.LESSON_FIGURE_KINDS.includes("grid"),
+    "the lesson-figure vocabulary can draw a place-value grid");
+  {
+    const bin = lessonFigures.gridLayout({ kind: "grid", digits: [1, 0, 1, 1], base: 2 });
+    ok(bin.columns.map((c) => c.place).join(",") === "8,4,2,1",
+      `base-2 columns print the places 8, 4, 2, 1 (${bin.columns.map((c) => c.place).join(",")})`);
+    ok(bin.numeral === "1011" && bin.expanded === "8 + 0 + 2 + 1" && bin.total === 11,
+      `1011 in base 2 reads as 8 + 0 + 2 + 1 = 11 (${bin.expanded} = ${bin.total})`);
+    const tens = lessonFigures.gridLayout({ kind: "grid", digits: [2, 0, 3], base: 10 });
+    ok(tens.expanded === "200 + 0 + 3" && tens.total === 203,
+      `the same layout reads base 10 too (${tens.expanded} = ${tens.total})`);
+    const lessonRendererGrid = fs.readFileSync("components/lesson-figure.tsx", "utf8");
+    const twinGrid = fs.readFileSync("docs/app.js", "utf8");
+    ok(lessonRendererGrid.includes("gridLayout(spec)") && lessonRendererGrid.includes("c.place"),
+      "the app's grid prints each column's place value from gridLayout");
+    ok(twinGrid.includes("E.lessonFigure.gridLayout(spec)"),
+      "the published twin takes the grid's columns and total from gridLayout");
+  }
   const badFigures = [];
   for (const lesson of all) {
     for (const block of lesson.representations) {
@@ -682,6 +706,7 @@ function next(state, ledger = { events: [] }) {
         else if (spec.kind === "right-triangle") lessonFigures.rightTriangleLessonLayout(spec);
         else if (spec.kind === "pie") lessonFigures.lessonPieLayout(spec);
         else if (spec.kind === "ray") lessonFigures.rayLayout(spec);
+        else if (spec.kind === "grid") lessonFigures.gridLayout(spec);
         else if (spec.kind === "axes") {
           if (![spec.xMin, spec.xMax, spec.yMin, spec.yMax].every(Number.isFinite) || spec.xMin >= spec.xMax || spec.yMin >= spec.yMax) {
             throw new Error("axes bounds are not a real plot");

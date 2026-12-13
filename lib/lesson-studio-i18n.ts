@@ -172,6 +172,7 @@ const EN_FIGURES: Record<LessonFigureKind, string> = {
   "right-triangle": "Labelled right triangle",
   pie: "Sector of a circle",
   ray: "Bearing from north",
+  grid: "Place-value grid",
 };
 
 const ES_FIGURES: Record<LessonFigureKind, string> = {
@@ -185,6 +186,7 @@ const ES_FIGURES: Record<LessonFigureKind, string> = {
   "right-triangle": "Triángulo rectángulo etiquetado",
   pie: "Sector de un círculo",
   ray: "Rumbo desde el norte",
+  grid: "Cuadrícula de valor posicional",
 };
 
 const FR_FIGURES: Record<LessonFigureKind, string> = {
@@ -198,6 +200,7 @@ const FR_FIGURES: Record<LessonFigureKind, string> = {
   "right-triangle": "Triangle rectangle étiqueté",
   pie: "Secteur d’un cercle",
   ray: "Relèvement depuis le nord",
+  grid: "Grille de valeur de position",
 };
 
 const EN: StudioChrome = {

@@ -25,7 +25,7 @@ import { pieLayout, rectangleLayout, type PieLayout, type RectangleSpec } from "
  *  for the renderer, which call it by kind. */
 export { rectangleLayout };
 
-export const LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter", "number-line", "rectangle", "vertical-line", "right-triangle", "pie", "ray"] as const;
+export const LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter", "number-line", "rectangle", "vertical-line", "right-triangle", "pie", "ray", "grid"] as const;
 export type LessonFigureKind = (typeof LESSON_FIGURE_KINDS)[number];
 
 /** One segment of a part-whole bar. */
@@ -59,6 +59,70 @@ export type LessonPieSpec = {
   /** False prints the label without the angle beside it. */
   showDegrees?: boolean;
 };
+
+/** A PLACE-VALUE GRID IN ANY BASE, ONE COLUMN PER PLACE.
+ *
+ *  "1011 in base 2" is a place-value claim, and place value is columns. The
+ *  grid prints each column's place value above its digit, so 1011 reads as
+ *  8 + 0 + 2 + 1 rather than as four symbols. A base-10 number uses the same
+ *  layout, which is the point: only the multiplier changes. */
+export type LessonGridSpec = {
+  kind: "grid";
+  /** The digits, most significant place first. */
+  digits: readonly number[];
+  /** The base the columns count in. */
+  base: number;
+};
+
+export interface GridLayout {
+  readonly width: number;
+  readonly height: number;
+  readonly base: number;
+  readonly columns: readonly {
+    /** The digit in this column. */
+    readonly digit: number;
+    /** What one unit in this column is worth, e.g. 8 for the third base-2 column. */
+    readonly place: number;
+    /** The contribution this column makes, digit × place. */
+    readonly contribution: number;
+    /** The grid cell's left edge and width, in pixels. */
+    readonly x: number;
+    readonly w: number;
+  }[];
+  /** The numeral as written, e.g. `1011`. */
+  readonly numeral: string;
+  /** The contributions written as a sum, e.g. `8 + 0 + 2 + 1`. */
+  readonly expanded: string;
+  /** What the numeral is worth in base 10. */
+  readonly total: number;
+}
+
+export function gridLayout(spec: LessonGridSpec): GridLayout {
+  const base = Math.max(2, Math.round(Number(spec.base) || 10));
+  const digits = (spec.digits ?? []).map((d) => Math.round(Number(d) || 0));
+  const cell = 56;
+  const gap = 6;
+  const pad = 12;
+  const columns = digits.map((digit, i) => {
+    const place = base ** (digits.length - 1 - i);
+    return {
+      digit,
+      place,
+      contribution: digit * place,
+      x: pad + i * (cell + gap),
+      w: cell,
+    };
+  });
+  return {
+    width: pad * 2 + Math.max(1, digits.length) * cell + Math.max(0, digits.length - 1) * gap,
+    height: 116,
+    base,
+    columns,
+    numeral: digits.join(""),
+    expanded: columns.map((c) => String(c.contribution)).join(" + "),
+    total: columns.reduce((n, c) => n + c.contribution, 0),
+  };
+}
 
 /** A BEARING: ONE LINE FROM A NORTH MARK, WITH THE ANGLE COUNTED CLOCKWISE.
  *
@@ -187,6 +251,7 @@ export type LessonFigureSpec =
     }
   | LessonPieSpec
   | LessonRaySpec
+  | LessonGridSpec
   | {
       /** A CLOUD OF PAIRED MEASUREMENTS. One point is one individual or trial,
        *  with a value on each axis. The domain is explicit because the axes are

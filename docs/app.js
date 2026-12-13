@@ -975,11 +975,28 @@
     return svgWrap(L.width, L.height, parts);
   }
 
+  /** A PLACE-VALUE GRID. The column geometry and the sum come from
+   *  `lib/lesson-figure.ts#gridLayout`, so the twin cannot print a total the
+   *  app does not print. */
+  function gridSvg(spec) {
+    var L = E.lessonFigure.gridLayout(spec);
+    var parts = [];
+    L.columns.forEach(function (c) {
+      parts.push('<text x="' + (c.x + c.w / 2) + '" y="20" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">' + c.place + '</text>');
+      parts.push('<rect x="' + c.x + '" y="32" width="' + c.w + '" height="44" rx="6" fill="var(--surface-sunken)" stroke="var(--line)" stroke-width="1.25"/>');
+      parts.push('<text x="' + (c.x + c.w / 2) + '" y="62" text-anchor="middle" font-size="22" font-weight="700" fill="var(--text)">' + c.digit + '</text>');
+    });
+    parts.push('<text x="' + (L.width / 2) + '" y="100" text-anchor="middle" font-size="13" fill="var(--text)">' + esc(L.expanded + " = " + L.total) + '</text>');
+    parts.push('<text x="' + (L.width / 2) + '" y="114" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">' + esc("base " + L.base) + '</text>');
+    return svgWrap(L.width, L.height, parts);
+  }
+
   function figureSvg(spec) {
     if (!spec || !spec.kind) return "";
     if (spec.kind === "axes") return axesSvg(spec);
     if (spec.kind === "pie") return pieSvg(spec);
     if (spec.kind === "ray") return raySvg(spec);
+    if (spec.kind === "grid") return gridSvg(spec);
     if (spec.kind === "right-triangle") return rightTriangleSvg(spec);
     if (spec.kind === "number-line") return numberLineSvg(spec);
     if (spec.kind === "balance") return balanceSvg(spec);
