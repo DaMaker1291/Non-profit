@@ -18,14 +18,14 @@
 // SVG; it does not decide where a region goes or what a path is worth.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { rectangleLayout, type RectangleSpec } from "./figures";
+import { pieLayout, rectangleLayout, type PieLayout, type RectangleSpec } from "./figures";
 
 /** The area model's geometry is shared with question figures, so a lesson cell
  *  cannot label `x` × `x` as `xx`. Re-exported for the lesson-figure checks and
  *  for the renderer, which call it by kind. */
 export { rectangleLayout };
 
-export const LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter", "number-line", "rectangle", "vertical-line", "right-triangle"] as const;
+export const LESSON_FIGURE_KINDS = ["venn", "tree", "bar", "scatter", "number-line", "rectangle", "vertical-line", "right-triangle", "pie"] as const;
 export type LessonFigureKind = (typeof LESSON_FIGURE_KINDS)[number];
 
 /** One segment of a part-whole bar. */
@@ -39,6 +39,30 @@ export interface LessonBarPart {
 export interface LessonBarRow {
   readonly parts: readonly LessonBarPart[];
   readonly totalLabel?: string;
+}
+
+/** A SECTOR OF A CIRCLE, DRAWN FROM THE SAME GEOMETRY AS A QUESTION PIE.
+ *
+ *  A lesson may name the fraction its sector is worth ("one sixth"); a question
+ *  figure must not, because that fraction is the answer. So this arm carries the
+ *  same fields and calls the same `pieLayout`, and only the captioning differs.
+ *  `slices` cuts the whole circle into equal pieces, which is the fact a learner
+ *  needs before `θ/360` means anything. */
+export type LessonPieSpec = {
+  kind: "pie";
+  /** The marked sector, clockwise from 12 o'clock. 360 fills the circle. */
+  sectorDegrees: number;
+  /** Equal cuts across the whole circle, when the lesson counts pieces. */
+  slices?: number;
+  /** What the sector is worth, e.g. `1/6`. */
+  label?: string;
+  /** False prints the label without the angle beside it. */
+  showDegrees?: boolean;
+};
+
+/** The one owner of a pie's geometry, for lessons and questions alike. */
+export function lessonPieLayout(spec: LessonPieSpec): PieLayout {
+  return pieLayout({ ...spec, kind: "pie" });
 }
 
 export type LessonFigureSpec =
@@ -90,6 +114,7 @@ export type LessonFigureSpec =
        *  though the piece count has doubled. */
       readonly rows?: readonly LessonBarRow[];
     }
+  | LessonPieSpec
   | {
       /** A CLOUD OF PAIRED MEASUREMENTS. One point is one individual or trial,
        *  with a value on each axis. The domain is explicit because the axes are

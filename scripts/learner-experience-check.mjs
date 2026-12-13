@@ -607,6 +607,33 @@ function next(state, ledger = { events: [] }) {
     "the lesson-figure vocabulary can draw a number line");
   ok(lessonFigures.LESSON_FIGURE_KINDS.includes("rectangle"),
     "the lesson-figure vocabulary can draw an area model");
+
+  // ── A SECTOR IS ONE ARC, DRAWN ONCE ─────────────────────────────────────────
+  //
+  // The lesson vocabulary gained `pie`. The claim it has to earn is not "a
+  // circle appears" but "the lesson drawing and the question drawing are the
+  // SAME shape": both call `pieLayout`, so the test is the geometry plus the two
+  // renderers naming that function rather than recomputing an arc.
+  ok(lessonFigures.LESSON_FIGURE_KINDS.includes("pie"),
+    "the lesson-figure vocabulary can draw a sector");
+  {
+    const sector = lessonFigures.lessonPieLayout({ kind: "pie", sectorDegrees: 60, slices: 6, label: "1/6" });
+    ok(sector.degrees === 60 && sector.start === 0 && sector.end === 60,
+      `a 60° sector sweeps 60° clockwise from 12 o'clock (${sector.start}→${sector.end})`);
+    ok(sector.divisions.length === 6 && Math.abs(sector.sliceDegrees - 60) < 1e-9,
+      `six cuts make six equal pieces worth 60° each (${sector.divisions.length})`);
+    ok(sector.labelText.startsWith("1/6"), `the label names the fraction (${sector.labelText})`);
+    const arcTo = `${sector.arcTo[0].toFixed(2)} ${sector.arcTo[1].toFixed(2)}`;
+    ok(sector.largeArc === false, "a 60° sector is not a large arc");
+    const lessonRenderer = fs.readFileSync("components/lesson-figure.tsx", "utf8");
+    const twin = fs.readFileSync("docs/app.js", "utf8");
+    ok(/\(spec\)/.test(lessonRenderer) && lessonRenderer.includes("lessonPieLayout(spec)"),
+      "the app's lesson renderer takes the sector's shape from lessonPieLayout");
+    ok(twin.includes("E.figures.pieLayout(spec)"),
+      "the published twin takes the sector's shape from pieLayout, not a copy of the arc");
+    ok(twin.includes("L.arcTo[0].toFixed(2)"),
+      `the twin prints the arc endpoint the geometry gives it (${arcTo})`);
+  }
   const badFigures = [];
   for (const lesson of all) {
     for (const block of lesson.representations) {
@@ -621,6 +648,7 @@ function next(state, ledger = { events: [] }) {
         else if (spec.kind === "rectangle") lessonFigures.rectangleLayout(spec);
         else if (spec.kind === "vertical-line") lessonFigures.verticalLineLayout(spec);
         else if (spec.kind === "right-triangle") lessonFigures.rightTriangleLessonLayout(spec);
+        else if (spec.kind === "pie") lessonFigures.lessonPieLayout(spec);
         else if (spec.kind === "axes") {
           if (![spec.xMin, spec.xMax, spec.yMin, spec.yMax].every(Number.isFinite) || spec.xMin >= spec.xMax || spec.yMin >= spec.yMax) {
             throw new Error("axes bounds are not a real plot");

@@ -1,6 +1,7 @@
 import type { LessonFigureSpec } from "@/lib/lesson-figure";
 import {
   barLayout,
+  lessonPieLayout,
   numberLineLayout,
   rightTriangleLessonLayout,
   scatterLayout,
@@ -656,6 +657,55 @@ function Rectangle({ spec }: { spec: Extract<LessonFigureSpec, { kind: "rectangl
   );
 }
 
+/** A SECTOR OF A CIRCLE. The geometry is `lessonPieLayout`, which is the question
+ *  figure's own `pieLayout`: two renderers drawing one arc from two copies of
+ *  the arithmetic is how a lesson picture starts disagreeing with its caption. */
+function Pie({ spec }: { spec: Extract<LessonFigureSpec, { kind: "pie" }> }) {
+  const L = lessonPieLayout(spec);
+  const parts: React.ReactNode[] = [
+    <circle key="whole" cx={L.cx} cy={L.cy} r={L.radius} fill="var(--surface-sunken)" stroke="var(--line)" strokeWidth={1.5} />,
+  ];
+  if (L.full) {
+    parts.push(<circle key="all" cx={L.cx} cy={L.cy} r={L.radius} fill="var(--accent)" />);
+  } else if (L.degrees > 0) {
+    parts.push(
+      <path
+        key="sector"
+        d={`M ${L.cx} ${L.cy} L ${L.arcFrom[0]} ${L.arcFrom[1]} A ${L.radius} ${L.radius} 0 ${L.largeArc ? 1 : 0} 1 ${L.arcTo[0]} ${L.arcTo[1]} Z`}
+        fill="var(--accent)"
+        stroke="var(--surface)"
+        strokeWidth={1.5}
+      />,
+    );
+  }
+  for (const d of L.divisions) {
+    const a = -Math.PI / 2 + (d * Math.PI) / 180;
+    parts.push(
+      <line
+        key={`cut-${d}`}
+        x1={L.cx}
+        y1={L.cy}
+        x2={L.cx + L.radius * Math.cos(a)}
+        y2={L.cy + L.radius * Math.sin(a)}
+        stroke="var(--line)"
+        strokeWidth={1.25}
+      />,
+    );
+  }
+  if (L.labelText) {
+    parts.push(
+      <text key="label" x={L.cx} y={L.cy + L.radius + 22} textAnchor="middle" fontSize={15} fontWeight={700} fill="var(--text)">
+        {L.labelText}
+      </text>,
+    );
+  }
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
+      {parts}
+    </svg>
+  );
+}
+
 export function LessonFigure({
   spec,
   caption,
@@ -694,6 +744,8 @@ export function LessonFigure({
           <NumberLine spec={spec} />
         ) : spec.kind === "rectangle" ? (
           <Rectangle spec={spec} />
+        ) : spec.kind === "pie" ? (
+          <Pie spec={spec} />
         ) : (
           <Bar spec={spec} />
         )}
