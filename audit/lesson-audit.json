@@ -1,19 +1,18 @@
 {
   "generatedBy": "scripts/lesson-full-audit.mjs",
-  "at": "2026-12-13T00:40:58.809Z",
+  "at": "2026-12-13T01:11:11.989Z",
   "lessons": 136,
-  "lessonsWithFaults": 23,
+  "lessonsWithFaults": 22,
   "lessonsWithLongInstructions": 132,
   "totals": {
     "instruction_long": 437,
-    "check_duplicate_key": 36,
-    "audio_caption_long": 1
+    "check_duplicate_key": 36
   },
   "bySubject": {
     "maths": {
       "lessons": 68,
-      "withFaults": 7,
-      "faults": 183
+      "withFaults": 6,
+      "faults": 182
     },
     "physics": {
       "lessons": 18,
@@ -1037,11 +1036,6 @@
       "practiceDraws": 6,
       "practiceNumeric": 0,
       "faults": [
-        {
-          "kind": "audio_caption_long",
-          "where": "idea-2",
-          "detail": "33 words"
-        },
         {
           "kind": "instruction_long",
           "where": "assessment:a3",
