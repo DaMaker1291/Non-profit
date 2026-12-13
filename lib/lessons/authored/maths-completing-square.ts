@@ -31,19 +31,19 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Rewrite a quadratic of the form x² + bx + c as (x + p)² + q by halving the x coefficient and adjusting the constant, and explain why the value is unchanged.",
+        "Complete the square on a quadratic like x² + bx + c. Write it as (x + p)² + q. Say why the value stays the same.",
       evidence:
         "Given x² + 6x + 5, the learner writes (x + 3)² − 4, shows that 9 was added inside the bracket and subtracted outside, and checks that both forms give 5 when x is zero.",
     },
     {
       statement:
-        "Read the turning point and the minimum or maximum value directly from completed-square form, including when the sign inside the bracket is negative.",
+        "Read the turning point and the minimum or maximum from the completed square. Do it even when the bracket sign is negative.",
       evidence:
         "For (x − 4)² − 5, the learner states that the minimum is −5 and that it occurs at x = 4, and explains that the square cannot be negative.",
     },
     {
       statement:
-        "Solve a quadratic equation by isolating a perfect square and taking both roots, and check the result by substitution.",
+        "Solve a quadratic equation by making a perfect square. Take both square roots. Check the answer by substitution.",
       evidence:
         "For x² + 4x + 1 = 0, the learner reaches (x + 2)² = 3, writes x = −2 + √3 or x = −2 − √3, and substitutes one root back into the original equation.",
     },
@@ -54,16 +54,17 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
     check: [
       {
         id: "d1",
-        question: "Expand (x + 3)² without dropping the middle term.",
+        question: "Expand (x + 3)². Keep the middle term.",
         answer:
-          "(x + 3)(x + 3) = x² + 3x + 3x + 9 = x² + 6x + 9. The two 3x terms are the cross products and must be collected, not discarded.",
+          "(x + 3)(x + 3) = x² + 3x + 3x + 9. That is x² + 6x + 9. The two 3x pieces are the cross products. Collect them. Do not throw them away.",
         targets: ["algebra-expand"],
       },
       {
         id: "d2",
-        question: "Solve x² − 5x + 6 = 0 by factorising, and say what the two solutions mean on a graph.",
+        question:
+          "Solve x² − 5x + 6 = 0 by factorising. That means writing it as two brackets. Say what the two answers mean on a graph.",
         answer:
-          "The factors are (x − 2)(x − 3), so x = 2 or x = 3. Those are the two x-values where the parabola crosses the x-axis.",
+          "The factors are (x − 2)(x − 3). So x = 2 or x = 3. Those are the two places where the U-shaped curve, the parabola, crosses the x-axis.",
         targets: ["quadratics"],
       },
     ],
@@ -71,39 +72,39 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A patio is a square x metres by x metres. Two identical strips, each 3 metres wide, are added along two neighbouring sides to make the patio bigger. The new shape is almost a square, but there is a square notch at the corner where the strips fail to meet: the strips are 3 metres wide, so the missing corner is 3 metres by 3 metres. The area so far is x² + 3x + 3x = x² + 6x, and the notch is the 9 that would finish the square.",
+      "A patio is a square, x metres by x metres. Two strips go along two sides. Each strip is 3 metres wide. The new shape is almost a square. But there is a square notch at the corner. The strips do not meet there. The notch is 3 metres by 3 metres. So far the area is x² + 3x + 3x. That is x² + 6x. The notch is the 9 that would finish the square.",
     why:
-      "Completing the square is usually taught as a sequence of symbols: halve the coefficient, square it, add it, subtract it. That sequence is easy to recite and easy to apply to the wrong number. The patio makes the sequence answer a question the learner can see. Halving 6 gives the width of each strip; squaring 3 gives the missing corner; adding and subtracting the same 9 changes the way the expression is written without changing its value. Once the shape is understood, the turning point and the roots are consequences of the same picture rather than two more rules.",
+      "Many lessons give completing the square as a list of steps. Halve the coefficient. Square it. Add it. Subtract it. A learner can say the list and still use the wrong number. The patio gives the steps a job you can see. Half of 6 is the width of each strip. Squaring 3 gives the missing corner. Adding and subtracting the same 9 changes the writing, not the value. Once the shape makes sense, the turning point and the roots follow from it.",
   },
 
   explanation: [
     {
-      heading: "A square plus two equal strips leaves a notch",
+      heading: "A square and two equal strips leave a notch",
       paragraphs: [
-        "The expression x² + 6x is not a perfect square. The x² is a square of side x, and the 6x is two equal strips of area 3x, one along each of two neighbouring sides. Splitting 6 into 3 + 3 is not a trick: the strips are equal because the original shape is a square, so each strip takes half of the x coefficient. The shape is a square with two strips attached and a corner missing, which is exactly why it cannot yet be written as one bracket squared.",
-        "The missing corner is 3 metres by 3 metres, so its area is 9. Adding that corner produces x² + 6x + 9, a square of side x + 3. Expanding (x + 3)² gives x² + 3x + 3x + 9, which is the same four pieces: the original square, the two strips and the corner. The picture and the expansion are two descriptions of one object, and either can be used to check the other. The coefficient 6 was halved because there are two equal strips, not because 6 is a convenient number.",
+        "x² + 6x is not a perfect square. A perfect square is one bracket multiplied by itself. The x² is a square with side x. The 6x is two equal strips, each 3x. One strip runs along each of two sides. Splitting 6 into 3 + 3 is not a trick. The strips are equal because the first shape is a square. So each strip takes half of the x coefficient. The shape is a square, two strips and a missing corner. That is why one bracket cannot yet describe it.",
+        "The missing corner is 3 metres by 3 metres. Its area is 9. Add that corner and you get x² + 6x + 9. That is a square with side x + 3. To expand is to multiply out the brackets. Expand (x + 3)² and you get x² + 3x + 3x + 9. Those are the same four pieces: the square, the two strips and the corner. The picture and the expansion describe one object. Each one checks the other. The 6 was halved because there are two equal strips. It was not because 6 is a friendly number.",
       ],
     },
     {
-      heading: "Add the corner and take it straight back out",
+      heading: "Add the corner, then take it back out",
       paragraphs: [
-        "If the expression already contains a constant, the missing corner may not be there. In x² + 6x + 5 the constant is 5, not 9. Add 9 to create the completed square, then subtract 9 immediately: x² + 6x + 5 = (x² + 6x + 9) − 9 + 5. The two changes cancel, so the expression has the same value for every x; the bracket is now a perfect square and the remaining numbers can be combined.",
-        "The result is (x + 3)² − 4. The bracket is the completed square, and −4 is what remains after the added 9 has been removed and the original 5 has been included. The rule can be stated in one line: halve the coefficient of x, square that half, write the bracket with the half inside, and subtract the square from the original constant. For x² + 6x + 5 the half is 3, its square is 9, and 5 − 9 = −4, so the form is (x + 3)² − 4.",
-        "The sign of the half follows the sign of the x term. For x² − 6x the half is −3, so the bracket is (x − 3)² and the square being subtracted is still 9. Writing (x + 3)² for x² − 6x is not a small slip: expanding it gives a middle term of +6x, which is the wrong sign, so the expression has changed. The expansion check catches that error in one line, and it is the reason the method should end with a check rather than with a memorised answer.",
+        "Sometimes the constant is already there. In x² + 6x + 5 the constant is 5, not 9. A constant is a number with no x in it. Add 9 to make the perfect square. Then subtract 9 at once. So the writing is (x² + 6x + 9) − 9 + 5. The two changes cancel. The value is the same for every x. The bracket is now a perfect square. The numbers left over can be combined.",
+        "The answer is (x + 3)² − 4. The bracket is the completed square. The −4 is what is left. The added 9 comes out, and the 5 goes in. The coefficient is the number in front of x. The rule fits in one line. Halve the x coefficient. Square that half. Put the half in the bracket. Subtract the square from the constant. For x² + 6x + 5 the half is 3. Its square is 9. Then 5 − 9 = −4. The form is (x + 3)² − 4.",
+        "The sign of the half follows the sign of the x term. For x² − 6x the half is −3. So the bracket is (x − 3)². The square you subtract is still 9. Writing (x + 3)² for x² − 6x is not a small slip. Expand it and the middle term is +6x. The sign is wrong, so the expression has changed. One expansion line catches that error. That is why the method ends with a check, not a remembered answer.",
       ],
     },
     {
-      heading: "The completed square shows the turning point without a table",
+      heading: "The completed square shows the turning point",
       paragraphs: [
-        "A square cannot be negative. (x + 3)² is zero when x = −3 and positive for every other value, so (x + 3)² − 4 is at least −4. It reaches −4 exactly when the bracket is zero, which happens at x = −3. That gives the turning point (−3, −4) and tells you it is a minimum, without substituting a table of values or drawing the whole parabola. The number after the bracket is the minimum value; the number that makes the bracket zero is the x-coordinate, with its sign reversed from the bracket.",
-        "If the completed square is subtracted, the conclusion reverses. 5 − (x − 2)² has a maximum of 5 at x = 2, because the square is at least zero and is being taken away. The sign in front of the bracket decides whether the turning point is a minimum or a maximum. The sign inside the bracket decides the x-coordinate, and it is always the value that makes the bracket zero. Keeping those two signs separate is most of the skill.",
+        "A square is never negative. (x + 3)² is zero at x = −3. It is positive everywhere else. So (x + 3)² − 4 is at least −4. It reaches −4 only when the bracket is zero. That happens at x = −3. So the turning point is (−3, −4). The turning point is the lowest or highest point of the curve. This one is a minimum, and you needed no table and no drawing. The number after the bracket is the minimum value. The number that makes the bracket zero is the x-coordinate. Its sign is the opposite of the bracket's sign.",
+        "If the square is subtracted, the answer flips. 5 − (x − 2)² has a maximum of 5 at x = 2. The square is at least zero, and you take it away. So the top of the curve is 5. The sign in front of the bracket decides minimum or maximum. The sign inside the bracket decides the x-coordinate. Keep those two signs apart. That is most of the skill.",
       ],
     },
     {
-      heading: "The same move solves equations and derives the formula",
+      heading: "The same move solves equations",
       paragraphs: [
-        "Completing the square also solves equations that do not factorise. Starting with x² + 4x + 1 = 0, write the left side as (x + 2)² − 3. Moving the −3 across gives (x + 2)² = 3. A square equal to 3 has two square roots, +√3 and −√3, so x + 2 = √3 or x + 2 = −√3, and therefore x = −2 + √3 or x = −2 − √3. Taking only the positive root loses one of the two solutions, just as forgetting the ± in the quadratic formula does.",
-        "The quadratic formula is this same process applied to ax² + bx + c = 0 once and for all. Divide by a, complete the square on the general coefficients, and the formula appears with its ± because a square has two roots. That is why the formula never needs a separate derivation to be believed: it is the completed-square method with letters instead of numbers. The discriminant under the root is the part that decides whether the two roots are real, repeated or absent, which is the same information the graph gives.",
+        "Completing the square also solves equations that do not factorise. Start with x² + 4x + 1 = 0. An equation has an equals sign, and it asks for the x values. Write the left side as (x + 2)² − 3. Move the −3 across: (x + 2)² = 3. A square equal to 3 has two square roots. A square root is the number that squares to give the value. The roots are +√3 and −√3. So x + 2 = √3 or x + 2 = −√3. That gives x = −2 + √3 or x = −2 − √3. Taking only the positive root loses one answer. That is the same loss as dropping the ± in the quadratic formula.",
+        "The quadratic formula is this process done once with letters. A quadratic is an expression with an x² term. Divide by a. Complete the square on the general coefficients. The formula appears with its ± because a square has two roots. That is why the formula needs no separate proof to be believed. It is this method with letters instead of numbers. The part under the root decides the two roots. They can be real, repeated or absent. The graph shows the same fact.",
       ],
     },
   ],
@@ -113,10 +114,10 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "The patio is a square of side x with two 3-by-x strips attached. The missing corner is 3 by 3, so its area is 9. The marked corner below is the piece that turns the notched shape into a square.",
+        "The patio is a square of side x, with two strips of 3 by x. The corner is 3 by 3, so its area is 9. The marked corner is the piece that turns the notched shape into a square.",
       notation: "x² + 6x + 9 = (x + 3)²",
       caption:
-        "The x² square and the two 3x strips account for x² + 6x. The marked 9 is the corner that closes the square, so the completed square has side x + 3 and area (x + 3)².",
+        "The x² square and the two 3x strips make x² + 6x. The marked 9 closes the corner. The completed square has side x + 3 and area (x + 3)².",
       figure: {
         spec: {
           kind: "rectangle",
@@ -131,80 +132,87 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
           emphasis: ["9"],
         },
         caption:
-          "The x² square and the two 3x strips are the notched shape. Only the 3-by-3 corner, drawn filled, is missing; adding its 9 completes a square of side x + 3.",
+          "The x² square and the two 3x strips are the notched shape. Only the 3-by-3 corner is missing. It is drawn filled. Adding its 9 completes a square of side x + 3.",
       },
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "When the expression already has a constant, add the missing corner and subtract it again. The two changes cancel, so the value is unchanged and the bracket becomes a perfect square.",
+        "When the expression already has a constant, add the missing corner and subtract it again. The two changes cancel. The value stays the same, and the bracket becomes a perfect square.",
       notation: "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
       caption:
-        "The 9 is added inside the completed square and taken straight back out. At x = 0 both forms give 5, which is the check that the rewriting preserved the expression.",
+        "The 9 goes in inside the square and comes straight back out. At x = 0 both forms give 5. That is the check that the value did not change.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "The completed-square form is a translation of y = x². The bracket moves the curve horizontally and the constant moves it vertically, so the turning point can be read from the numbers.",
+        "The completed square is a shifted copy of y = x². The bracket moves the curve sideways. The constant moves it up or down. So you can read the turning point from the numbers.",
       notation: "y = (x + 3)² − 4   ·   turning point (−3, −4)",
       caption:
-        "The square is zero at x = −3, so the lowest point is there. The −4 after the bracket lowers the whole curve by 4, making −4 the minimum value.",
+        "The square is zero at x = −3, so the lowest point is there. The −4 after the bracket moves the whole curve down by 4. So −4 is the minimum value.",
     },
   ],
 
   workedExamples: [
     {
       id: "w1",
-      prompt: "Write x² + 6x + 5 in the form (x + p)² + q, and state the turning point.",
+      prompt:
+        "Write x² + 6x + 5 as (x + p)² + q. State the turning point.",
       steps: [
         {
-          move: "Halve the coefficient of x: half of 6 is 3, so the bracket is (x + 3).",
+          move:
+            "Halve the x coefficient. Half of 6 is 3. So the bracket is (x + 3).",
           why:
-            "The 6x is two equal 3x strips, so half the coefficient gives the side length added to x. The bracket must use that half, not the whole coefficient.",
+            "The 6x is two 3x strips. Half the coefficient gives the length added to x. The bracket uses that half, not the whole 6.",
         },
         {
-          move: "Square the half: 3² = 9. Add 9 inside the completed square and subtract 9 outside.",
+          move:
+            "Square the half: 3² = 9. Add 9 inside the square and subtract 9 outside.",
           why:
-            "Adding the missing corner completes the square, while subtracting the same 9 keeps the expression equal to its original value.",
+            "The 9 is the missing corner. Adding it completes the square. Subtracting the same 9 keeps the value.",
         },
         {
-          move: "Replace x² + 6x + 9 by (x + 3)² and combine the constants: (x + 3)² − 9 + 5 = (x + 3)² − 4.",
+          move:
+            "Write (x + 3)² for x² + 6x + 9. Then combine the constants. (x + 3)² − 9 + 5 = (x + 3)² − 4.",
           why:
-            "The bracket is now a perfect square. The remaining constants combine to −4, which is the number left after the added corner is removed and the original 5 is included.",
+            "The bracket is now a perfect square. The numbers left are −9 and the original 5. They combine to −4.",
         },
         {
-          move: "The square is zero at x = −3, so the minimum is −4 and the turning point is (−3, −4).",
+          move:
+            "The bracket is zero at x = −3. So the minimum is −4. The turning point is (−3, −4).",
           why:
-            "A square cannot be negative, so the smallest value of the expression is the constant after the bracket. The x-coordinate is the value that makes the bracket zero.",
+            "A square is never negative. The smallest value is the constant after the bracket. The x-coordinate makes the bracket zero.",
         },
       ],
       answer: "(x + 3)² − 4; turning point (−3, −4), a minimum.",
     },
     {
       id: "w2",
-      prompt: "Write x² − 8x + 11 in completed-square form and state its minimum value.",
+      prompt:
+        "Write x² − 8x + 11 in completed-square form. State its minimum value.",
       steps: [
         {
-          move: "Halve −8 to get −4, so the bracket is (x − 4).",
+          move: "Halve −8 to get −4. So the bracket is (x − 4).",
           why:
-            "The sign of the half follows the sign of the x term. A bracket of (x + 4) would expand to a middle term of +8x, which is the wrong sign.",
+            "The sign of the half follows the sign of the x term. (x + 4) would expand to +8x in the middle. That sign is wrong.",
         },
         {
-          move: "Square −4 to get 16, then add 16 and subtract 16.",
+          move: "Square −4 to get 16. Add 16 and subtract 16.",
           why:
-            "The square of a negative half is positive, so the missing corner has area 16. Adding and subtracting the same number preserves the value.",
+            "The square of a negative half is positive. The missing corner has area 16. Adding and subtracting the same number keeps the value.",
         },
         {
-          move: "Write (x − 4)² − 16 + 11 = (x − 4)² − 5.",
+          move: "Write (x − 4)² − 16 + 11. That is (x − 4)² − 5.",
           why:
-            "The first three terms form the completed square, and the remaining constants combine to −5.",
+            "The first three terms make the completed square. The two numbers combine to −5.",
         },
         {
-          move: "The bracket is zero at x = 4, so the minimum is −5 at the point (4, −5).",
+          move:
+            "The bracket is zero at x = 4. So the minimum is −5, at the point (4, −5).",
           why:
-            "The square contributes zero at x = 4 and is positive elsewhere, so the whole expression is smallest there.",
+            "The square is zero at x = 4 and positive elsewhere. That makes the whole expression smallest there.",
         },
       ],
       answer: "(x − 4)² − 5; minimum −5 at x = 4, turning point (4, −5).",
@@ -214,24 +222,27 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       prompt: "Solve x² + 4x + 1 = 0 by completing the square.",
       steps: [
         {
-          move: "Half of 4 is 2, so begin with (x + 2)².",
+          move: "Half of 4 is 2. So start with (x + 2)².",
           why:
-            "The coefficient 4 splits into two equal 2x strips, which is why the bracket uses 2 rather than 4.",
+            "The 4 splits into two equal 2x strips. That is why the bracket uses 2, not 4.",
         },
         {
-          move: "Add 4 and subtract 4: x² + 4x + 1 = (x + 2)² − 4 + 1 = (x + 2)² − 3.",
+          move:
+            "Add 4 and subtract 4. So x² + 4x + 1 becomes (x + 2)² − 4 + 1. That is (x + 2)² − 3.",
           why:
-            "The 4 completes the square and the same 4 is removed, leaving the original constant included in the −3.",
+            "The 4 completes the square. The same 4 comes out, and the original 1 is included in the −3.",
         },
         {
-          move: "Set the completed square equal to zero: (x + 2)² − 3 = 0, so (x + 2)² = 3.",
+          move:
+            "Set the square equal to zero: (x + 2)² − 3 = 0. So (x + 2)² = 3.",
           why:
-            "Moving the constant to the other side isolates the square, which is the form from which both roots can be taken.",
+            "Moving the number isolates the square. Both roots can be taken from that form.",
         },
         {
-          move: "Take both roots: x + 2 = √3 or x + 2 = −√3, so x = −2 + √3 or x = −2 − √3.",
+          move:
+            "Take both roots: x + 2 = √3 or x + 2 = −√3. So x = −2 + √3 or x = −2 − √3.",
           why:
-            "Both a positive and a negative number square to 3, so taking only the positive root would lose one of the two solutions.",
+            "Both √3 and −√3 square to 3. Taking one root would lose a solution.",
         },
       ],
       answer: "x = −2 + √3 or x = −2 − √3.",
@@ -241,11 +252,12 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "(x + 3)² is x² + 9, because squaring the bracket squares each part.",
+      belief:
+        "(x + 3)² is x² + 9, because squaring the bracket squares each part.",
       whyItFails:
-        "Squaring a bracket means multiplying the whole bracket by itself: (x + 3)(x + 3) = x² + 3x + 3x + 9. The two 3x terms are the strips in the patio, and dropping them removes the entire middle term. At x = 1 the correct square is 16, while x² + 9 is 10, so the proposed rule already fails at a value the learner can check.",
+        "Squaring a bracket means multiplying the whole bracket by itself. (x + 3)(x + 3) = x² + 3x + 3x + 9. The two 3x terms are the strips in the patio. Dropping them removes the whole middle term. At x = 1 the correct square is 16. x² + 9 gives 10. So the rule already fails at a value you can check.",
       correction:
-        "Write the bracket twice and multiply every term in the first by every term in the second. The result always has a middle term unless the cross products cancel, as they do in a difference of two squares.",
+        "Write the bracket twice. Multiply every term in the first by every term in the second. The result has a middle term unless the cross products cancel. They cancel only in a difference of two squares.",
       contrast: {
         wrong: "(x + 3)² = x² + 9",
         right: "(x + 3)² = x² + 6x + 9",
@@ -253,11 +265,12 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "x² + 6x + 5 becomes (x + 3)² − 9, because the 9 is the number subtracted.",
+      belief:
+        "x² + 6x + 5 becomes (x + 3)² − 9. The reason given: the 9 is the number subtracted.",
       whyItFails:
-        "The subtraction removes the corner that was added, but the original +5 has been left out, so the expression is no longer equal to the one you started with. Substituting x = 0 exposes it: the original is 5, while (x + 3)² − 9 is 0. The remaining constant must include the original 5 as well as the subtracted 9.",
+        "The subtraction removes the corner that was added. But the original +5 is left out. So the expression no longer equals the one you started with. Put x = 0 in both. The original gives 5. (x + 3)² − 9 gives 0. The leftover number must include the 5 as well as the subtracted 9.",
       correction:
-        "After completing the square, combine every remaining constant. Here −9 + 5 = −4, so the form is (x + 3)² − 4, and substituting x = 0 gives 9 − 4 = 5 as required.",
+        "After completing the square, combine every number that is left. Here −9 + 5 = −4. So the form is (x + 3)² − 4. Put x = 0: 9 − 4 = 5, as required.",
       contrast: {
         wrong: "x² + 6x + 5 = (x + 3)² − 9",
         right: "x² + 6x + 5 = (x + 3)² − 4",
@@ -265,11 +278,12 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "The bracket for x² − 6x + 5 is (x + 3)², because half of 6 is 3.",
+      belief:
+        "The bracket for x² − 6x + 5 is (x + 3)². The reason given: half of 6 is 3.",
       whyItFails:
-        "The half of −6 is −3, not +3. The sign belongs to the x term, so it must travel into the bracket. Expanding (x + 3)² gives x² + 6x + 9, whose middle term has the wrong sign; the original expression has −6x. The expansion check catches this before the wrong form is used.",
+        "Half of −6 is −3, not +3. The sign belongs to the x term, so it goes into the bracket. Expand (x + 3)² and the middle term is +6x. The original has −6x. That sign is wrong. The expansion check finds this before the wrong form is used.",
       correction:
-        "Halve the signed coefficient: −6 ÷ 2 = −3, so the bracket is (x − 3)². Expand the candidate to confirm that the middle term returns with the original sign.",
+        "Halve the signed coefficient: −6 ÷ 2 = −3. So the bracket is (x − 3)². Expand the candidate. The middle term must come back with its original sign.",
       contrast: {
         wrong: "x² − 6x + 5 = (x + 3)² − 4",
         right: "x² − 6x + 5 = (x − 3)² − 4",
@@ -324,7 +338,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "a1",
       kind: "short-answer",
       prompt:
-        "What number must be added and subtracted to complete the square for x² + 12x?",
+        "Which number do you add and subtract to complete the square for x² + 12x?",
       modelAnswer: "36",
       marking: [
         "Halves the coefficient 12 to get 6.",
@@ -338,7 +352,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "The expression x² − 10x + 27 is written as (x − 5)² + q. What is the minimum value of the expression?",
+        "x² − 10x + 27 is written as (x − 5)² + q. What is the minimum value?",
       modelAnswer: "2",
       marking: [
         "Completes the square: (x − 5)² − 25 + 27 = (x − 5)² + 2.",
@@ -352,9 +366,9 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Adding 9 then subtracting 9 adds zero. Explain why x² + 6x + 5 is unchanged. Say why (x + 3)² is not x² + 9. Use one substitution to support each point.",
+        "Adding 9 then subtracting 9 adds zero. Explain why x² + 6x + 5 does not change. Say why (x + 3)² is not x² + 9. Use one substitution for each point.",
       modelAnswer:
-        "Adding 9 and subtracting 9 is adding zero, so the expression has the same value for every x: x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4. At x = 0 both the original and the completed form give 5. But (x + 3)² means (x + 3)(x + 3), which expands to x² + 3x + 3x + 9 = x² + 6x + 9, not x² + 9. At x = 1 the correct bracket gives 16 while x² + 9 gives 10, so the missing cross terms are not optional.",
+        "Adding 9 and subtracting 9 is adding zero. So the value is the same for every x: x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4. At x = 0 the original gives 5. The completed form gives 9 − 4. That is also 5. But (x + 3)² means (x + 3)(x + 3). That expands to x² + 3x + 3x + 9. So it is x² + 6x + 9, not x² + 9. At x = 1 the bracket gives 16. x² + 9 gives 10. The cross terms are not optional.",
       marking: [
         "Explains that adding and subtracting the same number is adding zero, so the value is unchanged.",
         "Shows the completed-square form (x + 3)² − 4 and a substitution that agrees with the original.",
@@ -366,9 +380,9 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "The graph of y = (x + 3)² − 4 has a turning point. State its coordinates and its axis of symmetry. Explain how the completed-square form shows −4 is the minimum.",
+        "The graph of y = (x + 3)² − 4 has a turning point. State its coordinates and its axis of symmetry. Explain how the completed square shows that −4 is the minimum.",
       modelAnswer:
-        "The turning point is (−3, −4) and the axis of symmetry is x = −3. A square is never negative, so (x + 3)² ≥ 0 for every x. Adding −4 gives y ≥ −4, and the value −4 is reached when x + 3 = 0, at x = −3. That is why −4 is the minimum rather than merely a point on the curve.",
+        "The turning point is (−3, −4). The axis of symmetry is the vertical line x = −3 through that point. A square is never negative. So (x + 3)² is at least 0 for every x. Add −4, and y is at least −4. The value −4 is reached when x + 3 = 0. That is x = −3. So −4 is the minimum, not just a point on the curve.",
       marking: [
         "States the turning point (−3, −4).",
         "Gives the axis of symmetry x = −3.",
@@ -419,10 +433,10 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
   ],
 
   summary: [
-    "x² + bx is a square of side x with two equal strips; half of b is the strip width, and squaring that half gives the missing corner.",
-    "To complete the square, add the corner inside the bracket and subtract the same number outside, then combine the remaining constants.",
-    "The completed square (x + p)² + q has its turning point at (−p, q); the square cannot be negative, so q is a minimum when the bracket is added and a maximum when it is subtracted.",
-    "Solving by completing the square isolates a perfect square and takes both roots, because a positive number has a positive and a negative square root.",
+    "x² + bx is a square of side x with two equal strips. Half of b is the strip width. Squaring that half gives the missing corner.",
+    "To complete the square, add the corner inside the bracket. Subtract the same number outside. Then combine the constants.",
+    "The form (x + p)² + q has its turning point at (−p, q). A square is never negative. So q is a minimum when the bracket is added. It is a maximum when the bracket is subtracted.",
+    "Solving this way makes a perfect square and takes both roots. A positive number has a positive and a negative square root.",
   ],
 
   accessibility: [

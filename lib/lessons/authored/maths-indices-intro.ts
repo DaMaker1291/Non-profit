@@ -26,19 +26,19 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Explain an index as a count of repeated factors, and evaluate a power without treating the index as a multiplier.",
+        "Explain an index as a count of repeated factors. Work out a power without treating the index as a multiplier.",
       evidence:
         "The learner says 3⁴ is 3 × 3 × 3 × 3 = 81 rather than 12, explains why 2¹⁰ is 1024 rather than 20, and reads 2x³ as 2 × x³ rather than (2x)³.",
     },
     {
       statement:
-        "Use the multiplication, division and power-of-a-power laws on expressions with the same base, and state why each law is true.",
+        "Use the multiplication, division and power laws on expressions with the same base. Say why each law is true.",
       evidence:
         "The learner simplifies 3a² × 4a³ to 12a⁵, 8x⁵ ÷ 2x² to 4x³ and (2x³)² × x⁴ to 4x¹⁰, deriving the index arithmetic from written copies and refusing to combine 2³ × 3² into one power.",
     },
     {
       statement:
-        "Explain and evaluate zero, negative and fractional indices from the division law and the reverse of the multiplication law.",
+        "Explain and work out zero, negative and fractional indices. Derive them from the division law and from the reverse of multiplication.",
       evidence:
         "The learner derives a⁰ = 1 from aⁿ ÷ aⁿ, evaluates 2⁻³ as 1/8, and evaluates 27²⁄³ as 9 by taking the cube root before squaring, stating which number is the root and which is the power.",
     },
@@ -54,14 +54,14 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
         id: "d1",
         question: "Evaluate 2 + 3 × 4.",
         answer:
-          "14. Multiplication is evaluated before addition, so 3 × 4 = 12 and 2 + 12 = 14. Reading left to right would give 20, which is the answer to the next check, not this one.",
+          "14. Multiplication goes before addition here. So 3 × 4 = 12, then 2 + 12 = 14. Reading left to right would give 20. That is the answer to the next check.",
         targets: ["order-ops"],
       },
       {
         id: "d2",
         question: "Evaluate (2 + 3) × 4.",
         answer:
-          "20. The bracket is evaluated first: 2 + 3 = 5, then 5 × 4 = 20. Brackets change which operation acts first, which is the same reason a bracket changes the base of a power in this lesson.",
+          "20. The bracket is worked out first. 2 + 3 = 5, then 5 × 4 = 20. A bracket changes which operation acts first. In this lesson a bracket also changes the base of a power.",
         targets: ["order-ops"],
       },
     ],
@@ -69,38 +69,38 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A sheet of paper is about 0.1 mm thick. Fold it in half ten times, in principle, and the stack is 0.1 × 2¹⁰ = 102.4 mm thick — about the width of an adult hand. The number of layers is 1024, not 10 × 2 = 20. An index counts how many times the base is multiplied by itself, so a repeated doubling grows far faster than a repeated addition. The same shorthand makes 2⁵ × 2³ equal to 2⁸, while 2⁵ + 2³ is 40: the multiplication law combines copies, and addition does not.",
+      "A sheet of paper is about 0.1 mm thick. Fold it in half ten times. The stack would be 0.1 × 2¹⁰ = 102.4 mm thick. That is about the width of your hand. The stack has 1024 layers. It does not have 10 × 2 = 20 layers. The small raised number here is called the index. The index counts how many copies you multiply. So a repeated doubling grows much faster than a repeated addition. The same shorthand shows why 2⁵ × 2³ = 2⁸. But 2⁵ + 2³ is 40. The multiplication law joins copies. Addition does not.",
     why:
-      "An index is not a new operation; it is shorthand for repeated multiplication. That is why the laws are simple: a² × a³ has five copies of a written down, a⁵ ÷ a² cancels two of them, and (a²)³ is three groups of two copies. The laws hold only when the base is the same, because copies of different numbers cannot be counted together. Zero, negative and fractional indices are not three exceptions bolted onto the rules: a⁰ follows from dividing a power by itself, a⁻² follows from continuing the subtraction below zero, and a¹⁄² follows from asking what number multiplied by itself gives a. The lesson ends with one check that works on any doubtful claim: substitute a small number and evaluate both sides.",
+      "An index is not a new operation. It is shorthand for repeated multiplication. That is why the laws are simple. Take a² × a³. Writing it out gives five copies of a, so the counts add. Dividing a⁵ by a² cancels two of them. (a²)³ is three groups of two copies. The laws hold only when the base is the same. Copies of different numbers cannot be counted together. Zero, negative and fractional indices are not three separate exceptions. The power a⁰ comes from dividing a power by itself. The power a⁻² comes from carrying the subtraction below zero. The power a¹⁄² comes from asking which number times itself gives a. The lesson ends with one check for any doubtful claim. Put in a small number. Work out both sides.",
   },
 
   explanation: [
     {
-      heading: "An index counts copies, it does not multiply",
+      heading: "The index counts copies. It does not multiply.",
       paragraphs: [
-        "aⁿ means n copies of a multiplied together: a⁵ = a × a × a × a × a. The a is the base and the 5 is the index, or exponent. The index counts copies; it is not a multiplier. 3⁴ = 3 × 3 × 3 × 3 = 81, not 3 × 4 = 12, and 2¹⁰ = 1024, not 20. This is why powers grow so much faster than multiples: doubling the index squares the value, because a²ⁿ = (aⁿ)², while doubling a multiplier only doubles the result.",
-        "The notation is already present in the units used for area and volume. A square of side 5 cm has area 5² = 25 cm², because the area is 5 × 5 squares of 1 cm²; a cube of side 5 cm has volume 5³ = 125 cm³. In algebra the same shorthand keeps expressions short: x · x · x is x³. The power binds to what it is written on, so 2x³ means 2 × x³, with the coefficient 2 outside the power. A bracket changes the base: (2x)³ = 8x³, while 2x³ = 2 × x³.",
+        "The symbol aⁿ means n copies of a multiplied together. So a⁵ = a × a × a × a × a. The a is the base. The base is the number being multiplied. The 5 is the index. Another name for the index is the exponent. The index counts copies. It is not a multiplier. 3⁴ = 3 × 3 × 3 × 3 = 81. It is not 3 × 4 = 12. In the same way 2¹⁰ = 1024, not 20. To evaluate a power is to work out its value. This is why powers grow so fast. Doubling the index squares the value, because a²ⁿ = (aⁿ)². Doubling a multiplier only doubles the result.",
+        "The notation is already in the units for area and volume. A square of side 5 cm has area 5² = 25 cm². That is 5 × 5 squares of 1 cm². A cube of side 5 cm has volume 5³ = 125 cm³. In algebra the same shorthand keeps expressions short. The product x · x · x is x³. The power belongs only to the number it is written on. So 2x³ means 2 × x³. The 2 is the coefficient. A coefficient is the number that multiplies the letter part. A bracket changes the base. (2x)³ = 8x³, while 2x³ = 2 × x³.",
       ],
     },
     {
-      heading: "Multiplying adds the counts, dividing subtracts them",
+      heading: "Multiplying adds the counts. Dividing subtracts them.",
       paragraphs: [
-        "a² × a³ = (a × a)(a × a × a) = a⁵. Multiplication needs no new rule: the two groups of copies are written one after the other, so their counts add. In general aᵐ × aⁿ = aᵐ⁺ⁿ, provided the base is the same. That condition is not decoration: 2³ × 2² = 2⁵, but 2³ × 3² cannot be written as one power, because the copies are of different numbers. Its value is 8 × 9 = 72, not 6⁵.",
-        "Division cancels copies: a⁵ ÷ a² = (a × a × a × a × a)/(a × a) = a³, so aᵐ ÷ aⁿ = aᵐ⁻ⁿ for a ≠ 0. Coefficients are handled separately because they are not powers of the base: 3a² × 4a³ = (3 × 4)(a² × a³) = 12a⁵, and 8x⁵ ÷ 2x² = 4x³. A power raised to a power multiplies the indices, because (a²)³ means three copies of a², which is six copies of a: (aᵐ)ⁿ = aᵐⁿ. That is a different law from multiplication, and confusing the two is the commonest index error.",
+        "Start with a² × a³ = (a × a)(a × a × a) = a⁵. The two groups of copies are written one after the other. So their counts add. In general aᵐ × aⁿ = aᵐ⁺ⁿ. This holds only when the base is the same. That condition is not decoration. 2³ × 2² = 2⁵. But 2³ × 3² cannot be written as one power. The copies are of different numbers. Its value is 8 × 9 = 72, not 6⁵.",
+        "Division cancels copies. Now divide a⁵ by a². Two copies cancel, and three are left. So aᵐ ÷ aⁿ = aᵐ⁻ⁿ, as long as a is not zero. Coefficients are handled apart from the powers. A coefficient is not a power of the base. 3a² × 4a³ = (3 × 4)(a² × a³) = 12a⁵. Also 8x⁵ ÷ 2x² = 4x³. A power raised to a power multiplies the indices. (a²)³ means three copies of a². That is six copies of a. So (aᵐ)ⁿ = aᵐⁿ. This is a different law from multiplication. Mixing up the two is the most common index error.",
       ],
     },
     {
-      heading: "Zero and negative indices continue the pattern",
+      heading: "Zero and negative indices carry on the pattern.",
       paragraphs: [
-        "a⁰ = 1 for any non-zero base. It is not a definition invented to fill a gap: aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰, and any non-zero quantity divided by itself is 1. For example 5³ ÷ 5³ = 125 ÷ 125 = 1, so 5⁰ = 1. The base must not be zero, because 0ⁿ ÷ 0ⁿ would divide by zero; 0⁰ is undefined, and so is 0 raised to a negative power.",
-        "A negative index means a reciprocal, not a negative value. The subtraction law continues below zero: 2² ÷ 2⁵ = 2⁻³, and the same division is 4 ÷ 32 = 1/8, so 2⁻³ = 1/8. In general a⁻ⁿ = 1/aⁿ for a ≠ 0, and the result is positive whenever a is positive. The descending powers of 2 show the pattern without any algebra: 32, 16, 8, 4, 2, 1, 1/2, 1/4, each term half the one before. A negative index moves the power across the fraction bar; it does not change the sign of the answer.",
+        "The rule is a⁰ = 1 for any base that is not zero. It is not a definition invented to fill a gap. Divide aⁿ by aⁿ. That gives aⁿ⁻ⁿ = a⁰. For example 5³ ÷ 5³ = 125 ÷ 125 = 1. So 5⁰ = 1. The base must not be zero. 0ⁿ ÷ 0ⁿ would divide by zero. 0⁰ is undefined. A value is undefined when the rule gives no answer at all. Zero to a negative power is undefined for the same reason.",
+        "A negative index means a reciprocal. A reciprocal is 1 divided by the number. A negative index is not a negative value. The subtraction law keeps going below zero. 2² ÷ 2⁵ = 2⁻³. The same division is 4 ÷ 32 = 1/8. So 2⁻³ = 1/8. In general a⁻ⁿ = 1/aⁿ, as long as a is not zero. The result is positive whenever a is positive. The descending powers of 2 show the pattern with no algebra. 32, 16, 8, 4, 2, 1, 1/2, 1/4. Each term is half the one before. A negative index moves the power below the fraction bar. It does not change the sign of the answer.",
       ],
     },
     {
-      heading: "Fractional indices, and the two traps that remain",
+      heading: "A fractional index is a root. Two traps remain.",
       paragraphs: [
-        "A fractional index is a root. If a¹⁄² × a¹⁄² = a¹ by the multiplication law, then a¹⁄² must be the number that squares to a, which is √a for a ≥ 0. The denominator of the fraction is the root and the numerator is the power: aᵐ⁄ⁿ = (ⁿ√a)ᵐ. So 16³⁄⁴ = (⁴√16)³ = 2³ = 8, and 27²⁄³ = (³√27)² = 3² = 9. A fractional index does not mean multiply by the fraction: 16³⁄⁴ is 8, not 12.",
-        "Two traps survive every rule above. The first is where the power binds: 2x³ means 2 × x³, while (2x)³ means (2x)(2x)(2x) = 8x³. With x = 2 the first is 16 and the second is 64, so a missing bracket is not a cosmetic difference. The second is applying a law to the wrong operation: a² × a³ = a⁵, but a² + a³ is not a⁵ — with a = 2 it is 4 + 8 = 12, while a⁵ is 32. When a claimed law is in doubt, substitute a small number and evaluate both sides. A rule that fails for a = 2 is not a rule.",
+        "A fractional index means a root. A root is a number that multiplies by itself to give the base. The square root of a squares to a. The cube root of a cubes to a. The fourth root of a gives a when it is used four times. If a¹⁄² × a¹⁄² = a¹, then a¹⁄² times itself gives a. So a¹⁄² = √a, for a ≥ 0. The denominator of the fraction is the root. The numerator is the power. So aᵐ⁄ⁿ = (ⁿ√a)ᵐ. Then 16³⁄⁴ = (⁴√16)³ = 2³ = 8. The fourth root of 16 is 2. Then 2 cubed is 8. Also 27²⁄³ = (³√27)² = 3² = 9. A fractional index does not mean multiply by the fraction. 16³⁄⁴ is 8, not 12.",
+        "Two traps survive every rule above. The first is where the power belongs. 2x³ means 2 × x³. But (2x)³ means (2x)(2x)(2x) = 8x³. With x = 2 the first is 16 and the second is 64. A missing bracket is not a small difference. The second trap is using a law on the wrong operation. Multiplying gives a² × a³ = a⁵. But a² + a³ is not a⁵. With a = 2 it is 4 + 8 = 12, while a⁵ is 32. When a law is in doubt, substitute a small number. To substitute means to put a number in place of the letter. Then work out both sides. A rule that fails at a = 2 is not a rule.",
       ],
     },
   ],
@@ -110,107 +110,107 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Every law is visible when the copies are written out. The multiplication law joins two groups, the division law cancels copies, and the power law counts groups of copies.",
+        "Every law is visible when you write the copies out. The multiplication law joins two groups of copies. The division law cancels copies. The power law counts groups of copies.",
       notation:
         "a² × a³ = (a·a)(a·a·a) = a⁵   ·   a⁵ ÷ a² = a³   ·   (a²)³ = a⁶   ·   3a² × 4a³ = 12a⁵",
       caption:
-        "The first line has two copies then three copies, five in total, so the indices add. The second cancels two of five, leaving three, so they subtract. The third is three groups of two copies, six in total, so they multiply. The coefficient 3 × 4 is separate because it counts whole terms, not copies of a.",
+        "The first line has two copies, then three copies. That is five in total, so the indices add. The second line cancels two of the five copies. Three are left, so the indices subtract. The third line is three groups of two copies. That is six in total, so the indices multiply. The coefficient 3 × 4 is separate. It counts whole terms, not copies of a.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A descending list of powers shows zero and negative indices as the continuation of the same pattern, not as new definitions.",
+        "A descending list of powers shows zero and negative indices. They carry on the same pattern. They are not new definitions.",
       notation:
         "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4   ·   each term is the one before divided by 2",
       caption:
-        "Every step divides by 2. Continuing past 2¹ forces 2⁰ = 1, then 2⁻¹ = 1/2 and 2⁻² = 1/4. The values stay positive; only the index becomes negative, because a negative index records a division rather than a negative number.",
+        "Every step divides by 2. Going past 2¹ forces 2⁰ = 1. Then 2⁻¹ = 1/2 and 2⁻² = 1/4. The values stay positive. Only the index becomes negative. A negative index records a division, not a negative number.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A fractional index is read in two parts: the denominator takes the root, then the numerator raises the result to a power.",
+        "A fractional index is read in two parts. The denominator takes the root. Then the numerator raises the result to a power.",
       notation:
         "16³⁄⁴ = (⁴√16)³ = 2³ = 8   ·   27²⁄³ = (³√27)² = 3² = 9   ·   aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
       caption:
-        "The order is a choice, not a rule: the root can be taken before or after the power. Taking the root first keeps the numbers small — the fourth root of 16 is 2, then 2³ is 8 — while raising first would give the fourth root of 4096, which is the same 8 but harder to see.",
+        "The order is a choice, not a rule. You can take the root before or after the power. Taking the root first keeps the numbers small. The fourth root of 16 is 2, then 2³ is 8. Raising first would give the fourth root of 4096. That is the same 8, but harder to see.",
     },
   ],
 
   workedExamples: [
     {
       id: "w1",
-      prompt: "Simplify 3a² × 4a³, and check the result with a = 2.",
+      prompt: "Simplify 3a² × 4a³. Check the result with a = 2.",
       steps: [
         {
           move: "Multiply the coefficients: 3 × 4 = 12.",
           why:
-            "The coefficient counts how many whole copies of a² and a³ there are. It is not a power of a, so the index law does not apply to it; it multiplies separately.",
+            "The coefficient counts whole copies of a² and a³. It is not a power of a, so the index law does not touch it. It multiplies on its own.",
         },
         {
           move: "Add the indices of the same base: a² × a³ = a²⁺³ = a⁵.",
           why:
-            "Writing the copies gives (a × a)(a × a × a), which is five copies of a. The multiplication sign has already combined the groups, so the counts add rather than multiply.",
+            "Write the copies out. (a × a)(a × a × a) is five copies of a. The multiplication sign has already joined the groups. So the counts add, and do not multiply.",
         },
         {
-          move: "Combine the two parts: 3a² × 4a³ = 12a⁵.",
+          move: "Join the two parts: 3a² × 4a³ = 12a⁵.",
           why:
-            "The expression is a product of a number and a power, so the coefficient and the power are multiplied, not added. Writing 12a⁵ keeps the coefficient outside the power, which is what the original expression meant.",
+            "The expression is a number times a power. The coefficient and the power are multiplied, not added. Writing 12a⁵ keeps the coefficient outside the power. That is what the original expression meant.",
         },
         {
-          move: "Check with a = 2: the original is 3 × 4 × 4 × 8 = 384, and 12a⁵ is 12 × 32 = 384. The coefficient 12 and the index 5 both survive the substitution.",
+          move: "Check with a = 2. The original is 3 × 4 × 4 × 8 = 384. And 12a⁵ is 12 × 32 = 384.",
           why:
-            "A substitution evaluates the original and the simplified form independently. If either the coefficient or the index were wrong, the two numbers would differ, and no amount of tidiness in the working would hide it.",
+            "A substitution works out the original and the answer apart. A wrong coefficient or a wrong index would give two different numbers. Neat working cannot hide that, because both the 12 and the 5 must survive.",
         },
       ],
       answer: "12a⁵",
     },
     {
       id: "w2",
-      prompt: "Simplify (2x³)² × x⁴, and check the result with x = 2.",
+      prompt: "Simplify (2x³)² × x⁴. Check the result with x = 2.",
       steps: [
         {
-          move: "Square the coefficient and double the index inside the bracket: (2x³)² = 2² × x⁶ = 4x⁶.",
+          move: "Square the coefficient. Double the index inside the bracket. (2x³)² = 2² × x⁶ = 4x⁶.",
           why:
-            "The bracket makes 2x³ the base, so the power applies to both factors: (2x³)(2x³). The coefficient is squared and the index is multiplied, because three copies squared is six copies.",
+            "The bracket makes 2x³ the base. So the power applies to both parts: (2x³)(2x³). The coefficient is squared. The index is multiplied, because three copies squared is six copies.",
         },
         {
           move: "Multiply by x⁴: 4x⁶ × x⁴ = 4x⁶⁺⁴ = 4x¹⁰.",
           why:
-            "The bases are now both x, so the multiplication law adds the counts: six copies and four copies make ten. The coefficient 4 is unchanged because x⁴ has no coefficient of its own beyond 1.",
+            "Both bases are now x. So the multiplication law adds the counts. Six copies and four copies make ten. The coefficient 4 stays as it is. The power x⁴ has no coefficient of its own beyond 1.",
         },
         {
-          move: "Check with x = 2: (2 × 8)² = 256, then 256 × 16 = 4096, and 4 × 2¹⁰ = 4 × 1024 = 4096. The coefficient 4 and the index 10 agree.",
+          move: "Check with x = 2. (2 × 8)² = 256, then 256 × 16 = 4096. And 4 × 2¹⁰ = 4 × 1024 = 4096.",
           why:
-            "The check runs the original operations in their original order, including the bracket, so it catches a power applied to the wrong base as well as an index added instead of multiplied.",
+            "The check runs the original operations in their original order. That includes the bracket. So it catches a power on the wrong base. It also catches an index added instead of multiplied.",
         },
       ],
       answer: "4x¹⁰",
     },
     {
       id: "w3",
-      prompt: "Evaluate 27²⁄³ without a calculator.",
+      prompt: "Work out 27²⁄³ without a calculator.",
       steps: [
         {
-          move: "Read the denominator as a root: 27¹⁄³ = ∛27 = 3, because 3³ = 27.",
+          move: "Read the denominator as a root. 27¹⁄³ = ∛27 = 3, because 3³ = 27.",
           why:
-            "The denominator 3 asks which number, multiplied by itself three times, gives 27. That is the cube root, and finding it first keeps the numbers small.",
+            "The denominator 3 asks which number cubes to 27. That is the cube root. Finding it first keeps the numbers small.",
         },
         {
-          move: "Read the numerator as a power: raise the root to the power 2, so 3² = 9.",
+          move: "Read the numerator as a power. Raise the root to the power 2, so 3² = 9.",
           why:
-            "The numerator counts how many copies of the root are multiplied. Taking the root first and then squaring is the same as raising first and taking the root, but the arithmetic is easier.",
+            "The numerator counts how many copies of the root you multiply. Root first, then square, gives the same answer. The arithmetic is easier this way.",
         },
         {
-          move: "Check by reversing the index: 9³⁄² = (√9)³ = 3³ = 27, which returns the original base, so 27²⁄³ = 9 is consistent.",
+          move: "Check by turning the index round. 9³⁄² = (√9)³ = 3³ = 27. That returns the base, so 27²⁄³ = 9 is consistent.",
           why:
-            "The two fractional indices 2/3 and 3/2 multiply to 1, so applying one and then the other must return the base. A wrong root or a wrong power would not come back to 27.",
+            "The indices 2/3 and 3/2 multiply to 1. So one undoes the other, and the base must come back. A wrong root or a wrong power would not come back to 27.",
         },
         {
-          move: "State the result: 27²⁄³ = 9, with the denominator 3 giving the root 3 and the numerator 2 giving the square 9.",
+          move: "State the result: 27²⁄³ = 9. The denominator 3 gave the root 3. The numerator 2 gave the square 9.",
           why:
-            "Naming which part of the index produced which number makes the method reusable. The answer 9 is not a coincidence of 27; it is the cube root squared.",
+            "Saying which part of the index gave which number makes the method reusable. The 9 is not a coincidence of 27. It is the cube root squared.",
         },
       ],
       answer: "9",
@@ -221,11 +221,11 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
     {
       id: "m1",
       belief:
-        "a² × a³ = a⁶, because multiplying powers means multiplying the indices.",
+        "a² × a³ = a⁶, because you multiply the indices when you multiply powers.",
       whyItFails:
-        "The multiplication sign has already combined the two groups of copies, so the counts add: (a × a)(a × a × a) is five copies, not six. Multiplying the indices is the rule for a power of a power, (a²)³ = a⁶, which is a different expression. With a = 2, a² × a³ is 4 × 8 = 32, which is 2⁵, not 2⁶ = 64.",
+        "The multiplication sign has already joined the two groups of copies. So the counts add. (a × a)(a × a × a) is five copies, not six. Multiplying the indices is the rule for a power of a power. (a²)³ = a⁶ is a different expression. Try a = 2. Then a² × a³ is 4 × 8 = 32. That is 2⁵, not 2⁶ = 64.",
       correction:
-        "Add the indices when multiplying powers of the same base, subtract them when dividing, and multiply them only when a power is raised to a power. Check with a small base if the three rules are being confused.",
+        "Add the indices when you multiply powers of the same base. Subtract them when you divide. Multiply them only for a power of a power. If the three rules get mixed up, check with a small base.",
       contrast: {
         wrong: "a² × a³ = a⁶, so 2² × 2³ = 64",
         right: "a² × a³ = a⁵, so 2² × 2³ = 32",
@@ -236,9 +236,9 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
       belief:
         "a⁻² is a negative number, because the index is negative.",
       whyItFails:
-        "The sign of the index records a division, not the sign of the value. Continuing the descending powers of 2 gives 2⁰ = 1, 2⁻¹ = 1/2 and 2⁻² = 1/4, all positive. The negative index moves the power below the fraction bar: a⁻² = 1/a², and for a positive base that is positive.",
+        "The sign of the index records a division. It does not set the sign of the value. Keep the descending powers of 2 going. 2⁰ = 1, 2⁻¹ = 1/2 and 2⁻² = 1/4. All of them are positive. A negative index moves the power below the fraction bar. So a⁻² = 1/a². For a positive base that is positive.",
       correction:
-        "Rewrite a negative index as a reciprocal before evaluating: a⁻ⁿ = 1/aⁿ. Then decide the sign from the base, not from the index. A negative base raised to an even power is positive, but that is a separate rule about the base.",
+        "Rewrite a negative index as a reciprocal before you work it out. The rule is a⁻ⁿ = 1/aⁿ. Then take the sign from the base, not from the index. A negative base to an even power is positive. That is a separate rule about the base.",
       contrast: {
         wrong: "2⁻² = −4, because the index is negative",
         right: "2⁻² = 1/2² = 1/4, which is positive",
@@ -249,9 +249,9 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
       belief:
         "2a³ = (2a)³, because the power applies to the whole term.",
       whyItFails:
-        "A power binds only to what it is written on. In 2a³ the base is a, and the coefficient 2 is outside the power; in (2a)³ the bracket makes 2a the base, so the 2 is cubed too. With a = 2, 2a³ is 2 × 8 = 16, while (2a)³ is 4³ = 64.",
+        "A power belongs only to the number it is written on. In 2a³ the base is a. The coefficient 2 sits outside the power. In (2a)³ the bracket makes 2a the base. So the 2 is cubed as well. With a = 2, 2a³ is 2 × 8 = 16. And (2a)³ is 4³ = 64.",
       correction:
-        "Write the bracket whenever the coefficient is meant to be included in the power. Read 2a³ as 2 × a³, and (2a)³ as 2³ × a³ = 8a³. Substituting a value distinguishes the two immediately.",
+        "Write the bracket whenever the coefficient is inside the power. Read 2a³ as 2 × a³. Read (2a)³ as 2³ × a³ = 8a³. Putting a value in shows the difference at once.",
       contrast: {
         wrong: "2a³ = (2a)³ = 8a³",
         right: "2a³ = 2 × a³, while (2a)³ = 8a³",
@@ -311,7 +311,7 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
       prompt:
         "Explain why a⁰ = 1, for a ≠ 0. Explain why a⁻² = 1/a². Use the division law and a numerical example in each case.",
       modelAnswer:
-        "Start from the division law, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, which holds for a ≠ 0 because dividing by zero is undefined. If m and n are equal, the law gives aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰. The same division written out is a number divided by itself, which is 1, so a⁰ must be 1. For example 5³ ÷ 5³ = 125 ÷ 125 = 1, and the law gives 5³⁻³ = 5⁰, so 5⁰ = 1. Now take a smaller power divided by a larger one: a² ÷ a⁴ = a²⁻⁴ = a⁻². Written out, the division cancels two copies and leaves 1/a², so a⁻² = 1/a². For example 3² ÷ 3⁴ = 9 ÷ 81 = 1/9, and the law gives 3⁻², so 3⁻² = 1/9. The negative index is the result of subtracting a larger index from a smaller one; it records a reciprocal, not a negative value.",
+        "Start with the division law, aᵐ ÷ aⁿ = aᵐ⁻ⁿ. It holds for a ≠ 0, because dividing by zero is undefined. If m and n are equal, the law gives aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰. Write that division out. It is a number divided by itself, which is 1. So a⁰ must be 1. For example 5³ ÷ 5³ = 125 ÷ 125 = 1. The law gives 5³⁻³ = 5⁰. So 5⁰ = 1. Now divide a smaller power by a larger one. a² ÷ a⁴ = a²⁻⁴ = a⁻². Written out, the division cancels two copies and leaves 1/a². So a⁻² = 1/a². For example 3² ÷ 3⁴ = 9 ÷ 81 = 1/9. The law gives 3⁻², so 3⁻² = 1/9. A negative index comes from subtracting a larger index from a smaller one. It records a reciprocal. It is not a negative value.",
       marking: [
         "States the division law and the condition a ≠ 0.",
         "Derives a⁰ from aⁿ ÷ aⁿ and a numerical example such as 5³ ÷ 5³ = 1.",
@@ -386,11 +386,11 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
   ],
 
   summary: [
-    "aⁿ means n copies of a multiplied together; the index counts copies and is not a multiplier, so 3⁴ = 81, not 12.",
-    "Multiplying powers of the same base adds the indices, dividing subtracts them, and a power of a power multiplies them; different bases cannot be combined.",
-    "a⁰ = 1 for a ≠ 0 follows from aⁿ ÷ aⁿ, and a⁻ⁿ = 1/aⁿ continues the subtraction below zero; a negative index means a reciprocal, not a negative value.",
-    "aᵐ⁄ⁿ = (ⁿ√a)ᵐ: the denominator is the root and the numerator is the power, so 27²⁄³ = 9.",
-    "A power binds only to its base, so 2x³ = 2 × x³ while (2x)³ = 8x³; when a law is in doubt, substitute a small number and evaluate both sides.",
+    "aⁿ means n copies of a multiplied together. The index counts copies. It is not a multiplier, so 3⁴ = 81, not 12.",
+    "Multiplying powers of the same base adds the indices. Dividing subtracts them. A power of a power multiplies them. Different bases cannot be joined.",
+    "a⁰ = 1 for a ≠ 0, because aⁿ ÷ aⁿ = 1. And a⁻ⁿ = 1/aⁿ. So a negative index means a reciprocal. It does not mean a negative value.",
+    "aᵐ⁄ⁿ = (ⁿ√a)ᵐ. The denominator is the root. The numerator is the power. So 27²⁄³ = 9.",
+    "A power belongs only to its base. 2x³ = 2 × x³, while (2x)³ = 8x³. If a law is in doubt, put in a small number. Then work out both sides.",
   ],
 
   accessibility: [

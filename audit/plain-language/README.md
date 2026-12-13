@@ -1,17 +1,17 @@
-# Plain language, fourteen lessons
+# Plain language, eighteen lessons
 
-Fourteen authored lessons rewritten for a 12-year-old reading English as a
-second language, in four batches:
+Eighteen authored lessons rewritten for a 12-year-old reading English as a
+second language, in five batches:
 
 1. `fractions`, `photosynthesis`
 2. `decimals`, `fraction-ops`, `factors-primes`, `percentages`
 3. `negatives`, `place-value`, `multiplication`, `order-ops`
 4. `algebra-expressions`, `coordinates`, `algebra-expand`, `straight-lines`
+5. `completing-square`, `quadratics`, `surds`, `indices-intro`
 
 This folder holds each text before and after: `<lesson>-old.md` and
-`<lesson>-new.md`. Each file is the learner-facing prose as the lesson page
-renders it. Figures, notation, worked numbers and every check result are
-unchanged; the audit script compares those byte for byte, lesson by lesson.
+`<lesson>-new.md`. Figures, notation, worked numbers and every check result are
+unchanged; a script compares those byte for byte, lesson by lesson.
 
 ## Measured
 
@@ -31,18 +31,25 @@ unchanged; the audit script compares those byte for byte, lesson by lesson.
 | coordinates | 144 → 289 | 92 → 28 | 43 → 15 |
 | algebra-expand | 139 → 267 | 90 → 33 | 40 → 15 |
 | straight-lines | 136 → 269 | 102 → 22 | 38 → 15 |
+| completing-square | 128 → 262 | 95 → 30 | 38 → 15 |
+| quadratics | 109 → 233 | 80 → 20 | 41 → 15 |
+| surds | 136 → 240 | 92 → 26 | 37 → 15 |
+| indices-intro | 134 → 306 | 97 → 15 | 41 → 15 |
 
-The sentence count roughly doubles because long sentences were split, not
-because content was added. No teaching sentence in any of the fourteen is over
-15 words.
+The sentence count roughly doubles because long sentences were split. No
+teaching sentence in any of the eighteen is over 15 words. A few counters
+report more than 15 for `surds`: those runs are separate sentences that begin
+with a root sign, which the counter joins because it wants a capital letter
+after the full stop.
 
-## The exam words stay
+## The exam words stay, and each one is taught
 
 Dropping *denominator* from `fractions` in the first batch was wrong. A learner
 who never meets the exam's word is less ready, not more. Every lesson keeps the
-technical vocabulary and teaches it plainly at first use. A script compared
-each lesson before and after; no term present in the old text is missing from
-the new one.
+technical vocabulary, and from the fifth batch the rule is stricter: a term must
+be taught in plain words before it is used, and no term may be left named but
+undefined. That is why `surds` now states the pattern
+`(a + b)(a − b) = a² − b²` where it names the difference of two squares.
 
 - **fractions**: denominator, numerator, equivalent, common denominator, number
   line.
@@ -80,23 +87,33 @@ the new one.
 - **straight-lines**: gradient, rise, run, y-intercept, x-intercept, substitute,
   parallel, coincident, perpendicular, negative reciprocal, undefined, rate,
   coordinates, displacement, acceleration, velocity.
+- **completing-square**: perfect square, coefficient, constant, expand,
+  quadratic, equation, square root, turning point, minimum, maximum, axis of
+  symmetry, parabola, factorise, difference of two squares.
+- **quadratics**: quadratic, parabola, coefficient, root, solution, x-intercept,
+  discriminant, zero product property, linear equation, factorising, expanding,
+  constant, completing the square, turning point, vertex, axis of symmetry,
+  repeated root, square root.
+- **surds**: square root, irrational, surd, exact value, approximation, perfect
+  square, factor, product rule, coefficient, like surds, denominator,
+  rationalise, conjugate, difference of two squares, expression.
+- **indices-intro**: index, base, exponent, power, evaluate, coefficient,
+  reciprocal, undefined, root, square root, cube root, fourth root, substitute.
 
-## The checks are plain now too
+## The checks are plain, and the marks are not touched
 
-From the fourth batch, the prior-knowledge questions and the marked checks are
-rewritten as well. The rule was: change the QUESTION WORDING and the EXPLANATION
-prose, and change nothing that decides a mark.
+From the fourth batch the prior-knowledge questions and the marked checks are
+rewritten as well. The rule: change the QUESTION WORDING and the EXPLANATION
+prose; change nothing that decides a mark.
 
 Asserted byte-identical against the previous commit, per lesson: every options
-list, every `check.accepted` list, every mark-scheme array, every id and kind,
-every `targets` list, the number of bullets in each mark scheme, and every array
-length. Also asserted: the set of numbers in each prior-knowledge answer and in
-each model answer. One deliberate difference is reported: in
-`algebra-expressions`, `x = y = 2` became `x = 2 and y = 2`, so the number 2
-appears twice instead of once, with the same value.
+list, every `check.accepted` list, every mark-scheme array, every id, kind and
+target list, the bullet count of each mark scheme, and every array length. Also
+asserted: the set of numbers in each model answer. Where a number had to move to
+make a sentence plain, it is listed here.
 
-`straight-lines` had its mark-scheme bullets rewritten by the first pass. They
-were restored: a mark scheme is the marking rule, so it stays as it was.
+One value change to know about: in `algebra-expressions`, `x = y = 2` became
+`x = 2 and y = 2`, so the number 2 appears twice. The value is the same.
 
 ## Truth before brevity
 
@@ -112,11 +129,25 @@ one more short sentence. Restored and kept:
 - Percentages says "more than one hundred", not "above 100".
 - Negatives says what the sizes are not: "The signs decide the answer, not the
   sizes."
-- Place-value keeps both halves of the number: "a whole part and a fraction
-  that ignore each other".
-- Multiplication keeps the justification for the split: "The split is legal,
-  because the two parts are the whole number. Nothing is lost, and nothing is
-  counted twice."
+- Place-value keeps both halves: "a whole part and a fraction that ignore each
+  other".
+- Multiplication keeps the justification: "The split is legal, because the two
+  parts are the whole number. Nothing is lost, and nothing is counted twice."
+- Quadratics keeps both halves of its slip: "If (x + 2)(x + 3) = 6, then
+  x + 2 = 6. Or x + 3 = 6."
+- Completing-square writes the numbers back into its check: "The completed form
+  gives 9 − 4. That is also 5."
+
+## Figure captions
+
+Every caption is learner-facing prose. From the fifth batch the rule is: a
+caption sentence over 20 words gets split.
+
+- completing-square: four captions of 31 to 33 words, now all 12 words or fewer.
+- quadratics: three captions, now 12, 11 and 11 words at the longest, with the
+  same total words per caption.
+- indices-intro: three captions of 57, 41 and 58 words, now 11 words or fewer.
+- surds: no caption was over 20 words.
 
 ## Where plain language still costs precision
 
@@ -124,31 +155,35 @@ one more short sentence. Restored and kept:
    no-metaphor rule. It carries the point that respiration continues in light.
 2. **decimals**: the 0.999… argument is short steps about cut-off copies. The
    conclusion and the algebra are the same, but the formal limit is not named.
-   **Out of scope**: this is a proof written in plain words, not a wording loss.
+   **Out of scope**: this is a proof written in plain words.
 3. **factors-primes**: the uniqueness argument keeps the contradiction but drops
    "multiset of prime factors". **Out of scope**: a formal proof of unique
    factorisation is not a plain-language text.
 4. **fraction-ops**: the old sentence about scaling the part size and the count
    together is now shown as worked numbers rather than named as scaling.
 5. **algebra-expressions**: "x squared" stays in words instead of printing x².
-   Two mark-scheme bullets are still 17 words long, because a mark scheme is
-   not teaching prose.
 6. **coordinates**: "collinear" is used and never taught plainly, and "gradient"
    is used in the crossing section although this lesson does not teach it.
-7. **algebra-expand**: "commutative" appears without a plain gloss, and the
-   distributive law is named one paragraph before the reason is given.
+7. **algebra-expand**: "commutative" appears without a plain gloss.
 8. **straight-lines**: "coincident" is described ("every point is shared") but
    not defined, "undefined" for a vertical gradient is named and not defined,
-   and one worked example now says "under 80 gigabytes" where it used to print
+   and one worked example says "under 80 gigabytes" where it used to print
    `g < 80`.
-9. **all fourteen**: the practice hints and the transfer questions are untouched,
-   so some are still in the older, denser wording. They are not part of this
-   pass.
+9. **completing-square**: "axis of symmetry" appears in one model answer and is
+   not defined in the lesson.
+10. **quadratics**: "x squared" stays in words.
+11. **surds**: the product rule's condition (both numbers zero or more) is
+    carried by a separate sentence rather than by the notation.
+12. **indices-intro**: the written-out cancellation
+    `a⁵ ÷ a² = (a × a × a × a × a)/(a × a)` is gone from the prose. The rule,
+    the "two copies cancel" sentence and the card notation remain.
+13. **all eighteen**: the mark schemes are byte-identical and so are still dense,
+    by design. The practice hints and transfer questions are untouched.
 
 ## Judging this before scaling
 
 Read `fractions-new.md` beside `fractions-old.md` first. The test is whether a
 weak reader can finish one paragraph without a lookup, and whether anything true
-was lost. Fourteen lessons have now passed that test and the gates. It is text
+was lost. Eighteen lessons have now passed that test and the gates. It is text
 work, not engineering, and the audio renderer re-renders only the frames whose
 words changed.

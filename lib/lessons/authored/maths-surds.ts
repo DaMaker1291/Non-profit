@@ -32,25 +32,25 @@ export const MATHS_SURDS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Explain what a surd is and why an exact root can be more useful than a decimal approximation.",
+        "Say what a surd is. Say why an exact root can be more useful than a decimal approximation.",
       evidence:
         "The learner states that √2 is irrational, that 1.414 is only an approximation, and that squaring 1.414 does not return exactly 2.",
     },
     {
       statement:
-        "Simplify a square root by extracting the largest square factor, using the product rule for roots.",
+        "Simplify a square root. Take out the largest square factor, using the product rule for roots.",
       evidence:
         "The learner simplifies √72 to 6√2 by writing 72 as 36 × 2 and using √36 = 6, and simplifies √50 to 5√2.",
     },
     {
       statement:
-        "Add or multiply surds only when the operation is valid, collecting like surds and using the product rule correctly.",
+        "Add or multiply surds only when the rule allows it. Collect like surds.",
       evidence:
         "The learner simplifies √18 + √8 to 5√2, while rejecting √2 + √3 = √5 and explaining why the sum cannot be combined.",
     },
     {
       statement:
-        "Rationalise a denominator containing a surd, including a two-term denominator using its conjugate.",
+        "Rationalise a denominator with a root in it. Use the conjugate when the bottom has two terms.",
       evidence:
         "The learner rationalises 6/√3 to 2√3 and 1/(3 + √2) to (3 − √2)/7, showing the multiplier that makes the denominator rational.",
     },
@@ -61,23 +61,23 @@ export const MATHS_SURDS: AuthoredLesson = {
     check: [
       {
         id: "d1",
-        question: "What does it mean to square a number, and what is the square root of 49?",
+        question: "What does squaring a number mean? What is the square root of 49?",
         answer:
-          "Squaring means multiplying a number by itself, so 7 squared is 49. The square root of 49 is 7 because 7 × 7 = 49; a square root asks which number was squared to produce the given value.",
+          "Squaring means multiplying a number by itself. Seven squared is 49. The square root of 49 is 7, because 7 × 7 = 49. A square root asks which number was squared to give this value.",
         targets: ["indices-intro"],
       },
       {
         id: "d2",
-        question: "What is 36 × 2, and why might splitting 72 into those two factors be useful?",
+        question: "What is 36 × 2? Why is it useful to split 72 into those two factors?",
         answer:
-          "36 × 2 = 72. The factor 36 is a perfect square, so its square root is a whole number; splitting a number into a square factor and a remaining factor is what makes a root simpler to write.",
+          "36 × 2 = 72. The factor 36 is a perfect square. Its square root is a whole number. Splitting a number into a square factor and a rest makes the root simpler.",
         targets: ["indices-intro"],
       },
       {
         id: "d3",
         question: "What is the difference between 2√5 and √10?",
         answer:
-          "2√5 means two copies of the square root of five, while √10 is the square root of ten. They are different numbers: 2√5 is about 4.47 and √10 is about 3.16. A coefficient outside a surd multiplies it; it is not pulled inside as a factor of the radicand.",
+          "2√5 means two copies of the square root of five. √10 is the square root of ten. They are different numbers. 2√5 is about 4.47 and √10 is about 3.16. A number outside a surd multiplies it. You do not add it to the number inside.",
         targets: ["indices-intro"],
       },
     ],
@@ -85,42 +85,42 @@ export const MATHS_SURDS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A square has area 2 square metres. Its side length is the square root of 2 metres, but no fraction can write that length exactly: the decimal 1.414 goes on forever without repeating. If a builder rounds the side to 1.4, the area becomes 1.96 square metres, and the error grows when several such lengths are multiplied. Keeping the side as √2 preserves the exact relationship. A surd is the number itself, written in the form that remains exact.",
+      "A square has area 2 square metres. Its side is the square root of 2 metres. No fraction writes that length exactly. The decimal 1.414 goes on forever and never repeats. Suppose a builder rounds the side to 1.4. The area becomes 1.96 square metres. The error grows when several such lengths are multiplied. Keep the side as √2 and the link stays exact. A surd is the number itself, written so that it stays exact.",
     why:
-      "Surds appear whenever a calculation reverses a square: Pythagoras, the quadratic formula, trigonometry and exact areas. Rounding early can turn an exact cancellation into a small error and hide the structure of an answer. Simplifying surds also makes them comparable: √50 and 5√2 are the same number, and seeing that fact lets a learner add or cancel terms correctly. The rules are not a separate algebra to memorise; they follow from squaring and from the product rule for roots.",
+      "Surds appear whenever a calculation undoes a square. That happens in Pythagoras, the quadratic formula, trigonometry and exact areas. Rounding early turns an exact cancellation into a small error. It also hides the structure of the answer. Simplifying makes surds comparable. √50 and 5√2 are the same number. Seeing that lets you add or cancel terms correctly. The rules are not a separate algebra. They come from squaring and from the product rule.",
   },
 
   explanation: [
     {
-      heading: "An exact root is a number, not a decimal approximation",
+      heading: "An exact root is a number, not a decimal",
       paragraphs: [
-        "The square root of a number is the value that produces it when squared. The square root of 9 is 3 because 3 × 3 = 9, and the square root of 2 is the positive value whose square is 2. That value cannot be written as a fraction of two integers, so its decimal expansion never terminates or repeats. Writing √2 keeps the exact value; writing 1.414 keeps only four decimal places and is therefore an approximation, not the same number.",
-        "The difference matters when an answer is squared or cancelled. If a side is √2, the area is exactly 2. If the side is rounded to 1.414, the area is 1.999396, and a calculation that should produce a whole number produces something slightly below it. The error is small in this example, but it can grow when several rounded values are multiplied or when a large number of terms is added. Exact forms are a way of postponing rounding until the end, when it can be chosen deliberately.",
-        "A surd can still be simplified without being approximated. √72 is the square root of 72, but 72 is 36 × 2 and √36 = 6, so √72 = 6√2. The simplified form is exact and easier to compare with other surds. Simplifying does not change the value; it changes the way the value is written so that its structure is visible.",
+        "The square root of a number is the value that gives it when squared. Nine is three squared, so the square root of 9 is 3. The square root of 2 is the positive number that squares to 2. No fraction squares to exactly 2. A number like that is called irrational. Its decimal never stops and never repeats. So √2 keeps the exact value. The exact value is the number itself, not a rounded copy. The decimal 1.414 keeps only four places. That is an approximation. It is close, but it is not the same number. A root left in root-sign form is called a surd. A surd keeps the exact value.",
+        "Square the side to see why this matters. A side of √2 gives an area of exactly 2. Round the side to 1.414 and the area becomes 1.999396. The answer should be a whole number. Now it is slightly small. One small gap can grow. Multiply several rounded lengths and the gaps multiply too. Keep the exact form instead. Round once, at the end. Then you choose where the rounding happens.",
+        "A surd can be simplified without being approximated. 72 is 36 × 2, and √36 is 6. So √72 = 6√2. The value has not changed. Only the way of writing it has changed. The simpler form shows the structure. It also makes two surds easier to compare.",
       ],
     },
     {
-      heading: "The product rule lets a square factor come out of a root",
+      heading: "The product rule takes a square factor out",
       paragraphs: [
-        "The product rule says that the square root of a product is the product of the square roots, so √(a × b) = √a × √b for non-negative a and b. The rule follows from squaring: the square of the right-hand side is √a × √b × √a × √b, which rearranges to a × b. Since both sides are non-negative, having the same square makes them equal. This is why a perfect-square factor can be extracted from a root.",
-        "For √72, find the largest square factor of 72. The factors 36 and 2 work because 36 is a square and 36 × 2 = 72. Then √72 = √36 × √2 = 6√2. Choosing 9 × 8 would give 3√8, which is correct but not fully simplified because 8 still contains the square factor 4. The largest square factor gives the simplest form, and checking that no square factor remains is part of the method.",
-        "The same rule works in reverse for multiplication. √3 × √12 = √36 = 6, which is a whole number. √5 × √5 = 5 because the two identical roots multiply to the number under the root. A coefficient multiplies separately: 2√3 × 4√5 = 8√15. The numbers outside the roots multiply together and the numbers inside multiply together; they do not cross over.",
+        "The product rule says √(a × b) = √a × √b. It works when a and b are zero or more. The rule is not a guess. Square the right-hand side to see it. √a × √b × √a × √b gives a × b. Both sides are zero or more. The same square means the same number. So the rule is true. This is how a square factor leaves a root. A square number, also called a perfect square, is a whole number times itself.",
+        "For √72, look for the largest square factor. The factors of a number are whole numbers that multiply to give it. 36 and 2 are factors, and 36 is a square. So √72 = √36 × √2 = 6√2. Choosing 9 × 8 gives 3√8. That is correct but unfinished, because 8 still holds the square 4. The largest square factor gives the simplest form. Always check that no square factor is left.",
+        "The rule also runs the other way, for multiplying. √3 × √12 = √36 = 6. √5 × √5 = 5, because two equal roots make the number itself. A number in front multiplies on its own. The number in front is called the coefficient. 2√3 × 4√5 = 8√15. The coefficients multiply together. The numbers inside the roots multiply together. They do not cross over.",
       ],
     },
     {
       heading: "Only like surds can be added",
       paragraphs: [
-        "Addition follows the same logic as collecting like terms. 3√2 + 4√2 = 7√2 because there are seven copies of the same surd. But √2 + √3 cannot be combined into √5: the two roots are different numbers, and their sum is not the root of the sum. A quick decimal check shows the error: √2 + √3 is about 3.146, while √5 is about 2.236. The expressions are not close, so the proposed rule fails.",
-        "Surds that look different may become like surds after simplification. √18 = 3√2 and √8 = 2√2, so √18 + √8 = 5√2. The first step is always to simplify each root, because the common surd may be hidden inside a larger number. Multiplying or dividing the coefficient does not change the surd part; only the number under the root does.",
-        "A sum such as √2 + √8 can be simplified because the second term contains √2, but √2 + √3 cannot. The test is whether the numbers under the roots have a common square-free part. If they do, extract it and collect; if they do not, leave the sum as it is. Leaving an exact sum uncombined is not a failure to finish; it is the correct exact form.",
+        "Addition works like collecting like terms. 3√2 + 4√2 = 7√2, because there are seven copies of one surd. √2 + √3 is different. The two roots are different numbers. Their sum is not the root of the sum. Check with decimals. √2 + √3 is about 3.146. √5 is about 2.236. The two are far apart, so the rule fails. Surds with the same number under the root are like surds.",
+        "Two surds that look different can become like surds. √18 = 3√2 and √8 = 2√2. So √18 + √8 = 5√2. Simplify each root first, every time. The shared surd may be hidden inside a bigger number. A change in the coefficient does not change the surd. Only the number under the root does.",
+        "√2 + √8 can be simplified, because the second term holds √2. √2 + √3 cannot. The test is the part under the root, once every square factor is out. If those parts match, collect the coefficients. If they do not, leave the sum as it is. An uncombined exact sum is a finished answer. It is not a mistake.",
       ],
     },
     {
-      heading: "Rationalising changes the form without changing the value",
+      heading: "Rationalising keeps the value",
       paragraphs: [
-        "A denominator containing a surd is not wrong, but it is often inconvenient: comparing fractions or adding them is easier when the denominator is rational. Rationalising multiplies the fraction by a form of one chosen to remove the root from the denominator. For 6/√3, multiply top and bottom by √3: the numerator becomes 6√3 and the denominator becomes 3, so the result is 2√3. The value is unchanged because the multiplier is √3/√3 = 1.",
-        "For a denominator such as 3 + √2, multiplying by √2 alone will not remove the root because the denominator is a sum. The conjugate 3 − √2 is the useful multiplier: (3 + √2)(3 − √2) = 9 − 2 = 7, a rational number, because the cross terms cancel. The numerator must be multiplied by the same conjugate, so 1/(3 + √2) becomes (3 − √2)/7. The denominator is now rational and the value is the same.",
-        "The conjugate is found by changing the sign between the two terms, not by changing the sign of the whole denominator. For 5 − √3 the conjugate is 5 + √3, and their product is 25 − 3 = 22. Multiplying by the wrong sign leaves a surd in the denominator and usually changes the value, so the result should be checked by substituting a decimal approximation before and after. A correct rationalisation gives the same decimal, only in a different form.",
+        "A root on the bottom of a fraction is allowed. The bottom number of a fraction is called the denominator. Such fractions are awkward to compare or add. To rationalise a denominator is to rewrite it with a whole number on the bottom. Multiply the top and the bottom by the same thing. That is a multiplication by 1, so the value stays the same. For 6/√3, multiply both by √3. The top becomes 6√3 and the bottom becomes 3. The answer is 2√3.",
+        "A bottom like 3 + √2 needs a different multiplier. √2 alone will not clear it, because the bottom is a sum. The conjugate is the same two terms with the middle sign swapped. Here it is 3 − √2. Multiply the two: 9 − 2 = 7, a whole number. The cross terms cancel. That is the difference of two squares. The pattern is (a + b)(a − b) = a² − b². The two square terms stay, and the cross terms go. Multiply the top by the same conjugate. So 1/(3 + √2) = (3 − √2)/7.",
+        "Find the conjugate by changing the sign between the terms. Do not change the sign of the whole bottom. For 5 − √3 the conjugate is 5 + √3. Their product is 25 − 3 = 22. The wrong sign leaves a surd on the bottom. It usually changes the value too. Check with a decimal before and after. A correct rationalisation gives the same decimal, in a new form.",
       ],
     },
   ],
@@ -130,37 +130,37 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A square factor can be extracted from a root because the root of a product is the product of the roots. The largest square factor gives the simplest surd.",
+        "A square factor can leave a root. The root of a product is the product of the roots. That is the product rule. The largest square factor gives the simplest surd.",
       notation: "√72 = √(36 × 2) = √36 × √2 = 6√2",
       caption:
-        "The factor 36 is a perfect square, so its root is the whole number 6. The remaining factor 2 has no square factor other than 1, so 6√2 is fully simplified.",
+        "The factor 36 is a perfect square. Its root is the whole number 6. The factor 2 has no square factor except 1. So 6√2 is fully simplified.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Like surds add by collecting coefficients; unlike surds stay separate. Simplifying first can reveal a common surd that was hidden.",
+        "Like surds add by collecting the coefficients. Unlike surds stay separate. Simplify first, and a shared surd may appear.",
       notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 cannot be combined",
       caption:
-        "The first sum has five copies of the same surd. The second has two different surds, and their sum is not the root of the sum of the radicands.",
+        "The first sum has five copies of one surd. The second has two different surds. Their sum is not the root of the sum.",
     },
     {
       id: "r3",
       kind: "maths.proof",
       body:
-        "Rationalising multiplies by a form of one. For a two-term denominator, the conjugate removes the cross terms and leaves a difference of squares.",
+        "Rationalising multiplies by a form of one. With two terms on the bottom, the conjugate removes the cross terms.",
       notation: "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
       caption:
-        "The denominator becomes 7 because the surd terms cancel. The numerator changes, but the fraction's value does not because it was multiplied by one.",
+        "The bottom becomes 7, because the surd terms cancel. The top changes too. The value of the fraction does not, because it was multiplied by 1.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Squaring is the test for comparing surd expressions. If two positive expressions have different squares, they are different numbers.",
+        "Squaring compares two surd expressions. An expression is a sum or product with no equals sign. Two positive expressions with different squares are different numbers.",
       notation: "(√2 + √3)² = 5 + 2√6 ≈ 9.899   ·   (√5)² = 5",
       caption:
-        "The square of √2 + √3 is much larger than 5, so √2 + √3 is not √5. The cross term 2√6 is the reason the sum cannot be combined into one root.",
+        "The square of √2 + √3 is well above 5. So √2 + √3 is not √5. The cross term 2√6 is the reason.",
     },
   ],
 
@@ -170,24 +170,24 @@ export const MATHS_SURDS: AuthoredLesson = {
       prompt: "Simplify √72.",
       steps: [
         {
-          move: "Find the largest perfect-square factor of 72: 36 × 2 = 72, and 36 is a square.",
+          move: "Look for the largest square factor of 72. 36 × 2 = 72, and 36 is a square.",
           why:
-            "Extracting a square factor is what turns part of the root into a whole number; the largest one gives the simplest result.",
+            "A square factor turns part of the root into a whole number. The largest one gives the simplest answer.",
         },
         {
-          move: "Use the product rule: √72 = √36 × √2.",
+          move: "Use the product rule. √72 = √36 × √2.",
           why:
-            "The root of a product is the product of the roots, so the square factor can be separated from the remaining factor.",
+            "The root of a product is the product of the roots. So the square factor can leave the root.",
         },
         {
-          move: "Replace √36 with 6 to get 6√2.",
+          move: "√36 is 6, so the answer is 6√2.",
           why:
-            "The square root of 36 is exactly 6, leaving the irreducible root of 2 as the surd part.",
+            "Six is exact. The root of 2 stays, because 2 has no square factor.",
         },
         {
-          move: "Check that 2 has no square factor greater than 1, so 6√2 is fully simplified.",
+          move: "Check that 2 has no square factor above 1. Then 6√2 is fully simplified.",
           why:
-            "A remaining square factor would mean the surd could be simplified further, so the check establishes that the form is complete.",
+            "A square factor left inside would mean more work. The check shows the form is complete.",
         },
       ],
       answer: "6√2",
@@ -197,19 +197,19 @@ export const MATHS_SURDS: AuthoredLesson = {
       prompt: "Simplify √18 + √8.",
       steps: [
         {
-          move: "Simplify each root: √18 = √(9 × 2) = 3√2, and √8 = √(4 × 2) = 2√2.",
+          move: "Simplify each root. √18 = √(9 × 2) = 3√2, and √8 = √(4 × 2) = 2√2.",
           why:
-            "Simplifying first exposes the common surd; without it the two terms look unlike and might be left uncombined.",
+            "Simplifying first shows the shared surd. Without it the two terms look unlike.",
         },
         {
-          move: "Both terms now contain √2, so collect the coefficients: 3√2 + 2√2 = 5√2.",
+          move: "Both terms hold √2. Collect the coefficients: 3 + 2 = 5, so the sum is 5√2.",
           why:
-            "The coefficient counts how many copies of the same surd are present, exactly as it does for like algebraic terms.",
+            "The coefficient counts copies of one surd. This is the same as collecting like terms.",
         },
         {
-          move: "Check with decimals: 3√2 is about 4.243 and 2√2 is about 2.828, whose sum is about 7.071, and 5√2 is about 7.071.",
+          move: "Check with decimals: 4.243 + 2.828 = 7.071, and 5√2 is 7.071.",
           why:
-            "A decimal check confirms that the combined form has the same value as the original sum.",
+            "A decimal check shows the combined form has the same value as the sum.",
         },
       ],
       answer: "5√2",
@@ -219,24 +219,24 @@ export const MATHS_SURDS: AuthoredLesson = {
       prompt: "Rationalise the denominator of 1/(3 + √2).",
       steps: [
         {
-          move: "Multiply the numerator and denominator by the conjugate 3 − √2.",
+          move: "Multiply the top and the bottom by the conjugate, 3 − √2.",
           why:
-            "The conjugate is chosen so that the surd terms cancel when the two brackets are multiplied, leaving a rational denominator.",
+            "That choice makes the surd terms cancel. The bottom then becomes a whole number.",
         },
         {
-          move: "Expand the denominator: (3 + √2)(3 − √2) = 9 − 2 = 7.",
+          move: "Expand the bottom: (3 + √2)(3 − √2) = 9 − 2 = 7.",
           why:
-            "The expression is a difference of two squares, so the cross terms cancel and only the squares remain.",
+            "The two brackets are a difference of two squares. The cross terms cancel.",
         },
         {
-          move: "The numerator is 3 − √2, so the fraction becomes (3 − √2)/7.",
+          move: "The top becomes 3 − √2, so the fraction is (3 − √2)/7.",
           why:
-            "The numerator is multiplied by the same conjugate, which keeps the value unchanged while moving the surd out of the denominator.",
+            "The top must get the same multiplier. That keeps the value the same.",
         },
         {
-          move: "Check numerically: 1/(3 + 1.414) is about 0.2265, and (3 − 1.414)/7 is also about 0.2265.",
+          move: "Check: 1/(3 + 1.414) is about 0.2265, and (3 − 1.414)/7 is about 0.2265.",
           why:
-            "A decimal comparison confirms that rationalising changed only the form, not the value of the expression.",
+            "The decimal is unchanged. Rationalising changed the form only, not the value.",
         },
       ],
       answer: "(3 − √2)/7",
@@ -246,11 +246,11 @@ export const MATHS_SURDS: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "The square root of a sum is the sum of the square roots, so √2 + √3 = √5.",
+      belief: "The square root of a sum is the sum of the two square roots. So √2 + √3 = √5.",
       whyItFails:
-        "Squaring the two sides shows the error. The square of √5 is 5. The square of √2 + √3 is 2 + 3 + 2√6, which is 5 + 2√6, about 9.899. The cross term is missing from the proposed rule. The two expressions are not equal, and the decimal values confirm that √2 + √3 is about 3.146 while √5 is about 2.236.",
+        "Square both sides to see the error. The square of √5 is 5. The square of √2 + √3 is 5 + 2√6. That is about 9.899. The cross term is missing from the proposed rule. So the two sides are not equal. Decimals agree: √2 + √3 is about 3.146, and √5 is about 2.236.",
       correction:
-        "The product rule applies to multiplication, not addition. Add surds only when they are like surds, and leave unlike sums in exact form rather than inventing a combined root.",
+        "The product rule is for multiplying, not adding. Add surds only when they are like surds. Leave unlike sums in exact form. Do not invent a combined root.",
       contrast: {
         wrong: "√2 + √3 = √5",
         right: "√2 + √3 stays as it is; √2 × √3 = √6 because the product rule applies",
@@ -258,11 +258,11 @@ export const MATHS_SURDS: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "A coefficient outside a surd can be moved inside by adding it to the number under the root.",
+      belief: "A coefficient outside a surd can move inside. Just add it to the number under the root.",
       whyItFails:
-        "2√5 means 2 × √5, not √(5 + 2). Moving the coefficient inside requires squaring it: 2√5 = √(4 × 5) = √20. Adding the 2 to the 5 gives √7, which is a different and much smaller number. To bring a square factor back out, take its square root: √20 = √(4 × 5) = 2√5. The coefficient is a multiplier, so squaring and square-rooting are the operations that preserve the value; adding, subtracting or dividing the coefficient does not.",
+        "2√5 means 2 × √5. It does not mean √(5 + 2). To move the 2 inside, square it first. 2√5 = √(4 × 5) = √20. Adding gives √7, a much smaller number. To take a square factor out, take its square root. √20 = √(4 × 5) = 2√5. The coefficient multiplies. Only squaring and square-rooting keep the value.",
       correction:
-        "To move a coefficient inside a square root, square it first. To bring a square factor out, take its square root and write it as the coefficient.",
+        "Square a number before moving it inside a root. Take a square root to bring a square factor out. Adding, subtracting or dividing it changes the value.",
       contrast: {
         wrong: "2√5 = √7",
         right: "2√5 = √20, because 2 squared is 4 and 4 × 5 = 20",
@@ -270,11 +270,11 @@ export const MATHS_SURDS: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "Rationalising a denominator only requires multiplying by the surd, even when the denominator has two terms.",
+      belief: "Rationalising a denominator only needs the surd, even when the bottom has two terms.",
       whyItFails:
-        "For 3 + √2, multiplying by √2 gives 3√2 + 2, which still contains a surd. The denominator is a sum, so the surd cannot be removed by a single factor. The conjugate 3 − √2 is needed because the cross terms then cancel through the difference of two squares.",
+        "Take 3 + √2 and multiply by √2. You get 3√2 + 2, and a surd is still there. The bottom is a sum, so one factor cannot clear it. You need the conjugate, 3 − √2. Then the cross terms cancel, through the difference of two squares.",
       correction:
-        "Use the surd itself for a one-term denominator such as √3, and use the conjugate for a two-term denominator such as 3 + √2. Multiply both numerator and denominator by the chosen form of one.",
+        "Use the surd itself for a one-term bottom, like √3. Use the conjugate for a two-term bottom, like 3 + √2. Multiply the top and the bottom by the same thing.",
       contrast: {
         wrong: "1/(3 + √2) is rationalised by multiplying by √2",
         right: "1/(3 + √2) is rationalised by multiplying by (3 − √2)/(3 − √2)",
@@ -337,9 +337,9 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner writes √2 + √8 = √10. Explain why this is wrong. Give the correct simplified sum. Describe a test that would catch the error.",
+        "A learner writes √2 + √8 = √10. Explain why that is wrong. Give the correct simplified sum. Describe a test that would catch the error.",
       modelAnswer:
-        "The learner has added the numbers under the roots, but the square root of a sum is not the sum of the square roots. Simplify √8 first: √8 = √(4 × 2) = 2√2. Then √2 + 2√2 = 3√2. The proposed √10 is about 3.162, while 3√2 is about 4.243, so the values are not equal. Squaring both sides, or checking decimals, catches the error: the square of √2 + √8 contains a cross term that √10 does not have.",
+        "The learner added the numbers under the roots. But the square root of a sum is not the sum of the square roots. Simplify √8 first: √8 = √(4 × 2) = 2√2. Then √2 + 2√2 = 3√2. The proposed √10 is about 3.162. 3√2 is about 4.243. So the values differ. Square both sides, or check decimals, to catch the error. The square of √2 + √8 has a cross term. √10 has none.",
       marking: [
         "States that roots cannot be added by adding the radicands.",
         "Simplifies √8 to 2√2 and collects like surds to obtain 3√2.",
@@ -361,9 +361,9 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Rationalise the denominator of 5/(2 + √3). Show the conjugate, expand the denominator, and check the result numerically.",
+        "Rationalise the denominator of 5/(2 + √3). Show the conjugate. Expand the denominator. Check the result with decimals.",
       modelAnswer:
-        "Multiply numerator and denominator by the conjugate 2 − √3: 5(2 − √3)/((2 + √3)(2 − √3)). The denominator is 4 − 3 = 1, so the result is 5(2 − √3) = 10 − 5√3. Numerically, 5/(2 + 1.732) ≈ 1.340 and 10 − 5(1.732) ≈ 1.340, so the value is unchanged.",
+        "Multiply the top and the bottom by the conjugate, 2 − √3. That gives 5(2 − √3)/((2 + √3)(2 − √3)). The bottom is 4 − 3 = 1. So the result is 5(2 − √3) = 10 − 5√3. Check with decimals. 5/(2 + 1.732) is about 1.340. 10 − 5(1.732) is also about 1.340. So the value is unchanged.",
       marking: [
         "Chooses the conjugate 2 − √3, not just √3.",
         "Expands the denominator as a difference of squares to obtain 1.",
@@ -415,11 +415,11 @@ export const MATHS_SURDS: AuthoredLesson = {
   ],
 
   summary: [
-    "A surd is an exact irrational root; a decimal is an approximation, even when it has many places.",
-    "Simplify a root by extracting the largest square factor: √72 = 6√2 and √50 = 5√2.",
-    "Add only like surds; simplify first to reveal a common surd, and never add the numbers under the roots.",
-    "Multiply surds using the product rule, keeping coefficients outside and radicands inside.",
-    "Rationalise a one-term denominator with the surd itself and a two-term denominator with its conjugate; both are multiplications by one.",
+    "A surd is an exact root. A decimal is only an approximation, even with many places.",
+    "Simplify a root by taking out the largest square factor. √72 = 6√2 and √50 = 5√2.",
+    "Add only like surds. Simplify first, and never add the numbers under the roots.",
+    "Multiply with the product rule. Coefficients stay in front and roots stay inside.",
+    "Rationalise a one-term bottom with the surd. Rationalise a two-term bottom with its conjugate. Both are multiplications by 1.",
   ],
 
   accessibility: [

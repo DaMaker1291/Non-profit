@@ -1023,7 +1023,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Turning points and curve sketching, maximum and minimum problems, solving quadratics that do not factorise, and the derivation of the quadratic formula itself.",
+      "Curve sketching uses this. So do turning points. So do maximum and minimum problems. So does solving a quadratic that will not factorise. So does the derivation of the quadratic formula.",
     review: "unreviewed",
     // THE MISSING CORNER, DRAWN. x² + 6x is a square with two strips and a notch;
     // the 9 is the piece that closes it, and it has to READ as the added piece
@@ -1074,7 +1074,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Curve sketching, where a line meets a curve, maximum-area and optimisation problems, and any \"when does it reach\" question in physics — the two roots are the two times.",
+      "Curve sketching uses this. So does a line meeting a curve. So do maximum-area and optimisation problems. So does any \"when does it reach\" question in physics. The two roots are the two times.",
     review: "unreviewed",
     // THE CROSSINGS ARE THE ROOTS, DRAWN. The plan's last idea says a sketch is a
     // check on the algebra; this is that sketch, computed from the same
@@ -1126,7 +1126,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Pythagoras and trig questions that need exact lengths, the quadratic formula (whose answers are often surds), circle geometry, and any calculation where rounding early would compound the error.",
+      "Pythagoras and trig questions that need exact lengths use this. So does the quadratic formula, whose answers are often surds. So does circle geometry. So does any calculation where rounding early would compound the error.",
     review: "unreviewed",
     // THE SIMPLIFICATION IS A TILING. "Pull out the largest square factor" is a
     // procedure; a square of area 50 that is exactly 25 squares of area 2, five
@@ -1168,7 +1168,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Standard form, growth and decay, surds and quadratic formulae all rest on these laws — and they are the difference between manipulating algebra and guessing at it.",
+      "Standard form rests on these laws. So do growth and decay. So do surds. So do quadratic formulae. These laws are the difference between working with algebra and guessing at it.",
     review: "unreviewed",
     video: {
       url: "https://www.youtube.com/watch?v=XZRQhkii0h0",

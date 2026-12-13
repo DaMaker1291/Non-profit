@@ -21,19 +21,19 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Solve a quadratic equation by factorising, and explain why a product equal to zero lets you split the equation into two simpler equations.",
+        "Solve a quadratic equation by factorising. Explain why a product equal to zero splits into two simpler equations.",
       evidence:
         "Given x squared plus five x plus six equals zero, the learner writes the two factors, sets each factor to zero, and explains that a product can be zero only when at least one factor is zero.",
     },
     {
       statement:
-        "Decide whether a quadratic has two, one or no real solutions by using the discriminant, and connect that number to the graph.",
+        "Decide whether a quadratic has two, one or no real solutions. Use the discriminant to decide. Link that count to the graph.",
       evidence:
         "For x squared minus four x plus five equals zero, the learner calculates the discriminant as negative four, states that there are no real roots, and says the parabola does not cross the x-axis.",
     },
     {
       statement:
-        "Translate a geometric or everyday situation into a quadratic and reject a solution that the situation cannot allow.",
+        "Turn a shape or a real situation into a quadratic. Reject a solution the situation cannot allow.",
       evidence:
         "For a rectangle whose length is five centimetres more than its width and whose area is twenty-four square centimetres, the learner forms x times x plus five equals twenty-four, solves it, and rejects the negative root because a length cannot be negative.",
     },
@@ -46,15 +46,15 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
         id: "d1",
         question: "Expand (x + 2)(x + 3).",
         answer:
-          "x squared plus five x plus six: each term in the first bracket multiplies each term in the second, and the two x terms combine.",
+          "x squared plus five x plus six. Each term in the first bracket multiplies each term in the second. The two x terms then combine.",
         targets: ["algebra-expand"],
       },
       {
         id: "d2",
         question:
-          "What does the graph of y equals x squared look like, and where does it cross the x-axis?",
+          "What does the graph of y equals x squared look like? Where does it cross the x-axis?",
         answer:
-          "It is a U-shaped parabola with its lowest point at the origin. It touches the x-axis at x equals zero and does not cross it anywhere else.",
+          "It is a U-shaped curve, called a parabola. Its lowest point is at the origin. It touches the x-axis at x equals zero. It does not cross anywhere else.",
         targets: ["straight-lines", "quadratics"],
       },
     ],
@@ -62,31 +62,31 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A rectangular garden is five metres longer than it is wide, and its area is twenty-four square metres. You could guess the width and keep checking, but there is a better way: call the width x, write the area as x times x plus five, and set it equal to twenty-four. The equation you get is a quadratic, and solving it gives the one width that works.",
+      "A rectangular garden is five metres longer than it is wide. Its area is twenty-four square metres. You could guess the width and keep checking. There is a better way. Call the width x. The area is x times x plus five. Set that equal to twenty-four. The equation you get is a quadratic. Solving it gives the one width that works.",
     why:
-      "A quadratic is not a formula to memorise. It is a relationship in which one quantity depends on the square of another, so its graph is a curve rather than a straight line. The curve can cross the x-axis twice, once, or not at all, and those crossings are the solutions. The factorised form, the completed square and the discriminant are three ways of reading the same curve. This lesson teaches what each one tells you, so a method you have not seen is still a problem you can start.",
+      "A quadratic is not a formula to memorise. It is a link between two quantities. One of them depends on the square of the other. So its graph is a curve, not a straight line. The curve can cross the x-axis twice, once, or not at all. Those crossings are the solutions. The factorised form, the completed square and the discriminant all read the same curve. Each one answers a different question. This lesson teaches what each one tells you. Then a method you have not seen is still a problem you can start.",
   },
 
   explanation: [
     {
-      heading: "A quadratic describes a curve, and its roots are where the curve meets the axis",
+      heading: "A quadratic describes a curve. Its roots are where the curve meets the axis",
       paragraphs: [
-        "A quadratic expression has an x squared term as its highest power, such as x squared plus five x plus six. Its graph is a parabola: a smooth U-shape that opens upwards when the x squared coefficient is positive and downwards when it is negative. The solutions of the equation are the x-values where the curve crosses the x-axis, because those are the points where the expression equals zero. A curve can cross twice, just touch the axis once, or miss it entirely, so a quadratic can have two, one or no real solutions.",
-        "That geometric picture is the check on every algebraic answer. If factorising gives two roots, the parabola should cross the axis at those two values. If the discriminant says there are no real roots, the curve should sit entirely above or entirely below the axis. An answer that disagrees with the picture is not a small slip; one of the two representations is wrong, and the disagreement is the information you need.",
+        "A quadratic expression has an x squared term as its highest power. One example is x squared plus five x plus six. Its graph is a parabola. That is a smooth U-shape. It opens upwards when the x squared coefficient is positive. It opens downwards when that coefficient is negative. A coefficient is the number in front of the letter. The solutions of the equation are the x-values where the curve crosses the x-axis. At those points the expression equals zero. Those values are also called roots. A curve can cross twice, touch once, or miss the axis. So a quadratic can have two, one or no real solutions. A real solution is a value you can plot on the line.",
+        "That picture checks every algebraic answer. If factorising gives two roots, the parabola should cross at those two values. The discriminant is a number made from the coefficients. It is b squared minus four a c. It says how many real roots exist. A negative discriminant means the curve sits above the axis or below it. An answer that disagrees with the picture is not a small slip. One of the two descriptions is wrong. That disagreement is the information you need. The crossings also have a name. They are the x-intercepts.",
       ],
     },
     {
-      heading: "Factorising works because a product can be zero only when a factor is zero",
+      heading: "Factorising works because a product is zero only when a factor is zero",
       paragraphs: [
-        "The zero product property is the engine of this method: if two numbers multiply to zero, at least one of them must be zero. So if x plus two times x plus three equals zero, then either x plus two is zero or x plus three is zero. That gives x equals negative two or x equals negative three. The step is not a trick for moving numbers across the equals sign; it is a fact about multiplication that turns one quadratic equation into two linear equations.",
-        "Factorising reverses expansion. Expanding x plus two times x plus three gives x squared plus five x plus six, so a quadratic whose constant and middle coefficient come from the same pair can be written back as a product. The pair must multiply to the constant term and add to the x coefficient. When the x squared coefficient is not one, the pair has to account for that coefficient as well, which is why checking by expanding is not optional: it is how you know the factors are right before you rely on them.",
+        "This fact is called the zero product property. If two numbers multiply to zero, at least one of them must be zero. Suppose x plus two times x plus three equals zero. Then one bracket must be zero. Either x plus two is zero, or x plus three is zero. That gives x equals negative two or x equals negative three. The step is not a trick with the equals sign. It is a fact about multiplication. It turns one quadratic equation into two linear equations. A linear equation has x to the first power only.",
+        "Factorising writes a sum as a product. It reverses expanding, which multiplies out the brackets. Expand x plus two times x plus three. You get x squared plus five x plus six. So a quadratic can be written back as a product. Its constant and middle coefficient must come from the same pair. A constant is the number with no letter. The pair must multiply to the constant. It must also add to the x coefficient. When the x squared coefficient is not one, the pair must account for it too. That is why expanding the factors back is not optional. It is how you know they are right.",
       ],
     },
     {
       heading: "Completing the square and the discriminant answer different questions",
       paragraphs: [
-        "Completing the square rewrites the quadratic around its turning point. Half the x coefficient, square it, and add and subtract it so the value is unchanged: x squared plus six x plus five becomes x plus three squared minus four. The bracket shows that the smallest value is negative four, reached at x equals negative three, which is the vertex. That form is useful when the question asks for a maximum, a minimum or a turning point rather than a crossing.",
-        "The discriminant, b squared minus four a c, answers how many real roots exist before you find them. A positive value gives two roots, zero gives one repeated root, and a negative value gives no real roots. It is a check on the graph and on the factorisation, not a substitute for them. A learner who knows all three forms can choose the one that fits the question instead of applying the only procedure they remember.",
+        "Completing the square rewrites the quadratic around its turning point. The turning point is the lowest or highest point on the curve. Take half the x coefficient. Square it. Add it and subtract it, so the value does not change. Now x squared plus six x plus five is x plus three squared minus four. The bracket shows the smallest value. It is negative four, at x equals negative three. That point is called the vertex. A maximum is the highest value. A minimum is the lowest. Use this form when the question asks for a maximum or a minimum. It also answers a turning-point question. The vertical line through the vertex is the axis of symmetry. The curve is a mirror image on each side.",
+        "The discriminant tells you how many real roots exist. You do not have to find them. It is b squared minus four a c, the same number as before. The square root of a number is the value that squares to it. A positive value gives two roots. Zero gives one repeated root. A repeated root is one value used twice. A negative value gives no real roots. It is a check on the graph and on the factorisation. It is not a substitute for either. A learner who knows all three forms can choose the one the question needs. They do not have to use the only method they remember.",
       ],
     },
   ],
@@ -96,19 +96,19 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The same quadratic in expanded and factorised form. The factors are the two numbers that multiply to six and add to five.",
+        "The same quadratic in expanded and factorised form. The two numbers multiply to six and add to five.",
       notation: "x² + 5x + 6 = (x + 2)(x + 3)",
       caption:
-        "Expanding the right-hand side returns the left-hand side exactly. The roots are the values that make a bracket zero, so they are negative two and negative three, not positive two and positive three.",
+        "Expanding the right-hand side returns the left-hand side exactly. A root is a value that makes a bracket zero. So the roots are negative two and negative three. They are not positive two and positive three.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Expanding multiplies every term in one bracket by every term in the other. The four products are x squared, two x, three x and six; the two x-terms combine into the middle term.",
+        "Expanding multiplies every term in one bracket by every term in the other. The four products are x squared, two x, three x and six. The two x terms combine into the middle term.",
       notation: "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
-        "Every term in the first bracket meets every term in the second. The two x-terms are different products that happen to add, which is why the middle coefficient is five.",
+        "Every term in the first bracket meets every term in the second. The four products are x squared, two x, three x and six. The two x terms are different products that happen to add. That is why the middle coefficient is five.",
     },
     {
       id: "r3",
@@ -117,7 +117,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
         "The discriminant is the part under the square root in the quadratic formula. Its sign decides how many times the parabola meets the x-axis.",
       notation: "x = (−b ± √(b² − 4ac)) / 2a   ·   Δ = b² − 4ac",
       caption:
-        "A positive discriminant gives two real roots, zero gives one repeated root, and a negative discriminant gives no real roots. The formula still works, but the square root of a negative number is not real.",
+        "A positive discriminant gives two real roots. Zero gives one repeated root. A negative discriminant gives no real roots. The formula still works. But the square root of a negative number is not real.",
     },
   ],
 
@@ -128,20 +128,20 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Look for two numbers that multiply to six and add to five: two and three.",
+            "Look for two numbers. They must multiply to six and add to five. Here they are two and three.",
           why:
-            "The constant term is the product of the two numbers in the brackets, and the x coefficient is their sum. Checking both conditions before writing the brackets prevents a pair that fits one but not the other.",
+            "The constant is the product of the two numbers in the brackets. The x coefficient is their sum. Check both conditions before you write the brackets. That stops a pair that fits only one of them.",
         },
         {
           move: "Write the quadratic as (x + 2)(x + 3) = 0.",
           why:
-            "Expanding gives back x squared plus five x plus six, so the factorised form is equivalent. The equation has not changed; only the way it is written has.",
+            "Expanding gives back x squared plus five x plus six. So the factorised form is equivalent. The equation has not changed. Only the way it is written has.",
         },
         {
           move:
-            "Use the zero product property: x + 2 = 0 or x + 3 = 0, so x = −2 or x = −3.",
+            "Use the zero product property. Take x + 2 = 0. Take x + 3 = 0. So x = −2 or x = −3.",
           why:
-            "A product is zero only when one of its factors is zero. Each bracket therefore gives a linear equation, and solving both gives both roots. The signs are negative because each bracket is set to zero, not to the number inside it.",
+            "A product is zero only when one factor is zero. So each bracket gives a linear equation. Solving both gives both roots. The roots are negative because each bracket is set to zero.",
         },
       ],
       answer: "x = −2 or x = −3",
@@ -149,25 +149,25 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     {
       id: "w2",
       prompt:
-        "A rectangle is five centimetres longer than it is wide and has an area of 24 square centimetres. Find its width.",
+        "A rectangle is five centimetres longer than it is wide. Its area is 24 square centimetres. Find its width.",
       steps: [
         {
           move:
-            "Let the width be x, so the length is x + 5, and write the area equation x(x + 5) = 24.",
+            "Let the width be x. The length is x + 5. Write the area equation x(x + 5) = 24.",
           why:
-            "Area is width times length. Naming the width first means the length can be written from the same variable, so the equation has one unknown rather than two.",
+            "Area is width times length. Name the width first. Then the length can be written from the same variable. So the equation has one unknown, not two.",
         },
         {
           move:
-            "Expand and rearrange: x² + 5x − 24 = 0, then factorise as (x + 8)(x − 3) = 0.",
+            "Expand and rearrange: x² + 5x − 24 = 0. Then factorise as (x + 8)(x − 3) = 0.",
           why:
-            "The equation must equal zero before the zero product property can be used. The pair eight and negative three multiplies to negative twenty-four and adds to five, which matches the expanded form.",
+            "The equation must equal zero first. Only then can you use the zero product property. Eight and negative three multiply to negative twenty-four. They also add to five.",
         },
         {
           move:
-            "Solve the factors: x = −8 or x = 3. Reject −8 because a width cannot be negative, so the width is 3 cm.",
+            "Solve the factors: x = −8 or x = 3. Reject −8. A width cannot be negative. So the width is 3 cm.",
           why:
-            "Both values solve the algebra, but only one describes the rectangle. Checking the answer against the situation is part of solving a modelled problem, not an optional extra.",
+            "Both values solve the algebra. Only one describes this rectangle. Checking the answer against the situation is part of solving a modelled problem. It is not an optional extra.",
         },
       ],
       answer: "The width is 3 cm, so the length is 8 cm.",
@@ -175,26 +175,27 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     {
       id: "w3",
       prompt:
-        "For x² − 6x + 10 = 0, use the discriminant. Say how many real roots it has. Explain what that means on the graph.",
+        "For x² − 6x + 10 = 0, use the discriminant. Say how many real roots there are. Explain what that means on the graph.",
       steps: [
         {
-          move: "Write down a = 1, b = −6 and c = 10, then substitute into b² − 4ac.",
+          move: "Write down a = 1, b = −6 and c = 10. Then substitute into b² − 4ac.",
           why:
-            "The discriminant only works when the equation is in the form ax² + bx + c = 0. Reading the coefficients first, with their signs, prevents substituting +6 for b and changing the sign of the whole expression.",
+            "The discriminant only works in the form ax² + bx + c = 0. Read the coefficients first, with their signs. That stops a sign error before it starts. Here b is negative six, not six.",
         },
         {
           move: "Calculate Δ = (−6)² − 4(1)(10) = 36 − 40 = −4.",
           why:
-            "A negative discriminant is the square root of a negative number in the quadratic formula. No real number squares to −4, so the formula cannot produce a real root.",
+            "A negative discriminant puts a negative number under the square root. No real number squares to −4. So the formula cannot give a real root.",
         },
         {
           move:
-            "The discriminant is −4, so there are no real roots and the parabola does not cross the x-axis; its vertex is above the axis.",
+            "The discriminant is −4. So there are no real roots. The parabola does not cross the x-axis. Its vertex is above the axis.",
           why:
-            "The sign of the discriminant counts the crossings: positive gives two, zero gives one, negative gives none. The completed square x² − 6x + 10 = (x − 3)² + 1 makes the same fact visible, because the smallest value is 1 at x = 3.",
+            "The sign of the discriminant counts the crossings. Positive gives two. Zero gives one. Negative gives none. The completed square makes the same fact visible. That form is (x − 3)² + 1. Its smallest value is 1, at x = 3.",
         },
       ],
-      answer: "The discriminant is −4, so there are no real roots and the parabola does not cross the x-axis.",
+      answer:
+        "There are no real roots, because the discriminant is −4. The parabola does not cross the x-axis.",
     },
   ],
 
@@ -202,11 +203,11 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     {
       id: "m1",
       belief:
-        "If (x + 2)(x + 3) = 6, then x + 2 = 6 or x + 3 = 6.",
+        "If (x + 2)(x + 3) = 6, then x + 2 = 6. Or x + 3 = 6.",
       whyItFails:
-        "The zero product property works only when the product is zero. Six has many factor pairs, so a product of six does not force either bracket to equal six. The equation must be rearranged so one side is zero before the factors can be split.",
+        "The zero product property needs a product of zero. Six has many factor pairs. So a product of six does not force either bracket to equal six. Rearrange the equation first. One side must be zero before you split the factors.",
       correction:
-        "Move every term to one side first, expand and simplify, then factorise the expression that equals zero. Only then set each factor to zero.",
+        "Move every term to one side first. Expand and simplify. Then factorise the expression that equals zero. Only then set each factor to zero.",
       contrast: {
         wrong: "(x + 2)(x + 3) = 6, so x = 4 or x = 3",
         right: "x² + 5x + 6 = 6 becomes x² + 5x = 0, so x(x + 5) = 0 and x = 0 or x = −5",
@@ -215,11 +216,11 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     {
       id: "m2",
       belief:
-        "The roots of (x + 2)(x + 3) = 0 are positive two and positive three.",
+        "The roots of (x + 2)(x + 3) = 0 are two and three.",
       whyItFails:
-        "The roots are the values that make each bracket zero. The bracket x plus two is zero when x is negative two, not positive two. Reading the numbers inside the brackets as the roots reverses every sign.",
+        "A root is the value that makes a bracket zero. The bracket x plus two is zero when x is negative two. It is not zero when x is positive two. Reading the numbers inside the brackets as the roots reverses every sign.",
       correction:
-        "Set each bracket equal to zero and solve the resulting small equation. The sign of the root is the opposite of the number in the bracket.",
+        "Set each bracket equal to zero. Solve that small equation. The root has the opposite sign to the number in the bracket.",
       contrast: {
         wrong: "the roots are 2 and 3",
         right: "x + 2 = 0 gives x = −2, and x + 3 = 0 gives x = −3",
@@ -228,11 +229,11 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     {
       id: "m3",
       belief:
-        "A quadratic always has two solutions, so an answer with one root must be incomplete.",
+        "A quadratic always has two solutions. So an answer with one root must be incomplete.",
       whyItFails:
-        "A repeated root is still one value, and a negative discriminant gives no real roots at all. The number of real solutions is a property of the curve, not a rule that every quadratic must produce two different numbers.",
+        "A repeated root is still one value. A negative discriminant gives no real roots at all. The number of real solutions is a property of the curve. It is not a rule that every quadratic gives two different numbers.",
       correction:
-        "Use the discriminant or the graph to decide how many real roots exist before solving. If the discriminant is zero, say there is one repeated root; if it is negative, say there are no real roots.",
+        "Use the discriminant or the graph first. Decide how many real roots exist. If the discriminant is zero, say there is one repeated root. If it is negative, say there are no real roots.",
       contrast: {
         wrong: "every quadratic has two different roots",
         right: "x² − 4x + 4 = (x − 2)² has one repeated root, x = 2",
@@ -303,9 +304,9 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Zero is special: (x + 2)(x + 3) = 0 gives x = −2 or x = −3. Six is not zero, so (x + 2)(x + 3) = 6 does not give x = 4 or x = 3. Explain why each case follows.",
+        "Zero is special. (x + 2)(x + 3) = 0 gives x = −2 or x = −3. Six is not zero. So (x + 2)(x + 3) = 6 does not give x = 4 or x = 3. Explain why each case follows.",
       modelAnswer:
-        "Zero is special because a product of two numbers is zero only when at least one of the numbers is zero. So each bracket can be set to zero, giving x = −2 or x = −3. Six is not zero: many pairs of numbers multiply to six, so neither bracket is forced to equal six. The equation with six must be rearranged to equal zero before its factors can be split.",
+        "Zero is special. A product of two numbers is zero only when at least one number is zero. So each bracket can be set to zero. That gives x = −2 or x = −3. Six is not zero. Many pairs of numbers multiply to six. So neither bracket is forced to equal six. The equation with six must be rearranged to equal zero. Only then can its factors be split.",
       marking: [
         "States the zero product property: a product is zero only if a factor is zero.",
         "Applies it correctly to the equation equal to zero and obtains both negative roots.",
@@ -346,7 +347,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       prompt:
         "The graph of y = x² − 5x + 6 is a parabola. State its two x-intercepts. Use the discriminant to confirm two real roots. Give the equation of its axis of symmetry.",
       modelAnswer:
-        "Factorising gives (x − 2)(x − 3), so the x-intercepts are x = 2 and x = 3. The discriminant is b² − 4ac = 25 − 24 = 1, which is positive, so there are two distinct real roots and the parabola crosses the x-axis twice. The axis of symmetry is halfway between the roots: x = (2 + 3) / 2 = 2.5.",
+        "Factorising gives (x − 2)(x − 3). So the x-intercepts are x = 2 and x = 3. The discriminant is b² − 4ac = 25 − 24 = 1. It is positive, so there are two distinct real roots. The parabola crosses the x-axis twice. The axis of symmetry is halfway between the roots. That is x = (2 + 3) / 2 = 2.5.",
       marking: [
         "Factorises or otherwise finds the two x-intercepts 2 and 3.",
         "Calculates the discriminant as 1 and reads a positive value as two real roots.",
@@ -357,9 +358,9 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "A rectangular path is 2 metres longer than it is wide. Its area is 35 square metres. Form a quadratic equation, solve it, and state the width. Explain why one solution is rejected.",
+        "A rectangular path is 2 metres longer than it is wide. Its area is 35 square metres. Form a quadratic equation and solve it. State the width. Explain why one solution is rejected.",
       modelAnswer:
-        "Let the width be x metres, so the length is x + 2 metres. Then x(x + 2) = 35, so x² + 2x − 35 = 0. Factorising gives (x + 7)(x − 5) = 0, so x = −7 or x = 5. A width cannot be negative, so the width is 5 m and the length is 7 m. Checking: 5 × 7 = 35 square metres.",
+        "Let the width be x metres. Then the length is x + 2 metres. So x(x + 2) = 35, which gives x² + 2x − 35 = 0. Factorising gives (x + 7)(x − 5) = 0. So x = −7 or x = 5. A width cannot be negative. So the width is 5 m and the length is 7 m. Check: 5 × 7 = 35 square metres.",
       marking: [
         "Defines the width as x and writes the length as x + 2, then forms x(x + 2) = 35.",
         "Rearranges to x² + 2x − 35 = 0 and factorises correctly as (x + 7)(x − 5).",
@@ -413,10 +414,10 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
   ],
 
   summary: [
-    "A quadratic's roots are where its parabola meets the x-axis; it can have two, one or no real roots.",
-    "Factorising turns a product equal to zero into two linear equations, because a product is zero only when a factor is zero.",
-    "Completing the square reveals the turning point; the discriminant tells you how many real roots exist.",
-    "In a modelled problem, solve the algebra and then reject any root the situation cannot allow.",
+    "The roots of a quadratic are where its parabola meets the x-axis. There can be two, one or none.",
+    "Factorising turns a product equal to zero into two linear equations. A product is zero only when a factor is zero.",
+    "Completing the square shows the turning point. The discriminant tells you how many real roots exist.",
+    "In a modelled problem, solve the algebra. Then reject any root the situation cannot allow.",
   ],
 
   accessibility: [
