@@ -4076,8 +4076,13 @@ input.numeric-input:focus { outline: none; box-shadow: none; }
   vertical-align: top;
 }
 .lesson-table th { font-size: var(--t12); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
-.lesson-steps { margin: 10px 0 0 20px; padding: 0; }
-.lesson-steps li { margin: 0 0 6px; line-height: 1.55; }
+/* THE ORDERED LIST, NOT THE STEPPED READ. `components/lesson-steps.tsx` renders
+   its wrapper with the same class name, and an unscoped `margin-left: 20px`
+   narrowed every step by 20 px — enough to take the smallest label on
+   equations-stoich's particle drawing from 9.5 px to 8.9 px at a 320-px screen.
+   Scoping the rule to the list it was written for removes the collision. */
+ol.lesson-steps { margin: 10px 0 0 20px; padding: 0; }
+ol.lesson-steps li { margin: 0 0 6px; line-height: 1.55; }
 @media (max-width: 520px) {
   .lesson-section { padding-left: 10px; }
   .lesson-formula code { white-space: normal; overflow-wrap: anywhere; }

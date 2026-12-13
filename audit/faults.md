@@ -151,6 +151,66 @@ step only, and does not count the "By the end you can" card as actions (a goal
 is not an instruction); it asks for the **visible** check control, because the
 paged check hides the rest.
 
+## The walk is written to the steps, and it runs green
+
+`scripts/lesson-walk.mjs` walks the stepped lesson, not the old flat page: it
+reads the bar ("Step 3 of 9 · See it"), presses the same Next a learner presses,
+measures each step where it lands, reads every step's words and read-aloud, and
+follows the end-of-audio link into the check. Three harness faults had to be
+fixed for it to report the page instead of itself:
+
+- The selectors asked for `main h1` and `main …`. The concept page has had no
+  `<main>` element since `8a99341`, so every lesson read as "no heading".
+- A press could land in the frame where the new step is repainting: the control
+  existed and measured 0×0. `goStep` now centres the control, retries three
+  times and falls back to `element.click()`, and still fails if the step does not
+  move. The navigation can also arrive after the step markup, so it now waits up
+  to 5 s for the control before calling it missing, and the practice door reloads
+  the page twice before it counts as a fault.
+- The list of typed answers copied keys the lessons no longer carried: 37 of 46
+  lessons were answered with a value their own `a1` refuses, so the walk waited
+  for a verdict that never came and the run ended there. Each key is now the
+  lesson's own first accepted spelling, and a refused answer records one fault
+  and moves to the next lesson instead of ending the run.
+
+| Run | Result |
+|---|---|
+| Before the rewrite (flat page, current harness) | 31 faults — 3 page-length, 3 check-not-read-aloud, 3 check-far, 3 competing-actions, 18 small targets, 1 silent frame |
+| After, first stepped runs | failures at 3,192–3,288 assertions, 1–3 faults, all harness or stale-key |
+| **Final: `npm run test:isolated -- --only lesson`** | **3,290 passed, 0 failed, RC 0** |
+
+## A downloaded lesson teaches in steps with the network off
+
+The stepped read needs the server: the steps and their audio are composed on
+`/learn`, so a cached copy of that route cannot carry them. The downloaded page
+(`app/offline/study/page.tsx`) therefore renders the **same `LessonSteps`
+component** with four steps built from the stored pack — Start here, The idea,
+See it, Where it goes wrong — and the saved check stays below them, never hidden.
+
+Measured with the network actually off (`.freebuff/offline-steps.mjs`, production
+build, cold browser restart, page and service-worker targets both cut):
+
+| Claim | Measured |
+|---|---|
+| The cached page opens with no connection | ✓ |
+| It is stepped, and the bar says where the learner is | 4 steps, "Step 1 of 4 · Start here" |
+| Next moves through all four steps | Step 1 → 4, each named |
+| Next reads the new step aloud | 3 utterances, 609 words |
+| The saved check marks offline | ✓, still offline while it marked |
+| **Total** | **20 passed, 0 failed** |
+
+`OPENMIND_BASE=http://127.0.0.1:4173 npm run verify:offline-assessment-browser`
+also passed on the same build: **49 passed, 0 failed**.
+
+The service worker registers only in a production build, so both measurements
+ran against `.next/standalone/server.js`, not `next dev`.
+
+**Layout fix, measured:** the scatter plot's tick labels overlapped by 2 px at
+320 px on `quadratic-graphs` (`-2` over `-1`). The x-axis label row moved from
+`plot.y + plot.h + 17` to `+30` in `components/lesson-figure.tsx`; measured on
+`quadratic-graphs`, `scatter-correlation` and `data-charts` at 320 px, no two
+labels overlap and every label is still drawn.
+
 ## What the audit still finds
 
 | Fault | Count | Where |

@@ -14,6 +14,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import OfflineAuthoredAssessment from "@/components/offline-authored-assessment";
+import { LessonStep, LessonSteps } from "@/components/lesson-steps";
 import LessonAudioPlayer, { type AudioPlayerFrame } from "@/components/lesson-audio-player";
 import { FigureGraphic } from "@/components/question-figure";
 import { loadLocalProfileId, loadLocalProfileSecret, signOut } from "@/lib/client";
@@ -483,6 +484,16 @@ function OfflineStudy() {
     );
   }
 
+  // ONE LABEL PER PART THE PACK ACTUALLY HOLDS. A pack with no drawing has no
+  // "See it" step, and a lesson that names no wrong move has no traps step, so a
+  // learner is never handed an empty screen and told it is a step.
+  const offlineSteps = [
+    "Start here",
+    "The idea",
+    ...(pack.plan.figure ? ["See it"] : []),
+    ...(pack.plan.traps.length > 0 ? ["Where it goes wrong"] : []),
+  ];
+
   return (
     <main className="container narrow page" style={{ paddingTop: 36 }} data-offline-study>
       <p className="eyebrow">Offline lesson · {pack.title}</p>
@@ -561,20 +572,59 @@ function OfflineStudy() {
         </section>
       )}
 
-      <section id="offline-teaching" className="card" style={{ marginTop: 16 }}>
-        <p className="eyebrow">What this builds</p>
-        <p><b>{pack.plan.objective}</b></p>
-        <p>{pack.plan.intuition}</p>
-        {pack.plan.idea.map((p, i) => <p key={i}>{p}</p>)}
+      {/* THE SAME READ, ONE STEP AT A TIME, WITH NO SIGNAL.
+
+          The online lesson is stepped (`components/lesson-steps`), and the offline
+          page cannot use that route: it is served by the app, and the pack is the
+          copy that survives with no connection. So the cached page carries the
+          same four parts of the teaching in the same order — what it builds, the
+          idea, the picture, the wrong moves — through the SAME stepper component,
+          with the same bar, the same Next and the same read-aloud. A step whose
+          content the pack does not hold is not shown, so a lesson with no drawing
+          has no "See it" step rather than an empty one. The marked check follows
+          the steps and is never behind them. */}
+      <LessonSteps labels={offlineSteps} lang={pack.language}>
+        <LessonStep index={0}>
+          <section id="offline-teaching" className="card">
+            <p className="eyebrow">What this builds</p>
+            <p><b>{pack.plan.objective}</b></p>
+            <p>{pack.plan.intuition}</p>
+          </section>
+        </LessonStep>
+        <LessonStep index={1}>
+          <section className="card">
+            <p className="eyebrow">The idea</p>
+            {pack.plan.idea.map((p, i) => <p key={i}>{p}</p>)}
+          </section>
+        </LessonStep>
         {pack.plan.figure && (
-          <figure style={{ margin: "10px 0 0" }}>
-            <FigureGraphic spec={pack.plan.figure.spec} />
-            <figcaption className="small muted" style={{ marginTop: 4 }}>{pack.plan.figure.caption}</figcaption>
-          </figure>
+          <LessonStep index={2}>
+            <section className="card">
+              <p className="eyebrow">See it</p>
+              <figure style={{ margin: "10px 0 0" }}>
+                <FigureGraphic spec={pack.plan.figure.spec} />
+                <figcaption className="small muted" style={{ marginTop: 4 }}>{pack.plan.figure.caption}</figcaption>
+              </figure>
+            </section>
+          </LessonStep>
         )}
-        {pack.plan.traps.map((t, i) => (
-          <p key={i} className="small"><b>{t.move}</b> — {t.why}</p>
-        ))}
+        {pack.plan.traps.length > 0 && (
+          <LessonStep index={offlineSteps.length - 1}>
+            <section className="card">
+              <p className="eyebrow">Where it goes wrong</p>
+              {pack.plan.traps.map((t, i) => (
+                <p key={i} className="small"><b>{t.move}</b> — {t.why}</p>
+              ))}
+            </section>
+          </LessonStep>
+        )}
+      </LessonSteps>
+
+      <section style={{ marginTop: 20 }} id="offline-check">
+        <p className="eyebrow">Your check</p>
+        <p className="small muted">
+          Marked on this device. Your answers are saved here and sent when the connection returns.
+        </p>
       </section>
 
       <OfflineAuthoredAssessment

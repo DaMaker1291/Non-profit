@@ -316,6 +316,24 @@ function NumberLine({ spec }: { spec: Extract<LessonFigureSpec, { kind: "number-
 function Scatter({ spec }: { spec: Extract<LessonFigureSpec, { kind: "scatter" }> }) {
   const L = scatterLayout(spec);
   const tick = (value: number) => Number.isInteger(value) ? String(value) : String(Number(value.toFixed(2)));
+  // EVERY OTHER LABEL WHERE TWO WOULD TOUCH. The plot is scaled down to a phone,
+  // and at 320 px the labels for -2 and -1 sat on each other by 2 px on
+  // quadratic-graphs. The grid lines stay on every tick; a label is printed only
+  // where its own width clears the one before it, so the axis still reads.
+  const xLabelRoom = new Set<number>();
+  {
+    let lastRight = Number.NEGATIVE_INFINITY;
+    for (const entry of L.xTicks) {
+      // 0.8em per character is the width a two-digit tick really takes once the
+      // plot is scaled to a phone; 0.62em was 2 px short and left -2 and -1 on
+      // top of each other on quadratic-graphs.
+      const width = tick(entry.value).length * 18 * 0.8;
+      if (entry.position - width / 2 >= lastRight + 5) {
+        xLabelRoom.add(entry.value);
+        lastRight = entry.position + width / 2;
+      }
+    }
+  }
   return (
     <svg
       viewBox={`0 0 ${L.width} ${L.height}`}
@@ -369,10 +387,13 @@ function Scatter({ spec }: { spec: Extract<LessonFigureSpec, { kind: "scatter" }
           {/* The y-axis already prints 0 at the origin. Printing it again under
               the x-axis put two `0` boxes on top of each other at 320; the tick
               line stays, and the single 0 labels the origin. */}
-          {!(entry.value === 0 && spec.yMin === 0) && (
+          {!(entry.value === 0 && spec.yMin === 0) && xLabelRoom.has(entry.value) && (
             <text
               x={entry.position}
-              y={L.plot.y + L.plot.h + 17}
+              // 30, NOT 17. At 320 px the labels sat 4 px into the y axis's own
+              // bottom label (-2 next to -1 on quadratic-graphs); measured, the
+              // box needs 7 more units of clearance and the canvas has room.
+              y={L.plot.y + L.plot.h + 30}
               textAnchor="middle"
               fontSize={18}
               fill="var(--text-muted)"

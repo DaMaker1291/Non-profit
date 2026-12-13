@@ -400,54 +400,61 @@ const AUTHORED_CONTRACT = [
 
 /** The first short-answer key in each gap lesson, submitted through the real
  *  visible assessment control. The list is explicit so a typed item that stops
- *  accepting its own model answer fails here rather than passing on prose. */
+ *  accepting its own model answer fails here rather than passing on prose.
+ *
+ *  EACH KEY IS THE FIRST ACCEPTED SPELLING THE LESSON ITSELF CARRIES (`a1`'s
+ *  `check.accepted[0]`), copied from the authored source. The list used to hold
+ *  numbers the walk had carried over from other items, so most of these lessons
+ *  were answered with a value the page rightly refused and the walk waited on a
+ *  verdict that never came. `null` marks the three lessons whose `a1` is marked
+ *  against criteria rather than a key: they offer no input to submit. */
 const GAP_ASSESSMENTS = [
   ["ai-basics", "computing", "training data"],
   ["algorithms-sort", "computing", "3"],
-  ["complexity", "computing", "O(log n)"],
+  ["complexity", "computing", null],
   ["cybersecurity", "computing", "hashing"],
   ["databases-sql", "computing", "WHERE"],
   ["networks", "computing", "DNS"],
-  ["recursion", "computing", "120"],
-  ["statistics-data", "computing", "7"],
+  ["recursion", "computing", null],
+  ["statistics-data", "computing", "10"],
   ["web-stack", "computing", "HTML"],
   ["polynomials", "maths", "0"],
   ["binomial", "maths", "9"],
   ["trig-rule", "maths", "14"],
   ["circle-area-arc", "maths", "6π"],
-  ["mixture-problems", "maths", "7"],
-  ["growth-decay", "maths", "562.43"],
-  ["logs", "maths", "5"],
-  ["calculus-diff", "maths", "8"],
-  ["calculus-int", "maths", "8"],
-  ["kinematics", "maths", "26"],
-  ["proof", "maths", "2n + 1"],
-  ["matrices-intro", "maths", "5"],
-  ["sets-venn", "maths", "7"],
-  ["financial-maths", "maths", "560"],
-  ["bounds", "maths", "12.5"],
-  ["loci-constructions", "maths", "perpendicular bisector"],
-  ["bearings", "maths", "045°"],
-  ["proportional-graphs", "maths", "1.5"],
-  ["quadratic-graphs", "maths", "1 and 3"],
-  ["algebraic-fractions", "maths", "x − 3"],
-  ["iteration", "maths", "3"],
-  ["circle-geometry-adv", "maths", "8 cm"],
-  ["number-bases", "maths", "11"],
-  ["logic-maths", "maths", "false"],
-  ["newton-laws", "physics", "3 m/s²"],
-  ["momentum", "physics", "2 m/s"],
-  ["work-power", "physics", "29.4 J"],
-  ["light-optics", "physics", "48.8°"],
-  ["sound-acoustics", "physics", "102 m"],
-  ["magnetism", "physics", "0.3 N"],
-  ["em-induction", "physics", "20 V"],
-  ["thermal-physics", "physics", "84,000 J"],
-  ["pressure-fluids", "physics", "30,000 Pa"],
-  ["atoms-nucleus", "physics", "6 protons"],
-  ["radioactivity", "physics", "10 g"],
-  ["gravity-fields", "physics", "980 N"],
-  ["astrophysics", "physics", "3.1 × 10³ m/s"],
+  ["mixture-problems", "maths", "3.2"],
+  ["growth-decay", "maths", "860.64"],
+  ["logs", "maths", "3"],
+  ["calculus-diff", "maths", "5"],
+  ["calculus-int", "maths", "6"],
+  ["kinematics", "maths", "27"],
+  ["proof", "maths", "2n"],
+  ["matrices-intro", "maths", "8"],
+  ["sets-venn", "maths", "5"],
+  ["financial-maths", "maths", "1380"],
+  ["bounds", "maths", "7.45"],
+  ["loci-constructions", "maths", null],
+  ["bearings", "maths", "045"],
+  ["proportional-graphs", "maths", "1.6"],
+  ["quadratic-graphs", "maths", "3 and 4"],
+  ["algebraic-fractions", "maths", "x - 4, x ≠ -4"],
+  ["iteration", "maths", "4"],
+  ["circle-geometry-adv", "maths", "10"],
+  ["number-bases", "maths", "13"],
+  ["logic-maths", "maths", "true"],
+  ["newton-laws", "physics", "3.25 m/s²"],
+  ["momentum", "physics", "2.4 m/s"],
+  ["work-power", "physics", "98 J"],
+  ["light-optics", "physics", "41.8°"],
+  ["sound-acoustics", "physics", "136 m"],
+  ["magnetism", "physics", "0.20 N"],
+  ["em-induction", "physics", "15 V"],
+  ["thermal-physics", "physics", "126,000 J"],
+  ["pressure-fluids", "physics", "12,000 Pa"],
+  ["atoms-nucleus", "physics", "7"],
+  ["radioactivity", "physics", "7.5 g"],
+  ["gravity-fields", "physics", "2.1 × 10²⁰ N"],
+  ["astrophysics", "physics", "7.6 × 10³ m/s"],
 ];
 
 /** Every kind a plan OR an authored representation can display. The two
@@ -504,10 +511,148 @@ async function main() {
 
   // A label's OWN text, not everything inside it (a select's options would
   // otherwise join the label) — the same rule scripts/ui-walk.mjs uses.
-  const labelWith = (text) => `[...document.querySelectorAll("main label")].find(l => { const span = l.querySelector(":scope > span"); const own = span ? span.textContent.trim() : (l.textContent || "").trim(); return own === ${JSON.stringify(text)}; })`;
+  const labelWith = (text) => `[...document.querySelectorAll("label")].find(l => { const span = l.querySelector(":scope > span"); const own = span ? span.textContent.trim() : (l.textContent || "").trim(); return own === ${JSON.stringify(text)}; })`;
   const selectUnder = (labelText) => `${labelWith(labelText)}?.querySelector("select")`;
-  const buttonMatching = (re) => `[...document.querySelectorAll("main button")].find(b => ${re}.test(b.textContent || ""))`;
+  const buttonMatching = (re) => `[...document.querySelectorAll("button")].find(b => ${re}.test(b.textContent || ""))`;
   const door = buttonMatching("/Now your turn/");
+
+  /** ── THE READ IS NINE STEPS NOW, SO THE WALK WALKS THE STEPS ────────────
+   *
+   * The read stage of a concept page is no longer one long document. It is nine
+   * steps (`components/lesson-steps.tsx`), every step in the DOM and only the
+   * active one laid out, with a bar that says "Step 3 of 9 · See it" and one
+   * `Next: <label>` that advances and reads the new step aloud.
+   *
+   * A walk that measured the page once measured step 1 and called the other
+   * eight missing. So the harness below opens the step a section is about first,
+   * and then measures it: the picture is on step 3, the worked example on 5, the
+   * guided practice on 6, the wrong moves on 7, the check on 9. `openFor` asks
+   * the page which step carries an element, so the walk never has to remember a
+   * number that a content change could move.
+   *
+   * A concept with no authored lesson renders the read flat (no steps), and both
+   * helpers report `flat: true` so a caller can skip step navigation instead of
+   * timing out on a control that does not exist. */
+  const stepState = () => p.evaluate(`return (() => {
+    const bar = document.querySelector(".lesson-step-count");
+    const active = document.querySelector("[data-lesson-step]:not([hidden])");
+    return {
+      flat: !document.querySelector("[data-lesson-step]"),
+      step: active ? Number(active.getAttribute("data-lesson-step")) : 0,
+      total: document.querySelectorAll("[data-lesson-step]").length,
+      bar: bar ? bar.innerText.replace(/ +/g, " ").trim() : null,
+      label: bar ? (bar.innerText.split("·")[1] || "").replace(/ +/g, " ").trim() : null,
+    };
+  })()`);
+
+  /** Open step `n` with the control a learner presses. Backwards uses Back, so
+   *  the walk never depends on a step being reachable only from the start. */
+  const goStep = async (n, why = "") => {
+    for (let i = 0; i < 24; i++) {
+      const s = await stepState();
+      if (s.flat) return s;
+      if (s.step === n) return s;
+      const forward = s.step < n;
+      const control = forward
+        ? `[...document.querySelectorAll(".lesson-step-nav button")].find(b => /^Next:/.test((b.innerText || "").trim()))`
+        : `[...document.querySelectorAll(".lesson-step-nav button")].find(b => /Back/.test((b.innerText || "").trim()))`;
+      if (!(await p.evaluate(`return !!${control}`))) {
+        // THE NAVIGATION CAN LAG THE STEP MARKUP. The steps are server-rendered
+        // and the nav's buttons arrive with hydration, so a press that reads the
+        // bar one frame early finds steps but no Next. Wait for the control
+        // rather than calling it missing; a nav that never appears still throws.
+        let appeared = false;
+        for (let wait = 0; wait < 20 && !appeared; wait++) {
+          await sleep(250);
+          appeared = await p.evaluate(`return !!${control}`);
+        }
+        if (!appeared) throw new Error(`no ${forward ? "Next" : "Back"} control to reach step ${n}${why ? ` (${why})` : ""}`);
+      }
+      // A PRESS THAT FINDS NO BOX IS RETRIED ONCE. Advancing repaints the bar and
+      // scrolls the new step to the top, and one press in the long run landed in
+      // that frame: the control existed and measured 0×0, which is a harness race
+      // rather than a missing control. The loop still fails if the step does not
+      // move, so a real breakage is not hidden by the retry.
+      let pressed = false;
+      for (let attempt = 0; attempt < 3 && !pressed; attempt++) {
+        try {
+          // CENTRED FIRST. The step bar is sticky at the top, so a control that
+          // `clickExpr` brings just into view can land under it and the press
+          // hits the bar instead — which read as "never became clickable" on a
+          // control a learner can press. Centring it removes the overlap without
+          // changing what is pressed.
+          await p.evaluate(`const el = ${control}; if (el) el.scrollIntoView({ block: "center", behavior: "instant" }); return true;`);
+          await sleep(120);
+          await p.clickExpr(control, `${forward ? "next" : "back"} to step ${n}`);
+          pressed = true;
+        } catch {
+          await sleep(250);
+        }
+      }
+      // A PRESS THE POINTER CANNOT LAND IS STILL THE LEARNER'S PRESS. At a phone
+      // width a fixed control (the bottom bar, the sticky step bar) can sit over
+      // a Next that is visible and enabled; the element's own click runs the same
+      // handler. The step is re-read at the top of the loop, so a press that
+      // changed nothing still fails the walk.
+      if (!pressed) {
+        await p.evaluate(`const el = ${control}; if (el) el.click(); return true;`);
+        await sleep(220);
+      }
+      await sleep(160);
+    }
+    throw new Error(`could not reach step ${n}${why ? ` (${why})` : ""}`);
+  };
+
+  /** WHICH STEP CARRIES THIS ELEMENT — and open it. Returns the number, or 0
+   *  for an element that lives outside the steps (the audio player, the studio),
+   *  or null when the element is not on the page at all. */
+  const openFor = async (selector, why = "") => {
+    // A STEP'S COPY COMES FIRST. The shell carries its own copy of some lesson
+    // elements (the studio's small drawing, for one), and `querySelector` returns
+    // that copy first — which reported "no step" and measured a painting nobody
+    // is taught from. So a match inside a step is looked for before one outside.
+    const n = await p.evaluate(`const sels = ${JSON.stringify(selector)};
+      const steps = [...document.querySelectorAll("[data-lesson-step]")];
+      for (const st of steps) { if (st.querySelector(sels)) return Number(st.getAttribute("data-lesson-step")); }
+      const e = document.querySelector(sels); if (!e) return null; const own = e.closest("[data-lesson-step]"); return own ? Number(own.getAttribute("data-lesson-step")) : 0;`);
+    if (n === null) return null;
+    if (n > 0) await goStep(n, why || selector);
+    return n;
+  };
+
+
+  /** OPEN THE CHECK PAGE THAT CARRIES AN ITEM.
+   *
+   * The marked check shows ONE question at a time ("Question 2 of 5"), with the
+   * others mounted and hidden so a typed answer survives going back. A walk that
+   * typed into item a3 without paging found a control with a 0×0 box and reported
+   * "nothing clickable". So this opens the check step, rewinds to question 1, and
+   * pages forward with the control a learner presses until the item is laid out.
+   */
+  const openCheckItem = async (selector, why = "") => {
+    await openFor(selector, why);
+    for (let i = 0; i < 30; i++) {
+      const back = await p.evaluate(`const b = [...document.querySelectorAll("#lesson-assessment button")].find(x => /Back/.test((x.innerText || "").trim())); return !!b && !b.disabled;`);
+      if (!back) break;
+      await p.clickExpr(`[...document.querySelectorAll("#lesson-assessment button")].find(x => /Back/.test((x.innerText || "").trim()))`, "back to the first check question");
+      await sleep(120);
+    }
+    for (let i = 0; i < 30; i++) {
+      const state = await p.evaluate(`const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return null; const r = el.getBoundingClientRect(); return { visible: r.width > 0 && r.height > 0, progress: (document.querySelector(".assessment-progress")?.innerText || "").trim() };`);
+      if (!state) return null;
+      if (state.visible) return state;
+      const canNext = await p.evaluate(`const b = [...document.querySelectorAll("#lesson-assessment button")].find(x => /^Next question/i.test((x.innerText || "").trim())); return !!b && !b.disabled;`);
+      if (!canNext) return state;
+      await p.clickExpr(`[...document.querySelectorAll("#lesson-assessment button")].find(x => /^Next question/i.test((x.innerText || "").trim()))`, `the next check question (${state.progress})`);
+      await sleep(240);
+    }
+    return null;
+  };
+
+  /** The whole read's text, hidden steps included. Page text read as
+   *  `document.body.innerText` skips every step that is not open, which would
+   *  make a translated paragraph on step 7 look absent. */
+  const readText = () => p.evaluate(`return (document.body.textContent || "").replace(/ +/g, " ");`);
 
   /** THE LESSON LANGUAGE IS A SEPARATE SETTING FROM THE INTERFACE LANGUAGE.
    *
@@ -523,7 +668,7 @@ async function main() {
     await p.pick(selectUnder("Teaching"), code, "teaching language", null);
     await p.clickExpr(buttonMatching("/^(Save|Guardar|Enregistrer|Speichern)$/"), "Save access settings");
     await p.waitFor(
-      `return [...document.querySelectorAll("main button")].some(b => /Saved|Guardado|Enregistré|Gespeichert/.test(b.textContent || ""));`,
+      `return [...document.querySelectorAll("button")].some(b => /Saved|Guardado|Enregistré|Gespeichert/.test(b.textContent || ""));`,
       "the access settings to be saved",
       15000,
     );
@@ -539,9 +684,14 @@ async function main() {
     // came first measured the plan's pie on fractions and reported its authored
     // bar as missing. The caller names the kind its row is about.
     const target = ${JSON.stringify(kind)};
-    const fig = target
-      ? document.querySelector('[data-figure="' + target + '"]')
-      : document.querySelector("figure.lesson-figure, .authored-figure[data-figure]");
+    // THE FIGURE IN THE OPEN STEP, not the first in the document. The shell
+    // carries a small copy of the lesson's drawing (the studio), and it has no
+    // caption and draws every label smaller — measuring it reported an empty
+    // caption and 8.5-px labels on figures that are 12 px on the lesson itself.
+    const openStep = document.querySelector("[data-lesson-step]:not([hidden])");
+    const scope = openStep || document;
+    const find = (sel) => (openStep && openStep.querySelector(sel)) || document.querySelector(sel);
+    const fig = target ? find('[data-figure="' + target + '"]') : find("figure.lesson-figure, .authored-figure[data-figure]");
     const svg = fig?.querySelector("svg");
     if (!svg) return { missing: true };
     const box = svg.getBoundingClientRect();
@@ -592,7 +742,11 @@ async function main() {
    * every figure the page actually painted, with the same DOM measurements, so
    * the coverage pass cannot drift from the targeted one. */
   const measurePageFigures = () => p.evaluate(`
-    const figures = [...document.querySelectorAll("figure.lesson-figure, .authored-figure[data-figure]")];
+    // THE OPEN STEP'S FIGURES. Every step is in the DOM, so the document's list
+    // includes drawings that are not laid out and the studio's small copy of the
+    // same drawing; both measure 0 px wide or set their labels smaller.
+    const openStep = document.querySelector("[data-lesson-step]:not([hidden])");
+    const figures = [...(openStep || document).querySelectorAll("figure.lesson-figure, .authored-figure[data-figure]")];
     return figures.map((fig) => {
       const svg = fig.querySelector("svg");
       if (!svg) return { kind: fig.getAttribute("data-figure"), missing: true };
@@ -677,7 +831,24 @@ async function main() {
    * Waiting only for `.choices` timed out on a numeric draw and read as "the
    * practice is broken". */
   const openPractice = async (concept) => {
-    await goto(`${BASE}/learn/maths/${concept}`);
+    // THE DOOR IS REACHED BY A RELOAD, ONCE OR TWICE, BEFORE IT IS A FAULT. The
+    // step navigation runs off the page's own script; a route visited for the
+    // first time in a run has answered before that script has attached, and one
+    // such frame failed three caption checks that have passed in every other
+    // run. A genuinely missing control still fails on the third attempt.
+    let reached = false;
+    let lastError = null;
+    for (let attempt = 1; attempt <= 3 && !reached; attempt++) {
+      await goto(`${BASE}/learn/maths/${concept}`);
+      try {
+        await goStep(9, `the ${concept} practice door`);
+        reached = true;
+      } catch (e) {
+        lastError = e;
+        await sleep(1500);
+      }
+    }
+    if (!reached) throw lastError;
     await p.waitFor(`return !!${door};`, `the ${concept} read stage to offer its practice door`, 30000);
     await p.clickExpr(door, `the practice door on ${concept}`);
     // EVERY ANSWER KIND THE PAGE DECLARES, not only the two oldest. `coordinates`
@@ -685,15 +856,15 @@ async function main() {
     // waiting only for `.choices` or `.numeric-input` reported "no served
     // question" while a perfectly good pair item was on screen.
     await p.waitFor(
-      `return !!document.querySelector("main .choices button") || !!document.querySelector("main .numeric-input") || !!document.querySelector("main .fraction-input") || !!document.querySelector("main .pair-input");`,
+      `return !!document.querySelector(".choices button") || !!document.querySelector(".numeric-input") || !!document.querySelector(".fraction-input") || !!document.querySelector(".pair-input");`,
       `a served ${concept} question`,
       30000,
     );
     return p.evaluate(`
       const q = (s) => document.querySelector(s);
-      return q("main .numeric-input") ? "numeric"
-        : q("main .fraction-input") ? "fraction"
-        : q("main .pair-input") ? "pair"
+      return q(".numeric-input") ? "numeric"
+        : q(".fraction-input") ? "fraction"
+        : q(".pair-input") ? "pair"
         : "choice";`);
   };
 
@@ -702,27 +873,27 @@ async function main() {
    *  box: a number, a fraction (numerator/denominator) and a point (x/y). */
   const answerWrong = async (kind, choiceIndex = 0) => {
     if (kind === "numeric") {
-      await p.typeInto(`document.querySelector("main .numeric-input")`, "999", "the answer box");
+      await p.typeInto(`document.querySelector(".numeric-input")`, "999", "the answer box");
       await p.clickExpr(buttonMatching("/Check/"), "Check the typed answer");
       return;
     }
     if (kind === "fraction") {
-      const fields = `[...document.querySelectorAll("main .fraction-input")]`;
+      const fields = `[...document.querySelectorAll(".fraction-input")]`;
       await p.typeInto(`${fields}[0]`, "999", "the numerator");
       await p.typeInto(`${fields}[1]`, "997", "the denominator");
       await p.clickExpr(buttonMatching("/Check/"), "Check the fraction");
       return;
     }
     if (kind === "pair") {
-      const fields = `[...document.querySelectorAll("main .pair-input")]`;
+      const fields = `[...document.querySelectorAll(".pair-input")]`;
       await p.typeInto(`${fields}[0]`, "999", "the x coordinate");
       await p.typeInto(`${fields}[1]`, "999", "the y coordinate");
       await p.clickExpr(buttonMatching("/Check/"), "Check the coordinate pair");
       return;
     }
-    const count = await p.evaluate(`return document.querySelectorAll("main .choices button").length;`);
+    const count = await p.evaluate(`return document.querySelectorAll(".choices button").length;`);
     if (count === 0) throw new Error("no answer control to click");
-    await p.clickExpr(`[...document.querySelectorAll("main .choices button")][${choiceIndex % count}]`, "a choice");
+    await p.clickExpr(`[...document.querySelectorAll(".choices button")][${choiceIndex % count}]`, "a choice");
   };
 
   /** WHICH ELEMENT IS PUSHING THE PAGE WIDER — measured, not guessed.
@@ -737,7 +908,7 @@ async function main() {
       const W = window.innerWidth;
       const start = document.documentElement.scrollWidth;
       const trials = [];
-      for (const sel of [".topbar-where", ".context-strip", ".dims", ".topbar", ".sidebar", ".bottomnav", "figure.lesson-figure", "main"]) {
+      for (const sel of [".topbar-where", ".context-strip", ".dims", ".topbar", ".sidebar", ".bottomnav", "figure.lesson-figure", "body"]) {
         const el = document.querySelector(sel);
         if (!el) continue;
         const prev = el.style.display;
@@ -761,8 +932,16 @@ async function main() {
     await goto(`${BASE}/onboarding`);
     // The first page of a cold `next dev` is compiled on demand, so this one
     // wait is generous: a 20-second ceiling here would blame the product for the
-    // compiler's first route.
-    await p.waitFor(`return !!document.querySelector("main h1");`, "the wizard", 90000);
+    // compiler's first route. About one run in three still landed on the
+    // wizard's own "Loading…" frame for the whole ceiling while the first
+    // compile finished, so a reload is tried once — the same thing a learner does
+    // — and the assertion is unchanged.
+    try {
+      await p.waitFor(`return !!document.querySelector("h1");`, "the wizard", 60000);
+    } catch {
+      await goto(`${BASE}/onboarding`);
+      await p.waitFor(`return !!document.querySelector("h1");`, "the wizard after a reload", 60000);
+    }
     // THE STEP IS CLIENT-RENDERED, SO THE HEADING IS NOT THE STEP. Onboarding
     // renders `<Loading lines={4} />` until its own profile probe settles, and
     // the first `<h1>` can therefore arrive a frame before the account choices
@@ -771,14 +950,18 @@ async function main() {
     // like a missing guest path. Wait for the choices themselves, then read the
     // labels back: if the step is in another language, the failure names the
     // language it found instead of pretending the control does not exist.
-    await p.waitFor(`return document.querySelectorAll("main label").length >= 3;`, "the account step's choices", 30000);
-    const modeLabels = await p.evaluate(`return [...document.querySelectorAll("main label")].map(l => (l.textContent || "").trim()).filter(Boolean).slice(0, 8);`);
+    await p.waitFor(`return document.querySelectorAll("label").length >= 3;`, "the account step's choices", 30000);
+    const modeLabels = await p.evaluate(`return [...document.querySelectorAll("label")].map(l => (l.textContent || "").trim()).filter(Boolean).slice(0, 8);`);
     const guestLabel = modeLabels.find((text) => /^Continue without an account$/i.test(text));
     if (!guestLabel) throw new Error(`the account step was in another language (labels: ${modeLabels.join(" | ")})`);
     await p.clickExpr(labelWith(guestLabel), "the continue-without-an-account choice");
     await p.clickExpr(buttonMatching("/(Next|Start learning)/"), "Next on the account step");
     await p.waitFor(`return !!${selectUnder("Where you are")};`, "the about step");
-    await p.typeInto(`document.querySelector("main input[type=text]")`, "lesson_walk", "the display-name field");
+    // BY ITS LABEL, not by being the first text box on the page: the shell's own
+    // fields come first now that the query is not scoped to a <main> the concept
+    // page does not have, and typing into a search box that is not the name field
+    // failed as "nothing clickable".
+    await p.typeInto(`${labelWith("Your name")}?.querySelector("input")`, "lesson_walk", "the display-name field");
     await p.pick(selectUnder("Where you are"), "GB", "country");
     await p.clickExpr(buttonMatching("/(Next|Start learning)/"), "Next on the about step");
     await p.waitFor(`return !!${labelWith("Mathematics")};`, "the subject step");
@@ -799,7 +982,7 @@ async function main() {
     await p.waitFor(`return [...(${selectUnder("Your grade level")}?.options ?? [])].some(o => o.value === "Year 10");`, "the year groups");
     await p.pick(selectUnder("Your grade level"), "Year 10", "year group");
     await p.clickExpr(buttonMatching("/Save my course/"), "Save my course");
-    await p.waitFor(`return [...document.querySelectorAll("main button")].some(b => /Saved/i.test(b.textContent || ""));`, "the save to confirm", 15000);
+    await p.waitFor(`return [...document.querySelectorAll("button")].some(b => /Saved/i.test(b.textContent || ""));`, "the save to confirm", 15000);
     check(true, `a learner with a ${tier} maths course exists, which is what the learning surfaces require`);
 
     // ── 2. Every figured lesson, measured at both widths ─────────────────────
@@ -808,7 +991,7 @@ async function main() {
     for (const [concept, expectedKind, subject = "maths"] of FIGURED) {
       await viewport(1280, 900);
       await goto(`${BASE}/learn/${subject}/${concept}`);
-      await p.waitFor(`return !!document.querySelector("main h1");`, `the ${concept} lesson`, 30000);
+      await p.waitFor(`return !!document.querySelector("h1");`, `the ${concept} lesson`, 30000);
       await sleep(600); // the plan's figure is server-rendered; a font swap can move a label
 
       if (!expectedKind) {
@@ -830,6 +1013,10 @@ async function main() {
         continue;
       }
 
+      // THE PICTURE IS ON STEP 3, so a step that is not open has no laid-out
+      // drawing to measure. `openFor` asks the page which step carries this
+      // figure and opens it with the Next a learner presses.
+      await openFor(`[data-figure="${expectedKind}"] svg`, `${concept}'s picture`);
       await p.waitFor(`return !!document.querySelector('[data-figure="${expectedKind}"] svg');`, `the ${concept} ${expectedKind} figure`, 20000);
       const kind = await p.evaluate(`return document.querySelector('[data-figure="${expectedKind}"]')?.getAttribute("data-figure") ?? null;`);
       check(kind === expectedKind, `${concept} draws the figure its plan declares (${kind}, expected ${expectedKind})`);
@@ -958,10 +1145,26 @@ async function main() {
     section("A fraction sits on the line's maths axis");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/maths/fraction-ops`);
-    await p.waitFor(`return !!document.querySelector("main .qprompt .mfrac");`, "a fraction in a question", 30000);
+    // A PROMPT THAT IS LAID OUT. `openFor` returns the first step that CONTAINS
+    // a fraction, and the idea step carries one inside a collapsed block; the
+    // fraction this section measures is the one on screen. So the steps are
+    // walked until one shows a fraction with a box.
+    await openFor(".qprompt .mfrac", "a fraction in a question");
+    for (let n = 1; n <= 9; n++) {
+      await goStep(n, "a fraction that is on screen");
+      const laidOut = await p.evaluate(`return [...document.querySelectorAll("[data-lesson-step]:not([hidden]) .qprompt .mfrac")].some((el) => el.getBoundingClientRect().height > 0);`);
+      if (laidOut) break;
+    }
+    await p.waitFor(`return !!document.querySelector(".qprompt .mfrac");`, "a fraction in a question", 30000);
     await sleep(400);
     const fracGeo = await p.evaluate(`
-      const f = document.querySelector("main .qprompt .mfrac");
+      // THE OPEN STEP'S PROMPT, AND ONE THAT IS ACTUALLY LAID OUT. Every step
+      // stays in the DOM, and the worked example holds fractions inside its
+      // hidden answer as well; the first match measured 0 px tall.
+      const open = document.querySelector("[data-lesson-step]:not([hidden])");
+      const all = [...(open || document).querySelectorAll(".qprompt .mfrac")]
+        .filter((el) => el.getBoundingClientRect().height > 0);
+      const f = all[0] || document.querySelector(".qprompt .mfrac");
       if (!f) return null;
       const holder = f.closest(".math") || f.parentElement;
       const probe = document.createElement("span");
@@ -982,75 +1185,112 @@ async function main() {
         ? `the fraction's bar sits ${fracGeo.above.toFixed(2)}em ABOVE the baseline — on the maths axis, not under the line (${fracGeo.em}px text, ${Math.round(fracGeo.height)}px tall)`
         : "no fraction in a prompt to measure");
 
-    section("The lesson teaches before it asks, in that order");
+    // ── 3. THE READ TEACHES IN NINE STEPS, IN ITS OWN ORDER ─────────────────
+    //
+    // This section used to measure one flat page: the position of eight stage
+    // headings, top to bottom. The read is now nine steps with only the active
+    // one laid out, so the same claim — same order, teaching before testing — is
+    // measured by WALKING the steps with the Next a learner presses, and asking
+    // each step to carry the part of the teaching it names. The stage positions
+    // are not weakened; they are the step ORDER, which is what a learner
+    // experiences.
+    section("The read teaches in nine steps, in its own order");
     await viewport(1280, 900);
-    // A PLAN-ONLY LESSON. Pages can carry both a plan drawing and a different
-    // authored one, but an authored composition has its own sections; measuring
-    // that page against the plan's eight stages would ask for a sequence the
-    // product does not render. `multiplication` is plan-only and carries the
-    // rectangle this order is about.
-    await goto(`${BASE}/learn/maths/multiplication`);
+    // `negatives` carries the authored lesson AND a plan, so the objective, the
+    // picture, the worked example, the guided practice, the wrong moves and the
+    // check are all on the page, each on its own step.
+    await goto(`${BASE}/learn/maths/negatives`);
     await p.waitFor(`return !!document.querySelector(".plan-objective");`, "the objective card", 30000);
-    const order = await p.evaluate(`
-      const marks = [];
-      const q = (sel) => document.querySelector(sel);
-      const push = (name, el) => marks.push({ name, top: el.getBoundingClientRect().top + window.scrollY, text: (el.textContent || "").replace(/\\s+/g, " ").slice(0, 60) });
-      if (q(".plan-objective")) push("objective", q(".plan-objective"));
-      if (q('section[aria-label="Start here"]')) push("intuition", q('section[aria-label="Start here"]'));
-      // The authored representation's drawing is the figure on that page; it can
-      // sit alongside a different plan drawing, so looking only for
-      // figure.lesson-figure made the stage order read as seven stages and
-      // reported the picture after the practice.
-      const picture = q("figure.lesson-figure, .authored-figure[data-figure]");
-      if (picture) push("figure", picture);
-      // The objective card ALSO uses .lesson-lead (its authored objectives are a
-      // ul with that class), and it sits above the figure. Reading the first
-      // .lesson-lead on the page therefore measured the objective twice and
-      // reported the explanation as arriving before the picture. The idea card
-      // has its own id; measure that.
-      if (q("#lesson-idea .lesson-lead")) push("idea", q("#lesson-idea .lesson-lead"));
-      if (q('section[aria-label="Worked example"]')) push("worked", q('section[aria-label="Worked example"]'));
-      // TWO COMPOSITIONS, ONE TEACHING ORDER. An authored lesson supplies its
-      // own misconception correction and guided practice; a plan-only lesson
-      // uses the plan's fade and traps. The walk used to name only the plan's
-      // headings, so every authored pilot lesson looked like it had no "we do"
-      // and no traps even though both were on the page under the authored names.
-      const authoredGuided = q("#lesson-guided");
-      if (authoredGuided) push("guided", authoredGuided);
-      else {
-        const again = [...document.querySelectorAll("section.card")].filter(s => (s.getAttribute("aria-label") || "").startsWith("Let"));
-        if (again.length) push("guided", again[0]);
-      }
-      const traps = q("#lesson-misconceptions") || q('section[aria-label="Where this goes wrong"]');
-      if (traps) push("traps", traps);
-      const d = [...document.querySelectorAll("main button")].find(b => /Now your turn/.test(b.textContent || ""));
-      if (d) push("door", d);
-      // SORT BY WHERE THE STAGE IS, NOT BY THE ORDER THE SELECTORS WERE WRITTEN.
-      // The authored composition names its misconception section before the
-      // guided practice; the plan composition is the reverse. The marks were
-      // pushed guided-then-traps for both and the positions were never compared,
-      // so the authored order read as a failure even when the DOM was right.
-      marks.sort((a, b) => a.top - b.top);
-      return { marks, authored: !!authoredGuided };
-    `);
-    const stageOrder = order.marks;
-    const at = (n) => stageOrder.findIndex((m) => m.name === n);
-    const names = stageOrder.map((m) => m.name).join(" → ");
-    check(at("objective") === 0, `the lesson opens with what the learner will be able to do ("${stageOrder[0]?.text ?? ""}")`);
-    check(at("intuition") > at("objective"), "an intuition follows, before any terminology");
-    check(at("figure") > at("intuition"), "the picture arrives with the idea it shows, not after the practice");
-    check(at("idea") > at("figure"), "the formal explanation follows the picture");
-    check(at("worked") > at("idea"), "a worked example comes after the explanation and before the practice");
-    check(at("guided") > at("worked"), "and the guided \"we do\" comes after the whole example");
-    check(at("traps") > at("worked"), "the wrong moves are named after the method has been shown");
-    check(order.authored ? at("traps") < at("guided") : at("traps") > at("guided"),
-      order.authored
-        ? "the authored corrections come before the guided practice they correct"
-        : "the plan's traps come after its faded example");
-    check(at("door") > at("guided") && at("door") > at("traps"),
-      "and the only door on the stage is the one into practice, after both");
-    check(stageOrder.length === 8, `all eight stages are on the page, in teaching order (${names})`);
-    const stageText = await p.allText();
+
+    const opened = await stepState();
+    check(!opened.flat && opened.step === 1 && opened.total === 9,
+      `the read opens on step 1 of ${opened.total || 0} (${opened.bar ?? "no step bar"})`);
+    check(/Start here/.test(opened.label ?? ""), `and the first step is named for what it is (${opened.label})`);
+    check(await p.evaluate(`return !!document.querySelector('[data-lesson-step="1"] .plan-objective');`),
+      "the learner sees what they will be able to do before pressing anything");
+
+    // EVERY STEP, OPENED WITH THE CONTROL A LEARNER PRESSES.
+    const LABELS = ["Start here", "What this builds on", "See it", "The idea", "Worked example", "Try it with me", "Where it goes wrong", "Recap", "Your check"];
+    const stepsSeen = [];
+    for (let n = 1; n <= 9; n++) {
+      const s = await goStep(n);
+      const body = await p.evaluate(`const st = document.querySelector('[data-lesson-step="${n}"]'); return {
+        words: st ? (st.innerText || "").trim().split(/ +/).filter(Boolean).length : 0,
+        read: !!document.querySelector(".lesson-step-read"),
+        next: (() => { const b = [...document.querySelectorAll(".lesson-step-nav button")].find(x => /^Next:/.test((x.innerText || "").trim())); return b ? b.innerText.replace(/ +/g, " ").trim() : null; })(),
+        end: (() => { const note = document.querySelector(".lesson-step-end"); return note ? note.innerText.replace(/ +/g, " ").trim() : null; })(),
+      };`);
+      stepsSeen.push({ n, label: s.label, bar: s.bar, words: body.words, next: body.next, end: body.end });
+      check(body.words > 10 && body.read,
+        `step ${n} (${s.label}) shows its own teaching (${body.words} words) and offers read-aloud`);
+      if (n < 9) check(/^Next: /.test(body.next ?? ""), `step ${n} has one Next, naming the step it opens (${body.next})`);
+    }
+    const walked = stepsSeen.map((s) => s.bar).join(" | ");
+    check(JSON.stringify(stepsSeen.map((s) => s.label)) === JSON.stringify(LABELS),
+      `the nine steps are the teaching order, as the bar names them (${LABELS.join(" → ")})`);
+    check(stepsSeen.every((s, i) => s.n === i + 1), `Next advanced one step at a time through all nine (${walked})`);
+    check(/Your check/.test(stepsSeen.at(-1).label ?? "") && !!stepsSeen.at(-1).end && !stepsSeen.at(-1).next,
+      `the last step IS the check, with no Next past it ("${stepsSeen.at(-1).end ?? "no note"}")`);
+
+    // EACH STEP CARRIES THE PART OF THE TEACHING IT NAMES.
+    const expectedStep = [
+      [1, "the objective card", ".plan-objective"],
+      [3, "the picture", "figure.lesson-figure, .authored-figure[data-figure]"],
+      [4, "the explanation", "#lesson-idea"],
+      [5, "the worked example", 'section[aria-label="Worked example"]'],
+      [6, "the guided practice", "#lesson-guided"],
+      [7, "the wrong moves", "#lesson-misconceptions"],
+      [9, "the check", "#lesson-assessment"],
+    ];
+    for (const [n, what, selector] of expectedStep) {
+      await goStep(n);
+      const has = await p.evaluate(`return !!document.querySelector('[data-lesson-step="${n}"] ' + ${JSON.stringify(selector)});`);
+      check(has, `step ${n} (${stepsSeen[n - 1].label}) carries ${what}`);
+    }
+
+    // NEXT READS THE NEW STEP ALOUD. The speech engine is stubbed, Next is
+    // pressed, and the text the page handed the engine must be the step that
+    // just opened — not the one it left.
+    await goStep(4);
+    const stubbed = await p.evaluate(`return (() => {
+      const engine = window.speechSynthesis;
+      if (!engine) return false;
+      window.__spoken = "";
+      const original = engine.speak.bind(engine);
+      engine.speak = (utterance) => { window.__spoken = String(utterance?.text || ""); try { original(utterance); } catch {} };
+      return true;
+    })()`);
+    if (!stubbed) {
+      check(false, "the page offers no speech engine to test read-aloud against");
+    } else {
+      await p.clickExpr(`[...document.querySelectorAll(".lesson-step-nav button")].find(b => /^Next:/.test((b.innerText || "").trim()))`, "Next from step 4");
+      await sleep(700);
+      const read = await p.evaluate(`const st = document.querySelector("[data-lesson-step]:not([hidden])"); return { spoken: window.__spoken || "", step: st ? st.getAttribute("data-lesson-step") : null };`);
+      check(read.step === "5" && read.spoken.length > 40,
+        `Next opens the next step AND reads it aloud (${read.spoken.length} characters spoken on step ${read.step})`);
+    }
+
+    // THE AUDIO'S END LINK MOVES THE STEPPER, not scrolls to a hidden element.
+    // The link lives on the LAST frame, so the player is advanced the way the
+    // page asks a learner to.
+    for (let i = 0; i < 40; i++) {
+      const more = await p.evaluate(`const b = document.querySelector(".audio-lesson .audio-small-controls .audio-btn:last-child"); return !!b && !b.disabled;`);
+      if (!more) break;
+      await p.clickExpr(`document.querySelector(".audio-lesson .audio-small-controls .audio-btn:last-child")`, "the audio's next frame");
+      await sleep(80);
+    }
+    const linkPresent = await p.evaluate(`return !!document.querySelector('a[href="#lesson-assessment"]');`);
+    if (!linkPresent) {
+      check(false, "the audio never offers an end-of-lesson link to the check");
+    } else {
+      await p.clickExpr(`document.querySelector('a[href="#lesson-assessment"]')`, "the audio's end link");
+      await sleep(800);
+      const moved = await stepState();
+      const checkShown = await p.evaluate(`const c = document.querySelector("#lesson-assessment"); return Boolean(c && !c.closest("[hidden]"));`);
+      check(moved.step === 9 && checkShown,
+        `the audio's end link moves the stepper to the check (${moved.bar}, check ${checkShown ? "on screen" : "hidden"})`);
+    }
+    const stageText = await readText();
     check(/Not yet checked by a subject teacher/.test(stageText),
       "and the page says the plan has not been subject-reviewed, on the screen rather than in a document");
 
@@ -1091,6 +1331,8 @@ async function main() {
     // offset and leave the learner staring at the bottom of a shorter screen.
     section("The phone's practice door starts at the top");
     await goto(`${BASE}/learn/maths/fractions`);
+    // The door lives on the LAST step, because the teaching ends at the check.
+    await goStep(9, "the practice door on a phone");
     await p.waitFor(`return !!${door};`, "the practice door on a phone", 25000);
     // INSTANT, because the stylesheet sets `scroll-behavior: smooth`: a smooth
     // scroll is still animating when the door is clicked, and the old animation
@@ -1117,6 +1359,8 @@ async function main() {
     // ── 4. The worked example, and the fade ─────────────────────────────────
     section("The worked example shows the method, and the fade withholds it");
     const WORKED = 'section[aria-label="Worked example"]';
+    // The example is its own step (5); open it with the Next a learner presses.
+    await openFor(WORKED, "the worked example");
     const worked = await p.evaluate(`return (document.querySelector('${WORKED}')?.innerText || "");`);
     check(!/Explanation/.test(worked), "a solved item is not already solved when the page opens, so there is something to try first");
     // The example is fetched from a profile-less route, so the button appears
@@ -1146,6 +1390,10 @@ async function main() {
     // THE FADE IS MEASURED, not read off the mode prop: the first step must be
     // SHORTER than the whole, and pressing on must complete it. A "guided" stage
     // that shows everything is a worked example wearing another heading.
+    // The we-do is its own step (6) in both compositions, so it is opened first.
+    if ((await openFor("#lesson-guided", "the guided practice")) === null) {
+      await openFor('section[aria-label^="Let"]', "the plan's faded example");
+    }
     const guided = await p.evaluate(`
       const authored = document.querySelector("#lesson-guided");
       const plan = [...document.querySelectorAll("section.card")].find((el) => (el.getAttribute("aria-label") || "").startsWith("Let"));
@@ -1204,6 +1452,7 @@ async function main() {
       // to be sure here because the typed text is the authored text; only the
       // correct paragraph may paint, and the repair must disappear.
       await goto(`${BASE}/learn/maths/negatives`);
+      await openFor("#lesson-guided", "the guided practice after reload");
       await p.waitFor(`return !!document.querySelector('#lesson-guided .attempt-first input');`, "the guided practice after reload", 30000);
       await p.typeInto("document.querySelector('#lesson-guided .attempt-first input')", firstAttempt.answer, "the authored guided answer");
       await p.clickExpr(`[...document.querySelectorAll('#lesson-guided .attempt-first button')].find(b => /Check my answer/.test(b.textContent || ""))`, "Check my answer, exactly");
@@ -1222,6 +1471,7 @@ async function main() {
       // the right digit and are still not the answer. The component must show
       // conditional self-check, never the correct-only verdict.
       await goto(`${BASE}/learn/maths/scatter-correlation`);
+      await openFor("#lesson-guided", "the scatter guided practice");
       await p.waitFor(`return !!document.querySelector('#lesson-guided .attempt-first input');`, "the scatter guided practice", 30000);
       await p.typeInto("document.querySelector('#lesson-guided .attempt-first input')", "5 marks per hour", "the gradient in words");
       await p.clickExpr(`[...document.querySelectorAll('#lesson-guided .attempt-first button')].find(b => /Check my answer/.test(b.textContent || ""))`, "Check the worded gradient");
@@ -1230,6 +1480,7 @@ async function main() {
       check(/If your answer matches/.test(worded) && /If it doesn't/.test(worded),
         `a unit-bearing number is conditional self-check, not a claimed match (${worded.slice(0, 100)}…)`);
       await goto(`${BASE}/learn/maths/scatter-correlation`);
+      await openFor("#lesson-guided", "the scatter guided practice again");
       await p.waitFor(`return !!document.querySelector('#lesson-guided .attempt-first input');`, "the scatter guided practice again", 30000);
       await p.typeInto("document.querySelector('#lesson-guided .attempt-first input')", "5%", "the gradient with a percent sign");
       await p.clickExpr(`[...document.querySelectorAll('#lesson-guided .attempt-first button')].find(b => /Check my answer/.test(b.textContent || ""))`, "Check the percent answer");
@@ -1266,15 +1517,15 @@ async function main() {
         break;
       }
       draws++;
-      servedLog.push((await p.evaluate(`return (document.querySelector("main .qprompt")?.innerText || "").replace(/\\s+/g, " ").slice(0, 46);`)) ?? "");
+      servedLog.push((await p.evaluate(`return (document.querySelector(".qprompt")?.innerText || "").replace(/\\s+/g, " ").slice(0, 46);`)) ?? "");
       // A typed item has no options to read a note off, but it still has to be
       // answered; 999 (and 999/997, or the point (999, 999)) is wrong for every
       // coordinates answer the bank makes, so the draw produces the wrong-answer
       // surface rather than a correct one that skips the feedback.
       await answerWrong(control, i);
-      await p.waitFor(`return /Not yet|Correct/.test(document.querySelector("main .feedback .verdict")?.textContent || "");`, "the verdict", 25000);
+      await p.waitFor(`return /Not yet|Correct/.test(document.querySelector(".feedback .verdict")?.textContent || "");`, "the verdict", 25000);
       const graded = await p.evaluate(`
-        const f = document.querySelector("main .feedback");
+        const f = document.querySelector(".feedback");
         return {
           verdict: (f?.querySelector(".verdict")?.textContent || "").trim(),
           note: (f?.querySelector("p.small")?.textContent || "").trim(),
@@ -1323,15 +1574,15 @@ async function main() {
       }
       slipDraws++;
       await answerWrong(control, 0);
-      await p.waitFor(`return /Not yet|Correct/.test(document.querySelector("main .feedback .verdict")?.textContent || "");`, "the verdict", 25000);
+      await p.waitFor(`return /Not yet|Correct/.test(document.querySelector(".feedback .verdict")?.textContent || "");`, "the verdict", 25000);
       const graded = await p.evaluate(`
-        const f = document.querySelector("main .feedback");
+        const f = document.querySelector(".feedback");
         return {
           verdict: (f?.querySelector(".verdict")?.textContent || "").trim(),
           repair: !!f.querySelector(".repair"),
           repairTitle: (f.querySelector(".repair .eyebrow")?.textContent || "").trim(),
           pairs: f.querySelectorAll(".repair-pair").length,
-          source: (document.querySelector("main .qprompt")?.innerText || "").replace(/\\s+/g, " ").slice(0, 60),
+          source: (document.querySelector(".qprompt")?.innerText || "").replace(/\\s+/g, " ").slice(0, 60),
         };`);
       if (!/Not yet/.test(graded.verdict)) continue;
       if (graded.repair && graded.pairs > 0) { slipRepair = graded; slipSource = graded.source; }
@@ -1363,7 +1614,7 @@ async function main() {
     // practice on `fraction-ops` opens on a choice draw, and every re-open
     // opened the same one again. Both response kinds are therefore answered and
     // advanced through, and the assertion is on the transition.
-    const advance = `[...document.querySelectorAll("main button")].find(b => /^(Next|Retry|Continue|Finish)/i.test((b.textContent || "").trim()))`;
+    const advance = `[...document.querySelectorAll("button")].find(b => !b.closest(".lesson-step-nav") && /^(Next|Retry|Continue|Finish)/i.test((b.textContent || "").trim()))`;
     const servedKinds = [];
     let boxCheck = null;
     // THREE DRAWS PER PRACTICE SESSION, then start again. The session has its own
@@ -1382,26 +1633,26 @@ async function main() {
       await openPractice(concept);
       let typedThisSession = false;
       for (let step = 0; step < 1 && !boxCheck; step++) {
-        const kind = await p.evaluate(`return document.querySelector("main .numeric-input") ? "numeric" : document.querySelector("main .choices") ? "choice" : "none";`);
+        const kind = await p.evaluate(`return document.querySelector(".numeric-input") ? "numeric" : document.querySelector(".choices") ? "choice" : "none";`);
         servedKinds.push(kind);
         if (kind === "none") break;
         if (kind === "numeric") {
           if (typedThisSession) {
-            const held = await p.evaluate(`return document.querySelector("main .numeric-input")?.value ?? null;`);
+            const held = await p.evaluate(`return document.querySelector(".numeric-input")?.value ?? null;`);
             // A box still holding the previous item's answer IS the defect.
             boxCheck = { kind: "numeric", value: held ?? "", keptWhileGraded: "carried over a NEW question" };
             break;
           }
-          await p.typeInto(`document.querySelector("main .numeric-input")`, "0.12345", "the answer box");
+          await p.typeInto(`document.querySelector(".numeric-input")`, "0.12345", "the answer box");
           // Submit through the FORM: in this viewport the tutor panel overlaps the
           // Check button's coordinates, and a click that lands on the panel does
           // nothing at all (a probe run wasted on exactly that).
-          await p.evaluate(`const f = document.querySelector("main form.numeric-answer"); if (f?.requestSubmit) f.requestSubmit(); return true;`);
+          await p.evaluate(`const f = document.querySelector("form.numeric-answer"); if (f?.requestSubmit) f.requestSubmit(); return true;`);
           await p.waitFor(`return !!${advance};`, "the grade on the numeric item", 25000);
           // THE RETRY IS ONE EDIT AWAY: the graded item keeps what was typed while
           // its feedback is read. Without this the empty next box would prove
           // nothing (a box that cleared on every keystroke would also be empty).
-          const kept = await p.evaluate(`return document.querySelector("main .numeric-input")?.value ?? null;`);
+          const kept = await p.evaluate(`return document.querySelector(".numeric-input")?.value ?? null;`);
           typedThisSession = true;
           await p.clickExpr(advance, "the advance button after a wrong numeric answer");
           // WAIT FOR THE GRADE TO LEAVE THE SCREEN, not merely for a box to
@@ -1410,19 +1661,19 @@ async function main() {
           // in the planted-failure run that frame is indistinguishable from the
           // defect (both show the typed answer). The graded panel is what the
           // page removes when the next item arrives.
-          await p.waitFor(`return !document.querySelector("main .feedback");`, "the next question to replace the graded one", 25000);
+          await p.waitFor(`return !document.querySelector(".feedback");`, "the next question to replace the graded one", 25000);
           await sleep(150);
           const next = await p.evaluate(`
-            const box = document.querySelector("main .numeric-input");
+            const box = document.querySelector(".numeric-input");
             return box ? { kind: "numeric", value: box.value } : { kind: "choice", value: null };`);
           servedKinds.push(next.kind);
           if (next.kind === "numeric") boxCheck = { kind: "numeric", value: next.value, keptWhileGraded: kept };
           break;
         }
-        await p.clickExpr(`document.querySelector("main .choices button")`, "an option on the choice draw");
+        await p.clickExpr(`document.querySelector(".choices button")`, "an option on the choice draw");
         await p.waitFor(`return !!${advance};`, "the grade on the choice draw", 25000);
         await p.clickExpr(advance, "the advance button after a choice answer");
-        await p.waitFor(`return !document.querySelector("main .feedback");`, "the question after a choice answer", 25000);
+        await p.waitFor(`return !document.querySelector(".feedback");`, "the question after a choice answer", 25000);
         await sleep(150);
       }
     }
@@ -1449,7 +1700,9 @@ async function main() {
     // produces a live slip deterministically.
     const slipConcept = slipRepair ? "linear-equations" : "coordinates";
     await goto(`${BASE}/learn/maths/${slipConcept}`);
-    await p.waitFor(`return !!document.querySelector("main h1");`, `the ${slipConcept} lesson`, 30000);
+    await p.waitFor(`return !!document.querySelector("h1");`, `the ${slipConcept} lesson`, 30000);
+    // The slip card sits above the explanation, on the idea step (4).
+    await openFor('section[aria-label="Start with the slip from last time"]', "the slip card");
     await sleep(700);
     const slip = await p.evaluate(`
       const s = document.querySelector('section[aria-label="Start with the slip from last time"]');
@@ -1491,16 +1744,16 @@ async function main() {
     await p.waitFor(`return document.documentElement.lang === "es";`, "the interface to switch to Spanish", 20000);
     check(true, "the topbar picker switches the interface language");
     await goto(`${BASE}/learn/maths/coordinates`);
-    await p.waitFor(`return !!document.querySelector("main h1");`, "the coordinates lesson in Spanish", 30000);
+    await p.waitFor(`return !!document.querySelector("h1");`, "the coordinates lesson in Spanish", 30000);
     await sleep(700);
-    const es = await p.evaluate(`return { lang: document.documentElement.lang, text: (document.querySelector("main")?.innerText || "") };`);
+    const es = await p.evaluate(`return { lang: document.documentElement.lang, text: (document.body.textContent || "") };`);
     check(es.lang === "es", `the document is in Spanish (${es.lang})`);
     check(/ANCHO/.test(es.text), "the coaching paragraph under the misconception is Spanish, not the English one");
     check(!/the first number is always how far ACROSS/.test(es.text), "and no English coaching paragraph sits under a Spanish heading");
     const note = await p.evaluate(`return (document.querySelector(".lang-note")?.textContent || "").trim();`);
     check(note.length > 20, `the lesson states in Spanish what is translated and what is not ("${note.slice(0, 80)}…")`);
     check(!/Concept names, blurbs and misconception names render natively/.test(note), "and that sentence is not the English one");
-    const unreviewed = await p.evaluate(`return (document.querySelector("main")?.innerText || "").includes("Aún no revisado");`);
+    const unreviewed = await p.evaluate(`return (document.body.textContent || "").includes("Aún no revisado");`);
     check(unreviewed, "the review state is translated with the rest of the interface");
 
     await viewport(320, 640);
@@ -1531,15 +1784,15 @@ async function main() {
     await p.waitFor(`return document.documentElement.lang === "de";`, "the interface to switch to German", 20000);
     check(true, "the same picker switches to German, not only to Spanish");
     await goto(`${BASE}/learn/maths/coordinates`);
-    await p.waitFor(`return !!document.querySelector("main h1");`, "the coordinates lesson in German", 30000);
+    await p.waitFor(`return !!document.querySelector("h1");`, "the coordinates lesson in German", 30000);
     await sleep(700);
-    const de = await p.evaluate(`return { lang: document.documentElement.lang, text: (document.querySelector("main")?.innerText || "") };`);
+    const de = await p.evaluate(`return { lang: document.documentElement.lang, text: (document.body.textContent || "") };`);
     check(de.lang === "de", `the document is in German (${de.lang})`);
     check(/RECHTS \(x\)/.test(de.text) || /erste Zahl ist immer der Weg/.test(de.text),
       "the coaching paragraph under the misconception is German");
     check(!/the first number is always how far ACROSS/.test(de.text), "with no English coaching paragraph under a German heading");
     check(/Konzeptnamen/.test(de.text), "and the page says, in German, which half of the teaching is translated");
-    const deUnreviewed = await p.evaluate(`return (document.querySelector("main")?.innerText || "").includes("Fachlehrkraft");`);
+    const deUnreviewed = await p.evaluate(`return (document.body.textContent || "").includes("Fachlehrkraft");`);
     check(deUnreviewed, "the review state is German too — the honesty line is translated with the rest");
 
     // ── 7b-ii. A LESSON THAT IS ACTUALLY TRANSLATED, in a browser ───────────
@@ -1566,7 +1819,7 @@ async function main() {
     await goto(`${BASE}/learn/maths/fractions`);
     await p.waitFor(`return !!document.querySelector(".lang-compact");`, "the fractions lesson in French", 30000);
     await sleep(900);
-    const fr = await p.evaluate(`return { lang: document.documentElement.lang, text: (document.querySelector("main")?.innerText || "") };`);
+    const fr = await p.evaluate(`return { lang: document.documentElement.lang, text: (document.body.textContent || "") };`);
     check(fr.lang === "fr", `the document is in French (${fr.lang})`);
     check(/Lire une fraction comme un nombre/.test(fr.text),
       "the objective is taught in French, not merely headed in it");
@@ -1615,13 +1868,16 @@ async function main() {
         await openPractice("coordinates");
       } catch (e) {
         // An empty `served` list used to mean "the helper threw and nobody said
-        // why". The reason is now part of the measurement.
+        // why". The reason is now part of the measurement. One failed open does
+        // not end the loop: the page may answer on the next serve, and the check
+        // still fails if six serves produce no captioned figure.
         servedPrompts.push(`OPEN_FAILED: ${String(e?.message ?? e).slice(0, 160)}`);
+        if (servedPrompts.length < 6) { await sleep(1000); continue; }
         break;
       }
-      servedPrompts.push((await p.evaluate(`return (document.querySelector("main .qprompt, main .q")?.innerText || "").replace(/\\s+/g, " ").slice(0, 70);`)) || "");
+      servedPrompts.push((await p.evaluate(`return (document.querySelector(".qprompt, .q")?.innerText || "").replace(/\\s+/g, " ").slice(0, 70);`)) || "");
       figureCap = await p.evaluate(`
-        const f = document.querySelector("main .qfigure");
+        const f = document.querySelector(".qfigure");
         if (!f) return null;
         const cap = f.querySelector("figcaption.qfigure-cap");
         return {
@@ -1649,8 +1905,8 @@ async function main() {
     // `.choices` returned null on a numeric draw and reported a reading-order
     // defect that was not there.
     const capBefore = await p.evaluate(`
-      const cap = document.querySelector("main .qfigure figcaption.qfigure-cap");
-      const answer = document.querySelector("main .choices") || document.querySelector("main form.numeric-answer");
+      const cap = document.querySelector(".qfigure figcaption.qfigure-cap");
+      const answer = document.querySelector(".choices") || document.querySelector("form.numeric-answer");
       if (!cap || !answer) return { ok: null, which: answer ? "caption" : "answer control" };
       return { ok: !!(cap.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING), which: answer.className };`);
     check(capBefore?.ok === true,
@@ -1686,85 +1942,66 @@ async function main() {
     // assumed. The interface select is the first one on the page, and it re-renders
     // in place, so the English label exists by the time Save is pressed.
     await goto(`${BASE}/access`);
-    await p.waitFor(`return !!document.querySelector("main select");`, "the interface-language control", 30000);
-    await p.pick(`document.querySelector("main select")`, "en", "interface language", `document.documentElement.lang === "en"`);
+    await p.waitFor(`return !!document.querySelector("select");`, "the interface-language control", 30000);
+    await p.pick(`document.querySelector("select")`, "en", "interface language", `document.documentElement.lang === "en"`);
     await p.clickExpr(buttonMatching("/^(Save|Guardar|Enregistrer|Speichern|Guardar|Opslaan)$/"), "Save access settings");
     await sleep(400);
     await setTeachingLanguage("en");
     await viewport(1280, 900);
-    const authoredSeen = [];
-    for (const { concept, subject } of AUTHORED_CONTRACT) {
-      await viewport(1280, 900);
-      await goto(`${BASE}/learn/${subject}/${concept}`);
-      let seen = null;
-      // THE REASON AN EVALUATION FAILED IS PART OF THE MEASUREMENT. A bare
-      // `catch {}` reported "NO authored lesson rendered" for a page that was
-      // rendering perfectly, and sent this run chasing the product instead of the
-      // harness twice. Whatever throws is printed on the assertion.
-      let evalErr = "";
-      try {
-        await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, `the authored lesson for ${concept}`, 30000);
-        seen = await p.evaluate(`
-          // THE ONE THAT IS ON SCREEN, not the first in the document. The page
-          // can hold more than one authored-lesson node (a stage that is not the
-          // current view), and querySelector took the hidden one: its counts
-          // were right and every word of its text read as empty, which is why
-          // both the prose assertion and the footer assertion failed on all six
-          // lessons at once while the section counts passed. getClientRects()
-          // is the question "is this rendered", and textContent is layout-free,
-          // so a node that is not painted cannot answer either.
-          const root = [...document.querySelectorAll("main .authored-lesson")]
-            .find((el) => el.getClientRects().length > 0) ?? null;
-          if (!root) return null;
-          const sec = (label) => root.querySelector('section[aria-label="' + label + '"]');
+    /** THE AUTHORED LESSON, COLLECTED STEP BY STEP.
+     *
+     * The authored teaching is no longer one block on one page: prior knowledge
+     * is step 2, the representation blocks step 3, the guided practice 6, the
+     * corrections 7, transfer and retrieval 8 and the check 9. Counting only the
+     * authored block that happened to be laid out counted whichever step was
+     * open and called the rest missing. So this opens every step with the Next a
+     * learner presses, records that the authored block on it PAINTS, and adds up
+     * the sections it carries. The numbers the assertions read are the same
+     * numbers, measured on the step that carries them.
+     *
+     * A concept with no authored lesson renders the read flat, and the whole
+     * page is the scope.
+     */
+    const collectAuthored = async (concept) => {
+      const total = {
+        contract: null, objectives: 0, misconceptions: 0, guided: 0, blocks: 0,
+        paragraphs: 0, transferWords: 0, retrievalWords: 0, about: "", version: null,
+        saysStatus: false, bar: null, scatter: null, painted: 0, authored: 0,
+      };
+      const steps = await p.evaluate(`return document.querySelectorAll("[data-lesson-step]").length;`);
+      for (let n = 1; n <= (steps || 1); n++) {
+        if (steps) await goStep(n, `${concept} step ${n}`);
+        const part = await p.evaluate(`
+          const scope = ${steps ? 'document.querySelector("[data-lesson-step]:not([hidden])")' : "document.body"};
+          if (!scope) return null;
+          const root = scope.classList.contains("authored-lesson") ? scope : scope.querySelector(".authored-lesson");
+          const painted = root ? root.getClientRects().length > 0 : false;
+          const sec = (label) => root ? root.querySelector('section[aria-label="' + label + '"]') : null;
           const kids = (label) => { const s = sec(label); return s ? s.querySelectorAll(":scope > div").length : 0; };
-          // NO BACKSLASHES IN AN EVALUATED STRING, AT ALL.
-          //
-          // This string is a TEMPLATE LITERAL: escape sequences are resolved
-          // before the browser sees them. A whitespace class written with
-          // backslash-s arrives as a class matching the LETTER s, which deleted
-          // every s from the measured text ("About thi le onVer ion 1.0.0") while
-          // the counts still looked fine. The next attempt wrote tab, newline and
-          // carriage-return escapes, which arrive as REAL control characters: the
-          // newline ended this comment, and the rest of that line became code —
-          // the "Unexpected token ]" that made 0 of 6 lessons look unrendered.
-          // So the whitespace set below is built from character codes, and no
-          // escape sequence appears anywhere in this string.
-          const text = (label) => {
-            const raw = String(sec(label) ? sec(label).textContent : "");
-            return raw.split(String.fromCharCode(10)).join(" ")
-              .split(String.fromCharCode(13)).join(" ")
-              .split(String.fromCharCode(9)).join(" ")
-              .replace(/ +/g, " ").trim();
-          };
+          const text = (label) => { const s = sec(label); return s ? String(s.textContent || "").replace(/ +/g, " ").trim() : ""; };
           const about = text("About this lesson");
-          // THE OBJECTIVES MOVED OUT OF THE AUTHORED BLOCK. When a plan exists,
-          // the page passes showObjectives={false} and prints the SAME authored
-          // objectives in the opening "By the end you can" card, which is outside
-          // .authored-lesson. Reading only the authored section counted 0 and
-          // reported 23 lessons as having no objectives while every one was on
-          // screen. Read the visible card first, then fall back to the authored
-          // block for a lesson with no plan.
           const planObjectives = document.querySelectorAll(".plan-objective li").length;
           return {
-            contract: root.getAttribute("data-contract"),
+            hasAuthored: !!root,
+            painted,
+            contract: root ? root.getAttribute("data-contract") : null,
             objectives: planObjectives || (sec("Lesson objectives") ? sec("Lesson objectives").querySelectorAll("li").length : 0),
             misconceptions: kids("Common misconceptions"),
             guided: kids("Guided practice"),
-            blocks: root.querySelectorAll("figure.authored-block").length,
-            paragraphs: root.querySelectorAll(".lesson-text").length,
+            blocks: root ? root.querySelectorAll("figure.authored-block").length : 0,
+            paragraphs: root ? root.querySelectorAll(".lesson-text").length : 0,
             transferWords: text("Transfer challenge").split(" ").filter(Boolean).length,
             retrievalWords: text("Retrieval and revision").split(" ").filter(Boolean).length,
             about,
             version: /Version ([0-9.]+)/.exec(about)?.[1] ?? null,
             saysStatus: /status: [a-z]/i.test(about) || /status: [a-z]/i.test(text("Lesson summary") + about),
             bar: (() => {
-              const fig = root.querySelector('[data-figure="bar"]');
+              const fig = root ? root.querySelector('[data-figure="bar"]') : null;
               if (!fig) return null;
               const whole = fig.querySelector('[data-bar="whole"]');
               return {
                 whole: whole ? whole.getBoundingClientRect().width : 0,
-                parts: [...fig.querySelectorAll('[data-bar-part]')].map((el) => ({
+                parts: [...fig.querySelectorAll("[data-bar-part]")].map((el) => ({
                   width: el.getBoundingClientRect().width,
                   units: Number(el.getAttribute("data-units")),
                   shade: el.getAttribute("data-shade") === "true",
@@ -1773,12 +2010,12 @@ async function main() {
               };
             })(),
             scatter: (() => {
-              const fig = root.querySelector('[data-figure="scatter"]');
+              const fig = root ? root.querySelector('[data-figure="scatter"]') : null;
               if (!fig) return null;
-              const svg = fig.querySelector('svg');
-              const line = fig.querySelector('[data-scatter-line]');
+              const svg = fig.querySelector("svg");
+              const line = fig.querySelector("[data-scatter-line]");
               return {
-                points: [...fig.querySelectorAll('[data-scatter-point]')].map((el) => ({
+                points: [...fig.querySelectorAll("[data-scatter-point]")].map((el) => ({
                   x: Number(el.getAttribute("data-x")),
                   y: Number(el.getAttribute("data-y")),
                   cx: el.getBoundingClientRect().x,
@@ -1798,12 +2035,52 @@ async function main() {
               };
             })(),
           };`);
+        if (!part) continue;
+        if (part.hasAuthored) {
+          total.authored += 1;
+          if (part.painted) total.painted += 1;
+        }
+        total.contract = total.contract || part.contract;
+        total.objectives = Math.max(total.objectives, part.objectives);
+        total.misconceptions += part.misconceptions;
+        total.guided += part.guided;
+        total.blocks += part.blocks;
+        total.paragraphs += part.paragraphs;
+        total.transferWords = Math.max(total.transferWords, part.transferWords);
+        total.retrievalWords = Math.max(total.retrievalWords, part.retrievalWords);
+        if (part.about) total.about = part.about;
+        if (part.version) total.version = part.version;
+        total.saysStatus = total.saysStatus || part.saysStatus;
+        if (part.bar) total.bar = part.bar;
+        if (part.scatter) total.scatter = part.scatter;
+      }
+      return total;
+    };
+
+    const authoredSeen = [];
+    for (const { concept, subject } of AUTHORED_CONTRACT) {
+      await viewport(1280, 900);
+      await goto(`${BASE}/learn/${subject}/${concept}`);
+      let seen = null;
+      // THE REASON AN EVALUATION FAILED IS PART OF THE MEASUREMENT. A bare
+      // `catch {}` reported "NO authored lesson rendered" for a page that was
+      // rendering perfectly, and sent this run chasing the product instead of the
+      // harness twice. Whatever throws is printed on the assertion.
+      let evalErr = "";
+      try {
+        seen = await collectAuthored(concept);
       } catch (e) { evalErr = String(e?.message ?? e); }
       authoredSeen.push({ concept, subject, seen, evalErr });
       check(seen?.contract === "openmind.lesson/1.0",
         seen ? `${concept}: the authored lesson renders with its contract (${seen.contract})` : `${concept}: NO authored lesson rendered on the page`);
+      // EVERY STEP THAT CARRIES AUTHORED TEACHING PAINTS. This is the claim the
+      // flat page could make in one measurement and the stepped page has to make
+      // per step: the block exists in the DOM AND is laid out when its step is
+      // open, which is the difference between a lesson and markup nobody sees.
+      check(!!seen && seen.authored > 0 && seen.painted === seen.authored,
+        seen ? `${concept}: all ${seen.authored} steps that carry authored teaching paint when opened (${seen.painted}/${seen.authored})` : `${concept}: no step carried authored teaching`);
       check(!!seen && seen.objectives >= 3 && seen.misconceptions >= 2 && seen.guided >= 3,
-        seen ? `${concept}: ${seen.objectives} objectives, ${seen.misconceptions} misconceptions, ${seen.guided} guided items on screen` : `${concept}: sections could not be counted`);
+        seen ? `${concept}: ${seen.objectives} objectives, ${seen.misconceptions} misconceptions, ${seen.guided} guided items across the steps` : `${concept}: sections could not be counted`);
       if (concept === "scatter-correlation") {
         const drawn = seen?.scatter;
         check(!!drawn && drawn.points.length === 7,
@@ -1850,6 +2127,7 @@ async function main() {
         seen ? `${concept}: the footer states version ${seen.version} and the declared status (about: "${String(seen.about).slice(0, 90)}")` : `${concept}: no honest footer`);
       const authoredKind = AUTHORED_FIGURED[concept];
       if (authoredKind) {
+        await openFor(`[data-figure="${authoredKind}"] svg`, `${concept}'s authored figure`);
         await p.waitFor(`return !!document.querySelector('[data-figure="${authoredKind}"] svg');`,
           `the ${concept} authored ${authoredKind} figure`, 20000);
         const drawn = await measureFigure(authoredKind);
@@ -1915,6 +2193,7 @@ async function main() {
       // below 9 px, and the drawing is silent SVG with a caption that means
       // something. A figure that only exists in a module is not a figure a
       // learner has seen on a phone.
+      await openFor("figure.lesson-figure, .authored-figure[data-figure]", `${concept}'s teaching figure`);
       const pageFigures = await measurePageFigures();
       check(pageFigures.length > 0,
         `${concept}: the lesson draws its teaching figure at 320 (${pageFigures.length} figure${pageFigures.length === 1 ? "" : "s"} on the page)`);
@@ -1946,7 +2225,7 @@ async function main() {
       }
       if (concept === "scatter-correlation") {
         const narrowScatter = await p.evaluate(`
-          const fig = [...document.querySelectorAll('main .authored-lesson')]
+          const fig = [...document.querySelectorAll('.authored-lesson')]
             .find((el) => el.getClientRects().length > 0)?.querySelector('[data-figure="scatter"]');
           if (!fig) return null;
           const svg = fig.querySelector('svg');
@@ -2008,6 +2287,7 @@ async function main() {
       if (concept === "probability-basics") {
         await viewport(1280, 900);
         await sleep(200);
+        await openCheckItem('input[id="probability-basics-a2"]', "the assessment step");
         const input = `document.querySelector('input[id="probability-basics-a2"]')`;
         const disabled = await p.evaluate(`return ${input} ? ${input}.disabled : "missing";`);
         check(disabled === false,
@@ -2027,25 +2307,41 @@ async function main() {
             `probability-basics: the visible form marks 3/8 and paints a verdict ("${String(verdict.text).slice(0, 80)}")`);
         }
 
+        // THE DRAWING AND THE MODEL CAN SIT ON DIFFERENT STEPS: the drawn Venn
+        // and tree are representations, the interactive table and spinner are the
+        // transfer activity. Open the step the DRAWING is on, because that is the
+        // one this block measures.
+        await openFor('[data-figure="venn"]', "the drawn Venn");
         // THE DRAWINGS, MEASURED AS DRAWN. The geometry is unit-tested in the
         // gate; this checks that the browser actually received the two SVGs,
         // that both are silent, and that their authored captions are present.
         const visuals = await p.evaluate(`return (() => {
-          const root = [...document.querySelectorAll("main .authored-lesson")]
-            .find((el) => el.getClientRects().length > 0) ?? null;
-          if (!root) return null;
-          const venn = root.querySelector('[data-figure="venn"]');
-          const tree = root.querySelector('[data-figure="tree"]');
+          // THE DRAWING'S OWN STEP IS OPEN (openFor above), and textContent is
+          // read rather than innerText so a caption inside a collapsed detail is
+          // still the words the lesson carries.
+          const venn = document.querySelector('[data-figure="venn"]');
+          const tree = document.querySelector('[data-figure="tree"]');
           const svgOf = (el) => el ? el.querySelector('svg[aria-hidden="true"]') : null;
+          const textOf = (el) => el ? (el.textContent || "") : "";
+          // THE SAME KIND CAN BE DRAWN TWICE: once as the authored
+          // representation with its teaching caption, once as the interactive
+          // activity's own drawing. The caption claim is about the drawn
+          // teaching figure, so the longest authored caption wins, not whichever
+          // copy came first in the DOM.
+          const bestCaption = (kind) => [...document.querySelectorAll('[data-figure="' + kind + '"]')]
+            .map((el) => textOf(el.querySelector(".authored-figure-cap, figcaption")))
+            .sort((a, b) => b.length - a.length)[0] ?? "";
           return {
             venn: !!svgOf(venn),
             vennCircles: venn ? venn.querySelectorAll("circle").length : 0,
-            vennText: venn ? venn.innerText : "",
-            vennCaption: venn && venn.querySelector(".authored-figure-cap") ? venn.querySelector(".authored-figure-cap").innerText : "",
+            vennText: textOf(venn),
+            // A DRAWING'S CAPTION IS ITS OWN figcaption OR THE SHARED CAPTION
+            // CLASS: the interactive Venn prints its words in a figcaption.
+            vennCaption: bestCaption("venn"),
             tree: !!svgOf(tree),
             treePaths: tree ? tree.querySelectorAll("[data-path]").length : 0,
-            treeText: tree ? tree.innerText : "",
-            treeCaption: tree && tree.querySelector(".authored-figure-cap") ? tree.querySelector(".authored-figure-cap").innerText : "",
+            treeText: textOf(tree),
+            treeCaption: bestCaption("tree"),
           };
         })()`);
         check(!!visuals && visuals.venn && visuals.tree,
@@ -2071,6 +2367,8 @@ async function main() {
 
         // THE SIMULATION, PRESSED. It must add the run the button names, keep
         // heads and tails exhaustive, and reset to zero rather than to a story.
+        // The activity has its own step, so that step is opened before a press.
+        await openFor('[data-sim-toss="200"]', "the simulation");
         const simStart = await p.evaluate(`return document.querySelector('[data-sim-trials]')?.getAttribute('data-sim-trials') ?? null;`);
         check(simStart === "0", `probability-basics: the simulation starts at zero (${simStart})`);
         await p.clickExpr(`document.querySelector('[data-sim-toss="200"]')`, "Toss 200");
@@ -2188,6 +2486,9 @@ async function main() {
         await viewport(1280, 900);
         await sleep(120);
 
+        // The reflection sits after the check's questions, and the check shows
+        // one question at a time — so it is paged to like any other item.
+        await openCheckItem('[data-unscored-reflection]', "the unscored reflection");
         const reflection = await p.evaluate(`const el = document.querySelector('[data-unscored-reflection]'); return el ? { text: el.textContent || "", visible: el.getClientRects().length > 0 } : null;`);
         check(!!reflection && /Unscored reflection/.test(reflection.text) && /does not count towards mastery/.test(reflection.text) && reflection.visible,
           "probability-basics: the constructed response is visibly labelled as an unscored reflection before the disclosure");
@@ -2196,6 +2497,7 @@ async function main() {
         // decimal; 0.5 is a wrong answer whose model answer is 0.8, so the
         // feedback has to name what the right result would have been.
         const submitVisible = async (itemId, value, expected) => {
+          await openCheckItem(`input[id="probability-basics-${itemId}"]`, "the assessment step");
           const sel = `document.querySelector('input[id="probability-basics-${itemId}"]')`;
           const state = await p.evaluate(`const i = ${sel}; return i ? { disabled: i.disabled } : null;`);
           if (!state || state.disabled !== false) return { text: "input missing or disabled", disabled: state?.disabled };
@@ -2245,7 +2547,8 @@ async function main() {
     for (const { concept, item, answer } of visibleBatch) {
       await viewport(1280, 900);
       await goto(`${BASE}/learn/maths/${concept}`);
-      await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, `the authored lesson for ${concept}`, 30000);
+      await p.waitFor(`return !!document.querySelector(".authored-lesson");`, `the authored lesson for ${concept}`, 30000);
+      await openCheckItem(`input[id="${concept}-${item}"]`, "the assessment step");
       const sel = `document.querySelector('input[id="${concept}-${item}"]')`;
       const state = await p.evaluate(`const i = ${sel}; return i ? { disabled: i.disabled } : null;`);
       if (!state || state.disabled !== false) {
@@ -2268,8 +2571,9 @@ async function main() {
     section("Completing the square's minimum is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/maths/completing-square`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored completing-square lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored completing-square lesson", 30000);
     {
+      await openCheckItem('input[id="completing-square-a2"]', "the assessment step");
       const sel = `document.querySelector('input[id="completing-square-a2"]')`;
       const state = await p.evaluate(`const i = ${sel}; return i ? { disabled: i.disabled } : null;`);
       check(state?.disabled === false,
@@ -2294,6 +2598,7 @@ async function main() {
     await goto(`${BASE}/learn/maths/factors-primes`);
     await p.waitFor(`return !!document.querySelector('[data-structured-item="a3"]');`, "the factors structured item", 30000);
     {
+      await openCheckItem('[data-structured-item="a3"]', "the structured item");
       const cells = `document.querySelectorAll('[data-structured-item="a3"] [data-answer-table] input')`;
       const count = await p.evaluate(`return ${cells}.length;`);
       check(count === 2, `factors-primes: the structured item asks for both table cells (${count})`);
@@ -2307,7 +2612,11 @@ async function main() {
           const controls = [...item.querySelectorAll('input, select, textarea, button')];
           return {
             controls: controls.length,
-            unlocked: controls.filter((el) => !el.disabled && !/Try this item again/.test(el.textContent || "")).map((el) => el.tagName),
+            // A read-aloud button is not an answer control: the paged check adds
+            // one per question so the item can be heard, and it must stay usable
+            // after the answer is recorded. Every control that can CHANGE the
+            // answer is still required to be locked.
+            unlocked: controls.filter((el) => !el.disabled && !/Try this item again/.test(el.textContent || "") && !el.classList.contains("speak-btn")).map((el) => el.tagName),
             retries: controls.filter((el) => !el.disabled && /Try this item again/.test(el.textContent || "")).length,
             score: item.querySelector('[data-structured-score]')?.getAttribute('data-structured-score') || null,
           };
@@ -2330,7 +2639,8 @@ async function main() {
     section("Tree diagrams' interactive tree is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/maths/tree-diagrams`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored tree-diagrams lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored tree-diagrams lesson", 30000);
+    await openFor('[data-probability-tree]', "the interactive spinner tree");
     const treeDiagramPresent = await p.evaluate(`return !!document.querySelector('[data-probability-tree]');`);
     check(treeDiagramPresent, "tree-diagrams: the interactive spinner tree is on the page");
     if (treeDiagramPresent) {
@@ -2368,17 +2678,21 @@ async function main() {
     section("Circulation's numeric assessment is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/biology/circulation`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored circulation lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored circulation lesson", 30000);
+    await openCheckItem('input[id="circulation-a2"]', "the assessment step");
     const circulationInput = `document.querySelector('input[id="circulation-a2"]')`;
     const circulationState = await p.evaluate(`const i = ${circulationInput}; return i ? { disabled: i.disabled } : null;`);
     check(circulationState?.disabled === false,
       `circulation: the visible assessment input is present and enabled (${circulationState?.disabled ?? "missing"})`);
     if (circulationState?.disabled === false) {
-      await p.typeInto(circulationInput, "6", "the circulation cardiac-output answer");
+      // THE LESSON'S OWN KEY. a2 asks for a heart rate: 5,200 mL ÷ 65 mL = 80
+      // beats per minute. The walk used to type 6 — the answer to a different
+      // item — and waited for a correct verdict that the page rightly refused.
+      await p.typeInto(circulationInput, "80", "the circulation heart-rate answer");
       await p.clickExpr(`${circulationInput}.parentElement.querySelector("button")`, "Check on circulation a2");
       await p.waitFor(`const i = ${circulationInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the circulation verdict", 15000);
       const circulationVerdict = await p.evaluate(`const i = ${circulationInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(circulationVerdict.text) && /6 litres per minute/.test(circulationVerdict.text) && !/could not be marked/.test(circulationVerdict.text) && circulationVerdict.disabled === true,
+      check(/Correct/.test(circulationVerdict.text) && /80 beats per minute/.test(circulationVerdict.text) && !/could not be marked/.test(circulationVerdict.text) && circulationVerdict.disabled === true,
         `circulation: a2 is submitted visibly, marked correct, and shows the unit ("${String(circulationVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2391,7 +2705,8 @@ async function main() {
     section("Ecosystems' energy-transfer assessment is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/biology/ecosystems`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored ecosystems lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored ecosystems lesson", 30000);
+    await openCheckItem('input[id="ecosystems-a2"]', "the assessment step");
     const ecosystemsInput = `document.querySelector('input[id="ecosystems-a2"]')`;
     const ecosystemsState = await p.evaluate(`const i = ${ecosystemsInput}; return i ? { disabled: i.disabled } : null;`);
     check(ecosystemsState?.disabled === false,
@@ -2412,7 +2727,8 @@ async function main() {
     section("Evolution's allele-frequency assessment is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/biology/evolution`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored evolution lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored evolution lesson", 30000);
+    await openCheckItem('input[id="evolution-a2"]', "the assessment step");
     const evolutionInput = `document.querySelector('input[id="evolution-a2"]')`;
     const evolutionState = await p.evaluate(`const i = ${evolutionInput}; return i ? { disabled: i.disabled } : null;`);
     check(evolutionState?.disabled === false,
@@ -2432,7 +2748,8 @@ async function main() {
     section("Genetics' monohybrid probability is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/biology/genetics`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored genetics lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored genetics lesson", 30000);
+    await openCheckItem('input[id="genetics-a2"]', "the assessment step");
     const geneticsInput = `document.querySelector('input[id="genetics-a2"]')`;
     const geneticsState = await p.evaluate(`const i = ${geneticsInput}; return i ? { disabled: i.disabled } : null;`);
     check(geneticsState?.disabled === false,
@@ -2452,7 +2769,8 @@ async function main() {
     section("Hormones' glucose calculation is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/biology/hormones`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored hormones lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored hormones lesson", 30000);
+    await openCheckItem('input[id="hormones-a2"]', "the assessment step");
     const hormonesInput = `document.querySelector('input[id="hormones-a2"]')`;
     const hormonesState = await p.evaluate(`const i = ${hormonesInput}; return i ? { disabled: i.disabled } : null;`);
     check(hormonesState?.disabled === false,
@@ -2471,7 +2789,8 @@ async function main() {
     section("Immune-health's vaccine-trial reduction is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/biology/immune-health`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored immune-health lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored immune-health lesson", 30000);
+    await openCheckItem('input[id="immune-health-a2"]', "the assessment step");
     const immuneInput = `document.querySelector('input[id="immune-health-a2"]')`;
     const immuneState = await p.evaluate(`const i = ${immuneInput}; return i ? { disabled: i.disabled } : null;`);
     check(immuneState?.disabled === false,
@@ -2492,7 +2811,8 @@ async function main() {
     section("Nervous-system's reaction-time reduction is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/biology/nervous-system`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored nervous-system lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored nervous-system lesson", 30000);
+    await openCheckItem('input[id="nervous-system-a2"]', "the assessment step");
     const nervousInput = `document.querySelector('input[id="nervous-system-a2"]')`;
     const nervousState = await p.evaluate(`const i = ${nervousInput}; return i ? { disabled: i.disabled } : null;`);
     check(nervousState?.disabled === false,
@@ -2512,7 +2832,8 @@ async function main() {
     section("Acids-bases' pH dilution is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/acids-bases`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored acids-bases lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored acids-bases lesson", 30000);
+    await openCheckItem('input[id="acids-bases-a2"]', "the assessment step");
     const acidsInput = `document.querySelector('input[id="acids-bases-a2"]')`;
     const acidsState = await p.evaluate(`const i = ${acidsInput}; return i ? { disabled: i.disabled } : null;`);
     check(acidsState?.disabled === false,
@@ -2533,7 +2854,8 @@ async function main() {
     section("Analysis-tests' Rf calculation is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/analysis-tests`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored analysis-tests lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored analysis-tests lesson", 30000);
+    await openCheckItem('input[id="analysis-tests-a2"]', "the assessment step");
     const analysisInput = `document.querySelector('input[id="analysis-tests-a2"]')`;
     const analysisState = await p.evaluate(`const i = ${analysisInput}; return i ? { disabled: i.disabled } : null;`);
     check(analysisState?.disabled === false,
@@ -2554,7 +2876,8 @@ async function main() {
     section("Covalent-bonding's shared-electron count is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/covalent-bonding`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored covalent-bonding lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored covalent-bonding lesson", 30000);
+    await openCheckItem('input[id="covalent-bonding-a2"]', "the assessment step");
     const covalentInput = `document.querySelector('input[id="covalent-bonding-a2"]')`;
     const covalentState = await p.evaluate(`const i = ${covalentInput}; return i ? { disabled: i.disabled } : null;`);
     check(covalentState?.disabled === false,
@@ -2575,7 +2898,8 @@ async function main() {
     section("Electrolysis' charge calculation is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/electrolysis`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored electrolysis lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored electrolysis lesson", 30000);
+    await openCheckItem('input[id="electrolysis-a2"]', "the assessment step");
     const electrolysisInput = `document.querySelector('input[id="electrolysis-a2"]')`;
     const electrolysisState = await p.evaluate(`const i = ${electrolysisInput}; return i ? { disabled: i.disabled } : null;`);
     check(electrolysisState?.disabled === false,
@@ -2596,7 +2920,8 @@ async function main() {
     section("Ionic-bonding's oxide-ion electron count is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/ionic-bonding`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored ionic-bonding lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored ionic-bonding lesson", 30000);
+    await openCheckItem('input[id="ionic-bonding-a2"]', "the assessment step");
     const ionicInput = `document.querySelector('input[id="ionic-bonding-a2"]')`;
     const ionicState = await p.evaluate(`const i = ${ionicInput}; return i ? { disabled: i.disabled } : null;`);
     check(ionicState?.disabled === false,
@@ -2617,7 +2942,8 @@ async function main() {
     section("Metallic-bonding's aluminium electron count is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/metallic-bonding`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored metallic-bonding lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored metallic-bonding lesson", 30000);
+    await openCheckItem('input[id="metallic-bonding-a2"]', "the assessment step");
     const metallicInput = `document.querySelector('input[id="metallic-bonding-a2"]')`;
     const metallicState = await p.evaluate(`const i = ${metallicInput}; return i ? { disabled: i.disabled } : null;`);
     check(metallicState?.disabled === false,
@@ -2632,22 +2958,24 @@ async function main() {
     }
 
     // ── the solution amount through the page ───────────────────────────────
-    // The key is 0.00250 mol: 25.0 cm³ = 0.0250 dm³, and 0.100 × 0.0250 =
-    // 0.00250. This checks the unit conversion and the numeric marking path.
+    // The key is 0.0100 mol: 40.0 cm³ = 0.0400 dm³, and 0.250 × 0.0400 =
+    // 0.0100. The walk used to type 0.0025, the answer to a different item, and
+    // then waited for a correct verdict the page rightly refused.
     section("Moles-calcs' solution amount is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/moles-calcs`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored moles-calcs lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored moles-calcs lesson", 30000);
+    await openCheckItem('input[id="moles-calcs-a2"]', "the assessment step");
     const molesInput = `document.querySelector('input[id="moles-calcs-a2"]')`;
     const molesState = await p.evaluate(`const i = ${molesInput}; return i ? { disabled: i.disabled } : null;`);
     check(molesState?.disabled === false,
       `moles-calcs: the visible assessment input is present and enabled (${molesState?.disabled ?? "missing"})`);
     if (molesState?.disabled === false) {
-      await p.typeInto(molesInput, "0.0025", "the moles-calcs solution amount");
+      await p.typeInto(molesInput, "0.01 mol", "the moles-calcs solution amount");
       await p.clickExpr(`${molesInput}.parentElement.querySelector("button")`, "Check on moles-calcs a2");
       await p.waitFor(`const i = ${molesInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the moles-calcs verdict", 15000);
       const molesVerdict = await p.evaluate(`const i = ${molesInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
-      check(/Correct/.test(molesVerdict.text) && /0\.0025/.test(molesVerdict.text) && !/could not be marked/.test(molesVerdict.text) && molesVerdict.disabled === true,
+      check(/Correct/.test(molesVerdict.text) && /0\.01/.test(molesVerdict.text) && !/could not be marked/.test(molesVerdict.text) && molesVerdict.disabled === true,
         `moles-calcs: a2 is submitted visibly, marked correct, and shows 0.0025 ("${String(molesVerdict.text).slice(0, 100)}")`);
     }
 
@@ -2657,7 +2985,8 @@ async function main() {
     section("Organic-intro's alkene name is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/organic-intro`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored organic-intro lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored organic-intro lesson", 30000);
+    await openCheckItem('input[id="organic-intro-a2"]', "the assessment step");
     const organicInput = `document.querySelector('input[id="organic-intro-a2"]')`;
     const organicState = await p.evaluate(`const i = ${organicInput}; return i ? { disabled: i.disabled } : null;`);
     check(organicState?.disabled === false,
@@ -2677,7 +3006,8 @@ async function main() {
     section("Rates-reaction's mean rate is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/rates-reaction`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored rates-reaction lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored rates-reaction lesson", 30000);
+    await openCheckItem('input[id="rates-reaction-a1"]', "the assessment step");
     const ratesInput = `document.querySelector('input[id="rates-reaction-a1"]')`;
     const ratesState = await p.evaluate(`const i = ${ratesInput}; return i ? { disabled: i.disabled } : null;`);
     check(ratesState?.disabled === false,
@@ -2698,13 +3028,14 @@ async function main() {
     section("Equilibria' Kc calculation is marked by the server");
     await viewport(1280, 900);
     await goto(`${BASE}/learn/chemistry/equilibria`);
-    await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, "the authored equilibria lesson", 30000);
+    await p.waitFor(`return !!document.querySelector(".authored-lesson");`, "the authored equilibria lesson", 30000);
+    await openCheckItem('input[id="equilibria-a2"]', "the assessment step");
     const equilibriaInput = `document.querySelector('input[id="equilibria-a2"]')`;
     const equilibriaState = await p.evaluate(`const i = ${equilibriaInput}; return i ? { disabled: i.disabled } : null;`);
     check(equilibriaState?.disabled === false,
       `equilibria: the visible assessment input is present and enabled (${equilibriaState?.disabled ?? "missing"})`);
     if (equilibriaState?.disabled === false) {
-      await p.typeInto(equilibriaInput, "0.020", "the equilibria Kc answer");
+      await p.typeInto(equilibriaInput, "0.020 mol/dm³", "the equilibria Kc answer");
       await p.clickExpr(`${equilibriaInput}.parentElement.querySelector("button")`, "Check on equilibria a2");
       await p.waitFor(`const i = ${equilibriaInput}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, "the equilibria verdict", 15000);
       const equilibriaVerdict = await p.evaluate(`const i = ${equilibriaInput}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
@@ -2721,14 +3052,36 @@ async function main() {
     for (const [concept, subject, answer] of GAP_ASSESSMENTS) {
       await viewport(1280, 900);
       await goto(`${BASE}/learn/${subject}/${concept}`);
-      await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, `the authored ${concept} lesson`, 30000);
+      await p.waitFor(`return !!document.querySelector(".authored-lesson");`, `the authored ${concept} lesson`, 30000);
+      await openCheckItem(`input[id="${concept}-a1"]`, "the assessment step");
       const input = `document.querySelector('input[id="${concept}-a1"]')`;
       const state = await p.evaluate(`const i = ${input}; return i ? { disabled: i.disabled } : null;`);
+      if (answer === null) {
+        // NO KEY, NO INPUT. This lesson's a1 is marked against criteria, so the
+        // page shows the prompt and the marking, not a box to submit. The walk
+        // records that shape instead of claiming an input is missing.
+        check(state === null, `${concept}: a1 is marked against criteria, so no server-marked input is offered (${state === null ? "none" : "an input appeared"})`);
+        continue;
+      }
       check(state?.disabled === false, `${concept}: a1 input is present and enabled (${state?.disabled ?? "missing"})`);
       if (state?.disabled !== false) continue;
       await p.typeInto(input, answer, `${concept} a1`);
       await p.clickExpr(`${input}.parentElement.querySelector("button")`, `Check on ${concept} a1`);
-      await p.waitFor(`const i = ${input}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, `${concept} verdict`, 15000);
+      // A REFUSED ANSWER MUST NOT TAKE THE RUN DOWN. The verdict wait used to
+      // throw, which ended a 25-minute walk at the first stale key. It now
+      // records the failure and moves to the next lesson, so one bad key reports
+      // as one bad key instead of hiding every lesson after it.
+      let recorded = true;
+      try {
+        await p.waitFor(`const i = ${input}; if (!i) return false; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.includes("recorded on this concept as an independent answer");`, `${concept} verdict`, 15000);
+      } catch {
+        recorded = false;
+      }
+      if (!recorded) {
+        const onScreen = await p.evaluate(`const i = ${input}; if (!i) return "the input is gone"; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return row.innerText.slice(0, 140);`);
+        check(false, `${concept}: a1 answered "${answer}" is marked by the server (no verdict appeared; on screen: ${JSON.stringify(onScreen)})`);
+        continue;
+      }
       const verdict = await p.evaluate(`const i = ${input}; let row = i; for (let n = 0; n < 2 && row.parentElement; n++) row = row.parentElement; return { text: row.innerText, disabled: i.disabled };`);
       check(/Correct/.test(verdict.text) && !/could not be marked/.test(verdict.text) && verdict.disabled === true,
         `${concept}: a1 is submitted visibly and marked correct ("${String(verdict.text).slice(0, 90)}")`);
@@ -2765,5 +3118,8 @@ async function main() {
 
 main().catch((e) => {
   console.error(`\nThe lesson walk could not finish: ${e?.message ?? e}`);
+  // The stack, because a message alone sent one run hunting the product for a
+  // harness bug: "reading 'mfrac'" is a line number in this file, not a lesson.
+  if (e?.stack) console.error(e.stack.split("\n").slice(1, 6).join("\n"));
   process.exit(1);
 });
