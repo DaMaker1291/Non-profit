@@ -33,7 +33,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
     },
     {
       statement:
-        "Multiply two proper fractions. A proper fraction has a top smaller than its bottom. Read the multiplication as of a quantity. Say why the answer is smaller than either fraction. Then say why a factor above one makes it larger.",
+        "Multiply two positive proper fractions. A proper fraction has a top smaller than its bottom. Read the multiplication as of a quantity. Say why the answer is smaller than either fraction. Then say why a factor above one makes it larger.",
       evidence:
         "The learner works out two thirds of three fifths as six fifteenths, simplifies it to two fifths, and explains that a part of a part is smaller. They also compute three halves times eight thirds as four and explain that the factor above one makes the product larger than eight thirds.",
     },

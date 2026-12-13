@@ -41,7 +41,7 @@ The answer is smaller than both factors. That surprises learners who expect mult
 
 Divide 1 by 3. The remainder is 1 every time. Ten divided by 3 is 3, remainder 1. Then the same division happens again. So the 3 repeats for ever. We write 0.333... or put a dot over the 3. A decimal that stops is terminating. A decimal that repeats for ever is recurring. The dots are not a sign of an approximate answer. They show that a block repeats with no end. In the same way 1/6 = 0.1666..., where the 6 repeats. And 1/7 = 0.142857142857..., where the six digits 142857 cycle.
 
-Whether a fraction terminates depends on its denominator. The denominator is the bottom number. A terminating decimal can be written over 10, 100, 1000 and so on. Those numbers are built only from the primes 2 and 5. So a fraction in simplest form terminates only in one case. Its denominator must have no prime factors other than 2 and 5. Take 3/8. 8 is 2 cubed, so 3/8 = 0.375, and it terminates. Take 5/12. 12 is 2 squared times 3. No power of ten divides by 3. So 5/12 recurs. The factor 3 forces the division to cycle.
+Whether a fraction terminates depends on its denominator. The denominator is the bottom number. A terminating decimal can be written with a denominator of 10, 100 or 1000. Those numbers are built only from the primes 2 and 5. So a fraction in simplest form terminates only in one case. Its denominator must have no prime factors other than 2 and 5. Take 3/8. 8 is 2 cubed, so 3/8 = 0.375, and it terminates. Take 5/12. 12 = 2² × 3. The small 2 is an index. It means 2 multiplied by itself. No power of ten divides by 3. So 5/12 recurs. The factor 3 forces the division to cycle.
 
 ### A recurring decimal can become a fraction
 
@@ -111,7 +111,7 @@ Answer: 5/12
 
 - Divide 5 by 12 with long division. Keep the remainders. — A decimal is the result of division. Long division shows why a decimal stops or cycles. 50 divided by 12 is 4 remainder 2. Bring down a zero to make 20. 20 divided by 12 is 1 remainder 8.
 - Keep going. 80 divided by 12 is 6 remainder 8. The remainder 8 has appeared before. — Once a remainder repeats, every digit after it must repeat. The same division is happening again. The decimal does not stop. It cycles: 0.41666... .
-- So 5/12 = 0.41666..., which recurs. Check the denominator. 12 = 2 squared times 3. — A terminating decimal needs a denominator built only from 2s and 5s. Those are the only primes in 10, 100 and 1000. The factor 3 is neither. No power of ten is a multiple of 12. So the fraction cannot terminate.
+- So 5/12 = 0.41666..., which recurs. Check the denominator. 12 = 2² × 3. — A terminating decimal needs a denominator built only from 2s and 5s. Those are the only primes in 10, 100 and 1000. The factor 3 is neither. No power of ten is a multiple of 12. So the fraction cannot terminate.
 
 Answer: 0.41666..., which recurs
 

@@ -27,18 +27,18 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Evaluate an expression with several operations, explaining why the multiplication is carried out before the addition.",
+        "Work out an expression with several operations. Say why the multiplication runs before the addition.",
       evidence:
         "The learner works out 2 + 3 × 4 as 14 and says that the product is one amount of twelve to which the two is added, rather than reading the three as a separate number to add.",
     },
     {
       statement:
-        "Apply the rank order including brackets, and treat multiplication and division as equal rank evaluated from left to right.",
+        "Use the order of operations, including brackets. Multiplication and division have equal rank, so work left to right.",
       evidence:
         "The learner evaluates 12 ÷ 3 × 2 as 8, not 2, and says that the division runs first because it stands to the left at the same rank.",
     },
     {
-      statement: "Insert brackets into an expression so that it takes a required value.",
+      statement: "Add brackets to an expression so that it takes a required value.",
       evidence:
         "The learner brackets 3 + 4 × 5 as (3 + 4) × 5 to make 35, and can say why the unbracketed form gives 23 instead.",
     },
@@ -64,32 +64,32 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Two people read the same three numbers and get different answers: one says two plus three times four is twenty, the other says it is fourteen. Neither has made an arithmetic slip. They disagree about which operation happens first, and a written expression has no tone of voice to settle it.",
+      "Two people read the same three numbers. One gets twenty. The other gets fourteen. Neither made an arithmetic slip. They disagree about which operation comes first. A written expression has no tone of voice to settle it.",
     why:
-      "So the order of operations is a convention, published and shared, and it exists to make an expression mean exactly one thing. The convention is not arbitrary: multiplication is kept as a single amount because that is what it already describes, and brackets are the way a problem says which amount it means. Learn the reasons and the rule stops needing to be memorised.",
+      "So we use an agreed order. It is called the order of operations. It is published, and everyone shares it. Its job is to make an expression mean one thing. The order is not arbitrary. Multiplication stays as one amount because that is what it already describes. Brackets let a problem say which amount it means. Learn the reasons, and the rule needs less memory.",
   },
 
   explanation: [
     {
-      heading: "A convention, because an expression must mean one thing",
+      heading: "An expression must mean one thing",
       paragraphs: [
-        "An expression with more than one operation has to mean the same thing to everybody, so the order in which the operations are carried out is an agreed convention rather than a personal preference. Without it, two people could read two plus three times four and honestly disagree: one gets twenty by working left to right, the other gets fourteen by multiplying first. An agreed order removes that ambiguity, and every calculator and spreadsheet obeys the same one.",
-        "The reason multiplication binds more tightly is not arbitrary. Three times four is a single amount — twelve, made of four groups of three — and the two in front of it is added to that amount once. Reading left to right treats the three as something to add rather than as part of a group, which is why it overcounts. The convention protects the grouping the multiplication already expresses.",
+        "An expression can hold more than one operation. To evaluate it, everyone must read it the same way. So the order is an agreed rule. It is a convention, not a personal choice. Without it, two people can honestly disagree. One reads two plus three times four from left to right and gets twenty. The other multiplies first and gets fourteen. An agreed order removes that doubt. Every calculator and spreadsheet obeys the same order.",
+        "Multiplication binds tighter for a reason. Three times four is one amount. It is twelve, made of four groups of three. The two in front is added to that amount once. Reading left to right treats the three as something to add. Then the sum counts more than it should. The convention protects the grouping that multiplication already means.",
       ],
     },
     {
-      heading: "Brackets first, then powers, then multiplying and dividing",
+      heading: "Brackets, then powers, then multiply and divide",
       paragraphs: [
-        "The order is brackets, then powers, then multiplication and division, then addition and subtraction. Work inside the innermost brackets first, because a bracket exists to say that this part is one amount. Powers come next, since a power is a multiplication of equal factors written compactly. Multiplication and division then share the same rank, and addition and subtraction share the rank below them; where two operations share a rank, work from left to right.",
-        "A power is a shorthand for repeated multiplication: 2³ means 2 × 2 × 2, which is 8. Because the power is one amount, it is evaluated before the multiplication around it. In 3 + 2³ × 2, the 2³ is 8, then 8 × 2 is 16, and the 3 is added once to give 19. The exponent applies only to the base immediately below it, not to the whole expression.",
-        "Sharing a rank matters more than it looks. Twelve divided by three times two is eight, not two, because the division runs first and the multiplication second: the two is not underneath the division sign. Subtraction behaves the same way — ten minus three minus two is five, since the first subtraction leaves seven and the second takes two from it. Read the expression as a sequence of steps at each rank rather than as a list of symbols.",
+        "Here is the order. Brackets come first. Then powers, which are also called indices. Then multiplication and division. Then addition and subtraction. Work inside the innermost brackets first. A bracket exists to say that this part is one amount. Powers come next, because a power is a short way to write equal factors. Multiplication and division share the same rank. Addition and subtraction share the rank below. When two operations share a rank, work from left to right.",
+        "A power is a short way to write repeated multiplication. Two cubed means two times two times two. That is eight. The power is one amount, so work it out before the multiplication around it. In three plus two cubed times two, the power gives eight. Then eight times two is sixteen. Then add the three once, and you get nineteen. The power applies only to the number just below it. That number is called the base. The exponent applies to the base alone, not to the whole expression.",
+        "Sharing a rank matters more than it looks. Twelve divided by three times two is eight. It is not two. The division runs first, then the multiplication. The two is not under the division sign. Subtraction works the same way. Ten minus three minus two is five. The first subtraction leaves seven. The second takes two from that. Read the expression as a series of steps at each rank. Do not read it as a list of symbols.",
       ],
     },
     {
-      heading: "Brackets are a tool you can add, not only a rule you obey",
+      heading: "You can add brackets, not only obey them",
       paragraphs: [
-        "Brackets do not merely have to be respected; they can be written. The numbers two, three and four give fourteen when the multiplication runs first and twenty when the addition is bracketed, so the same numbers carry different values depending on the grouping. Writing a bracket is how a problem states which quantity it means, and substituting the numbers back after bracketing is how a learner confirms the value was not changed by accident.",
-        "That makes brackets a tool for solving rather than a rule to survive. Given a target value, a learner can ask which grouping produces it: if three plus four times five must equal thirty-five, the addition has to be bracketed, because only the bracketed form adds first. Working backwards from the target is exactly the reasoning used when a question asks where a bracket belongs, and it is the step most often skipped.",
+        "Brackets are not only there to be obeyed. You can write them. Two, three and four make fourteen when the multiplication runs first. They make twenty when you bracket the addition. So the same numbers can carry different values. Writing a bracket is how a problem says which amount it means. Substitute the numbers back in after bracketing. To substitute is to put the numbers back in. That is how you check you did not change the value.",
+        "So brackets are a tool for solving, not a rule to survive. You can start from a target value. Then ask which grouping produces it. Suppose three plus four times five must equal thirty-five. Then the addition must be bracketed. Only the bracketed form adds first. Working back from the target is the reasoning a bracket question needs. It is also the step most often skipped.",
       ],
     },
   ],
@@ -98,18 +98,18 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Two plus three times four, unbracketed: the multiplication is one amount of twelve.",
+      body: "Two plus three times four, with no brackets. The multiplication is one amount of twelve.",
       notation: "2 + 3 × 4 = 14",
       caption:
-        "The product is a single quantity, so the two is added once to twelve rather than to the three.",
+        "The product is a single amount. So the two is added once to twelve. It is not added to the three.",
     },
     {
       id: "r2",
       kind: "maths.expression",
-      body: "The same three numbers with the addition bracketed: five is now the single amount.",
+      body: "The same three numbers, with the addition in brackets. Five is now the single amount.",
       notation: "(2 + 3) × 4 = 20",
       caption:
-        "The bracket changes which quantity is a group, and the value changes with it. Neither form is wrong; they answer different questions.",
+        "The bracket changes which quantity is a group. The value changes with it. Neither form is wrong. They answer different questions.",
     },
     {
       id: "r3",
@@ -117,7 +117,7 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
       body: "Equal rank, read left to right: divide first, then multiply what is left.",
       notation: "12 ÷ 3 × 2 = 8",
       caption:
-        "Four is produced by the division, and the two multiplies that four. Reading the two as part of the divisor would give two instead.",
+        "Four comes from the division. The two multiplies that four. Reading the two as part of the divisor would give two.",
     },
   ],
 
@@ -127,19 +127,19 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
       prompt: "Work out 2 + 3 × 4.",
       steps: [
         {
-          move: "Find the multiplication first: 3 × 4 = 12, because it is one grouped amount.",
+          move: "Find the multiplication first: 3 × 4 = 12. It is one grouped amount.",
           why:
-            "Multiplication binds tighter than addition, so the product is a single quantity rather than two numbers to be handled in turn.",
+            "Multiplication binds tighter than addition. So the product is one quantity. It is not two numbers handled in turn.",
         },
         {
           move: "Add the 2 to that amount: 2 + 12 = 14.",
           why:
-            "Only one addition remains, and it applies to the whole product rather than to the three on its own.",
+            "Only one addition remains. It applies to the whole product. It does not apply to the three on its own.",
         },
         {
-          move: "Compare the other reading: (2 + 3) × 4 = 20, which is why a bracket has to be written when that value is meant. Unbracketed, the value is 14.",
+          move: "Try the other reading: (2 + 3) × 4 = 20. A bracket has to be written when that value is meant. Unbracketed, the value is 14.",
           why:
-            "Seeing both values shows that a bracket is a claim about grouping, not decoration added for tidiness.",
+            "Seeing both values shows what a bracket does. It is a claim about grouping. It is not decoration for tidiness.",
         },
       ],
       answer: "14",
@@ -149,19 +149,19 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
       prompt: "Work out 36 ÷ (2 + 4) × 3.",
       steps: [
         {
-          move: "Evaluate the bracket first: 2 + 4 = 6.",
+          move: "Work out the bracket first: 2 + 4 = 6.",
           why:
-            "The bracket states that the sum is a single amount, and it is that amount which gets divided.",
+            "The bracket says the sum is one amount. That amount is what gets divided.",
         },
         {
           move: "Divide: 36 ÷ 6 = 6.",
           why:
-            "Division and multiplication share a rank, so the division standing on the left runs before the multiplication on the right.",
+            "Division and multiplication share a rank. The division on the left runs before the multiplication on the right.",
         },
         {
-          move: "Multiply the result by 3: 6 × 3 = 18, and check by reversing: 18 ÷ 3 × 6 = 36.",
+          move: "Multiply the result by 3: 6 × 3 = 18. Check by reversing: 18 ÷ 3 × 6 = 36.",
           why:
-            "The reverse returns the starting number, which confirms both the rank order and the bracket together.",
+            "The reverse returns the starting number. That confirms the rank order and the bracket together.",
         },
       ],
       answer: "18",
@@ -171,19 +171,19 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
       prompt: "Work out 3 + 2³ × 2.",
       steps: [
         {
-          move: "Evaluate the power first: 2³ = 2 × 2 × 2 = 8.",
+          move: "Work out the power first: 2³ = 2 × 2 × 2 = 8.",
           why:
-            "A power is a compact multiplication, so it is one amount and outranks the multiplication and addition around it.",
+            "A power is a compact multiplication. So it is one amount, and it outranks the operations around it.",
         },
         {
           move: "Multiply the 8 by 2: 8 × 2 = 16.",
           why:
-            "Multiplication outranks addition, so the product is completed before the 3 is added.",
+            "Multiplication outranks addition. So finish the product before adding the 3.",
         },
         {
           move: "Add the 3 to the product: 3 + 16 = 19.",
           why:
-            "The 3 is outside the product, so it is added once to the whole amount, not to the base of the power.",
+            "The 3 is outside the product. It is added once to the whole amount, not to the base of the power.",
         },
       ],
       answer: "19",
@@ -195,9 +195,9 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
       id: "m1",
       belief: "Work left to right through any expression, so 2 + 3 × 4 = 20.",
       whyItFails:
-        "Left to right is only the tie-break between operations of the same rank. Multiplication outranks addition because the product is already a grouped amount of twelve, and the two is added to that amount once. Applying the tie-break too early adds the two to the three, which is a different expression from the one written.",
+        "Left to right settles a tie. It only applies to operations of the same rank. Multiplication outranks addition, because the product is already a group of twelve. The two is added to that once. Using the tie-break too early adds the two to the three. That is a different expression from the one written.",
       correction:
-        "Scan the expression for the highest rank present before doing anything: brackets, then powers, then multiplication and division. Only use left to right when two operations share that rank.",
+        "Scan the expression for the highest rank first. Brackets come first. Then powers. Then multiplication and division. Use left to right only when two operations share that rank.",
       contrast: {
         wrong: "2 + 3 × 4 = 20, adding first because the two is on the left",
         right: "2 + 3 × 4 = 14, because 3 × 4 is one amount of twelve",
@@ -207,9 +207,9 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
       id: "m2",
       belief: "Division outranks multiplication, so 12 ÷ 3 × 2 = 2.",
       whyItFails:
-        "Division and multiplication have the same rank; neither is stronger. Twelve divided by three is four, and multiplying that four by two gives eight. Reading the two as part of the divisor turns the expression into twelve divided by six, which is a different question with a different answer.",
+        "Division and multiplication share the same rank. Neither one is stronger. Twelve divided by three is four. Multiplying that four by two gives eight. Reading the two as part of the divisor makes the expression twelve divided by six. That is a different question, with a different answer.",
       correction:
-        "Treat multiplication and division as one rank and work along the expression from left to right within it. A division sign applies only to the number immediately after it, never to a following multiplication.",
+        "Treat multiplication and division as one rank. Within that rank, work from left to right. A division sign applies only to the number just after it. It never grabs a following multiplication.",
       contrast: {
         wrong: "12 ÷ 3 × 2 = 2, multiplying the divisor by two first",
         right: "12 ÷ 3 × 2 = 8, dividing first because the division is on the left",
@@ -331,10 +331,10 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
   ],
 
   summary: [
-    "An expression has one agreed reading, so everyone who evaluates it gets the same value.",
-    "Brackets come first, then powers, then multiplication and division, then addition and subtraction.",
-    "Multiplication and division share a rank, and so do addition and subtraction: within a rank, work left to right.",
-    "Brackets can be added to say which amount you mean, and working back from a target value shows where they belong.",
+    "An expression has one agreed reading. Everyone who works it out gets the same value.",
+    "Brackets come first. Then powers, also called indices. Then multiplication and division. Then addition and subtraction.",
+    "Multiplication and division share a rank. So do addition and subtraction. Within a rank, work left to right.",
+    "You can add brackets to say which amount you mean. Working back from a target shows where they belong.",
   ],
 
   accessibility: [

@@ -22,7 +22,7 @@ That is what makes percentages useful. Half of a small class and half of a big c
 
 Per cent means per hundred. A percentage is a fraction. Its denominator is always 100. Fifteen per cent is fifteen hundredths. So 15%, 0.15 and 15/100 are one value, not three numbers. The fixed denominator is the point. Every percentage counts hundredths. That lets you compare two shares from different wholes directly. A league table, a discount and a test score all need that.
 
-Read as a share, the odd-looking questions make sense. Twelve and a half per cent is possible. It equals one eighth, because hundredths can be grouped. A percentage above 100 means more than the whole. That is normal for a price rise. It is impossible for a share of a class. A percentage below one is a very small share, not a very small number. 0.5% of 400 is 2. 50% of 400 is 200.
+Read as a share, the odd-looking questions make sense. Twelve and a half per cent is possible. It equals one eighth, because hundredths can be grouped. A percentage of more than one hundred means more than the whole. That is normal for a price rise. It is impossible for a share of a class. A percentage below one is a very small share, not a very small number. 0.5% of 400 is 2. 50% of 400 is 200.
 
 ### A percentage of an amount is a multiplication
 

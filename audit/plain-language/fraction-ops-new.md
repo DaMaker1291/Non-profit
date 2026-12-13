@@ -5,7 +5,7 @@ Learner-facing prose, as the lesson page renders it. Layout, figures and check a
 ## What you will be able to do
 
 - Add and subtract fractions with different bottoms. Rewrite them to a common denominator first. Say why the tops cannot be added until the sizes match.
-- Multiply two proper fractions. A proper fraction has a top smaller than its bottom. Read the multiplication as of a quantity. Say why the answer is smaller than either fraction. Then say why a factor above one makes it larger.
+- Multiply two positive proper fractions. A proper fraction has a top smaller than its bottom. Read the multiplication as of a quantity. Say why the answer is smaller than either fraction. Then say why a factor above one makes it larger.
 - Divide by a fraction. Ask how many of the divisor fit. Use that to say why you flip the second fraction and multiply.
 - Change a mixed number to an improper fraction. A mixed number is a whole number and a fraction. An improper fraction has a top at least as big as its bottom. Change mixed numbers before you add, subtract, multiply or divide.
 

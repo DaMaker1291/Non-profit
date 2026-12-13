@@ -28,25 +28,25 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Place negative numbers on a number line and order a mixed set, explaining why a larger digit below zero means a smaller number.",
+        "Place negative numbers on a number line. Put a mixed set in order. Say why a bigger digit below zero makes a smaller number.",
       evidence:
         "The learner orders minus nine, minus four, zero and two correctly and says that minus nine is further left, so it is smaller even though nine is the larger digit.",
     },
     {
       statement:
-        "Subtract a negative number by treating it as undoing a move to the left, and justify the direction with a number line.",
+        "Subtract a negative number. Read it as undoing a move to the left. Show the direction on a number line.",
       evidence:
         "The learner works out 5 minus minus three as 8 and explains that removing a debt of three leaves them three better off, rather than subtracting the sizes to get 2.",
     },
     {
       statement:
-        "Decide the sign of a product or quotient before calculating, and check a division against its multiplication.",
+        "Decide the sign of a product or a quotient before you calculate. Check a division with its multiplication.",
       evidence:
         "The learner says minus two times minus three must be positive because the direction reverses twice, gives 6, and checks it with 6 divided by minus three equals minus two.",
     },
     {
       statement:
-        "Apply the same four operations to negative fractions, ordering them by position and using a common denominator before adding or subtracting.",
+        "Use the same four operations on negative fractions. Order them by position. Find a common denominator before you add or subtract.",
       evidence:
         "The learner works out minus two thirds plus one quarter as minus five twelfths, and minus three quarters divided by two fifths as minus fifteen eighths, deciding the sign before computing.",
     },
@@ -86,38 +86,38 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "An underground car park numbers its floors minus one, minus two and minus three. Nothing about minus two means 'take away two cars': it is a floor, two levels below the street. Once a negative is a position, every question about negatives becomes a question about where something sits and which way a move goes.",
+      "An underground car park numbers its floors minus one, minus two and minus three. Minus two does not mean you take away two cars. It is a floor, two levels below the street. A negative number is a position. Once you see that, every question about negatives is about place and movement.",
     why:
-      "The same reading covers a temperature below zero, a debt, a depth below sea level and a point under the x-axis. What changes between them is the direction that counts as below; what stays the same is that the sign says which side of zero a value is on, and the digits say how far from zero it reaches. Every rule in this lesson is derived from that one picture, which is why a learner who has forgotten the rules can rebuild them. Plan two sittings: the whole-number line, ordering, subtraction and sign rules first; the negative-fraction section second. The fraction section assumes common denominators and fraction multiplication, and the third and fourth opening questions check that ground before you reach it.",
+      "A temperature below zero and a debt use one picture. A depth under the sea does too. So does a point under the x-axis. The sign says which side of zero the value is on. The digits say how far from zero it reaches. Every rule in this lesson comes from that picture. A learner who forgets a rule can rebuild it. Plan two sittings. Do the whole-number line, ordering, subtraction and the sign rules first. Do the negative-fraction section second. That section needs common denominators and fraction multiplication. The third and fourth opening questions check that ground first.",
   },
 
   explanation: [
     {
       heading: "Below zero is still a position",
       paragraphs: [
-        "A negative number is a position on the number line, not a minus sign attached to an amount. Temperatures below zero, floors below ground, depths under water and debts are all measured in one direction: downward, leftward, below the line where zero sits. Two is two steps to the right of zero and minus two is two steps to the left, so the two numbers are equally far from zero and sit on opposite sides of it.",
-        "Distance from zero and position matter separately, which is why ordering negatives surprises people. Seven is bigger than two, but minus seven is further left than minus two, so minus seven is the smaller number. The digits tell you how far from zero a value sits; the sign tells you which side. Reading left to right along the line always gives the order from smallest to largest, so minus seven comes before minus two.",
+        "A negative number is a position on the number line. It is not a minus sign stuck to an amount. Temperatures below zero, floors below ground, depths under water and debts all go one way. That way is down, or left, or below the line where zero sits. Two is two steps to the right of zero. Minus two is two steps to the left. Both are two steps from zero, on opposite sides.",
+        "Distance from zero and position are two different things. That is why ordering negatives surprises people. Seven is bigger than two. But minus seven is further left than minus two. So minus seven is the smaller number. The digits say how far from zero the value sits. The sign says which side. Reading left to right gives smallest to largest. So minus seven comes before minus two.",
       ],
     },
     {
       heading: "Adding moves right, subtracting moves left",
       paragraphs: [
-        "Adding moves you along the line, subtracting moves you the opposite way, and the sign of the number says which direction the move has. Adding four moves right four; adding minus four moves left four. Subtraction undoes a move: subtracting three moves left three, and subtracting minus three undoes a leftward move, which sends you right three. The operation names the move and the sign names the direction.",
-        "That is why five minus minus three is eight rather than two. A debt of three cancelled is three you no longer owe, so your position improves by three and the total rises from five to eight. Read as a journey, starting at five and removing a move of three to the left lands you at eight. Checking the answer against the line catches the common slip of subtracting the sizes instead of the signed values.",
+        "Adding moves you along the line. Subtracting moves you the other way. The sign of the number says which way the move goes. Adding four moves right four steps. Adding minus four moves left four steps. Subtracting three moves left three. Subtracting minus three undoes a move to the left. So it sends you right three. The operation names the move. The sign names the direction.",
+        "So five minus minus three is eight, not two. A debt of three is cancelled. You no longer owe three, so you are three better off. Your position rises from five to eight. Read it as a journey. Start at five. Remove a move of three to the left. You land at eight. Check the answer on the line. That catches the common slip of subtracting the sizes.",
       ],
     },
     {
-      heading: "Two negatives multiply to a positive, and the pattern proves it",
+      heading: "Two negatives give a positive",
       paragraphs: [
-        "Multiplying by a negative number reverses direction, and multiplying by two negatives reverses it twice, which returns you to where you started. Multiplying six by minus one gives minus six; applying minus one again gives six back. That is the whole reason two negatives give a positive: each negative factor flips the sign, and two flips cancel. Division follows the same rule, because a division asks which number multiplied by the divisor gives the result.",
-        "A pattern makes the rule visible without appealing to it. Fix the second factor at minus three: three times minus three is minus nine, two times minus three is minus six, one times minus three is minus three, and zero times minus three is zero. Each time the first factor falls by one, the product rises by three. Continuing the pattern gives minus one times minus three as three, and minus two times minus three as six. The same continuation works for any fixed negative factor, which is why the sign rule is not a special case.",
+        "Multiplying by a negative number reverses direction. Two negatives reverse it twice. That brings you back to where you started. Six times minus one is minus six. Apply minus one again and you get six. That is why two negatives give a positive. Each negative factor flips the sign. Two flips cancel. Division follows the same rule. A division asks what number times the divisor gives the result.",
+        "A pattern shows the rule without stating it. Hold the second factor at minus three. Three times minus three is minus nine. Two times minus three is minus six. One times minus three is minus three. Zero times minus three is zero. Each time the first factor falls by one, the product rises by three. Continue the pattern. Minus one times minus three is three. Minus two times minus three is six. The same steps work for any fixed negative factor. So the sign rule is not a special case.",
       ],
     },
     {
       heading: "A fraction can sit below zero too",
       paragraphs: [
-        "A fraction is a number, so it has a position on the same line. Minus two thirds is two thirds of a step to the left of zero; minus three quarters is three quarters of a step to the left. To order them, give them a common denominator: minus two thirds is minus eight twelfths, and minus three quarters is minus nine twelfths. Since minus nine twelfths is further left, minus three quarters is the smaller number. The negative sign does not change how fractions compare; it changes which side of zero they are on.",
-        "The four operations use the same sign rules, with the fraction arithmetic you already know. Add or subtract only after the denominators match: minus two thirds plus one quarter is minus eight twelfths plus three twelfths, which is minus five twelfths. The negative term is larger in size, so the answer stays negative. For multiplication and division, decide the sign first and then work with the sizes: minus two thirds times minus one half is positive one third, and minus three quarters divided by two fifths is minus three quarters times five halves, which is minus fifteen eighths. A negative fraction is not a different kind of number; it is the same arithmetic with a direction.",
+        "A fraction is a number, so it has a place on the same line. Minus two thirds is two thirds of a step to the left of zero. Minus three quarters is three quarters of a step to the left. To order them, use a common denominator. Minus two thirds is minus eight twelfths. Minus three quarters is minus nine twelfths. Minus nine twelfths is further left. So minus three quarters is the smaller number. The sign does not change how fractions compare. It changes which side of zero they are on.",
+        "The four operations use the same sign rules, with fraction arithmetic you already know. Add or subtract only after the denominators match. Minus two thirds plus one quarter is minus eight twelfths plus three twelfths. That is minus five twelfths. The negative term is bigger in size, so the answer stays negative. For multiplication and division, decide the sign first. Then work with the sizes. Minus two thirds times minus one half is positive one third. Minus three quarters divided by two fifths is minus three quarters times five halves. That is minus fifteen eighths. A negative fraction is not a new kind of number. It is the same arithmetic with a direction.",
       ],
     },
   ],
@@ -127,10 +127,10 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "Start at five. Subtracting minus three removes a move of three to the left, so the journey continues three to the right and ends at eight.",
+        "Start at five. Minus three is a move of three to the left. Subtracting it removes that move. So you go three to the right instead. You end at eight.",
       notation: "5 − (−3) = 8",
       caption:
-        "The arrow turns around rather than shortening: removing a leftward move sends the position right, which is why the answer grows.",
+        "The arrow turns around. It does not get shorter. Remove a move to the left and the position goes right. That is why the answer grows.",
       figure: {
         spec: {
           kind: "number-line",
@@ -150,42 +150,42 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
           jump: { from: 5, to: 8, label: "+3" },
         },
         caption:
-          "The arrow shows the result of 5 − (−3): three places to the right of 5, landing on 8. Subtracting a negative gives the same answer as adding its size, and the ticks make that direction visible, so the rule is a move along the line rather than a sign to memorise.",
+          "The arrow shows the result of 5 − (−3). Three places to the right of 5 land on 8. Subtracting a negative gives the same answer as adding its size. The ticks show that direction. So the rule is a move along the line. It is not a sign to memorise.",
       },
     },
     {
       id: "r2",
       kind: "maths.number-line",
       body:
-        "Four values on one line: minus nine, minus four, zero and two, read from left to right.",
+        "Four values on one line: minus nine, minus four, zero and two. Read them from left to right.",
       notation: "−9 < −4 < 0 < 2",
       caption:
-        "Left to right is smallest to largest. Minus nine is furthest left, so it is the smallest, even though nine is the largest digit on the line.",
+        "Left to right is smallest to largest. Minus nine is furthest left, so it is the smallest. Yet nine is the largest digit on the line.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The sign of a product is decided before the arithmetic: each negative factor flips the sign once, and the size is the product of the two sizes.",
+        "Decide the sign of a product before you multiply. Each negative factor flips the sign once. The size is the product of the two sizes.",
       notation: "(−2) × (−3) = 6",
       caption:
-        "Two flips restore the positive sign; the size, six, comes from multiplying the two sizes and is unaffected by the signs.",
+        "Two flips bring back the positive sign. The size is six. It comes from multiplying the two sizes. The signs do not change the size.",
     },
     {
       id: "r4",
       kind: "maths.expression",
-      body: "The same denominators turn a comparison of fractions into a comparison of positions.",
+      body: "A common denominator turns a comparison of fractions into a comparison of positions.",
       notation: "−2/3 = −8/12   −3/4 = −9/12   so −3/4 < −2/3",
       caption:
-        "Both values are left of zero; minus nine twelfths is further left than minus eight twelfths, so it is the smaller number.",
+        "Both values are left of zero. Minus nine twelfths is further left than minus eight twelfths. So it is the smaller number.",
     },
     {
       id: "r5",
       kind: "maths.expression",
-      body: "The sign is decided first; the sizes are multiplied or divided second.",
+      body: "Decide the sign first. Multiply or divide the sizes second.",
       notation: "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
       caption:
-        "One negative value makes the quotient negative. Dividing by two fifths is the same as multiplying by five halves, so the size is fifteen eighths.",
+        "One negative value makes the quotient negative. Dividing by two fifths is the same as multiplying by five halves. So the size is fifteen eighths.",
     },
   ],
 
@@ -195,19 +195,19 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       prompt: "Work out 5 − (−3).",
       steps: [
         {
-          move: "Read the calculation as starting at 5 and undoing a move of 3 to the left.",
+          move: "Start at 5. You undo a move of 3 to the left.",
           why:
-            "Subtracting a negative undoes a leftward move, so the journey reverses direction rather than continuing it.",
+            "Subtracting a negative undoes a move to the left. The journey turns around. It does not carry on.",
         },
         {
-          move: "Undoing three left is three right, so move from 5 to 8.",
+          move: "Undoing three left means three right. Move from 5 to 8.",
           why:
-            "The size of the move is unchanged and only its direction reverses, which is exactly what the double sign does.",
+            "The size of the move does not change. Only its direction reverses. That is what the double sign does.",
         },
         {
-          move: "State the answer as 8, then check it by adding: 8 + (−3) = 5.",
+          move: "Write the answer as 8. Then check it by adding: 8 + (−3) = 5.",
           why:
-            "Adding the negative back returns the starting value, which confirms the direction was reversed correctly rather than ignored.",
+            "Adding the negative back returns the start value. That shows you reversed the direction.",
         },
       ],
       answer: "8",
@@ -218,20 +218,20 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       steps: [
         {
           move:
-            "Fix the second factor at minus three and write the products as the first factor falls: 3 × (−3) = −9, 2 × (−3) = −6, 1 × (−3) = −3, 0 × (−3) = 0.",
+            "Hold the second factor at minus three. Lower the first factor one step at a time. 3 × (−3) = −9. 2 × (−3) = −6. 1 × (−3) = −3. 0 × (−3) = 0.",
           why:
-            "Each line is one fewer copy of the same negative amount, so the pattern is forced by the arithmetic rather than chosen. Keeping the second factor fixed is what makes the final line answer the product asked for.",
+            "Each line is one fewer copy of the same negative amount. The arithmetic forces the pattern. Keeping the second factor fixed makes the last line the product you need.",
         },
         {
-          move: "Notice that the product rises by 3 every time the first factor falls by 1.",
+          move: "The product rises by 3 each time the first factor falls by 1.",
           why:
-            "The step size is the size of the second factor, because one fewer copy removes exactly that amount from a negative total.",
+            "The step size is the size of the second factor. One fewer copy removes that amount from a negative total.",
         },
         {
           move:
-            "Continue two lines: (−1) × (−3) = 3, then (−2) × (−3) = 6. Check with 6 ÷ (−3) = −2.",
+            "Continue two more lines. (−1) × (−3) = 3. Then (−2) × (−3) = 6. Check it with 6 ÷ (−3) = −2.",
           why:
-            "The product now follows from the same rule on two consecutive lines, not from a jump to a different second factor. The division returns the first factor and confirms the sign: a positive divided by a negative is negative.",
+            "The product now follows the same rule on two lines in a row. You did not switch to another second factor. The division returns the first factor and confirms the sign. A positive divided by a negative is negative.",
         },
       ],
       answer: "6",
@@ -241,19 +241,19 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       prompt: "Work out −2/3 + 1/4.",
       steps: [
         {
-          move: "Write both fractions over the common denominator 12: −2/3 = −8/12 and 1/4 = 3/12.",
+          move: "Write both fractions over the common denominator 12. −2/3 = −8/12 and 1/4 = 3/12.",
           why:
-            "Twelfths are a common unit, so the numerators can then be added. The value of each fraction is unchanged because its numerator and denominator were multiplied by the same number.",
+            "Twelfths are a common unit. Now you can add the numerators. Each fraction keeps its value. You multiplied the top and the bottom by the same number.",
         },
         {
-          move: "Add the signed numerators: −8 + 3 = −5, so the sum is −5/12.",
+          move: "Add the signed numerators. −8 + 3 = −5. So the sum is −5/12.",
           why:
-            "The negative term is larger in size, so the result is still negative. Adding three twelfths to minus eight twelfths moves right, but not far enough to reach zero.",
+            "The negative term is bigger in size, so the result stays negative. Adding three twelfths to minus eight twelfths moves right. It does not reach zero.",
         },
         {
-          move: "Check on the line: −2/3 is about −0.67; adding 0.25 moves right to about −0.42, which is −5/12.",
+          move: "Check on the line. −2/3 is about −0.67. Add 0.25 and you move right to about −0.42. That is −5/12.",
           why:
-            "The answer must lie between −2/3 and 0 because only a positive quarter was added. Minus five twelfths is about −0.42, which fits that interval.",
+            "The answer must lie between −2/3 and 0. You only added a positive quarter. Minus five twelfths is about −0.42, which fits.",
         },
       ],
       answer: "−5/12",
@@ -263,19 +263,19 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       prompt: "Work out −3/4 ÷ 2/5.",
       steps: [
         {
-          move: "Decide the sign first: there is one negative value, so the quotient is negative.",
+          move: "Decide the sign first. There is one negative value, so the quotient is negative.",
           why:
-            "Division follows the same sign rule as multiplication: one negative factor flips the sign once.",
+            "Division follows the same sign rule as multiplication. One negative factor flips the sign once.",
         },
         {
-          move: "Replace division by 2/5 with multiplication by its reciprocal, 5/2: 3/4 × 5/2.",
+          move: "Replace division by 2/5 with multiplication by its reciprocal. The reciprocal is 5/2. So work out 3/4 × 5/2.",
           why:
-            "Dividing by a fraction asks how many of that fraction fit. Multiplying by the reciprocal gives the same count: three quarters divided by two fifths is three quarters times five halves.",
+            "Dividing by a fraction asks how many of it fit. Multiplying by the reciprocal gives the same count. Three quarters divided by two fifths is three quarters times five halves.",
         },
         {
-          move: "Multiply the sizes: 3 × 5 = 15 and 4 × 2 = 8, so the size is 15/8; apply the sign to get −15/8, or −1 7/8.",
+          move: "Multiply the sizes. 3 × 5 = 15 and 4 × 2 = 8. So the size is 15/8. Apply the sign and you get −15/8, or −1 7/8.",
           why:
-            "The answer is larger in size than three quarters because dividing by a number below one increases the count. Check it: −15/8 × 2/5 = −30/40 = −3/4.",
+            "The answer is bigger in size than three quarters. Dividing by a number below one raises the count. Check it: −15/8 × 2/5 = −30/40 = −3/4.",
         },
       ],
       answer: "−15/8 (or −1 7/8)",
@@ -285,19 +285,19 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       prompt: "Which is smaller, −3/4 or −2/3?",
       steps: [
         {
-          move: "Write both fractions with denominator 12: −3/4 = −9/12 and −2/3 = −8/12.",
+          move: "Write both fractions with denominator 12. −3/4 = −9/12 and −2/3 = −8/12.",
           why:
-            "A common denominator makes the pieces the same size, so the numerators become counts of the same unit and can be compared directly.",
+            "A common denominator makes every piece the same size. The numerators are then counts of one unit. You can compare them directly.",
         },
         {
-          move: "Compare the positions: −9/12 is one twelfth further left than −8/12.",
+          move: "Compare the positions. −9/12 is one twelfth further left than −8/12.",
           why:
-            "On the number line, further left means smaller. The negative signs do not reverse that reading; they place both values on the left of zero.",
+            "On the number line, further left means smaller. The negative signs do not reverse that. They put both values left of zero.",
         },
         {
-          move: "Conclude that −3/4 is smaller, and check with decimals: −0.75 is less than −0.666... .",
+          move: "So −3/4 is smaller. Check with decimals: −0.75 is less than −0.666... .",
           why:
-            "The decimal check agrees with the common-denominator comparison, so the conclusion does not depend on the fraction notation alone.",
+            "The decimal check agrees with the fraction comparison. The conclusion does not rest on one notation.",
         },
       ],
       answer: "−3/4",
@@ -309,9 +309,9 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       id: "m1",
       belief: "Minus seven is bigger than minus two, because seven is bigger than two.",
       whyItFails:
-        "Order on the number line is position, not distance. Minus seven sits further left than minus two, and further left is smaller, so comparing the digits gives the opposite answer. A temperature of minus seven is colder than minus two, which is the ordering a learner can check against something real.",
+        "Order on the number line is about position, not distance. Minus seven sits further left than minus two. Further left is smaller. So comparing the digits gives the opposite answer. A temperature of minus seven is colder than minus two. You can check that.",
       correction:
-        "Compare positions rather than digits: locate both numbers on the line and read left to right. When the signs differ, the negative is always the smaller; when both are negative, the larger digits make the smaller number.",
+        "Compare positions, not digits. Put both numbers on the line and read left to right. When the signs differ, the negative is always the smaller. When both are negative, bigger digits make a smaller number.",
       contrast: {
         wrong: "−7 > −2, because 7 is greater than 2",
         right: "−7 < −2, because −7 is further left and seven degrees colder",
@@ -321,9 +321,9 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       id: "m2",
       belief: "5 − (−3) = 2, because subtracting always makes a number smaller.",
       whyItFails:
-        "The rule that subtraction reduces applies to subtracting a positive amount. Subtracting a negative removes a debt, so the total rises by the size of that debt. Cancelling three of debt leaves the borrower three better off, so the position moves up to 8 rather than down to 2.",
+        "Subtraction makes a number smaller only when you subtract a positive amount. Subtracting a negative removes a debt. So the total rises by the size of that debt. Cancel three of debt and the borrower is three better off. The position moves up to 8, not down to 2.",
       correction:
-        "Rewrite every subtraction of a negative as an addition of its opposite before calculating, so 5 − (−3) becomes 5 + 3. The direction is then unambiguous and the number line agrees with the answer.",
+        "Rewrite every subtraction of a negative as an addition. 5 − (−3) becomes 5 + 3. Then the direction is clear. The number line agrees with the answer.",
       contrast: {
         wrong: "5 − (−3) = 2, because subtracting makes it smaller",
         right: "5 − (−3) = 8, because removing a debt of 3 leaves 3 more than before",
@@ -333,9 +333,9 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       id: "m3",
       belief: "−2/3 + 1/4 = −1/7, because you add the tops and the bottoms.",
       whyItFails:
-        "The denominators name the size of the pieces, and thirds and quarters are different sizes. Adding them as though they were counts of the same piece produces a denominator that is not a common unit, so the answer does not describe any real amount. The fractions must first be rewritten over 12: −8/12 + 3/12 = −5/12.",
+        "The denominators name the size of the pieces. Thirds and quarters are different sizes. Adding them as if they were counts of one piece is wrong. The bottom you get is not a common unit. That answer describes no real amount. Rewrite both over 12 first. −8/12 + 3/12 = −5/12.",
       correction:
-        "Find a common denominator first, then add only the numerators. The sign of each numerator travels with it, so the negative term contributes −8 twelfths rather than +8 twelfths.",
+        "Find a common denominator first. Then add only the numerators. The sign travels with each numerator. So the negative term adds −8 twelfths, not +8 twelfths.",
       contrast: {
         wrong: "−2/3 + 1/4 = −1/7",
         right: "−2/3 + 1/4 = −5/12",
@@ -343,11 +343,11 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
     },
     {
       id: "m4",
-      belief: "−3/4 ÷ 2/5 = −3/4 × 2/5, because division by a fraction just means multiplying the fractions.",
+      belief: "−3/4 ÷ 2/5 = −3/4 × 2/5, because dividing by a fraction just means multiplying.",
       whyItFails:
-        "Division by two fifths asks how many two-fifths fit into minus three quarters, which is larger than multiplying by two fifths. The reciprocal is five halves, not two fifths. Multiplying by the same fraction would make the result smaller and would reverse the operation.",
+        "Division by two fifths asks how many two-fifths fit into minus three quarters. That result is bigger than multiplying by two fifths. The reciprocal is five halves, not two fifths. Multiplying by the same fraction makes the answer smaller. It also reverses the operation.",
       correction:
-        "Keep the first fraction, change division to multiplication, and invert the second: −3/4 × 5/2 = −15/8. Decide the sign first, then multiply the sizes.",
+        "Keep the first fraction. Change division to multiplication. Flip the second fraction. −3/4 × 5/2 = −15/8. Decide the sign first, then multiply the sizes.",
       contrast: {
         wrong: "−3/4 ÷ 2/5 = −6/20",
         right: "−3/4 ÷ 2/5 = −15/8",
@@ -640,12 +640,12 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
   ],
 
   summary: [
-    "A negative number is a position to the left of zero; the sign says which side and the digits say how far.",
-    "Left to right on the line is smallest to largest, so minus seven is smaller than minus two.",
-    "Subtracting a negative undoes a leftward move, which is why 5 − (−3) = 8.",
-    "Each negative factor flips the sign once, so two negatives give a positive product.",
-    "Negative fractions follow the same rules: order by position after a common denominator, and decide the sign before multiplying or dividing.",
-    "To divide by a fraction, multiply by its reciprocal; the sign of the result is decided separately from its size.",
+    "A negative number is a position left of zero. The sign says which side. The digits say how far.",
+    "Left to right on the line is smallest to largest. So minus seven is smaller than minus two.",
+    "Subtracting a negative undoes a move to the left. That is why 5 − (−3) = 8.",
+    "Each negative factor flips the sign once. So two negatives give a positive product.",
+    "Negative fractions follow the same rules. Order them by position after a common denominator. Decide the sign before you multiply or divide.",
+    "To divide by a fraction, multiply by its reciprocal. The sign is decided separately from the size.",
   ],
 
   accessibility: [

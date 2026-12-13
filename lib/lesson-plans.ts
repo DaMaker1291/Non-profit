@@ -615,7 +615,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Coordinates, gradients and inequalities all stand on this: a point below the axis, a line falling to the right, or any inequality you multiply by −1. Negative fractions carry the same reading into ratio, probability and algebraic fractions.",
+      "Coordinates, gradients and inequalities stand on this. A point below the axis. A line falling to the right. Any inequality you multiply by −1. Negative fractions carry the same reading into ratio, probability and algebraic fractions.",
     review: "unreviewed",
     // THE ADVANCED ROUTE. A learner whose evidence shows mastery of the moves is
     // handed the same picture as an ALGEBRA (numbers are positions, operations are
@@ -690,7 +690,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       "Multiplying by 10 moves the digits one column left; the decimal point stays put.",
     ],
     usedFor:
-      "Column addition and subtraction, long multiplication and division, decimals, rounding and standard form all read the columns this way.",
+      "Column addition and subtraction read the columns this way. So do long multiplication and division. So do decimals, rounding and standard form.",
     review: "unreviewed",
     video: {
       url: "https://www.youtube.com/watch?v=wx2gI8iwMCA",
@@ -745,7 +745,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       "The second row of a long multiplication is TENS, so it is shifted; estimate to check.",
     ],
     usedFor:
-      "Division, fractions, ratio and proportion, area, algebra (3x means 3 times x) and every formula that multiplies a rate by a time.",
+      "Division and fractions use it. So do ratio and proportion, and area. So does algebra, where 3x means 3 times x. So does every formula that multiplies a rate by a time.",
     review: "unreviewed",
     // THE ARRAY IS THE IDEA. Four rows of three is the picture the intuition
     // opens with, and the same rectangle on its side is why 4 × 3 = 3 × 4 — a
@@ -789,7 +789,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Every formula you meet later — substituting into 3x² + 2, evaluating a physics equation, simplifying an expression — is this order applied to letters instead of numbers.",
+      "Every formula you meet later uses this order. That includes substituting into 3x² + 2. It includes evaluating a physics equation. It includes simplifying an expression. Letters replace the numbers, and the order stays the same.",
     review: "unreviewed",
     video: {
       url: "https://www.youtube.com/watch?v=eoYThjIAhOc",

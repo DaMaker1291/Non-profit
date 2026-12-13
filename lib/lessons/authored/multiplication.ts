@@ -22,17 +22,17 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Multiply a two-digit number by a one-digit number, splitting it by place value.",
+        "Multiply a two-digit number by a one-digit number. Split it by place value.",
       evidence:
         "The learner works out 23 multiplied by 4 as 92 by doing 20 fours and 3 fours separately, rather than counting on four twenty-three times.",
     },
     {
-      statement: "Multiply two two-digit numbers using partial products, placing the second product one column left.",
+      statement: "Multiply two two-digit numbers. Start the second partial product one column left.",
       evidence:
         "The learner works out 23 multiplied by 14 as 322 and explains why the second partial product is 230 rather than 23.",
     },
     {
-      statement: "Say when multiplication makes a number smaller, and predict the size of a product before computing it.",
+      statement: "Say when multiplication makes a number smaller. Predict the size of a product before you work it out.",
       evidence:
         "The learner says that multiplying by a number below one takes a part of the amount, so 0.5 multiplied by 0.5 is 0.25 rather than 2.5.",
     },
@@ -72,31 +72,31 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A hall has fourteen rows of twenty-three chairs. Nobody counts the chairs one at a time. The seating is a rectangle, and a rectangle can be cut into pieces that are easy to count: ten rows of twenty-three, and four rows of twenty-three.",
+      "A hall has fourteen rows of twenty-three chairs. Nobody counts every chair. The seats make a rectangle. You can cut the rectangle into pieces that are easy to count. Ten rows of twenty-three, and four rows of twenty-three.",
     why:
-      "Multiplication combines equal groups, and its written methods are ways of cutting a rectangle into pieces whose sizes you already know. That is why place value matters here: a product can be split into a tens part and a ones part, and the parts added back. Seeing the structure also explains the rule that multiplying does not always make a number bigger. The lesson assumes two earlier skills: the times tables and column addition. The third opening check probes them and names a route back if either is missing.",
+      "Multiplication joins equal groups. The written methods cut a rectangle into pieces you already know. That is why place value matters here. You can split the answer into a tens part and a ones part. Then you add the parts back. This also explains why multiplying can make a number smaller. The lesson needs two earlier skills: the times tables, and adding in columns. The third opening question tests them. If either is missing, it names a way back.",
   },
 
   explanation: [
     {
-      heading: "Multiplication counts equal groups, not different ones",
+      heading: "Multiplication joins equal groups",
       paragraphs: [
-        "Four groups of three is twelve because the groups are the same size: three, and again three, and again, and again. Four plus three would be seven, and the difference between the two operations is the whole point. Multiplication is only defined when the groups are equal, which is why a rectangle is its natural picture: equal rows, each of the same length.",
-        "That structure is what makes the times tables worth knowing by heart. Recognising that twenty-four is four sixes lets a learner factorise, simplify a fraction and estimate without recalculating, because the fact is stored as a relationship rather than as a sequence of additions. Fluency here is not speed for its own sake: it frees attention for the method that follows.",
+        "Four groups of three make twelve. The groups are all the same size. Three, and again three, and again, and again. Four plus three would be seven. Multiplication is different. It only works when the groups are equal. A rectangle is its natural picture. It has equal rows, and every row is the same length. The answer to a multiplication is called the product.",
+        "This is why the times tables are worth knowing. You know that twenty-four is four sixes. That fact lets you factorise, simplify a fraction and estimate. You do not recalculate every time. You remember a relationship. Knowing the facts by heart gives your attention to the method that follows.",
       ],
     },
     {
-      heading: "Splitting by place value turns a hard product into two easy ones",
+      heading: "Split by place value",
       paragraphs: [
-        "Twenty-three multiplied by four is hard only because twenty-three is not a single fact. But twenty-three is twenty and three, and four groups of twenty-three is four groups of twenty plus four groups of three: eighty and twelve, which is ninety-two. The split is legal because the two parts together are the whole amount, and each part is multiplied by the same four.",
-        "The written method does exactly this and records it. When the product of the ones is more than nine, the tens of that product carry into the tens column, just as they do in addition, because they are tens and belong there. The carry is not a rule about small numbers written above the line; it is the same exchange of ten ones for one ten.",
+        "Twenty-three times four looks hard. Twenty-three is not one fact you know. But twenty-three is twenty and three. Four groups of twenty-three is four groups of twenty, plus four groups of three. That is eighty and twelve. The answer is ninety-two. The split is fair, because the two parts are the whole number. Both parts get the same multiplier. The multiplier is the number you multiply by.",
+        "The written method does the same thing. It writes each step down. Sometimes the ones product is more than nine. Then its tens carry into the tens column. This is the same as adding. Ten ones become one ten. The carry is not a rule about small numbers. It is that exchange.",
       ],
     },
     {
-      heading: "The second partial product starts a column to the left",
+      heading: "The second partial product moves one column left",
       paragraphs: [
-        "Twenty-three multiplied by fourteen cuts the rectangle into ten rows of twenty-three and four rows of twenty-three. Ten rows of twenty-three is two hundred and thirty, not twenty-three: multiplying by the 1 in the tens column means multiplying by ten, and multiplying by ten moves every digit one column left. Writing 23 in the second row without that shift is the most common error in the method.",
-        "The same reasoning explains a product smaller than its factors. Multiplying by a number below one takes a part of the amount, so a half of a half is a quarter. The written method still works, because the digits multiply as whole numbers and the point is placed afterwards by counting decimal places. What changes is the size, and predicting it is how you catch a point in the wrong place.",
+        "Twenty-three times fourteen cuts the rectangle in two. There are ten rows of twenty-three, and four rows of twenty-three. Ten rows of twenty-three is two hundred and thirty. It is not twenty-three. The two pieces of the answer are called partial products. Two hundred and thirty is one of them. The 1 in fourteen is worth ten. Multiplying by ten moves every digit one column left. Writing 23 without that shift is the most common error here.",
+        "The same idea explains a smaller product. A number below one gives you part of the amount. Half of a half makes a quarter. The written method still works. The digits multiply as whole numbers. Then you place the point by counting decimal places. The size changes, so predict the size. That prediction catches a point in the wrong place.",
       ],
     },
   ],
@@ -105,28 +105,28 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "A two-digit product split by place value, with the carry recorded.",
+      body: "A two-digit product split by place value. The carry is written down.",
       notation: "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
       caption:
-        "The rectangle is cut into twenty fours and three fours. The twelve from the ones carries one ten into the tens column.",
+        "The rectangle splits into twenty fours and three fours. The twelve from the ones makes one ten. That ten goes into the tens column.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A rectangle fourteen wide and twenty-three high, cut into four blocks by the tens and ones of each number.",
+        "A rectangle fourteen wide and twenty-three high. The tens and ones of each number cut it into four blocks.",
       notation: "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
       caption:
-        "Four blocks, four partial products. The 200 block is what the shifted row of the written method represents.",
+        "Four blocks, four partial products. The 200 block is the one the shifted row stands for.",
     },
     {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Four jumps of twenty-three, grouped as four jumps of twenty and four jumps of three.",
+        "Four jumps of twenty-three. Group them as four jumps of twenty and four jumps of three.",
       notation: "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
       caption:
-        "The grouped jumps are not four jumps of 23 drawn to scale; they are the same four groups split by place value. Four twenties reach eighty, four threes add twelve, and the two parts rejoin at ninety-two.",
+        "The jumps are not four jumps of 23 drawn to scale. They are the same four groups, split by place value. Four twenties reach eighty. Four threes add twelve. The parts rejoin at ninety-two.",
     },
   ],
 
@@ -136,19 +136,19 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
       prompt: "Work out 23 multiplied by 4.",
       steps: [
         {
-          move: "Split 23 into 20 and 3 before multiplying anything.",
+          move: "Split 23 into 20 and 3 before you multiply.",
           why:
-            "Twenty-three is not one of the facts you know by heart, but twenty and three are. Splitting by place value turns one unfamiliar product into two familiar ones.",
+            "Twenty-three is not a fact you know by heart. Twenty and three are. The split turns one hard product into two easy ones.",
         },
         {
-          move: "Multiply each part by 4: 20 fours make 80, and 3 fours make 12.",
+          move: "Multiply each part by 4. Twenty fours make 80. Three fours make 12.",
           why:
-            "The same multiplier applies to both parts because together they are the whole amount. Multiplying only one part would give a product of part of the number.",
+            "Both parts get the same 4. Together they are the whole number. Multiplying one part only would answer a different question.",
         },
         {
-          move: "Add the parts to get 92, carrying the ten from the 12 into the tens column.",
+          move: "Add the parts: 92. Carry the ten from the 12 into the tens column.",
           why:
-            "Eighty and twelve are ninety-two, and the ten inside the twelve is why the written method records a carry rather than writing twelve in the ones column.",
+            "Eighty and twelve make ninety-two. The ten inside the twelve is why the method records a carry. It does not write twelve in the ones column.",
         },
       ],
       answer: "92",
@@ -158,19 +158,19 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
       prompt: "Work out 23 multiplied by 14.",
       steps: [
         {
-          move: "Split 14 into 10 and 4, and multiply 23 by each part separately.",
+          move: "Split 14 into 10 and 4. Multiply 23 by each part.",
           why:
-            "Fourteen rows of twenty-three is ten rows plus four rows. Cutting the rectangle at the tens boundary keeps each product small enough to be certain of.",
+            "Fourteen rows of twenty-three is ten rows plus four rows. The split keeps each product small enough to be sure of.",
         },
         {
-          move: "Four rows give 92, and ten rows give 230, because multiplying by ten shifts every digit one column left.",
+          move: "Four rows give 92. Ten rows give 230. Multiplying by ten moves every digit one column left.",
           why:
-            "The 1 in 14 sits in the tens column, so it multiplies by ten rather than by one. That shift is the whole reason the second row of the written method starts a column to the left.",
+            "The 1 in 14 is in the tens column. It multiplies by ten, not by one. That shift is why the second row starts one column left.",
         },
         {
-          move: "Add the two partial products: 230 plus 92 makes 322.",
+          move: "Add both partial products. 230 plus 92 is 322.",
           why:
-            "The parts are the two pieces of the same rectangle, so their total is the total number of chairs. Writing 23 instead of 230 for the second row would lose two hundred from the answer.",
+            "The two parts are the two pieces of one rectangle. Their total is the chair count. Writing 23 instead of 230 loses two hundred.",
         },
       ],
       answer: "322",
@@ -180,11 +180,11 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "In the written method, the second partial product is just the ones product written again on the next line.",
+      belief: "The second line of the written method is the ones product written again.",
       whyItFails:
-        "The second row is multiplied by the tens digit, so every digit in it is ten times larger. Twenty-three multiplied by the 1 in fourteen is two hundred and thirty, not twenty-three. Omitting the shift loses two hundred and makes 23 times 14 come out as 115, which is about a third of the true product.",
+        "The second row is multiplied by the tens digit. So every digit in it is ten times larger. Twenty-three times the 1 in fourteen is two hundred and thirty. It is not twenty-three. Leaving out the shift loses two hundred. Then 23 times 14 gives 115, about a third of the true answer.",
       correction:
-        "Write a zero in the ones column of the second row, or start it one column to the left, and say aloud that the row is counting tens. The placement is the arithmetic, not a layout preference.",
+        "Write a zero in the ones column of the second row. Or start it one column left. Say out loud that the row counts tens. The placement is the maths. It is not a layout choice.",
       contrast: {
         wrong: "23 × 14 = 23 + 92 = 115",
         right: "23 × 14 = 230 + 92 = 322",
@@ -192,11 +192,11 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "Multiplying always makes a number bigger, so a product must exceed both factors.",
+      belief: "Multiplying always makes a number bigger. So a product must be bigger than both factors.",
       whyItFails:
-        "Multiplication grows an amount only when the multiplier is greater than one. Half of a half is a quarter, so 0.5 multiplied by 0.5 is 0.25, which is smaller than either factor. Believing otherwise makes a misplaced decimal point look acceptable, because 2.5 fits the expectation and 0.25 does not.",
+        "Multiplication grows an amount only when the multiplier is above one. Half of a half is a quarter. So 0.5 times 0.5 is 0.25. That is smaller than either factor. A factor is one of the numbers you multiply. A learner who thinks otherwise accepts a point in the wrong place. 2.5 fits the expectation. 0.25 does not.",
       correction:
-        "Predict the size before computing: two tenths of three tenths must be less than three tenths. If the digits then give a larger result, the point has been placed wrongly, and the prediction is what catches it.",
+        "Predict the size before you compute. Two tenths of three tenths must be less than three tenths. If the digits give a bigger answer, the point is in the wrong place. The prediction catches it.",
       contrast: {
         wrong: "0.5 × 0.5 = 2.5, because multiplying makes numbers bigger",
         right: "0.5 × 0.5 = 0.25, because a half of a half is a quarter",
@@ -328,10 +328,10 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
   ],
 
   summary: [
-    "Multiplication counts equal groups, which is why a rectangle is its natural picture.",
+    "Multiplication joins equal groups. A rectangle is its natural picture.",
     "Splitting a number by place value turns one hard product into two easy ones.",
-    "The tens digit of a multiplier counts tens, so its partial product shifts one column left.",
-    "Multiplying by a number below one takes a part of the amount, so the product is smaller.",
+    "The tens digit counts tens. So its partial product moves one column left.",
+    "Multiplying by a number below one takes a part. So the product is smaller.",
   ],
 
   accessibility: [

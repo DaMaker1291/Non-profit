@@ -22,17 +22,17 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Read a digit's value from its position, and compare two numbers by their highest place value rather than by their length.",
+        "Read a digit's value from its column. Compare two numbers by the highest column that differs, not by length.",
       evidence:
         "Given 3,040 and 3,400, the learner says 3,400 is larger because the hundreds digit is 4 rather than 0, and does not compare 3040 with 3400 digit by digit from the left as though the digits were independent.",
     },
     {
-      statement: "Write a number in expanded form and rebuild it from its parts.",
+      statement: "Write a number in expanded form. Rebuild it from its parts.",
       evidence:
         "The learner writes 3,040 as 3,000 + 40 and explains that the zero in the hundreds column holds that column empty rather than adding nothing.",
     },
     {
-      statement: "Explain why moving a digit one place to the left multiplies its value by ten.",
+      statement: "Explain why moving a digit one place left multiplies its value by ten.",
       evidence:
         "The learner says each column is ten times the column on its right, so the same digit in the next column along is worth ten of what it was.",
     },
@@ -60,31 +60,31 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A shop assistant reads a price tag aloud as \"forty-five, not four and five\". The two digits are the same shapes on the card, and the only thing that turned them into a price was where they sat.",
+      "A shop assistant reads a price tag out loud: forty-five, not four and five. The two digits are the same shapes on the card. Only their position turned them into a price.",
     why:
-      "Written numbers are not a list of digits. Each position is a column with a fixed value, and the digit in it says how many of that column there are. That single rule is why ten symbols can write any number at all, and why the same digit can be worth four or four hundred. The two opening checks are not a test to pass: if counting to ten or comparing two small groups is not secure, do the short bridge written in each answer first, then return to the first explanation. Nothing later depends on speed, only on being able to count a group and say which of two groups is larger.",
+      "Written numbers are not a list of digits. Each position is a column with a fixed value. The digit in it says how many of that column there are. That one rule lets ten symbols write any number. It also lets the same digit be worth four or four hundred. The two opening checks are not a test. If counting to ten is not secure, do the short bridge first. If comparing two small groups is not secure, do that bridge first. Then come back to the first explanation. Nothing later depends on speed. It depends on counting a group and saying which group is larger.",
   },
 
   explanation: [
     {
-      heading: "Every column has a value of its own",
+      heading: "Every column has its own value",
       paragraphs: [
-        "In four hundred and fifty-two, the digit four does not mean four. It sits in the hundreds column, so it means four hundreds. The five sits in the tens column and means fifty. The two sits in the ones column and means two. The number is those three amounts added, which is why four hundred and fifty-two is larger than either four or fifty-two on their own.",
-        "The columns are fixed in advance, not decided by the digits. That is what lets the same symbol do different jobs in different numbers: a seven in the tens column is seventy, and the same seven in the thousands column is seven thousand. The symbol is a count; the column is the unit being counted.",
+        "In four hundred and fifty-two, the digit four does not mean four. It sits in the hundreds column, so it means four hundreds. The five sits in the tens column and means fifty. The two sits in the ones column and means two. The number is those three amounts added. So four hundred and fifty-two is larger than four or fifty-two alone.",
+        "The columns are fixed in advance. The digits do not decide them. That is why one symbol can do different jobs. A seven in the tens column is seventy. The same seven in the thousands column is seven thousand. The symbol is a count. The column is the unit being counted. The whole idea has a name: place value.",
       ],
     },
     {
       heading: "Each column is ten of the one on its right",
       paragraphs: [
-        "Ten ones make one ten; ten tens make one hundred; ten hundreds make one thousand. Because each column is worth ten times the column to its right, moving a digit one place to the left multiplies what it is worth by ten. This is the whole of the written number system, and it is the reason we carry when a column reaches ten.",
-        "The pattern continues to the right of the decimal point, where each column is worth a tenth of the one on its left. A number is therefore not split into a whole part and a fraction that ignore each other: it is one row of columns, and the point only marks where the ones column ends.",
+        "Ten ones make one ten. Ten tens make one hundred. Ten hundreds make one thousand. Each column is worth ten times the column to its right. So moving a digit one place left multiplies its value by ten. The digit itself does not change. Only the column it sits in changes. This is the whole written number system. It is also why we carry when a column reaches ten.",
+        "The pattern continues to the right of the decimal point. There each column is worth a tenth of the one on its left. A number is not two parts that ignore each other. It is one row of columns. The point only marks where the ones column ends.",
       ],
     },
     {
       heading: "A zero holds a column open",
       paragraphs: [
-        "In three thousand and forty, the zero in the hundreds column says that column is empty. It is not nothing: without it the digits would slide right and the number would read as three hundred and four. The zero is a placeholder, and a number written without it is a different number, not a shortened version of the same one.",
-        "This also explains why a longer number is not automatically larger, and why a shorter one is not automatically smaller. Nine hundred and ninety-nine is longer than one thousand but smaller. What decides size is the leftmost column that is not empty, because that column is worth more than every column to its right combined.",
+        "In three thousand and forty, the zero sits in the hundreds column. That column is empty. The zero is not nothing. Without it the digits would slide right. The number would read as three hundred and four. The zero is a placeholder. A number written without it is a different number. It is not a shorter version of the same one.",
+        "This explains why a longer number is not always larger. A shorter number is not always smaller. Nine hundred and ninety-nine is longer than one thousand, but it is smaller. The leftmost column that is not empty decides size. That column is worth more than all the columns to its right added together.",
       ],
     },
   ],
@@ -96,16 +96,16 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       body: "One number, written as the three amounts its columns hold.",
       notation: "452 = 400 + 50 + 2",
       caption:
-        "The digit four is worth four hundreds, the five is worth fifty and the two is worth two. Adding the three amounts gives the number back.",
+        "The four is worth four hundreds. The five is worth fifty. The two is worth two. Add the three amounts and you get the number back.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Base-ten blocks for 452: four flat hundreds, five ten-rods and two unit cubes. The picture is the same sum the notation states.",
+        "Base-ten blocks for 452. There are four flat hundreds, five ten-rods and two unit cubes. The picture shows the same sum.",
       notation: "4 hundreds + 5 tens + 2 ones",
       caption:
-        "Ten unit cubes make one rod, and ten rods make one flat. That is why a column is worth ten of the column on its right, and why carrying works.",
+        "Ten unit cubes make one rod. Ten rods make one flat. So each column is worth ten of the one on its right. That is why carrying works.",
     },
     {
       id: "r3",
@@ -113,7 +113,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       body: "The same digits in two positions, far apart on the line.",
       notation: "3,040 — 3,400",
       caption:
-        "In 3,040 the hundreds digit is 0; in 3,400 it is 4. The highest column that differs decides which number is larger, which is the hundreds column here.",
+        "In 3,040 the hundreds digit is 0. In 3,400 it is 4. The highest column that differs decides. Here that is the hundreds column.",
       figure: {
         spec: {
           kind: "number-line",
@@ -129,7 +129,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
           ],
         },
         caption:
-          "3,040 sits just past 3,000, and 3,400 is four hundred to the right of that same 3,000. Both numbers have four digits, so counting digits cannot decide which is larger: the hundreds column does, because forty against four hundred is the difference that places them.",
+          "3,040 sits just past 3,000. 3,400 is four hundred to the right of that same 3,000. Both numbers have four digits. Counting digits cannot decide which is larger. The hundreds column does. Forty against four hundred is the difference that places them.",
       },
     },
   ],
@@ -140,41 +140,41 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       prompt: "Which is larger, 452 or 425? Explain your answer.",
       steps: [
         {
-          move: "Line the two numbers up by column, not by the order their digits happen to be written.",
+          move: "Line the two numbers up by column. Do not follow the order of the digits.",
           why:
-            "Comparing left to right only works when the columns are aligned. Written one under the other with the ones under the ones, each digit faces the digit in the same column.",
+            "Comparing left to right works only when the columns line up. Write one number under the other. Put the ones under the ones. Then each digit faces the digit in the same column.",
         },
         {
-          move: "Compare the highest column first: both have 4 hundreds, so hundreds do not decide it.",
+          move: "Compare the highest column first. Both have 4 hundreds. So hundreds do not decide it.",
           why:
-            "The highest column that differs settles the comparison, because it is worth more than all the columns below it combined. Equal hundreds mean the decision moves one column right.",
+            "The highest column that differs settles the comparison. It is worth more than all the columns below it. Equal hundreds mean you move one column right.",
         },
         {
-          move: "Compare the tens: 5 tens against 2 tens, so 452 is larger.",
+          move: "Compare the tens. Five tens against two tens. So 452 is larger.",
           why:
-            "Fifty is more than twenty, and the ones column cannot make up a difference of thirty. This is why 452 beats 425 even though the later digits would suggest otherwise.",
+            "Fifty is more than twenty. The ones column cannot make up a difference of thirty. So 452 beats 425, even though the later digits suggest otherwise.",
         },
       ],
       answer: "452 is larger, because 5 tens is more than 2 tens",
     },
     {
       id: "w2",
-      prompt: "Write 3,040 in expanded form, and say what the zero is doing.",
+      prompt: "Write 3,040 in expanded form. Say what the zero is doing.",
       steps: [
         {
-          move: "Read each column in turn: 3 thousands, 0 hundreds, 4 tens, 0 ones.",
+          move: "Read each column in turn. There are 3 thousands, 0 hundreds, 4 tens and 0 ones.",
           why:
-            "Expanded form works column by column from the left. Reading the digits in order keeps the columns from sliding, which is the error this step prevents.",
+            "Expanded form works column by column from the left. Read the digits in order. That keeps the columns from sliding. Sliding is the error this step prevents.",
         },
         {
-          move: "Write the amounts that are not zero: 3,000 + 40.",
+          move: "Write only the amounts that are not zero: 3,000 + 40.",
           why:
-            "Zero hundreds contribute nothing to the sum, so they are left out of the addition. Leaving them out of the WRITTEN number would be a different mistake entirely.",
+            "Zero hundreds add nothing to the sum. So leave them out of the addition. Leave them out of the written number and you have a different mistake.",
         },
         {
-          move: "Keep the zero in the original number: 3,040, where it holds the hundreds column open between the 3 and the 4.",
+          move: "Keep the zero in the original number: 3,040. It holds the hundreds column open between the 3 and the 4.",
           why:
-            "Without that zero the digits would shift right and the number would read as three hundred and four. The zero is doing structural work, not standing for an amount.",
+            "Without that zero the digits shift right. The number reads as three hundred and four. The zero does a job. It does not stand for an amount.",
         },
       ],
       answer: "3,040 = 3,000 + 40, and the zero holds the hundreds column open",
@@ -186,9 +186,9 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       id: "m1",
       belief: "The longer number is always the larger one.",
       whyItFails:
-        "Length counts columns, and a column can be empty or small. Nine hundred and ninety-nine has three digits and one thousand has four, yet one thousand is larger. Deciding by length ignores what each column is worth.",
+        "Length counts columns. A column can be empty or small. Nine hundred and ninety-nine has three digits. One thousand has four. Yet one thousand is larger. Length ignores what each column is worth.",
       correction:
-        "Compare the leftmost column that is not empty. That column outweighs every column to its right, so it decides the comparison before any other digit is read.",
+        "Compare the leftmost column that is not empty. It outweighs every column to its right. So it decides before you read any other digit.",
       contrast: {
         wrong: "999 is bigger than 1,000 because it has more of its digits filled",
         right: "1,000 is bigger because its highest column is thousands",
@@ -198,9 +198,9 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       id: "m2",
       belief: "A zero adds nothing, so it can be left out of a number.",
       whyItFails:
-        "The zero has no value of its own, but it holds a column open. Removing it slides every digit to its right one column left, which changes what each of those digits is worth. Three thousand and forty becomes three hundred and four.",
+        "The zero has no value of its own. But it holds a column open. Remove it and every digit to its right slides one column left. Then each digit is worth something else. Three thousand and forty becomes three hundred and four.",
       correction:
-        "Read the zero as an instruction about the column, not an amount. It says this column is empty; it does not say the column can be deleted.",
+        "Read the zero as an instruction about the column. It is not an amount. It says this column is empty. It does not say you can delete the column.",
       contrast: {
         wrong: "3,040 = 340",
         right: "3,040 = 3,000 + 40, with the hundreds column empty",
@@ -338,9 +338,9 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
   ],
 
   summary: [
-    "A digit's value comes from its column: hundreds, tens, ones, and on to the left and right.",
-    "Each column is worth ten of the column on its right, which is why a digit moving left is worth ten times more.",
-    "A zero holds a column open; removing it slides the digits and changes the number.",
+    "A digit's value comes from its column. The columns run left and right from the ones.",
+    "Each column is worth ten of the one on its right. A digit moving left is worth ten times more.",
+    "A zero holds a column open. Remove it and the digits slide. Then the number changes.",
   ],
 
   accessibility: [
