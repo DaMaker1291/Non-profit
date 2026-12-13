@@ -21,19 +21,19 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Decide which of two fractions is larger and justify it by the size of the pieces, not the size of the numbers.",
+        "Decide which of two fractions is larger. Say why, using the size of the pieces.",
       evidence:
         "Given three eighths and two fifths, the learner writes that three eighths is smaller because fifteen fortieths is fewer than sixteen fortieths — or compares each with one half — rather than because eight is bigger than four.",
     },
     {
       statement:
-        "Write an equivalent fraction and explain why its value has not changed.",
+        "Write an equivalent fraction. Say why its value stays the same.",
       evidence:
         "The learner produces fifteen twentieths for three quarters and says that multiplying the top and the bottom by the same number renames the pieces without changing how much there is.",
     },
     {
       statement:
-        "Place a fraction on a number line between zero and one and read its position as a size.",
+        "Place a fraction on a number line from zero to one. Read its place as its size.",
       evidence:
         "The learner puts five eighths to the right of one half and left of one, and says why it is nearer to one half than to one.",
     },
@@ -72,37 +72,37 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Two friends order the same size pizza. One cuts hers into four slices and eats one. The other cuts his into eight slices and eats one. Both say they had a slice, and one of them had twice as much pizza as the other.",
+      "Two friends order the same size pizza. One cuts hers into four slices and eats one. The other cuts his into eight slices and eats one. Both say they had a slice. One of them had twice as much pizza.",
     why:
-      "Both statements are true, and the reason is the whole idea: a fraction is two numbers doing two different jobs. The bottom number says how many pieces the whole was cut into — it is a size. The top number counts the pieces you have — it is an amount. Almost every fraction mistake comes from reading the bottom number as though it were the top one. The lesson also uses multiplication to make equivalent fractions, so the third opening question checks that fact; if it is not secure, build it with equal groups before the equivalent-fraction section.",
+      "Both can be true at once. A fraction is two numbers with two different jobs. The bottom number is the size of each piece. It says how many pieces the whole was cut into. The top number counts the pieces you have. Most fraction mistakes come from swapping those two jobs. This lesson also uses multiplication to make equal fractions. If multiplication is not secure, build it with equal groups first.",
   },
 
   explanation: [
     {
-      heading: "Fractions count pieces of a declared size",
+      heading: "A fraction counts pieces of one size",
       paragraphs: [
-        "In three quarters, the four declares that the whole was cut into four equal pieces, and the three says how many of them you have. Read it aloud that way — three pieces, each a quarter — and the notation stops being two numbers stacked on top of each other. The bar between them is not a minus sign and not a division you have forgotten to finish; it is the word of, as in three of the four equal pieces.",
-        "That reading immediately explains the fact that surprises almost everyone: one eighth is smaller than one quarter, even though eight is bigger than four. The bottom number is not how much you get. It is how many ways the whole was divided, so a larger bottom number means a smaller slice. If you cut the same cake into more pieces, each piece must be smaller — there is no way around it, because the cake did not grow.",
+        "In three quarters, the four says the whole was cut into four equal pieces. The three says you have three of them. Read it out loud as three pieces, each a quarter. Then the two numbers stop looking like a sum. The line between them is not a minus sign. It means of. So three quarters means three of the four equal pieces.",
+        "This explains a fact that surprises most people. One eighth is smaller than one quarter. Eight is bigger than four, but the eighth is the smaller piece. The bottom number is not how much you get. It is how many pieces the whole was cut into. Cut the same cake into more pieces. Each piece must be smaller, because the cake did not grow.",
       ],
     },
     {
-      heading: "The same amount can wear different names",
+      heading: "One amount, many names",
       paragraphs: [
-        "One half, two quarters and three sixths are the same amount of the same whole. Multiplying the top and the bottom by the same number doubles the count and halves the piece size at the same time, and those two changes cancel exactly. You are renaming the pieces, not changing the amount of cake. That is why an equivalent fraction is written with an equals sign rather than an arrow: the number has not moved.",
-        "This is the move that makes comparison possible. Two fractions cut into different sizes of piece cannot be compared by their top numbers, because three big pieces and two small pieces are not counts of the same thing. Give both fractions the same denominator — the same size of piece — and the top numbers become plain counts that can be compared directly.",
+        "One half, two quarters and three sixths are the same amount. Multiply the top and the bottom by the same number. The count goes up. The piece size goes down. The two changes cancel out. You rename the pieces. You do not change the amount of cake. That is why we use an equals sign. The number has not moved.",
+        "This is how you compare two fractions. Three big pieces and two small pieces are not the same kind of thing. You cannot compare their top numbers yet. Give both fractions the same bottom number. Now each piece is the same size. The top numbers are counts, and you can compare counts.",
       ],
     },
     {
-      heading: "A fraction is one number in a place on the line",
+      heading: "A fraction is one number on a line",
       paragraphs: [
-        "Three quarters is not a calculation waiting to happen. It is a single number that sits between zero and one, closer to one than to zero. Once you can see it there, adding, comparing and scaling it are operations on a number rather than rules about two integers that happen to be written above and below a line.",
-        "The number line also gives you a check that needs no arithmetic at all. Compare each fraction with one half: a fraction whose top is less than half its bottom is below one half, and one whose top is more than half its bottom is above it. Three eighths is below one half because three is less than four; two fifths is below one half because two is less than two and a half. To decide between them you still need a common denominator, but the check tells you immediately when an answer is impossible.",
+        "Three quarters is not a sum you have not finished. It is one number. It sits between zero and one. It is closer to one than to zero. Once you can see it there, you add and compare numbers. You are not following rules about two numbers on a line.",
+        "The number line also gives you a free check. Compare each fraction with one half. The top is less than half the bottom. Then the fraction is below one half. Three eighths: three is less than four. So it is below one half. Two fifths: two is less than two and a half. So it is below one half too. To choose between them you still need a common bottom. But the check tells you when an answer is impossible.",
       ],
     },
     {
-      heading: "Decimals and percentages are the same number in another notation",
+      heading: "Decimals and percentages name the same number",
       paragraphs: [
-        "Three quarters is also nought point seven five and also seventy-five per cent. Nothing about the quantity changes when the notation does: a fraction, a decimal and a percentage are three ways of writing one position on the number line. A learner who knows where three quarters sits already knows most of what the next two topics teach, and a learner who does not will find percentages mysterious for a reason that has nothing to do with percentages.",
+        "Three quarters is also nought point seven five. It is also seventy-five per cent. The size does not change when the way we write it changes. A fraction, a decimal and a percentage. They are three names for one point. If you know where three quarters sits, the next two topics are easier. If you do not, percentages will feel mysterious. The reason will not be percentages.",
       ],
     },
   ],
@@ -112,19 +112,19 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The same amount written three ways. Each line is one number, not a sum.",
+        "The same amount, written three ways. Each line is one number. None of them is a sum.",
       notation: "3/4 = 0.75 = 75%",
       caption:
-        "Three quarters, nought point seven five and seventy-five per cent are the same position on the number line. The equals signs are true because the quantity is unchanged, only its name.",
+        "Three quarters, nought point seven five and seventy-five per cent. All three sit at one point on the line. The equals signs are true. Only the name changes.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Two identical bars. The top bar is cut into four equal parts with three shaded; the bottom is cut into eight equal parts with six shaded. The shaded area is the same, which is what three quarters equals six eighths means.",
+        "Two bars of the same size. The top bar has four parts, and three are shaded. The bottom bar has eight parts, and six are shaded. Both bars show the same shaded amount. That is what three quarters equals six eighths means.",
       notation: "3/4 = 6/8",
       caption:
-        "Cutting every quarter in half doubles the number of pieces and halves each piece, so the shaded amount does not move. This is why multiplying top and bottom by the same number never changes the value.",
+        "Cut every quarter in half. You get twice as many pieces. Each piece is half as big. The shaded amount does not move. That is why multiplying both parts keeps the value.",
       figure: {
         spec: {
           kind: "bar",
@@ -164,9 +164,9 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "A line from zero to one with halves marked, then quarters, then eighths. Three quarters sits three quarters of the way along; five eighths sits just past the halfway mark.",
+        "A line from zero to one. It marks halves, then quarters, then eighths. Three quarters sits three quarters of the way along. Five eighths sits just past the middle.",
       caption:
-        "Position is size. Five eighths is past one half because five is more than half of eight, and that comparison needs no common denominator.",
+        "Position is size. Five eighths is past one half. Five is more than half of eight. You can see that without a common bottom number.",
       figure: {
         spec: {
           kind: "number-line",
@@ -205,21 +205,21 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Notice that the two fractions are cut into different sizes of piece: eighths and fifths, so the top numbers cannot be compared yet.",
+            "Look at the piece sizes first. One fraction counts eighths. The other counts fifths. You cannot compare the top numbers yet.",
           why:
-            "Comparing three with two only works when both counts describe pieces of the same size. Here three eighths and two fifths are counts of different things.",
+            "Three and two are only comparable when both counts use the same size piece. Here they do not.",
         },
         {
           move:
-            "Rewrite both with a common denominator of forty: three eighths becomes fifteen fortieths, and two fifths becomes sixteen fortieths.",
+            "Rewrite both fractions with forty on the bottom. Three eighths becomes fifteen fortieths. Two fifths becomes sixteen fortieths.",
           why:
-            "Multiplying the top and the bottom by the same number renames the pieces without changing the amount, so each fraction keeps its value. Forty is the smallest number that both eight and five divide into.",
+            "Forty is the smallest number that eight and five both divide into. Multiplying the top and bottom by the same number keeps the value.",
         },
         {
           move:
-            "Now compare the counts of fortieths: fifteen is fewer than sixteen, so three eighths is the smaller fraction.",
+            "Compare the counts of fortieths. Fifteen is less than sixteen. So three eighths is the smaller fraction.",
           why:
-            "Once the pieces are the same size, the top number is a plain count and can be compared directly. Fifteen fortieths is less than sixteen fortieths.",
+            "Once the pieces are the same size, the top number is a plain count. Fifteen of a size is less than sixteen of the same size.",
         },
       ],
       answer: "three eighths is smaller than two fifths (15/40 against 16/40, so 3/8 < 2/5)",
@@ -227,25 +227,25 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
     {
       id: "w2",
       prompt:
-        "One recipe uses three quarters of a bag of flour and another uses five sixths of a bag. Which uses more, and by what fraction of a bag?",
+        "One recipe uses three quarters of a bag of flour. Another uses five sixths. Which uses more, and by how much?",
       steps: [
         {
           move:
-            "Find a common denominator for quarters and sixths, which is twelve.",
+            "Find a common bottom for quarters and sixths. Twelve works.",
           why:
-            "The two amounts are in different sizes of piece, so they cannot be subtracted or compared until the pieces match. Twelve is the smallest number both four and six divide into.",
+            "The pieces are different sizes now. You cannot compare or subtract them until they match. Twelve is the smallest number that four and six both divide into.",
         },
         {
           move:
-            "Convert both: three quarters is nine twelfths, and five sixths is ten twelfths.",
+            "Convert both. Three quarters is nine twelfths. Five sixths is ten twelfths.",
           why:
-            "Each conversion multiplies top and bottom by the same number, so the amount of flour in each recipe is unchanged — only the way it is counted changes.",
+            "Each step multiplies the top and the bottom by the same number. The amount of flour does not change. Only the count changes.",
         },
         {
           move:
-            "Compare ten twelfths with nine twelfths, then subtract to find the difference: ten minus nine is one twelfth.",
+            "Compare ten twelfths with nine twelfths. Ten minus nine is one twelfth.",
           why:
-            "With equal-sized pieces the counts can be compared and subtracted directly. The answer is a difference of one twelfth of a bag, not one twelfth of a recipe.",
+            "Equal pieces mean you can subtract the counts directly. The answer is one twelfth of a bag. It is not one twelfth of a recipe.",
         },
       ],
       answer: "five sixths is larger, by 1/12 of a bag",
@@ -257,9 +257,9 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "m1",
       belief: "One eighth is bigger than one quarter, because eight is bigger than four.",
       whyItFails:
-        "The bottom number counts the pieces, so a larger bottom number means each piece is smaller. Cutting the same bar into eight makes every piece half the size of the quarter you had before. The numbers on the bottom are describing the cut, not the amount.",
+        "The bottom number counts the pieces. A bigger bottom means each piece is smaller. Cut one bar into eight, not four. Every piece is half the size it was. The bottom numbers describe the cut. They do not describe the amount.",
       correction:
-        "Read the bottom number as a size and the top as a count. One piece of a bar cut into eight is smaller than one piece of the same bar cut into four, because there are more pieces sharing the same whole.",
+        "Read the bottom as a size and the top as a count. A bar cut into eight has smaller pieces than the same bar cut into four. More pieces share the same whole.",
       contrast: {
         wrong: "1/8 > 1/4 because 8 > 4",
         right: "1/8 < 1/4 because eighths are half the size of quarters",
@@ -270,9 +270,9 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       belief:
         "Two fractions with different bottom numbers can be compared by looking at their top numbers.",
       whyItFails:
-        "The top number is a count of pieces, and a piece of one size is not the same as a piece of another. Two large slices and three small slices cannot be counted against each other until the slices are the same size. Comparing tops alone answers a different question from the one that was asked.",
+        "The top number counts pieces. A big piece and a small piece are not the same thing. Two large slices and three small slices cannot be counted against each other. Make the slices the same size first. Comparing tops alone answers a different question.",
       correction:
-        "Make the pieces the same size first, by finding a common denominator, and only then compare the counts. Alternatively compare each fraction with one half, which needs no conversion.",
+        "Make the pieces the same size first. Find a common bottom, then compare the counts. Or compare each fraction with one half. That needs no conversion.",
       contrast: {
         wrong: "3/8 > 2/5 because 3 > 2",
         right: "3/8 < 2/5 because 15/40 < 16/40",
@@ -282,9 +282,9 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "m3",
       belief: "Adding two fractions means adding the tops and adding the bottoms.",
       whyItFails:
-        "Adding the bottoms changes the size of every piece in the answer, so the sum is no longer made of the pieces you started with. One half plus one half would become two quarters, which is one half — but two halves are a whole. The arithmetic has described a different operation from the one intended.",
+        "Adding the bottoms changes the size of every piece in the answer. Then the sum is not made of the pieces you started with. One half plus one half would become two quarters. But two halves are one whole. The sum has described a different operation.",
       correction:
-        "Add counts of pieces that are already the same size. If the denominators match, add only the tops. If they do not, convert to a common denominator first, then add the tops.",
+        "Add counts of pieces that are already the same size. If the bottoms match, add only the tops. If they do not match, convert first. Then add the tops.",
       contrast: {
         wrong: "1/2 + 1/2 = 2/4",
         right: "1/2 + 1/2 = 2/2 = 1",
@@ -472,10 +472,10 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
   ],
 
   summary: [
-    "The bottom number names the size of the pieces; the top number counts them.",
-    "More pieces means smaller pieces, so a larger denominator is a smaller fraction.",
-    "Multiplying top and bottom by the same number renames the pieces without changing the amount, which is what makes comparison possible.",
-    "A fraction is one number at one place on the line — decimals and percentages are the same place in another notation.",
+    "The bottom number is the size of each piece. The top number counts the pieces.",
+    "More pieces means smaller pieces. A bigger bottom number is a smaller fraction.",
+    "Multiply the top and the bottom by the same number. You rename the pieces. The amount stays the same.",
+    "A fraction is one number at one place on the line. Decimals and percentages are the same place in another notation.",
   ],
 
   accessibility: [

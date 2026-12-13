@@ -8075,130 +8075,130 @@
       "words": 14
     },
     "biology/photosynthesis/start": {
-      "hash": "f4f3779d8c0c0cc8",
-      "bytes": 33352,
-      "seconds": 7.9,
+      "hash": "2574d8dd2f48bea1",
+      "bytes": 19914,
+      "seconds": 4.6,
       "audio": "/audio/biology/photosynthesis/start.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 29
+      "words": 16
     },
     "biology/photosynthesis/why": {
-      "hash": "ef556bca2cb61c75",
-      "bytes": 38318,
-      "seconds": 9.1,
+      "hash": "fa531f526f4dd1c5",
+      "bytes": 26235,
+      "seconds": 6.2,
       "audio": "/audio/biology/photosynthesis/why.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 24
+      "words": 16
     },
     "biology/photosynthesis/idea-1": {
-      "hash": "b97d9f91c1478fa6",
-      "bytes": 49478,
-      "seconds": 11.8,
+      "hash": "795cd4961debbb36",
+      "bytes": 19703,
+      "seconds": 4.5,
       "audio": "/audio/biology/photosynthesis/idea-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 29
+      "words": 11
     },
     "biology/photosynthesis/idea-2": {
-      "hash": "e7b2442135484ed8",
-      "bytes": 46875,
-      "seconds": 11.2,
+      "hash": "be41467f79627968",
+      "bytes": 15934,
+      "seconds": 3.7,
       "audio": "/audio/biology/photosynthesis/idea-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 32
+      "words": 12
     },
     "biology/photosynthesis/idea-3": {
-      "hash": "2b348f31be0324a1",
-      "bytes": 39932,
-      "seconds": 9.5,
+      "hash": "9254db06a6fd4a51",
+      "bytes": 25025,
+      "seconds": 5.9,
       "audio": "/audio/biology/photosynthesis/idea-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 26
+      "words": 18
     },
     "biology/photosynthesis/idea-4": {
-      "hash": "307b3049dd65a1a0",
-      "bytes": 35992,
-      "seconds": 8.5,
+      "hash": "a656c09440a59280",
+      "bytes": 18339,
+      "seconds": 4.2,
       "audio": "/audio/biology/photosynthesis/idea-4.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 25
+      "words": 12
     },
     "biology/photosynthesis/see-2": {
-      "hash": "df6bf2e2fb2600f1",
-      "bytes": 46665,
-      "seconds": 11.1,
+      "hash": "e41129a012e5b60f",
+      "bytes": 34460,
+      "seconds": 8.1,
       "audio": "/audio/biology/photosynthesis/see-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 19
+    },
+    "biology/photosynthesis/see-1": {
+      "hash": "763aa47c42b89a1e",
+      "bytes": 38985,
+      "seconds": 9.2,
+      "audio": "/audio/biology/photosynthesis/see-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
       "words": 33
     },
-    "biology/photosynthesis/see-1": {
-      "hash": "52456376aaf010f6",
-      "bytes": 54419,
-      "seconds": 13,
-      "audio": "/audio/biology/photosynthesis/see-1.m4a",
-      "subject": "biology",
-      "conceptId": "photosynthesis",
-      "words": 44
-    },
     "biology/photosynthesis/example-1-1": {
-      "hash": "3e035938540a47ce",
-      "bytes": 40810,
-      "seconds": 9.7,
+      "hash": "6211ed03f5aba5ea",
+      "bytes": 20074,
+      "seconds": 4.7,
       "audio": "/audio/biology/photosynthesis/example-1-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 27
+      "words": 15
     },
     "biology/photosynthesis/see-3": {
-      "hash": "8764574f29110df5",
-      "bytes": 61644,
-      "seconds": 14.8,
+      "hash": "2e654f353c9dbb21",
+      "bytes": 37909,
+      "seconds": 9,
       "audio": "/audio/biology/photosynthesis/see-3.m4a",
-      "subject": "biology",
-      "conceptId": "photosynthesis",
-      "words": 38
-    },
-    "biology/photosynthesis/example-1-2": {
-      "hash": "5a6c7aeed7e9e09b",
-      "bytes": 37429,
-      "seconds": 8.9,
-      "audio": "/audio/biology/photosynthesis/example-1-2.m4a",
-      "subject": "biology",
-      "conceptId": "photosynthesis",
-      "words": 25
-    },
-    "biology/photosynthesis/example-1-3": {
-      "hash": "7d04be7f3d5dd4c1",
-      "bytes": 47502,
-      "seconds": 11.3,
-      "audio": "/audio/biology/photosynthesis/example-1-3.m4a",
-      "subject": "biology",
-      "conceptId": "photosynthesis",
-      "words": 29
-    },
-    "biology/photosynthesis/example-2-2": {
-      "hash": "d4704ecbcf330913",
-      "bytes": 33138,
-      "seconds": 7.8,
-      "audio": "/audio/biology/photosynthesis/example-2-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
       "words": 23
     },
+    "biology/photosynthesis/example-1-2": {
+      "hash": "638528992d0349a0",
+      "bytes": 20044,
+      "seconds": 4.7,
+      "audio": "/audio/biology/photosynthesis/example-1-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 13
+    },
+    "biology/photosynthesis/example-1-3": {
+      "hash": "6af4655384d7d5d7",
+      "bytes": 16106,
+      "seconds": 3.7,
+      "audio": "/audio/biology/photosynthesis/example-1-3.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 10
+    },
+    "biology/photosynthesis/example-2-2": {
+      "hash": "8172b67206b2648e",
+      "bytes": 26929,
+      "seconds": 6.3,
+      "audio": "/audio/biology/photosynthesis/example-2-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 16
+    },
     "biology/photosynthesis/example-2-1": {
-      "hash": "84909fae86b49002",
-      "bytes": 43523,
-      "seconds": 10.4,
+      "hash": "d98bc4f071f5fb70",
+      "bytes": 18625,
+      "seconds": 4.3,
       "audio": "/audio/biology/photosynthesis/example-2-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 28
+      "words": 9
     },
     "biology/photosynthesis/trap-belief": {
       "hash": "2cac6cd218944bc0",
@@ -8210,13 +8210,13 @@
       "words": 12
     },
     "biology/photosynthesis/example-2-3": {
-      "hash": "d057c6b92ec78a76",
-      "bytes": 43003,
-      "seconds": 10.2,
+      "hash": "36da61c556b5a973",
+      "bytes": 18529,
+      "seconds": 4.2,
       "audio": "/audio/biology/photosynthesis/example-2-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 25
+      "words": 8
     },
     "biology/photosynthesis/trap-fix": {
       "hash": "c1c1a8d6e9795795",
@@ -8228,49 +8228,49 @@
       "words": 16
     },
     "biology/photosynthesis/trap-why": {
-      "hash": "c93c23913d3e8924",
-      "bytes": 40271,
-      "seconds": 9.6,
+      "hash": "33a23accb52ceff2",
+      "bytes": 26642,
+      "seconds": 6.2,
       "audio": "/audio/biology/photosynthesis/trap-why.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 23
+      "words": 16
     },
     "biology/photosynthesis/recap-1": {
-      "hash": "3aefbd4f4612e6db",
-      "bytes": 24276,
-      "seconds": 5.6,
+      "hash": "c4f02b8ed57e12e1",
+      "bytes": 25567,
+      "seconds": 6,
       "audio": "/audio/biology/photosynthesis/recap-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
       "words": 15
     },
     "biology/photosynthesis/recap-2": {
-      "hash": "676b252e5b80599e",
-      "bytes": 26036,
-      "seconds": 6.1,
+      "hash": "b3770e913643fc37",
+      "bytes": 19474,
+      "seconds": 4.5,
       "audio": "/audio/biology/photosynthesis/recap-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 19
+      "words": 14
     },
     "biology/photosynthesis/recap-3": {
-      "hash": "449917f3badfdb40",
-      "bytes": 27046,
-      "seconds": 6.4,
+      "hash": "2778211057214b75",
+      "bytes": 17415,
+      "seconds": 4,
       "audio": "/audio/biology/photosynthesis/recap-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 17
+      "words": 13
     },
     "biology/photosynthesis/recap-4": {
-      "hash": "939a465eba16437c",
-      "bytes": 29382,
-      "seconds": 6.9,
+      "hash": "fce916dc83126e4a",
+      "bytes": 25390,
+      "seconds": 5.9,
       "audio": "/audio/biology/photosynthesis/recap-4.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 16
+      "words": 12
     },
     "biology/respiration/start": {
       "hash": "48fa9b27c6092d83",
@@ -12404,9 +12404,9 @@
       "words": 29
     },
     "computing/cybersecurity/idea-1": {
-      "hash": "f49e2e58cb46698c",
-      "bytes": 26949,
-      "seconds": 6.3,
+      "hash": "b43f4cad696b1875",
+      "bytes": 26712,
+      "seconds": 6.2,
       "audio": "/audio/computing/cybersecurity/idea-1.m4a",
       "subject": "computing",
       "conceptId": "cybersecurity",
@@ -14564,121 +14564,121 @@
       "words": 16
     },
     "maths/fractions/why": {
-      "hash": "534771bab3adacda",
-      "bytes": 25899,
-      "seconds": 6.1,
+      "hash": "05405a3b2deb3643",
+      "bytes": 18873,
+      "seconds": 4.3,
       "audio": "/audio/maths/fractions/why.m4a",
-      "subject": "maths",
-      "conceptId": "fractions",
-      "words": 20
-    },
-    "maths/fractions/idea-1": {
-      "hash": "7cbbe7546f15173d",
-      "bytes": 28834,
-      "seconds": 6.8,
-      "audio": "/audio/maths/fractions/idea-1.m4a",
-      "subject": "maths",
-      "conceptId": "fractions",
-      "words": 25
-    },
-    "maths/fractions/idea-2": {
-      "hash": "e3b61e14b27aff3f",
-      "bytes": 18450,
-      "seconds": 4.2,
-      "audio": "/audio/maths/fractions/idea-2.m4a",
       "subject": "maths",
       "conceptId": "fractions",
       "words": 15
     },
+    "maths/fractions/idea-1": {
+      "hash": "1aaa2611ee311f99",
+      "bytes": 25645,
+      "seconds": 6,
+      "audio": "/audio/maths/fractions/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 22
+    },
+    "maths/fractions/idea-2": {
+      "hash": "357ea7b51441aa2e",
+      "bytes": 26971,
+      "seconds": 6.3,
+      "audio": "/audio/maths/fractions/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 21
+    },
     "maths/fractions/idea-3": {
-      "hash": "4183608c35f9036e",
-      "bytes": 33426,
-      "seconds": 7.9,
+      "hash": "08417c4f290779bf",
+      "bytes": 15933,
+      "seconds": 3.6,
       "audio": "/audio/maths/fractions/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 14
+    },
+    "maths/fractions/idea-4": {
+      "hash": "89d08a1522a907b7",
+      "bytes": 21017,
+      "seconds": 4.9,
+      "audio": "/audio/maths/fractions/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 14
+    },
+    "maths/fractions/see-2": {
+      "hash": "e1e25a684f60135c",
+      "bytes": 24856,
+      "seconds": 5.8,
+      "audio": "/audio/maths/fractions/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 14
+    },
+    "maths/fractions/see-1": {
+      "hash": "c103daf6ff0a81da",
+      "bytes": 45440,
+      "seconds": 10.8,
+      "audio": "/audio/maths/fractions/see-1.m4a",
       "subject": "maths",
       "conceptId": "fractions",
       "words": 26
     },
-    "maths/fractions/idea-4": {
-      "hash": "6fb77f6eafd87603",
-      "bytes": 19179,
-      "seconds": 4.4,
-      "audio": "/audio/maths/fractions/idea-4.m4a",
-      "subject": "maths",
-      "conceptId": "fractions",
-      "words": 13
-    },
-    "maths/fractions/see-2": {
-      "hash": "41f9575414646bbd",
-      "bytes": 36234,
-      "seconds": 8.6,
-      "audio": "/audio/maths/fractions/see-2.m4a",
-      "subject": "maths",
-      "conceptId": "fractions",
-      "words": 24
-    },
-    "maths/fractions/see-1": {
-      "hash": "a5b108f84e374258",
-      "bytes": 63095,
-      "seconds": 15.1,
-      "audio": "/audio/maths/fractions/see-1.m4a",
-      "subject": "maths",
-      "conceptId": "fractions",
-      "words": 38
-    },
     "maths/fractions/example-1-1": {
-      "hash": "e7483d3aa2da2d7e",
-      "bytes": 31709,
-      "seconds": 7.5,
+      "hash": "a1a34fcb5c7bcefb",
+      "bytes": 16006,
+      "seconds": 3.7,
       "audio": "/audio/maths/fractions/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 23
+      "words": 10
     },
     "maths/fractions/see-3": {
-      "hash": "27c0f9367caaa59d",
-      "bytes": 33378,
-      "seconds": 7.8,
+      "hash": "927eadda6125cc71",
+      "bytes": 14180,
+      "seconds": 3.2,
       "audio": "/audio/maths/fractions/see-3.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 24
+      "words": 9
     },
     "maths/fractions/example-1-2": {
-      "hash": "9df62a37c7ebe2f0",
-      "bytes": 33006,
-      "seconds": 7.8,
+      "hash": "139abaf02e54cd3f",
+      "bytes": 21723,
+      "seconds": 5.1,
       "audio": "/audio/maths/fractions/example-1-2.m4a",
-      "subject": "maths",
-      "conceptId": "fractions",
-      "words": 19
-    },
-    "maths/fractions/example-1-3": {
-      "hash": "ae610b4e98a0e934",
-      "bytes": 27389,
-      "seconds": 6.5,
-      "audio": "/audio/maths/fractions/example-1-3.m4a",
-      "subject": "maths",
-      "conceptId": "fractions",
-      "words": 18
-    },
-    "maths/fractions/example-2-2": {
-      "hash": "6ad4fd5b8d503d49",
-      "bytes": 22243,
-      "seconds": 5.2,
-      "audio": "/audio/maths/fractions/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "fractions",
       "words": 13
     },
+    "maths/fractions/example-1-3": {
+      "hash": "9f9de525c75b1784",
+      "bytes": 16084,
+      "seconds": 3.7,
+      "audio": "/audio/maths/fractions/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 10
+    },
+    "maths/fractions/example-2-2": {
+      "hash": "bee1d399391057e9",
+      "bytes": 13179,
+      "seconds": 2.92,
+      "audio": "/audio/maths/fractions/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 7
+    },
     "maths/fractions/example-2-1": {
-      "hash": "752ad45e0d62d1cf",
-      "bytes": 44441,
-      "seconds": 10.5,
+      "hash": "618d31718b96cf4b",
+      "bytes": 16479,
+      "seconds": 3.8,
       "audio": "/audio/maths/fractions/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 31
+      "words": 10
     },
     "maths/fractions/trap-belief": {
       "hash": "2ca336d604812818",
@@ -14690,22 +14690,22 @@
       "words": 13
     },
     "maths/fractions/example-2-3": {
-      "hash": "7df27596c98aa77a",
-      "bytes": 45737,
-      "seconds": 10.9,
+      "hash": "b821450c5a7eb19c",
+      "bytes": 19445,
+      "seconds": 4.5,
       "audio": "/audio/maths/fractions/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 29
+      "words": 12
     },
     "maths/fractions/trap-why": {
-      "hash": "281ca17f3472e7d9",
-      "bytes": 21701,
-      "seconds": 5,
+      "hash": "7c59c4362a7d8399",
+      "bytes": 18838,
+      "seconds": 4.3,
       "audio": "/audio/maths/fractions/trap-why.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 16
+      "words": 14
     },
     "maths/fractions/trap-fix": {
       "hash": "7c8ceca12c0d174d",
@@ -14717,40 +14717,40 @@
       "words": 11
     },
     "maths/fractions/recap-1": {
-      "hash": "a1814eb628fcd4d0",
-      "bytes": 17927,
-      "seconds": 4.1,
+      "hash": "d98aafe3f9d9f122",
+      "bytes": 18916,
+      "seconds": 4.3,
       "audio": "/audio/maths/fractions/recap-1.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 14
+      "words": 15
     },
     "maths/fractions/recap-2": {
-      "hash": "6904a43bad6e37e7",
-      "bytes": 21862,
-      "seconds": 5.1,
+      "hash": "d72906724656d616",
+      "bytes": 20228,
+      "seconds": 4.7,
       "audio": "/audio/maths/fractions/recap-2.m4a",
       "subject": "maths",
       "conceptId": "fractions",
       "words": 13
     },
     "maths/fractions/recap-3": {
-      "hash": "b839041c54bcf4e4",
-      "bytes": 31239,
-      "seconds": 7.4,
+      "hash": "0f790c6c93a71558",
+      "bytes": 17889,
+      "seconds": 4.1,
       "audio": "/audio/maths/fractions/recap-3.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 21
+      "words": 14
     },
     "maths/fractions/recap-4": {
-      "hash": "49982f7809877029",
-      "bytes": 27261,
+      "hash": "7be5b28e75ce7b9c",
+      "bytes": 27174,
       "seconds": 6.4,
       "audio": "/audio/maths/fractions/recap-4.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 22
+      "words": 21
     },
     "maths/fraction-ops/start": {
       "hash": "0131e8f561614a02",
@@ -22043,13 +22043,13 @@
       "words": 20
     },
     "maths/completing-square/idea-2": {
-      "hash": "c32994bcf98da991",
-      "bytes": 42301,
-      "seconds": 10.1,
+      "hash": "02dd05b85a73fcff",
+      "bytes": 36797,
+      "seconds": 8.7,
       "audio": "/audio/maths/completing-square/idea-2.m4a",
       "subject": "maths",
       "conceptId": "completing-square",
-      "words": 34
+      "words": 27
     },
     "maths/completing-square/see-1": {
       "hash": "658ba371c8d9584e",
@@ -26807,8 +26807,8 @@
       "subject": "maths",
       "conceptId": "fractions",
       "frames": 22,
-      "bytes": 640036,
-      "seconds": 150.50000000000003
+      "bytes": 455902,
+      "seconds": 105.62000000000002
     },
     "maths/fraction-ops": {
       "subject": "maths",
@@ -27066,8 +27066,8 @@
       "subject": "maths",
       "conceptId": "completing-square",
       "frames": 22,
-      "bytes": 836870,
-      "seconds": 198.09999999999997
+      "bytes": 831366,
+      "seconds": 196.7
     },
     "maths/polynomials": {
       "subject": "maths",
@@ -27528,8 +27528,8 @@
       "subject": "biology",
       "conceptId": "photosynthesis",
       "frames": 22,
-      "bytes": 847021,
-      "seconds": 201
+      "bytes": 519229,
+      "seconds": 121.10000000000001
     },
     "biology/respiration": {
       "subject": "biology",
@@ -27682,8 +27682,8 @@
       "subject": "computing",
       "conceptId": "cybersecurity",
       "frames": 21,
-      "bytes": 571448,
-      "seconds": 134
+      "bytes": 571211,
+      "seconds": 133.9
     },
     "computing/databases-sql": {
       "subject": "computing",
@@ -27756,5 +27756,5 @@
       "seconds": 13.5
     }
   },
-  "renderedAt": "2026-12-12T12:37:53.816Z"
+  "renderedAt": "2026-12-13T13:17:29.522Z"
 }

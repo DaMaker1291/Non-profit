@@ -392,7 +392,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Percentages and decimals are fractions in another notation, ratio compares two of them, and probability is one: the chance of a six is 1/6, which is a fraction before it is ever a percentage.",
+      "Percentages and decimals are fractions in another notation. Ratio compares two fractions. Probability is a fraction too: the chance of a six is 1/6. That is a fraction before it is ever a percentage.",
     review: "unreviewed",
     // THE SECOND ROUTE FOR A LEARNER THE FIRST ROUTE DID NOT REACH. Measured
     // need, not a hunch: `fractions` is a stage-0 concept and the first
@@ -425,7 +425,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
     figure: {
       spec: { kind: "pie", sectorDegrees: 270, label: "3/4", slices: 4 },
       caption:
-        "Three quarters of one whole: the circle is the 1, and the shaded part is three of its four equal slices. A quarter is one slice, so three of them are 3/4 — and four of them would fill the circle exactly.",
+        "Three quarters of one whole. The circle is the 1. The shaded part is three of its four equal slices. A quarter is one slice. Three of them make 3/4. Four of them would fill the circle.",
     },
   },
 
@@ -1374,7 +1374,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Every food chain begins with photosynthesis, and the carbon and oxygen cycles are its large-scale consequences. Respiration, ecosystems and climate change all depend on the rate at which plants fix carbon.",
+      "Every food chain starts with photosynthesis. The carbon cycle and the oxygen cycle are its large effects. Respiration, ecosystems and climate change all depend on how fast plants fix carbon.",
     recap: [
       "Photosynthesis uses light energy to turn carbon dioxide and water into glucose and oxygen: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.",
       "Chloroplasts contain chlorophyll; the leaf's broad, thin shape and stomata make gas exchange and light capture efficient.",

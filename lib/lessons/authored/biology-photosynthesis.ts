@@ -22,19 +22,19 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "State the reactants, products and location of photosynthesis, and explain what the plant does with each product.",
+        "Name what photosynthesis takes in, what it makes and where it happens. Say what the plant does with each product.",
       evidence:
         "The learner names carbon dioxide and water as reactants, glucose and oxygen as products, places the process in the chloroplast, and says glucose is used for growth, storage as starch or respiration, while oxygen leaves the leaf.",
     },
     {
       statement:
-        "Read a rate-versus-light-intensity graph and identify which factor is limiting at a given point.",
+        "Read a rate against light graph. Say which factor limits the rate at a point.",
       evidence:
         "At the steep part of the curve the learner names light intensity as limiting; at the plateau the learner says another factor, such as carbon dioxide concentration or temperature, has taken over and proposes how to test that.",
     },
     {
       statement:
-        "Explain why a plant both photosynthesises and respires, and why the net gas exchange of a leaf depends on which rate is greater.",
+        "Explain why a plant both makes food and respires. Say why a leaf's gas exchange turns around.",
       evidence:
         "The learner states that respiration runs all the time in every living cell, while photosynthesis runs only in the light, so in darkness a leaf takes in oxygen and releases carbon dioxide and in bright light the reverse is net.",
     },
@@ -62,38 +62,38 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A potato left in a dark cupboard for a month grows a pale, spindly shoot. Put the same potato on a windowsill and the shoot is short and green. The plant had the same store of energy in both places. What it did not have in the cupboard was light.",
+      "A potato sits in a dark cupboard for a month. It grows a pale, thin shoot. The same potato on a windowsill grows a short, green shoot. The potato had the same stored energy in both places. In the cupboard it had no light.",
     why:
-      "Photosynthesis converts light energy into the chemical energy of glucose. Everything a plant builds, and every food chain on Earth, starts with that conversion. But a plant is not a solar panel that runs only in sunshine: it also respires, continuously, in every cell. Understanding the ratio between those two rates is what explains why a leaf's gas exchange changes direction between day and night.",
+      "Photosynthesis turns light energy into the chemical energy in glucose. Everything a plant builds starts there. Every food chain starts there too. But a plant is not a solar panel that runs only in light. It also respires, all the time, in every cell. The balance between those two rates explains the leaf's gas exchange. It takes in one gas by day and the other by night.",
   },
 
   explanation: [
     {
       heading: "The reaction, and where it happens",
       paragraphs: [
-        "Photosynthesis takes carbon dioxide and water and uses light energy to build glucose, releasing oxygen. In symbols, six carbon dioxide plus six water give one glucose plus six oxygen. The reaction happens in chloroplasts, which contain the green pigment chlorophyll that absorbs light. A plant without chloroplasts — a root cell, for example — cannot photosynthesise, which is why roots depend on the leaves for sugar.",
-        "The glucose is not simply fuel. Some is used in respiration, some is converted to starch for storage, some becomes cellulose for cell walls, and some is combined with nitrogen to make amino acids. The oxygen is a by-product of splitting water and leaves the leaf by diffusion.",
+        "Photosynthesis takes in carbon dioxide and water. It uses light energy. It builds glucose and releases oxygen. In symbols: six carbon dioxide plus six water give one glucose plus six oxygen. The reaction happens in chloroplasts. Chloroplasts hold chlorophyll, the green pigment that absorbs light. A root cell has no chloroplasts. So roots cannot make sugar. They depend on the leaves.",
+        "The glucose is not only fuel. Some of it is used in respiration. Some is turned into starch and stored. Some becomes cellulose for cell walls. Some is combined with nitrogen to make amino acids. The oxygen comes from splitting water. It leaves the leaf by diffusion.",
       ],
     },
     {
-      heading: "Rate is set by whichever factor is in shortest supply",
+      heading: "The slowest factor sets the rate",
       paragraphs: [
-        "Increasing light intensity increases the rate, but only until something else runs out. On a graph of rate against light, the rising section means light is limiting: more light gives more photosynthesis. The flat section means light is no longer limiting; carbon dioxide concentration or temperature has become the bottleneck, and adding more light changes nothing.",
-        "This is the same saturation idea that governs enzymes, and it is the reason a greenhouse raises carbon dioxide as well as letting light in. Temperature is a limiting factor in a different way: it speeds up the enzyme-controlled reactions, but beyond an optimum the enzymes denature and the rate falls sharply.",
+        "More light raises the rate. But only until something else runs out. On a rate and light graph, the rising part means light is limiting. More light gives more photosynthesis. The flat part means light is no longer limiting. Carbon dioxide or temperature has become the bottleneck. More light changes nothing now.",
+        "This is the same saturation idea as enzymes. It is why a greenhouse adds carbon dioxide as well as light. Temperature works in a different way. It speeds up the enzyme reactions. Past an optimum, the enzymes denature and the rate falls sharply.",
       ],
     },
     {
       heading: "Plants respire too, all the time",
       paragraphs: [
-        "Respiration releases energy from glucose and happens in every living cell, in darkness as well as light. Photosynthesis only happens where there is chlorophyll and light. So a leaf is running both processes at once during the day, and only respiration at night.",
-        "That is why gas exchange changes direction. In darkness, oxygen diffuses in and carbon dioxide diffuses out. In bright light, photosynthesis usually exceeds respiration, so carbon dioxide diffuses in and oxygen diffuses out. At the compensation point the two rates are equal and there is no net exchange, which is a fact about a ratio rather than about the plant switching processes on and off.",
+        "Respiration releases energy from glucose. It happens in every living cell, in the dark and in the light. Photosynthesis needs chlorophyll and light. So in the day a leaf runs both processes. At night it only respires.",
+        "That is why gas exchange changes direction. In the dark, oxygen goes in and carbon dioxide goes out. In bright light, photosynthesis usually beats respiration. Carbon dioxide goes in and oxygen goes out. At the compensation point the two rates are equal. There is no net exchange. That is a fact about a ratio, not a switch.",
       ],
     },
     {
-      heading: "Testing the claim, not just stating it",
+      heading: "Test the claim, do not just state it",
       paragraphs: [
-        "A pondweed in water releases oxygen bubbles. Moving the lamp further away lowers the bubble count, and plotting rate against distance shows the falling curve. But bubbles are a proxy: they count a product of photosynthesis, and the count is only meaningful if everything else — temperature, carbon dioxide concentration, the plant's health — is held constant.",
-        "A claim about a limiting factor is a claim about a controlled comparison. Vary one factor, hold the rest, and look for the point where the rate stops responding. Without the control, a change in rate could be attributed to the wrong cause, which is the single most common weakness in answers to this kind of question.",
+        "Pondweed in water gives off oxygen bubbles. Move the lamp further away. Fewer bubbles come. Plot rate against distance and you get a falling curve. But bubbles are only a proxy. They count one product of photosynthesis. The count means something only if everything else stays the same. Temperature, carbon dioxide and the health of the plant must all be held constant.",
+        "A claim about a limiting factor is a claim about a fair test. Change one factor. Hold the rest. Find the point where the rate stops responding. Without that control, a change in rate could have the wrong cause. This is the most common weakness in answers to this kind of question.",
       ],
     },
   ],
@@ -103,37 +103,37 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "r1",
       kind: "biology.process",
       body:
-        "Light is absorbed by chlorophyll in the chloroplast, which drives the splitting of water and the fixing of carbon dioxide into glucose; oxygen leaves the leaf by diffusion because its concentration inside the leaf is higher than outside.",
+        "Chlorophyll in the chloroplast absorbs light. The light energy drives two jobs. It splits water and fixes carbon dioxide into glucose. Oxygen leaves the leaf by diffusion. Its concentration inside the leaf is higher than outside.",
       notation: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
       caption:
-        "The arrow is driven by light energy absorbed by chlorophyll. Remove the light and the process stops, even though every reactant is still present.",
+        "Light energy drives the arrow. Take the light away and the process stops. Every reactant is still there.",
     },
     {
       id: "r2",
       kind: "biology.structure-function",
       body:
-        "A palisade cell is packed with chloroplasts near the top of the leaf, because that position and density let it absorb the most light per unit area before the light is intercepted by cells below.",
+        "Palisade cells sit near the top of the leaf. They are packed with chloroplasts. They sit high so that they catch the most light first.",
       notation: "palisade mesophyll: chloroplast-dense, upper layer",
       caption:
-        "The structure exists for the function. A leaf that put its chloroplasts at the bottom would absorb far less light for the same cost of building the leaf.",
+        "The structure serves the function. Chloroplasts at the bottom would catch far less light. Building the leaf would cost the same.",
     },
     {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "A leaf has stomata on its underside and air spaces between spongy mesophyll cells, so that carbon dioxide can diffuse in and oxygen out along a short, moist path.",
+        "Stomata sit on the underside of the leaf. Air spaces lie between the spongy cells, so that gas has a short, moist path.",
       notation: "stoma + air space: short diffusion path, large surface area",
       caption:
-        "Diffusion needs a gradient and a short path. The leaf's internal architecture supplies both, which is why a thick, dry leaf would photosynthesise poorly even in full sun.",
+        "Diffusion needs a gradient and a short path. The leaf's structure gives both. A thick, dry leaf would photosynthesise poorly, even in full sun.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "Pondweed is placed at increasing distances from a lamp and the oxygen bubbles are counted for one minute at each distance. Temperature and carbon dioxide concentration are kept constant, and the plant is left to settle before each count.",
+        "Pondweed sits at 10, 20, 30 and 40 cm from a lamp. Someone counts the oxygen bubbles for one minute at each distance. Temperature and carbon dioxide are held constant. The plant rests before each count.",
       notation: "distance 10, 20, 30, 40 cm · bubbles per minute recorded · other factors controlled",
       caption:
-        "Bubble count is a proxy for rate. The controlled variables are what make a fall in the count attributable to distance rather than to the plant warming up or running out of carbon dioxide.",
+        "Bubble count stands in for rate. The controlled variables are what let you blame the distance. Without them, the warmth or the carbon dioxide could be the cause.",
     },
   ],
 
@@ -141,29 +141,29 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "A student measures the rate of photosynthesis of pondweed at increasing light intensities. The rate rises and then levels off. Explain what is happening at each part of the graph and how the student could test the explanation.",
+        "A student measures the rate of photosynthesis of pondweed. Light intensity goes up. The rate rises, then levels off. Explain what happens at each part of the graph. Say how the student could test the explanation.",
       steps: [
         {
           move:
-            "On the rising section, identify light intensity as the limiting factor, because increasing it increases the rate.",
+            "On the rising part, name light as the limiting factor. More light gives more rate.",
           why:
-            "A factor is limiting when changing it changes the rate. The rise is direct evidence that light is the factor in shortest supply at those points.",
+            "A factor is limiting when changing it changes the rate. The rise is direct evidence. Light is in shortest supply at those points.",
         },
         {
           move:
-            "At the plateau, conclude that light is no longer limiting and that another factor has taken over — most likely carbon dioxide concentration or temperature.",
+            "At the plateau, light is no longer limiting. Another factor has taken over. Carbon dioxide or temperature is the likely one.",
           why:
-            "The rate has stopped responding to the variable being changed. That only happens when a different factor has become the bottleneck, so the plateau is evidence about a second factor rather than about light.",
+            "The rate has stopped answering the change you made. That only happens when another factor has become the bottleneck.",
         },
         {
           move:
-            "Propose a controlled test: repeat the experiment with a higher carbon dioxide concentration, keeping light intensity, temperature and the plant the same, and see whether the plateau is higher.",
+            "Test it. Run the experiment again with more carbon dioxide. Keep light, temperature and the plant the same. See if the plateau rises.",
           why:
-            "The claim is that carbon dioxide is now limiting. Testing it means changing only that factor; if the plateau rises, the claim is supported, and if it does not, temperature is the better candidate.",
+            "The claim is that carbon dioxide now limits the rate. A fair test changes only that factor. If the plateau rises, the claim holds. If not, temperature is the better answer.",
         },
       ],
       answer:
-        "Light is limiting on the rising section and carbon dioxide (or temperature) is limiting at the plateau; raising carbon dioxide while holding everything else constant should raise the plateau if that is the limiting factor.",
+        "Light limits the rising section. Carbon dioxide or temperature limits the plateau. Raise carbon dioxide and hold everything else. If it is the limiting factor, the plateau rises.",
     },
     {
       id: "w2",
@@ -172,25 +172,25 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Identify that photosynthesis takes in carbon dioxide and respiration releases it, and that both are happening in the leaf.",
+            "Photosynthesis takes carbon dioxide in. Respiration gives it out. Both are happening in the leaf.",
           why:
-            "The observation cannot be explained by one process alone. Both are always available; what differs between light and dark is the rate of photosynthesis.",
+            "One process alone cannot explain the observation. Both are always there. Light changes the rate of photosynthesis.",
         },
         {
           move:
-            "In bright light, conclude that the rate of photosynthesis exceeds the rate of respiration, so the net effect is uptake of carbon dioxide.",
+            "In bright light, photosynthesis is faster than respiration. The net effect is carbon dioxide going in.",
           why:
-            "Net exchange is a difference between two rates, not a switch. Photosynthesis is using carbon dioxide faster than respiration is producing it.",
+            "Net exchange is a difference between two rates. It is not a switch. Photosynthesis uses carbon dioxide faster than respiration makes it.",
         },
         {
           move:
-            "In darkness, conclude that photosynthesis has stopped while respiration continues, so the net effect is release of carbon dioxide.",
+            "In the dark, photosynthesis has stopped. Respiration continues. The net effect is carbon dioxide going out.",
           why:
-            "Respiration does not depend on light. With photosynthesis at zero, the only process moving carbon dioxide is respiration, which releases it.",
+            "Respiration does not need light. With photosynthesis at zero, only respiration moves carbon dioxide. It releases it.",
         },
       ],
       answer:
-        "In light, photosynthesis outpaces respiration and the leaf takes up carbon dioxide; in darkness photosynthesis stops while respiration continues, so the leaf releases carbon dioxide.",
+        "In light, photosynthesis beats respiration. The leaf takes in carbon dioxide. In darkness, photosynthesis stops and respiration continues. The leaf releases carbon dioxide.",
     },
   ],
 
@@ -199,9 +199,9 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "m1",
       belief: "Plants photosynthesise instead of respiring, so they only take in carbon dioxide.",
       whyItFails:
-        "Respiration happens in every living cell, continuously, including in plants and including in the light. Photosynthesis is an additional process, not a replacement. If a plant did not respire, it could not release the energy stored in the glucose it has just made.",
+        "Respiration happens in every living cell, all the time. That includes plants, and it includes daylight. Photosynthesis is an extra process. It does not replace respiration. Without respiration, a plant could not release the energy in the glucose it just made.",
       correction:
-        "Both processes run during the day; only respiration runs at night. What you observe as gas exchange is the NET of the two rates, which is why the direction can reverse.",
+        "Both run in the day. Only respiration runs at night. What you measure is the net of the two rates. That is why the direction can reverse.",
       contrast: {
         wrong: "plants take in carbon dioxide and give out oxygen, full stop",
         right: "plants respire always and photosynthesise in light; net gas exchange depends on which rate is greater",
@@ -211,9 +211,9 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "m2",
       belief: "The flat part of a light-intensity graph means photosynthesis has stopped.",
       whyItFails:
-        "A plateau is a rate that has stopped rising, not a rate that has fallen to zero. Photosynthesis is still happening at the plateau — often faster than at any earlier point on the graph. What has stopped is the response to light.",
+        "A plateau is a rate that stopped rising. It is not a rate at zero. Photosynthesis still happens at the plateau. Often it is faster there than anywhere earlier. What stopped is the response to light.",
       correction:
-        "Read the plateau as a change of limiting factor. The rate is set by something else now, and the graph tells you that increasing light further will not help.",
+        "Read the plateau as a change of limiting factor. Something else sets the rate now. More light will not help.",
       contrast: {
         wrong: "the rate is zero, so photosynthesis has stopped",
         right: "the rate is constant and high, so another factor has become limiting",
@@ -223,9 +223,9 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "m3",
       belief: "A plant gets its food from the soil.",
       whyItFails:
-        "Soil supplies water and mineral ions, not energy. The mass of a tree comes overwhelmingly from carbon dioxide in the air, fixed into glucose by photosynthesis. A plant in distilled water with light and air can still grow; a plant with soil and no light cannot.",
+        "Soil gives water and minerals. It does not give energy. Most of a tree's mass comes from carbon dioxide in the air. Photosynthesis fixes that carbon into glucose. A plant in water, air and light can grow. A plant in soil with no light cannot.",
       correction:
-        "Separate raw materials from energy. Water and minerals are raw materials absorbed by roots; the energy and the carbon come from light and air. Glucose is the plant's food, and the plant makes it.",
+        "Keep raw materials apart from energy. Roots take water and minerals. Light and air give the energy and the carbon. Glucose is the plant's food, and the plant makes it.",
       contrast: {
         wrong: "the plant eats nutrients from the soil",
         right: "the plant builds glucose from carbon dioxide and water using light, and takes minerals from the soil",
@@ -426,10 +426,10 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
   ],
 
   summary: [
-    "Photosynthesis uses light energy to build glucose from carbon dioxide and water in the chloroplast.",
-    "The rate is set by whichever factor is in shortest supply; a plateau means the limiting factor has changed.",
-    "Plants respire continuously as well as photosynthesising, so gas exchange is a net effect of two rates.",
-    "Structure serves function: chloroplast density, stomata and air spaces all exist to make the process efficient.",
+    "Photosynthesis uses light energy. It builds glucose from carbon dioxide and water in the chloroplast.",
+    "The slowest factor sets the rate. A plateau means a different factor is limiting.",
+    "Plants respire all the time. Gas exchange is the net of two rates.",
+    "Structure serves function. Chloroplasts, stomata and air spaces make the process efficient.",
   ],
 
   accessibility: [
