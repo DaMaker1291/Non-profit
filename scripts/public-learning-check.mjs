@@ -25,7 +25,7 @@ const { BEGINNER_PATHWAY, beginnerPathProgress, nextBeginnerStep } = require("..
 const { CONCEPTS } = require("../.verify/genome.js");
 const { AUTHORED_BY_CONCEPT } = require("../.verify/lessons/authored/index.js");
 const { clientAssessmentView, gradableAssessmentItems, isGradable } = require("../.verify/lesson-assessment.js");
-const { publicViewerKind, publicRecordAction, courseIsReady } = require("../.verify/app-state.js");
+const { publicViewerKind, publicRecordAction, storedRecordNote, courseIsReady } = require("../.verify/app-state.js");
 const { PUBLIC_LESSON_IDS } = require("../.verify/public-lessons.js");
 const {
   PUBLIC_PROGRESS_KEY,
@@ -176,8 +176,17 @@ console.log("\n▸ Public assessments are actually marked, not reveal-only");
   ok(assessment.includes("{canMark &&"), "the check control is rendered for an anonymous learner");
   ok(assessment.includes("{!canMark && <SelfCheck"), "the model answer is withheld while the item is markable");
   ok(assessment.includes("Try another marked question"), "a marked retry is offered as a fresh item");
-  ok(publicRecordAction("guest")?.label.includes("Create an account to keep this record"),
-    "the anonymous result says how to preserve it");
+  // A STORED MARK IS NOT A LOST ONE. The account offer belongs before the mark;
+  // beside it the page must say where the mark is and ask for nothing, because
+  // the verdict only exists after the server wrote the answer.
+  ok(storedRecordNote("guest") === "Saved in this device's private record.",
+    "the anonymous result says the mark is kept, rather than asking for an account to keep it");
+  ok(!/account/i.test(storedRecordNote("guest") ?? ""),
+    "the sentence beside a stored guest mark does not ask for an account");
+  ok(storedRecordNote("ready") === null && storedRecordNote("setup") === null && storedRecordNote("course") === null,
+    "only a guest gets the note: every other state already links to its own record");
+  ok(assessment.includes("storedRecordNote(viewerKind)") && assessment.includes("{storedNote}"),
+    "the assessment renders the one note the table owns, not a second copy of the words");
   ok(assessment.includes("useProfile") && assessment.includes("viewer?.profile?.id"),
     "a signed-in visitor's public answer is recorded on their account, not a second anonymous profile");
   ok(assessment.includes("waitingForAccount") && assessment.includes("!accountReady"),

@@ -123,6 +123,24 @@ export function publicRecordAction(kind: PublicViewerKind): PublicRecordAction |
   }
 }
 
+/** WHAT TO SAY BESIDE A MARK THE SERVER HAS ALREADY KEPT.
+ *
+ *  The table above is an OFFER for a viewer who has not answered yet: "create an
+ *  account to keep this record" is fair while no record exists. Beside a settled
+ *  verdict it was false. The route stores the answer against this device's
+ *  private profile and returns the verdict only after that write, so a guest's
+ *  mark is already kept — measured on the live site: a guest's export at
+ *  `/api/my-data` grew from 0 to 2 evidence events after one marked answer.
+ *  Telling that learner to create an account "to keep" the mark invited them to
+ *  do work for something they already had.
+ *
+ *  So the sentence beside a mark says where the mark is, and asks for nothing.
+ *  Only a guest needs it: `setup` and `course` already link to their own record,
+ *  and `ready` links to it directly. */
+export function storedRecordNote(kind: PublicViewerKind): string | null {
+  return kind === "guest" ? "Saved in this device's private record." : null;
+}
+
 export function publicViewerKind(input: {
   accountReady: boolean;
   account: { role?: string } | null | undefined;

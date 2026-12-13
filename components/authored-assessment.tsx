@@ -8,7 +8,7 @@ import GraphPlot from "@/components/graph-plot";
 import TableAnswer, { type TableView } from "@/components/table-answer";
 import * as api from "@/lib/api/client";
 import { useAccount, useProfile } from "@/lib/client";
-import { publicRecordAction, publicViewerKind, type PublicRecordAction } from "@/lib/app-state";
+import { publicRecordAction, publicViewerKind, storedRecordNote, type PublicRecordAction } from "@/lib/app-state";
 import { ensureAnonProfile } from "@/lib/anon-practice";
 import { newSubmissionId } from "@/lib/sync-queue";
 import { clearStoredAttempt, readStoredAttempt, writeStoredAttempt } from "@/lib/lesson-attempt-cache";
@@ -72,6 +72,10 @@ export function AssessmentBlock({
   // The action carries its own route and sentence, and no action is taken while
   // the identity probes are still answering.
   const recordAction = publicRecordAction(viewerKind);
+  // A STORED MARK IS NOT A LOST ONE. The verdict below is drawn only after the
+  // route wrote the answer, so a guest is told where it is instead of being
+  // asked for an account "to keep" work the server already holds.
+  const storedNote = storedRecordNote(viewerKind);
   // ONE QUESTION AT A TIME. Every item used to be printed on the screen at once,
   // so a phone showed four prompts above one answer box: the learner could read
   // the next question before answering this one, and the page was 4,000 px of
@@ -127,6 +131,7 @@ export function AssessmentBlock({
             index={index}
             learnerId={activeLearnerId}
             recordAction={recordAction}
+            storedNote={storedNote}
             anonymous={anonymous}
             waitingForAccount={waitingForAccount}
           />
@@ -181,11 +186,21 @@ function restoreLocalMark(conceptId: string, itemId: string, awarded: number, ma
  * then opens this. It is the same disclosure the non-gradable branch has always
  * used, kept in one place so a new item kind cannot grow a second copy.
  */
-function RecordLink({ recordAction }: { recordAction: PublicRecordAction | null }) {
+function RecordLink({
+  recordAction,
+  storedNote,
+}: {
+  recordAction: PublicRecordAction | null;
+  storedNote?: string | null;
+}) {
   // CHECKING IS NOT A GUEST. Rendering the create-account link while the session
   // probe is pending is the false claim this pass removed; no action is the
   // honest answer until there is one.
   if (!recordAction) return null;
+  // THE MARK IS ALREADY STORED, so there is nothing here to ask the learner to
+  // do. The sentence comes from `storedRecordNote` (lib/app-state.ts), the one
+  // owner of these words, and the link is dropped rather than reworded.
+  if (storedNote) return <span className="small muted">{storedNote}</span>;
   return <Link className="small" href={recordAction.href}>{recordAction.label}</Link>;
 }
 
@@ -221,6 +236,7 @@ function AssessmentRow({
   index,
   learnerId,
   recordAction = null,
+  storedNote = null,
   anonymous = false,
   waitingForAccount = false,
 }: {
@@ -229,6 +245,9 @@ function AssessmentRow({
   index: number;
   learnerId: string | null;
   recordAction?: PublicRecordAction | null;
+  /** What the table says beside a mark the server already kept (`null` when the
+   *  state has its own record link instead). */
+  storedNote?: string | null;
   anonymous?: boolean;
   waitingForAccount?: boolean;
 }) {
@@ -270,6 +289,7 @@ function AssessmentRow({
         index={index}
         learnerId={learnerId}
         recordAction={recordAction}
+        storedNote={storedNote}
         anonymous={anonymous}
         waitingForAccount={waitingForAccount}
       />
@@ -286,6 +306,7 @@ function AssessmentRow({
         index={index}
         learnerId={learnerId}
         recordAction={recordAction}
+        storedNote={storedNote}
         anonymous={anonymous}
         waitingForAccount={waitingForAccount}
         structured={item.structured}
@@ -412,7 +433,7 @@ function AssessmentRow({
                 </span>
               </p>
               <div className="actions" style={{ marginTop: 6 }}>
-                <RecordLink recordAction={recordAction} />
+                <RecordLink recordAction={recordAction} storedNote={storedNote} />
                 {!verdict.correct && (
                   <button type="button" className="btn ghost small" onClick={retry}>Try this item again</button>
                 )}
@@ -489,6 +510,7 @@ function InteractionAssessment({
   index,
   learnerId,
   recordAction = null,
+  storedNote = null,
   anonymous = false,
   waitingForAccount = false,
 }: {
@@ -497,6 +519,9 @@ function InteractionAssessment({
   index: number;
   learnerId: string | null;
   recordAction?: PublicRecordAction | null;
+  /** What the table says beside a mark the server already kept (`null` when the
+   *  state has its own record link instead). */
+  storedNote?: string | null;
   anonymous?: boolean;
   waitingForAccount?: boolean;
 }) {
@@ -766,7 +791,7 @@ function InteractionAssessment({
             </span>
           </p>
           <div className="actions" style={{ marginTop: 6 }}>
-            <RecordLink recordAction={recordAction} />
+            <RecordLink recordAction={recordAction} storedNote={storedNote} />
             {verdict.awarded !== verdict.marks && (
               <button type="button" className="btn ghost small" onClick={retry}>Try this item again</button>
             )}
@@ -898,6 +923,7 @@ function StructuredAssessment({
   index,
   learnerId,
   recordAction = null,
+  storedNote = null,
   anonymous = false,
   waitingForAccount = false,
   structured,
@@ -907,6 +933,9 @@ function StructuredAssessment({
   index: number;
   learnerId: string | null;
   recordAction?: PublicRecordAction | null;
+  /** What the table says beside a mark the server already kept (`null` when the
+   *  state has its own record link instead). */
+  storedNote?: string | null;
   anonymous?: boolean;
   waitingForAccount?: boolean;
   structured: NonNullable<AssessmentItem["structured"]>;
@@ -1128,7 +1157,7 @@ function StructuredAssessment({
             </span>
           </p>
           <div className="actions" style={{ marginTop: 6 }}>
-            <RecordLink recordAction={recordAction} />
+            <RecordLink recordAction={recordAction} storedNote={storedNote} />
             {awarded !== marks && (
               <button type="button" className="btn ghost small" onClick={retry}>Try this item again</button>
             )}
