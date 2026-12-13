@@ -36,6 +36,7 @@ export function AuthoredLessonReading({
   complete = false,
   showObjectives = true,
   compact = false,
+  only,
 }: {
   lesson: AuthoredLesson;
   /** Present when someone is signed in on this device. Without it an assessment
@@ -66,15 +67,22 @@ export function AuthoredLessonReading({
    *  count, and one tap opens it. The sections the learner must MEET in order
    *  (prior knowledge, the wrong moves, guided practice, the check) stay open. */
   compact?: boolean;
+  /** Render ONLY these section ids. The read is stepped (`components/lesson-steps`),
+   *  so one step has to carry the prior-knowledge checks, another the picture
+   *  blocks, another the wrong moves, another the check. With `only` set the
+   *  overview and the print/teacher bar are not repeated on every step. */
+  only?: string[];
 }) {
   const scope = lessonScope(lesson);
   const sections = lessonSections(lesson, complete, showObjectives);
+  const show = (id: string) => !only || only.includes(id);
   return (
     <div className="authored-lesson" data-contract={lesson.contract} lang="en" dir="ltr">
       {/* ONE OVERVIEW, BEFORE THE WORK. Time is measured from the lesson's own
           text and rounded to five minutes, so it is a planning aid rather than
           invented precision. Review status is one compact line here; the full
           provenance stays in About this lesson at the end. */}
+      {!only && (
       <section className="card soft" aria-label="Lesson overview" style={{ marginBottom: 18 }}>
         <p className="eyebrow" style={{ margin: 0 }}>Lesson overview</p>
         <p className="small" style={{ margin: "8px 0 4px" }}>
@@ -102,13 +110,16 @@ export function AuthoredLessonReading({
           </details>
         )}
       </section>
+      )}
       {/* The same lesson in the forms a low-resource classroom can actually
           use. Print is answer-free; the teacher-led route is the one that
           carries answer notes, so it asks for a teaching account. */}
+      {!only && (
       <nav className="card soft" aria-label="Other ways to use this lesson" style={{ marginBottom: 18, display: "flex", gap: 8, flexWrap: "wrap" }}>
         <Link className="btn secondary" href={`/print/${lesson.subject}/${lesson.conceptId}`}>Printable worksheet</Link>
         <Link className="btn ghost" href={`/teach/${lesson.subject}/${lesson.conceptId}`}>Teacher-led / group mode</Link>
       </nav>
+      )}
       {showObjectives && lesson.objectives.length > 0 && (
         <section id="lesson-objectives" className="card" style={{ marginBottom: 18 }} aria-label="Lesson objectives">
           <p className="eyebrow" style={{ margin: 0 }}>By the end you can</p>
@@ -120,7 +131,7 @@ export function AuthoredLessonReading({
         </section>
       )}
 
-      {lesson.priorKnowledge.check.length > 0 && (
+      {show("lesson-prior") && lesson.priorKnowledge.check.length > 0 && (
         <section id="lesson-prior" className="card" style={{ marginBottom: 18 }} aria-label="Before you start">
           <p className="eyebrow" style={{ margin: 0 }}>Before you start</p>
           <p className="reading lesson-text" style={{ marginTop: 10 }}>
@@ -145,7 +156,7 @@ export function AuthoredLessonReading({
           lesson whose plan declares no picture report one, which is the walk
           correctly refusing a claim it could not verify. A representation block
           in the authored contract is a different thing, and says so. */}
-      {lesson.representations.length > 0 && (
+      {show("lesson-representations") && lesson.representations.length > 0 && (
         <Section
           id="lesson-representations"
           className="card"
@@ -170,7 +181,7 @@ export function AuthoredLessonReading({
         </Section>
       )}
 
-      {lesson.misconceptions.length > 0 && (
+      {show("lesson-misconceptions") && lesson.misconceptions.length > 0 && (
         <section id="lesson-misconceptions" className="card soft" style={{ marginBottom: 18 }} aria-label="Common misconceptions">
           <p className="eyebrow" style={{ margin: 0 }}><span className="no">!</span> The wrong move, and why it fails</p>
           {lesson.misconceptions.map((misconception) => (
@@ -186,7 +197,7 @@ export function AuthoredLessonReading({
         </section>
       )}
 
-      {lesson.guidedPractice.length > 0 && (
+      {show("lesson-guided") && lesson.guidedPractice.length > 0 && (
         <section id="lesson-guided" className="card" style={{ marginBottom: 18 }} aria-label="Guided practice">
           <p className="eyebrow" style={{ margin: 0 }}>Let&rsquo;s do these together</p>
           {lesson.guidedPractice.map((item, index) => (
@@ -211,14 +222,16 @@ export function AuthoredLessonReading({
       {/* The assessment is ANSWERED here, not only disclosed — see
           components/authored-assessment.tsx for why a gradable item and a
           constructed response are handled differently. */}
+      {show("lesson-assessment") && (
       <div id="lesson-assessment">
         {/* THE SERVER PRODUCES THE BROWSER'S VIEW. Passing the authored lesson
             itself put every deterministic key and model answer in the RSC
             payload, where a disclosure cannot hide it. */}
         <AssessmentBlock lesson={clientAssessmentView(lesson)} learnerId={learnerId} anonymous={anonymous} />
       </div>
+      )}
 
-      {lesson.transfer.length > 0 && (
+      {show("lesson-transfer") && lesson.transfer.length > 0 && (
         <Section
           id="lesson-transfer"
           className="card"
@@ -242,7 +255,7 @@ export function AuthoredLessonReading({
         </Section>
       )}
 
-      {lesson.retrieval.length > 0 && (
+      {show("lesson-retrieval") && lesson.retrieval.length > 0 && (
         <Section
           id="lesson-retrieval"
           className="card"
@@ -263,7 +276,7 @@ export function AuthoredLessonReading({
         </Section>
       )}
 
-      {lesson.summary.length > 0 && (
+      {show("lesson-summary") && lesson.summary.length > 0 && (
         <Section
           id="lesson-summary"
           compact={compact}
@@ -277,6 +290,7 @@ export function AuthoredLessonReading({
       )}
 
       {/* THE HONEST FOOTER. Status, authorship and what was not reproduced. */}
+      {show("lesson-about") && (
       <Section
         id="lesson-about"
         className="card"
@@ -306,6 +320,7 @@ export function AuthoredLessonReading({
           </p>
         </details>
       </Section>
+      )}
     </div>
   );
 }

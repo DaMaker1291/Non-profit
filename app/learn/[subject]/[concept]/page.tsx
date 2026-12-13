@@ -72,6 +72,7 @@ import { INSTRUCTIONAL_STAGE_LABEL_KEYS } from "@/lib/types";
 // the silent mixture the translation rule forbids.
 import { authoredLessonFor } from "@/lib/lessons/authored";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
+import { LessonStep, LessonSteps } from "@/components/lesson-steps";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
 import { ProbabilitySimulation } from "@/components/probability-simulation";
 import { ProbabilityVennActivity } from "@/components/probability-venn-activity";
@@ -1025,6 +1026,26 @@ export default function ConceptPage() {
           the foot of this stage is gone — see the note beside the actions row. */}
       {showing === "read" && (
         <>
+      {/* THE READ, ONE STEP AT A TIME. The teaching used to lie open as one
+          20,000–28,000 px page; the steps are the lesson's own order, and only
+          the active one is laid out. `flat` keeps a concept with no authored
+          lesson on the single-page read it has always had. */}
+      <LessonSteps
+        flat={!authoredLesson}
+        lang={taughtHere ? teachLang : "en"}
+        labels={[
+          "Start here",
+          "What this builds on",
+          "See it",
+          "The idea",
+          "Worked example",
+          "Try it with me",
+          "Where it goes wrong",
+          "Recap",
+          "Your check",
+        ]}
+      >
+      <LessonStep index={0}>
       {/* STATUS FIRST (§concept page): what OpenMind actually knows here,
           before the lesson text. Four dimensions and an honest dash, from the
           ledger — so a learner who has never been measured on transfer is told
@@ -1174,7 +1195,20 @@ export default function ConceptPage() {
           )}
         </section>
       )}
+      </LessonStep>
 
+      <LessonStep index={1}>
+      {authoredLesson && (
+        <AuthoredLessonReading
+          lesson={authoredLesson}
+          learnerId={state?.profile?.id ?? null}
+          showObjectives={false}
+          only={["lesson-prior"]}
+        />
+      )}
+      </LessonStep>
+
+      <LessonStep index={2}>
       {/* THE PICTURE, WHERE THE IDEA NEEDS ONE.
 
           A figure is carried by the PLAN rather than by the page, because only
@@ -1291,6 +1325,17 @@ export default function ConceptPage() {
         </div>
       )}
 
+      {authoredLesson && (
+        <AuthoredLessonReading
+          lesson={authoredLesson}
+          learnerId={state?.profile?.id ?? null}
+          showObjectives={false}
+          only={["lesson-representations"]}
+        />
+      )}
+      </LessonStep>
+
+      <LessonStep index={3}>
       {/* THE IDEA, WITH ITS FIRST SENTENCE AS THE CLAIM.
 
           Every authored lesson opens with the sentence that states the whole
@@ -1480,6 +1525,13 @@ export default function ConceptPage() {
         </p>
       )}
 
+      <ListenFirst
+        lesson={plan ? [plan.intuition, ...plan.idea].join(" ") : c.lesson}
+        lang={taughtHere ? teachLang : "en"}
+      />
+      </LessonStep>
+
+      <LessonStep index={4}>
       <div id="lesson-worked">
         <LessonWorkedExample conceptId={conceptId} />
       </div>
@@ -1566,13 +1618,21 @@ export default function ConceptPage() {
           one the learner starts and does not finish, which is where the method
           actually transfers. Only plans carry this stage, because it is the plan
           that says the concept is ready for it. */}
+      </LessonStep>
+
+      <LessonStep index={5}>
+      {authoredLesson && (
+        <AuthoredLessonReading
+          lesson={authoredLesson}
+          learnerId={state?.profile?.id ?? null}
+          showObjectives={false}
+          only={["lesson-guided"]}
+        />
+      )}
       {plan && !authoredLesson && <LessonWorkedExample conceptId={conceptId} mode="guided" />}
+      </LessonStep>
 
-      <ListenFirst
-        lesson={plan ? [plan.intuition, ...plan.idea].join(" ") : c.lesson}
-        lang={taughtHere ? teachLang : "en"}
-      />
-
+      <LessonStep index={6}>
       {/* WHERE THIS GOES WRONG — the authored traps, then the named
           misconceptions.
 
@@ -1614,7 +1674,17 @@ export default function ConceptPage() {
           })}
         </div>
       )}
+      {authoredLesson && (
+        <AuthoredLessonReading
+          lesson={authoredLesson}
+          learnerId={state?.profile?.id ?? null}
+          showObjectives={false}
+          only={["lesson-misconceptions"]}
+        />
+      )}
+      </LessonStep>
 
+      <LessonStep index={7}>
       {/* THE ONE THING THIS STAGE ASKS FOR. Everything above is reading, and a
           reading stage that ends without a door to the practice is how a learner
           reads the lesson, feels informed, and leaves. It is also the "we do"
@@ -1641,17 +1711,16 @@ export default function ConceptPage() {
         </section>
       )}
 
-      {/* THE AUTHORED LESSON'S OWN STAGES: prior knowledge, the representation
-          blocks, the misconception corrections, guided practice with a hint per
-          item, the independent assessment with marking, the transfer challenge,
-          spaced retrieval, and the lesson's real review status. Rendered before
-          the practice door so the sequence still teaches before it tests. */}
+      {/* THE AUTHORED LESSON'S REFERENCE HALF, ON THE RECAP STEP: the transfer
+          challenge, spaced retrieval, the three things to keep and the honest
+          provenance. The teaching-facing halves (prior knowledge, the picture,
+          the wrong moves, guided practice, the check) sit on their own steps. */}
       {authoredLesson && (
         <AuthoredLessonReading
           lesson={authoredLesson}
           learnerId={state?.profile?.id ?? null}
           showObjectives={false}
-          compact
+          only={["lesson-transfer", "lesson-retrieval", "lesson-summary", "lesson-about"]}
         />
       )}
       {authoredLesson?.conceptId === "probability-basics" && (
@@ -1672,6 +1741,17 @@ export default function ConceptPage() {
       {/* The source section is rendered by this route's server layout, so the
           catalogue does not enter this client bundle. */}
 
+      </LessonStep>
+
+      <LessonStep index={8}>
+      {authoredLesson && (
+        <AuthoredLessonReading
+          lesson={authoredLesson}
+          learnerId={state?.profile?.id ?? null}
+          showObjectives={false}
+          only={["lesson-assessment"]}
+        />
+      )}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: plan ? 8 : 20 }}>
         <button className="btn" onClick={() => setView("practise")}>
           {t("worked.next")} →
@@ -1749,6 +1829,8 @@ export default function ConceptPage() {
           )}
         </section>
       )}
+      </LessonStep>
+      </LessonSteps>
         </>
       )}
 

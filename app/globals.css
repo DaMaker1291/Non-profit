@@ -4755,6 +4755,40 @@ h1 { overflow-wrap: break-word; }
   border-radius: 4px;
 }
 
+/* ── THE READ, ONE STEP AT A TIME ─────────────────────────────────────────
+   One step in front of the learner, a count that says how far through the
+   lesson they are, one `Next` that also reads the new step aloud, and a Back.
+   `hidden` is what removes a step: the markup keeps every one, so print, the
+   offline pack and a reload all have the whole lesson. */
+[data-lesson-step][hidden] { display: none; }
+.lesson-step-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: var(--radius-input);
+  background: var(--surface-sunken);
+}
+@media (min-width: 641px) {
+  .lesson-step-bar { position: sticky; top: 0; z-index: 3; }
+}
+.lesson-step-dots { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lesson-step-dots li { width: 14px; height: 5px; border-radius: 999px; background: var(--line-strong); }
+.lesson-step-dots li.done { background: var(--ui-strong); }
+.lesson-step-dots li.on { background: var(--accent); }
+.lesson-step-count { margin: 0; font-size: 0.82rem; }
+.lesson-step-name { color: var(--text-muted); }
+.lesson-step-read { margin-inline-start: auto; }
+.lesson-step-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  margin: 18px 0 8px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.lesson-step-next { min-height: 52px; font-size: 1rem; padding: 0 18px; }
+.lesson-step-end { margin: 0; flex: 1 1 220px; }
+@media (max-width: 640px) {
+  .lesson-step-next { flex: 1 1 auto; justify-content: center; }
+  .lesson-step-count { font-size: 0.85rem; }
+}
+
 /* ── PHONE READING DENSITY ─────────────────────────────────────────────────
    1.75 line height on 17 px copy is a desk setting. On a phone it turns a
    700-word idea into 1.4 screens of air and pushes the check further down. At

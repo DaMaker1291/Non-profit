@@ -1,756 +1,267 @@
 {
-  "at": "2026-12-13T01:43:52.884Z",
+  "at": "2026-12-13T02:07:41.176Z",
+  "faults": [],
   "lessons": [
     {
       "lesson": "Decimals",
-      "subject": "maths",
-      "concept": "decimals",
-      "path": "/learn/maths/decimals",
-      "height": 20872,
-      "audioFrames": 23,
-      "steps": [
+      "steps": 9,
+      "stepRows": [
         {
           "step": 1,
-          "screen": "START HERE",
-          "audio": "Two sprinters' times are printed as 10.9 seconds and 10.45 seconds. The time with more digits, 10.45, is the faster one: 45 hundredths is less than 9 tenths.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 1 of 9 · Start here",
+          "words": 250,
+          "height": 7313,
+          "next": "Next: What this builds on →",
+          "check": false
         },
         {
           "step": 2,
-          "screen": "WHY IT MATTERS",
-          "audio": "A decimal is not a whole number with a decoration on the end.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 2 of 9 · What this builds on",
+          "words": 103,
+          "height": 6290,
+          "next": "Next: See it →",
+          "check": false
         },
         {
           "step": 3,
-          "screen": "THE IDEA · 1",
-          "audio": "Everything to the left of the point counts wholes: ones, tens, hundreds, each column ten times the one on its right.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 3 of 9 · See it",
+          "words": 459,
+          "height": 8336,
+          "next": "Next: The idea →",
+          "check": false
         },
         {
           "step": 4,
-          "screen": "THE IDEA · 2",
-          "audio": "A zero at the end of a decimal does not change its value, because it counts zero hundredths or zero thousandths and adds nothing.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 4 of 9 · The idea",
+          "words": 819,
+          "height": 9944,
+          "next": "Next: Worked example →",
+          "check": false
         },
         {
           "step": 5,
-          "screen": "THE IDEA · 3",
-          "audio": "When you multiply two decimals, the digits multiply as whole numbers and the columns decide where the point goes.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 5 of 9 · Worked example",
+          "words": 182,
+          "height": 6593,
+          "next": "Next: Try it with me →",
+          "check": false
         },
         {
           "step": 6,
-          "screen": "THE IDEA · 4",
-          "audio": "Divide 1 by 3 and the remainder is 1 at every step: 10 divided by 3 is 3 remainder 1, then the same division happens again.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 6 of 9 · Try it with me",
+          "words": 107,
+          "height": 6526,
+          "next": "Next: Where it goes wrong →",
+          "check": false
         },
         {
           "step": 7,
-          "screen": "THE IDEA · 5",
-          "audio": "The repeating tail is what makes the conversion possible. Take x = 0.272727... and multiply by 100, which moves the point past one whole repeating block: 100x = 27.272727... .",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 7 of 9 · Where it goes wrong",
+          "words": 538,
+          "height": 7930,
+          "next": "Next: Recap →",
+          "check": false
         },
         {
           "step": 8,
-          "screen": "SEE IT",
-          "audio": "One decimal place means tenths, two mean hundredths. The denominator is decided by the column, not by the digit.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 8 of 9 · Recap",
+          "words": 399,
+          "height": 7861,
+          "next": "Next: Your check →",
+          "check": false
         },
         {
           "step": 9,
-          "screen": "SEE IT",
-          "audio": "Nine hundredths is to the left of ten hundredths. The digits 9 and 1 are misleading; the tenths column, 0 against 1, decides it.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 10,
-          "screen": "SEE IT",
-          "audio": "Six cells out of a hundred is six hundredths. The picture shows why tenths multiplied by tenths land in the hundredths column.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 11,
-          "screen": "WATCH ONE · MOVE 1",
-          "audio": "Write both numbers with the same number of decimal places, so the columns line up. Comparing is a column-by-column act, and columns only line up if both numbers show the same ones.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 12,
-          "screen": "WATCH ONE · MOVE 2",
-          "audio": "Compare the tenths column first: 0 against 1. The highest column that differs settles the comparison, because a tenth is worth more than any number of hundredths below it.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 13,
-          "screen": "WATCH ONE · MOVE 3",
-          "audio": "Conclude that 0.1 is larger, and check with an amount you know. Ten hundredths is one tenth, which is ten pence against the nine pence of 0.09.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 14,
-          "screen": "WATCH ANOTHER · MOVE 1",
-          "audio": "Multiply the digits as though the points were not there: four times three is twelve. The digits behave exactly as they do in whole-number multiplication.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 15,
-          "screen": "WATCH ANOTHER · MOVE 2",
-          "audio": "Count the decimal places: one in 0.4 and one in 0.3, so the answer needs two.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 16,
-          "screen": "WATCH ANOTHER · MOVE 3",
-          "audio": "Place the point to give 0.12, then check the size against the factors.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 17,
-          "screen": "WATCH OUT",
-          "audio": "“0.45 is larger than 0.5, because 45 is larger than 5.”",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 18,
-          "screen": "WHY THAT FAILS",
-          "audio": "The digits are being read as whole numbers, as though both sat in the same column.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 19,
-          "screen": "THE FIX",
-          "audio": "0.5 is bigger than 0.45, because five tenths is fifty hundredths",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 20,
-          "screen": "KEEP THIS",
-          "audio": "Columns continue past the point: tenths, hundredths, thousandths, each a tenth of the one before.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 21,
-          "screen": "KEEP THIS · 2",
-          "audio": "Compare decimals column by column, after giving both the same number of decimal places.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 22,
-          "screen": "KEEP THIS · 3",
-          "audio": "A zero at the end changes nothing; a zero just after the point holds a column open.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 23,
-          "screen": "KEEP THIS · 4",
-          "audio": "Multiplying decimals: multiply the digits, add the decimal places, then check the size of the answer.",
-          "expected": "Tap Next: try the check"
+          "progress": "Step 9 of 9 · Your check",
+          "words": 159,
+          "height": 6403,
+          "next": null,
+          "check": true
         }
       ],
-      "audioFirst": {
-        "eyebrow": "START HERE",
-        "caption": "Two sprinters' times are printed as 10.9 seconds and 10.45 seconds. The time with more digits, 10.45, is the faster one: 45 hundredths is less than 9 tenths.",
-        "notation": ""
+      "played": true,
+      "answered": {
+        "clicked": true,
+        "verdict": "Step 9 of 9 · Your check Question 1 of 8 Not yet — recorded as a wrong first attempt; evidence, not a failure\n\nCreate an"
       },
-      "audioLast": {
-        "eyebrow": "KEEP THIS · 4",
-        "caption": "Multiplying decimals: multiply the digits, add the decimal places, then check the size of the answer."
-      },
-      "frameTimes": [
-        1.31,
-        1.31,
-        1.3,
-        1.31,
-        1.31,
-        1.31,
-        1.32,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31
-      ],
-      "afterAudio": {
-        "primaries": [
-          "Next: try the check ↓",
-          "Printable worksheet",
-          "Check",
-          "Next question →",
-          "Now your turn →"
-        ],
-        "visiblePrimaries": [
-          "Next: try the check ↓"
-        ],
-        "finish": true,
-        "nextCue": [
-          "Next →",
-          "Next: try the check ↓",
-          "▶ Play the check instructions",
-          "2. Practise",
-          "03\nPractice",
-          "3. Quick check",
-          "Next →",
-          "Check my answer"
-        ]
-      },
-      "check": {
-        "y": 18262,
-        "text": "Check",
-        "buttons": [
-          {
-            "text": "Check",
-            "cls": "btn",
-            "disabled": true,
-            "w": 92,
-            "h": 50
-          }
-        ],
-        "inputs": [
-          {
-            "tag": "input",
-            "label": "",
-            "w": 254,
-            "h": 48
-          }
-        ],
-        "speak": true,
-        "feedback": {
-          "verdict": [
-            "Not yet — recorded as a wrong first attempt; evidence, not a failure\n\nCreate an account to keep this record →\nTry this item again\nTry another marked question →\nReview the wrong move ↑\n\n0.06\n\nMultiplies the digits to get six.\nGives the answer two decimal places, because each factor has one."
-          ],
-          "note": [
-            "Question 1 of 8",
-            "Not yet — recorded as a wrong first attempt; evidence, not a failure\n\nCreate an account to keep this record →\nTry this item again\nTry another marked question →\nReview the wrong move ↑\n\n0.06\n\nMultiplies the digits to get six.\nGives the answer two decimal places, because each factor has one."
-          ],
-          "speak": true
-        },
-        "answered": true
-      },
-      "checkDistance": 17362,
-      "reading": {
-        "longSentences": 0,
-        "longest": [],
-        "smallTargets": 0,
-        "smallExamples": [],
-        "instructions": 1
-      },
-      "diagram": null
+      "page": {
+        "height": 7313
+      }
     },
     {
       "lesson": "Atoms & elements",
-      "subject": "chemistry",
-      "concept": "atoms-elements",
-      "path": "/learn/chemistry/atoms-elements",
-      "height": 18992,
-      "audioFrames": 22,
-      "steps": [
+      "steps": 9,
+      "stepRows": [
         {
           "step": 1,
-          "screen": "START HERE",
-          "audio": "A gold ring and a lump of charcoal look nothing alike, but both are elements. So is the oxygen you are breathing, and so is the chlorine in a swimming pool.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 1 of 9 · Start here",
+          "words": 271,
+          "height": 7489,
+          "next": "Next: What this builds on →",
+          "check": false
         },
         {
           "step": 2,
-          "screen": "WHY IT MATTERS",
-          "audio": "Once the proton count is fixed, the rest of the atom follows: the electrons balance the charge, the shells explain the chemistry.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 2 of 9 · What this builds on",
+          "words": 64,
+          "height": 5954,
+          "next": "Next: See it →",
+          "check": false
         },
         {
           "step": 3,
-          "screen": "THE IDEA · 1",
-          "audio": "An atom has a nucleus containing protons and neutrons, surrounded by electrons in shells.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 3 of 9 · See it",
+          "words": 611,
+          "height": 9428,
+          "next": "Next: The idea →",
+          "check": false
         },
         {
           "step": 4,
-          "screen": "THE IDEA · 2",
-          "audio": "Every atom of an element has the same number of protons.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 4 of 9 · The idea",
+          "words": 548,
+          "height": 8808,
+          "next": "Next: Worked example →",
+          "check": false
         },
         {
           "step": 5,
-          "screen": "THE IDEA · 3",
-          "audio": "Atoms of the same element always have the same number of protons, but they can have different numbers of neutrons. These variants are called isotopes.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 5 of 9 · Worked example",
+          "words": 184,
+          "height": 6750,
+          "next": "Next: Try it with me →",
+          "check": false
         },
         {
           "step": 6,
-          "screen": "THE IDEA · 4",
-          "audio": "A sample of an element usually contains a mixture of isotopes in fixed proportions. Chlorine on Earth is about 75% chlorine-35 and about 25% chlorine-37.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 6 of 9 · Try it with me",
+          "words": 100,
+          "height": 6387,
+          "next": "Next: Where it goes wrong →",
+          "check": false
         },
         {
           "step": 7,
-          "screen": "SEE IT",
-          "audio": "The electrons are shown in shells rather than at exact positions, because an electron's position is not a fixed point. What matters for chemistry is the arrangement, especially the outer shell.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 7 of 9 · Where it goes wrong",
+          "words": 342,
+          "height": 7229,
+          "next": "Next: Recap →",
+          "check": false
         },
         {
           "step": 8,
-          "screen": "SEE IT",
-          "audio": "A coefficient multiplies the whole species: 2H2 means four hydrogen atoms, not two. Balancing is counting, not adjusting formulae.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 8 of 9 · Recap",
+          "words": 286,
+          "height": 7397,
+          "next": "Next: Your check →",
+          "check": false
         },
         {
           "step": 9,
-          "screen": "SEE IT",
-          "audio": "The subscript belongs to the atom immediately before it. H2O has two hydrogen atoms and one oxygen atom, not two of each.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 10,
-          "screen": "WATCH ONE · MOVE 1",
-          "audio": "Use the proton count to identify the element. The atomic number is the number of protons, and it is what fixes the element's identity.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 11,
-          "screen": "WATCH ONE · MOVE 2",
-          "audio": "Add protons and neutrons to get the mass number. The mass number counts the particles in the nucleus, because the electrons have negligible mass.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 12,
-          "screen": "WATCH ONE · MOVE 3",
-          "audio": "Compare protons and electrons to decide the charge. Each proton is +1 and each electron is −1.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 13,
-          "screen": "WATCH ANOTHER · MOVE 1",
-          "audio": "Translate the ratio into abundances out of four atoms.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 14,
-          "screen": "WATCH ANOTHER · MOVE 2",
-          "audio": "Multiply each mass number by its abundance and add: 3 × 35 + 1 × 37.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 15,
-          "screen": "WATCH ANOTHER · MOVE 3",
-          "audio": "Divide by the total abundance, 4, to get 35.5. Dividing by the number of atoms converts the total into a mean per atom.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 16,
-          "screen": "WATCH OUT",
-          "audio": "“The mass number of an element is the same as its relative atomic mass.”",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 17,
-          "screen": "WHY THAT FAILS",
-          "audio": "The mass number belongs to one atom of one isotope: chlorine-35 has mass number 35, and chlorine-37 has mass number 37.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 18,
-          "screen": "THE FIX",
-          "audio": "chlorine atoms weigh 35 or 37; the sample averages 35.5",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 19,
-          "screen": "KEEP THIS",
-          "audio": "An atom has a nucleus of protons and neutrons surrounded by electrons; atomic number is the proton count and mass number is protons plus neutrons.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 20,
-          "screen": "KEEP THIS · 2",
-          "audio": "The proton count defines the element; changing electrons makes an ion, while changing protons would make a different element.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 21,
-          "screen": "KEEP THIS · 3",
-          "audio": "Isotopes have the same proton count but different neutron counts, so they are the same element with different masses.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 22,
-          "screen": "KEEP THIS · 4",
-          "audio": "Relative atomic mass is a weighted average over the isotopes in a sample, which is why it need not be a whole number.",
-          "expected": "Tap Next: try the check"
+          "progress": "Step 9 of 9 · Your check",
+          "words": 149,
+          "height": 6524,
+          "next": null,
+          "check": true
         }
       ],
-      "audioFirst": {
-        "eyebrow": "START HERE",
-        "caption": "A gold ring and a lump of charcoal look nothing alike, but both are elements. So is the oxygen you are breathing, and so is the chlorine in a swimming pool.",
-        "notation": ""
+      "played": true,
+      "answered": {
+        "noCheck": true,
+        "verdict": "Step 9 of 9 · Your check Question 1 of 3"
       },
-      "audioLast": {
-        "eyebrow": "KEEP THIS · 4",
-        "caption": "Relative atomic mass is a weighted average over the isotopes in a sample, which is why it need not be a whole number."
-      },
-      "frameTimes": [
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.32,
-        1.32,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31
-      ],
-      "afterAudio": {
-        "primaries": [
-          "Next: try the check ↓",
-          "Printable worksheet",
-          "Next question →",
-          "Now your turn →"
-        ],
-        "visiblePrimaries": [
-          "Next: try the check ↓"
-        ],
-        "finish": true,
-        "nextCue": [
-          "Next →",
-          "Next: try the check ↓",
-          "▶ Play the check instructions",
-          "2. Practise",
-          "03\nPractice",
-          "3. Quick check",
-          "Next →",
-          "Check my answer"
-        ]
-      },
-      "check": {
-        "y": 598,
-        "text": "Check",
-        "buttons": [],
-        "inputs": [],
-        "speak": true,
-        "answered": false
-      },
-      "checkDistance": -302,
-      "reading": {
-        "longSentences": 0,
-        "longest": [],
-        "smallTargets": 0,
-        "smallExamples": [],
-        "instructions": 0
-      },
-      "diagram": null
+      "page": {
+        "height": 7489
+      }
     },
     {
       "lesson": "Cells",
-      "subject": "biology",
-      "concept": "cells",
-      "path": "/learn/biology/cells",
-      "height": 21124,
-      "audioFrames": 22,
-      "steps": [
+      "steps": 9,
+      "stepRows": [
         {
           "step": 1,
-          "screen": "START HERE",
-          "audio": "Break the surface of your skin and, within days, the gap closes. Nothing has been added from outside.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 1 of 9 · Start here",
+          "words": 270,
+          "height": 7629,
+          "next": "Next: What this builds on →",
+          "check": false
         },
         {
           "step": 2,
-          "screen": "WHY IT MATTERS",
-          "audio": "A cell is the smallest unit that can carry out all the processes of life: it takes in material, releases energy, builds molecules and copies its instructions.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 2 of 9 · What this builds on",
+          "words": 81,
+          "height": 6220,
+          "next": "Next: See it →",
+          "check": false
         },
         {
           "step": 3,
-          "screen": "THE IDEA · 1",
-          "audio": "Every cell is surrounded by a membrane, a thin layer that separates the inside from the outside and controls what passes through.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 3 of 9 · See it",
+          "words": 653,
+          "height": 9821,
+          "next": "Next: The idea →",
+          "check": false
         },
         {
           "step": 4,
-          "screen": "THE IDEA · 2",
-          "audio": "A plant cell has a cell wall outside the membrane. The wall is made of cellulose, it is strong, and that strength lets a plant stand up without bones.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 4 of 9 · The idea",
+          "words": 709,
+          "height": 9940,
+          "next": "Next: Worked example →",
+          "check": false
         },
         {
           "step": 5,
-          "screen": "THE IDEA · 3",
-          "audio": "Most cells in a large organism are specialised, which means they have a shape and a set of structures suited to one task.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 5 of 9 · Worked example",
+          "words": 241,
+          "height": 7210,
+          "next": "Next: Try it with me →",
+          "check": false
         },
         {
           "step": 6,
-          "screen": "THE IDEA · 4",
-          "audio": "As a cell grows, its volume increases much faster than its surface area, because volume scales with the cube of a length while area scales with the square.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 6 of 9 · Try it with me",
+          "words": 99,
+          "height": 6564,
+          "next": "Next: Where it goes wrong →",
+          "check": false
         },
         {
           "step": 7,
-          "screen": "SEE IT",
-          "audio": "The membrane is the boundary, not the wall of a room: it chooses what crosses.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 7 of 9 · Where it goes wrong",
+          "words": 342,
+          "height": 7211,
+          "next": "Next: Recap →",
+          "check": false
         },
         {
           "step": 8,
-          "screen": "SEE IT",
-          "audio": "Diffusion needs a difference in concentration and a short path.",
-          "expected": "Tap Next for the next frame"
+          "progress": "Step 8 of 9 · Recap",
+          "words": 375,
+          "height": 8373,
+          "next": "Next: Your check →",
+          "check": false
         },
         {
           "step": 9,
-          "screen": "SEE IT",
-          "audio": "The extension does not make the cell larger in volume by much, so the gain is almost entirely in surface.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 10,
-          "screen": "WATCH ONE · MOVE 1",
-          "audio": "Identify the job of the cell: it absorbs water and mineral ions from the soil. The shape can only be explained against a function.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 11,
-          "screen": "WATCH ONE · MOVE 2",
-          "audio": "Link the extension to surface area: the long, thin shape gives a large membrane surface in contact with the soil.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 12,
-          "screen": "WATCH ONE · MOVE 3",
-          "audio": "Link surface area to rate: more surface means more water and ions can cross per second, so the plant absorbs faster. Diffusion and active transport both depend on the area available.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 13,
-          "screen": "WATCH ANOTHER · MOVE 1",
-          "audio": "State what the nucleus normally does: it holds the genetic instructions and controls the cell's activities. The claim depends on what a nucleus is for.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 14,
-          "screen": "WATCH ANOTHER · MOVE 2",
-          "audio": "Explain what the red blood cell gains by losing it: more room for haemoglobin, so each cell carries more oxygen. The loss is a trade, not a failure.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 15,
-          "screen": "WATCH ANOTHER · MOVE 3",
-          "audio": "Conclude that it is still a living cell, but a specialised one that cannot divide and has a limited life.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 16,
-          "screen": "WATCH OUT",
-          "audio": "“A plant cell has a cell wall instead of a membrane.”",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 17,
-          "screen": "WHY THAT FAILS",
-          "audio": "The wall is outside the membrane, not a replacement for it.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 18,
-          "screen": "THE FIX",
-          "audio": "the wall is outside the membrane; the membrane still controls what crosses",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 19,
-          "screen": "KEEP THIS",
-          "audio": "A cell is a membrane-bound unit in which the reactions of life happen; each structure inside it exists because of a job.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 20,
-          "screen": "KEEP THIS · 2",
-          "audio": "Plant cells add a cellulose wall, chloroplasts and a permanent vacuole, each answering a problem a plant faces.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 21,
-          "screen": "KEEP THIS · 3",
-          "audio": "Specialised cells are shaped for one function, and the shape is evidence of that function.",
-          "expected": "Tap Next for the next frame"
-        },
-        {
-          "step": 22,
-          "screen": "KEEP THIS · 4",
-          "audio": "Cells stay small because surface area grows more slowly than volume, which limits exchange.",
-          "expected": "Tap Next: try the check"
+          "progress": "Step 9 of 9 · Your check",
+          "words": 147,
+          "height": 6711,
+          "next": null,
+          "check": true
         }
       ],
-      "audioFirst": {
-        "eyebrow": "START HERE",
-        "caption": "Break the surface of your skin and, within days, the gap closes. Nothing has been added from outside.",
-        "notation": ""
+      "played": true,
+      "answered": {
+        "noCheck": true,
+        "verdict": "Step 9 of 9 · Your check Practice only — this checks exact label names. It is not marked, recorded or teacher-reviewed. "
       },
-      "audioLast": {
-        "eyebrow": "KEEP THIS · 4",
-        "caption": "Cells stay small because surface area grows more slowly than volume, which limits exchange."
-      },
-      "frameTimes": [
-        1.3,
-        1.32,
-        1.31,
-        1.31,
-        1.32,
-        1.31,
-        1.32,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31,
-        1.31
-      ],
-      "afterAudio": {
-        "primaries": [
-          "Next: try the check ↓",
-          "Check labels",
-          "Printable worksheet",
-          "Next question →",
-          "Now your turn →"
-        ],
-        "visiblePrimaries": [
-          "Next: try the check ↓"
-        ],
-        "finish": true,
-        "nextCue": [
-          "Next →",
-          "Next: try the check ↓",
-          "▶ Play the check instructions",
-          "2. Practise",
-          "03\nPractice",
-          "3. Quick check",
-          "Next →",
-          "Check labels"
-        ]
-      },
-      "check": {
-        "y": 13296,
-        "text": "LABEL THE DIAGRAM Label the four numbered parts of this animal cell. 1: the outer edge 2: the jelly inside 3: the round centre 4: the bean-shaped body 1 2 3 4 1 Choose a label cell membrane cytoplasm nucleus mitochondrion 2 Choose a label cell membrane cytoplasm nucleus mitochondrion 3 Choose a label cell membrane cytoplasm nucleus mitochondrion 4 Choose a label cell membrane cytoplasm nucleus mitochondrion Check labels Practice only — this checks exact label names. It is not marked, recorded or teacher-reviewed.",
-        "buttons": [
-          {
-            "text": "Check labels",
-            "cls": "btn",
-            "disabled": true,
-            "w": 139,
-            "h": 50
-          }
-        ],
-        "inputs": [
-          {
-            "tag": "select",
-            "label": "Label for part 1",
-            "w": 142,
-            "h": 48
-          },
-          {
-            "tag": "select",
-            "label": "Label for part 2",
-            "w": 142,
-            "h": 48
-          },
-          {
-            "tag": "select",
-            "label": "Label for part 3",
-            "w": 142,
-            "h": 48
-          },
-          {
-            "tag": "select",
-            "label": "Label for part 4",
-            "w": 142,
-            "h": 48
-          }
-        ],
-        "speak": true,
-        "feedback": {
-          "verdict": [],
-          "note": [
-            "Some labels are not right yet. The membrane is the selectively permeable boundary; the cytoplasm is the jelly in which reactions occur; the nucleus holds DNA and controls the cell; mitochondria are the site of aerobic respiration. The label names the structure, but the reason it matters is the job it does.",
-            "Question 1 of 4"
-          ],
-          "speak": true
-        },
-        "answered": true
-      },
-      "checkDistance": 12396,
-      "reading": {
-        "longSentences": 0,
-        "longest": [],
-        "smallTargets": 0,
-        "smallExamples": [],
-        "instructions": 0
-      },
-      "diagram": {
-        "labels": [
-          "Label for part 1",
-          "Label for part 2",
-          "Label for part 3",
-          "Label for part 4"
-        ],
-        "cue": true,
-        "text": "LABEL THE DIAGRAM Label the four numbered parts of this animal cell. 1: the outer edge 2: the jelly inside 3: the round centre 4: the bean-shaped body 1 2 3 4 1 Choose a label cell membrane cytoplasm nucleus mitochondrion ✓ correct 2 Choose a label cell membrane cytoplasm nucleus mitochondrion ✗ try again 3 Choose a label cell membrane cytoplasm nucleus mitochondrion ✗ try again 4 Choose a label c"
+      "page": {
+        "height": 7629
       }
     }
   ],
-  "faults": [
-    {
-      "lesson": "Decimals",
-      "kind": "length",
-      "detail": "the page is 20872px tall before the check",
-      "readingOnly": false
-    },
-    {
-      "lesson": "Atoms & elements",
-      "kind": "length",
-      "detail": "the page is 18992px tall before the check",
-      "readingOnly": false
-    },
-    {
-      "lesson": "Cells",
-      "kind": "length",
-      "detail": "the page is 21124px tall before the check",
-      "readingOnly": false
-    }
-  ],
-  "counts": {
-    "length": 3
-  },
-  "total": 3,
-  "readingTotal": 0
+  "total": 0,
+  "readingTotal": 0,
+  "counts": {}
 }

@@ -68,132 +68,119 @@ Also fixed in the same pass, in the shared lesson UI (not lesson content):
   can place a word without seeing the answer.
 - The lesson map scrolls inside its card instead of widening the page.
 
-## This pass: every instruction, the page, and the check
+## This pass: the read, one step at a time
 
-Three faults the audit and the walk named, cleared at the source.
+The owner's decision on page length was: split it. Every lesson is now read in
+steps, and the steps are the lesson's own order.
 
-**437 imperative sentences over 12 words, in 132 lessons.** Every one is now 12
-words or fewer, one instruction per sentence; a long instruction was split at a
-full stop, never at a comma. No answer, accepted string, mark scheme, option, gap
-key, diagram spec, code starter, item id or target changed, and no subject fact
-was dropped. The full before/after record is `audit/sentences.md`, one row per
-prompt, 437 sentences: 248 marked items, 109 transfer, 65 guided practice, 15
-objectives. The machine audit now reports **0**. The 15 objectives are in
-`lib/lesson-plans.ts`; the rest are in the lesson that owns them.
+**How it works.** `components/lesson-steps.tsx` renders nine steps:
 
-**A check that showed every question at once.** The marked check printed all of
-its items, so a phone showed four prompts above one answer box, and the check
-alone was 4,000 px. It now shows **one question at a time**, numbered, with
-`Question n of N` and a `Next question` / `Back` pair after each. The other
-items stay mounted and are `hidden`, so a typed answer survives Back, and a
-hidden item is out of the layout, the tab order and the accessibility tree. The
-read-aloud control stays on each question; the end of the audio keeps its one
-next action. `decimals`' first item asked two things in two sentences, which is
-two instructions on one screen: it is now one sentence.
+1. Start here — what the learner already has on this concept, what the lesson
+   builds on and leads to, the objective, the opening situation.
+2. What this builds on — the authored prior-knowledge checks.
+3. See it — the subject figure, the learning map, the interactive model, the
+   representation blocks.
+4. The idea — the explanation, its terms, the repair for a live slip.
+5. Worked example — the live example and the authored ones, each step with its
+   *why*.
+6. Try it with me — guided practice with a hint per item.
+7. Where it goes wrong — the misconceptions, with why each one fails.
+8. Recap — transfer, spaced retrieval, the three things to keep, provenance.
+9. Your check — the marked check, one question at a time.
 
-**A page that was 30,000 px tall.** Four changes, none of which removes a fact:
+The bar says **"Step 3 of 9 · See it"**, a `Read this step` control reads the
+step on screen, and **`Next: <the next step>`** both advances and reads the new
+step aloud. Back moves one step. The last step IS the check, so the teaching ends
+where the questions are, and the audio's end-of-lesson link moves the stepper to
+it (`#lesson-assessment`). Only the active step is laid out; every step stays in
+the markup, so `hidden` alone decides what is seen and a reload, a print or a
+cached copy has all nine. A concept with no authored lesson renders the same
+markup flat (`flat` prop): there is no long read to split, and the stepper must
+not invent steps for it.
 
-- The five **reference** sections of the authored lesson — what the idea looks
-  like, the transfer challenge, spaced retrieval, the summary, the provenance —
-  are folded behind their own visible headings on the lesson page ("Somewhere
-  else · 2 challenges", "Open"). Nothing is deleted; each heading says what it
-  holds and one tap opens it. The public lesson page still shows them open.
-- Of the authored **worked examples**, the first is open and the rest carry a
-  labelled "N more worked examples" heading. Every step and every *why* is kept.
-- The phone reading density: 1.62 line height and a 10 px paragraph gap at
-  640 px and below, instead of 1.75 and 14 px.
-- The check no longer prints its items at once (above), which removed 3,300 px
-  from the page on its own.
+**Every fact is kept.** The step split moved blocks into their step; it removed
+none. The one content change is that the first worked example is open and the
+second and third carry a labelled "N more worked examples" heading, and the five
+reference sections (representations, transfer, retrieval, summary, provenance)
+carry their own visible headings. The misconceptions and the guided practice are
+open, on their own steps, before the check.
 
-Measured at 320 px, all 136 lessons, before and after
-(`audit/lesson-height-320-before.json` → `audit/lesson-width-320.json`):
+Measured at 320 px, all 136 lessons (`audit/lesson-width-320.json`):
 
-| | Before | After |
+| | Before the step split | After |
 |---|---|---|
-| Tallest page | **38,589 px** (`probability-basics`) | **28,108 px** (`evolution`) |
-| Median page | 23,817 px | 18,057 px |
-| Shortest page | 17,901 px | 14,546 px |
-| Pages over 12,000 px | 136 of 136 | 136 of 136 |
-| The three walked lessons | 30,519 / 23,885 / 26,341 px | 20,872 / 18,992 / 21,124 px |
+| Tallest page | **38,589 px** (`probability-basics`) | **8,353 px** (`hormones`) |
+| Median page | 23,817 px | 7,450 px |
+| Shortest page | 17,901 px | 6,640 px |
+| Pages over 12,000 px | 136 of 136 | **0 of 136** |
 | Pages that scroll sideways, or fail to load | 0 / 0 | 0 / 0 |
 
-**The 12,000 px target was not met, and it cannot be met without a decision.**
-The walked lesson `decimals` holds 2,774 visible words after the folds; at 320 px,
-with 17 px copy and any readable line height, that is about 14,000 px of text
-alone before a single card, figure or button. A page that keeps every fact and
-keeps the taught sequence open cannot be 12,000 px. Two honest routes remain,
-and both are a person's call, not a text edit: (1) split the read stage into
-screens the learner advances through ("1 The idea", "2 Worked example", "3 Try it
-with me", "4 Traps", "5 Check"), which makes each screen short and keeps every
-fact one Next away, or (2) accept a long page. What I did **not** do is fold the
-misconceptions or the guided practice — the two sections that must be read before
-the check — to make a number.
+The tallest step that is not the chrome is 9,944 px (`cells`, the idea); the page
+height at a step includes the audio player and the lesson studio, which sit
+outside the steps and are therefore available on every one.
+
+**The check is still one question at a time**, `Question n of N`, with Next and
+Back; the other items stay mounted and hidden so a typed answer survives going
+back.
+
+**437 long instructions became 0.** Every imperative sentence over twelve words
+in the 136 lessons is now twelve or fewer, one instruction per sentence. No
+answer, accepted string, key, option, diagram, code starter or fact changed. The
+before/after record is `audit/sentences.md` (437 rows, by subject, plus the 15
+plan objectives).
+
+## The blind walk, on the stepped lesson
+
+The walk is rewritten to the new order: it opens a lesson, reads the step count
+and the bar, and **walks the steps with the Next a learner presses**, measuring
+each screen where it lands — words on the step, height, width, tap targets, the
+read-aloud, the instructions on screen, and whether the last step is the check.
+Then it plays a frame of audio and answers the check.
+
+| Run | Faults |
+|---|---|
+| Before (flat page, old harness) | **31** — 3 page-length, 3 check-not-read-aloud, 3 check-far, 3 competing-actions, 18 small targets, 1 silent audio frame |
+| Before the step split (flat page, current harness) | **3** — all page length |
+| After (stepped lesson) | **0** |
+| Reading-difficulty variant, after | **0** |
+
+All three lessons reached nine steps, played audio, and marked a check. The
+harness changes are recorded because a harness that drifts is not evidence: it
+walks the steps instead of one page; it counts instructions inside the active
+step only, and does not count the "By the end you can" card as actions (a goal
+is not an instruction); it asks for the **visible** check control, because the
+paged check hides the rest.
 
 ## What the audit still finds
 
 | Fault | Count | Where |
 |---|---|---|
-| Page length before the check | 14,546–28,108 px | Every lesson. See above: the 12,000 px target needs the staged read. |
-| Duplicate accepted answer strings | 36 | e.g. `12x7` listed twice in `indices-intro`. Harmless to a learner; not fixed. |
-| Instruction sentences over 12 words | **0** | Was 437. Record: `audit/sentences.md`. |
-| Marked check shows every item at once | **0** | Now one question at a time. |
-| Audio captions over the frame budget | 0 | Was 1 (`completing-square`). |
+| Page over 12,000 px at 320 px | **0 of 136** | Was 136. |
+| Instruction sentences over 12 words | **0** | Was 437. |
+| Marked check shows every item at once | **0** | One question at a time. |
+| Duplicate accepted answer strings | 36 | e.g. `12x7` twice in `indices-intro`. Harmless; not fixed. |
 | Page scrolls sideways at 320 px | 0 of 136 | `audit/lesson-width-320.json`. |
 | Page fails to load | 0 of 136 | Same sweep. |
-
-## The blind walk
-
-A learner with an empty profile, no subject knowledge and no access to lesson
-source, keys or answer data walks three lessons at 320 px: what the screen says,
-what the voice says, what the learner would do next. A step fails if it needs
-outside knowledge, if the next action is unclear, or if the check can be guessed
-from the layout. The second run is the reading-difficulty variant: one
-instruction per screen, no timed screen, one-thumb reach at 320, check read
-aloud.
-
-| Run | Faults |
-|---|---|
-| Before (old code, same harness) | **31** — 3 page-length, 3 check-not-read-aloud, 3 check-far, 3 competing-actions, 18 small targets, 1 silent audio frame |
-| After | **3** — all three are page-length (`decimals` 20,872 px, `atoms-elements` 18,992 px, `cells` 21,124 px) |
-| Reading-difficulty variant, after | **0** |
-
-The three that remain are the same three the page-length section explains, and
-they cannot be met without the staged-read decision. Nothing else is wrong with
-the walk: the check reads aloud, the end of the audio carries one next action,
-the small targets are 44 px, and no audio frame is silent.
-
-The harness changed in three ways between the first run and this one, and all
-three are recorded because a harness that drifts is not evidence:
-
-1. It looks for the read-aloud control in the item's own block, not only in the
-   box that contains the answer input (the control existed in both runs; the
-   first harness could not see it).
-2. The check shows one item at a time and hides the rest, so the walk now fills
-   and presses the first **visible** control. Before, it could press a hidden
-   item's button, which failed as "nothing clickable for check my answer".
-3. The "By the end you can" card is not counted as instructions. A goal is not
-   an action, and counting two goals as two competing instructions reported the
-   objective card as the fault.
 
 ## Needs a person
 
 - **A subject teacher for every lesson.** None has been reviewed. Depth,
   terminology, exam-board scope and whether an explanation lands are judgements
   no script can make.
-- **The staged-read decision** (above): split the read stage into screens to reach
-  12,000 px, or keep one long page. This changes the read order the browser walk
-  asserts, so it is an owner's decision.
-- **The shortened sentences.** The wording is mine, not a teacher's. `immune-health`
-  a5, `ecosystems` a3, `genetics` a6, `ionic-bonding` a3 and `covalent-bonding` a6
-  are the five where a clause was compressed hardest; each is listed in
+- **The step labels.** Nine labels are the same words on every lesson ("See it",
+  "The idea"). They are honest, and a teacher may want a subject-specific label
+  where the step is doing something particular.
+- **The shortened sentences.** The wording is mine, not a teacher's.
+  `immune-health` a5, `ecosystems` a3, `genetics` a6, `ionic-bonding` a3 and
+  `covalent-bonding` a6 are the five compressed hardest; each is in
   `audit/sentences.md`.
 - **The translated lessons.** Two languages (Spanish, French) have whole-lesson
   machine translations, unreviewed by a native-speaking teacher.
-- **The audio.** Synthetic voice, English only. No listener has checked the
-  pronunciation of formulae.
+- **The audio.** Synthetic voice, English only. No listener has checked how the
+  formulae are pronounced.
 
 ## What a learner can now do that they could not before
 
-Read a check one question at a time, with a read-aloud on the question in front of
-them and a named next step, instead of meeting four prompts at once on a 30,000 px
-page.
+Read one step of the lesson at a time, know they are on step 4 of 9, have that
+step read aloud, and press one Next that takes them to the worked example —
+instead of scrolling a 28,000 px page to find where the idea ends.
