@@ -96,7 +96,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
     {
       heading: "The completed square shows the turning point",
       paragraphs: [
-        "A square is never negative. (x + 3)² is zero at x = −3. It is positive everywhere else. So (x + 3)² − 4 is at least −4. It reaches −4 only when the bracket is zero. That happens at x = −3. So the turning point is (−3, −4). The turning point is the lowest or highest point of the curve. This one is a minimum, and you needed no table and no drawing. The number after the bracket is the minimum value. The number that makes the bracket zero is the x-coordinate. Its sign is the opposite of the bracket's sign.",
+        "A square is never negative. (x + 3)² is zero at x = −3. It is positive everywhere else. So (x + 3)² − 4 is at least −4. It reaches −4 only when the bracket is zero. That happens at x = −3. So the turning point is (−3, −4). The turning point is the lowest or highest point of the curve. The vertical line through it is the axis of symmetry. The curve mirrors on each side of that line. This one is a minimum, and you needed no table and no drawing. The number after the bracket is the minimum value. The number that makes the bracket zero is the x-coordinate. Its sign is the opposite of the bracket's sign.",
         "If the square is subtracted, the answer flips. 5 − (x − 2)² has a maximum of 5 at x = 2. The square is at least zero, and you take it away. So the top of the curve is 5. The sign in front of the bracket decides minimum or maximum. The sign inside the bracket decides the x-coordinate. Keep those two signs apart. That is most of the skill.",
       ],
     },

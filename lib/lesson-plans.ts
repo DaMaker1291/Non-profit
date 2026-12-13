@@ -1210,7 +1210,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Formulae, simultaneous equations, rearranging, and every \"find the value of\" question in maths and science; also the discipline of checking an answer by substituting it back.",
+      "Formulae use this. So does rearranging. So do simultaneous equations. So does every \"find the value of\" question in maths and science. It also teaches the habit of checking an answer by substituting it back.",
     review: "unreviewed",
     // THE BALANCE, AS COUNTS. 3x + 5 = 20 drawn as three bags and five weights
     // against twenty weights: the picture supplies the reason the operation is
@@ -1291,7 +1291,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Photosynthesis, respiration, gas exchange and transport all depend on cell structure: chloroplasts, mitochondria, membranes and surface area are the same ideas used again in every later biology lesson.",
+      "Photosynthesis and respiration depend on cell structure. So do gas exchange and transport. Chloroplasts, mitochondria, membranes and surface area come back in every later biology lesson.",
     recap: [
       "A cell is the smallest unit that carries out all the processes of life; its parts are organelles with specific jobs.",
       "Animal and plant cells share a membrane, cytoplasm, nucleus and mitochondria; plant cells also have a wall, chloroplasts and a large vacuole.",
@@ -1467,7 +1467,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Every later chemistry calculation — moles, concentrations, limiting reagents, electrolysis and energy changes — starts from a balanced equation, because the coefficients are the ratio in which particles react.",
+      "Every later chemistry calculation starts from a balanced equation. That covers moles and concentrations. It covers limiting reagents. It covers electrolysis and energy changes. The coefficients are the ratio in which particles react.",
     recap: [
       "A balanced equation has the same number of each kind of atom on both sides; only coefficients may be changed.",
       "State symbols record solid, liquid, gas or aqueous form and are part of the chemistry, not decoration.",
@@ -1559,7 +1559,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Household wiring, fuses, the heating effect, electrical power bills and the transmission of electricity all use these rules; later electromagnetism and electronics depend on them.",
+      "Household wiring uses these rules. So do fuses and the heating effect. So do power bills and the transmission of electricity. Later electromagnetism and electronics depend on them too.",
     recap: [
       "Current is charge flow per second, voltage is energy per unit charge, and resistance is the opposition that links them: V = IR.",
       "Series: same current, voltages add, resistances add. Parallel: same voltage, currents add, total resistance is less than the smallest branch.",

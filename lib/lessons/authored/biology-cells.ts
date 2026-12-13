@@ -20,19 +20,19 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Name the structures shared by animal cells and explain what each one does for the cell, rather than only labelling it.",
+        "Name the structures that animal cells share. Say what each one does for the cell. Do not only label it.",
       evidence:
         "The learner describes the membrane as the boundary that controls what enters and leaves, the cytoplasm as where the reactions happen, the nucleus as the store of genetic material, and the mitochondria as where energy is released from glucose.",
     },
     {
       statement:
-        "Explain how a specialised cell's shape helps it carry out one particular job.",
+        "Explain how the shape of a specialised cell helps it do one job.",
       evidence:
         "For a root hair cell, the learner links the long extension to a larger surface area, and therefore a faster rate of absorption of water and mineral ions.",
     },
     {
       statement:
-        "Explain why most cells are small, using the relationship between surface area and volume.",
+        "Explain why most cells are small. Use the link between surface area and volume.",
       evidence:
         "The learner states that as a cell grows its volume increases faster than its surface area, so the membrane can no longer supply enough oxygen and remove enough waste for the whole cell.",
     },
@@ -45,15 +45,15 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
         id: "d1",
         question: "What is the smallest unit that a living thing is made of?",
         answer:
-          "The cell. Some living things are a single cell, and every larger organism is built from many cells working together.",
+          "The cell. Some living things are a single cell. Every larger living thing is built from many cells that work together.",
         targets: ["cells"],
       },
       {
         id: "d2",
         question:
-          "A house has walls, rooms and a heating system. Which part of a cell is most like the wall, and which is most like the heating system?",
+          "A house has walls, rooms and a heating system. Which part of a cell is like the wall? Which part is like the heating system?",
         answer:
-          "The cell membrane is like the wall, because it separates the inside from the outside, and the mitochondria are like the heating system, because they release energy.",
+          "The cell membrane is like the wall. It separates the inside from the outside. The mitochondria are like the heating system. They release energy.",
         targets: ["cells"],
       },
     ],
@@ -61,38 +61,38 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Break the surface of your skin and, within days, the gap closes. Nothing has been added from outside. The cells at the edge of the cut have divided and filled the space, which is only possible because a cell is a workshop that can copy itself. The same is true of a cut on a plant stem, a scrape on a fish's scale and a wound in a leaf.",
+      "Break the surface of your skin. The gap closes within days. Nothing is added from outside. The cells at the edge of the cut divide and fill the space. A cell can do this because it is a workshop that can copy itself. A cut on a plant stem heals in the same way. So does a scrape on a fish scale, and a wound in a leaf.",
     why:
-      "A cell is the smallest unit that can carry out all the processes of life: it takes in material, releases energy, builds molecules and copies its instructions. Almost every question in biology is a question about what a cell is doing, which is why the structures inside it matter. A list of organelles is not an explanation. The explanation is that each structure exists because of a job, and that a cell's shape is evidence of the job it does.",
+      "A cell is the smallest unit that can carry out all the processes of life. It takes in material. It releases energy. It builds molecules. It copies its own instructions. Almost every question in biology asks what a cell is doing. That is why the parts inside it matter. A list of names is not an explanation. Each part exists because of a job. A cell's shape is evidence of the job it does.",
   },
 
   explanation: [
     {
       heading: "A cell is a boundary around a chemical workshop",
       paragraphs: [
-        "Every cell is surrounded by a membrane, a thin layer that separates the inside from the outside and controls what passes through. That control is the important part: if the membrane were simply a wall, the cell could not take in glucose or oxygen, and it could not remove the waste it makes. Inside the membrane is the cytoplasm, a watery solution where most of the cell's reactions happen, and the genetic material that carries the instructions for building and running the cell.",
-        "Animal cells keep their genetic material inside a nucleus, and they contain mitochondria, which are the sites where energy is released from glucose during respiration. Plant cells have the same basic set, plus three additions. Each addition answers a problem that a plant has and an animal does not: a plant cannot move to find light or water, and it cannot use a skeleton to stand upright.",
+        "Every cell is wrapped in a membrane. A membrane is a thin layer. It separates the inside from the outside. It also controls what passes through. That control is the important part. A plain wall would let nothing in and nothing out. The cell could not take in glucose or oxygen. It could not remove the waste it makes. Inside the membrane is the cytoplasm. That is a watery solution. Most of the cell's reactions happen there. The cytoplasm also holds the genetic material. That material carries the instructions for building and running the cell. Each part inside a cell with its own job is called an organelle.",
+        "Animal cells keep their genetic material inside a nucleus. They also contain mitochondria. These are the places where energy is released from glucose. That release happens during respiration. Plant cells have the same basic parts. They add three more. Each addition answers a problem that a plant has. An animal does not have that problem. A plant cannot move to find light or water. It cannot use a skeleton to stand upright.",
       ],
     },
     {
       heading: "Plant cells add three structures, each for a reason",
       paragraphs: [
-        "A plant cell has a cell wall outside the membrane. The wall is made of cellulose, it is strong, and that strength lets a plant stand up without bones. The membrane still exists inside the wall and still controls what enters, which is why a plant cell is not simply a box. When a plant cell takes in water, the vacuole swells and pushes the membrane against the wall, and that pressure is what keeps a soft stem firm rather than flopping.",
-        "Chloroplasts contain chlorophyll, which absorbs light so that the plant can make glucose from carbon dioxide and water. A root cell has no chloroplasts because no light reaches it underground, which is why the plant depends on its leaves for sugar. The permanent vacuole stores water and dissolved substances, and it is permanent in a plant cell rather than a small temporary droplet. Each of these structures is evidence of the way a plant lives.",
+        "A plant cell has a cell wall outside its membrane. The wall is made of cellulose. Cellulose is a strong material. That strength lets a plant stand up without bones. The membrane is still there, inside the wall. It still controls what enters. So a plant cell is not simply a box. When a plant cell takes in water, the vacuole swells. It pushes the membrane against the wall. That pressure keeps a soft stem firm instead of floppy.",
+        "Chloroplasts hold chlorophyll. Chlorophyll is a green pigment. It takes in light. The plant then makes glucose from carbon dioxide and water. A root cell has no chloroplasts. No light reaches it underground. That is why the plant depends on its leaves for sugar. The permanent vacuole stores water and dissolved substances. It stays in the cell, unlike a small temporary droplet. Each of these structures is evidence of the way a plant lives.",
       ],
     },
     {
       heading: "Specialisation is a shape doing a job",
       paragraphs: [
-        "Most cells in a large organism are specialised, which means they have a shape and a set of structures suited to one task. A red blood cell is biconcave, with a dent on each side, so that it has a large surface area for its volume and can absorb and release oxygen quickly. It also loses its nucleus as it matures, which leaves more room for haemoglobin, the pigment that carries oxygen. It cannot divide or repair itself, and it survives for about four months.",
-        "A root hair cell has a long, thin extension into the soil, which increases its surface area for absorbing water and mineral ions. A sperm cell has a tail for movement and many mitochondria to release the energy that movement needs. A nerve cell is long so that one cell can carry a signal across a large distance. In each case the shape is not decoration: it is the physical form of the job.",
+        "Most cells in a large organism are specialised. That means their shape and their parts suit one task. A red blood cell has a dent on each side. That shape is called biconcave. It gives the cell a large surface for its volume. So the cell can take up and release oxygen quickly. The cell also loses its nucleus as it matures. That leaves more room for haemoglobin. Haemoglobin is the pigment that carries oxygen. Without a nucleus the cell cannot divide or repair itself. It lives for about four months.",
+        "A root hair cell has a long, thin extension into the soil. The extension raises the cell's surface area. Water and mineral ions can then cross the membrane faster. A sperm cell has a tail for movement. It also has many mitochondria. Those mitochondria release the energy that movement needs. A nerve cell is long. One cell can carry a signal a long way. In every case the shape is not decoration. It is the physical form of the job. Mineral ions can also be taken in by active transport. Active transport is movement that uses energy, not diffusion. It can push a substance against a gradient. A gradient is a difference in concentration.",
       ],
     },
     {
       heading: "Why cells stay small",
       paragraphs: [
-        "As a cell grows, its volume increases much faster than its surface area, because volume scales with the cube of a length while area scales with the square. A cell that doubles in width has eight times the volume but only four times the membrane. Since oxygen and glucose enter through the membrane and waste leaves through it, a large cell cannot supply its interior fast enough, however well its membrane works.",
-        "That is why large organisms are built from many small cells rather than a few enormous ones, and why cells that need a high rate of exchange are shaped to increase their surface: flattened, elongated or folded. A root hair cell is a small cell with a long extension, so it gains surface without gaining much volume. The same reasoning explains why the lining of the small intestine has finger-like projections rather than a smooth tube.",
+        "As a cell grows, its volume rises much faster than its surface area. Volume grows with the cube of a length. Area grows with the square of a length. A cell that doubles in width has eight times the volume. It has only four times the membrane. Oxygen and glucose enter through the membrane. Waste leaves the same way. A large cell cannot supply its interior fast enough. A better membrane would not fix that.",
+        "So a large organism is built from many small cells. A few enormous cells would not work. Cells that need a fast exchange are shaped to add surface. They are flattened, elongated or folded. A root hair cell is small, but it has a long extension. It gains surface without gaining much volume. The lining of the small intestine works the same way. It has finger-like projections instead of a smooth tube.",
       ],
     },
   ],
@@ -102,37 +102,37 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "An animal cell has a membrane that controls what enters and leaves, a cytoplasm where reactions happen, a nucleus that holds the genetic instructions, mitochondria that release energy from glucose, and ribosomes that assemble proteins, so that each part has a job rather than merely a name.",
+        "An animal cell has a membrane that controls what enters and leaves. The cytoplasm is where reactions happen. The nucleus holds the genetic instructions. Mitochondria release energy from glucose. Ribosomes assemble proteins. Each part has a job rather than a name, so that the list means something.",
       notation: "membrane · cytoplasm · nucleus · mitochondria · ribosomes",
       caption:
-        "The membrane is the boundary, not the wall of a room: it chooses what crosses. A cell whose membrane lost that control would fill with whatever surrounded it and lose the substances it needs.",
+        "The membrane is the boundary. It is not the wall of a room, because it chooses what crosses. A cell that lost that control would fill with whatever surrounds it. It would also lose the substances it needs.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "Oxygen moves into a cell because its concentration outside is higher than inside, so it diffuses down that gradient; carbon dioxide moves out for the same reason in reverse, because respiration produces it faster than it is used.",
+        "Oxygen moves into a cell because its concentration outside is higher than inside. So it diffuses down that gradient. Carbon dioxide moves out for the same reason in reverse. Respiration makes it faster than it is used.",
       notation: "oxygen: high outside → low inside · carbon dioxide: high inside → low outside",
       caption:
-        "Diffusion needs a difference in concentration and a short path. A flattened cell keeps both, which is why the shape of a red blood cell is part of its function rather than an accident of drawing.",
+        "Diffusion needs a difference in concentration. It also needs a short path. A flattened cell keeps both. That is why the shape of a red blood cell is part of its function. It is not an accident of the drawing.",
     },
     {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "A root hair cell is long and thin because that shape gives a large surface area in contact with the soil, which lets the cell absorb water and mineral ions faster than a short, round cell of the same volume could.",
+        "A root hair cell is long and thin. This shape gives a large surface area in contact with the soil. That large area allows water and mineral ions to cross faster. A short, round cell of the same volume could not manage this.",
       notation: "long extension → large surface area → faster absorption",
       caption:
-        "The extension does not make the cell larger in volume by much, so the gain is almost entirely in surface. That is the same trade a radiator makes when it is built with fins.",
+        "The extension adds little to the cell's volume. So almost all of the gain is in surface. A radiator makes the same trade. It is built with fins for the same reason.",
     },
     {
       id: "r4",
       kind: "biology.structure-function",
       body:
-        "A plant cell has a cellulose wall outside its membrane because the wall is strong in tension, which allows the cell to hold its shape and the plant to stand upright without a skeleton; the vacuole presses the membrane against the wall so that the tissue stays firm.",
+        "A plant cell has a cellulose wall outside its membrane. The wall is strong in tension. That strength allows the cell to hold its shape. It also allows the plant to stand upright without a skeleton. The vacuole presses the membrane against the wall, so the tissue stays firm.",
       notation: "cell wall: cellulose · vacuole: water storage and turgor",
       caption:
-        "A plant that has lost water wilts because the vacuoles have shrunk and the membrane is no longer pressed against the wall. The wall is still there, which is why the plant does not collapse completely.",
+        "A plant that has lost water wilts. Its vacuoles have shrunk. The membrane is no longer pressed against the wall. The wall is still there. That is why the plant does not collapse completely.",
     },
   ],
 
@@ -144,25 +144,25 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Identify the job of the cell: it absorbs water and mineral ions from the soil.",
+            "Name the job of the cell first. It absorbs water and mineral ions from the soil.",
           why:
-            "The shape can only be explained against a function. Without naming the job first, the extension is just a feature to memorise.",
+            "The shape means nothing without the job. Without the job, the extension is only a feature to memorise.",
         },
         {
           move:
-            "Link the extension to surface area: the long, thin shape gives a large membrane surface in contact with the soil.",
+            "Link the extension to surface area. The long, thin shape gives a large membrane surface in contact with the soil.",
           why:
-            "Absorption happens across the membrane, so the rate depends on how much membrane is exposed. A longer extension exposes more membrane for almost the same volume.",
+            "Absorption happens across the membrane. So the rate depends on how much membrane is exposed. A longer extension exposes more membrane for almost the same volume.",
         },
         {
           move:
-            "Link surface area to rate: more surface means more water and ions can cross per second, so the plant absorbs faster.",
+            "Link surface area to rate. More surface means more water and ions cross each second.",
           why:
-            "Diffusion and active transport both depend on the area available. The shape does not change the soil, the concentration or the plant's need; it changes how quickly material can cross.",
+            "Diffusion and active transport both depend on the area available. The shape does not change the soil or the plant's need. It changes how fast material can cross.",
         },
       ],
       answer:
-        "The long extension gives the cell a large surface area in contact with the soil, so water and mineral ions can cross the membrane faster than they could through a short, round cell.",
+        "The long extension gives the cell a large surface area in contact with the soil. So water and mineral ions can cross the membrane faster. A short, round cell could not do this.",
     },
     {
       id: "w2",
@@ -171,25 +171,25 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       steps: [
         {
           move:
-            "State what the nucleus normally does: it holds the genetic instructions and controls the cell's activities.",
+            "Say what the nucleus normally does. It holds the genetic instructions and controls the cell.",
           why:
-            "The claim depends on what a nucleus is for. A cell without one has genuinely lost something important, so the claim is not silly.",
+            "The claim depends on what a nucleus is for. A cell without one has lost something important. So the claim is not silly.",
         },
         {
           move:
-            "Explain what the red blood cell gains by losing it: more room for haemoglobin, so each cell carries more oxygen.",
+            "Explain what the cell gains. It has more room for haemoglobin, so each cell carries more oxygen.",
           why:
-            "The loss is a trade, not a failure. A cell packed with haemoglobin transports more oxygen per cell, which is the function the cell exists for.",
+            "The loss is a trade, not a failure. A cell packed with haemoglobin carries more oxygen per cell. That is the job the cell exists for.",
         },
         {
           move:
-            "Conclude that it is still a living cell, but a specialised one that cannot divide and has a limited life.",
+            "Conclude that it is still a living cell, but a specialised one that cannot divide.",
           why:
-            "It carries out respiration and other reactions, so it is alive by the same criteria as other cells. It cannot repair itself or divide, which is why the body must keep making new ones from stem cells.",
+            "It still carries out respiration and other reactions. So it is alive by the same test as other cells. It cannot repair itself or divide. That is why the body keeps making new ones from stem cells. A stem cell is unspecialised. It can divide and become another cell type.",
         },
       ],
       answer:
-        "The claim is wrong: the cell is alive because it still carries out reactions such as respiration, but it has lost its nucleus in exchange for more haemoglobin, so it cannot divide and lasts only about four months.",
+        "The claim is wrong. The cell is alive, because it still carries out reactions such as respiration. But it lost its nucleus in exchange for more haemoglobin. So it cannot divide, and it lasts only about four months.",
     },
   ],
 
@@ -198,9 +198,9 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "m1",
       belief: "A plant cell has a cell wall instead of a membrane.",
       whyItFails:
-        "The wall is outside the membrane, not a replacement for it. The membrane is still there and still controls what enters and leaves; a cell with only a wall would be an open box. The wall provides strength, while the membrane provides control.",
+        "The wall sits outside the membrane. It does not replace it. The membrane is still there, and it still controls what enters and leaves. A cell with only a wall would be an open box. The wall gives strength. The membrane gives control.",
       correction:
-        "Draw the wall as an outer layer and the membrane as a separate inner layer, then ask what each one does. Strength and selectivity are different jobs, so a plant cell needs both.",
+        "Draw the wall as an outer layer. Draw the membrane as a separate inner layer. Then ask what each one does. Strength and selection are different jobs, so a plant cell needs both.",
       contrast: {
         wrong: "the wall is the outer covering, so the membrane is not needed",
         right: "the wall is outside the membrane; the membrane still controls what crosses",
@@ -210,9 +210,9 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "m2",
       belief: "Red blood cells have no nucleus because they are simple cells.",
       whyItFails:
-        "They start with a nucleus and lose it as they mature. The loss is a specialisation that makes room for haemoglobin, not evidence that the cell is primitive. A cell that never had a nucleus could not have been built from the instructions to make haemoglobin in the first place.",
+        "They start with a nucleus and lose it as they mature. The loss is a specialisation, because it makes room for haemoglobin. It is not a sign that the cell is primitive. A cell that never had a nucleus could not hold the instructions to make haemoglobin.",
       correction:
-        "Describe the red blood cell's development: a stem cell divides, fills with haemoglobin, and loses its nucleus. The mature cell is specialised, not simple.",
+        "Describe how the cell develops. A stem cell divides and fills with haemoglobin. Then it loses its nucleus. The mature cell is specialised, not simple.",
       contrast: {
         wrong: "no nucleus means a simple, early cell",
         right: "the nucleus is lost during maturation so the cell can carry more oxygen",
@@ -222,9 +222,9 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "m3",
       belief: "A larger cell is better because it has more room for the cell's reactions.",
       whyItFails:
-        "A larger cell does have more volume, but its surface area grows more slowly than its volume. Since oxygen and waste cross the membrane, the interior of a large cell is supplied more slowly, not more quickly. Size is a trade between capacity and exchange.",
+        "A larger cell does have more volume. But its surface area grows more slowly than its volume. Oxygen and waste cross the membrane. So the inside of a large cell is supplied more slowly, not faster. Size is a trade between room and exchange.",
       correction:
-        "Compare surface area to volume as a cell grows. If exchange is the limiting process, a cell must stay small or change shape to increase its surface rather than its volume.",
+        "Compare surface area with volume as a cell grows. If exchange is the limit, the cell must stay small. Or it must change shape to add surface, not volume.",
       contrast: {
         wrong: "bigger cell, more space, so it works better",
         right: "bigger cell, less surface per unit volume, so exchange becomes limiting",
@@ -284,9 +284,9 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why a sperm cell needs many mitochondria and a tail. Explain why a red blood cell needs neither.",
+        "Explain why a sperm cell needs many mitochondria and a tail. Then explain why a red blood cell needs neither.",
       modelAnswer:
-        "Both cells are specialised for a particular job, so their structures differ. A sperm cell must travel to the egg, so it has a tail for movement and many mitochondria to release the energy that movement requires. A red blood cell must carry oxygen, so it has a biconcave shape for a large surface area and loses its nucleus to make room for haemoglobin. It does not need to move itself or divide, so a tail and a large number of mitochondria would take up space that is better used for haemoglobin.",
+        "Both cells are specialised for a particular job, so their structures differ. A sperm cell must travel to the egg. It has a tail for movement. It also has many mitochondria, to release the energy that movement requires. A red blood cell must carry oxygen. It has a biconcave shape for a large surface area. It loses its nucleus to make room for haemoglobin. It does not need to move itself or divide. So a tail and many mitochondria would take space that is better used for haemoglobin.",
       marking: [
         "States that both cells are specialised for different functions.",
         "Links the sperm cell's tail to movement and its mitochondria to energy release.",
@@ -298,9 +298,9 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A leaf cell and a root cell come from the same plant. Explain one difference between them and why it exists.",
+        "A leaf cell and a root cell come from the same plant. Explain one difference between them, and say why it exists.",
       modelAnswer:
-        "A leaf cell contains chloroplasts and a root cell does not, because light reaches the leaf but not the soil, so only the leaf can photosynthesise.",
+        "A leaf cell contains chloroplasts. A root cell does not. Light reaches the leaf but not the soil. So only the leaf can photosynthesise.",
       marking: [
         "Names a real difference, such as chloroplasts or the absence of light underground.",
         "Explains the difference in terms of the cell's function and its environment.",
@@ -325,7 +325,7 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       prompt:
         "A spherical cell doubles in diameter. Its surface area becomes four times larger, but its volume becomes eight times larger. Explain why this makes diffusion alone insufficient for oxygen and waste.",
       modelAnswer:
-        "Diffusion takes in oxygen and removes waste across the cell membrane, so the rate depends on the surface area available. The cell's need for oxygen and its production of waste depend on its volume, because every part of the cytoplasm is respiring. When the diameter doubles, the surface area rises by a factor of four but the volume rises by a factor of eight, so there is only half as much membrane area for each unit of volume. The membrane can no longer supply enough oxygen or remove waste fast enough for the whole cell, so diffusion alone is insufficient and the cell must stay small or become flattened or folded.",
+        "Diffusion brings oxygen in and takes waste out across the membrane. So the rate depends on the surface area available. The cell's need for oxygen depends on its volume. Every part of the cytoplasm respires. When the diameter doubles, the surface area rises by a factor of four. The volume rises by a factor of eight. So there is only half as much membrane area for each unit of volume. The membrane can no longer supply enough oxygen. It cannot remove waste fast enough either. So diffusion alone is insufficient. The cell must stay small, or become flattened or folded.",
       marking: [
         "States that surface area becomes four times larger while volume becomes eight times larger.",
         "Links the surface area to the rate of exchange and the volume to the cell's oxygen demand and waste production.",
@@ -377,10 +377,10 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
   ],
 
   summary: [
-    "A cell is a membrane-bound unit in which the reactions of life happen; each structure inside it exists because of a job.",
-    "Plant cells add a cellulose wall, chloroplasts and a permanent vacuole, each answering a problem a plant faces.",
-    "Specialised cells are shaped for one function, and the shape is evidence of that function.",
-    "Cells stay small because surface area grows more slowly than volume, which limits exchange.",
+    "A cell is a unit wrapped in a membrane. The reactions of life happen inside it. Each structure exists because of a job.",
+    "Plant cells add a cellulose wall, chloroplasts and a permanent vacuole. Each answers a problem that a plant faces.",
+    "A specialised cell is shaped for one job. The shape is evidence of that job.",
+    "Cells stay small. Surface area grows more slowly than volume, and that limits exchange.",
   ],
 
   accessibility: [

@@ -20,21 +20,21 @@ A quadratic is not a formula to memorise. It is a link between two quantities. O
 
 ### A quadratic describes a curve. Its roots are where the curve meets the axis
 
-A quadratic expression has an x squared term as its highest power. One example is x squared plus five x plus six. Its graph is a parabola. That is a smooth U-shape. It opens upwards when the x squared coefficient is positive. It opens downwards when that coefficient is negative. A coefficient is the number in front of the letter. The solutions of the equation are the x-values where the curve crosses the x-axis. At those points the expression equals zero. Those values are also called roots. A curve can cross twice, touch once, or miss the axis. So a quadratic can have two, one or no real solutions. A real solution is a value you can plot on the line.
+A quadratic expression has an x² term as its highest power. One example is x² plus five x plus six. Its graph is a parabola. That is a smooth U-shape. It opens upwards when the x² coefficient is positive. It opens downwards when that coefficient is negative. A coefficient is the number in front of the letter. The solutions of the equation are the x-values where the curve crosses the x-axis. At those points the expression equals zero. Those values are also called roots. A curve can cross twice, touch once, or miss the axis. So a quadratic can have two, one or no real solutions. A real solution is a value you can plot on the line.
 
-That picture checks every algebraic answer. If factorising gives two roots, the parabola should cross at those two values. The discriminant is a number made from the coefficients. It is b squared minus four a c. It says how many real roots exist. A negative discriminant means the curve sits above the axis or below it. An answer that disagrees with the picture is not a small slip. One of the two descriptions is wrong. That disagreement is the information you need. The crossings also have a name. They are the x-intercepts.
+That picture checks every algebraic answer. If factorising gives two roots, the parabola should cross at those two values. The discriminant is a number made from the coefficients. It is b² minus four a c. It says how many real roots exist. A negative discriminant means the curve sits above the axis or below it. An answer that disagrees with the picture is not a small slip. One of the two descriptions is wrong. That disagreement is the information you need. The crossings also have a name. They are the x-intercepts.
 
 ### Factorising works because a product is zero only when a factor is zero
 
 This fact is called the zero product property. If two numbers multiply to zero, at least one of them must be zero. Suppose x plus two times x plus three equals zero. Then one bracket must be zero. Either x plus two is zero, or x plus three is zero. That gives x equals negative two or x equals negative three. The step is not a trick with the equals sign. It is a fact about multiplication. It turns one quadratic equation into two linear equations. A linear equation has x to the first power only.
 
-Factorising writes a sum as a product. It reverses expanding, which multiplies out the brackets. Expand x plus two times x plus three. You get x squared plus five x plus six. So a quadratic can be written back as a product. Its constant and middle coefficient must come from the same pair. A constant is the number with no letter. The pair must multiply to the constant. It must also add to the x coefficient. When the x squared coefficient is not one, the pair must account for it too. That is why expanding the factors back is not optional. It is how you know they are right.
+Factorising writes a sum as a product. It reverses expanding, which multiplies out the brackets. Expand x plus two times x plus three. You get x² plus five x plus six. So a quadratic can be written back as a product. Its constant and middle coefficient must come from the same pair. A constant is the number with no letter. The pair must multiply to the constant. It must also add to the x coefficient. When the x² coefficient is not one, the pair must account for it too. That is why expanding the factors back is not optional. It is how you know they are right.
 
 ### Completing the square and the discriminant answer different questions
 
-Completing the square rewrites the quadratic around its turning point. The turning point is the lowest or highest point on the curve. Take half the x coefficient. Square it. Add it and subtract it, so the value does not change. Now x squared plus six x plus five is x plus three squared minus four. The bracket shows the smallest value. It is negative four, at x equals negative three. That point is called the vertex. A maximum is the highest value. A minimum is the lowest. Use this form when the question asks for a maximum or a minimum. It also answers a turning-point question. The vertical line through the vertex is the axis of symmetry. The curve is a mirror image on each side.
+Completing the square rewrites the quadratic around its turning point. The turning point is the lowest or highest point on the curve. Take half the x coefficient. Square it. Add it and subtract it, so the value does not change. Now x² plus six x plus five is x plus three² minus four. The bracket shows the smallest value. It is negative four, at x equals negative three. That point is called the vertex. A maximum is the highest value. A minimum is the lowest. Use this form when the question asks for a maximum or a minimum. It also answers a turning-point question. The vertical line through the vertex is the axis of symmetry. The curve is a mirror image on each side.
 
-The discriminant tells you how many real roots exist. You do not have to find them. It is b squared minus four a c, the same number as before. The square root of a number is the value that squares to it. A positive value gives two roots. Zero gives one repeated root. A repeated root is one value used twice. A negative value gives no real roots. It is a check on the graph and on the factorisation. It is not a substitute for either. A learner who knows all three forms can choose the one the question needs. They do not have to use the only method they remember.
+The discriminant tells you how many real roots exist. You do not have to find them. It is b² minus four a c, the same number as before. The square root of a number is the value that squares to it. A positive value gives two roots. Zero gives one repeated root. A repeated root is one value used twice. A negative value gives no real roots. It is a check on the graph and on the factorisation. It is not a substitute for either. A learner who knows all three forms can choose the one the question needs. They do not have to use the only method they remember.
 
 ## See it
 
@@ -46,9 +46,9 @@ The same quadratic in expanded and factorised form. The two numbers multiply to 
 
 **maths.expression** · `(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6`
 
-Expanding multiplies every term in one bracket by every term in the other. The four products are x squared, two x, three x and six. The two x terms combine into the middle term.
+Expanding multiplies every term in one bracket by every term in the other. The four products are x², two x, three x and six. The two x terms combine into the middle term.
 
-*Every term in the first bracket meets every term in the second. The four products are x squared, two x, three x and six. The two x terms are different products that happen to add. That is why the middle coefficient is five.*
+*Every term in the first bracket meets every term in the second. The four products are x², two x, three x and six. The two x terms are different products that happen to add. That is why the middle coefficient is five.*
 
 **maths.expression** · `x = (−b ± √(b² − 4ac)) / 2a   ·   Δ = b² − 4ac`
 
@@ -61,7 +61,7 @@ The discriminant is the part under the square root in the quadratic formula. Its
 **Solve x² + 5x + 6 = 0 by factorising.**
 
 - Look for two numbers. They must multiply to six and add to five. Here they are two and three. — The constant is the product of the two numbers in the brackets. The x coefficient is their sum. Check both conditions before you write the brackets. That stops a pair that fits only one of them.
-- Write the quadratic as (x + 2)(x + 3) = 0. — Expanding gives back x squared plus five x plus six. So the factorised form is equivalent. The equation has not changed. Only the way it is written has.
+- Write the quadratic as (x + 2)(x + 3) = 0. — Expanding gives back x² plus five x plus six. So the factorised form is equivalent. The equation has not changed. Only the way it is written has.
 - Use the zero product property. Take x + 2 = 0. Take x + 3 = 0. So x = −2 or x = −3. — A product is zero only when one factor is zero. So each bracket gives a linear equation. Solving both gives both roots. The roots are negative because each bracket is set to zero.
 
 Answer: x = −2 or x = −3

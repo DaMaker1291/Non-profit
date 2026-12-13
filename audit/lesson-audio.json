@@ -1613,139 +1613,139 @@
       "words": 21
     },
     "chemistry/equations-stoich/start": {
-      "hash": "a2adbd36fa6e06ba",
-      "bytes": 36701,
-      "seconds": 8.6,
+      "hash": "5de1fc1bc03dcb83",
+      "bytes": 26146,
+      "seconds": 6.1,
       "audio": "/audio/chemistry/equations-stoich/start.m4a",
-      "subject": "chemistry",
-      "conceptId": "equations-stoich",
-      "words": 31
-    },
-    "chemistry/equations-stoich/why": {
-      "hash": "98008d1ecff8a346",
-      "bytes": 36869,
-      "seconds": 8.7,
-      "audio": "/audio/chemistry/equations-stoich/why.m4a",
-      "subject": "chemistry",
-      "conceptId": "equations-stoich",
-      "words": 26
-    },
-    "chemistry/equations-stoich/idea-1": {
-      "hash": "2ecc21aea07cb2c0",
-      "bytes": 31503,
-      "seconds": 7.4,
-      "audio": "/audio/chemistry/equations-stoich/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
       "words": 21
     },
+    "chemistry/equations-stoich/why": {
+      "hash": "e29783c1c8c28978",
+      "bytes": 19845,
+      "seconds": 4.6,
+      "audio": "/audio/chemistry/equations-stoich/why.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 12
+    },
+    "chemistry/equations-stoich/idea-1": {
+      "hash": "90c5f0d3b441e6ef",
+      "bytes": 24402,
+      "seconds": 5.7,
+      "audio": "/audio/chemistry/equations-stoich/idea-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 18
+    },
     "chemistry/equations-stoich/idea-2": {
-      "hash": "11823f30faa9aa61",
-      "bytes": 31918,
-      "seconds": 7.6,
+      "hash": "91b6a55c14d95436",
+      "bytes": 20300,
+      "seconds": 4.7,
       "audio": "/audio/chemistry/equations-stoich/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 24
+      "words": 15
     },
     "chemistry/equations-stoich/idea-3": {
-      "hash": "61e3c13d70d1335b",
-      "bytes": 22369,
-      "seconds": 5.2,
+      "hash": "f363fbb7de8c7a44",
+      "bytes": 21393,
+      "seconds": 5,
       "audio": "/audio/chemistry/equations-stoich/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
       "words": 15
     },
     "chemistry/equations-stoich/idea-4": {
-      "hash": "d4358bf081bbfdaa",
-      "bytes": 23434,
-      "seconds": 5.5,
+      "hash": "9b01db3d5095633b",
+      "bytes": 22831,
+      "seconds": 5.3,
       "audio": "/audio/chemistry/equations-stoich/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 17
+      "words": 15
     },
     "chemistry/equations-stoich/see-1": {
-      "hash": "955735f5f32ffc5b",
-      "bytes": 61484,
-      "seconds": 14.6,
+      "hash": "67c078a307aa6d8f",
+      "bytes": 41235,
+      "seconds": 9.7,
       "audio": "/audio/chemistry/equations-stoich/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 48
+      "words": 34
     },
     "chemistry/equations-stoich/see-2": {
-      "hash": "0a64281f4100bde2",
-      "bytes": 69630,
-      "seconds": 16.7,
+      "hash": "378c5b39a19d8a25",
+      "bytes": 37954,
+      "seconds": 9,
       "audio": "/audio/chemistry/equations-stoich/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 54
+      "words": 30
     },
     "chemistry/equations-stoich/example-1-1": {
-      "hash": "56c8781bf5cdbebe",
-      "bytes": 43795,
-      "seconds": 10.4,
+      "hash": "cdfc783ccfa676ee",
+      "bytes": 19548,
+      "seconds": 4.5,
       "audio": "/audio/chemistry/equations-stoich/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 32
+      "words": 16
     },
     "chemistry/equations-stoich/see-3": {
-      "hash": "da01093cb0d2090a",
-      "bytes": 56339,
-      "seconds": 13.4,
+      "hash": "5100b779495d9728",
+      "bytes": 35196,
+      "seconds": 8.3,
       "audio": "/audio/chemistry/equations-stoich/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 42
+      "words": 25
     },
     "chemistry/equations-stoich/example-1-2": {
-      "hash": "3d70608f1303f7f6",
-      "bytes": 40249,
-      "seconds": 9.6,
+      "hash": "4a00f3f7614a2b7c",
+      "bytes": 19358,
+      "seconds": 4.4,
       "audio": "/audio/chemistry/equations-stoich/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 26
+      "words": 13
     },
     "chemistry/equations-stoich/example-1-3": {
-      "hash": "99e0fadb5c8b5903",
-      "bytes": 35901,
-      "seconds": 8.4,
+      "hash": "ecb2319ed445ee6c",
+      "bytes": 15861,
+      "seconds": 3.6,
       "audio": "/audio/chemistry/equations-stoich/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 27
+      "words": 10
     },
     "chemistry/equations-stoich/example-2-1": {
-      "hash": "85a1f2691c091d41",
-      "bytes": 24778,
-      "seconds": 5.8,
+      "hash": "96443d006dae59b4",
+      "bytes": 22698,
+      "seconds": 5.3,
       "audio": "/audio/chemistry/equations-stoich/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
       "words": 14
     },
     "chemistry/equations-stoich/example-2-2": {
-      "hash": "f1e006da9ac8cc4f",
-      "bytes": 33697,
-      "seconds": 8,
+      "hash": "bbb5f951991fc2c4",
+      "bytes": 15874,
+      "seconds": 3.6,
       "audio": "/audio/chemistry/equations-stoich/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 22
+      "words": 12
     },
     "chemistry/equations-stoich/example-2-3": {
-      "hash": "2df20758d0e3dcd6",
-      "bytes": 32989,
-      "seconds": 7.8,
+      "hash": "aec03d3cc5ab1ed8",
+      "bytes": 19445,
+      "seconds": 4.5,
       "audio": "/audio/chemistry/equations-stoich/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 18
+      "words": 11
     },
     "chemistry/equations-stoich/trap-belief": {
       "hash": "90c02e93109f4cef",
@@ -1766,44 +1766,44 @@
       "words": 19
     },
     "chemistry/equations-stoich/trap-why": {
-      "hash": "6ce9c9b87c780f88",
-      "bytes": 55709,
-      "seconds": 13.3,
+      "hash": "ca4dc160e408d960",
+      "bytes": 28054,
+      "seconds": 6.6,
       "audio": "/audio/chemistry/equations-stoich/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 35
+      "words": 20
     },
     "chemistry/equations-stoich/recap-1": {
-      "hash": "80fe04556dfccf38",
-      "bytes": 17048,
+      "hash": "effa2c62fcd8887d",
+      "bytes": 16791,
       "seconds": 3.9,
       "audio": "/audio/chemistry/equations-stoich/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 11
+      "words": 9
     },
     "chemistry/equations-stoich/recap-2": {
-      "hash": "9759c16a302055fa",
-      "bytes": 16573,
-      "seconds": 3.8,
+      "hash": "6a361bdc23a98a17",
+      "bytes": 18130,
+      "seconds": 4.2,
       "audio": "/audio/chemistry/equations-stoich/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 8
+      "words": 10
     },
     "chemistry/equations-stoich/recap-3": {
-      "hash": "f7bda7411991c06a",
-      "bytes": 18828,
-      "seconds": 4.4,
+      "hash": "ee5e0b67da98bb0f",
+      "bytes": 16776,
+      "seconds": 3.8,
       "audio": "/audio/chemistry/equations-stoich/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 15
+      "words": 13
     },
     "chemistry/equations-stoich/recap-4": {
-      "hash": "2cbd6364650ed0af",
-      "bytes": 21236,
+      "hash": "8cc665268e08864a",
+      "bytes": 21136,
       "seconds": 4.9,
       "audio": "/audio/chemistry/equations-stoich/recap-4.m4a",
       "subject": "chemistry",
@@ -4961,94 +4961,94 @@
       "words": 11
     },
     "physics/electricity-circuits/start": {
-      "hash": "f70f7470921e7dd0",
-      "bytes": 21345,
-      "seconds": 5,
+      "hash": "73833ab966c47946",
+      "bytes": 11053,
+      "seconds": 2.4,
       "audio": "/audio/physics/electricity-circuits/start.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 15
+      "words": 5
     },
     "physics/electricity-circuits/why": {
-      "hash": "71d20a4b80f0b762",
-      "bytes": 24055,
-      "seconds": 5.6,
+      "hash": "b9c86684f7409b6b",
+      "bytes": 14226,
+      "seconds": 3.2,
       "audio": "/audio/physics/electricity-circuits/why.m4a",
-      "subject": "physics",
-      "conceptId": "electricity-circuits",
-      "words": 22
-    },
-    "physics/electricity-circuits/idea-2": {
-      "hash": "ba24bc1671ce64e8",
-      "bytes": 13044,
-      "seconds": 2.89,
-      "audio": "/audio/physics/electricity-circuits/idea-2.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
       "words": 10
     },
-    "physics/electricity-circuits/idea-1": {
-      "hash": "af8e1093aa38086a",
-      "bytes": 26243,
-      "seconds": 6.1,
-      "audio": "/audio/physics/electricity-circuits/idea-1.m4a",
+    "physics/electricity-circuits/idea-2": {
+      "hash": "6b0aa4e8069d2a72",
+      "bytes": 30193,
+      "seconds": 7.1,
+      "audio": "/audio/physics/electricity-circuits/idea-2.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 20
+      "words": 23
     },
-    "physics/electricity-circuits/idea-3": {
-      "hash": "36789d84097e1083",
-      "bytes": 24996,
-      "seconds": 5.8,
-      "audio": "/audio/physics/electricity-circuits/idea-3.m4a",
+    "physics/electricity-circuits/idea-1": {
+      "hash": "1c37376fb7ac74cf",
+      "bytes": 21273,
+      "seconds": 4.9,
+      "audio": "/audio/physics/electricity-circuits/idea-1.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
       "words": 18
     },
+    "physics/electricity-circuits/idea-3": {
+      "hash": "c23da1c058482ea3",
+      "bytes": 19829,
+      "seconds": 4.6,
+      "audio": "/audio/physics/electricity-circuits/idea-3.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 14
+    },
     "physics/electricity-circuits/idea-4": {
-      "hash": "86e929aed784b93e",
-      "bytes": 21431,
-      "seconds": 5,
+      "hash": "d2544a49d0a4b6cd",
+      "bytes": 16048,
+      "seconds": 3.7,
       "audio": "/audio/physics/electricity-circuits/idea-4.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 19
+      "words": 13
     },
     "physics/electricity-circuits/see-1": {
-      "hash": "c0d598f221ad851b",
-      "bytes": 41371,
-      "seconds": 9.8,
+      "hash": "a7443af8ec85ce9e",
+      "bytes": 22638,
+      "seconds": 5.3,
       "audio": "/audio/physics/electricity-circuits/see-1.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 31
+      "words": 17
     },
     "physics/electricity-circuits/see-2": {
-      "hash": "42b59ad5df3ffe11",
-      "bytes": 55353,
-      "seconds": 13.3,
+      "hash": "95e8fbf68d06321c",
+      "bytes": 44156,
+      "seconds": 10.5,
       "audio": "/audio/physics/electricity-circuits/see-2.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 40
+      "words": 32
     },
     "physics/electricity-circuits/see-3": {
-      "hash": "e4c0ae6cfbfae8b9",
-      "bytes": 45546,
-      "seconds": 10.9,
+      "hash": "f770498e3f6f4f34",
+      "bytes": 32539,
+      "seconds": 7.8,
       "audio": "/audio/physics/electricity-circuits/see-3.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 31
+      "words": 21
     },
     "physics/electricity-circuits/example-1-1": {
-      "hash": "bd65e359fc542c48",
-      "bytes": 20004,
-      "seconds": 4.6,
+      "hash": "c3000cd4384f6e60",
+      "bytes": 20795,
+      "seconds": 4.8,
       "audio": "/audio/physics/electricity-circuits/example-1-1.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 16
+      "words": 15
     },
     "physics/electricity-circuits/example-1-3": {
       "hash": "7be9c35beed01570",
@@ -5060,35 +5060,35 @@
       "words": 15
     },
     "physics/electricity-circuits/example-1-2": {
-      "hash": "a5807befb25bc172",
-      "bytes": 34470,
-      "seconds": 8.1,
+      "hash": "dad14188cf081b05",
+      "bytes": 26739,
+      "seconds": 6.3,
       "audio": "/audio/physics/electricity-circuits/example-1-2.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 24
+      "words": 19
     },
     "physics/electricity-circuits/example-2-2": {
-      "hash": "0bc8c681c685df57",
-      "bytes": 19428,
-      "seconds": 4.5,
+      "hash": "b7a5c6d236b5c508",
+      "bytes": 22839,
+      "seconds": 5.3,
       "audio": "/audio/physics/electricity-circuits/example-2-2.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 16
+      "words": 19
     },
     "physics/electricity-circuits/example-2-1": {
-      "hash": "a31bdcd69f466d5e",
-      "bytes": 42570,
-      "seconds": 10.1,
+      "hash": "af0efe0c341561f3",
+      "bytes": 35290,
+      "seconds": 8.3,
       "audio": "/audio/physics/electricity-circuits/example-2-1.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 27
+      "words": 22
     },
     "physics/electricity-circuits/trap-belief": {
-      "hash": "65970312e024e83e",
-      "bytes": 18129,
+      "hash": "3635ad7e1a869823",
+      "bytes": 18163,
       "seconds": 4.2,
       "audio": "/audio/physics/electricity-circuits/trap-belief.m4a",
       "subject": "physics",
@@ -5096,22 +5096,22 @@
       "words": 17
     },
     "physics/electricity-circuits/example-2-3": {
-      "hash": "2770af9820c3f1c0",
-      "bytes": 29313,
-      "seconds": 6.9,
+      "hash": "991486f86332d67a",
+      "bytes": 28080,
+      "seconds": 6.6,
       "audio": "/audio/physics/electricity-circuits/example-2-3.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 20
+      "words": 18
     },
     "physics/electricity-circuits/trap-why": {
-      "hash": "7a0f89ba1fee84b0",
-      "bytes": 31976,
-      "seconds": 7.5,
+      "hash": "945ae3d0bc40deb8",
+      "bytes": 20731,
+      "seconds": 4.8,
       "audio": "/audio/physics/electricity-circuits/trap-why.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 25
+      "words": 17
     },
     "physics/electricity-circuits/trap-fix": {
       "hash": "65f9c5d219732233",
@@ -5123,36 +5123,36 @@
       "words": 15
     },
     "physics/electricity-circuits/recap-1": {
-      "hash": "ed288ac7099747ec",
-      "bytes": 29600,
-      "seconds": 7,
+      "hash": "c76aab49b9acfaec",
+      "bytes": 16545,
+      "seconds": 3.8,
       "audio": "/audio/physics/electricity-circuits/recap-1.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 19
+      "words": 10
     },
     "physics/electricity-circuits/recap-2": {
-      "hash": "3fc6f89330bfb794",
-      "bytes": 35529,
-      "seconds": 8.4,
+      "hash": "8cb633c74b96187e",
+      "bytes": 18167,
+      "seconds": 4.2,
       "audio": "/audio/physics/electricity-circuits/recap-2.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 28
+      "words": 12
     },
     "physics/electricity-circuits/recap-3": {
-      "hash": "38dc5412fdd746f9",
-      "bytes": 23014,
-      "seconds": 5.3,
+      "hash": "685d11137340f833",
+      "bytes": 23188,
+      "seconds": 5.4,
       "audio": "/audio/physics/electricity-circuits/recap-3.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
       "words": 19
     },
     "physics/electricity-circuits/recap-4": {
-      "hash": "4d6162185787e9ff",
-      "bytes": 24062,
-      "seconds": 5.6,
+      "hash": "5ab88551d6b5d94c",
+      "bytes": 23641,
+      "seconds": 5.5,
       "audio": "/audio/physics/electricity-circuits/recap-4.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
@@ -6671,98 +6671,98 @@
       "words": 15
     },
     "biology/cells/start": {
-      "hash": "198f7c72c0a443cc",
-      "bytes": 25380,
-      "seconds": 6,
+      "hash": "8b1ce2e06a2bdf7e",
+      "bytes": 14901,
+      "seconds": 3.4,
       "audio": "/audio/biology/cells/start.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 11
+    },
+    "biology/cells/why": {
+      "hash": "8e2649361e940591",
+      "bytes": 23218,
+      "seconds": 5.4,
+      "audio": "/audio/biology/cells/why.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 19
+    },
+    "biology/cells/idea-1": {
+      "hash": "216e28361d35f26e",
+      "bytes": 15068,
+      "seconds": 3.4,
+      "audio": "/audio/biology/cells/idea-1.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 13
+    },
+    "biology/cells/idea-3": {
+      "hash": "51fe4897f8a4ba7a",
+      "bytes": 23819,
+      "seconds": 5.5,
+      "audio": "/audio/biology/cells/idea-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
       "words": 18
     },
-    "biology/cells/why": {
-      "hash": "202f97c0aba1370b",
-      "bytes": 39383,
-      "seconds": 9.4,
-      "audio": "/audio/biology/cells/why.m4a",
+    "biology/cells/idea-2": {
+      "hash": "44673cba23707937",
+      "bytes": 20001,
+      "seconds": 4.6,
+      "audio": "/audio/biology/cells/idea-2.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 16
+    },
+    "biology/cells/idea-4": {
+      "hash": "76009c1a3688a997",
+      "bytes": 28595,
+      "seconds": 6.8,
+      "audio": "/audio/biology/cells/idea-4.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 21
+    },
+    "biology/cells/see-3": {
+      "hash": "e4f33948d643a6ba",
+      "bytes": 37795,
+      "seconds": 8.9,
+      "audio": "/audio/biology/cells/see-3.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 26
+    },
+    "biology/cells/see-2": {
+      "hash": "0a0341e9ae99de96",
+      "bytes": 44040,
+      "seconds": 10.5,
+      "audio": "/audio/biology/cells/see-2.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 26
+    },
+    "biology/cells/example-1-1": {
+      "hash": "2871338641381ac5",
+      "bytes": 19250,
+      "seconds": 4.5,
+      "audio": "/audio/biology/cells/example-1-1.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 16
+    },
+    "biology/cells/see-1": {
+      "hash": "d2f4413d99b827f1",
+      "bytes": 40504,
+      "seconds": 9.6,
+      "audio": "/audio/biology/cells/see-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
       "words": 27
     },
-    "biology/cells/idea-1": {
-      "hash": "f4c23f9e9e0e5ba3",
-      "bytes": 29085,
-      "seconds": 6.9,
-      "audio": "/audio/biology/cells/idea-1.m4a",
-      "subject": "biology",
-      "conceptId": "cells",
-      "words": 22
-    },
-    "biology/cells/idea-3": {
-      "hash": "b0e9427353b93183",
-      "bytes": 27896,
-      "seconds": 6.6,
-      "audio": "/audio/biology/cells/idea-3.m4a",
-      "subject": "biology",
-      "conceptId": "cells",
-      "words": 23
-    },
-    "biology/cells/idea-2": {
-      "hash": "1771e6adf192e834",
-      "bytes": 35806,
-      "seconds": 8.5,
-      "audio": "/audio/biology/cells/idea-2.m4a",
-      "subject": "biology",
-      "conceptId": "cells",
-      "words": 29
-    },
-    "biology/cells/idea-4": {
-      "hash": "110cc00defd76319",
-      "bytes": 37267,
-      "seconds": 8.8,
-      "audio": "/audio/biology/cells/idea-4.m4a",
-      "subject": "biology",
-      "conceptId": "cells",
-      "words": 28
-    },
-    "biology/cells/see-3": {
-      "hash": "5fcfce26a26ea2d2",
-      "bytes": 42153,
-      "seconds": 10.1,
-      "audio": "/audio/biology/cells/see-3.m4a",
-      "subject": "biology",
-      "conceptId": "cells",
-      "words": 29
-    },
-    "biology/cells/see-2": {
-      "hash": "a18dff579fe408ed",
-      "bytes": 40161,
-      "seconds": 9.5,
-      "audio": "/audio/biology/cells/see-2.m4a",
-      "subject": "biology",
-      "conceptId": "cells",
-      "words": 24
-    },
-    "biology/cells/example-1-1": {
-      "hash": "3a43ced06340595c",
-      "bytes": 31066,
-      "seconds": 7.3,
-      "audio": "/audio/biology/cells/example-1-1.m4a",
-      "subject": "biology",
-      "conceptId": "cells",
-      "words": 24
-    },
-    "biology/cells/see-1": {
-      "hash": "358638a6456497ab",
-      "bytes": 37896,
-      "seconds": 9,
-      "audio": "/audio/biology/cells/see-1.m4a",
-      "subject": "biology",
-      "conceptId": "cells",
-      "words": 24
-    },
     "biology/cells/example-1-2": {
-      "hash": "82fd6f8f40291f1e",
-      "bytes": 28200,
+      "hash": "a802c3dd138abe89",
+      "bytes": 28203,
       "seconds": 6.6,
       "audio": "/audio/biology/cells/example-1-2.m4a",
       "subject": "biology",
@@ -6770,40 +6770,40 @@
       "words": 20
     },
     "biology/cells/example-2-1": {
-      "hash": "e25303495c3b5703",
-      "bytes": 35435,
-      "seconds": 8.4,
+      "hash": "3dc4fc5d27bd05bc",
+      "bytes": 22161,
+      "seconds": 5.1,
       "audio": "/audio/biology/cells/example-2-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 25
+      "words": 15
     },
     "biology/cells/example-2-2": {
-      "hash": "d3b5c020f498909a",
-      "bytes": 37405,
-      "seconds": 8.9,
+      "hash": "4f8594c17333d2a3",
+      "bytes": 24781,
+      "seconds": 5.8,
       "audio": "/audio/biology/cells/example-2-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 28
+      "words": 17
     },
     "biology/cells/example-1-3": {
-      "hash": "b1c969faf92d92c2",
-      "bytes": 45507,
-      "seconds": 10.9,
+      "hash": "ae0f16ce029b931a",
+      "bytes": 21506,
+      "seconds": 5,
       "audio": "/audio/biology/cells/example-1-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 31
+      "words": 15
     },
     "biology/cells/example-2-3": {
-      "hash": "96c88c780e561519",
-      "bytes": 23225,
-      "seconds": 5.4,
+      "hash": "87e84f2a2659ce93",
+      "bytes": 31313,
+      "seconds": 7.4,
       "audio": "/audio/biology/cells/example-2-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 20
+      "words": 23
     },
     "biology/cells/trap-belief": {
       "hash": "9c081a88c8e6c519",
@@ -6815,8 +6815,8 @@
       "words": 11
     },
     "biology/cells/trap-why": {
-      "hash": "080de7838b589e25",
-      "bytes": 14385,
+      "hash": "dcf51faac34e9dfa",
+      "bytes": 14778,
       "seconds": 3.3,
       "audio": "/audio/biology/cells/trap-why.m4a",
       "subject": "biology",
@@ -6833,26 +6833,26 @@
       "words": 12
     },
     "biology/cells/recap-1": {
-      "hash": "9d06ea83e8fac806",
-      "bytes": 27848,
-      "seconds": 6.5,
+      "hash": "b25329c215e71f4a",
+      "bytes": 19054,
+      "seconds": 4.4,
       "audio": "/audio/biology/cells/recap-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 22
+      "words": 16
     },
     "biology/cells/recap-3": {
-      "hash": "6a916ee5122617e8",
-      "bytes": 20395,
-      "seconds": 4.7,
+      "hash": "532222e663bd1af6",
+      "bytes": 18466,
+      "seconds": 4.2,
       "audio": "/audio/biology/cells/recap-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
       "words": 15
     },
     "biology/cells/recap-4": {
-      "hash": "19b3723efa1362cb",
-      "bytes": 23595,
+      "hash": "91f9cb96bf526ae2",
+      "bytes": 23758,
       "seconds": 5.5,
       "audio": "/audio/biology/cells/recap-4.m4a",
       "subject": "biology",
@@ -6860,13 +6860,13 @@
       "words": 14
     },
     "biology/cells/recap-2": {
-      "hash": "710af1c25f7a46d0",
-      "bytes": 29338,
-      "seconds": 6.9,
+      "hash": "777b84ce69d3ccbd",
+      "bytes": 29880,
+      "seconds": 7,
       "audio": "/audio/biology/cells/recap-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 18
+      "words": 19
     },
     "biology/microscopy/start": {
       "hash": "d64d0916515351d8",
@@ -16868,9 +16868,9 @@
       "words": 13
     },
     "maths/algebra-expressions/recap-2": {
-      "hash": "f3b756acf8b3804a",
-      "bytes": 28733,
-      "seconds": 6.7,
+      "hash": "d52185b77e907b7e",
+      "bytes": 27478,
+      "seconds": 6.5,
       "audio": "/audio/maths/algebra-expressions/recap-2.m4a",
       "subject": "maths",
       "conceptId": "algebra-expressions",
@@ -17093,157 +17093,157 @@
       "words": 15
     },
     "maths/linear-equations/start": {
-      "hash": "55c9b1e19f4763fb",
-      "bytes": 33284,
-      "seconds": 7.9,
+      "hash": "758a3e06badbb102",
+      "bytes": 24719,
+      "seconds": 5.8,
       "audio": "/audio/maths/linear-equations/start.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 19
+      "words": 14
     },
     "maths/linear-equations/why": {
-      "hash": "33b369770c0a3772",
-      "bytes": 14673,
-      "seconds": 3.4,
+      "hash": "dfb285caa3306557",
+      "bytes": 16000,
+      "seconds": 3.7,
       "audio": "/audio/maths/linear-equations/why.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 13
+    },
+    "maths/linear-equations/idea-1": {
+      "hash": "d0d38557a16b1e3e",
+      "bytes": 18691,
+      "seconds": 4.3,
+      "audio": "/audio/maths/linear-equations/idea-1.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
       "words": 12
     },
-    "maths/linear-equations/idea-1": {
-      "hash": "7cb01c44224ff285",
-      "bytes": 21763,
-      "seconds": 5.1,
-      "audio": "/audio/maths/linear-equations/idea-1.m4a",
-      "subject": "maths",
-      "conceptId": "linear-equations",
-      "words": 17
-    },
     "maths/linear-equations/idea-2": {
-      "hash": "320f3c74a739b001",
-      "bytes": 26730,
-      "seconds": 6.3,
+      "hash": "77896115854286cf",
+      "bytes": 22656,
+      "seconds": 5.3,
       "audio": "/audio/maths/linear-equations/idea-2.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 18
+      "words": 13
     },
     "maths/linear-equations/idea-3": {
-      "hash": "77a12dcab092f17d",
-      "bytes": 24864,
-      "seconds": 5.8,
+      "hash": "dfbf8c054aa81cff",
+      "bytes": 24283,
+      "seconds": 5.7,
       "audio": "/audio/maths/linear-equations/idea-3.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 23
+      "words": 19
     },
     "maths/linear-equations/idea-4": {
-      "hash": "c1fbed193b79a53e",
-      "bytes": 14465,
-      "seconds": 3.3,
+      "hash": "fb8c783503732426",
+      "bytes": 29884,
+      "seconds": 7.1,
       "audio": "/audio/maths/linear-equations/idea-4.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 11
+      "words": 22
     },
     "maths/linear-equations/see-1": {
-      "hash": "b54c54e275504cb7",
-      "bytes": 58761,
-      "seconds": 14,
+      "hash": "18c156e57d3b4f25",
+      "bytes": 39858,
+      "seconds": 9.5,
       "audio": "/audio/maths/linear-equations/see-1.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 42
+      "words": 27
     },
     "maths/linear-equations/see-2": {
-      "hash": "a44b23604ddcecd9",
-      "bytes": 65350,
-      "seconds": 15.7,
+      "hash": "fc3e48a6c0727f04",
+      "bytes": 58337,
+      "seconds": 14,
       "audio": "/audio/maths/linear-equations/see-2.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 44
+      "words": 38
     },
     "maths/linear-equations/example-1-1": {
-      "hash": "5ec37d9839b0a4eb",
-      "bytes": 32246,
-      "seconds": 7.6,
+      "hash": "d4c2f079560a1d64",
+      "bytes": 33139,
+      "seconds": 7.8,
       "audio": "/audio/maths/linear-equations/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 20
+      "words": 19
     },
     "maths/linear-equations/see-3": {
-      "hash": "eed312abfa2c49d9",
-      "bytes": 67863,
-      "seconds": 16.2,
+      "hash": "27585ad1e4a5c050",
+      "bytes": 61356,
+      "seconds": 14.7,
       "audio": "/audio/maths/linear-equations/see-3.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 50
+      "words": 45
     },
     "maths/linear-equations/example-1-2": {
-      "hash": "e27644bae0683316",
-      "bytes": 26324,
-      "seconds": 6.1,
+      "hash": "c8fe0ae46cca6137",
+      "bytes": 24809,
+      "seconds": 5.8,
       "audio": "/audio/maths/linear-equations/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
       "words": 16
     },
     "maths/linear-equations/example-1-3": {
-      "hash": "f50ec0ce1cb9fc1c",
-      "bytes": 48714,
-      "seconds": 11.6,
+      "hash": "175223e218938f06",
+      "bytes": 34660,
+      "seconds": 8.2,
       "audio": "/audio/maths/linear-equations/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 27
+      "words": 22
     },
     "maths/linear-equations/example-2-1": {
-      "hash": "87c7c7551cad5069",
-      "bytes": 41578,
-      "seconds": 9.9,
+      "hash": "851270d5d4705bbd",
+      "bytes": 38326,
+      "seconds": 9.1,
       "audio": "/audio/maths/linear-equations/example-2-1.m4a",
-      "subject": "maths",
-      "conceptId": "linear-equations",
-      "words": 26
-    },
-    "maths/linear-equations/example-2-2": {
-      "hash": "94cc2b3f976b31e0",
-      "bytes": 41678,
-      "seconds": 10,
-      "audio": "/audio/maths/linear-equations/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
       "words": 25
     },
+    "maths/linear-equations/example-2-2": {
+      "hash": "40bd0ae1b1e0e0ce",
+      "bytes": 28222,
+      "seconds": 6.6,
+      "audio": "/audio/maths/linear-equations/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 20
+    },
     "maths/linear-equations/example-2-3": {
-      "hash": "cfadd8490ca9bbd8",
-      "bytes": 24045,
+      "hash": "3b7aa70d5d669b4d",
+      "bytes": 23869,
       "seconds": 5.6,
       "audio": "/audio/maths/linear-equations/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 15
+      "words": 17
     },
     "maths/linear-equations/trap-why": {
-      "hash": "e84d98158d834c29",
-      "bytes": 17777,
-      "seconds": 4.1,
+      "hash": "6ed12d729aacda1c",
+      "bytes": 27257,
+      "seconds": 6.4,
       "audio": "/audio/maths/linear-equations/trap-why.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 15
+      "words": 21
     },
     "maths/linear-equations/trap-belief": {
-      "hash": "14d84761a14db3dc",
-      "bytes": 20216,
-      "seconds": 4.7,
+      "hash": "d5ad9ea8dc595553",
+      "bytes": 16977,
+      "seconds": 3.9,
       "audio": "/audio/maths/linear-equations/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 20
+      "words": 14
     },
     "maths/linear-equations/trap-fix": {
       "hash": "441a524eca592385",
@@ -17255,40 +17255,40 @@
       "words": 13
     },
     "maths/linear-equations/recap-1": {
-      "hash": "36aae539c7fd09fe",
-      "bytes": 21033,
-      "seconds": 4.9,
+      "hash": "07a2c6aeb544c780",
+      "bytes": 18968,
+      "seconds": 4.4,
       "audio": "/audio/maths/linear-equations/recap-1.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 16
+      "words": 14
     },
     "maths/linear-equations/recap-4": {
-      "hash": "92c42edc25e9495b",
-      "bytes": 25336,
-      "seconds": 5.9,
+      "hash": "566857f4ec88115f",
+      "bytes": 22435,
+      "seconds": 5.2,
       "audio": "/audio/maths/linear-equations/recap-4.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
       "words": 17
     },
     "maths/linear-equations/recap-2": {
-      "hash": "10be9db9319151fb",
-      "bytes": 29023,
+      "hash": "35ab2d5e94f938c3",
+      "bytes": 28801,
       "seconds": 6.8,
       "audio": "/audio/maths/linear-equations/recap-2.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 18
+      "words": 19
     },
     "maths/linear-equations/recap-3": {
-      "hash": "8e42516062ef6d6c",
-      "bytes": 32802,
-      "seconds": 7.7,
+      "hash": "2ca6a18be93291ac",
+      "bytes": 22904,
+      "seconds": 5.3,
       "audio": "/audio/maths/linear-equations/recap-3.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 24
+      "words": 18
     },
     "maths/inequalities/start": {
       "hash": "d6e4f650eadb42ab",
@@ -18101,9 +18101,9 @@
       "words": 9
     },
     "maths/quadratics/idea-1": {
-      "hash": "47401af23cd3b939",
-      "bytes": 29561,
-      "seconds": 7,
+      "hash": "8ececc4054e187ac",
+      "bytes": 28373,
+      "seconds": 6.7,
       "audio": "/audio/maths/quadratics/idea-1.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
@@ -18137,9 +18137,9 @@
       "words": 31
     },
     "maths/quadratics/see-2": {
-      "hash": "f1e975f17dfe647b",
-      "bytes": 63362,
-      "seconds": 15.1,
+      "hash": "5e170b36ba836f04",
+      "bytes": 62704,
+      "seconds": 15,
       "audio": "/audio/maths/quadratics/see-2.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
@@ -18155,9 +18155,9 @@
       "words": 13
     },
     "maths/quadratics/example-1-2": {
-      "hash": "934eab3ffed46a41",
-      "bytes": 34854,
-      "seconds": 8.2,
+      "hash": "08781e999cda332c",
+      "bytes": 34011,
+      "seconds": 8,
       "audio": "/audio/maths/quadratics/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
@@ -26884,8 +26884,8 @@
       "subject": "maths",
       "conceptId": "algebra-expressions",
       "frames": 22,
-      "bytes": 587817,
-      "seconds": 137.7
+      "bytes": 586562,
+      "seconds": 137.49999999999997
     },
     "maths/algebra-expand": {
       "subject": "maths",
@@ -26898,8 +26898,8 @@
       "subject": "maths",
       "conceptId": "linear-equations",
       "frames": 22,
-      "bytes": 710233,
-      "seconds": 167.7
+      "bytes": 637859,
+      "seconds": 150.3
     },
     "maths/inequalities": {
       "subject": "maths",
@@ -26933,8 +26933,8 @@
       "subject": "maths",
       "conceptId": "quadratics",
       "frames": 21,
-      "bytes": 634791,
-      "seconds": 149.60000000000002
+      "bytes": 632102,
+      "seconds": 149
     },
     "maths/sim-equations-quad": {
       "subject": "maths",
@@ -27297,8 +27297,8 @@
       "subject": "chemistry",
       "conceptId": "equations-stoich",
       "frames": 22,
-      "bytes": 752810,
-      "seconds": 177.70000000000005
+      "bytes": 504733,
+      "seconds": 117.39999999999999
     },
     "chemistry/rates-reaction": {
       "subject": "chemistry",
@@ -27416,8 +27416,8 @@
       "subject": "physics",
       "conceptId": "electricity-circuits",
       "frames": 22,
-      "bytes": 626363,
-      "seconds": 146.98999999999998
+      "bytes": 511017,
+      "seconds": 119.09999999999998
     },
     "physics/magnetism": {
       "subject": "physics",
@@ -27479,8 +27479,8 @@
       "subject": "biology",
       "conceptId": "cells",
       "frames": 22,
-      "bytes": 661900,
-      "seconds": 156.07
+      "bytes": 531565,
+      "seconds": 123.77000000000001
     },
     "biology/microscopy": {
       "subject": "biology",
@@ -27756,5 +27756,5 @@
       "seconds": 13.5
     }
   },
-  "renderedAt": "2026-12-13T14:34:35.952Z"
+  "renderedAt": "2026-12-13T15:08:46.463Z"
 }

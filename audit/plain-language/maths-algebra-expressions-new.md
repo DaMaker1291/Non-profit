@@ -28,7 +28,7 @@ A letter can be a variable. A variable is a number that changes from case to cas
 
 Terms are the parts of an expression. Addition and subtraction separate them. In 7x + 4 − 3x + 9 there are four terms. Two are x terms. Two are constants. The x terms are like terms, because their letter part is exactly the same. The constants are like terms too, because they have no letter part. Collect 7x and −3x to get 4x. Collect 4 and 9 to get 13. The expression simplifies to 4x + 13. The order of the terms does not change the value. Grouping the families makes the count easy to see.
 
-Terms with different letters cannot be merged. You cannot add their coefficients. In 3x + 2y, x and y are different unknowns. The expression counts three of one thing and two of another. So it stays as 3x + 2y. Writing 5xy invents a product that was never in the question. Substitution shows the error quickly. Take x = 2 and y = 2. The original expression is 10. The expression 5xy is 20. The same rule keeps x and x squared apart. One x is a length. x squared is an area. So 3x + 2x squared cannot become 5x squared or 5x cubed. The letter parts name amounts of different sizes.
+Terms with different letters cannot be merged. You cannot add their coefficients. In 3x + 2y, x and y are different unknowns. The expression counts three of one thing and two of another. So it stays as 3x + 2y. Writing 5xy invents a product that was never in the question. Substitution shows the error quickly. Take x = 2 and y = 2. The original expression is 10. The expression 5xy is 20. The same rule keeps x and x² apart. One x is a length. x² is an area. So 3x + 2x² cannot become 5x² or 5x cubed. The letter parts name amounts of different sizes.
 
 ### Expanding multiplies the whole bracket
 
@@ -96,13 +96,13 @@ Fix: Draw the two cells of the area model. Or write the multiplication over both
 
 **"x multiplied by x is 2x, because the two x terms add their coefficients."**
 
-Multiplication and addition are different operations. Two copies of x added make 2x. Two copies multiplied make x squared, because the letter is used as a factor twice. At x = 3, 2x is 6. x squared is 9.
+Multiplication and addition are different operations. Two copies of x added make 2x. Two copies multiplied make x², because the letter is used as a factor twice. At x = 3, 2x is 6. x² is 9.
 
-Fix: Ask whether the expression counts copies or multiplies factors. Use the area model for a product. A square of side x has area x squared, not twice x. Write the coefficient and the power in separate places.
+Fix: Ask whether the expression counts copies or multiplies factors. Use the area model for a product. A square of side x has area x², not twice x. Write the coefficient and the power in separate places.
 
 ## Keep this
 
 - A coefficient counts copies of an unknown. 3x means three copies of x. It does not mean three plus x.
-- Only terms with the same letter part can be collected. 3x + 2y and 3x + 2x squared stay separate.
+- Only terms with the same letter part can be collected. 3x + 2y and 3x + 2x² stay separate.
 - Expanding multiplies every term in the bracket. So 3(x + 4) = 3x + 12.
 - Put a value into the original and into the simplified form. The two values must agree.

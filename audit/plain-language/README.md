@@ -1,13 +1,14 @@
-# Plain language, eighteen lessons
+# Plain language, twenty-two lessons
 
-Eighteen authored lessons rewritten for a 12-year-old reading English as a
-second language, in five batches:
+Twenty-two authored lessons rewritten for a 12-year-old reading English as a
+second language, in six batches:
 
 1. `fractions`, `photosynthesis`
 2. `decimals`, `fraction-ops`, `factors-primes`, `percentages`
 3. `negatives`, `place-value`, `multiplication`, `order-ops`
 4. `algebra-expressions`, `coordinates`, `algebra-expand`, `straight-lines`
 5. `completing-square`, `quadratics`, `surds`, `indices-intro`
+6. `linear-equations`, `cells`, `equations-stoich`, `electricity-circuits`
 
 This folder holds each text before and after: `<lesson>-old.md` and
 `<lesson>-new.md`. Figures, notation, worked numbers and every check result are
@@ -32,24 +33,42 @@ unchanged; a script compares those byte for byte, lesson by lesson.
 | algebra-expand | 139 → 267 | 90 → 33 | 40 → 15 |
 | straight-lines | 136 → 269 | 102 → 22 | 38 → 15 |
 | completing-square | 128 → 262 | 95 → 30 | 38 → 15 |
-| quadratics | 109 → 233 | 80 → 20 | 41 → 15 |
+| quadratics | 109 → 233 | 80 → 19 | 41 → 14 |
 | surds | 136 → 240 | 92 → 26 | 37 → 15 |
 | indices-intro | 134 → 306 | 97 → 15 | 41 → 15 |
+| linear-equations | 111 → 219 | 65 → 16 | 37 → 15 |
+| cells | 102 → 229 | 72 → 20 | 48 → 15 |
+| equations-stoich | 95 → 181 | 55 → 11 | 43 → 14 |
+| electricity-circuits | 100 → 202 | 68 → 13 | 38 → 15 |
 
 The sentence count roughly doubles because long sentences were split. No
-teaching sentence in any of the eighteen is over 15 words. A few counters
-report more than 15 for `surds`: those runs are separate sentences that begin
-with a root sign, which the counter joins because it wants a capital letter
-after the full stop.
+teaching sentence is over 15 words. A few counters report more: those runs are
+separate sentences that begin with a quote, a root sign or an answer line, which
+the counter joins because it wants a capital letter after the full stop.
+
+One sentence stays above the limit in `equations-stoich`: its 27-word a2 model
+answer. That string is also one of the item's accepted answers, and the engine
+marks an answer by comparing the two, so splitting it would change what the item
+accepts. It is left as written and reported here.
 
 ## The exam words stay, and each one is taught
 
 Dropping *denominator* from `fractions` in the first batch was wrong. A learner
 who never meets the exam's word is less ready, not more. Every lesson keeps the
-technical vocabulary, and from the fifth batch the rule is stricter: a term must
-be taught in plain words before it is used, and no term may be left named but
-undefined. That is why `surds` now states the pattern
-`(a + b)(a − b) = a² − b²` where it names the difference of two squares.
+technical vocabulary. From batch 5 the rule is stricter: a term must be taught in
+plain words before it is used, and no term may be left named but undefined. Two
+more rules came with batch 6:
+
+- a term that only a model answer uses must still be glossed in the lesson. That
+  covered `organelle`, `active transport` and `gradient` in `cells`, and
+  `coefficient` in `linear-equations`;
+- `axis of symmetry` is now glossed in `completing-square`, where only the model
+  answer used it: "The vertical line through it is the axis of symmetry. The
+  curve mirrors on each side of that line."
+
+Where a power was written as words while the card next to it printed the symbol,
+the prose now prints the symbol. That is 16 places in `quadratics` and 14 in
+`algebra-expressions`, all now `x²`.
 
 - **fractions**: denominator, numerator, equivalent, common denominator, number
   line.
@@ -99,12 +118,23 @@ undefined. That is why `surds` now states the pattern
   rationalise, conjugate, difference of two squares, expression.
 - **indices-intro**: index, base, exponent, power, evaluate, coefficient,
   reciprocal, undefined, root, square root, cube root, fourth root, substitute.
+- **linear-equations**: expression, unknown, equation, inverse operation,
+  coefficient, constant, bracket, substitution, solution, balance, two-step.
+- **cells**: membrane, cytoplasm, nucleus, mitochondria, ribosomes, organelle,
+  cell wall, cellulose, chloroplast, chlorophyll, permanent vacuole, specialised,
+  biconcave, haemoglobin, active transport, gradient, diffusion, concentration,
+  surface area, volume, respiration, stem cell.
+- **equations-stoich**: coefficient, subscript, conservation of mass, mole,
+  Avogadro's number, relative formula mass, balanced equation, reactant, product.
+- **electricity-circuits**: circuit, current, coulomb, ampere, ammeter, potential
+  difference, volt, voltmeter, resistance, ohm, proportional, filament,
+  thermistor, diode, series, parallel, gradient, battery, component.
 
 ## The checks are plain, and the marks are not touched
 
-From the fourth batch the prior-knowledge questions and the marked checks are
-rewritten as well. The rule: change the QUESTION WORDING and the EXPLANATION
-prose; change nothing that decides a mark.
+From batch 4 the prior-knowledge questions and the marked checks are rewritten
+as well. The rule: change the QUESTION WORDING and the EXPLANATION prose; change
+nothing that decides a mark.
 
 Asserted byte-identical against the previous commit, per lesson: every options
 list, every `check.accepted` list, every mark-scheme array, every id, kind and
@@ -127,27 +157,28 @@ one more short sentence. Restored and kept:
 - Decimals uses the syllabus's wording: "with a denominator of 10, 100 or 1000".
 - Fraction-ops keeps the condition: "two positive proper fractions".
 - Percentages says "more than one hundred", not "above 100".
-- Negatives says what the sizes are not: "The signs decide the answer, not the
-  sizes."
-- Place-value keeps both halves: "a whole part and a fraction that ignore each
-  other".
-- Multiplication keeps the justification: "The split is legal, because the two
-  parts are the whole number. Nothing is lost, and nothing is counted twice."
-- Quadratics keeps both halves of its slip: "If (x + 2)(x + 3) = 6, then
-  x + 2 = 6. Or x + 3 = 6."
-- Completing-square writes the numbers back into its check: "The completed form
-  gives 9 − 4. That is also 5."
+- Negatives: "The signs decide the answer, not the sizes."
+- Place-value: "a whole part and a fraction that ignore each other".
+- Multiplication: "The split is legal, because the two parts are the whole number.
+  Nothing is lost, and nothing is counted twice."
+- Quadratics: "If (x + 2)(x + 3) = 6, then x + 2 = 6. Or x + 3 = 6."
+- Completing-square: "The completed form gives 9 − 4. That is also 5."
+- Surds: "The pattern is (a + b)(a − b) = a² − b²."
 
 ## Figure captions
 
-Every caption is learner-facing prose. From the fifth batch the rule is: a
-caption sentence over 20 words gets split.
+Every caption is learner-facing prose. From batch 5 the rule is: a caption
+sentence over 20 words gets split.
 
-- completing-square: four captions of 31 to 33 words, now all 12 words or fewer.
-- quadratics: three captions, now 12, 11 and 11 words at the longest, with the
-  same total words per caption.
+- completing-square: four captions of 31 to 33 words, now 12 words or fewer.
+- quadratics: three captions, now 12, 11 and 11 words at the longest.
 - indices-intro: three captions of 57, 41 and 58 words, now 11 words or fewer.
 - surds: no caption was over 20 words.
+- linear-equations: three captions, all now 12 words or fewer.
+- cells: four captions, now 15 words or fewer, each still 32 to 40 words long.
+- equations-stoich: three captions of 23 to 31 words, now 12 words or fewer.
+- electricity-circuits: four captions, now 11 words or fewer; the a4 diagram
+  caption was 34 words in one sentence and is now five short ones.
 
 ## Where plain language still costs precision
 
@@ -159,31 +190,29 @@ caption sentence over 20 words gets split.
 3. **factors-primes**: the uniqueness argument keeps the contradiction but drops
    "multiset of prime factors". **Out of scope**: a formal proof of unique
    factorisation is not a plain-language text.
-4. **fraction-ops**: the old sentence about scaling the part size and the count
-   together is now shown as worked numbers rather than named as scaling.
-5. **algebra-expressions**: "x squared" stays in words instead of printing x².
-6. **coordinates**: "collinear" is used and never taught plainly, and "gradient"
+4. **fraction-ops**: scaling is shown as worked numbers rather than named.
+5. **coordinates**: "collinear" is used and never taught plainly, and "gradient"
    is used in the crossing section although this lesson does not teach it.
-7. **algebra-expand**: "commutative" appears without a plain gloss.
-8. **straight-lines**: "coincident" is described ("every point is shared") but
-   not defined, "undefined" for a vertical gradient is named and not defined,
-   and one worked example says "under 80 gigabytes" where it used to print
-   `g < 80`.
-9. **completing-square**: "axis of symmetry" appears in one model answer and is
-   not defined in the lesson.
-10. **quadratics**: "x squared" stays in words.
-11. **surds**: the product rule's condition (both numbers zero or more) is
-    carried by a separate sentence rather than by the notation.
-12. **indices-intro**: the written-out cancellation
-    `a⁵ ÷ a² = (a × a × a × a × a)/(a × a)` is gone from the prose. The rule,
-    the "two copies cancel" sentence and the card notation remain.
-13. **all eighteen**: the mark schemes are byte-identical and so are still dense,
-    by design. The practice hints and transfer questions are untouched.
+6. **algebra-expand**: "commutative" appears without a plain gloss.
+7. **straight-lines**: "coincident" is described but not defined, "undefined" for
+   a vertical gradient is named and not defined, and one worked example says
+   "under 80 gigabytes" where it used to print `g < 80`.
+8. **surds**: the product rule's condition (both numbers zero or more) is carried
+   by a separate sentence rather than by the notation.
+9. **indices-intro**: the written-out cancellation
+   `a⁵ ÷ a² = (a × a × a × a × a)/(a × a)` is gone from the prose. The rule, the
+   "two copies cancel" sentence and the card notation remain.
+10. **equations-stoich**: the 27-word a2 model answer is also an accepted answer,
+    so it stays. That is the one sentence over the limit.
+11. **cells**: "the summary's causal sentence" is now two short sentences, so the
+    reason is stated twice rather than as one "because" claim.
+12. **all twenty-two**: the mark schemes are byte-identical and so still dense, by
+    design. The practice hints and transfer questions are untouched.
 
 ## Judging this before scaling
 
 Read `fractions-new.md` beside `fractions-old.md` first. The test is whether a
 weak reader can finish one paragraph without a lookup, and whether anything true
-was lost. Eighteen lessons have now passed that test and the gates. It is text
+was lost. Twenty-two lessons have now passed that test and the gates. It is text
 work, not engineering, and the audio renderer re-renders only the frames whose
 words changed.

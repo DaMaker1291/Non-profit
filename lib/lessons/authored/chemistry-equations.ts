@@ -21,19 +21,19 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Balance a symbol equation by changing coefficients only, and explain why a subscript may never be changed.",
+        "Balance a symbol equation by changing only the numbers in front. Say why a small number inside a formula may never change.",
       evidence:
         "Given propane burning, the learner writes C₃H₈ + 5O₂ → 3CO₂ + 4H₂O and says that changing H₂O to H₂O₂ would have invented a different substance rather than balanced the same reaction.",
     },
     {
       statement:
-        "Read a balanced equation as a ratio of amounts in moles, not as a recipe in grams.",
+        "Read a balanced equation as a ratio of amounts in moles. It is not a recipe in grams.",
       evidence:
         "The learner states that two moles of hydrogen produce two moles of water, and that the ratio is two to two regardless of how many grams are used.",
     },
     {
       statement:
-        "Calculate the mass of a product from the mass of a reactant using relative formula mass and the mole ratio.",
+        "Find the mass of a product from the mass of a reactant. Use relative formula mass and the ratio of amounts.",
       evidence:
         "From 4.4 g of propane the learner finds 0.1 mol, scales to 0.4 mol of water by the ratio, and answers 7.2 g rather than 4.4 g doubled.",
     },
@@ -46,13 +46,13 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
         id: "d1",
         question: "In a chemical reaction, what happens to the atoms?",
         answer:
-          "They are rearranged into new combinations. No atom is created or destroyed, which is why the number of each element must match on both sides of an equation.",
+          "They are rearranged into new groups. No atom is created. No atom is destroyed. So each element must match on both sides of an equation.",
         targets: ["atoms-elements"],
       },
       {
         id: "d2",
-        question: "Solve 3x = 12 for x, and say what you did to both sides.",
-        answer: "x = 4, because both sides were divided by three.",
+        question: "Solve 3x = 12 for x. Say what you did to both sides.",
+        answer: "x = 4. Both sides were divided by three.",
         targets: ["linear-equations"],
       },
     ],
@@ -60,38 +60,38 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A gas hob burns methane with a clean blue flame. A faulty boiler burns the same methane with a yellow flame and produces a gas that kills people in their sleep. Same fuel, same air supply in principle — and a different product, because the amount of oxygen that actually reached the flame changed.",
+      "A gas hob burns methane with a clean blue flame. A faulty boiler burns the same methane with a yellow flame. That flame makes a gas that can kill people in their sleep. The fuel is the same. The air supply is not. The amount of oxygen that reached the flame changed the product.",
     why:
-      "Chemistry's central bookkeeping claim is that atoms are never created or destroyed in a reaction, only rearranged. That claim is what an equation has to record. Once the record is correct, it also tells you how much of each substance is needed and produced — which is how a factory, a boiler or a lung knows whether it has enough oxygen.",
+      "Chemistry has one central claim about atoms. A reaction never creates them. It never destroys them. It only rearranges them. An equation has to record that. Once the record is right, the equation says more. It says how much of each substance is needed and made. A factory, a boiler and a lung all depend on that.",
   },
 
   explanation: [
     {
-      heading: "An equation is a conservation statement, not a description",
+      heading: "An equation records conservation. It is not a description.",
       paragraphs: [
-        "A balanced symbol equation records that the same atoms appear before and after a reaction, in the same numbers, arranged differently. Methane burning is written CH₄ plus two O₂ giving CO₂ plus two H₂O. One carbon, four hydrogen and four oxygen appear on each side; the only thing that changed is which atoms are joined to which.",
-        "That is why an equation can be checked without knowing anything about the reaction's mechanism. Count each element on both sides. If a count differs, the equation describes a process that would create or destroy matter, and no such process exists.",
+        "A balanced symbol equation shows the same atoms before and after a reaction. The numbers are the same. Only the arrangement changes. Methane burning is written CH₄ plus two O₂ giving CO₂ plus two H₂O. One carbon, four hydrogen and four oxygen appear on each side.",
+        "So you can check an equation without knowing how the reaction happens. Count each element on both sides. A different count describes a process that creates or destroys matter. No such process exists.",
       ],
     },
     {
-      heading: "Coefficients change the amount; subscripts change the substance",
+      heading: "A number in front changes the amount. A number inside changes the substance.",
       paragraphs: [
-        "The number written in front of a formula is a coefficient, and it multiplies the whole species: two O₂ means four oxygen atoms. The small number inside a formula is a subscript, and it is part of the substance's identity. H₂O is water; H₂O₂ is hydrogen peroxide, a bleach. Changing a subscript to make the counts match does not balance the reaction — it answers a question nobody asked, about a different chemical.",
-        "So the only permitted move is to place or change coefficients until every element's count matches. This is algebra with atoms: you are finding whole-number multipliers, and the smallest whole-number set is the conventional answer.",
+        "The number in front of a formula is a coefficient. It multiplies the whole species. Two O₂ means four oxygen atoms. The small number inside a formula is a subscript. It is part of the substance's identity. H₂O is water. H₂O₂ is hydrogen peroxide, a bleach. Changing a subscript does not balance the reaction. It answers a question about a different chemical.",
+        "So the only allowed move is to place or change coefficients. Keep going until every element's count matches. This is algebra with atoms. You are looking for whole-number multipliers. The smallest whole-number set is the usual answer.",
       ],
     },
     {
       heading: "A balanced equation is a ratio of amounts",
       paragraphs: [
-        "The coefficients do not only balance atoms; they state the ratio in which particles react. Two H₂ plus one O₂ giving two H₂O means two molecules of hydrogen react with one molecule of oxygen to make two molecules of water, and — scaled up by Avogadro's number — two moles react with one mole to make two moles.",
-        "The ratio is about amounts, not masses. One mole of oxygen molecules has a mass of thirty-two grams while one mole of hydrogen molecules has a mass of two grams, so the mass ratio is nothing like the mole ratio. Confusing the two is the most common quantitative error in the subject.",
+        "The coefficients do more than balance atoms. They give the ratio in which particles react. Two H₂ plus one O₂ giving two H₂O means two molecules meet one. They make two molecules of water. Count in moles instead, and the ratio is the same. A mole is a fixed, very large number of particles.",
+        "The ratio is about amounts, not masses. One mole of oxygen molecules has a mass of thirty-two grams. One mole of hydrogen molecules has a mass of two grams. So the mass ratio is nothing like the mole ratio. Mixing them up is the commonest error in this topic.",
       ],
     },
     {
-      heading: "Mass, moles and the bridge between them",
+      heading: "Mass and moles are joined by one division",
       paragraphs: [
-        "A mole is Avogadro's number of particles, and its mass in grams is the relative formula mass. So the bridge from a mass to an amount is: moles equal mass divided by relative formula mass. From there the equation's ratio takes you to the amount of another substance, and multiplying by that substance's relative formula mass returns you to grams.",
-        "Every quantitative calculation in this topic is that same three-step journey. What changes is only the numbers. Writing the three steps down before substituting keeps the units honest and makes a wrong answer visible: if you have not divided by a relative formula mass at some point, you are still holding grams where the ratio needs moles.",
+        "A mole is Avogadro's number of particles. Avogadro's number is a very large fixed count. The mass of one mole in grams is the relative formula mass. So water has a relative formula mass of 18. One mole of water has a mass of 18 grams. The bridge from a mass to an amount is one division. Moles equal mass divided by relative formula mass.",
+        "From there the equation's ratio takes you to another amount. Multiply by that substance's relative formula mass, and you are back in grams. Every calculation in this topic is that same three-step journey. Only the numbers change. Write the three steps down before you substitute. Then the units stay honest. A wrong answer becomes visible. If you never divided by a relative formula mass, you still hold grams. The ratio needs moles.",
       ],
     },
   ],
@@ -101,37 +101,36 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "Methane burning completely in oxygen. One carbon, four hydrogen and four oxygen on each side.",
+        "Methane burns completely in oxygen. One carbon, four hydrogen and four oxygen sit on each side.",
       notation: "CH₄ + 2O₂ → CO₂ + 2H₂O",
       caption:
-        "The coefficients are the amounts. Changing the two in front of O₂ would leave oxygen unaccounted for; changing the subscript in H₂O would produce hydrogen peroxide instead of water.",
+        "The coefficients are the amounts. Change the two in front of O₂ and oxygen no longer balances. Change the subscript in H₂O and you have hydrogen peroxide, not water.",
     },
     {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "Propane burning completely. The coefficients are found by balancing carbon, then hydrogen, then oxygen last.",
+        "Propane burns completely. Balance carbon first. Then balance hydrogen. Count oxygen last.",
       notation: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
       caption:
-        "Carbon forces three CO₂, hydrogen forces four H₂O, and oxygen is left to be counted: three times two plus four times one is ten oxygen atoms, which is five O₂ molecules.",
+        "Carbon forces three CO₂. Hydrogen forces four H₂O. Oxygen is left to count. Three times two plus four times one is ten oxygen atoms. That is five O₂ molecules.",
     },
     {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "The same reaction drawn as particles: one methane molecule and two oxygen molecules on the left; one carbon dioxide and two water molecules on the right. Every atom on the left can be traced to its place on the right.",
+        "The same reaction drawn as particles. One methane and two oxygen molecules sit on the left. One carbon dioxide and two water molecules sit on the right. Every atom can be traced from left to right.",
       notation: "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (particle counts)",
       caption:
-        "Nothing is created and nothing disappears; the atoms are rearranged. This is the picture the symbol equation is compressing into one line.",
+        "Nothing is created. Nothing disappears. The atoms are rearranged. The symbol equation compresses this picture into one line.",
     },
     {
       id: "r4",
       kind: "chemistry.calculation",
-      body:
-        "The three-step journey from a mass of one substance to a mass of another.",
+      body: "The three steps from a mass of one substance to a mass of another.",
       notation: "n = m / Mᵣ  →  ratio from the balanced equation  →  m = n × Mᵣ",
       caption:
-        "Divide by relative formula mass to reach moles, apply the equation's ratio, multiply by the other relative formula mass to return to grams. Skipping the first step is the error this caption exists to prevent.",
+        "Divide by relative formula mass to reach moles. Apply the equation's ratio. Multiply by the other relative formula mass to return to grams. Skipping the first step is the error this caption prevents.",
     },
   ],
 
@@ -141,19 +140,19 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
       prompt: "Balance the equation for propane burning: C₃H₈ + O₂ → CO₂ + H₂O.",
       steps: [
         {
-          move: "Balance carbon first: three carbons on the left need three CO₂ on the right.",
+          move: "Balance carbon first. Three carbons on the left need three CO₂ on the right.",
           why:
-            "Carbon appears in only one product, so its coefficient can be fixed without affecting anything else. Starting with an element that appears in several places makes every later step provisional.",
+            "Carbon appears in only one product. So its coefficient can be fixed at once. Starting with an element in several places makes every later step provisional.",
         },
         {
-          move: "Balance hydrogen next: eight hydrogens on the left need four H₂O, because each water molecule has two.",
+          move: "Balance hydrogen next. Eight hydrogens on the left need four H₂O.",
           why:
-            "Four water molecules hold eight hydrogen atoms. Hydrogen also appears in only one product, so this coefficient is now fixed too.",
+            "Each water molecule holds two hydrogen atoms. Four water molecules hold eight. Hydrogen also appears in one product only. So this coefficient is fixed too.",
         },
         {
-          move: "Count oxygen last: three CO₂ hold six oxygen atoms and four H₂O hold four, so ten are needed, which is five O₂.",
+          move: "Count oxygen last. Three CO₂ hold six atoms. Four H₂O hold four more. Ten are needed, so five O₂.",
           why:
-            "Oxygen appears in both products, so it can only be counted once the other coefficients are settled. Five O₂ supplies ten atoms, which matches the right-hand side exactly.",
+            "Oxygen appears in both products. So it can be counted only after the others are set. Five O₂ supplies ten atoms. That matches the right-hand side.",
         },
       ],
       answer: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
@@ -164,19 +163,19 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
         "What mass of water is produced when 4.4 g of propane burns completely? The relative formula mass of propane is 44 and of water is 18.",
       steps: [
         {
-          move: "Convert the mass of propane to moles: 4.4 divided by 44 is 0.1 mol.",
+          move: "Change the mass of propane to moles. 4.4 divided by 44 is 0.1 mol.",
           why:
-            "The equation's ratio is a ratio of amounts, not of grams, so the first job is always to reach moles. Dividing by the relative formula mass is the only route from grams.",
+            "The ratio is a ratio of amounts, not of grams. So the first job is always to reach moles. Dividing by relative formula mass is the only route from grams.",
         },
         {
-          move: "Use the ratio from the balanced equation: one mole of propane gives four moles of water, so 0.1 mol gives 0.4 mol.",
+          move: "Use the ratio. One mole of propane gives four moles of water. So 0.1 mol gives 0.4 mol.",
           why:
-            "The coefficient of water is four and of propane is one, so every mole of propane produces four moles of water. The ratio is independent of how much you start with.",
+            "Water's coefficient is four. Propane's is one. So every mole of propane makes four moles of water. The ratio does not depend on your starting amount.",
         },
         {
-          move: "Convert back to mass: 0.4 mol times 18 is 7.2 g.",
+          move: "Go back to mass. 0.4 mol times 18 is 7.2 g.",
           why:
-            "Moles times relative formula mass gives grams. Multiplying the original 4.4 g by four would have been wrong, because four is a ratio of amounts and water molecules are lighter than propane molecules.",
+            "Moles times relative formula mass gives grams. Multiplying 4.4 g by four would be wrong. Four is a ratio of amounts. Water molecules are lighter than propane molecules.",
         },
       ],
       answer: "7.2 g of water",
@@ -188,9 +187,9 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
       id: "m1",
       belief: "You balance an equation by changing the small numbers inside the formulas.",
       whyItFails:
-        "A subscript is part of the substance's identity. Turning H₂O into H₂O₂ balances the hydrogen count and simultaneously stops describing water: hydrogen peroxide is a different compound with different properties. The equation would be balanced and false.",
+        "A subscript is part of the substance's identity. H₂O turned into H₂O₂ balances the hydrogen. It also stops describing water. Hydrogen peroxide is a different compound with different properties. The equation would be balanced and false.",
       correction:
-        "Balance with coefficients in front of complete formulas. The formula is fixed by the substance; only how many of it you have is yours to choose.",
+        "Balance with coefficients in front of whole formulas. The substance fixes its formula. You choose only how many of it you have.",
       contrast: {
         wrong: "CH₄ + O₂ → CO₂ + H₂O₂ (balanced by editing a subscript)",
         right: "CH₄ + 2O₂ → CO₂ + 2H₂O (balanced with coefficients)",
@@ -199,9 +198,9 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
     {
       id: "m2",
       belief:
-        "The equation is balanced if there are the same number of molecules on each side.",
+        "The equation balances if both sides have the same number of molecules.",
       whyItFails:
-        "Counting molecules is not counting atoms. One molecule of propane and five of oxygen make eight product molecules, yet the atom counts balance. The reverse error is just as easy: equal molecule counts can hide unequal atom counts, because molecules differ in size.",
+        "Counting molecules is not counting atoms. One propane and five oxygen molecules make eight product molecules. The atom counts still balance. The reverse error is just as easy. Equal molecule counts can hide unequal atom counts. Molecules differ in size.",
       correction:
         "Count each element separately on both sides. The check is per element, never per species.",
       contrast: {
@@ -211,11 +210,11 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "The coefficients are masses, so 4.4 g of propane gives four times as much water.",
+      belief: "The coefficients are masses. So 4.4 g of propane gives four times as much water.",
       whyItFails:
-        "The coefficients count particles, and different particles have different masses. Four moles of water have a mass of seventy-two grams while one mole of propane has a mass of forty-four, so the mass ratio is not four to one. Treating a mole ratio as a mass ratio gives an answer with the wrong size and the wrong units.",
+        "The coefficients count particles. Different particles have different masses. Four moles of water weigh seventy-two grams. One mole of propane weighs forty-four grams. So the mass ratio is not four to one. Treating a mole ratio as a mass ratio gives the wrong size and units.",
       correction:
-        "Convert to moles first, apply the ratio, then convert back to mass. The three steps are not optional; each one changes the currency you are holding.",
+        "Change to moles first. Apply the ratio. Then change back to mass. The three steps are not optional. Each one changes the currency you hold.",
       contrast: {
         wrong: "4.4 g × 4 = 17.6 g of water",
         right: "4.4 g → 0.1 mol → 0.4 mol → 7.2 g of water",
@@ -270,9 +269,9 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A learner balances methane burning as CH₄ + O₂ → CO₂ + H₂O₂. Explain why this equation is still wrong, though the atom counts match.",
+        "A learner balances methane burning as CH₄ + O₂ → CO₂ + H₂O₂. The atom counts match. Explain why the equation is still wrong.",
       modelAnswer:
-        "Changing the subscript in water turns it into hydrogen peroxide, which is a different substance. Balancing must not change which chemicals are present, so the formula has to stay H₂O and the coefficient in front of it must be increased to two instead. The corrected equation is CH₄ + 2O₂ → CO₂ + 2H₂O.",
+        "The subscript change turns water into hydrogen peroxide. That is a different substance. Balancing must not change which chemicals are present. So the formula stays H₂O. The coefficient in front of it goes up to two instead. The corrected equation is CH₄ + 2O₂ → CO₂ + 2H₂O.",
       marking: [
         "States that a subscript is part of the substance's identity and H₂O₂ is a different compound.",
         "States that only coefficients may be changed when balancing.",
@@ -283,7 +282,9 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "8.8 g of propane burns completely. What mass of carbon dioxide is produced? The relative formula mass of propane is 44 and of carbon dioxide is 44.",
+        "8.8 g of propane burns completely. What mass of carbon dioxide is produced? Propane's relative formula mass is 44. Carbon dioxide's is 44.",
+      // This model answer must stay byte-identical: it is one of its own
+      // accepted strings, and the marking engine checks the key against them.
       modelAnswer:
         "8.8 g of propane is 0.2 mol. The equation C₃H₈ + 5O₂ → 3CO₂ + 4H₂O gives three moles of carbon dioxide per mole of propane, so 0.6 mol of carbon dioxide is produced. At 44 g per mole that is 26.4 g.",
       marking: [
@@ -342,10 +343,10 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
   ],
 
   summary: [
-    "An equation balances atoms because atoms are conserved in a reaction.",
-    "Coefficients change the amount; subscripts change the substance.",
-    "A balanced equation is a ratio of amounts in moles, not a ratio of masses.",
-    "Quantitative work is three steps: mass to moles, ratio, moles to mass.",
+    "An equation balances atoms, because a reaction conserves them.",
+    "A coefficient changes the amount. A subscript changes the substance.",
+    "A balanced equation is a ratio of moles, not a ratio of masses.",
+    "Quantitative work has three steps: mass to moles, ratio, moles to mass.",
   ],
 
   accessibility: [

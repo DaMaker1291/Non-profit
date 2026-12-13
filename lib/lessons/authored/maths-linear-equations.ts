@@ -21,19 +21,19 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Solve a two-step linear equation by undoing operations in reverse order, and explain why each operation is applied to both sides.",
+        "Solve an equation that needs two steps. Undo the steps in reverse order. Say why each step goes on both sides of the equals sign.",
       evidence:
         "For 4x − 7 = 17, the learner adds 7 to both sides and then divides both sides by 4, obtaining x = 6 and checking it by substitution.",
     },
     {
       statement:
-        "Solve an equation with unknowns on both sides by collecting the unknown terms on one side and the numbers on the other.",
+        "Solve an equation with x on both sides. Collect the x terms on one side. Collect the numbers on the other side.",
       evidence:
         "For 5x + 3 = 2x + 18, the learner subtracts 2x and then 3, obtains 3x = 15, and explains why the equation is still balanced.",
     },
     {
       statement:
-        "Form a linear equation from a situation, solve it, and interpret the solution in the original context.",
+        "Build an equation from a story. Solve it. Say what the answer means in the story.",
       evidence:
         "For a phone contract with a fixed charge and a rate per minute, the learner forms an equation, solves it, and states the number of minutes with units.",
     },
@@ -46,14 +46,14 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
         id: "d1",
         question: "Simplify 3x + 2x − 4.",
         answer:
-          "5x − 4. The like terms 3x and 2x combine to 5x, while the constant −4 cannot combine with an x term.",
+          "5x − 4. The like terms 3x and 2x combine to 5x. The constant −4 cannot join an x term, so it stays. A constant is a number with no letter.",
         targets: ["algebra-expressions"],
       },
       {
         id: "d2",
         question: "Expand 3(x + 2).",
         answer:
-          "3x + 6. The 3 multiplies both terms inside the bracket, not only the x.",
+          "3x + 6. The 3 multiplies both terms inside the bracket. It does not multiply the x alone.",
         targets: ["algebra-expressions"],
       },
     ],
@@ -61,38 +61,38 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A shop sells identical notebooks and a £5 pen. Maya buys three notebooks and the pen, and pays £20. How much is one notebook? You could try prices until the total works, but algebra gives a direct route: let the notebook cost x, write 3x + 5 = 20, and undo the two operations that built the left-hand side. Subtract the 5, divide by 3, and the notebook costs £5. The same two moves solve every equation of this shape.",
+      "Maya buys three notebooks and a pen for £5. She pays £20 in total. How much is one notebook? Try prices if you like. Algebra is a faster route. Let the notebook cost x. The letter x is the unknown. It is the value you have not found yet. Then 3x + 5 = 20. Undo the two steps that built the left side. Subtract the 5. Divide by 3. A notebook costs £5. The same two moves solve every equation of this shape.",
     why:
-      "An equation is a claim that two expressions have the same value. The equals sign is a balance: if you change one side without changing the other, the claim is no longer the one you started with. Solving means performing the same operation on both sides until the unknown is alone. The operations are undone in reverse order because the expression was built in a certain order: x was multiplied by 3, then 5 was added, so the addition is undone first. This lesson also covers unknowns on both sides, brackets, and the substitution check that catches a mistake before it becomes an answer.",
+      "An equation is a claim. It says two sides have the same value. The equals sign is a balance. Change one side alone, and the claim is not the one you started with. To solve is to get the unknown alone. Do the same operation to both sides at every step. Undo the steps in reverse order. The expression was built in an order. x was multiplied by 3, and then 5 was added. So the addition comes off first. This lesson also covers unknowns on both sides, brackets, and the substitution check.",
   },
 
   explanation: [
     {
-      heading: "An equation is a balance, and every move must preserve it",
+      heading: "An equation is a balance, and every move must keep it",
       paragraphs: [
-        "The expression 3x + 5 is built from x by multiplying by 3 and then adding 5. The equation 3x + 5 = 20 says that the result of those operations is 20. To find x, we reverse the construction: remove the 5 that was added, then undo the multiplication by 3. Each move is an operation on a whole side, not a symbol crossing the equals sign. Subtracting 5 from the left alone would change the value of that side and destroy the equality.",
-        "This is why the same operation is applied to both sides. Adding 7 to both sides of 4x − 7 = 17 gives 4x = 24, and the two sides are still equal because the same amount was added to each. Dividing both sides by 4 gives x = 6. The logic is not a set of rules imposed on algebra; it is the behaviour of a balance, and it remains true whether the operation is addition, subtraction, multiplication or division by a non-zero number.",
+        "3x + 5 is an expression. An expression has no equals sign. It is built from x in two moves. First multiply x by 3. Then add 5. The equation 3x + 5 = 20 says the result is 20. To find x, go back the way you came. The operation that undoes another is its inverse. Take off the 5 that was added. Then undo the multiply by 3. Each move works on a whole side. It is not a symbol jumping over the equals sign. Subtract 5 from the left alone, and that side changes value. The equation is broken.",
+        "An equation says two expressions are equal. So the same operation goes on both sides. Add 7 to both sides of 4x − 7 = 17. You get 4x = 24. The sides are still equal, because both grew by the same amount. Divide both sides by 4. You get x = 6. This is not a set of rules. It is how a balance behaves. It holds for adding and subtracting. It holds for multiplying and dividing too. The number you divide by must not be zero.",
       ],
     },
     {
       heading: "Undo the operations in reverse order",
       paragraphs: [
-        "Order matters. In 2x + 9 = 21, x was multiplied by 2 and then 9 was added. The last operation performed was the addition, so it is the first one undone: subtract 9 from both sides to get 2x = 12, then divide by 2 to get x = 6. If you divide by 2 first, you get x + 4.5 = 10.5, which is still true but has not isolated x; you then have to subtract 4.5, and the arithmetic is harder.",
-        "The same principle handles subtraction and negative coefficients. In 5 − 2x = 11, the x term is subtracted, so adding 2x to both sides is often the clearest first move: 5 = 11 + 2x. Subtract 11, divide by 2, and x = −3. There is more than one valid route, but every route must keep the equality and must end with the unknown alone. A route that produces a true statement about x is finished; a route that produces a number with x still in it is not.",
+        "Order matters. In 2x + 9 = 21, x was multiplied by 2. Then 9 was added. The addition came last, so it comes off first. Subtract 9 from both sides. You get 2x = 12. Divide by 2. You get x = 6. Divide by 2 first, and you get x + 4.5 = 10.5. That is still true. But x is not alone. You then subtract 4.5, and the numbers are harder.",
+        "The same thinking handles a minus and a negative coefficient. A coefficient is the number in front of x. In 5 − 2x = 11, the x term is subtracted. Add 2x to both sides. That is often the clean first move. You get 5 = 11 + 2x. Subtract 11. Divide by 2. You get x = −3. More than one route can work. Every route must keep the balance. Every route must end with the unknown alone. A route that leaves x in the answer is not finished.",
       ],
     },
     {
-      heading: "Unknowns on both sides: collect the unknown terms first",
+      heading: "Unknowns on both sides: collect the x terms first",
       paragraphs: [
-        "When x appears on both sides, the aim is to gather the unknown terms on one side and the numbers on the other. For 5x + 3 = 2x + 18, subtract 2x from both sides: 3x + 3 = 18. Then subtract 3: 3x = 15. Divide by 3: x = 5. The choice to subtract 2x rather than 5x is a judgement: subtracting the smaller coefficient leaves a positive x term, which is usually easier to work with, but either choice is valid if the arithmetic is correct.",
-        "Brackets add a step, but not a new principle. In 3(x + 2) = 15, you can expand first to get 3x + 6 = 15 and then solve, or divide both sides by 3 first to get x + 2 = 5. Both routes are correct. Expanding is safer when the bracket is more complicated or when there are brackets on both sides; dividing first is quicker when the bracket is multiplied by a factor that divides the other side exactly. The choice should be made by looking at the numbers, not by applying one routine to every equation.",
+        "When x appears on both sides, gather the x terms on one side. Gather the numbers on the other. Take 5x + 3 = 2x + 18. Subtract 2x from both sides. You get 3x + 3 = 18. Subtract 3. You get 3x = 15. Divide by 3. You get x = 5. Why subtract 2x and not 5x? Both are allowed. Subtracting the smaller x term leaves a positive x term. That is usually easier. Either choice is right if the arithmetic is right.",
+        "A bracket groups terms as one quantity. It adds a step, not a new rule. Take 3(x + 2) = 15. You can multiply out first. That gives 3x + 6 = 15, and then you solve. Or divide both sides by 3 first. That gives x + 2 = 5. Both routes are correct. Multiply out when the bracket is messy, or when both sides have brackets. Divide first when the factor divides the other side exactly. Choose by looking at the numbers. Do not run one routine every time.",
       ],
     },
     {
       heading: "Substitute back: the check is part of the solution",
       paragraphs: [
-        "A solution is a value that makes the original equation true. After finding x = 5 for 3x + 5 = 20, substitute 5 into the original left-hand side: 3 × 5 + 5 = 15 + 5 = 20, which matches the right-hand side. The check takes seconds and catches sign errors, arithmetic slips and mistakes made when collecting terms. It is especially important when the equation came from a word problem, because the algebra may be correct while the equation itself misrepresents the situation.",
-        "Substitution also shows why 'moving across and changing the sign' is incomplete advice. It happens to work for a term that is added or subtracted, because subtracting a term from both sides is equivalent to moving it across with the opposite sign. It does not describe what happens when the unknown is multiplied or divided, and it gives no reason for the operation. If you can name the operation and say why it is applied to both sides, you can solve equations that the shortcut was never designed for.",
+        "A solution is a value that makes the original equation true. You found x = 5 for 3x + 5 = 20. Put 5 into the left side of the original. Putting a number in place of the letter is called substitution. 3 × 5 + 5 = 15 + 5 = 20. That matches the right side. The check takes seconds. It catches a sign slip, an arithmetic slip, and a mistake in collecting terms. It matters most when the equation came from a story. The algebra can be right while the equation describes the wrong thing.",
+        "The check also shows why 'move it across and change the sign' is not enough. That advice works for a term that is added or subtracted. Subtracting a term from both sides does look like a move across. But it does not describe a multiply or a divide. It gives no reason for the move. Name the operation. Say why it goes on both sides. Then you can solve equations the shortcut was never built for.",
       ],
     },
   ],
@@ -102,28 +102,28 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Start with three bags and five weights balancing twenty weights. Take five weights from each pan, then share the remaining fifteen weights equally among the three bags.",
+        "Start with three bags and five weights on one pan. Twenty weights sit on the other pan. Take five weights off each pan. Share the fifteen that remain among the three bags.",
       notation: "3x + 5 = 20  →  3x = 15  →  x = 5",
       caption:
-        "Each arrow is an operation applied to both sides. The balance is preserved at every step, so the final equation describes the same value of x as the first.",
+        "Each arrow is one operation on both sides. The balance holds at every step. So the last equation describes the same x as the first.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "With unknowns on both sides, subtract the smaller x term first. The unknown terms are then on one side and the constants on the other.",
+        "With x on both sides, subtract the smaller x term first. The x terms then sit on one side. The numbers sit on the other.",
       notation: "5x + 3 = 2x + 18  →  3x + 3 = 18  →  3x = 15  →  x = 5",
       caption:
-        "Subtracting 2x from both sides removes the x term from the right without changing the equality. The remaining equation is a two-step equation.",
+        "Subtract 2x from both sides. The x term leaves the right side, and the equality still holds. What is left is an equation with two steps.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A bracket can be expanded or divided away. Both routes reach the same value because both apply a valid operation to the whole equation.",
+        "A bracket can be multiplied out, or divided away. Both routes reach the same value. Both apply a valid operation to the whole equation.",
       notation: "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   or   x + 2 = 5  →  x = 3",
       caption:
-        "The two routes look different but use the same balance. Choosing the shorter route is a judgement about the numbers, not a different rule.",
+        "The two routes look different, but both use the balance. The shorter route is a choice about the numbers. It is not a different rule.",
     },
   ],
 
@@ -135,17 +135,17 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
         {
           move: "Add 7 to both sides: 4x = 24.",
           why:
-            "The expression was built by multiplying by 4 and then subtracting 7. Addition undoes the subtraction, and doing it to both sides preserves the balance.",
+            "The expression was built by multiplying by 4, then subtracting 7. Adding 7 undoes the subtraction. Doing it to both sides keeps the balance.",
         },
         {
           move: "Divide both sides by 4: x = 6.",
           why:
-            "Dividing by 4 undoes the multiplication by 4. The unknown is now alone, so the value is 6.",
+            "Dividing by 4 undoes the multiply by 4. The unknown is alone now, so its value is 6.",
         },
         {
           move: "Check by substitution: 4 × 6 − 7 = 24 − 7 = 17.",
           why:
-            "The original right-hand side is 17, so the value satisfies the original equation. A check that reproduces the other side confirms the solution rather than merely repeating the working.",
+            "That is the right side of the original. So the value satisfies the equation. A check that rebuilds the other side proves the answer. It does more than repeat the working.",
         },
       ],
       answer: "x = 6",
@@ -157,22 +157,22 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
         {
           move: "Subtract 2x from both sides: 3x + 3 = 18.",
           why:
-            "Collecting the unknown terms on one side turns the equation into the two-step form already solved. Subtracting 2x from both sides is a valid operation on the whole of each side.",
+            "Collecting the x terms on one side gives the two-step form you can already solve. Subtracting 2x is one operation on the whole of each side.",
         },
         {
           move: "Subtract 3 from both sides: 3x = 15.",
           why:
-            "The constant 3 is now the only operation left on the x term, so subtraction isolates 3x.",
+            "The 3 is now the only step left on the x term. Subtracting it leaves 3x alone.",
         },
         {
           move: "Divide both sides by 3: x = 5.",
           why:
-            "Dividing by the coefficient leaves x alone. The solution is 5.",
+            "The coefficient is the number in front of x. Dividing by it leaves x alone. The solution is 5.",
         },
         {
           move: "Check: 5 × 5 + 3 = 28 and 2 × 5 + 18 = 28.",
           why:
-            "Both sides of the original equation give 28, so x = 5 satisfies the equation and the working is consistent.",
+            "Both sides of the original give 28. So x = 5 satisfies the equation, and the working agrees.",
         },
       ],
       answer: "x = 5",
@@ -182,11 +182,12 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "You can subtract a number from one side of an equation as long as you do the same thing later.",
+      belief:
+        "You can subtract a number from one side, then do the same thing later.",
       whyItFails:
-        "The equals sign asserts that the two sides have the same value at every step. Changing one side alone makes that assertion false, so the equation you solve afterwards is a different equation. The answer may look tidy, but it does not satisfy the original.",
+        "The equals sign says both sides have the same value at every step. Change one side alone, and that is false. The equation you solve afterwards is a different equation. The answer may look tidy. It does not satisfy the original.",
       correction:
-        "Perform each operation on the whole of both sides, and record it on both sides in your working. The substitution check will expose a one-sided operation immediately.",
+        "Do each operation on the whole of both sides. Write it on both sides in your working. A substitution check exposes a one-sided move at once.",
       contrast: {
         wrong: "3x + 5 = 20, so 3x = 20 and x = 20/3",
         right: "3x + 5 = 20, so 3x = 15 and x = 5",
@@ -194,11 +195,12 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "When a term moves across the equals sign, it always changes sign; that is the rule for solving.",
+      belief:
+        "When a term moves across the equals sign, it always changes sign. That is the rule.",
       whyItFails:
-        "Changing sides is not an operation. The rule is that the same operation is applied to both sides. For an added term, subtracting it from both sides happens to look like moving it across with the opposite sign, which is why the shortcut survives. It does not explain division, multiplication or brackets, and it gives no reason to check.",
+        "Changing sides is not an operation. The rule is that the same operation goes on both sides. Take an added term. Subtracting it from both sides looks like a move with a sign change. That is why the shortcut lasts. It does not explain division, multiplication or brackets. It gives no reason to check.",
       correction:
-        "Name the inverse operation and apply it to both sides. 'Subtract 5 from both sides' is a reason; 'move the 5 across' is a description of the result.",
+        "Name the inverse operation. Apply it to both sides. 'Subtract 5 from both sides' is a reason. 'Move the 5 across' only describes the result.",
       contrast: {
         wrong: "move the 2x across and change its sign, so 5x + 2x = 18 + 3",
         right: "subtract 2x from both sides, so 3x + 3 = 18",
@@ -208,9 +210,9 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
       id: "m3",
       belief: "3(x + 2) means 3x + 2, because the 3 only multiplies the x.",
       whyItFails:
-        "The bracket groups x + 2 as a single quantity, and the 3 multiplies that whole quantity. Expanding gives 3x + 6. Missing the 6 changes the equation and produces an answer that fails the check.",
+        "The bracket groups x + 2 as one quantity. The 3 multiplies that whole quantity. Multiplying out gives 3x + 6. Lose the 6, and the equation changes. The answer then fails the check.",
       correction:
-        "Multiply every term inside the bracket by the factor outside it. A quick numerical test with x = 1 shows the difference: 3(1 + 2) = 9, while 3 × 1 + 2 = 5.",
+        "Multiply every term inside the bracket by the factor outside. Try x = 1 to see the gap. 3(1 + 2) = 9. But 3 × 1 + 2 = 5.",
       contrast: {
         wrong: "3(x + 2) = 3x + 2",
         right: "3(x + 2) = 3x + 6",
@@ -267,9 +269,9 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why both sides lose 5 before dividing by 3. Say why the answer must be checked by substitution.",
+        "Say why 5 comes off both sides before the divide by 3. Say why the answer must be checked by substitution.",
       modelAnswer:
-        "The expression 3x + 5 was built by multiplying x by 3 and then adding 5. To undo the construction, the last operation is reversed first: subtract 5 from both sides to get 3x = 15, then divide both sides by 3 to get x = 5. Subtracting only from the left would break the equality, so the same operation must be applied to both sides. Substituting x = 5 into the original equation gives 3 × 5 + 5 = 20, which confirms that the value satisfies the equation rather than merely fitting the rearranged one.",
+        "The expression 3x + 5 was built in two steps. First x was multiplied by 3. Then 5 was added. To undo the build, reverse the last step first. Subtract 5 from both sides. That gives 3x = 15. Then divide both sides by 3. That gives x = 5. Subtracting from the left alone would break the balance. So the same operation goes on both sides. Substitute x = 5 into the original. 3 × 5 + 5 = 20. That proves the value satisfies the equation. It does more than fit the rearranged one.",
       marking: [
         "Explains that the operations are undone in reverse order because of the order in which the expression was built.",
         "States that the same operation is applied to both sides to preserve the equality.",
@@ -344,10 +346,10 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
   ],
 
   summary: [
-    "An equation is a balance: every operation must be applied to the whole of both sides.",
-    "Undo operations in reverse order, so for 3x + 5 = 20 subtract 5 before dividing by 3.",
-    "With unknowns on both sides, collect the unknown terms on one side and the constants on the other, then solve the resulting two-step equation.",
-    "Substitute the answer into the original equation; the check is part of solving, not an optional extra.",
+    "An equation is a balance. Every operation goes on the whole of both sides.",
+    "Undo the steps in reverse order. For 3x + 5 = 20, subtract 5 before you divide by 3.",
+    "With x on both sides, collect the x terms on one side. Collect the numbers on the other. Then solve the two-step equation.",
+    "Put the answer back into the original equation. The check is part of solving, not an extra.",
   ],
 
   accessibility: [
