@@ -304,7 +304,7 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
     },
     {
       id: "p3",
-      prompt: "Solve 1 < 3x − 5 ≤ 13 and list the integer solutions.",
+      prompt: "Solve 1 < 3x − 5 ≤ 13. List the integer solutions.",
       hint: "Add 5 to all three parts, then divide all three by 3. Keep track of which boundaries are included.",
       answer: "2 < x ≤ 6, so the integer solutions are 3, 4, 5 and 6.",
       feedback: {
@@ -332,7 +332,7 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner solves −4x + 3 < 19 and writes x < −4. Explain what is wrong, give the correct solution, and use a test value to justify the direction.",
+        "A learner solves −4x + 3 < 19 and writes x < −4. Explain what is wrong. Give the correct solution. Use a test value to justify the direction.",
       modelAnswer:
         "The learner subtracted 3 correctly to get −4x < 16, but then divided by −4 without reversing the inequality. The correct solution is x > −4. Testing x = 0 gives 3 < 19, which is true, and 0 is greater than −4. Testing x = −5 gives 23 < 19, which is false, and −5 is less than −4. The direction must therefore be greater than, not less than.",
       marking: [
@@ -358,7 +358,7 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A delivery van can carry at most 900 kg. It already carries a 150 kg driver and equipment. Each box has mass 32 kg. Write and solve an inequality for the number of boxes b, and state the greatest number that can be loaded. Then explain how the answer changes if each box weighs 35 kg instead.",
+        "A delivery van can carry at most 900 kg. It already carries a 150 kg driver and equipment. Each box has mass 32 kg. Write and solve an inequality for b. State the greatest number that can be loaded. Then explain how the answer changes with 35 kg boxes.",
       whyItTransfers:
         "The learner has to build the inequality from a capacity constraint, solve it with a positive coefficient, and round down because boxes are whole. The second part changes one parameter and asks for a comparison, testing whether the learner understands the boundary rather than remembering the first answer.",
       answer:

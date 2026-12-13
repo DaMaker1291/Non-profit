@@ -451,7 +451,7 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "The height of water at a harbour is modelled by h(t) = 10 + 6 sin(30t°), where h is in metres and t is in hours after midnight. State the period, maximum and minimum height. Find the first two times after midnight when the height is 13 m, and explain why there are two.",
+        "The height of water at a harbour is modelled by h(t) = 10 + 6 sin(30t°), where h is in metres and t is in hours after midnight. State the period, maximum and minimum height. Find the first two times after midnight that reach 13 m. Explain why there are two.",
       whyItTransfers:
         "The learner must read a trigonometric model rather than a triangle: the coefficient 30 sets the period, the 6 sets the amplitude around a mean of 10, and the equation h = 13 becomes sin(30t°) = 1/2. The two solutions are the two crossings of a sine wave on its way up and on its way down, which is the graph idea applied to a real cycle.",
       answer:

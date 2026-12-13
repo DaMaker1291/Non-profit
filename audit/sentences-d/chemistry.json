@@ -1,0 +1,366 @@
+{
+ "subject": "chemistry",
+ "lessons": 15,
+ "faults": 71,
+ "rows": [
+  {
+   "conceptId": "compounds-mixtures",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "19 words: Explain the difference between a compound and a mixture, using particle diagrams and one separation method in your answer."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "21 words: State which sample is the pure substance and explain why one spot is strong evidence but not absolute proof of purity."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "19 words: Describe the steps needed to obtain dry sand and dry salt, and name the property each step relies on."
+    }
+   ]
+  },
+  {
+   "conceptId": "periodic-table",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "20 words: Predict which reacts more vigorously with water, and explain the trend using electron configuration, distance from the nucleus and shielding."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "15 words: State its group and its period, and explain how each is read from the configuration."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Explain why this does not break the table's ordering, and predict one property of astatine from its position below iodine in group 7."
+    }
+   ]
+  },
+  {
+   "conceptId": "electron-shells",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "15 words: Explain why sodium and potassium react in similar ways, and why potassium reacts more vigorously."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "16 words: Write the electron configuration of potassium (atomic number 19) and state the charge on its ion."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "15 words: Explain why argon (2, 8, 8) is unreactive while chlorine (2, 8, 7) is reactive."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Predict the formula of the compound they form, name the type of bonding, and explain your reasoning."
+    }
+   ]
+  },
+  {
+   "conceptId": "ionic-bonding",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "14 words: Explain why solid sodium chloride does not conduct electricity, but molten sodium chloride does."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "19 words: Explain why a crystal of sodium chloride has a high melting point and why it is brittle when struck."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "24 words: Name the particles in each substance, compare their melting or boiling behaviour, and explain which one conducts electricity when molten or dissolved and why."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "16 words: State the ion each forms, explain the electron transfer, and give the charge on each ion."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "17 words: Explain why an ionic crystal is brittle, and state whether the solid conducts electricity before it melts."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Explain why the formula is MgO, why the melting point is so high, and why the solid is not a collection of MgO molecules."
+    }
+   ]
+  },
+  {
+   "conceptId": "covalent-bonding",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "19 words: Explain why diamond is hard and does not conduct electricity, while graphite is soft and conducts along its layers."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "14 words: Explain why solid methane does not conduct electricity and why molten sodium chloride does."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "25 words: State the number of bonding pairs and lone pairs on the nitrogen atom, and explain why nitrogen does not form four bonds in this molecule."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "22 words: Explain, in terms of structure and bonding, why diamond is hard, graphite is slippery, and dry ice sublimes at a low temperature."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "13 words: Explain why graphite can conduct electricity while diamond and dry ice do not."
+    }
+   ]
+  },
+  {
+   "conceptId": "metallic-bonding",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "15 words: Explain why steel is harder than pure iron, using the layer model of metallic structure."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "18 words: Explain why a metal conducts electricity and why it can be bent into a new shape without shattering."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "21 words: Explain why brass is a mixture rather than a compound with the formula CuZn, and why its composition can be varied."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "21 words: Explain why it is neutral, why it is not an ionic compound, and why it conducts heat as well as electricity."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "19 words: Explain why a copper wire conducts electricity in the solid state, while a crystal of sodium chloride does not."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "17 words: Explain why steel is harder, and state why steel is not a compound with the formula FeC."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "26 words: Explain why an alloy is used, why the frame is still a metal rather than a compound, and why conductivity alone would not decide the choice."
+    }
+   ]
+  },
+  {
+   "conceptId": "moles-calcs",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "13 words: Calculate the amount of solute in 40.0 cm³ of a 0.250 mol/dm³ solution."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "20 words: Calculate the relative formula mass of calcium carbonate, CaCO₃, using Ca = 40, C = 12 and O = 16."
+    },
+    {
+     "where": "objective",
+     "detail": "20 words: Convert between mass, moles and concentration, use a balanced equation's mole ratio, and identify the limiting reagent in a reaction."
+    }
+   ]
+  },
+  {
+   "conceptId": "equations-stoich",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "18 words: Explain why this is not a correct balanced equation, even though the hydrogen and oxygen counts now match."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Write a balanced equation for the incomplete combustion of methane to carbon monoxide, and explain why the same fuel can give two different products."
+    }
+   ]
+  },
+  {
+   "conceptId": "rates-reaction",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "26 words: Explain why measuring mass loss is suitable here, state one precaution that makes the comparison fair, and calculate the mean rate of mass loss in g/s."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "13 words: Explain why the catalysed reaction reaches the same final amount of product sooner."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "28 words: Describe how the gas volume should be measured over time, state two variables that must be controlled, and explain how a mean rate is obtained from the graph."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "17 words: Calculate the initial rate and the mean rate over 90 s, and explain why the graph flattens."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Explain both observations using collision theory and the idea of a rate, rather than saying that the chemical “runs out”."
+    }
+   ]
+  },
+  {
+   "conceptId": "energy-changes",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "17 words: Calculate ΔH for H₂ + Br₂ → 2HBr using H–H 436, Br–Br 193 and H–Br 366 kJ/mol."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "26 words: Describe the measurements needed, explain how the heat exchanged and the enthalpy change per mole are calculated, and state one change that would reduce heat loss."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "18 words: State the activation energy and ΔH, then explain what a catalyst changes and what it does not change."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Explain, using ΔH and the surroundings, why the pack cools, and predict the sign of ΔH for the dissolving."
+    }
+   ]
+  },
+  {
+   "conceptId": "acids-bases",
+   "faults": [
+    {
+     "where": "assessment:a5",
+     "detail": "13 words: Write the balanced equation for the reaction between sulfuric acid and sodium hydroxide."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "16 words: Explain how the charges show that two hydroxide ions are needed for each sulfuric acid molecule."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "18 words: Write the balanced equation for the reaction between nitric acid and calcium hydroxide, and name the salt formed."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "21 words: Explain why dilution is a poor way to solve the problem, and why adding powdered limestone (calcium carbonate) is more effective."
+    }
+   ]
+  },
+  {
+   "conceptId": "electrolysis",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "31 words: Explain why the oxide is dissolved in molten cryolite rather than electrolysed as a pure melt, why the cathode reaction produces aluminium, and why the carbon anodes are gradually used up."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "19 words: Name the product at each electrode and the substance left in solution, and explain why the membrane is needed."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "14 words: Name the product at each electrode, write both half-equations and write the overall equation."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "15 words: Explain why concentrated brine gives chlorine at the anode while dilute sodium chloride gives oxygen."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "20 words: Explain how the amount of copper deposited would change if the current were doubled while the time stayed the same."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Explain why aluminium is extracted from a molten electrolyte containing cryolite, while copper is purified from an aqueous copper sulfate electrolyte with copper electrodes."
+    }
+   ]
+  },
+  {
+   "conceptId": "organic-intro",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "23 words: Explain why they have the same molecular formula but different structures, describe the branch in 2-methylpropane, and represent cyclohexane, C₆H₁₂, as a ring."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "13 words: State the observation for each and explain the difference using the C=C bond."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "16 words: Explain why the test is not simply a colour test for 'alkene' in every possible situation."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "18 words: Explain why a long-chain fraction of crude oil condenses lower in a fractionating column than a short-chain fraction."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "15 words: Explain also why fractional distillation separates the mixture but does not chemically change the hydrocarbons."
+    },
+    {
+     "where": "assessment:a7",
+     "detail": "15 words: Write the repeat unit of the polymer and explain why no small molecule is eliminated."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Explain why the container is not simply a mixture of propene molecules, and state the repeat unit of the polymer."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Use the idea of atom conservation to explain why the mass of polymer formed equals the mass of propene used."
+    }
+   ]
+  },
+  {
+   "conceptId": "equilibria",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "18 words: State and explain the effect of increasing pressure and of increasing temperature on the equilibrium yield of ammonia."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "13 words: Explain why the mixture can look unchanged while both reactions are still occurring."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "18 words: Explain why 450 °C is a compromise rather than the temperature that gives the highest possible equilibrium yield."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "21 words: Predict the effect of increasing the temperature on the equilibrium yield of the products, and explain using both rate and position."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "18 words: Explain why increasing the pressure has no effect on the equilibrium position of H₂(g) + I₂(g) ⇌ 2HI(g)."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "18 words: Predict the effect on the amount of dissolved carbon dioxide, and explain why the drink eventually goes flat."
+    }
+   ]
+  },
+  {
+   "conceptId": "analysis-tests",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "16 words: Describe a sequence of tests you would use to identify the metal ion and the anion."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "18 words: Explain why the hydrochloric acid makes the result unreliable, and state the acid that should be used instead."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "20 words: Explain why the excess sodium hydroxide is needed and why a white precipitate alone is not enough to identify aluminium."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "31 words: Explain how atomic absorption spectroscopy could be used to measure the lead content, why calibration standards and a blank are needed, and why this is stronger evidence than a flame test."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "16 words: Describe the sequence you would use to test for sulfate, and explain why the order matters."
+    }
+   ]
+  }
+ ]
+}

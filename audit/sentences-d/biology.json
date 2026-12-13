@@ -1,0 +1,371 @@
+{
+ "subject": "biology",
+ "lessons": 16,
+ "faults": 71,
+ "rows": [
+  {
+   "conceptId": "cells",
+   "faults": [
+    {
+     "where": "objective",
+     "detail": "21 words: Name the parts of an animal and a plant cell, and explain how each part's structure helps it do its job."
+    }
+   ]
+  },
+  {
+   "conceptId": "microscopy",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "28 words: Explain why an electron microscope can reveal ribosomes inside a cell while a light microscope cannot, even if the light microscope's image is enlarged to the same size."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Choose the appropriate microscope for each sample and justify both choices using resolution, specimen state and the information required."
+    }
+   ]
+  },
+  {
+   "conceptId": "enzymes",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "15 words: Explain the shape before and after the optimum, referring to collisions, active sites and denaturation."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "16 words: Explain why catalase can act on one substance and not the other, using the active site."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "14 words: Explain why the plateau happens, and state one change that would raise the plateau."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "17 words: Predict what happens to its activity if it is moved to pH 7, and explain your prediction."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "23 words: Explain why washing at 60 °C may clean less well than washing at 40 °C, even though hotter water usually dissolves stains faster."
+    }
+   ]
+  },
+  {
+   "conceptId": "digestion",
+   "faults": [
+    {
+     "where": "assessment:a6",
+     "detail": "21 words: Explain what mechanical digestion has achieved, what chemical digestion must still do, and why both are needed before absorption can happen."
+    },
+    {
+     "where": "assessment:a7",
+     "detail": "15 words: Explain why this affects both the digestion of fat and the activity of pancreatic lipase."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "37 words: Put these events in the correct order and explain the cause of each step: lipase hydrolyses fat; bile salts emulsify fat; fatty acids and glycerol are absorbed into the epithelium; fatty acids and glycerol enter the lact"
+    },
+    {
+     "where": "practice:p3",
+     "detail": "23 words: Predict two effects on protein digestion in the stomach, and explain why the patient can still digest some protein in the small intestine."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Explain how the damaged villi can cause both problems, even though the patient's stomach and pancreas are working normally."
+    }
+   ]
+  },
+  {
+   "conceptId": "circulation",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "25 words: Explain why the pain is brought on by exertion, why it improves at rest, and why a stent may help without removing the underlying risk."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "30 words: Explain why this can cause tiredness during feeding, and why blood usually flows from the left ventricle into the right ventricle through the hole rather than in the opposite direction."
+    }
+   ]
+  },
+  {
+   "conceptId": "breathing-gas",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "21 words: Explain how the structure of an alveolus and the process of ventilation together maintain a steep concentration gradient for oxygen diffusion."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "18 words: Predict the effect on the rate of oxygen diffusion and explain why breathing faster cannot fully restore it."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "36 words: Put these events of inhalation into the correct order and explain the link between each pair: air enters the lungs; the diaphragm contracts and flattens; thoracic volume increases; pressure inside the lungs falls below a"
+    },
+    {
+     "where": "practice:p2",
+     "detail": "14 words: State the direction of oxygen diffusion and explain what keeps the blood-side value low."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "21 words: Predict how this affects the rate of oxygen diffusion, even if the patient increases their breathing rate, and explain your prediction."
+    }
+   ]
+  },
+  {
+   "conceptId": "diffusion",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "19 words: Explain why individual particles move in both directions, yet there is still a net movement from high to low."
+    }
+   ]
+  },
+  {
+   "conceptId": "photosynthesis",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "15 words: Explain why the net gas exchange of a leaf changes direction between day and night."
+    },
+    {
+     "where": "assessment:a2",
+     "detail": "13 words: Explain what will actually happen and why the claim is only partly right."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "19 words: State which factor limits the rate above 20 units, and explain why adding more light does not increase it."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "14 words: Suggest one change that could increase the rate of photosynthesis, and explain your reasoning."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "18 words: Explain why a variegated leaf with white edges photosynthesises less than an all-green leaf of the same size."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Use the limiting-factor idea to explain why, and suggest why adding nutrients to the lake could make the problem worse rather than better."
+    },
+    {
+     "where": "objective",
+     "detail": "16 words: Write the balanced equation for photosynthesis, explain what limits its rate, and interpret a rate-versus-light graph."
+    }
+   ]
+  },
+  {
+   "conceptId": "respiration",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "20 words: Explain why a muscle cell can keep releasing energy during a short sprint even though its oxygen supply is limited."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "18 words: Name the product of anaerobic respiration in yeast that is responsible for the smell of a fermented culture."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "15 words: Explain what is wrong with both statements, and explain why every living cell respires continuously."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "23 words: Explain why the amount of ethanol stops increasing once the yeast has used up all the oxygen and the glucose is also exhausted."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "22 words: Predict how this will affect the patient's ability to sustain exercise, and explain your prediction using the link between structure and function."
+    }
+   ]
+  },
+  {
+   "conceptId": "nervous-system",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "22 words: Explain the pathway of a spinal withdrawal reflex and why it can produce a protective movement before the person consciously feels pain."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "16 words: Explain why this conclusion is not yet justified and describe how the experiment could be improved."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "18 words: Put these in the order of a spinal withdrawal reflex: motor neurone, receptor, effector, relay neurone, sensory neurone."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "16 words: Describe two features of a fair test and one conclusion that the data would not justify."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Explain why their movements may become slower and weaker, and why a reflex may still be initiated even though the response is impaired."
+    }
+   ]
+  },
+  {
+   "conceptId": "hormones",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "18 words: Explain how this is possible and why the problem is not simply that the pancreas makes no insulin."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "17 words: Use one nervous example and one endocrine example, and explain the differences in speed, duration and reach."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "26 words: Put the following in order and explain the loop: effector response, thermoreceptors detect the fall, coordination centre in the hypothalamus, heat production increases, body temperature rises."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "25 words: Explain how ADH changes across the race and after drinking, why the urine becomes more dilute, and why drinking seawater would not correct the dehydration."
+    }
+   ]
+  },
+  {
+   "conceptId": "genetics",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "32 words: Explain how a white-flowered offspring can occur, and explain why the probability of a white offspring is one quarter rather than a guarantee that one in every four offspring will be white."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "29 words: Explain the parents' genotypes, the probability that their next child will be affected, and why the fact that their first three children are unaffected does not change that probability."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "33 words: Explain how meiosis produces haploid gametes from a diploid parent that is heterozygous (Pp), and why this halving is necessary for a monohybrid cross to give a 3 : 1 ratio after fertilisation."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "18 words: State its phenotype, whether it is homozygous or heterozygous, and the alleles it can pass to its gametes."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "28 words: Explain how a test cross could help determine the bull's genotype, what results would support each possibility, and why the breeder should not decide from a single calf."
+    }
+   ]
+  },
+  {
+   "conceptId": "evolution",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "20 words: Use the ideas of variation, selection, inheritance and allele frequency, and explain why the antibiotic did not create the resistance."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "16 words: Explain how this difference could have evolved and how the two populations could become separate species."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "20 words: Predict how the allele frequencies will change over many generations and explain why the individual beetles do not change colour."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Explain how this happened, why the pesticide did not create the resistance, and propose two practices that could slow the evolution of resistance."
+    }
+   ]
+  },
+  {
+   "conceptId": "ecosystems",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "16 words: Explain why energy is said to flow through an ecosystem while carbon is said to cycle."
+    },
+    {
+     "where": "assessment:a1",
+     "detail": "17 words: Use a named food chain and at least two processes from the carbon cycle in your answer."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "24 words: Name the group of organisms that converts nitrogen gas into a form that plants can use, and state one place where this conversion happens."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "19 words: Explain the effect on the carbon cycle and on the amount of energy available to the remaining food web."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "23 words: Use the terms population, community, habitat and ecosystem to describe the woodland, and classify two of the listed factors as biotic or abiotic."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "17 words: Explain why a pyramid of energy is always upright, while a pyramid of numbers can be inverted."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "13 words: Explain how decomposers make the leaves useful to the plants that grow there."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Explain two ways this could change the downstream food web and the cycling of carbon or nitrogen."
+    }
+   ]
+  },
+  {
+   "conceptId": "biodiversity",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "22 words: Explain which woodland has the greater species diversity and what additional evidence you would collect before calling one woodland better for birds."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "20 words: Explain why the reserve may help but is unlikely to be enough on its own, and propose two additional measures."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "19 words: Suggest why its genetic diversity may now be low, and name one measure that could protect the remaining variation."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "16 words: Predict two changes that may follow downstream and explain why the second one can kill fish."
+    }
+   ]
+  },
+  {
+   "conceptId": "immune-health",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "29 words: Explain how a phagocyte and a B lymphocyte work together to deal with a bacterial infection, and why memory cells make a second infection with the same bacterium milder."
+    },
+    {
+     "where": "assessment:a2",
+     "detail": "15 words: Calculate the percentage reduction in cases in the vaccinated group compared with the unvaccinated group."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "20 words: Explain why antibiotics will not treat the virus and how unnecessary antibiotic use can lead to a resistant bacterial population."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "23 words: Name two groups of pathogen and, for one named bacterial disease, explain how a non-specific defence and a specific immune response each help."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "18 words: Explain how a vaccine produces immunity without causing the disease, and why a booster dose can raise protection."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "13 words: Match each defence to its role: skin, mucus and cilia, stomach acid, phagocyte."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "15 words: Explain why the antibiotic may stop working on a later infection with the same species."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Explain why the existing antibodies may bind less well, why memory cells can still help, and why a vaccine may need to be updated."
+    }
+   ]
+  }
+ ]
+}

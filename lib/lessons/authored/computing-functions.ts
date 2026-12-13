@@ -301,7 +301,7 @@ print(subtotal)       # NameError`,
       id: "a1",
       kind: "code",
       prompt:
-        "Repair this function so it returns the discounted price instead of printing it. Run the program; it should print only 60.0.",
+        "Repair this function so it returns the discounted price, not prints it. Run the program; it should print only 60.0.",
       modelAnswer:
         "def apply_discount(price, percent):\n    return price - price * percent / 100\n\nprint(apply_discount(80, 25))",
       code: {
@@ -321,7 +321,7 @@ print(subtotal)       # NameError`,
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Trace this program and state the three printed values: def double(n): n = n + n; return n. Then x = 5; y = double(x); z = double(y); print(x); print(y); print(z).",
+        "Trace this program. State the three printed values.\nProgram: def double(n): n = n + n; return n. Then x = 5; y = double(x); z = double(y); print(x); print(y); print(z).",
       modelAnswer:
         "The first call binds n to 5, doubles the local n to 10 and returns 10, so y is 10. The second call binds n to 10, doubles it to 20 and returns 20, so z is 20. The caller's x is unchanged at 5. The output is 5, 10 and 20 on separate lines.",
       marking: [
@@ -335,7 +335,7 @@ print(subtotal)       # NameError`,
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Explain why a variable assigned inside a function cannot be read by the caller after the function returns. What should the function do instead?",
+        "Explain why a function's own variable is unreadable after its return. What should the function do instead?",
       modelAnswer:
         "The variable is local to that call and stops existing when the function returns, so the caller has no name to read. The function should return the value; the caller can then store that return value in a variable it owns.",
       marking: [
@@ -348,7 +348,7 @@ print(subtotal)       # NameError`,
       id: "a4",
       kind: "short-answer",
       prompt:
-        "Complete the function so it returns the area of a rectangle:\ndef rectangle_area(width, height):\n    # your line here\n\nWhat should rectangle_area(6, 4) return?",
+        "Complete the function so it returns the area of a rectangle.\nProgram:\ndef rectangle_area(width, height):\n    # your line here\n\nWhat should rectangle_area(6, 4) return?",
       modelAnswer: "24",
       marking: [
         "Uses a return statement, not print.",
@@ -373,7 +373,7 @@ print(subtotal)       # NameError`,
       id: "a6",
       kind: "code",
       prompt:
-        "Complete this program by defining a helper function ticket_cost(children, adults) that returns eight times the number of children plus twelve times the number of adults. Then make total_cost call the helper and add a 5-pound booking fee. The program should print 57 for 2 children and 3 adults.",
+        "Complete this program. Define a helper function ticket_cost(children, adults). It returns eight times the number of children plus twelve times the number of adults. Make total_cost call the helper and add the 5-pound fee. The program should print 57 for 2 children and 3 adults.",
       modelAnswer:
         `def ticket_cost(children, adults):
     return children * 8 + adults * 12
@@ -404,7 +404,7 @@ print(total_cost(2, 3))`,
     {
       id: "t1",
       prompt:
-        "A cinema charges £8 per child and £12 per adult, then adds a £5 booking fee. Write a function total_cost(children, adults) that returns the total, using at least one helper function. Explain how your decomposition makes the booking fee easy to change later.",
+        "A cinema charges £8 per child and £12 per adult, then adds a £5 booking fee. Write a function total_cost(children, adults). It returns the total. Use at least one helper function. Explain how your decomposition makes the booking fee easy to change later.",
       whyItTransfers:
         "The lesson repairs a single discount function. Here the learner must compose two prices and a fixed fee, choose a helper boundary, and explain a maintenance consequence rather than only return a number. The unfamiliar part is the design of the decomposition, not the arithmetic.",
       answer:

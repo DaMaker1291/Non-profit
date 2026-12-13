@@ -271,7 +271,7 @@ export const MATHS_DIVISION: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "A class has 96 pencils. One pupil says 'share them into 8 equal pots' and another says 'make packs of 8'. Both get 12. Explain what each question means and how a remainder would be interpreted in each case.",
+        "A class has 96 pencils. One pupil says 'share them into 8 equal pots' and another says 'make packs of 8'. Both get 12. Explain what each question means. Say how a remainder is read in each case.",
       modelAnswer:
         "Sharing into 8 pots asks how many pencils go in each pot: 12 per pot. Making packs of 8 asks how many packs can be filled: 12 packs. If there were 100 pencils, sharing into 8 pots would give 12 each with 4 left to distribute, while packs of 8 would give 12 full packs with 4 pencils not enough for another pack. The calculation is the same; the meaning of the remainder is not.",
       marking: [

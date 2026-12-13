@@ -1513,12 +1513,17 @@ export default function ConceptPage() {
           the page showed a generated item and a plan whose examples belong to a
           different explanation. A learner reading the authored lesson now sees
           the examples written for it, each step naming why the move is valid. */}
+      {/* ONE WORKED EXAMPLE OPEN, THE REST ONE TAP AWAY. The first shows the
+          method end to end; the second and third apply it to another case, so
+          three of them at full length is the same method three times before the
+          learner has tried it. The heading says how many are folded, and each
+          keeps its every step and its WHY. */}
       {authoredLesson && authoredLesson.workedExamples.length > 0 && (
         <section className="card" style={{ marginBottom: 18 }} aria-label={t("worked.more")}>
           <p className="eyebrow" style={{ margin: 0 }}>{t("worked.more")}</p>
-          {authoredLesson.workedExamples.map((ex, i) => (
+          {authoredLesson.workedExamples.slice(0, 1).map((ex) => (
             <div key={ex.id} style={{ marginTop: 14 }}>
-              <p style={{ margin: 0, fontWeight: 650 }}>{i + 1}. {ex.prompt}</p>
+              <p style={{ margin: 0, fontWeight: 650 }}>1. {ex.prompt}</p>
               <ol className="small" style={{ margin: "8px 0 0 18px" }}>
                 {ex.steps.map((step, j) => (
                   <li key={j} style={{ marginBottom: 8 }}>
@@ -1530,6 +1535,28 @@ export default function ConceptPage() {
               <p className="small" style={{ margin: "8px 0 0" }}><strong>Answer:</strong> {ex.answer}</p>
             </div>
           ))}
+          {authoredLesson.workedExamples.length > 1 && (
+            <details className="lesson-reference" style={{ marginTop: 10 }}>
+              <summary className="lesson-reference-summary">
+                {authoredLesson.workedExamples.length - 1} more worked example
+                {authoredLesson.workedExamples.length - 1 === 1 ? "" : "s"}
+              </summary>
+              {authoredLesson.workedExamples.slice(1).map((ex, i) => (
+                <div key={ex.id} style={{ marginTop: 14 }}>
+                  <p style={{ margin: 0, fontWeight: 650 }}>{i + 2}. {ex.prompt}</p>
+                  <ol className="small" style={{ margin: "8px 0 0 18px" }}>
+                    {ex.steps.map((step, j) => (
+                      <li key={j} style={{ marginBottom: 8 }}>
+                        <span>{step.move}</span>
+                        <span className="muted" style={{ display: "block", marginTop: 2 }}>Why: {step.why}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="small" style={{ margin: "8px 0 0" }}><strong>Answer:</strong> {ex.answer}</p>
+                </div>
+              ))}
+            </details>
+          )}
         </section>
       )}
 
@@ -1624,6 +1651,7 @@ export default function ConceptPage() {
           lesson={authoredLesson}
           learnerId={state?.profile?.id ?? null}
           showObjectives={false}
+          compact
         />
       )}
       {authoredLesson?.conceptId === "probability-basics" && (

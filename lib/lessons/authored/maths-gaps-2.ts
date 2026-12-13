@@ -253,7 +253,7 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why you must convert percentages to amounts before solving a mixture problem, and why the final answer must be checked against the story rather than only the equation.",
+        "Explain why you must convert percentages to amounts first. Explain why the answer must be checked against the story.",
       modelAnswer:
         "A percentage is a fraction of a particular total, so 30% of 20 litres is 6 litres while 30% of 50 litres is 15 litres. Adding percentages directly ignores the different totals. After solving, substitute back into the original quantities: the new concentration must lie between the starting concentrations, and a negative or oversized amount is impossible even if it satisfies the algebra.",
       marking: [
@@ -267,7 +267,7 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A school buys 120 tickets for a trip. Adult tickets cost £9 and child tickets cost £5. The total cost is £760. Find the number of adult and child tickets, and explain why the answer must be checked for whole-number counts.",
+        "A school buys 120 tickets for a trip. Adult tickets cost £9 and child tickets cost £5. The total cost is £760. Find the number of adult and child tickets. Explain why the counts must be whole numbers.",
       whyItTransfers:
         "The lesson models one unknown and one mixture. The ticket problem has two unknowns and two constraints, so the learner must define both variables and use both the count and the cost equations.",
       answer:
@@ -553,7 +553,7 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain the difference between simple interest and compound interest on £750 at 3.5% for four years. Include both amounts and say why the gap grows with time.",
+        "£750 grows at 3.5% for four years. Compare simple interest with compound interest. Give both amounts. Say why the gap grows with time.",
       modelAnswer:
         "Simple interest pays 3.5% of the original £750 each year, so the total interest is 750 × 0.035 × 4 = £105 and the amount is £855. Compound interest applies 3.5% to the current balance, giving 750 × 1.035⁴ = £860.64. The gap is £5.64 after four years and grows because each year's interest is added to the base for the next year, so later interest is earned on earlier interest.",
       marking: [
@@ -580,7 +580,7 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A patient takes 200 mg of a medicine that leaves the body at 15% per hour. A second dose is safe only when less than 40 mg remains. Estimate when the next dose can be taken, and explain why a linear subtraction model would give a different and unsafe answer.",
+        "A patient takes 200 mg of a medicine that leaves the body at 15% per hour. A second dose is safe only when less than 40 mg remains. Estimate when the next dose can be taken. Explain why linear subtraction would be different and unsafe.",
       whyItTransfers:
         "The lesson uses annual and half-life examples. The medicine adds a safety threshold and an hourly rate, so the learner must solve an inequality with a repeated multiplier and compare it with the wrong linear model.",
       answer:
@@ -855,7 +855,7 @@ export const MATHS_LOGS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why log(ab) = log a + log b, using the index law for multiplying powers. State the domain restriction and give one numerical check.",
+        "Explain why log(ab) = log a + log b. Use the index law for multiplying powers. State the domain restriction and give one numerical check.",
       modelAnswer:
         "Write a = 10ᵐ and b = 10ⁿ, so log a = m and log b = n. Then ab = 10ᵐ × 10ⁿ = 10 to the power m + n, so log(ab) = m + n = log a + log b. The arguments must be positive because a positive base raised to a real power is positive. For example, log 4 + log 25 = log 100 = 2, and 4 × 25 = 100.",
       marking: [
@@ -880,7 +880,7 @@ export const MATHS_LOGS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A bacterial culture doubles every 3 hours. Starting with 500 cells, how long until it reaches 20,000? Solve with logarithms and explain why the answer is not 40 × 3 hours.",
+        "A bacterial culture doubles every 3 hours. Starting with 500 cells, how long until it reaches 20,000? Solve with logarithms. Explain why the answer is not 40 × 3 hours.",
       whyItTransfers:
         "The lesson solves bare exponential equations. The culture adds a starting amount and a doubling interval, so the learner must form the model 500 times 2 to the power t/3 equals 20,000 before taking logs.",
       answer:
@@ -1170,7 +1170,7 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
     {
       id: "p3",
       prompt:
-        "A rectangle has perimeter 24 cm. Write its area as a function of one side and find the maximum.",
+        "A rectangle has perimeter 24 cm. Write its area as a function of one side. Find the maximum.",
       hint: "If the sides are x and 12 − x, the area is x(12 − x).",
       answer: "A = 12x − x², dA/dx = 12 − 2x = 0 gives x = 6, so the maximum area is 36 cm².",
       feedback: {
@@ -1207,7 +1207,7 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why a zero derivative locates a stationary point but does not by itself prove a maximum or minimum. Use y = x³ at x = 0 as an example.",
+        "Explain why a zero derivative marks a stationary point. Explain why it does not prove a maximum or minimum. Use y = x³ at x = 0 as an example.",
       modelAnswer:
         "A zero derivative means the tangent is horizontal, which happens at maxima, minima and points of inflection. For y = x³, dy/dx = 3x², which is zero at x = 0, but the gradient is positive on both sides, so the curve does not turn. The second derivative is also zero there, so a sign table is needed; the point is an inflection, not an extremum.",
       marking: [
@@ -1232,7 +1232,7 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A farmer has 60 m of fencing to enclose a rectangular pen against an existing straight wall, so only three sides need fencing. Find the dimensions that maximise the area and compare the result with a four-sided pen of the same perimeter. Explain why the answers differ.",
+        "A farmer has 60 m of fencing to enclose a rectangular pen against an existing straight wall, so only three sides need fencing. Find the dimensions that maximise the area. Compare this with a four-sided pen of the same perimeter. Explain why the answers differ.",
       whyItTransfers:
         "The lesson optimises a rectangle with a fixed perimeter. The wall removes one side from the constraint, so the learner must rebuild the area function and interpret a different domain rather than reuse the earlier answer.",
       answer:

@@ -272,7 +272,7 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how the intersecting-chords theorem and the tangent-secant theorem both come from similar triangles, and why one uses a product of two parts while the other uses a tangent squared.",
+        "Explain how the intersecting-chords and tangent-secant theorems come from similar triangles. Explain why one uses two parts and the other a tangent squared.",
       modelAnswer:
         "Joining the endpoints of the chords or secants creates triangles with equal angles, so corresponding sides are in proportion. Cross-multiplying the ratio gives the product of the parts. For the tangent-secant case, the tangent is the repeated side in the limiting similarity, so the product of the two coincident tangent factors becomes a square. Equal tangents explain equal lengths, not the square by themselves.",
       marking: [
@@ -299,7 +299,7 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A circular arch has a horizontal span AB of 12 m. A vertical strut through a point P on the span, 3 m from A, meets the arch at C and the circle again at D. CP = 4 m. Find CD and the radius, stating the theorem you use and why the strut is not a diameter.",
+        "A circular arch has a horizontal span AB of 12 m. A vertical strut through a point P on the span, 3 m from A, meets the arch at C and the circle again at D. CP = 4 m. Find CD and the radius. Name the theorem you use. Explain why the strut is not a diameter.",
       whyItTransfers:
         "The lesson applies chord products. The arch embeds two chords in a physical structure, so the learner must identify the parts measured from the crossing point, use the product rule, and then find the centre from the perpendicular bisector rather than assuming the chord is a diameter.",
       answer:
@@ -620,7 +620,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A colour is stored as the hexadecimal value #2A5C. Convert each pair of hex digits to binary and explain why two hex digits are used for one byte. What decimal value does the middle pair 5C represent?",
+        "A colour is stored as the hexadecimal value #2A5C. Convert each pair of hex digits to binary. Explain why one byte needs two hex digits. What decimal value does the middle pair 5C represent?",
       whyItTransfers:
         "The lesson converts between bases and groups bits. The colour code uses the same grouping in a real format, and the middle pair asks for a decimal value, so the learner must move between hex, binary and base 10.",
       answer:
@@ -933,7 +933,7 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Use a truth table to show that NOT (P AND Q) is equivalent to (NOT P) OR (NOT Q). Explain what the table proves.",
+        "The two statements are NOT (P AND Q) and (NOT P) OR (NOT Q). Show they are equivalent with a truth table. Explain what the table proves.",
       modelAnswer:
         "The four rows are TT, TF, FT, FF. P AND Q is true only in TT, so NOT (P AND Q) is false only in TT and true in the other three rows. NOT P is false in the T rows and true in the F rows; NOT Q is false in the T rows for Q and true otherwise. Their OR is false only in TT and true in the other three rows. The output columns match in every row, so the propositions are equivalent.",
       marking: [
@@ -946,7 +946,7 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "a4",
       kind: "short-answer",
       prompt:
-        "Write the converse of “if it is a square, then it is a rectangle”, and say whether the converse is true.",
+        "A statement says: if it is a square, then it is a rectangle. Write its converse. Say whether the converse is true.",
       modelAnswer:
         "The converse is “if it is a rectangle, then it is a square”. It is false: a non-square rectangle is a counterexample.",
       marking: [

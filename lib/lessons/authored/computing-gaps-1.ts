@@ -313,7 +313,7 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A clinic deploys a model that predicts whether a patient needs an urgent appointment. The model is 92% accurate. Explain why accuracy alone is not enough to approve it, name the two error types, and describe one measurement you would require before deployment.",
+        "A clinic deploys a model that predicts whether a patient needs an urgent appointment. The model is 92% accurate. Explain why accuracy alone is not enough to approve it. Name the two error types. Describe one measurement you would require before deployment.",
       whyItTransfers:
         "The spam example makes threshold errors visible in a low-cost setting. A clinic changes the cost of each error and adds a duty of care, so the learner must carry the confusion-matrix idea into a setting where a false negative can harm a person.",
       answer:
@@ -604,7 +604,7 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "a3",
       kind: "code",
       prompt:
-        "Repair the bubble sort so it returns a new list in ascending order and leaves the caller's list unchanged. Keep the function pure: do not mutate the input list. The test checks the sorted output and the unchanged original.",
+        "Repair the bubble sort. It must return a new list in ascending order. Leave the caller's list unchanged. Keep the function pure: do not mutate the input list. The test checks the sorted output and the unchanged original.",
       modelAnswer:
         "Copy the input first, then compare each adjacent pair inside a shrinking outer loop and swap when the left value is larger. Return the copy, so the caller's list is untouched. An early exit is a separate improvement, assessed in a7.",
       marking: [
@@ -640,7 +640,7 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "a4",
       kind: "short-answer",
       prompt:
-        "Trace merge sort on [3, 1, 4, 2]. Show the two halves after splitting, the sorted halves, and the comparisons that produce the final merged list.",
+        "Trace merge sort on [3, 1, 4, 2]. Show the two halves after splitting and the sorted halves. Show the comparisons that produce the final merged list.",
       modelAnswer:
         "Split into [3, 1] and [4, 2]. Split again into [3], [1], [4], [2]. Merge [3] and [1] by comparing fronts: choose 1, then 3, giving [1, 3]. Merge [4] and [2]: choose 2, then 4, giving [2, 4]. Merge [1, 3] and [2, 4]: compare 1 and 2, choose 1; compare 3 and 2, choose 2; compare 3 and 4, choose 3; append 4. Result [1, 2, 3, 4].",
       marking: [
@@ -653,7 +653,7 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "a5",
       kind: "short-answer",
       prompt:
-        "Bubble sort's worst case is 6 comparisons on 4 items and 28 on 8 items with no early exit. Merge sort's worst case is 5 comparisons on 4 items and 17 on 8. Explain why doubling the input roughly quadruples bubble sort's work but does not quadruple merge sort's work. Use the counts and the growth classes.",
+        "Bubble sort's worst case is 6 comparisons on 4 items and 28 on 8 items with no early exit. Merge sort's worst case is 5 comparisons on 4 items and 17 on 8. Explain why doubling the input roughly quadruples bubble sort's work. Explain why it does not quadruple merge sort's work. Use the counts and the growth classes.",
       modelAnswer:
         "Bubble sort's comparisons grow as n(n − 1)/2, which is O(n²). Doubling n replaces n with 2n, so the count is multiplied by about 4: 6 to 28 is about 4.7 times, close to the quadratic factor of 4. Merge sort's work is about n log₂ n. Doubling n doubles n and adds one level, so the factor is 2(1 + 1/log₂ n), which is less than 4 for these sizes: 5 to 17 is 3.4 times. The factor approaches 2 for very large n, but at n = 4 the logarithm is small, so the observed factor is higher. The different growth shapes, not a stopwatch, explain the gap.",
       marking: [
@@ -666,7 +666,7 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "a6",
       kind: "short-answer",
       prompt:
-        "A school sorts exam entries by surname. Entries with the same surname must keep their existing order by year group. Explain which property the sort needs, why an unstable sort could break the requirement, and name one cost of choosing a stable merge sort.",
+        "A school sorts exam entries by surname. Entries with the same surname must keep their existing order by year group. Explain which property the sort needs. Say why an unstable sort could break the requirement. Name one cost of choosing a stable merge sort.",
       modelAnswer:
         "The sort must be stable: it must preserve the original relative order of records whose surname keys are equal. An unstable sort could swap two pupils with the same surname, changing their year-group order even though the surnames compare equal. A stable merge sort needs extra memory for the merge array, so it trades space for stability and predictable n log n growth.",
       marking: [
@@ -680,7 +680,7 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A library must sort one million loan records by due date, and records with the same date must keep their original order. Explain which algorithm you would choose, why stability matters here, and what cost you accept.",
+        "A library must sort one million loan records by due date, and records with the same date must keep their original order. Explain which algorithm you would choose. Say why stability matters here. Say what cost you accept.",
       whyItTransfers:
         "The lesson traces small lists; the library changes the scale and adds a second key. The learner must connect the growth class and stability to a real requirement instead of choosing the algorithm with the friendliest name.",
       answer:
@@ -938,7 +938,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     {
       id: "p3",
       prompt:
-        "Name one detail a graph model of a bus network can hide, and one detail it must keep to answer a journey-time query.",
+        "Name one detail a bus-network graph can hide. Name one detail it must keep to answer a journey-time query.",
       hint: "Think about what changes the answer versus what only makes the map look realistic.",
       answer:
         "It can hide building colours, road names and bus liveries. It must keep stops, connections and travel times (or frequencies) because those change the journey time.",
@@ -966,7 +966,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A route planner uses a graph of junctions connected by roads. Name one real-world detail the graph can abstract away and one detail it must keep to answer a fastest-journey query. Explain why each choice is appropriate.",
+        "A route planner uses a graph of junctions connected by roads. Name one real-world detail the graph can abstract away. Name one detail it must keep to answer a fastest-journey query. Explain why each choice is appropriate.",
       modelAnswer:
         "It can hide building colours, road names, speed-camera locations or the shape of every bend because those do not change the fastest travel time. It must keep the junctions, the connecting roads and the travel time or distance along each road, because a change to a connection or its cost can change the fastest route. The abstraction keeps exactly the entities and costs the query depends on.",
       marking: [
@@ -979,7 +979,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       id: "a3",
       kind: "short-answer",
       prompt:
-        "A system must search 2,000,000 sorted records many times per second. Compare a linear scan with a binary search, state their growth classes, and choose one with a justification that uses the input size.",
+        "A system must search 2,000,000 sorted records many times per second. Compare a linear scan with a binary search. State their growth classes. Choose one and justify it using the input size.",
       modelAnswer:
         "A linear scan checks up to 2,000,000 records, so its worst case is O(n); at this input size it is far too slow for many searches per second. A binary search halves the remaining interval each time, so it is O(log n); about 21 comparisons are enough for 2,000,000 sorted records. Choose binary search because the input is sorted and large, and the logarithmic growth keeps each lookup bounded. The linear scan would be reasonable only for a small or unsorted collection where sorting once is not worth it.",
       marking: [
@@ -992,7 +992,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       id: "a4",
       kind: "code",
       prompt:
-        "Complete total_work(n) so it returns the dominant operation count for one O(n) pass followed by a nested O(n²) pass: n + n². Print the result for 3 and 10.",
+        "Complete total_work(n). It returns the dominant operation count for one O(n) pass and a nested O(n²) pass: n + n². Print the result for 3 and 10.",
       modelAnswer:
         "Return n + n * n. For n = 3 the result is 3 + 9 = 12; for n = 10 it is 10 + 100 = 110. The quadratic term dominates as n grows, so the class is O(n²).",
       marking: [
@@ -1025,7 +1025,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A delivery company can test every possible route through 25 stops, or use a heuristic that checks nearby stops first. Explain why the exhaustive approach is impractical, which complexity idea applies, and what the heuristic gives up.",
+        "A delivery company can test every possible route through 25 stops, or use a heuristic that checks nearby stops first. Explain why the exhaustive approach is impractical. Name the complexity idea that applies. Say what the heuristic gives up.",
       whyItTransfers:
         "The lesson uses small loops and searches; the delivery problem is a different algorithmic structure with real stakes. The learner must recognise factorial or exponential growth, not force the problem into O(n²), and state the quality trade-off of a heuristic.",
       answer:

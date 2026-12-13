@@ -302,7 +302,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
     },
     {
       id: "p3",
-      prompt: "Find the equation of the line with gradient 3 that passes through (2, 11).",
+      prompt: "Find the equation of the line through (2, 11) with gradient 3.",
       hint: "Substitute x = 2 and y = 11 into y = 3x + c, then solve for c.",
       answer: "y = 3x + 5",
       feedback: {
@@ -330,7 +330,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A line has equation y = 4x − 8. A learner says its x-intercept is −8. Explain why this is wrong, find the correct x-intercept, and state the y-intercept.",
+        "A line has equation y = 4x − 8. A learner says its x-intercept is −8. Explain why this is wrong. Find the correct x-intercept. State the y-intercept.",
       modelAnswer:
         "The constant −8 is the y-intercept because it is the value of y when x = 0, so the line crosses the vertical axis at (0, −8). The x-intercept is where y = 0, so solve 4x − 8 = 0: 4x = 8 and x = 2. The line crosses the horizontal axis at (2, 0). The learner has read the constant as the wrong intercept; the two intercepts answer different questions and are usually different points.",
       marking: [
@@ -354,7 +354,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A graph shows the straight line y = 2x − 1. State its gradient and y-intercept, find its x-intercept, and explain what the gradient means for every 1-unit increase in x.",
+        "A graph shows the straight line y = 2x − 1. State its gradient and y-intercept. Find its x-intercept. Explain what the gradient means for each 1-unit increase in x.",
       modelAnswer:
         "The equation is in y = mx + c form, so the gradient is 2 and the y-intercept is (0, −1). The x-intercept is where y = 0: 0 = 2x − 1 gives x = 0.5, so it crosses at (0.5, 0). A gradient of 2 means that for every 1 unit increase in x, y increases by 2 units; the line rises twice as fast as it moves right.",
       marking: [
@@ -369,7 +369,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A cyclist's distance from home after t hours is modelled by d = 18t + 5. A second cyclist starts 20 km from home and rides towards home at 12 km per hour, so their distance is d = 20 − 12t. Find when they meet and where, and explain what the gradients mean in the situation.",
+        "A cyclist's distance from home after t hours is modelled by d = 18t + 5. A second cyclist starts 20 km from home and rides towards home at 12 km per hour, so their distance is d = 20 − 12t. Find when and where they meet. Explain what the gradients mean here.",
       whyItTransfers:
         "The learner must interpret two equations as journeys, recognise that one gradient is positive and the other negative, solve for the intersection, and then translate the coordinates back into time and distance. The algebra is the same comparison of two lines, but the signs and the physical meaning require a decision that a sketch alone does not supply.",
       answer:

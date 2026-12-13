@@ -311,7 +311,7 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "A solution may contain carbonate and sulfate. Describe the sequence you would use to test for sulfate, and explain why the order matters.",
+        "A solution may contain carbonate and sulfate. Describe the tests for sulfate. Explain why the order matters.",
       hint:
         "Carbonate also gives a white precipitate with barium ions. Which reagent removes carbonate before the barium test, and what would you observe if sulfate were absent?",
       answer:
@@ -360,7 +360,7 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A white solid is thought to be potassium sulfate. Describe a sequence of tests you would use to identify the metal ion and the anion. For each test, state the observation that would support the identification and one alternative that the test makes less likely.",
+        "A white solid is thought to be potassium sulfate. Describe tests to identify the metal ion and the anion. For each test, state the observation that would support the identification and one alternative that the test makes less likely.",
       modelAnswer:
         "A flame test on a clean nichrome or platinum wire gives a lilac flame, which supports potassium and makes sodium, calcium and copper less likely because their flame colours differ. It does not prove potassium in a mixture: sodium can mask a potassium colour, so a confirmatory test or a clean wire and a known comparison are still needed. Potassium does not give a hydroxide precipitate, so sodium hydroxide adds little for confirming it. To test the anion, dissolve the solid in water and add dilute hydrochloric acid; if no fizz is produced, carbonate is not the main source of a later precipitate. Add barium chloride to the acidic solution. A white precipitate that remains in the acid supports sulfate and makes carbonate less likely, because carbonate would have produced carbon dioxide with the acid and would not leave barium carbonate after acidification. A blank and a known potassium sulfate sample make the comparison stronger.",
       marking: [
@@ -399,7 +399,7 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A learner tests a solution for chloride by adding silver nitrate after hydrochloric acid. Explain why the hydrochloric acid makes the result unreliable, and state the acid that should be used instead.",
+        "A learner tests a solution for chloride by adding silver nitrate after hydrochloric acid. Explain why hydrochloric acid makes the result unreliable. State the acid that should be used instead.",
       modelAnswer:
         "Hydrochloric acid contains chloride ions, so adding it introduces the very ion the learner is trying to detect. Silver nitrate would then produce a white precipitate of silver chloride even if the original solution contained no chloride. Dilute nitric acid should be used instead: it removes carbonate, which could otherwise form a white silver carbonate precipitate, without adding chloride. A fresh sample and a blank are still needed, and the precipitate can be checked by its solubility in ammonia.",
       marking: [
@@ -413,7 +413,7 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Three solutions contain copper(II), iron(III) and aluminium ions respectively. Sodium hydroxide solution is added dropwise to each, then in excess. State the observation for each solution and identify the ion. Explain why the excess sodium hydroxide is needed and why a white precipitate alone is not enough to identify aluminium.",
+        "Three solutions contain copper(II), iron(III) and aluminium ions respectively. Sodium hydroxide solution is added dropwise to each, then in excess. State the observation for each solution and identify the ion. Explain why excess sodium hydroxide is needed. Say why a white precipitate alone cannot show aluminium.",
       modelAnswer:
         "Copper(II) gives a blue gelatinous precipitate of copper(II) hydroxide, Cu(OH)₂, which does not dissolve in excess sodium hydroxide. Iron(III) gives a red-brown gelatinous precipitate of iron(III) hydroxide, Fe(OH)₃, which also does not dissolve in excess. Aluminium gives a white precipitate of aluminium hydroxide, Al(OH)₃, which dissolves in excess sodium hydroxide to give a colourless solution containing the aluminate ion, [Al(OH)₄]⁻. The excess is needed because several metal ions give a white precipitate at first; the amphoteric hydroxides met at this level — aluminium, zinc and lead — redissolve, while calcium and magnesium hydroxides do not. A white precipitate alone could be calcium, magnesium, zinc or lead as well as aluminium, so the excess-alkali result and a confirmatory test are required.",
       marking: [
@@ -427,7 +427,7 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "A water sample may contain lead at a very low level. Explain how atomic absorption spectroscopy could be used to measure the lead content, why calibration standards and a blank are needed, and why this is stronger evidence than a flame test.",
+        "A water sample may contain lead at a very low level. Explain how atomic absorption spectroscopy measures lead. Say why standards and a blank are needed. Explain why this beats a flame test.",
       modelAnswer:
         "Atomic absorption spectroscopy vaporises the sample and passes light from a lead hollow-cathode lamp through the vapour. Lead atoms absorb light at a characteristic wavelength, and the absorbance increases with the number of lead atoms in the light path. The instrument is calibrated with solutions of known lead concentration, including a blank of the same acid or matrix with no added lead. A calibration graph of absorbance against concentration lets the sample's absorbance be converted into a concentration. The blank corrects for the solvent and reagents; the standards check that the response is linear over the working range. A flame test is only qualitative and can be masked by other metals; AAS gives a calibrated measurement of concentration and can detect much lower levels.",
       marking: [

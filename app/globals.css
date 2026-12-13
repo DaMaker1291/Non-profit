@@ -4665,6 +4665,18 @@ h1 { overflow-wrap: break-word; }
 .audio-marked-inline { margin: 0 0 8px; }
 .audio-marked-title { margin: 0; font-weight: 700; }
 .audio-finish { display: inline-flex; margin: 10px 0 2px; min-height: 44px; }
+
+/* ── ONE CHECK QUESTION AT A TIME ──────────────────────────────────────────
+   Four prompts on one phone screen let a learner read the next question while
+   answering this one, and made the check a 4,000 px wall. Inactive rows stay
+   mounted (so a typed answer survives Back) and `hidden` keeps them out of the
+   layout, the tab order and the accessibility tree. */
+.assessment-progress { margin: 12px 0 0; }
+.assessment-step-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line);
+}
 .audio-hint { margin: 2px 0 0; }
 
 .audio-intro-note { margin: 10px 0 14px; }
@@ -4703,4 +4715,52 @@ h1 { overflow-wrap: break-word; }
 
 @media (prefers-reduced-motion: reduce) {
   .audio-progress > span { transition: none; }
+}
+
+/* ── THE REFERENCE SECTIONS, FOLDED ON THE LESSON PAGE ─────────────────────
+   The page that carries the whole teaching also carried five reference blocks
+   at full length below it: 3,700 px of material a learner reaches only after
+   the lesson. Each keeps its heading on the screen, states what it holds and
+   how many, and opens on one tap; the sections the lesson must be read in
+   order (prior knowledge, wrong moves, guided practice, the check) stay open. */
+.lesson-reference > .lesson-reference-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.lesson-reference > .lesson-reference-summary::-webkit-details-marker { display: none; }
+.lesson-reference > .lesson-reference-summary::after {
+  content: "Open";
+  margin-inline-start: auto;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 650;
+  color: var(--ui-strong);
+}
+.lesson-reference[open] > .lesson-reference-summary::after { content: "Close"; }
+.lesson-reference[open] > .lesson-reference-summary { margin-bottom: 10px; }
+.lesson-reference > .lesson-reference-summary:focus-visible {
+  outline: 2px solid var(--ui-strong);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── PHONE READING DENSITY ─────────────────────────────────────────────────
+   1.75 line height on 17 px copy is a desk setting. On a phone it turns a
+   700-word idea into 1.4 screens of air and pushes the check further down. At
+   1.62 the lines still separate, and the paragraph gap drops with them. */
+@media (max-width: 640px) {
+  .lesson-text { line-height: 1.62; }
+  .lesson-lead { line-height: 1.45; }
+  .lesson-text + .lesson-text { margin-top: 10px; }
 }

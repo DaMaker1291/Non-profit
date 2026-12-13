@@ -562,7 +562,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
     {
       id: "a7",
       kind: "constructed-response",
-      prompt: "Work out 3 − (−6) and explain why the answer is larger than 3. Check your answer by adding.",
+      prompt: "Work out 3 − (−6). Explain why the answer is larger than 3. Check by adding.",
       modelAnswer:
         "3 − (−6) = 3 + 6 = 9. Subtracting a move of six to the left removes that leftward move, which is the same as moving six to the right. The answer is larger than 3 because the starting point moves in the positive direction. The check is 9 + (−6) = 3, which returns the number we started with.",
       marking: [

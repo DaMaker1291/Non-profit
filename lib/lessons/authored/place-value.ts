@@ -274,7 +274,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "In 452, the 5 is moved one place to the left. State its new value and explain why the value changed by that factor.",
+        "In 452, the 5 is moved one place to the left. State its new value. Explain why the value changed by that factor.",
       modelAnswer:
         "It becomes 500 rather than 50. The 5 moves from the tens column to the hundreds column. Each column is ten times the column on its right, so the same digit in the next column left is worth ten times as much: five tens becomes five hundreds.",
       marking: [
@@ -302,7 +302,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A till displays 1,050 and a receipt prints 1,500. A customer says the receipt must be wrong because both numbers have four digits and the same first two digits. Use place value to explain which is larger and why the digits alone do not settle it.",
+        "A till displays 1,050 and a receipt prints 1,500. A customer says the receipt must be wrong because both numbers have four digits and the same first two digits. Use place value to say which is larger. Explain why the digits alone do not settle it.",
       whyItTransfers:
         "The setting is a receipt rather than a worksheet and the two numbers differ in a column that is easy to skip. The learner has to apply the column rule to a real comparison instead of a written exercise.",
       answer:

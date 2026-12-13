@@ -208,7 +208,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
     {
       id: "p3",
       prompt:
-        "A book rests on a table. Name the third-law pair to the book's weight and say which body each force acts on.",
+        "A book rests on a table. Name the pair to the book's weight. Say which body each force acts on.",
       hint: "The pair is not the normal reaction on the book; think about what the book pulls on.",
       answer:
         "The book pulls the Earth upwards with a force equal to its weight; the Earth pulls the book downwards. The pair acts on the Earth and the book, respectively.",
@@ -237,7 +237,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Calculate the weight of an 8 kg mass on Earth, where g = 9.8 N/kg. Give the unit.",
+        "Calculate the weight of 8 kg on Earth. Use g = 9.8 N/kg. Give the unit.",
       modelAnswer: "78.4 N",
       marking: [
         "Uses W = mg.",
@@ -249,7 +249,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A swimmer pushes the water backwards. Name the Newton's third-law pair to that push, state which body each force acts on, and explain why the pair does not cancel on the swimmer.",
+        "A swimmer pushes the water backwards. Name the Newton's third-law pair to that push. State which body each force acts on.\nExplain why the pair does not cancel on the swimmer.",
       modelAnswer:
         "The swimmer pushes the water backwards; the water pushes the swimmer forwards with an equal and opposite force. The swimmer's push acts on the water and the water's push acts on the swimmer. The pair does not cancel because the two forces act on different bodies; only forces on the swimmer can be combined into a resultant on the swimmer.",
       marking: [
@@ -262,7 +262,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain the difference between mass and weight, and explain why the forces in a Newton's third-law pair do not cancel.",
+        "Explain how mass and weight differ. Explain why a third-law pair does not cancel.",
       modelAnswer:
         "Mass is the amount of matter in an object, measured in kilograms, and it does not change with location. Weight is the gravitational force on that mass, measured in newtons, and it depends on the gravitational field strength. A third-law pair consists of equal and opposite forces acting on two different bodies, so they cannot be added to find a resultant on one body and do not cancel.",
       marking: [
@@ -276,7 +276,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A rocket burns fuel and pushes gas downwards. Explain, using all three laws, why the rocket accelerates upwards even though the gas and the rocket exert equal and opposite forces on each other. Include what happens to the acceleration as the rocket's mass falls.",
+        "A rocket burns fuel and pushes gas downwards. Explain, using all three laws, why the rocket accelerates up. The gas and rocket exert equal and opposite forces. Include what happens to the acceleration as the rocket's mass falls.",
       whyItTransfers:
         "The lesson applies the laws to a car and a book. The rocket combines a third-law pair with a changing mass, so the learner must separate the forces on the rocket from the pair and reason about F = ma with m decreasing.",
       answer:
@@ -565,7 +565,7 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
       id: "a4",
       kind: "short-answer",
       prompt:
-        "A 0.10 kg trolley moving at 2.0 m/s collides with a stationary 0.30 kg trolley. After the collision the 0.10 kg trolley moves at −0.40 m/s. Calculate the velocity of the 0.30 kg trolley after the collision, giving its direction.",
+        "A 0.10 kg trolley moving at 2.0 m/s collides with a stationary 0.30 kg trolley. After the collision the 0.10 kg trolley moves at −0.40 m/s. Calculate the 0.30 kg trolley's velocity after the collision. Give its direction.",
       modelAnswer: "+0.80 m/s, in the original direction of the 0.10 kg trolley",
       marking: [
         "Writes the total momentum before as 0.10 × 2.0 = 0.20 kg m/s.",
@@ -578,7 +578,7 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain conservation of momentum in a collision and use the impulse relationship to explain why a crumple zone reduces the force on passengers.",
+        "Explain momentum conservation in a collision. Use the impulse relationship.\nExplain why a crumple zone cuts the force on passengers.",
       modelAnswer:
         "In a closed system with no external resultant force, the total momentum before a collision equals the total after. The passengers must change momentum from their initial value to rest, so Δp is fixed. The crumple zone extends the collision time, and since F = Δp/Δt, a longer time produces a smaller average force and reduces injury.",
       marking: [
@@ -592,7 +592,7 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A 0.02 kg bullet is fired at 400 m/s from a 4 kg rifle. Find the rifle's recoil velocity and explain why the rifle's speed is much smaller than the bullet's. State any assumption.",
+        "A 0.02 kg bullet is fired at 400 m/s from a 4 kg rifle. Find the rifle's recoil velocity. Explain why the rifle moves much slower than the bullet. State any assumption.",
       whyItTransfers:
         "The lesson conserves momentum in a join-together collision. The rifle is an explosion with objects moving apart, so the learner must use opposite signs and interpret the mass difference.",
       answer:
@@ -855,7 +855,7 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate the work done in lifting a 5 kg mass by 2.0 m, taking g = 9.8 N/kg. Give the unit.",
+        "Calculate the work done lifting 5 kg by 2.0 m. Use g = 9.8 N/kg. Give the unit.",
       modelAnswer: "98 J",
       marking: [
         "Calculates the weight as 5 × 9.8 = 49 N.",
@@ -891,7 +891,7 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why carrying a box horizontally does no work against gravity, and why a machine's efficiency cannot be greater than 1.",
+        "Explain why carrying a box level does no work against gravity. Explain why efficiency cannot exceed 1.",
       modelAnswer:
         "The weight acts vertically while the displacement is horizontal, so the force has no component along the displacement and the work against gravity is zero. Efficiency is useful output divided by total input. Energy is conserved, so the useful output cannot exceed the total input; any difference is transferred to the surroundings, and an efficiency above 1 would mean energy was created.",
       marking: [
@@ -905,7 +905,7 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A pump lifts 30 kg of water through a height of 5 m every 10 s. Calculate the work done per second and the pump's useful power, then find its efficiency if it draws 200 W. State an assumption.",
+        "A pump lifts 30 kg of water through a height of 5 m every 10 s. Calculate the work done each second and the pump's useful power. Find the efficiency if it draws 200 W. State an assumption.",
       whyItTransfers:
         "The lesson calculates work and power for a single lift. The pump repeats the lift continuously, so the learner must combine mgh with a rate and then compare useful power with input power.",
       answer:

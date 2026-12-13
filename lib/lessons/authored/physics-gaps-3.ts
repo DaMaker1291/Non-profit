@@ -249,7 +249,7 @@ export const PHYSICS_EM_INDUCTION = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why a changing magnetic flux induces a voltage, why a transformer does not work with direct current, and why a step-up transformer does not increase power.",
+        "Explain why a changing magnetic flux induces a voltage. Explain why a transformer fails on direct current.\nExplain why a step-up transformer does not add power.",
       modelAnswer:
         "A changing flux through a coil induces a voltage; a steady flux does not. A transformer relies on alternating current to create a changing flux in the core, so direct current produces no induced secondary voltage. In an ideal transformer, power is conserved, so a step-up in voltage is accompanied by a step-down in current and the power remains the same.",
       marking: [
@@ -263,7 +263,7 @@ export const PHYSICS_EM_INDUCTION = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A power station generates at 25 kV and a transformer steps this up to 400 kV for transmission. The transmission line carries 500 A at 400 kV. Find the power transmitted, the current at 25 kV before the transformer, and explain why high-voltage transmission reduces heating losses. State an assumption.",
+        "A power station generates at 25 kV and a transformer steps this up to 400 kV for transmission. The transmission line carries 500 A at 400 kV. Find the power transmitted. Find the current at 25 kV before the transformer.\nExplain why high voltage reduces heating losses. State an assumption.",
       whyItTransfers:
         "The lesson uses a two-coil transformer. The grid example chains a step-up transformer with transmission losses, so the learner must conserve power and connect a lower current to lower heating.",
       answer:
@@ -528,7 +528,7 @@ export const PHYSICS_THERMAL_PHYSICS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate the energy needed to heat 3 kg of water from 18 °C to 28 °C. Take c = 4,200 J/kg°C.",
+        "Calculate the energy needed to heat 3 kg of water. It is heated from 18 °C to 28 °C. Take c = 4,200 J/kg°C.",
       modelAnswer: "126,000 J",
       marking: [
         "Finds the temperature change as 28 − 18 = 10 °C, not 28 °C.",
@@ -540,7 +540,7 @@ export const PHYSICS_THERMAL_PHYSICS = defineGapLesson({
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Calculate the energy needed to melt 0.25 kg of ice at 0 °C. The specific latent heat of fusion is 334,000 J/kg.",
+        "Calculate the energy needed to melt 0.25 kg of ice. The ice is at 0 °C. The specific latent heat of fusion is 334,000 J/kg.",
       modelAnswer: "83,500 J",
       marking: [
         "Chooses E = mL because the temperature is constant during melting.",
@@ -552,7 +552,7 @@ export const PHYSICS_THERMAL_PHYSICS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain the difference between specific heat capacity and specific latent heat, and explain why the temperature stays constant during a state change.",
+        "Explain how specific heat capacity and specific latent heat differ. Explain why temperature stays constant during a state change.",
       modelAnswer:
         "Specific heat capacity is the energy needed to raise the temperature of one kilogram of a substance by one degree Celsius. Specific latent heat is the energy needed to change the state of one kilogram of a substance without changing its temperature. During a state change, the energy overcomes the forces between particles rather than increasing their average kinetic energy, so the temperature remains constant.",
       marking: [
@@ -866,7 +866,7 @@ export const PHYSICS_PRESSURE_FLUIDS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why a stiletto heel can dent a floor while a flat shoe does not, and why the pressure at the bottom of a dam depends on depth rather than on the total volume of water.",
+        "Explain why a stiletto heel dents the floor. A flat shoe does not dent it. Explain why dam pressure depends on depth, not on total volume.",
       modelAnswer:
         "The heel and the flat shoe may exert the same force, but the heel has a much smaller contact area, so P = F/A is much larger. In a static fluid, the pressure at a depth comes from the weight of the column above that point; it depends on density, g and depth, not on the total volume or the shape of the container. A narrow tube and a wide tank at the same depth have the same pressure at the bottom.",
       marking: [
@@ -892,7 +892,7 @@ export const PHYSICS_PRESSURE_FLUIDS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A hydraulic car lift has an input piston of area 0.002 m² and an output piston of area 0.08 m². A force of 150 N is applied to the input. Find the output force and the distance the output piston moves if the input piston moves 0.4 m. State an assumption.",
+        "A hydraulic car lift has an input piston of area 0.002 m² and an output piston of area 0.08 m². A force of 150 N is applied to the input. Find the output force. Find the distance the output piston moves.\nThe input piston moves 0.4 m. State an assumption.",
       whyItTransfers:
         "The lesson applies equal pressure in a simple hydraulic system. The car lift adds a distance calculation, so the learner must connect force multiplication to the conservation of work and see that the larger force moves a shorter distance.",
       answer:

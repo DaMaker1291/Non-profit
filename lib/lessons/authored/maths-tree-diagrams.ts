@@ -503,7 +503,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A bag contains 5 red and 3 blue counters. Two counters are drawn without replacement. Draw or describe the tree, find P(red then red), and find P(at least one red). Explain why the second denominator is not 8.",
+        "A bag contains 5 red and 3 blue counters. Two counters are drawn without replacement. Draw or describe the tree. Find P(red then red) and P(at least one red). Explain why the second denominator is not 8.",
       modelAnswer:
         "The first draw is from 8 counters: P(red) = 5/8 and P(blue) = 3/8. After a red, 4 red and 3 blue remain, so the second draw is from 7: P(red) = 4/7 and P(blue) = 3/7. After a blue, 5 red and 2 blue remain, so P(red) = 5/7 and P(blue) = 2/7. The red-red path is 5/8 × 4/7 = 20/56 = 5/14. The only path with no red is blue-blue, 3/8 × 2/7 = 6/56 = 3/28, so P(at least one red) = 1 − 3/28 = 25/28. The second denominator is 7 because the first counter is not put back: the sample space has one fewer counter, and the counts of the remaining colours depend on which colour was removed.",
       marking: [
@@ -533,7 +533,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Explain the difference between an independent tree and a dependent tree. Use one example of each and state what changes on the second branches.",
+        "Explain the difference between an independent and a dependent tree. Use one example of each. State what changes on the second branches.",
       modelAnswer:
         "In an independent tree, the second-stage branches are identical after every first result because the first event does not change the second event's sample space. Two spins of the same spinner are independent: each spin still has P(red) = 1/3 and P(blue) = 2/3, so P(red then red) = 1/9. In a dependent tree, the second branches differ because the first event removes something. Drawing two counters from a bag of 5 red and 3 blue without replacement is dependent: after a red, 4 red and 3 blue remain out of 7, while after a blue, 5 red and 2 blue remain out of 7. The second denominator and the colour counts change. Independence can be checked by testing whether P(A and B) = P(A) × P(B).",
       marking: [
@@ -565,7 +565,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "Two fair dice are rolled. Draw a tree for the first die and the second die, find P(at least one six), and find P(exactly one six). Explain why the two answers are different and why the complement is useful for the first.",
+        "Two fair dice are rolled. Draw a tree for both dice. Find P(at least one six) and P(exactly one six). Explain why the two answers differ. Say why the complement is useful for the first.",
       whyItTransfers:
         "The learner must apply the same multiplication and addition rules to a six-branch tree, distinguish 'at least one' from 'exactly one', and choose the complement rather than listing eleven successful ordered pairs. The final explanation tests whether the learner understands the event structure rather than only the arithmetic.",
       answer:

@@ -253,7 +253,7 @@ export const BIOLOGY_RESPIRATION: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "A sealed flask of yeast and glucose is left for a day. Explain why the amount of ethanol stops increasing once the yeast has used up all the oxygen and the glucose is also exhausted.",
+        "A sealed flask of yeast and glucose is left for a day. Oxygen and glucose are both used up. Explain why the ethanol stops increasing.",
       hint:
         "Fermentation needs a substrate. What happens to the glucose, and what happens to the pathway when there is no glucose left?",
       answer:
@@ -287,7 +287,7 @@ export const BIOLOGY_RESPIRATION: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why a muscle cell can keep releasing energy during a short sprint even though its oxygen supply is limited. Your answer should name the pathway, its product, and why the process cannot continue indefinitely.",
+        "A short sprint limits the muscle's oxygen supply. Explain how the cell still releases energy. Your answer should name the pathway, its product, and why the process cannot continue indefinitely.",
       modelAnswer:
         "The muscle cell uses anaerobic respiration, converting glucose to lactic acid without oxygen. This releases a small amount of energy quickly, which allows the muscle to keep contracting for a short time. It cannot continue indefinitely because the breakdown is incomplete, the lactic acid accumulates and lowers the cell's conditions, and the lactic acid must eventually be processed using oxygen. The oxygen debt is repaid after the sprint.",
       marking: [
@@ -331,7 +331,7 @@ export const BIOLOGY_RESPIRATION: AuthoredLesson = {
       id: "a4",
       kind: "short-answer",
       prompt:
-        "Name the product of anaerobic respiration in yeast that is responsible for the smell of a fermented culture.",
+        "A fermented yeast culture smells. Name the anaerobic product responsible.",
       modelAnswer: "ethanol",
       marking: [
         "Names ethanol, not lactic acid.",
@@ -343,7 +343,7 @@ export const BIOLOGY_RESPIRATION: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "A pupil says that a plant only respires at night and that breathing and respiration are the same process. Explain what is wrong with both statements, and explain why every living cell respires continuously.",
+        "A pupil says that a plant only respires at night and that breathing and respiration are the same process. Explain what is wrong with both statements. Say why every living cell respires continuously.",
       modelAnswer:
         "Breathing is the mechanical movement of air into and out of the lungs or other gas-exchange surfaces. Respiration is the chemical release of energy from glucose inside cells. They are different processes, and a plant does not have lungs or breathe in the animal sense. A plant respires all the time, day and night, because its cells need a continuous supply of energy for processes such as active transport, growth and repair. Photosynthesis produces glucose in the light, but respiration continues in the dark using stored glucose. Respiration is not the same as gas exchange, and it does not stop when photosynthesis stops.",
       marking: [
@@ -359,7 +359,7 @@ export const BIOLOGY_RESPIRATION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A patient has a condition that damages the cristae of the mitochondria in muscle cells. Predict how this will affect the patient's ability to sustain exercise, and explain your prediction using the link between structure and function.",
+        "A patient has a condition that damages the cristae of the mitochondria in muscle cells. Predict how this affects the ability to sustain exercise. Explain your prediction. Use the link between structure and function.",
       whyItTransfers:
         "The lesson explains mitochondrial folding in a healthy cell. Here the same structure is damaged, so the learner must reason from the lost surface area to a reduced capacity for aerobic respiration, rather than recall the normal function by name.",
       answer:

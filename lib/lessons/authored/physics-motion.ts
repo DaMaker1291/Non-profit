@@ -251,7 +251,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
     {
       id: "g1",
       prompt:
-        "A distance–time graph shows a cyclist moving 6 m in the first 2 s, stopping for 3 s, then moving 9 m in the next 3 s. Calculate the speed in each stage and the average speed over the whole 8 s.",
+        "A distance–time graph shows a cyclist moving 6 m in the first 2 s, stopping for 3 s, then moving 9 m in the next 3 s. Calculate each stage's speed.\nThen find the average speed over the whole 8 s.",
       hint:
         "Find the gradient of each straight section separately. For the average, add the distances first and divide by the total time, including the stop.",
       answer:
@@ -300,7 +300,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A velocity–time graph shows a train moving at 12 m/s for 4 s, then decelerating uniformly to rest in 6 s. Describe what the gradient and the area represent in each stage, and calculate the total displacement. Explain why the deceleration does not make the displacement negative.",
+        "A velocity–time graph shows a train moving at 12 m/s for 4 s, then decelerating uniformly to rest in 6 s. Describe what the gradient and area represent in each stage.\nCalculate the total displacement. Explain why the deceleration does not make it negative.",
       modelAnswer:
         "In the first stage the gradient is zero, so the acceleration is zero, and the area is a rectangle of 12 m/s × 4 s = 48 m. In the second stage the gradient is negative, so the train decelerates, and the area is a triangle of one half × 6 s × 12 m/s = 36 m. The total displacement is 84 m. The deceleration is negative because the velocity is falling, but the velocity itself stays positive, so the train keeps moving forward and both areas add rather than cancel.",
       marking: [
@@ -327,7 +327,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "A runner completes one lap of a 400 m track and returns to the starting point in 80 s. Explain why the average speed is 5 m/s but the average velocity is zero.",
+        "A runner completes one lap of a 400 m track and returns to the starting point in 80 s. Explain why average speed is 5 m/s but average velocity is zero.",
       modelAnswer:
         "The distance travelled is 400 m, so the average speed is 400 m divided by 80 s, which is 5 m/s. The displacement is zero because the runner returns to the starting point, so the average velocity is zero divided by 80 s, which is zero.",
       marking: [
@@ -339,7 +339,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
       id: "a4",
       kind: "structured",
       prompt:
-        "A cyclist's velocity–time graph is the straight line y = 2x + 4, where y is velocity in m/s and x is time in seconds. Give the line on the grid, then read the velocity at 3 s from the line you have drawn.",
+        "A cyclist's velocity–time graph is the straight line y = 2x + 4, where y is velocity in m/s and x is time in seconds. Give the line on the grid.\nRead the velocity at 3 s from your line.",
       modelAnswer:
         "The line y = 2x + 4 passes through (0, 4) and (6, 16), so those two points define it. At x = 3 the line gives y = 2 × 3 + 4 = 10, so the velocity is 10 m/s. The read-off is marked against the learner's own line, so a consistent follow-through keeps its mark even when the drawn line is slightly off.",
       marking: [
@@ -382,7 +382,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
       id: "a5",
       kind: "short-answer",
       prompt:
-        "A velocity–time graph shows +6 m/s for 2 s, then −4 m/s for 3 s. Calculate the displacement over the whole 5 s and the total distance travelled. State the unit for each.",
+        "A velocity–time graph shows +6 m/s for 2 s, then −4 m/s for 3 s. Calculate the displacement and the total distance over 5 s.\nState the unit for each.",
       modelAnswer: "Displacement = 0 m; distance = 24 m",
       marking: [
         "Calculates the positive area as 6 × 2 = 12 m and the negative area as −4 × 3 = −12 m.",
@@ -395,7 +395,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "A distance–time graph is flat at 40 m for 5 s. A velocity–time graph is flat at 6 m/s for 5 s. Explain what each flat line means and whether the object is moving in each case.",
+        "A distance–time graph is flat at 40 m for 5 s. A velocity–time graph is flat at 6 m/s for 5 s. Explain what each flat line means, and whether the object moves.",
       modelAnswer:
         "The flat distance–time line at 40 m means the object's position is not changing, so it is stationary 40 m from the origin. The flat velocity–time line at 6 m/s means the velocity is constant at 6 m/s, so the object is moving steadily and its displacement increases by 30 m over the 5 s. A flat line means the vertical quantity is not changing, not that the object is absent.",
       marking: [
@@ -410,7 +410,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A ball is thrown vertically upwards and caught at the same height. Its velocity–time graph is a straight line with a negative gradient throughout. Explain what the gradient represents, why the line crosses the time axis, and why the displacement over the whole flight is zero.",
+        "A ball is thrown vertically upwards and caught at the same height. Its velocity–time graph is a straight line with a negative gradient throughout. State what the gradient represents.\nSay why the line crosses the time axis. Explain why the whole flight has zero displacement.",
       whyItTransfers:
         "The lesson used horizontal journeys and a braking cyclist. Here the same velocity–time reading is applied to vertical motion, where the sign of the velocity changes while the acceleration stays constant, so the learner must follow the direction as well as the size.",
       answer:

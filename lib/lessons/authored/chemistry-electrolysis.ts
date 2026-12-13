@@ -300,7 +300,7 @@ export const CHEMISTRY_ELECTROLYSIS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Molten sodium chloride is electrolysed with inert electrodes. Name the product at each electrode, write both half-equations and write the overall equation.",
+        "Molten sodium chloride is electrolysed with inert electrodes. Name the product at each electrode. Write both half-equations, then the overall equation.",
       hint:
         "The ions are Na⁺ and Cl⁻. The cathode is negative and reduces cations; the anode is positive and oxidises anions. Remember that chlorine is Cl₂, so two chloride ions are needed.",
       answer:
@@ -315,7 +315,7 @@ export const CHEMISTRY_ELECTROLYSIS: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Concentrated brine and dilute sodium chloride solution are both electrolysed. Explain why concentrated brine gives chlorine at the anode while dilute sodium chloride gives oxygen.",
+        "Concentrated brine and dilute sodium chloride solution are both electrolysed. Explain why strong brine gives chlorine, but dilute brine gives oxygen.",
       hint:
         "Both solutions contain Cl⁻ and OH⁻ at the anode. Which ion is present in sufficient concentration to be discharged in each case?",
       answer:
@@ -330,7 +330,7 @@ export const CHEMISTRY_ELECTROLYSIS: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A current of 0.50 A flows through a copper(II) sulfate solution for 10 minutes. Calculate the charge passed. Explain how the amount of copper deposited would change if the current were doubled while the time stayed the same.",
+        "A current of 0.50 A flows through a copper(II) sulfate solution for 10 minutes. Calculate the charge passed. Explain how the copper deposited changes if the current doubles, time fixed.",
       hint:
         "Convert minutes to seconds before multiplying. Charge = current × time. Doubling the current doubles the charge, so what happens to the number of electrons and the number of copper ions reduced?",
       answer:
@@ -348,7 +348,7 @@ export const CHEMISTRY_ELECTROLYSIS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Aluminium is extracted from aluminium oxide by electrolysis. Explain why the oxide is dissolved in molten cryolite rather than electrolysed as a pure melt, why the cathode reaction produces aluminium, and why the carbon anodes are gradually used up.",
+        "Aluminium is extracted from aluminium oxide by electrolysis. Explain why the oxide is dissolved in molten cryolite, not melted alone. Say why the cathode gives aluminium and the carbon anodes wear away.",
       modelAnswer:
         "Pure aluminium oxide has a very high melting point, so dissolving it in molten cryolite lowers the operating temperature and reduces the energy needed. The melt contains Al³⁺ and O²⁻ ions. At the negative cathode, Al³⁺ + 3e⁻ → Al, so aluminium is reduced and collects as molten metal. At the positive anode, 2O²⁻ → O₂ + 4e⁻, so oxygen is oxidised. The oxygen reacts with the hot carbon anode to form carbon dioxide, so the anode is consumed and must be replaced periodically. The overall extraction is 2Al₂O₃ → 4Al + 3O₂, with the carbon reacting with the oxygen.",
       marking: [
@@ -388,7 +388,7 @@ export const CHEMISTRY_ELECTROLYSIS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Concentrated brine is electrolysed in a membrane cell. Name the product at each electrode and the substance left in solution, and explain why the membrane is needed. Include one half-equation.",
+        "Concentrated brine is electrolysed in a membrane cell. Name the product at each electrode and what stays in solution. Explain why the membrane is needed. Include one half-equation.",
       modelAnswer:
         "At the cathode, water is reduced instead of Na⁺ because sodium is very reactive: 2H₂O + 2e⁻ → H₂ + 2OH⁻, so hydrogen forms. At the anode, concentrated chloride ions are oxidised: 2Cl⁻ → Cl₂ + 2e⁻, so chlorine forms. Sodium hydroxide remains in solution. The membrane separates the anode and cathode compartments so that chlorine does not mix with hydrogen or react with sodium hydroxide; mixing would reduce the yield and could form unwanted products. The three products are collected separately.",
       marking: [
@@ -405,7 +405,7 @@ export const CHEMISTRY_ELECTROLYSIS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A company wants to extract aluminium from aluminium oxide and also to purify copper for electrical wiring. Explain why aluminium is extracted from a molten electrolyte containing cryolite, while copper is purified from an aqueous copper sulfate electrolyte with copper electrodes. Include the electrode reactions and one reason the two processes cannot simply swap electrolytes.",
+        "A company wants to extract aluminium from aluminium oxide and also to purify copper for electrical wiring. Explain why aluminium needs a molten cryolite electrolyte. Explain why copper is purified in copper sulfate solution. Include the electrode reactions and one reason the two processes cannot simply swap electrolytes.",
       whyItTransfers:
         "The lesson teaches molten and aqueous cells separately. A real extraction plant asks the learner to choose between them for two metals with different reactivity, and to justify the choice from the ions present rather than from a memorised product list. Aluminium cannot be deposited from aqueous solution because water would be reduced first; copper can be purified in water because Cu²⁺ is less reactive than hydrogen.",
       answer:

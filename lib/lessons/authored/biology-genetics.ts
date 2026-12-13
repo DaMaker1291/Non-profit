@@ -323,7 +323,7 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "In pea plants, P gives purple flowers and p gives white flowers. A plant has the genotype Pp. State its phenotype, whether it is homozygous or heterozygous, and the alleles it can pass to its gametes.",
+        "In pea plants, P gives purple flowers and p gives white flowers. A plant has the genotype Pp. State its phenotype and whether it is homozygous or heterozygous. List the alleles its gametes can carry.",
       hint:
         "Which allele is expressed when both are present? A gamete carries one allele, not the pair.",
       answer:
@@ -372,7 +372,7 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Two heterozygous purple-flowered pea plants are crossed. Explain how a white-flowered offspring can occur, and explain why the probability of a white offspring is one quarter rather than a guarantee that one in every four offspring will be white.",
+        "Two heterozygous purple-flowered pea plants are crossed. Explain how a white-flowered offspring can occur. Explain why the probability is one quarter, not a guarantee.",
       modelAnswer:
         "Both parents are Pp, so each produces P and p gametes in equal proportion. The four possible combinations are PP, Pp, Pp and pp, and only pp produces white flowers. That gives a probability of one quarter for a white offspring. The probability is a statement about each independent fertilisation, not a rule that fixes the result of a family of four; a small family can contain no white offspring or more than one, and the expected ratio becomes apparent over many crosses.",
       marking: [
@@ -426,7 +426,7 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A pedigree shows two unaffected parents who have one child with a recessive condition. Explain the parents' genotypes, the probability that their next child will be affected, and why the fact that their first three children are unaffected does not change that probability.",
+        "A pedigree shows two unaffected parents who have one child with a recessive condition. Explain the parents' genotypes and the probability for the next child. Explain why three unaffected children do not change it.",
       modelAnswer:
         "Because the condition is recessive, the affected child must be homozygous recessive, receiving one recessive allele from each parent. Both parents are unaffected, so each must carry one recessive allele and one dominant allele: they are heterozygous carriers. The probability that the next child inherits the recessive allele from both parents is one quarter, or 0.25. The first three children are separate fertilisations, so their outcomes do not change the probability for the next child; the expected one-in-four proportion applies over many independent pregnancies, not as a fixed pattern in one family.",
       marking: [
@@ -454,7 +454,7 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "Explain how meiosis produces haploid gametes from a diploid parent that is heterozygous (Pp), and why this halving is necessary for a monohybrid cross to give a 3 : 1 ratio after fertilisation.",
+        "Explain how meiosis makes haploid gametes from a diploid parent (Pp). Explain why halving is needed for a 3 : 1 ratio.",
       modelAnswer:
         "The parent is diploid, so its cells have two homologous chromosomes carrying P and p. After DNA replication, meiosis I separates the homologous chromosomes into different cells, and meiosis II separates the sister chromatids. The four gametes are haploid, each carrying one allele: two carry P and two carry p. If gametes carried the diploid pair, fertilisation would double the chromosome number in each generation. Because each gamete carries one allele, two heterozygous parents can produce PP, Pp and pp offspring; the pp combination occurs in one quarter of fertilisations, giving the expected 3 : 1 phenotype ratio over many offspring.",
       marking: [
@@ -470,7 +470,7 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A cattle breeder has a black bull that may be homozygous (BB) or heterozygous (Bb) for a recessive red coat allele. Explain how a test cross could help determine the bull's genotype, what results would support each possibility, and why the breeder should not decide from a single calf.",
+        "A cattle breeder has a black bull that may be homozygous (BB) or heterozygous (Bb) for a recessive red coat allele. Explain how a test cross could show the bull's genotype. Describe the results for each genotype. Say why one calf is not enough.",
       whyItTransfers:
         "The lesson uses pea plants and a rabbit cross to teach gametes and test crosses. The bull is a different organism and a real breeding decision, so the learner must apply the same logic to an unknown dominant phenotype, choose a homozygous recessive partner, interpret the offspring ratio, and recognise the limits of a small sample.",
       answer:

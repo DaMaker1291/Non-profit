@@ -365,7 +365,7 @@ export const MATHS_TRIG_RATIOS: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A right triangle has an opposite side of 5 cm and a hypotenuse of 13 cm. Find the acute angle θ for which the 5 cm side is opposite.",
+        "A right triangle has an opposite side of 5 cm and a hypotenuse of 13 cm. Find the acute angle θ opposite the 5 cm side.",
       hint:
         "Opposite and hypotenuse form the SOH pair. Use sin θ = 5/13, then the inverse sine.",
       answer: "θ = sin⁻¹(5/13) ≈ 22.62°",
@@ -403,7 +403,7 @@ export const MATHS_TRIG_RATIOS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner writes tan 35° = x/12 and then concludes x = tan 35°/12 ≈ 0.058. Explain the rearrangement error, give the correct value of x, and state one check that would have caught the mistake.",
+        "A learner writes tan 35° = x/12 and then concludes x = tan 35°/12 ≈ 0.058. Explain the rearrangement error. Give the correct value of x. State one check that would have caught it.",
       modelAnswer:
         "The learner divided by 12 when the equation has x divided by 12. Multiplying both sides by 12 gives x = 12 tan 35° ≈ 8.40, not tan 35°/12. A check would notice that the opposite side should be comparable to the adjacent side: tan 35° is about 0.7, so x should be about 12 × 0.7 = 8.4, not 0.058. The units and the size of the triangle make 0.058 cm implausible.",
       marking: [

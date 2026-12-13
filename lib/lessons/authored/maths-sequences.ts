@@ -246,7 +246,7 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
   guidedPractice: [
     {
       id: "p1",
-      prompt: "Find the nth term of 6, 10, 14, 18, and use it to find the 20th term.",
+      prompt: "Find the nth term of 6, 10, 14, 18. Use it to find the 20th term.",
       hint:
         "The common difference is 4, so start with 4n. Compare 4n at n = 1 with the first term, then adjust.",
       answer: "4n + 2; the 20th term is 4 × 20 + 2 = 82",
@@ -273,7 +273,7 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "Find the nth term of 10, 16, 22, 28, and use it to find the 50th term.",
+        "Find the nth term of 10, 16, 22, 28. Use it to find the 50th term.",
       hint:
         "The common difference is 6, so start with 6n. Compare 6n at n = 1 with the first term, then adjust.",
       answer:
@@ -329,7 +329,7 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A tiling pattern uses 5 tiles in figure 1, 8 tiles in figure 2 and 11 tiles in figure 3. Find the nth-term rule for the number of tiles, the number in figure 20, and the first figure that uses more than 100 tiles.",
+        "A tiling pattern uses 5 tiles in figure 1, 8 tiles in figure 2 and 11 tiles in figure 3. Find the nth-term rule for the number of tiles. Use it for figure 20. Find the first figure that uses more than 100 tiles.",
       whyItTransfers:
         "The learner has to move from a visual growth pattern to an arithmetic sequence, then use the rule in two directions: forwards to a distant figure and backwards to find which position first crosses a bound. The last question cannot be answered by continuing the list, which is why the position-to-term rule is the tool.",
       answer:

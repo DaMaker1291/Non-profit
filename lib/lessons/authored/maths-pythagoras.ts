@@ -414,7 +414,7 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner finding a missing leg writes a² = 13² + 5² = 194 and obtains a ≈ 13.9 cm. Explain what is wrong with the method and the answer, and give the correct value.",
+        "A learner finding a missing leg writes a² = 13² + 5² = 194 and obtains a ≈ 13.9 cm. Explain what is wrong with the method and the answer. Give the correct value.",
       modelAnswer:
         "The learner added the squares, but when the unknown is a leg the known leg's square must be subtracted from the hypotenuse's square: a² = 13² − 5² = 169 − 25 = 144, so a = 12 cm. Adding gives a leg longer than the 13 cm hypotenuse, which is impossible. The answer 13.9 cm should have been rejected immediately because a leg cannot be longer than the hypotenuse.",
       marking: [

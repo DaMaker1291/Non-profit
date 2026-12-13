@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { AuthoredLesson } from "@/lib/lesson-contract";
 import { AssessmentBlock } from "./authored-assessment";
 import { AuthoredLessonTeaching } from "./authored-lesson-teaching";
@@ -34,6 +35,7 @@ export function AuthoredLessonReading({
   anonymous = false,
   complete = false,
   showObjectives = true,
+  compact = false,
 }: {
   lesson: AuthoredLesson;
   /** Present when someone is signed in on this device. Without it an assessment
@@ -56,6 +58,14 @@ export function AuthoredLessonReading({
    *  too printed "By the end you can" twice — the repetition the usability test
    *  named. The public lesson keeps them: it has no plan header. */
   showObjectives?: boolean;
+  /** TRUE on the page that already carries the whole lesson. The reference
+   *  sections — what the idea looks like, the transfer challenge, spaced
+   *  retrieval, the summary and the provenance — then sit behind their own
+   *  visible headings instead of adding several thousand pixels below the
+   *  teaching. Nothing is removed: each heading names what it holds and the
+   *  count, and one tap opens it. The sections the learner must MEET in order
+   *  (prior knowledge, the wrong moves, guided practice, the check) stay open. */
+  compact?: boolean;
 }) {
   const scope = lessonScope(lesson);
   const sections = lessonSections(lesson, complete, showObjectives);
@@ -136,8 +146,13 @@ export function AuthoredLessonReading({
           correctly refusing a claim it could not verify. A representation block
           in the authored contract is a different thing, and says so. */}
       {lesson.representations.length > 0 && (
-        <section id="lesson-representations" className="card" style={{ marginBottom: 18 }} aria-label="Representations">
-          <p className="eyebrow" style={{ margin: 0 }}>What the idea looks like</p>
+        <Section
+          id="lesson-representations"
+          className="card"
+          compact={compact}
+          label="Representations"
+          heading={`What the idea looks like · ${lesson.representations.length}`}
+        >
           {lesson.representations.map((block) => (
             <figure key={block.id} className="authored-block" data-block={block.kind}>
               <p className="reading" style={{ marginBottom: 8 }}>{block.body}</p>
@@ -152,7 +167,7 @@ export function AuthoredLessonReading({
               )}
             </figure>
           ))}
-        </section>
+        </Section>
       )}
 
       {lesson.misconceptions.length > 0 && (
@@ -204,8 +219,13 @@ export function AuthoredLessonReading({
       </div>
 
       {lesson.transfer.length > 0 && (
-        <section id="lesson-transfer" className="card" style={{ marginBottom: 18 }} aria-label="Transfer challenge">
-          <p className="eyebrow" style={{ margin: 0 }}>Somewhere else</p>
+        <Section
+          id="lesson-transfer"
+          className="card"
+          compact={compact}
+          label="Transfer challenge"
+          heading={`Somewhere else · ${lesson.transfer.length} challenge${lesson.transfer.length === 1 ? "" : "s"}`}
+        >
           {lesson.transfer.map((item) => (
             <div key={item.id} style={{ marginTop: 10 }}>
               <p className="reading" style={{ margin: 0 }}>{item.prompt}</p>
@@ -219,12 +239,17 @@ export function AuthoredLessonReading({
               </details>
             </div>
           ))}
-        </section>
+        </Section>
       )}
 
       {lesson.retrieval.length > 0 && (
-        <section id="lesson-retrieval" className="card" style={{ marginBottom: 18 }} aria-label="Retrieval and revision">
-          <p className="eyebrow" style={{ margin: 0 }}>Come back to these</p>
+        <Section
+          id="lesson-retrieval"
+          className="card"
+          compact={compact}
+          label="Retrieval and revision"
+          heading={`Come back to these · ${lesson.retrieval.length}`}
+        >
           <p className="reading small muted" style={{ marginTop: 8 }}>
             Retrieval works because it is spaced. These are worth answering again later, not now.
           </p>
@@ -235,21 +260,30 @@ export function AuthoredLessonReading({
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
       )}
 
       {lesson.summary.length > 0 && (
-        <section id="lesson-summary" className="card soft" style={{ marginBottom: 18 }} aria-label="Lesson summary">
-          <p className="eyebrow" style={{ margin: 0 }}>Three things to keep</p>
+        <Section
+          id="lesson-summary"
+          compact={compact}
+          label="Lesson summary"
+          heading={`Three things to keep · ${lesson.summary.length}`}
+        >
           <ul className="reading" style={{ marginTop: 10, marginBottom: 0 }}>
             {lesson.summary.map((line) => <li key={line}>{line}</li>)}
           </ul>
-        </section>
+        </Section>
       )}
 
       {/* THE HONEST FOOTER. Status, authorship and what was not reproduced. */}
-      <section id="lesson-about" className="card" style={{ marginBottom: 18 }} aria-label="About this lesson">
-        <p className="eyebrow" style={{ margin: 0 }}>About this lesson</p>
+      <Section
+        id="lesson-about"
+        className="card"
+        compact={compact}
+        label="About this lesson"
+        heading="About this lesson"
+      >
         <p className="reading small muted" style={{ marginTop: 8 }}>
           Version {lesson.version} · status: {statusLabel(lesson.declaredStatus)} ·{" "}
           {lesson.reviews.length === 0
@@ -271,8 +305,42 @@ export function AuthoredLessonReading({
               .join(" ")}
           </p>
         </details>
-      </section>
+      </Section>
     </div>
+  );
+}
+
+/** A reference section, open on the public lesson and folded on the page that
+ *  already carries the teaching. The heading is always visible and names what
+ *  is inside, so this is a shorter page rather than a hidden one. */
+function Section({
+  id,
+  label,
+  heading,
+  compact,
+  className = "card soft",
+  children,
+}: {
+  id: string;
+  label: string;
+  heading: ReactNode;
+  compact: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  if (!compact) {
+    return (
+      <section id={id} className={className} aria-label={label} style={{ marginBottom: 18 }}>
+        <p className="eyebrow" style={{ margin: 0 }}>{heading}</p>
+        {children}
+      </section>
+    );
+  }
+  return (
+    <details id={id} className={`${className} lesson-reference`} style={{ marginBottom: 18 }}>
+      <summary className="lesson-reference-summary">{heading}</summary>
+      {children}
+    </details>
   );
 }
 

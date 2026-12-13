@@ -269,7 +269,7 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner writes 3 + 4 × 5 = 35 and says they added first because the addition comes first in the expression. Explain what is wrong, give the correct value, and say what would have to change for 35 to be right.",
+        "A learner writes 3 + 4 × 5 = 35 and says they added first because the addition comes first in the expression. Explain what is wrong. Give the correct value. Say what would make 35 right.",
       modelAnswer:
         "Addition does not outrank multiplication; the position of a symbol in the expression does not decide its rank. Four times five is a single amount of twenty, and adding three gives 23. For the value to be 35, seven would have to be multiplied by five, which requires the addition to be bracketed: (3 + 4) × 5 = 35. The learner has used left-to-right order where it does not apply.",
       marking: [

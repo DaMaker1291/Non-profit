@@ -515,7 +515,7 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A study finds a strong positive correlation between the number of firefighters at a fire and the amount of damage. Explain why it would be wrong to conclude that sending more firefighters causes more damage. Suggest a more plausible explanation and state what kind of evidence would support a causal claim.",
+        "A study finds a strong positive correlation between the number of firefighters at a fire and the amount of damage. Explain why more firefighters do not cause more damage. Suggest a more plausible explanation. State what evidence would support a causal claim.",
       modelAnswer:
         "The correlation is positive because larger fires tend to attract more firefighters and also cause more damage. Fire size is a common cause of both variables, so the number of firefighters is associated with damage without causing it. A more plausible explanation is that the severity of the fire drives both the response and the damage. To support a causal claim, a controlled comparison or a careful natural experiment would be needed, with fire size and other relevant factors accounted for; the scatter graph alone cannot separate the common cause from a direct effect.",
       marking: [
@@ -544,7 +544,7 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Explain what an outlier is and describe two different ways it can affect a line of best fit or a conclusion from a scatter graph.",
+        "Explain what an outlier is. Describe two ways it can affect a line of best fit. Say how it can mislead a conclusion.",
       modelAnswer:
         "An outlier is a point that does not follow the overall pattern of the other points. It can be a genuine extreme value, a member of a different population or a recording error. First, it can pull the line of best fit toward itself, changing the gradient and intercept; a low point at a high x-value can flatten a rising line. Second, it can make a strong correlation look weaker, or create the appearance of a correlation in a small data set. Because of these effects, the original measurement and context should be checked before the point is removed, and the analysis should report how the conclusion changes if it is included or excluded.",
       marking: [
@@ -639,7 +639,7 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "a7",
       kind: "structured",
       prompt:
-        "A café models hot-drink sales against outdoor temperature. Its line of best fit is y = −3x + 40, where x is temperature in °C and y is sales in cups. Give the line on the grid, then read a prediction from the line you have drawn.",
+        "A café models hot-drink sales against outdoor temperature. Its line of best fit is y = −3x + 40, where x is temperature in °C and y is sales in cups. Give the line on the grid. Read a prediction from your line.",
       modelAnswer:
         "The line y = −3x + 40 passes through (0, 40) and (10, 10), so those two points define the required line. At x = 4, the line gives y = −3 × 4 + 40 = 28, so the predicted sales are about 28 cups. The reading is taken from the learner's own line: a consistent follow-through earns the read-off mark even when the plotted line is slightly wrong.",
       marking: [

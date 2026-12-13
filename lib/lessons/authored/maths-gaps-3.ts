@@ -262,7 +262,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why an indefinite integral needs a constant of integration but a definite integral does not. Use one example of each.",
+        "Explain why an indefinite integral needs a constant of integration. Explain why a definite integral does not need one. Use one example of each.",
       modelAnswer:
         "Differentiating x², x² + 3 and x² − 10 all give 2x, so the antiderivative is a family x² + C. A definite integral subtracts the antiderivative at the lower limit from its value at the upper limit, so the same C appears in both terms and cancels. For example, the integral of 2x from 0 to 3 is 9, not 9 + C.",
       marking: [
@@ -275,7 +275,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A velocity v(t) is measured in metres per second. Explain what ∫₀⁴ v(t) dt represents, including its units, and why differentiating v gives a different quantity.",
+        "A velocity v(t) is measured in metres per second. Explain what ∫₀⁴ v(t) dt represents, and its units. Explain why differentiating v gives a different quantity.",
       modelAnswer:
         "The definite integral accumulates velocity over the interval from t = 0 to t = 4. Velocity multiplied by time gives displacement, so the integral is the displacement in metres; if the velocity is negative, the integral counts that part as negative displacement. Differentiating v gives the rate of change of velocity, which is acceleration in metres per second squared. Integration accumulates a rate into a total over an interval, while differentiation turns a quantity into its instantaneous rate of change.",
       marking: [
@@ -289,7 +289,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A factory's rate of production is modelled by r(t) = 120 − 6t items per hour for 0 ≤ t ≤ 15. Find the total production in the first 10 hours and explain why the integral of the rate, not the rate at t = 10, answers the question.",
+        "A factory's rate of production is modelled by r(t) = 120 − 6t items per hour for 0 ≤ t ≤ 15. Find the total production in the first 10 hours. Explain why the integral answers the question. Say why the rate at t = 10 does not.",
       whyItTransfers:
         "The lesson integrates polynomial rates. The factory adds a linear decreasing rate and a time interval, so the learner must interpret the integral as accumulated output and evaluate a definite integral rather than substitute one time.",
       answer:
@@ -595,7 +595,7 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why a negative acceleration does not always mean an object is slowing down, and how a velocity-time graph shows the difference.",
+        "Explain why negative acceleration does not always mean slowing down. Say how a velocity-time graph shows the difference.",
       modelAnswer:
         "The sign of acceleration is relative to the chosen positive direction. If velocity and acceleration have the same sign, the speed increases; if they have opposite signs, it decreases. On a velocity-time graph, acceleration is the gradient: a line moving away from zero shows increasing speed, while a line moving toward zero shows decreasing speed, regardless of whether the gradient is positive or negative.",
       marking: [
@@ -609,7 +609,7 @@ export const MATHS_KINEMATICS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A driver travelling at 30 m/s sees a hazard and brakes at 6 m/s² after a reaction time of 0.8 s. Calculate the total stopping distance and explain why the reaction distance is added to the braking distance.",
+        "A driver travelling at 30 m/s sees a hazard and brakes at 6 m/s² after a reaction time of 0.8 s. Calculate the total stopping distance. Explain why reaction distance is added to braking distance.",
       whyItTransfers:
         "The lesson computes a single braking phase. The driver adds a constant-speed reaction phase before braking, so the learner must split the motion into two intervals and apply different equations to each.",
       answer:
@@ -831,7 +831,7 @@ export const MATHS_PROOF = defineGapLesson({
   guidedPractice: [
     {
       id: "p1",
-      prompt: "Write an expression for an odd integer and explain why it covers every odd integer.",
+      prompt: "Write an expression for an odd integer. Explain why it covers every odd integer.",
       hint: "An odd integer is one more than a multiple of two.",
       answer: "2n + 1 for an integer n; every odd integer is one more than an even integer.",
       feedback: {
@@ -868,7 +868,7 @@ export const MATHS_PROOF = defineGapLesson({
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Write an expression for an even integer in terms of an integer n.",
+      prompt: "Write an expression for an even integer. Use the integer n.",
       modelAnswer: "2n",
       marking: [
         "Uses the definition of even as a multiple of 2.",
@@ -919,7 +919,7 @@ export const MATHS_PROOF = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A student claims that every odd number can be written as the sum of two prime numbers. Test the claim for 9, 11 and 15, then explain whether the tests prove or disprove it. If you find a counterexample, state exactly what it establishes.",
+        "A student claims that every odd number can be written as the sum of two prime numbers. Test the claim for 9, 11 and 15. Say whether the tests prove or disprove it. If you find a counterexample, state exactly what it establishes.",
       whyItTransfers:
         "The lesson proves algebraic statements about all integers. The prime-sum claim is a universal statement about odd numbers where examples and a counterexample play different roles, so the learner must apply the logic of disproof rather than algebra.",
       answer:
@@ -1234,7 +1234,7 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why a 2×2 matrix with determinant zero has no inverse, using the idea of area and distinct inputs.",
+        "Explain why a 2×2 matrix with determinant zero has no inverse. Use the idea of area and distinct inputs.",
       modelAnswer:
         "The determinant is the factor by which the transformation scales area. If it is zero, a 2D region collapses to a line or a point, so its area becomes zero. Distinct input vectors can then map to the same output, which means the transformation loses information. An inverse would have to recover the original input, but that information is no longer present, so no inverse exists.",
       marking: [
@@ -1247,7 +1247,7 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "For A = [[3, 1], [2, 4]] and B = [[1, 2], [5, 0]], compute the full products AB and BA. Show one row-by-column calculation for each, and explain why the two results differ.",
+        "For A = [[3, 1], [2, 4]] and B = [[1, 2], [5, 0]], compute the full products AB and BA. Show one row-by-column calculation for each. Explain why the two results differ.",
       modelAnswer:
         "AB = [[8, 6], [22, 4]]. The top-left entry is 3×1 + 1×5 = 8; the top-right is 3×2 + 1×0 = 6; the bottom-left is 2×1 + 4×5 = 22; the bottom-right is 2×2 + 4×0 = 4. BA = [[7, 9], [15, 5]], because 1×3 + 2×2 = 7 and so on. The products differ because matrix multiplication composes transformations, and applying A then B is not the same as applying B then A. The row of the left matrix is paired with the column of the right matrix, so changing the order changes which entries are combined.",
       marking: [
@@ -1276,7 +1276,7 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A graphics pipeline applies a rotation matrix R and a reflection matrix F to every point. Explain why RF and FR can produce different images, and what the determinant of each product says about area and orientation.",
+        "A graphics pipeline applies a rotation matrix R and a reflection matrix F to every point. Explain why RF and FR can give different images. Say what each determinant says about area and orientation.",
       whyItTransfers:
         "The lesson multiplies numerical matrices. The graphics pipeline asks the learner to interpret non-commutativity geometrically and to use determinant multiplicativity without recomputing every entry.",
       answer:

@@ -1,0 +1,345 @@
+{
+ "subject": "computing",
+ "lessons": 18,
+ "faults": 62,
+ "rows": [
+  {
+   "conceptId": "what-is-code",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "14 words: Explain why a program can run without any error message and still be wrong."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "14 words: Put the steps of this total-finding algorithm in the order a program runs them."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "21 words: Trace the running total after each pass, identify the line to change, give the repaired line, and state the new output."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "21 words: Trace this program and state its output: total = 1 for n in range(1, 4): total = total + n print(total)"
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "21 words: Describe how you would find the fault using a trace, and what kind of test would have caught it before release."
+    }
+   ]
+  },
+  {
+   "conceptId": "variables",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "27 words: Write a program that starts with score = 0, adds 5 to it, doubles the result by adding the score to itself, and prints the final score."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "27 words: Trace this program and state its final value and type: x = '4'; x = int(x); x = x + x; x = str(x) + '0'; print(x)."
+    }
+   ]
+  },
+  {
+   "conceptId": "conditionals",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "13 words: Repair this program: the calls with 90 and 50 print the wrong labels."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "25 words: Explain why replacing the elif in an if/elif/else chain with a second if can change the program's output, even when the conditions themselves are unchanged."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "14 words: Explain why both branches run and repair the chain so only 'hot' is printed."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "26 words: Trace this program for n = 7 and state the output: n = 7 if n > 10: print(\"large\") elif n > 5: print(\"medium\") else: print(\"small\")"
+    }
+   ]
+  },
+  {
+   "conceptId": "loops",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "17 words: Write a program that adds the even numbers from 2 to 10 inclusive and prints the total."
+    },
+    {
+     "where": "assessment:a2",
+     "detail": "22 words: Trace this loop and state the final total: total = 0; for n in range(4, 9): total = total + n; print(total)."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "14 words: Explain why the update never makes the condition false, and write the repaired update."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Explain why a for loop is unsuitable, write the while loop's condition, and describe what must change inside the body."
+    }
+   ]
+  },
+  {
+   "conceptId": "lists-arrays",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "17 words: Repair this program so it prints the number of values strictly greater than 15 in the list."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "13 words: Give one reason for your choice and one limitation of the other structure."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "26 words: State what the loop prints for an empty list, and explain why a fixed-size array would be a poor choice if the station keeps adding days."
+    }
+   ]
+  },
+  {
+   "conceptId": "functions-code",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "13 words: Repair this function so it returns the discounted price instead of printing it."
+    },
+    {
+     "where": "assessment:a2",
+     "detail": "18 words: Trace this program and state the three printed values: def double(n): n = n + n; return n."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "18 words: Explain why a variable assigned inside a function cannot be read by the caller after the function returns."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "23 words: Complete the function so it returns the area of a rectangle: def rectangle_area(width, height): # your line here What should rectangle_area(6, 4) return?"
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "25 words: Complete this program by defining a helper function ticket_cost(children, adults) that returns eight times the number of children plus twelve times the number of adults."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "15 words: Write a function total_cost(children, adults) that returns the total, using at least one helper function."
+    }
+   ]
+  },
+  {
+   "conceptId": "dictionaries",
+   "faults": [
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Write a loop, not a function, that builds a dictionary of how many times each code appears."
+    }
+   ]
+  },
+  {
+   "conceptId": "algorithms-search",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "21 words: Write a function find_index(items, target) that returns the index of target in the sorted list, or -1 when it is absent."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "20 words: Trace binary search for target 23 in the sorted list [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "14 words: Explain how many comparisons a binary search needs in the worst case, and why."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Compare the work each site does for one lookup, and explain one situation in which the rival's approach would be the better choice."
+    }
+   ]
+  },
+  {
+   "conceptId": "algorithms-sort",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "19 words: Repair the bubble sort so it returns a new list in ascending order and leaves the caller's list unchanged."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "18 words: Show the two halves after splitting, the sorted halves, and the comparisons that produce the final merged list."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "17 words: Explain why doubling the input roughly quadruples bubble sort's work but does not quadruple merge sort's work."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "24 words: Explain which property the sort needs, why an unstable sort could break the requirement, and name one cost of choosing a stable merge sort."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "15 words: Explain which algorithm you would choose, why stability matters here, and what cost you accept."
+    }
+   ]
+  },
+  {
+   "conceptId": "recursion",
+   "faults": [
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Explain why recursion fits the structure, what the base case is, and one input that would make the recursion unsafe without a depth limit."
+    }
+   ]
+  },
+  {
+   "conceptId": "complexity",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "20 words: Name one real-world detail the graph can abstract away and one detail it must keep to answer a fastest-journey query."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "23 words: Compare a linear scan with a binary search, state their growth classes, and choose one with a justification that uses the input size."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "22 words: Complete total_work(n) so it returns the dominant operation count for one O(n) pass followed by a nested O(n²) pass: n + n²."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "23 words: Name one detail a graph model of a bus network can hide, and one detail it must keep to answer a journey-time query."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Explain why the exhaustive approach is impractical, which complexity idea applies, and what the heuristic gives up."
+    }
+   ]
+  },
+  {
+   "conceptId": "binary-data",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "20 words: Write a Python function to_hex_byte(value) that returns exactly two upper-case hexadecimal digits for a whole number from 0 to 255."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "17 words: Explain why the sum 1111 1111 + 0000 0001 cannot be stored correctly in one eight-bit byte."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "17 words: Show the carry from the right nibble, give the final byte, and check the result in denary."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Explain why the protocol cannot carry that reading, what a careless receiver might store instead, and what the system should do about it."
+    }
+   ]
+  },
+  {
+   "conceptId": "networks",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "31 words: Put these steps in the correct order: HTTP GET for /lessons, DNS resolution of school.example, TCP connection and TLS handshake, the server returns 200 with HTML, the browser renders the page."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "22 words: Name the measurement you would take first, explain which property is likely responsible, and say why adding bandwidth may not fix it."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "17 words: Complete sequence_gap(packets) so it returns the first missing sequence number from a list of (sequence, payload) pairs."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "25 words: Explain how packet loss, latency and bandwidth affect each task differently, and propose one network design change that helps the call without assuming more bandwidth."
+    }
+   ]
+  },
+  {
+   "conceptId": "cybersecurity",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "14 words: Label the threat, the vulnerability and one defence that would have interrupted the attack."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "19 words: Choose one change, justify it by the risk it reduces, and state one risk that remains after the change."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "17 words: Complete redact_password(record) so it returns a copy of a dictionary with any password value replaced by \"[redacted]\"."
+    }
+   ]
+  },
+  {
+   "conceptId": "databases-sql",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "16 words: Write one SQL query on a students table with columns id, name, year_group, art_grade and tutor_group."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "20 words: Explain why student_id is a foreign key, which table it references, and what constraint the database can enforce about it."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "22 words: Complete student_query(student_id) so it returns a parameterised SQL query and its parameter tuple, rather than pasting the id into the SQL string."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "26 words: Explain which index you would add first, why the order of columns in a composite index matters, and what write cost the school data pipeline accepts."
+    }
+   ]
+  },
+  {
+   "conceptId": "web-stack",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "39 words: Put these events in order and name where the client-server boundary is crossed: browser sends POST /api/signup, client checks the email format, server validates and inserts the row, server returns 201 Created, browser up"
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "16 words: Complete escape_html(text) so it encodes &, < and > before text is inserted into a page."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "29 words: Explain why the school's database is unaffected, why the screenshot is not evidence of a changed mark, and what the server must check when a teacher edits a mark."
+    }
+   ]
+  },
+  {
+   "conceptId": "ai-basics",
+   "faults": [
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Explain why accuracy alone is not enough to approve it, name the two error types, and describe one measurement you would require before deployment."
+    }
+   ]
+  },
+  {
+   "conceptId": "statistics-data",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "22 words: Explain what the chart exaggerates, calculate the true percentage difference between the salaries, and say how the chart could mislead a reader."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "24 words: Choose the mean or the median as the better summary of a typical value and justify the choice using the effect of the outlier."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "15 words: Explain two reasons the conclusion is unsafe and one additional measurement that would strengthen it."
+    }
+   ]
+  }
+ ]
+}

@@ -351,7 +351,7 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A reaction produces a gas that escapes from an open flask. The flask and contents lose 0.36 g in 45 s. Explain why measuring mass loss is suitable here, state one precaution that makes the comparison fair, and calculate the mean rate of mass loss in g/s.",
+        "A reaction produces a gas that escapes from an open flask. The flask and contents lose 0.36 g in 45 s. Explain why mass loss suits this reaction. State one precaution for a fair comparison. Calculate the mean rate of mass loss in g/s.",
       modelAnswer:
         "The gas leaves the open flask, so the mass lost from the flask is the mass of gas produced; a balance can record that change over time. Use the same flask, the same starting mass of reactants and the same balance, and start timing when the reactants are mixed. The mean rate is 0.36 g ÷ 45 s = 0.0080 g/s. Mass loss would not be suitable if the gas stayed dissolved or if another volatile substance escaped, because the balance would not isolate the gas from this reaction.",
       marking: [
@@ -365,7 +365,7 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "A reaction is repeated with the same amounts at the same temperature, once with a catalyst and once without. Explain why the catalysed reaction reaches the same final amount of product sooner.",
+        "A reaction is repeated with the same amounts at the same temperature, once with a catalyst and once without. Explain why the catalysed reaction reaches the same amount sooner.",
       modelAnswer:
         "The catalyst provides an alternative pathway with a lower activation energy, so a larger fraction of collisions has enough energy to react and the rate is higher. The catalyst is not used up and does not change the reactants or products, so the same balanced reaction produces the same final amount. It reaches that amount sooner because the rate is greater, not because the equilibrium position or the yield has changed.",
       marking: [
@@ -378,7 +378,7 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A student plans an experiment to measure how halving the concentration of hydrochloric acid changes the rate of reaction with magnesium ribbon. Describe how the gas volume should be measured over time, state two variables that must be controlled, and explain how a mean rate is obtained from the graph.",
+        "A student plans an experiment to measure how halving the concentration of hydrochloric acid changes the rate of reaction with magnesium ribbon. Describe how to measure gas volume over time. State two variables to control. Explain how the graph gives a mean rate.",
       modelAnswer:
         "Collect the hydrogen in a gas syringe connected to the reaction flask, or over water in an inverted measuring cylinder, and record the volume at regular time intervals. Use the same mass and surface area of magnesium ribbon, the same volume of acid and the same temperature in both experiments; change only the acid concentration. Plot gas volume against time. A mean rate over an interval is the change in volume divided by the time taken, while the initial rate is the gradient of the tangent at the start. Halving the concentration gives fewer acid particles per unit volume, so collisions with the magnesium are less frequent and the initial rate is lower; the final volume is unchanged if the same amount of magnesium is used.",
       marking: [
@@ -392,7 +392,7 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "A graph of gas volume against time rises from 0 to 40 cm³ in the first 20 s, reaches 72 cm³ at 60 s and levels at 80 cm³ after 90 s. Calculate the initial rate and the mean rate over 90 s, and explain why the graph flattens.",
+        "A graph of gas volume against time rises from 0 to 40 cm³ in the first 20 s, reaches 72 cm³ at 60 s and levels at 80 cm³ after 90 s. Calculate the initial rate and the mean rate over 90 s. Explain why the graph flattens.",
       modelAnswer:
         "The initial rate is the gradient of the steepest part: 40 cm³ ÷ 20 s = 2 cm³/s. The mean rate over the whole reaction is 80 cm³ ÷ 90 s = 0.89 cm³/s (to two decimal places). The graph flattens because the reactant is being used up, so its concentration falls, collisions become less frequent and the rate decreases; at the plateau the limiting reactant has run out and no more gas is produced.",
       marking: [
@@ -407,7 +407,7 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A glow stick is bright for the first minute and then becomes dim over several hours. A second glow stick is placed in a freezer and glows dimly for much longer. Explain both observations using collision theory and the idea of a rate, rather than saying that the chemical “runs out”. Both sticks contain the same amounts.",
+        "A glow stick is bright for the first minute and then becomes dim over several hours. A second glow stick is placed in a freezer and glows dimly for much longer. Explain both observations with collision theory and rate. Do not say the chemical “runs out”. Both sticks contain the same amounts.",
       whyItTransfers:
         "The lesson measured gas volume from a reaction in a flask. Here the observable is light, the reaction is the same in both sticks, and the learner must transfer the rate explanation to a different measurement and a different temperature without inventing a new chemical reaction.",
       answer:

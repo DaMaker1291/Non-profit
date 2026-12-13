@@ -277,7 +277,7 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
       id: "a1",
       kind: "code",
       prompt:
-        "Write a program that starts with score = 0, adds 5 to it, doubles the result by adding the score to itself, and prints the final score. State the expected output.",
+        "Write a program that starts with score = 0. Add 5. Double the score by adding it to itself. Print the final score and state the expected output.",
       modelAnswer:
         "score = 0\nscore = score + 5\nscore = score + score\nprint(score)\n\nThe expected output is 10.",
       marking: [
@@ -307,7 +307,7 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Trace this program and state its final value and type: x = '4'; x = int(x); x = x + x; x = str(x) + '0'; print(x).",
+        "Trace this program. State its final value and its type.\nProgram: x = '4'; x = int(x); x = x + x; x = str(x) + '0'; print(x).",
       modelAnswer:
         "After line 1 x is the string '4'. int(x) changes it to the integer 4. Doubling gives the integer 8. str(x) + '0' converts 8 to the string '8' and joins '0', so the final value is the string '80', and the program prints 80.",
       marking: [

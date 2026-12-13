@@ -248,7 +248,7 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how the gold-foil experiment supports the nuclear model, and why isotopes of an element have the same chemical properties.",
+        "Explain how the gold-foil experiment supports the nuclear model. Explain why isotopes share chemical properties.",
       modelAnswer:
         "Most alpha particles passed straight through the gold foil, some were deflected and a few bounced back. This is consistent with a tiny, dense, positively charged nucleus and mostly empty space. Isotopes have the same number of protons and therefore the same electron arrangement, so their chemical properties are the same; they differ in neutron number, which changes mass and nuclear stability but not the basic bonding.",
       marking: [
@@ -274,7 +274,7 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A sample of magnesium contains 79% magnesium-24, 10% magnesium-25 and 11% magnesium-26. Calculate its relative atomic mass and explain why the answer is not a whole number. State an assumption.",
+        "A sample of magnesium contains 79% magnesium-24, 10% magnesium-25 and 11% magnesium-26. Calculate its relative atomic mass. Explain why the answer is not a whole number. State an assumption.",
       whyItTransfers:
         "The lesson counts nucleons in a single atom. The sample calculation moves from one atom to a weighted mixture, so the learner must use abundances and interpret an average rather than a count.",
       answer:
@@ -562,7 +562,7 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why alpha radiation is more ionising but less penetrating than gamma radiation, and why a half-life can be used to date a sample.",
+        "Explain why alpha is more ionising but less penetrating than gamma. Explain why a half-life can date a sample.",
       modelAnswer:
         "Alpha particles are heavy and carry a double positive charge, so they interact strongly with matter and lose energy quickly, giving high ionisation and a short range. Gamma rays are electromagnetic waves with no charge and interact weakly, so they penetrate farther but ionise less. A half-life is a fixed time for half of a sample to decay, so measuring the remaining fraction gives the elapsed time.",
       marking: [
@@ -852,7 +852,7 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate the gravitational force between Earth (6.0 × 10²⁴ kg) and the Moon (7.4 × 10²² kg) when their centres are 3.8 × 10⁸ m apart. Take G = 6.67 × 10⁻¹¹ N m²/kg². Give your answer to two significant figures.",
+        "Calculate the gravitational force between Earth and the Moon. Earth is 6.0 × 10²⁴ kg, the Moon is 7.4 × 10²² kg,\nand their centres are 3.8 × 10⁸ m apart. Take G = 6.67 × 10⁻¹¹ N m²/kg². Give your answer to two significant figures.",
       modelAnswer: "2.1 × 10²⁰ N",
       marking: [
         "Uses F = Gm₁m₂/r² and squares the separation.",
@@ -876,7 +876,7 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why the gravitational field strength decreases with distance, why an astronaut in orbit appears weightless, and why a geostationary satellite stays above the same point.",
+        "Explain why field strength falls with distance. Explain why an orbiting astronaut seems weightless. Explain why a geostationary satellite stays overhead.",
       modelAnswer:
         "The field strength is the force per unit mass, and the force is inversely proportional to the square of the distance from the centre, so g decreases as distance increases. An astronaut in orbit is in free fall with the spacecraft, so both accelerate together and the astronaut appears to float; gravity is still acting. A geostationary satellite has a 24-hour period, orbits above the equator and moves in the same direction as Earth's rotation, so it stays above the same point.",
       marking: [
@@ -890,7 +890,7 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A 500 kg satellite orbits Earth at a distance of 7.0 × 10⁶ m from the centre. Using g = GM/r² with GM = 3.98 × 10¹⁴ m³/s², find the field strength and the gravitational force on the satellite. Explain why the force does not change the satellite's speed in a circular orbit. State an assumption.",
+        "A 500 kg satellite orbits Earth at a distance of 7.0 × 10⁶ m from the centre. Use g = GM/r² with GM = 3.98 × 10¹⁴ m³/s². Find the field strength and the gravitational force. Explain why the force does not change the satellite's speed. The orbit is circular. State an assumption.",
       whyItTransfers:
         "The lesson calculates surface weight and a field-strength ratio. The satellite problem uses the field strength at a non-surface distance and connects the force to circular motion, so the learner must reason beyond a simple weight calculation.",
       answer:
@@ -1179,7 +1179,7 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how redshift provides evidence for an expanding universe, and why the expansion does not imply that Earth is at the centre.",
+        "Explain how redshift provides evidence for an expanding universe. Explain why expansion does not put Earth at the centre.",
       modelAnswer:
         "Light from distant galaxies is shifted towards longer wavelengths, and the shift increases with distance. Hubble's law relates the recession speed to distance, which is consistent with space expanding between galaxies. The same relationship would be observed from any galaxy, so no observer is at a privileged centre; the expansion is not a movement away from a single point.",
       marking: [
@@ -1204,7 +1204,7 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Explain the end states of a Sun-like star and a star twenty times more massive than the Sun. Why does mass decide the outcome?",
+        "Explain the end states of a Sun-like star. Explain the end state of a star twenty times heavier. Why does mass decide the outcome?",
       modelAnswer:
         "A Sun-like star becomes a red giant, sheds its outer layers and leaves a white dwarf. A star about twenty times the Sun's mass can fuse heavier elements, explode as a supernova and leave a neutron star or, if enough mass remains, a black hole. A more massive star has stronger gravitational compression and can reach the temperatures needed for further fusion, so it does not simply cool as a white dwarf. Mass decides how far fusion proceeds and how much of the core survives.",
       marking: [
@@ -1218,7 +1218,7 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A galaxy is observed with a recession speed of 14,000 km/s. Using H₀ = 70 km/s/Mpc, estimate its distance. Explain why this estimate is uncertain for very distant galaxies and state an assumption.",
+        "A galaxy is observed with a recession speed of 14,000 km/s. Use H₀ = 70 km/s/Mpc. Estimate its distance.\nExplain why this estimate is uncertain for very distant galaxies. State an assumption.",
       whyItTransfers:
         "The lesson uses Hubble's law to find speed from distance. The transfer reverses the calculation and asks about the limits of the model, so the learner must rearrange the law and reason about its assumptions.",
       answer:

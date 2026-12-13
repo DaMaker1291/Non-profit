@@ -299,7 +299,7 @@ export const BIOLOGY_MICROSCOPY: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why an electron microscope can reveal ribosomes inside a cell while a light microscope cannot, even if the light microscope's image is enlarged to the same size. Refer to resolution, wavelength and the specimen preparation.",
+        "A light microscope's image can be enlarged to the same size, yet it cannot show ribosomes. Explain why an electron microscope can. Refer to resolution, wavelength and the specimen preparation.",
       modelAnswer:
         "A light microscope uses visible light, whose wavelength sets a resolution limit of about 0.2 µm. Ribosomes are about 20 nm across, below that limit, so they cannot be distinguished; enlarging the image only makes a blur larger. An electron microscope uses a beam of electrons with a much shorter wavelength, giving a much smaller resolving distance, so it can separate structures at the nanometre scale. It focuses the beam with electromagnets in an evacuated column and uses a fixed, dehydrated specimen, so the cell is no longer alive. The gain in detail comes from the shorter wavelength and higher resolution, not from magnification alone.",
       marking: [
@@ -403,7 +403,7 @@ export const BIOLOGY_MICROSCOPY: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A hospital laboratory has a light microscope and a transmission electron microscope. One sample is a living biopsy that must be checked for a parasite; another is a fixed tissue sample in which a ribosome defect is suspected. Choose the appropriate microscope for each sample and justify both choices using resolution, specimen state and the information required.",
+        "A hospital laboratory has a light microscope and a transmission electron microscope. One sample is a living biopsy that must be checked for a parasite; another is a fixed tissue sample in which a ribosome defect is suspected. Choose the appropriate microscope for each sample. Justify both choices using resolution, specimen state and the information required.",
       whyItTransfers:
         "The lesson compares the two instruments through resolution, wavelength and specimen preparation. Here the learner must apply that comparison to two unfamiliar diagnostic tasks, where the correct choice depends on whether the specimen must stay alive and whether the target is below the light limit, not on which microscope has the larger magnification.",
       answer:

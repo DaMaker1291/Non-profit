@@ -254,7 +254,7 @@ export const BIOLOGY_BIODIVERSITY: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "A plant population is reduced to 25 individuals after its habitat is divided by a road. Suggest why its genetic diversity may now be low, and name one measure that could protect the remaining variation.",
+        "A plant population is reduced to 25 individuals after its habitat is divided by a road. Suggest why its genetic diversity may now be low. Name one measure to protect the remaining variation.",
       hint:
         "A small population has fewer unrelated mates, and a road can stop movement. Think about both the cause of the loss and a way to keep alleles available.",
       answer:
@@ -269,7 +269,7 @@ export const BIOLOGY_BIODIVERSITY: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A river receives a large input of nitrate from farmland. Predict two changes that may follow downstream and explain why the second one can kill fish.",
+        "A river receives a large input of nitrate from farmland. Predict two changes that may follow downstream. Explain why the second can kill fish.",
       hint:
         "Nitrate is a nutrient. Follow the growth of algae, then ask what happens to the oxygen when those algae die.",
       answer:
@@ -288,7 +288,7 @@ export const BIOLOGY_BIODIVERSITY: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A survey of birds in two woods recorded these counts over the same four mornings. Woodland A: 22 blue tits, 20 great tits, 18 robins and 16 blackbirds. Woodland B: 60 blue tits, 6 great tits, 5 robins and 5 blackbirds. Both woods contain the same four species. Explain which woodland has the greater species diversity and what additional evidence you would collect before calling one woodland better for birds.",
+        "A survey of birds in two woods recorded these counts over the same four mornings. Woodland A: 22 blue tits, 20 great tits, 18 robins and 16 blackbirds. Woodland B: 60 blue tits, 6 great tits, 5 robins and 5 blackbirds. Both woods contain the same four species. Explain which woodland has greater species diversity. Say what further evidence you need before calling one better for birds.",
       modelAnswer:
         "Both woods have the same species richness, because both contain four species. Woodland A has the greater species diversity because its individuals are much more evenly divided among the four species; Woodland B is dominated by blue tits. Before calling one woodland better for birds I would need evidence on breeding, not just a count: repeated surveys at the same season, records of nests and juveniles, the area and structure of each wood, and whether the birds are surviving and returning. A count from four mornings could also miss species that are present but quiet or scarce.",
       marking: [
@@ -345,7 +345,7 @@ export const BIOLOGY_BIODIVERSITY: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A coastal fish stock is declining because too many adults are caught before they can breed. A proposal is to create a no-take reserve covering 15 per cent of the fishing ground. Explain why the reserve may help but is unlikely to be enough on its own, and propose two additional measures.",
+        "A coastal fish stock is declining because too many adults are caught before they can breed. A proposal is to create a no-take reserve covering 15 per cent of the fishing ground. Explain why the reserve may help but will not be enough alone. Propose two more measures.",
       modelAnswer:
         "The reserve can protect adults inside its boundary, allowing them to grow and breed and possibly supplying young to nearby water. But fishing continues across the other 85 per cent, so adults are still removed before breeding there, and the reserve may be too small or in the wrong place to protect the stock's spawning and nursery grounds. Additional measures could include a catch quota or a minimum size that lets fish breed before capture, a closed season during spawning, restrictions on bycatch and gear, and monitoring of the stock so the limits can be adjusted. The measures must be enforced and must address the cause, which is the rate of removal, not merely the location of fishing.",
       marking: [

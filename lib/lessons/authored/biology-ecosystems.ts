@@ -290,7 +290,7 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Explain why a pyramid of energy is always upright, while a pyramid of numbers can be inverted.",
+        "Explain why an energy pyramid is always upright. Explain why a numbers pyramid can be inverted.",
       hint:
         "One pyramid measures energy available at each level; the other counts individuals. Which quantity must fall at every transfer, and which can be large at the producer level but small in number?",
       answer:
@@ -305,7 +305,7 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A gardener digs dead leaves into damp, well-aerated soil. Explain how decomposers make the leaves useful to the plants that grow there.",
+        "A gardener digs dead leaves into damp, well-aerated soil. Explain how decomposers make the leaves useful to the plants.",
       hint:
         "The leaves contain carbon and mineral elements. What do decomposers release, and in what form can a plant absorb those elements?",
       answer:
@@ -324,7 +324,7 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why energy is said to flow through an ecosystem while carbon is said to cycle. Use a named food chain and at least two processes from the carbon cycle in your answer.",
+        "Explain why energy flows through an ecosystem while carbon cycles. Use a named food chain and at least two carbon-cycle processes.",
       modelAnswer:
         "Energy flows because it enters the community as light captured by producers and is transferred along a food chain such as grass to rabbit to fox. At each transfer, respiration releases some energy as heat, and movement, growth and waste remove more, so the energy available to the next level falls and cannot be reused by producers. Carbon cycles because carbon atoms are taken from carbon dioxide by photosynthesis, passed to consumers when they eat, and returned to the atmosphere by respiration, decomposition and combustion. The same carbon atoms can pass through living tissue repeatedly, but the energy that drives those reactions must be continually replaced by sunlight.",
       marking: [
@@ -359,7 +359,7 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Name the group of organisms that converts nitrogen gas into a form that plants can use, and state one place where this conversion happens.",
+        "Name the group that turns nitrogen gas into a form plants use. State one place where this happens.",
       modelAnswer:
         "Nitrogen-fixing bacteria, for example Rhizobium in the root nodules of legumes.",
       marking: [
@@ -383,7 +383,7 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A forest is cleared and the timber is burned. Explain the effect on the carbon cycle and on the amount of energy available to the remaining food web. Include one effect that lasts after the fire has ended.",
+        "A forest is cleared and the timber is burned. Explain the effect on the carbon cycle. Explain the effect on the energy left for the remaining food web. Include one effect that lasts after the fire has ended.",
       modelAnswer:
         "Burning the timber releases carbon that was stored in the trees as carbon dioxide, so the atmosphere receives a rapid input of carbon instead of the slower release that would have occurred through decomposition. Clearing the trees also removes the producers that were capturing carbon through photosynthesis, so the rate of carbon removal falls. The remaining food web receives less energy because the producers are gone and the stored energy in the timber has been converted to heat and carbon dioxide rather than passed to consumers. After the fire, ash may add some minerals to the soil, but repeated burning and erosion can remove nutrients, and the loss of leaf litter reduces the material available to decomposers, so the ecosystem may take a long time to recover its carbon and nutrient stores.",
       marking: [
@@ -397,7 +397,7 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "A woodland contains 40 oak trees, 300 beetles, 12 woodpeckers, fungi and bacteria, plus soil, light, temperature and rainfall. Use the terms population, community, habitat and ecosystem to describe the woodland, and classify two of the listed factors as biotic or abiotic.",
+        "A woodland contains 40 oak trees, 300 beetles, 12 woodpeckers, fungi and bacteria, plus soil, light, temperature and rainfall. Use the terms population, community, habitat and ecosystem to describe it. Classify two of the listed factors as biotic or abiotic.",
       modelAnswer:
         "The 12 woodpeckers form one population: members of the same species in the same area. The oak trees, beetles, woodpeckers, fungi and bacteria together form the community: all the populations of different species living there. The habitat is the place where an organism lives, including the physical conditions and the resources it uses, such as the trees and soil in this woodland. The ecosystem is the community together with its non-living environment and the interactions between them. Light, temperature, soil and rainfall are abiotic factors because they are non-living; the oak trees, beetles, woodpeckers, fungi and bacteria are biotic factors because they are living organisms. A feeding relationship, such as woodpeckers eating beetles, is also a biotic interaction.",
       marking: [
@@ -413,7 +413,7 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A new dam slows a river and traps sediment that used to travel downstream. Explain two ways this could change the downstream food web and the cycling of carbon or nitrogen. Include one direct effect and one indirect effect, and describe the evidence you would collect to test your explanation.",
+        "A new dam slows a river and traps sediment that used to travel downstream. Explain two ways this could change the downstream food web. Say how it could change carbon or nitrogen cycling. Include one direct effect and one indirect effect, and describe the evidence you would collect to test your explanation.",
       whyItTransfers:
         "The lesson uses a woodland and a rocky shore to teach energy transfer, decomposition and nutrient cycling. A dam is a different system with a human-made boundary, so the learner must decide which of the same principles still apply, separate a direct change from an indirect one, and specify measurements rather than assuming that a slower river is automatically better or worse.",
       answer:

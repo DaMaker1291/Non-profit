@@ -428,7 +428,7 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Butane and 2-methylpropane are isomers with the formula C₄H₁₀. Explain why they have the same molecular formula but different structures, describe the branch in 2-methylpropane, and represent cyclohexane, C₆H₁₂, as a ring. Check that every carbon in each structure has four bonds.",
+        "Butane and 2-methylpropane are isomers with the formula C₄H₁₀. Explain why they share a formula but differ in structure. Describe the branch in 2-methylpropane. Draw cyclohexane, C₆H₁₂, as a ring. Check that every carbon in each structure has four bonds.",
       modelAnswer:
         "Butane is a straight chain: CH₃–CH₂–CH₂–CH₃. 2-Methylpropane has the same four carbons and ten hydrogens, but one carbon is joined to three methyl groups instead of forming a straight chain: CH₃–CH(CH₃)–CH₃. The molecular formula counts the atoms; the structural formula shows how they are joined, so the same formula can describe more than one arrangement. Cyclohexane is a six-carbon ring in which each carbon is joined to two neighbouring carbons and two hydrogens: a ring of six CH₂ groups, C₆H₁₂. In every structure each carbon has four single bonds.",
       marking: [
@@ -442,7 +442,7 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Bromine water is added separately to hexane and to hexene. State the observation for each and explain the difference using the C=C bond. Explain why the test is not simply a colour test for 'alkene' in every possible situation.",
+        "Bromine water is added separately to hexane and to hexene. State what you see for each. Explain the difference with the C=C bond. Explain why the test is not a simple colour test for alkenes.",
       modelAnswer:
         "Hexene decolourises bromine water: the orange-brown colour disappears because the C=C bond undergoes an addition reaction, and the bromine atoms add across the double bond to give a colourless product. Hexane does not decolourise bromine water rapidly in the dark; it remains orange-brown because it has only single C–C bonds and no C=C bond for addition. The test is evidence for unsaturation, not a universal label: an alkene will decolourise it, but the observation must be interpreted with the structure and conditions, and other reactive substances can also change the colour.",
       marking: [
@@ -456,7 +456,7 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "Explain why a long-chain fraction of crude oil condenses lower in a fractionating column than a short-chain fraction. Explain also why fractional distillation separates the mixture but does not chemically change the hydrocarbons.",
+        "Explain why a long-chain crude oil fraction condenses lower down the column. Then say why a short-chain fraction does not. Explain why fractional distillation separates the mixture without changing it chemically.",
       modelAnswer:
         "Longer hydrocarbon chains have stronger intermolecular forces, so more energy is needed to separate the molecules and they have higher boiling points. In the fractionating column the temperature is higher near the bottom and lower near the top. The longer chains condense at the higher temperature lower down; the shorter chains stay gaseous longer and condense higher up where it is cooler. Fractional distillation separates by boiling point and condensation. It does not break the covalent bonds within the hydrocarbon molecules, so the fractions contain the same hydrocarbons that were present in the crude oil, simply separated from one another.",
       marking: [
@@ -470,7 +470,7 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
       id: "a7",
       kind: "constructed-response",
       prompt:
-        "Chloroethene, CH₂=CHCl, undergoes addition polymerisation. Write the repeat unit of the polymer and explain why no small molecule is eliminated. Name the polymer.",
+        "Chloroethene, CH₂=CHCl, undergoes addition polymerisation. Write the polymer's repeat unit. Explain why no small molecule leaves. Name the polymer.",
       modelAnswer:
         "The repeat unit is –CH₂–CHCl–, with continuation bonds on both sides. The C=C bond opens and each chloroethene unit joins to its neighbours by new single bonds; the chlorine atom stays attached to the carbon where it started. No small molecule is eliminated because every atom of the monomer is incorporated into the polymer chain. The polymer is poly(chloroethene), commonly called PVC.",
       marking: [
@@ -486,7 +486,7 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A factory cracks a long alkane to make propene, then polymerises the propene to make a food container. Explain why the container is not simply a mixture of propene molecules, and state the repeat unit of the polymer. Use the idea of atom conservation to explain why the mass of polymer formed equals the mass of propene used.",
+        "A factory cracks a long alkane to make propene, then polymerises the propene to make a food container. Explain why the container is not just propene molecules. State the polymer's repeat unit. Use atom conservation to explain why the polymer mass is unchanged.",
       whyItTransfers:
         "The lesson used ethene and decane to connect cracking, unsaturation and addition polymerisation. This task changes the monomer to propene and asks for the same structural reasoning in an industrial context, rather than repeating the ethene example.",
       answer:
@@ -512,7 +512,7 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
     {
       id: "x2",
       prompt:
-        "Explain why a long-chain fraction of crude oil condenses lower in a fractionating column than a short-chain fraction.",
+        "Explain why a long-chain crude oil fraction condenses lower down the column. Then say why a short-chain fraction does not.",
       answer:
         "Longer chains have stronger intermolecular forces and higher boiling points, so they condense at the hotter lower part of the column. Shorter chains have weaker forces, lower boiling points and condense higher up where the column is cooler.",
       when: "week-later",

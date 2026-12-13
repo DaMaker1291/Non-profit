@@ -295,7 +295,7 @@ export const BIOLOGY_DIGESTION: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Put these events in the correct order and explain the cause of each step: lipase hydrolyses fat; bile salts emulsify fat; fatty acids and glycerol are absorbed into the epithelium; fatty acids and glycerol enter the lacteal.",
+        "The events are: lipase hydrolyses fat; bile salts emulsify fat; fatty acids and glycerol are absorbed into the epithelium; fatty acids and glycerol enter the lacteal. Put these events in the correct order. Explain the cause of each step.",
       hint:
         "Start with the physical state of the fat, then the enzyme, then the route across the epithelium and into the transport vessel.",
       answer:
@@ -310,7 +310,7 @@ export const BIOLOGY_DIGESTION: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A patient takes a drug that stops the stomach from producing acid. Predict two effects on protein digestion in the stomach, and explain why the patient can still digest some protein in the small intestine.",
+        "A patient takes a drug that stops the stomach from producing acid. Predict two effects on protein digestion in the stomach. Explain why the small intestine can still digest some protein.",
       hint:
         "Which inactive enzyme needs acid to become active? What is the optimum pH for pepsin? Where else are proteases released?",
       answer:
@@ -401,7 +401,7 @@ export const BIOLOGY_DIGESTION: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "A piece of bread is chewed into many small pieces but is not yet absorbed. Explain what mechanical digestion has achieved, what chemical digestion must still do, and why both are needed before absorption can happen.",
+        "A piece of bread is chewed into many small pieces but is not yet absorbed. Explain what mechanical digestion has achieved. State what chemical digestion must still do. Say why both are needed before absorption.",
       modelAnswer:
         "Chewing is mechanical digestion: it breaks the bread into smaller pieces and increases the surface area exposed to enzymes, but it does not change the starch molecules into substances the body can absorb. Chemical digestion must hydrolyse the starch. Amylase breaks starch down to maltose, and maltase breaks maltose down to glucose. Glucose is small and soluble enough to be absorbed through the villi. Without the chemical step, the bread remains a large carbohydrate molecule even if it is in tiny pieces, so mechanical digestion alone cannot produce absorbable molecules.",
       marking: [
@@ -415,7 +415,7 @@ export const BIOLOGY_DIGESTION: AuthoredLesson = {
       id: "a7",
       kind: "constructed-response",
       prompt:
-        "A tumour blocks the bile duct, so bile cannot reach the small intestine. Explain why this affects both the digestion of fat and the activity of pancreatic lipase.",
+        "A tumour blocks the bile duct, so bile cannot reach the small intestine. Explain why this affects fat digestion and pancreatic lipase activity.",
       modelAnswer:
         "Bile emulsifies large fat droplets into many smaller droplets. That increases the surface area of fat exposed to lipase, so without bile, lipase acts more slowly even though it is still present. Bile also neutralises the acidic chyme that leaves the stomach. Pancreatic lipase has an optimum at a higher pH, so without neutralisation the small intestine remains too acidic and the lipase works less effectively. The two effects together reduce fat digestion, so more fat leaves in the faeces and fat-soluble vitamins may also be absorbed less well.",
       marking: [
@@ -431,7 +431,7 @@ export const BIOLOGY_DIGESTION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "Coeliac disease is an immune reaction to gluten that damages the villi of the small intestine, making them shorter and flatter. A patient eats a normal diet but loses weight and becomes anaemic. Explain how the damaged villi can cause both problems, even though the patient's stomach and pancreas are working normally.",
+        "Coeliac disease is an immune reaction to gluten that damages the villi of the small intestine, making them shorter and flatter. A patient eats a normal diet but loses weight and becomes anaemic. The stomach and pancreas work normally. Explain how damaged villi cause both problems.",
       whyItTransfers:
         "The lesson explains absorption through surface area, diffusion distance, capillaries and lacteals in a healthy villus. Here the structure is damaged, so the learner must reason from the lost surface and transport capacity to reduced absorption of energy-providing nutrients and iron, rather than repeat the normal description.",
       answer:

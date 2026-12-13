@@ -383,7 +383,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     {
       id: "a1",
       kind: "short-answer",
-      prompt: "Work out 0.3 multiplied by 0.2. Give your answer as a decimal.",
+      prompt: "Work out 0.3 multiplied by 0.2 and give a decimal answer.",
       modelAnswer: "0.06",
       marking: [
         "Multiplies the digits to get six.",

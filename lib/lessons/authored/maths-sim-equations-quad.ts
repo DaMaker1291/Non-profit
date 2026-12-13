@@ -370,7 +370,7 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner solves y = 2x − 1 and y = x² − 2x + 3 and obtains (x − 2)² = 0. Explain what this tells them about the graphs, state the intersection point, and say why “there is only one root” does not mean the method lost an answer.",
+        "A learner solves y = 2x − 1 and y = x² − 2x + 3 and obtains (x − 2)² = 0. Explain what this tells them about the graphs. State the intersection point. Say why “only one root” does not mean an answer was lost.",
       modelAnswer:
         "The equation (x − 2)² = 0 has a repeated root at x = 2, so its discriminant is zero and the line is tangent to the parabola. The line gives y = 2(2) − 1 = 3, so the single intersection is (2, 3). The quadratic has two equal roots, x = 2 and x = 2, which describe the same point; no distinct second point exists, so nothing was lost. A positive discriminant would give two distinct x-values and two points, while a negative discriminant would give no real point.",
       marking: [
@@ -406,7 +406,7 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A small workshop's revenue from selling n items is R = 12n − n² pounds, and its cost is C = 2n + 9 pounds. Find the break-even values of n by solving R = C. Explain what the two solutions mean, and state the values of n for which the workshop makes a profit.",
+        "A small workshop's revenue from selling n items is R = 12n − n² pounds, and its cost is C = 2n + 9 pounds. Find the break-even values of n by solving R = C. Explain what the two solutions mean. State where the workshop makes a profit.",
       whyItTransfers:
         "The learner must recognise that break-even means the two expressions are equal, substitute one into the other, solve a quadratic in context, and then interpret both roots rather than automatically accepting them. The profit interval requires reading the quadratic's sign between its roots, which is a different question from finding the roots. The context also makes the two-intersection case meaningful: one break-even point would be a tangent, and no real point would mean the workshop never covers its costs.",
       answer:

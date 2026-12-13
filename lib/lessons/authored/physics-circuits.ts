@@ -255,7 +255,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "Two bulbs are connected in parallel across a six volt supply. Each has resistance three ohms. Find the current in each branch and the total current from the supply.",
+        "Two bulbs are connected in parallel across a six volt supply. Each has resistance three ohms. Find the current in each branch. Then find the total current from the supply.",
       hint:
         "Each branch sits directly across the supply, so each branch has the full six volts. Work out one branch first.",
       answer: "2 A in each branch, so 4 A in total",
@@ -273,7 +273,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why adding a second identical bulb in parallel does not make the first bulb dimmer, while adding it in series does.",
+        "Explain why a second parallel bulb does not dim the first. Explain why a second series bulb does.",
       modelAnswer:
         "In parallel each branch is connected directly across the supply, so each bulb has the full supply potential difference and transfers the same energy per coulomb as before; the supply simply delivers more total current because there are two routes. In series there is one route, so the charge passes through both bulbs and the supply potential difference is shared between them; each bulb now transfers less energy per coulomb, so both are dimmer.",
       marking: [
@@ -419,7 +419,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A car has two identical headlight bulbs. With both connected, the battery supplies more current than with one. A student says this proves the second bulb is using extra energy that the first no longer gets. Use the parallel rules to explain what is actually happening and why the first bulb is unaffected.",
+        "A car has two identical headlight bulbs. With both connected, the battery supplies more current than with one. A student says this proves the second bulb is using extra energy that the first no longer gets. Use the parallel rules to explain what happens. Explain why the first bulb is unaffected.",
       whyItTransfers:
         "The setting is a vehicle rather than a drawn circuit, and the wrong explanation is plausible because the total current really does rise. The learner has to separate the branch quantity from the supply quantity, which is the same reasoning in a context with no diagram.",
       answer:

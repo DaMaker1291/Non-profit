@@ -333,7 +333,7 @@ export const MATHS_STANDARD_FORM: AuthoredLesson = {
     },
     {
       id: "p3",
-      prompt: "Calculate (5 × 10⁶) ÷ (2 × 10²) and give the answer in standard form.",
+      prompt: "Calculate (5 × 10⁶) ÷ (2 × 10²). Give the answer in standard form.",
       hint:
         "Divide the coefficients and subtract the indices. If the coefficient is already between 1 and 10, no further adjustment is needed.",
       answer: "2.5 × 10⁴",
@@ -362,7 +362,7 @@ export const MATHS_STANDARD_FORM: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner writes 0.00036 as 36 × 10⁻⁵. Explain why this is not in standard form, and give the correct standard-form answer.",
+        "A learner writes 0.00036 as 36 × 10⁻⁵. Explain why this is not standard form. Give the correct standard-form answer.",
       modelAnswer:
         "The coefficient 36 is not between 1 and 10, so the representation is not standard form even though its value is correct. Rewrite 36 as 3.6 × 10¹ and combine the powers: 3.6 × 10¹ × 10⁻⁵ = 3.6 × 10⁻⁴. The value is unchanged, but the coefficient is now in the required range. This also shows why 36 × 10⁻⁵ and 3.6 × 10⁻⁴ are the same number written in two ways.",
       marking: [
@@ -374,7 +374,7 @@ export const MATHS_STANDARD_FORM: AuthoredLesson = {
     {
       id: "a3",
       kind: "short-answer",
-      prompt: "Calculate (2.4 × 10³) × (5 × 10⁴), giving your answer in standard form.",
+      prompt: "Calculate (2.4 × 10³) × (5 × 10⁴). Give the answer in standard form.",
       modelAnswer: "1.2 × 10⁸",
       marking: [
         "Multiplies the coefficients to obtain 12 and adds the indices to obtain 10⁷.",
@@ -388,7 +388,7 @@ export const MATHS_STANDARD_FORM: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A storage company advertises a data centre holding 8.4 × 10¹⁵ bytes. A smartphone holds 1.28 × 10¹¹ bytes. The company claims the data centre holds about 10,000 times as much data as the phone. Test the claim using standard form, and state the ratio to two significant figures.",
+        "A storage company advertises a data centre holding 8.4 × 10¹⁵ bytes. A smartphone holds 1.28 × 10¹¹ bytes. The company claims the data centre holds about 10,000 times as much data as the phone. Test the claim using standard form. State the ratio to two significant figures.",
       whyItTransfers:
         "The learner must choose division rather than multiplication, subtract a negative-free pair of indices correctly, and then interpret the result as an order-of-magnitude claim. The situation is new, but the structure is the same comparison used in the lesson: divide the coefficients, subtract the exponents, and read the remaining factor of ten as scale.",
       answer:

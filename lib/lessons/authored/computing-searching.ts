@@ -265,7 +265,7 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "A list has 1,024 items and is sorted. Explain how many comparisons a binary search needs in the worst case, and why.",
+        "A list has 1,024 items and is sorted. Explain how many comparisons binary search needs in the worst case. Say why.",
       hint: "How many times can you halve 1,024 before one item remains?",
       answer:
         "Eleven comparisons in the worst case. Ten halvings reduce 1,024 items to one item, but that final item still needs a comparison. The count is the smallest k for which two raised to the power k reaches at least 1,025, which is 11. The growth class is logarithmic in the number of items.",
@@ -297,7 +297,7 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
       id: "a1",
       kind: "code",
       prompt:
-        "Write a function find_index(items, target) that returns the index of target in the sorted list, or -1 when it is absent. Use binary search, and include the empty-list case. The program should print 3, then -1, then 0 for the three calls in the starter program.",
+        "Write a function find_index(items, target). It returns the index of target in the sorted list, or -1 when absent. Use binary search, and include the empty-list case. The program should print 3, then -1, then 0 for the three calls in the starter program.",
       modelAnswer:
         `def find_index(items, target):
     low = 0
@@ -387,7 +387,7 @@ print(find_index([1, 3, 5, 7], 1))`,
       id: "a5",
       kind: "short-answer",
       prompt:
-        "Trace binary search for target 23 in the sorted list [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]. Record low, high, mid and the value at mid at each step. Then trace target 20 and state how many comparisons are made before the function reports it absent.",
+        "The sorted list is [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]. Trace binary search for target 23. Record low, high, mid and the value at mid at each step. Then trace target 20 and state how many comparisons are made before the function reports it absent.",
       modelAnswer:
         "For 23: low 0, high 9, mid 4, value 16, so low becomes 5. Then low 5, high 9, mid 7, value 56, so high becomes 6. Then low 5, high 6, mid 5, value 23, found after 3 comparisons. For 20: the same first two steps (16 then 56), then low 5, high 6, mid 5, value 23, which is too large, so high becomes 4. Now low 5 is greater than high 4, so the loop ends and the function reports absent after 3 comparisons.",
       marking: [
@@ -403,7 +403,7 @@ print(find_index([1, 3, 5, 7], 1))`,
     {
       id: "t1",
       prompt:
-        "A website stores 50 million usernames in alphabetical order and looks one up on every sign-in. A rival stores the same usernames in the order people registered. Compare the work each site does for one lookup, and explain one situation in which the rival's approach would be the better choice.",
+        "A website stores 50 million usernames in alphabetical order and looks one up on every sign-in. A rival stores the same usernames in the order people registered. Compare the work each site does for one lookup. Explain one situation where the rival's approach is better.",
       whyItTransfers:
         "The numbers are far larger than any trace in the lesson, and the question asks for a design judgement rather than a trace. The learner has to transfer the comparison count to a real system and then recognise the case where the faster algorithm is not worth its precondition.",
       answer:

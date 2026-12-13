@@ -269,7 +269,7 @@ export const CHEMISTRY_COMPOUNDS_MIXTURES: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "A student has a mixture of sand and salt water. Describe the steps needed to obtain dry sand and dry salt, and name the property each step relies on.",
+        "A student has a mixture of sand and salt water. Describe how to obtain dry sand and dry salt. Name the property each step relies on.",
       hint:
         "Sand is insoluble; salt is soluble. Which method separates an insoluble solid, and which method recovers a dissolved solid?",
       answer:
@@ -303,7 +303,7 @@ export const CHEMISTRY_COMPOUNDS_MIXTURES: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain the difference between a compound and a mixture, using particle diagrams and one separation method in your answer.",
+        "Explain how a compound differs from a mixture. Use a particle diagram and one separation method.",
       modelAnswer:
         "A compound contains two or more elements chemically bonded in a fixed ratio, so its particles are all the same kind of new substance. Water is a compound with H₂O particles in a 2:1 ratio of hydrogen to oxygen. A mixture contains two or more substances that are not chemically bonded, so different particles are present and their proportions can vary. Salt water is a mixture of water molecules and sodium and chloride ions; evaporating the water recovers the salt, which is a physical separation. A compound such as water cannot be separated into hydrogen and oxygen by evaporation; it requires a chemical reaction such as electrolysis.",
       marking: [
@@ -367,7 +367,7 @@ export const CHEMISTRY_COMPOUNDS_MIXTURES: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Two ink samples are tested by chromatography in the same solvent. Sample A gives one spot at Rf 0.62. Sample B gives two spots, at Rf 0.62 and Rf 0.41. State which sample is the pure substance and explain why one spot is strong evidence but not absolute proof of purity.",
+        "Two ink samples are tested by chromatography in the same solvent. Sample A gives one spot at Rf 0.62. Sample B gives two spots, at Rf 0.62 and Rf 0.41. State which sample is pure. Explain why one spot is strong evidence, not proof.",
       modelAnswer:
         "Sample A is the pure substance because it gives one spot, while sample B gives two spots and is therefore a mixture. A single spot is strong evidence that only one substance is present, but it is not absolute proof: two different substances can have the same Rf in one solvent, and a substance that is colourless or does not absorb in the detection method may not be seen. Repeating the test in a second solvent, or using another detection method, makes the conclusion stronger.",
       marking: [

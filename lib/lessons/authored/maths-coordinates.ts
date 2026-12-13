@@ -282,7 +282,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Complete a table for y = 3x - 2 for x = 0, 1 and 2. Then decide whether (2, 5) lies on the line.",
+        "Complete the table of values for x = 0, 1 and 2. Use y = 3x - 2. Then decide whether (2, 5) lies on the line.",
       hint:
         "Substitute each x into the rule. For the last part, compare the y the rule produces with the y in the pair, not just the x.",
       answer:
@@ -296,7 +296,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
     },
     {
       id: "p3",
-      prompt: "Describe the lines y = -1 and x = 4, and give the point where they meet.",
+      prompt: "Describe the lines y = -1 and x = 4. Give the point where they meet.",
       hint:
         "Ask which coordinate each equation fixes. A fixed y gives a horizontal line; a fixed x gives a vertical line.",
       answer:
@@ -315,7 +315,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A point P is 2 places left and 5 places up from the origin. Write P's coordinates and name its quadrant. Explain why (2, 5) is a different point, correct a learner who says (0, 3) lies on the x-axis, and decide by substitution whether (4, 7) lies on y = 2x - 1.",
+        "A point P is 2 places left and 5 places up from the origin. Write P's coordinates and name its quadrant. Say why (2, 5) is a different point. Correct a learner who says (0, 3) lies on the x-axis. Test (4, 7) by substitution in y = 2x - 1.",
       modelAnswer:
         "P is (-2, 5), in the top-left quadrant. (2, 5) is 2 right and 5 up, while (-2, 5) is 2 left and 5 up; the sign of the x coordinate moves the point across the vertical axis, so they are different places. (0, 3) has no horizontal movement, so it lies on the y-axis, three up; a point on the x-axis has y = 0, such as (3, 0). For (4, 7): substituting x = 4 into y = 2x - 1 gives 2(4) - 1 = 7, which equals the point's y, so (4, 7) does lie on the line. The substitution checks both coordinates at once; reading it off a graph could be one square out.",
       marking: [
@@ -328,7 +328,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "Write the coordinates of the point 3 places right and 4 places down from the origin.",
+      prompt: "A point is 3 places right and 4 places down from the origin. Write its coordinates.",
       modelAnswer: "(3, -4)",
       marking: [
         "Writes the horizontal move first: 3.",
@@ -351,7 +351,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A table gives y = 2x − 1 for x = −1, 0, 1 and 2. Complete the table, plot the points on a grid and join them, then read the value of y when x = 1.5. Explain why the point (2, 3) lies on the line.",
+        "A table gives y = 2x − 1 for x = −1, 0, 1 and 2. Complete the table, then plot and join the points. Read the value of y when x = 1.5. Explain why the point (2, 3) lies on the line.",
       modelAnswer:
         "The y-values are −3, −1, 1 and 3. Plotted and joined, they form a straight line, and at x = 1.5 the line is halfway between y = 1 and y = 3, so y = 2. The point (2, 3) lies on the line because substituting x = 2 gives 2 × 2 − 1 = 3, which matches its y-coordinate.",
       marking: [
@@ -366,7 +366,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A walking app shows two straight paths across a park: path A is y = x + 3 and path B is y = 2x + 1. Two checkpoints are marked at (-2, 1) and (2, 5). Show that both checkpoints lie on path A, decide which one also lies on path B, and find where the paths cross without drawing them. Explain what the crossing means, and why comparing the steepness of the two paths from a picture could mislead.",
+        "A walking app shows two straight paths across a park: path A is y = x + 3 and path B is y = 2x + 1. Two checkpoints are marked at (-2, 1) and (2, 5). Show that both checkpoints lie on path A. Decide which one also lies on path B. Find where the paths cross without drawing them. Explain what the crossing means. Say why a picture could mislead about steepness.",
       whyItTransfers:
         "The lesson plots a table, tests one point against one rule, and reads one crossing. Here the learner must test two points against two rules, use the shared point as the crossing, solve the pair algebraically without a grid, and then reason about what a shared solution means and what a distorted scale can and cannot show. The arithmetic is familiar; the decision about which facts are being compared is new.",
       answer:

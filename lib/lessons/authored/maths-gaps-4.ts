@@ -259,7 +259,7 @@ export const MATHS_SETS_VENN = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Use a survey with an overlap to support your explanation.",
+        "Why does n(A ∪ B) = n(A) + n(B) − n(A ∩ B) hold? Explain it with a survey that has an overlap.",
       modelAnswer:
         "Adding n(A) and n(B) counts every element in the intersection twice, once as a member of A and once as a member of B. Subtracting n(A ∩ B) once removes the duplicate. In a class where 18 play football, 12 play tennis and 5 play both, 18 + 12 − 5 = 25 play at least one, not 30.",
       marking: [
@@ -272,7 +272,7 @@ export const MATHS_SETS_VENN = defineGapLesson({
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "In a class of 30, 17 pupils like tea, 14 like coffee and 6 like both. Find the number who like exactly one drink and the number who like neither. Explain why “exactly one” is not the same as the union.",
+        "In a class of 30, 17 pupils like tea, 14 like coffee and 6 like both. Find the number who like exactly one drink. Find the number who like neither. Explain why “exactly one” is not the same as the union.",
       modelAnswer:
         "Only tea is 17 − 6 = 11 and only coffee is 14 − 6 = 8, so exactly one is 11 + 8 = 19. The union is 17 + 14 − 6 = 25, which includes the 6 who like both. The number who like neither is 30 − 25 = 5. “Exactly one” excludes the overlap; the union includes it, so the two counts answer different questions.",
       marking: [
@@ -287,7 +287,7 @@ export const MATHS_SETS_VENN = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A school surveys 120 pupils about two clubs. 70 join chess, 45 join coding, and 20 join neither. Find the number who join both, then the probability that a randomly chosen pupil joins exactly one club.",
+        "A school surveys 120 pupils about two clubs. 70 join chess, 45 join coding, and 20 join neither. Find the number who join both. Then find the probability that a random pupil joins exactly one club.",
       whyItTransfers:
         "The lesson builds a diagram from a known overlap. This survey gives the neither count instead, so the learner must solve for the overlap and then distinguish “exactly one” from the union.",
       answer:
@@ -588,7 +588,7 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why compound interest eventually grows faster than simple interest, using the £1,200 at 5% example. State what happens to the gap over time.",
+        "Explain why compound interest eventually passes simple interest. Use the £1,200 at 5% example. State what happens to the gap over time.",
       modelAnswer:
         "Simple interest pays 5% of the original £1,200 each year, so it adds £60 every year and the amount is £1,380 after three years. Compound interest adds the interest to the balance, so the next 5% is taken from a larger amount: 1200 × 1.05³ = £1,389.15. The gap is £9.15 after three years and grows each year because the interest itself begins to earn interest.",
       marking: [
@@ -914,7 +914,7 @@ export const MATHS_BOUNDS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why the maximum of a difference uses the upper bound of the first quantity and the lower bound of the second, while the maximum of a sum uses both upper bounds.",
+        "Explain why a maximum difference uses one upper and one lower bound. Explain why a maximum sum uses both upper bounds.",
       modelAnswer:
         "A sum is largest when both contributions are as large as possible, so both upper bounds are used. A difference is largest when the quantity being subtracted is as small as possible, because subtracting a smaller amount leaves more. Therefore the maximum difference is the upper bound of the first minus the lower bound of the second. For example, 8 minus 3 is larger than 8 minus 5.",
       marking: [
@@ -939,7 +939,7 @@ export const MATHS_BOUNDS = defineGapLesson({
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Two lengths are reported as 8.6 cm and 3.2 cm, each to one decimal place. Their sum is reported as 11.8 cm. Write the error interval for the sum and explain why the single value 11.8 cm is an incomplete answer.",
+        "Two lengths are reported as 8.6 cm and 3.2 cm, each to one decimal place. Their sum is reported as 11.8 cm. Write the error interval for the sum. Explain why 11.8 cm alone is incomplete.",
       modelAnswer:
         "The lower bounds are 8.55 and 3.15, so the lower bound of the sum is 11.70 cm. The upper bounds are 8.65 and 3.25, so the upper bound is 11.90 cm. The sum therefore lies in 11.70 ≤ s < 11.90 cm. The value 11.8 cm is consistent with that interval, but it hides the uncertainty: the true sum could be 11.71 or 11.89. Reporting the error interval states what is actually known from the measurements.",
       marking: [

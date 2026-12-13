@@ -1,0 +1,95 @@
+{
+ "faults": 15,
+ "rows": [
+  {
+   "subject": "maths",
+   "conceptId": "place-value",
+   "where": "objective",
+   "detail": "23 words: Read and write any number by what each digit is actually worth, and explain what multiplying or dividing by ten does to it."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "negatives",
+   "where": "objective",
+   "detail": "18 words: Read, compare and calculate with numbers below zero, including negative fractions, and know which way the answer goes."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "fractions",
+   "where": "objective",
+   "detail": "22 words: Read a fraction as a number, compare two of them, and say why 1/8 is smaller than 1/4 when 8 is bigger."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "factors-primes",
+   "where": "objective",
+   "detail": "33 words: Decide whether a number is a factor or a multiple, write a whole number as a product of primes, and use the prime factorisations to find the HCF and LCM of two numbers."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "percentages",
+   "where": "objective",
+   "detail": "29 words: Find a percentage of an amount, work out a percentage change, and explain why a 20% rise followed by a 20% fall does not return to where you started."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "indices-intro",
+   "where": "objective",
+   "detail": "18 words: Use the index laws to multiply, divide and simplify powers — and say why each law is true."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "algebra-expressions",
+   "where": "objective",
+   "detail": "19 words: Write an expression for a situation, simplify it by collecting like terms, and evaluate it for a given value."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "linear-equations",
+   "where": "objective",
+   "detail": "15 words: Solve one- and two-step equations, including with unknowns on both sides, and check the answer."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "straight-lines",
+   "where": "objective",
+   "detail": "24 words: Find the gradient and intercept of a line from its equation or from two points, and say what each number does to the picture."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "quadratics",
+   "where": "objective",
+   "detail": "19 words: Solve a quadratic equation by factorising, and know from the equation itself when to reach for the formula instead."
+  },
+  {
+   "subject": "maths",
+   "conceptId": "surds",
+   "where": "objective",
+   "detail": "19 words: Simplify, combine and rationalise surds, and say why an exact root can be a better answer than a decimal."
+  },
+  {
+   "subject": "physics",
+   "conceptId": "electricity-circuits",
+   "where": "objective",
+   "detail": "21 words: Use V = IR to calculate current, voltage or resistance, and apply the series and parallel rules to a simple circuit."
+  },
+  {
+   "subject": "chemistry",
+   "conceptId": "moles-calcs",
+   "where": "objective",
+   "detail": "20 words: Convert between mass, moles and concentration, use a balanced equation's mole ratio, and identify the limiting reagent in a reaction."
+  },
+  {
+   "subject": "biology",
+   "conceptId": "cells",
+   "where": "objective",
+   "detail": "21 words: Name the parts of an animal and a plant cell, and explain how each part's structure helps it do its job."
+  },
+  {
+   "subject": "biology",
+   "conceptId": "photosynthesis",
+   "where": "objective",
+   "detail": "16 words: Write the balanced equation for photosynthesis, explain what limits its rate, and interpret a rate-versus-light graph."
+  }
+ ]
+}

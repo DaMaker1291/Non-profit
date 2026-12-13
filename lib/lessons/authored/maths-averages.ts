@@ -264,7 +264,7 @@ export const MATHS_AVERAGES: AuthoredLesson = {
   guidedPractice: [
     {
       id: "p1",
-      prompt: "Find the mean, median, mode and range of 6, 9, 9, 12 and 14.",
+      prompt: "Find the mean, median, mode and range. The numbers are 6, 9, 9, 12 and 14.",
       hint:
         "Add all five for the mean. Sort them for the median. Count repeats for the mode, and subtract the smallest from the largest for the range.",
       answer:
@@ -313,7 +313,7 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A shop records five daily sales in pounds: 120, 140, 140, 160 and 940. Calculate the mean, median, mode and range. Which average best represents a typical day, and why? Explain when the mode is the only sensible average and why the range is not an average.",
+        "A shop records five daily sales in pounds: 120, 140, 140, 160 and 940. Calculate the mean, median, mode and range. Which average best represents a typical day, and why? Explain when the mode is the only sensible average. Say why the range is not an average.",
       modelAnswer:
         "The total is 120 + 140 + 140 + 160 + 940 = 1,500, so the mean is 1,500 ÷ 5 = 300. Sorted, the middle value is 140, so the median is 140. The mode is 140 because it occurs twice. The range is 940 − 120 = 820. The median best represents a typical day: four of the five days are £160 or less, while the mean is pulled up by the £940 day. The mode is the only sensible average for categorical data such as colours or makes, where adding and dividing have no meaning. The range is not an average because it measures the distance between the smallest and largest values, not a typical value; it also shows that the sales are very spread out.",
       marking: [

@@ -251,7 +251,7 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner works out 63 minus 28 and writes 45, explaining that they took 3 from 8 in the ones column. Explain what has gone wrong and what the correct answer is, referring to the amounts rather than to a rule.",
+        "A learner works out 63 minus 28 and writes 45, explaining that they took 3 from 8 in the ones column. Explain what went wrong and the correct answer. Refer to the amounts, not to a rule.",
       modelAnswer:
         "Taking 3 from 8 has reversed the subtraction in that column, which makes the answer the same whichever number is on top, so it cannot be right. Three ones cannot lose eight, so one of the six tens is exchanged for ten ones: the tens column falls to five and the ones column becomes thirteen. Thirteen minus eight is five, five tens minus two tens is three tens, and the answer is 35. Adding 35 and 28 returns 63, which checks it.",
       marking: [
@@ -292,7 +292,7 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "Two towns are 147 km apart. A driver has covered 89 km. Work out how much of the journey remains, and explain why counting on from 89 gives the same answer as taking 89 from 147.",
+        "Two towns are 147 km apart. A driver has covered 89 km. Work out the remaining distance. Explain why counting on from 89 matches 147 minus 89.",
       whyItTransfers:
         "The question is phrased as remaining distance rather than as a subtraction, and it asks the learner to justify the method rather than only produce the number. Choosing the reading of the operation is the transferable act.",
       answer:

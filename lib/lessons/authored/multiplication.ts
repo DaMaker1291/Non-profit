@@ -217,7 +217,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     },
     {
       id: "p2",
-      prompt: "Work out 34 multiplied by 12, and say why the second row starts one column left.",
+      prompt: "Work out 34 × 12. Say why the second row starts one column left.",
       hint: "Twelve is ten and two. Multiply by each and line the results up by place value.",
       answer: "408, because 34 tens are 340 and 34 twos are 68",
       feedback: {
@@ -292,7 +292,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A tiler is covering a floor twelve tiles wide and thirty-four tiles long, and has 400 tiles in the van. Use a multiplication you can justify to decide whether the van holds enough, and explain how you know your answer is the right size.",
+        "A tiler is covering a floor twelve tiles wide and thirty-four tiles long, and has 400 tiles in the van. Use a multiplication you can justify. Decide whether the van holds enough. Explain how you know the answer is the right size.",
       whyItTransfers:
         "The numbers require the two-digit method, the question asks for a decision rather than a product, and the learner has to justify the size of the answer in a setting where an error has a cost.",
       answer:

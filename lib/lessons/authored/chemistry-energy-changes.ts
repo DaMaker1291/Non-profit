@@ -290,7 +290,7 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "An exothermic reaction has reactants at 120 kJ/mol and products at 50 kJ/mol. The peak of its profile is at 270 kJ/mol. State the activation energy and ΔH, then explain what a catalyst changes and what it does not change.",
+        "An exothermic reaction has reactants at 120 kJ/mol and products at 50 kJ/mol. The peak of its profile is at 270 kJ/mol. State the activation energy and ΔH. Explain what a catalyst changes, and what it does not.",
       hint:
         "Eₐ is the climb from the reactants to the peak; ΔH is the products' level minus the reactants' level.",
       answer:
@@ -309,7 +309,7 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate ΔH for H₂ + Br₂ → 2HBr using H–H 436, Br–Br 193 and H–Br 366 kJ/mol.",
+        "Calculate ΔH for H₂ + Br₂ → 2HBr. Use H–H 436, Br–Br 193 and H–Br 366 kJ/mol.",
       modelAnswer: "ΔH = −103 kJ/mol",
       marking: [
         "Adds the bonds broken: 436 + 193 = 629 kJ/mol.",
@@ -357,7 +357,7 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A student plans a calorimetry experiment to measure the enthalpy change when zinc reacts with copper(II) sulfate solution. Describe the measurements needed, explain how the heat exchanged and the enthalpy change per mole are calculated, and state one change that would reduce heat loss.",
+        "A student plans a calorimetry experiment to measure the enthalpy change when zinc reacts with copper(II) sulfate solution. Describe the measurements needed. Explain how to find the heat exchanged, then ΔH per mole. State one change that would reduce heat loss.",
       modelAnswer:
         "Measure a known volume of copper(II) sulfate solution, assume its density is that of water to obtain its mass, and record the initial temperature. Add a known excess of zinc, stir, and record the highest temperature reached. Calculate the heat gained by the solution using q = m c ΔT, with c = 4.18 J/g °C. Find the moles of copper(II) sulfate that reacted from its concentration and volume, then divide q by those moles after converting to kilojoules. The reaction is exothermic, so the solution warms and ΔH is negative: ΔH = −q/n. Use an insulated cup or a lid to reduce heat loss to the surroundings, and add the zinc quickly so the maximum temperature is not missed.",
       marking: [
@@ -373,7 +373,7 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A cold pack contains solid ammonium nitrate separated from water by a seal. When the seal is broken, the salt dissolves and the pack becomes cold. Explain, using ΔH and the surroundings, why the pack cools, and predict the sign of ΔH for the dissolving.",
+        "A cold pack contains solid ammonium nitrate separated from water by a seal. When the seal is broken, the salt dissolves and the pack becomes cold. Explain why the pack cools, using ΔH and the surroundings. Predict the sign of ΔH for the dissolving.",
       whyItTransfers:
         "The lesson used a reaction between two chemicals. Here the process is dissolving, and the learner must transfer the same system-versus-surroundings accounting to a physical change rather than a reaction, then choose the sign from the direction of the energy transfer.",
       answer:

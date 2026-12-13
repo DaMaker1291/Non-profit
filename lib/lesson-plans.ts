@@ -356,7 +356,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
 
   fractions: {
     conceptId: "fractions",
-    objective: "Read a fraction as a number, compare two of them, and say why 1/8 is smaller than 1/4 when 8 is bigger.",
+    objective: "Read a fraction as a number. Compare two fractions. Say why 1/8 is smaller than 1/4, although 8 is bigger.",
     intuition:
       "Two chocolate bars, identical. One is broken into four pieces, the other into eight, and you are handed one piece of each. The eight-piece bar gave you the SMALLER piece even though 8 is the bigger number — because the number underneath the fraction is not how much you get, it is how many pieces the bar was cut into. Every fraction question starts by asking which of those two things the number is doing.",
     idea: [
@@ -483,7 +483,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
   "factors-primes": {
     conceptId: "factors-primes",
     objective:
-      "Decide whether a number is a factor or a multiple, write a whole number as a product of primes, and use the prime factorisations to find the HCF and LCM of two numbers.",
+      "Decide whether a number is a factor or a multiple. Write a whole number as a product of primes. Use both prime factorisations to find the HCF and LCM.",
     intuition:
       "A tiler has 36 identical square tiles and arranges them as a rectangle with no gaps. She can make 1 row of 36, 2 rows of 18, 3 rows of 12, 4 rows of 9, or 6 rows of 6. Nothing about the tiles changed; each arrangement is a factor pair. Turn the same multiplication around and 36 is a multiple of 6 — the two words describe the two directions of one fact.",
     idea: [
@@ -533,7 +533,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
 
   percentages: {
     conceptId: "percentages",
-    objective: "Find a percentage of an amount, work out a percentage change, and explain why a 20% rise followed by a 20% fall does not return to where you started.",
+    objective: "Find a percentage of an amount. Work out a percentage change. Explain why a 20% rise then a 20% fall changes the amount.",
     intuition:
       "A shop raises a £100 jacket by 20%, and the price tag now reads £120. A month later it takes 20% off — and the tag reads £96, not £100. Nobody made a mistake and nothing was hidden: the second 20% was taken off a bigger number, because the first one had already changed what \"the price\" is. Percentages always act on whatever the amount is NOW, and almost every percentage error is a question about which amount that is.",
     idea: [
@@ -581,7 +581,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
   negatives: {
     conceptId: "negatives",
     objective:
-      "Read, compare and calculate with numbers below zero, including negative fractions, and know which way the answer goes.",
+      "Read, compare and calculate with numbers below zero. Include negative fractions, and know which way the answer goes.",
     intuition:
       "An underground car park already uses this idea. You are parked on level −2 and you drive up four floors. You do not arrive at 5: you arrive at 3, because you started below street level and passing zero changes nothing about the counting. Every rule about negatives is that one picture — a number line where zero is not a wall you stop at, but a line you can walk straight past.",
     idea: [
@@ -654,7 +654,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
   "place-value": {
     conceptId: "place-value",
     objective:
-      "Read and write any number by what each digit is actually worth, and explain what multiplying or dividing by ten does to it.",
+      "Read and write any number by what each digit is worth. Explain what multiplying or dividing by ten does to it.",
     intuition:
       "A bus goes past with the number 45 on the front. A price tag reads £45. The digits are the same, but each digit's value comes from its column, not from its shape: move the 4 one place to the left and it is worth ten times as much. That is why 405 and 45 are not the same amount of anything.",
     idea: [
@@ -805,7 +805,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
 
   "algebra-expressions": {
     conceptId: "algebra-expressions",
-    objective: "Write an expression for a situation, simplify it by collecting like terms, and evaluate it for a given value.",
+    objective: "Write an expression for a situation. Simplify it by collecting like terms. Evaluate it for a given value.",
     intuition:
       "A letter is a label on a box you have not opened. \"3x + 2\" says: three boxes of the same size, and two loose counters. You can merge boxes with boxes — 2x + 3x is five boxes — but a box cannot be added to a counter, which is exactly why 3x + 2y stays as it is.",
     idea: [
@@ -944,7 +944,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
 
   "straight-lines": {
     conceptId: "straight-lines",
-    objective: "Find the gradient and intercept of a line from its equation or from two points, and say what each number does to the picture.",
+    objective: "Find a line's gradient and intercept from its equation or two points. Say what each number does to the picture.",
     intuition:
       "A taxi fare is a fixed charge to get in plus a price per mile: 3 + 2d. Change d and the fare changes at a steady rate; that rate is the whole line. Every straight line is a starting value plus a rate — and a graph is the fare chart you could read without doing the arithmetic again.",
     idea: [
@@ -1044,7 +1044,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
 
   quadratics: {
     conceptId: "quadratics",
-    objective: "Solve a quadratic equation by factorising, and know from the equation itself when to reach for the formula instead.",
+    objective: "Solve a quadratic equation by factorising. Know from the equation itself when to use the formula.",
     intuition:
       "A ball thrown upwards is at 6 metres on the way up and again on the way down. \"When is it 6 metres high?\" has two answers, and that is not a quirk of the ball — it is what a quadratic equation is: the same value reached twice, before and after the turning point. A quadratic can have two solutions, one, or none, and the equation itself tells you which.",
     idea: [
@@ -1096,7 +1096,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
 
   surds: {
     conceptId: "surds",
-    objective: "Simplify, combine and rationalise surds, and say why an exact root can be a better answer than a decimal.",
+    objective: "Simplify, combine and rationalise surds. Say why an exact root can beat a decimal answer.",
     intuition:
       "Draw a square one metre by one metre and measure its diagonal. The length is real — you can cut a piece of string for it — but no fraction names it exactly. That length is √2, and a surd is how mathematics writes a number it can point at precisely but cannot write as a decimal that stops.",
     idea: [
@@ -1142,7 +1142,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
 
   "indices-intro": {
     conceptId: "indices-intro",
-    objective: "Use the index laws to multiply, divide and simplify powers — and say why each law is true.",
+    objective: "Use the index laws to multiply, divide and simplify powers. Say why each law is true.",
     intuition:
       "a³ is shorthand, not a new operation: it is a × a × a. Almost every index law is just counting how many copies of a you have written down, which is why the laws are simple — multiplying two powers does not need a rule so much as a tally.",
     idea: [
@@ -1184,7 +1184,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
 
   "linear-equations": {
     conceptId: "linear-equations",
-    objective: "Solve one- and two-step equations, including with unknowns on both sides, and check the answer.",
+    objective: "Solve one- and two-step equations, including with unknowns on both sides. Check the answer.",
     intuition:
       "The equals sign is a balance beam. 3x + 5 = 20 says: three identical bags plus five weights balance twenty weights. Whatever you take off one pan you must take off the other, or the beam tips and the two sides are no longer equal — which is the whole reason the rules of solving work.",
     idea: [
@@ -1231,7 +1231,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
   cells: {
     conceptId: "cells",
     objective:
-      "Name the parts of an animal and a plant cell, and explain how each part's structure helps it do its job.",
+      "Name the parts of an animal and a plant cell. Explain how each part's structure helps it do its job.",
     intuition:
       "A brick wall and a living factory look equally solid from a distance, and only one of them is doing anything. A cell is the smallest piece of a living thing that can carry out all the processes of life: it takes in materials, releases energy, makes what it needs and gets rid of waste. Most cells are too small to see without a microscope, which is why the idea feels abstract until you look at one.",
     idea: [
@@ -1314,7 +1314,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
   photosynthesis: {
     conceptId: "photosynthesis",
     objective:
-      "Write the balanced equation for photosynthesis, explain what limits its rate, and interpret a rate-versus-light graph.",
+      "Write the balanced equation for photosynthesis. Explain what limits its rate. Interpret a rate-versus-light graph.",
     intuition:
       "A leaf is a solar-powered factory with no chimney. It takes carbon dioxide in through tiny pores, draws water up from the roots, and uses light energy to build glucose — while releasing oxygen that every animal, including you, needs. The mass of a tree does not come mostly from the soil; it comes mostly from carbon dioxide in the air. That is the surprising idea this lesson makes visible.",
     idea: [
@@ -1498,7 +1498,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
   "electricity-circuits": {
     conceptId: "electricity-circuits",
     objective:
-      "Use V = IR to calculate current, voltage or resistance, and apply the series and parallel rules to a simple circuit.",
+      "Use V = IR to calculate current, voltage or resistance. Apply the series and parallel rules to a simple circuit.",
     intuition:
       "A circuit is a closed path with a pump, a flow and a narrow place. The battery is the pump that gives charge energy; current is the rate at which charge flows; resistance is the narrowness that turns some of that energy into heat. The analogy is useful only up to a point — charge is not water, and it is not used up as it goes round — so the lesson replaces the picture with the quantities as soon as they are defined.",
     idea: [
@@ -1762,7 +1762,7 @@ const CHEMISTRY_AUTHORED_PLANS: Readonly<Record<string, LessonPlan>> = {
   "moles-calcs": {
     conceptId: "moles-calcs",
     objective:
-      "Convert between mass, moles and concentration, use a balanced equation's mole ratio, and identify the limiting reagent in a reaction.",
+      "Convert between mass, moles and concentration. Use a balanced equation's mole ratio. Identify the limiting reagent.",
     intuition:
       "A recipe for one cake uses two eggs for every 200 g of flour. If you have 400 g of flour but only two eggs, the eggs limit how many cakes you can make — the flour is in excess. Chemistry has the same arithmetic: a balanced equation gives the ratio, and the reactant that runs out first decides how much product forms. The mole is the unit that makes the recipe countable.",
     idea: MOLES_SECTIONS.flatMap((section) => section.body),

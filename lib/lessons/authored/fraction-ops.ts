@@ -394,7 +394,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
       id: "a4",
       kind: "structured",
       prompt:
-        "A baker has 3 3/4 kg of flour. Each full batch of cakes uses 2/3 kg. Work out how many full batches can be made and how much flour is left over.",
+        "A baker has 3 3/4 kg of flour. Each full batch of cakes uses 2/3 kg. Work out the number of full batches. Find how much flour is left over.",
       modelAnswer:
         "3 3/4 = 15/4. Dividing by 2/3 is the same as multiplying by 3/2: 15/4 × 3/2 = 45/8 = 5 5/8. So 5 full batches can be made. Five batches use 5 × 2/3 = 10/3 kg. The flour left is 15/4 − 10/3 = 45/12 − 40/12 = 5/12 kg. The 5/8 in 5 5/8 is five eighths of a batch, not five eighths of a kilogram.",
       marking: [
@@ -468,7 +468,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
       id: "a5",
       kind: "structured",
       prompt:
-        "Work out 2 1/3 × 3/4. Show your working and give your answer as a mixed number in its simplest form.",
+        "Work out 2 1/3 × 3/4. Show your working. Give your answer as a mixed number in its simplest form.",
       modelAnswer:
         "2 1/3 = 7/3. Multiplying the numerators and the denominators gives 7/3 × 3/4 = 21/12. The common factor of 3 cancels: 21/12 = 7/4, which is 1 3/4. The answer is larger than 3/4, as multiplying by a number greater than one must be, and smaller than 2 1/3, as multiplying by a number less than one must be.",
       marking: [
@@ -506,7 +506,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A baker has 4 cups of flour and each loaf needs 2/3 of a cup. A pupil works out 4 × 2/3 = 8/3 and says they can bake two and a bit loaves. Give the correct number of loaves and explain which operation the question actually asked for.",
+        "A baker has 4 cups of flour and each loaf needs 2/3 of a cup. A pupil works out 4 × 2/3 = 8/3 and says they can bake two and a bit loaves. Give the correct number of loaves. Explain which operation the question asked for.",
       whyItTransfers:
         "The learner has to decide whether the situation is a part-of or a how-many-fit question, then choose the operation that matches. The arithmetic in both readings is easy; the reading is the concept, and it is invisible in a bare calculation.",
       answer:

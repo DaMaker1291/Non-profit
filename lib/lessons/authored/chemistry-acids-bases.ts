@@ -262,7 +262,7 @@ export const CHEMISTRY_ACIDS_BASES: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Write the balanced equation for the reaction between nitric acid and calcium hydroxide, and name the salt formed.",
+        "Write the balanced equation for nitric acid and calcium hydroxide. Name the salt formed.",
       hint:
         "Calcium ions have a 2+ charge and nitrate has a 1− charge, so two nitrate ions are needed. Balance the protons with two hydroxide ions.",
       answer:
@@ -357,7 +357,7 @@ export const CHEMISTRY_ACIDS_BASES: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Write the balanced equation for the reaction between sulfuric acid and sodium hydroxide. Then write the ionic equation and identify the spectator ions. Explain how the charges show that two hydroxide ions are needed for each sulfuric acid molecule.",
+        "Write the balanced equation for sulfuric acid and sodium hydroxide. Then write the ionic equation and identify the spectator ions. Explain how charge shows that each sulfuric acid needs two hydroxide ions.",
       modelAnswer:
         "H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O. The ionic equation is H⁺ + OH⁻ → H₂O. Sodium ions, Na⁺, and sulfate ions, SO₄²⁻, are spectators because they appear unchanged on both sides. Sulfuric acid can donate two H⁺ ions, and each hydroxide ion accepts one H⁺, so two OH⁻ ions are needed. The sulfate ion has a 2− charge, so two Na⁺ ions are needed to balance it in Na₂SO₄. Atoms and charges balance on both sides.",
       marking: [
@@ -373,7 +373,7 @@ export const CHEMISTRY_ACIDS_BASES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A lake has become acidic at pH 4.5 because of acid rain. An engineer proposes adding water from a nearby river to raise the pH. Explain why dilution is a poor way to solve the problem, and why adding powdered limestone (calcium carbonate) is more effective. Include the ionic equation for the reaction that removes H⁺.",
+        "A lake has become acidic at pH 4.5 because of acid rain. An engineer proposes adding water from a nearby river to raise the pH. Explain why dilution is a poor fix. Say why powdered limestone (calcium carbonate) works better. Include the ionic equation for the reaction that removes H⁺.",
       whyItTransfers:
         "The lesson develops pH as a logarithmic scale and neutralisation as proton transfer. Here the learner must apply both to an environmental decision, compare dilution with chemical removal, and write the proton-transfer equation for a carbonate rather than a hydroxide.",
       answer:

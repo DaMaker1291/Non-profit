@@ -367,7 +367,7 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Write 36 as a product of its prime factors in index form, using a raised index for a repeated factor.",
+        "Write 36 as a product of its prime factors. Use index form, with a raised index for repeats.",
       modelAnswer: "2² × 3²",
       marking: [
         "Writes the two repeated 2s and two repeated 3s using indices, not as four separate factors.",
@@ -491,7 +491,7 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "a6",
       kind: "structured",
       prompt:
-        "Use prime factorisations to find the HCF and LCM of 24 and 36.",
+        "Find the HCF and LCM of 24 and 36. Use prime factorisations.",
       modelAnswer:
         "24 = 2³ × 3 and 36 = 2² × 3²; HCF = 2² × 3 = 12; LCM = 2³ × 3² = 72.",
       marking: [
@@ -523,7 +523,7 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "a7",
       kind: "constructed-response",
       prompt:
-        "Explain why a whole number greater than 1 has only one prime factorisation, apart from the order of the factors. Use 36 = 2² × 3² as an example.",
+        "Explain why a whole number above 1 has only one prime factorisation. Say why the order of the factors does not count. Use 36 = 2² × 3² as an example.",
       modelAnswer:
         "A composite number can be split into smaller factors until every factor is prime; the process must stop because the factors get smaller and cannot go below 2. If 36 had a different prime factorisation, dividing out the primes the two products share would leave two different products of primes equal to the same number with no common prime factor. That is impossible: a prime cannot be built by multiplying other primes, so the remaining products would have to be equal. The primes in 2² × 3² are therefore the only primes that multiply to 36; changing their order changes nothing about the product.",
       marking: [
@@ -535,7 +535,7 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "a8",
       kind: "constructed-response",
       prompt:
-        "Two events repeat every 15 minutes and every 20 minutes, starting together at 08:00. A learner says the next coincidence is at 08:35 because 15 + 20 = 35. Explain why 35 is not a common multiple and give the first three common multiples of 15 and 20.",
+        "Two events repeat every 15 minutes and every 20 minutes, starting together at 08:00. A learner says the next coincidence is at 08:35 because 15 + 20 = 35. Explain why 35 is not a common multiple. Give the first three common multiples of 15 and 20.",
       modelAnswer:
         "A common multiple must appear in both schedules. The 15-minute schedule has 15, 30, 45, 60, 75, 90; the 20-minute schedule has 20, 40, 60, 80, 100. 35 appears in neither, so it cannot be a time when both events happen. The first three common multiples are 60, 120 and 180 minutes, which are 09:00, 10:00 and 11:00.",
       marking: [

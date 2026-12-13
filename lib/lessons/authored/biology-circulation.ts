@@ -371,7 +371,7 @@ export const BIOLOGY_CIRCULATION: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A 58-year-old experiences chest pain when climbing stairs, but the pain disappears after a few minutes of rest. A coronary artery is found to be narrowed. Explain why the pain is brought on by exertion, why it improves at rest, and why a stent may help without removing the underlying risk.",
+        "A 58-year-old experiences chest pain when climbing stairs, but the pain disappears after a few minutes of rest. A coronary artery is found to be narrowed. Explain why exertion brings the pain and rest relieves it. Explain what a stent helps and what it leaves unchanged.",
       modelAnswer:
         "The narrowed coronary artery can still supply enough blood to the heart muscle at rest, but during exercise the heart beats faster and more forcefully and needs more oxygen. The narrowed vessel cannot increase flow enough, so the muscle becomes ischaemic and the pain of angina results. At rest, the demand falls and the supply is again sufficient, so the pain settles. A stent holds the artery open and improves blood flow to the muscle, which can relieve symptoms. It does not remove the atherosclerosis, high blood pressure, smoking, diabetes or high cholesterol that caused the plaque, so lifestyle changes and medication are still needed to reduce the risk of another blockage.",
       marking: [
@@ -401,7 +401,7 @@ export const BIOLOGY_CIRCULATION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A baby is born with a small hole in the septum between the ventricles. Explain why this can cause tiredness during feeding, and why blood usually flows from the left ventricle into the right ventricle through the hole rather than in the opposite direction.",
+        "A baby is born with a small hole in the septum between the ventricles. Explain why this causes tiredness during feeding. Explain why blood crosses from the left ventricle, not the right.",
       whyItTransfers:
         "The lesson explains double circulation and the pressure difference between the two ventricles. This unfamiliar clinical case requires the learner to apply both ideas: the left ventricle generates a higher pressure, and a connection between the circuits changes the volume and pressure the lungs and body receive.",
       answer:

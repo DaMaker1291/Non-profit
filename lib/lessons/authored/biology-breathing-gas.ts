@@ -255,7 +255,7 @@ export const BIOLOGY_BREATHING_GAS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Put these events of inhalation into the correct order and explain the link between each pair: air enters the lungs; the diaphragm contracts and flattens; thoracic volume increases; pressure inside the lungs falls below atmospheric pressure.",
+        "The events of inhalation are: air enters the lungs; the diaphragm contracts and flattens; thoracic volume increases; pressure inside the lungs falls below atmospheric pressure. Put these events in the correct order. Explain the link between each pair.",
       hint:
         "Start with the muscle, then ask what happens to the volume, then to the pressure, then to the air.",
       answer:
@@ -270,7 +270,7 @@ export const BIOLOGY_BREATHING_GAS: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "In an alveolus, the partial pressure of oxygen is 13.3 kPa. The blood arriving at the capillary has an oxygen partial pressure of 5.3 kPa. State the direction of oxygen diffusion and explain what keeps the blood-side value low.",
+        "In an alveolus, the partial pressure of oxygen is 13.3 kPa. The blood arriving at the capillary has an oxygen partial pressure of 5.3 kPa. State the direction of oxygen diffusion. Explain what keeps the blood-side value low.",
       hint:
         "Diffusion goes from higher to lower partial pressure. What binds oxygen in the blood, and what carries it away?",
       answer:
@@ -304,7 +304,7 @@ export const BIOLOGY_BREATHING_GAS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain how the structure of an alveolus and the process of ventilation together maintain a steep concentration gradient for oxygen diffusion. Your answer should refer to surface area, diffusion distance, moisture and blood flow.",
+        "Explain how an alveolus and ventilation keep a steep oxygen gradient. Your answer should refer to surface area, diffusion distance, moisture and blood flow.",
       modelAnswer:
         "The alveolus has a very large total surface area and a wall one cell thick, so many oxygen molecules can cross a short distance. The moist surface allows oxygen to dissolve before diffusing. Ventilation replaces the alveolar air, keeping its oxygen partial pressure high, while blood flow removes oxygen from the capillary and brings blood with a lower oxygen partial pressure. Haemoglobin binding also keeps the free oxygen concentration in the blood low. Together these features maintain a steep gradient from alveolar air to blood, so net diffusion continues.",
       marking: [
@@ -381,7 +381,7 @@ export const BIOLOGY_BREATHING_GAS: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "In pulmonary fibrosis, the alveolar walls become thicker and less elastic. Predict the effect on the rate of oxygen diffusion and explain why breathing faster cannot fully restore it.",
+        "In pulmonary fibrosis, the alveolar walls become thicker and less elastic. Predict the effect on oxygen diffusion. Explain why faster breathing cannot fully restore it.",
       modelAnswer:
         "A thicker alveolar wall increases the diffusion distance between alveolar air and blood, so oxygen diffuses more slowly even if the concentration gradient is maintained. Less elastic tissue also makes ventilation less efficient, so replacing alveolar air takes more effort. Breathing faster can help keep the alveolar oxygen concentration high and the gradient steep, but it cannot shorten the thickened barrier. The rate of diffusion remains lower than normal, so blood oxygen may fall, especially during exercise.",
       marking: [
@@ -397,7 +397,7 @@ export const BIOLOGY_BREATHING_GAS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A patient with emphysema has destroyed alveolar walls, so many small alveoli have merged into fewer, larger air spaces. Predict how this affects the rate of oxygen diffusion, even if the patient increases their breathing rate, and explain your prediction.",
+        "A patient with emphysema has destroyed alveolar walls, so many small alveoli have merged into fewer, larger air spaces. The patient may increase their breathing rate. Predict how this affects oxygen diffusion. Explain your prediction.",
       whyItTransfers:
         "The lesson explains how surface area, diffusion distance and gradient maintenance work together in a healthy lung. Here the surface itself is damaged, so the learner must reason from the lost area to a reduced rate of diffusion and recognise the limit of compensation, rather than repeat the normal description.",
       answer:

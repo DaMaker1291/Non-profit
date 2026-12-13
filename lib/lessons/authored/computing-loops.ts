@@ -274,7 +274,7 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "a1",
       kind: "code",
       prompt:
-        "Write a program that adds the even numbers from 2 to 10 inclusive and prints the total. Use a loop and an accumulator, and state the expected output.",
+        "Write a program that totals the even numbers 2 to 10. Include 10. Use a loop and an accumulator. State the expected output.",
       modelAnswer:
         "total = 0\nfor n in range(2, 11, 2):\n    total = total + n\nprint(total)\n\nThe expected output is 30.",
       marking: [
@@ -293,7 +293,7 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Trace this loop and state the final total: total = 0; for n in range(4, 9): total = total + n; print(total).",
+        "Trace this loop. State the final total.\nProgram: total = 0; for n in range(4, 9): total = total + n; print(total).",
       modelAnswer:
         "range(4, 9) produces 4, 5, 6, 7 and 8. The running total is 4, then 9, then 15, then 22, then 30. The output is 30.",
       marking: [
@@ -319,7 +319,7 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "a4",
       kind: "short-answer",
       prompt:
-        "This loop is meant to count down from 10 to 1 but never stops: count = 10; while count > 0: print(count); count = count + 1. Explain why the update never makes the condition false, and write the repaired update.",
+        "This loop is meant to count down from 10 to 1 but never stops: count = 10; while count > 0: print(count); count = count + 1. Explain why the update never makes the condition false. Write the repaired update.",
       modelAnswer:
         "The condition checks count > 0, but the body increases count, so count moves away from zero and the condition stays true forever. The update must move toward the exit: count = count - 1, so the printed values fall from 10 to 1 and then count becomes 0, making the condition false.",
       marking: [
@@ -347,7 +347,7 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A program must ask the user for numbers until they enter 0, then print how many numbers were entered. Explain why a for loop is unsuitable, write the while loop's condition, and describe what must change inside the body.",
+        "A program must ask the user for numbers until they enter 0, then print how many numbers were entered. Explain why a for loop is unsuitable. Write the while loop's condition. Describe what must change inside the body.",
       whyItTransfers:
         "The lesson uses a while loop with a counter that the programmer controls. Here the termination depends on input the program cannot predict, so the learner must choose the loop form for a new reason and identify the state that changes. The code shape transfers, but the boundary is no longer a number the programmer chooses.",
       answer:

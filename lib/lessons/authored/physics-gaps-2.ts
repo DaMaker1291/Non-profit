@@ -223,7 +223,7 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Calculate the critical angle for glass with refractive index 1.50, giving your answer in degrees.",
+        "Calculate the critical angle for glass of refractive index 1.50. Give the answer in degrees.",
       modelAnswer: "41.8°",
       marking: [
         "Uses sin C = 1/n and substitutes 1/1.50 = 0.667.",
@@ -247,7 +247,7 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A ray of light hits a plane mirror at 35° to the normal and reflects. A second ray passes from air into glass at 40° to the normal and slows down. State the angle of reflection for the first ray and state whether the second ray bends towards or away from the normal. Explain each answer in one sentence.",
+        "A ray of light hits a plane mirror at 35° to the normal and reflects. A second ray passes from air into glass at 40° to the normal and slows down. State the angle of reflection for the first ray.\nSay whether the second ray bends towards or away from the normal. Explain each answer in one sentence.",
       modelAnswer:
         "The angle of reflection is 35°, because the angle of reflection equals the angle of incidence and both are measured from the normal. The ray entering glass bends towards the normal because it slows down in the denser medium; a change of speed at an angled boundary causes the bend.",
       marking: [
@@ -261,7 +261,7 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why light bends when it enters water, why total internal reflection cannot occur when light enters water from air, and what the critical angle represents.",
+        "Explain why light bends when it enters water. Explain why total internal reflection cannot occur from air.\nSay what the critical angle represents.",
       modelAnswer:
         "Light slows down in water, and a change in speed at an angled boundary bends the ray towards the normal. Entering water from air, the ray is going into the denser medium and bends towards the normal, so it cannot undergo total internal reflection, which requires travel from the denser to the less dense medium. The critical angle is the incidence angle at which the refracted ray grazes the boundary; beyond it, total internal reflection occurs.",
       marking: [
@@ -275,7 +275,7 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "An optical fibre has a core of refractive index 1.50 surrounded by cladding of refractive index 1.45. Explain why light can be trapped in the core, calculate the critical angle at the core–cladding boundary, and explain why a smaller cladding index would make the fibre more confining.",
+        "An optical fibre has a core of refractive index 1.50 surrounded by cladding of refractive index 1.45. Explain why light can be trapped in the core.\nCalculate the critical angle at the core–cladding boundary. Explain why a smaller cladding index confines light better.",
       whyItTransfers:
         "The lesson calculates a water–air critical angle. The fibre uses two transparent media with a small index difference, so the learner must apply the same relationship to a less familiar pair and interpret the result physically.",
       answer:
@@ -564,7 +564,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A note is made louder without changing its pitch. State which wave quantity has increased, which quantity has stayed the same, and what happens to the sound's wavelength if the speed in the air is unchanged.",
+        "A note is made louder without changing its pitch. State which wave quantity has increased and which has stayed the same.\nSay what happens to the wavelength. The speed in the air is unchanged.",
       modelAnswer:
         "The amplitude has increased, which makes the sound louder. The frequency has stayed the same, so the pitch is unchanged. Since the speed in the same air is unchanged and v = fλ, the wavelength is also unchanged.",
       marking: [
@@ -577,7 +577,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why sound cannot travel through a vacuum, how an echo can be used to measure a distance, and why the measured time must be halved.",
+        "Explain why sound cannot travel through a vacuum. Explain how an echo measures a distance.\nSay why the measured time must be halved.",
       modelAnswer:
         "Sound is a longitudinal wave carried by particle vibrations, so it needs a medium; a vacuum has no particles. An echo is a reflection, and the time measured is for the sound to travel to the reflector and back. The one-way distance is therefore the speed times half the time, d = vt/2.",
       marking: [
@@ -591,7 +591,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A pipe open at both ends is 0.5 m long. The speed of sound in the pipe is 340 m/s. Find the fundamental frequency and explain why the pipe produces a note even though the air is not being blown across a string. State an assumption.",
+        "A pipe open at both ends is 0.5 m long. The speed of sound in the pipe is 340 m/s. Find the fundamental frequency. Explain why the pipe sounds a note without a string. State an assumption.",
       whyItTransfers:
         "The lesson uses echo timing and the wave equation. The pipe introduces a standing wave with a boundary condition, so the learner must connect wavelength to pipe length before using v = fλ.",
       answer:
@@ -886,7 +886,7 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Describe the direction of the magnetic field lines around a bar magnet and explain how a compass needle aligns with the field. State why field lines never cross.",
+        "Describe the field lines around a bar magnet. Explain how a compass needle aligns with the field.\nState why field lines never cross.",
       modelAnswer:
         "Field lines leave the north pole and enter the south pole outside the magnet. A compass needle is a small magnet, so its north pole points along the field line in the direction the field acts. Field lines never cross because a compass at a crossing would have to point in two directions at once; the field has one direction at each point.",
       marking: [
@@ -899,7 +899,7 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
       id: "a5",
       kind: "short-answer",
       prompt:
-        "A wire carries conventional current from left to right. The magnetic field points away from the viewer, into the page. Use Fleming's left-hand rule to state the direction of the force on the wire.",
+        "A wire carries conventional current from left to right. The magnetic field points away from the viewer, into the page. Use Fleming's left-hand rule to find the force direction.",
       modelAnswer: "Vertically upwards",
       marking: [
         "Places the first finger into the page for the field and the second finger to the right for the current.",
@@ -911,7 +911,7 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how a current produces a magnetic field, how an electromagnet can be made stronger, and why a motor needs a commutator.",
+        "Explain how a current produces a magnetic field. Explain how to make an electromagnet stronger.\nExplain why a motor needs a commutator.",
       modelAnswer:
         "A current is moving charge, and moving charge produces a magnetic field around it; a coil concentrates the field. An electromagnet is strengthened by increasing the current, adding turns or using a magnetic core. In a motor, the forces on opposite sides of the coil are opposite, producing rotation; the commutator reverses the current every half turn so the forces continue to turn the coil in the same direction.",
       marking: [
@@ -925,7 +925,7 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A loudspeaker has a coil in a permanent magnetic field. Explain how an alternating current makes the cone vibrate, and calculate the force on a 0.02 m length of coil carrying 1.5 A in a 0.8 T field. State an assumption.",
+        "A loudspeaker has a coil in a permanent magnetic field. Explain how an alternating current makes the cone vibrate.\nCalculate the force on 0.02 m of coil. The current is 1.5 A in a 0.8 T field. State an assumption.",
       whyItTransfers:
         "The lesson applies F = BIL to a straight wire and a motor. The loudspeaker uses the same force on a coil, but the current alternates, so the learner must connect the changing force direction to sound production.",
       answer:

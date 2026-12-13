@@ -510,7 +510,7 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       // to award a verdict because there is no valid rubric for free prose.
       scored: false,
       prompt:
-        "A bag has 4 red and 3 blue counters. Two counters are drawn without replacement. Explain why the draws are dependent, calculate the probability of at least one red, and explain why 1 − (4/7)² would be the wrong calculation.",
+        "A bag has 4 red and 3 blue counters. Two counters are drawn without replacement. Explain why the draws are dependent. Calculate the probability of at least one red. Explain why 1 − (4/7)² is the wrong calculation.",
       modelAnswer:
         "The draws are dependent because the first counter is not replaced: after it is removed, there are 6 counters left, and the number of red counters left depends on what the first draw was. If the first is red, 3 red and 3 blue remain, so the second red has probability 3/6; if the first is blue, 4 red and 2 blue remain, so the second red has probability 4/6. To find the probability of at least one red, use the complement: the only way to fail is blue then blue, which has probability (3/7)(2/6) = 6/42 = 1/7. So P(at least one red) = 1 − 1/7 = 6/7. The expression 1 − (4/7)² is wrong because it treats the two draws as independent with the same probability 4/7 of red on each draw. After a red is removed the chance of a second red is 3/6, not 4/7, so the failure probability is not (4/7)². That expression would answer the with-replacement question, where the bag is restored and the draws are independent.",
       marking: [
@@ -574,7 +574,7 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A diagnostic test for a condition is 90% sensitive (it is positive in 90% of people who have the condition) and 90% specific (it is negative in 90% of people who do not). In a population of 10,000 people, 1% have the condition. A person tests positive. Explain why the probability they have the condition is not 90%, calculate it from the 10,000 people, and explain what happens to the answer if 10% of the population had the condition instead.",
+        "A diagnostic test for a condition is 90% sensitive (it is positive in 90% of people who have the condition) and 90% specific (it is negative in 90% of people who do not). In a population of 10,000 people, 1% have the condition. A person tests positive. Explain why the chance they have it is not 90%. Calculate it from the 10,000 people. Explain what happens if 10% of the population had the condition.",
       whyItTransfers:
         "The lesson calculates probabilities from a fully specified sample space and separates P(A) from P(A given B). Here the sample space is a population with two attributes, the test result and the condition, and the question asks for the share of positives who are true positives. The arithmetic is percentages and counts the lesson already uses; the new move is building the two-way table and seeing that the base rate is part of the calculation. No formula for conditional probability is required or named.",
       answer:

@@ -303,7 +303,7 @@ export const BIOLOGY_EVOLUTION: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "A population of beetles contains green and brown individuals. Birds hunt them on brown soil. Predict how the allele frequencies will change over many generations and explain why the individual beetles do not change colour.",
+        "A population of beetles contains green and brown individuals. Birds hunt them on brown soil. Predict how the allele frequencies change over many generations. Say why the beetles do not change colour.",
       hint:
         "Which colour is easier to see against the soil? Ask which beetles survive and reproduce, not which ones need to change.",
       answer:
@@ -352,7 +352,7 @@ export const BIOLOGY_EVOLUTION: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain how a population of bacteria can become resistant to an antibiotic. Use the ideas of variation, selection, inheritance and allele frequency, and explain why the antibiotic did not create the resistance.",
+        "Explain how bacteria become resistant to an antibiotic. Use variation, selection, inheritance and allele frequency. Explain why the antibiotic did not create resistance.",
       modelAnswer:
         "The bacterial population contains variation, including some bacteria with alleles that reduce the antibiotic's effect. When the antibiotic is used, it kills or inhibits the susceptible bacteria, while the resistant ones are more likely to survive. The survivors reproduce and pass the resistance alleles to their offspring, so the frequency of those alleles in the population rises. The antibiotic is a selection pressure: it changes which variants leave descendants, but it does not cause the resistance allele to appear. The resistance can also spread between bacteria by horizontal gene transfer, which is why the population can become resistant quickly.",
       marking: [
@@ -400,7 +400,7 @@ export const BIOLOGY_EVOLUTION: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Two populations of lizards live on separate islands. One island has soft fruit, while the other has hard seeds. After many generations, the lizards' jaws differ in shape. Explain how this difference could have evolved and how the two populations could become separate species. Describe one piece of evidence that would support your explanation.",
+        "Two populations of lizards live on separate islands. One island has soft fruit, while the other has hard seeds. After many generations, the lizards' jaws differ in shape. Explain how the jaw difference could have evolved. Say how the two populations could become separate species. Describe one piece of evidence that would support your explanation.",
       modelAnswer:
         "Each island's lizard population already contained variation in jaw shape. On the fruit island, lizards with jaws suited to soft fruit may feed more efficiently; on the seed island, deeper jaws may crack hard seeds more effectively. The survivors on each island leave more offspring, so the alleles associated with the local jaw shape become more common. Because the islands are separate, the populations do not exchange alleles, and different selection, mutations and chance events can make them diverge further. If the differences accumulate so that the lizards no longer produce fertile offspring together, they have become separate species. Evidence could include measurements showing that jaw shape is associated with survival or feeding on each island, that the trait is heritable, and that the two populations are reproductively isolated when brought together.",
       marking: [
@@ -430,7 +430,7 @@ export const BIOLOGY_EVOLUTION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A farmer sprays a field with a new pesticide. After several years, a large share of the aphids survive the spray. Explain how this happened, why the pesticide did not create the resistance, and propose two practices that could slow the evolution of resistance.",
+        "A farmer sprays a field with a new pesticide. After several years, a large share of the aphids survive the spray. Explain how this happened. Say why the pesticide did not create resistance. Propose two practices that would slow resistance.",
       whyItTransfers:
         "The lesson uses antibiotic resistance and Darwin's finches to teach selection. The pesticide case is a different species and a different environment, so the learner must apply the same variation-selection-inheritance sequence, keep the distinction between selecting and creating a variant, and turn the explanation into a practical management decision.",
       answer:

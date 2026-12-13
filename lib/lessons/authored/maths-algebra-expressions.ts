@@ -279,7 +279,7 @@ export const MATHS_ALGEBRA_EXPRESSIONS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why 3x + 2y cannot be simplified to 5xy, and why 3(x + 4) expands to 3x + 12 rather than 3x + 4. Use a substitution in at least one of your explanations.",
+        "Explain why 3x + 2y cannot simplify to 5xy. A common error expands 3(x + 4) to 3x + 4. Explain why the correct expansion is 3x + 12. Use a substitution in at least one explanation.",
       modelAnswer:
         "The terms 3x and 2y have different letter parts, so they describe different kinds of quantity and their counts cannot be added. Writing 5xy turns their sum into a product; at x = y = 2 the original is 10 while 5xy is 20, so the proposed simplification has changed the value. In 3(x + 4), the bracket groups x + 4 as one quantity and the 3 multiplies the whole group, so both terms are tripled: 3x + 12. At x = 2 the bracket gives 18, and 3x + 12 also gives 18, while 3x + 4 gives only 10. The area model shows the same thing: the 12 is the area of the second cell, not an optional extra.",
       marking: [
@@ -317,7 +317,7 @@ export const MATHS_ALGEBRA_EXPRESSIONS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A rectangle has width x centimetres and length 2x + 5 centimetres. Write and simplify an expression for its perimeter, then work out the perimeter when x = 8.",
+        "A rectangle has width x centimetres and length 2x + 5 centimetres. Write an expression for its perimeter and simplify it. Then work out the perimeter when x = 8.",
       whyItTransfers:
         "The lesson simplifies expressions and expands a single bracket in a worked example. Here the learner must choose the perimeter structure, form two copies of each dimension, expand the bracket, collect the resulting terms and then evaluate the simplified expression in the original situation. The algebra is familiar; the quantity and the order of the steps are not given.",
       answer:

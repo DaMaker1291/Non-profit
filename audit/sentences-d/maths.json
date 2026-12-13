@@ -1,0 +1,1024 @@
+{
+ "subject": "maths",
+ "lessons": 65,
+ "faults": 173,
+ "rows": [
+  {
+   "conceptId": "place-value",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "13 words: State its new value and explain why the value changed by that factor."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Use place value to explain which is larger and why the digits alone do not settle it."
+    },
+    {
+     "where": "objective",
+     "detail": "23 words: Read and write any number by what each digit is actually worth, and explain what multiplying or dividing by ten does to it."
+    }
+   ]
+  },
+  {
+   "conceptId": "addition",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "20 words: Explain what they have done and what the correct answer is, in a way that shows why the carry exists."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "15 words: Use an estimate to explain why that answer is impossible, then give the correct total."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "13 words: Estimate 397 plus 205, then say whether an answer of 6,020 is plausible."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "21 words: Work out the total in a way you could do without writing a column sum, and explain the adjustment you made."
+    }
+   ]
+  },
+  {
+   "conceptId": "subtraction",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "20 words: Explain what has gone wrong and what the correct answer is, referring to the amounts rather than to a rule."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Work out how much of the journey remains, and explain why counting on from 89 gives the same answer as taking 89 from 147."
+    }
+   ]
+  },
+  {
+   "conceptId": "multiplication",
+   "faults": [
+    {
+     "where": "practice:p2",
+     "detail": "16 words: Work out 34 multiplied by 12, and say why the second row starts one column left."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Use a multiplication you can justify to decide whether the van holds enough, and explain how you know your answer is the right size."
+    }
+   ]
+  },
+  {
+   "conceptId": "division",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "15 words: Explain what each question means and how a remainder would be interpreted in each case."
+    }
+   ]
+  },
+  {
+   "conceptId": "negatives",
+   "faults": [
+    {
+     "where": "assessment:a7",
+     "detail": "14 words: Work out 3 − (−6) and explain why the answer is larger than 3."
+    },
+    {
+     "where": "objective",
+     "detail": "18 words: Read, compare and calculate with numbers below zero, including negative fractions, and know which way the answer goes."
+    }
+   ]
+  },
+  {
+   "conceptId": "fractions",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "16 words: Explain why one eighth is smaller than one quarter, even though eight is larger than four."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "13 words: Decide without turning either fraction into a percentage, and say how you know."
+    },
+    {
+     "where": "objective",
+     "detail": "22 words: Read a fraction as a number, compare two of them, and say why 1/8 is smaller than 1/4 when 8 is bigger."
+    }
+   ]
+  },
+  {
+   "conceptId": "fraction-ops",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "16 words: Work out how many full batches can be made and how much flour is left over."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "15 words: Show your working and give your answer as a mixed number in its simplest form."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "15 words: Give the correct number of loaves and explain which operation the question actually asked for."
+    }
+   ]
+  },
+  {
+   "conceptId": "factors-primes",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "20 words: Write 36 as a product of its prime factors in index form, using a raised index for a repeated factor."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "13 words: Use prime factorisations to find the HCF and LCM of 24 and 36."
+    },
+    {
+     "where": "assessment:a7",
+     "detail": "20 words: Explain why a whole number greater than 1 has only one prime factorisation, apart from the order of the factors."
+    },
+    {
+     "where": "assessment:a8",
+     "detail": "19 words: Explain why 35 is not a common multiple and give the first three common multiples of 15 and 20."
+    },
+    {
+     "where": "objective",
+     "detail": "33 words: Decide whether a number is a factor or a multiple, write a whole number as a product of primes, and use the prime factorisations to find the HCF and LCM of two numbers."
+    }
+   ]
+  },
+  {
+   "conceptId": "percentages",
+   "faults": [
+    {
+     "where": "objective",
+     "detail": "29 words: Find a percentage of an amount, work out a percentage change, and explain why a 20% rise followed by a 20% fall does not return to where you started."
+    }
+   ]
+  },
+  {
+   "conceptId": "ratio",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "14 words: Explain what is wrong and write the two shares as fractions of the whole."
+    }
+   ]
+  },
+  {
+   "conceptId": "rounding",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "15 words: Explain why the rounded calculation is larger, and state whether the estimate is still useful."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "13 words: Estimate 397 multiplied by 21, and say whether 8,337 is a plausible answer."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "22 words: Explain what accuracy each paper chose, and which is more useful to a reader deciding whether the event filled a 13,000-seat stadium."
+    }
+   ]
+  },
+  {
+   "conceptId": "order-ops",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "20 words: Explain what is wrong, give the correct value, and say what would have to change for 35 to be right."
+    }
+   ]
+  },
+  {
+   "conceptId": "indices-intro",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "14 words: Explain why a⁰ = 1 for a ≠ 0, and why a⁻² = 1/a²."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "14 words: Explain why the answer is not 3n, and why the total is not 3⁵."
+    },
+    {
+     "where": "objective",
+     "detail": "18 words: Use the index laws to multiply, divide and simplify powers — and say why each law is true."
+    }
+   ]
+  },
+  {
+   "conceptId": "standard-form",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "14 words: Explain why this is not in standard form, and give the correct standard-form answer."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "14 words: Calculate (2.4 × 10³) × (5 × 10⁴), giving your answer in standard form."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "15 words: Calculate (5 × 10⁶) ÷ (2 × 10²) and give the answer in standard form."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "14 words: Test the claim using standard form, and state the ratio to two significant figures."
+    }
+   ]
+  },
+  {
+   "conceptId": "algebra-expressions",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "25 words: Explain why 3x + 2y cannot be simplified to 5xy, and why 3(x + 4) expands to 3x + 12 rather than 3x + 4."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Write and simplify an expression for its perimeter, then work out the perimeter when x = 8."
+    },
+    {
+     "where": "objective",
+     "detail": "19 words: Write an expression for a situation, simplify it by collecting like terms, and evaluate it for a given value."
+    }
+   ]
+  },
+  {
+   "conceptId": "algebra-expand",
+   "faults": [
+    {
+     "where": "transfer:t1",
+     "detail": "22 words: Write expressions for the outer area and the inner area, subtract to get the area of the frame, and expand the result."
+    }
+   ]
+  },
+  {
+   "conceptId": "linear-equations",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "27 words: Explain why solving 3x + 5 = 20 requires subtracting 5 from both sides before dividing by 3, and why the answer must be checked by substitution."
+    },
+    {
+     "where": "objective",
+     "detail": "15 words: Solve one- and two-step equations, including with unknowns on both sides, and check the answer."
+    }
+   ]
+  },
+  {
+   "conceptId": "inequalities",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "17 words: Explain what is wrong, give the correct solution, and use a test value to justify the direction."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "13 words: Solve 1 < 3x − 5 ≤ 13 and list the integer solutions."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Write and solve an inequality for the number of boxes b, and state the greatest number that can be loaded."
+    }
+   ]
+  },
+  {
+   "conceptId": "simultaneous",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "16 words: Explain why adding did not help, state which operation would eliminate y, and solve the pair."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "26 words: Explain what the intersection represents, verify that (3, 5) satisfies both equations, and explain why two straight lines that are not parallel have exactly one intersection."
+    }
+   ]
+  },
+  {
+   "conceptId": "coordinates",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "33 words: Explain why (2, 5) is a different point, correct a learner who says (0, 3) lies on the x-axis, and decide by substitution whether (4, 7) lies on y = 2x - 1."
+    },
+    {
+     "where": "assessment:a2",
+     "detail": "16 words: Write the coordinates of the point 3 places right and 4 places down from the origin."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "22 words: Complete the table, plot the points on a grid and join them, then read the value of y when x = 1.5."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "16 words: Complete a table for y = 3x - 2 for x = 0, 1 and 2."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "17 words: Describe the lines y = -1 and x = 4, and give the point where they meet."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "25 words: Show that both checkpoints lie on path A, decide which one also lies on path B, and find where the paths cross without drawing them."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Explain what the crossing means, and why comparing the steepness of the two paths from a picture could mislead."
+    }
+   ]
+  },
+  {
+   "conceptId": "straight-lines",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "13 words: Explain why this is wrong, find the correct x-intercept, and state the y-intercept."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "20 words: State its gradient and y-intercept, find its x-intercept, and explain what the gradient means for every 1-unit increase in x."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "14 words: Find the equation of the line with gradient 3 that passes through (2, 11)."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "15 words: Find when they meet and where, and explain what the gradients mean in the situation."
+    },
+    {
+     "where": "objective",
+     "detail": "24 words: Find the gradient and intercept of a line from its equation or from two points, and say what each number does to the picture."
+    }
+   ]
+  },
+  {
+   "conceptId": "quadratics",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "43 words: Explain why (x + 2)(x + 3) = 0 allows you to conclude that x = −2 or x = −3, but (x + 2)(x + 3) = 6 does not allow you to conclude that x = 4 or x = 3."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "24 words: State its two x-intercepts, use the discriminant to confirm that it has two real roots, and give the equation of its axis of symmetry."
+    },
+    {
+     "where": "practice:p4",
+     "detail": "17 words: Use the discriminant to decide how many real roots 2x² + 3x + 5 = 0 has."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Find the smallest whole-number width that satisfies the rule, and explain why the negative root is rejected."
+    },
+    {
+     "where": "objective",
+     "detail": "19 words: Solve a quadratic equation by factorising, and know from the equation itself when to reach for the formula instead."
+    }
+   ]
+  },
+  {
+   "conceptId": "sim-equations-quad",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "28 words: Explain what this tells them about the graphs, state the intersection point, and say why “there is only one root” does not mean the method lost an answer."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Explain what the two solutions mean, and state the values of n for which the workshop makes a profit."
+    }
+   ]
+  },
+  {
+   "conceptId": "sequences",
+   "faults": [
+    {
+     "where": "practice:p1",
+     "detail": "17 words: Find the nth term of 6, 10, 14, 18, and use it to find the 20th term."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "17 words: Find the nth term of 10, 16, 22, 28, and use it to find the 50th term."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "24 words: Find the nth-term rule for the number of tiles, the number in figure 20, and the first figure that uses more than 100 tiles."
+    }
+   ]
+  },
+  {
+   "conceptId": "functions",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "20 words: Show by expanding both expressions that the claim is false, and explain what the learner has misunderstood about function notation."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "14 words: State the domain of each function: (a) 1/(x − 5), (b) √(x + 3)."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Find its inverse, explain what the inverse does, and show that composing the two functions returns the original temperature."
+    }
+   ]
+  },
+  {
+   "conceptId": "trig-ratios",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "20 words: Explain the rearrangement error, give the correct value of x, and state one check that would have caught the mistake."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "13 words: Find the acute angle θ for which the 5 cm side is opposite."
+    }
+   ]
+  },
+  {
+   "conceptId": "trig-identity",
+   "faults": [
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Find the first two times after midnight when the height is 13 m, and explain why there are two."
+    }
+   ]
+  },
+  {
+   "conceptId": "pythagoras",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "15 words: Explain what is wrong with the method and the answer, and give the correct value."
+    }
+   ]
+  },
+  {
+   "conceptId": "angles-lines",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "20 words: Explain why alternate angles are equal when a transversal crosses two parallel lines, and why co-interior angles add to 180°."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Show that the three interior angles fit exactly, and explain why three regular pentagons cannot meet in the same way."
+    }
+   ]
+  },
+  {
+   "conceptId": "area-perimeter",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "20 words: Explain why its area is 1 m², not 100 m², and why its perimeter is 5 m, not 500 m."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "16 words: Find the area of the path and the perimeter of the outside edge of the path."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "14 words: Explain why the path's area is not the lawn's perimeter multiplied by 1 m."
+    }
+   ]
+  },
+  {
+   "conceptId": "volume",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "14 words: Explain why the volume is in cm³ while the surface area is in cm²."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Find how many litres of water fill it, and the area of glass needed for its base and four sides."
+    }
+   ]
+  },
+  {
+   "conceptId": "transformations",
+   "faults": [
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Find the single enlargement that maps the original rectangle to the final image, and the final area."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "13 words: Show that the result is the same as a reflection in the y-axis."
+    }
+   ]
+  },
+  {
+   "conceptId": "vectors",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "16 words: Find the resultant displacement and explain why it is not found by adding the distances walked."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "20 words: Justify your answer by finding scalar multiples of a common vector, and state whether they point in the same direction."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "28 words: Find MN and AB, show that MN is parallel to AB and half its length, and explain why the result holds for any triangle, not only this one."
+    }
+   ]
+  },
+  {
+   "conceptId": "probability-basics",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "25 words: Explain why the draws are dependent, calculate the probability of at least one red, and explain why 1 − (4/7)² would be the wrong calculation."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "33 words: Explain why the probability they have the condition is not 90%, calculate it from the 10,000 people, and explain what happens to the answer if 10% of the population had the condition instead."
+    }
+   ]
+  },
+  {
+   "conceptId": "tree-diagrams",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "15 words: Draw or describe the tree, find P(red then red), and find P(at least one red)."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "13 words: Use one example of each and state what changes on the second branches."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "21 words: Draw a tree for the first die and the second die, find P(at least one six), and find P(exactly one six)."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "16 words: Explain why the two answers are different and why the complement is useful for the first."
+    }
+   ]
+  },
+  {
+   "conceptId": "averages",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "17 words: Explain when the mode is the only sensible average and why the range is not an average."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "14 words: Find the mean, median, mode and range of 6, 9, 9, 12 and 14."
+    }
+   ]
+  },
+  {
+   "conceptId": "data-charts",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "25 words: Calculate the pie angles, explain what the pie does not show, and explain why a bar chart of the same data should start at zero."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "14 words: Calculate the counts and the shares, and say which chart would support each headline."
+    }
+   ]
+  },
+  {
+   "conceptId": "scatter-correlation",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "15 words: Explain why it would be wrong to conclude that sending more firefighters causes more damage."
+    },
+    {
+     "where": "assessment:a2",
+     "detail": "16 words: Suggest a more plausible explanation and state what kind of evidence would support a causal claim."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "25 words: Explain what an outlier is and describe two different ways it can affect a line of best fit or a conclusion from a scatter graph."
+    },
+    {
+     "where": "assessment:a7",
+     "detail": "16 words: Give the line on the grid, then read a prediction from the line you have drawn."
+    }
+   ]
+  },
+  {
+   "conceptId": "surds",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "19 words: Explain why this is wrong, give the correct simplified sum, and describe the test that would catch the error."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Calculate its area exactly, show that the result is a whole number, and explain why the two side lengths cannot both be rational."
+    },
+    {
+     "where": "objective",
+     "detail": "19 words: Simplify, combine and rationalise surds, and say why an exact root can be a better answer than a decimal."
+    }
+   ]
+  },
+  {
+   "conceptId": "completing-square",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "30 words: Explain why adding 9 and then subtracting 9 preserves the value of x² + 6x + 5, and explain why (x + 3)² is not equal to x² + 9."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "24 words: State its coordinates and the equation of its axis of symmetry, and explain how the completed-square form shows that −4 is the minimum value."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "14 words: Write x² + 10x + 7 in completed-square form and state the minimum value."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "14 words: Write x² − 4x + 1 in completed-square form and state its turning point."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "15 words: Complete the square to find the ticket price that maximises profit and the maximum profit."
+    }
+   ]
+  },
+  {
+   "conceptId": "polynomials",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "16 words: Explain why evaluating P(a) = 0 proves that x − a is a factor of P(x)."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "19 words: Use the remainder theorem in your answer, and explain why a non-zero remainder means the factor test has failed."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "17 words: Factorise x³ − 4x² + x + 6 completely, given that x = 2 is a root."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "22 words: Show that x = 3 is a solution, find the dimensions, and explain why the cubic has no other positive real solution."
+    }
+   ]
+  },
+  {
+   "conceptId": "binomial",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "20 words: Explain why the coefficients in (a + b)ⁿ are symmetric, and why the powers in every term add to n."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Explain how the binomial expansion gives the first-order estimate 1 + nr, and why the estimate becomes unreliable when r is not small."
+    }
+   ]
+  },
+  {
+   "conceptId": "trig-rule",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "15 words: Use one example of each and name the information that makes the other rule unsuitable."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "17 words: Find the area of a triangle with sides 6 cm and 8 cm and included angle 30°."
+    }
+   ]
+  },
+  {
+   "conceptId": "circle-area-arc",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "30 words: Explain why the same fraction θ/360 is used for both sector area and arc length, and why the perimeter of a sector is not the same as its arc length."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "13 words: Find the area of a sector with radius 4 cm and angle 90°."
+    },
+    {
+     "where": "practice:p2",
+     "detail": "14 words: Find the arc length of a sector with radius 10 cm and angle 36°."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "22 words: Calculate the total length of one lap and the area enclosed, explaining which parts use the circle formulas and which do not."
+    }
+   ]
+  },
+  {
+   "conceptId": "mixture-problems",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "29 words: Explain why you must convert percentages to amounts before solving a mixture problem, and why the final answer must be checked against the story rather than only the equation."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Find the number of adult and child tickets, and explain why the answer must be checked for whole-number counts."
+    }
+   ]
+  },
+  {
+   "conceptId": "growth-decay",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "16 words: Explain the difference between simple interest and compound interest on £750 at 3.5% for four years."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "22 words: Estimate when the next dose can be taken, and explain why a linear subtraction model would give a different and unsafe answer."
+    }
+   ]
+  },
+  {
+   "conceptId": "logs",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "16 words: Explain why log(ab) = log a + log b, using the index law for multiplying powers."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "14 words: Solve with logarithms and explain why the answer is not 40 × 3 hours."
+    }
+   ]
+  },
+  {
+   "conceptId": "calculus-diff",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "19 words: Explain why a zero derivative locates a stationary point but does not by itself prove a maximum or minimum."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "13 words: Write its area as a function of one side and find the maximum."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Find the dimensions that maximise the area and compare the result with a four-sided pen of the same perimeter."
+    }
+   ]
+  },
+  {
+   "conceptId": "calculus-int",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "16 words: Explain why an indefinite integral needs a constant of integration but a definite integral does not."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "17 words: Explain what ∫₀⁴ v(t) dt represents, including its units, and why differentiating v gives a different quantity."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "27 words: Find the total production in the first 10 hours and explain why the integral of the rate, not the rate at t = 10, answers the question."
+    }
+   ]
+  },
+  {
+   "conceptId": "kinematics",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "22 words: Explain why a negative acceleration does not always mean an object is slowing down, and how a velocity-time graph shows the difference."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Calculate the total stopping distance and explain why the reaction distance is added to the braking distance."
+    }
+   ]
+  },
+  {
+   "conceptId": "proof",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "13 words: Write an expression for an even integer in terms of an integer n."
+    },
+    {
+     "where": "practice:p1",
+     "detail": "15 words: Write an expression for an odd integer and explain why it covers every odd integer."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Test the claim for 9, 11 and 15, then explain whether the tests prove or disprove it."
+    }
+   ]
+  },
+  {
+   "conceptId": "matrices-intro",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "19 words: Explain why a 2×2 matrix with determinant zero has no inverse, using the idea of area and distinct inputs."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "13 words: Show one row-by-column calculation for each, and explain why the two results differ."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "21 words: Explain why RF and FR can produce different images, and what the determinant of each product says about area and orientation."
+    }
+   ]
+  },
+  {
+   "conceptId": "sets-venn",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "13 words: Explain why n(A ∪ B) = n(A) + n(B) − n(A ∩ B)."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "14 words: Find the number who like exactly one drink and the number who like neither."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "18 words: Find the number who join both, then the probability that a randomly chosen pupil joins exactly one club."
+    }
+   ]
+  },
+  {
+   "conceptId": "financial-maths",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "16 words: Explain why compound interest eventually grows faster than simple interest, using the £1,200 at 5% example."
+    }
+   ]
+  },
+  {
+   "conceptId": "bounds",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "32 words: Explain why the maximum of a difference uses the upper bound of the first quantity and the lower bound of the second, while the maximum of a sum uses both upper bounds."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "19 words: Write the error interval for the sum and explain why the single value 11.8 cm is an incomplete answer."
+    }
+   ]
+  },
+  {
+   "conceptId": "loci-constructions",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "14 words: Describe its locus and state whether the point 3 cm from P is included."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "26 words: Explain why every point on the perpendicular bisector of AB is equidistant from A and B, and why the construction with equal-radius arcs produces that line."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "18 words: Describe, step by step, how to construct the angle bisector of ∠ABC with compasses and a straight edge."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "20 words: Explain why the same radius must be used from D and E, and why the ray BF bisects the angle."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "21 words: Describe the feasible region, name the two boundary loci, and explain how you would test whether a proposed point is allowed."
+    }
+   ]
+  },
+  {
+   "conceptId": "bearings",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "32 words: Explain how to find the angle between two routes from the same point when their bearings are given, and why the result is not itself a bearing until you convert it back."
+    },
+    {
+     "where": "practice:p4",
+     "detail": "14 words: Draw a ray 35° clockwise from north and measure the angle with a protractor."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "18 words: Find the distance between them and the bearing of the second boat from the first, explaining each conversion."
+    }
+   ]
+  },
+  {
+   "conceptId": "proportional-graphs",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "24 words: Explain how the graphs of direct and inverse proportion differ, and how you would use a table of values to decide which model fits."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "18 words: Find the output and time with 9 machines, and explain why the two answers move in opposite directions."
+    }
+   ]
+  },
+  {
+   "conceptId": "quadratic-graphs",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "14 words: Explain how the roots, vertex and y-intercept together determine the sketch of a quadratic."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "15 words: Find when it hits the ground, its maximum height and the time of that maximum."
+    }
+   ]
+  },
+  {
+   "conceptId": "algebraic-fractions",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "18 words: Write 1/x + 1/(x − 2) as a single fraction, and state the values that must be excluded."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "28 words: Explain why cancelling a common factor in an algebraic fraction can create a domain restriction, and why a solution obtained after multiplying by a denominator must be checked."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "31 words: Explain the domain restriction, find the speed that gives t = 3 hours, and explain why v = 5 is not a solution even if a calculation seems to approach it."
+    }
+   ]
+  },
+  {
+   "conceptId": "iteration",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "28 words: Explain what convergence means for an iteration and why a rearrangement can fail to converge even when it is algebraically equivalent to the original equation at the root."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "21 words: Use xₙ₊₁ = ∛(20 − xₙ) from x₀ = 2 to solve x³ + x = 20 to two decimal places."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "13 words: Show your successive values and check the final value in the original equation."
+    }
+   ]
+  },
+  {
+   "conceptId": "circle-geometry-adv",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "30 words: Explain how the intersecting-chords theorem and the tangent-secant theorem both come from similar triangles, and why one uses a product of two parts while the other uses a tangent squared."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "18 words: Find CD and the radius, stating the theorem you use and why the strut is not a diameter."
+    }
+   ]
+  },
+  {
+   "conceptId": "number-bases",
+   "faults": [
+    {
+     "where": "transfer:t1",
+     "detail": "19 words: Convert each pair of hex digits to binary and explain why two hex digits are used for one byte."
+    }
+   ]
+  },
+  {
+   "conceptId": "logic-maths",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "19 words: Use a truth table to show that NOT (P AND Q) is equivalent to (NOT P) OR (NOT Q)."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "21 words: Write the converse of “if it is a square, then it is a rectangle”, and say whether the converse is true."
+    }
+   ]
+  }
+ ]
+}

@@ -585,7 +585,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A rectangle 3 cm by 2 cm is enlarged by scale factor 2 about the origin, and its image is then enlarged by scale factor 3 about the origin. Find the single enlargement that maps the original rectangle to the final image, and the final area. Then a point (2, 3) is rotated 180° about the origin and reflected in the x-axis. Show that the result is the same as a reflection in the y-axis. Explain why the order of the two moves matters in general.",
+        "A rectangle 3 cm by 2 cm is enlarged by scale factor 2 about the origin, and its image is then enlarged by scale factor 3 about the origin. Find the single enlargement from the original rectangle to the final image. Give the final area. Then a point (2, 3) is rotated 180° about the origin and reflected in the x-axis. Show that this equals a reflection in the y-axis. Explain why the order of two moves matters in general.",
       whyItTransfers:
         "The learner must compose two enlargements into one scale factor, distinguish the length factor from the area factor, track a point through two different transformations, and justify an equivalence by coordinates rather than by appearance. The final explanation tests whether the learner understands that transformations are functions applied in order.",
       answer:

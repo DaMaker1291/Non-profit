@@ -175,7 +175,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     {
       id: "w3",
       prompt:
-        "Use the discriminant to decide how many real roots x² − 6x + 10 = 0 has, and explain what the answer means on the graph.",
+        "For x² − 6x + 10 = 0, use the discriminant. Say how many real roots it has. Explain what that means on the graph.",
       steps: [
         {
           move: "Write down a = 1, b = −6 and c = 10, then substitute into b² − 4ac.",
@@ -284,7 +284,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     {
       id: "p4",
       prompt:
-        "Use the discriminant to decide how many real roots 2x² + 3x + 5 = 0 has. Do not solve the equation.",
+        "Use the discriminant on 2x² + 3x + 5 = 0. How many real roots are there? Do not solve the equation.",
       hint:
         "Identify a = 2, b = 3 and c = 5. Calculate b² − 4ac and read its sign; do not take the square root.",
       answer:
@@ -303,7 +303,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why (x + 2)(x + 3) = 0 allows you to conclude that x = −2 or x = −3, but (x + 2)(x + 3) = 6 does not allow you to conclude that x = 4 or x = 3.",
+        "Zero is special: (x + 2)(x + 3) = 0 gives x = −2 or x = −3. Six is not zero, so (x + 2)(x + 3) = 6 does not give x = 4 or x = 3. Explain why each case follows.",
       modelAnswer:
         "Zero is special because a product of two numbers is zero only when at least one of the numbers is zero. So each bracket can be set to zero, giving x = −2 or x = −3. Six is not zero: many pairs of numbers multiply to six, so neither bracket is forced to equal six. The equation with six must be rearranged to equal zero before its factors can be split.",
       marking: [
@@ -344,7 +344,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "The graph of y = x² − 5x + 6 is a parabola. State its two x-intercepts, use the discriminant to confirm that it has two real roots, and give the equation of its axis of symmetry.",
+        "The graph of y = x² − 5x + 6 is a parabola. State its two x-intercepts. Use the discriminant to confirm two real roots. Give the equation of its axis of symmetry.",
       modelAnswer:
         "Factorising gives (x − 2)(x − 3), so the x-intercepts are x = 2 and x = 3. The discriminant is b² − 4ac = 25 − 24 = 1, which is positive, so there are two distinct real roots and the parabola crosses the x-axis twice. The axis of symmetry is halfway between the roots: x = (2 + 3) / 2 = 2.5.",
       marking: [
@@ -373,7 +373,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A rectangular stage is three metres longer than it is wide. A safety rule says its area must be at least forty square metres. Find the smallest whole-number width that satisfies the rule, and explain why the negative root is rejected.",
+        "A rectangular stage is three metres longer than it is wide. A safety rule says its area must be at least forty square metres. Find the smallest whole-number width that satisfies the rule. Explain why the negative root is rejected.",
       whyItTransfers:
         "The setting is a design constraint rather than a textbook equation, and the inequality changes what counts as an acceptable answer. The learner still has to form the quadratic, solve it and interpret the roots in context.",
       answer:

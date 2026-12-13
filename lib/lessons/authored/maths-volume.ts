@@ -465,7 +465,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A closed cylinder has radius 5 cm and height 12 cm. Find its volume and total surface area, leaving π in the answers. Explain why the volume is in cm³ while the surface area is in cm².",
+        "A closed cylinder has radius 5 cm and height 12 cm. Find its volume and total surface area, leaving π in the answers. Explain why volume is in cm³ and surface area in cm².",
       modelAnswer:
         "Volume: V = πr²h = π × 5² × 12 = 300π cm³, approximately 942.5 cm³. Surface area: two ends give 2πr² = 2π × 25 = 50π cm²; the curved surface gives 2πrh = 2π × 5 × 12 = 120π cm²; total 170π cm², approximately 534.1 cm². The volume multiplies three lengths, so its unit is cubed; the surface area adds areas, each of which multiplies two lengths, so its unit is squared. They are different quantities and need not be numerically equal.",
       marking: [
@@ -514,7 +514,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A rectangular fish tank is 60 cm long, 30 cm wide and 40 cm high and has no lid. Find how many litres of water fill it, and the area of glass needed for its base and four sides. Then every length is doubled: explain, without recalculating every face, how the capacity and the glass area change.",
+        "A rectangular fish tank is 60 cm long, 30 cm wide and 40 cm high and has no lid. Find how many litres of water fill it. Find the glass area for its base and four sides. Then every length doubles. Explain how the capacity and glass area change. Do this without recalculating each face.",
       whyItTransfers:
         "The learner must separate filling from wrapping in one object, handle an open top rather than a closed cuboid, convert cm³ to litres, and then reason with k² and k³ instead of repeating the arithmetic. The open top is the detail that stops a memorised six-face formula from being applied without reading the object.",
       answer:

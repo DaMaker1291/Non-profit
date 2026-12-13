@@ -286,7 +286,7 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A loudspeaker produces a sound wave in air. Describe the motion of the air particles, explain why the sound can travel to a listener but the air does not travel with it, and state what happens to the pitch and loudness if the amplitude is increased while the frequency is unchanged.",
+        "A loudspeaker produces a sound wave in air. Describe the motion of the air particles.\nExplain why the sound reaches a listener but the air does not. The amplitude rises while the frequency is unchanged.\nState what happens to the pitch and the loudness.",
       modelAnswer:
         "The loudspeaker makes the air particles oscillate back and forth along the direction the sound travels, producing compressions and rarefactions. The particles pass the disturbance to their neighbours but do not travel all the way to the listener; the wave transfers energy while the air stays in place. Increasing the amplitude makes the oscillations larger, so the sound is louder, while the unchanged frequency keeps the pitch the same.",
       marking: [
@@ -313,7 +313,7 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why a sound wave cannot travel through a vacuum, while a light wave can.",
+        "Explain why sound cannot cross a vacuum but light can.",
       modelAnswer:
         "Sound is a mechanical wave: it needs particles to oscillate and pass the disturbance on, and a vacuum has no particles. Light is an electromagnetic wave and does not need a medium, so it can travel through a vacuum.",
       marking: [
@@ -337,7 +337,7 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "A sound wave in air travels at 340 m/s with a frequency of 170 Hz and a wavelength of 2.0 m. The source frequency is doubled to 340 Hz while the air temperature stays the same. State the new frequency, the new speed and the new wavelength, and explain why the speed does not double.",
+        "A sound wave in air travels at 340 m/s with a frequency of 170 Hz and a wavelength of 2.0 m. The source frequency is doubled to 340 Hz while the air temperature stays the same. State the new frequency, speed and wavelength.\nExplain why the speed does not double.",
       modelAnswer:
         "The new frequency is 340 Hz. The speed remains 340 m/s because the medium is unchanged; speed is set by the air, not by the source. Since v = fλ, the new wavelength is 340/340 = 1.0 m, so doubling the frequency halved the wavelength.",
       marking: [
@@ -352,7 +352,7 @@ export const PHYSICS_WAVES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "An earthquake produces both longitudinal P waves and transverse S waves. A seismometer records the P wave arriving before the S wave. Explain how the wave equation and the different speeds in rock help a scientist use the time gap to estimate the distance to the earthquake.",
+        "An earthquake produces both longitudinal P waves and transverse S waves. A seismometer records the P wave arriving before the S wave. Explain how the two speeds in rock make a time gap.\nUse the wave equation to turn that gap into a distance.",
       whyItTransfers:
         "The lesson used a rope and a sound wave in air. Here the same wave quantities are applied to two wave types travelling through the same rock at different speeds, and the learner must use the time difference rather than a single travel time.",
       answer:

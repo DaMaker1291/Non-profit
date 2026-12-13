@@ -72,7 +72,16 @@ export function AssessmentBlock({
   // The action carries its own route and sentence, and no action is taken while
   // the identity probes are still answering.
   const recordAction = publicRecordAction(viewerKind);
+  // ONE QUESTION AT A TIME. Every item used to be printed on the screen at once,
+  // so a phone showed four prompts above one answer box: the learner could read
+  // the next question before answering this one, and the page was 4,000 px of
+  // check. Each row stays MOUNTED and is hidden when it is not the current one,
+  // because unmounting would throw away a typed answer when the learner goes
+  // back — and a numbered row must keep its own place in the sequence.
+  const [step, setStep] = useState(0);
   if (lesson.assessment.length === 0) return null;
+  const total = lesson.assessment.length;
+  const atEnd = step >= total - 1;
   const hasGradable = lesson.assessment.some((item) => isGradable(item));
   return (
     <section className="card" style={{ marginBottom: 18 }} aria-label="Independent assessment">
@@ -82,9 +91,9 @@ export function AssessmentBlock({
       <p className="reading small muted" style={{ marginTop: 8 }}>
         {activeLearnerId ? (
           <>
-            Answer before you open anything. Where the item can be marked, the answer goes to your
-            record; where it cannot, the marking notes are what a teacher would look for, and checking
-            your own work against them is the assessment.
+            Every item is worked before anything opens. Where the item can be marked, the answer
+            goes to your record; where it cannot, the marking notes are what a teacher would look for,
+            and checking your own work against them is the assessment.
           </>
         ) : anonymous ? (
           <>
@@ -105,18 +114,49 @@ export function AssessmentBlock({
       {waitingForAccount && (
         <p className="small muted" role="status">Checking this device&apos;s account before marking…</p>
       )}
+      {total > 1 && (
+        <p className="small muted assessment-progress" role="status" aria-live="polite">
+          Question {step + 1} of {total}
+        </p>
+      )}
       {lesson.assessment.map((item, index) => (
-        <AssessmentRow
-          key={item.id}
-          lesson={lesson}
-          item={item}
-          index={index}
-          learnerId={activeLearnerId}
-          recordAction={recordAction}
-          anonymous={anonymous}
-          waitingForAccount={waitingForAccount}
-        />
+        <div key={item.id} hidden={index !== step} data-assessment-step={index + 1}>
+          <AssessmentRow
+            lesson={lesson}
+            item={item}
+            index={index}
+            learnerId={activeLearnerId}
+            recordAction={recordAction}
+            anonymous={anonymous}
+            waitingForAccount={waitingForAccount}
+          />
+        </div>
       ))}
+      {total > 1 && (
+        <div className="assessment-step-nav">
+          <p className="small muted" style={{ margin: 0 }}>
+            {atEnd ? "That is the last question." : `Question ${step + 1} of ${total}`}
+          </p>
+          <div className="actions" style={{ margin: 0 }}>
+            <button
+              type="button"
+              className="btn ghost"
+              disabled={step === 0}
+              onClick={() => setStep((s) => Math.max(0, s - 1))}
+            >
+              ← Back
+            </button>
+            <button
+              type="button"
+              className="btn"
+              disabled={atEnd}
+              onClick={() => setStep((s) => Math.min(total - 1, s + 1))}
+            >
+              Next question →
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

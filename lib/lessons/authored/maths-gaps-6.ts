@@ -269,7 +269,7 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how the roots, vertex and y-intercept together determine the sketch of a quadratic. Use y = x² − 4x + 3 as your example.",
+        "Explain how roots, vertex and y-intercept determine a quadratic's sketch. Use y = x² − 4x + 3 as your example.",
       modelAnswer:
         "The roots 1 and 3 are the x-intercepts. The y-intercept is 3 because substituting x = 0 leaves the constant. Completing the square gives (x − 2)² − 1, so the vertex is (2, −1) and the axis of symmetry is x = 2, halfway between the roots. The positive x² coefficient means the parabola opens upward, so the vertex is a minimum.",
       marking: [
@@ -296,7 +296,7 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A ball's height is h = 20t − 5t² metres after t seconds. Find when it hits the ground, its maximum height and the time of that maximum. Explain how the graph's symmetry checks the answer.",
+        "A ball's height is h = 20t − 5t² metres after t seconds. Find when it hits the ground. Find its maximum height and the time it occurs. Explain how the graph's symmetry checks the answer.",
       whyItTransfers:
         "The lesson sketches a quadratic from its equation. The ball adds a physical domain and asks for the meaning of the roots and vertex, so the learner must interpret the algebra in context and reject a negative time.",
       answer:
@@ -574,7 +574,7 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Write 1/x + 1/(x − 2) as a single fraction, and state the values that must be excluded.",
+        "Write 1/x + 1/(x − 2) as a single fraction. State the values that must be excluded.",
       modelAnswer: "(2x − 2)/(x(x − 2)), x ≠ 0, x ≠ 2",
       marking: [
         "Uses the common denominator x(x − 2).",
@@ -596,7 +596,7 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why cancelling a common factor in an algebraic fraction can create a domain restriction, and why a solution obtained after multiplying by a denominator must be checked.",
+        "Explain why cancelling a common factor can create a domain restriction. Explain why a solution from multiplying by a denominator must be checked.",
       modelAnswer:
         "Cancelling removes a factor that may be zero. The simplified expression is defined at that value, but the original fraction is not, so the value must be excluded. Multiplying an equation by a denominator can introduce a candidate that makes the denominator zero; the cleared equation is not equivalent there. Both issues are handled by recording the excluded values and checking candidates in the original equation.",
       marking: [
@@ -624,7 +624,7 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A rate model gives the time for a journey as t = 120/(v − 5), where v is the speed in km/h. Explain the domain restriction, find the speed that gives t = 3 hours, and explain why v = 5 is not a solution even if a calculation seems to approach it.",
+        "A rate model gives the time for a journey as t = 120/(v − 5), where v is the speed in km/h. Explain the domain restriction. Find the speed that gives t = 3 hours. Explain why v = 5 is not a solution.",
       whyItTransfers:
         "The lesson simplifies and solves algebraic fractions. The rate model gives the restriction a physical meaning (zero denominator means division by zero speed difference), so the learner must connect the algebra to the context and check the solution.",
       answer:
@@ -911,7 +911,7 @@ export const MATHS_ITERATION = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain what convergence means for an iteration and why a rearrangement can fail to converge even when it is algebraically equivalent to the original equation at the root.",
+        "Explain what convergence means for an iteration. Explain why a rearrangement can fail to converge. It can still have the same root.",
       modelAnswer:
         "Convergence means successive values approach a fixed limit, with the differences shrinking. A rearrangement has the same root, but the iteration's behaviour depends on how the function g moves a value near the root. If the gradient of g is too large in magnitude, the gap grows or oscillates instead of shrinking, so the sequence diverges even though the fixed point exists.",
       marking: [
@@ -924,7 +924,7 @@ export const MATHS_ITERATION = defineGapLesson({
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Use xₙ₊₁ = ∛(20 − xₙ) from x₀ = 2 to solve x³ + x = 20 to two decimal places. Show your successive values and check the final value in the original equation.",
+        "Use xₙ₊₁ = ∛(20 − xₙ) from x₀ = 2. Solve x³ + x = 20 to two decimal places. Show your successive values. Check the final value in the original equation.",
       modelAnswer:
         "x₁ = ∛18 ≈ 2.621, x₂ = ∛(20 − 2.621) ≈ 2.590, x₃ ≈ 2.592. The values have settled, so x ≈ 2.59 to two decimal places. Check: 2.592³ + 2.592 ≈ 20.006, close to 20; using 2.59 gives 19.964, which is within the rounding interval. The answer satisfies the original equation to the stated accuracy.",
       marking: [

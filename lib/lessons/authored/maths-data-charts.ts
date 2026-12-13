@@ -323,7 +323,7 @@ export const MATHS_DATA_CHARTS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A survey of 200 learners records how they travel: bus 80, walk 50, car 40, cycle 30. Calculate the pie angles, explain what the pie does not show, and explain why a bar chart of the same data should start at zero.",
+        "A survey of 200 learners records how they travel: bus 80, walk 50, car 40, cycle 30. Calculate the pie angles. Explain what the pie does not show. Explain why a bar chart of this data should start at zero.",
       modelAnswer:
         "The total is 200. The angles are 80/200 × 360° = 144°, 50/200 × 360° = 90°, 40/200 × 360° = 72° and 30/200 × 360° = 54°, which sum to 360°. The pie shows each share of the 200, but it does not show the total or the counts: the largest sector means the largest share, not automatically the largest number unless the total is known and printed. A bar chart of the counts must start at zero because the bar's length encodes the count; starting at 60 would draw the 80 and 50 bars as 20 and -10, which is impossible, and would make the differences look far larger than they are. The zero baseline keeps the bars proportional to the counts, so the comparison the chart invites is the comparison the data support.",
       marking: [
@@ -411,7 +411,7 @@ export const MATHS_DATA_CHARTS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "Two schools report their cycling. School A has 400 pupils and 40 cycle; School B has 250 pupils and 30 cycle. A headline says 'More cyclists at School B'. A second says 'Cycling is more common at School B'. Calculate the counts and the shares, and say which chart would support each headline. Then explain which claim is true, and what would reverse the second claim.",
+        "Two schools report their cycling. School A has 400 pupils and 40 cycle; School B has 250 pupils and 30 cycle. A headline says 'More cyclists at School B'. A second says 'Cycling is more common at School B'. Calculate the counts and the shares. Say which chart supports each headline. Then explain which claim is true, and what would reverse the second claim.",
       whyItTransfers:
         "The lesson reads one chart and computes one set of pie angles. Here the learner must compare two data sets with different totals, keep the count and the share apart, decide which representation supports which sentence, and then work out what would change the answer. The arithmetic is familiar; the separation of count from share, and the fact that a total can reverse a claim, are new.",
       answer:

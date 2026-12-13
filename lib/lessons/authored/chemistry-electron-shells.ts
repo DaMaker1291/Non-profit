@@ -229,7 +229,7 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Write the electron configuration of potassium (atomic number 19) and state the charge on its ion.",
+        "Write the electron configuration of potassium (atomic number 19). State the charge on its ion.",
       hint: "Fill 2, then 8, then 8, then put the remaining electron in the fourth shell.",
       answer:
         "Potassium is 2, 8, 8, 1. It loses its single outer electron to reach 2, 8, 8, so its ion is K+.",
@@ -243,7 +243,7 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Explain why argon (2, 8, 8) is unreactive while chlorine (2, 8, 7) is reactive.",
+        "Explain why argon (2, 8, 8) is unreactive. Say why chlorine (2, 8, 7) is reactive.",
       hint: "What is different about the outer shell in each atom?",
       answer:
         "Argon has a full outer shell, so it has no low-energy need to gain or lose electrons. Chlorine is one electron short of a full shell, so it readily gains an electron to form Cl−.",
@@ -275,7 +275,7 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why sodium and potassium react in similar ways, and why potassium reacts more vigorously. Refer to electron configuration and the periodic table.",
+        "Explain why sodium and potassium react alike. Say why potassium reacts more vigorously. Refer to electron configuration and the periodic table.",
       modelAnswer:
         "Both are group 1 metals, so both have one electron in their outer shell. Their reactions involve losing that electron to form a +1 ion, which is why the type of reaction is the same. Potassium's outer electron is in a shell further from the nucleus and is shielded by more inner shells, so it is held less strongly and is lost more easily. That makes potassium more reactive than sodium.",
       marking: [
@@ -343,7 +343,7 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "An element X has the configuration 2, 8, 2. An element Y has the configuration 2, 8, 7. Predict the formula of the compound they form, name the type of bonding, and explain your reasoning.",
+        "An element X has the configuration 2, 8, 2. An element Y has the configuration 2, 8, 7. Predict the compound's formula. Name the bonding type, then give your reasoning.",
       whyItTransfers:
         "The lesson derives formulae for named ions. Here the elements are unnamed and the learner must read the configurations, decide the ion each would form, and balance the charges. The reasoning is the same, but the context is unfamiliar and no charge table is supplied.",
       answer:

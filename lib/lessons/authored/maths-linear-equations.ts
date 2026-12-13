@@ -267,7 +267,7 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why solving 3x + 5 = 20 requires subtracting 5 from both sides before dividing by 3, and why the answer must be checked by substitution.",
+        "Explain why both sides lose 5 before dividing by 3. Say why the answer must be checked by substitution.",
       modelAnswer:
         "The expression 3x + 5 was built by multiplying x by 3 and then adding 5. To undo the construction, the last operation is reversed first: subtract 5 from both sides to get 3x = 15, then divide both sides by 3 to get x = 5. Subtracting only from the left would break the equality, so the same operation must be applied to both sides. Substituting x = 5 into the original equation gives 3 × 5 + 5 = 20, which confirms that the value satisfies the equation rather than merely fitting the rearranged one.",
       marking: [

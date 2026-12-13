@@ -231,7 +231,7 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
     },
     {
       id: "p2",
-      prompt: "Factorise x³ − 4x² + x + 6 completely, given that x = 2 is a root.",
+      prompt: "x = 2 is a root. Factorise x³ − 4x² + x + 6 completely.",
       hint: "First divide x³ by x to get x². Multiply x²(x − 2) and subtract; the next working line should be −2x² + x + 6. Repeat for the next quotient term, then factorise the quadratic quotient.",
       answer: "P(x) = (x − 2)(x − 3)(x + 1), with roots 2, 3 and −1.",
       feedback: {
@@ -281,7 +281,7 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why evaluating P(a) = 0 proves that x − a is a factor of P(x). Use the remainder theorem in your answer, and explain why a non-zero remainder means the factor test has failed.",
+        "P(a) = 0. Explain why that makes x − a a factor of P(x). Use the remainder theorem. Explain why a non-zero remainder fails the factor test.",
       modelAnswer:
         "Dividing P(x) by x − a leaves a remainder equal to P(a). If P(a) = 0, the remainder is zero, so the division is exact and P(x) = (x − a)Q(x). If the remainder is not zero, the division leaves something over, so x − a does not divide the polynomial exactly and is not a factor.",
       marking: [
@@ -309,7 +309,7 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A cuboid has length x + 2, width x + 1 and height x − 1. Its volume is 40 cm³. Show that x = 3 is a solution, find the dimensions, and explain why the cubic has no other positive real solution.",
+        "A cuboid has length x + 2, width x + 1 and height x − 1. Its volume is 40 cm³. Show that x = 3 is a solution. Find the dimensions. Explain why the cubic has no other positive real solution.",
       whyItTransfers:
         "The lesson factors polynomials with given roots. The cuboid supplies the polynomial from a geometric context and adds a domain restriction, so the learner must factor, interpret the quotient and reject values that cannot be lengths.",
       answer:
@@ -591,7 +591,7 @@ export const MATHS_BINOMIAL = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why the coefficients in (a + b)ⁿ are symmetric, and why the powers in every term add to n. Use a term from (x + 2)³ as an example.",
+        "Explain why the coefficients in (a + b)ⁿ are symmetric. Explain why the powers in every term add to n. Use a term from (x + 2)³ as an example.",
       modelAnswer:
         "Choosing b from r of the n factors also chooses a from the other n − r factors, so C(n, r) = C(n, n − r), which makes the coefficients symmetric. Every term is a product of one choice from each of the n factors, so the exponents of a and b must add to n. In (x + 2)³ the term 6x² comes from choosing one 2 and two x's, and 2 + 1 = 3.",
       marking: [
@@ -605,7 +605,7 @@ export const MATHS_BINOMIAL = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A scientist estimates (1 + r)ⁿ for a small growth rate r over n periods. Explain how the binomial expansion gives the first-order estimate 1 + nr, and why the estimate becomes unreliable when r is not small.",
+        "A scientist estimates (1 + r)ⁿ for a small growth rate r over n periods. Explain how the expansion gives the estimate 1 + nr. Explain why it fails when r is not small.",
       whyItTransfers:
         "The lesson expands algebraic brackets. The scientist uses the same coefficients as an approximation with a stated error, so the learner must connect the omitted terms to the reliability of a numerical model.",
       answer:
@@ -852,7 +852,7 @@ export const MATHS_TRIG_RULE = defineGapLesson({
     },
     {
       id: "p3",
-      prompt: "Find the area of a triangle with sides 6 cm and 8 cm and included angle 30°.",
+      prompt: "A triangle has sides 6 cm and 8 cm, with 30° between them. Find its area.",
       hint: "Use ½ab sin C; the angle must be between the two sides.",
       answer: "Area = ½ × 6 × 8 × sin 30° = 12 cm².",
       feedback: {
@@ -891,7 +891,7 @@ export const MATHS_TRIG_RULE = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how you decide between the sine rule and the cosine rule. Use one example of each and name the information that makes the other rule unsuitable.",
+        "Explain how you decide between the sine rule and the cosine rule. Use one example of each. Name the information that rules the other one out.",
       modelAnswer:
         "Use the sine rule when a side and its opposite angle form a complete pair, as with a = 8 opposite A = 40° and b opposite B = 75°. Use the cosine rule when two sides and the included angle are known, or when all three sides are known, as with sides 7 and 9 and the 60° angle between them. The sine rule is unsuitable for the second case because no side is paired with its opposite angle; the cosine rule is unsuitable for the first because it needs the angle between two known sides.",
       marking: [
@@ -1128,7 +1128,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
   guidedPractice: [
     {
       id: "p1",
-      prompt: "Find the area of a sector with radius 4 cm and angle 90°.",
+      prompt: "A sector has radius 4 cm and angle 90°. Find its area.",
       hint: "A quarter of the circle's area, πr².",
       answer: "A quarter of 16π is 4π cm².",
       feedback: {
@@ -1139,7 +1139,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
     },
     {
       id: "p2",
-      prompt: "Find the arc length of a sector with radius 10 cm and angle 36°.",
+      prompt: "A sector has radius 10 cm and angle 36°. Find its arc length.",
       hint: "36° is one tenth of a full turn; the circumference is 20π.",
       answer: "One tenth of 20π is 2π cm.",
       feedback: {
@@ -1189,7 +1189,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why the same fraction θ/360 is used for both sector area and arc length, and why the perimeter of a sector is not the same as its arc length.",
+        "Explain why the fraction θ/360 works for area and arc length. Explain why a sector's perimeter is not its arc length.",
       modelAnswer:
         "A sector is the part of the circle swept by an angle θ, so it is θ/360 of the whole circle. That fraction applies to the area πr² and to the circumference 2πr because both are properties of the same whole. The arc is only the curved part of the boundary; the perimeter also includes the two radii from the centre to the ends of the arc, so perimeter = arc + 2r.",
       marking: [
@@ -1203,7 +1203,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A running track has two straight sections of 80 m and two semicircular ends of radius 30 m. Calculate the total length of one lap and the area enclosed, explaining which parts use the circle formulas and which do not.",
+        "A running track has two straight sections of 80 m and two semicircular ends of radius 30 m. Calculate the total length of one lap. Find the area enclosed. Say which parts use the circle formulas and which do not.",
       whyItTransfers:
         "The lesson treats a single sector. The track combines straight and curved parts and asks for both boundary and area, so the learner must decompose the shape and avoid applying a sector formula to the rectangle.",
       answer:

@@ -499,7 +499,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A hiker walks 3 km east and 1 km south, then 1 km west and 4 km north. Find the resultant displacement and explain why it is not found by adding the distances walked.",
+        "A hiker walks 3 km east and 1 km south, then 1 km west and 4 km north. Find the resultant displacement. Explain why you cannot just add the distances walked.",
       modelAnswer:
         "The first leg is (3, −1) and the second is (−1, 4). Their resultant is (3 + (−1), −1 + 4) = (2, 3), so the hiker ends 2 km east and 3 km north of the start. The distances walked are 3 + 1 = 4 km and 1 + 4 = 5 km, a total of 9 km, but distance is a scalar and adds without direction. The displacement adds the component changes, so the northward and southward parts partially cancel. The resultant is not the sum of the distances; it is the single vector from the start to the finish.",
       marking: [
@@ -527,7 +527,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Are the vectors (6, −9) and (−4, 6) parallel? Justify your answer by finding scalar multiples of a common vector, and state whether they point in the same direction.",
+        "Are the vectors (6, −9) and (−4, 6) parallel? Justify your answer with multiples of one vector. State whether they point in the same direction.",
       modelAnswer:
         "Both vectors are multiples of (2, −3): (6, −9) = 3(2, −3) and (−4, 6) = −2(2, −3). Since each is a scalar multiple of the same vector, they are parallel. The scale factors 3 and −2 have opposite signs, so the vectors point in opposite directions. They are parallel but not equal, and their lengths are in the ratio 3 : 2.",
       marking: [
@@ -573,7 +573,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "In triangle OAB, O is the origin, A is (4, 2) and B is (2, 6). M is the midpoint of OA and N is the midpoint of OB. Find MN and AB, show that MN is parallel to AB and half its length, and explain why the result holds for any triangle, not only this one.",
+        "In triangle OAB, O is the origin, A is (4, 2) and B is (2, 6). M is the midpoint of OA and N is the midpoint of OB. Find MN and AB. Show that MN is parallel to AB and half its length. Explain why this holds for any triangle.",
       whyItTransfers:
         "The learner must calculate midpoints, form a vector between them, compare it with a side vector, and then move from a numerical example to a general argument. The final explanation tests whether the learner can use the distributive law with vectors rather than merely notice a pattern in one diagram.",
       answer:

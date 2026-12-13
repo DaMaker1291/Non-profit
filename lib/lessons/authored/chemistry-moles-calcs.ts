@@ -337,7 +337,7 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Calculate the relative formula mass of calcium carbonate, CaCO₃, using Ca = 40, C = 12 and O = 16. Then calculate the amount in moles in 10.0 g of CaCO₃.",
+        "Calculate the relative formula mass of calcium carbonate, CaCO₃. Use Ca = 40, C = 12 and O = 16. Then calculate the amount in moles in 10.0 g of CaCO₃.",
       hint:
         "Add one calcium, one carbon and three oxygens. Then divide the mass by the total.",
       answer:
@@ -401,7 +401,7 @@ export const CHEMISTRY_MOLES_CALCS: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Calculate the amount of solute in 40.0 cm³ of a 0.250 mol/dm³ solution. Give your answer in moles and show the volume conversion.",
+        "Calculate the amount of solute in 40.0 cm³ of 0.250 mol/dm³ solution. Give your answer in moles and show the volume conversion.",
       modelAnswer: "0.0100 mol",
       marking: [
         "Converts 40.0 cm³ to 0.0400 dm³ by dividing by 1,000.",

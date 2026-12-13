@@ -360,7 +360,7 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner claims that for f(x) = x², f(x + 2) = f(x) + 2. Show by expanding both expressions that the claim is false, and explain what the learner has misunderstood about function notation.",
+        "A learner claims that for f(x) = x², f(x + 2) = f(x) + 2. Expand both expressions to show the claim is false. Explain what the learner has misunderstood about function notation.",
       modelAnswer:
         "f(x + 2) = (x + 2)² = x² + 4x + 4, while f(x) + 2 = x² + 2. These are not equal: their difference is 4x + 2, which is not zero for every x. The learner treated the bracket as f(x) plus 2 rather than as the whole input. The function squares the entire input, so the +2 is squared along with x and produces the cross term 4x as well as the constant 4.",
       marking: [
@@ -373,7 +373,7 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "a3",
       kind: "short-answer",
       prompt:
-        "State the domain of each function: (a) 1/(x − 5), (b) √(x + 3). Explain each restriction.",
+        "State the domain of each function. (a) 1/(x − 5). (b) √(x + 3). Explain each restriction.",
       modelAnswer:
         "(a) x ≠ 5, because the denominator cannot be zero. (b) x ≥ −3, because the expression under the square root cannot be negative.",
       marking: [
@@ -394,7 +394,7 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "The conversion from a Fahrenheit temperature F to Celsius is C = (5/9)(F − 32). Treat this as a function C(F). Find its inverse, explain what the inverse does, and show that composing the two functions returns the original temperature. State one practical domain restriction.",
+        "The conversion from a Fahrenheit temperature F to Celsius is C = (5/9)(F − 32). Treat this as a function C(F). Find its inverse and explain what it does. Show that composing the two functions returns the original temperature. State one practical domain restriction.",
       whyItTransfers:
         "The learner must read a formula as a function, reverse it by swapping input and output, and interpret the inverse in the real direction of the conversion. The composition check is not a symbol exercise: it proves the two formulas undo each other. The domain question asks the learner to notice that a temperature below absolute zero is not physically admissible, which is a restriction the algebra alone does not supply.",
       answer:

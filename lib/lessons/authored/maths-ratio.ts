@@ -327,7 +327,7 @@ export const MATHS_RATIO: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner says that 3 : 2 means the first share is 3/2 of the whole. Explain what is wrong and write the two shares as fractions of the whole.",
+        "A learner says that 3 : 2 means the first share is 3/2 of the whole. Explain what is wrong. Write the two shares as fractions of the whole.",
       modelAnswer:
         "The ratio 3 : 2 compares the first part with the second part, not with the whole. The whole contains both shares, so it has 3 + 2 = 5 equal parts. The first share is therefore 3/5 of the whole and the second is 2/5. The fraction 3/2 compares the first part with the second part, and it is larger than one whole because the first part is larger than the second; it cannot be a share of the whole when the second part also has to fit inside it. The check is that 3/5 + 2/5 = 1, so the two shares account for the entire mixture.",
       marking: [

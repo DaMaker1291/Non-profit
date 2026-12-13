@@ -306,7 +306,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "A person becomes cold. Put the following in order and explain the loop: effector response, thermoreceptors detect the fall, coordination centre in the hypothalamus, heat production increases, body temperature rises.",
+        "A person becomes cold. The events are: effector response, thermoreceptors detect the fall, coordination centre in the hypothalamus, heat production increases, body temperature rises. Put these in order. Explain the loop.",
       hint:
         "Start with the deviation, then the detector, the coordination centre, the effector and the correction.",
       answer:
@@ -387,7 +387,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A person with type 2 diabetes may have a high blood glucose concentration even though their pancreas still produces insulin. Explain how this is possible and why the problem is not simply that the pancreas makes no insulin.",
+        "A person with type 2 diabetes may have a high blood glucose concentration even though their pancreas still produces insulin. Explain how this is possible. Say why the problem is not simply missing insulin.",
       modelAnswer:
         "In type 2 diabetes, the target cells respond poorly to insulin, a condition called insulin resistance. Insulin is still being produced, but it does not increase glucose uptake and glycogen storage effectively, so glucose remains high in the blood. The pancreas may initially compensate by producing more insulin, and over time the beta cells can become exhausted and insulin production may fall. The loop fails at the target-cell response as well as, eventually, at the gland. This is different from type 1 diabetes, where the immune system destroys the beta cells and little or no insulin is produced, so insulin must be injected.",
       marking: [
@@ -401,7 +401,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Compare how the nervous system and the endocrine system coordinate a response. Use one nervous example and one endocrine example, and explain the differences in speed, duration and reach.",
+        "Compare how the nervous system and the endocrine system coordinate a response. Use one nervous and one endocrine example. Explain the differences in speed, duration and reach.",
       modelAnswer:
         "The nervous system carries electrical impulses along neurones and releases neurotransmitters at synapses. It acts quickly and usually produces a short-lived, precisely targeted response; a reflex withdrawal from a hot object is an example. The endocrine system releases hormones into the blood, where they travel to target cells with matching receptors. It acts more slowly and often produces a longer-lasting response that can affect several tissues; insulin lowering blood glucose after a meal is an example. Both systems use receptors to detect a change and both can be controlled by negative feedback, but the nervous response is neural and localised, while the endocrine response is chemical and carried in the blood.",
       marking: [
@@ -417,7 +417,7 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A marathon runner sweats heavily for several hours, then drinks a large volume of plain water. Explain how ADH changes across the race and after drinking, why the urine becomes more dilute, and why drinking seawater would not correct the dehydration.",
+        "A marathon runner sweats heavily for several hours, then drinks a large volume of plain water. Explain how ADH changes during the race and after drinking. Explain why the urine becomes dilute, and why seawater does not help.",
       whyItTransfers:
         "The lesson teaches ADH through a short dehydration example. A marathon applies the same loop to a different timescale and adds a second solute load, so the learner must transfer the receptor–hormone–effector logic and explain why water alone and seawater have different effects on water potential.",
       answer:

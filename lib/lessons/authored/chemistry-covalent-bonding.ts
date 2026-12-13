@@ -325,7 +325,7 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Ammonia is NH₃. State the number of bonding pairs and lone pairs on the nitrogen atom, and explain why nitrogen does not form four bonds in this molecule.",
+        "Ammonia is NH₃. State the bonding pairs and lone pairs on nitrogen. Explain why nitrogen forms only three bonds here.",
       hint:
         "Nitrogen has five outer electrons and needs three more for an octet. After forming three N–H bonds, how many of its own outer electrons are left?",
       answer:
@@ -422,7 +422,7 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Diamond and graphite are both giant covalent structures made of carbon. Explain why diamond is hard and does not conduct electricity, while graphite is soft and conducts along its layers.",
+        "Diamond and graphite are both giant covalent structures made of carbon. Explain why diamond is hard and does not conduct. Explain why graphite is soft and does conduct.",
       modelAnswer:
         "In diamond, each carbon atom is bonded to four other carbon atoms in a tetrahedral three-dimensional network. Every carbon–carbon bond is strong and extends throughout the solid, so the structure is rigid and hard; melting would require many strong bonds to be broken. All four of each carbon's outer electrons are used in bonding, so there are no delocalised electrons and diamond does not conduct. In graphite, each carbon is bonded to three others in a hexagonal layer, and the fourth outer electron is delocalised. The layers are held together by weak forces, so they can slide over one another, making graphite soft. The delocalised electrons can move along the layers and carry charge, so graphite conducts. Both are allotropes of carbon; their different properties come from their different arrangements.",
       marking: [
@@ -451,7 +451,7 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "Methane is a simple molecular substance and molten sodium chloride is an ionic substance. Explain why solid methane does not conduct electricity and why molten sodium chloride does. Name the charge carrier in each case.",
+        "Methane is a simple molecular substance and molten sodium chloride is an ionic substance. Explain why solid methane does not conduct, but molten salt does. Name the charge carrier in each case.",
       modelAnswer:
         "Methane consists of discrete CH₄ molecules held together by weak intermolecular forces. Its molecules are neutral and its covalent bonds are localised, so there are no free ions or delocalised electrons to carry charge; solid methane does not conduct. Sodium chloride is a giant ionic lattice of Na⁺ and Cl⁻ ions. In the solid the ions are fixed, but when it melts the lattice breaks down and the ions become mobile. The mobile ions are the charge carriers, so molten sodium chloride conducts.",
       marking: [
@@ -467,7 +467,7 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A workshop uses a diamond-tipped saw, graphite powder as a dry lubricant, and solid carbon dioxide (dry ice) as a coolant. Explain, in terms of structure and bonding, why diamond is hard, graphite is slippery, and dry ice sublimes at a low temperature. Explain why graphite can conduct electricity while diamond and dry ice do not.",
+        "A workshop uses a diamond-tipped saw, graphite powder as a dry lubricant, and solid carbon dioxide (dry ice) as a coolant. Use structure and bonding to explain why diamond is hard. Say why graphite is slippery and dry ice sublimes so low. Explain why graphite conducts, but diamond and dry ice do not.",
       whyItTransfers:
         "The lesson's examples are pure substances with familiar names. A workshop asks the learner to choose the right structural model for three materials used for different jobs, then to explain conductivity from the charge carrier rather than from the name of the element. The same carbon atoms appear in two of the materials with completely different properties.",
       answer:

@@ -237,7 +237,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "A greenhouse is kept warm and well lit, but the plants still grow slowly. Suggest one change that could increase the rate of photosynthesis, and explain your reasoning.",
+        "A greenhouse is kept warm and well lit, but the plants still grow slowly. Suggest one change that could raise the rate of photosynthesis. Explain your reasoning.",
       hint: "Warm and well lit means two factors are already supplied. Which reactant has not been mentioned?",
       answer:
         "Raise the carbon dioxide concentration, for example with a paraffin burner or a CO₂ enrichment system, because light and temperature are already adequate so carbon dioxide is the likely limiting factor.",
@@ -251,7 +251,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Explain why a variegated leaf with white edges photosynthesises less than an all-green leaf of the same size.",
+        "Both leaves are the same size. A variegated leaf has white edges. Explain why it photosynthesises less than an all-green leaf.",
       hint: "What does the white part lack, and what is that substance for?",
       answer:
         "The white areas contain no chlorophyll, so they cannot absorb light energy and cannot carry out photosynthesis, leaving a smaller effective area for the same leaf size.",
@@ -283,7 +283,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why the net gas exchange of a leaf changes direction between day and night.",
+        "Explain why a leaf's net gas exchange changes between day and night.",
       modelAnswer:
         "Respiration occurs continuously in all living cells and releases carbon dioxide while taking in oxygen. Photosynthesis only occurs in the light, and takes in carbon dioxide while releasing oxygen. During the day photosynthesis is usually faster than respiration, so the net exchange is uptake of carbon dioxide and release of oxygen. At night photosynthesis stops while respiration continues, so the net exchange reverses.",
       marking: [
@@ -297,7 +297,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A student claims that a plant placed in a sealed lit container will eventually stop photosynthesising because it uses up all the carbon dioxide. Explain what will actually happen and why the claim is only partly right.",
+        "A student claims that a plant placed in a sealed lit container will eventually stop photosynthesising because it uses up all the carbon dioxide. Explain what will actually happen. Say why the claim is only partly right.",
       modelAnswer:
         "Photosynthesis will slow as carbon dioxide concentration falls, because carbon dioxide becomes the limiting factor. The plant also respires and releases carbon dioxide, so a small concentration remains in the sealed container. Photosynthesis then continues at the same rate as respiration, which is the compensation point, and there is no net exchange of carbon dioxide or oxygen. The claim is right that carbon dioxide becomes limiting, but wrong that photosynthesis stops completely.",
       marking: [
@@ -371,7 +371,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "a5",
       kind: "short-answer",
       prompt:
-        "A rate-versus-light-intensity graph rises steeply at low light and then becomes flat at 12 mm³ of oxygen per minute above 20 arbitrary units of light. State which factor limits the rate above 20 units, and explain why adding more light does not increase it.",
+        "A rate-versus-light-intensity graph rises steeply at low light and then becomes flat at 12 mm³ of oxygen per minute above 20 arbitrary units of light. State which factor limits the rate above 20 units. Explain why more light does not raise it.",
       modelAnswer:
         "Above 20 units, light is no longer the limiting factor; the plateau is set by another factor such as carbon dioxide concentration or temperature. The light-capturing reactions are already supplying as much as the reactions that use their products can handle, so extra light cannot raise the overall rate. The graph is read by looking at the flat section: the variable on the horizontal axis has stopped being the bottleneck.",
       marking: [
@@ -386,7 +386,7 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A lake has become cloudy because of algal growth near the surface. Plants living on the lake bed, several metres down, are dying. Use the limiting-factor idea to explain why, and suggest why adding nutrients to the lake could make the problem worse rather than better.",
+        "A lake has become cloudy because of algal growth near the surface. Plants living on the lake bed, several metres down, are dying. Use limiting factors to explain why the plants die. Suggest why adding nutrients could make it worse.",
       whyItTransfers:
         "The setting is an ecosystem rather than a leaf, and the causal chain runs through light penetration, photosynthesis on the lake bed and competition at the surface. The learner must apply the same limiting-factor reasoning without a graph or a labelled diagram.",
       answer:

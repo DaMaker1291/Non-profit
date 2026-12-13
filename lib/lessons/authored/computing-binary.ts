@@ -310,7 +310,7 @@ print(format(value, "02X"))  # 9C`,
       id: "a1",
       kind: "code",
       prompt:
-        "Write a Python function to_hex_byte(value) that returns exactly two upper-case hexadecimal digits for a whole number from 0 to 255. Reject values outside that range. State the output for 156 and for 10.",
+        "Write a Python function to_hex_byte(value). It returns exactly two upper-case hexadecimal digits for a whole number from 0 to 255. Reject values outside that range. State the output for 156 and for 10.",
       modelAnswer:
         'def to_hex_byte(value):\n    if value < 0 or value > 255:\n        raise ValueError("outside one byte")\n    digits = "0123456789ABCDEF"\n    high = value // 16\n    low = value % 16\n    return digits[high] + digits[low]\n\nprint(to_hex_byte(156))  # 9C\nprint(to_hex_byte(10))   # 0A',
       marking: [
@@ -343,7 +343,7 @@ print(format(value, "02X"))  # 9C`,
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Explain why the sum 1111 1111 + 0000 0001 cannot be stored correctly in one eight-bit byte.",
+        "1111 1111 + 0000 0001 cannot be stored correctly in one eight-bit byte. Explain why.",
       modelAnswer:
         "1111 1111 is 255, and adding 1 gives 256. The sum in binary is 1 0000 0000, which has a 1 in the ninth column. An eight-bit byte has no ninth column, so the carry out is lost if the result is stored there; this is overflow. The remaining eight bits are 0000 0000, which is 0, not 256.",
       marking: [
@@ -380,7 +380,7 @@ print(format(value, "02X"))  # 9C`,
       id: "a6",
       kind: "short-answer",
       prompt:
-        "Add the two eight-bit patterns 0101 1100 and 0011 0110. Show the carry from the right nibble, give the final byte, and check the result in denary.",
+        "Add the two eight-bit patterns 0101 1100 and 0011 0110. Show the carry from the right nibble. Give the final byte. Check the result in denary.",
       modelAnswer:
         "The right nibble is 1100 (12) + 0110 (6) = 18, which is 1 0010; write 0010 and carry 1 into the left nibble. The left nibble is 0101 (5) + 0011 (3) + 1 = 9, which is 1001. The result is 1001 0010. In denary, 92 + 54 = 146, and 128 + 16 + 2 = 146. No ninth bit was produced, so the result fits in one byte.",
       marking: [
@@ -395,7 +395,7 @@ print(format(value, "02X"))  # 9C`,
     {
       id: "t1",
       prompt:
-        "A light sensor is specified to send one eight-bit byte for each reading. On a very bright day it sends the value 300. Explain why the protocol cannot carry that reading, what a careless receiver might store instead, and what the system should do about it.",
+        "A light sensor is specified to send one eight-bit byte for each reading. On a very bright day it sends the value 300. Explain why the protocol cannot carry that reading. Say what a careless receiver might store instead. Say what the system should do about it.",
       whyItTransfers:
         "The lesson converts values in both directions and treats overflow as a boundary. Here the same boundary appears in a real protocol: the learner must decide whether 300 fits, work out the low eight bits, and choose a safe response rather than assuming the sensor is always right.",
       answer:

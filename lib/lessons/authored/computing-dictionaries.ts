@@ -388,7 +388,7 @@ print(len(counts))`,
     {
       id: "t1",
       prompt:
-        "A shelf scanner has already produced this list of product codes: codes = ['A1', 'B2', 'A1', 'A1']. Write a loop, not a function, that builds a dictionary of how many times each code appears. Print the count for A1 and the number of distinct codes, then explain why those two numbers differ.",
+        "A shelf scanner has already produced this list of product codes: codes = ['A1', 'B2', 'A1', 'A1']. Write a loop that counts how often each code appears. Do not use a function. Print the count for A1 and the number of distinct codes. Explain why those two numbers differ.",
       whyItTransfers:
         "The lesson counts a supplied list of words. Here the items are product codes and the output is a stock count. The learner must reuse the dictionary-update pattern and interpret the difference between total scans and distinct codes, rather than repeat the words from the lesson.",
       answer:

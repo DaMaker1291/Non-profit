@@ -326,7 +326,7 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Match each defence to its role: skin, mucus and cilia, stomach acid, phagocyte. Then say which are non-specific.",
+        "The defences are: skin, mucus and cilia, stomach acid, phagocyte. Match each defence to its role. Then say which are non-specific.",
       hint:
         "A barrier stops entry; mucus traps; acid kills; a phagocyte engulfs. None of these needs a specific antibody to recognise one pathogen.",
       answer:
@@ -356,7 +356,7 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A patient takes an antibiotic for a bacterial infection. Explain why the antibiotic may stop working on a later infection with the same species.",
+        "A patient takes an antibiotic for a bacterial infection. A later infection is with the same species. Explain why the antibiotic may fail.",
       hint:
         "Which organisms are being selected? Does the patient's body change, or does the bacterial population change?",
       answer:
@@ -375,7 +375,7 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain how a phagocyte and a B lymphocyte work together to deal with a bacterial infection, and why memory cells make a second infection with the same bacterium milder.",
+        "Explain how a phagocyte and B lymphocyte fight a bacterial infection. Say why memory cells make a second infection milder.",
       modelAnswer:
         "A phagocyte recognises the bacterium as foreign, engulfs it into a vesicle and digests it with lysosomal enzymes. It can present antigen fragments on its surface, helping a B lymphocyte with a matching receptor to recognise the antigen. The selected B lymphocyte divides and differentiates into plasma cells, which secrete antibodies specific to the bacterial antigen. The antibodies can neutralise toxins, cause the bacteria to clump or mark them for phagocytosis. Some of the cloned lymphocytes become memory cells. On a second infection, those memory cells respond rapidly, producing a larger antibody response sooner, so the bacterium is cleared before it causes the same illness.",
       marking: [
@@ -389,7 +389,7 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "A vaccine trial reports 5 cases per 1,000 vaccinated people and 20 cases per 1,000 unvaccinated people. Calculate the percentage reduction in cases in the vaccinated group compared with the unvaccinated group.",
+        "A vaccine trial reports 5 cases per 1,000 vaccinated people and 20 cases per 1,000 unvaccinated people. Calculate the percentage reduction in cases for the vaccinated group.",
       modelAnswer: "75%",
       marking: [
         "Uses the unvaccinated rate as the baseline and finds the difference: 20 − 5 = 15 cases per 1,000.",
@@ -417,7 +417,7 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A patient with a viral infection asks for antibiotics. Explain why antibiotics will not treat the virus and how unnecessary antibiotic use can lead to a resistant bacterial population. Make clear what is becoming resistant.",
+        "A patient with a viral infection asks for antibiotics. Explain why antibiotics will not treat the virus. Say how unnecessary use can lead to resistant bacteria. Make clear what is becoming resistant.",
       modelAnswer:
         "Antibiotics target bacterial structures or processes, such as the cell wall, bacterial ribosomes or bacterial DNA replication. A virus is not a cell and does not have those targets; it replicates using the host cell's machinery, so the antibiotic cannot stop it. If the patient takes an antibiotic unnecessarily, bacteria in the body are exposed to it. Some bacteria may already carry alleles that make them survive the antibiotic; those bacteria survive and reproduce while susceptible ones die, so the resistant population becomes more common. The bacteria become resistant, not the patient's body. The patient can carry and transmit those resistant bacteria, which is why antibiotics should be used only when a bacterial infection is likely.",
       marking: [
@@ -431,7 +431,7 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Name two groups of pathogen and, for one named bacterial disease, explain how a non-specific defence and a specific immune response each help. Make clear which defence is non-specific and which is specific.",
+        "Name two groups of pathogen. For one bacterial disease, explain a non-specific and a specific defence. Make clear which defence is non-specific and which is specific.",
       modelAnswer:
         "Pathogens include bacteria, viruses, fungi and protoctists. For a bacterial infection such as tuberculosis, the skin and mucous membranes are non-specific barriers that stop many pathogens entering. If bacteria reach the lungs, phagocytes can engulf them without recognising one particular antigen, which is also non-specific. The specific response begins when a B lymphocyte with a matching receptor binds a bacterial antigen, divides into plasma cells and secretes antibodies that fit that antigen. Antibodies may neutralise toxins or mark the bacteria for phagocytosis. Memory cells remain, so a later exposure to the same bacterium produces a faster secondary response.",
       marking: [
@@ -445,7 +445,7 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "Explain how a vaccine produces immunity without causing the disease, and why a booster dose can raise protection. Include antigens, plasma cells, antibodies and memory cells.",
+        "Explain how a vaccine gives immunity without causing the disease. Say why a booster can raise protection. Include antigens, plasma cells, antibodies and memory cells.",
       modelAnswer:
         "A vaccine contains an antigen from the pathogen, or instructions for making it, in a form that cannot cause the full disease. The antigen is recognised by a B lymphocyte with a matching receptor. That cell divides and differentiates into plasma cells, which secrete antibodies specific to the antigen, and some lymphocytes become memory cells. If the real pathogen later enters the body, the memory cells respond quickly and produce a larger antibody response, so the pathogen is cleared before it causes serious illness. A booster dose exposes the immune system to the antigen again, increasing the number of memory cells and the antibody response, which can raise or prolong protection. The vaccine does not give the disease because the antigen is harmless or the pathogen is inactivated; immunity takes time to develop.",
       marking: [
@@ -461,7 +461,7 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A new variant of a virus has several changed surface antigens. People who were vaccinated against the original variant are only partly protected. Explain why the existing antibodies may bind less well, why memory cells can still help, and why a vaccine may need to be updated.",
+        "A new variant of a virus has several changed surface antigens. People who were vaccinated against the original variant are only partly protected. Explain why existing antibodies may bind less well. Say why memory cells still help. Say why a new vaccine may be needed.",
       whyItTransfers:
         "The lesson teaches antibody specificity and memory through a first infection and a vaccine. A changed variant applies the same shape-and-memory logic to a pathogen that is partly unfamiliar, so the learner must explain reduced binding without claiming that the immune system has forgotten everything.",
       answer:

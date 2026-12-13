@@ -339,7 +339,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why one eighth is smaller than one quarter, even though eight is larger than four.",
+        "Explain why one eighth is smaller than one quarter. Say why eight being larger than four does not decide it.",
       modelAnswer:
         "The bottom number says how many equal pieces the whole was cut into, so it describes the size of each piece rather than how many you have. Cutting the same whole into eight pieces instead of four makes every piece half as large, so one eighth is half of one quarter.",
       marking: [
@@ -433,7 +433,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "Two classes of the same size sit the same test. Three fifths of Class A pass and five eighths of Class B pass. Which class had the larger share pass? Decide without turning either fraction into a percentage, and say how you know.",
+        "Two classes of the same size sit the same test. Three fifths of Class A pass and five eighths of Class B pass. Which class had the larger share pass? Decide without using a percentage. Say how you know.",
       whyItTransfers:
         "The comparison is the same one the worked example made, but the familiar bar model is gone and the quantities are described as shares of a group rather than parts of a shape. The learner has to choose the method rather than follow a diagram.",
       answer:

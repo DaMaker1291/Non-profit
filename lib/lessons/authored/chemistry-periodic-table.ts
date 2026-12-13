@@ -286,7 +286,7 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Lithium and caesium are both in group 1. Predict which reacts more vigorously with water, and explain the trend using electron configuration, distance from the nucleus and shielding. Do not simply say that caesium is lower in the group.",
+        "Lithium and caesium are both in group 1. Predict which reacts more vigorously with water. Explain the trend using electron configuration, distance and shielding. Do not simply say that caesium is lower in the group.",
       modelAnswer:
         "Caesium reacts more vigorously. Both atoms have one outer electron, so both react in the same way, but caesium's outer electron is in the sixth shell while lithium's is in the second. Caesium's outer electron is therefore much further from the nucleus and is shielded by more inner shells. The attraction between the nucleus and that electron is weaker, so less energy is needed to remove it. Caesium loses its outer electron more easily than lithium, so it reacts more vigorously. The trend is caused by distance and shielding, not by position on the page.",
       marking: [
@@ -312,7 +312,7 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "An element has the electron configuration 2,8,7. State its group and its period, and explain how each is read from the configuration.",
+        "An element has the electron configuration 2,8,7. State its group and period. Explain how the configuration shows each.",
       modelAnswer:
         "The element is in group 7 and period 3. The group is read from the outer-shell electron count: the third shell contains 7 electrons, so the element is in group 7. The period is read from the number of occupied shells: the configuration uses three shells (2, 8 and 7), so the element is in period 3. The element is chlorine.",
       marking: [
@@ -340,7 +340,7 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "Argon has a greater relative atomic mass than potassium, yet it is placed before potassium in the periodic table. Explain why this does not break the table's ordering, and predict one property of astatine from its position below iodine in group 7.",
+        "Argon has a greater relative atomic mass than potassium, yet it is placed before potassium in the periodic table. Explain why this does not break the table's order. Predict one property of astatine, below iodine in group 7.",
       whyItTransfers:
         "The first part asks the learner to defend the ordering principle against a counter-example that looks like a failure, and the second asks for a prediction about an element the lesson never mentions. Neither can be answered by recalling a fact about sodium or chlorine.",
       answer:

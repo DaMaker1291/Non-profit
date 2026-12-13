@@ -228,7 +228,7 @@ export const MATHS_ROUNDING: AuthoredLesson = {
     },
     {
       id: "p3",
-      prompt: "Estimate 397 multiplied by 21, and say whether 8,337 is a plausible answer.",
+      prompt: "Estimate 397 × 21. Say whether 8,337 is plausible.",
       hint: "Round both numbers to the nearest hundred and ten before multiplying.",
       answer: "About 8,000, so 8,337 is plausible but the estimate cannot confirm it",
       feedback: {
@@ -281,7 +281,7 @@ export const MATHS_ROUNDING: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A pupil rounds 2.49 to 2.5 and then multiplies by 4, getting 10. The exact product is 9.96. Explain why the rounded calculation is larger, and state whether the estimate is still useful.",
+        "A pupil rounds 2.49 to 2.5 and then multiplies by 4, getting 10. The exact product is 9.96. Explain why the rounded calculation is larger. State whether the estimate is still useful.",
       modelAnswer:
         "2.49 was rounded up to 2.5, so the rounded factor is larger than the exact factor. Multiplying by 4 keeps that increase, giving 10 instead of 9.96. The difference is 0.04, which is small, so the estimate is useful for checking the size of the answer, but it must not be reported as the exact product. Rounding changes the value of the later calculation, not only the look of the number.",
       marking: [
@@ -296,7 +296,7 @@ export const MATHS_ROUNDING: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A charity reports that 12,847 people attended an event, and a newspaper prints 'about 13,000'. A second paper prints 'about 12,800'. Both are rounded from the same count. Explain what accuracy each paper chose, and which is more useful to a reader deciding whether the event filled a 13,000-seat stadium.",
+        "A charity reports that 12,847 people attended an event, and a newspaper prints 'about 13,000'. A second paper prints 'about 12,800'. Both are rounded from the same count. Explain what accuracy each paper chose. Say which is more useful for a reader checking a 13,000-seat stadium.",
       whyItTransfers:
         "The learner has to choose an accuracy for a purpose rather than for a number, and to justify one rounding as more useful than another. That judgement is the skill, and it is not visible in a rounding exercise.",
       answer:

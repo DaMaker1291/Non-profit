@@ -270,7 +270,7 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A learner balances methane burning as CH₄ + O₂ → CO₂ + H₂O₂. Explain why this is not a correct balanced equation, even though the hydrogen and oxygen counts now match.",
+        "A learner balances methane burning as CH₄ + O₂ → CO₂ + H₂O₂. Explain why this equation is still wrong, though the atom counts match.",
       modelAnswer:
         "Changing the subscript in water turns it into hydrogen peroxide, which is a different substance. Balancing must not change which chemicals are present, so the formula has to stay H₂O and the coefficient in front of it must be increased to two instead. The corrected equation is CH₄ + 2O₂ → CO₂ + 2H₂O.",
       marking: [
@@ -304,7 +304,7 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "In a poorly ventilated room a heater burns methane with a limited supply of air, producing carbon monoxide and water rather than carbon dioxide and water. Write a balanced equation for the incomplete combustion of methane to carbon monoxide, and explain why the same fuel can give two different products.",
+        "In a poorly ventilated room a heater burns methane with a limited supply of air, producing carbon monoxide and water rather than carbon dioxide and water. Write the balanced equation for methane burning to carbon monoxide. Explain why one fuel can give two products.",
       whyItTransfers:
         "The learner must construct an equation for a reaction not shown in the lesson, and explain a change of product in terms of a changed reactant amount. It is the same conservation reasoning applied to an unfamiliar case, which is exactly what combustion safety requires.",
       answer:

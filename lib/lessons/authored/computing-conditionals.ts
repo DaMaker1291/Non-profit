@@ -237,7 +237,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Trace this program for n = 7 and state the output:\nn = 7\nif n > 10:\n    print(\"large\")\nelif n > 5:\n    print(\"medium\")\nelse:\n    print(\"small\")",
+        "Trace this program for n = 7 and state the output.\nProgram:\nn = 7\nif n > 10:\n    print(\"large\")\nelif n > 5:\n    print(\"medium\")\nelse:\n    print(\"small\")",
       hint:
         "Evaluate n > 10 first. If it is false, evaluate n > 5 before deciding on the else.",
       answer:
@@ -286,7 +286,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       id: "a1",
       kind: "code",
       prompt:
-        "Repair this program: the calls with 90 and 50 print the wrong labels. Include each boundary in its correct branch.",
+        "Repair this program. Calls with 90 and 50 print the wrong labels. Include each boundary in its correct branch.",
       modelAnswer:
         "def label(score):\n    if score >= 90:\n        return \"excellent\"\n    elif score >= 50:\n        return \"pass\"\n    else:\n        return \"retry\"\n\nprint(label(90))\nprint(label(50))\nprint(label(49))",
       marking: [
@@ -320,7 +320,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Explain why replacing the elif in an if/elif/else chain with a second if can change the program's output, even when the conditions themselves are unchanged.",
+        "Explain why replacing elif with a second if can change the output. Assume the conditions are unchanged.",
       modelAnswer:
         "An elif is tested only when every earlier condition was false, and it is skipped once a branch has run. A second if is a new decision, so it is tested even if the first branch already ran. If a value satisfies both conditions, the chain prints one label while the two independent ifs print two. The conditions are the same, but the control flow is different.",
       marking: [
@@ -334,7 +334,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       id: "a4",
       kind: "short-answer",
       prompt:
-        "For temperature = 35 this program prints both 'warm' and 'hot': if temperature >= 20 prints warm, then a separate if temperature >= 30 prints hot. Explain why both branches run and repair the chain so only 'hot' is printed.",
+        "For temperature = 35 this program prints both 'warm' and 'hot': if temperature >= 20 prints warm, then a separate if temperature >= 30 prints hot. Explain why both branches run. Repair the chain so only 'hot' is printed.",
       modelAnswer:
         "The two if statements are independent decisions. Both conditions are true at 35, so both bodies run in order. An elif is tested only when the earlier condition was false, so order the most specific case first: if temperature >= 30 print hot; elif temperature >= 20 print warm; else print cool. Then 35 matches the first branch and the rest are skipped.",
       marking: [

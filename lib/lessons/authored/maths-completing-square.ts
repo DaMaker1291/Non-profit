@@ -280,7 +280,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
   guidedPractice: [
     {
       id: "p1",
-      prompt: "Write x² + 10x + 7 in completed-square form and state the minimum value.",
+      prompt: "Write x² + 10x + 7 in completed-square form. State the minimum value.",
       hint:
         "Half of 10 is 5, so start with (x + 5)². Square the 5, then add and subtract it before combining the constants.",
       answer: "(x + 5)² − 18; the minimum is −18 at x = −5.",
@@ -293,7 +293,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
     },
     {
       id: "p2",
-      prompt: "Write x² − 4x + 1 in completed-square form and state its turning point.",
+      prompt: "Write x² − 4x + 1 in completed-square form. State its turning point.",
       hint:
         "Half of −4 is −2, so the bracket uses a minus sign. Square −2 to get 4, then add and subtract 4.",
       answer: "(x − 2)² − 3; the turning point is (2, −3), a minimum.",
@@ -352,7 +352,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why adding 9 and then subtracting 9 preserves the value of x² + 6x + 5, and explain why (x + 3)² is not equal to x² + 9. Use one substitution to support each point.",
+        "Adding 9 then subtracting 9 adds zero. Explain why x² + 6x + 5 is unchanged. Say why (x + 3)² is not x² + 9. Use one substitution to support each point.",
       modelAnswer:
         "Adding 9 and subtracting 9 is adding zero, so the expression has the same value for every x: x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4. At x = 0 both the original and the completed form give 5. But (x + 3)² means (x + 3)(x + 3), which expands to x² + 3x + 3x + 9 = x² + 6x + 9, not x² + 9. At x = 1 the correct bracket gives 16 while x² + 9 gives 10, so the missing cross terms are not optional.",
       marking: [
@@ -366,7 +366,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "The graph of y = (x + 3)² − 4 has a turning point. State its coordinates and the equation of its axis of symmetry, and explain how the completed-square form shows that −4 is the minimum value.",
+        "The graph of y = (x + 3)² − 4 has a turning point. State its coordinates and its axis of symmetry. Explain how the completed-square form shows −4 is the minimum.",
       modelAnswer:
         "The turning point is (−3, −4) and the axis of symmetry is x = −3. A square is never negative, so (x + 3)² ≥ 0 for every x. Adding −4 gives y ≥ −4, and the value −4 is reached when x + 3 = 0, at x = −3. That is why −4 is the minimum rather than merely a point on the curve.",
       marking: [
@@ -381,7 +381,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A theatre models its monthly profit, in hundreds of pounds, as P = 80x − 2x² − 600, where x is the ticket price in pounds. Complete the square to find the ticket price that maximises profit and the maximum profit. Explain why the coefficient −2 must be factored out first.",
+        "A theatre models its monthly profit, in hundreds of pounds, as P = 80x − 2x² − 600, where x is the ticket price in pounds. Complete the square to find the price that maximises profit. State the maximum profit. Explain why −2 must be factored out first.",
       whyItTransfers:
         "The quadratic has a leading coefficient of −2 and describes a maximum rather than a minimum, so the learner must factor before completing the square and interpret the negative bracket correctly. The context also requires the answer to be stated in pounds and as a price, not only as an algebraic point.",
       answer:

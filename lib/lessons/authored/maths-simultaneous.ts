@@ -340,7 +340,7 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner solving 2x + 3y = 12 and 4x + 3y = 18 adds the equations and gets 6x + 6y = 30. Explain why adding did not help, state which operation would eliminate y, and solve the pair.",
+        "A learner solving 2x + 3y = 12 and 4x + 3y = 18 adds the equations and gets 6x + 6y = 30. Explain why adding did not help. State which operation would eliminate y. Solve the pair.",
       modelAnswer:
         "Adding did not eliminate y because both equations have +3y, so the y terms add to +6y rather than cancelling. Subtracting the first equation from the second eliminates y because 3y − 3y = 0. That gives 2x = 6, so x = 3. Substituting into 2x + 3y = 12 gives 6 + 3y = 12, so y = 2. The solution is x = 3, y = 2, and it satisfies both equations. Adding is only the right operation when the coefficients of the chosen unknown are opposite.",
       marking: [
@@ -364,7 +364,7 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "The graphs of y = x + 2 and y = 2x − 1 intersect at the point (3, 5). Explain what the intersection represents, verify that (3, 5) satisfies both equations, and explain why two straight lines that are not parallel have exactly one intersection.",
+        "The graphs of y = x + 2 and y = 2x − 1 intersect at the point (3, 5). Explain what the intersection represents. Check that (3, 5) satisfies both equations. Explain why two non-parallel lines have exactly one intersection.",
       modelAnswer:
         "The intersection is the pair of values that satisfies both equations at once: x = 3 and y = 5 solve the simultaneous pair. Checking: 3 + 2 = 5 in the first equation, and 2 × 3 − 1 = 5 in the second. The lines have different gradients, 1 and 2, so they are not parallel and must cross exactly once; after that crossing their separation grows and they never meet again.",
       marking: [

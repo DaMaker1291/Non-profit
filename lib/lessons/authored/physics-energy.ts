@@ -289,7 +289,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A ball is thrown upwards and then falls back to the thrower's hand. Describe the energy transfers during the whole motion, including what happens when air resistance is not ignored. Explain why the ball's speed when it returns is lower than its speed when it was thrown.",
+        "A ball is thrown upwards and then falls back to the thrower's hand. Describe the energy transfers during the whole motion.\nSay what changes when air resistance is not ignored. Explain why the ball returns slower than it was thrown.",
       modelAnswer:
         "As the ball rises, its kinetic store empties and its gravitational potential store fills; at the highest point the kinetic energy is zero and the gravitational potential energy is greatest. As it falls, the transfer reverses. Air resistance transfers energy from the kinetic store to the thermal store of the air and ball throughout the motion, so the total mechanical energy decreases. The ball returns with less kinetic energy, and therefore less speed, than it had when thrown; the missing mechanical energy is in the thermal store of the surroundings, not destroyed.",
       marking: [
@@ -329,7 +329,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "A book is lifted onto a shelf and then left there. Explain whether it has energy while it is stationary, and name the store.",
+        "A book is lifted onto a shelf and then left there. Explain whether it has energy while stationary.\nName the store.",
       modelAnswer:
         "Yes. It has gravitational potential energy because of its height above the reference level, even though its kinetic energy is zero.",
       marking: [
@@ -343,7 +343,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A hydroelectric reservoir stores water behind a dam. Water flows down through a turbine and then out into a river. Trace the energy stores and transfers from the water in the reservoir to the electrical output, and explain why the height of the reservoir and the mass of water matter.",
+        "A hydroelectric reservoir stores water behind a dam. Water flows down through a turbine and then out into a river. Trace the energy from the reservoir water to the electrical output.\nExplain why the reservoir height and the water mass matter.",
       whyItTransfers:
         "The lesson used a falling ball and a cyclist on a hill. Here the same gravitational store is connected to a turbine and a generator, so the learner must follow a longer chain of transfers and distinguish the energy that becomes electrical from the energy dissipated to the surroundings.",
       answer:

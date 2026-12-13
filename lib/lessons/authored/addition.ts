@@ -215,7 +215,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
     },
     {
       id: "p2",
-      prompt: "Estimate 397 plus 205, then say whether an answer of 6,020 is plausible.",
+      prompt: "Estimate 397 plus 205. Say whether 6,020 is plausible.",
       hint: "Round both numbers to the nearest hundred before deciding.",
       answer: "About 600, so 6,020 is ten times too large",
       feedback: {
@@ -251,7 +251,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner works out 47 plus 25 and writes 612 as the answer. Explain what they have done and what the correct answer is, in a way that shows why the carry exists.",
+        "A learner works out 47 plus 25 and writes 612 as the answer. Explain what they did and the correct answer. Say why the carry exists.",
       modelAnswer:
         "They added each column and wrote the whole total in the column, so twelve ones were written as 12 in a column that can hold only one digit. Twelve ones is one ten and two ones, so the two stays in the ones column and the ten is exchanged into the tens column, where it is added to 4 and 2 to give 7 tens. The answer is 72, and the carry is the record of that exchange.",
       marking: [
@@ -277,7 +277,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A learner says 397 plus 205 is 5,092. Use an estimate to explain why that answer is impossible, then give the correct total.",
+        "A learner says 397 plus 205 is 5,092. Use an estimate to show why 5,092 is impossible. Then give the correct total.",
       modelAnswer:
         "397 is about 400 and 205 is about 200, so the total is about 600. 5,092 is more than eight times that estimate and cannot come from adding two numbers of these sizes. The correct total is 602.",
       marking: [
@@ -292,7 +292,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A club's three collections hold 198, 205 and 197 badges. Work out the total in a way you could do without writing a column sum, and explain the adjustment you made.",
+        "A club's three collections hold 198, 205 and 197 badges. Work out the total without writing a column sum. Explain the adjustment you made.",
       whyItTransfers:
         "The numbers are chosen so that three amounts sit either side of a round number, and the learner has to decide on a method before computing. Recognising when not to use the written method is the skill being tested.",
       answer:

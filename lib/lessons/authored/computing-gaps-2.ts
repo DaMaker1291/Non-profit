@@ -262,7 +262,7 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
       id: "a3",
       kind: "short-answer",
       prompt:
-        "A school's pupil records are exposed after a staff member uses the same password on a breached gaming site. The attacker logs in with that password and reaches the records. Label the threat, the vulnerability and one defence that would have interrupted the attack. Then name one residual risk that remains even after that defence.",
+        "A school's pupil records are exposed after a staff member uses the same password on a breached gaming site. The attacker logs in with that password and reaches the records. Label the threat and the vulnerability. Name one defence that would have interrupted the attack. Then name one residual risk that remains even after that defence.",
       modelAnswer:
         "The threat is the attacker or the credential-stuffing campaign. The vulnerability is password reuse combined with an account that has access to pupil records. A defence is a unique password plus multi-factor authentication: the stolen password alone would not grant access. Residual risk remains because MFA can be phished or a session can be stolen, and the account may still have more access than the task requires. Least privilege and monitoring reduce that remainder but do not remove it.",
       marking: [
@@ -275,7 +275,7 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
       id: "a4",
       kind: "short-answer",
       prompt:
-        "A small charity can afford one major security change this year. Its laptop holds donor records, its staff reuse passwords, and its accounting software has a known unpatched vulnerability. Choose one change, justify it by the risk it reduces, and state one risk that remains after the change.",
+        "A small charity can afford one major security change this year. Its laptop holds donor records, its staff reuse passwords, and its accounting software has a known unpatched vulnerability. Choose one change. Justify it by the risk it reduces. State one risk that remains after the change.",
       modelAnswer:
         "Patch the accounting software first if the known vulnerability is remotely exploitable and the software is exposed; a known hole is cheaper for an attacker to use than guessing a password. If the software is offline, a password manager plus MFA may reduce the more likely account-takeover route. In either case, residual risk remains: patching does not stop phishing or a stolen laptop, and MFA does not repair the unpatched software. The choice should name the attacker route and the remaining exposure, not simply list controls.",
       marking: [
@@ -288,7 +288,7 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
       id: "a5",
       kind: "code",
       prompt:
-        "Complete redact_password(record) so it returns a copy of a dictionary with any password value replaced by \"[redacted]\". Do not mutate the caller's dictionary. Print the redacted record for {\"user\": \"ada\", \"password\": \"secret\"}.",
+        "Complete redact_password(record). It returns a copy of a dictionary with any password value replaced by \"[redacted]\". Do not mutate the caller's dictionary. Print the redacted record for {\"user\": \"ada\", \"password\": \"secret\"}.",
       modelAnswer:
         "Copy the dictionary first, then replace the password field in the copy and return it. Printing the result gives {'user': 'ada', 'password': '[redacted]'}. The original record still contains the password, which is the point of logging a redacted copy rather than the live object.",
       marking: [
@@ -605,7 +605,7 @@ export const COMPUTING_DATABASES = defineGapLesson({
       id: "a3",
       kind: "short-answer",
       prompt:
-        "Write one SQL query on a students table with columns id, name, year_group, art_grade and tutor_group. Return the name and tutor group of every Year 9 pupil whose art grade is below 60, sorted by name A–Z. The query must filter, project and sort, and must not select every column.",
+        "The students table has columns id, name, year_group, art_grade and tutor_group. Write one SQL query on it. Return the name and tutor group of every Year 9 pupil. Include only those whose art grade is below 60. Sort by name A–Z. The query must filter, project and sort, and must not select every column.",
       modelAnswer:
         "SELECT name, tutor_group FROM students WHERE year_group = 9 AND art_grade < 60 ORDER BY name ASC;",
       marking: [
@@ -618,7 +618,7 @@ export const COMPUTING_DATABASES = defineGapLesson({
       id: "a4",
       kind: "short-answer",
       prompt:
-        "An enrolments table stores student_id and course_id. Explain why student_id is a foreign key, which table it references, and what constraint the database can enforce about it.",
+        "An enrolments table stores student_id and course_id. Explain why student_id is a foreign key. Say which table it references. Say what constraint the database can enforce about it.",
       modelAnswer:
         "student_id is a foreign key because it stores the primary key of a row in the students table. It references students.id. The database can enforce referential integrity: an enrolment cannot contain a student_id that does not exist in students, so the enrolment always points to a real pupil. If the relationship is optional it may be null; if it is required it must be present and valid.",
       marking: [
@@ -644,7 +644,7 @@ export const COMPUTING_DATABASES = defineGapLesson({
       id: "a6",
       kind: "code",
       prompt:
-        "Complete student_query(student_id) so it returns a parameterised SQL query and its parameter tuple, rather than pasting the id into the SQL string. Print the query and the parameters for id 7.",
+        "Complete student_query(student_id). It returns a parameterised SQL query and its parameter tuple. Do not paste the id into the SQL string. Print the query and the parameters for id 7.",
       modelAnswer:
         "Return the SQL string with a placeholder and a tuple containing the id: (\"SELECT name FROM students WHERE id = ?\", (7,)). The database parses the query first and treats the tuple value as data, so the id cannot change the query structure.",
       marking: [
@@ -665,7 +665,7 @@ export const COMPUTING_DATABASES = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A national dataset has 40 million exam records. A report filters by subject and year, then groups by school. Explain which index you would add first, why the order of columns in a composite index matters, and what write cost the school data pipeline accepts.",
+        "A national dataset has 40 million exam records. A report filters by subject and year, then groups by school. Explain which index you would add first. Say why column order matters in a composite index. Say what write cost the pipeline accepts.",
       whyItTransfers:
         "The lesson's queries are small enough to check by eye. The national report adds scale and a composite filter, so the learner must apply selectivity and index order rather than repeat a single-column example.",
       answer:
@@ -961,7 +961,7 @@ export const COMPUTING_NETWORKS = defineGapLesson({
       id: "a3",
       kind: "short-answer",
       prompt:
-        "A pupil opens https://school.example/lessons in a browser. Put these steps in the correct order: HTTP GET for /lessons, DNS resolution of school.example, TCP connection and TLS handshake, the server returns 200 with HTML, the browser renders the page. State which step fails if the name cannot be resolved.",
+        "A pupil opens https://school.example/lessons in a browser. Put these steps in the correct order. The steps are: HTTP GET for /lessons, DNS resolution of school.example, TCP connection and TLS handshake, the server returns 200 with HTML, the browser renders the page. State which step fails if the name cannot be resolved.",
       modelAnswer:
         "Order: DNS resolution, then TCP connection and TLS handshake, then HTTP GET for /lessons, then the server returns 200 with HTML, then the browser renders. If DNS cannot resolve the name, the browser never learns the IP address and cannot open the connection, so the failure occurs before the HTTP request. A 404, by contrast, means the connection and request succeeded but the server has no resource at that path.",
       marking: [
@@ -974,7 +974,7 @@ export const COMPUTING_NETWORKS = defineGapLesson({
       id: "a4",
       kind: "short-answer",
       prompt:
-        "A school has a 1 Gbit/s connection, but a video call stutters while a large file download is fast. Name the measurement you would take first, explain which property is likely responsible, and say why adding bandwidth may not fix it.",
+        "A school has a 1 Gbit/s connection, but a video call stutters while a large file download is fast. Name the measurement you would take first. Say which property is likely responsible. Say why adding bandwidth may not fix it.",
       modelAnswer:
         "Measure round-trip latency, jitter and packet loss rather than throughput alone. A fast large download shows that bandwidth is adequate; a call depends on short, stable round trips, so high or variable latency (jitter) or loss can make it stutter. Adding bandwidth does not reduce distance, queueing delay or jitter, so it may leave the call unchanged. A closer relay, traffic prioritisation or loss recovery addresses the actual symptom.",
       marking: [
@@ -987,7 +987,7 @@ export const COMPUTING_NETWORKS = defineGapLesson({
       id: "a5",
       kind: "code",
       prompt:
-        "Complete sequence_gap(packets) so it returns the first missing sequence number from a list of (sequence, payload) pairs. Print the gap for [(0, \"A\"), (1, \"B\"), (3, \"D\")].",
+        "Complete sequence_gap(packets). It returns the first missing sequence number from a list of (sequence, payload) pairs. Print the gap for [(0, \"A\"), (1, \"B\"), (3, \"D\")].",
       modelAnswer:
         "Collect the sequence numbers in a set, then count upward from 0 until a number is absent. For the stated packets the set is {0, 1, 3}, so the first missing number is 2. TCP would use that gap to request the missing packet rather than silently joining the payloads.",
       marking: [
@@ -1008,7 +1008,7 @@ export const COMPUTING_NETWORKS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A rural clinic loses connectivity during a storm. It needs to send a 20 MB patient record and make an urgent voice call. Explain how packet loss, latency and bandwidth affect each task differently, and propose one network design change that helps the call without assuming more bandwidth.",
+        "A rural clinic loses connectivity during a storm. It needs to send a 20 MB patient record and make an urgent voice call. Explain how packet loss, latency and bandwidth affect each task. Show how the effects differ. Propose one network design change that helps the call. Do not assume more bandwidth.",
       whyItTransfers:
         "The lesson separates the layers on a healthy network. The clinic adds loss and a life-critical priority, so the learner must choose a fix for the actual symptom and state the trade-off rather than repeat a definition.",
       answer:

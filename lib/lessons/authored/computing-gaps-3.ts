@@ -290,7 +290,7 @@ export const COMPUTING_RECURSION = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A parser reads nested brackets such as “(a + (b × c))”. Explain why recursion fits the structure, what the base case is, and one input that would make the recursion unsafe without a depth limit.",
+        "A parser reads nested brackets such as “(a + (b × c))”. Explain why recursion fits the structure. State the base case. Give one input that could exhaust the stack without a depth limit.",
       whyItTransfers:
         "The lesson uses factorial and a directory tree. A parser adds grammar and adversarial input, so the learner must identify the nested substructure and a depth guard rather than repeat a numeric example.",
       answer:
@@ -606,7 +606,7 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
       id: "a4",
       kind: "short-answer",
       prompt:
-        "A bar chart of average salaries starts its vertical axis at £20,000. Two bars are labelled £24,000 and £28,000. Explain what the chart exaggerates, calculate the true percentage difference between the salaries, and say how the chart could mislead a reader.",
+        "A bar chart of average salaries starts its vertical axis at £20,000. Two bars are labelled £24,000 and £28,000. Explain what the chart exaggerates. Calculate the true percentage difference between the salaries. Say how the chart could mislead a reader.",
       modelAnswer:
         "The bars are drawn 4,000 and 8,000 units tall above the baseline, so the second looks twice as tall as the first. The true difference is 28,000 − 24,000 = 4,000, which is 4,000 ÷ 24,000 × 100 = 16.7% of the lower salary, not 100%. A reader compares the bar lengths rather than the printed values, so a 16.7% difference looks like a doubling; starting the axis at zero would show the true proportion.",
       marking: [
@@ -619,7 +619,7 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
       id: "a5",
       kind: "short-answer",
       prompt:
-        "For the data set 3, 5, 8, 10, 40, identify the outlier. Choose the mean or the median as the better summary of a typical value and justify the choice using the effect of the outlier.",
+        "For the data set 3, 5, 8, 10, 40, identify the outlier. Choose the mean or the median. Say which summarises a typical value better. Justify the choice using the effect of the outlier.",
       modelAnswer:
         "The value 40 is an outlier: it is far above the other four values. The mean is (3 + 5 + 8 + 10 + 40) ÷ 5 = 66 ÷ 5 = 13.2, which is larger than four of the five values because the outlier pulls it up. The median is the middle value, 8, which is not pulled by the extreme value. The median is therefore the better summary of a typical value here, although the outlier should be investigated rather than deleted; the mean is still useful when the total matters.",
       marking: [
@@ -634,7 +634,7 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A school reports that the average score in a revision app is 78% and concludes the app is effective. The data comes from pupils who chose to use the app and completed at least ten sessions. Explain two reasons the conclusion is unsafe and one additional measurement that would strengthen it.",
+        "A school reports that the average score in a revision app is 78% and concludes the app is effective. The data comes from pupils who chose to use the app and completed at least ten sessions. Explain two reasons the conclusion is unsafe. Name one measurement that would strengthen it.",
       whyItTransfers:
         "The lesson computes summaries on clean lists. The school claim adds self-selection and a causal conclusion, so the learner must question who is in the data and what comparison is missing rather than only recompute the mean.",
       answer:
@@ -929,7 +929,7 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
       id: "a3",
       kind: "short-answer",
       prompt:
-        "A pupil submits a sign-up form. Put these events in order and name where the client-server boundary is crossed: browser sends POST /api/signup, client checks the email format, server validates and inserts the row, server returns 201 Created, browser updates the DOM to show confirmation.",
+        "A pupil submits a sign-up form. Put these events in order. Name where the client-server boundary is crossed. The events are: browser sends POST /api/signup, client checks the email format, server validates and inserts the row, server returns 201 Created, browser updates the DOM to show confirmation.",
       modelAnswer:
         "The client checks the email format first for fast feedback, then the browser sends POST /api/signup with the body. The boundary is crossed when that request leaves the browser and reaches the server. The server validates again, inserts the row and returns 201 Created; the browser receives the response and updates the DOM. The client check is not the authority because the request can be edited or sent without the page.",
       marking: [
@@ -955,7 +955,7 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
       id: "a5",
       kind: "code",
       prompt:
-        "Complete escape_html(text) so it encodes &, < and > before text is inserted into a page. Print the escaped form of <b>Ada & Ben</b>.",
+        "Complete escape_html(text). It encodes &, < and > before text is inserted into a page. Print the escaped form of <b>Ada & Ben</b>.",
       modelAnswer:
         "Replace & with &amp; first, then < with &lt; and > with &gt;. The order matters: replacing < first and then replacing & would double-encode the ampersand in &lt;. The result is &lt;b&gt;Ada &amp; Ben&lt;/b&gt;.",
       marking: [
@@ -976,7 +976,7 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A school builds a results page that fetches marks from an API and renders them in the browser. A pupil changes the JavaScript to show 100% and screenshots it. Explain why the school's database is unaffected, why the screenshot is not evidence of a changed mark, and what the server must check when a teacher edits a mark.",
+        "A school builds a results page that fetches marks from an API and renders them in the browser. A pupil changes the JavaScript to show 100% and screenshots it. Explain why the school's database is unaffected. Say why the screenshot is not evidence of a changed mark. Say what the server must check when a teacher edits a mark.",
       whyItTransfers:
         "The lesson separates structure, style and behaviour on a static page. The results page adds authority and evidence, so the learner must apply the client-server trust boundary to a claim about data rather than repeat an HTML definition.",
       answer:

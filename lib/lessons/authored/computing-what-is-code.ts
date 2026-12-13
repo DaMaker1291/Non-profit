@@ -246,7 +246,7 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Trace this program and state its output:\n\ntotal = 1\nfor n in range(1, 4):\n    total = total + n\nprint(total)",
+        "Trace this program and state its output.\n\nProgram:\ntotal = 1\nfor n in range(1, 4):\n    total = total + n\nprint(total)",
       hint: "Start from one, and add each of one, two and three in turn.",
       answer: "Seven: one plus one is two, plus two is four, plus three is seven.",
       feedback: {
@@ -295,7 +295,7 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "a2",
       kind: "short-answer",
       prompt:
-        "Explain why a program can run without any error message and still be wrong. Use an example from a loop in your answer.",
+        "Explain why a program with no error message can still be wrong. Use an example from a loop in your answer.",
       modelAnswer:
         "An error message only means the program could not run. A loop with the wrong upper bound still runs and still prints a number; the number is simply not the one intended. For example, range(1, 5) adds one to four and prints ten, which is a valid output of a wrong program.",
       marking: [
@@ -308,7 +308,7 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "a3",
       kind: "ordering",
       prompt:
-        "Put the steps of this total-finding algorithm in the order a program runs them. Use Up and Down; no dragging is required.",
+        "Put these steps in the order a program runs them. Use Up and Down; no dragging is required.",
       modelAnswer:
         "A total starts at zero. The loop visits each even number, adds that number to the total, and only after the loop finishes does the program print the total. Printing inside the loop would show every intermediate total instead of the final one.",
       marking: [
@@ -365,7 +365,7 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "a5",
       kind: "short-answer",
       prompt:
-        "This program should print the total of 2, 4, 6 and 8, which is 20, but it prints 12: total = 0; for n in range(2, 8, 2): total = total + n; print(total). Trace the running total after each pass, identify the line to change, give the repaired line, and state the new output.",
+        "This program should print the total of 2, 4, 6 and 8, which is 20, but it prints 12: total = 0; for n in range(2, 8, 2): total = total + n; print(total). Trace the running total after each pass. Name the line to change and give its repair. State the new output.",
       modelAnswer:
         "range(2, 8, 2) produces 2, 4 and 6, so the running total is 2, then 6, then 12. The upper bound excludes 8. Change the loop line to for n in range(2, 10, 2): total = total + n. The passes are then 2, 4, 6 and 8, giving 20.",
       marking: [
@@ -381,7 +381,7 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A vending machine program is meant to refuse a purchase when the credit is less than the price. It currently allows a purchase when the credit exactly equals the price minus one penny. Describe how you would find the fault using a trace, and what kind of test would have caught it before release.",
+        "A vending machine program is meant to refuse a purchase when the credit is less than the price. It currently allows a purchase when the credit exactly equals the price minus one penny. Describe how you would find the fault using a trace. Name the test that would have caught it before release.",
       whyItTransfers:
         "The setting is a state machine rather than a counting loop, and the fault is a boundary comparison rather than a range bound. The method — trace the state, compare with intended behaviour, test the boundary — is the same one the lesson taught.",
       answer:

@@ -302,7 +302,7 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain why alternate angles are equal when a transversal crosses two parallel lines, and why co-interior angles add to 180°. Then explain why drawing a Z shape is not, by itself, a proof that two angles are equal.",
+        "Explain why alternate angles are equal between parallel lines. Explain why co-interior angles add to 180°. Then say why a Z shape alone is not a proof.",
       modelAnswer:
         "When the two lines are parallel, translating one crossing along the transversal onto the other leaves the corresponding angle unchanged, so corresponding angles are equal. At the second crossing, the alternate angle is vertically opposite that corresponding angle, so it has the same size. The co-interior angle is the angle next to the alternate angle on a straight line, so the two add to 180°. A Z shape is only a picture of the positions: if the lines are not parallel, the translation does not map one crossing onto the other, and the angles need not be equal. The reason must name the parallel lines and the angle relationship.",
       marking: [
@@ -344,7 +344,7 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A paving company uses regular hexagonal slabs. Three hexagons meet at each vertex. Show that the three interior angles fit exactly, and explain why three regular pentagons cannot meet in the same way. Use the interior angles, not a picture.",
+        "A paving company uses regular hexagonal slabs. Three hexagons meet at each vertex. Show that the three interior angles fit exactly. Explain why three regular pentagons cannot meet the same way. Use the interior angles, not a picture.",
       whyItTransfers:
         "The lesson finds angles inside one polygon. Here the learner must calculate an interior angle, combine several copies at a point, and use the result to decide whether a tiling is possible. The algebra is familiar; the question about fitting shapes together is not.",
       answer:

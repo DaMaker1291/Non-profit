@@ -224,7 +224,7 @@ export const BIOLOGY_ENZYMES: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Pepsin works in the stomach at about pH 2. Predict what happens to its activity if it is moved to pH 7, and explain your prediction.",
+        "Pepsin works in the stomach at about pH 2. Predict what happens to its activity if moved to pH 7. Explain your prediction.",
       hint:
         "pH changes the charges on the amino acids around the active site. What does that do to the shape and to the substrate's fit?",
       answer:
@@ -253,7 +253,7 @@ export const BIOLOGY_ENZYMES: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A biological washing powder contains a protease. Explain why washing at 60 °C may clean less well than washing at 40 °C, even though hotter water usually dissolves stains faster.",
+        "A biological washing powder contains a protease. Hotter water usually dissolves stains faster. Explain why 60 °C may still clean less well than 40 °C.",
       hint: "The protease is an enzyme with an optimum temperature. What happens above it?",
       answer:
         "Above the protease's optimum, its active sites denature, so it can no longer break down protein stains. The hotter water may help physically, but the enzyme contribution falls, and at 60 °C the enzyme may be permanently inactive.",
@@ -271,7 +271,7 @@ export const BIOLOGY_ENZYMES: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A rate-temperature graph for an enzyme rises from 15 units per minute at 10 °C to a peak of 60 units per minute at 37 °C, then falls to 4 units per minute at 55 °C. Explain the shape before and after the optimum, referring to collisions, active sites and denaturation.",
+        "A rate-temperature graph for an enzyme rises from 15 units per minute at 10 °C to a peak of 60 units per minute at 37 °C, then falls to 4 units per minute at 55 °C. Explain the shape before and after the optimum. Refer to collisions, active sites and denaturation.",
       modelAnswer:
         "The graph shows the highest rate, 60 units per minute, at the optimum near 37 °C, and an almost stopped reaction at 55 °C. As temperature rises towards the optimum, enzyme and substrate molecules gain kinetic energy and collide more often, so more enzyme-substrate complexes form and the rate increases. Above the optimum, the weak bonds holding the enzyme's folded shape break, so the active site loses its complementary shape. The substrate can no longer bind, fewer complexes form, and the rate falls to 4 units per minute. The enzyme is denatured, which is usually irreversible.",
       marking: [
@@ -312,7 +312,7 @@ export const BIOLOGY_ENZYMES: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Catalase breaks hydrogen peroxide into water and oxygen, but it does not break down urea. Explain why catalase can act on one substance and not the other, using the active site.",
+        "Catalase breaks hydrogen peroxide into water and oxygen, but it does not break down urea. Explain why catalase acts on one substance and not the other. Use the active site.",
       modelAnswer:
         "An enzyme is specific because its active site has a particular shape and pattern of charges. Hydrogen peroxide has a shape that allows it to bind to catalase's active site and form an enzyme-substrate complex, so the reaction can happen. Urea has a different shape and does not make the same contacts, so it cannot bind to catalase's active site and is not converted. The difference is not that catalase chooses one substance; it is that only one substrate fits the active site.",
       marking: [
@@ -326,7 +326,7 @@ export const BIOLOGY_ENZYMES: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "A graph of reaction rate against substrate concentration rises and then becomes flat. Explain why the plateau happens, and state one change that would raise the plateau.",
+        "A graph of reaction rate against substrate concentration rises and then becomes flat. Explain why the plateau happens. State one change that would raise it.",
       modelAnswer:
         "At low substrate concentration, many active sites are empty, so adding more substrate increases the number of enzyme-substrate complexes and the rate rises. At the plateau, every active site is occupied for as much of the time as possible, so adding more substrate cannot increase the rate; the enzyme concentration is now limiting. Adding more enzyme would provide more active sites and raise the plateau, provided other conditions such as temperature and pH stayed suitable.",
       marking: [

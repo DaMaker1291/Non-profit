@@ -337,7 +337,7 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "a2",
       kind: "constructed-response",
       prompt:
-        "A learner writes √2 + √8 = √10. Explain why this is wrong, give the correct simplified sum, and describe the test that would catch the error.",
+        "A learner writes √2 + √8 = √10. Explain why this is wrong. Give the correct simplified sum. Describe a test that would catch the error.",
       modelAnswer:
         "The learner has added the numbers under the roots, but the square root of a sum is not the sum of the square roots. Simplify √8 first: √8 = √(4 × 2) = 2√2. Then √2 + 2√2 = 3√2. The proposed √10 is about 3.162, while 3√2 is about 4.243, so the values are not equal. Squaring both sides, or checking decimals, catches the error: the square of √2 + √8 contains a cross term that √10 does not have.",
       marking: [
@@ -377,7 +377,7 @@ export const MATHS_SURDS: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A rectangle has sides of length √7 + 2 metres and √7 − 2 metres. Calculate its area exactly, show that the result is a whole number, and explain why the two side lengths cannot both be rational.",
+        "A rectangle has sides of length √7 + 2 metres and √7 − 2 metres. Calculate its area exactly. Show that the result is a whole number. Explain why both sides cannot be rational.",
       whyItTransfers:
         "The learner must multiply a pair of conjugate surds, recognise the difference of two squares, and interpret the exact result in a geometric context. The side lengths are irrational individually but their product is rational, which is a property of conjugates rather than a coincidence. The task also asks for a reason, not just a number.",
       answer:

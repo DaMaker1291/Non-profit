@@ -381,7 +381,7 @@ export const MATHS_ALGEBRA_EXPAND: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A rectangular frame has an outer length of x + 8 metres and an outer width of x + 3 metres. The frame is 2 metres thick on every side, so the inner rectangle has length x + 4 and width x − 1. Write expressions for the outer area and the inner area, subtract to get the area of the frame, and expand the result. Check the expression at x = 5.",
+        "A rectangular frame has an outer length of x + 8 metres and an outer width of x + 3 metres. The frame is 2 metres thick on every side, so the inner rectangle has length x + 4 and width x − 1. Write expressions for the outer and inner areas. Subtract them to get the frame's area. Expand the result. Check the expression at x = 5.",
       whyItTransfers:
         "The learner must build two products from a described physical object, subtract one area from another, and expand a difference of two bracket products. The algebra is the same expansion, but the situation requires deciding which dimensions to multiply and interpreting a negative inner width as a condition on x. That decision-making is the transfer, not a reworded expansion drill.",
       answer:

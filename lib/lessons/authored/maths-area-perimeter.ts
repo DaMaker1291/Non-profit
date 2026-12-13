@@ -305,7 +305,7 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A rectangle is 2 m long and 50 cm wide. Explain why its area is 1 m², not 100 m², and why its perimeter is 5 m, not 500 m. Then explain how you would find the area and perimeter of an L-shape made by removing a corner from a rectangle.",
+        "A rectangle is 2 m long and 50 cm wide. Explain why its area is 1 m², not 100 m². Explain why its perimeter is 5 m, not 500 m. Then explain how to measure an L-shape's area and perimeter.",
       modelAnswer:
         "Convert 50 cm to 0.5 m before multiplying: 2 × 0.5 = 1 m². In centimetres the rectangle is 200 cm by 50 cm, so the area is 10,000 cm²; 1 m² is 100 cm × 100 cm = 10,000 cm², so the two answers agree. The perimeter is 2(2 + 0.5) = 5 m, which is 500 cm, not 500 m. For an L-shape, subtract the removed rectangle's area from the bounding rectangle's area. For the perimeter, walk the outside boundary; removing a corner replaces two outer edges with two inward edges of the same total length, so the perimeter is unchanged, while the area is reduced.",
       marking: [
@@ -346,7 +346,7 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A rectangular lawn is 7.5 m by 4 m. A 1 m wide path is laid around it, touching all four sides. Find the area of the path and the perimeter of the outside edge of the path. Explain why the path's area is not the lawn's perimeter multiplied by 1 m.",
+        "A rectangular lawn is 7.5 m by 4 m. A 1 m wide path is laid around it, touching all four sides. Find the area of the path. Find the perimeter of its outside edge. Say why the perimeter times 1 m is not the path's area.",
       whyItTransfers:
         "The lesson finds the area inside one rectangle. Here the learner must enlarge the rectangle on every side, subtract the original region, and compare a one-metre width with a perimeter. The arithmetic is familiar; the decision about what the path covers, especially at the corners, is new.",
       answer:

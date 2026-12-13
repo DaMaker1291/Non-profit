@@ -293,7 +293,7 @@ export const BIOLOGY_NERVOUS_SYSTEM: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Put these in the order of a spinal withdrawal reflex: motor neurone, receptor, effector, relay neurone, sensory neurone. Then say where the relay neurone is.",
+        "The parts are: motor neurone, receptor, effector, relay neurone, sensory neurone. Put these in the order of a spinal withdrawal reflex. Then say where the relay neurone is.",
       hint:
         "Start with the change that is detected, then follow the signal towards the spinal cord and out to the muscle.",
       answer:
@@ -323,7 +323,7 @@ export const BIOLOGY_NERVOUS_SYSTEM: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A learner wants to test whether listening to music changes reaction time. Describe two features of a fair test and one conclusion that the data would not justify.",
+        "A learner wants to test whether listening to music changes reaction time. Describe two features of a fair test. Give one conclusion the data would not justify.",
       hint:
         "What should stay the same, what should be repeated, and what can a difference in means not prove on its own?",
       answer:
@@ -342,7 +342,7 @@ export const BIOLOGY_NERVOUS_SYSTEM: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Explain the pathway of a spinal withdrawal reflex and why it can produce a protective movement before the person consciously feels pain. Include the role of the relay neurone and the effector.",
+        "Explain the pathway of a spinal withdrawal reflex. Say why the movement comes before the pain. Include the role of the relay neurone and the effector.",
       modelAnswer:
         "A harmful stimulus such as heat is detected by temperature and pain receptors in the skin. A sensory neurone carries impulses to the spinal cord. A relay neurone in the spinal cord connects the sensory input to a motor neurone. The motor neurone carries impulses to a muscle, the effector, which contracts and moves the body away. The brain is informed by sensory pathways, but it is not required to initiate this spinal reflex. The reflex arc therefore has fewer synapses and less processing than a voluntary response, so the protective movement can begin before the conscious sensation of pain is produced.",
       marking: [
@@ -389,7 +389,7 @@ export const BIOLOGY_NERVOUS_SYSTEM: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A student concludes that caffeine improves reaction time because the mean after caffeine was lower than the mean before it. Explain why this conclusion is not yet justified and describe how the experiment could be improved.",
+        "A student concludes that caffeine improves reaction time because the mean after caffeine was lower than the mean before it. Explain why this conclusion is not yet justified. Describe how to improve the experiment.",
       modelAnswer:
         "The student has measured an association in one sample, not proved causation. Reaction time can be affected by practice, fatigue, expectation, sleep, background noise, age and the order of the trials. The before-and-after design does not control for these factors. A stronger experiment would use a placebo control, randomise the order of the caffeine and control conditions, repeat the trials across several sessions, and include more participants. The conclusion should then be limited to the effect measured under those conditions rather than extended to all people.",
       marking: [
@@ -419,7 +419,7 @@ export const BIOLOGY_NERVOUS_SYSTEM: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A patient has a disease that damages the myelin sheath of motor neurones. Explain why their movements may become slower and weaker, and why a reflex may still be initiated even though the response is impaired.",
+        "A patient has a disease that damages the myelin sheath of motor neurones. Explain why the movements become slower and weaker. Say why a reflex may still start even if it is weak.",
       whyItTransfers:
         "The lesson teaches myelin as insulation that speeds conduction and the reflex arc as a pathway that can start in the spinal cord. A demyelinating disease applies both ideas to a new clinical situation, so the learner must separate the initiation of a reflex from the quality of the motor response.",
       answer:

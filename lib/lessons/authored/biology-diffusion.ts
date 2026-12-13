@@ -321,7 +321,7 @@ export const BIOLOGY_DIFFUSION: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Diffusion is sometimes described as particles moving from high to low concentration. Explain why individual particles move in both directions, yet there is still a net movement from high to low.",
+        "Diffusion is sometimes described as particles moving from high to low concentration. Particles move in both directions. Explain why the net movement is still high to low.",
       modelAnswer:
         "The particles are moving randomly in all directions, not following a signal or a force. In the region of higher concentration there are more particles, so a greater number of random movements cross from that region to the lower-concentration region than cross in the opposite direction. Each individual particle may move either way, but the larger number starting on the crowded side makes the overall, or net, movement from high to low. When the concentrations become equal, the two flows are equal and there is no net movement, although the particles continue to move.",
       marking: [

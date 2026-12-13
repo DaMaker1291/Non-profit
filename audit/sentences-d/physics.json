@@ -1,0 +1,337 @@
+{
+ "subject": "physics",
+ "lessons": 18,
+ "faults": 60,
+ "rows": [
+  {
+   "conceptId": "forces-basics",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "23 words: Explain, in terms of the forces on the skydiver, why the speed becomes steady and why it does not fall back to zero."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "16 words: Explain why stating that a force is 12, without a unit, is not a complete answer."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "14 words: Explain this using the forces on a small parcel of water at the surface."
+    }
+   ]
+  },
+  {
+   "conceptId": "motion-graphs",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "16 words: Describe what the gradient and the area represent in each stage, and calculate the total displacement."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "14 words: Explain why the average speed is 5 m/s but the average velocity is zero."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "19 words: Give the line on the grid, then read the velocity at 3 s from the line you have drawn."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "13 words: Calculate the displacement over the whole 5 s and the total distance travelled."
+    },
+    {
+     "where": "assessment:a6",
+     "detail": "15 words: Explain what each flat line means and whether the object is moving in each case."
+    },
+    {
+     "where": "practice:g1",
+     "detail": "15 words: Calculate the speed in each stage and the average speed over the whole 8 s."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "22 words: Explain what the gradient represents, why the line crosses the time axis, and why the displacement over the whole flight is zero."
+    }
+   ]
+  },
+  {
+   "conceptId": "newton-laws",
+   "faults": [
+    {
+     "where": "assessment:a2",
+     "detail": "15 words: Calculate the weight of an 8 kg mass on Earth, where g = 9.8 N/kg."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "26 words: Name the Newton's third-law pair to that push, state which body each force acts on, and explain why the pair does not cancel on the swimmer."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "20 words: Explain the difference between mass and weight, and explain why the forces in a Newton's third-law pair do not cancel."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "16 words: Name the third-law pair to the book's weight and say which body each force acts on."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "25 words: Explain, using all three laws, why the rocket accelerates upwards even though the gas and the rocket exert equal and opposite forces on each other."
+    }
+   ]
+  },
+  {
+   "conceptId": "momentum",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "14 words: Calculate the velocity of the 0.30 kg trolley after the collision, giving its direction."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "23 words: Explain conservation of momentum in a collision and use the impulse relationship to explain why a crumple zone reduces the force on passengers."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Find the rifle's recoil velocity and explain why the rifle's speed is much smaller than the bullet's."
+    }
+   ]
+  },
+  {
+   "conceptId": "energy-conservation",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "17 words: Describe the energy transfers during the whole motion, including what happens when air resistance is not ignored."
+    },
+    {
+     "where": "assessment:a1",
+     "detail": "17 words: Explain why the ball's speed when it returns is lower than its speed when it was thrown."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "13 words: Explain whether it has energy while it is stationary, and name the store."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "30 words: Trace the energy stores and transfers from the water in the reservoir to the electrical output, and explain why the height of the reservoir and the mass of water matter."
+    }
+   ]
+  },
+  {
+   "conceptId": "work-power",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "18 words: Calculate the work done in lifting a 5 kg mass by 2.0 m, taking g = 9.8 N/kg."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "21 words: Explain why carrying a box horizontally does no work against gravity, and why a machine's efficiency cannot be greater than 1."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Calculate the work done per second and the pump's useful power, then find its efficiency if it draws 200 W."
+    }
+   ]
+  },
+  {
+   "conceptId": "waves-basics",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "43 words: Describe the motion of the air particles, explain why the sound can travel to a listener but the air does not travel with it, and state what happens to the pitch and loudness if the amplitude is increased while the frequ"
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "15 words: Explain why a sound wave cannot travel through a vacuum, while a light wave can."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "19 words: State the new frequency, the new speed and the new wavelength, and explain why the speed does not double."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "25 words: Explain how the wave equation and the different speeds in rock help a scientist use the time gap to estimate the distance to the earthquake."
+    }
+   ]
+  },
+  {
+   "conceptId": "light-optics",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "15 words: Calculate the critical angle for glass with refractive index 1.50, giving your answer in degrees."
+    },
+    {
+     "where": "assessment:a4",
+     "detail": "22 words: State the angle of reflection for the first ray and state whether the second ray bends towards or away from the normal."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "26 words: Explain why light bends when it enters water, why total internal reflection cannot occur when light enters water from air, and what the critical angle represents."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "30 words: Explain why light can be trapped in the core, calculate the critical angle at the core–cladding boundary, and explain why a smaller cladding index would make the fibre more confining."
+    }
+   ]
+  },
+  {
+   "conceptId": "sound-acoustics",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "27 words: State which wave quantity has increased, which quantity has stayed the same, and what happens to the sound's wavelength if the speed in the air is unchanged."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "26 words: Explain why sound cannot travel through a vacuum, how an echo can be used to measure a distance, and why the measured time must be halved."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "23 words: Find the fundamental frequency and explain why the pipe produces a note even though the air is not being blown across a string."
+    }
+   ]
+  },
+  {
+   "conceptId": "electricity-circuits",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "22 words: Explain why adding a second identical bulb in parallel does not make the first bulb dimmer, while adding it in series does."
+    },
+    {
+     "where": "practice:p3",
+     "detail": "13 words: Find the current in each branch and the total current from the supply."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "17 words: Use the parallel rules to explain what is actually happening and why the first bulb is unaffected."
+    },
+    {
+     "where": "objective",
+     "detail": "21 words: Use V = IR to calculate current, voltage or resistance, and apply the series and parallel rules to a simple circuit."
+    }
+   ]
+  },
+  {
+   "conceptId": "magnetism",
+   "faults": [
+    {
+     "where": "assessment:a4",
+     "detail": "22 words: Describe the direction of the magnetic field lines around a bar magnet and explain how a compass needle aligns with the field."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "14 words: Use Fleming's left-hand rule to state the direction of the force on the wire."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "22 words: Explain how a current produces a magnetic field, how an electromagnet can be made stronger, and why a motor needs a commutator."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "28 words: Explain how an alternating current makes the cone vibrate, and calculate the force on a 0.02 m length of coil carrying 1.5 A in a 0.8 T field."
+    }
+   ]
+  },
+  {
+   "conceptId": "em-induction",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "27 words: Explain why a changing magnetic flux induces a voltage, why a transformer does not work with direct current, and why a step-up transformer does not increase power."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "20 words: Find the power transmitted, the current at 25 kV before the transformer, and explain why high-voltage transmission reduces heating losses."
+    }
+   ]
+  },
+  {
+   "conceptId": "thermal-physics",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "16 words: Calculate the energy needed to heat 3 kg of water from 18 °C to 28 °C."
+    },
+    {
+     "where": "assessment:a2",
+     "detail": "13 words: Calculate the energy needed to melt 0.25 kg of ice at 0 °C."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "22 words: Explain the difference between specific heat capacity and specific latent heat, and explain why the temperature stays constant during a state change."
+    }
+   ]
+  },
+  {
+   "conceptId": "pressure-fluids",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "36 words: Explain why a stiletto heel can dent a floor while a flat shoe does not, and why the pressure at the bottom of a dam depends on depth rather than on the total volume of water."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "18 words: Find the output force and the distance the output piston moves if the input piston moves 0.4 m."
+    }
+   ]
+  },
+  {
+   "conceptId": "radioactivity",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "24 words: Explain why alpha radiation is more ionising but less penetrating than gamma radiation, and why a half-life can be used to date a sample."
+    }
+   ]
+  },
+  {
+   "conceptId": "astrophysics",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "22 words: Explain how redshift provides evidence for an expanding universe, and why the expansion does not imply that Earth is at the centre."
+    },
+    {
+     "where": "assessment:a5",
+     "detail": "18 words: Explain the end states of a Sun-like star and a star twenty times more massive than the Sun."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "14 words: Explain why this estimate is uncertain for very distant galaxies and state an assumption."
+    }
+   ]
+  },
+  {
+   "conceptId": "atoms-nucleus",
+   "faults": [
+    {
+     "where": "assessment:a3",
+     "detail": "20 words: Explain how the gold-foil experiment supports the nuclear model, and why isotopes of an element have the same chemical properties."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "15 words: Calculate its relative atomic mass and explain why the answer is not a whole number."
+    }
+   ]
+  },
+  {
+   "conceptId": "gravity-fields",
+   "faults": [
+    {
+     "where": "assessment:a1",
+     "detail": "26 words: Calculate the gravitational force between Earth (6.0 × 10²⁴ kg) and the Moon (7.4 × 10²² kg) when their centres are 3.8 × 10⁸ m apart."
+    },
+    {
+     "where": "assessment:a3",
+     "detail": "26 words: Explain why the gravitational field strength decreases with distance, why an astronaut in orbit appears weightless, and why a geostationary satellite stays above the same point."
+    },
+    {
+     "where": "transfer:t1",
+     "detail": "14 words: Explain why the force does not change the satellite's speed in a circular orbit."
+    }
+   ]
+  }
+ ]
+}

@@ -238,7 +238,7 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "a1",
       kind: "short-answer",
       prompt:
-        "A point is exactly 6 cm from a fixed point P. Describe its locus and state whether the point 3 cm from P is included.",
+        "A point is exactly 6 cm from a fixed point P. Describe its locus. Say whether the point 3 cm from P is included.",
       modelAnswer:
         "A circle of radius 6 cm centred on P. The point 3 cm from P is not included, because it is not exactly 6 cm away.",
       marking: [
@@ -264,7 +264,7 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why every point on the perpendicular bisector of AB is equidistant from A and B, and why the construction with equal-radius arcs produces that line.",
+        "Explain why the perpendicular bisector is equidistant from A and B. Say why equal-radius arcs produce that line.",
       modelAnswer:
         "A point on the perpendicular bisector forms two right triangles with the midpoint of AB; the triangles have equal legs and share the perpendicular, so their hypotenuses are equal. The compass construction draws equal-radius arcs from A and B, so each intersection is the same distance from both endpoints. Joining the two intersections gives the line of all such points.",
       marking: [
@@ -290,7 +290,7 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Describe, step by step, how to construct the angle bisector of ∠ABC with compasses and a straight edge. Explain why the same radius must be used from D and E, and why the ray BF bisects the angle.",
+        "Describe how to construct the angle bisector of ∠ABC. Work step by step, with compasses and a straight edge. Explain why the same radius must be used from D and E. Explain why the ray BF bisects the angle.",
       modelAnswer:
         "Step 1: place the compass point at B and draw an arc that cuts BA at D and BC at E. Step 2: with the compass point at D, draw an arc inside the angle; with the same radius and the compass point at E, draw a second arc that cuts the first at F. Step 3: draw the ray BF. The same radius from D and E makes DF = EF, while BD = BE because they are radii of the first arc. Triangles BDF and BEF therefore have three pairs of equal sides, so they are congruent and the angles at B are equal. BF is the angle bisector. Every point on BF is equidistant from the two arms of the angle.",
       marking: [
@@ -327,7 +327,7 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A drone must stay at least 50 m from a building and at most 120 m from its controller. Describe the feasible region, name the two boundary loci, and explain how you would test whether a proposed point is allowed.",
+        "A drone must stay at least 50 m from a building and at most 120 m from its controller. Describe the feasible region. Name the two boundary loci. Explain how to test whether a point is allowed.",
       whyItTransfers:
         "The lesson combines exact-distance loci. The drone uses inequalities and a safety region, so the learner must distinguish boundaries from shaded areas and test a point against both conditions.",
       answer:
@@ -616,7 +616,7 @@ export const MATHS_BEARINGS = defineGapLesson({
     {
       id: "p4",
       prompt:
-        "On paper, draw a point A and a north line through it. Draw a ray 35° clockwise from north and measure the angle with a protractor. Write the bearing.",
+        "On paper, draw a point A and a north line through it. Draw a ray 35° clockwise from north. Measure the angle with a protractor. Write the bearing.",
       hint: "Place the protractor centre on A and its 0° mark on the north line, then read clockwise.",
       answer:
         "The ray is 35° clockwise from north, so the bearing is 035°. The leading zero keeps the three-digit bearing format.",
@@ -655,7 +655,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how to find the angle between two routes from the same point when their bearings are given, and why the result is not itself a bearing until you convert it back.",
+        "Explain how to find the angle between two routes from their bearings. Explain why the result is not a bearing until you convert it.",
       modelAnswer:
         "Both bearings are measured clockwise from the same north line, so the angle between the routes is the difference between the bearings. That difference is an interior angle of the triangle, not a direction from north. After using the sine or cosine rule, convert the triangle's angle back into a bearing by checking which side of north the direction lies on and writing the clockwise angle from north.",
       marking: [
@@ -682,7 +682,7 @@ export const MATHS_BEARINGS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A lifeboat leaves a harbour on a bearing of 110° and travels 12 km. A second boat leaves the same harbour on a bearing of 050° and travels 9 km. Find the distance between them and the bearing of the second boat from the first, explaining each conversion.",
+        "A lifeboat leaves a harbour on a bearing of 110° and travels 12 km. A second boat leaves the same harbour on a bearing of 050° and travels 9 km. Find the distance between them. Find the bearing of the second boat from the first. Explain each conversion.",
       whyItTransfers:
         "The lesson uses a simple two-bearing triangle. The lifeboat problem asks for both a distance and a return bearing, so the learner must use the cosine rule and then convert an interior angle back to a compass direction.",
       answer:
@@ -1011,7 +1011,7 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain how the graphs of direct and inverse proportion differ, and how you would use a table of values to decide which model fits.",
+        "Explain how direct and inverse proportion graphs differ. Say how a table of values shows which model fits.",
       modelAnswer:
         "A direct-proportion graph is a straight line through the origin, and the ratio y/x is constant. An inverse-proportion graph is a curve that approaches both axes, and the product xy is constant. From a table, compute y/x and xy for each pair; if the ratios agree, the model is direct, and if the products agree, it is inverse.",
       marking: [
@@ -1025,7 +1025,7 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
     {
       id: "t1",
       prompt:
-        "A factory's output is directly proportional to the number of machines, and the time to complete an order is inversely proportional to the number of machines. With 6 machines, the factory produces 180 units per hour and takes 10 hours for an order. Find the output and time with 9 machines, and explain why the two answers move in opposite directions.",
+        "A factory's output is directly proportional to the number of machines, and the time to complete an order is inversely proportional to the number of machines. With 6 machines, the factory produces 180 units per hour and takes 10 hours for an order. Find the output and time with 9 machines. Explain why the answers move in opposite directions.",
       whyItTransfers:
         "The lesson treats direct and inverse models separately. The factory combines them in one scenario, so the learner must identify which quantity is direct and which is inverse, then apply the correct constant to each.",
       answer:

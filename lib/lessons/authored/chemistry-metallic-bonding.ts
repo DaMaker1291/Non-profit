@@ -306,7 +306,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
     {
       id: "p1",
       prompt:
-        "Explain why a copper wire conducts electricity in the solid state, while a crystal of sodium chloride does not.",
+        "Explain why solid copper conducts, but solid sodium chloride does not.",
       hint:
         "Identify the charge carrier in each material, then ask whether that carrier can move in the solid.",
       answer:
@@ -321,7 +321,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Pure iron is relatively soft. Steel is an alloy of iron with a small amount of carbon. Explain why steel is harder, and state why steel is not a compound with the formula FeC.",
+        "Pure iron is relatively soft. Steel is an alloy of iron with a small amount of carbon. Explain why steel is harder. Say why steel is not a compound FeC.",
       hint:
         "Where do the carbon atoms sit in the iron lattice, and what do they do to the layers?",
       answer:
@@ -355,7 +355,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
       id: "a1",
       kind: "short-answer",
       prompt:
-        "Steel is an alloy of iron and carbon. Explain why steel is harder than pure iron, using the layer model of metallic structure. Do not simply say that carbon is strong.",
+        "Steel is an alloy of iron and carbon. Explain why steel is harder than pure iron. Use the layer model of metallic structure. Do not simply say that carbon is strong.",
       modelAnswer:
         "The carbon atoms are much smaller than the iron atoms. They fit between the iron layers and distort the regular arrangement, so the layers cannot slide over one another as easily. That resistance to sliding makes steel harder than pure iron. The carbon does not act as a separate strong material; it changes how the iron layers move.",
       marking: [
@@ -394,7 +394,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why a metal conducts electricity and why it can be bent into a new shape without shattering.",
+        "Explain why a metal conducts. Say why it bends without shattering.",
       modelAnswer:
         "A metal contains positive ions in a lattice and delocalised outer electrons. The delocalised electrons are free to move through the structure, so they carry charge and the metal conducts. When the metal is bent, layers of positive ions slide over one another. The metallic attraction is non-directional, so it persists in the new arrangement rather than snapping like a set of fixed bonds. The electrons redistribute around the new shape, allowing the metal to deform without a clean fracture.",
       marking: [
@@ -408,7 +408,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Brass contains copper and zinc. Explain why brass is a mixture rather than a compound with the formula CuZn, and why its composition can be varied.",
+        "Brass contains copper and zinc. Explain why brass is a mixture, not a compound CuZn. Say why its composition can vary.",
       modelAnswer:
         "In brass, copper and zinc atoms are packed together in a metallic lattice. Metallic bonding holds the atoms together, but the two elements are not combined in a fixed chemical formula: the proportion of zinc can be changed to make different brasses with different hardness and colour. Brass therefore has a variable composition and no fixed formula. A compound such as CuZn would have a fixed ratio of copper to zinc atoms, and every sample would have the same composition. Brass is an alloy, which is a mixture of metallic elements, not a compound.",
       marking: [
@@ -422,7 +422,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "A metal contains positive ions but is electrically neutral. Explain why it is neutral, why it is not an ionic compound, and why it conducts heat as well as electricity.",
+        "A metal contains positive ions but is electrically neutral. Explain why it is neutral and not ionic. Say why it conducts heat and electricity.",
       modelAnswer:
         "The positive ions are balanced by the delocalised electrons, which carry negative charge, so the metal as a whole is neutral. It is not an ionic compound because the lattice contains a sea of shared outer electrons rather than separate positive and negative ions. The delocalised electrons carry both charge and kinetic energy: when one part is heated, the electrons gain energy and move faster, colliding with the ions and transferring energy through the metal. That is why metals conduct heat as well as electricity.",
       marking: [
@@ -438,7 +438,7 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "An engineer is choosing a material for an aircraft frame. Pure aluminium is light and conducts electricity, but the frame is made from an aluminium alloy. Explain why an alloy is used, why the frame is still a metal rather than a compound, and why conductivity alone would not decide the choice.",
+        "An engineer is choosing a material for an aircraft frame. Pure aluminium is light and conducts electricity, but the frame is made from an aluminium alloy. Explain why an alloy is used. Say why the frame is still a metal. Explain why conductivity alone does not decide the choice.",
       whyItTransfers:
         "The lesson used brass and steel to explain hardness. Here the learner must apply the same layer-sliding model to a different alloy and weigh strength, mass and conductivity in a real material choice instead of repeating the brass example.",
       answer:

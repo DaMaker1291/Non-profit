@@ -328,7 +328,7 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "A crystal of magnesium oxide is struck and splits along a plane. Explain why an ionic crystal is brittle, and state whether the solid conducts electricity before it melts.",
+        "A crystal of magnesium oxide is struck and splits along a plane. Explain why an ionic crystal is brittle. State whether the solid conducts before it melts.",
       hint:
         "What happens to the charges on the two sides of a layer if the layer shifts by one ion position?",
       answer:
@@ -377,7 +377,7 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why solid sodium chloride does not conduct electricity, but molten sodium chloride does. Refer to the particles and their movement in each case.",
+        "Explain why solid sodium chloride does not conduct, but molten salt does. Refer to the particles and their movement in each case.",
       modelAnswer:
         "In solid sodium chloride, Na⁺ and Cl⁻ ions are held in a giant ionic lattice. The ions are charged, but they are fixed in their lattice positions and cannot move through the solid, so they cannot carry a current. When the solid is melted, the lattice breaks down and the ions become free to move through the liquid. The mobile ions carry charge from one electrode to the other, so molten sodium chloride conducts. The change is one of ion mobility, not a change in the charge on the ions.",
       marking: [
@@ -391,7 +391,7 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Explain why a crystal of sodium chloride has a high melting point and why it is brittle when struck. Refer to the lattice and the charges in your answer.",
+        "Explain why sodium chloride has a high melting point. Then explain why it is brittle. Refer to the lattice and the charges in your answer.",
       modelAnswer:
         "Sodium chloride is a giant ionic lattice of Na⁺ and Cl⁻ ions. Each ion is attracted to several ions of opposite charge in every direction, so melting requires enough energy to overcome many strong electrostatic attractions throughout the lattice; that is why the melting point is high. When the crystal is struck, layers of ions can shift. If the shift brings ions of the same charge opposite one another, the electrostatic repulsion pushes the layers apart and the crystal cleaves. The brittleness is therefore a consequence of the ordered arrangement of charges, not of weak bonds.",
       marking: [
@@ -405,7 +405,7 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
       id: "a5",
       kind: "constructed-response",
       prompt:
-        "Compare sodium chloride with carbon dioxide. Name the particles in each substance, compare their melting or boiling behaviour, and explain which one conducts electricity when molten or dissolved and why.",
+        "Compare sodium chloride with carbon dioxide. Name the particles in each substance. Compare how they melt or boil. Say which conducts when molten or dissolved, and why.",
       modelAnswer:
         "Sodium chloride is a giant ionic lattice of Na⁺ and Cl⁻ ions. Its particles are ions held by strong electrostatic attractions in all directions, so it has a high melting point. Solid sodium chloride does not conduct because the ions are fixed, but molten or dissolved sodium chloride conducts because the ions become mobile charge carriers. Carbon dioxide is a simple molecular substance made of discrete CO₂ molecules. The forces between molecules are weak, so CO₂ has a low sublimation point; the covalent bonds inside each molecule are not broken during boiling. Pure carbon dioxide does not conduct because it has no free ions or delocalised electrons. The key difference is a lattice of mobile ions versus discrete molecules with no mobile charge carriers.",
       marking: [
@@ -419,7 +419,7 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
       id: "a6",
       kind: "constructed-response",
       prompt:
-        "Magnesium has the electron configuration 2,8,2 and oxygen has 2,6. State the ion each forms, explain the electron transfer, and give the charge on each ion.",
+        "Magnesium has the electron configuration 2,8,2 and oxygen has 2,6. State the ion each atom forms and its charge. Explain the electron transfer.",
       modelAnswer:
         "Magnesium loses its two outer electrons to reach the stable configuration 2,8, so it forms Mg²⁺. Oxygen needs two electrons to complete its outer shell of six, so it gains two electrons and forms O²⁻. The two electrons lost by magnesium are the two gained by oxygen, so the charges balance: one Mg²⁺ for each O²⁻. The ions are held together by electrostatic attraction in the ionic lattice.",
       marking: [
@@ -435,7 +435,7 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "Magnesium oxide is used to line high-temperature furnaces. It has the formula MgO and a melting point of about 2,850 °C. Explain why the formula is MgO, why the melting point is so high, and why the solid is not a collection of MgO molecules.",
+        "Magnesium oxide is used to line high-temperature furnaces. It has the formula MgO and a melting point of about 2,850 °C. Explain why the formula is MgO. Say why the melting point is high. Explain why the solid holds no MgO molecules.",
       whyItTransfers:
         "The lesson used sodium chloride and aluminium oxide. Here the learner must apply the same charge balance, lattice attraction and formula-unit reasoning to a different compound with 2+ and 2− ions, rather than recalling the sodium chloride example.",
       answer:

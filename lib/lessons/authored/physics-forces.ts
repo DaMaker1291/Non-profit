@@ -273,7 +273,7 @@ export const PHYSICS_FORCES: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "A skydiver jumps from a plane and eventually falls at a steady speed. Explain, in terms of the forces on the skydiver, why the speed becomes steady and why it does not fall back to zero.",
+        "A skydiver jumps from a plane and eventually falls at a steady speed. Use the forces on the skydiver.\nExplain why the speed is steady and never falls to zero.",
       modelAnswer:
         "At first the only significant force is weight, so the resultant is downwards and the skydiver accelerates. As speed increases, air resistance increases. When air resistance becomes equal to weight, the resultant is zero, so the skydiver stops accelerating and continues at a constant speed, the terminal velocity. The speed does not fall to zero because a zero resultant means constant velocity, not rest; the forces are balanced while the skydiver is still moving quickly.",
       marking: [
@@ -301,7 +301,7 @@ export const PHYSICS_FORCES: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Explain why stating that a force is 12, without a unit, is not a complete answer.",
+        "Explain why a force of 12 without a unit is incomplete.",
       modelAnswer:
         "A force must be measured in newtons, so 12 could be 12 N, 12 kg or 12 m/s; without the unit the quantity is undefined and cannot be checked against the situation.",
       marking: [
@@ -354,7 +354,7 @@ export const PHYSICS_FORCES: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "A cup of water is placed on a table in a train. When the train accelerates forwards, the water surface tilts rather than staying horizontal, even though the cup has not moved relative to the table. Explain this using the forces on a small parcel of water at the surface.",
+        "A cup of water is placed on a table in a train. When the train accelerates forwards, the water surface tilts rather than staying horizontal, even though the cup has not moved relative to the table. Explain this with the forces on a parcel of surface water.",
       whyItTransfers:
         "The lesson used boxes, trolleys and a skydiver, where the object was treated as a point. Here the learner has to apply the same resultant-force reasoning to a fluid surface, where the evidence is a shape rather than a speed, and where the table is accelerating.",
       answer:
