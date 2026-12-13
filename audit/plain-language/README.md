@@ -26,8 +26,9 @@ unchanged.
 | Photosynthesis, longest sentence | 38 words | 15 words |
 
 The sentence count roughly doubles because long sentences were split, not
-because content was added. Every sentence over 12 words in the new text is
-listed in the pull request's report; the longest is 15 words and none is over 15.
+because content was added. Ten sentences in each new lesson are still over 12
+words: they are the worked-example prompts and a few definition sentences, and
+the longest is 15 words. None is over 15.
 
 Knowledge terms were checked before and after: no term present in the old text is
 missing from the new one. Fractions keeps *denominator*, *equivalent*, *common
