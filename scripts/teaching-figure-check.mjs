@@ -82,6 +82,11 @@ const LAYOUT = {
   hierarchy: (spec) => figs.hierarchyLayout(spec),
   circle: (spec) => figs.circleLayout(spec),
   wave: (spec) => figs.waveLayout(spec),
+  // RAY AND GRID LIVE IN THE LESSON FIGURE MODULE, and the same functions are
+  // what both React renderers call. Delegating here keeps one owner rather than
+  // teaching this gate to re-derive a bearing's arc.
+  ray: (spec) => lessonFigure.rayLayout(spec),
+  grid: (spec) => lessonFigure.gridLayout(spec),
   axes: (spec) => axesStructure(spec),
   "right-triangle": (spec) => rightTriangleStructure(spec),
 };

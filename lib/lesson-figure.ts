@@ -161,10 +161,18 @@ export interface RayLayout {
   };
   /** The bearing as a printed label, in the three-digit convention. */
   readonly bearingText: string;
+  /** Where the bearing label goes: on the arc's bisector, clear of the leg. */
+  readonly bearingLabel: [number, number];
+  /** Where the leg's value label goes: past its end, along its own direction. */
+  readonly legLabel: [number, number];
 }
 
 export const RAY_SIDE = 240;
-export const RAY_REACH = 0.78;
+/** HOW FAR THE LEG REACHES, as a fraction of the frame. The first value was
+ *  0.78, which put the north tip ABOVE the frame (120 − 187) and pushed the
+ *  "N" and the distance label off a 320-px screen. The browser walk found it,
+ *  not a geometry assertion: the angles were right all along. */
+export const RAY_REACH = 0.34;
 
 export function rayLayout(spec: LessonRaySpec): RayLayout {
   const cx = RAY_SIDE / 2;
@@ -192,6 +200,22 @@ export function rayLayout(spec: LessonRaySpec): RayLayout {
       largeArc: bearing > 180,
     },
     bearingText: `${String(Math.round(bearing)).padStart(3, "0")}°`,
+    // TWO LABELS, TWO PLACES. The first version put the bearing just past the
+    // arc and the distance beside the leg's end, and at 320 px on a 045° bearing
+    // they overlapped ("045° × 8 km" — the browser walk). The angle now sits on
+    // the arc's own bisector, and the value sits past the leg along the leg.
+    // The offsets are PERPENDICULAR, because two labels on one line collide at
+    // 0° whatever the radius: measured, "045°" and "8 km" eight pixels apart.
+    // The angle sits left of the arc's bisector, the value right of the leg.
+    // INSIDE THE ARC, not outside it. Outside, the angle label reached the north
+    // mark's own "N" at 320 (measured: "N × 045°"); inside, it sits between the
+    // centre and the arc, where the drawing is already empty.
+    bearingLabel: point(bearing / 2, arcRadius - 20),
+    legLabel: (() => {
+      const at = point(bearing, reach + 16);
+      const a = (bearing * Math.PI) / 180;
+      return [at[0] + 16 * Math.cos(a), at[1] + 16 * Math.sin(a)];
+    })(),
   };
 }
 

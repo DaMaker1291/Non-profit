@@ -654,6 +654,41 @@ function next(state, ledger = { events: [] }) {
     const r200 = lessonFigures.rayLayout({ kind: "ray", bearing: 200 });
     ok(r200.arc.largeArc === true && r200.leg[1] > r200.cy,
       "a bearing past 180° takes the large-arc path and points below the centre");
+    // A DRAWING THAT LEAVES ITS OWN FRAME IS CLIPPED, not merely cramped. The
+    // first reach (0.78 of a 240-px frame) put the north tip at y = −67, so the
+    // "N" and the distance label were cut off at 320 — a defect the browser walk
+    // caught and no angle check could. Pin it here as geometry.
+    const inside = (point, L) => point[0] >= 0 && point[0] <= L.width && point[1] >= 0 && point[1] <= L.height;
+    const escapes = [];
+    for (const bearing of [0, 45, 90, 135, 180, 225, 270, 315]) {
+      const L = lessonFigures.rayLayout({ kind: "ray", bearing, backBearing: (bearing + 180) % 360, label: "8 km" });
+      for (const [where, point] of [
+        ["north", L.north],
+        ["leg", L.leg],
+        ["back", L.back],
+        ["arc start", L.arc.from],
+        ["arc end", L.arc.to],
+        ["bearing label", L.bearingLabel],
+        ["value label", L.legLabel],
+      ]) {
+        if (!inside(point, L)) escapes.push(`${bearing}° ${where}`);
+      }
+      // The label sits 8 px above the leg's end, so the end needs that room too.
+      if (L.leg[1] - 8 < 0) escapes.push(`${bearing}° label`);
+    }
+    ok(escapes.length === 0, `every bearing mark stays inside the frame (${escapes.join(", ") || "8 bearings"})`);
+    // AND THE TWO LABELS MUST NOT TOUCH. At 320 px the bearing and the distance
+    // printed as "045° × 8 km" — one run of text, measured by the browser walk.
+    const close = [];
+    for (const bearing of [0, 45, 90, 135, 180, 225, 270, 315]) {
+      const L = lessonFigures.rayLayout({ kind: "ray", bearing, label: "8 km" });
+      const gap = Math.hypot(L.bearingLabel[0] - L.legLabel[0], L.bearingLabel[1] - L.legLabel[1]);
+      if (gap < 30) close.push(`${bearing}° value ${gap.toFixed(0)}px`);
+      // And the north mark's own "N" sits above the north tip.
+      const nGap = Math.hypot(L.bearingLabel[0] - L.north[0], L.bearingLabel[1] - (L.north[1] - 6));
+      if (nGap < 30) close.push(`${bearing}° N ${nGap.toFixed(0)}px`);
+    }
+    ok(close.length === 0, `the bearing and distance labels stay apart (${close.join(", ") || "8 bearings, 30px or more"})`);
     const back = lessonFigures.rayLayout({ kind: "ray", bearing: 45, backBearing: 225 });
     ok(back.back && back.back[0] < back.cx && back.back[1] > back.cy,
       "the return leg is drawn the other way");

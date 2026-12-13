@@ -34,6 +34,11 @@ import type { FigureSpec } from "./types";
 export const FIGURE_KINDS = [
   "axes",
   "pie",
+  // RAY AND GRID ARE LESSON KINDS THAT A PLAN MAY ALSO CARRY: a bearing and a
+  // place-value grid are the pictures `bearings` and `number-bases` need. Their
+  // geometry lives in `lib/lesson-figure.ts` and both renderers call it.
+  "ray",
+  "grid",
   "right-triangle",
   "number-line",
   "balance",

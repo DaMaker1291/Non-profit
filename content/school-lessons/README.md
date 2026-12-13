@@ -15,8 +15,10 @@ query string. The fractions folder also keeps a direct page,
 
 The school home is `public/school/index.html`. It reads
 `public/school/lessons.json`, which is the one-line-per-lesson index. One root
-worker, `public/school/sw.js`, caches the home, the index and every lesson the
-index lists. There is no per-lesson worker. The old
+worker, `public/school/sw.js`, caches the home shell on the first visit (about
+34 KiB gzip) and caches a lesson when the learner opens it. `Save all lessons`
+caches every page and every lesson at once, and that is the deliberate offline
+step. There is no per-lesson worker. The old
 `public/school/fractions/sw.js` is no longer registered; it stays only so an old
 client can finish its update check. The lesson page unregisters its scope, and
 the root worker deletes its cache.
@@ -76,7 +78,7 @@ The top-level `renderer` block belongs to the renderer, not the teaching:
 ```json
 "renderer": {
   "storageKey": "openmind:school:fractions:v1",
-  "cacheName": "openmind-school-v2",
+  "cacheName": "openmind-school-v3",
   "serviceWorker": "../sw.js",
   "assets": ["./", "./index.html", "./lesson.json", "../lesson.css", "../lesson.js", "../school-review.js"],
   "mainSteps": ["teach-parts", "teach-compare", "worked-compare", "guided-one-step", "practice", "mastery"]
@@ -212,7 +214,7 @@ key. Keep it to one A4 page. Print it and count the pages after any edit.
 2. Change `id`, `version`, `title`, `conceptId` and the questions. Add a
    `graph` block with `teaches`, `requires` and `placement`, and a
    `masteryRule` block. In `renderer`, set a new `storageKey`, keep `cacheName`
-   as the root cache (currently `openmind-school-v2`), keep `serviceWorker` as
+   as the root cache (currently `openmind-school-v3`), keep `serviceWorker` as
    `../sw.js`, and list only the files that exist in `assets` and the steps in
    `mainSteps`.
 3. Add one line to `public/school/lessons.json`: `id`, `title`, `subject`,

@@ -18088,6 +18088,9 @@ console.log("▸ Every door that costs money or CPU names its bound");
       .map((m) => m[1]);
     const walkedFlow = [...new Set([...flowed, ...mored])].sort();
     const supplemental = require("../.verify/lesson-plans-supplemental.js");
+    // The bearing and grid geometry the two figures below are measured against:
+    // the same functions both React renderers call, not a re-derivation.
+    const lessonFigure = require("../.verify/lesson-figure.js");
     const cataloguedFlow = Object.entries(supplemental.LESSON_FIGURES)
       .filter(([, figure]) => figure.spec.kind === "flow")
       .map(([id]) => id)
@@ -18140,9 +18143,19 @@ console.log("▸ Every door that costs money or CPU names its bound");
     const cyclicChords = cyclic?.spec.kind === "circle" ? cyclic.spec.chords.map((chord) => chord.join("-")) : [];
     if (!cyclicChords.includes("0-2") || !cyclicChords.includes("1-3")) truthBad.push("circle-geometry-adv does not draw both diagonals");
     if (/tangent/i.test(cyclic?.caption || "")) truthBad.push("circle-geometry-adv caption claims a tangent it does not draw");
+    // THE GRID MUST STATE THE COLUMN VALUES ITS CAPTION NAMES. The flow it
+    // replaced showed the division route and never what a digit is WORTH, and
+    // the caption printed places the picture did not draw. Now both come from
+    // `gridLayout`: 1101 in base two is 8 + 4 + 0 + 1 = 13, and those places
+    // are the columns on screen.
     const bases = supplemental.LESSON_FIGURES["number-bases"]?.spec;
-    const repeat = bases?.kind === "flow" ? bases.nodes.find((node) => node.id === "repeat") : null;
-    if (!repeat?.detail?.includes("1 ÷ 2 = 0 r 1")) truthBad.push("number-bases does not show the division that produces its leading 1");
+    if (bases?.kind !== "grid") {
+      truthBad.push("number-bases does not draw its place-value columns");
+    } else {
+      const grid = lessonFigure.gridLayout(bases);
+      if (grid.columns.map((c) => c.place).join(",") !== "8,4,2,1") truthBad.push(`number-bases columns print ${grid.columns.map((c) => c.place).join(",")}`);
+      if (grid.expanded !== "8 + 4 + 0 + 1" || grid.total !== 13) truthBad.push(`number-bases reads ${grid.expanded} = ${grid.total}`);
+    }
     const bounds = supplemental.LESSON_FIGURES["bounds"]?.spec;
     const boundPoints = bounds?.kind === "axes" ? bounds.points : [];
     const lower = boundPoints.find((point) => point.at[0] === 4.5);
@@ -18157,9 +18170,25 @@ console.log("▸ Every door that costs money or CPU names its bound");
     const lightLines = light?.kind === "axes" ? light.lines : [];
     if (!lightLines.some((line) => line.label === "boundary")) truthBad.push("light-optics does not draw the boundary its caption names");
     if (!/boundary/i.test(supplemental.LESSON_FIGURES["light-optics"]?.caption || "")) truthBad.push("light-optics caption does not name its boundary");
+    // A BEARING IS COUNTED FROM NORTH, SO THE PICTURE MUST START AT NORTH. The
+    // axes version attached a short "N" line to a point and drew the leg at 45°
+    // ABOVE the EAST line, which is a gradient read as an angle from x. The ray
+    // layout owns the angle: measure it back from the drawn pixels.
     const bearing = supplemental.LESSON_FIGURES["bearings"]?.spec;
-    const north = bearing?.kind === "axes" ? bearing.lines.find((line) => line.label === "N") : null;
-    if (!north || north.from[0] !== 1 || north.from[1] !== 1) truthBad.push("bearings' north arrow is not attached to the start point");
+    if (bearing?.kind !== "ray") {
+      truthBad.push("bearings does not draw a bearing from north");
+    } else {
+      const ray = lessonFigure.rayLayout(bearing);
+      const angleOf = (point) => (Math.atan2(point[0] - ray.cx, ray.cy - point[1]) * 180) / Math.PI;
+      const legAngle = Math.round(((angleOf(ray.leg) % 360) + 360) % 360);
+      if (legAngle !== 45) truthBad.push(`bearings draws its leg at ${legAngle}°, not 045°`);
+      if (Math.round(angleOf(ray.north)) !== 0) truthBad.push("bearings' north line is not straight up from the start point");
+      if (!ray.back) truthBad.push("bearings draws no return leg");
+      else {
+        const backAngle = Math.round((((angleOf(ray.back) % 360) + 360) % 360));
+        if (backAngle !== 225) truthBad.push(`bearings' return leg is at ${backAngle}°, not 225°`);
+      }
+    }
     const magnet = supplemental.LESSON_FIGURES["magnetism"];
     if (/spacing shows/i.test(magnet?.caption || "")) truthBad.push("magnetism claims line spacing shows strength without spacing the lines");
     const theoremCircle = supplemental.LESSON_FIGURES["circle-theorems"]?.spec;

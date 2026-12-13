@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T14:49:49.570Z",
+  "generatedAt": "2026-12-13T17:45:12.360Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-07T23:32:39.279Z",
+    "at": "2026-12-13T17:37:32.880Z",
     "command": "npm run verify:lesson",
-    "passed": 3099,
+    "passed": 3301,
     "failed": 0,
     "authoredLessons": 136,
     "authoredCatalogue": 136,
@@ -158,22 +158,22 @@
   },
   "summary": {
     "authoredLessons": 136,
-    "assessmentItems": 469,
-    "serverMarkedItems": 281,
-    "serverMarkedShare": "281/469 (59.9%)",
+    "assessmentItems": 604,
+    "serverMarkedItems": 300,
+    "serverMarkedShare": "300/604 (49.7%)",
     "serverMarkedLessons": 136,
     "lessonsWithoutServerMarkedAssessment": 0,
-    "keyedShortItems": 259,
-    "unkeyedShortItems": 18,
-    "constructedItems": 152,
-    "structuredItems": 16,
-    "codeItems": 18,
+    "keyedShortItems": 278,
+    "unkeyedShortItems": 51,
+    "constructedItems": 234,
+    "structuredItems": 15,
+    "codeItems": 19,
     "gapFillItems": 1,
     "matchingItems": 2,
     "orderingItems": 1,
-    "diagramItems": 2,
-    "figureLessons": 19,
-    "figureBlocks": 21,
+    "diagramItems": 3,
+    "figureLessons": 26,
+    "figureBlocks": 29,
     "browserPageRendered": 136
   },
   "formats": [
@@ -183,11 +183,11 @@
       "implemented": "yes",
       "integrated": {
         "lessons": 133,
-        "items": 259
+        "items": 278
       },
       "serverMarked": {
         "lessons": 133,
-        "items": 259
+        "items": 278
       },
       "browserVerified": {
         "status": "yes",
@@ -201,8 +201,8 @@
       "label": "Short answer — no key (self-marked)",
       "implemented": "yes",
       "integrated": {
-        "lessons": 12,
-        "items": 18
+        "lessons": 26,
+        "items": 51
       },
       "serverMarked": {
         "lessons": 0,
@@ -210,7 +210,7 @@
       },
       "browserVerified": {
         "status": "render-only",
-        "lessons": 12,
+        "lessons": 26,
         "detail": "the authored-contract loop paints the item; no submission is made",
         "evidence": "scripts/lesson-walk.mjs"
       }
@@ -221,7 +221,7 @@
       "implemented": "yes",
       "integrated": {
         "lessons": 118,
-        "items": 152
+        "items": 234
       },
       "serverMarked": {
         "lessons": 0,
@@ -240,12 +240,12 @@
       "implemented": "yes",
       "integrated": {
         "lessons": 8,
-        "items": 16,
-        "parts": 35
+        "items": 15,
+        "parts": 33
       },
       "serverMarked": {
         "lessons": 8,
-        "items": 16
+        "items": 15
       },
       "browserVerified": {
         "status": "yes",
@@ -317,7 +317,7 @@
       "implemented": "yes",
       "integrated": {
         "lessons": 18,
-        "items": 18
+        "items": 19
       },
       "serverMarked": {
         "lessons": 0,
@@ -335,12 +335,12 @@
       "label": "Diagram recognition and labelling",
       "implemented": "yes",
       "integrated": {
-        "lessons": 2,
-        "items": 2
+        "lessons": 3,
+        "items": 3
       },
       "serverMarked": {
-        "lessons": 2,
-        "items": 2
+        "lessons": 3,
+        "items": 3
       },
       "browserVerified": {
         "status": "yes",
@@ -574,7 +574,7 @@
       "id": "drawn-figure",
       "label": "Authored block figure",
       "implemented": "yes",
-      "integratedLessons": 19,
+      "integratedLessons": 26,
       "browserVerified": "lesson-walk measures the ratio bar, probability Venn/tree and scatter figures"
     },
     {
@@ -709,11 +709,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 6,
       "itemCounts": {
         "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -779,11 +779,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -849,11 +849,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -920,11 +920,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -990,11 +990,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 5,
+      "assessmentItems": 7,
       "itemCounts": {
         "shortKeyed": 4,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1060,11 +1060,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1131,11 +1131,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1201,11 +1201,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1272,11 +1272,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 6,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 4,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1343,11 +1343,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1414,11 +1414,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 6,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 4,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1485,9 +1485,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 6,
       "itemCounts": {
-        "shortKeyed": 3,
+        "shortKeyed": 5,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -1555,11 +1555,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1701,11 +1701,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1771,11 +1771,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1842,11 +1842,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 6,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 4,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1915,9 +1915,9 @@
       "figureBlocks": 0,
       "assessmentItems": 3,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -1983,11 +1983,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 6,
       "itemCounts": {
         "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -2036,7 +2036,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": true,
         "structured": false,
         "code": false,
@@ -2050,14 +2050,15 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 6,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 0,
-        "constructed": 2,
+        "shortUnkeyed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -2195,11 +2196,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -2405,11 +2406,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 4,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -2476,11 +2477,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 6,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 4,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -2503,289 +2504,6 @@
     },
     {
       "conceptId": "metallic-bonding",
-      "subject": "chemistry",
-      "status": "draft",
-      "planProvenance": "supplemental",
-      "planReview": "unreviewed",
-      "methods": {
-        "objective": true,
-        "introduction": true,
-        "prior-check": true,
-        "explanation": true,
-        "representation": true,
-        "worked-example": true,
-        "faded-worked-example": true,
-        "misconception-contrast": true,
-        "guided-practice": true,
-        "independent-assessment": true,
-        "transfer": true,
-        "spaced-retrieval": true,
-        "retrieval-all-intervals": true,
-        "summary": true,
-        "accessibility": true,
-        "drawn-figure": false,
-        "interactive-model": false,
-        "interactive-probability": false
-      },
-      "methodCount": 15,
-      "formats": {
-        "shortKeyed": true,
-        "shortUnkeyed": false,
-        "constructed": true,
-        "structured": false,
-        "code": false,
-        "diagram": false,
-        "gapFill": false,
-        "matching": false,
-        "ordering": false,
-        "venn": false,
-        "tree": false,
-        "simulation": false
-      },
-      "formatCodes": [
-        "S",
-        "C"
-      ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
-      "itemCounts": {
-        "shortKeyed": 2,
-        "shortUnkeyed": 0,
-        "constructed": 1,
-        "structured": 0,
-        "structuredParts": 0,
-        "code": 0,
-        "diagram": 0,
-        "gapFill": 0,
-        "matching": 0,
-        "ordering": 0,
-        "venn": 0,
-        "tree": 0,
-        "simulation": 0
-      },
-      "serverCodes": [
-        "S"
-      ],
-      "serverMarked": true,
-      "browserCodes": [
-        "page",
-        "S"
-      ]
-    },
-    {
-      "conceptId": "moles-calcs",
-      "subject": "chemistry",
-      "status": "draft",
-      "planProvenance": "authored",
-      "planReview": "unreviewed",
-      "methods": {
-        "objective": true,
-        "introduction": true,
-        "prior-check": true,
-        "explanation": true,
-        "representation": true,
-        "worked-example": true,
-        "faded-worked-example": true,
-        "misconception-contrast": true,
-        "guided-practice": true,
-        "independent-assessment": true,
-        "transfer": true,
-        "spaced-retrieval": true,
-        "retrieval-all-intervals": true,
-        "summary": true,
-        "accessibility": true,
-        "drawn-figure": false,
-        "interactive-model": false,
-        "interactive-probability": false
-      },
-      "methodCount": 15,
-      "formats": {
-        "shortKeyed": true,
-        "shortUnkeyed": false,
-        "constructed": true,
-        "structured": false,
-        "code": false,
-        "diagram": false,
-        "gapFill": false,
-        "matching": false,
-        "ordering": false,
-        "venn": false,
-        "tree": false,
-        "simulation": false
-      },
-      "formatCodes": [
-        "S",
-        "C"
-      ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
-      "itemCounts": {
-        "shortKeyed": 2,
-        "shortUnkeyed": 0,
-        "constructed": 1,
-        "structured": 0,
-        "structuredParts": 0,
-        "code": 0,
-        "diagram": 0,
-        "gapFill": 0,
-        "matching": 0,
-        "ordering": 0,
-        "venn": 0,
-        "tree": 0,
-        "simulation": 0
-      },
-      "serverCodes": [
-        "S"
-      ],
-      "serverMarked": true,
-      "browserCodes": [
-        "page",
-        "S"
-      ]
-    },
-    {
-      "conceptId": "organic-intro",
-      "subject": "chemistry",
-      "status": "draft",
-      "planProvenance": "supplemental",
-      "planReview": "unreviewed",
-      "methods": {
-        "objective": true,
-        "introduction": true,
-        "prior-check": true,
-        "explanation": true,
-        "representation": true,
-        "worked-example": true,
-        "faded-worked-example": true,
-        "misconception-contrast": true,
-        "guided-practice": true,
-        "independent-assessment": true,
-        "transfer": true,
-        "spaced-retrieval": true,
-        "retrieval-all-intervals": true,
-        "summary": true,
-        "accessibility": true,
-        "drawn-figure": false,
-        "interactive-model": false,
-        "interactive-probability": false
-      },
-      "methodCount": 15,
-      "formats": {
-        "shortKeyed": true,
-        "shortUnkeyed": false,
-        "constructed": true,
-        "structured": false,
-        "code": false,
-        "diagram": false,
-        "gapFill": false,
-        "matching": false,
-        "ordering": false,
-        "venn": false,
-        "tree": false,
-        "simulation": false
-      },
-      "formatCodes": [
-        "S",
-        "C"
-      ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
-      "itemCounts": {
-        "shortKeyed": 2,
-        "shortUnkeyed": 0,
-        "constructed": 1,
-        "structured": 0,
-        "structuredParts": 0,
-        "code": 0,
-        "diagram": 0,
-        "gapFill": 0,
-        "matching": 0,
-        "ordering": 0,
-        "venn": 0,
-        "tree": 0,
-        "simulation": 0
-      },
-      "serverCodes": [
-        "S"
-      ],
-      "serverMarked": true,
-      "browserCodes": [
-        "page",
-        "S"
-      ]
-    },
-    {
-      "conceptId": "periodic-table",
-      "subject": "chemistry",
-      "status": "draft",
-      "planProvenance": "supplemental",
-      "planReview": "unreviewed",
-      "methods": {
-        "objective": true,
-        "introduction": true,
-        "prior-check": true,
-        "explanation": true,
-        "representation": true,
-        "worked-example": true,
-        "faded-worked-example": true,
-        "misconception-contrast": true,
-        "guided-practice": true,
-        "independent-assessment": true,
-        "transfer": true,
-        "spaced-retrieval": true,
-        "retrieval-all-intervals": true,
-        "summary": true,
-        "accessibility": true,
-        "drawn-figure": false,
-        "interactive-model": false,
-        "interactive-probability": false
-      },
-      "methodCount": 15,
-      "formats": {
-        "shortKeyed": true,
-        "shortUnkeyed": false,
-        "constructed": true,
-        "structured": false,
-        "code": false,
-        "diagram": false,
-        "gapFill": false,
-        "matching": false,
-        "ordering": false,
-        "venn": false,
-        "tree": false,
-        "simulation": false
-      },
-      "formatCodes": [
-        "S",
-        "C"
-      ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
-      "itemCounts": {
-        "shortKeyed": 1,
-        "shortUnkeyed": 0,
-        "constructed": 2,
-        "structured": 0,
-        "structuredParts": 0,
-        "code": 0,
-        "diagram": 0,
-        "gapFill": 0,
-        "matching": 0,
-        "ordering": 0,
-        "venn": 0,
-        "tree": 0,
-        "simulation": 0
-      },
-      "serverCodes": [
-        "S"
-      ],
-      "serverMarked": true,
-      "browserCodes": [
-        "page"
-      ]
-    },
-    {
-      "conceptId": "rates-reaction",
       "subject": "chemistry",
       "status": "draft",
       "planProvenance": "supplemental",
@@ -2856,8 +2574,79 @@
       ]
     },
     {
-      "conceptId": "ai-basics",
-      "subject": "computing",
+      "conceptId": "moles-calcs",
+      "subject": "chemistry",
+      "status": "draft",
+      "planProvenance": "authored",
+      "planReview": "unreviewed",
+      "methods": {
+        "objective": true,
+        "introduction": true,
+        "prior-check": true,
+        "explanation": true,
+        "representation": true,
+        "worked-example": true,
+        "faded-worked-example": true,
+        "misconception-contrast": true,
+        "guided-practice": true,
+        "independent-assessment": true,
+        "transfer": true,
+        "spaced-retrieval": true,
+        "retrieval-all-intervals": true,
+        "summary": true,
+        "accessibility": true,
+        "drawn-figure": false,
+        "interactive-model": false,
+        "interactive-probability": false
+      },
+      "methodCount": 15,
+      "formats": {
+        "shortKeyed": true,
+        "shortUnkeyed": false,
+        "constructed": true,
+        "structured": false,
+        "code": false,
+        "diagram": false,
+        "gapFill": false,
+        "matching": false,
+        "ordering": false,
+        "venn": false,
+        "tree": false,
+        "simulation": false
+      },
+      "formatCodes": [
+        "S",
+        "C"
+      ],
+      "figureBlocks": 0,
+      "assessmentItems": 5,
+      "itemCounts": {
+        "shortKeyed": 3,
+        "shortUnkeyed": 0,
+        "constructed": 2,
+        "structured": 0,
+        "structuredParts": 0,
+        "code": 0,
+        "diagram": 0,
+        "gapFill": 0,
+        "matching": 0,
+        "ordering": 0,
+        "venn": 0,
+        "tree": 0,
+        "simulation": 0
+      },
+      "serverCodes": [
+        "S"
+      ],
+      "serverMarked": true,
+      "browserCodes": [
+        "page",
+        "S"
+      ]
+    },
+    {
+      "conceptId": "organic-intro",
+      "subject": "chemistry",
       "status": "draft",
       "planProvenance": "supplemental",
       "planReview": "unreviewed",
@@ -2885,9 +2674,9 @@
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
-        "constructed": false,
+        "constructed": true,
         "structured": false,
-        "code": true,
+        "code": false,
         "diagram": false,
         "gapFill": false,
         "matching": false,
@@ -2898,17 +2687,17 @@
       },
       "formatCodes": [
         "S",
-        "K"
+        "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 7,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 0,
+        "constructed": 5,
         "structured": 0,
         "structuredParts": 0,
-        "code": 1,
+        "code": 0,
         "diagram": 0,
         "gapFill": 0,
         "matching": 0,
@@ -2923,12 +2712,12 @@
       "serverMarked": true,
       "browserCodes": [
         "page",
-        "K"
+        "S"
       ]
     },
     {
-      "conceptId": "algorithms-search",
-      "subject": "computing",
+      "conceptId": "periodic-table",
+      "subject": "chemistry",
       "status": "draft",
       "planProvenance": "supplemental",
       "planReview": "unreviewed",
@@ -2955,10 +2744,10 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": true,
-        "constructed": false,
+        "shortUnkeyed": false,
+        "constructed": true,
         "structured": false,
-        "code": true,
+        "code": false,
         "diagram": false,
         "gapFill": false,
         "matching": false,
@@ -2969,18 +2758,17 @@
       },
       "formatCodes": [
         "S",
-        "s",
-        "K"
+        "C"
       ],
       "figureBlocks": 0,
       "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 1,
-        "shortUnkeyed": 2,
-        "constructed": 0,
+        "shortUnkeyed": 0,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
-        "code": 1,
+        "code": 0,
         "diagram": 0,
         "gapFill": 0,
         "matching": 0,
@@ -2994,13 +2782,12 @@
       ],
       "serverMarked": true,
       "browserCodes": [
-        "page",
-        "K"
+        "page"
       ]
     },
     {
-      "conceptId": "algorithms-sort",
-      "subject": "computing",
+      "conceptId": "rates-reaction",
+      "subject": "chemistry",
       "status": "draft",
       "planProvenance": "supplemental",
       "planReview": "unreviewed",
@@ -3028,9 +2815,9 @@
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
-        "constructed": false,
+        "constructed": true,
         "structured": false,
-        "code": true,
+        "code": false,
         "diagram": false,
         "gapFill": false,
         "matching": false,
@@ -3041,17 +2828,17 @@
       },
       "formatCodes": [
         "S",
-        "K"
+        "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 0,
+        "constructed": 4,
         "structured": 0,
         "structuredParts": 0,
-        "code": 1,
+        "code": 0,
         "diagram": 0,
         "gapFill": 0,
         "matching": 0,
@@ -3066,11 +2853,11 @@
       "serverMarked": true,
       "browserCodes": [
         "page",
-        "K"
+        "S"
       ]
     },
     {
-      "conceptId": "binary-data",
+      "conceptId": "ai-basics",
       "subject": "computing",
       "status": "draft",
       "planProvenance": "supplemental",
@@ -3142,6 +2929,222 @@
       ]
     },
     {
+      "conceptId": "algorithms-search",
+      "subject": "computing",
+      "status": "draft",
+      "planProvenance": "supplemental",
+      "planReview": "unreviewed",
+      "methods": {
+        "objective": true,
+        "introduction": true,
+        "prior-check": true,
+        "explanation": true,
+        "representation": true,
+        "worked-example": true,
+        "faded-worked-example": true,
+        "misconception-contrast": true,
+        "guided-practice": true,
+        "independent-assessment": true,
+        "transfer": true,
+        "spaced-retrieval": true,
+        "retrieval-all-intervals": true,
+        "summary": true,
+        "accessibility": true,
+        "drawn-figure": false,
+        "interactive-model": false,
+        "interactive-probability": false
+      },
+      "methodCount": 15,
+      "formats": {
+        "shortKeyed": true,
+        "shortUnkeyed": true,
+        "constructed": false,
+        "structured": false,
+        "code": true,
+        "diagram": false,
+        "gapFill": false,
+        "matching": false,
+        "ordering": false,
+        "venn": false,
+        "tree": false,
+        "simulation": false
+      },
+      "formatCodes": [
+        "S",
+        "s",
+        "K"
+      ],
+      "figureBlocks": 0,
+      "assessmentItems": 5,
+      "itemCounts": {
+        "shortKeyed": 1,
+        "shortUnkeyed": 3,
+        "constructed": 0,
+        "structured": 0,
+        "structuredParts": 0,
+        "code": 1,
+        "diagram": 0,
+        "gapFill": 0,
+        "matching": 0,
+        "ordering": 0,
+        "venn": 0,
+        "tree": 0,
+        "simulation": 0
+      },
+      "serverCodes": [
+        "S"
+      ],
+      "serverMarked": true,
+      "browserCodes": [
+        "page",
+        "K"
+      ]
+    },
+    {
+      "conceptId": "algorithms-sort",
+      "subject": "computing",
+      "status": "draft",
+      "planProvenance": "supplemental",
+      "planReview": "unreviewed",
+      "methods": {
+        "objective": true,
+        "introduction": true,
+        "prior-check": true,
+        "explanation": true,
+        "representation": true,
+        "worked-example": true,
+        "faded-worked-example": true,
+        "misconception-contrast": true,
+        "guided-practice": true,
+        "independent-assessment": true,
+        "transfer": true,
+        "spaced-retrieval": true,
+        "retrieval-all-intervals": true,
+        "summary": true,
+        "accessibility": true,
+        "drawn-figure": false,
+        "interactive-model": false,
+        "interactive-probability": false
+      },
+      "methodCount": 15,
+      "formats": {
+        "shortKeyed": true,
+        "shortUnkeyed": true,
+        "constructed": false,
+        "structured": false,
+        "code": true,
+        "diagram": false,
+        "gapFill": false,
+        "matching": false,
+        "ordering": false,
+        "venn": false,
+        "tree": false,
+        "simulation": false
+      },
+      "formatCodes": [
+        "S",
+        "s",
+        "K"
+      ],
+      "figureBlocks": 0,
+      "assessmentItems": 7,
+      "itemCounts": {
+        "shortKeyed": 2,
+        "shortUnkeyed": 4,
+        "constructed": 0,
+        "structured": 0,
+        "structuredParts": 0,
+        "code": 1,
+        "diagram": 0,
+        "gapFill": 0,
+        "matching": 0,
+        "ordering": 0,
+        "venn": 0,
+        "tree": 0,
+        "simulation": 0
+      },
+      "serverCodes": [
+        "S"
+      ],
+      "serverMarked": true,
+      "browserCodes": [
+        "page",
+        "K"
+      ]
+    },
+    {
+      "conceptId": "binary-data",
+      "subject": "computing",
+      "status": "draft",
+      "planProvenance": "supplemental",
+      "planReview": "unreviewed",
+      "methods": {
+        "objective": true,
+        "introduction": true,
+        "prior-check": true,
+        "explanation": true,
+        "representation": true,
+        "worked-example": true,
+        "faded-worked-example": true,
+        "misconception-contrast": true,
+        "guided-practice": true,
+        "independent-assessment": true,
+        "transfer": true,
+        "spaced-retrieval": true,
+        "retrieval-all-intervals": true,
+        "summary": true,
+        "accessibility": true,
+        "drawn-figure": false,
+        "interactive-model": false,
+        "interactive-probability": false
+      },
+      "methodCount": 15,
+      "formats": {
+        "shortKeyed": true,
+        "shortUnkeyed": true,
+        "constructed": false,
+        "structured": false,
+        "code": true,
+        "diagram": false,
+        "gapFill": false,
+        "matching": false,
+        "ordering": false,
+        "venn": false,
+        "tree": false,
+        "simulation": false
+      },
+      "formatCodes": [
+        "S",
+        "s",
+        "K"
+      ],
+      "figureBlocks": 0,
+      "assessmentItems": 6,
+      "itemCounts": {
+        "shortKeyed": 2,
+        "shortUnkeyed": 3,
+        "constructed": 0,
+        "structured": 0,
+        "structuredParts": 0,
+        "code": 1,
+        "diagram": 0,
+        "gapFill": 0,
+        "matching": 0,
+        "ordering": 0,
+        "venn": 0,
+        "tree": 0,
+        "simulation": 0
+      },
+      "serverCodes": [
+        "S"
+      ],
+      "serverMarked": true,
+      "browserCodes": [
+        "page",
+        "K"
+      ]
+    },
+    {
       "conceptId": "complexity",
       "subject": "computing",
       "status": "draft",
@@ -3170,7 +3173,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": false,
         "structured": false,
         "code": true,
@@ -3184,13 +3187,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortKeyed": 1,
+        "shortUnkeyed": 3,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -3313,7 +3317,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": false,
         "structured": false,
         "code": true,
@@ -3327,13 +3331,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortUnkeyed": 2,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -3384,77 +3389,6 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
-        "constructed": false,
-        "structured": false,
-        "code": true,
-        "diagram": false,
-        "gapFill": false,
-        "matching": false,
-        "ordering": false,
-        "venn": false,
-        "tree": false,
-        "simulation": false
-      },
-      "formatCodes": [
-        "S",
-        "K"
-      ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
-      "itemCounts": {
-        "shortKeyed": 2,
-        "shortUnkeyed": 0,
-        "constructed": 0,
-        "structured": 0,
-        "structuredParts": 0,
-        "code": 1,
-        "diagram": 0,
-        "gapFill": 0,
-        "matching": 0,
-        "ordering": 0,
-        "venn": 0,
-        "tree": 0,
-        "simulation": 0
-      },
-      "serverCodes": [
-        "S"
-      ],
-      "serverMarked": true,
-      "browserCodes": [
-        "page",
-        "K"
-      ]
-    },
-    {
-      "conceptId": "dictionaries",
-      "subject": "computing",
-      "status": "draft",
-      "planProvenance": "supplemental",
-      "planReview": "unreviewed",
-      "methods": {
-        "objective": true,
-        "introduction": true,
-        "prior-check": true,
-        "explanation": true,
-        "representation": true,
-        "worked-example": true,
-        "faded-worked-example": true,
-        "misconception-contrast": true,
-        "guided-practice": true,
-        "independent-assessment": true,
-        "transfer": true,
-        "spaced-retrieval": true,
-        "retrieval-all-intervals": true,
-        "summary": true,
-        "accessibility": true,
-        "drawn-figure": false,
-        "interactive-model": false,
-        "interactive-probability": false
-      },
-      "methodCount": 15,
-      "formats": {
-        "shortKeyed": true,
         "shortUnkeyed": true,
         "constructed": false,
         "structured": false,
@@ -3473,9 +3407,9 @@
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 5,
+      "assessmentItems": 6,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 3,
         "constructed": 0,
         "structured": 0,
@@ -3499,7 +3433,7 @@
       ]
     },
     {
-      "conceptId": "functions-code",
+      "conceptId": "dictionaries",
       "subject": "computing",
       "status": "draft",
       "planProvenance": "supplemental",
@@ -3571,6 +3505,78 @@
       ]
     },
     {
+      "conceptId": "functions-code",
+      "subject": "computing",
+      "status": "draft",
+      "planProvenance": "supplemental",
+      "planReview": "unreviewed",
+      "methods": {
+        "objective": true,
+        "introduction": true,
+        "prior-check": true,
+        "explanation": true,
+        "representation": true,
+        "worked-example": true,
+        "faded-worked-example": true,
+        "misconception-contrast": true,
+        "guided-practice": true,
+        "independent-assessment": true,
+        "transfer": true,
+        "spaced-retrieval": true,
+        "retrieval-all-intervals": true,
+        "summary": true,
+        "accessibility": true,
+        "drawn-figure": false,
+        "interactive-model": false,
+        "interactive-probability": false
+      },
+      "methodCount": 15,
+      "formats": {
+        "shortKeyed": true,
+        "shortUnkeyed": true,
+        "constructed": false,
+        "structured": false,
+        "code": true,
+        "diagram": false,
+        "gapFill": false,
+        "matching": false,
+        "ordering": false,
+        "venn": false,
+        "tree": false,
+        "simulation": false
+      },
+      "formatCodes": [
+        "S",
+        "s",
+        "K"
+      ],
+      "figureBlocks": 0,
+      "assessmentItems": 6,
+      "itemCounts": {
+        "shortKeyed": 2,
+        "shortUnkeyed": 2,
+        "constructed": 0,
+        "structured": 0,
+        "structuredParts": 0,
+        "code": 2,
+        "diagram": 0,
+        "gapFill": 0,
+        "matching": 0,
+        "ordering": 0,
+        "venn": 0,
+        "tree": 0,
+        "simulation": 0
+      },
+      "serverCodes": [
+        "S"
+      ],
+      "serverMarked": true,
+      "browserCodes": [
+        "page",
+        "K"
+      ]
+    },
+    {
       "conceptId": "lists-arrays",
       "subject": "computing",
       "status": "draft",
@@ -3617,10 +3623,10 @@
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 1,
+        "shortUnkeyed": 2,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -3689,10 +3695,10 @@
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 1,
+        "shortUnkeyed": 2,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -3743,7 +3749,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": false,
         "structured": false,
         "code": true,
@@ -3757,13 +3763,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortUnkeyed": 2,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -3814,7 +3821,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": false,
         "structured": false,
         "code": true,
@@ -3828,13 +3835,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortKeyed": 1,
+        "shortUnkeyed": 2,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -3903,10 +3911,10 @@
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 1,
+        "shortUnkeyed": 2,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -4029,7 +4037,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": false,
         "structured": false,
         "code": true,
@@ -4043,13 +4051,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "K"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortUnkeyed": 2,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -4119,10 +4128,10 @@
         "O"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 0,
-        "shortUnkeyed": 1,
+        "shortUnkeyed": 2,
         "constructed": 0,
         "structured": 0,
         "structuredParts": 0,
@@ -4193,11 +4202,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 2,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -4403,11 +4412,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -4659,14 +4668,14 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": true,
         "structured": false,
         "code": false,
@@ -4680,13 +4689,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "C"
       ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
+      "figureBlocks": 1,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortUnkeyed": 1,
         "constructed": 1,
         "structured": 0,
         "structuredParts": 0,
@@ -4823,11 +4833,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -4869,11 +4879,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -4892,10 +4902,10 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
+      "figureBlocks": 1,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -4939,11 +4949,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -4962,12 +4972,12 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
+      "figureBlocks": 1,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -5086,7 +5096,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": true,
         "structured": false,
         "code": false,
@@ -5100,13 +5110,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortUnkeyed": 1,
         "constructed": 1,
         "structured": 0,
         "structuredParts": 0,
@@ -5457,11 +5468,11 @@
         "X"
       ],
       "figureBlocks": 1,
-      "assessmentItems": 7,
+      "assessmentItems": 8,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 3,
+        "constructed": 4,
         "structured": 3,
         "structuredParts": 6,
         "code": 0,
@@ -5528,11 +5539,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 2,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -5599,11 +5610,11 @@
         "X"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 7,
+      "assessmentItems": 8,
       "itemCounts": {
         "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 3,
         "structuredParts": 6,
         "code": 0,
@@ -5670,11 +5681,11 @@
         "C"
       ],
       "figureBlocks": 1,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -5813,11 +5824,11 @@
         "D"
       ],
       "figureBlocks": 2,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -5955,11 +5966,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -6165,11 +6176,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -6211,11 +6222,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -6234,7 +6245,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -6358,7 +6369,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": true,
         "structured": false,
         "code": false,
@@ -6372,14 +6383,15 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 6,
       "itemCounts": {
-        "shortKeyed": 2,
-        "shortUnkeyed": 0,
-        "constructed": 1,
+        "shortKeyed": 1,
+        "shortUnkeyed": 3,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -6428,7 +6440,7 @@
       "methodCount": 15,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": true,
         "structured": false,
         "code": false,
@@ -6442,13 +6454,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortUnkeyed": 1,
         "constructed": 1,
         "structured": 0,
         "structuredParts": 0,
@@ -6515,9 +6528,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -6585,11 +6598,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -6725,11 +6738,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 2,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -6796,11 +6809,11 @@
         "X"
       ],
       "figureBlocks": 1,
-      "assessmentItems": 5,
+      "assessmentItems": 7,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 2,
         "structuredParts": 4,
         "code": 0,
@@ -6867,9 +6880,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -6937,9 +6950,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 2,
+      "assessmentItems": 3,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -7007,11 +7020,11 @@
         "C"
       ],
       "figureBlocks": 1,
-      "assessmentItems": 2,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -7077,11 +7090,11 @@
         "C"
       ],
       "figureBlocks": 1,
-      "assessmentItems": 2,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -7147,11 +7160,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -7296,11 +7309,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -7413,11 +7426,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -7436,7 +7449,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 2,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -7483,11 +7496,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -7506,7 +7519,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -7553,14 +7566,14 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
-        "shortUnkeyed": false,
+        "shortUnkeyed": true,
         "constructed": true,
         "structured": false,
         "code": false,
@@ -7574,13 +7587,14 @@
       },
       "formatCodes": [
         "S",
+        "s",
         "C"
       ],
-      "figureBlocks": 0,
-      "assessmentItems": 3,
+      "figureBlocks": 1,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
-        "shortUnkeyed": 0,
+        "shortUnkeyed": 1,
         "constructed": 1,
         "structured": 0,
         "structuredParts": 0,
@@ -7647,11 +7661,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 4,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -7717,11 +7731,11 @@
         "C"
       ],
       "figureBlocks": 1,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -7788,11 +7802,11 @@
         "C"
       ],
       "figureBlocks": 1,
-      "assessmentItems": 2,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -8002,11 +8016,11 @@
         "C"
       ],
       "figureBlocks": 1,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -8352,11 +8366,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 2,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -8422,11 +8436,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -8845,11 +8859,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 5,
+      "assessmentItems": 6,
       "itemCounts": {
         "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -8985,11 +8999,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -9055,9 +9069,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -9270,9 +9284,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
         "constructed": 2,
         "structured": 0,
@@ -9327,7 +9341,7 @@
         "constructed": true,
         "structured": false,
         "code": false,
-        "diagram": false,
+        "diagram": true,
         "gapFill": false,
         "matching": false,
         "ordering": false,
@@ -9337,10 +9351,11 @@
       },
       "formatCodes": [
         "S",
-        "C"
+        "C",
+        "D"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 1,
         "shortUnkeyed": 0,
@@ -9348,7 +9363,7 @@
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
-        "diagram": 0,
+        "diagram": 1,
         "gapFill": 0,
         "matching": 0,
         "ordering": 0,
@@ -9357,7 +9372,8 @@
         "simulation": 0
       },
       "serverCodes": [
-        "S"
+        "S",
+        "D"
       ],
       "serverMarked": true,
       "browserCodes": [
@@ -9480,11 +9496,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -9550,11 +9566,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -9620,9 +9636,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -9691,13 +9707,13 @@
         "X"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 5,
+      "assessmentItems": 6,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
-        "structured": 2,
-        "structuredParts": 4,
+        "constructed": 3,
+        "structured": 1,
+        "structuredParts": 2,
         "code": 0,
         "diagram": 0,
         "gapFill": 0,
@@ -9762,11 +9778,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -9832,9 +9848,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -9902,9 +9918,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -9972,11 +9988,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -10042,11 +10058,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
         "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 1,
+        "constructed": 2,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -10112,11 +10128,11 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 5,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
-        "constructed": 2,
+        "constructed": 3,
         "structured": 0,
         "structuredParts": 0,
         "code": 0,
@@ -10182,9 +10198,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 3,
+      "assessmentItems": 4,
       "itemCounts": {
-        "shortKeyed": 2,
+        "shortKeyed": 3,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -10211,24 +10227,38 @@
     "noServerMarkedAssessment": [],
     "unkeyedShortAnswerLessons": [
       "photosynthesis",
+      "covalent-bonding",
+      "ai-basics",
       "algorithms-search",
+      "algorithms-sort",
       "binary-data",
+      "complexity",
       "conditionals",
+      "cybersecurity",
+      "databases-sql",
       "dictionaries",
       "functions-code",
       "lists-arrays",
       "loops",
+      "networks",
+      "recursion",
       "statistics-data",
       "variables",
+      "web-stack",
       "what-is-code",
+      "bearings",
+      "circle-geometry-adv",
+      "loci-constructions",
+      "logic-maths",
+      "quadratic-graphs",
       "electricity-circuits"
     ],
-    "unkeyedShortAnswerItems": 18,
-    "constructedResponseItems": 152,
+    "unkeyedShortAnswerItems": 51,
+    "constructedResponseItems": 234,
     "constructedResponseLessons": 118,
-    "structuredItems": 16,
+    "structuredItems": 15,
     "structuredLessons": 8,
-    "codeItems": 18,
+    "codeItems": 19,
     "gapFillItems": 1,
     "matchingItems": 2,
     "orderingItems": 1,
@@ -10252,9 +10282,9 @@
       "web-stack",
       "what-is-code"
     ],
-    "diagramItems": 2,
-    "figureLessons": 19,
-    "figureBlocks": 21,
+    "diagramItems": 3,
+    "figureLessons": 26,
+    "figureBlocks": 29,
     "interactiveFractionLessons": 0,
     "interactiveProbabilityLessons": 2,
     "allThreeRetrievalIntervals": 136,

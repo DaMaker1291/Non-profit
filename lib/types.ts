@@ -322,6 +322,29 @@ export type FigureSpec =
       showDegrees?: boolean;
     }
   | {
+      /** A BEARING: one leg from a north mark, with the angle counted
+       *  CLOCKWISE from north. The arc is the direction, so "clockwise from
+       *  north" is a shape rather than a rule to remember. Geometry and the
+       *  three-digit label are `lib/lesson-figure.ts#rayLayout`. */
+      kind: "ray";
+      /** The bearing, in degrees clockwise from north. */
+      bearing: number;
+      /** The return leg, drawn faintly, when the lesson shows it. */
+      backBearing?: number;
+      /** What the leg is worth, e.g. `8 km`. Printed at its end. */
+      label?: string;
+    }
+  | {
+      /** A PLACE-VALUE GRID: one column per place, with what that place is
+       *  WORTH printed above its digit. Base 2 becomes columns before it is a
+       *  sum. Geometry and the printed total are `lib/lesson-figure.ts#gridLayout`. */
+      kind: "grid";
+      /** The digits, most significant place first. */
+      digits: number[];
+      /** The base the columns count in. */
+      base: number;
+    }
+  | {
       /** A right-angled triangle, right angle at the bottom-left, drawn to
        *  SCALE from its two legs — so the picture and the numbers cannot
        *  disagree. A side whose label is `false` is the UNKNOWN and is drawn

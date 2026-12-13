@@ -703,11 +703,11 @@ function Ray({ spec }: { spec: Extract<LessonFigureSpec, { kind: "ray" }> }) {
       <line x1={L.cx} y1={L.cy} x2={L.leg[0]} y2={L.leg[1]} stroke="var(--accent)" strokeWidth={2.5} />
       <circle cx={L.cx} cy={L.cy} r={4} fill="var(--accent)" />
       <path d={arc} fill="none" stroke="var(--accent)" strokeWidth={1.75} />
-      <text x={L.arc.to[0] + 10} y={L.arc.to[1] - 4} fontSize={13} fontWeight={700} fill="var(--text)">
+      <text x={L.bearingLabel[0]} y={L.bearingLabel[1] + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">
         {L.bearingText}
       </text>
       {spec.label ? (
-        <text x={L.leg[0]} y={L.leg[1] - 8} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">
+        <text x={L.legLabel[0]} y={L.legLabel[1] + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">
           {spec.label}
         </text>
       ) : null}

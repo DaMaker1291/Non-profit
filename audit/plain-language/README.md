@@ -65,17 +65,23 @@ usage data supports (maths 24 of 40 lesson opens; chemistry 8; biology 8).
 
 | Page | Prose rewritten | Sentence limit met | Plan entry written | Picture the concept needs |
 |---|---|---|---|---|
-| circle-area-arc | yes | yes | no | no — the cards are formulas; a sector picture is missing |
-| bearings | yes | yes | no | partly — a scatter figure, but no north ray |
-| proportional-graphs | yes | yes | no | yes — both models have a scatter figure |
-| number-bases | yes | yes | no | no — a base-2 place-value grid is missing |
+| circle-area-arc | yes | yes | no | yes — a 90° sector of a cut circle, measured at 320 by the walk |
+| bearings | yes | yes | no | yes — a ray from north at 045° with its 225° return leg |
+| proportional-graphs | yes | yes | no | yes — the direct-proportion line through the origin |
+| number-bases | yes | yes | no | yes — a base-2 place-value grid for 1101 |
 
 So these four are NOT finished lessons. Their teaching and checks are at the
-standard of the 24; their plan entry, their figure where one is missing, and
-their row in the browser walk are not done. The catalogue still records them as
-`supplemental` plans, which is the honest label, and nothing on the page claims
-otherwise. The next step is a plan entry plus a walk row for each, which is a
-separate job from the prose.
+standard of the 24, and each now has the picture its idea needs plus a walk row
+that measures it at 320 and 1280. Their plan entry is still not written, so the
+catalogue records them as `supplemental` plans, which is the honest label, and
+nothing on the page claims otherwise.
+
+The two new drawings came from two new figure kinds, `ray` and `grid`. A bearing
+is an angle from north, and the axes figure it replaced drew a 45° line above
+the east arrow — a gradient read as an angle from x. A base is a set of columns,
+and the flow it replaced showed the division route without ever showing what a
+digit is worth. Both kinds own one geometry function that the page and the
+published twin both call.
 
 Two limit exceptions in this batch, both because the string is also an accepted
 answer: `number-bases` a4 is 21 words, and the earlier `equations-stoich` a2 is

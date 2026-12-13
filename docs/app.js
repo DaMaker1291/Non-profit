@@ -966,10 +966,10 @@
     parts.push('<path d="M ' + L.arc.from[0] + " " + L.arc.from[1] + " A " + L.arc.radius + " " + L.arc.radius +
       " 0 " + (L.arc.largeArc ? 1 : 0) + " 1 " + L.arc.to[0] + " " + L.arc.to[1] +
       '" fill="none" stroke="var(--accent)" stroke-width="1.75"/>');
-    parts.push('<text x="' + (L.arc.to[0] + 10) + '" y="' + (L.arc.to[1] - 4) +
-      '" font-size="13" font-weight="700" fill="var(--text)">' + esc(L.bearingText) + '</text>');
+    parts.push('<text x="' + L.bearingLabel[0] + '" y="' + (L.bearingLabel[1] + 4) +
+      '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">' + esc(L.bearingText) + '</text>');
     if (spec.label) {
-      parts.push('<text x="' + L.leg[0] + '" y="' + (L.leg[1] - 8) +
+      parts.push('<text x="' + L.legLabel[0] + '" y="' + (L.legLabel[1] + 4) +
         '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">' + esc(spec.label) + '</text>');
     }
     return svgWrap(L.width, L.height, parts);

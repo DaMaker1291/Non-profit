@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/assessment-format-matrix.mjs",
-  "generatedAt": "2026-11-13T23:07:56.974Z",
+  "generatedAt": "2026-12-11T21:41:52.007Z",
   "contract": "openmind.assessment-format-matrix/1.0",
   "policy": {
     "universal": [
@@ -19,14 +19,14 @@
     "optional": "gap-fill, matching, ordering and extra structured forms are useful but not compulsory"
   },
   "totals": {
-    "lessons": 135,
-    "withAllRecommended": 84,
-    "withMissingRecommended": 51,
+    "lessons": 136,
+    "withAllRecommended": 88,
+    "withMissingRecommended": 48,
     "bySubject": {
       "maths": {
-        "lessons": 67,
-        "withAllRecommended": 45,
-        "missingRecommended": 22
+        "lessons": 68,
+        "withAllRecommended": 50,
+        "missingRecommended": 18
       },
       "physics": {
         "lessons": 18,
@@ -35,44 +35,44 @@
       },
       "chemistry": {
         "lessons": 16,
-        "withAllRecommended": 8,
-        "missingRecommended": 9
+        "withAllRecommended": 7,
+        "missingRecommended": 10
       },
       "biology": {
         "lessons": 16,
-        "withAllRecommended": 2,
-        "missingRecommended": 23
+        "withAllRecommended": 1,
+        "missingRecommended": 24
       },
       "computing": {
         "lessons": 18,
-        "withAllRecommended": 17,
-        "missingRecommended": 1
+        "withAllRecommended": 18,
+        "missingRecommended": 0
       }
     },
     "byFormat": {
       "multiple-choice": {
-        "recommended": 135,
-        "present": 135,
+        "recommended": 136,
+        "present": 136,
         "missingRecommended": 0
       },
       "short-answer": {
-        "recommended": 135,
-        "present": 135,
+        "recommended": 136,
+        "present": 136,
         "missingRecommended": 0
       },
       "constructed-response": {
-        "recommended": 117,
-        "present": 117,
+        "recommended": 118,
+        "present": 118,
         "missingRecommended": 0
       },
       "numerical": {
         "recommended": 76,
-        "present": 123,
+        "present": 127,
         "missingRecommended": 0
       },
       "structured": {
         "recommended": 0,
-        "present": 4,
+        "present": 8,
         "missingRecommended": 0
       },
       "gap-fill": {
@@ -91,14 +91,14 @@
         "missingRecommended": 0
       },
       "diagram": {
-        "recommended": 19,
-        "present": 2,
-        "missingRecommended": 19
+        "recommended": 20,
+        "present": 3,
+        "missingRecommended": 20
       },
       "graph": {
-        "recommended": 47,
-        "present": 17,
-        "missingRecommended": 30
+        "recommended": 44,
+        "present": 18,
+        "missingRecommended": 26
       },
       "practical": {
         "recommended": 14,
@@ -112,12 +112,12 @@
       },
       "debugging": {
         "recommended": 9,
-        "present": 32,
+        "present": 36,
         "missingRecommended": 0
       },
       "transfer": {
-        "recommended": 135,
-        "present": 135,
+        "recommended": 136,
+        "present": 136,
         "missingRecommended": 0
       }
     }
@@ -126,7 +126,7 @@
     {
       "id": "fractions",
       "subject": "maths",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "title": "GCSE Mathematics",
       "present": [
         "constructed-response",
@@ -1032,6 +1032,7 @@
         "multiple-choice",
         "numerical",
         "short-answer",
+        "structured",
         "transfer"
       ],
       "recommended": [
@@ -1054,10 +1055,9 @@
         "gap-fill",
         "matching",
         "ordering",
-        "structured",
         "diagram"
       ],
-      "variety": 7,
+      "variety": 8,
       "numerical": true
     },
     {
@@ -1274,6 +1274,7 @@
         "multiple-choice",
         "numerical",
         "short-answer",
+        "structured",
         "transfer"
       ],
       "recommended": [
@@ -1296,10 +1297,9 @@
         "gap-fill",
         "matching",
         "ordering",
-        "structured",
         "diagram"
       ],
-      "variety": 7,
+      "variety": 8,
       "numerical": true
     },
     {
@@ -1353,6 +1353,7 @@
         "multiple-choice",
         "numerical",
         "short-answer",
+        "structured",
         "transfer"
       ],
       "recommended": [
@@ -1375,12 +1376,50 @@
         "gap-fill",
         "matching",
         "ordering",
-        "structured",
         "diagram",
         "debugging"
       ],
-      "variety": 6,
+      "variety": 7,
       "numerical": true
+    },
+    {
+      "id": "factors-primes",
+      "subject": "maths",
+      "version": "1.0.0",
+      "title": "GCSE Mathematics",
+      "present": [
+        "constructed-response",
+        "generated-practice",
+        "multiple-choice",
+        "numerical",
+        "short-answer",
+        "structured",
+        "transfer"
+      ],
+      "recommended": [
+        "constructed-response",
+        "multiple-choice",
+        "short-answer",
+        "transfer"
+      ],
+      "optional": [
+        "debugging",
+        "diagram",
+        "gap-fill",
+        "matching",
+        "ordering",
+        "structured"
+      ],
+      "missingRecommended": [],
+      "missingOptional": [
+        "gap-fill",
+        "matching",
+        "ordering",
+        "diagram",
+        "debugging"
+      ],
+      "variety": 7,
+      "numerical": false
     },
     {
       "id": "percentages",
@@ -1425,7 +1464,7 @@
     {
       "id": "quadratics",
       "subject": "maths",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "GCSE Mathematics",
       "present": [
         "constructed-response",
@@ -1551,6 +1590,7 @@
       "title": "GCSE Physics",
       "present": [
         "constructed-response",
+        "diagram",
         "generated-practice",
         "multiple-choice",
         "numerical",
@@ -1581,10 +1621,9 @@
         "matching",
         "ordering",
         "structured",
-        "diagram",
         "debugging"
       ],
-      "variety": 6,
+      "variety": 7,
       "numerical": true
     },
     {
@@ -1602,6 +1641,7 @@
       ],
       "recommended": [
         "constructed-response",
+        "diagram",
         "multiple-choice",
         "short-answer",
         "transfer"
@@ -1614,7 +1654,9 @@
         "ordering",
         "structured"
       ],
-      "missingRecommended": [],
+      "missingRecommended": [
+        "diagram"
+      ],
       "missingOptional": [
         "gap-fill",
         "matching",
@@ -1961,6 +2003,7 @@
       "title": "GCSE Biology",
       "present": [
         "constructed-response",
+        "debugging",
         "generated-practice",
         "multiple-choice",
         "short-answer",
@@ -1991,10 +2034,9 @@
         "matching",
         "ordering",
         "structured",
-        "diagram",
-        "debugging"
+        "diagram"
       ],
-      "variety": 5,
+      "variety": 6,
       "numerical": false
     },
     {
@@ -2783,7 +2825,7 @@
     {
       "id": "sequences",
       "subject": "maths",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "GCSE Mathematics",
       "present": [
         "constructed-response",
@@ -3100,6 +3142,7 @@
       ],
       "recommended": [
         "constructed-response",
+        "graph",
         "multiple-choice",
         "short-answer",
         "transfer"
@@ -3112,7 +3155,9 @@
         "ordering",
         "structured"
       ],
-      "missingRecommended": [],
+      "missingRecommended": [
+        "graph"
+      ],
       "missingOptional": [
         "gap-fill",
         "matching",
@@ -3924,7 +3969,7 @@
     {
       "id": "functions",
       "subject": "maths",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "GCSE Mathematics",
       "present": [
         "constructed-response",
@@ -4091,7 +4136,7 @@
     {
       "id": "pythagoras",
       "subject": "maths",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "GCSE Mathematics",
       "present": [
         "constructed-response",
@@ -4171,7 +4216,7 @@
     {
       "id": "transformations",
       "subject": "maths",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "GCSE Mathematics",
       "present": [
         "constructed-response",
@@ -4339,6 +4384,7 @@
         "debugging",
         "generated-practice",
         "multiple-choice",
+        "numerical",
         "short-answer",
         "transfer"
       ],
@@ -4364,7 +4410,7 @@
         "structured",
         "diagram"
       ],
-      "variety": 6,
+      "variety": 7,
       "numerical": false
     },
     {
@@ -4410,10 +4456,11 @@
       "id": "complexity",
       "subject": "computing",
       "version": "1.0.0",
-      "title": "GCSE Computer Science",
+      "title": "A-level Computer Science",
       "present": [
         "code",
         "generated-practice",
+        "graph",
         "multiple-choice",
         "numerical",
         "short-answer",
@@ -4434,9 +4481,7 @@
         "ordering",
         "structured"
       ],
-      "missingRecommended": [
-        "graph"
-      ],
+      "missingRecommended": [],
       "missingOptional": [
         "gap-fill",
         "matching",
@@ -4445,7 +4490,7 @@
         "diagram",
         "debugging"
       ],
-      "variety": 6,
+      "variety": 7,
       "numerical": false
     },
     {
@@ -4495,6 +4540,7 @@
         "code",
         "generated-practice",
         "multiple-choice",
+        "numerical",
         "short-answer",
         "transfer"
       ],
@@ -4521,49 +4567,11 @@
         "diagram",
         "debugging"
       ],
-      "variety": 5,
+      "variety": 6,
       "numerical": false
     },
     {
       "id": "networks",
-      "subject": "computing",
-      "version": "1.0.0",
-      "title": "GCSE Computer Science",
-      "present": [
-        "code",
-        "generated-practice",
-        "multiple-choice",
-        "short-answer",
-        "transfer"
-      ],
-      "recommended": [
-        "code",
-        "multiple-choice",
-        "short-answer",
-        "transfer"
-      ],
-      "optional": [
-        "debugging",
-        "diagram",
-        "gap-fill",
-        "matching",
-        "ordering",
-        "structured"
-      ],
-      "missingRecommended": [],
-      "missingOptional": [
-        "gap-fill",
-        "matching",
-        "ordering",
-        "structured",
-        "diagram",
-        "debugging"
-      ],
-      "variety": 5,
-      "numerical": false
-    },
-    {
-      "id": "recursion",
       "subject": "computing",
       "version": "1.0.0",
       "title": "GCSE Computer Science",
@@ -4599,6 +4607,44 @@
         "diagram"
       ],
       "variety": 7,
+      "numerical": false
+    },
+    {
+      "id": "recursion",
+      "subject": "computing",
+      "version": "1.0.0",
+      "title": "GCSE Computer Science",
+      "present": [
+        "code",
+        "debugging",
+        "generated-practice",
+        "multiple-choice",
+        "short-answer",
+        "transfer"
+      ],
+      "recommended": [
+        "code",
+        "multiple-choice",
+        "short-answer",
+        "transfer"
+      ],
+      "optional": [
+        "debugging",
+        "diagram",
+        "gap-fill",
+        "matching",
+        "ordering",
+        "structured"
+      ],
+      "missingRecommended": [],
+      "missingOptional": [
+        "gap-fill",
+        "matching",
+        "ordering",
+        "structured",
+        "diagram"
+      ],
+      "variety": 6,
       "numerical": false
     },
     {
@@ -4863,7 +4909,6 @@
       ],
       "recommended": [
         "constructed-response",
-        "graph",
         "multiple-choice",
         "numerical",
         "short-answer",
@@ -4877,9 +4922,7 @@
         "ordering",
         "structured"
       ],
-      "missingRecommended": [
-        "graph"
-      ],
+      "missingRecommended": [],
       "missingOptional": [
         "gap-fill",
         "matching",
@@ -4898,6 +4941,7 @@
       "title": "GCSE Mathematics",
       "present": [
         "constructed-response",
+        "debugging",
         "generated-practice",
         "multiple-choice",
         "numerical",
@@ -4906,7 +4950,6 @@
       ],
       "recommended": [
         "constructed-response",
-        "graph",
         "multiple-choice",
         "short-answer",
         "transfer"
@@ -4919,25 +4962,22 @@
         "ordering",
         "structured"
       ],
-      "missingRecommended": [
-        "graph"
-      ],
+      "missingRecommended": [],
       "missingOptional": [
         "gap-fill",
         "matching",
         "ordering",
         "structured",
-        "diagram",
-        "debugging"
+        "diagram"
       ],
-      "variety": 6,
+      "variety": 7,
       "numerical": false
     },
     {
       "id": "logs",
       "subject": "maths",
       "version": "1.0.0",
-      "title": "GCSE Mathematics",
+      "title": "A-level Mathematics",
       "present": [
         "constructed-response",
         "generated-practice",
@@ -4948,7 +4988,6 @@
       ],
       "recommended": [
         "constructed-response",
-        "graph",
         "multiple-choice",
         "numerical",
         "short-answer",
@@ -4962,9 +5001,7 @@
         "ordering",
         "structured"
       ],
-      "missingRecommended": [
-        "graph"
-      ],
+      "missingRecommended": [],
       "missingOptional": [
         "gap-fill",
         "matching",
@@ -4980,7 +5017,7 @@
       "id": "calculus-diff",
       "subject": "maths",
       "version": "1.0.0",
-      "title": "GCSE Mathematics",
+      "title": "A-level Mathematics",
       "present": [
         "constructed-response",
         "generated-practice",
@@ -5023,7 +5060,7 @@
       "id": "calculus-int",
       "subject": "maths",
       "version": "1.0.0",
-      "title": "GCSE Mathematics",
+      "title": "A-level Mathematics",
       "present": [
         "constructed-response",
         "generated-practice",
@@ -5065,7 +5102,7 @@
       "id": "kinematics",
       "subject": "maths",
       "version": "1.0.0",
-      "title": "GCSE Mathematics",
+      "title": "A-level Mathematics/Physics",
       "present": [
         "constructed-response",
         "generated-practice",
@@ -5146,7 +5183,7 @@
       "id": "matrices-intro",
       "subject": "maths",
       "version": "1.0.0",
-      "title": "GCSE Mathematics",
+      "title": "A-level/Further Mathematics",
       "present": [
         "constructed-response",
         "generated-practice",
@@ -5273,6 +5310,7 @@
       "title": "GCSE Mathematics",
       "present": [
         "constructed-response",
+        "debugging",
         "generated-practice",
         "multiple-choice",
         "numerical",
@@ -5299,10 +5337,9 @@
         "matching",
         "ordering",
         "structured",
-        "diagram",
-        "debugging"
+        "diagram"
       ],
-      "variety": 6,
+      "variety": 7,
       "numerical": false
     },
     {
@@ -5314,6 +5351,7 @@
         "constructed-response",
         "generated-practice",
         "multiple-choice",
+        "numerical",
         "short-answer",
         "transfer"
       ],
@@ -5343,7 +5381,7 @@
         "diagram",
         "debugging"
       ],
-      "variety": 5,
+      "variety": 6,
       "numerical": false
     },
     {
@@ -5568,7 +5606,6 @@
       ],
       "recommended": [
         "constructed-response",
-        "graph",
         "multiple-choice",
         "short-answer",
         "transfer"
@@ -5581,9 +5618,7 @@
         "ordering",
         "structured"
       ],
-      "missingRecommended": [
-        "graph"
-      ],
+      "missingRecommended": [],
       "missingOptional": [
         "gap-fill",
         "matching",

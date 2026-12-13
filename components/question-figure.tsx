@@ -1,5 +1,7 @@
 "use client";
 
+import { gridLayout as E_gridLayout, rayLayout as E_rayLayout } from "@/lib/lesson-figure";
+
 // ─────────────────────────────────────────────────────────────────────────────
 // THE DIAGRAM, DRAWN.
 //
@@ -864,11 +866,54 @@ function WaveGraphic({ spec }: { spec: Extract<FigureSpec, { kind: "wave" }> }) 
   );
 }
 
+/** A BEARING FROM NORTH. Same geometry as the lesson drawing
+ *  (`lib/lesson-figure.ts#rayLayout`), so a plan figure and a page figure cannot
+ *  disagree about where 045° points. */
+function Ray({ spec }: { spec: Extract<FigureSpec, { kind: "ray" }> }) {
+  const L = E_rayLayout(spec);
+  const arc = `M ${L.arc.from[0]} ${L.arc.from[1]} A ${L.arc.radius} ${L.arc.radius} 0 ${L.arc.largeArc ? 1 : 0} 1 ${L.arc.to[0]} ${L.arc.to[1]}`;
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true" focusable="false" style={{ width: "100%", height: "auto", display: "block" }}>
+      <line x1={L.cx} y1={L.cy} x2={L.north[0]} y2={L.north[1]} stroke="var(--line)" strokeWidth={1.5} strokeDasharray="4 4" />
+      <text x={L.north[0]} y={L.north[1] - 6} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">N</text>
+      {L.back ? <line x1={L.cx} y1={L.cy} x2={L.back[0]} y2={L.back[1]} stroke="var(--line)" strokeWidth={1.5} strokeDasharray="6 5" /> : null}
+      <line x1={L.cx} y1={L.cy} x2={L.leg[0]} y2={L.leg[1]} stroke="var(--accent)" strokeWidth={2.5} />
+      <circle cx={L.cx} cy={L.cy} r={4} fill="var(--accent)" />
+      <path d={arc} fill="none" stroke="var(--accent)" strokeWidth={1.75} />
+      <text x={L.bearingLabel[0]} y={L.bearingLabel[1] + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">{L.bearingText}</text>
+      {spec.label ? (
+        <text x={L.legLabel[0]} y={L.legLabel[1] + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">{spec.label}</text>
+      ) : null}
+    </svg>
+  );
+}
+
+/** A PLACE-VALUE GRID. Same geometry and total as the lesson drawing
+ *  (`lib/lesson-figure.ts#gridLayout`). */
+function Grid({ spec }: { spec: Extract<FigureSpec, { kind: "grid" }> }) {
+  const L = E_gridLayout(spec);
+  return (
+    <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true" focusable="false" style={{ width: "100%", height: "auto", display: "block" }}>
+      {L.columns.map((c) => (
+        <g key={`col-${c.place}`}>
+          <text x={c.x + c.w / 2} y={20} textAnchor="middle" fontSize={12.5} fill="var(--text-muted)">{c.place}</text>
+          <rect x={c.x} y={32} width={c.w} height={44} rx={6} fill="var(--surface-sunken)" stroke="var(--line)" strokeWidth={1.25} />
+          <text x={c.x + c.w / 2} y={62} textAnchor="middle" fontSize={22} fontWeight={700} fill="var(--text)">{c.digit}</text>
+        </g>
+      ))}
+      <text x={L.width / 2} y={100} textAnchor="middle" fontSize={13} fill="var(--text)">{`${L.expanded} = ${L.total}`}</text>
+      <text x={L.width / 2} y={114} textAnchor="middle" fontSize={11.5} fill="var(--text-muted)">{`base ${L.base}`}</text>
+    </svg>
+  );
+}
+
 export function FigureGraphic({ spec }: { spec: FigureSpec }) {
   return (
     <>
       {spec.kind === "axes" && <Axes spec={spec} />}
       {spec.kind === "pie" && <Pie spec={spec} />}
+      {spec.kind === "ray" && <Ray spec={spec} />}
+      {spec.kind === "grid" && <Grid spec={spec} />}
       {spec.kind === "right-triangle" && <RightTriangle spec={spec} />}
       {spec.kind === "number-line" && <NumberLine spec={spec} />}
       {spec.kind === "balance" && <Balance spec={spec} />}

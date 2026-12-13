@@ -7378,6 +7378,11 @@ exports.atomLayout = atomLayout;
 exports.FIGURE_KINDS = [
     "axes",
     "pie",
+    // RAY AND GRID ARE LESSON KINDS THAT A PLAN MAY ALSO CARRY: a bearing and a
+    // place-value grid are the pictures `bearings` and `number-bases` need. Their
+    // geometry lives in `lib/lesson-figure.ts` and both renderers call it.
+    "ray",
+    "grid",
     "right-triangle",
     "number-line",
     "balance",
@@ -37920,7 +37925,11 @@ function gridLayout(spec) {
     };
 }
 exports.RAY_SIDE = 240;
-exports.RAY_REACH = 0.78;
+/** HOW FAR THE LEG REACHES, as a fraction of the frame. The first value was
+ *  0.78, which put the north tip ABOVE the frame (120 − 187) and pushed the
+ *  "N" and the distance label off a 320-px screen. The browser walk found it,
+ *  not a geometry assertion: the angles were right all along. */
+exports.RAY_REACH = 0.34;
 function rayLayout(spec) {
     const cx = exports.RAY_SIDE / 2;
     const cy = exports.RAY_SIDE / 2;
@@ -37947,6 +37956,22 @@ function rayLayout(spec) {
             largeArc: bearing > 180,
         },
         bearingText: `${String(Math.round(bearing)).padStart(3, "0")}°`,
+        // TWO LABELS, TWO PLACES. The first version put the bearing just past the
+        // arc and the distance beside the leg's end, and at 320 px on a 045° bearing
+        // they overlapped ("045° × 8 km" — the browser walk). The angle now sits on
+        // the arc's own bisector, and the value sits past the leg along the leg.
+        // The offsets are PERPENDICULAR, because two labels on one line collide at
+        // 0° whatever the radius: measured, "045°" and "8 km" eight pixels apart.
+        // The angle sits left of the arc's bisector, the value right of the leg.
+        // INSIDE THE ARC, not outside it. Outside, the angle label reached the north
+        // mark's own "N" at 320 (measured: "N × 045°"); inside, it sits between the
+        // centre and the arc, where the drawing is already empty.
+        bearingLabel: point(bearing / 2, arcRadius - 20),
+        legLabel: (() => {
+            const at = point(bearing, reach + 16);
+            const a = (bearing * Math.PI) / 180;
+            return [at[0] + 16 * Math.cos(a), at[1] + 16 * Math.sin(a)];
+        })(),
     };
 }
 /** The one owner of a pie's geometry, for lessons and questions alike. */
@@ -41249,18 +41274,12 @@ exports.LESSON_FIGURES = {
         },
         caption: "A locus is every point that satisfies a condition. The circle is the locus of points a fixed distance r from a fixed point; the radius drawn from the centre shows that every point on the rim is the same distance away.",
     },
+    // A BEARING IS A DIRECTION FROM NORTH, so the drawing starts at north and
+    // counts clockwise. The old figure was a pair of axes with a line at 45°,
+    // which is a gradient — the one thing a bearing is not.
     bearings: {
-        spec: {
-            kind: "axes",
-            xMin: 0, xMax: 5, yMin: 0, yMax: 5,
-            lines: [
-                { from: [1, 1], to: [1, 2.3], arrow: true, label: "N" },
-                { from: [1, 1], to: [4, 4], arrow: true, label: "bearing 045°" },
-                { from: [1, 1], to: [4, 1], dashed: true, label: "east" },
-            ],
-            points: [{ at: [1, 1], label: "start" }],
-        },
-        caption: "A bearing is measured clockwise from north, so it names a direction with one number. The dashed east line makes the angle visible: 045° is halfway between north and east, and a bearing is always written with three figures.",
+        spec: { kind: "ray", bearing: 45, backBearing: 225, label: "8 km" },
+        caption: "A bearing is counted clockwise from north, so one number names a direction. Here 045° is halfway between north and east. The dashed leg is the journey home. It is the same line, so its bearing is 225°. That is exactly 180° more. Bearings are always written with three digits.",
     },
     "algebraic-fractions": {
         spec: {
@@ -41287,18 +41306,12 @@ exports.LESSON_FIGURES = {
         },
         caption: "Iteration turns an equation into a rule for producing the next approximation from the current one. Each pass substitutes the last value, and a converging sequence closes in on the solution rather than jumping to it in one step.",
     },
+    // PLACE VALUE IS COLUMNS, and base two is place value with a doubling
+    // column. The flow showed the division method, which explains the route and
+    // not what the digits MEAN — the fact every later base question rests on.
     "number-bases": {
-        spec: {
-            kind: "flow",
-            nodes: [
-                { id: "denary", label: "denary 13", kind: "start" },
-                { id: "divide", label: "divide by the base", detail: "13 ÷ 2 = 6 remainder 1" },
-                { id: "repeat", label: "repeat with the quotient", detail: "6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1" },
-                { id: "read", label: "read the remainders up", detail: "1 1 0 1", kind: "end" },
-            ],
-            edges: [{ from: "denary", to: "divide" }, { from: "divide", to: "repeat" }, { from: "repeat", to: "read" }],
-        },
-        caption: "A base is the size of the group that moves to the next column. Converting 13 to base two records the remainder at each division and reads those remainders upward, giving 1101; the same method works for any base.",
+        spec: { kind: "grid", digits: [1, 1, 0, 1], base: 2 },
+        caption: "Each column has its own place value, and it doubles as you move left. The places here are 8, 4, 2 and 1. So 1101 in base two is 8 + 4 + 0 + 1. That is 13. Change the base and only the column values change; the digits keep their places.",
     },
     "logic-maths": {
         spec: {
@@ -74793,10 +74806,10 @@ exports.WORLD_COUNTRIES = [
     parts.push('<path d="M ' + L.arc.from[0] + " " + L.arc.from[1] + " A " + L.arc.radius + " " + L.arc.radius +
       " 0 " + (L.arc.largeArc ? 1 : 0) + " 1 " + L.arc.to[0] + " " + L.arc.to[1] +
       '" fill="none" stroke="var(--accent)" stroke-width="1.75"/>');
-    parts.push('<text x="' + (L.arc.to[0] + 10) + '" y="' + (L.arc.to[1] - 4) +
-      '" font-size="13" font-weight="700" fill="var(--text)">' + esc(L.bearingText) + '</text>');
+    parts.push('<text x="' + L.bearingLabel[0] + '" y="' + (L.bearingLabel[1] + 4) +
+      '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">' + esc(L.bearingText) + '</text>');
     if (spec.label) {
-      parts.push('<text x="' + L.leg[0] + '" y="' + (L.leg[1] - 8) +
+      parts.push('<text x="' + L.legLabel[0] + '" y="' + (L.legLabel[1] + 4) +
         '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">' + esc(spec.label) + '</text>');
     }
     return svgWrap(L.width, L.height, parts);

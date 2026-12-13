@@ -1466,19 +1466,13 @@ export const LESSON_FIGURES: Record<string, NonNullable<LessonPlan["figure"]>> =
     caption:
       "A locus is every point that satisfies a condition. The circle is the locus of points a fixed distance r from a fixed point; the radius drawn from the centre shows that every point on the rim is the same distance away.",
   },
+  // A BEARING IS A DIRECTION FROM NORTH, so the drawing starts at north and
+  // counts clockwise. The old figure was a pair of axes with a line at 45°,
+  // which is a gradient — the one thing a bearing is not.
   bearings: {
-    spec: {
-      kind: "axes",
-      xMin: 0, xMax: 5, yMin: 0, yMax: 5,
-      lines: [
-        { from: [1, 1], to: [1, 2.3], arrow: true, label: "N" },
-        { from: [1, 1], to: [4, 4], arrow: true, label: "bearing 045°" },
-        { from: [1, 1], to: [4, 1], dashed: true, label: "east" },
-      ],
-      points: [{ at: [1, 1], label: "start" }],
-    },
+    spec: { kind: "ray", bearing: 45, backBearing: 225, label: "8 km" },
     caption:
-      "A bearing is measured clockwise from north, so it names a direction with one number. The dashed east line makes the angle visible: 045° is halfway between north and east, and a bearing is always written with three figures.",
+      "A bearing is counted clockwise from north, so one number names a direction. Here 045° is halfway between north and east. The dashed leg is the journey home. It is the same line, so its bearing is 225°. That is exactly 180° more. Bearings are always written with three digits.",
   },
   "algebraic-fractions": {
     spec: {
@@ -1507,19 +1501,13 @@ export const LESSON_FIGURES: Record<string, NonNullable<LessonPlan["figure"]>> =
     caption:
       "Iteration turns an equation into a rule for producing the next approximation from the current one. Each pass substitutes the last value, and a converging sequence closes in on the solution rather than jumping to it in one step.",
   },
+  // PLACE VALUE IS COLUMNS, and base two is place value with a doubling
+  // column. The flow showed the division method, which explains the route and
+  // not what the digits MEAN — the fact every later base question rests on.
   "number-bases": {
-    spec: {
-      kind: "flow",
-      nodes: [
-        { id: "denary", label: "denary 13", kind: "start" },
-        { id: "divide", label: "divide by the base", detail: "13 ÷ 2 = 6 remainder 1" },
-        { id: "repeat", label: "repeat with the quotient", detail: "6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1" },
-        { id: "read", label: "read the remainders up", detail: "1 1 0 1", kind: "end" },
-      ],
-      edges: [{ from: "denary", to: "divide" }, { from: "divide", to: "repeat" }, { from: "repeat", to: "read" }],
-    },
+    spec: { kind: "grid", digits: [1, 1, 0, 1], base: 2 },
     caption:
-      "A base is the size of the group that moves to the next column. Converting 13 to base two records the remainder at each division and reads those remainders upward, giving 1101; the same method works for any base.",
+      "Each column has its own place value, and it doubles as you move left. The places here are 8, 4, 2 and 1. So 1101 in base two is 8 + 4 + 0 + 1. That is 13. Change the base and only the column values change; the digits keep their places.",
   },
   "logic-maths": {
     spec: {

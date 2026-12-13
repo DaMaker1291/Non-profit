@@ -19,7 +19,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -666,7 +666,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -922,7 +922,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -1050,7 +1050,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -2011,7 +2011,7 @@
     "concepts": [
       "addition"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -2529,7 +2529,7 @@
     "concepts": [
       "addition"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -2785,7 +2785,7 @@
     "concepts": [
       "addition"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -2913,7 +2913,7 @@
     "concepts": [
       "addition"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -3314,7 +3314,7 @@
     "concepts": [
       "subtraction"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -3832,7 +3832,7 @@
     "concepts": [
       "subtraction"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -4088,7 +4088,7 @@
     "concepts": [
       "subtraction"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -4216,7 +4216,7 @@
     "concepts": [
       "subtraction"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -4617,7 +4617,7 @@
     "concepts": [
       "multiplication"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -5135,7 +5135,7 @@
     "concepts": [
       "multiplication"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -5391,7 +5391,7 @@
     "concepts": [
       "multiplication"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -5519,7 +5519,7 @@
     "concepts": [
       "multiplication"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -5920,7 +5920,7 @@
     "concepts": [
       "division"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -6438,7 +6438,7 @@
     "concepts": [
       "division"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -6694,7 +6694,7 @@
     "concepts": [
       "division"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -6822,7 +6822,7 @@
     "concepts": [
       "division"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -7223,7 +7223,7 @@
     "concepts": [
       "negatives"
     ],
-    "durationMinutes": 45,
+    "durationMinutes": 50,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -7870,7 +7870,7 @@
     "concepts": [
       "negatives"
     ],
-    "durationMinutes": 45,
+    "durationMinutes": 50,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -8254,7 +8254,7 @@
     "concepts": [
       "negatives"
     ],
-    "durationMinutes": 45,
+    "durationMinutes": 50,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -8382,7 +8382,7 @@
     "concepts": [
       "negatives"
     ],
-    "durationMinutes": 45,
+    "durationMinutes": 50,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -12169,7 +12169,7 @@
     "concepts": [
       "fraction-ops"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -12305,7 +12305,7 @@
     "concepts": [
       "fraction-ops"
     ],
-    "durationMinutes": 6,
+    "durationMinutes": 8,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -12816,7 +12816,7 @@
     "concepts": [
       "fraction-ops"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -13072,7 +13072,7 @@
     "concepts": [
       "fraction-ops"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -13200,7 +13200,7 @@
     "concepts": [
       "fraction-ops"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -18425,7 +18425,7 @@
     "concepts": [
       "percentages"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -18561,7 +18561,7 @@
     "concepts": [
       "percentages"
     ],
-    "durationMinutes": 4,
+    "durationMinutes": 6,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -18943,7 +18943,7 @@
     "concepts": [
       "percentages"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -19199,7 +19199,7 @@
     "concepts": [
       "percentages"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -19327,7 +19327,7 @@
     "concepts": [
       "percentages"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -19868,7 +19868,7 @@
     "concepts": [
       "ratio"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -20386,7 +20386,7 @@
     "concepts": [
       "ratio"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -20642,7 +20642,7 @@
     "concepts": [
       "ratio"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -20770,7 +20770,7 @@
     "concepts": [
       "ratio"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -22474,7 +22474,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -22992,7 +22992,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -23248,7 +23248,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -23376,7 +23376,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -23777,7 +23777,7 @@
     "concepts": [
       "order-ops"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -23913,7 +23913,7 @@
     "concepts": [
       "order-ops"
     ],
-    "durationMinutes": 4,
+    "durationMinutes": 6,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -24295,7 +24295,7 @@
     "concepts": [
       "order-ops"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -24679,7 +24679,7 @@
     "concepts": [
       "order-ops"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -24807,7 +24807,7 @@
     "concepts": [
       "order-ops"
     ],
-    "durationMinutes": 20,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -38145,7 +38145,7 @@
     "concepts": [
       "quadratics"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -38281,7 +38281,7 @@
     "concepts": [
       "quadratics"
     ],
-    "durationMinutes": 4,
+    "durationMinutes": 6,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -38663,7 +38663,7 @@
     "concepts": [
       "quadratics"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -39047,7 +39047,7 @@
     "concepts": [
       "quadratics"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -39175,7 +39175,7 @@
     "concepts": [
       "quadratics"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -55015,7 +55015,7 @@
     "concepts": [
       "vectors"
     ],
-    "durationMinutes": 45,
+    "durationMinutes": 50,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -55533,7 +55533,7 @@
     "concepts": [
       "vectors"
     ],
-    "durationMinutes": 45,
+    "durationMinutes": 50,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -55789,7 +55789,7 @@
     "concepts": [
       "vectors"
     ],
-    "durationMinutes": 45,
+    "durationMinutes": 50,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -55917,7 +55917,7 @@
     "concepts": [
       "vectors"
     ],
-    "durationMinutes": 45,
+    "durationMinutes": 50,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -66132,7 +66132,7 @@
     "concepts": [
       "polynomials"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -66650,7 +66650,7 @@
     "concepts": [
       "polynomials"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -66906,7 +66906,7 @@
     "concepts": [
       "polynomials"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -67034,7 +67034,7 @@
     "concepts": [
       "polynomials"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -74072,7 +74072,7 @@
     "external": false,
     "language": "en",
     "audience": "both",
-    "curriculumObjective": "GCSE Mathematics, algebra: logarithms and solving exponential equations",
+    "curriculumObjective": "A-level Mathematics, algebra and functions: logarithms and solving exponential equations",
     "concepts": [
       "logs"
     ],
@@ -74138,7 +74138,7 @@
     "publishedAt": null,
     "updatedAt": null,
     "objectiveIds": [
-      "GCSE Mathematics, algebra: logarithms and solving exponential equations"
+      "A-level Mathematics, algebra and functions: logarithms and solving exponential equations"
     ],
     "purpose": "teach",
     "use": "learner",
@@ -74208,7 +74208,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, algebra: logarithms and solving exponential equations",
+    "curriculumObjective": "A-level Mathematics, algebra and functions: logarithms and solving exponential equations",
     "concepts": [
       "logs"
     ],
@@ -74334,7 +74334,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, algebra: logarithms and solving exponential equations",
+    "curriculumObjective": "A-level Mathematics, algebra and functions: logarithms and solving exponential equations",
     "concepts": [
       "logs"
     ],
@@ -75235,11 +75235,11 @@
     "external": false,
     "language": "en",
     "audience": "both",
-    "curriculumObjective": "GCSE Mathematics, calculus: differentiation, gradients and stationary points",
+    "curriculumObjective": "A-level Mathematics, calculus: differentiation, gradients and stationary points",
     "concepts": [
       "calculus-diff"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -75301,7 +75301,7 @@
     "publishedAt": null,
     "updatedAt": null,
     "objectiveIds": [
-      "GCSE Mathematics, calculus: differentiation, gradients and stationary points"
+      "A-level Mathematics, calculus: differentiation, gradients and stationary points"
     ],
     "purpose": "teach",
     "use": "learner",
@@ -75371,7 +75371,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, calculus: differentiation, gradients and stationary points",
+    "curriculumObjective": "A-level Mathematics, calculus: differentiation, gradients and stationary points",
     "concepts": [
       "calculus-diff"
     ],
@@ -75497,7 +75497,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, calculus: differentiation, gradients and stationary points",
+    "curriculumObjective": "A-level Mathematics, calculus: differentiation, gradients and stationary points",
     "concepts": [
       "calculus-diff"
     ],
@@ -75757,7 +75757,7 @@
     "concepts": [
       "calculus-diff"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -76013,7 +76013,7 @@
     "concepts": [
       "calculus-diff"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -76141,7 +76141,7 @@
     "concepts": [
       "calculus-diff"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -76398,7 +76398,7 @@
     "external": false,
     "language": "en",
     "audience": "both",
-    "curriculumObjective": "GCSE Mathematics, calculus: integration and areas under curves",
+    "curriculumObjective": "A-level Mathematics, calculus: integration and areas under curves",
     "concepts": [
       "calculus-int"
     ],
@@ -76464,7 +76464,7 @@
     "publishedAt": null,
     "updatedAt": null,
     "objectiveIds": [
-      "GCSE Mathematics, calculus: integration and areas under curves"
+      "A-level Mathematics, calculus: integration and areas under curves"
     ],
     "purpose": "teach",
     "use": "learner",
@@ -76534,7 +76534,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, calculus: integration and areas under curves",
+    "curriculumObjective": "A-level Mathematics, calculus: integration and areas under curves",
     "concepts": [
       "calculus-int"
     ],
@@ -76660,7 +76660,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, calculus: integration and areas under curves",
+    "curriculumObjective": "A-level Mathematics, calculus: integration and areas under curves",
     "concepts": [
       "calculus-int"
     ],
@@ -77561,7 +77561,7 @@
     "external": false,
     "language": "en",
     "audience": "both",
-    "curriculumObjective": "GCSE Mathematics, mechanics: kinematics with constant acceleration",
+    "curriculumObjective": "A-level Mathematics/Physics, mechanics: kinematics with constant acceleration",
     "concepts": [
       "kinematics"
     ],
@@ -77627,7 +77627,7 @@
     "publishedAt": null,
     "updatedAt": null,
     "objectiveIds": [
-      "GCSE Mathematics, mechanics: kinematics with constant acceleration"
+      "A-level Mathematics/Physics, mechanics: kinematics with constant acceleration"
     ],
     "purpose": "teach",
     "use": "learner",
@@ -77697,7 +77697,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, mechanics: kinematics with constant acceleration",
+    "curriculumObjective": "A-level Mathematics/Physics, mechanics: kinematics with constant acceleration",
     "concepts": [
       "kinematics"
     ],
@@ -77823,7 +77823,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, mechanics: kinematics with constant acceleration",
+    "curriculumObjective": "A-level Mathematics/Physics, mechanics: kinematics with constant acceleration",
     "concepts": [
       "kinematics"
     ],
@@ -80027,11 +80027,11 @@
     "external": false,
     "language": "en",
     "audience": "both",
-    "curriculumObjective": "GCSE Mathematics, matrices and transformations",
+    "curriculumObjective": "A-level/Further Mathematics, matrices and transformations",
     "concepts": [
       "matrices-intro"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -80093,7 +80093,7 @@
     "publishedAt": null,
     "updatedAt": null,
     "objectiveIds": [
-      "GCSE Mathematics, matrices and transformations"
+      "A-level/Further Mathematics, matrices and transformations"
     ],
     "purpose": "teach",
     "use": "learner",
@@ -80163,11 +80163,11 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, matrices and transformations",
+    "curriculumObjective": "A-level/Further Mathematics, matrices and transformations",
     "concepts": [
       "matrices-intro"
     ],
-    "durationMinutes": 4,
+    "durationMinutes": 6,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -80289,7 +80289,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Mathematics, matrices and transformations",
+    "curriculumObjective": "A-level/Further Mathematics, matrices and transformations",
     "concepts": [
       "matrices-intro"
     ],
@@ -80549,7 +80549,7 @@
     "concepts": [
       "matrices-intro"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -80805,7 +80805,7 @@
     "concepts": [
       "matrices-intro"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -80933,7 +80933,7 @@
     "concepts": [
       "matrices-intro"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -82630,7 +82630,7 @@
     "concepts": [
       "financial-maths"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -83148,7 +83148,7 @@
     "concepts": [
       "financial-maths"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -83404,7 +83404,7 @@
     "concepts": [
       "financial-maths"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -83532,7 +83532,7 @@
     "concepts": [
       "financial-maths"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -84066,7 +84066,7 @@
     "concepts": [
       "bounds"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -84584,7 +84584,7 @@
     "concepts": [
       "bounds"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -84840,7 +84840,7 @@
     "concepts": [
       "bounds"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -84968,7 +84968,7 @@
     "concepts": [
       "bounds"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -85369,7 +85369,7 @@
     "concepts": [
       "loci-constructions"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -85887,7 +85887,7 @@
     "concepts": [
       "loci-constructions"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -86143,7 +86143,7 @@
     "concepts": [
       "loci-constructions"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -86271,7 +86271,7 @@
     "concepts": [
       "loci-constructions"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -93187,7 +93187,7 @@
     "concepts": [
       "circle-geometry-adv"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -93323,7 +93323,7 @@
     "concepts": [
       "circle-geometry-adv"
     ],
-    "durationMinutes": 4,
+    "durationMinutes": 6,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -93705,7 +93705,7 @@
     "concepts": [
       "circle-geometry-adv"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -93961,7 +93961,7 @@
     "concepts": [
       "circle-geometry-adv"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -94089,7 +94089,7 @@
     "concepts": [
       "circle-geometry-adv"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -96816,7 +96816,7 @@
     "concepts": [
       "forces-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -97334,7 +97334,7 @@
     "concepts": [
       "forces-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -97590,7 +97590,7 @@
     "concepts": [
       "forces-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -97718,7 +97718,7 @@
     "concepts": [
       "forces-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -103927,7 +103927,7 @@
     "concepts": [
       "waves-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -104445,7 +104445,7 @@
     "concepts": [
       "waves-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -104701,7 +104701,7 @@
     "concepts": [
       "waves-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -104829,7 +104829,7 @@
     "concepts": [
       "waves-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -110235,7 +110235,7 @@
     "concepts": [
       "magnetism"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -110753,7 +110753,7 @@
     "concepts": [
       "magnetism"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -111009,7 +111009,7 @@
     "concepts": [
       "magnetism"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -111137,7 +111137,7 @@
     "concepts": [
       "magnetism"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -116050,7 +116050,7 @@
     "concepts": [
       "astrophysics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -116568,7 +116568,7 @@
     "concepts": [
       "astrophysics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -116824,7 +116824,7 @@
     "concepts": [
       "astrophysics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -116952,7 +116952,7 @@
     "concepts": [
       "astrophysics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -121969,7 +121969,7 @@
     "concepts": [
       "compounds-mixtures"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -122487,7 +122487,7 @@
     "concepts": [
       "compounds-mixtures"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -122743,7 +122743,7 @@
     "concepts": [
       "compounds-mixtures"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -122871,7 +122871,7 @@
     "concepts": [
       "compounds-mixtures"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -123132,7 +123132,7 @@
     "concepts": [
       "periodic-table"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -123650,7 +123650,7 @@
     "concepts": [
       "periodic-table"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -123906,7 +123906,7 @@
     "concepts": [
       "periodic-table"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -124034,7 +124034,7 @@
     "concepts": [
       "periodic-table"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -124295,7 +124295,7 @@
     "concepts": [
       "electron-shells"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -124813,7 +124813,7 @@
     "concepts": [
       "electron-shells"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -125069,7 +125069,7 @@
     "concepts": [
       "electron-shells"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -125197,7 +125197,7 @@
     "concepts": [
       "electron-shells"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -125458,7 +125458,7 @@
     "concepts": [
       "ionic-bonding"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -125976,7 +125976,7 @@
     "concepts": [
       "ionic-bonding"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -126232,7 +126232,7 @@
     "concepts": [
       "ionic-bonding"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -126360,7 +126360,7 @@
     "concepts": [
       "ionic-bonding"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -126621,7 +126621,7 @@
     "concepts": [
       "covalent-bonding"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -127139,7 +127139,7 @@
     "concepts": [
       "covalent-bonding"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -127395,7 +127395,7 @@
     "concepts": [
       "covalent-bonding"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -127523,7 +127523,7 @@
     "concepts": [
       "covalent-bonding"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -127784,7 +127784,7 @@
     "concepts": [
       "metallic-bonding"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -128302,7 +128302,7 @@
     "concepts": [
       "metallic-bonding"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -128558,7 +128558,7 @@
     "concepts": [
       "metallic-bonding"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -128686,7 +128686,7 @@
     "concepts": [
       "metallic-bonding"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -133727,7 +133727,7 @@
     "concepts": [
       "acids-bases"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -134245,7 +134245,7 @@
     "concepts": [
       "acids-bases"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -134501,7 +134501,7 @@
     "concepts": [
       "acids-bases"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -134629,7 +134629,7 @@
     "concepts": [
       "acids-bases"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -136053,7 +136053,7 @@
     "concepts": [
       "organic-intro"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -136571,7 +136571,7 @@
     "concepts": [
       "organic-intro"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -136827,7 +136827,7 @@
     "concepts": [
       "organic-intro"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -136955,7 +136955,7 @@
     "concepts": [
       "organic-intro"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -137216,7 +137216,7 @@
     "concepts": [
       "equilibria"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -137734,7 +137734,7 @@
     "concepts": [
       "equilibria"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -137990,7 +137990,7 @@
     "concepts": [
       "equilibria"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -138118,7 +138118,7 @@
     "concepts": [
       "equilibria"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -138379,7 +138379,7 @@
     "concepts": [
       "analysis-tests"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -138897,7 +138897,7 @@
     "concepts": [
       "analysis-tests"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -139153,7 +139153,7 @@
     "concepts": [
       "analysis-tests"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -139281,7 +139281,7 @@
     "concepts": [
       "analysis-tests"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -139542,7 +139542,7 @@
     "concepts": [
       "cells"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -140189,7 +140189,7 @@
     "concepts": [
       "cells"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -140573,7 +140573,7 @@
     "concepts": [
       "cells"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -140701,7 +140701,7 @@
     "concepts": [
       "cells"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -142081,7 +142081,7 @@
     "concepts": [
       "microscopy"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -142599,7 +142599,7 @@
     "concepts": [
       "microscopy"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -142855,7 +142855,7 @@
     "concepts": [
       "microscopy"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -142983,7 +142983,7 @@
     "concepts": [
       "microscopy"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -143244,7 +143244,7 @@
     "concepts": [
       "enzymes"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -143762,7 +143762,7 @@
     "concepts": [
       "enzymes"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -144018,7 +144018,7 @@
     "concepts": [
       "enzymes"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -144146,7 +144146,7 @@
     "concepts": [
       "enzymes"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -144407,7 +144407,7 @@
     "concepts": [
       "digestion"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -144925,7 +144925,7 @@
     "concepts": [
       "digestion"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -145181,7 +145181,7 @@
     "concepts": [
       "digestion"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -145309,7 +145309,7 @@
     "concepts": [
       "digestion"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -146866,7 +146866,7 @@
     "concepts": [
       "breathing-gas"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -147384,7 +147384,7 @@
     "concepts": [
       "breathing-gas"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -147640,7 +147640,7 @@
     "concepts": [
       "breathing-gas"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -147768,7 +147768,7 @@
     "concepts": [
       "breathing-gas"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -148029,7 +148029,7 @@
     "concepts": [
       "diffusion"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -148547,7 +148547,7 @@
     "concepts": [
       "diffusion"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -148803,7 +148803,7 @@
     "concepts": [
       "diffusion"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -148931,7 +148931,7 @@
     "concepts": [
       "diffusion"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -151646,7 +151646,7 @@
     "concepts": [
       "nervous-system"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -152164,7 +152164,7 @@
     "concepts": [
       "nervous-system"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -152420,7 +152420,7 @@
     "concepts": [
       "nervous-system"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -152548,7 +152548,7 @@
     "concepts": [
       "nervous-system"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -152809,7 +152809,7 @@
     "concepts": [
       "hormones"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -153327,7 +153327,7 @@
     "concepts": [
       "hormones"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -153583,7 +153583,7 @@
     "concepts": [
       "hormones"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -153711,7 +153711,7 @@
     "concepts": [
       "hormones"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 40,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -153972,7 +153972,7 @@
     "concepts": [
       "genetics"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -154108,7 +154108,7 @@
     "concepts": [
       "genetics"
     ],
-    "durationMinutes": 4,
+    "durationMinutes": 6,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -154490,7 +154490,7 @@
     "concepts": [
       "genetics"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -154746,7 +154746,7 @@
     "concepts": [
       "genetics"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -154874,7 +154874,7 @@
     "concepts": [
       "genetics"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -158624,7 +158624,7 @@
     "concepts": [
       "immune-health"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -158760,7 +158760,7 @@
     "concepts": [
       "immune-health"
     ],
-    "durationMinutes": 4,
+    "durationMinutes": 6,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -159142,7 +159142,7 @@
     "concepts": [
       "immune-health"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -159398,7 +159398,7 @@
     "concepts": [
       "immune-health"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -159526,7 +159526,7 @@
     "concepts": [
       "immune-health"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 45,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -165602,7 +165602,7 @@
     "concepts": [
       "functions-code"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -166120,7 +166120,7 @@
     "concepts": [
       "functions-code"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -166376,7 +166376,7 @@
     "concepts": [
       "functions-code"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -166504,7 +166504,7 @@
     "concepts": [
       "functions-code"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -167928,7 +167928,7 @@
     "concepts": [
       "algorithms-search"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -168575,7 +168575,7 @@
     "concepts": [
       "algorithms-search"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -168831,7 +168831,7 @@
     "concepts": [
       "algorithms-search"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -168959,7 +168959,7 @@
     "concepts": [
       "algorithms-search"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -169920,7 +169920,7 @@
     "concepts": [
       "algorithms-sort"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -170438,7 +170438,7 @@
     "concepts": [
       "algorithms-sort"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -170694,7 +170694,7 @@
     "concepts": [
       "algorithms-sort"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -170822,7 +170822,7 @@
     "concepts": [
       "algorithms-sort"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -172242,11 +172242,11 @@
     "external": false,
     "language": "en",
     "audience": "both",
-    "curriculumObjective": "GCSE Computer Science, computational thinking and algorithm efficiency",
+    "curriculumObjective": "A-level Computer Science, computational thinking and algorithm efficiency",
     "concepts": [
       "complexity"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -172308,7 +172308,7 @@
     "publishedAt": null,
     "updatedAt": null,
     "objectiveIds": [
-      "GCSE Computer Science, computational thinking and algorithm efficiency"
+      "A-level Computer Science, computational thinking and algorithm efficiency"
     ],
     "purpose": "teach",
     "use": "learner",
@@ -172378,7 +172378,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Computer Science, computational thinking and algorithm efficiency",
+    "curriculumObjective": "A-level Computer Science, computational thinking and algorithm efficiency",
     "concepts": [
       "complexity"
     ],
@@ -172504,7 +172504,7 @@
     "external": false,
     "language": "en",
     "audience": "learner",
-    "curriculumObjective": "GCSE Computer Science, computational thinking and algorithm efficiency",
+    "curriculumObjective": "A-level Computer Science, computational thinking and algorithm efficiency",
     "concepts": [
       "complexity"
     ],
@@ -172764,7 +172764,7 @@
     "concepts": [
       "complexity"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -173020,7 +173020,7 @@
     "concepts": [
       "complexity"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -173148,7 +173148,7 @@
     "concepts": [
       "complexity"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -174572,7 +174572,7 @@
     "concepts": [
       "networks"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -175090,7 +175090,7 @@
     "concepts": [
       "networks"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -175346,7 +175346,7 @@
     "concepts": [
       "networks"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -175474,7 +175474,7 @@
     "concepts": [
       "networks"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -175735,7 +175735,7 @@
     "concepts": [
       "cybersecurity"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -176253,7 +176253,7 @@
     "concepts": [
       "cybersecurity"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -176509,7 +176509,7 @@
     "concepts": [
       "cybersecurity"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -176637,7 +176637,7 @@
     "concepts": [
       "cybersecurity"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -176898,7 +176898,7 @@
     "concepts": [
       "databases-sql"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -177416,7 +177416,7 @@
     "concepts": [
       "databases-sql"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -177672,7 +177672,7 @@
     "concepts": [
       "databases-sql"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -177800,7 +177800,7 @@
     "concepts": [
       "databases-sql"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -178194,7 +178194,7 @@
     "concepts": [
       "web-stack"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -178712,7 +178712,7 @@
     "concepts": [
       "web-stack"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -178968,7 +178968,7 @@
     "concepts": [
       "web-stack"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -179096,7 +179096,7 @@
     "concepts": [
       "web-stack"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -179357,7 +179357,7 @@
     "concepts": [
       "ai-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -179875,7 +179875,7 @@
     "concepts": [
       "ai-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -180131,7 +180131,7 @@
     "concepts": [
       "ai-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -180259,7 +180259,7 @@
     "concepts": [
       "ai-basics"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -180520,7 +180520,7 @@
     "concepts": [
       "statistics-data"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -181038,7 +181038,7 @@
     "concepts": [
       "statistics-data"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -181294,7 +181294,7 @@
     "concepts": [
       "statistics-data"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -181422,7 +181422,7 @@
     "concepts": [
       "statistics-data"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
