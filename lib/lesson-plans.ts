@@ -830,7 +830,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Solving equations, expanding and factorising, and every formula in science: once you can read 3x + 2 as a quantity, the rest of algebra is the same language.",
+      "Solving equations uses this. So do expanding and factorising. So does every formula in science. Read 3x + 2 as one quantity, and the rest of algebra uses the same language.",
     review: "unreviewed",
     // THE AREA MODEL OF EXPANSION. "Every term inside is multiplied" is a rule a
     // learner can recite and still not apply; a rectangle whose corner cell is
@@ -874,7 +874,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Straight-line graphs, gradients, quadratics and every graph in science: this is where algebra becomes something you can see.",
+      "Straight-line graphs use this. So do gradients and quadratics. So does every graph in science. Here algebra becomes something you can see.",
     review: "unreviewed",
     // THE POINTS AND THE LINE THEY MAKE. A table of values plus a rule is how
     // the idea is taught; the picture is what makes "constant step in x, constant
@@ -924,7 +924,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Quadratics, completing the square, the quadratic formula and any area problem with an unknown side — this is the multiplication that all of them are built on.",
+      "Quadratics use this. So do completing the square and the quadratic formula. So does any area problem with an unknown side. All of them build on this multiplication.",
     review: "unreviewed",
     // THE FOUR BEDS OF THE GARDEN. "Every term meets every term" is a rule a
     // learner can recite and still leave a cross piece out; the grid makes the
@@ -970,7 +970,7 @@ const PILOT_LESSON_PLANS: Readonly<Record<string, LessonPlan>> = {
       },
     ],
     usedFor:
-      "Distance–time and velocity–time graphs, every rate in science, simultaneous equations solved by graphs, and finding the equation of a line through two given points.",
+      "Distance–time graphs use this. So do velocity–time graphs. So does every rate in science. So do simultaneous equations solved by graphs, and the equation of a line through two points.",
     review: "unreviewed",
     // THE TRIANGLE IS THE DEFINITION. `m = rise ÷ run` is a sentence a learner can
     // recite while reading a steep line as shallow; drawn on the line, the two

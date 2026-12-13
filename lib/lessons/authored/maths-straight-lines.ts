@@ -32,25 +32,25 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Find the gradient of a line from its equation or from two points, and explain what the gradient measures.",
+        "Find the gradient of a line from its equation or from two points. Say what the gradient measures.",
       evidence:
         "The learner finds the gradient through (2, 5) and (6, 13) as 2, shows the division of the change in y by the change in x, and states that y rises two units for every one unit across.",
     },
     {
       statement:
-        "Identify the gradient and y-intercept from y = mx + c, and distinguish the y-intercept from the x-intercept.",
+        "Name the gradient and the y-intercept in y = mx + c. Keep the y-intercept apart from the x-intercept.",
       evidence:
         "For y = 3x − 4 the learner states that the gradient is 3 and the line crosses the vertical axis at −4, and solves 3x − 4 = 0 to find that it crosses the horizontal axis at 4/3.",
     },
     {
       statement:
-        "Find the equation of a straight line through two points or through one point with a given gradient.",
+        "Find the equation of a straight line through two points. Find it from one point and a given gradient.",
       evidence:
         "The learner finds the equation through (1, 3) and (4, 9) as y = 2x + 1, and checks that both points satisfy the equation.",
     },
     {
       statement:
-        "Recognise parallel and perpendicular gradients and use them to solve a simple geometric or modelling problem.",
+        "Spot parallel and perpendicular gradients. Use them to solve a simple geometry or modelling problem.",
       evidence:
         "The learner states that a line perpendicular to y = 2x + 1 has gradient −1/2, and uses two cost equations to find where one tariff becomes cheaper.",
     },
@@ -61,23 +61,23 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
     check: [
       {
         id: "d1",
-        question: "On a coordinate grid, what does the point (4, −2) mean?",
+        question: "What does the point (4, −2) mean on a coordinate grid?",
         answer:
-          "It means four units to the right of the origin and two units down. The first coordinate is horizontal and the second is vertical, and the negative sign places the point below the horizontal axis.",
+          "It is four units to the right of the origin. It is two units down. The first coordinate is across. The second is up and down. The minus sign puts the point below the flat axis.",
         targets: ["coordinates"],
       },
       {
         id: "d2",
-        question: "Solve 3x − 5 = 10, showing the inverse operations.",
+        question: "Solve 3x − 5 = 10. Show each inverse operation.",
         answer:
-          "Add 5 to both sides to get 3x = 15, then divide both sides by 3 to get x = 5. Each step keeps the equation balanced.",
+          "Add 5 to both sides. Then 3x = 15. Divide both sides by 3. Then x = 5. Each step keeps the two sides equal.",
         targets: ["linear-equations"],
       },
       {
         id: "d3",
-        question: "What is the difference between the x-axis and the y-axis?",
+        question: "How is the x-axis different from the y-axis?",
         answer:
-          "The x-axis is the horizontal number line where y = 0. The y-axis is the vertical number line where x = 0. A point on the x-axis has a y-coordinate of zero, while a point on the y-axis has an x-coordinate of zero.",
+          "The x-axis is the flat number line. Every point on it has y = 0. The y-axis is the upright number line. Every point on it has x = 0. A point on the x-axis has a y-coordinate of zero. A point on the y-axis has an x-coordinate of zero.",
         targets: ["coordinates"],
       },
     ],
@@ -85,42 +85,42 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A taxi charges £3 to start the journey and £2 for each kilometre. The fare for d kilometres is 3 + 2d. For 1 km it is £5, for 2 km £7, for 3 km £9, and those points lie on a straight line. The £3 is where the line starts when d = 0; the £2 is how much the fare climbs for each extra kilometre. Every straight-line equation carries those two pieces of information, even when the situation is not a taxi.",
+      "A taxi charges £3 to start and £2 for each kilometre. The fare for d kilometres is 3 + 2d. One kilometre costs £5. Two cost £7. Three cost £9. Those points sit on a straight line. The £3 is where the line starts at d = 0. The £2 is how much it climbs for each extra kilometre. Every straight-line equation carries these two facts. The situation need not be a taxi.",
     why:
-      "A graph is a compact record of a relationship, and the equation is the rule that produced it. Learners who only plot points can describe what a line looks like but cannot answer why it crosses the axis where it does or how two lines meet. Separating the gradient from the intercept gives a line two independent dials: one changes its steepness, the other lifts or lowers it without tilting it. That separation is used whenever a rate is compared, a cost is modelled or a graph in science is interpreted.",
+      "A graph is a short record of a relationship. The equation is the rule that made it. A learner who only plots points can describe the line. That learner cannot say why the line crosses there. That learner cannot say where two lines meet. Keep the gradient and the intercept apart. A line then has two dials. One changes the steepness. The other lifts or lowers the line without tilting it. Use that split to compare a rate. Use it to model a cost. Use it to read a graph in science.",
   },
 
   explanation: [
     {
-      heading: "The gradient is a rate, not a slant to describe by eye",
+      heading: "The gradient is a rate, not a slant you guess by eye",
       paragraphs: [
-        "The gradient measures how much the vertical coordinate changes when the horizontal coordinate increases by one. It is calculated as the change in y divided by the change in x, often called rise over run. Through the points (2, 5) and (6, 13), the change in y is 13 − 5 = 8 and the change in x is 6 − 2 = 4, so the gradient is 8 ÷ 4 = 2. The line rises two units for every one unit it moves right.",
-        "The order of subtraction matters. Using the first point first in both differences gives the same result as using the second point first in both; reversing only one difference changes the sign. The gradient is negative when the line falls from left to right, zero when it is horizontal, and undefined when it is vertical because the run is zero. A vertical line is not a function of x and cannot be written in the form y = mx + c.",
-        "Because the gradient is a rate, its units come from the axes. A distance–time graph with distance in metres and time in seconds has a gradient in metres per second. A cost–quantity graph has a gradient in pounds per item. Reading the gradient as a number without its units hides what the line actually claims about the situation.",
+        "The gradient measures how fast the line climbs. It is the change in y divided by the change in x. People also call it rise over run. Take the points (2, 5) and (6, 13). The change in y is 13 − 5 = 8. The change in x is 6 − 2 = 4. So the gradient is 8 ÷ 4 = 2. The line rises two units for every one unit right.",
+        "The order of subtraction matters. Take the first point first in both differences. Then the answer matches the one from the second point first. Reverse only one difference and the sign flips. A line that falls left to right has a negative gradient. A flat line has a gradient of zero. The run of a vertical line is zero. So its gradient cannot be written. A vertical line is not a function of x. You cannot write it as y = mx + c.",
+        "The gradient is a rate, so its units come from the axes. A distance–time graph has metres on one axis and seconds on the other. Its gradient is in metres per second. A cost–quantity graph has a gradient in pounds per item. A gradient without its units hides what the line claims about the real situation.",
       ],
     },
     {
       heading: "The intercept says where the line starts, not where it crosses the other axis",
       paragraphs: [
-        "In y = mx + c, the value c is the y-coordinate when x = 0, so the line crosses the vertical axis at (0, c). For y = 3x − 4, the line crosses the vertical axis at −4. The horizontal crossing is a different question: it is where y = 0, so solve 3x − 4 = 0 to get x = 4/3. The two intercepts are usually different numbers, and calling both of them c is a reliable source of error.",
-        "The value m is the gradient, and it is the coefficient of x because each increase of one in x adds one more copy of m to y. If m is positive the line climbs; if m is negative it falls. Changing c moves the whole line up or down without changing its steepness, while changing m tilts the line about its intercept. Two lines with the same m and different values of c are parallel because they rise at the same rate and never meet. If m and c are both the same, the equations describe the same line, so every point is shared; that is a coincident pair, not a parallel pair.",
-        "A horizontal line has equation y = c, which is the same as y = 0x + c. Its gradient is zero because the vertical coordinate does not change. A vertical line has equation x = a; it has no gradient in the y = mx + c sense, and its slope is described as undefined rather than as infinite. Keeping those two special cases separate prevents a formula from being applied where it does not exist.",
+        "Put x = 0 into y = mx + c. The value you get is c. So the line crosses the upright axis at (0, c). Take y = 3x − 4. The line crosses the upright axis at −4. The other crossing is a different question. It is where y = 0. Solve 3x − 4 = 0 and you get x = 4/3. The two intercepts are usually different numbers. Calling both of them c is a reliable source of error.",
+        "The value m is the gradient. It is the number in front of x. Add 1 to x and y changes by m. A positive m makes the line climb. A negative m makes it fall. Change c and the whole line moves up or down. Its steepness does not change. Change m and the line tilts about its intercept. Two lines with the same m and a different c are parallel. They climb at the same rate and never meet. If m and c are both the same, the two equations describe one line. Then every point is shared. That pair is coincident, not parallel.",
+        "A flat line has equation y = c. That is the same as y = 0x + c. Its gradient is zero, because y does not change. An upright line has equation x = a. It has no gradient in the y = mx + c sense. Its slope is undefined, not infinite. Keep these two special cases apart. Then you will not use a formula where it does not work.",
       ],
     },
     {
-      heading: "Two points determine the line, and one point plus a gradient does too",
+      heading: "Two points fix the line, and so does one point plus a gradient",
       paragraphs: [
-        "If two points are known, the gradient is found first and then substituted into y = mx + c using either point. For (1, 3) and (4, 9), the gradient is (9 − 3) ÷ (4 − 1) = 2. Substituting x = 1 and y = 3 into y = 2x + c gives 3 = 2 + c, so c = 1. The equation is y = 2x + 1, and checking the other point gives 2 × 4 + 1 = 9.",
-        "If one point and the gradient are known, only the intercept remains unknown. A line with gradient −3 through (2, 7) satisfies 7 = −3 × 2 + c, so c = 13 and the equation is y = −3x + 13. The same substitution works whichever point is chosen; if the two points give different values of c, the gradient was calculated incorrectly.",
-        "Parallel lines share the same gradient because they rise at the same rate. Perpendicular lines have gradients whose product is −1, so a line perpendicular to y = 2x + 1 has gradient −1/2. The negative sign turns the climb into a fall, and the reciprocal makes the angle turn by a right angle rather than merely becoming less steep. This relationship is a fact about the geometry, not a convention to memorise separately.",
+        "Find the gradient first. Then put it into y = mx + c with either point. To put a point in is to substitute it. Take (1, 3) and (4, 9). The gradient is (9 − 3) ÷ (4 − 1) = 2. Put x = 1 and y = 3 into y = 2x + c. Then 3 = 2 + c, so c = 1. The equation is y = 2x + 1. Check the other point: 2 × 4 + 1 = 9.",
+        "Sometimes you know one point and the gradient. Then only the intercept is unknown. Take a line with gradient −3 through (2, 7). It satisfies 7 = −3 × 2 + c. So c = 13 and the equation is y = −3x + 13. Either point works in the same way. If two points give two values of c, the gradient is wrong.",
+        "Parallel lines share a gradient. They climb at the same rate. Perpendicular lines have gradients that multiply to −1. So a line perpendicular to y = 2x + 1 has gradient −1/2. The minus turns the climb into a fall. The reciprocal turns the angle by a right angle. The line does not just become less steep. This is a fact about the geometry. It is not a rule to memorise on its own.",
       ],
     },
     {
       heading: "A graph is a comparison you can read",
       paragraphs: [
-        "Two straight lines can be compared by their equations. If one tariff is 5 + 0.2d and another is 2 + 0.5d, the first has a higher starting charge but a lower rate per kilometre. Setting the expressions equal gives 5 + 0.2d = 2 + 0.5d, so 3 = 0.3d and d = 10. At 10 km the tariffs are equal; below 10 km the second is cheaper, and above 10 km the first is cheaper. The intersection point is the answer to a real question, not just a coordinate.",
-        "The same reading applies to scientific graphs. A distance–time graph's gradient is speed, and a flat section means the object is stationary. A velocity–time graph's gradient is acceleration, and the area under it is displacement. The straight-line equation is the bridge between the picture and the quantities, which is why the gradient and intercept must be read with their units and their meaning.",
-        "A graph can mislead if its axes are not read carefully. A line that looks steep may have a small gradient if the vertical scale is compressed, and a line that looks flat may have a large gradient if the horizontal scale is stretched. The numbers on the axes are part of the evidence. The equation is independent of the drawing, so it is the more reliable description when the two disagree.",
+        "You can compare two lines by their equations. One tariff is 5 + 0.2d. Another is 2 + 0.5d. The first costs more to start and less per kilometre. Set them equal: 5 + 0.2d = 2 + 0.5d. Then 3 = 0.3d and d = 10. At 10 km the two tariffs cost the same. Below 10 km the second is cheaper. Above 10 km the first is cheaper. The crossing point answers a real question. It is not just a coordinate.",
+        "You read science graphs the same way. On a distance–time graph the gradient is speed. A flat part means the object is still. On a velocity–time graph the gradient is acceleration. The area under it is displacement. The straight-line equation joins the picture to the quantities. So read the gradient and the intercept with their units and their meaning.",
+        "A graph can mislead you if you do not read the axes. A steep-looking line may have a small gradient. That happens when the upright scale is squashed. A flat-looking line may have a large gradient. That happens when the flat scale is stretched. The numbers on the axes are part of the evidence. The equation does not depend on the drawing. So trust the equation when the two disagree.",
       ],
     },
   ],
@@ -130,37 +130,37 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The equation names the starting value and the rate. The coefficient of x is the gradient, and the constant is the value at x = 0.",
+        "The equation names the starting value and the rate. The number in front of x is the gradient. The constant is the value when x = 0.",
       notation: "y = 2x + 1   ·   gradient 2   ·   y-intercept 1   ·   through (0, 1)",
       caption:
-        "The line rises two units for every one unit across and crosses the vertical axis at 1. The horizontal crossing is found separately by solving 2x + 1 = 0, which gives x = −1/2.",
+        "The line rises two units for every one unit across. It crosses the upright axis at 1. Find the other crossing separately. Solve 2x + 1 = 0 and x = −1/2.",
     },
     {
       id: "r2",
       kind: "maths.graph",
       body:
-        "The rise/run triangle is the definition of gradient drawn on the line. The vertical leg is the change in y and the horizontal leg is the change in x.",
+        "The rise/run triangle is the gradient, drawn on the line. The upright leg is the change in y. The flat leg is the change in x.",
       notation: "points (1, 3) and (4, 9)   ·   rise 6   ·   run 3   ·   gradient 6 ÷ 3 = 2",
       caption:
-        "The triangle does not change the line; it makes the division visible. A line that climbs six units over three has the same gradient as one that climbs two over one.",
+        "The triangle does not change the line. It makes the division easy to see. Six over three is the same gradient as two over one.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A perpendicular gradient is the negative reciprocal. The product of the two gradients is −1, which is the algebraic signature of a right angle.",
+        "A perpendicular gradient is the negative reciprocal. Multiply the two gradients and you get −1. That product is the sign of a right angle.",
       notation: "y = 2x + 1   ·   perpendicular gradient = −1/2   ·   2 × (−1/2) = −1",
       caption:
-        "The perpendicular line falls half a unit for every unit across. Its negative sign and reciprocal size are both necessary; changing only one of them does not produce a right angle.",
+        "The perpendicular line falls half a unit for every unit across. You need the minus sign and the reciprocal. Change only one and the angle is not a right angle.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Two lines meet where their y-values are equal. Solving that equation gives the x-coordinate of the intersection, and either original equation gives the y-coordinate.",
+        "Two lines meet where their y-values are equal. Solve that equation and you get the x of the crossing. Either original equation then gives the y.",
       notation: "5 + 0.2d = 2 + 0.5d   →   3 = 0.3d   →   d = 10",
       caption:
-        "At 10 km both tariffs charge the same amount. The equation of each line is a claim about cost, and the intersection is the distance at which the claims agree.",
+        "At 10 km both tariffs charge the same. Each equation is a claim about cost. The crossing is the distance where the two claims agree.",
     },
   ],
 
@@ -168,22 +168,22 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "Find the equation of the straight line through the points (1, 3) and (4, 9).",
+        "Find the equation of the straight line through (1, 3) and (4, 9).",
       steps: [
         {
-          move: "Find the gradient: (9 − 3) ÷ (4 − 1) = 6 ÷ 3 = 2.",
+          move: "Find the gradient. Then (9 − 3) ÷ (4 − 1) = 6 ÷ 3 = 2.",
           why:
-            "The gradient is the change in y divided by the change in x, using the points in the same order in both differences.",
+            "The gradient is the change in y divided by the change in x. Use the points in the same order in both differences.",
         },
         {
-          move: "Substitute the gradient and one point into y = 2x + c. Using (1, 3): 3 = 2 × 1 + c, so c = 1.",
+          move: "Put the gradient and one point into y = 2x + c. Take (1, 3): 3 = 2 × 1 + c, so c = 1.",
           why:
-            "The point lies on the line, so its coordinates must satisfy the equation. Substituting them leaves only the intercept unknown.",
+            "The point is on the line, so its coordinates must fit the equation. Put them in and only the intercept is unknown.",
         },
         {
-          move: "Write the equation y = 2x + 1 and check the other point: 2 × 4 + 1 = 9.",
+          move: "Write y = 2x + 1. Check the other point: 2 × 4 + 1 = 9.",
           why:
-            "The second point was not used to find c, so it is an independent check that the equation describes the same line.",
+            "You did not use the second point to find c. So it is an independent check that the equation fits the same line.",
         },
       ],
       answer: "y = 2x + 1",
@@ -191,22 +191,22 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
     {
       id: "w2",
       prompt:
-        "For the line y = −3x + 12, state the gradient and both intercepts, and describe where the line crosses each axis.",
+        "For the line y = −3x + 12, state the gradient and both intercepts. Say where the line crosses each axis.",
       steps: [
         {
-          move: "Read the gradient from the coefficient of x: the gradient is −3.",
+          move: "Read the gradient from the number in front of x. The gradient is −3.",
           why:
-            "In y = mx + c the number multiplying x is the gradient, including its negative sign, which means the line falls from left to right.",
+            "In y = mx + c the number multiplying x is the gradient. The minus sign counts. It means the line falls from left to right.",
         },
         {
-          move: "The y-intercept is 12, so the line crosses the vertical axis at (0, 12).",
+          move: "The y-intercept is 12. So the line crosses the upright axis at (0, 12).",
           why:
-            "The constant is the value of y when x is zero, which is exactly the vertical-axis crossing.",
+            "The constant is the value of y when x is zero. That is exactly the crossing on the upright axis.",
         },
         {
-          move: "Solve −3x + 12 = 0 to find the x-intercept: −3x = −12, so x = 4, and the line crosses the horizontal axis at (4, 0).",
+          move: "Solve −3x + 12 = 0. Then −3x = −12 and x = 4. The line crosses the flat axis at (4, 0).",
           why:
-            "The horizontal crossing is where y is zero, so the equation must be solved rather than read from the constant.",
+            "The crossing on the flat axis is where y is zero. You must solve for it. You cannot read it from the constant.",
         },
       ],
       answer: "gradient −3; y-intercept (0, 12); x-intercept (4, 0)",
@@ -214,25 +214,25 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
     {
       id: "w3",
       prompt:
-        "A phone contract costs £12 per month plus £0.10 per gigabyte. A second costs £20 per month with no data charge. Find the equation for each total monthly cost for g gigabytes and determine when the first is cheaper.",
+        "A phone contract costs £12 a month plus £0.10 per gigabyte. A second costs £20 a month with no data charge. Write the monthly cost for g gigabytes. Say when the first contract is cheaper.",
       steps: [
         {
-          move: "Write the first cost as 12 + 0.10g and the second as 20.",
+          move: "Write the first cost as 12 + 0.10g. Write the second as 20.",
           why:
-            "The fixed monthly charge is the intercept and the per-gigabyte charge is the gradient; the second contract has zero gradient because its cost does not change with data.",
+            "The monthly charge is the intercept. The charge per gigabyte is the gradient. The second contract has a gradient of zero. Its cost does not change with data.",
         },
         {
-          move: "Set the expressions equal: 12 + 0.10g = 20, so 0.10g = 8 and g = 80.",
+          move: "Set them equal: 12 + 0.10g = 20. Then 0.10g = 8 and g = 80.",
           why:
-            "The equality gives the usage at which the two total costs are the same, which is the boundary between one being cheaper and the other being cheaper.",
+            "The equal point is the use where both costs are the same. It is the border between one being cheaper and the other being cheaper.",
         },
         {
-          move: "Test a value below 80, such as 50: the first costs 17 and the second 20, so the first is cheaper below 80 gigabytes. Above 80 the first is more expensive.",
+          move: "Test 50, below 80. The first costs 17 and the second 20. So the first is cheaper below 80 gigabytes. Above 80 the first costs more.",
           why:
-            "The comparison either side of the intersection confirms the direction; testing only the intersection does not say which side is cheaper.",
+            "Testing either side of the crossing shows which side is cheaper. Testing only the crossing does not tell you that.",
         },
       ],
-      answer: "First: 12 + 0.10g; second: 20; the first is cheaper for g < 80 gigabytes.",
+      answer: "First: 12 + 0.10g. Second: 20. The first is cheaper for g under 80 gigabytes.",
     },
   ],
 
@@ -241,9 +241,9 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "m1",
       belief: "The gradient is run divided by rise.",
       whyItFails:
-        "Reversing the division inverts every gradient, so a steep line is reported as shallow. A line through (0, 0) and (2, 6) rises six for a run of two, so its gradient is 3. Run divided by rise gives 1/3, which would describe a much shallower line. The vertical change must be on top because gradient measures change in y per unit change in x.",
+        "Reversing the division flips every gradient. A steep line is then reported as shallow. A line through (0, 0) and (2, 6) rises six over a run of two. So its gradient is 3. Run divided by rise gives 1/3. That describes a much shallower line. The upright change must be on top. The gradient measures the change in y for one unit of x.",
       correction:
-        "Write rise over run, then substitute the two differences. Check with one step: moving one unit right should change y by the gradient, so a line that climbs six over two climbs three over one.",
+        "Write rise over run. Then put in the two differences. Check with one step. Move one unit right. y should change by the gradient. A line that climbs six over two climbs three over one.",
       contrast: {
         wrong: "the gradient through (0, 0) and (2, 6) is 2 ÷ 6 = 1/3",
         right: "the gradient through (0, 0) and (2, 6) is 6 ÷ 2 = 3",
@@ -253,9 +253,9 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "m2",
       belief: "The number c in y = mx + c is the x-intercept.",
       whyItFails:
-        "The constant c is the value of y when x = 0, so it is the vertical-axis crossing. For y = 2x + 4, the line crosses the vertical axis at 4, not the horizontal axis. The horizontal crossing is where y = 0, which solves to x = −2. Confusing the two puts the intercept on the wrong axis and changes every sketch.",
+        "The constant c is the value of y when x = 0. So it is the crossing on the upright axis. Take y = 2x + 4. The line crosses the upright axis at 4, not the flat axis. The flat-axis crossing is where y = 0. That solves to x = −2. Swap the two and the intercept sits on the wrong axis. Then every sketch is wrong.",
       correction:
-        "Substitute x = 0 to find the y-intercept, and substitute y = 0 to find the x-intercept. The two questions produce different equations and usually different numbers.",
+        "Put x = 0 in to find the y-intercept. Put y = 0 in to find the x-intercept. The two questions give different equations and usually different numbers.",
       contrast: {
         wrong: "y = 2x + 4 crosses the horizontal axis at 4",
         right: "y = 2x + 4 crosses the vertical axis at 4 and the horizontal axis at −2",
@@ -263,11 +263,11 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "A perpendicular line has the reciprocal gradient, without changing the sign.",
+      belief: "A perpendicular line has the reciprocal gradient, and the sign stays the same.",
       whyItFails:
-        "A reciprocal alone keeps the line climbing when it should fall, so the angle is not a right angle. The gradients of perpendicular lines multiply to −1, which requires both the reciprocal and the sign change. A line perpendicular to y = 3x has gradient −1/3, not 1/3.",
+        "A reciprocal alone keeps the line climbing. It should fall. Then the angle is not a right angle. The gradients of perpendicular lines multiply to −1. You need the reciprocal and the sign change. A line perpendicular to y = 3x has gradient −1/3, not 1/3.",
       correction:
-        "Flip the gradient and change its sign, then check the product: 3 × (−1/3) = −1. If the product is not −1, the lines are not perpendicular.",
+        "Flip the gradient and change its sign. Then check the product: 3 × (−1/3) = −1. If the product is not −1, the lines are not perpendicular.",
       contrast: {
         wrong: "a line perpendicular to y = 3x has gradient 1/3",
         right: "a line perpendicular to y = 3x has gradient −1/3, because 3 × (−1/3) = −1",
@@ -332,7 +332,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       prompt:
         "A line has equation y = 4x − 8. A learner says its x-intercept is −8. Explain why this is wrong. Find the correct x-intercept. State the y-intercept.",
       modelAnswer:
-        "The constant −8 is the y-intercept because it is the value of y when x = 0, so the line crosses the vertical axis at (0, −8). The x-intercept is where y = 0, so solve 4x − 8 = 0: 4x = 8 and x = 2. The line crosses the horizontal axis at (2, 0). The learner has read the constant as the wrong intercept; the two intercepts answer different questions and are usually different points.",
+        "The constant −8 is the y-intercept. It is the value of y when x = 0. So the line crosses the upright axis at (0, −8). The x-intercept is where y = 0. Solve 4x − 8 = 0. Then 4x = 8 and x = 2. The line crosses the flat axis at (2, 0). The learner read the constant as the wrong intercept. The two intercepts answer different questions. They are usually different points.",
       marking: [
         "Identifies −8 as the y-intercept and explains that it is the value at x = 0.",
         "Solves 4x − 8 = 0 correctly to obtain x = 2.",
@@ -354,9 +354,9 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "A graph shows the straight line y = 2x − 1. State its gradient and y-intercept. Find its x-intercept. Explain what the gradient means for each 1-unit increase in x.",
+        "A graph shows the line y = 2x − 1. State its gradient and its y-intercept. Find its x-intercept. Say what the gradient means for each extra 1 unit of x.",
       modelAnswer:
-        "The equation is in y = mx + c form, so the gradient is 2 and the y-intercept is (0, −1). The x-intercept is where y = 0: 0 = 2x − 1 gives x = 0.5, so it crosses at (0.5, 0). A gradient of 2 means that for every 1 unit increase in x, y increases by 2 units; the line rises twice as fast as it moves right.",
+        "The equation is in y = mx + c form. So the gradient is 2 and the y-intercept is (0, −1). The x-intercept is where y = 0. Then 0 = 2x − 1 gives x = 0.5. The line crosses at (0.5, 0). A gradient of 2 means y goes up by 2 when x goes up by 1. The line climbs twice as fast as it moves right.",
       marking: [
         "Reads the gradient as 2 and the y-intercept as (0, −1).",
         "Solves 2x − 1 = 0 to find the x-intercept 0.5.",
@@ -405,11 +405,11 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
   ],
 
   summary: [
-    "A straight line is a starting value plus a constant rate: y = mx + c, where m is the gradient and c is the y-intercept.",
-    "Gradient is the change in y divided by the change in x; it is a rate and carries the units of the axes.",
-    "The y-intercept is the value at x = 0; the x-intercept is found by solving y = 0 and is usually a different point.",
-    "Two points determine a line: find the gradient first, then substitute one point to find the intercept.",
-    "Parallel lines share a gradient; perpendicular gradients multiply to −1; an intersection is where two equations give the same y.",
+    "A straight line is a starting value plus a constant rate. It is y = mx + c. Here m is the gradient. c is the y-intercept.",
+    "The gradient is the change in y divided by the change in x. It is a rate, so it carries the units of the axes.",
+    "The y-intercept is the value at x = 0. Find the x-intercept by solving y = 0. It is usually a different point.",
+    "Two points fix a line. Find the gradient first. Then put one point in to find the intercept.",
+    "Parallel lines share a gradient. Perpendicular gradients multiply to −1. Two lines cross where their equations give the same y.",
   ],
 
   accessibility: [

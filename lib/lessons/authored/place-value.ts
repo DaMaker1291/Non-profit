@@ -77,7 +77,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       heading: "Each column is ten of the one on its right",
       paragraphs: [
         "Ten ones make one ten. Ten tens make one hundred. Ten hundreds make one thousand. Each column is worth ten times the column to its right. So moving a digit one place left multiplies its value by ten. The digit itself does not change. Only the column it sits in changes. This is the whole written number system. It is also why we carry when a column reaches ten.",
-        "The pattern continues to the right of the decimal point. There each column is worth a tenth of the one on its left. A number is not two parts that ignore each other. It is one row of columns. The point only marks where the ones column ends.",
+        "The pattern continues to the right of the decimal point. There each column is worth a tenth of the one on its left. A number is not a whole part and a fraction that ignore each other. It is one row of columns. The point only marks where the ones column ends.",
       ],
     },
     {

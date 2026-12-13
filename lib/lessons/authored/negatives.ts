@@ -103,7 +103,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       heading: "Adding moves right, subtracting moves left",
       paragraphs: [
         "Adding moves you along the line. Subtracting moves you the other way. The sign of the number says which way the move goes. Adding four moves right four steps. Adding minus four moves left four steps. Subtracting three moves left three. Subtracting minus three undoes a move to the left. So it sends you right three. The operation names the move. The sign names the direction.",
-        "So five minus minus three is eight, not two. A debt of three is cancelled. You no longer owe three, so you are three better off. Your position rises from five to eight. Read it as a journey. Start at five. Remove a move of three to the left. You land at eight. Check the answer on the line. That catches the common slip of subtracting the sizes.",
+        "So five minus minus three is eight, not two. A debt of three is cancelled. You no longer owe three, so you are three better off. Your position rises from five to eight. Read it as a journey. Start at five. Remove a move of three to the left. You land at eight. Check the answer on the line. That catches the common slip of subtracting the sizes. The signs decide the answer, not the sizes.",
       ],
     },
     {

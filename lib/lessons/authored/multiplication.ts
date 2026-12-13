@@ -88,7 +88,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     {
       heading: "Split by place value",
       paragraphs: [
-        "Twenty-three times four looks hard. Twenty-three is not one fact you know. But twenty-three is twenty and three. Four groups of twenty-three is four groups of twenty, plus four groups of three. That is eighty and twelve. The answer is ninety-two. The split is fair, because the two parts are the whole number. Both parts get the same multiplier. The multiplier is the number you multiply by.",
+        "Twenty-three times four looks hard. Twenty-three is not one fact you know. But twenty-three is twenty and three. Four groups of twenty-three is four groups of twenty, plus four groups of three. That is eighty and twelve. The answer is ninety-two. The split is legal, because the two parts are the whole number. Nothing is lost, and nothing is counted twice. Both parts get the same multiplier. The multiplier is the number you multiply by.",
         "The written method does the same thing. It writes each step down. Sometimes the ones product is more than nine. Then its tens carry into the tens column. This is the same as adding. Ten ones become one ten. The carry is not a rule about small numbers. It is that exchange.",
       ],
     },
