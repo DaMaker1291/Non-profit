@@ -119,6 +119,42 @@ function stopOfflineKeeper(send) {
 // the connection, so install a page-level failure for the evidence door too.
 // It rejects the same way a dead network does, before the request can reach a
 // worker; the queue code under test is unchanged.
+// ── the one audio path no Chrome flag reaches ───────────────────────────────
+// `--mute-audio` silences the tab's audio graph. `speechSynthesis` does not go
+// through that graph: it asks the OS speech service to talk, so a muted browser
+// still speaks — which is how the lesson walk made a noise on a real laptop
+// after the flag was already in place. The player falls back to it whenever a
+// file does not load, so it is stubbed before any page script runs, and media
+// volume is pinned at zero as a second fence. The stub keeps `speak()` and
+// `cancel()` as callable no-ops, so a page that calls them still behaves.
+const SILENT_PAGE = `(() => {
+  try {
+    const synth = window.speechSynthesis;
+    if (synth) {
+      // The words are RECORDED, not discarded: a walk can still prove the page
+      // handed this step's text to the engine, which is what "Next reads the
+      // new step aloud" means. Nothing reaches the speakers.
+      window.__silentSpeech = [];
+      const record = (utterance) => {
+        window.__silentSpeech.push(String(utterance?.text || ""));
+        return utterance;
+      };
+      synth.speak = (utterance) => record(utterance);
+      synth.cancel = () => {};
+      synth.resume = () => {};
+      synth.pause = () => {};
+    }
+  } catch (error) { /* a page without speech still runs */ }
+  try {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      this.muted = true;
+      this.volume = 0;
+      return play.apply(this, arguments);
+    };
+  } catch (error) { /* a page without media still runs */ }
+})();`;
+
 const EVIDENCE_FETCH_BLOCK = `(() => {
   if (window.__openmindTestFetch) { window.__openmindTestOffline = true; return; }
   const original = window.fetch.bind(window);
@@ -262,6 +298,15 @@ export async function launchChrome(opts = {}) {
     `--user-data-dir=${dir}`,
     "--no-first-run", "--no-default-browser-check", "--disable-gpu",
     "--disable-dev-shm-usage", "--no-sandbox", `--window-size=${width},${height}`,
+    // SILENT BY DEFAULT, because a test is not a listener. The lesson walk clicks
+    // the audio player's play button to prove it works, and on a headless Chrome
+    // that sound came out of the machine's speakers — twice. `--mute-audio` mutes
+    // the tab's output and `--autoplay-policy` stops a page starting sound by
+    // itself, but neither reaches `speechSynthesis`, which the player falls back
+    // to when a file does not load. That path is stubbed below, and
+    // `scripts/no-sound-guard.mjs` fails the suite if either half goes missing.
+    "--mute-audio",
+    "--autoplay-policy=user-gesture-required",
     "about:blank",
   ], { stdio: ["ignore", "ignore", "pipe"] });
   proc.stderr.on("data", (d) => { stderr += d.toString(); });
@@ -306,6 +351,8 @@ export async function launchChrome(opts = {}) {
   const send = client(ws, opts.onEvent);
   await send("Page.enable");
   await send("Runtime.enable");
+  // Silent before the first byte of page script: see SILENT_PAGE.
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: SILENT_PAGE });
   if (opts.onEvent) await send("Network.enable");
   // A headless window smaller than Chrome's own minimum is silently clamped to
   // 500 CSS px. Override the device metrics so a walk that asks for a phone
@@ -356,7 +403,11 @@ export function pageFor(send) {
     // for the document. Waiting for load first gives the page a window in which
     // its service worker can forward a request the walk believes is offline.
     if (beforeWait) await beforeWait();
-    await waitFor(`return document.readyState === "complete";`, `a completed load of ${url}`);
+    // 45 s, not 20: a COLD dev-server compile of a heavy route (onboarding, a
+    // lesson) can outlast a 20 s wait on a busy machine, and the failure then
+    // reads as "the page never loaded" — measured twice, with the server log
+    // showing a 200 a few seconds later. A route that truly hangs still fails.
+    await waitFor(`return document.readyState === "complete";`, `a completed load of ${url}`, 45000);
   };
 
   const waitFor = async (body, what, timeout = 20000) => {

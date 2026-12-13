@@ -19,6 +19,10 @@
     ]
   },
   "anchors": [
+    "circle-area-arc",
+    "bearings",
+    "proportional-graphs",
+    "number-bases",
     "surds",
     "completing-square",
     "fractions",
@@ -37,12 +41,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 21,
-    "items": 228,
-    "promptDerived": 3,
-    "withMisconceptions": 21,
-    "foundationTier": 19,
-    "higherTier": 21
+    "concepts": 31,
+    "items": 326,
+    "promptDerived": 4,
+    "withMisconceptions": 27,
+    "foundationTier": 28,
+    "higherTier": 31
   },
   "concepts": [
     {
@@ -2197,6 +2201,222 @@
       ]
     },
     {
+      "id": "area-perimeter",
+      "title": "Area & perimeter",
+      "subject": "maths",
+      "stage": 1,
+      "lesson": "Perimeter is the walk around the edge; area is the paint inside. Rectangles: A = lw. Triangles: A = ½bh. Parallelograms and trapezia have derived formulas. Compound shapes split into rectangles and triangles. Beware units: area is squared units, so 1 m = 100 cm but 1 m² = 10 000 cm².",
+      "prereqs": [],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.8266796876327135,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "unit-sq",
+          "name": "Area/volume unit confusion",
+          "pattern": "Converts 1 m² as 100 cm², or adds cm to m in one calculation."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:area-perimeter:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "An L-shape is made by cutting a 4 cm by 10 cm rectangle out of a corner of a 12 cm by 15 cm rectangle. Work out the perimeter of the L-shape.",
+          "choices": [
+            "82 cm",
+            "54 cm",
+            "26 cm",
+            "140 cm"
+          ],
+          "answer": 1,
+          "explanation": "Cutting a rectangle from a CORNER does not change the perimeter: the two edges of the notch are exactly as long as the two edges they replace. So the perimeter is the outer rectangle's, 2 × (12 + 15) = 54 cm. Adding the notch's edges on top (82 cm) counts every side as if it had been added rather than moved, and 140 cm is the AREA in square units.",
+          "difficulty": 0.4770243690232746,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "An L-shape is made by cutting a 7 cm by 2 cm rectangle out of a corner of a 15 cm by 11 cm rectangle. Work out the perimeter of the L-shape.",
+          "choices": [
+            "34 cm",
+            "151 cm",
+            "70 cm",
+            "52 cm"
+          ],
+          "answer": 3,
+          "explanation": "Cutting a rectangle from a CORNER does not change the perimeter: the two edges of the notch are exactly as long as the two edges they replace. So the perimeter is the outer rectangle's, 2 × (15 + 11) = 52 cm. Adding the notch's edges on top (70 cm) counts every side as if it had been added rather than moved, and 151 cm is the AREA in square units.",
+          "difficulty": 0.476494132920634,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "An L-shape is made by cutting a 3 cm by 10 cm rectangle out of a corner of a 16 cm by 15 cm rectangle. Work out the perimeter of the L-shape.",
+          "choices": [
+            "210 cm",
+            "62 cm",
+            "36 cm",
+            "88 cm"
+          ],
+          "answer": 1,
+          "explanation": "Cutting a rectangle from a CORNER does not change the perimeter: the two edges of the notch are exactly as long as the two edges they replace. So the perimeter is the outer rectangle's, 2 × (16 + 15) = 62 cm. Adding the notch's edges on top (88 cm) counts every side as if it had been added rather than moved, and 210 cm is the AREA in square units.",
+          "difficulty": 0.4949447515630163,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "An L-shape is made by cutting a 3 cm by 7 cm rectangle out of a corner of a 8 cm by 11 cm rectangle. Work out the perimeter of the L-shape.",
+          "choices": [
+            "18 cm",
+            "58 cm",
+            "67 cm",
+            "38 cm"
+          ],
+          "answer": 3,
+          "explanation": "Cutting a rectangle from a CORNER does not change the perimeter: the two edges of the notch are exactly as long as the two edges they replace. So the perimeter is the outer rectangle's, 2 × (8 + 11) = 38 cm. Adding the notch's edges on top (58 cm) counts every side as if it had been added rather than moved, and 67 cm is the AREA in square units.",
+          "difficulty": 0.49243964714230964,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "An L-shape is made by cutting a 6 cm by 9 cm rectangle out of a corner of a 10 cm by 14 cm rectangle. Work out the perimeter of the L-shape.",
+          "choices": [
+            "86 cm",
+            "48 cm",
+            "78 cm",
+            "18 cm"
+          ],
+          "answer": 1,
+          "explanation": "Cutting a rectangle from a CORNER does not change the perimeter: the two edges of the notch are exactly as long as the two edges they replace. So the perimeter is the outer rectangle's, 2 × (10 + 14) = 48 cm. Adding the notch's edges on top (78 cm) counts every side as if it had been added rather than moved, and 86 cm is the AREA in square units.",
+          "difficulty": 0.4727281046751886,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "An L-shape is made by cutting a 6 cm by 3 cm rectangle out of a corner of a 10 cm by 12 cm rectangle. Work out the perimeter of the L-shape.",
+          "choices": [
+            "102 cm",
+            "62 cm",
+            "26 cm",
+            "44 cm"
+          ],
+          "answer": 3,
+          "explanation": "Cutting a rectangle from a CORNER does not change the perimeter: the two edges of the notch are exactly as long as the two edges they replace. So the perimeter is the outer rectangle's, 2 × (10 + 12) = 44 cm. Adding the notch's edges on top (62 cm) counts every side as if it had been added rather than moved, and 102 cm is the AREA in square units.",
+          "difficulty": 0.4794865108816884,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A floor is a 11 m by 12 m rectangle with a 5 m by 2 m rectangle missing from one corner. Carpet costs £22 per square metre. Work out the total cost of carpeting the floor.",
+          "choices": [
+            "£2904",
+            "£220",
+            "£122",
+            "£2684"
+          ],
+          "answer": 3,
+          "explanation": "Three steps. Find the whole rectangle: 11 × 12 = 132 m². Take off the part that is missing: 132 − 10 = 122 m². Then price it: 122 × £22 = £2684. Costing the full 132 m² (£2904) carpets the corner that is not there, and £122 is the area, not the cost.",
+          "difficulty": 0.6472695198142902,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A floor is a 14 m by 9 m rectangle with a 6 m by 2 m rectangle missing from one corner. Carpet costs £22 per square metre. Work out the total cost of carpeting the floor.",
+          "choices": [
+            "£2772",
+            "£114",
+            "£264",
+            "£2508"
+          ],
+          "answer": 3,
+          "explanation": "Three steps. Find the whole rectangle: 14 × 9 = 126 m². Take off the part that is missing: 126 − 12 = 114 m². Then price it: 114 × £22 = £2508. Costing the full 126 m² (£2772) carpets the corner that is not there, and £114 is the area, not the cost.",
+          "difficulty": 0.6503228854667396,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A floor is a 15 m by 9 m rectangle with a 4 m by 5 m rectangle missing from one corner. Carpet costs £18 per square metre. Work out the total cost of carpeting the floor.",
+          "choices": [
+            "£115",
+            "£2430",
+            "£360",
+            "£2070"
+          ],
+          "answer": 3,
+          "explanation": "Three steps. Find the whole rectangle: 15 × 9 = 135 m². Take off the part that is missing: 135 − 20 = 115 m². Then price it: 115 × £18 = £2070. Costing the full 135 m² (£2430) carpets the corner that is not there, and £115 is the area, not the cost.",
+          "difficulty": 0.6393558449158445,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A floor is a 10 m by 16 m rectangle with a 5 m by 9 m rectangle missing from one corner. Carpet costs £12 per square metre. Work out the total cost of carpeting the floor.",
+          "choices": [
+            "£1920",
+            "£1380",
+            "£540",
+            "£115"
+          ],
+          "answer": 1,
+          "explanation": "Three steps. Find the whole rectangle: 10 × 16 = 160 m². Take off the part that is missing: 160 − 45 = 115 m². Then price it: 115 × £12 = £1380. Costing the full 160 m² (£1920) carpets the corner that is not there, and £115 is the area, not the cost.",
+          "difficulty": 0.6573858707305044,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A floor is a 12 m by 10 m rectangle with a 8 m by 5 m rectangle missing from one corner. Carpet costs £18 per square metre. Work out the total cost of carpeting the floor.",
+          "choices": [
+            "£720",
+            "£80",
+            "£2160",
+            "£1440"
+          ],
+          "answer": 3,
+          "explanation": "Three steps. Find the whole rectangle: 12 × 10 = 120 m². Take off the part that is missing: 120 − 40 = 80 m². Then price it: 80 × £18 = £1440. Costing the full 120 m² (£2160) carpets the corner that is not there, and £80 is the area, not the cost.",
+          "difficulty": 0.6464999806322157,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:area-perimeter:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A floor is a 12 m by 9 m rectangle with a 3 m by 4 m rectangle missing from one corner. Carpet costs £12 per square metre. Work out the total cost of carpeting the floor.",
+          "choices": [
+            "£96",
+            "£1296",
+            "£144",
+            "£1152"
+          ],
+          "answer": 3,
+          "explanation": "Three steps. Find the whole rectangle: 12 × 9 = 108 m². Take off the part that is missing: 108 − 12 = 96 m². Then price it: 96 × £12 = £1152. Costing the full 108 m² (£1296) carpets the corner that is not there, and £96 is the area, not the cost.",
+          "difficulty": 0.6450532709620893,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "coordinates",
       "title": "Coordinates & graphs",
       "subject": "maths",
@@ -3347,6 +3567,434 @@
       ]
     },
     {
+      "id": "proportion",
+      "title": "Proportion",
+      "subject": "maths",
+      "stage": 1,
+      "lesson": "Direct proportion: y = kx — double one, double the other (cost of 5 kg at a fixed price per kg). Inverse proportion: y = k/x — double one, halve the other (workers vs time for a fixed job). The constant of proportionality k is the engine of the relationship; finding it is always step one.",
+      "prereqs": [
+        "ratio"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.809307856883388,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "inv-prop",
+          "name": "Confuses direct and inverse proportion",
+          "pattern": "Doubles both quantities even when the relationship is inverse."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:proportion:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "If 3 pens cost £24, how much do 4 pens cost, in pounds?",
+          "choices": [
+            "24",
+            "8",
+            "32",
+            "40"
+          ],
+          "answer": 2,
+          "explanation": "Direct proportion goes through one unit, because the price of a single pen is what the two situations share. £24 buys 3 pens, so each costs £8, and 4 pens therefore cost 4 × £8 = £32. Multiplying the original total by the new number of pens (24) leaves 3 in the answer, and £8 is the price of one pen rather than of 4.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportion:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "If 5 pens cost £40, how much do 3 pens cost, in pounds?",
+          "choices": [
+            "8",
+            "40",
+            "32",
+            "24"
+          ],
+          "answer": 3,
+          "explanation": "Direct proportion goes through one unit, because the price of a single pen is what the two situations share. £40 buys 5 pens, so each costs £8, and 3 pens therefore cost 3 × £8 = £24. Multiplying the original total by the new number of pens (40) leaves 5 in the answer, and £8 is the price of one pen rather than of 3.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportion:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "If 6 pens cost £18, how much do 3 pens cost, in pounds?",
+          "choices": [
+            "18",
+            "9",
+            "12",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "Direct proportion goes through one unit, because the price of a single pen is what the two situations share. £18 buys 6 pens, so each costs £3, and 3 pens therefore cost 3 × £3 = £9. Multiplying the original total by the new number of pens (18) leaves 6 in the answer, and £3 is the price of one pen rather than of 3.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportion:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "If 2 pens cost £8, how much do 4 pens cost, in pounds?",
+          "choices": [
+            "20",
+            "4",
+            "16",
+            "8"
+          ],
+          "answer": 2,
+          "explanation": "Direct proportion goes through one unit, because the price of a single pen is what the two situations share. £8 buys 2 pens, so each costs £4, and 4 pens therefore cost 4 × £4 = £16. Multiplying the original total by the new number of pens (8) leaves 2 in the answer, and £4 is the price of one pen rather than of 4.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportion:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "If 3 pens cost £24, how much do 3 pens cost, in pounds?",
+          "choices": [
+            "8",
+            "25",
+            "32",
+            "24"
+          ],
+          "answer": 3,
+          "explanation": "Direct proportion goes through one unit, because the price of a single pen is what the two situations share. £24 buys 3 pens, so each costs £8, and 3 pens therefore cost 3 × £8 = £24. Multiplying the original total by the new number of pens (24) leaves 3 in the answer, and £8 is the price of one pen rather than of 3.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportion:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "If 7 pens cost £21, how much do 4 pens cost, in pounds?",
+          "choices": [
+            "3",
+            "15",
+            "12",
+            "21"
+          ],
+          "answer": 2,
+          "explanation": "Direct proportion goes through one unit, because the price of a single pen is what the two situations share. £21 buys 7 pens, so each costs £3, and 4 pens therefore cost 4 × £3 = £12. Multiplying the original total by the new number of pens (21) leaves 7 in the answer, and £3 is the price of one pen rather than of 4.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportion:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is inversely proportional to x. When x = 4, y = 5. Find y when x = 5.",
+          "choices": [
+            "10",
+            "5",
+            "4",
+            "6.25"
+          ],
+          "answer": 2,
+          "explanation": "Inverse proportion means xy never changes: k = 4 × 5 = 20. So when x = 5, y = 20 ÷ 5 = 4. As x grew, y got smaller — inverse relationships move in opposite directions, which 6.25 (the direct-proportion answer) gets wrong.",
+          "difficulty": 0.6427464490826241,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proportion:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is inversely proportional to x. When x = 4, y = 15. Find y when x = 6.",
+          "choices": [
+            "22.5",
+            "6",
+            "10",
+            "21"
+          ],
+          "answer": 2,
+          "explanation": "Inverse proportion means xy never changes: k = 4 × 15 = 60. So when x = 6, y = 60 ÷ 6 = 10. As x grew, y got smaller — inverse relationships move in opposite directions, which 22.5 (the direct-proportion answer) gets wrong.",
+          "difficulty": 0.6444891275255941,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proportion:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is inversely proportional to x. When x = 4, y = 9. Find y when x = 6.",
+          "choices": [
+            "36",
+            "15",
+            "13.5",
+            "6"
+          ],
+          "answer": 3,
+          "explanation": "Inverse proportion means xy never changes: k = 4 × 9 = 36. So when x = 6, y = 36 ÷ 6 = 6. As x grew, y got smaller — inverse relationships move in opposite directions, which 13.5 (the direct-proportion answer) gets wrong.",
+          "difficulty": 0.6404647412407212,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proportion:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is inversely proportional to x. When x = 5, y = 4. Find y when x = 4.",
+          "choices": [
+            "5",
+            "3.2",
+            "8",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "Inverse proportion means xy never changes: k = 5 × 4 = 20. So when x = 4, y = 20 ÷ 4 = 5. As x grew, y got larger — inverse relationships move in opposite directions, which 3.2 (the direct-proportion answer) gets wrong.",
+          "difficulty": 0.6464193519670516,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proportion:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is inversely proportional to x. When x = 4, y = 10. Find y when x = 2.",
+          "choices": [
+            "20",
+            "12",
+            "5",
+            "2"
+          ],
+          "answer": 0,
+          "explanation": "Inverse proportion means xy never changes: k = 4 × 10 = 40. So when x = 2, y = 40 ÷ 2 = 20. As x grew, y got larger — inverse relationships move in opposite directions, which 5 (the direct-proportion answer) gets wrong.",
+          "difficulty": 0.6324057571985758,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proportion:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is inversely proportional to x. When x = 6, y = 4. Find y when x = 3.",
+          "choices": [
+            "2",
+            "8",
+            "7",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "Inverse proportion means xy never changes: k = 6 × 4 = 24. So when x = 3, y = 24 ÷ 3 = 8. As x grew, y got larger — inverse relationships move in opposite directions, which 2 (the direct-proportion answer) gets wrong.",
+          "difficulty": 0.6347668697824701,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "ratio",
+      "title": "Ratio",
+      "subject": "maths",
+      "stage": 1,
+      "lesson": "A ratio 3 : 2 says one part is 3 units for every 2 of the other — it compares part to part, while a fraction compares part to whole. Sharing 250 g in ratio 3 : 2: there are 5 parts, each 50 g, so 150 g and 100 g. Scaling a recipe for 4 people to 6 people multiplies every quantity by 6/4 — every part scales together.",
+      "prereqs": [],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.808154097609222,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:ratio:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£27 is shared in the ratio 5:4. What is the SMALLER share?",
+          "choices": [
+            "13.5",
+            "12",
+            "16",
+            "15"
+          ],
+          "answer": 1,
+          "explanation": "A ratio of 5:4 splits the total into 9 equal parts, and only then shares them out. One part is £27 ÷ 9 = £3, so 4 parts — the smaller share — come to 4 × £3 = £12. Halving the total (13.5) assumes the two shares are equal, and 15 is the larger share, which the question did not ask for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:ratio:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£20 is shared in the ratio 4:1. What is the SMALLER share?",
+          "choices": [
+            "16",
+            "10",
+            "5",
+            "4"
+          ],
+          "answer": 3,
+          "explanation": "A ratio of 4:1 splits the total into 5 equal parts, and only then shares them out. One part is £20 ÷ 5 = £4, so 1 parts — the smaller share — come to 1 × £4 = £4. Halving the total (10) assumes the two shares are equal, and 16 is the larger share, which the question did not ask for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:ratio:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£8 is shared in the ratio 3:1. What is the SMALLER share?",
+          "choices": [
+            "4",
+            "6",
+            "2",
+            "3"
+          ],
+          "answer": 2,
+          "explanation": "A ratio of 3:1 splits the total into 4 equal parts, and only then shares them out. One part is £8 ÷ 4 = £2, so 1 parts — the smaller share — come to 1 × £2 = £2. Halving the total (4) assumes the two shares are equal, and 6 is the larger share, which the question did not ask for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:ratio:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£10 is shared in the ratio 4:1. What is the SMALLER share?",
+          "choices": [
+            "5",
+            "2",
+            "8",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "A ratio of 4:1 splits the total into 5 equal parts, and only then shares them out. One part is £10 ÷ 5 = £2, so 1 parts — the smaller share — come to 1 × £2 = £2. Halving the total (5) assumes the two shares are equal, and 8 is the larger share, which the question did not ask for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:ratio:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£30 is shared in the ratio 2:4. What is the SMALLER share?",
+          "choices": [
+            "15",
+            "12",
+            "20",
+            "10"
+          ],
+          "answer": 3,
+          "explanation": "A ratio of 2:4 splits the total into 6 equal parts, and only then shares them out. One part is £30 ÷ 6 = £5, so 2 parts — the smaller share — come to 2 × £5 = £10. Halving the total (15) assumes the two shares are equal, and 20 is the larger share, which the question did not ask for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:ratio:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£28 is shared in the ratio 3:4. What is the SMALLER share?",
+          "choices": [
+            "16",
+            "15",
+            "14",
+            "12"
+          ],
+          "answer": 3,
+          "explanation": "A ratio of 3:4 splits the total into 7 equal parts, and only then shares them out. One part is £28 ÷ 7 = £4, so 3 parts — the smaller share — come to 3 × £4 = £12. Halving the total (14) assumes the two shares are equal, and 16 is the larger share, which the question did not ask for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:ratio:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A paint mix uses red and blue in the ratio 4 : 5. A decorator makes 18 litres of the mix.\nHow many litres of red are used?",
+          "choices": [
+            "10 litres",
+            "8 litres",
+            "4 litres",
+            "9 litres"
+          ],
+          "answer": 1,
+          "explanation": "The ratio has 9 parts. 18 litres ÷ 9 = 2 litres per part, and red is 4 parts: 2 × 4 = 8 litres. Using 5 parts gives the BLUE amount, 10 litres — the swap this question catches.",
+          "difficulty": 0.7510329437814653,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:ratio:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Two amounts are in the ratio 4 : 3. The larger amount is 5 more than the smaller. What is the LARGER amount?",
+          "choices": [
+            "5",
+            "15",
+            "35",
+            "20"
+          ],
+          "answer": 3,
+          "explanation": "The gap between the amounts is 4 − 3 = 1 parts, and those parts are worth 5 in total, so one part is 5 ÷ 1 = 5. The larger amount is 4 parts: 4 × 5 = 20. Reporting the 5 itself treats the difference as the answer, and the ratio as a fraction of that difference instead of the whole.",
+          "difficulty": 0.6241153833386488,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:ratio:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Two amounts are in the ratio 5 : 3. The larger amount is 16 more than the smaller. What is the LARGER amount?",
+          "choices": [
+            "64",
+            "16",
+            "24",
+            "40"
+          ],
+          "answer": 3,
+          "explanation": "The gap between the amounts is 5 − 3 = 2 parts, and those parts are worth 16 in total, so one part is 16 ÷ 2 = 8. The larger amount is 5 parts: 5 × 8 = 40. Reporting the 16 itself treats the difference as the answer, and the ratio as a fraction of that difference instead of the whole.",
+          "difficulty": 0.6330432277685031,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:ratio:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Two amounts are in the ratio 3 : 1. The larger amount is 16 more than the smaller. What is the LARGER amount?",
+          "choices": [
+            "32",
+            "24",
+            "16",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "The gap between the amounts is 3 − 1 = 2 parts, and those parts are worth 16 in total, so one part is 16 ÷ 2 = 8. The larger amount is 3 parts: 3 × 8 = 24. Reporting the 16 itself treats the difference as the answer, and the ratio as a fraction of that difference instead of the whole.",
+          "difficulty": 0.6329714408610015,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:ratio:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Two amounts are in the ratio 6 : 4. The larger amount is 10 more than the smaller. What is the LARGER amount?",
+          "choices": [
+            "10",
+            "30",
+            "20",
+            "50"
+          ],
+          "answer": 1,
+          "explanation": "The gap between the amounts is 6 − 4 = 2 parts, and those parts are worth 10 in total, so one part is 10 ÷ 2 = 5. The larger amount is 6 parts: 6 × 5 = 30. Reporting the 10 itself treats the difference as the answer, and the ratio as a fraction of that difference instead of the whole.",
+          "difficulty": 0.647773381404113,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:ratio:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Two amounts are in the ratio 4 : 2. The larger amount is 12 more than the smaller. What is the LARGER amount?",
+          "choices": [
+            "24",
+            "30",
+            "36",
+            "12"
+          ],
+          "answer": 0,
+          "explanation": "The gap between the amounts is 4 − 2 = 2 parts, and those parts are worth 12 in total, so one part is 12 ÷ 2 = 6. The larger amount is 4 parts: 4 × 6 = 24. Reporting the 12 itself treats the difference as the answer, and the ratio as a fraction of that difference instead of the whole.",
+          "difficulty": 0.6189080885564908,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "algebra-expand",
       "title": "Expanding & factorising",
       "subject": "maths",
@@ -3560,6 +4208,951 @@
           "answer": 1,
           "explanation": "Area = width × length, so length = area ÷ width. Factorise first: x² + 7x + 12 = (x + 3)(x + 4), because 3 × 4 = 12 and 3 + 4 = 7. Dividing by the width (x + 3) leaves (x + 4) cm. The two numbers must MULTIPLY to the constant and ADD to the coefficient of x — a sign slip breaks one of those conditions, and the wrong factors are what the distractors are made of.",
           "difficulty": 0.6450657559302635,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "bearings",
+      "title": "Bearings & navigation",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "Bearings measure clockwise from north as three digits: 045°, 180°, 310°. Journeys there-and-back flip bearings by 180° (045° out, 225° back) — a classic exam trap. Combined with the sine and cosine rules, bearings solve navigation: distance and heading of a ship from two observation points.",
+      "prereqs": [
+        "trig-rule"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.905413802745752,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:bearings:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A walker sets off from a hut and walks 18 km on a bearing of 180°. They then turn and walk another 18 km on a bearing of 090°. Work out the bearing of the walker from the hut.",
+          "choices": [
+            "090°",
+            "135°",
+            "315°",
+            "180°"
+          ],
+          "answer": 1,
+          "explanation": "The two legs are the same length and meet at 90° (180° to 090° is a right-angle turn), so the triangle is isosceles and the direct line splits that 90° into two 45° angles. The walker is therefore 45° round from the first bearing in the direction they turned: 180° + -45° = 135°. Reporting 090° is the SECOND leg's direction, and 315° is the bearing back — a bearing is measured at its own starting point.",
+          "difficulty": 0.4789250821014866,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A walker sets off from a hut and walks 7 km on a bearing of 045°. They then turn and walk another 7 km on a bearing of 315°. Work out the bearing of the walker from the hut.",
+          "choices": [
+            "180°",
+            "000°",
+            "315°",
+            "045°"
+          ],
+          "answer": 1,
+          "explanation": "The two legs are the same length and meet at 90° (045° to 315° is a right-angle turn), so the triangle is isosceles and the direct line splits that 90° into two 45° angles. The walker is therefore 45° round from the first bearing in the direction they turned: 045° + -45° = 000°. Reporting 315° is the SECOND leg's direction, and 180° is the bearing back — a bearing is measured at its own starting point.",
+          "difficulty": 0.4792811773763969,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A walker sets off from a hut and walks 14 km on a bearing of 000°. They then turn and walk another 14 km on a bearing of 090°. Work out the bearing of the walker from the hut.",
+          "choices": [
+            "045°",
+            "000°",
+            "090°",
+            "225°"
+          ],
+          "answer": 0,
+          "explanation": "The two legs are the same length and meet at 90° (000° to 090° is a right-angle turn), so the triangle is isosceles and the direct line splits that 90° into two 45° angles. The walker is therefore 45° round from the first bearing in the direction they turned: 000° + 45° = 045°. Reporting 090° is the SECOND leg's direction, and 225° is the bearing back — a bearing is measured at its own starting point.",
+          "difficulty": 0.471259023102466,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A walker sets off from a hut and walks 17 km on a bearing of 045°. They then turn and walk another 17 km on a bearing of 315°. Work out the bearing of the walker from the hut.",
+          "choices": [
+            "045°",
+            "000°",
+            "315°",
+            "180°"
+          ],
+          "answer": 1,
+          "explanation": "The two legs are the same length and meet at 90° (045° to 315° is a right-angle turn), so the triangle is isosceles and the direct line splits that 90° into two 45° angles. The walker is therefore 45° round from the first bearing in the direction they turned: 045° + -45° = 000°. Reporting 315° is the SECOND leg's direction, and 180° is the bearing back — a bearing is measured at its own starting point.",
+          "difficulty": 0.502994893558789,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A walker sets off from a hut and walks 11 km on a bearing of 180°. They then turn and walk another 11 km on a bearing of 090°. Work out the bearing of the walker from the hut.",
+          "choices": [
+            "135°",
+            "180°",
+            "315°",
+            "090°"
+          ],
+          "answer": 0,
+          "explanation": "The two legs are the same length and meet at 90° (180° to 090° is a right-angle turn), so the triangle is isosceles and the direct line splits that 90° into two 45° angles. The walker is therefore 45° round from the first bearing in the direction they turned: 180° + -45° = 135°. Reporting 090° is the SECOND leg's direction, and 315° is the bearing back — a bearing is measured at its own starting point.",
+          "difficulty": 0.47310848357621577,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A walker sets off from a hut and walks 11 km on a bearing of 090°. They then turn and walk another 11 km on a bearing of 000°. Work out the bearing of the walker from the hut.",
+          "choices": [
+            "090°",
+            "225°",
+            "000°",
+            "045°"
+          ],
+          "answer": 3,
+          "explanation": "The two legs are the same length and meet at 90° (090° to 000° is a right-angle turn), so the triangle is isosceles and the direct line splits that 90° into two 45° angles. The walker is therefore 45° round from the first bearing in the direction they turned: 090° + -45° = 045°. Reporting 000° is the SECOND leg's direction, and 225° is the bearing back — a bearing is measured at its own starting point.",
+          "difficulty": 0.48309447120176624,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A walker sets off from a hut and walks 5 km on a bearing of 135°. They then turn and walk another 5 km on a bearing of 045°. Work out the bearing of the walker from the hut.",
+          "choices": [
+            "135°",
+            "045°",
+            "090°",
+            "270°"
+          ],
+          "answer": 2,
+          "explanation": "The two legs are the same length and meet at 90° (135° to 045° is a right-angle turn), so the triangle is isosceles and the direct line splits that 90° into two 45° angles. The walker is therefore 45° round from the first bearing in the direction they turned: 135° + -45° = 090°. Reporting 045° is the SECOND leg's direction, and 270° is the bearing back — a bearing is measured at its own starting point.",
+          "difficulty": 0.5785010322369635,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ship sails 14 km south, then 3 km west. Work out the bearing of the ship from its starting point. Give your answer to 1 decimal place.",
+          "choices": [
+            "180°",
+            "270°",
+            "90°",
+            "0°"
+          ],
+          "answer": 1,
+          "explanation": "Draw it: the two legs are perpendicular, so the direct line is the hypotenuse of a right-angled triangle with the 0 km leg running north–south and the 3 km leg east–west. The angle is found from the tangent of the legs: tan θ = 3/0, so θ = 270°. Bearings are measured CLOCKWISE FROM NORTH, so the angle from the north line is the bearing itself when the ship finishes north-east of where it started, and 90° when it finishes north-west. Dividing the legs (0.2°) gives a ratio, not an angle.",
+          "difficulty": 0.6394564749114215,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ship sails 14 km north, then 10 km west. Work out the bearing of the ship from its starting point. Give your answer to 1 decimal place.",
+          "choices": [
+            "270°",
+            "90°",
+            "0°",
+            "180°"
+          ],
+          "answer": 1,
+          "explanation": "Draw it: the two legs are perpendicular, so the direct line is the hypotenuse of a right-angled triangle with the 0 km leg running north–south and the 10 km leg east–west. The angle is found from the tangent of the legs: tan θ = 10/0, so θ = 90°. Bearings are measured CLOCKWISE FROM NORTH, so the angle from the north line is the bearing itself when the ship finishes north-east of where it started, and 270° when it finishes north-west. Dividing the legs (0.7°) gives a ratio, not an angle.",
+          "difficulty": 0.649192315088585,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ship sails 4 km south, then 7 km west. Work out the bearing of the ship from its starting point. Give your answer to 1 decimal place.",
+          "choices": [
+            "270°",
+            "0°",
+            "180°",
+            "90°"
+          ],
+          "answer": 0,
+          "explanation": "Draw it: the two legs are perpendicular, so the direct line is the hypotenuse of a right-angled triangle with the 0 km leg running north–south and the 7 km leg east–west. The angle is found from the tangent of the legs: tan θ = 7/0, so θ = 270°. Bearings are measured CLOCKWISE FROM NORTH, so the angle from the north line is the bearing itself when the ship finishes north-east of where it started, and 90° when it finishes north-west. Dividing the legs (1.8°) gives a ratio, not an angle.",
+          "difficulty": 0.6676230026036502,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ship sails 4 km north, then 6 km east. Work out the bearing of the ship from its starting point. Give your answer to 1 decimal place.",
+          "choices": [
+            "180°",
+            "0°",
+            "90°",
+            "270°"
+          ],
+          "answer": 2,
+          "explanation": "Draw it: the two legs are perpendicular, so the direct line is the hypotenuse of a right-angled triangle with the 0 km leg running north–south and the 6 km leg east–west. The angle is found from the tangent of the legs: tan θ = 6/0, so θ = 90°. Bearings are measured CLOCKWISE FROM NORTH, so the angle from the north line is the bearing itself when the ship finishes north-east of where it started, and 270° when it finishes north-west. Dividing the legs (1.5°) gives a ratio, not an angle.",
+          "difficulty": 0.6396883877040819,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bearings:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ship sails 7 km south, then 14 km west. Work out the bearing of the ship from its starting point. Give your answer to 1 decimal place.",
+          "choices": [
+            "90°",
+            "180°",
+            "0°",
+            "270°"
+          ],
+          "answer": 3,
+          "explanation": "Draw it: the two legs are perpendicular, so the direct line is the hypotenuse of a right-angled triangle with the 0 km leg running north–south and the 14 km leg east–west. The angle is found from the tangent of the legs: tan θ = 14/0, so θ = 270°. Bearings are measured CLOCKWISE FROM NORTH, so the angle from the north line is the bearing itself when the ship finishes north-east of where it started, and 90° when it finishes north-west. Dividing the legs (2°) gives a ratio, not an angle.",
+          "difficulty": 0.6455603872891515,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "circle-area-arc",
+      "title": "Arcs, sectors & circles",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "A sector is a pizza slice: area = (θ/360) × πr², arc length = (θ/360) × 2πr — always fraction-of-circle times the full measure. Tangent from an external point, chord properties and π itself all live here. Radian measure (θ/2π as the fraction) becomes the natural unit at A-level.",
+      "prereqs": [
+        "area-perimeter"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9171637673396617,
+      "promptDerived": true,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:circle-area-arc:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sector has radius 12 and angle 60°. Area in terms of π?",
+          "choices": [
+            "144π",
+            "4π",
+            "24π",
+            "2π"
+          ],
+          "answer": 2,
+          "explanation": "Fraction of circle = 60/360. Area = 60/360 × πr² = 60/360 × 144π = 24π.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sector has radius 12 and angle 45°. Area in terms of π?",
+          "choices": [
+            "1.5π",
+            "144π",
+            "3π",
+            "18π"
+          ],
+          "answer": 3,
+          "explanation": "Fraction of circle = 45/360. Area = 45/360 × πr² = 45/360 × 144π = 18π.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sector has radius 6 and angle 120°. Area in terms of π?",
+          "choices": [
+            "2π",
+            "12π",
+            "4π",
+            "36π"
+          ],
+          "answer": 1,
+          "explanation": "Fraction of circle = 120/360. Area = 120/360 × πr² = 120/360 × 36π = 12π.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sector has radius 12 and angle 90°. Area in terms of π?",
+          "choices": [
+            "6π",
+            "3π",
+            "36π",
+            "144π"
+          ],
+          "answer": 2,
+          "explanation": "Fraction of circle = 90/360. Area = 90/360 × πr² = 90/360 × 144π = 36π.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sector of a circle has radius 10 cm and an angle of 240° at the centre.\n\nWork out the PERIMETER of the sector, in cm. (Use π = 3.142 and give your answer to 1 decimal place.)",
+          "choices": [
+            "61.9 cm",
+            "20 cm",
+            "41.9 cm",
+            "209.5 cm"
+          ],
+          "answer": 0,
+          "explanation": "A sector's boundary is the ARC plus the TWO radii, and skipping the radii is the usual error. Arc: 240⁄360 × 2 × 3.142 × 10 = 41.89 cm. Add the straight edges: 41.89 + 2 × 10 = 41.89 + 20 = 61.9 cm. Answering 41.9 cm measures only the curved part, and 209.5 is the AREA of the sector — a different quantity with the same units' shape.",
+          "difficulty": 0.6636867725010962,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sector of a circle of radius 8 cm has an angle of 240° at the centre. What is the length of its arc? Give your answer to 2 decimal places.",
+          "choices": [
+            "50.27 cm",
+            "37.7 cm",
+            "134.04 cm",
+            "33.51 cm"
+          ],
+          "answer": 3,
+          "explanation": "An arc is that fraction of the full circumference: (240/360) × 2π × 8 = 33.51 cm. The first distractor is the sector's AREA (the same fraction of πr²) and the second is the whole circumference — forgetting the fraction. Using 240/180 double-counts the fraction, because 2πr already carries the full 360°.",
+          "difficulty": 0.6462824936560355,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sector of a circle of radius 11 cm has an angle of 90° at the centre. What is the length of its arc? Give your answer to 2 decimal places.",
+          "choices": [
+            "95.03 cm",
+            "17.28 cm",
+            "18.85 cm",
+            "69.12 cm"
+          ],
+          "answer": 1,
+          "explanation": "An arc is that fraction of the full circumference: (90/360) × 2π × 11 = 17.28 cm. The first distractor is the sector's AREA (the same fraction of πr²) and the second is the whole circumference — forgetting the fraction. Using 90/180 double-counts the fraction, because 2πr already carries the full 360°.",
+          "difficulty": 0.6400702048232778,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sector of a circle has radius 10 cm and an angle of 90° at the centre.\n\nWork out the area of the MAJOR sector, in cm². (Use π = 3.142 and give your answer to 1 decimal place.)",
+          "choices": [
+            "392.8 cm²",
+            "314.2 cm²",
+            "78.5 cm²",
+            "235.6 cm²"
+          ],
+          "answer": 3,
+          "explanation": "The two sectors together ARE the whole circle, so the major sector is the circle MINUS the minor one — that subtraction is the step this item is testing. Whole circle: 3.142 × 10² = 314.2 cm². Minor sector: 90⁄360 × 314.2 = 78.55 cm². Major sector: 314.2 − 78.55 = 235.6 cm². Answering 78.5 cm² gives the sector named in the question, not the one it asked for, and 62.8 is a CIRCUMFERENCE, whose units are cm, not cm².",
+          "difficulty": 0.670163614654448,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sector of a circle of radius 7 cm has an angle of 240° at the centre. What is the length of its arc? Give your answer to 2 decimal places.",
+          "choices": [
+            "33.51 cm",
+            "102.63 cm",
+            "43.98 cm",
+            "29.32 cm"
+          ],
+          "answer": 3,
+          "explanation": "An arc is that fraction of the full circumference: (240/360) × 2π × 7 = 29.32 cm. The first distractor is the sector's AREA (the same fraction of πr²) and the second is the whole circumference — forgetting the fraction. Using 240/180 double-counts the fraction, because 2πr already carries the full 360°.",
+          "difficulty": 0.6477474617795087,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-area-arc:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sector of a circle of radius 6 cm has an angle of 90° at the centre. What is the length of its arc? Give your answer to 2 decimal places.",
+          "choices": [
+            "11 cm",
+            "37.7 cm",
+            "9.42 cm",
+            "28.27 cm"
+          ],
+          "answer": 2,
+          "explanation": "An arc is that fraction of the full circumference: (90/360) × 2π × 6 = 9.42 cm. The first distractor is the sector's AREA (the same fraction of πr²) and the second is the whole circumference — forgetting the fraction. Using 90/180 double-counts the fraction, because 2πr already carries the full 360°.",
+          "difficulty": 0.6483451673528179,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "number-bases",
+      "title": "Number bases & binary",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "Base 10 is one choice among many. Binary (base 2) uses only 0 and 1: 1011₂ = 8 + 2 + 1 = 11. Computers speak binary; hex (base 16) compresses it — one hex digit is four bits. Converting between bases is place value with a different multiplier: divide by the base repeatedly and read remainders backwards.",
+      "prereqs": [
+        "place-value"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.8959002083423547,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:number-bases:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "What is the decimal (base 10) value of the octal number 16₈?",
+          "choices": [
+            "6",
+            "14",
+            "22",
+            "16"
+          ],
+          "answer": 1,
+          "explanation": "Each position in an octal number is worth a power of 8, counted from 1 on the right, so the same digits mean different amounts from the decimal version. 16₈ works out to 14. Reading the digits as though they were decimal (16) is the mistake this question is aimed at, and adding or subtracting 8 (22, 6) treats the base as a single place value rather than the whole numbering system.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:number-bases:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "What is the decimal (base 10) value of the binary number 11₂?",
+          "choices": [
+            "3",
+            "4",
+            "2",
+            "5"
+          ],
+          "answer": 0,
+          "explanation": "Every position in a binary number is worth a power of 2, and the powers are counted from 1 on the right, so the leftmost digit is worth much more than the last one. In 11₂ the 1s stand for 2 + 1, which add to 3. Counting the digits instead (2) answers how long the number is, not what it is worth.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:number-bases:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "What is the decimal (base 10) value of the octal number 65₈?",
+          "choices": [
+            "61",
+            "53",
+            "45",
+            "65"
+          ],
+          "answer": 1,
+          "explanation": "Each position in an octal number is worth a power of 8, counted from 1 on the right, so the same digits mean different amounts from the decimal version. 65₈ works out to 53. Reading the digits as though they were decimal (65) is the mistake this question is aimed at, and adding or subtracting 8 (61, 45) treats the base as a single place value rather than the whole numbering system.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:number-bases:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "What is the decimal (base 10) value of the binary number 110₂?",
+          "choices": [
+            "8",
+            "6",
+            "5",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "Every position in a binary number is worth a power of 2, and the powers are counted from 1 on the right, so the leftmost digit is worth much more than the last one. In 110₂ the 1s stand for 4 + 2, which add to 6. Counting the digits instead (3) answers how long the number is, not what it is worth.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:number-bases:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "What is the decimal (base 10) value of the octal number 51₈?",
+          "choices": [
+            "41",
+            "33",
+            "51",
+            "49"
+          ],
+          "answer": 0,
+          "explanation": "Each position in an octal number is worth a power of 8, counted from 1 on the right, so the same digits mean different amounts from the decimal version. 51₈ works out to 41. Reading the digits as though they were decimal (51) is the mistake this question is aimed at, and adding or subtracting 8 (49, 33) treats the base as a single place value rather than the whole numbering system.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:number-bases:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out 77 + 62, giving your answer in base 8.",
+          "choices": [
+            "162",
+            "113",
+            "160",
+            "161"
+          ],
+          "answer": 3,
+          "explanation": "A base is a place-value system, so convert, add, and convert back. In base 8, 77 is worth 63 and 62 is worth 50; adding gives 113 in decimal. Writing 113 in base 8 means dividing by 8 repeatedly: 113 → 161. Answering 113 leaves the sum in decimal, and 139 adds the digits as if the column were worth ten — the exact error the base exists to change.",
+          "difficulty": 0.6734426984097809,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:number-bases:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out 22 + 12, giving your answer in base 3.",
+          "choices": [
+            "111",
+            "13",
+            "110",
+            "112"
+          ],
+          "answer": 0,
+          "explanation": "A base is a place-value system, so convert, add, and convert back. In base 3, 22 is worth 8 and 12 is worth 5; adding gives 13 in decimal. Writing 13 in base 3 means dividing by 3 repeatedly: 13 → 111. Answering 13 leaves the sum in decimal, and 34 adds the digits as if the column were worth ten — the exact error the base exists to change.",
+          "difficulty": 0.6652267285482958,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:number-bases:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out 21 + 110, giving your answer in base 3.",
+          "choices": [
+            "200",
+            "202",
+            "201",
+            "19"
+          ],
+          "answer": 2,
+          "explanation": "A base is a place-value system, so convert, add, and convert back. In base 3, 21 is worth 7 and 110 is worth 12; adding gives 19 in decimal. Writing 19 in base 3 means dividing by 3 repeatedly: 19 → 201. Answering 19 leaves the sum in decimal, and 131 adds the digits as if the column were worth ten — the exact error the base exists to change.",
+          "difficulty": 0.6454377822112292,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:number-bases:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out 2 + 103, giving your answer in base 4.",
+          "choices": [
+            "110",
+            "111",
+            "112",
+            "21"
+          ],
+          "answer": 1,
+          "explanation": "A base is a place-value system, so convert, add, and convert back. In base 4, 2 is worth 2 and 103 is worth 19; adding gives 21 in decimal. Writing 21 in base 4 means dividing by 4 repeatedly: 21 → 111. Answering 21 leaves the sum in decimal, and 105 adds the digits as if the column were worth ten — the exact error the base exists to change.",
+          "difficulty": 0.6620109943859279,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:number-bases:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out 100 + 11, giving your answer in base 2.",
+          "choices": [
+            "111",
+            "1000",
+            "110",
+            "7"
+          ],
+          "answer": 0,
+          "explanation": "A base is a place-value system, so convert, add, and convert back. In base 2, 100 is worth 4 and 11 is worth 3; adding gives 7 in decimal. Writing 7 in base 2 means dividing by 2 repeatedly: 7 → 111. Answering 7 leaves the sum in decimal, and 111 adds the digits as if the column were worth ten — the exact error the base exists to change.",
+          "difficulty": 0.6511728988261893,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:number-bases:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out 14 + 3, giving your answer in base 5.",
+          "choices": [
+            "22",
+            "21",
+            "12",
+            "23"
+          ],
+          "answer": 0,
+          "explanation": "A base is a place-value system, so convert, add, and convert back. In base 5, 14 is worth 9 and 3 is worth 3; adding gives 12 in decimal. Writing 12 in base 5 means dividing by 5 repeatedly: 12 → 22. Answering 12 leaves the sum in decimal, and 17 adds the digits as if the column were worth ten — the exact error the base exists to change.",
+          "difficulty": 0.6403139450959862,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "proportional-graphs",
+      "title": "Proportional graphs",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "Direct proportion graphs through the origin, straight with constant gradient; inverse proportion graphs are hyperbolas approaching both axes, never touching. Fitting the right model to data — does it double when x doubles, or halve? — is the modelling skill. Real relationships: speed–time at fixed distance (inverse), cost–quantity (direct).",
+      "prereqs": [
+        "proportion",
+        "straight-lines"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9212868866929784,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "inv-prop",
+          "name": "Confuses direct and inverse proportion",
+          "pattern": "Doubles both quantities even when the relationship is inverse."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:proportional-graphs:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y is directly proportional to x, and y = 18 when x = 3. What is y when x = 9?",
+          "choices": [
+            "54",
+            "0.7",
+            "18",
+            "15"
+          ],
+          "answer": 0,
+          "explanation": "Direct proportion means the two quantities are linked by a single multiplier, y = kx, so the pair given finds k first: k = 18 ÷ 3 = 6. Then at x = 9 the value is 6 × 9 = 54. Reusing 18 leaves x where it was, and 15 adds the multiplier to x instead of multiplying by it.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportional-graphs:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y is directly proportional to x, and y = 12 when x = 3. What is y when x = 4?",
+          "choices": [
+            "12",
+            "1",
+            "8",
+            "16"
+          ],
+          "answer": 3,
+          "explanation": "Direct proportion means the two quantities are linked by a single multiplier, y = kx, so the pair given finds k first: k = 12 ÷ 3 = 4. Then at x = 4 the value is 4 × 4 = 16. Reusing 12 leaves x where it was, and 8 adds the multiplier to x instead of multiplying by it.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportional-graphs:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y is directly proportional to x, and y = 15 when x = 3. What is y when x = 9?",
+          "choices": [
+            "15",
+            "14",
+            "45",
+            "0.6"
+          ],
+          "answer": 2,
+          "explanation": "Direct proportion means the two quantities are linked by a single multiplier, y = kx, so the pair given finds k first: k = 15 ÷ 3 = 5. Then at x = 9 the value is 5 × 9 = 45. Reusing 15 leaves x where it was, and 14 adds the multiplier to x instead of multiplying by it.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportional-graphs:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y is directly proportional to x, and y = 12 when x = 3. What is y when x = 9?",
+          "choices": [
+            "36",
+            "12",
+            "0.4",
+            "13"
+          ],
+          "answer": 0,
+          "explanation": "Direct proportion means the two quantities are linked by a single multiplier, y = kx, so the pair given finds k first: k = 12 ÷ 3 = 4. Then at x = 9 the value is 4 × 9 = 36. Reusing 12 leaves x where it was, and 13 adds the multiplier to x instead of multiplying by it.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportional-graphs:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y is directly proportional to x, and y = 9 when x = 3. What is y when x = 3?",
+          "choices": [
+            "9",
+            "10",
+            "1",
+            "6"
+          ],
+          "answer": 0,
+          "explanation": "Direct proportion means the two quantities are linked by a single multiplier, y = kx, so the pair given finds k first: k = 9 ÷ 3 = 3. Then at x = 3 the value is 3 × 3 = 9. Reusing 9 leaves x where it was, and 6 adds the multiplier to x instead of multiplying by it.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportional-graphs:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A car travels at a constant speed. Its journey is recorded below:\n2 hours → 14 miles\n3 hours → 21 miles\nHow far does it travel in 5 hours?",
+          "choices": [
+            "35 miles",
+            "40 miles",
+            "28 miles",
+            "42 miles"
+          ],
+          "answer": 0,
+          "explanation": "Both rows give the same ratio: 14 ÷ 2 = 7 and 21 ÷ 3 = 7 miles per hour. At a constant speed the distance is proportional to the time, so 5 hours gives 5 × 7 = 35 miles. The first distractor makes the mistake of treating \"for 5 hours\" as \"add the two distances already given\".",
+          "difficulty": 0.7936785180028528,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proportional-graphs:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is directly proportional to x, and y = 24 when x = 3. What is y when x = 3?",
+          "choices": [
+            "2.7",
+            "25",
+            "24",
+            "11"
+          ],
+          "answer": 2,
+          "explanation": "Direct proportion means the two quantities are linked by a single multiplier, y = kx, so the pair given finds k first: k = 24 ÷ 3 = 8. Then at x = 3 the value is 8 × 3 = 24. Reusing 24 leaves x where it was, and 11 adds the multiplier to x instead of multiplying by it.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportional-graphs:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A car travels at a constant speed. Its journey is recorded below:\n2 hours → 14 miles\n4 hours → 28 miles\nHow far does it travel in 6 hours?",
+          "choices": [
+            "42 miles",
+            "35 miles",
+            "48 miles",
+            "49 miles"
+          ],
+          "answer": 0,
+          "explanation": "Both rows give the same ratio: 14 ÷ 2 = 7 and 28 ÷ 4 = 7 miles per hour. At a constant speed the distance is proportional to the time, so 6 hours gives 6 × 7 = 42 miles. The first distractor makes the mistake of treating \"for 6 hours\" as \"add the two distances already given\".",
+          "difficulty": 0.7801603154791519,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proportional-graphs:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A car travels at a constant speed. Its journey is recorded below:\n2 hours → 10 miles\n4 hours → 20 miles\nHow far does it travel in 6 hours?",
+          "choices": [
+            "36 miles",
+            "35 miles",
+            "25 miles",
+            "30 miles"
+          ],
+          "answer": 3,
+          "explanation": "Both rows give the same ratio: 10 ÷ 2 = 5 and 20 ÷ 4 = 5 miles per hour. At a constant speed the distance is proportional to the time, so 6 hours gives 6 × 5 = 30 miles. The first distractor makes the mistake of treating \"for 6 hours\" as \"add the two distances already given\".",
+          "difficulty": 0.7819196889270097,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proportional-graphs:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is directly proportional to x, and y = 18 when x = 3. What is y when x = 5?",
+          "choices": [
+            "11",
+            "18",
+            "30",
+            "1.2"
+          ],
+          "answer": 2,
+          "explanation": "Direct proportion means the two quantities are linked by a single multiplier, y = kx, so the pair given finds k first: k = 18 ÷ 3 = 6. Then at x = 5 the value is 6 × 5 = 30. Reusing 18 leaves x where it was, and 11 adds the multiplier to x instead of multiplying by it.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:proportional-graphs:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "y is directly proportional to x, and y = 6 when x = 3. What is y when x = 7?",
+          "choices": [
+            "9",
+            "14",
+            "6",
+            "0.3"
+          ],
+          "answer": 1,
+          "explanation": "Direct proportion means the two quantities are linked by a single multiplier, y = kx, so the pair given finds k first: k = 6 ÷ 3 = 2. Then at x = 7 the value is 2 × 7 = 14. Reusing 6 leaves x where it was, and 9 adds the multiplier to x instead of multiplying by it.",
+          "difficulty": 0.5,
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "pythagoras",
+      "title": "Pythagoras' theorem",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "In any right triangle, the square on the hypotenuse equals the sum of squares on the other sides: a² + b² = c². It finds distances everywhere — ladder against a wall, diagonal of a screen, distance between grid points. Its converse also holds: if a² + b² = c², the triangle must be right-angled. The 3-4-5 triangle is the oldest shortcut in construction.",
+      "prereqs": [
+        "indices-intro"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9189626408275217,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "hyp-leg",
+          "name": "Swaps hypotenuse and leg",
+          "pattern": "In a² + b² = c², uses a side touching the right angle as c."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:pythagoras:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A right-angled triangle has legs 5 cm and 12 cm. How long is the hypotenuse, in cm?",
+          "choices": [
+            "12",
+            "17",
+            "13",
+            "14"
+          ],
+          "answer": 2,
+          "explanation": "Pythagoras' theorem links the two shorter sides to the longest one: the squares of the legs add to the square of the hypotenuse. So 5² + 12² = 25 + 144 = 169, which makes the hypotenuse √169 = 13 cm. Adding the legs without squaring them (17) is the commonest error, and it always comes out too small, because squaring is what makes the hypotenuse the longest side.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:pythagoras:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A right-angled triangle has legs 8 cm and 15 cm. How long is the hypotenuse, in cm?",
+          "choices": [
+            "17",
+            "23",
+            "16",
+            "18"
+          ],
+          "answer": 0,
+          "explanation": "Pythagoras' theorem links the two shorter sides to the longest one: the squares of the legs add to the square of the hypotenuse. So 8² + 15² = 64 + 225 = 289, which makes the hypotenuse √289 = 17 cm. Adding the legs without squaring them (23) is the commonest error, and it always comes out too small, because squaring is what makes the hypotenuse the longest side.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:pythagoras:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "On a coordinate grid, point A is (3, 7) and point B is (10, 31). What is the exact distance AB?",
+          "choices": [
+            "168",
+            "25",
+            "17",
+            "31"
+          ],
+          "answer": 1,
+          "explanation": "The horizontal gap is 7 and the vertical gap is 24, so AB is the hypotenuse of a right triangle with those legs: AB = √(7² + 24²) = √625 = 25. Adding the two gaps (31) is the distance you walk along the grid, which is always longer than the straight line — and squaring the wrong side is what the other distractors model.",
+          "difficulty": 0.6308808968588709,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:pythagoras:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "On a coordinate grid, point A is (4, 4) and point B is (11, 28). What is the exact distance AB?",
+          "choices": [
+            "168",
+            "31",
+            "25",
+            "17"
+          ],
+          "answer": 2,
+          "explanation": "The horizontal gap is 7 and the vertical gap is 24, so AB is the hypotenuse of a right triangle with those legs: AB = √(7² + 24²) = √625 = 25. Adding the two gaps (31) is the distance you walk along the grid, which is always longer than the straight line — and squaring the wrong side is what the other distractors model.",
+          "difficulty": 0.6473416230268776,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:pythagoras:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "On a coordinate grid, point A is (5, 1) and point B is (12, 25). What is the exact distance AB?",
+          "choices": [
+            "31",
+            "17",
+            "168",
+            "25"
+          ],
+          "answer": 3,
+          "explanation": "The horizontal gap is 7 and the vertical gap is 24, so AB is the hypotenuse of a right triangle with those legs: AB = √(7² + 24²) = √625 = 25. Adding the two gaps (31) is the distance you walk along the grid, which is always longer than the straight line — and squaring the wrong side is what the other distractors model.",
+          "difficulty": 0.6496449847891926,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:pythagoras:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "On a coordinate grid, point A is (3, 5) and point B is (11, 20). What is the exact distance AB?",
+          "choices": [
+            "7",
+            "23",
+            "120",
+            "17"
+          ],
+          "answer": 3,
+          "explanation": "The horizontal gap is 8 and the vertical gap is 15, so AB is the hypotenuse of a right triangle with those legs: AB = √(8² + 15²) = √289 = 17. Adding the two gaps (23) is the distance you walk along the grid, which is always longer than the straight line — and squaring the wrong side is what the other distractors model.",
+          "difficulty": 0.6322702600061894,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:pythagoras:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "On a coordinate grid, point A is (7, 7) and point B is (12, 19). What is the exact distance AB?",
+          "choices": [
+            "7",
+            "17",
+            "13",
+            "60"
+          ],
+          "answer": 2,
+          "explanation": "The horizontal gap is 5 and the vertical gap is 12, so AB is the hypotenuse of a right triangle with those legs: AB = √(5² + 12²) = √169 = 13. Adding the two gaps (17) is the distance you walk along the grid, which is always longer than the straight line — and squaring the wrong side is what the other distractors model.",
+          "difficulty": 0.6548306583985686,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:pythagoras:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "On a coordinate grid, point A is (3, 4) and point B is (10, 28). What is the exact distance AB?",
+          "choices": [
+            "17",
+            "31",
+            "25",
+            "168"
+          ],
+          "answer": 2,
+          "explanation": "The horizontal gap is 7 and the vertical gap is 24, so AB is the hypotenuse of a right triangle with those legs: AB = √(7² + 24²) = √625 = 25. Adding the two gaps (31) is the distance you walk along the grid, which is always longer than the straight line — and squaring the wrong side is what the other distractors model.",
+          "difficulty": 0.615656617488712,
           "numeric": false
         }
       ]
@@ -3779,6 +5372,150 @@
           "answer": 1,
           "explanation": "The line is y = 6x + 57: the gradient 6 is the change per minute and 57 is the volume at x = 0, the intercept. After 5 minutes: 6 × 5 + 57 = 87 litres. Answering 30 reports the water ADDED rather than the water in the tank — the intercept dropped because it was never written down.",
           "difficulty": 0.6423883739951998,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "trig-ratios",
+      "title": "Trigonometry",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "In a right triangle, SOH-CAH-TOA: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. Know one angle and one side, and trig finds the rest. Angles of elevation, navigation, heights of buildings — the same three ratios solve them all. Your calculator's angle mode (degrees vs radians) matters from day one.",
+      "prereqs": [
+        "straight-lines",
+        "proportion"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9283084462489932,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "deg-rad",
+          "name": "Degrees/radians and mode confusion",
+          "pattern": "Uses sin(30) while the calculator is in radian mode."
+        },
+        {
+          "id": "hyp-leg-trig",
+          "name": "Wrong trig ratio selected",
+          "pattern": "Uses cos where tan is needed, or labels sides wrong."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:trig-ratios:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a right-angled triangle the hypotenuse is 13 cm and one angle is 30°. How long is the side OPPOSITE that angle, in cm?",
+          "choices": [
+            "4",
+            "11.26",
+            "6.5",
+            "13"
+          ],
+          "answer": 2,
+          "explanation": "Sine links the side OPPOSITE the angle to the hypotenuse, and sin 30° is exactly 0.5, so the opposite side is half the hypotenuse: 0.5 × 13 = 6.5 cm. Using the cosine instead (11.26) picks out the adjacent side, and the hypotenuse itself (13) is the longest side — it cannot be the one opposite the angle.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:trig-ratios:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a right-angled triangle the hypotenuse is 10 cm and one angle is 30°. How long is the side OPPOSITE that angle, in cm?",
+          "choices": [
+            "10",
+            "5",
+            "3",
+            "8.66"
+          ],
+          "answer": 1,
+          "explanation": "Sine links the side OPPOSITE the angle to the hypotenuse, and sin 30° is exactly 0.5, so the opposite side is half the hypotenuse: 0.5 × 10 = 5 cm. Using the cosine instead (8.66) picks out the adjacent side, and the hypotenuse itself (10) is the longest side — it cannot be the one opposite the angle.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:trig-ratios:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ladder 8 m long leans against a vertical wall, making an angle of 60° with the horizontal ground. How far up the wall does the ladder reach? Give your answer to 2 decimal places.",
+          "choices": [
+            "4.62 m",
+            "4 m",
+            "6.93 m",
+            "13.86 m"
+          ],
+          "answer": 2,
+          "explanation": "The ladder is the HYPOTENUSE, and the height up the wall is opposite the 60° angle, so use sine: sin 60° = height ÷ 8, giving 0.866 × 8 = 6.93 m. 4 m is the cosine answer — how far the foot is from the wall — which is the slip that comes from mislabelling which side is opposite, and 13.86 m treats the ladder as the adjacent side instead of the hypotenuse.",
+          "difficulty": 0.6264350736699998,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-ratios:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ladder 10 m long leans against a vertical wall, making an angle of 30° with the horizontal ground. How far up the wall does the ladder reach? Give your answer to 2 decimal places.",
+          "choices": [
+            "5.77 m",
+            "17.32 m",
+            "5 m",
+            "8.66 m"
+          ],
+          "answer": 2,
+          "explanation": "The ladder is the HYPOTENUSE, and the height up the wall is opposite the 30° angle, so use sine: sin 30° = height ÷ 10, giving 0.5 × 10 = 5 m. 8.66 m is the cosine answer — how far the foot is from the wall — which is the slip that comes from mislabelling which side is opposite, and 5.77 m treats the ladder as the adjacent side instead of the hypotenuse.",
+          "difficulty": 0.6127687201835215,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-ratios:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ladder 8 m long leans against a vertical wall, making an angle of 30° with the horizontal ground. How far up the wall does the ladder reach? Give your answer to 2 decimal places.",
+          "choices": [
+            "6.93 m",
+            "13.86 m",
+            "4 m",
+            "4.62 m"
+          ],
+          "answer": 2,
+          "explanation": "The ladder is the HYPOTENUSE, and the height up the wall is opposite the 30° angle, so use sine: sin 30° = height ÷ 8, giving 0.5 × 8 = 4 m. 6.93 m is the cosine answer — how far the foot is from the wall — which is the slip that comes from mislabelling which side is opposite, and 4.62 m treats the ladder as the adjacent side instead of the hypotenuse.",
+          "difficulty": 0.6392664728872478,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-ratios:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ladder 6 m long leans against a vertical wall, making an angle of 60° with the horizontal ground. How far up the wall does the ladder reach? Give your answer to 2 decimal places.",
+          "choices": [
+            "10.39 m",
+            "3 m",
+            "5.2 m",
+            "3.46 m"
+          ],
+          "answer": 2,
+          "explanation": "The ladder is the HYPOTENUSE, and the height up the wall is opposite the 60° angle, so use sine: sin 60° = height ÷ 6, giving 0.866 × 6 = 5.2 m. 3 m is the cosine answer — how far the foot is from the wall — which is the slip that comes from mislabelling which side is opposite, and 10.39 m treats the ladder as the adjacent side instead of the hypotenuse.",
+          "difficulty": 0.6531193509325385,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-ratios:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A ladder 14 m long leans against a vertical wall, making an angle of 30° with the horizontal ground. How far up the wall does the ladder reach? Give your answer to 2 decimal places.",
+          "choices": [
+            "7 m",
+            "24.25 m",
+            "12.12 m",
+            "8.08 m"
+          ],
+          "answer": 0,
+          "explanation": "The ladder is the HYPOTENUSE, and the height up the wall is opposite the 30° angle, so use sine: sin 30° = height ÷ 14, giving 0.5 × 14 = 7 m. 12.12 m is the cosine answer — how far the foot is from the wall — which is the slip that comes from mislabelling which side is opposite, and 8.08 m treats the ladder as the adjacent side instead of the hypotenuse.",
+          "difficulty": 0.6462163151614367,
           "numeric": false
         }
       ]
@@ -4225,6 +5962,80 @@
           "explanation": "Simplify each surd before adding: √32 = √(16 × 2) = 4√2, and √8 = √(4 × 2) = 2√2. The two terms now have the same radical, so they are like terms and their coefficients add: 4 + 2 = 6. Multiplying the coefficients (8) is the rule for √a × √b, not for a sum, and leaving them unsimplified hides that the radicals match.",
           "difficulty": 0.65,
           "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "trig-rule",
+      "title": "Sine & cosine rules",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "The sine rule a/sin A = b/sin B solves triangles given any angle-plus-opposite pair. The cosine rule c² = a² + b² − 2ab cos C generalises Pythagoras to non-right triangles — use it with two sides and the enclosed angle, or to find an angle from three sides. Areas come from A = ½ab sin C.",
+      "prereqs": [
+        "trig-ratios",
+        "pythagoras"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.927775421559345,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "cos-amb",
+          "name": "Misses the ambiguous sine-rule case",
+          "pattern": "Finds one angle from sin A = x and stops, missing the obtuse 180° − A solution."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:trig-rule:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In triangle ABC: b = 8, c = 6, A = 50°. Compute the missing side or angle, stating the rule you used.",
+          "choices": [
+            "a ≈ 10.0 — the cos term was added, not subtracted",
+            "a ≈ 7.0 — Pythagoras on 8 and 6",
+            "a ≈ 4.0 — the 2bc factor was dropped",
+            "a² = 8² + 6² − 2 × 8 × 6 × cos 50°, so a = √(64 + 36 − 96 cos 50°) ≈ 6.13 — Cosine rule gives a"
+          ],
+          "answer": 3,
+          "explanation": "a² = 8² + 6² − 2 × 8 × 6 × cos 50°, so a = √(64 + 36 − 96 cos 50°) ≈ 6.13 — Cosine rule gives a. Two working habits decide these: write the rule BEFORE substituting, and sanity-check the sine rule's output — sin A > 1 means the given triangle cannot exist, not that the calculator is broken.",
+          "difficulty": 0.65,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-rule:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In triangle ABC: a = 6, B = 45°, b = 3. Compute the missing side or angle, stating the rule you used.",
+          "choices": [
+            "A = 45° — the angle transfers across",
+            "The triangle exists but is obtuse, so use the cosine rule",
+            "No such triangle — sin A = (6 × sin 45°) / 3 ≈ 1.41, which is impossible (sine never exceeds 1) — The data is inconsistent",
+            "A = 90° — sin A caps at 1, so round down"
+          ],
+          "answer": 2,
+          "explanation": "No such triangle — sin A = (6 × sin 45°) / 3 ≈ 1.41, which is impossible (sine never exceeds 1) — The data is inconsistent. Two working habits decide these: write the rule BEFORE substituting, and sanity-check the sine rule's output — sin A > 1 means the given triangle cannot exist, not that the calculator is broken.",
+          "difficulty": 0.65,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-rule:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In triangle ABC: a = 8, B = 30°, b = 4. Compute the missing side or angle, stating the rule you used.",
+          "choices": [
+            "A = 45° — the ratio was halved twice",
+            "A = 60° — the 30° was doubled instead of the ratio",
+            "No such triangle — sin A cannot exceed 1",
+            "sin A = (8 × sin 30°) / 4 = 1, so A = 90° — Sine rule gives A"
+          ],
+          "answer": 3,
+          "explanation": "sin A = (8 × sin 30°) / 4 = 1, so A = 90° — Sine rule gives A. Two working habits decide these: write the rule BEFORE substituting, and sanity-check the sine rule's output — sin A > 1 means the given triangle cannot exist, not that the calculator is broken.",
+          "difficulty": 0.65,
+          "numeric": false
         }
       ]
     }

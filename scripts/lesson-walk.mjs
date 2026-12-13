@@ -117,6 +117,15 @@ const FIGURED = [
   ["photosynthesis", "axes", "biology"],
   ["equations-stoich", "particles", "chemistry"],
   ["electricity-circuits", "axes", "physics"],
+  // The four gap lessons with a plan, in the order they were finished. Each row
+  // names the figure its plan supplies through LESSON_FIGURES, so a change of
+  // kind on the page fails here instead of shipping unmeasured.
+  ["circle-area-arc", "pie", "maths"],
+  ["bearings", "ray", "maths"],
+  // The page's own drawing is the scatter of points on the line; a scatter IS a
+  // graph, and it is the figure the learner sees, so the row names it.
+  ["proportional-graphs", "scatter", "maths"],
+  ["number-bases", "grid", "maths"],
 ];
 
 /** AUTHORED LESSONS WHOSE CONTRACT THE WALK MEASURES.
@@ -166,10 +175,9 @@ const MORE_FIGURED = [
   ["averages", "distribution"], ["data-charts", "distribution"], ["binomial", "rectangle"],
   ["trig-rule", "axes"], ["mixture-problems", "flow"], ["calculus-int", "axes"],
   ["proof", "flow"], ["matrices-intro", "rectangle"], ["financial-maths", "flow"],
-  ["bounds", "axes"], ["loci-constructions", "circle"], ["bearings", "ray"],
-  ["circle-area-arc", "pie"], ["proportional-graphs", "axes"],
+  ["bounds", "axes"], ["loci-constructions", "circle"],
   ["algebraic-fractions", "flow"], ["iteration", "flow"], ["circle-geometry-adv", "circle"],
-  ["number-bases", "grid"], ["logic-maths", "rectangle"], ["forces-basics", "axes"],
+  ["logic-maths", "rectangle"], ["forces-basics", "axes"],
   ["energy-conservation", "flow"], ["waves-basics", "wave"], ["light-optics", "axes"],
   ["sound-acoustics", "wave"], ["magnetism", "axes"], ["em-induction", "flow"],
   ["astrophysics", "flow"], ["gravity-fields", "axes"],
@@ -461,7 +469,7 @@ const GAP_ASSESSMENTS = [
 /** Every kind a plan OR an authored representation can display. The two
  *  unions overlap but are not the same: `bar` and `scatter` belong to the
  *  authored lesson figure, while `flow` belongs to the plan figure. */
-const KINDS = ["axes", "pie", "bar", "scatter", "flow", "right-triangle", "number-line", "balance", "rectangle", "surd-square", "particles", "circuit", "cell", "atom", "chem", "energy-profile", "distribution", "hierarchy", "circle", "wave"];
+const KINDS = ["axes", "pie", "bar", "scatter", "flow", "right-triangle", "number-line", "balance", "rectangle", "surd-square", "particles", "circuit", "cell", "atom", "chem", "energy-profile", "distribution", "hierarchy", "circle", "wave", "ray", "grid"];
 
 async function main() {
   try {

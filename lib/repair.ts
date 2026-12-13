@@ -112,6 +112,181 @@ export interface RepairPlan {
  * returned teaches the move on screen, which two pairs would not.
  */
 export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
+  // ── THE SHAPE AND DIRECTION RING ───────────────────────────────────────────
+  //
+  // These seven were written when four gap lessons were given their plan: the
+  // review pack is anchors PLUS their prerequisites, so anchoring a lesson pulls
+  // in the concepts it rests on — and a concept that names a slip with no repair
+  // is a lesson branch that opens on nothing. The pack now includes them, so the
+  // repairs exist for the concepts the pack names.
+  "unit-sq@area-perimeter": {
+    misconceptionId: "unit-sq",
+    conceptId: "area-perimeter",
+    reveals:
+      "Perimeter and area were treated as the same kind of number. They are different quantities: perimeter is a length around the edge, and area is the space inside, counted in squares. A length cannot answer a question about squares.",
+    contrasts: [
+      {
+        works: "A 3 cm by 4 cm rectangle has area 12 cm² and perimeter 14 cm.",
+        worksNote:
+          "Correct, and the two units keep the two answers apart. 12 cm² is twelve one-centimetre squares. 14 cm is the distance all the way round: 3 + 4 + 3 + 4.",
+        fails: "The same rectangle has area 12 cm.",
+        failsNote:
+          "12 cm is a length, so it could be the perimeter of some shape but not the area of this one. The squares were counted and then written in the unit for lines.",
+        difference:
+          "Whether the answer counts squares or measures a distance, and the unit says which one was done.",
+        move:
+          "Decide first: am I going round the edge or covering the inside? Then multiply for area and add the sides for perimeter, and write cm² only for area.",
+      },
+    ],
+    check:
+      "Draw three rectangles on squared paper, find both the area and the perimeter of each, and say out loud which one is squares and which is a distance.",
+    review: "unreviewed",
+  },
+
+  "inv-prop@proportion": {
+    misconceptionId: "inv-prop",
+    conceptId: "proportion",
+    reveals:
+      "The word \"proportion\" was taken to mean \"more of one, more of the other\". That is one kind of relationship, and it is not the only one. When the total is fixed, more of one quantity means less of the other.",
+    contrasts: [
+      {
+        works: "A 12 km journey takes 12 minutes at 60 km/h and 6 minutes at 120 km/h.",
+        worksNote:
+          "Correct, and the check is the product: speed times time is 12 km both ways. The journey is fixed, so doubling the speed halves the time.",
+        fails: "At 120 km/h the same journey takes 24 minutes, because double the speed doubles the time.",
+        failsNote:
+          "24 minutes would mean the faster car covers less ground, and 120 × 24 is far more than 12 km. Speed and time do not rise together here; they trade against a fixed distance.",
+        difference:
+          "Whether a total is fixed. With a fixed total the two quantities multiply to a constant; without one they can divide to a constant.",
+        move:
+          "Name the fixed quantity first. If the total is fixed, use speed × time (or the matching product). If the rate is fixed, use y = kx.",
+      },
+    ],
+    check:
+      "Write four word problems — two with a fixed rate and two with a fixed total — and for each say which quantity stays the same before calculating.",
+    review: "unreviewed",
+  },
+
+  "inv-prop@proportional-graphs": {
+    misconceptionId: "inv-prop",
+    conceptId: "proportional-graphs",
+    reveals:
+      "A falling relationship was drawn as a straight line, because the points did fall. Falling is not the test. Inverse proportion has a constant product, and a straight line through falling points does not keep any product constant.",
+    contrasts: [
+      {
+        works: "y = 24/x gives (2, 12), (4, 6) and (8, 3), and 2 × 12 = 4 × 6 = 8 × 3 = 24.",
+        worksNote:
+          "Correct, and the curve is the shape of a constant product: as x doubles, y halves, and the points bend rather than lining up.",
+        fails: "Join (2, 12), (4, 6) and (8, 3) with one straight line and call it inverse proportion.",
+        failsNote:
+          "A straight line through those points gives y = 15 − 1.5x, whose product changes at every point. The three points happen to look nearly straight; the rule they follow is not linear.",
+        difference:
+          "Whether the product is constant. A line has a constant difference; inverse proportion has a constant product.",
+        move:
+          "Multiply each pair before drawing. If the products match, the graph is a curve and the rule is y = k/x. If the differences match, it is a line.",
+      },
+    ],
+    check:
+      "Make a table of eight pairs, multiply each pair, and plot only the pairs whose products match. Then say what the graph must look like.",
+    review: "unreviewed",
+  },
+
+  "hyp-leg@pythagoras": {
+    misconceptionId: "hyp-leg",
+    conceptId: "pythagoras",
+    reveals:
+      "The longest side was put into the sum as if it were one of the short sides. In a right-angled triangle the hypotenuse is the side OPPOSITE the right angle, and it is the one that equals the sum of the other two squares, not one of them.",
+    contrasts: [
+      {
+        works: "Legs 6 and 8 give a hypotenuse of 10, because 36 + 64 = 100.",
+        worksNote:
+          "Correct, and the answer is bigger than both legs as it must be. The two legs are added as squares; the hypotenuse is the square root of that total.",
+        fails: "A triangle with hypotenuse 10 and one leg 6 has other leg √136 ≈ 11.7.",
+        failsNote:
+          "11.7 is longer than the hypotenuse, which cannot happen: the hypotenuse is the longest side. The 10 was added instead of subtracted: 100 − 36 = 64, so the leg is 8.",
+        difference:
+          "Whether the unknown side is opposite the right angle. If it is, add the squares; if it is not, subtract the known square from the hypotenuse's.",
+        move:
+          "Mark the right angle, name the side opposite it as the hypotenuse, then ask whether that side is known or wanted before choosing to add or subtract.",
+      },
+    ],
+    check:
+      "Draw four right-angled triangles, mark the hypotenuse in each, and write + or − above the squares before doing any arithmetic.",
+    review: "unreviewed",
+  },
+
+  "deg-rad@trig-ratios": {
+    misconceptionId: "deg-rad",
+    conceptId: "trig-ratios",
+    reveals:
+      "The calculator was in the wrong mode, so the angle was read in radians. 30 degrees and 30 radians are different turns, and the second one goes round the circle several times before it stops.",
+    contrasts: [
+      {
+        works: "sin 30° = 0.5.",
+        worksNote:
+          "Correct with the calculator in degree mode. A 30° angle is a sixth of a turn, and its sine is a half — a value you can recognise without the calculator.",
+        fails: "sin 30 = −0.988.",
+        failsNote:
+          "That is 30 radians, about four and three-quarter turns, which lands past a half turn where the sine is negative. A sine of a triangle angle cannot be negative, so the sign alone shows the mode is wrong.",
+        difference:
+          "The unit the calculator is reading. Degrees and radians measure the same turn in different sizes.",
+        move:
+          "Check the mode line on the calculator screen before typing, and sanity-check the answer: sines and cosines lie between −1 and 1, and a triangle's are positive.",
+      },
+    ],
+    check:
+      "Find sin 30°, cos 60° and tan 45° from memory, then check each on the calculator. All three should be 0.5, 0.5 and 1.",
+    review: "unreviewed",
+  },
+
+  "hyp-leg-trig@trig-ratios": {
+    misconceptionId: "hyp-leg-trig",
+    conceptId: "trig-ratios",
+    reveals:
+      "The sides were swapped in the ratio, so the tangent was taken upside down. The ratio's name tells you which side goes on top: tangent is opposite over adjacent, and swapping them gives the reciprocal.",
+    contrasts: [
+      {
+        works: "With opposite 4 and adjacent 6, tan θ = 4/6 = 0.667, so θ ≈ 33.7°.",
+        worksNote:
+          "Correct: the side opposite the angle is on top. The angle found is less than 45°, which fits a triangle whose opposite side is the shorter one.",
+        fails: "Same triangle, tan θ = 6/4 = 1.5, so θ ≈ 56.3°.",
+        failsNote:
+          "That answer belongs to the OTHER angle of the triangle. Swapping the two sides gives the reciprocal, and the reciprocal's angle is the complement: 33.7 + 56.3 = 90.",
+        difference:
+          "Which side is opposite the marked angle, and therefore which number goes on top.",
+        move:
+          "Mark the angle, label the three sides from THAT angle, then write the ratio from its name before touching the calculator.",
+      },
+    ],
+    check:
+      "Label four triangles from a marked angle, write all three ratios as fractions, and check each answer is less than, equal to, or greater than 1 as the sides say.",
+    review: "unreviewed",
+  },
+
+  "cos-amb@trig-rule": {
+    misconceptionId: "cos-amb",
+    conceptId: "trig-rule",
+    reveals:
+      "The cosine rule was quoted from memory with the sides in the wrong places. The angle on the left of the formula must be the one OPPOSITE the side that is squared on its own.",
+    contrasts: [
+      {
+        works: "Sides 7, 8 and the angle 60° between them give the third side 7.55.",
+        worksNote:
+          "Correct: the two sides that make the angle are squared and added, and the cos term is subtracted. The third side sits between 1 and 15, as a triangle needs.",
+        fails: "Using cos A = (b² + c² − a²) ÷ 2bc with a as a side adjacent to the angle gives 2.65 for a side that must be 7.",
+        failsNote:
+          "The side squared alone on the left was not the side opposite the angle, so the formula found a different triangle. The wrong side came out smaller than either given side, which the diagram rules out.",
+        difference:
+          "Whether the isolated side is opposite the angle. The formula pairs one side with the angle across from it.",
+        move:
+          "Mark the angle, name the side opposite it, then write a² = b² + c² − 2bc cos A with that side as a. Draw the triangle first, always.",
+      },
+    ],
+    check:
+      "Solve two triangles with the cosine rule, one finding a side and one finding an angle, and check each answer against a rough drawing.",
+    review: "unreviewed",
+  },
+
   // ── THE FOUNDATIONS RING ───────────────────────────────────────────────────
   // ── decimals · the point ────────────────────────────────────────────────
   //

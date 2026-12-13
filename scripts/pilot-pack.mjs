@@ -84,7 +84,17 @@ const SPEC = S.specById(SPEC_ID);
 // and genuinely outside the review queue — the stronger lesson, measured by
 // nobody. Anchoring them here is what makes the review pack reach the concepts the
 // catch-up path actually sends a learner to.
+// AND THE FOUR GAP LESSONS ARE ANCHORED BECAUSE EACH NOW HAS A PLAN. They were
+// rewritten in plain English, given the picture their idea needs, and measured by
+// the browser walk; a plan inside the repository and outside the review pack is
+// a lesson no subject teacher is asked to read, which is what this file exists to
+// prevent. The suite asserts the membership, so adding a plan without a pack
+// entry fails rather than passing quietly.
 const ANCHORS = [
+  "circle-area-arc",
+  "bearings",
+  "proportional-graphs",
+  "number-bases",
   "surds",
   "completing-square",
   "fractions",

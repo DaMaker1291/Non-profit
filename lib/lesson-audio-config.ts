@@ -10,6 +10,12 @@
 // the same name is used without a code change. Change `voice` and `rate` here
 // and re-run the renderer; change nothing else.
 //
+// `engine` is the voice the renderer prefers. `piper` is a neural text-to-speech
+// model that runs offline from a file; it needs no key and no network, which is
+// the same promise the checked-in audio already makes. `say` is the fallback on
+// a machine without piper or without the model file, and the renderer prints
+// which engine it used. A fallback is reported, never hidden.
+//
 // `voice` must be a voice installed on the rendering machine (`say -v '?'`).
 // `preferredVoices` is the order the renderer tries: an Enhanced or Premium
 // voice is used when one is installed, and the script says which one it used.
@@ -17,9 +23,17 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface LessonAudioConfig {
-  /** The voice actually used now. A human recording may replace the audio. */
+  /** The engine the renderer prefers: a neural model, else macOS `say`. */
+  readonly engine: "piper" | "say";
+  /** Piper model file, relative to the repo root. Not committed: 109 MB. */
+  readonly piperModel: string;
+  /** Piper's pace knob: 1 is the model's own rate, 1.12 is ~12% slower. */
+  readonly piperLengthScale: number;
+  /** Silence piper leaves between sentences, in seconds. */
+  readonly piperSentenceSilence: number;
+  /** The `say` voice name. Only used when piper is not available. */
   readonly voice: string;
-  /** Words per minute. 165 is a calm reading pace for a slow reader. */
+  /** Words per minute for `say`. The piper pace is `piperLengthScale`. */
   readonly rate: number;
   /** Tried in order when `voice` is not installed. Enhanced/Premium first. */
   readonly preferredVoices: readonly string[];
@@ -44,6 +58,13 @@ export interface LessonAudioConfig {
 }
 
 export const LESSON_AUDIO_CONFIG: LessonAudioConfig = {
+  engine: "piper",
+  piperModel: ".piper-voices/en_GB-cori-high.onnx",
+  // Measured, not guessed: 1.12 with 0.35 s of sentence silence gave 126 words a
+  // minute on maths/circle-area-arc, which drags. The model's own pace with a
+  // 0.3 s breath lands near 140, the calm end of a teaching read.
+  piperLengthScale: 1.0,
+  piperSentenceSilence: 0.3,
   voice: "Samantha",
   rate: 165,
   // macOS lists an installed Enhanced voice as e.g. "Samantha (Enhanced)". The

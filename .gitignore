@@ -37,6 +37,9 @@ tsconfig.tsbuildinfo
 .next-demo/
 .next-e2e/
 .next-test/
+# Neural TTS models for scripts/render-lesson-audio.mjs. Fetched, not committed:
+# a 109 MB model would bloat every clone for a file only the renderer needs.
+.piper-voices/
 .next-ui/
 .next-restart-*/
 

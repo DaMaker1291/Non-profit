@@ -2596,8 +2596,14 @@ console.log("▸ Internationalisation");
   // and it is better to be told than to ship a name with nothing under it in the
   // languages that have the others. It fired exactly as intended when
   // `fraction-ops` landed, again when Q-012 added its six, and again for N4.
-  ok(pilotSlips.length === 22,
-    `the coached beliefs are the twenty-two the repairs name (${pilotSlips.join(", ")})`);
+  // TWENTY-EIGHT: the twenty-two, plus the six the pack pulled in when the four
+  // gap lessons were anchored (`unit-sq`, `inv-prop`, `hyp-leg`, `deg-rad`,
+  // `hyp-leg-trig`, `cos-amb`). The pack is anchors PLUS their prerequisites, so
+  // anchoring a lesson adds a belief that needs coaching in the languages that
+  // already coach the others — which is why the translations went in with the
+  // repairs rather than after them.
+  ok(pilotSlips.length === 28,
+    `the coached beliefs are the twenty-eight the repairs name (${pilotSlips.join(", ")})`);
   // A typo in a key is invisible to every other check: the line simply never
   // renders, exactly as `mc.sf-sig` once shipped a raw key to a learner.
   const badKeys = [];
@@ -17181,8 +17187,8 @@ console.log("▸ Every door that costs money or CPU names its bound");
   const authored = Object.values(plans.LESSON_PLANS).filter((p) => p.provenance !== "supplemental");
   ok(counts.authoredBaseConcepts === new Set(authored.map((p) => p.conceptId)).size,
     "the audience ledger counts distinct authored concepts, not plan objects");
-  ok(counts.authoredBaseConcepts === 24,
-    `24 concepts have a base lesson a reviewer could be shown — not the ${counts.planObjects} plan keys (${counts.authoredBaseConcepts})`);
+  ok(counts.authoredBaseConcepts === 28,
+    `28 concepts have a base lesson a reviewer could be shown — not the ${counts.planObjects} plan keys (${counts.authoredBaseConcepts})`);
   ok(counts.generalAudiencePlans === counts.planObjects && counts.stageSpecificBasePlans === 0,
     `every base lesson is declared general, because none has been validated for a stage (${counts.generalAudiencePlans} of ${counts.planObjects})`);
   ok(Object.values(plans.LESSON_PLANS).every((p) => plans.audienceOf(p) === "general"),

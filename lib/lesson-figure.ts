@@ -173,6 +173,9 @@ export const RAY_SIDE = 240;
  *  "N" and the distance label off a 320-px screen. The browser walk found it,
  *  not a geometry assertion: the angles were right all along. */
 export const RAY_REACH = 0.34;
+/** The bearing label's distance from the centre: inside the 0.3 arc, low enough
+ *  to clear the leg's own label for every bearing the lessons draw. */
+export const BEARING_LABEL_RADIUS = 26;
 
 export function rayLayout(spec: LessonRaySpec): RayLayout {
   const cx = RAY_SIDE / 2;
@@ -210,11 +213,17 @@ export function rayLayout(spec: LessonRaySpec): RayLayout {
     // INSIDE THE ARC, not outside it. Outside, the angle label reached the north
     // mark's own "N" at 320 (measured: "N × 045°"); inside, it sits between the
     // centre and the arc, where the drawing is already empty.
-    bearingLabel: point(bearing / 2, arcRadius - 20),
+    // MEASURED SEPARATION, NOT HOPED-FOR. On a 035° bearing the angle label
+    // (near the arc) and the distance label (past the leg) sat 21 units apart
+    // vertically and collided at 320 px: "035° × 5 km". The angle now sits low
+    // on the bisector, INSIDE the arc, and the distance sits past the tip with
+    // a perpendicular push, so the two labels separate on both axes for a
+    // bearing from 0° to 315° (the two-label case the lessons draw).
+    bearingLabel: point(bearing / 2, BEARING_LABEL_RADIUS),
     legLabel: (() => {
-      const at = point(bearing, reach + 16);
+      const at = point(bearing, reach + 22);
       const a = (bearing * Math.PI) / 180;
-      return [at[0] + 16 * Math.cos(a), at[1] + 16 * Math.sin(a)];
+      return [at[0] + 22 * Math.cos(a), at[1] + 22 * Math.sin(a)];
     })(),
   };
 }

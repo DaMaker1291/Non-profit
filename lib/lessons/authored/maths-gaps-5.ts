@@ -484,23 +484,14 @@ export const MATHS_BEARINGS = defineGapLesson({
         "1. Draw a vertical north line through the point.\n2. Place the protractor centre on the point, with 0° on the north line.\n3. Read clockwise from north.\n4. Write the angle with three digits, between 000° and 360°.",
       caption:
         "A measured 45° is written 045°. A protractor read anticlockwise gives the wrong direction. The number can still look sensible.",
+      // THE DRAWING OF A BEARING IS A RAY FROM NORTH. It used to be a scatter
+      // with a gradient line through it, which draws a SLOPE: a 35° bearing and a
+      // line of gradient 0.7 look the same and mean different things. The ray
+      // kind owns the angle, and the arc from north makes clockwise visible.
       figure: {
-        spec: {
-          kind: "scatter",
-          xLabel: "east",
-          yLabel: "north",
-          xMin: 0,
-          xMax: 6,
-          yMin: 0,
-          yMax: 6,
-          points: [
-            { x: 0, y: 0 },
-            { x: 2.87, y: 4.1 },
-          ],
-          line: { gradient: 1.428, intercept: 0 },
-        },
+        spec: { kind: "ray", bearing: 35, label: "5 km" },
         caption:
-          "A is at the origin. B is 5 km away on a bearing of 035°. The ray from A to B makes 35° with north. It turns clockwise toward east. The point is about (2.87 east, 4.10 north). The bearing is the ray, not the whole line.",
+          "A is at the origin and B is 5 km away. The dashed north line is where the angle starts. The bearing 035° is counted clockwise from it. The solid leg is the direction, not the whole line. Two labels sit on the drawing: the angle in three digits and the distance.",
       },
     },
   ],

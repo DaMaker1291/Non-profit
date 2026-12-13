@@ -65,16 +65,23 @@ usage data supports (maths 24 of 40 lesson opens; chemistry 8; biology 8).
 
 | Page | Prose rewritten | Sentence limit met | Plan entry written | Picture the concept needs |
 |---|---|---|---|---|
-| circle-area-arc | yes | yes | no | yes — a 90° sector of a cut circle, measured at 320 by the walk |
-| bearings | yes | yes | no | yes — a ray from north at 045° with its 225° return leg |
-| proportional-graphs | yes | yes | no | yes — the direct-proportion line through the origin |
-| number-bases | yes | yes | no | yes — a base-2 place-value grid for 1101 |
+| circle-area-arc | yes | yes | yes | yes — a 90° sector of a cut circle, measured at 320 by the walk |
+| bearings | yes | yes | yes | yes — a ray from north at 035° in the lesson, 045° in the plan |
+| proportional-graphs | yes | yes | yes | yes — the points on the line, drawn as a scatter |
+| number-bases | yes | yes | yes | yes — a base-2 place-value grid for 1101 |
 
-So these four are NOT finished lessons. Their teaching and checks are at the
-standard of the 24, and each now has the picture its idea needs plus a walk row
-that measures it at 320 and 1280. Their plan entry is still not written, so the
-catalogue records them as `supplemental` plans, which is the honest label, and
-nothing on the page claims otherwise.
+So these four are now full lessons by the project's own rules: prose at the
+standard of the 24, a sentence limit that holds, an authored plan with six idea
+paragraphs, three traps and its review state printed, the picture the idea
+needs, a walk row, and an entry in the review pack. They are `unreviewed`, not
+`supplemental`: an author wrote them, and no subject teacher has read them.
+
+Anchoring them in the review pack pulled in four auctions' worth of
+prerequisites, and six of those concepts named a slip with no repair. A repair
+is what the lesson's slip branch opens with, so six were written, and the six
+beliefs they name needed coaching lines in Spanish, French, Portuguese and
+German. All of that is in this change because the pack gate refuses the
+anchors without it.
 
 The two new drawings came from two new figure kinds, `ray` and `grid`. A bearing
 is an angle from north, and the axes figure it replaced drew a 45° line above

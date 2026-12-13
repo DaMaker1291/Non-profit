@@ -131,6 +131,10 @@ const AUTHORED_LAYOUT = {
   rectangle: (spec) => lessonFigure.rectangleLayout(spec),
   "vertical-line": (spec) => lessonFigure.verticalLineLayout(spec),
   "right-triangle": (spec) => lessonFigure.rightTriangleLessonLayout(spec),
+  // The two kinds added for the gap lessons. An authored drawing calls the same
+  // function the plan drawing does, so one geometry owner covers both surfaces.
+  ray: (spec) => lessonFigure.rayLayout(spec),
+  grid: (spec) => lessonFigure.gridLayout(spec),
 };
 
 // ── the denominator: every authored lesson, by subject ─────────────────────

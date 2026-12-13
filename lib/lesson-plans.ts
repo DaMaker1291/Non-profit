@@ -1928,10 +1928,152 @@ const CHEMISTRY_AUTHORED_PLANS: Readonly<Record<string, LessonPlan>> = {
 // they were live. Found by reading the registry (`place-value` reported
 // `provenance: "supplemental"`) rather than by trusting the file diff. The
 // generated plan is the FALLBACK; it is never allowed to shadow taught content.
+// ── THE FOUR GAP LESSONS THAT HAD PROSE AND NO PLAN ─────────────────────────
+//
+// These four were rewritten in plain English first, and they were still not
+// finished lessons: the read stage had no objective, no order and no traps. Each
+// plan below is written against the same concept the page already draws, so the
+// figure does not change — it is supplied by LESSON_FIGURES, and the walk's row
+// names it. They are `unreviewed` because no subject teacher has read them.
+const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
+  "circle-area-arc": {
+    conceptId: "circle-area-arc",
+    objective: "Find an arc's length and a sector's area as fractions of the whole circle.",
+    intuition:
+      "A running track has an inside lane and an outside lane. Around the bends the two lanes are different lengths, and neither is a full circle. A bend is part of a circle, so its length must be part of the circle's circumference. That is the only idea in this lesson: find what fraction of the circle the bend is, then take that fraction of the whole length or the whole area.",
+    idea: [
+      "A full turn is 360°. A sector is the region between two radii, and its angle at the centre says how much of the circle it is. A 90° sector is a quarter, because 90 out of 360 is one quarter. A 60° sector is one sixth, because 60 out of 360 is one sixth. The fraction is always the sector's angle divided by 360.",
+      "Arc length is the distance along the curve. The whole curve is the circumference, 2πr. So the arc is the fraction times 2πr. For radius 6 cm and angle 60°, the fraction is 60/360, which is 1/6. The circumference is 2π × 6, which is 12π. One sixth of 12π is 2π, so the arc is about 6.28 cm.",
+      "Sector area uses the same fraction and a different whole. The whole area is πr². So the sector's area is the fraction times πr². With the same radius and angle, πr² is 36π, and one sixth of 36π is 6π, about 18.85 cm². Notice that the fraction is identical in both sums; only the whole changes.",
+      "The angle must be the one at the centre, between the two radii. An angle drawn on the rim is not the fraction of the circle. If a diagram gives an angle elsewhere, find the central angle first, or the fraction will be wrong even though the arithmetic looks right.",
+      "Work back the other way too, because exams ask it. If an arc of 10 cm sits on a circle of radius 5 cm, the whole circumference is 10π, so the fraction is 10/(10π), and the angle is that fraction times 360. The same move finds a missing radius or a missing angle, and it uses one relationship three ways.",
+      "A semicircle is the easy check. Half a turn is 180°, so the fraction is one half. The arc is half the circumference, πr, and the area is half the circle, ½πr². If a method gives a different answer for a semicircle, the method is wrong. Use that check before writing down any sector answer.",
+    ],
+    traps: [
+      {
+        move: "\"The arc is θ/360 × πr².\"",
+        why: "The arc is a length along the edge, so the whole it comes from is a length: the circumference, 2πr. πr² is an area, and multiplying it by a fraction gives an area. Mixing the two is the commonest slip here. Ask what kind of quantity the answer is before choosing the whole.",
+      },
+      {
+        move: "\"Use the diameter in 2πr, because the diagram gives the diameter.\"",
+        why: "Both formulas are written with the radius. A diameter of 12 cm means a radius of 6 cm. Substituting 12 for r doubles the answer. Convert once, at the start, and write r = 6 cm on your working so the mistake cannot survive.",
+      },
+      {
+        move: "\"A 60° sector is a sixth, so multiply by 6.\"",
+        why: "The fraction of the circle is 60/360 = 1/6, so the part is SMALLER than the whole. Multiplying by 6 gives something six times the circle. The fraction is always less than 1 for a sector, and that inequality is a free check on every answer.",
+      },
+    ],
+    usedFor:
+      "Circle theorems use these fractions. So does the area of a segment, which is a sector minus a triangle. Radians are the same fraction written another way: the angle divided by 2π instead of 360. Engineering and design use sectors for gears, bends and pie charts.",
+    review: "unreviewed",
+    provenance: "authored",
+  },
+
+  bearings: {
+    conceptId: "bearings",
+    objective: "Read, write and reverse a three-figure bearing, and use one to describe a journey.",
+    intuition:
+      "You are in a car park and someone asks which way the station is. \"Left a bit\" is useless to a person who is facing a different way. \"North-east\" is better, and still vague. A bearing fixes one starting line, north, and one direction of turning, clockwise. Then a single number names the direction, and it means the same thing to everybody.",
+    idea: [
+      "A bearing is an angle measured clockwise from north. It is measured at the point you start from, and the north line is always drawn straight up the page. Turn clockwise from that line and stop when you face the way you are going; the size of that turn is the bearing. Nothing else is needed to describe the direction.",
+      "Bearings are written with three digits. 45° is written 045°, and 5° is 005°. The leading zeros look fussy and they carry information: three digits mean a bearing rather than an ordinary angle. A examiner marking 45 instead of 045 is marking an angle, and the convention loses that signal.",
+      "The return journey has its own bearing, and it is not the same one. If you travel out on 045°, the way home is 225°. The two directions are opposite, so they differ by 180°. Add 180 when the bearing is under 180, and subtract 180 when it is 180 or more. Either way the answer must stay between 000 and 359.",
+      "Bearings combine with triangle work. A ship leaves a port on 060° and sails 8 km, then turns and sails 5 km on 150°. Drawing the north line at each point gives the angle inside the triangle, which is usually not the bearing itself. Find the angle between the two legs, then use the cosine rule for the distance and the sine rule for the final bearing.",
+      "The diagram carries the work, so draw it before calculating. Mark north at every point, put the start at the bottom, and label each leg with its bearing. A quick sketch shows whether the answer should be bigger or smaller than 180°, and that catches a reversed subtraction before it costs marks.",
+      "Direction also has a scale, and the scale is a separate number. A bearing says where, not how far. A journey is described by both: 045° for 8 km. Keep the two apart in your working, because an answer in kilometres to a question about direction is a unit slip, not an arithmetic one.",
+    ],
+    traps: [
+      {
+        move: "\"Measure the angle anticlockwise from north, the short way round.\"",
+        why: "Bearings turn clockwise, always. An anticlockwise turn of 45° and a clockwise turn of 315° end up facing the same way, so both describe the direction and only one is a bearing. Read the number off the clockwise side, even when the anticlockwise angle is smaller and easier to see.",
+      },
+      {
+        move: "\"The way back is 045° as well, because it is the same road.\"",
+        why: "The road is the same and the direction is opposite. Facing 045° means facing up and to the right; the way home faces down and to the left, which is 225°. The two bearings differ by 180°. Write both arrows on your sketch and the difference is visible.",
+      },
+      {
+        move: "\"Write 45° and 225°, because the degrees sign says it is an angle.\"",
+        why: "A bearing is written with three figures: 045° and 225°. The degrees sign is still used, and the leading zero is still required. Three figures is the convention that separates a bearing from an angle measured off some other line.",
+      },
+    ],
+    usedFor:
+      "Maps and navigation use bearings, and so does any route description. The sine and cosine rules turn a bearing and a distance into a position. Physics uses the same idea for a force at an angle, and computing uses it for the heading of a robot or a character on screen.",
+    review: "unreviewed",
+    provenance: "authored",
+  },
+
+  "proportional-graphs": {
+    conceptId: "proportional-graphs",
+    objective: "Tell direct from inverse proportion using a graph, a table or a rule.",
+    intuition:
+      "A taxi charges the same amount for every kilometre. Twice as far costs twice as much, and the graph of cost against distance is a straight line through zero. Now think of a fixed 12 km journey: at 60 km/h it takes 12 minutes, and at 120 km/h it takes 6. Double the speed, and the time halves. Two relationships, two different shapes, and the shape tells you which one you have.",
+    idea: [
+      "Direct proportion means one quantity is a constant multiple of the other: y = kx. Double x and y doubles; halve x and y halves. The graph is a straight line through the origin, and its gradient is k. A line that is straight but misses the origin is not direct proportion, because zero of one does not give zero of the other.",
+      "Inverse proportion means the product is constant: y = k/x. Double x and y halves. The graph is a curve that falls steeply, then flattens, and it never touches either axis. It cannot touch them, because x = 0 would need a division by zero, and y = 0 would need k = 0, which is no relationship at all.",
+      "A table is often faster than a graph. For each pair, divide: if y ÷ x is the same every time, the relationship is direct and that number is k. Or multiply: if x × y is the same every time, it is inverse and that product is k. One row that breaks the pattern means neither rule holds for the whole table.",
+      "Read k from a single point only after the shape has told you the type. For direct proportion, k is y ÷ x at any point. For inverse, k is x × y. That is why the shape comes first: the same pair of numbers gives two different constants depending on which rule you apply, and only the graph says which rule is right.",
+      "Real relationships obey the same test. Cost against quantity is direct while the price per item stays fixed. Speed against time for a fixed distance is inverse, because the distance is speed × time. Pressure and volume of a fixed amount of gas are inverse at constant temperature. Naming the constant, in its own units, is part of the answer.",
+      "Do not judge by one point. Two points always fit some rule, and one point fits every rule. The claim needs several points, or the shape, or the constant checked twice. A graph drawn through the points is the quickest check that the relationship is not merely approximate.",
+    ],
+    traps: [
+      {
+        move: "\"The graph is a straight line, so it is direct proportion.\"",
+        why: "Straight is not enough. Direct proportion must also pass through the origin, because zero of the input must give zero of the output. A taxi with a fixed £3 charge gives y = 3 + 2x: straight, and not proportional. Check where the line crosses the y-axis before naming the relationship.",
+      },
+      {
+        move: "\"The inverse graph is a straight line going down.\"",
+        why: "A falling straight line is y = c − mx, which is linear and not inverse. Inverse proportion is a curve, and the test is the product: x × y constant. Two points such as (2, 6) and (4, 3) have the same product, and no straight line through them would keep that product constant.",
+      },
+      {
+        move: "\"Use the first row to find k, then apply it to everything.\"",
+        why: "If the first row is a misread, every later answer inherits the error. Check k on two rows, ideally ones far apart, and only then use it. The constant is a claim about the whole table, so it deserves more than one test.",
+      },
+    ],
+    usedFor:
+      "Rates, exchange rates and recipe scaling are direct proportion. Speed, time and pressure–volume problems are inverse. Straight-line graphs build on the same gradient, and physics uses both shapes constantly. Recognising the shape is what decides which formula to reach for.",
+    review: "unreviewed",
+    provenance: "authored",
+  },
+
+  "number-bases": {
+    conceptId: "number-bases",
+    objective: "Read a number in any base and convert between base 2, base 10 and base 16.",
+    intuition:
+      "You have ten fingers, so ten became the size of a group. Count to nine, then start a new column: 10 means one group of ten. Nothing about the world forced that. A computer has two states, on and off, so its group size is two. Count 0, 1, then a new column: 10 in base two is two, not ten.",
+    idea: [
+      "A base is the size of the group that moves to the next column. In base 10 the columns are 1, 10, 100: powers of ten. In base 2 they are 1, 2, 4, 8: powers of two. The digit in a column counts how many of that column's value you have, and no digit may reach the base itself.",
+      "Reading works the same way in every base: multiply each digit by its column value, then add. So 1101 in base two is 1×8 + 1×4 + 0×2 + 1×1, which is 8 + 4 + 0 + 1 = 13. The same digits in base ten are 1×1000 + 1×100 + 0×10 + 1×1 = 1101. The digits did not change; the columns did.",
+      "Converting the other way divides repeatedly and reads the remainders upward. Take 13 and divide by 2: 13 = 6 remainder 1, 6 = 3 remainder 0, 3 = 1 remainder 1, 1 = 0 remainder 1. Stop when the quotient is 0. The remainders, read from the last to the first, are 1101.",
+      "Why upward: the first remainder is the ones column, because the division took out groups of two. Each later remainder is a bigger column. Reading them in the order they were written puts the smallest column first, which is back to front. That single ordering rule is where most base conversion marks are lost.",
+      "Base 16 uses the digits 0 to 9 and then A to F for ten to fifteen. It is used because one hex digit is exactly four binary digits: 1111 is F, and 1010 is A. So 1101 0110 splits into 1101 and 0110, which are D and 6, giving D6. Converting through hex is quicker than writing sixteen binary digits.",
+      "Always check by converting back. Multiply out the answer in its own base and see whether you get the number you started with. If 1101 in base two should be 13, then 8 + 4 + 0 + 1 must come to 13, and it does. The check is short and it catches both a wrong digit and a wrong column.",
+    ],
+    traps: [
+      {
+        move: "\"1101 in base two is one thousand one hundred and one.\"",
+        why: "The digits only mean thousands and hundreds in base ten. In base two the columns are 8, 4, 2, 1, so 1101 is 13. Read the base before reading the digits. A number's value comes from its columns, not from what the digits look like.",
+      },
+      {
+        move: "\"Divide by the base and write the remainders in the order they come out.\"",
+        why: "The first remainder is the ones column, so writing it first puts the number back to front. Read the remainders from the last one to the first. A quick conversion back will show the mistake at once, because the wrong order gives a much larger or smaller value.",
+      },
+      {
+        move: "\"Convert to binary by using place values of ten and two side by side.\"",
+        why: "Each base has its own columns: powers of ten for base ten, powers of two for base two. Mixing them produces a number that is in neither base. Work in one base at a time, and check the result by multiplying out in the base you ended in.",
+      },
+    ],
+    usedFor:
+      "Computing uses binary for everything a machine stores, and hex to write it compactly: colours, memory addresses and machine code. The same place-value reasoning explains scientific notation and standard form. Adding in another base uses the same carrying rule, with the base as the carry point.",
+    review: "unreviewed",
+    provenance: "authored",
+  },
+};
+
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {
   ...SUPPLEMENTAL_LESSON_PLANS,
   ...CHEMISTRY_AUTHORED_PLANS,
   ...PILOT_LESSON_PLANS,
+  ...MATHS_GAPS_PLANS,
 };
 
 /** THE FIGURE OVERLAY. A plan owns its prose and its traps; a figure is a
@@ -1964,7 +2106,11 @@ export const LESSON_VARIANTS: Readonly<Record<string, LessonPlan>> = {};
 
 /** The plans that belong to the review packs, not the supplemental coverage. */
 export function pilotPlanIds(): string[] {
-  return Object.keys(PILOT_LESSON_PLANS);
+  // THE REVIEW-PACK PLANS, IN ONE PLACE. The four gap lessons are authored plans
+  // in the same pack (their anchors were added with them), so the walk and the
+  // research queue must see them as pilot plans rather than as supplemental
+  // coverage. Two records, one answer.
+  return [...Object.keys(PILOT_LESSON_PLANS), ...Object.keys(MATHS_GAPS_PLANS)];
 }
 
 /** The plan for a concept, or null when nobody has written one. Null is a real

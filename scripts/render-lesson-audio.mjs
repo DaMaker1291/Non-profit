@@ -6,7 +6,9 @@
 // lesson. Every frame's voice is rendered here, once, and checked into public/.
 // The page then asks the browser for a plain file.
 //
-// Chain: macOS `say` (the installed Enhanced/Premium voice when there is one)
+// Chain: piper, a neural voice that runs offline from a model file (109 MB,
+//     fetched once, not committed)
+//   → else macOS `say` (the installed Enhanced/Premium voice when there is one)
 //   → mono AAC, 32 kbps, 22.05 kHz
 //   → EBU R128 loudness normalised (-16 LUFS, -1.5 dBTP)
 //   → public/audio/<subject>/<concept>/<frame>.m4a
@@ -29,7 +31,7 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { compileEngines } from "./compile-engines.mjs";
@@ -41,6 +43,12 @@ const require = createRequire(import.meta.url);
 
 const FORCE = process.argv.includes("--force");
 const CHECK = process.argv.includes("--check");
+// `--subject=physics` or `--concept=electrolysis` renders one slice, so a voice
+// can be heard on a real lesson without re-rendering 1,300 frames first. A
+// filtered run still writes the same report; the unfiltered run catches up.
+const argValue = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? null;
+const ONLY_SUBJECT = argValue("subject");
+const ONLY_CONCEPT = argValue("concept");
 
 compileEngines();
 const CFG = require("../.verify/lesson-audio-config.js");
@@ -54,6 +62,60 @@ const G = require("../.verify/genome.js");
 const CONFIG = CFG.LESSON_AUDIO_CONFIG;
 const SUBJECTS = CFG.AUDIO_SUBJECTS;
 const REPORT = join(ROOT, "audit", "lesson-audio.json");
+
+/** The engine and voice this machine can actually run.
+ *  piper is preferred: it is a neural model, and the model file is the only
+ *  thing it needs. `PIPER_MODEL=<path>` overrides the configured file. Nothing
+ *  here plays sound: `say -o` and `piper -f` both write a file. */
+async function pickEngine() {
+  if (CONFIG.engine === "piper") {
+    const model = resolve(ROOT, process.env.PIPER_MODEL || CONFIG.piperModel);
+    const hasPiper = await hasBinary("piper");
+    if (hasPiper && existsSync(model)) {
+      return { engine: "piper", model, label: `${basename(model).replace(/\.onnx$/, "")} (piper, neural)` };
+    }
+    console.warn(`! piper ${hasPiper ? `cannot find ${model}` : "is not installed"} — falling back to \`say\``);
+  }
+  const { voice, enhanced } = await pickVoice();
+  return { engine: "say", voice, label: `${voice}${enhanced ? " (enhanced/premium)" : " (standard — no enhanced voice is installed on this Mac)"}` };
+}
+
+// The piper package lives in one Python. Homebrew's pip puts it under 3.11,
+// which is not necessarily `python3` on this machine; the first import wins.
+const PYTHONS = [process.env.PYTHON, "python3", "/opt/homebrew/opt/python@3.11/bin/python3.11"].filter(Boolean);
+
+/** One model load, many frames: the batch driver does the whole stale set. */
+async function runPiper(jobFile, model) {
+  const driver = join(ROOT, "scripts", "render-piper.py");
+  let lastError = null;
+  for (const python of PYTHONS) {
+    try {
+      const { stderr } = await run(python, [
+        driver,
+        "--model", model,
+        "--jobs", jobFile,
+        "--length-scale", String(CONFIG.piperLengthScale),
+        "--silence", String(CONFIG.piperSentenceSilence),
+      ], { maxBuffer: 32 * 1024 * 1024 });
+      if (stderr?.trim()) console.log(stderr.trim());
+      return;
+    } catch (error) {
+      lastError = error;
+      if (!/ModuleNotFoundError|No module named|ENOENT|cannot find/i.test(`${error.message}`)) throw error;
+    }
+  }
+  throw new Error(`piper needs a Python with the piper package: ${lastError?.message ?? "no interpreter"}`);
+}
+
+async function hasBinary(name) {
+  try {
+    await run(name, ["--help"], { maxBuffer: 1024 * 1024 });
+    return true;
+  } catch (error) {
+    // `--help` exits non-zero on some builds; a spawn failure is the only "no".
+    return error?.code !== "ENOENT";
+  }
+}
 
 /** The voice actually on this Mac, in the configured preference order. */
 async function pickVoice() {
@@ -96,12 +158,29 @@ async function duration(file) {
   }
 }
 
-async function renderOne({ id, text, publicPath, voice }) {
+/** Where a job's raw take lives while it is converted. Both the piper batch
+ *  pass and the converter use this, so they cannot disagree about the name. */
+function scratchFor(id, engine) {
+  const stamp = `${process.pid}-${id.replace(/[^\w-]/g, "-")}`;
+  return join(tmpdir(), `openmind-audio-${stamp}.${engine === "piper" ? "wav" : "aiff"}`);
+}
+
+/** Every job that needs a new take: missing file, or text that changed since. */
+function isStale(job, report) {
+  if (FORCE) return true;
+  if (!existsSync(outPath(job.publicPath))) return true;
+  return report.frames[job.id]?.hash !== hash(job.text);
+}
+
+async function renderOne({ id, text, publicPath, engine, voice }) {
   const target = outPath(publicPath);
-  const scratch = join(tmpdir(), `openmind-audio-${process.pid}-${id.replace(/[^\w-]/g, "-")}.aiff`);
+  const scratch = scratchFor(id, engine);
   mkdirSync(dirname(target), { recursive: true });
   try {
-    await run("say", ["-v", voice, "-r", String(CONFIG.rate), "-o", scratch, text], { maxBuffer: 8 * 1024 * 1024 });
+    if (engine !== "piper") {
+        await run("say", ["-v", voice, "-r", String(CONFIG.rate), "-o", scratch, text], { maxBuffer: 8 * 1024 * 1024 });
+    }
+    if (!existsSync(scratch)) throw new Error(`the ${engine} pass left no take at ${scratch}`);
     const loudness = `loudnorm=I=${CONFIG.loudness.integratedLufs}:TP=${CONFIG.loudness.truePeakDb}:LRA=${CONFIG.loudness.rangeLu}`;
     await run("ffmpeg", [
       "-hide_banner", "-loglevel", "error", "-y",
@@ -122,21 +201,36 @@ async function renderOne({ id, text, publicPath, voice }) {
 }
 
 async function main() {
-  const { voice, enhanced } = await pickVoice();
-  console.log(`Voice: ${voice}${enhanced ? " (enhanced/premium)" : " (standard — no enhanced voice is installed on this Mac)"}`);
-  console.log(`Rate: ${CONFIG.rate} wpm · ${CONFIG.channels} channel · ${CONFIG.bitrate} ${CONFIG.codec} · ${CONFIG.sampleRate} Hz · ${CONFIG.loudness.integratedLufs} LUFS`);
+  const picked = await pickEngine();
+  console.log(`Engine: ${picked.engine} · Voice: ${picked.label}`);
+  console.log(
+    picked.engine === "piper"
+      ? `Pace: length-scale ${CONFIG.piperLengthScale} · sentence silence ${CONFIG.piperSentenceSilence}s · ${CONFIG.channels} channel · ${CONFIG.bitrate} ${CONFIG.codec} · ${CONFIG.sampleRate} Hz · ${CONFIG.loudness.integratedLufs} LUFS`
+      : `Rate: ${CONFIG.rate} wpm · ${CONFIG.channels} channel · ${CONFIG.bitrate} ${CONFIG.codec} · ${CONFIG.sampleRate} Hz · ${CONFIG.loudness.integratedLufs} LUFS`,
+  );
   console.log(`Subjects: ${SUBJECTS.join(", ")}\n`);
 
   const report = readReport();
-  report.voice = voice;
-  report.config = { rate: CONFIG.rate, bitrate: CONFIG.bitrate, sampleRate: CONFIG.sampleRate, loudness: CONFIG.loudness };
+  report.engine = picked.engine;
+  report.voice = picked.label;
+  report.config = {
+    engine: picked.engine,
+    rate: CONFIG.rate,
+    piperLengthScale: picked.engine === "piper" ? CONFIG.piperLengthScale : null,
+    piperSentenceSilence: picked.engine === "piper" ? CONFIG.piperSentenceSilence : null,
+    bitrate: CONFIG.bitrate,
+    sampleRate: CONFIG.sampleRate,
+    loudness: CONFIG.loudness,
+  };
   report.frames = report.frames ?? {};
 
   const jobs = [];
   const lessons = [];
   for (const subject of SUBJECTS) {
+    if (ONLY_SUBJECT && subject !== ONLY_SUBJECT) continue;
     const concepts = G.CONCEPTS.filter((c) => c.subject === subject);
     for (const concept of concepts) {
+      if (ONLY_CONCEPT && concept.id !== ONLY_CONCEPT) continue;
       const lesson = A.AUTHORED_BY_CONCEPT[concept.id];
       const plan = P.planFor(concept.id);
       // A maths plan may declare no figure; the lesson's authored representation
@@ -178,6 +272,26 @@ async function main() {
     });
   }
 
+  // ── one synthesis pass, then convert in parallel ────────────────────────
+  // piper's cost is its model load, not its speech, so every stale frame is
+  // synthesised by a single process before any ffmpeg starts. The four
+  // conversion workers below then only transcode a WAV they did not make.
+  if (picked.engine === "piper" && !CHECK) {
+    const stale = jobs.filter((job) => isStale(job, report));
+    if (stale.length > 0) {
+      const jobFile = join(tmpdir(), `openmind-piper-jobs-${process.pid}.json`);
+      writeFileSync(jobFile, JSON.stringify(stale.map((job) => ({
+        id: job.id, text: job.text, out: scratchFor(job.id, "piper"),
+      }))), "utf8");
+      console.log(`Synthesising ${stale.length} frames in one piper pass (one model load) …`);
+      try {
+        await runPiper(jobFile, picked.model);
+      } finally {
+        try { unlinkSync(jobFile); } catch { /* temp file, best effort */ }
+      }
+    }
+  }
+
   let rendered = 0;
   let skipped = 0;
   const failures = [];
@@ -199,7 +313,7 @@ async function main() {
         continue;
       }
       try {
-        const { bytes, seconds } = await renderOne({ ...job, voice });
+        const { bytes, seconds } = await renderOne({ ...job, ...picked });
         report.frames[job.id] = {
           hash: textHash,
           bytes,
