@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
+import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import LessonStudio from "@/components/lesson-studio";
 import PublicLessonAccountCta from "@/components/public-lesson-account-cta";
 import PublicLessonProgress from "@/components/public-lesson-progress";
@@ -245,7 +246,7 @@ export default async function PublicLessonPage(
           flashcard deck and a quick check built from this lesson, before the
           full read. Nothing is marked here, and nothing is sent away to an
           unverified third-party resource. */}
-      <LessonStudio studio={lessonStudioFor(lesson)} />
+      <LessonStudio studio={lessonStudioFor(lesson, "en", frameFigureFor(c.id))} />
 
       {/* THE PLAN'S OWN PICTURE, WHERE THE AUTHORED LESSON HAS NO DRAWING OF
           THAT KIND. Thirty-one

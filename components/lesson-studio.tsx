@@ -20,6 +20,7 @@ import { useEffect, useState } from "react";
 import type { LessonStudioData } from "@/lib/lesson-storyboard";
 import { studioChrome } from "@/lib/lesson-studio-i18n";
 import { LessonFigure } from "@/components/lesson-figure";
+import { FrameFigureView } from "@/components/frame-figure";
 import MathText from "@/components/math-text";
 import SpeakButton from "@/components/speak-button";
 import AttemptFirst from "@/components/attempt-first";
@@ -169,6 +170,9 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
               <p className="lesson-frame-note" lang={language}>
                 <MathText text={current.note} />
               </p>
+            )}
+            {current.frameFigure && (
+              <FrameFigureView figure={current.frameFigure} />
             )}
             {current.figure && (
               <div lang={language}>

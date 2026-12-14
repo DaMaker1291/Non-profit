@@ -365,30 +365,38 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
   },
   introduction: {
     hook:
-      "A radioactive source cannot be switched off, and no one can predict when a particular nucleus will decay. Yet a sample of thousands of nuclei follows a reliable pattern: after one half-life, half of them have decayed. The randomness of the individual event and the regularity of the crowd are both true, and the half-life is the bridge between them.",
+      "A radioactive source cannot be switched off. No one can say when a given nucleus will decay. Yet a sample of thousands of nuclei follows a reliable pattern. After one half-life, half of them have decayed. One event is random. A large sample is predictable. Half-life links the two.",
     why:
-      "Radioactivity is often taught as a list of three radiations and a formula. The deeper idea is that unstable nuclei decay randomly, releasing energy and changing into different nuclei. Alpha and beta decay change the proton number, so they change the element; gamma decay changes only the energy. Half-life turns the random process into a measurable clock, which is why it is used in dating, medicine and safety.",
+      "Radioactivity is often taught as three radiations and a formula. The deeper idea is that unstable nuclei decay at random. They release energy and become different nuclei. Alpha and beta decay change the number of protons, so the element changes. Gamma decay changes only the energy. Half-life turns a random process into a clock. That is why dating, medicine and safety all use it.",
   },
   explanation: [
     {
       heading: "Three radiations with different penetration",
       paragraphs: [
-        "An alpha particle is two protons and two neutrons, identical to a helium nucleus. It is relatively heavy and strongly ionising, so it loses energy quickly and is stopped by a sheet of paper or a few centimetres of air. A beta particle is a fast electron emitted when a neutron changes into a proton; it is lighter and less ionising, stopped by a few millimetres of aluminium. Gamma radiation is a high-energy electromagnetic wave, weakly ionising and needing thick lead or concrete to reduce it.",
-        "The penetration and ionisation are inversely related: the more strongly a radiation ionises, the faster it loses energy and the shorter its range. Alpha is the most ionising and least penetrating; gamma is the least ionising and most penetrating. The model treats the radiations as distinct, but a real source may emit more than one type and the shielding depends on energy.",
+        "An alpha particle is two protons and two neutrons. That is the same as a helium nucleus. It is heavy and it has a double positive charge. It pulls electrons off the atoms it passes, so it loses energy fast. A sheet of paper stops it. So does a few centimetres of air. That short range is why alpha is safe outside the body and harmful inside it.",
+        "A beta particle is a fast electron. A neutron in the nucleus turns into a proton and gives off that electron. Beta is much lighter than alpha. It knocks electrons off atoms far less often, so it keeps going for longer. A few millimetres of aluminium stop it. A thick block of plastic also works.",
+        "Gamma radiation is a high-energy electromagnetic wave. It has no charge and no mass. It passes through most matter and weakly ionises what it meets. Thick lead or concrete reduces it. A thin sheet of paper or aluminium does almost nothing to it. The intensity falls as the beam spreads and as the material absorbs it.",
       ],
     },
     {
       heading: "Decay changes the nucleus",
       paragraphs: [
-        "Alpha decay reduces the mass number by 4 and the atomic number by 2, producing a nucleus of a different element. Beta decay leaves the mass number unchanged but increases the atomic number by 1, because a neutron becomes a proton and an electron. Gamma emission does not change the mass or atomic number; it removes excess energy from an excited nucleus.",
-        "These changes are conservation laws in action: charge and nucleon number are conserved across the decay. In beta decay, the electron carries away negative charge while the nucleus gains a positive charge, so the total charge is unchanged. The model assumes the decay happens at rest and ignores the neutrino, which is a useful simplification at GCSE but not a complete description.",
+        "Alpha decay removes two protons and two neutrons from the nucleus. The mass number falls by 4. The atomic number falls by 2. The atom becomes a different element. Beta decay keeps the mass number the same and raises the atomic number by 1. Gamma emission changes neither number. It only removes extra energy from an excited nucleus.",
+        "Charge and nucleon number are conserved in every decay. In beta decay the electron carries away a negative charge. The nucleus is left with one more positive charge. The total charge before and after is the same. A neutrino also leaves in beta decay. GCSE courses often leave that particle out, so this picture is simplified rather than complete.",
       ],
     },
     {
       heading: "Half-life and the statistics of large samples",
       paragraphs: [
-        "Half-life is the time for half the nuclei in a sample to decay. After one half-life, half remain; after two, one quarter; after three, one eighth. For 80 g with a 5-day half-life, 15 days is three half-lives, so 80 → 40 → 20 → 10 g remains. The activity in becquerels follows the same halving pattern.",
-        "Individual decays are random: a nucleus does not age or become more likely to decay as time passes. The half-life is a statistical property of a large sample. A sample of a few atoms would show large fluctuations, and the smooth curve only emerges when many nuclei are present. The model assumes a large sample and no new source or loss of material; a short half-life source becomes noticeably weaker during a measurement.",
+        "Half-life is the time for half the nuclei in a sample to decay. After one half-life, half remain. After two, one quarter remain. After three, one eighth remain. Take 80 g with a half-life of 5 days. Fifteen days is three half-lives. The mass goes 80 g, then 40 g, then 20 g, then 10 g. Activity in becquerels halves in the same way.",
+        "A single decay cannot be predicted. A nucleus does not age. It is not more likely to decay tomorrow than today. The half-life describes a large group of nuclei, not one of them. With only a few atoms the count jumps about. The smooth halving curve appears only when many nuclei are present. The pattern also assumes no new source and nothing lost.",
+      ],
+    },
+    {
+      heading: "Measuring activity and staying safe",
+      paragraphs: [
+        "Activity is measured in becquerels. One becquerel is one decay each second. A detector reading always includes background radiation. Background comes from rocks, cosmic rays, food and radon gas. That is why a reading is compared with a background count first. Absorbed dose is measured in grays. It says how much energy the body takes in.",
+        "Distance, shielding and time are the three controls. Hold a source with tongs. Keep it away from the body. Put lead or concrete between you and it. Do not stay near it longer than the task needs. A weak source is safe if it is shielded. Hold it only for a short time. A source that cannot be switched off is still safe. Use it with care.",
       ],
     },
   ],
@@ -486,7 +494,7 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
       id: "m2",
       belief: "A radioactive nucleus becomes more likely to decay as it gets older.",
       whyItFails:
-        "Decay is random and memoryless. A nucleus does not age, and its probability of decaying in the next second is the same regardless of how long it has existed. The half-life describes the population, not the individual.",
+        "Decay is random and it has no memory. A nucleus does not age. Its chance of decaying in the next second is the same however long it has existed. The half-life describes the population, not the individual.",
       correction:
         "Separate the individual from the sample. Any one nucleus may decay at any time; the half-life is the time for half of a large sample to decay.",
       contrast: {
@@ -624,10 +632,10 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
     },
   ],
   summary: [
-    "Alpha, beta and gamma radiations differ in charge, mass, ionisation and penetration.",
-    "Alpha decay changes the nucleus by 4 in mass number and 2 in atomic number; beta decay changes the atomic number by 1.",
-    "Half-life is the time for half a sample to decay; each half-life leaves half of what remains.",
-    "Individual decays are random, but a large sample follows a predictable statistical pattern.",
+    "Alpha, beta and gamma differ in charge, mass, ionisation and penetration.",
+    "Alpha decay lowers the mass number by 4 and the atomic number by 2. Beta decay raises the atomic number by 1.",
+    "Half-life is the time for half a sample to decay. Each half-life leaves half of what remains.",
+    "One decay is random. A large sample follows a predictable pattern.",
   ],
 });
 

@@ -872,10 +872,10 @@ function next(state, ledger = { events: [] }) {
   const conceptPage = fs.readFileSync("app/learn/[subject]/[concept]/page.tsx", "utf8");
   ok(conceptPage.includes("c.subject !== subject"),
     "a lesson route refuses a concept from another subject");
-  ok(conceptPage.includes("<LessonStudio studio={studio} />") && conceptPage.includes("lessonStudioFor(authoredLesson, teachLang)"),
+  ok(conceptPage.includes("<LessonStudio studio={studio} />") && conceptPage.includes("lessonStudioFor(authoredLesson, teachLang, frameFigureFor(conceptId))"),
     "the interactive lesson renders the walkthrough, cards and quick check from memoised data");
   const publicLesson = fs.readFileSync("app/concepts/[concept]/page.tsx", "utf8");
-  ok(publicLesson.includes('<LessonStudio studio={lessonStudioFor(lesson)} />'),
+  ok(publicLesson.includes('<LessonStudio studio={lessonStudioFor(lesson, "en", frameFigureFor(c.id))} />'),
     "the public lesson renders the same studio, so every visitor has more than a wall of text");
   const studioSource = fs.readFileSync("components/lesson-studio.tsx", "utf8");
   ok(studioSource.includes('key={`${currentQuick.id}-${language}-${checkAttempt}`}'),

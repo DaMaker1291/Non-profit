@@ -74,6 +74,7 @@ import { authoredLessonFor } from "@/lib/lessons/authored";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
 import { LessonStep, LessonSteps } from "@/components/lesson-steps";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
+import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { ProbabilitySimulation } from "@/components/probability-simulation";
 import { ProbabilityVennActivity } from "@/components/probability-venn-activity";
 import { ProbabilityTreeActivity } from "@/components/probability-tree-activity";
@@ -167,8 +168,8 @@ export default function ConceptPage() {
   const authoredLesson = authoredLessonFor(conceptId, teachLang);
   // Derived once per lesson/language, not on every one-second session tick.
   const studio = useMemo(
-    () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang) : null),
-    [authoredLesson, teachLang],
+    () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang, frameFigureFor(conceptId)) : null),
+    [authoredLesson, teachLang, conceptId],
   );
   /** THE CONTENT-PLATFORM DOCUMENT, WHERE ONE EXISTS. It is separate from the
    *  authored plan: a plan is prose in the existing format, while a document

@@ -16,6 +16,7 @@
 
 import type { AuthoredLesson, GuidedPractice, LessonBlock } from "./lesson-contract";
 import { studioChrome } from "./lesson-studio-i18n";
+import type { FrameFigure } from "./lesson-frame-figures";
 
 export type StoryboardKind = "hook" | "idea" | "representation" | "example" | "trap" | "recap";
 
@@ -39,6 +40,10 @@ export interface StoryboardFrame {
   readonly caption?: string;
   /** A drawn representation, where the lesson authored one for this idea. */
   readonly figure?: NonNullable<LessonBlock["figure"]>;
+  /** A drawing built for the FRAME's own narrow width, on the opening frame. It
+   *  is a different type from `figure` because it is a different constraint — see
+   *  `lib/lesson-frame-figures.ts`. */
+  readonly frameFigure?: FrameFigure;
   readonly speech: string;
 }
 
@@ -124,7 +129,11 @@ function representationBlocks(lesson: AuthoredLesson): LessonBlock[] {
  * full lesson below. A worked example is NOT trimmed: its steps and reasons are
  * the method, and a version missing the middle is a different example.
  */
-export function storyboardFor(lesson: AuthoredLesson, language = "en"): StoryboardFrame[] {
+export function storyboardFor(
+  lesson: AuthoredLesson,
+  language = "en",
+  frameFigure?: FrameFigure,
+): StoryboardFrame[] {
   const chrome = studioChrome(language);
   const frames: StoryboardFrame[] = [];
 
@@ -156,6 +165,7 @@ export function storyboardFor(lesson: AuthoredLesson, language = "en"): Storyboa
       title: firstSentences(lesson.objectives[0]?.statement ?? "", 1) || chrome.fallbackHookTitle,
       body: hook && hookWords <= 60 ? hook : firstSentences(hook, 2),
       note: firstSentences(why, 2),
+      frameFigure,
       speech: "",
     });
   }
@@ -253,6 +263,7 @@ export function storyboardFor(lesson: AuthoredLesson, language = "en"): Storyboa
       frame.body,
       frame.notation,
       frame.figure ? frame.figure.caption : frame.caption,
+      frame.frameFigure?.description,
       frame.note,
     ].filter(Boolean).join(" "),
   }));
@@ -299,11 +310,15 @@ export function quickCheckFor(lesson: AuthoredLesson): GuidedPractice | null {
 /** Build exactly what the client needs. The public lesson page is a server
  *  component; passing the whole authored lesson across the boundary would send
  *  three thousand words the studio never reads. */
-export function lessonStudioFor(lesson: AuthoredLesson, language = "en"): LessonStudioData {
+export function lessonStudioFor(
+  lesson: AuthoredLesson,
+  language = "en",
+  frameFigure?: FrameFigure,
+): LessonStudioData {
   return {
     conceptId: lesson.conceptId,
     language,
-    frames: storyboardFor(lesson, language),
+    frames: storyboardFor(lesson, language, frameFigure),
     cards: flashcardsFor(lesson, language),
     quick: quickCheckFor(lesson),
     quickItems: lesson.guidedPractice,

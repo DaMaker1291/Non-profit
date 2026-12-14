@@ -5348,13 +5348,13 @@
       "words": 17
     },
     "physics/em-induction/why": {
-      "hash": "2d3eaaab5b2e6adf",
-      "bytes": 35013,
-      "seconds": 8.2,
+      "hash": "3e9bed8d6f995143",
+      "bytes": 24608,
+      "seconds": 5.5,
       "audio": "/audio/physics/em-induction/why.m4a",
       "subject": "physics",
       "conceptId": "em-induction",
-      "words": 25
+      "words": 15
     },
     "physics/em-induction/start": {
       "hash": "2e83f6267cc54ef3",
@@ -5366,31 +5366,31 @@
       "words": 29
     },
     "physics/em-induction/idea-1": {
-      "hash": "9c6c86355121e1e9",
-      "bytes": 28151,
-      "seconds": 6.9,
+      "hash": "05a8bdb9af4b4ddc",
+      "bytes": 33501,
+      "seconds": 8,
       "audio": "/audio/physics/em-induction/idea-1.m4a",
       "subject": "physics",
       "conceptId": "em-induction",
-      "words": 19
+      "words": 23
     },
     "physics/em-induction/idea-2": {
-      "hash": "c387d8adf6a3c206",
-      "bytes": 46568,
-      "seconds": 11.1,
+      "hash": "53d08602aff9e9f9",
+      "bytes": 29866,
+      "seconds": 7.2,
       "audio": "/audio/physics/em-induction/idea-2.m4a",
       "subject": "physics",
       "conceptId": "em-induction",
-      "words": 30
+      "words": 21
     },
     "physics/em-induction/idea-3": {
-      "hash": "e68a149ae529c814",
-      "bytes": 23189,
-      "seconds": 5.7,
+      "hash": "b8dd0c9df92f51ed",
+      "bytes": 31815,
+      "seconds": 7.7,
       "audio": "/audio/physics/em-induction/idea-3.m4a",
       "subject": "physics",
       "conceptId": "em-induction",
-      "words": 16
+      "words": 22
     },
     "physics/em-induction/see-1": {
       "hash": "ced033f29a97a020",
@@ -5915,49 +5915,49 @@
       "words": 13
     },
     "physics/radioactivity/start": {
-      "hash": "a12c10406bea70ef",
-      "bytes": 27547,
-      "seconds": 6.7,
+      "hash": "592113f480f3b3d2",
+      "bytes": 27169,
+      "seconds": 6.6,
       "audio": "/audio/physics/radioactivity/start.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
-      "words": 18
+      "words": 17
     },
     "physics/radioactivity/why": {
-      "hash": "870fca2b3981130c",
-      "bytes": 55387,
-      "seconds": 13.4,
+      "hash": "d7139458c5737e37",
+      "bytes": 33376,
+      "seconds": 8.1,
       "audio": "/audio/physics/radioactivity/why.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
-      "words": 29
+      "words": 20
     },
     "physics/radioactivity/idea-1": {
-      "hash": "db4b4adad867695b",
-      "bytes": 25436,
-      "seconds": 6.2,
+      "hash": "b892cdf6521ee459",
+      "bytes": 28433,
+      "seconds": 6.6,
       "audio": "/audio/physics/radioactivity/idea-1.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
-      "words": 14
+      "words": 17
     },
     "physics/radioactivity/idea-2": {
-      "hash": "66937bc185fc7b0a",
-      "bytes": 29204,
-      "seconds": 7.2,
+      "hash": "293a409139388435",
+      "bytes": 25767,
+      "seconds": 6.2,
       "audio": "/audio/physics/radioactivity/idea-2.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
-      "words": 21
+      "words": 17
     },
     "physics/radioactivity/idea-3": {
-      "hash": "287f107a3c768641",
-      "bytes": 43496,
-      "seconds": 10.5,
+      "hash": "db1ff83681a4702b",
+      "bytes": 27075,
+      "seconds": 6.5,
       "audio": "/audio/physics/radioactivity/idea-3.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
-      "words": 26
+      "words": 18
     },
     "physics/radioactivity/see-1": {
       "hash": "8a236287b159e561",
@@ -6068,40 +6068,40 @@
       "words": 9
     },
     "physics/radioactivity/recap-1": {
-      "hash": "3d221ab734df5a6b",
-      "bytes": 27344,
-      "seconds": 6.7,
+      "hash": "d59e46d5125047a1",
+      "bytes": 25722,
+      "seconds": 6.3,
       "audio": "/audio/physics/radioactivity/recap-1.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
-      "words": 12
+      "words": 11
     },
     "physics/radioactivity/recap-2": {
-      "hash": "844521ae96df70a6",
-      "bytes": 31350,
-      "seconds": 7.6,
+      "hash": "65efc80890513493",
+      "bytes": 30059,
+      "seconds": 7.2,
       "audio": "/audio/physics/radioactivity/recap-2.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
-      "words": 23
+      "words": 22
     },
     "physics/radioactivity/recap-3": {
-      "hash": "5564c53623c07e3b",
-      "bytes": 24662,
-      "seconds": 6.1,
+      "hash": "684042e87da1f43b",
+      "bytes": 25967,
+      "seconds": 6.2,
       "audio": "/audio/physics/radioactivity/recap-3.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
       "words": 17
     },
     "physics/radioactivity/recap-4": {
-      "hash": "f271c426f77b6231",
-      "bytes": 22522,
-      "seconds": 5.5,
+      "hash": "ae2c1e12c5154c52",
+      "bytes": 23184,
+      "seconds": 4.7,
       "audio": "/audio/physics/radioactivity/recap-4.m4a",
       "subject": "physics",
       "conceptId": "radioactivity",
-      "words": 13
+      "words": 11
     },
     "physics/astrophysics/start": {
       "hash": "0a5afd4c40d5ef84",
@@ -26757,6 +26757,15 @@
       "subject": "computing",
       "conceptId": "complexity",
       "words": 15
+    },
+    "physics/radioactivity/idea-4": {
+      "hash": "a44eb0912434aaef",
+      "bytes": 24017,
+      "seconds": 5.2,
+      "audio": "/audio/physics/radioactivity/idea-4.m4a",
+      "subject": "physics",
+      "conceptId": "radioactivity",
+      "words": 12
     }
   },
   "config": {
@@ -26773,12 +26782,12 @@
     }
   },
   "lessons": {
-    "computing/complexity": {
-      "subject": "computing",
-      "conceptId": "complexity",
-      "frames": 20,
-      "bytes": 553814,
-      "seconds": 128.70000000000002
+    "physics/radioactivity": {
+      "subject": "physics",
+      "conceptId": "radioactivity",
+      "frames": 22,
+      "bytes": 754954,
+      "seconds": 178.29999999999998
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26823,6 +26832,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-14T20:40:29.991Z",
+  "renderedAt": "2026-12-14T21:37:58.524Z",
   "engine": "piper"
 }

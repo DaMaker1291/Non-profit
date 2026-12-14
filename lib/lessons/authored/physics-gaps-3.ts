@@ -53,28 +53,28 @@ export const PHYSICS_EM_INDUCTION = defineGapLesson({
     hook:
       "A magnet pushed into a coil makes a meter deflect; hold it still and the deflection stops. The meter responds to change, not to the presence of the magnet. That is electromagnetic induction: a changing magnetic flux drives a voltage. The same idea runs generators, and it is why transformers only work with alternating current.",
     why:
-      "Induction is the reverse of the motor effect. A current in a field feels a force; a changing field through a coil drives a current. The symmetry is the heart of the topic. Generators convert motion into electrical energy, transformers change voltage while conserving power in an ideal device, and the requirement for change explains why DC does not pass a transformer. This lesson keeps the change and the turns ratio at the centre.",
+      "Induction is the motor effect in reverse. A current in a field feels a force. A changing field through a coil drives a voltage instead. Generators turn motion into electricity with this trick. Transformers use it to change voltage, and it only works while the current changes. That is why direct current does nothing in a transformer. The change is the whole idea.",
   },
   explanation: [
     {
       heading: "Induction needs a change, not just a field",
       paragraphs: [
-        "A stationary magnet near a coil produces no induced voltage, even though the coil is in a magnetic field. Moving the magnet changes the flux through the coil, and that change induces a voltage. The faster the change, the larger the voltage. Reversing the motion reverses the voltage, because the flux is changing in the opposite direction.",
-        "The induced voltage also increases with the number of turns and the strength of the magnet. A coil with more turns links more flux, so each change produces a larger effect. The model assumes the coil is stationary and the flux changes uniformly; a rotating coil produces an alternating voltage because the flux through it rises and falls periodically.",
+        "A magnet held still next to a coil does nothing. The meter reads zero, even though the magnet's field passes through the coil. Now push the magnet in. The meter jumps. The field through the coil has changed, and that change pushes charges around the wire. We call this electromagnetic induction. The size of the push is a voltage. Take the magnet out and the voltage appears again, in the opposite direction. Stop the movement and the voltage stops. The change is the whole reason for the voltage.",
+        "A fast push makes a bigger voltage than a slow push. The change happens in less time, so the push is stronger. More turns of wire give a bigger voltage. Each turn adds its own push. A stronger magnet helps too, since the field it makes is larger. A coil with a thousand turns can light a small lamp by hand. A coil with five turns cannot. The induced current also makes its own field. That field pushes back against the change, so the coil resists being pulled.",
       ],
     },
     {
       heading: "Generators turn motion into alternating voltage",
       paragraphs: [
-        "An AC generator rotates a coil in a magnetic field. As the coil turns, the flux through it changes from maximum to zero and back, so the induced voltage alternates. Slip rings connect the rotating coil to the external circuit without twisting the wires. A DC generator uses a commutator instead, which reverses the connections every half turn so the external current stays in one direction.",
-        "The output frequency equals the number of complete rotations per second. A turbine that spins faster produces a higher frequency, and more turns or a stronger field produce a larger voltage. The model assumes a uniform field and a constant rotation rate; a real generator has losses and its output is not a perfect sine wave.",
+        "An AC generator spins a coil inside a magnetic field. The field through the coil rises and falls as it turns. The voltage therefore rises and falls too, and it swaps direction twice per turn. Slip rings carry the current out without twisting the wires. Most power stations use this design, because the grid runs on alternating current. Fleming's right-hand rule gives the direction. Point the first finger along the field and the thumb along the motion. The second finger then points along the induced current.",
+        "A DC generator uses a commutator instead of slip rings. The commutator swaps the connections every half turn. The current then leaves in one direction. Faster spinning raises the frequency, and it also raises the voltage. More turns and a stronger field raise the voltage as well.",
       ],
     },
     {
       heading: "Transformers change voltage by the turns ratio",
       paragraphs: [
-        "A transformer has a primary coil and a secondary coil wound on a shared iron core. Alternating current in the primary creates a changing flux in the core, which links the secondary and induces a voltage. The voltage ratio equals the turns ratio: Vp/Vs = Np/Ns. A step-down transformer has fewer secondary turns; a step-up transformer has more.",
-        "In an ideal transformer, power is conserved, so VpIp = VsIs. A transformer that steps voltage down therefore steps current up. The ideal model assumes no flux leakage, no heating in the coils and a core that does not saturate. Real transformers are close to ideal but not perfect, and they cannot change DC because a steady current produces a steady flux, which induces no voltage.",
+        "A transformer has two coils on one iron core. Alternating current in the first coil makes a changing field in the core. The core carries that field to the second coil. The changing field there induces a voltage. The second voltage scales with the turns: more turns give more volts. The rule is simple. Primary volts over secondary volts equals primary turns over secondary turns. The iron core keeps the field strong between the two coils.",
+        "A step-down transformer has fewer turns on its second coil. A step-up transformer has more. In a good transformer, power in equals power out. So a step-down in voltage is a step-up in current. That is why a phone charger's thin output cable carries more current at low volts. Direct current does not work, because a steady current makes a steady field. No change means no induced voltage. A real transformer gets warm, so its output is a little smaller than its input.",
       ],
     },
   ],
