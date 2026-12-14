@@ -141,46 +141,46 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The square on the hypotenuse equals the sum of the squares on the two legs. The hypotenuse is opposite the right angle.",
+        "The square on the hypotenuse equals the sum of the two leg squares. The hypotenuse sits opposite the right angle.",
       notation:
         "a² + b² = c²   ·   legs 6 and 8 → c² = 36 + 64 = 100 → c = 10",
       caption:
-        "c is the longest side and never touches the right angle. The equation adds the squares of the two legs, then a square root returns the length.",
+        "c is the longest side. It never touches the right angle. The equation adds the two leg squares. A square root then returns the length.",
       figure: {
         spec: { kind: "right-triangle" },
         caption:
-          "The right angle is at the bottom right. The hypotenuse is the sloping side opposite it and is the longest side. The two shorter sides are the legs; the marked angle at the left is one of the acute angles, so the side names adjacent and opposite are relative to that angle.",
+          "The right angle is at the bottom right. The hypotenuse is the sloping side across from it. It is the longest side. The two shorter sides are the legs. The marked angle at the left is acute. The words adjacent and opposite are measured from that angle.",
       },
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "To find a leg, rearrange the theorem before substituting: subtract the known leg's square from the hypotenuse's square.",
+        "To find a leg, rearrange the theorem before you substitute. Subtract the known leg's square from the hypotenuse's square.",
       notation:
         "a² = c² − b²   ·   c = 13, b = 5 → a² = 169 − 25 = 144 → a = 12",
       caption:
-        "Adding instead gives 194 and a leg longer than the hypotenuse, which is impossible. The unknown leg must be shorter than c.",
+        "Adding instead gives 194. That leg would be longer than the hypotenuse, which cannot happen. The unknown leg must be shorter than c.",
     },
     {
       id: "r3",
       kind: "maths.proof",
       body:
-        "The converse: if the longest side's square equals the sum of the other two squares, the triangle is right-angled.",
+        "This is the converse. Test the longest side. If its square equals the sum of the other two squares, the triangle is right-angled.",
       notation:
         "9² + 12² = 81 + 144 = 225 = 15²   →   right-angled, with the right angle opposite the 15 cm side",
       caption:
-        "Test the longest side as c. If the equality fails, the triangle is not right-angled; if the sum is larger, the angle opposite c is acute, and if smaller, obtuse.",
+        "Test the longest side as c. If the equality fails, the triangle is not right-angled. If the sum is larger, the angle opposite c is acute. If it is smaller, the angle is obtuse.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A Pythagorean triple is a whole-number solution; every multiple of a triple is another triple.",
+        "A Pythagorean triple is three whole numbers that fit the rule. Every multiple of a triple is another triple.",
       notation:
         "3² + 4² = 5²   ·   6-8-10 = 2 × (3-4-5)   ·   5² + 12² = 13²   ·   8² + 15² = 17²",
       caption:
-        "Recognising a triple is a shortcut, not a replacement for the equation. The triple must be scaled as a whole, not by adding the same number to each side.",
+        "Recognising a triple is a shortcut, not a replacement for the equation. Scale a triple as a whole. Do not add the same number to each side.",
     },
   ],
 
@@ -191,29 +191,29 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
         "A right triangle has legs 6 cm and 8 cm. Find the hypotenuse.",
       steps: [
         {
-          move: "Identify the hypotenuse: it is the side opposite the right angle and the longest side. Call it c; the two legs are 6 cm and 8 cm.",
+          move: "Identify the hypotenuse. It is the side opposite the right angle and the longest side. Call it c. The two legs are 6 cm and 8 cm.",
           why:
-            "The theorem uses c for the hypotenuse. Circling it first prevents putting a leg in the c position.",
+            "The theorem uses c for the hypotenuse. Circle it first. That stops a leg going into the c position.",
         },
         {
-          move: "Write a² + b² = c² and substitute the legs: 6² + 8² = c².",
+          move: "Write a² + b² = c². Then substitute the legs: 6² + 8² = c².",
           why:
-            "The two known sides are the legs, so they go in the a and b positions. The unknown hypotenuse is c.",
+            "The two known sides are the legs. They go in the a and b positions. The unknown hypotenuse is c.",
         },
         {
-          move: "Evaluate the squares: 36 + 64 = 100, so c² = 100.",
+          move: "Evaluate the squares: 36 + 64 = 100. So c² = 100.",
           why:
-            "The equation is about squares. Adding 6 and 8 first would give 14, which is not the hypotenuse.",
+            "The equation is about squares. Adding 6 and 8 first would give 14. That is not the hypotenuse.",
         },
         {
           move: "Take the positive square root: c = √100 = 10 cm.",
           why:
-            "A length is positive, so only the positive root is used. The result has the same unit as the legs.",
+            "A length is positive, so use the positive root. The answer has the same unit as the legs.",
         },
         {
-          move: "Check: 6² + 8² = 36 + 64 = 100 = 10², so the hypotenuse is 10 cm.",
+          move: "Check: 6² + 8² = 36 + 64 = 100 = 10². The hypotenuse is 10 cm.",
           why:
-            "The hypotenuse is longer than either leg. The 3-4-5 triple scaled by 2 confirms the result.",
+            "The hypotenuse is longer than either leg. The 3-4-5 triple scaled by 2 confirms it.",
         },
       ],
       answer: "10 cm",
@@ -224,29 +224,29 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
         "A right triangle has hypotenuse 13 cm and one leg 5 cm. Find the other leg.",
       steps: [
         {
-          move: "Identify the hypotenuse: 13 cm is opposite the right angle, so c = 13. The known leg is 5 cm; the unknown is the other leg, a.",
+          move: "Identify the hypotenuse. 13 cm is opposite the right angle, so c = 13. The known leg is 5 cm. The unknown is the other leg, a.",
           why:
-            "The hypotenuse is the longest side. The unknown is a leg, so the equation must be rearranged rather than used in its addition form.",
+            "The hypotenuse is the longest side. The unknown is a leg. So rearrange the equation instead of adding.",
         },
         {
           move: "Rearrange a² + b² = c² to a² = c² − b².",
           why:
-            "The two leg squares add to the hypotenuse square, so subtracting the known leg square leaves the unknown leg square.",
+            "The two leg squares add to the hypotenuse square. Subtract the known leg square to leave the unknown one.",
         },
         {
           move: "Substitute: a² = 13² − 5² = 169 − 25 = 144.",
           why:
-            "The subtraction is between the squares, not between the lengths. 13 − 5 = 8 is not the unknown leg.",
+            "Subtract the squares, not the lengths. 13 − 5 = 8 is not the unknown leg.",
         },
         {
           move: "Take the positive square root: a = √144 = 12 cm.",
           why:
-            "The unknown is a length, so the positive root is required. The result is shorter than the hypotenuse, as a leg must be.",
+            "The unknown is a length, so use the positive root. A leg must be shorter than the hypotenuse.",
         },
         {
-          move: "Check: 5² + 12² = 25 + 144 = 169 = 13², so the other leg is 12 cm.",
+          move: "Check: 5² + 12² = 25 + 144 = 169 = 13². The other leg is 12 cm.",
           why:
-            "The check restores the original theorem and confirms the 5-12-13 triple.",
+            "The check restores the original theorem. It confirms the 5-12-13 triple.",
         },
       ],
       answer: "12 cm",
@@ -257,29 +257,29 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
         "A triangle has sides 9 cm, 12 cm and 15 cm. Decide whether it is right-angled, and state where the right angle would be.",
       steps: [
         {
-          move: "Identify the longest side: 15 cm. It must play the role of c if the triangle is right-angled.",
+          move: "Identify the longest side: 15 cm. If the triangle is right-angled, 15 cm plays the role of c.",
           why:
-            "The converse tests the longest side against the other two. Using a shorter side as c can make a right triangle fail the test.",
+            "The converse tests the longest side against the other two. A shorter side as c can make a right triangle fail.",
         },
         {
-          move: "Compute the sum of the squares of the two shorter sides: 9² + 12² = 81 + 144 = 225.",
+          move: "Add the squares of the two shorter sides. 9² + 12² = 81 + 144 = 225.",
           why:
-            "The converse compares this sum with the square of the longest side. The squares are the quantities in the theorem.",
+            "The converse compares this sum with the square of the longest side. The theorem is about squares.",
         },
         {
-          move: "Compute the square of the longest side: 15² = 225.",
+          move: "Now square the longest side: 15² = 225.",
           why:
-            "The comparison is between 225 and 225, not between 9 + 12 and 15.",
+            "Compare 225 with 225. Do not compare 9 + 12 with 15.",
         },
         {
-          move: "The two values are equal, so the converse applies: the triangle is right-angled.",
+          move: "The two values are equal. So the converse applies: the triangle is right-angled.",
           why:
-            "Equality is the right-angle case. The right angle is opposite the longest side, which is the 15 cm side.",
+            "Equality is the right-angle case. The right angle is opposite the longest side, the 15 cm side.",
         },
         {
-          move: "Check: 9² + 12² = 81 + 144 = 225 = 15²; the right angle is opposite the 15 cm side.",
+          move: "Check: 9² + 12² = 81 + 144 = 225 = 15². The right angle is opposite the 15 cm side.",
           why:
-            "The check states the conclusion in terms of the side, not just the number. The 9-12-15 triangle is 3-4-5 scaled by 3.",
+            "The check states the conclusion in terms of the side. The 9-12-15 triangle is 3-4-5 scaled by 3.",
         },
       ],
       answer: "right-angled, with the right angle opposite the 15 cm side",
@@ -289,11 +289,11 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "Any side can be c in a² + b² = c²; the letters are just labels.",
+      belief: "Any side can be c in a² + b² = c². The letters are only labels.",
       whyItFails:
-        "c is defined as the hypotenuse, the side opposite the right angle and the longest side. If a leg is put in the c position, the equation claims a shorter side's square equals the sum of two squares, which cannot hold. The arithmetic may be correct while the labelling is wrong.",
+        "c means the hypotenuse. That is the side opposite the right angle and the longest side. Put a leg in the c position. Then the equation claims a short side squared equals two squares added. That cannot hold. The arithmetic may be right while the labelling is wrong.",
       correction:
-        "Circle the hypotenuse before writing the equation. It is opposite the right angle and longer than either leg. Put that side in the c position; the other two are a and b.",
+        "Circle the hypotenuse before you write the equation. It is opposite the right angle and longer than either leg. Put it in the c position. The other two sides are a and b.",
       contrast: {
         wrong: "5² + 13² = x² for a triangle with hypotenuse 13 and leg 5",
         right: "5² + x² = 13², so x² = 13² − 5²",
@@ -301,11 +301,11 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "To find a missing leg, add the squares just as you do for the hypotenuse.",
+      belief: "To find a missing leg, add the squares as you do for the hypotenuse.",
       whyItFails:
-        "Adding gives a square larger than the hypotenuse's square, so the resulting leg would be longer than the hypotenuse. A leg must be shorter than the hypotenuse. The unknown leg's square is the difference, not the sum.",
+        "Adding gives a square larger than the hypotenuse square. The leg would then be longer than the hypotenuse. A leg must be shorter than the hypotenuse. The unknown leg's square is the difference, not the sum.",
       correction:
-        "If the unknown is a leg, rearrange to a² = c² − b². Subtract the known leg's square from the hypotenuse's square, then take the root.",
+        "If the unknown is a leg, rearrange to a² = c² − b². Subtract the known leg square from the hypotenuse square. Then take the root.",
       contrast: {
         wrong: "a² = 13² + 5² = 194",
         right: "a² = 13² − 5² = 144, so a = 12",
@@ -315,9 +315,9 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       id: "m3",
       belief: "√(c² − b²) can be simplified to c − b.",
       whyItFails:
-        "The square root of a difference is not the difference of the square roots. For c = 13 and b = 5, √(169 − 25) = √144 = 12, while 13 − 5 = 8. The two results are different, so the simplification is invalid.",
+        "The square root of a difference is not the difference of the square roots. Let c = 13 and b = 5. Then √(169 − 25) = √144 = 12, while 13 − 5 = 8. The two results differ, so the simplification fails.",
       correction:
-        "Evaluate the squares and subtract first, then take the square root of the whole result. Do not distribute the root across a subtraction.",
+        "Evaluate the squares and subtract first. Then take the square root of the whole result. Do not move the root across a subtraction.",
       contrast: {
         wrong: "√(13² − 5²) = 13 − 5 = 8",
         right: "√(13² − 5²) = √144 = 12",
@@ -327,21 +327,21 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       id: "m4",
       belief: "Pythagoras works for any triangle once two sides are known.",
       whyItFails:
-        "The theorem is derived from a right angle. In a triangle with sides 7, 8 and 12, 7² + 8² = 113 while 12² = 144, so the equality fails. The triangle is not right-angled, and the theorem does not apply.",
+        "The theorem comes from a right angle. In a triangle with sides 7, 8 and 12, 7² + 8² = 113. But 12² = 144, so the equality fails. The triangle is not right-angled, and the theorem does not apply.",
       correction:
-        "Check for a right angle first. If one is given or implied, use Pythagoras; if not, use the sine or cosine rule. The converse can establish a right angle from the sides, but only when the equality holds.",
+        "Check for a right angle first. If one is given or implied, use Pythagoras. If not, use the sine rule or the cosine rule. The converse can find a right angle from the sides. It works only when the equality holds.",
       contrast: {
         wrong: "Use a² + b² = c² on any triangle",
-        right: "Use it only on a right triangle, or use the converse to test whether the triangle is right-angled",
+        right: "Use it only on a right triangle. The converse tests whether a triangle is right-angled",
       },
     },
     {
       id: "m5",
       belief: "The only Pythagorean triple is 3-4-5.",
       whyItFails:
-        "There are infinitely many triples, including 5-12-13, 8-15-17 and 7-24-25. Multiples of a triple are also triples: 6-8-10 and 9-12-15 are scaled 3-4-5 triangles. Recognising only one triple leads a learner to reject valid whole-number answers.",
+        "There are infinitely many triples. Others are 5-12-13, 8-15-17 and 7-24-25. Multiples of a triple are triples too: 6-8-10 and 9-12-15 are scaled 3-4-5 triangles. Learn one triple only and you may reject a valid whole-number answer.",
       correction:
-        "Use the equation as the test, and recognise common triples as shortcuts. A triple can be scaled by multiplying all three sides by the same factor, not by adding the same amount to each side.",
+        "Use the equation as the test. Recognise common triples as shortcuts. Scale a triple by multiplying all three sides by the same factor. Do not add the same amount to each side.",
       contrast: {
         wrong: "Only 3-4-5 is a Pythagorean triple",
         right: "5-12-13 and 8-15-17 are triples too; 6-8-10 is 3-4-5 scaled by 2",
@@ -355,11 +355,11 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       prompt:
         "A right triangle has legs 9 cm and 12 cm. Find the hypotenuse.",
       hint:
-        "The hypotenuse is c. Add the squares of the legs, then take the positive square root.",
+        "The hypotenuse is c. Add the squares of the legs. Then take the positive square root.",
       answer: "15 cm",
       feedback: {
         correct:
-          "c² = 9² + 12² = 81 + 144 = 225, so c = 15 cm. The 9-12-15 triangle is 3-4-5 scaled by 3.",
+          "c² = 9² + 12² = 81 + 144 = 225. So c = 15 cm. The 9-12-15 triangle is 3-4-5 scaled by 3.",
         incorrect:
           "Add the squares, not the lengths: 9² + 12² = 225. Then c = √225 = 15 cm. The hypotenuse is longer than both legs.",
       },
@@ -369,13 +369,13 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       prompt:
         "A right triangle has hypotenuse 17 cm and one leg 8 cm. Find the other leg.",
       hint:
-        "The unknown is a leg. Rearrange to a² = c² − b² before substituting.",
+        "The unknown is a leg. Rearrange to a² = c² − b² before you substitute.",
       answer: "15 cm",
       feedback: {
         correct:
-          "a² = 17² − 8² = 289 − 64 = 225, so a = 15 cm. The 8-15-17 triple confirms it.",
+          "a² = 17² − 8² = 289 − 64 = 225. So a = 15 cm. The 8-15-17 triple confirms it.",
         incorrect:
-          "Subtract the squares because the unknown is a leg: 289 − 64 = 225. Then a = 15 cm, which is shorter than the 17 cm hypotenuse.",
+          "Subtract the squares, because the unknown is a leg: 289 − 64 = 225. Then a = 15 cm. That is shorter than the 17 cm hypotenuse.",
       },
     },
     {
@@ -383,13 +383,13 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       prompt:
         "A rectangle is 5 m long and 12 m wide. Find the length of its diagonal.",
       hint:
-        "The diagonal is the hypotenuse of a right triangle with legs 5 m and 12 m.",
+        "The diagonal is the hypotenuse. The two sides are the legs: 5 m and 12 m.",
       answer: "13 m",
       feedback: {
         correct:
-          "d² = 5² + 12² = 25 + 144 = 169, so d = 13 m. The diagonal is longer than either side.",
+          "d² = 5² + 12² = 25 + 144 = 169. So d = 13 m. The diagonal is longer than either side.",
         incorrect:
-          "The length and width are perpendicular, so they are the legs: 5² + 12² = 169. The diagonal is √169 = 13 m, not 17 m.",
+          "The length and width meet at a right angle, so they are the legs. Then 5² + 12² = 169. The diagonal is √169 = 13 m, not 17 m.",
       },
     },
   ],

@@ -117,19 +117,19 @@ export const MATHS_RATIO: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A ratio compares parts of the same whole. The colon is a comparison sign, not a division sign, and the parts must be added before a fraction of the whole can be written.",
+        "A ratio compares parts of the same whole. The colon is a comparison sign. It is not a division sign. Add the parts before you write a fraction of the whole.",
       notation: "3 : 2   →   3 parts to 2 parts   →   3 + 2 = 5 parts in total   →   3/5 and 2/5 of the whole",
       caption:
-        "The ratio 3 : 2 has five parts altogether. The first share is three of those five parts and the second is two, so the fractions of the whole are 3/5 and 2/5, not 3/2 and 2/3.",
+        "The ratio 3 : 2 has five parts altogether. The first share is three of those five parts. The second share is two parts. The fractions of the whole are 3/5 and 2/5. They are not 3/2 and 2/3.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A bar split into five equal boxes. Three boxes are shaded for the first share and two are left plain for the second, so the bar shows the parts and the whole at the same time.",
+        "The bar is split into five equal boxes. Three boxes are shaded for the first share. Two boxes are plain for the second. The bar shows the parts and the whole.",
       notation: "3 : 2   →   [ ][ ][ ] | [ ][ ]   →   five equal parts",
       caption:
-        "The bar has five boxes because 3 + 2 = 5. Shading three boxes makes the first share three fifths of the bar; the remaining two boxes are two fifths. The picture would be wrong if it had only three boxes, because the two parts of the second share would have nowhere to go.",
+        "The bar has five boxes because 3 + 2 = 5. Three shaded boxes are three fifths of the bar. The two plain boxes are two fifths. Three boxes alone would be wrong, because the second share needs two.",
       figure: {
         spec: {
           kind: "bar",
@@ -140,17 +140,17 @@ export const MATHS_RATIO: AuthoredLesson = {
           totalLabel: "5 equal parts",
         },
         caption:
-          "A bar split into five equal boxes: three shaded and two plain. The whole is five parts, so the shaded share is 3/5 and the plain share is 2/5.",
+          "A bar split into five equal boxes: three shaded and two plain. The whole is five parts. The shaded share is 3/5. The plain share is 2/5.",
       },
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A ratio with different units is not simplified until both quantities are measured in the same unit.",
+        "A ratio with different units is not simplified yet. Measure both quantities in the same unit first.",
       notation: "1.5 m : 50 cm   →   150 cm : 50 cm   →   150 : 50   →   3 : 1",
       caption:
-        "One and a half metres is 150 centimetres, so the comparison is 150 to 50, which simplifies to 3 : 1. Writing 1.5 : 50 would compare metres with centimetres and produce a meaningless decimal ratio.",
+        "One and a half metres is 150 centimetres. The comparison is 150 to 50. That simplifies to 3 : 1. Writing 1.5 : 50 compares metres with centimetres. It gives a ratio with no meaning.",
     },
   ],
 
@@ -163,18 +163,18 @@ export const MATHS_RATIO: AuthoredLesson = {
           move:
             "Find a number that divides both parts. Six divides 18 and 24, so divide both by 6.",
           why:
-            "Dividing every part by the same number keeps the comparison unchanged; it packs the same parts into larger groups rather than altering the mixture.",
+            "Dividing every part by the same number keeps the comparison the same. The parts are packed into larger groups. The mixture does not change.",
         },
         {
           move: "The simplified ratio is 3 : 4. Add the parts to find the whole: 3 + 4 = 7.",
           why:
-            "The whole is the sum of the parts, so the simplified ratio has seven equal parts in total. The whole is not 3 + 4 = 7 only by coincidence; it is the definition of combining the two shares.",
+            "The whole is the sum of the parts. The simplified ratio has seven equal parts in total. Combining the two shares makes them one whole.",
         },
         {
           move:
-            "The first share is 3 of the 7 parts and the second is 4 of the 7, so the fractions are 3/7 and 4/7. Check that 3/7 + 4/7 = 1.",
+            "The first share is 3 of the 7 parts. The second is 4 of the 7. The fractions are 3/7 and 4/7. Check that 3/7 + 4/7 = 1.",
           why:
-            "A fraction of the whole uses the total number of parts as its denominator, and the two shares must add to one because together they are the whole. The simplified ratio 3 : 4 therefore represents 3/7 and 4/7, not 3/4 and 4/3.",
+            "A fraction of the whole uses the total as its denominator. The two shares must add to one. Together they are the whole. So 3 : 4 means 3/7 and 4/7, not 3/4 and 4/3.",
         },
       ],
       answer: "3 : 4; the shares are 3/7 and 4/7 of the whole",
@@ -186,18 +186,18 @@ export const MATHS_RATIO: AuthoredLesson = {
         {
           move: "Add the parts: 5 + 2 = 7 equal parts altogether.",
           why:
-            "The ratio tells us how many parts each share receives, not how much one part is worth. Adding the parts gives the number of equal boxes the whole must be split into.",
+            "The ratio says how many parts each share gets. It does not say what one part is worth. Adding the parts gives the number of equal boxes.",
         },
         {
-          move: "Divide £84 by 7 to find the value of one part: 84 ÷ 7 = £12.",
+          move: "Divide £84 by 7 to find the value of one part. 84 ÷ 7 = £12.",
           why:
-            "If seven equal parts make £84, one part is £84 divided by seven. This is the unit value that every share is built from.",
+            "Seven equal parts make £84. So one part is £84 divided by seven. Every share is built from this unit value.",
         },
         {
           move:
-            "Multiply each part of the ratio by £12: 5 × 12 = £60 and 2 × 12 = £24. Check £60 + £24 = £84.",
+            "Multiply each part of the ratio by £12. 5 × 12 = £60 and 2 × 12 = £24. Check £60 + £24 = £84.",
           why:
-            "The first share gets five of the seven parts and the second gets two, so the shares are five and two times the unit value. The check confirms that the shares reconstruct the original amount rather than losing or duplicating a part.",
+            "The first share gets five of the seven parts. The second gets two. So the shares are five and two times the unit value. The check shows the shares rebuild £84 with nothing lost.",
         },
       ],
       answer: "£60 and £24",
@@ -210,18 +210,18 @@ export const MATHS_RATIO: AuthoredLesson = {
           move:
             "Convert both quantities to the same unit. 1.5 m is 150 cm, so the ratio becomes 150 cm : 50 cm.",
           why:
-            "A ratio compares quantities of the same kind, and metres and centimetres are different-sized units. Converting first makes the numbers describe the same unit, which is what the comparison requires.",
+            "A ratio compares quantities of the same kind. Metres and centimetres are different-sized units. Converting first puts both numbers in one unit. That is what the comparison needs.",
         },
         {
           move:
-            "Remove the common unit and divide both parts by 50: 150 ÷ 50 = 3 and 50 ÷ 50 = 1.",
+            "Remove the common unit. Divide both parts by 50. 150 ÷ 50 = 3 and 50 ÷ 50 = 1.",
           why:
-            "Once both quantities are in centimetres, the unit is common to both parts and can be left out of the ratio notation. Dividing both numbers by the same factor simplifies the comparison.",
+            "Both quantities are in centimetres now. The common unit can be left out of the ratio. Dividing both numbers by the same factor simplifies the comparison.",
         },
         {
-          move: "The simplest form is 3 : 1, meaning the first length is three times the second.",
+          move: "The simplest form is 3 : 1. The first length is three times the second.",
           why:
-            "The simplified ratio says that 150 cm is three times 50 cm. The numbers 3 and 1 are the comparison, not the original measurements, and the check 3 × 50 = 150 confirms it.",
+            "The simplified ratio says 150 cm is three times 50 cm. The 3 and the 1 are the comparison. They are not the original measurements. Check: 3 × 50 = 150.",
         },
       ],
       answer: "3 : 1",
@@ -233,36 +233,36 @@ export const MATHS_RATIO: AuthoredLesson = {
       id: "m1",
       belief: "A ratio of 3 : 2 means the first share is 3/2 of the whole.",
       whyItFails:
-        "The fraction 3/2 compares the first part with the second part, not with the whole. The whole contains both shares, so it has 3 + 2 = 5 parts. The first share is 3/5 of the mixture and the second is 2/5. Treating 3/2 as a share of the whole produces more than one whole before the second ingredient has been counted at all.",
+        "The fraction 3/2 compares the first part with the second part. It does not compare a part with the whole. The whole holds both shares, so it has 3 + 2 = 5 parts. The first share is 3/5. The second is 2/5. A share of 3/2 would be more than one whole. The second ingredient would have no room.",
       correction:
-        "Add the parts first to find the whole, then put each part over that total. For 3 : 2 the shares are 3/5 and 2/5, and those two fractions add to 1.",
+        "Add the parts first to find the whole. Then put each part over that total. For 3 : 2 the shares are 3/5 and 2/5. Those two fractions add to 1.",
       contrast: {
         wrong: "3 : 2 means 3/2 of the mixture is the first ingredient",
-        right: "3 : 2 means 3/5 of the mixture is the first ingredient and 2/5 is the second",
+        right: "3 : 2 splits the mixture into five parts. The first is 3/5 and the second is 2/5",
       },
     },
     {
       id: "m2",
       belief: "Adding the same amount to both parts keeps a ratio equivalent.",
       whyItFails:
-        "Adding changes the size of the parts without scaling them together. From 3 : 2, adding one to each part gives 4 : 3, and four parts against three is a different comparison from three against two. The first share has grown from three fifths to four sevenths of the whole, so the mixture has changed. Only multiplying or dividing every part by the same number preserves the comparison.",
+        "Adding changes the size of the parts. It does not scale them together. From 3 : 2, adding one gives 4 : 3. Four against three is a different comparison from three against two. The first share grows from three fifths to four sevenths. Only multiplying or dividing every part keeps the comparison.",
       correction:
-        "Scale by multiplication or division, not addition. Multiply both parts by the same factor to make a larger batch, or divide both by a common factor to simplify; adding a constant changes the ratio unless the constant is zero.",
+        "Scale by multiplication or division, not by addition. Multiply both parts by the same factor for a larger batch. Divide both by a common factor to simplify. Adding a number changes the ratio.",
       contrast: {
-        wrong: "3 : 2 is equivalent to 4 : 3 because 1 was added to both parts",
-        right: "3 : 2 is equivalent to 6 : 4 because both parts were multiplied by 2",
+        wrong: "Adding 1 to both parts keeps the mix the same. 3 : 2 becomes 4 : 3",
+        right: "Multiplying both parts by 2 gives 6 : 4, which is still three to two",
       },
     },
     {
       id: "m3",
       belief: "A ratio can be simplified without converting different units first.",
       whyItFails:
-        "The numbers in a ratio only compare quantities measured in the same unit. The ratio 1.5 m : 50 cm is not 1.5 : 50, because the first number counts metres and the second counts centimetres. Dividing those numbers compares a metre with a centimetre and gives a value that is a hundred times too small for the first part.",
+        "A ratio only compares quantities in the same unit. The ratio 1.5 m : 50 cm is not 1.5 : 50. The first number counts metres. The second counts centimetres. Dividing them compares a metre with a centimetre. The answer comes out a hundred times too small.",
       correction:
-        "Convert both quantities to a common unit before simplifying. 1.5 m becomes 150 cm, so the ratio is 150 : 50, which simplifies to 3 : 1.",
+        "Convert both quantities to a common unit before you simplify. 1.5 m becomes 150 cm. So the ratio is 150 : 50, which simplifies to 3 : 1.",
       contrast: {
         wrong: "1.5 m : 50 cm simplifies to 1.5 : 50",
-        right: "1.5 m : 50 cm is 150 cm : 50 cm, which simplifies to 3 : 1",
+        right: "1.5 m : 50 cm is 150 cm : 50 cm. That simplifies to 3 : 1",
       },
     },
   ],
@@ -272,41 +272,41 @@ export const MATHS_RATIO: AuthoredLesson = {
       id: "p1",
       prompt: "Simplify the ratio 24 : 36.",
       hint:
-        "Find the largest number that divides both parts. Both are multiples of twelve, so divide each part by twelve.",
-      answer: "2 : 3, because 24 ÷ 12 = 2 and 36 ÷ 12 = 3",
+        "Find the largest number that divides both parts. Both are multiples of twelve. Divide each part by twelve.",
+      answer: "2 : 3. Both parts divide by 12. 24 ÷ 12 = 2 and 36 ÷ 12 = 3",
       feedback: {
         correct:
-          "Both parts were divided by the same factor, so the comparison is unchanged and the ratio is in its simplest form.",
+          "Both parts were divided by the same factor. The comparison is unchanged. The ratio is in its simplest form.",
         incorrect:
-          "The largest common factor is 12: 24 divided by 12 is 2 and 36 divided by 12 is 3, so the simplest form is 2 : 3. Dividing only one part would change the comparison.",
+          "The largest common factor is 12. 24 divided by 12 is 2 and 36 divided by 12 is 3. So the simplest form is 2 : 3. Dividing only one part would change the comparison.",
       },
     },
     {
       id: "p2",
       prompt: "Share 45 in the ratio 4 : 5.",
       hint:
-        "Add the parts first. Four parts plus five parts make nine equal parts, so one part is 45 divided by nine.",
-      answer: "20 and 25, because 4 + 5 = 9, 45 ÷ 9 = 5, and 4 × 5 = 20 while 5 × 5 = 25",
+        "Add the parts first. Four parts plus five parts make nine equal parts. One part is 45 divided by nine.",
+      answer: "20 and 25. 4 + 5 = 9, so one part is 45 ÷ 9 = 5. Then 4 × 5 = 20 and 5 × 5 = 25",
       feedback: {
         correct:
-          "The parts were added to find the whole, one part was valued, and the two shares were checked against 45.",
+          "The parts were added to find the whole. One part was valued. Both shares were checked against 45.",
         incorrect:
-          "There are nine equal parts, so one part is 5. The shares are four parts and five parts: 20 and 25. Dividing 45 by four or by five would use one share as though it were the whole.",
+          "There are nine equal parts, so one part is 5. The shares are four parts and five parts: 20 and 25. Dividing 45 by four or five would use a share as the whole.",
       },
     },
     {
       id: "p3",
       prompt:
-        "A recipe uses flour and sugar in the ratio 5 : 2. If the recipe uses 300 g of flour, how much sugar is needed, and what is the total mass?",
+        "Flour and sugar are mixed in the ratio 5 : 2. The recipe uses 300 g of flour. How much sugar is needed? What is the total mass?",
       hint:
-        "The ratio says five parts of flour is 300 g. Find the mass of one part first, then use the two parts for sugar.",
+        "Five parts of flour is 300 g. Find the mass of one part first. Then use two parts for the sugar.",
       answer:
-        "120 g of sugar, and 420 g in total. One part is 300 ÷ 5 = 60 g, so sugar is 2 × 60 = 120 g; the mass is 300 + 120 = 420 g.",
+        "120 g of sugar, and 420 g in total. One part is 300 ÷ 5 = 60 g. So sugar is 2 × 60 = 120 g. The total is 300 + 120 = 420 g.",
       feedback: {
         correct:
-          "You valued one part from the flour and used it for both the sugar and the total, so the ratio was applied consistently.",
+          "You valued one part from the flour. You used it for the sugar and the total. The ratio was applied the same way each time.",
         incorrect:
-          "Five parts of flour are 300 g, so one part is 60 g. Sugar is two parts, 120 g, and the total is 300 + 120 = 420 g; dividing 300 by 2 would reverse the ratio.",
+          "Five parts of flour are 300 g, so one part is 60 g. Sugar is two parts, 120 g. The total is 300 + 120 = 420 g. Dividing 300 by 2 would reverse the ratio.",
       },
     },
   ],

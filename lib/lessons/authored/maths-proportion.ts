@@ -98,19 +98,19 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Direct proportion is a constant quotient. The constant is the amount for one unit, and the equation lets that unit rate be used for any input.",
+        "Direct proportion is a constant quotient. The constant is the amount for one unit. The equation lets that unit rate work for any input.",
       notation: "y = kx   ·   k = y/x   ·   C = 2.50m   ·   5 kg → £12.50, so k = 2.50",
       caption:
-        "The quotient is the test and the constant. Five kilograms at £2.50 per kilogram gives £12.50, and eight kilograms gives £20 because every kilogram contributes the same amount.",
+        "The quotient is the test and the constant. Five kilograms at £2.50 a kilogram gives £12.50. Eight kilograms gives £20, because every kilogram adds the same amount.",
     },
     {
       id: "r2",
       kind: "maths.graph",
       body:
-        "A table of a direct proportion has a constant quotient. The graph of the same relationship is a straight line through the origin, so the two representations agree.",
+        "A table of a direct proportion has a constant quotient. The graph of the same relationship is a straight line through the origin. The two representations agree.",
       notation: "x: 2, 4, 6   ·   y: 7, 14, 21   ·   y/x = 3.5 every time   ·   y = 3.5x",
       caption:
-        "The table shows the quotient is 3.5 for every pair, which is the evidence for direct proportion. The graph would rise steadily and pass through the origin; a line with a fixed starting charge would rise but miss the origin.",
+        "The quotient is 3.5 for every pair. That is the evidence for direct proportion. The graph rises steadily and passes through the origin. A line with a fixed starting charge rises but misses the origin.",
       figure: {
         spec: {
           kind: "scatter",
@@ -128,17 +128,17 @@ export const MATHS_PROPORTION: AuthoredLesson = {
           line: { gradient: 3.5, intercept: 0 },
         },
         caption:
-          "The three pairs lie on one straight line through the origin: 2 kg costs £7, 4 kg costs £14 and 6 kg costs £21. Its gradient is 3.5, the same quotient every row of the table gives, and passing through the origin is what makes the relationship proportional.",
+          "The three pairs lie on one straight line through the origin. 2 kg costs £7, 4 kg costs £14 and 6 kg costs £21. Its gradient is 3.5, the same quotient every table row gives. Passing through the origin is what makes it proportional.",
       },
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Inverse proportion is a constant product. The equation divides the constant by the changing quantity, and the product test replaces the quotient test.",
+        "Inverse proportion is a constant product. The equation divides the constant by the changing quantity. The product test replaces the quotient test.",
       notation: "xy = k   ·   y = k/x   ·   6 workers × 8 days = 48 worker-days   ·   4 workers → 48 ÷ 4 = 12 days",
       caption:
-        "Six workers for eight days and four workers for twelve days both give 48 worker-days. The total work is fixed, so multiplying the two quantities is the invariant; the product is not the number of workers or the number of days on its own.",
+        "Six workers for eight days and four workers for twelve days both give 48 worker-days. The total work is fixed, so multiplying the two quantities is the invariant. The product is not the number of workers alone, nor the number of days alone.",
     },
   ],
 
@@ -150,21 +150,21 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       steps: [
         {
           move:
-            "Check that the price is directly proportional to the mass by finding the cost of one kilogram: 12.50 ÷ 5 = £2.50.",
+            "Check that the cost is directly proportional to the mass. Find the cost of one kilogram: 12.50 ÷ 5 = £2.50.",
           why:
-            "A fixed price per kilogram means the quotient cost divided by mass is constant. Dividing by five gives the unit rate, which is the constant of proportionality.",
+            "A fixed price per kilogram means the quotient is constant. Divide cost by mass to get it. Dividing by five gives the unit rate, which is the constant of proportionality.",
         },
         {
           move:
-            "Write the relationship as C = 2.50m, where C is the cost in pounds and m is the mass in kilograms.",
+            "Write the relationship as C = 2.50m. C is the cost in pounds and m is the mass in kilograms.",
           why:
-            "The equation records the constant once and makes it reusable. It is not a new method; it is the unit rate written in a form that works for any mass.",
+            "The equation records the constant once and makes it reusable. It is not a new method. It is the unit rate written for any mass.",
         },
         {
           move:
-            "Substitute m = 8: C = 2.50 × 8 = 20, so eight kilograms cost £20. Check that 20 ÷ 8 = 2.50, the same unit rate.",
+            "Substitute m = 8: C = 2.50 × 8 = 20. Eight kilograms cost £20. Check: 20 ÷ 8 = 2.50, the same unit rate.",
           why:
-            "Substitution applies the constant to the new mass, and the check confirms that the new pair has the same quotient as the original pair. The answer is £20, not £12.50 plus a guessed increment.",
+            "Substitution applies the constant to the new mass. The check shows the new pair has the same quotient as the first pair. The answer is £20, not £12.50 plus a guess.",
         },
       ],
       answer: "£20",
@@ -176,21 +176,21 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       steps: [
         {
           move:
-            "Find the fixed amount of work by multiplying the number of workers by the number of days: 6 × 8 = 48 worker-days.",
+            "Find the fixed amount of work. Multiply the workers by the days: 6 × 8 = 48 worker-days.",
           why:
-            "The job is the same total amount of work, so the product of workers and days is constant. This is the inverse-proportion invariant.",
+            "The job is the same total amount of work. So the product of workers and days is constant. This is the inverse-proportion invariant.",
         },
         {
           move:
-            "Use the equation 4 × d = 48, because four workers must still complete the same 48 worker-days.",
+            "Write 4 × d = 48. Four workers must still do the same 48 worker-days.",
           why:
-            "With fewer workers, each worker's contribution is unchanged and the total work does not change. The product stays 48, so the number of days must rise.",
+            "Fewer workers, but each one works at the same rate. The total work does not change. The product stays 48, so the days must rise.",
         },
         {
           move:
-            "Divide both sides by 4: d = 48 ÷ 4 = 12, so four workers take twelve days. Check that 4 × 12 = 48.",
+            "Divide both sides by 4: d = 48 ÷ 4 = 12. Four workers take twelve days. Check: 4 × 12 = 48.",
           why:
-            "The division isolates the new time, and the check confirms the product is the same as the original pair. The answer is twelve days, not eight plus two.",
+            "The division isolates the new time. The check shows the product matches the first pair. The answer is twelve days, not eight plus two.",
         },
       ],
       answer: "12 days",
@@ -202,21 +202,21 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       steps: [
         {
           move:
-            "Divide each y by its x: 7 ÷ 2 = 3.5, 17.5 ÷ 5 = 3.5, and 28 ÷ 8 = 3.5.",
+            "Divide each y by its x. 7 ÷ 2 = 3.5. 17.5 ÷ 5 = 3.5. 28 ÷ 8 = 3.5.",
           why:
-            "Direct proportion requires the quotient to be the same for every pair. If any quotient differs, the relationship is not direct, even if all the outputs are increasing.",
+            "Direct proportion needs the same quotient for every pair. One different quotient means the link is not direct, even if the outputs rise.",
         },
         {
           move:
-            "The quotient is constant at 3.5, so the relationship is directly proportional and k = 3.5.",
+            "The quotient is always 3.5. So the relationship is directly proportional and k = 3.5.",
           why:
-            "A constant quotient is the definition of direct proportion. The constant is the multiplier that turns each x into its y, not the difference between successive y-values.",
+            "A constant quotient is what direct proportion means. The constant multiplies each x to give its y. It is not the gap between successive y-values.",
         },
         {
           move:
             "Write y = 3.5x. Check with the third pair: 3.5 × 8 = 28, which matches the table.",
           why:
-            "The equation is the relationship that generates every pair. Substituting one of the original inputs and recovering its output is the check that the constant has been applied correctly.",
+            "The equation generates every pair. Put in one of the original inputs and get its output back. That is the check that the constant is applied correctly.",
         },
       ],
       answer: "Yes, y = 3.5x",
@@ -228,21 +228,21 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       id: "m1",
       belief: "Every straight-line relationship is a direct proportion.",
       whyItFails:
-        "A direct proportion must have a constant quotient and pass through the origin. The line y = 3x + 2 is straight, but at x = 1 the quotient is 5 and at x = 2 it is 4, so the quotient is not constant. The plus 2 is a fixed amount that does not scale with x, which is why doubling x does not double y.",
+        "A direct proportion needs a constant quotient and a graph through the origin. The line y = 3x + 2 is straight, but its quotient changes. At x = 1 the quotient is 5. At x = 2 it is 4. The +2 is a fixed amount that does not scale with x. So doubling x does not double y.",
       correction:
-        "Test the quotient, not the shape. Divide y by x for at least two pairs; if the results differ, the relationship is linear but not proportional. The graph must pass through the origin as well.",
+        "Test the quotient, not the shape. Divide y by x for at least two pairs. Different results mean the relationship is linear but not proportional. The graph must also pass through the origin.",
       contrast: {
         wrong: "y = 3x + 2 is proportional because its graph is a straight line",
-        right: "y = 3x is proportional; y = 3x + 2 has a fixed charge, so its quotient changes",
+        right: "y = 3x is proportional. y = 3x + 2 has a fixed charge, so its quotient changes",
       },
     },
     {
       id: "m2",
       belief: "If one quantity goes up while the other goes down, the relationship is inverse proportion.",
       whyItFails:
-        "A decreasing relationship can have any rule. The amount y = 100 − 2x falls as x rises, but its product with x is not constant: at x = 5, xy = 450, and at x = 10, xy = 800. Inverse proportion requires the product to stay the same, because the same total is being shared among a changing number.",
+        "A decreasing relationship can follow any rule. The amount y = 100 − 2x falls as x rises. Its product with x is not constant. At x = 5 the product is 450. At x = 10 it is 800. Inverse proportion needs the product to stay the same. Then the same total is shared among a changing number.",
       correction:
-        "Multiply the pair, not just compare the direction. If xy is constant, the relationship is inverse; if the product changes, the decline is caused by something else.",
+        "Multiply the pair. Do not judge by direction alone. A constant xy means inverse proportion. A changing product means the decline comes from something else.",
       contrast: {
         wrong: "the tank is emptying, so the time and volume are inversely proportional",
         right: "the volume falls, but only a constant product would make the relationship inverse",
@@ -250,11 +250,11 @@ export const MATHS_PROPORTION: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "The constant of proportionality is the amount added each time, so a table with equal steps is proportional.",
+      belief: "The constant of proportionality is the amount added each time. So a table with equal steps is proportional.",
       whyItFails:
-        "Equal steps mean the output changes by the same amount for each unit, which is a constant difference, not a constant quotient. The sequence 3, 6, 9, 12 has equal steps and happens to have a constant quotient of 3, so it is proportional: 3/1 = 6/2 = 9/3 = 12/4 = 3. The sequence 5, 8, 11, 14 also has equal steps, but its quotients are 5, 4, 3.67 and 3.5, so it is not proportional. The equal step alone cannot decide; the quotient test decides.",
+        "Equal steps mean a constant difference, not a constant quotient. Take the sequence 3, 6, 9, 12. Its steps are equal. Its quotient is 3 every time: 3/1 = 6/2 = 9/3 = 12/4 = 3. So it is proportional. Now take 5, 8, 11, 14. Its steps are also equal. But the quotients are 5, 4, 3.67 and 3.5. So it is not proportional. The equal step alone cannot decide. The quotient test decides.",
       correction:
-        "Find k by dividing one output by its input, then test the same quotient on another pair. A constant difference is not the same as a constant ratio.",
+        "Find k by dividing one output by its input. Then test the same quotient on another pair. A constant difference is not a constant ratio.",
       contrast: {
         wrong: "5, 8, 11, 14 has a constant step of 3, so it is proportional",
         right: "5/1, 8/2, 11/3 and 14/4 are not equal, so the relationship is not proportional",
@@ -267,13 +267,13 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       id: "p1",
       prompt: "Four pens cost £6. At the same rate, how much do ten pens cost?",
       hint:
-        "Find the cost of one pen first by dividing £6 by four. Then multiply that unit rate by ten.",
+        "Find the cost of one pen first. Divide £6 by four. Then multiply that unit rate by ten.",
       answer: "£15, because one pen costs £1.50 and 10 × 1.50 = 15",
       feedback: {
         correct:
-          "You found the unit rate and used it for the new number of pens, so the same quotient applies to both pairs.",
+          "You found the unit rate and used it for ten pens. The same quotient applies to both pairs.",
         incorrect:
-          "Four pens cost £6, so one pen costs £1.50. Ten pens cost ten times that, which is £15; adding £6 and £9 without a unit rate would only work by coincidence.",
+          "Four pens cost £6, so one pen costs £1.50. Ten pens cost ten times that, which is £15. Adding £6 and £9 would only work by luck.",
       },
     },
     {
@@ -281,13 +281,13 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       prompt:
         "Five machines take twelve hours to complete a job. How long would six machines take at the same rate?",
       hint:
-        "The total work is constant. Multiply the machines by the hours to find the number of machine-hours, then divide by six.",
+        "The total work is constant. Multiply machines by hours to get machine-hours. Then divide by six.",
       answer: "10 hours, because 5 × 12 = 60 machine-hours and 60 ÷ 6 = 10",
       feedback: {
         correct:
-          "You used the constant product, not a constant difference, so the extra machine shortened the job by the right amount.",
+          "You used the constant product, not a constant difference. So the extra machine shortened the job by the right amount.",
         incorrect:
-          "The fixed work is 5 × 12 = 60 machine-hours. Six machines would take 60 ÷ 6 = 10 hours, not twelve minus one; the product is what stays constant.",
+          "The fixed work is 5 × 12 = 60 machine-hours. Six machines take 60 ÷ 6 = 10 hours, not twelve minus one. The product is what stays constant.",
       },
     },
     {
@@ -295,14 +295,14 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       prompt:
         "y is inversely proportional to x. When x = 5, y = 8. Find y when x = 10.",
       hint:
-        "Inverse proportion has a constant product. Multiply 5 by 8 to find the constant, then divide by the new x.",
+        "Inverse proportion has a constant product. Multiply 5 by 8 to find the constant. Then divide by the new x.",
       answer:
         "4, because 5 × 8 = 40 and 40 ÷ 10 = 4",
       feedback: {
         correct:
-          "You used the constant product and checked that 10 × 4 is also 40, so the inverse relationship is preserved.",
+          "You used the constant product and checked 10 × 4 = 40 as well. The inverse relationship holds.",
         incorrect:
-          "The constant is 5 × 8 = 40. The new value is 40 ÷ 10 = 4, not 8 ÷ 2 by guesswork; doubling x halves y only because the product stays 40.",
+          "The constant is 5 × 8 = 40. The new value is 40 ÷ 10 = 4, not 8 ÷ 2 by guesswork. Doubling x halves y only because the product stays 40.",
       },
     },
   ],

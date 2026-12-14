@@ -111,11 +111,11 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "A 7.5 m by 4 m rectangle can be covered by rows of unit squares. The area counts the squares; the perimeter walks the four sides.",
+        "A 7.5 m by 4 m rectangle holds rows of unit squares. Area counts the squares inside. Perimeter walks around the four sides.",
       notation:
         "A = 7.5 × 4 = 30 m²   ·   P = 2(7.5 + 4) = 2 × 11.5 = 23 m",
       caption:
-        "Thirty square metres of turf cover the inside; twenty-three metres of edging go around the outside. The numbers come from the same rectangle, but one is a surface and the other is a length.",
+        "Thirty square metres of turf fill the inside. Twenty-three metres of edging go around the edge. Both come from one rectangle. One is a surface and one is a length.",
       // THE PICTURE IS THE TWO ANSWERS. A learner who reads "7.5 m by 4 m" as
       // one number has nothing to tell the fence from the turf; drawn, the edge
       // and the inside are different objects and the unit difference is visible.
@@ -134,21 +134,21 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "The triangle is half a parallelogram; the parallelogram is a rectangle with a shifted top; the trapezium uses the average of its two parallel sides.",
+        "A triangle is half a parallelogram. A parallelogram is a rectangle with its top pushed sideways. A trapezium uses the average of its two parallel sides.",
       notation:
         "triangle: ½ × 12 × 9 = 54 cm²   ·   parallelogram: 12 × 9 = 108 cm²   ·   trapezium: ½(6 + 10) × 5 = 40 cm²",
       caption:
-        "The triangle's 54 cm² is half the parallelogram's 108 cm² because two identical triangles make the parallelogram. The trapezium's average width is 8 cm, so its area is 8 × 5 = 40 cm².",
+        "The triangle's 54 cm² is half the parallelogram's 108 cm². Two identical triangles make that parallelogram. The trapezium's average width is 8 cm. Its area is 8 × 5 = 40 cm².",
     },
     {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "An L-shape is a 10 m by 6 m rectangle with a 3 m by 2 m corner removed. The area subtracts the corner; the perimeter follows the new outside edge.",
+        "An L-shape is a 10 m by 6 m rectangle. A 3 m by 2 m corner is cut out. Area subtracts the corner. Perimeter follows the new outside edge.",
       notation:
         "A = 10 × 6 − 3 × 2 = 60 − 6 = 54 m²   ·   P = 2(10 + 6) = 32 m",
       caption:
-        "The notch removes 6 m² from the surface, but it does not add to the distance around the outside: the two cut edges replace the two outer edges they came from, so the perimeter stays 32 m.",
+        "The cut removes 6 m² from the inside. It does not add to the distance around the outside. Two cut edges replace the two outer edges they came from. The perimeter stays 32 m.",
     },
   ],
 
@@ -159,19 +159,19 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
         "A lawn is 7.5 m long and 4 m wide. Find its area and its perimeter, with units.",
       steps: [
         {
-          move: "Choose the formula for each quantity: area is length × width; perimeter is 2(length + width).",
+          move: "Choose a formula for each quantity. Area is length × width. Perimeter is 2(length + width).",
           why:
-            "The two questions ask for different measurements. Writing the formula first prevents the common slip of calculating one and labelling it as the other.",
+            "The two questions ask for different measurements. Write the formula first. Then you cannot label one answer as the other.",
         },
         {
-          move: "Calculate the area: 7.5 × 4 = 30, so the area is 30 m².",
+          move: "Work out the area: 7.5 × 4 = 30, so the area is 30 m².",
           why:
-            "Multiplication counts the square metres inside the rectangle. The unit is squared because the answer is a surface, not a length.",
+            "Multiplication counts the square metres inside the rectangle. The unit is squared because the answer is a surface.",
         },
         {
-          move: "Calculate the perimeter: 7.5 + 4 = 11.5, and 2 × 11.5 = 23, so the perimeter is 23 m.",
+          move: "Work out the perimeter. 7.5 + 4 = 11.5. Then 2 × 11.5 = 23, so the perimeter is 23 m.",
           why:
-            "The perimeter is the distance around the four sides, so the two different side lengths are added and then doubled. The unit stays in metres because it is a length.",
+            "The perimeter is the distance around the four sides. Add the two different lengths, then double. The unit stays in metres, because it is a length.",
         },
       ],
       answer: "area = 30 m²; perimeter = 23 m",
@@ -182,19 +182,19 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
         "A triangle has base 12 cm and perpendicular height 9 cm. A parallelogram has the same base and height. A trapezium has parallel sides 6 cm and 10 cm and height 5 cm. Find all three areas.",
       steps: [
         {
-          move: "Triangle: A = ½ × base × height = ½ × 12 × 9 = 54 cm².",
+          move: "Triangle: A = ½ × base × height. So ½ × 12 × 9 = 54 cm².",
           why:
-            "Two identical triangles make a parallelogram with the same base and height, so the triangle is half of 12 × 9. Omitting the ½ doubles the area.",
+            "Two identical triangles make a parallelogram with the same base and height. So the triangle is half of 12 × 9. Leave out the ½ and the area doubles.",
         },
         {
           move: "Parallelogram: A = base × height = 12 × 9 = 108 cm².",
           why:
-            "The parallelogram is the rectangle with the same base and perpendicular height; its area is exactly twice the triangle's. The slant side is not the height.",
+            "The parallelogram is a rectangle with the same base and height. Its area is twice the triangle's. The slant side is not the height.",
         },
         {
-          move: "Trapezium: average the parallel sides, then multiply by height: ½(6 + 10) × 5 = 8 × 5 = 40 cm².",
+          move: "Trapezium: average the parallel sides, then multiply by height. So ½(6 + 10) × 5 = 8 × 5 = 40 cm².",
           why:
-            "The average width is 8 cm, so the trapezium has the same area as a rectangle 8 cm wide and 5 cm high. This is why the formula uses the sum of the parallel sides, not either one alone.",
+            "The average width is 8 cm. So the trapezium matches a rectangle 8 cm wide and 5 cm high. That is why the formula adds both parallel sides.",
         },
       ],
       answer: "triangle = 54 cm²; parallelogram = 108 cm²; trapezium = 40 cm²",
@@ -207,17 +207,17 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
         {
           move: "Find the whole rectangle's area: 10 × 6 = 60 m².",
           why:
-            "The completed rectangle is the starting region. Subtracting the store is easier than splitting the L-shape into two rectangles, provided the store really touches the corner.",
+            "The full rectangle is the starting region. Subtracting the store is easier than splitting the L-shape. This works only when the store touches the corner.",
         },
         {
-          move: "Subtract the store's area: 3 × 2 = 6 m², so the yard is 60 − 6 = 54 m².",
+          move: "Subtract the store's area. 3 × 2 = 6 m². So the yard is 60 − 6 = 54 m².",
           why:
-            "The store occupies part of the rectangle and is not yard, so its area must be removed. The subtraction is an area calculation, not a perimeter calculation.",
+            "The store takes part of the rectangle. That part is not yard, so remove its area. This is an area step, not a perimeter step.",
         },
         {
           move: "Find the perimeter from the outer dimensions: 2(10 + 6) = 32 m.",
           why:
-            "Removing a corner replaces the two outer edges with two inward edges of the same lengths, so the distance around the boundary is unchanged. Adding the notch's edges on top would count them twice.",
+            "A corner cut replaces two outer edges with two inward edges. The lengths match, so the distance around does not change. Do not add the notch's edges twice.",
         },
       ],
       answer: "remaining area = 54 m²; perimeter = 32 m",
@@ -230,9 +230,9 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       belief:
         "To find the area, add the side lengths. A 6 cm by 4 cm rectangle has area 20 cm.",
       whyItFails:
-        "Adding the sides gives the perimeter, 20 cm, which is a distance around the edge. The area is the surface inside: six columns of four unit squares, or 24 cm². The wrong answer has the wrong quantity and the wrong unit, so it cannot be repaired by adding a squared symbol afterwards.",
+        "Adding the sides gives the perimeter, 20 cm. That is a distance around the edge. The area is the surface inside: six columns of four squares, or 24 cm². So the wrong answer has the wrong quantity and the wrong unit. A squared symbol added afterwards cannot repair it.",
       correction:
-        "Ask what is being measured. For a boundary, add the sides and keep the length unit. For a surface, multiply two perpendicular lengths and write the square unit. Check with a small grid: a 6 by 4 rectangle contains 24 unit squares, not 20.",
+        "Ask what is being measured. For a boundary, add the sides and keep the length unit. For a surface, multiply two perpendicular lengths and write the square unit. Check with a small grid. A 6 by 4 rectangle holds 24 unit squares, not 20.",
       contrast: {
         wrong: "the area is 6 + 4 + 6 + 4 = 20 cm",
         right: "the area is 6 × 4 = 24 cm²; the perimeter is 20 cm",
@@ -241,11 +241,11 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
     {
       id: "m2",
       belief:
-        "Since 1 m = 100 cm, 1 m² = 100 cm²; converting a square unit means multiplying by the same factor once.",
+        "Since 1 m = 100 cm, 1 m² = 100 cm². Converting a square unit means multiplying by the factor once.",
       whyItFails:
-        "A square metre is a square 100 cm by 100 cm, so its area is 100 × 100 = 10,000 cm². The length factor is applied in both directions, which is why the area factor is the square of the length factor. Multiplying by 100 once leaves a square only 1 cm wide and 100 cm long, not a square metre.",
+        "A square metre is a square 100 cm by 100 cm. Its area is 100 × 100 = 10,000 cm². The length factor applies in both directions. So the area factor is the square of the length factor. Multiplying by 100 once leaves a strip 1 cm wide and 100 cm long.",
       correction:
-        "Convert the lengths first, then multiply, or square the length factor deliberately. One metre is 100 centimetres; one square metre is 100² = 10,000 square centimetres. For a 2 m by 50 cm rectangle, use 2 × 0.5 = 1 m² or 200 × 50 = 10,000 cm²; both agree.",
+        "Convert the lengths first, then multiply. Or square the length factor on purpose. One metre is 100 centimetres. One square metre is 100² = 10,000 square centimetres. A 2 m by 50 cm rectangle gives 2 × 0.5 = 1 m². In centimetres it gives 200 × 50 = 10,000 cm². Both agree.",
       contrast: {
         wrong: "1 m² = 100 cm²",
         right: "1 m² = 100 cm × 100 cm = 10,000 cm²",
@@ -254,11 +254,11 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
     {
       id: "m3",
       belief:
-        "A triangle's area is base × height, so a triangle with base 12 cm and height 9 cm has area 108 cm².",
+        "A triangle's area is base × height. So a triangle with base 12 cm and height 9 cm has area 108 cm².",
       whyItFails:
-        "Base × height gives the area of the parallelogram formed by two copies of the triangle. One triangle is half of that parallelogram, so 108 cm² counts the triangle twice. The missing ½ is not a decoration; it is the relationship between the triangle and the rectangle.",
+        "Base × height gives the area of the parallelogram made from two copies. One triangle is half of that parallelogram. So 108 cm² counts the triangle twice. The missing ½ is not decoration. It is the link between the triangle and the rectangle.",
       correction:
-        "Draw the parallelogram made from two identical triangles, then halve it. Write A = ½bh, substitute ½ × 12 × 9, and keep the square unit: 54 cm². If the answer is exactly twice a plausible triangle area, check whether the ½ was omitted.",
+        "Draw the parallelogram made from two identical triangles, then halve it. Write A = ½bh and substitute ½ × 12 × 9. Keep the square unit: 54 cm². If the answer is exactly twice a sensible triangle area, check for the missing ½.",
       contrast: {
         wrong: "area = 12 × 9 = 108 cm²",
         right: "area = ½ × 12 × 9 = 54 cm²",
@@ -271,14 +271,14 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       id: "p1",
       prompt: "A rectangle is 9 cm long and 4 cm wide. Find its area and perimeter.",
       hint:
-        "Area multiplies the two perpendicular lengths; perimeter adds one length and one width, then doubles.",
+        "Area multiplies the two perpendicular lengths. Perimeter adds one length and one width, then doubles.",
       answer:
         "Area = 9 × 4 = 36 cm². Perimeter = 2(9 + 4) = 2 × 13 = 26 cm. Check: 9 + 4 + 9 + 4 = 26.",
       feedback: {
         correct:
-          "You kept the surface and the boundary separate and gave each the correct unit.",
+          "You kept the surface and the boundary apart. Each answer has the right unit.",
         incorrect:
-          "Do not give 26 cm² or 36 cm. The area is 36 cm²; the perimeter is 26 cm. The unit tells you which quantity you calculated.",
+          "Do not give 26 cm² or 36 cm. The area is 36 cm² and the perimeter is 26 cm. The unit shows which quantity you worked out.",
       },
     },
     {
@@ -286,29 +286,29 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       prompt:
         "A triangle has base 14 m and perpendicular height 6 m. Find its area and explain the half.",
       hint:
-        "Two identical triangles make a parallelogram with the same base and height. The triangle is half of that parallelogram.",
+        "Two identical triangles make a parallelogram. It has the same base and height. The triangle is half of that parallelogram.",
       answer:
-        "Area = ½ × 14 × 6 = 42 m². The half is there because two copies of the triangle make a parallelogram of area 14 × 6 = 84 m², and one triangle is half of it.",
+        "Area = ½ × 14 × 6 = 42 m². The half is there because two copies make a parallelogram. Its area is 14 × 6 = 84 m². One triangle is half of it.",
       feedback: {
         correct:
-          "You used the perpendicular height and explained the ½ through the parallelogram, not just as a formula.",
+          "You used the perpendicular height. You explained the ½ through the parallelogram, not just as a formula.",
         incorrect:
-          "The area is 42 m², not 84 m². Base × height gives the parallelogram made from two triangles; one triangle is half of that.",
+          "The area is 42 m², not 84 m². Base × height gives the parallelogram made from two triangles. One triangle is half of that.",
       },
     },
     {
       id: "p3",
       prompt:
-        "An L-shape is made by removing a 2 m by 3 m rectangle from a corner of an 8 m by 5 m rectangle. Find its area and perimeter.",
+        "An L-shape is an 8 m by 5 m rectangle. A 2 m by 3 m corner is cut out. Find its area and perimeter.",
       hint:
         "Subtract the removed area. For the perimeter, compare the cut edges with the outer edges they replace.",
       answer:
-        "Area = 8 × 5 − 2 × 3 = 40 − 6 = 34 m². Perimeter = 2(8 + 5) = 26 m, because removing a corner replaces two outer edges with two inward edges of the same total length.",
+        "Area = 8 × 5 − 2 × 3. That is 40 − 6 = 34 m². Perimeter = 2(8 + 5) = 26 m. Removing a corner swaps two outer edges for two inward edges. The total length is the same.",
       feedback: {
         correct:
-          "You subtracted the corner for area but did not add its edges again for perimeter.",
+          "You subtracted the corner for area. You did not add its edges again for perimeter.",
         incorrect:
-          "The area is 34 m², not 40 m². The perimeter is 26 m, not 26 + 10 m: the cut edges replace outer edges rather than adding a second boundary.",
+          "The area is 34 m², not 40 m². The perimeter is 26 m, not 26 + 10 m. The cut edges replace outer edges. They do not add a second boundary.",
       },
     },
   ],
