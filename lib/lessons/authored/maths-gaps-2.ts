@@ -359,30 +359,30 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
   },
   introduction: {
     hook:
-      "A town of 1,200 people grows by 5% each year. After one year it has 1,260; after two, the 5% applies to the larger total, not the original 1,200. The increase itself grows. That is why a graph of the population bends upward rather than following a straight line, and why “5% for ten years” is not the same as “50% in total”.",
+      "A town of 1,200 people grows by 5% a year. After one year it holds 1,260. The next 5% comes from the larger total. So the yearly rise itself grows. That is why the graph bends upward. It is also why 5% for ten years is not 50% in total.",
     why:
-      "Simple interest and compound growth are often conflated because both start with a percentage. The difference is the base: simple change always uses the original amount, while exponential change uses the current amount. A multiplier and a power express that recursion in one expression. This lesson uses compound interest, population and half-life so the same structure is seen in growth and decay.",
+      "Simple interest and compound growth both start with a percentage. The base is what differs. Simple change uses the original amount every time. Exponential change uses the current amount. A multiplier and a power write that rule in one short expression. The examples here cover interest, population and half-life, so growth and decay share one structure.",
   },
   explanation: [
     {
       heading: "A percentage change is a multiplier",
       paragraphs: [
-        "Increasing by 5% gives 105% of the old amount, so the multiplier is 1.05. Decreasing by 12% gives 88%, so the multiplier is 0.88. For several periods, multiply repeatedly: after n periods the amount is the starting amount times the multiplier to the power n. The power is not a shorthand for adding percentages; it counts how many times the current amount is multiplied.",
-        "The multiplier must match the period. A 5% annual rate applied monthly is not 5% each month. Either convert the rate to the period or convert the time to years. Mixing an annual multiplier with a monthly count is one of the most common errors in finance and science problems.",
+        "Increasing by 5% leaves 105% of the old amount, so the multiplier is 1.05. Decreasing by 12% leaves 88%, so the multiplier is 0.88. For several periods, multiply again and again. After n periods the amount is the start times the multiplier to the power n. The power counts how many times the current amount is multiplied. It is not a way to add percentages.",
+        "The multiplier must match the period. A 5% yearly rate is not 5% each month. Either change the rate to the period, or change the time to years. A yearly multiplier with a monthly count is a common error. It appears in finance and in science problems. A quick way to avoid it: write the unit beside the multiplier. Then check that unit against the exponent.",
       ],
     },
     {
       heading: "Compound growth uses the new total each time",
       paragraphs: [
-        "After one year, £500 at 4% becomes £520. The second year's interest is 4% of £520, not 4% of £500. The expression 500 × 1.04² gives 540.80, and 500 × 1.04³ gives 562.43. The extra compared with simple interest is the interest earned on earlier interest.",
-        "The same recursion describes population growth, a spreading infection in its early phase and a savings account. The model assumes the rate stays constant and the quantity is unrestricted. Real populations meet limits, and real interest rates change; the exponential expression is a model with assumptions, not a law. Naming those assumptions is part of using the formula responsibly, because a curve that fits the first few years can fail badly once a limiting factor appears.",
+        "After one year, £500 at 4% becomes £520. The second year's interest is 4% of £520, and not of £500. So 500 × 1.04² gives £540.80. And 500 × 1.04³ gives £562.43. The extra amount is interest earned on earlier interest.",
+        "The same rule describes a population, a spreading infection and a savings account. The model assumes a constant rate and no limit. Real populations meet limits, and real rates change. So the expression is a model with assumptions, and not a law. Name those assumptions, because a curve that fits three years can fail later. A prediction from the model is only as good as the rate it is given.",
       ],
     },
     {
       heading: "Decay is a multiplier below one",
       paragraphs: [
-        "A 12% annual decrease is ×0.88 per year. After three years the amount is the start × 0.88³. Half-life is the special case where the multiplier is 1/2 for each fixed time interval: after h years, the remaining fraction is (1/2) raised to t/h. After three half-lives, one eighth remains, not one half minus three halves.",
-        "Doubling time is the growth counterpart. If a quantity doubles every d years, after t years the multiplier is 2 raised to t/d. The phrase “doubles every 10 years” contains the same structure as “halves every 10 years”; only the base differs. Recognising that structure lets one formula handle both, and comparing a result with a simple-interest estimate gives a quick check that compounding has not been forgotten.",
+        "A 12% yearly decrease is ×0.88 each year. After three years the amount is the start × 0.88³. Half-life is the case where the multiplier is 1/2 for each fixed interval. After h years the remaining fraction is (1/2) to the power t/h. After three half-lives, one eighth remains. It is not one half minus three halves.",
+        "Doubling time is the growth partner. If a quantity doubles every d years, the multiplier is 2 to the power t/d. Here t is the time you wait. 'Doubles every 10 years' has the same shape as 'halves every 10 years'. Only the base differs. One formula then covers both. A quick check against simple interest shows that compounding was not forgotten. A check against the graph shows that the period count is right. A learner who reads that structure can answer either case with one line of working.",
       ],
     },
   ],
@@ -391,28 +391,28 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Repeated proportional change is a starting amount times a multiplier raised to the number of periods.",
+        "Repeated proportional change is a starting amount times a multiplier to a power. The power counts the periods. Each period multiplies the last result, so the count is the exponent.",
       notation: "A = P(1 + r)ⁿ for growth; A = P(1 − r)ⁿ for decay",
       caption:
-        "For P = 500, r = 0.04 and n = 3, the amount is 500 × 1.04³ = £562.43. The exponent counts periods, not the percentage.",
+        "For P = 500, r = 0.04 and n = 3, the amount is 500 × 1.04³ = £562.43. The exponent counts the periods, and not the size of the percentage. A longer time and a bigger rate change the answer in different ways.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Half-life uses a multiplier of one half for each interval of h. The exponent is the number of intervals, t divided by h.",
+        "Half-life uses a multiplier of one half for each interval of h. The exponent is the number of intervals, which is t divided by h.",
       notation: "A = A₀ × (1/2)^(t/h)",
       caption:
-        "For a 20 g sample with a 5-year half-life, after 15 years the exponent is 3, so 20 × (1/2)³ = 2.5 g remains.",
+        "For a 20 g sample with a 5-year half-life, 15 years holds three intervals. The exponent is 3, so 20 × (1/2)³ = 2.5 g remains after that time. Each further half-life halves what is left again.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Exponential growth curves upward because the increase is proportional to the current amount. Exponential decay approaches zero without reaching it in the model.",
+        "Exponential growth curves upward, because the increase is proportional to the current amount. Decay approaches zero, and the model never reaches it.",
       notation: "y = 1200 × 1.05ˣ versus y = 1200 + 60x",
       caption:
-        "After 10 years the exponential model gives about 1,955, while the linear model gives 1,800. The gap widens because the exponential increase itself grows.",
+        "After 10 years the exponential model gives about 1,955, while the linear model gives 1,800. The gap widens, because the exponential increase itself grows with the amount each period.",
     },
   ],
   workedExamples: [
@@ -422,19 +422,19 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
         "£500 is invested at 4% compound interest per year. Find the amount after three years, to the nearest penny.",
       steps: [
         {
-          move: "Write the annual multiplier as 1.04, because a 4% increase leaves 104% of the amount.",
+          move: "Write the annual multiplier as 1.04. A 4% increase leaves 104% of the amount.",
           why:
-            "The multiplier applies to the current balance. Adding 4% of the original each year would be simple interest, not compound interest.",
+            "The multiplier applies to the current balance. Adding 4% of the original each year gives simple interest, and not compound interest.",
         },
         {
           move: "Raise the multiplier to the third power for three years: 1.04³.",
           why:
-            "Each year multiplies the previous balance, so the same factor is applied three times.",
+            "Each year multiplies the previous balance. The same factor is applied three times.",
         },
         {
           move: "Multiply: 500 × 1.04³ = 562.432, which rounds to £562.43.",
           why:
-            "The result is larger than 500 + 3 × 20 = 560 because interest is earned on earlier interest. The units are pounds.",
+            "The result is above 500 + 3 × 20 = 560, because interest is earned on interest. The units are pounds.",
         },
       ],
       answer: "£562.43 after three years.",
@@ -447,17 +447,17 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
         {
           move: "Find the number of half-lives: 15 ÷ 5 = 3.",
           why:
-            "The exponent counts intervals of one half-life, not years. Three intervals means the sample is halved three times.",
+            "The exponent counts half-life intervals, and not years. Three intervals halve the sample three times.",
         },
         {
           move: "Apply the multiplier: 80 × (1/2)³.",
           why:
-            "Each half-life multiplies the remaining mass by one half. The process is repeated, not subtracted.",
+            "Each half-life multiplies the mass left by one half. The process repeats, and nothing is subtracted.",
         },
         {
           move: "Compute 80 × 1/8 = 10, so 10 g remains.",
           why:
-            "The result is one eighth of the original, not 80 − 3 × 40. The units are grams.",
+            "The result is one eighth of the start, and not 80 − 3 × 40. The units are grams.",
         },
       ],
       answer: "10 g remains after 15 years.",
@@ -468,9 +468,9 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       id: "m1",
       belief: "A 5% increase for 10 years is a 50% increase in total.",
       whyItFails:
-        "Each year's 5% is taken from a larger balance, so the increases themselves grow. The correct multiplier is 1.05¹⁰ ≈ 1.6289, a 62.89% increase, not 50%. Adding percentages ignores the compounding base.",
+        "Each year's 5% comes from a larger balance, so the increases grow too. The true multiplier is 1.05¹⁰ ≈ 1.6289, which is a 62.89% rise. Adding the percentages ignores the base.",
       correction:
-        "Convert the rate to a multiplier and raise it to the number of periods. Compare with the simple-interest result to see the extra from compounding.",
+        "Change the rate to a multiplier and raise it to the number of periods. Compare it with the simple-interest result to see the extra.",
       contrast: {
         wrong: "5% × 10 = 50% total",
         right: "1.05¹⁰ − 1 ≈ 62.89% total",
@@ -480,9 +480,9 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       id: "m2",
       belief: "After three half-lives, none of the sample remains.",
       whyItFails:
-        "Each half-life removes half of what is left, not a fixed amount. After one half-life 1/2 remains, after two 1/4, after three 1/8. The model approaches zero but never reaches it in a finite number of half-lives.",
+        "Each half-life removes half of what is left, and not a fixed amount. After one half-life 1/2 remains. After two, 1/4. After three, 1/8. The model nears zero without reaching it.",
       correction:
-        "Multiply by 1/2 once per half-life. The remaining fraction after n half-lives is (1/2)ⁿ, which is small but positive.",
+        "Multiply by 1/2 once per half-life. After n half-lives the remaining fraction is (1/2)ⁿ, which is small and still positive.",
       contrast: {
         wrong: "Three half-lives remove everything.",
         right: "Three half-lives leave one eighth of the original mass.",
@@ -496,31 +496,31 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       hint: "The new amount is 100% − 12% of the old amount.",
       answer: "0.88, because 88% of the old amount remains.",
       feedback: {
-        correct: "You subtracted the percentage from 100% before converting to a decimal.",
+        correct: "You took the percentage off 100% before converting to a decimal.",
         incorrect:
-          "A 12% decrease leaves 88%, so the multiplier is 0.88, not 0.12 or 1.12.",
+          "A 12% decrease leaves 88%, so the multiplier is 0.88. It is not 0.12 or 1.12.",
       },
     },
     {
       id: "p2",
       prompt: "A population of 1,200 grows by 5% per year. What is the multiplier after 10 years?",
-      hint: "Use 1.05 raised to 10, not 1.05 × 10.",
+      hint: "Use 1.05 raised to 10, and not 1.05 × 10.",
       answer: "1.05¹⁰ ≈ 1.6289. The multiplier is about 1.6289; multiplying by 1,200 gives the population.",
       feedback: {
         correct: "You raised the multiplier to the number of years.",
         incorrect:
-          "The exponent counts years: 1.05¹⁰, not 1.05 × 10. The result is about 1.6289 times the starting population.",
+          "The exponent counts years, so it is 1.05¹⁰. The result is about 1.6289 times the start.",
       },
     },
     {
       id: "p3",
       prompt: "A 40 g sample loses half its mass every 8 years. How much remains after 24 years?",
-      hint: "24 years is three half-lives.",
+      hint: "24 years holds three half-lives of 8 years.",
       answer: "40 × (1/2)³ = 5 g.",
       feedback: {
-        correct: "You counted three half-lives and applied the halving multiplier three times.",
+        correct: "You counted three half-lives and halved the mass three times.",
         incorrect:
-          "24 ÷ 8 = 3 half-lives. The remaining mass is 40 × 1/8 = 5 g, not 40 − 3 × 20.",
+          "24 ÷ 8 = 3 half-lives. The mass is 40 × 1/8 = 5 g, and not 40 − 3 × 20.",
       },
     },
   ],
@@ -670,30 +670,30 @@ export const MATHS_LOGS = defineGapLesson({
   },
   introduction: {
     hook:
-              "A population doubles every 10 years. How long until it is 20 times its starting size? The equation is 2 to the power t/10 equals 20, and the unknown is in the exponent. Trial and improvement can narrow it, but a logarithm answers it directly: the log tells you what exponent produces a given number. It is the inverse question to “raise this base to a power”.",
+              "A population doubles every 10 years. How long until it is 20 times the start? The equation is 2 to the power t/10 equals 20. The unknown sits in the exponent. Trial and improvement can narrow it. A logarithm answers it at once. The log tells you which exponent produces a number. It is the inverse question to raising a base to a power.",
     why:
-      "Logarithms are often introduced as button presses with no meaning. The meaning is an exponent. Once that is clear, the laws follow from the laws of indices: multiplying powers adds exponents, so adding logs multiplies arguments. This lesson starts with exact powers, moves to the change of base needed for an arbitrary base, and keeps the domain restriction visible because a logarithm of zero or a negative number has no real value.",
+      "Logs are often taught as button presses with no meaning. The meaning is an exponent. Once that is clear, the laws come from the index laws. Multiplying powers adds exponents, so adding logs multiplies the arguments. This lesson starts with exact powers. It moves to a change of base for an odd base. It keeps the domain visible, because a log of zero has no real value.",
   },
   explanation: [
     {
       heading: "A logarithm is an exponent",
       paragraphs: [
-        "log₂ 32 asks “what power of 2 gives 32?”. Since 2⁵ = 32, the answer is 5. The base is written small; the argument is the result. log₁₀ 1000 = 3 because 10³ = 1000. A logarithm is not a different kind of number; it is the exponent in a known base.",
-        "The definition immediately gives two identities: logₐ 1 = 0 because a⁰ = 1, and logₐ a = 1 because a¹ = a. It also restricts the argument to positive values, because a positive base raised to any real power is positive. Trying to take the log of zero or a negative number is not a hard calculation; it is outside the real domain.",
+        "log₂ 32 asks which power of 2 gives 32. Since 2⁵ = 32, the answer is 5. The base is written small, and the argument is the result. Also log₁₀ 1000 = 3, because 10³ = 1000. A logarithm is not a new kind of number. It is the exponent in a known base. So the answer is the power, and not the argument.",
+        "The definition gives two identities at once. logₐ 1 = 0, because a⁰ = 1. And logₐ a = 1, because a¹ = a. It also keeps the argument positive. A positive base raised to any real power stays positive. So the log of zero is outside the real domain, and not a hard sum. A calculator error reports that domain, and not a fault in the machine.",
       ],
     },
     {
       heading: "The laws come from adding exponents",
       paragraphs: [
-        "When you multiply powers of the same base, you add the exponents: a to the power m times a to the power n equals a to the power m + n. Taking logs reverses that, so log(ab) = log a + log b. Division subtracts exponents, so log(a/b) = log a − log b. A power moves the exponent to the front: log(aⁿ) = n log a. These are not three unrelated rules; they are the index laws read backwards.",
-        "The laws require the same base and positive arguments. log 4 + log 9 = log 36, but log 4 + log₃ 9 is not a single logarithm without changing a base. Combining terms with different bases is a common error because the notation looks similar.",
+        "Multiplying powers of one base adds the exponents. Multiply two powers of one base, and the exponents add. So a to the m times a to the n adds m and n. The exponents add, and the base stays the same. Taking logs reverses that, so log(ab) = log a + log b. Division subtracts, so log(a/b) = log a − log b. A power moves to the front, so log(aⁿ) = n log a. These are the index laws, read backwards. That is why they hold for every valid base.",
+        "The laws need the same base and positive arguments. log 4 + log 9 = log 36. But log 4 + log₃ 9 needs a change of base first. Mixing bases is a common error, because the notation looks the same. The answer also looks plausible when the bases were never checked. So read the base of every term before combining them.",
       ],
     },
     {
       heading: "Taking logs turns an exponent into a factor",
       paragraphs: [
-        "To solve 3ˣ = 20, take logarithms of both sides: log(3ˣ) = log 20, so x log 3 = log 20. The unknown is no longer an exponent; it is multiplied by a known number, so divide. The result x = log 20 / log 3 ≈ 2.727 is the same whichever base you use, as long as both sides use the same one.",
-        "The change-of-base formula logₐ b = log b / log a is that same division. It lets a calculator with only base-10 or natural logs evaluate any base. The answer should be checked by substitution: 3 to the power 2.727 is about 20, and the exponent lies between 2 (9) and 3 (27), as it must. A logarithm therefore answers a question about time or growth as naturally as it answers a question about exponents.",
+        "To solve 3ˣ = 20, take logs of both sides. So log(3ˣ) = log 20. The power law then gives x log 3 = log 20. The unknown is now a factor, and not an exponent. Divide, and x = log 20 / log 3 ≈ 2.727. The base must be the same on both sides. Write the base beside each log before you divide.",
+        "The change-of-base formula is that same division. logₐ b = log b / log a lets any calculator handle any base. Check by substitution. 3 to the power 2.727 is about 20. And 2.727 lies between 2, where 3² = 9, and 3, where 3³ = 27. So a log answers a question about growth as well as one about exponents. The same steps solve for a time or a half-life. That substitution check is also how a wrong base shows itself.",
       ],
     },
   ],
@@ -705,7 +705,7 @@ export const MATHS_LOGS = defineGapLesson({
         "The definition links a logarithm to the exponent in a power. The base stays the same on both sides.",
       notation: "logₐ b = c  ⇔  aᶜ = b, for a > 0, a ≠ 1, b > 0",
       caption:
-        "log₂ 32 = 5 because 2⁵ = 32. The logarithm answers “what exponent?”, not “what root?”.",
+        "log₂ 32 = 5 because 2⁵ = 32. The logarithm answers which exponent produces the number, and never which root it holds. Read the base from below the log, and read the argument as the result.",
     },
     {
       id: "r2",
@@ -714,16 +714,16 @@ export const MATHS_LOGS = defineGapLesson({
         "The product law is the index law for adding exponents, read in reverse. The arguments multiply while the logs add.",
       notation: "logₐ(xy) = logₐ x + logₐ y",
       caption:
-        "For x = 4 and y = 8 with base 2, log₂ 4 + log₂ 8 = 2 + 3 = 5, and log₂ 32 = 5. The two sides agree.",
+        "For x = 4 and y = 8 with base 2, log₂ 4 + log₂ 8 = 2 + 3 = 5, and log₂ 32 is also 5. The two sides agree, because 4 × 8 = 32, so the product law holds for any positive pair.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The graph of y = log x is the reflection of y = 10ˣ in the line y = x. It grows without bound but ever more slowly and is undefined at x = 0.",
+        "The graph of y = log x mirrors y = 10ˣ across the line y = x. It grows without bound, and ever more slowly. It is undefined at x = 0.",
       notation: "y = log₁₀ x; domain x > 0; y = 0 at x = 1",
       caption:
-        "The curve crosses the x-axis at 1 and never touches the y-axis. The vertical asymptote at x = 0 is the domain restriction made visible.",
+        "The curve crosses the x-axis at 1 and never touches the y-axis. The vertical asymptote at x = 0 shows the domain restriction. Only positive arguments have a logarithm, so the curve never reaches zero.",
     },
   ],
   workedExamples: [
@@ -732,9 +732,9 @@ export const MATHS_LOGS = defineGapLesson({
       prompt: "Evaluate log₂ 32 without a calculator.",
       steps: [
         {
-          move: "Ask what power of 2 gives 32: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32.",
+          move: "Ask which power of 2 gives 32: 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32.",
           why:
-            "The logarithm is the exponent, so the task is to express 32 as a power of the given base.",
+            "The logarithm is the exponent. So the task is to write 32 as a power of the given base.",
         },
         {
           move: "The exponent is 5, so log₂ 32 = 5.",
@@ -751,17 +751,17 @@ export const MATHS_LOGS = defineGapLesson({
         {
           move: "Take logarithms of both sides: log(3ˣ) = log 20.",
           why:
-            "Applying the same increasing function to both sides preserves the equality. The logarithm is the inverse that can bring the exponent down.",
+            "The same increasing function applies to both sides, so equality holds. The log is the inverse that brings the exponent down.",
         },
         {
           move: "Use the power law: x log 3 = log 20.",
           why:
-            "The exponent moves to the front as a multiplier. The unknown is now outside the exponent.",
+            "The exponent moves to the front as a multiplier. The unknown is now outside the exponent, and easy to isolate.",
         },
         {
           move: "Divide: x = log 20 / log 3 ≈ 2.727.",
           why:
-            "The result lies between 2 and 3 because 3² = 9 and 3³ = 27. Substituting back gives approximately 20.",
+            "The answer lies between 2 and 3, because 3² = 9 and 3³ = 27. Substitution gives about 20.",
         },
       ],
       answer: "x = log 20 / log 3 ≈ 2.727.",
@@ -772,9 +772,9 @@ export const MATHS_LOGS = defineGapLesson({
       id: "m1",
       belief: "log(a + b) = log a + log b.",
       whyItFails:
-        "The product law applies to multiplication, not addition. Taking a = 10 and b = 90, log(100) = 2, while log 10 + log 90 ≈ 2.954. The two sides differ, so the proposed law is false. There is no simple log law for a sum.",
+        "The product law works for multiplication, and not for addition. Take a = 10 and b = 90. Then log 100 = 2, while log 10 + log 90 ≈ 2.954. The two sides differ, so the law is false. No simple law splits a sum.",
       correction:
-        "Use log(ab) = log a + log b for a product. For a sum, simplify the sum first or leave it as a single logarithm; do not split it.",
+        "Use log(ab) = log a + log b for a product. For a sum, simplify the sum first or leave it whole. Do not split it.",
       contrast: {
         wrong: "log(10 + 90) = log 10 + log 90",
         right: "log(10 × 90) = log 10 + log 90",
@@ -784,9 +784,9 @@ export const MATHS_LOGS = defineGapLesson({
       id: "m2",
       belief: "You can take the logarithm of any number, including zero and negatives.",
       whyItFails:
-        "A positive base raised to any real power is always positive, so no real exponent produces zero or a negative result. The real logarithm is defined only for positive arguments. A calculator error is reporting the domain, not a temporary glitch.",
+        "A positive base raised to any real power stays positive. So no real exponent gives zero or a negative result. The real log needs a positive argument. A calculator error reports the domain, and not a glitch.",
       correction:
-        "State the domain x > 0 before solving. If an equation leads to a log of a non-positive value, that branch has no real solution.",
+        "State x > 0 before solving. An equation can give a log of zero or of a negative value. That branch then has no real solution.",
       contrast: {
         wrong: "log(−5) is just a negative logarithm.",
         right: "log(−5) has no real value; the domain is positive arguments only.",
@@ -797,10 +797,10 @@ export const MATHS_LOGS = defineGapLesson({
     {
       id: "p1",
       prompt: "Evaluate log₃ 81.",
-      hint: "What power of 3 gives 81?",
+      hint: "Which power of 3 gives 81?",
       answer: "4, because 3⁴ = 81.",
       feedback: {
-        correct: "You expressed 81 as a power of the base.",
+        correct: "You wrote 81 as a power of the base.",
         incorrect:
           "3⁴ = 81, so the exponent is 4. The logarithm is not 81 divided by 3.",
       },
@@ -808,23 +808,23 @@ export const MATHS_LOGS = defineGapLesson({
     {
       id: "p2",
       prompt: "Simplify log 6 + log 5 using one logarithm.",
-      hint: "The sum of logs of the same base is the log of the product.",
+      hint: "The sum of logs of one base is the log of the product.",
       answer: "log 30, because 6 × 5 = 30.",
       feedback: {
-        correct: "You applied the product law in the forward direction.",
+        correct: "You applied the product law forwards.",
         incorrect:
-          "Adding logs multiplies the arguments: log 6 + log 5 = log 30. It does not give log 11.",
+          "Adding logs multiplies the arguments, so log 6 + log 5 = log 30. It is not log 11.",
       },
     },
     {
       id: "p3",
       prompt: "Solve 2ˣ = 50 to three significant figures.",
-      hint: "Take logs of both sides and divide by log 2.",
+      hint: "Take logs of both sides, then divide by log 2.",
       answer: "x = log 50 / log 2 ≈ 5.64.",
       feedback: {
-        correct: "You brought the exponent down and divided by the log of the base.",
+        correct: "You brought the exponent down and divided by log 2.",
         incorrect:
-          "Taking logs gives x log 2 = log 50, so x ≈ 5.64. It lies between 5 (32) and 6 (64), as expected.",
+          "Taking logs gives x log 2 = log 50, so x ≈ 5.64. It lies between 5 (32) and 6 (64).",
       },
     },
   ],
@@ -971,31 +971,31 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
   },
   introduction: {
     hook:
-      "A ball's height is modelled by h = 20t − 5t². Its gradient is not constant: it rises quickly, slows, stops at the top and then falls. Differentiation gives the gradient at any instant. Setting the derivative to zero finds the moment the height stops changing, which is the maximum. A graph can suggest that point; calculus proves it.",
+      "A ball's height is h = 20t − 5t². Its gradient changes as it moves. It rises fast, slows, stops at the top, then falls. Differentiation gives the gradient at any instant. Setting the derivative to zero finds the moment the height stops changing. That moment is the maximum. A graph can suggest the point, and calculus proves it.",
     why:
-      "The derivative is often taught as a rule for bringing down a power. The rule is useful, but the idea is a limit: the gradient of a curve at a point is the gradient of the tangent there. This lesson connects the rule to the geometry, then uses stationary points and optimisation. The second derivative is introduced as a classification tool, not as a separate ritual.",
+      "The derivative is often taught as a rule for bringing down a power. The rule is useful, but the idea is a limit. The gradient of a curve at a point is the gradient of the tangent there. This lesson joins the rule to the geometry. It then uses stationary points and optimisation. The second derivative appears as a sorting tool, and not as a separate ritual.",
   },
   explanation: [
     {
       heading: "The derivative is the gradient at a point",
       paragraphs: [
-        "For a straight line, the gradient is the same everywhere. For a curve, the gradient changes, so “the gradient” only makes sense at a chosen point. The derivative is the limit of the gradient between two nearby points as the gap shrinks. It gives the gradient of the tangent, which is the instantaneous rate of change.",
-        "The power rule follows from that limit. For f(x) = xⁿ, the difference quotient is ((x + h)ⁿ − xⁿ)/h. Expanding (x + h)ⁿ gives xⁿ + n xⁿ⁻¹ h plus terms containing h² and higher powers. Subtract xⁿ, divide by h, and the terms with h² still contain a factor h; letting h approach zero leaves n xⁿ⁻¹. For n = 2 the quotient is ((x + h)² − x²)/h = 2x + h, which tends to 2x. That is the derivation, not a pattern imposed on examples.",
-        "A constant term differentiates to zero because a horizontal line has zero gradient. A constant multiplier stays in front. These rules let a polynomial be differentiated term by term, which is enough for the curves in this lesson.",
+        "A straight line has one gradient everywhere. A curve changes gradient, so “the gradient” needs a chosen point. The derivative is the limit of the gradient between two nearby points. The gap shrinks toward zero. The result is the gradient of the tangent. That tangent is the rate of change at the instant chosen.",
+        "The power rule comes from that limit. For f(x) = xⁿ the difference quotient is ((x + h)ⁿ − xⁿ)/h. Expanding gives xⁿ + n xⁿ⁻¹ h, plus terms in h² and higher. Subtract xⁿ and divide by h. The terms in h² still hold a factor h. Let h approach zero, and n xⁿ⁻¹ is left. For n = 2 the quotient is 2x + h, which tends to 2x. That is the derivation, and not a pattern copied from examples.",
+        "A constant term differentiates to zero, because a flat line has no gradient. A constant multiplier stays in front. These two rules let a polynomial go term by term. That covers every curve in this lesson, and every curve in the exercises that follow.",
       ],
     },
     {
       heading: "Stationary points are where the gradient is zero",
       paragraphs: [
-        "At a maximum or minimum, the tangent is horizontal, so the derivative is zero. Solving dy/dx = 0 gives the x-coordinates of the stationary points; substitute back into the original equation for the y-coordinate. A stationary point can also be a point of inflection, where the curve flattens but does not turn, so zero gradient alone does not prove a maximum or minimum.",
-        "The second derivative measures how the gradient itself is changing. If the second derivative is positive, the gradient is increasing and the curve is concave up, which makes the stationary point a minimum. If it is negative, the curve is concave down and the point is a maximum. If it is zero, the test is inconclusive and a sign table is needed.",
+        "At a maximum or a minimum the tangent is horizontal, so the derivative is zero. Solving dy/dx = 0 gives the x values of the stationary points. Substitute back into the original equation for each y value. A stationary point can also be a point of inflection. The curve flattens there and does not turn, so a zero gradient alone proves little.",
+        "The second derivative measures how the gradient itself changes. A positive value means the gradient is rising. The curve is then concave up, so the point is a minimum. A negative value means concave down, which makes a maximum. A zero value leaves the test open, so a sign table is needed.",
       ],
     },
     {
       heading: "Optimisation turns a constraint into one variable",
       paragraphs: [
-        "An optimisation problem usually has a quantity to maximise or minimise and a constraint linking two variables. Write the quantity in terms of one variable using the constraint, state the valid domain, differentiate and solve. For a rectangle with fixed perimeter 20, the sides are x and 10 − x, so the area is x(10 − x). Differentiating gives 10 − 2x, zero at x = 5, and the second derivative is negative, so it is a maximum.",
-        "The domain matters. A length must be positive, so x lies between 0 and 10. A stationary point outside that interval is not a valid answer. The endpoints may also be candidates in a real optimisation problem, so compare the stationary value with the boundary values rather than assuming the derivative found the best case.",
+        "An optimisation task has a quantity to maximise, plus a constraint that links two variables. Use the constraint to write the quantity in one variable. State the valid domain, differentiate, and solve. For a rectangle with perimeter 20 the sides are x and 10 − x. The area is then x(10 − x). The derivative is 10 − 2x, which is zero at x = 5. The second derivative is negative, so that point is a maximum.",
+        "The domain matters. A length must be positive, so x lies between 0 and 10. A stationary point outside that range is not an answer. The endpoints can also be candidates, so compare the stationary value with the boundary values. Do not assume the derivative found the best case.",
       ],
     },
   ],
@@ -1007,16 +1007,16 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
         "The power rule differentiates each term of a polynomial. The exponent becomes a multiplier and then decreases by one.",
       notation: "d/dx (axⁿ) = an x^(n−1); d/dx (constant) = 0",
       caption:
-        "For y = 3x² − 4x + 1, the derivative is 6x − 4. The constant 1 disappears because it does not change the gradient.",
+        "For y = 3x² − 4x + 1, the derivative is 6x − 4. The constant 1 disappears, because it does not change the gradient at any point. The −4x term leaves the −4 in place.",
     },
     {
       id: "r2",
       kind: "maths.graph",
       body:
-        "At a stationary point the tangent is horizontal. The sign of the gradient changes from positive to negative at a maximum and from negative to positive at a minimum.",
+        "At a stationary point the tangent is horizontal. The gradient sign changes from positive to negative at a maximum. It changes the other way at a minimum.",
       notation: "dy/dx = 0 at x = 2; y = 3x² − 12x + 5 has a minimum at (2, −7)",
       caption:
-        "The second derivative is 6, which is positive, so the curve is concave up and the stationary point is a minimum.",
+        "The second derivative is 6, which is positive, so the curve is concave up. That makes the stationary point a minimum, and not a maximum. It sits at (2, −7), where the curve turns.",
       figure: {
         spec: {
           kind: "scatter",
@@ -1042,10 +1042,10 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "A fixed perimeter turns the area into a function of one side. The constraint removes the second variable before differentiation.",
+        "A fixed perimeter turns the area into a function of one side. The constraint removes the second variable before differentiation begins.",
       notation: "P = 2x + 2y = 20 ⇒ y = 10 − x; A = x(10 − x) = 10x − x²",
       caption:
-        "Differentiating gives 10 − 2x, so x = 5 and y = 5. The maximum area is 25 square units, attained by a square.",
+        "Differentiating gives 10 − 2x, so x = 5 and y = 5. The maximum area is 25 square units, and a square attains it here. That shape is the best one for any fixed length of wall.",
     },
   ],
   workedExamples: [
@@ -1056,17 +1056,17 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
         {
           move: "Differentiate term by term: 3x² becomes 6x, −4x becomes −4, and 1 becomes 0.",
           why:
-            "The power rule multiplies by the exponent and reduces it by one. A constant has zero gradient, so it disappears.",
+            "The power rule multiplies by the exponent, then reduces it by one. A constant has zero gradient, so it disappears.",
         },
         {
           move: "Write dy/dx = 6x − 4.",
           why:
-            "The derivative is a new function that gives the gradient at any x, not a single number.",
+            "The derivative is a new function. It gives the gradient at any x, and not a single number.",
         },
         {
           move: "Substitute x = 2: 6(2) − 4 = 8.",
           why:
-            "The value 8 is the gradient of the tangent at x = 2. It is positive, so the curve is rising there.",
+            "The value 8 is the gradient of the tangent at x = 2. It is positive, so the curve rises there.",
         },
       ],
       answer: "dy/dx = 6x − 4, and the gradient at x = 2 is 8.",
@@ -1079,17 +1079,17 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
         {
           move: "Differentiate: dy/dx = 6x − 12.",
           why:
-            "The power rule gives 6x from 3x² and −12 from −12x; the constant 5 vanishes.",
+            "The power rule gives 6x from 3x² and −12 from −12x. The constant 5 vanishes.",
         },
         {
           move: "Set the derivative to zero: 6x − 12 = 0, so x = 2.",
           why:
-            "A stationary point has a horizontal tangent, which is exactly a zero derivative.",
+            "A stationary point has a horizontal tangent. That is exactly a zero derivative.",
         },
         {
-          move: "Substitute x = 2 into the original: y = 12 − 24 + 5 = −7. The second derivative is 6 > 0, so it is a minimum.",
+          move: "Substitute x = 2 into the original: y = 12 − 24 + 5 = −7.",
           why:
-            "The y-coordinate belongs to the original curve, not the derivative. A positive second derivative means the gradient is increasing, so the curve turns upward.",
+            "The y value belongs to the original curve, and not to the derivative. The second derivative is 6 > 0, so the curve turns upward at a minimum.",
         },
       ],
       answer: "The stationary point is (2, −7), a minimum.",
@@ -1102,17 +1102,17 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
         {
           move: "Let the sides be x and y. The perimeter gives 2x + 2y = 20, so y = 10 − x.",
           why:
-            "The constraint removes one variable. Without it, many rectangles share the same perimeter but have different areas.",
+            "The constraint removes one variable. Without it, many rectangles share the perimeter and hold different areas.",
         },
         {
           move: "Write the area A = x(10 − x) = 10x − x², with 0 < x < 10.",
           why:
-            "The domain comes from the sides being positive. A stationary point outside this interval would not describe a rectangle.",
+            "The domain comes from the sides being positive. A point outside it would not describe a rectangle.",
         },
         {
           move: "Differentiate: dA/dx = 10 − 2x. Set it to zero to get x = 5, so y = 5 and A = 25.",
           why:
-            "The second derivative is −2, which is negative, so the stationary point is a maximum. The square gives the largest area for this perimeter.",
+            "The second derivative is −2, so the point is a maximum. The square holds the largest area for this perimeter.",
         },
       ],
       answer: "The maximum area is 25 cm² for a 5 cm by 5 cm square.",
@@ -1123,7 +1123,7 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       id: "m1",
       belief: "The derivative of 3x² is 3x, because the 2 is removed.",
       whyItFails:
-        "The power rule multiplies by the exponent before reducing it: 3x² becomes 2 × 3x = 6x. Dropping the factor of 2 underestimates the gradient by half. At x = 1 the correct derivative is 6, not 3.",
+        "The power rule multiplies by the exponent first, then reduces it. So 3x² becomes 2 × 3x = 6x. Dropping the 2 halves the gradient. At x = 1 the true derivative is 6, and not 3.",
       correction:
         "Bring the exponent down as a multiplier, then subtract one from the exponent. Check the coefficient before simplifying.",
       contrast: {
@@ -1135,9 +1135,9 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       id: "m2",
       belief: "Every point where the derivative is zero is a maximum or minimum.",
       whyItFails:
-        "A point of inflection can also have zero gradient, such as y = x³ at x = 0. The curve flattens there but continues in the same direction. Zero gradient is necessary for a turning point, not sufficient.",
+        "A point of inflection can also have zero gradient. y = x³ at x = 0 does exactly that. The curve flattens and keeps going the same way. A zero gradient is needed for a turn, and not enough for one.",
       correction:
-        "Check the second derivative or the sign of the gradient on both sides. A sign change identifies a turn; no sign change indicates an inflection.",
+        "Check the second derivative, or the gradient sign on both sides. A sign change means a turn, and no sign change means an inflection.",
       contrast: {
         wrong: "dy/dx = 0, so it must be a minimum.",
         right: "dy/dx = 0, so it is stationary; check the second derivative or sign change to classify it.",
@@ -1148,7 +1148,7 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
     {
       id: "p1",
       prompt: "Differentiate y = 5x³ − 2x + 7.",
-      hint: "Apply the power rule to each term; the constant disappears.",
+      hint: "Apply the power rule to each term. The constant disappears.",
       answer: "dy/dx = 15x² − 2.",
       feedback: {
         correct: "You multiplied by each exponent and reduced it by one.",
@@ -1162,9 +1162,9 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       hint: "Differentiate, set to zero, then substitute back for y.",
       answer: "dy/dx = 2x − 6 = 0 gives x = 3; y = 9 − 18 + 4 = −5, so (3, −5).",
       feedback: {
-        correct: "You found the x-coordinate from the derivative and the y from the original.",
+        correct: "You found x from the derivative, and y from the original.",
         incorrect:
-          "The derivative gives x = 3; the y-coordinate comes from the original equation, giving −5. The point is (3, −5).",
+          "The derivative gives x = 3. The y value comes from the original equation, which gives −5. The point is (3, −5).",
       },
     },
     {
@@ -1174,7 +1174,7 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       hint: "If the sides are x and 12 − x, the area is x(12 − x).",
       answer: "A = 12x − x², dA/dx = 12 − 2x = 0 gives x = 6, so the maximum area is 36 cm².",
       feedback: {
-        correct: "You used the perimeter to eliminate one variable before differentiating.",
+        correct: "You used the perimeter to remove one variable before differentiating.",
         incorrect:
           "The sides are x and 12 − x, so A = 12x − x². The derivative gives x = 6 and A = 36 cm².",
       },

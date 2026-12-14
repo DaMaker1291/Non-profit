@@ -2606,8 +2606,8 @@ console.log("▸ Internationalisation");
   // anchored (`alt-corr`, `outlier-mean`, `ineq-flip`). Same rule as before: a
   // lesson that reaches the pack brings its beliefs, and a belief needs a line
   // in every language that already coaches the others.
-  ok(pilotSlips.length === 44,
-    `the coached beliefs are the forty-four the repairs name (${pilotSlips.join(", ")})`);
+  ok(pilotSlips.length === 45,
+    `the coached beliefs are the forty-five the repairs name (${pilotSlips.join(", ")})`);
   // A typo in a key is invisible to every other check: the line simply never
   // renders, exactly as `mc.sf-sig` once shipped a raw key to a learner.
   const badKeys = [];
@@ -17191,8 +17191,8 @@ console.log("▸ Every door that costs money or CPU names its bound");
   const authored = Object.values(plans.LESSON_PLANS).filter((p) => p.provenance !== "supplemental");
   ok(counts.authoredBaseConcepts === new Set(authored.map((p) => p.conceptId)).size,
     "the audience ledger counts distinct authored concepts, not plan objects");
-  ok(counts.authoredBaseConcepts === 64,
-    `64 concepts have a base lesson a reviewer could be shown — not the ${counts.planObjects} plan keys (${counts.authoredBaseConcepts})`);
+  ok(counts.authoredBaseConcepts === 68,
+    `68 concepts have a base lesson a reviewer could be shown — not the ${counts.planObjects} plan keys (${counts.authoredBaseConcepts})`);
   ok(counts.generalAudiencePlans === counts.planObjects && counts.stageSpecificBasePlans === 0,
     `every base lesson is declared general, because none has been validated for a stage (${counts.generalAudiencePlans} of ${counts.planObjects})`);
   ok(Object.values(plans.LESSON_PLANS).every((p) => plans.audienceOf(p) === "general"),

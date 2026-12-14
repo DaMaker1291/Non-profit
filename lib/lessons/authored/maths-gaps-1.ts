@@ -53,31 +53,31 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A cubic can cross the x-axis three times, twice, once or not at all. Finding every crossing by drawing a table is slow, and a graph may hide a root between two plotted points. The factor theorem gives a faster route: test a value, and if the polynomial becomes zero, a linear factor has been found. Divide it out and the cubic becomes a quadratic that can be factorised or solved.",
+      "A cubic can cross the x-axis once, twice or three times. Drawing a table to find every crossing is slow. A graph may also hide a root between two plotted points. The factor theorem gives a faster route. Test a value, and a zero result proves a linear factor. Divide it out, and the cubic becomes a quadratic you can factorise.",
     why:
-      "The factor theorem is often memorised as “substitute and if it is zero, it is a factor” without the reason. The reason is the remainder theorem: dividing by x − a leaves a remainder equal to P(a). A zero remainder means the division is exact, which is exactly what “is a factor” means. This lesson keeps that connection visible, then uses division to reduce the problem instead of treating the cubic as a new species.",
+      "Most learners memorise “substitute, and a zero means a factor” without the reason. The reason is the remainder theorem. Dividing by x − a leaves a remainder equal to P(a). A zero remainder means the division is exact. That is what “is a factor” means. This lesson keeps that link visible, then uses division to shrink the problem.",
   },
   explanation: [
     {
-      heading: "The degree tells you the maximum, not the actual number",
+      heading: "The degree gives the maximum, not the actual number",
       paragraphs: [
-        "A polynomial's degree is its highest power. A cubic has degree three, so it can have at most three real roots; a quartic has at most four. The bound counts roots with multiplicity and over the complex numbers, so a cubic always has three complex roots, but it may have only one real crossing. “At most” is the honest phrase: the degree limits the list, it does not guarantee every value appears.",
-        "End behaviour is separate from the roots. An odd-degree polynomial goes in opposite directions at the two ends, so a cubic must cross the x-axis at least once. An even-degree polynomial goes the same way at both ends and may never cross. These shape facts are checks on a claimed factorisation: a cubic that has been given four real roots contradicts its degree before any arithmetic is checked.",
+        "A polynomial's degree is its highest power. A cubic has degree three, so it has at most three real roots. A quartic has at most four. The bound counts roots with multiplicity, and over the complex numbers. So a cubic always has three complex roots. It may have only one real crossing. “At most” is the honest phrase. The degree limits the list, and it does not guarantee that every value appears.",
+        "End behaviour is a separate fact from the roots. An odd-degree polynomial runs in opposite directions at its two ends. So a cubic must cross the x-axis at least once. An even-degree polynomial runs the same way at both ends, and it may never cross. These shape facts check a claimed factorisation. A cubic given four real roots contradicts its degree before any arithmetic is checked.",
       ],
     },
     {
       heading: "A zero remainder is what makes a factor",
       paragraphs: [
-        "Dividing P(x) by x − a gives a quotient and a remainder. The remainder theorem says that remainder is P(a). If P(a) = 0, the division has no remainder, so P(x) = (x − a)Q(x) for some polynomial Q. That equation is the factor theorem. Testing a value is not a shortcut that replaces division; it is the condition that tells you the division will be exact.",
-        "The sign is easy to reverse. A factor of x − 3 corresponds to the root x = 3, because the factor is zero when x = 3. A factor of x + 2 corresponds to x = −2. When a learner substitutes 3 and gets zero, the factor is x − 3, not x + 3. Writing the factor from the root is a one-line check that prevents a sign error from spreading into the quotient.",
+        "Divide P(x) by x − a, and you get a quotient and a remainder. The remainder theorem says that remainder is P(a). If P(a) = 0, the division has no remainder, so P(x) = (x − a)Q(x) for some polynomial Q. That equation is the factor theorem. Testing a value is not a shortcut that replaces division. It is the condition that tells you the division will be exact.",
+        "The sign is easy to reverse. A factor of x − 3 goes with the root x = 3, because the factor is zero at 3. A factor of x + 2 goes with x = −2. When a learner substitutes 3 and gets zero, the factor is x − 3, and not x + 3. Writing the factor from the root takes one line. It also stops a sign error spreading into the quotient.",
       ],
     },
     {
       heading: "Division lowers the degree one step at a time",
       paragraphs: [
-        "Once one factor is known, divide it out. Long division makes every move reproducible. Divide x³ − 2x² − 5x + 6 by x − 1. Match the leading terms: x³ ÷ x = x², so write x² in the quotient. Multiply x²(x − 1) = x³ − x² and subtract from the dividend; the x³ terms cancel and −2x² − (−x²) = −x². Bring down −5x, so the working line is −x² − 5x. Divide −x² by x to get −x, multiply −x(x − 1) = −x² + x, and subtract: −5x − x = −6x. Bring down +6. Divide −6x by x to get −6, multiply −6(x − 1) = −6x + 6, and subtract: the remainder is 0. The quotient is x² − x − 6, and multiplying (x − 1)(x² − x − 6) returns the original cubic.",
-        "For a cubic, the quotient is quadratic; factorise it or use the quadratic formula on it. The quotient's degree is one less than the original, which is why each known factor makes the remaining problem smaller. The subtraction is the step that is easiest to lose: when you subtract a negative term, you add its positive. Writing the multiplication check underneath catches both a sign slip and a missing term before the quotient is used.",
-        "A remainder that is not zero is still useful. It says the tested value is not a root, and its size is how far the polynomial is from zero there. If a guessed factor leaves a remainder, do not adjust the quotient to absorb it; the guess is wrong. Check the next candidate or use the graph to choose a better one. The arithmetic is diagnostic, not something to force.",
+        "Once one factor is known, divide it out. Long division makes every move reproducible. Divide x³ − 2x² − 5x + 6 by x − 1. Match the leading terms: x³ ÷ x = x², so write x² in the quotient. Multiply x²(x − 1) = x³ − x² and subtract. The x³ terms cancel, and −2x² − (−x²) = −x². Bring down −5x, so the working line is −x² − 5x. Divide −x² by x to get −x. Multiply −x(x − 1) = −x² + x, then subtract: −5x − x = −6x. Bring down +6. Divide −6x by x to get −6. Multiply −6(x − 1) = −6x + 6, then subtract: the remainder is 0. The quotient is x² − x − 6, and (x − 1)(x² − x − 6) gives the original cubic back.",
+        "For a cubic, the quotient is quadratic. Factorise it, or use the quadratic formula on it. The quotient's degree is one less than the original. That is why each known factor makes the remaining problem smaller. The subtraction is the easiest step to lose. When you subtract a negative term, you add its positive. Write the multiplication check underneath. It catches both a sign slip and a missing term.",
+        "A remainder that is not zero is still useful. It says the tested value is not a root. Its size shows how far the polynomial is from zero there. If a guessed factor leaves a remainder, do not bend the quotient to absorb it. The guess is wrong. Check the next candidate, or read a better one off the graph. The arithmetic is diagnostic, and it is not something to force.",
       ],
     },
   ],
@@ -86,29 +86,29 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The factor theorem is an if-and-only-if statement: a linear expression is a factor exactly when substituting its root gives zero. The equivalence is the reason testing a value is enough.",
+        "The factor theorem works both ways. A linear expression is a factor exactly when substituting its root gives zero. That equivalence is why testing one value is enough.",
       notation: "P(x) = (x − a)Q(x)  ⇔  P(a) = 0",
       caption:
-        "The quotient Q has degree one less than P. A zero remainder means the division is exact, so the factor is genuine rather than approximate.",
+        "The quotient Q has degree one less than P. A zero remainder means the division is exact. The factor is genuine, and not approximate. A non-zero remainder shows the tested value is not a root.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Dividing a cubic by a known factor reduces it to a quadratic. The roots of the quotient are the remaining roots of the original polynomial.",
+        "Dividing a cubic by a known factor leaves a quadratic. The roots of that quotient are the remaining roots of the original polynomial.",
       notation:
         "x³ − 2x² − 5x + 6 = (x − 1)(x² − x − 6) = (x − 1)(x − 3)(x + 2)",
       caption:
-        "The three roots are 1, 3 and −2. The degree of three matches the number of linear factors, which is the consistency check.",
+        "The three roots are 1, 3 and −2, and the degree of three matches the three linear factors. That match is the final consistency check on the factorisation.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "A cubic with three distinct real roots crosses the x-axis three times. The sign of the polynomial changes at each simple crossing, so a sketch can confirm the number of roots.",
+        "A cubic with three distinct real roots crosses the x-axis three times. The sign changes at each simple crossing. So a sketch can confirm how many roots there are.",
       notation: "y = (x − 1)(x − 3)(x + 2)",
       caption:
-        "The crossings at −2, 1 and 3 are the roots found algebraically. A fourth crossing would contradict the cubic's degree.",
+        "The crossings at −2, 1 and 3 are the roots found algebraically. A fourth crossing would contradict the cubic's degree. So the picture and the algebra agree exactly.",
     },
   ],
   workedExamples: [
@@ -120,37 +120,37 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
         {
           move: "Substitute x = 1: P(1) = 1 − 2 − 5 + 6 = 0.",
           why:
-            "The factor theorem says a zero value at x = 1 is exactly what makes x − 1 a factor. The substitution is the test, not a guess.",
+            "The factor theorem says a zero value at x = 1 makes x − 1 a factor. The substitution is the test, and not a guess.",
         },
         {
           move: "Set out the long division: x³ − 2x² − 5x + 6 divided by x − 1. Match the leading term: x³ ÷ x = x², so write x² above the division.",
           why:
-            "The quotient's first term must multiply x to give x³. Matching the leading term is what makes the subtraction cancel the highest power.",
+            "The quotient's first term must multiply x to give x³. Matching the leading term makes the subtraction cancel the highest power.",
         },
         {
           move: "Multiply x²(x − 1) = x³ − x² and subtract: the working line becomes −x² − 5x. Bring down the −5x term.",
           why:
-            "Subtracting removes the x³ term and reduces the remaining degree by one. Bringing down the next term keeps every term of the original accounted for.",
+            "Subtracting removes the x³ term and drops the degree by one. Bringing down the next term keeps every term accounted for.",
         },
         {
           move: "Divide −x² by x to get −x. Multiply −x(x − 1) = −x² + x and subtract: the working line becomes −6x + 6. Bring down +6.",
           why:
-            "Each quotient term is chosen so that the highest remaining term cancels. Subtracting −x² + x is the same as adding x² − x, which is why the signs must be written carefully.",
+            "Each quotient term is chosen so the highest remaining term cancels. Subtracting −x² + x is the same as adding x² − x, so write the signs carefully.",
         },
         {
           move: "Divide −6x by x to get −6. Multiply −6(x − 1) = −6x + 6 and subtract: the remainder is 0, so the quotient is x² − x − 6.",
           why:
-            "A zero remainder is the division form of the factor theorem. The quotient has degree two, so its roots are the remaining roots of the cubic.",
+            "A zero remainder is the division form of the factor theorem. The quotient has degree two, so its roots are the remaining roots.",
         },
         {
           move: "Check by multiplying: (x − 1)(x² − x − 6) = x³ − 2x² − 5x + 6.",
           why:
-            "The multiplication check reconstructs the original polynomial. It catches a sign error or an omitted term that a plausible-looking quotient can hide.",
+            "The multiplication check rebuilds the original polynomial. It catches a sign error or an omitted term that a tidy quotient can hide.",
         },
         {
           move: "Factorise x² − x − 6 as (x − 3)(x + 2), so P(x) = (x − 1)(x − 3)(x + 2).",
           why:
-            "The two numbers must multiply to −6 and add to −1. The complete factorisation names the roots 1, 3 and −2.",
+            "The two numbers must multiply to −6 and add to −1. The complete factorisation names the roots 1, 3 and −2. Three factors match the degree.",
         }
       ],
       answer: "P(x) = (x − 1)(x − 3)(x + 2), with roots 1, 3 and −2.",
@@ -163,17 +163,17 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
         {
           move: "Evaluate P(2) = 8 + 8 − 10 − 6 = 0, so x − 2 is a factor.",
           why:
-            "Each power is evaluated at 2. A zero result means the division by x − 2 has no remainder.",
+            "Each power is evaluated at 2. A zero result means the division by x − 2 has no remainder at all.",
         },
         {
           move: "Divide by x − 2 to obtain x² + 4x + 3.",
           why:
-            "The quotient's leading term is x² because x² times x gives x³. The remaining quadratic carries the other two roots.",
+            "The quotient's leading term is x², because x² times x gives x³. The remaining quadratic carries the other two roots.",
         },
         {
           move: "Factorise x² + 4x + 3 as (x + 1)(x + 3), giving P(x) = (x − 2)(x + 1)(x + 3).",
           why:
-            "The factors' roots are 2, −1 and −3. Three linear factors match the cubic's degree.",
+            "The factors' roots are 2, −1 and −3. Three linear factors match the cubic's degree of three.",
         },
       ],
       answer: "P(x) = (x − 2)(x + 1)(x + 3), with roots 2, −1 and −3.",
@@ -184,9 +184,9 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
       id: "m1",
       belief: "If P(2) = 0, then x + 2 is a factor.",
       whyItFails:
-        "The factor is zero at the root. x + 2 is zero at x = −2, not at x = 2. Substituting 2 into x + 2 gives 4, so the proposed factor does not vanish where the polynomial does. The sign of the root and the sign inside the factor are opposite.",
+        "The factor is zero at the root. x + 2 is zero at x = −2, and not at x = 2. Substituting 2 into x + 2 gives 4, so the proposed factor does not vanish where the polynomial does. The sign of the root and the sign inside the factor are opposite.",
       correction:
-        "Write the factor as x minus the root: root 2 gives x − 2; root −3 gives x + 3. Check the factor at the root before dividing.",
+        "Write the factor as x minus the root. Root 2 gives x − 2, and root −3 gives x + 3. Check the factor at the root before dividing.",
       contrast: {
         wrong: "P(2) = 0, so x + 2 is a factor.",
         right: "P(2) = 0, so x − 2 is a factor.",
@@ -196,9 +196,9 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
       id: "m2",
       belief: "A cubic must have three real roots because its degree is three.",
       whyItFails:
-        "The degree bounds the number of complex roots, not the number of real crossings. A cubic can have one real root and two complex roots, or a repeated root. The graph may cross once even though the polynomial has three roots over the complex numbers.",
+        "The degree bounds the number of complex roots, and not the number of real crossings. A cubic can have one real root and two complex roots, or a repeated root. The graph may cross once. The polynomial still has three roots over the complex numbers.",
       correction:
-        "Say “at most three real roots” and use the graph or the discriminant of the quotient to see how many are real. Do not invent roots to fill the degree.",
+        "Say “at most three real roots”. Use the graph, or the discriminant of the quotient, to see how many are real. Do not invent roots to fill the degree.",
       contrast: {
         wrong: "It is a cubic, so there must be three x-intercepts.",
         right: "It is a cubic, so there are at most three real roots; this one crosses once.",
@@ -208,9 +208,9 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
       id: "m3",
       belief: "If a division leaves a remainder, the quotient can absorb it by adding the remainder to the constant term.",
       whyItFails:
-        "The division identity is P(x) = (x − a)Q(x) + R, with R kept separate. Adding R to Q changes the product by (x − a)R, not by R. For example, dividing x² + 1 by x − 1 gives quotient x + 1 and remainder 2, because (x − 1)(x + 1) = x² − 1. Writing the quotient as x + 2 gives (x − 1)(x + 2) = x² + x − 2, which is not x² + 1.",
+        "The division identity is P(x) = (x − a)Q(x) + R, with R kept separate. Adding R to Q changes the product by (x − a)R, and not by R. For example, x² + 1 divided by x − 1 gives quotient x + 1 and remainder 2, because (x − 1)(x + 1) = x² − 1. Writing the quotient as x + 2 gives (x − 1)(x + 2) = x² + x − 2, which is not x² + 1.",
       correction:
-        "Write the identity with R separate: P(x) = (x − a)Q(x) + R. A zero remainder is the factor condition. A non-zero remainder means x − a is not a factor, and the remainder is P(a), not a correction to the quotient.",
+        "Write the identity with R kept separate: P(x) = (x − a)Q(x) + R. A zero remainder is the factor condition. A non-zero remainder means x − a is not a factor. The remainder is P(a), and not a correction to the quotient.",
       contrast: {
         wrong: "x² + 1 divided by x − 1 is x + 2 with no remainder.",
         right: "x² + 1 divided by x − 1 is x + 1 remainder 2, so x − 1 is not a factor.",
@@ -221,23 +221,23 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
     {
       id: "p1",
       prompt: "Evaluate P(x) = x³ − 4x² + x + 6 at x = 2.",
-      hint: "Substitute 2 for every x and combine carefully, including the signs.",
+      hint: "Substitute 2 for every x, then combine the terms. Watch the signs.",
       answer: "P(2) = 8 − 16 + 2 + 6 = 0, so x − 2 is a factor.",
       feedback: {
-        correct: "You evaluated every term and recognised the zero as the factor-theorem condition.",
+        correct: "You evaluated every term, and you read the zero as the factor-theorem condition.",
         incorrect:
-          "The powers are 8, 16, 2 and 6; the signs give 8 − 16 + 2 + 6. The result is zero, so x − 2 is a factor.",
+          "The powers are 8, 16, 2 and 6. The signs give 8 − 16 + 2 + 6, which is zero, so x − 2 is a factor.",
       },
     },
     {
       id: "p2",
       prompt: "x = 2 is a root. Factorise x³ − 4x² + x + 6 completely.",
-      hint: "First divide x³ by x to get x². Multiply x²(x − 2) and subtract; the next working line should be −2x² + x + 6. Repeat for the next quotient term, then factorise the quadratic quotient.",
+      hint: "First divide x³ by x to get x². Multiply x²(x − 2) and subtract, so the next line is −2x² + x + 6. Repeat for the next quotient term. Then factorise the quadratic quotient.",
       answer: "P(x) = (x − 2)(x − 3)(x + 1), with roots 2, 3 and −1.",
       feedback: {
         correct: "You reduced the cubic to a quadratic and found its two roots.",
         incorrect:
-          "Dividing by x − 2 gives x² − 2x − 3, which factorises as (x − 3)(x + 1). The third root is −1, not +1.",
+          "Dividing by x − 2 gives x² − 2x − 3, which factorises as (x − 3)(x + 1). The third root is −1, and not +1.",
       },
     },
     {
@@ -249,7 +249,7 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
       feedback: {
         correct: "You used the degree as a bound before doing any substitution.",
         incorrect:
-          "Four distinct linear factors would multiply to a quartic. The claim contradicts the degree, so one of the roots or the degree is wrong.",
+          "Four distinct linear factors would multiply to a quartic. The claim contradicts the degree, so the roots or the degree are wrong.",
       },
     },
   ],
@@ -400,30 +400,30 @@ export const MATHS_BINOMIAL = defineGapLesson({
   },
   introduction: {
     hook:
-      "Expanding (x + 2)³ by multiplying three brackets is possible but easy to lose a term. Pascal's triangle gives the coefficients 1, 3, 3, 1 in one line, and the powers follow a fixed pattern: x falls from three to zero while 2 rises from zero to three. The expansion can be written before the multiplication, then checked by substituting a value.",
+      "Multiplying three brackets by hand is slow, and one lost term spoils the answer. Pascal's triangle gives the coefficients for a cube in one line. The powers of x then fall while the powers of 2 rise. Write the expansion first, then check it with a value.",
     why:
-      "The binomial theorem is a pattern, but a pattern without its constraints becomes a guess. Every term has powers that add to n, the coefficients are symmetric, and the signs alternate when the second term is negative. This lesson derives the pattern from choosing factors, uses it for a single coefficient, and ends with an approximation whose error is visible. The check by substitution is what keeps the pattern honest.",
+      "The pattern is a rule about choices. A rule without its conditions turns into a guess. Every term has powers that add to n, and the coefficients are symmetric. The signs alternate when the second term is negative. This lesson builds the pattern from choosing factors. It finds a single coefficient. It ends with an approximation whose error you can see. A check by substitution keeps the pattern honest.",
   },
   explanation: [
     {
       heading: "Each term chooses a power from each bracket",
       paragraphs: [
-        "(a + b)³ means three identical factors. A term in the expansion is formed by choosing either a or b from each factor. Choosing b from r of the three factors and a from the rest gives a to the power 3 − r multiplied by b to the power r. The number of ways to choose those r factors is C(3, r), which is why the coefficients are 1, 3, 3, 1. The pattern is counting choices, not a magic row.",
-        "The powers in every term add to the original exponent. In (x + 2)³, the terms run x³, x²·2, x·2² and 2³; the exponents of x fall 3, 2, 1, 0 while the exponents of 2 rise 0, 1, 2, 3. If a proposed term has powers that do not sum to three, it cannot belong to this expansion.",
+        "(a + b)³ means three identical factors. A term comes from picking either a or b from each factor. Pick b from r of the three factors, and the rest bring a. So a carries the power 3 − r and b carries r. The count of ways to choose those r factors is C(3, r), which gives 1, 3, 3, 1. The pattern counts choices, and it is not a magic row.",
+        "The powers in a term add to the original power. In (x + 2)³ the terms run x³, x²·2, x·2² and 2³. The exponents of x fall from 3 to 0. The exponents of 2 rise from 0 to 3. A term whose powers do not sum to three cannot belong here. That sum is a quick test on any term you write.",
       ],
     },
     {
       heading: "Pascal's triangle is a bookkeeping device",
       paragraphs: [
-        "Row n of Pascal's triangle gives the coefficients for (a + b)ⁿ, counting the top 1 as row 0. Row 3 is 1, 3, 3, 1; row 4 is 1, 4, 6, 4, 1. Each interior entry is the sum of the two above it. The triangle is efficient for small n and becomes unwieldy for large n, which is where the combination formula C(n, r) takes over.",
-        "C(n, r) counts the number of ways to choose r items from n without regard to order. For the term containing b to the power r, the coefficient is C(n, r). This works for any n and any single term, so a learner does not need the whole row to answer “what is the coefficient of x²?”. The formula and the triangle must agree; if they do not, one of them has been misread.",
+        "Row n of Pascal's triangle holds the coefficients for (a + b)ⁿ. The top 1 counts as row 0. Row 3 is 1, 3, 3, 1, and row 4 is 1, 4, 6, 4, 1. Each inside entry is the sum of the two entries above it. The triangle is quick for small powers. It grows clumsy for large ones, and then the combination formula takes over.",
+        "C(n, r) counts the ways to choose r items from n. The order of the choices does not matter. The term holding b to the power r carries C(n, r) as its coefficient. So one coefficient needs one calculation, and no whole row. The triangle and the formula must agree. If they disagree, one of them was misread.",
       ],
     },
     {
       heading: "Signs and approximations need their own checks",
       paragraphs: [
-        "When the binomial is (a − b)ⁿ, the signs alternate: the second term is negative, the third positive, and so on. The coefficient is still positive; the sign comes from the power of −b. Writing (x − 2)³ as x³ − 6x² + 12x − 8 is correct because the odd powers of −2 are negative. A missing alternating sign is one of the most common expansion errors.",
-        "For (1 + x)ⁿ with small x, the first two terms 1 + nx give a useful approximation because the later terms contain x², x³ and are much smaller. At x = 0.01 and n = 5, the x² term is about 0.001, so the approximation is close but not exact. The condition is not “x is small” in the abstract; it is that the omitted terms are negligible for the precision required.",
+        "In (a − b)ⁿ the signs alternate. The second term is negative and the third is positive. The coefficient stays positive, and the minus belongs to the power. So (x − 2)³ expands to x³ − 6x² + 12x − 8. The odd powers of −2 are negative, and that is the whole reason. A dropped sign is a common error in an expansion.",
+        "For (1 + x)ⁿ with a small x, the first two terms give a useful estimate. The later terms hold x² and x³, and they are much smaller. At x = 0.01 and n = 5 the x² term is about 0.001. The estimate is then close, and it is not exact. The real condition is that the omitted terms are negligible for the accuracy you need.",
       ],
     },
   ],
@@ -432,29 +432,29 @@ export const MATHS_BINOMIAL = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The general term names the power of the second term and the coefficient that counts the choices. Setting r from 0 to n generates every term once.",
+        "The general term names the power of the second part and the count of choices. Setting r from 0 to n writes every term exactly once.",
       notation: "(a + b)ⁿ = Σ C(n, r) a^(n−r) b^r, for r = 0 to n",
       caption:
-        "The exponent of a falls while the exponent of b rises, and the two exponents always add to n. C(n, r) is the number of ways to choose the b factors.",
+        "The power of a falls as the power of b rises. The two exponents always add to n. C(n, r) counts the ways to choose the b factors. That count is what the coefficient records.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Pascal's triangle supplies the coefficients for small powers. The row number is the power, and the entries are symmetric.",
+        "Pascal's triangle gives the coefficients for small powers. The row number is the power, and the row reads the same from either end.",
       notation:
         "n = 0: 1\nn = 1: 1  1\nn = 2: 1  2  1\nn = 3: 1  3  3  1\nn = 4: 1  4  6  4  1",
       caption:
-        "Row 3 gives 1, 3, 3, 1, so (x + 2)³ has those coefficients before the powers of 2 are applied. Each interior entry is the sum of the two above it.",
+        "Row 3 gives 1, 3, 3, 1, so (x + 2)³ carries those coefficients before the powers of 2 arrive. Each inside entry is the sum of the two entries above it. That sum is how the row is built.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Substituting x = 1 gives a numerical check on an expansion. The original bracket and the expanded polynomial must agree at that value.",
+        "Substituting x = 1 turns an expansion into arithmetic. The bracket and the expanded polynomial must agree at that value.",
       notation: "(1 + 2)³ = 27 and 1 + 6 + 12 + 8 = 27",
       caption:
-        "The check does not prove the algebra for every x, but a mismatch proves the expansion is wrong. It is a cheap guard against a lost term.",
+        "A check at one value does not prove the algebra for every x. A mismatch does prove the expansion wrong. It is a cheap guard against a term that went missing.",
     },
   ],
   workedExamples: [
@@ -463,19 +463,19 @@ export const MATHS_BINOMIAL = defineGapLesson({
       prompt: "Expand (x + 2)³.",
       steps: [
         {
-          move: "Use row 3 of Pascal's triangle: the coefficients are 1, 3, 3, 1.",
+          move: "Take row 3 of Pascal's triangle, which is 1, 3, 3, 1.",
           why:
-            "The row number is the power. The four coefficients correspond to the four terms from x³ down to the constant.",
+            "The row number is the power. Four coefficients serve four terms, from x³ down to the constant.",
         },
         {
-          move: "Write the powers: x³, x²·2, x·2², 2³, then apply the coefficients.",
+          move: "Write the powers x³, x²·2, x·2² and 2³, then attach a coefficient to each.",
           why:
-            "The powers of x fall from 3 to 0 while the powers of 2 rise from 0 to 3; every term's exponents add to three.",
+            "The powers of x fall from 3 to 0 while the powers of 2 rise from 0 to 3. Every term's exponents add to three.",
         },
         {
-          move: "Combine to get x³ + 6x² + 12x + 8.",
+          move: "Combine the terms to get x³ + 6x² + 12x + 8.",
           why:
-            "The coefficients multiply the powers: 3·2 = 6, 3·4 = 12 and 1·8 = 8. The expansion has four terms, matching n + 1.",
+            "The coefficients multiply the powers: 3·2 = 6, 3·4 = 12 and 1·8 = 8. The expansion has four terms, which is n + 1.",
         },
       ],
       answer: "x³ + 6x² + 12x + 8.",
@@ -485,19 +485,19 @@ export const MATHS_BINOMIAL = defineGapLesson({
       prompt: "Expand (2x − 1)³.",
       steps: [
         {
-          move: "Use coefficients 1, 3, 3, 1 and the terms (2x)³, (2x)²(−1), (2x)(−1)², (−1)³.",
+          move: "Use 1, 3, 3, 1 with the terms (2x)³, (2x)²(−1), (2x)(−1)² and (−1)³.",
           why:
-            "The second term is −1, so its odd powers are negative. The coefficients from Pascal's triangle remain positive.",
+            "The second term is −1, so its odd powers are negative. The coefficients from the triangle stay positive.",
         },
         {
-          move: "Evaluate the powers: 8x³, 4x², 2x and −1, with the signs from the odd powers.",
+          move: "Evaluate the powers to get 8x³, 4x², 2x and −1. The odd powers carry the minus signs.",
           why:
-            "The sign is part of the term, not part of the coefficient. Keeping them separate prevents a double negative.",
+            "The sign belongs to the term and not to the coefficient. Keep them apart, and a double negative cannot happen.",
         },
         {
-          move: "Combine to get 8x³ − 12x² + 6x − 1.",
+          move: "Combine the terms to get 8x³ − 12x² + 6x − 1.",
           why:
-            "The signs alternate because the powers of −1 alternate. The final constant is negative.",
+            "The signs alternate because the powers of −1 alternate. The constant at the end is negative.",
         },
       ],
       answer: "8x³ − 12x² + 6x − 1.",
@@ -508,9 +508,9 @@ export const MATHS_BINOMIAL = defineGapLesson({
       id: "m1",
       belief: "(x + 2)³ is x³ + 8, because each part is cubed.",
       whyItFails:
-        "Cubing a bracket means multiplying the whole bracket by itself three times, which produces cross terms. At x = 1, the correct value is 27 while x³ + 8 is 9. The missing terms are not optional; they carry most of the value.",
+        "Cubing a bracket means multiplying the whole bracket three times over. That produces cross terms. At x = 1 the correct value is 27, and x³ + 8 gives 9. The missing terms carry most of the value.",
       correction:
-        "Write the bracket three times or use the binomial coefficients. Check with a substitution such as x = 1 before trusting the expansion.",
+        "Write the bracket three times, or take the coefficients from row 3. Check with a value such as x = 1 before you trust the answer.",
       contrast: {
         wrong: "(x + 2)³ = x³ + 8",
         right: "(x + 2)³ = x³ + 6x² + 12x + 8",
@@ -520,9 +520,9 @@ export const MATHS_BINOMIAL = defineGapLesson({
       id: "m2",
       belief: "Pascal's row 3 can be used for (x + 2)⁴ because the first term is x.",
       whyItFails:
-        "The row is chosen by the exponent on the bracket, not by the first term. (x + 2)⁴ needs row 4, which has five coefficients 1, 4, 6, 4, 1. Using row 3 produces four terms and misses the x⁴ term entirely.",
+        "The row is chosen by the power on the bracket. The first term does not decide it. (x + 2)⁴ needs row 4, which holds 1, 4, 6, 4, 1. Row 3 gives four terms and misses the x⁴ term entirely.",
       correction:
-        "Match the row number to n and expect n + 1 terms. The first and last coefficients are always 1, which is a quick check that the right row was used.",
+        "Match the row number to n, and expect n + 1 terms. Both end coefficients are 1, which is a quick check on the row.",
       contrast: {
         wrong: "(x + 2)⁴ uses 1, 3, 3, 1",
         right: "(x + 2)⁴ uses 1, 4, 6, 4, 1",
@@ -533,34 +533,34 @@ export const MATHS_BINOMIAL = defineGapLesson({
     {
       id: "p1",
       prompt: "Expand (x + 1)⁴.",
-      hint: "Use row 4 of Pascal's triangle and remember that every power of 1 is 1.",
+      hint: "Take row 4 of the triangle, and remember that every power of 1 is still 1.",
       answer: "x⁴ + 4x³ + 6x² + 4x + 1.",
       feedback: {
-        correct: "You matched row 4 and kept five terms, with the powers of x falling to zero.",
+        correct: "You found row 4, kept five terms, and let the powers of x fall to zero.",
         incorrect:
-          "Row 4 is 1, 4, 6, 4, 1 and there are five terms. The powers of x run from 4 down to 0.",
+          "Row 4 is 1, 4, 6, 4, 1, so there are five terms. The powers of x run from 4 down to 0.",
       },
     },
     {
       id: "p2",
       prompt: "Find the coefficient of x² in (x + 3)³.",
-      hint: "The x² term chooses one 3 and two x's; use C(3, 1).",
+      hint: "The x² term takes one 3 and two x's, so the count is C(3, 1).",
       answer: "The coefficient is 3 × 3 = 9, so the term is 9x².",
       feedback: {
-        correct: "You combined the choice count with the value of the chosen constant term.",
+        correct: "You joined the count of choices to the value of the chosen constant.",
         incorrect:
-          "The x² term comes from choosing one 3 from the three factors, in C(3, 1) = 3 ways. Each contributes 3, so the coefficient is 9.",
+          "The x² term picks one 3 from the three factors, in C(3, 1) = 3 ways. Each choice brings 3, so the coefficient is 9.",
       },
     },
     {
       id: "p3",
       prompt: "Use the first two terms of (1 + x)⁵ to approximate (1.01)⁵.",
-      hint: "Substitute x = 0.01 into 1 + 5x.",
+      hint: "Put x = 0.01 into the first two terms, 1 + 5x.",
       answer: "1 + 5(0.01) = 1.05, with the omitted terms making the true value slightly larger.",
       feedback: {
-        correct: "You identified n = 5 and substituted the small x into the linear term.",
+        correct: "You spotted n = 5 and put the small x into the linear term.",
         incorrect:
-          "The first two terms are 1 + 5x. With x = 0.01 that is 1.05; the x² term adds about 0.001, so 1.05 is an approximation, not the exact value.",
+          "The first two terms are 1 + 5x, which gives 1.05 at x = 0.01. The x² term adds about 0.001, so 1.05 is an estimate and not the exact value.",
       },
     },
   ],
@@ -695,30 +695,31 @@ export const MATHS_TRIG_RULE = defineGapLesson({
   },
   introduction: {
     hook:
-      "A surveyor measures two angles and one side of a triangular plot. There is no right angle, so Pythagoras and SOHCAHTOA do not apply directly. The sine rule relates each side to the angle opposite it; the cosine rule relates three sides to one angle. Choosing the wrong one is not a small slip, because the formula needs a particular pairing of information.",
+      "A surveyor measures two angles and one side of a triangular plot. There is no right angle, so Pythagoras does not apply. The sine rule ties each side to the angle opposite it. The cosine rule ties three sides to one angle. The wrong choice is not a small slip. Each rule needs its own pairing of facts.",
     why:
-      "The two rules are often memorised as two formulas and then selected by trial. The selection is actually determined by what is known. A matching side-and-opposite-angle pair points to the sine rule. Two sides and the angle between them, or all three sides, points to the cosine rule. This lesson starts with the labelling, because the most common error is pairing a side with the wrong angle before any calculation begins.",
+      "Both rules are often memorised and then picked by trial. The facts in front of you make the choice for you. A side with its opposite angle points to the sine rule. Two sides and the angle between them points to the cosine rule. This lesson starts with the labels. The usual error is a side paired with the wrong angle.",
   },
   explanation: [
     {
       heading: "Label sides by the angle they face",
       paragraphs: [
-        "In a triangle, side a is opposite angle A, side b opposite B, and side c opposite C. The labels are not tied to a fixed orientation; they move with the triangle. Before choosing a formula, write the known and unknown values against the correct opposite pairs. A side and an angle that are not opposite are not a sine-rule pair, even if they are both marked on the diagram.",
-        "The longest side faces the largest angle. This ordering is a free sanity check: if a calculation makes the side opposite the largest angle shorter than another side, the pairing or the arithmetic is wrong. It also helps decide whether an angle found with the sine rule should be acute or obtuse, because the largest angle must face the longest side.",
+        "Side a sits opposite angle A, side b opposite B and side c opposite C. The labels move with the triangle, and they hold no fixed place. Write the known and unknown values against the right pairs first. A side and an angle that are not opposite do not make a sine-rule pair. Marking both on the diagram does not change that.",
+        "The longest side faces the largest angle. That ordering is a free check on any answer. The side opposite the largest angle must be the longest. If it comes out shortest, the pairing or the arithmetic is wrong. The ordering also tells you whether a found angle should be acute or obtuse. The largest angle must face the longest side.",
       ],
     },
     {
       heading: "The sine rule needs a matching pair",
       paragraphs: [
-        "The sine rule states a/sin A = b/sin B = c/sin C. To use it, you need one complete side-and-opposite-angle pair and one other side or angle. Rearranging gives b = a sin B / sin A for a side, or sin B = b sin A / a for an angle. If the known angle and side are not opposite, the equation is false before any numbers are substituted.",
-        "The ambiguous case arises when two sides and a non-included angle are given. The sine of an angle and the sine of its supplement are equal, so an acute solution may have an obtuse partner. A diagram or the angle sum decides which triangle is intended. Reporting only the acute answer can miss a valid second triangle.",
+        "The sine rule reads a / sin A = b / sin B = c / sin C. To use it you need one complete pair and one other side or angle. For a side, rearrange to b = a sin B / sin A. For an angle, rearrange to sin B = b sin A / a. A pair that is not opposite makes the equation false before any number goes in.",
+        "Two sides and a non-included angle bring the ambiguous case. An angle and its supplement share the same sine. So an acute answer may have an obtuse partner. The diagram or the angle sum decides which triangle is meant. Reporting only the acute answer can lose a valid second triangle.",
       ],
     },
     {
       heading: "The cosine rule generalises Pythagoras",
       paragraphs: [
-        "The cosine rule states c² = a² + b² − 2ab cos C, where C is the angle between sides a and b. When C = 90°, cos C = 0 and the formula becomes Pythagoras. For any other angle, the cosine term corrects for the triangle not being right-angled. To find an angle from three sides, rearrange to cos C = (a² + b² − c²) / (2ab).",
-        "The area formula A = ½ab sin C uses the same included angle. Without the angle between the two known sides, the area is not determined: the sides can hinge and enclose different areas. That is why the formula names C, the included angle, rather than any angle in the triangle.",
+        "The cosine rule reads c² = a² + b² − 2ab cos C. The angle C sits between sides a and b. At C = 90° the cosine is 0, and the rule becomes Pythagoras. For any other angle the cosine term corrects the total. Three sides give an angle when you rearrange the rule. Then cos C is (a² + b² − c²) / (2ab).",
+        "The area formula A = ½ab sin C uses that same included angle. Without the angle the two sides can hinge, and the area changes as they do. That is why the formula names C. C is the angle between the known sides, and not any other angle.",
+        "Check the answer against the picture before you trust it. The longest side must sit opposite the largest angle. A side shorter than one opposite a smaller angle is a slip in the labelling.",
       ],
     },
   ],
@@ -727,28 +728,28 @@ export const MATHS_TRIG_RULE = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The sine rule pairs each side with the sine of its opposite angle. Every fraction is a complete pair.",
+        "The sine rule pairs each side with the sine of its opposite angle. Each fraction is one complete pair.",
       notation: "a / sin A = b / sin B = c / sin C",
       caption:
-        "Use it when one fraction is complete and the other contains the unknown. The side and angle in each fraction must be opposite each other.",
+        "Use the rule when one fraction is complete and the other holds the unknown. The side and the angle inside a fraction must face each other. That pairing is the whole condition.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "The cosine rule uses the angle between two sides. The side being found is opposite that included angle.",
+        "The cosine rule uses the angle between two sides. The side being found sits opposite that included angle.",
       notation: "c² = a² + b² − 2ab cos C",
       caption:
-        "At C = 90° the cosine term vanishes and the rule becomes Pythagoras. The included angle is the one between the two known sides.",
+        "At 90° the cosine term disappears, and the rule becomes Pythagoras again. The included angle sits between the two known sides. It is never one of the other two angles.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The area formula uses two sides and the sine of the angle between them. The angle is not optional because the same two sides can enclose different areas.",
+        "The area formula takes two sides and the sine of the angle between them. The angle is required, because the same sides can enclose many areas.",
       notation: "Area = ½ab sin C",
       caption:
-        "For sides 6 and 8 with included angle 30°, the area is ½ × 6 × 8 × 0.5 = 12 square units.",
+        "With sides 6 and 8 around an angle of 30°, the area is ½ × 6 × 8 × 0.5 = 12 square units. Hinging the same two sides changes the area. That is why the angle has to be given.",
     },
   ],
   workedExamples: [
@@ -758,19 +759,19 @@ export const MATHS_TRIG_RULE = defineGapLesson({
         "In a triangle, angle A = 40°, angle B = 75° and side a = 8 cm. Find side b.",
       steps: [
         {
-          move: "Use the sine rule with the complete pair a and A, and the unknown b with B.",
+          move: "Use the sine rule with the complete pair a and A. The unknown b pairs with B.",
           why:
-            "Side a is opposite angle A and side b is opposite angle B. Each fraction contains a matching pair, which is the condition for the sine rule.",
+            "Side a is opposite A, and side b is opposite B. Each fraction holds a matching pair, which is the condition for this rule.",
         },
         {
-          move: "Rearrange to b = a sin B / sin A = 8 sin 75° / sin 40°.",
+          move: "Rearrange to b = a sin B / sin A, which gives 8 sin 75° / sin 40°.",
           why:
-            "Multiplying both sides by sin B isolates b. The known side is multiplied by the ratio of the two sines.",
+            "Multiplying both sides by sin B leaves b alone. The known side is multiplied by the ratio of the two sines.",
         },
         {
-          move: "Evaluate to get b ≈ 12.0 cm.",
+          move: "Evaluate to reach b ≈ 12.0 cm.",
           why:
-            "The result is longer than side a, and B is larger than A, so the side-to-angle ordering is consistent.",
+            "The answer is longer than side a, and B is larger than A. So the side-to-angle ordering holds.",
         },
       ],
       answer: "b ≈ 12.0 cm.",
@@ -781,19 +782,19 @@ export const MATHS_TRIG_RULE = defineGapLesson({
         "Two sides of a triangle are 7 cm and 9 cm, and the angle between them is 60°. Find the third side.",
       steps: [
         {
-          move: "Use the cosine rule with a = 7, b = 9 and C = 60°, where c is the unknown side.",
+          move: "Use the cosine rule with a = 7, b = 9 and C = 60°, where c is the unknown.",
           why:
-            "The known angle is between the two known sides, which is exactly the cosine-rule configuration; the sine rule has no complete pair.",
+            "The known angle sits between the two known sides, which is the cosine-rule shape. The sine rule has no complete pair here.",
         },
         {
-          move: "Substitute: c² = 49 + 81 − 2 × 7 × 9 × cos 60° = 130 − 63 = 67.",
+          move: "Substitute to get c² = 49 + 81 − 2 × 7 × 9 × cos 60° = 130 − 63 = 67.",
           why:
-            "cos 60° = 0.5, so the correction term is 63. The square of the third side is 67, not 130.",
+            "cos 60° = 0.5, so the correction term is 63. The square of the third side is 67, and not 130.",
         },
         {
-          move: "Take the positive root: c = √67 ≈ 8.19 cm.",
+          move: "Take the positive root, which gives c = √67 ≈ 8.19 cm.",
           why:
-            "A length cannot be negative. The result lies between 7 and 9, consistent with the angle being between the two known sides.",
+            "A length cannot be negative. The answer lies between 7 and 9, which fits an angle between the two known sides.",
         },
       ],
       answer: "c = √67 ≈ 8.19 cm.",
@@ -804,9 +805,9 @@ export const MATHS_TRIG_RULE = defineGapLesson({
       id: "m1",
       belief: "The sine rule can be used with any side and any angle in the triangle.",
       whyItFails:
-        "The sine rule pairs a side with the angle opposite it. A side and an adjacent angle do not form a valid fraction, so the equation is structurally wrong even if the numbers look plausible. The result will not satisfy the triangle.",
+        "The sine rule pairs a side with its opposite angle. A side and a neighbouring angle do not make a valid fraction. The equation is wrong from the start, even when the numbers look plausible. The result will fail the triangle.",
       correction:
-        "Label each side with the angle it faces before substituting. If a fraction mixes a side with an angle that is not opposite, stop and relabel.",
+        "Label each side with the angle it faces before you substitute. If a fraction mixes a side with an angle that is not opposite, stop. Relabel before you substitute.",
       contrast: {
         wrong: "Use side a with angle B because both are known.",
         right: "Use side a with angle A, and side b with angle B.",
@@ -816,9 +817,9 @@ export const MATHS_TRIG_RULE = defineGapLesson({
       id: "m2",
       belief: "The cosine rule always gives the longest side.",
       whyItFails:
-        "The cosine rule gives the side opposite the included angle, which may be any of the three sides depending on which angle is used. It is not a formula for the longest side. If the included angle is small, the opposite side can be shorter than one of the given sides.",
+        "The rule gives the side opposite the angle you used. That side may be any of the three. It is not a formula for the longest side. With a small included angle the opposite side can be shorter than a given side.",
       correction:
-        "Identify which side is opposite the included angle and solve for that side. Then check the result against the triangle inequality and the side-angle ordering.",
+        "Name the side opposite the included angle, and solve for it. Then check the answer against the triangle inequality and the side-angle ordering.",
       contrast: {
         wrong: "c must be the longest side because it is by itself.",
         right: "c is the side opposite angle C; its length depends on the included angle.",
@@ -830,10 +831,10 @@ export const MATHS_TRIG_RULE = defineGapLesson({
       id: "p1",
       prompt:
         "A triangle has angle A = 30°, angle B = 90° and side a = 7 cm. Find side b.",
-      hint: "This is a sine-rule pair: a with A, b with B.",
+      hint: "This is a sine-rule pair: a goes with A, and b goes with B.",
       answer: "b = 7 sin 90° / sin 30° = 14 cm.",
       feedback: {
-        correct: "You used the complete pair and the right angle's sine of 1.",
+        correct: "You used the complete pair, and you took the sine of 90° as 1.",
         incorrect:
           "The pair is a with A and b with B. sin 90° = 1 and sin 30° = 0.5, so b = 7 / 0.5 = 14 cm.",
       },
@@ -842,10 +843,10 @@ export const MATHS_TRIG_RULE = defineGapLesson({
       id: "p2",
       prompt:
         "Two sides are 3 cm and 4 cm with an included angle of 60°. Find the third side.",
-      hint: "Use c² = a² + b² − 2ab cos C with cos 60° = 0.5.",
+      hint: "Use c² = a² + b² − 2ab cos C, with cos 60° = 0.5.",
       answer: "c² = 9 + 16 − 12 = 13, so c = √13 ≈ 3.61 cm.",
       feedback: {
-        correct: "You subtracted the cosine correction rather than adding it.",
+        correct: "You subtracted the cosine correction instead of adding it.",
         incorrect:
           "The correction is 2 × 3 × 4 × 0.5 = 12, so c² = 25 − 12 = 13. The third side is about 3.61 cm.",
       },
@@ -853,12 +854,12 @@ export const MATHS_TRIG_RULE = defineGapLesson({
     {
       id: "p3",
       prompt: "A triangle has sides 6 cm and 8 cm, with 30° between them. Find its area.",
-      hint: "Use ½ab sin C; the angle must be between the two sides.",
+      hint: "Use ½ab sin C, and keep the angle between the two given sides.",
       answer: "Area = ½ × 6 × 8 × sin 30° = 12 cm².",
       feedback: {
         correct: "You used the included angle and halved the product.",
         incorrect:
-          "The formula is ½ab sin C. sin 30° = 0.5, so the area is ½ × 6 × 8 × 0.5 = 12 cm².",
+          "The formula is ½ab sin C, with sin 30° = 0.5. So the area is ½ × 6 × 8 × 0.5 = 12 cm².",
       },
     },
   ],

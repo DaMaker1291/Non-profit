@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T10:46:21.682Z",
+  "generatedAt": "2026-12-14T12:01:38.823Z",
   "seedsPerConcept": 40,
-  "pilotConcepts": 60,
+  "pilotConcepts": 62,
   "conceptsWithNoTaggedDraw": [
     "data-charts",
     "ratio",
@@ -12,6 +12,7 @@
     "functions",
     "logic-maths",
     "iteration",
+    "polynomials",
     "trig-identity"
   ],
   "failures": [],
@@ -873,6 +874,21 @@
       "repaired": true
     },
     {
+      "conceptId": "binomial",
+      "title": "Binomial expansion",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 40,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "circle-geometry-adv",
       "title": "Advanced circle geometry",
       "subject": "maths",
@@ -890,6 +906,21 @@
     {
       "conceptId": "iteration",
       "title": "Numerical iteration",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 0,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": false
+    },
+    {
+      "conceptId": "polynomials",
+      "title": "Polynomials & factor theorem",
       "subject": "maths",
       "draws": 40,
       "tagged": 0,

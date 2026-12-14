@@ -816,6 +816,30 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "row-n@binomial": {
+    misconceptionId: "row-n",
+    conceptId: "binomial",
+    reveals:
+      "The row of Pascal's triangle did not match the power. A power of n needs row n, which starts at 1. Row 3 gives four coefficients, so it expands a cube and nothing higher.",
+    contrasts: [
+      {
+        works: "(x + 2)³ uses row 3, which is 1, 3, 3, 1, and expands to x³ + 6x² + 12x + 8.",
+        worksNote:
+          "Correct. Three is the power and three is the row, and the four coefficients match the four terms.",
+        fails: "(x + 2)⁴ uses row 3, which is 1, 3, 3, 1, so the expansion has four terms.",
+        failsNote:
+          "A fourth power has five terms, because the powers run from 4 down to 0. Row 4 is 1, 4, 6, 4, 1.",
+        difference:
+          "The row number equals the power. Counting the coefficients gives the power plus one, which is the check.",
+        move:
+          "Read the power first. Take the row with that number, write the powers of both parts, then attach one coefficient to each term.",
+      },
+    ],
+    check:
+      "Expand (x + 2)⁴, then say which row of Pascal's triangle you used and why.",
+    review: "unreviewed",
+  },
+
   "cos-amb@trig-rule": {
     misconceptionId: "cos-amb",
     conceptId: "trig-rule",

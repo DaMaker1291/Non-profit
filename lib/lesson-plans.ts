@@ -3542,6 +3542,158 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
         "Each solution brings its own acid and its own water, and the mix holds both. The percentage of the mix is the total acid over the total volume, never the average of the two percentages. That is the quantity the equation tracks.",
     },
   },
+  "growth-decay": {
+    conceptId: "growth-decay",
+    objective: "Write repeated percentage change with a multiplier, use a power for n periods, and read a half-life.",
+    intuition:
+      "A £500 saving earns 4% a year. The second year's interest comes from a larger balance. Growth repeats on a moving base, and a power counts the periods.",
+    idea: [
+      "Repeated percentage change is a multiplication, and the multiplier is 1 + r for a rise. A 4% rise leaves 104% of the amount, so the multiplier is 1.04.",
+      "The number of periods becomes a power. For three years the factor is 1.04³, and 500 × 1.04³ gives £562.43, to the nearest penny and no further.",
+      "The exponent counts the periods, and not the size of the rate. Doubling the rate and doubling the time both matter, and they matter differently.",
+      "Decay uses a multiplier below one. A 15% fall leaves 85%, so the factor is 0.85, and 12000 × 0.85³ gives about £7,370 after three whole years.",
+      "A half-life halves the amount each time. A 20 g sample with a 5-year half-life keeps 20 × (1/2)³ = 2.5 g after three half-lives, which is 15 years.",
+      "Compare the models by drawing both on one pair of axes. Exponential growth bends upward and linear growth stays straight, so the gap widens with each period.",
+    ],
+    traps: [
+      {
+        move: "A 5% increase for 10 years is a 50% increase in total.",
+        why: "Each year's 5% applies to the new amount. The factor is 1.05¹⁰ ≈ 1.629, so the rise is about 63%, and not 50%.",
+      },
+      {
+        move: "After three half-lives, none of the sample remains.",
+        why: "Half of a half of a half is left. That is 1/8 of the start, so 20 g becomes 2.5 g, and the amount never reaches zero.",
+      },
+      {
+        move: "The exponent is the number of years, even when the rate is monthly.",
+        why: "The exponent counts the compounding periods. A monthly rate over three years needs 36 as the power, not 3.",
+      },
+    ],
+    usedFor:
+      "Population, savings, depreciation and radioactivity use this factor. A half-life dates a sample. The spread of a virus uses growth.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "axes", "xMin": 0, "xMax": 5, "yMin": 0, "yMax": 8, "xLabel": "years", "yLabel": "amount", "points": [{"at": [0, 1]}, {"at": [1, 1.5]}, {"at": [2, 2.25]}, {"at": [3, 3.375]}, {"at": [4, 5.0625]}, {"at": [5, 7.59375]}]},
+      caption:
+        "Each period multiplies the whole amount, so the points rise faster as the years pass. A 50% rise each year takes 1 to 1.5 to 2.25, and the curve bends upward because every step starts from a larger base.",
+    },
+  },
+
+
+
+  "polynomials": {
+    conceptId: "polynomials",
+    objective: "Test a linear factor with the factor theorem, divide a cubic, and use the degree to cap the roots.",
+    intuition:
+      "A cubic can cross the x-axis three times at most. One root lets you divide, and the division turns the rest into a quadratic you can factorise.",
+    idea: [
+      "A polynomial is a sum of powers with whole-number exponents. Its degree is the largest power, so a cubic has degree three.",
+      "The factor theorem says x − a is a factor when P(a) = 0. Substituting one number is much faster than a long division when you are testing a guess.",
+      "For P(x) = x³ − 2x² − 5x + 6, P(1) = 1 − 2 − 5 + 6 = 0, so x − 1 is a genuine factor of the cubic, and 1 is one of its roots.",
+      "Long division then reduces the degree by one. Dividing by x − 1 leaves a quadratic, and that quadratic factorises in the usual way.",
+      "A zero remainder means the factor is genuine. A remainder means the division is not exact, so the divisor is not a factor.",
+      "The degree caps the real roots. A cubic has at most three, so a fourth crossing would contradict the algebra outright.",
+    ],
+    traps: [
+      {
+        move: "If P(2) = 0, then x + 2 is a factor.",
+        why: "The factor is x − 2, because the sign flips. P(2) = 0 proves that x − 2 divides the polynomial.",
+      },
+      {
+        move: "A cubic must have three real roots, because its degree is three.",
+        why: "The degree caps the count and does not guarantee it. x³ − x + 5 has one real root, and two complex roots.",
+      },
+      {
+        move: "A remainder can be absorbed into the constant term of the quotient.",
+        why: "The quotient then no longer multiplies back to the original. A remainder proves the divisor is not a factor.",
+      },
+    ],
+    usedFor:
+      "Factorising a cubic solves equations and sketches curves. Engineering models use polynomials. Division appears in integration.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "axes", "xMin": 0, "xMax": 4, "yMin": -1, "yMax": 6, "xLabel": "x", "yLabel": "y", "curve": {"a": 1, "b": -3, "c": 2}},
+      caption:
+        "The curve y = x² − 3x + 2 crosses the x-axis at 1 and 2, and meets the y-axis at 2. Each crossing is a root, and a root is what the factor theorem finds by substituting a value.",
+    },
+  },
+  "binomial": {
+    conceptId: "binomial",
+    objective: "Expand (a + b)ⁿ from Pascal's row or the binomial coefficients, and pick one term without expanding.",
+    intuition:
+      "A square tile of side a + b splits into four pieces, and the same splitting repeats for a cube. Each piece carries a coefficient, and that is what the expansion counts.",
+    idea: [
+      "An expansion writes a power of a sum as a list of terms. (x + 2)³ gives four terms, and each one pairs a power of x with a power of 2.",
+      "The coefficients come from Pascal's triangle. Row three is 1, 3, 3, 1, and those four numbers sit in front of the four terms.",
+      "The powers always add to n. In (x + 2)³ every term pairs an x-power with a 2-power, and the two exponents total three.",
+      "Use a combination to get one coefficient without writing the whole row. The term in x² from (x + 2)⁵ has coefficient 5C2 × 2³ = 80.",
+      "Signs follow the second term. In (2x − 1)³ the odd powers of −1 make alternate terms negative, which gives 8x³ − 12x² + 6x − 1.",
+      "A first-order approximation keeps the first two terms only. (1 + x)ⁿ ≈ 1 + nx holds for small x, and the terms left out are the small ones.",
+    ],
+    traps: [
+      {
+        move: "(x + 2)³ is x³ + 8, because each part is cubed.",
+        why: "The cross terms are missing. The full expansion is x³ + 6x² + 12x + 8, and three of its four terms disappear in that answer.",
+      },
+      {
+        move: "Pascal's row 3 works for (x + 2)⁴, because the first term is x.",
+        why: "The row must match the power. A fourth power needs row 4, which is 1, 4, 6, 4, 1, and row 3 gives the wrong coefficients.",
+      },
+      {
+        move: "The coefficient of a term is just the binomial coefficient.",
+        why: "The second part of the bracket contributes too. In (x + 2)⁵ the x² term also carries 2³ = 8, so the coefficient is 80.",
+      },
+    ],
+    usedFor:
+      "Probability of a run of successes uses the same coefficients. A small change is estimated with a first-order expansion. Engineering tolerance work uses it.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "rectangle", "widthParts": [{"units": 1, "label": "a"}, {"units": 1, "label": "b"}], "heightParts": [{"units": 1, "label": "a"}, {"units": 1, "label": "b"}], "cellLabels": ["a²", "ab", "ab", "b²"]},
+      caption:
+        "A square of side a + b is cut into four pieces, and the pieces are a², ab, ab and b². Added together they give a² + 2ab + b², and the two ab pieces are the cross terms an expansion must not drop.",
+    },
+  },
+
+  "trig-rule": {
+    conceptId: "trig-rule",
+    objective: "Choose the sine rule or the cosine rule, label each side with its opposite angle, and find a side, an angle or an area.",
+    intuition:
+      "A triangle with no right angle still has rules. The sine rule pairs a side with the angle opposite it, and the cosine rule handles the side between two known sides.",
+    idea: [
+      "Label the triangle before choosing a rule. Side a sits opposite angle A, side b opposite B and side c opposite C, with capitals for angles.",
+      "Use the sine rule when you hold a matching pair. a / sin A = b / sin B finds the missing side, and the inverse finds a missing angle.",
+      "Use the cosine rule when three sides meet at one angle. c² = a² + b² − 2ab cos C finds c, and rearranging finds the angle at C.",
+      "The cosine rule becomes Pythagoras at 90°. The cosine of 90° is 0, so the last term vanishes and c² = a² + b² remains.",
+      "The area is half the product of two sides times the sine of the angle between them. Area = ½ ab sin C uses the angle between a and b.",
+      "A rule that fits the data is not always the quickest one. Check which pair you have, then pick the rule that needs no rearrangement of the other.",
+    ],
+    traps: [
+      {
+        move: "The sine rule works with any side and any angle in the triangle.",
+        why: "The pair must be opposite. Side a goes with angle A, and mixing a side with a neighbouring angle gives a wrong answer.",
+      },
+      {
+        move: "The cosine rule always gives the longest side.",
+        why: "It gives the side opposite the angle you used. The angle decides the side, and the largest angle gives the longest side.",
+      },
+      {
+        move: "The area of a triangle is ½ × base × height, so the sine formula is not needed.",
+        why: "The height is often unknown. ½ ab sin C works from two sides and the angle between them, which is what a problem usually gives.",
+      },
+    ],
+    usedFor:
+      "Surveying a field and navigating a bearing both use these rules. Forces at an angle resolve with them. Engineering measures across an obstacle this way.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "axes", "xMin": 0, "xMax": 5, "yMin": 0, "yMax": 4, "lines": [{"from": [0, 0], "to": [4, 0], "label": "c", "labelAt": "middle"}, {"from": [4, 0], "to": [1, 3], "label": "a", "labelAt": "middle"}, {"from": [1, 3], "to": [0, 0], "label": "b", "labelAt": "middle"}], "xLabel": "", "yLabel": ""},
+      caption:
+        "The triangle carries three sides with no right angle, so the sine and cosine rules take over from Pythagoras. Each side is labelled with the angle opposite it, and that pairing is what makes either rule work.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {
