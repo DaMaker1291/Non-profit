@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-14T14:48:31.886Z",
+  "generatedAt": "2026-12-14T15:36:05.627Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-14T14:34:23.000Z",
+    "at": "2026-12-14T15:21:14.804Z",
     "command": "npm run verify:lesson",
     "passed": 3890,
     "failed": 0,
@@ -2932,7 +2932,7 @@
       "conceptId": "algorithms-search",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -3004,7 +3004,7 @@
       "conceptId": "algorithms-sort",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -3148,7 +3148,7 @@
       "conceptId": "complexity",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -3796,7 +3796,7 @@
       "conceptId": "recursion",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,

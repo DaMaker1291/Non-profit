@@ -45242,6 +45242,142 @@ const COMPUTING_AUTHORED_PLANS = {
             caption: "The picture reads by key, never by position. Ada returns 9 because the key exists. Writing Lin creates a second entry. Asking for Sam stops the program, because no value is stored under that name.",
         },
     },
+    "algorithms-search": {
+        conceptId: "algorithms-search",
+        objective: "Choose linear or binary search, trace the bounds, and say what the sorted list buys you.",
+        intuition: "Finding a word in a dictionary is quick because the words are in order. You open near the middle, then choose one half. A search that uses order is far shorter than one that reads every page.",
+        idea: [
+            "A search is a loop with a decision. It reads a position, compares the value with the target, and then either stops or moves on.",
+            "Linear search reads every item in turn. It works on any list, and on an unsorted list it is the only search that can work at all.",
+            "Binary search needs a sorted list. It reads the middle item, then keeps the half that could still hold the target and discards the other half.",
+            "Each comparison removes about half the remaining items. A list of 1,000 items takes about 10 comparisons, because 2 to the power 10 is 1,024.",
+            "Two bounds, low and high, track the part still in play. The middle is the average of the two, and the loop ends when low passes high.",
+            "The bounds are where binary search breaks. A middle that never moves, or a loop that stops one item early, can miss the target or run forever.",
+        ],
+        traps: [
+            {
+                move: "Binary search works on any list, and sorting only makes it faster.",
+                why: "Binary search depends on order to choose a half. On an unsorted list it can discard the half that held the target.",
+            },
+            {
+                move: "Binary search checks every item, just in a clever order.",
+                why: "It checks one item per step and throws the rest away. Ten steps can cover a thousand items.",
+            },
+            {
+                move: "A binary search that works on one example is finished.",
+                why: "One example can miss a boundary fault. Test the first item, the last item, a value that is absent and an empty list.",
+            },
+        ],
+        usedFor: "Phone books, indexes and database lookups all use ordered search. Exam questions ask for the number of comparisons. A missed boundary is the usual lost mark.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "list", "label": "sorted: 3 7 11 19 23 31", "detail": "the order is what makes it work", "kind": "start" }, { "id": "mid", "label": "middle is 11", "detail": "compare with the target, 23" }, { "id": "half", "label": "keep the right half", "detail": "19, 23 and 31 remain" }, { "id": "found", "label": "middle is 23", "detail": "found in three checks", "kind": "end" }], "edges": [{ "from": "list", "to": "mid" }, { "from": "mid", "to": "half" }, { "from": "half", "to": "found" }] },
+            caption: "The list is sorted first, so the middle tells you which half to keep. The middle 11 is smaller than 23, so the left half goes. The next middle is 23, and three checks have found it.",
+        },
+    },
+    "algorithms-sort": {
+        conceptId: "algorithms-sort",
+        objective: "Trace a bubble sort pass, explain a merge sort, and say what Big-O measures.",
+        intuition: "Sorting a hand of cards means putting one card in place at a time. A computer sorts by comparing pairs, and the order of those comparisons decides how much work it does.",
+        idea: [
+            "Sorting puts items into a defined order. The order might be numbers, letters or a key you chose, and the same method works if the comparison is consistent.",
+            "Bubble sort compares neighbours and swaps them when they are the wrong way round. One pass moves the largest remaining item to the end of the list.",
+            "The passes repeat until a pass makes no swaps. At that point the list is sorted, because no neighbouring pair is out of order.",
+            "Merge sort splits the list in half until each piece holds one item. It then merges the pieces back in order, taking the smaller front item each time.",
+            "Each merge level reads the whole list once, and there are about log n levels. That is why merge sort grows as n log n rather than n squared.",
+            "Big-O describes how the work grows with the input size. It does not predict seconds, and a slower-growing method can still lose on a tiny list.",
+        ],
+        traps: [
+            {
+                move: "Merge sort is always faster, so bubble sort is never useful.",
+                why: "On a short or nearly sorted list, bubble sort's overhead is tiny. Merge sort pays for splitting and for extra memory.",
+            },
+            {
+                move: "Big-O tells you exactly how many seconds an algorithm takes.",
+                why: "It gives growth, not a stopwatch. A machine, a language and constant overheads all move the real time.",
+            },
+            {
+                move: "Bubble sort is finished after one pass.",
+                why: "One pass places only the largest item. The list needs repeated passes, and it needs one clean pass to prove it is sorted.",
+            },
+        ],
+        usedFor: "Leaderboards, search results and file lists are sorted. Exam questions compare two methods. A stated order of growth is a claim you can check.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "start", "label": "5 2 9 1", "detail": "out of order", "kind": "start" }, { "id": "swap", "label": "swap neighbours", "detail": "5 and 2 become 2 and 5" }, { "id": "pass", "label": "one pass ends", "detail": "the 9 has reached the end" }, { "id": "done", "label": "1 2 5 9", "detail": "a clean pass, so it stops", "kind": "end" }], "edges": [{ "from": "start", "to": "swap" }, { "from": "swap", "to": "pass" }, { "from": "pass", "to": "done" }] },
+            caption: "Each comparison looks at two neighbours and swaps them if they are the wrong way round. One pass walks the list and leaves the largest item at the end. The passes repeat until a pass swaps nothing.",
+        },
+    },
+    "recursion": {
+        conceptId: "recursion",
+        objective: "Write a recursive function with a base case, and trace the stack on the way down and back.",
+        intuition: "Russian dolls open to a smaller doll inside. Each one is the same shape, and the smallest holds nothing. A recursive function solves a smaller copy of its own problem until the smallest case stops it.",
+        idea: [
+            "A recursive call is the same job on a smaller input. factorial(4) needs 4 times factorial(3), which needs 3 times factorial(2), and so on.",
+            "A base case stops the descent. factorial(1) returns 1 without calling itself, so the chain of calls has somewhere to end.",
+            "Each call waits for the one below it. The stack stores the return point and the pending multiplication, which is why the answer is built on the way back up.",
+            "A recursive function must move towards its base case. A call that passes the same value, or a larger one, never reaches the stop.",
+            "Recursion and iteration both repeat work. Recursion suits a structure that splits, such as a tree, while a loop suits a run of items.",
+            "Depth costs memory. Each waiting call holds a frame, so a very deep recursion can run out of stack where a loop would not.",
+        ],
+        traps: [
+            {
+                move: "A recursive function is just a function that calls itself.",
+                why: "That is the shape, not the method. It needs a smaller input each time and a base case that returns.",
+            },
+            {
+                move: "Recursion is always slower, so it should always be replaced.",
+                why: "It costs call overhead, and it can be far clearer on trees and divide-and-conquer. Choose by the shape of the problem.",
+            },
+            {
+                move: "The stack forgets the earlier calls.",
+                why: "The stack is exactly what remembers them. Each frame keeps its own values and waits for the call below it.",
+            },
+        ],
+        usedFor: "Trees, folders and divide-and-conquer all use recursion. Exam questions ask for the base case and the trace. A missing base case is a crash, not a slow answer.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "call", "label": "factorial(4)", "detail": "needs 4 × factorial(3)", "kind": "start" }, { "id": "down", "label": "call factorial(3)", "detail": "and then 2 and 1" }, { "id": "base", "label": "factorial(1) = 1", "detail": "the base case returns" }, { "id": "back", "label": "1 × 2 × 3 × 4", "detail": "24 comes back up", "kind": "end" }], "edges": [{ "from": "call", "to": "down" }, { "from": "down", "to": "base" }, { "from": "base", "to": "back" }] },
+            caption: "Each call asks for a smaller one, so the work goes down the stack. The base case answers without asking again. The answers then multiply on the way back up, ending with 24.",
+        },
+    },
+    "complexity": {
+        conceptId: "complexity",
+        objective: "Count the work an algorithm does, name its growth class, and choose a method for the input size.",
+        intuition: "Walking a mile and crossing a country are both walks. The method is the same, and the time is not. Complexity asks how the work grows as the input grows, not how long one run took.",
+        idea: [
+            "Start by naming the steps the algorithm repeats. The loop that runs most often usually decides the growth, so count it against the input size n.",
+            "Drop constant factors and slower-growing terms. 3n + 5 and n grow the same way, and n squared outgrows n once n is large.",
+            "Each class has a shape. Constant work O(1), halving work O(log n), one pass O(n), a pass over a halving structure O(n log n) and a nested pair O(n squared).",
+            "Reading every item is linear. Binary search is logarithmic because it halves the range, so doubling the list adds one comparison.",
+            "A nested loop over the same list multiplies the work. Two loops one after another add, which is why they stay linear.",
+            "The input range decides what is acceptable. A method with terrible growth can be right for ten items, and wrong for a million.",
+        ],
+        traps: [
+            {
+                move: "O(n squared) means the program performs exactly n squared operations.",
+                why: "It gives the growth, not the count. A nested loop with a shortcut can do far fewer than n squared steps.",
+            },
+            {
+                move: "A faster computer makes an exponential algorithm practical.",
+                why: "Extra speed multiplies a huge number by a small factor. Exponential growth still outruns hardware at a modest input size.",
+            },
+            {
+                move: "A shorter program is always the faster one.",
+                why: "Speed comes from the work done, not the line count. A short nested loop can be slower than a longer single pass.",
+            },
+        ],
+        usedFor: "Choosing a method, or explaining a slow page, is a complexity question. Exam answers expect a class and a reason. A measured profile beats a guess.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "count", "label": "count the work", "detail": "one pass over n items", "kind": "start" }, { "id": "grow", "label": "keep the biggest term", "detail": "3n + 5 becomes n" }, { "id": "drop", "label": "drop the constant", "detail": "the 3 does not change growth" }, { "id": "name", "label": "name the class", "detail": "O(n), linear", "kind": "end" }], "edges": [{ "from": "count", "to": "grow" }, { "from": "grow", "to": "drop" }, { "from": "drop", "to": "name" }] },
+            caption: "The picture is the order of the reasoning. Count the repeated work against the input size, keep the fastest-growing term, drop the constant, then name the class. Here one pass gives O(n).",
+        },
+    },
 };
 const BASE_LESSON_PLANS = {
     ...lesson_plans_supplemental_1.SUPPLEMENTAL_LESSON_PLANS,

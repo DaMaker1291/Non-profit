@@ -56,30 +56,33 @@ export const COMPUTING_RECURSION = defineGapLesson({
   },
   introduction: {
     hook:
-      "A set of nested Russian dolls contains another doll, which contains another. To count them, you open one, then solve the same problem for the smaller set inside, and stop when a doll does not open. The stopping case is not an afterthought: without it, you keep opening and never return an answer. Recursion is that shape in code.",
+      "A set of Russian dolls holds a smaller doll inside. You open one doll, then solve the same problem for the smaller set. You stop when a doll does not open. Recursion is that shape in code.",
     why:
-      "A recursive function is often introduced with factorial and then left as a trick. The important idea is that the function solves a smaller instance of the same problem and trusts the result. That trust is only safe when the input moves toward a base case every time. The call stack is what remembers the unfinished work; it is also the resource that overflows when the stopping condition is wrong or too deep.",
+      "A recursive function solves a smaller copy of the same problem. It trusts the result that comes back. That trust is safe only when the input moves toward a base case. The call stack remembers the unfinished work. It is also the memory that overflows when the stopping rule is wrong.",
   },
   explanation: [
     {
-      heading: "A recursive call is a smaller version of the same problem",
+      heading: "A recursive call is a smaller copy of the same problem",
       paragraphs: [
-        "factorial(4) is defined as 4 × factorial(3). The function does not expand the whole chain in one step; it asks for the smaller result and multiplies when that result returns. The same definition applies at every level, which is why the code is short. The price is that the function must be able to recognise when the problem is small enough to answer directly.",
-        "The base case is the smallest instance with a known answer. For factorial, factorial(0) = 1. For a list sum, the empty list sums to zero. The base case must be reached by every path; a function that only reduces an even number, for example, will miss the odd case and recurse forever. Writing the base case first makes that condition part of the design rather than a patch.",
+        "factorial(4) is 4 × factorial(3). The function asks for the smaller result and multiplies when it returns. The same definition applies at every level. That is why the code stays short. The function must also know when the problem is small enough to answer.",
+        "The base case is the smallest instance with a known answer. For factorial, factorial(0) = 1. For a list sum, the empty list sums to zero. Every path must reach the base case. A function that only reduces even numbers will miss the odd case. Write the base case first, so it is part of the design.",
+        "The input must get smaller on every call. factorial(n − 1) does that. A call that passes n itself never changes the problem. A call that adds one moves away from zero. Either mistake recurses until the stack runs out.",
       ],
     },
     {
       heading: "The stack remembers where each call must return",
       paragraphs: [
-        "When factorial(4) calls factorial(3), the first call is suspended with a pending multiplication by 4. That pending work sits on the call stack. The calls nest until factorial(0) returns 1, then the stack unwinds: 1 returns to factorial(1), which computes 1 × 1 = 1; that returns to factorial(2), which computes 2 × 1 = 2; and so on until 4 × 6 = 24.",
-        "The stack is finite. A recursion a million levels deep can overflow even when each frame is small, because every pending call consumes memory. A language may optimise tail calls, where the recursive call is the last operation and no work remains after it, but a learner should not assume that optimisation. Depth is part of the algorithm's cost, just like time.",
+        "factorial(3) calls factorial(2) and waits. Its pending multiplication by 3 sits on the call stack. The calls nest until factorial(0) returns 1. Then the stack unwinds. factorial(1) returns 1. factorial(2) returns 2. factorial(3) returns 6.",
+        "The stack is finite. A recursion a million levels deep can overflow, even when each frame is small. Every pending call uses memory. Some languages optimise a call that is the last operation. A learner should not assume that. Depth is part of the cost, just like time.",
+        "A trace shows the descent and the unwind. The left side records the pending work. The right side records the value each frame returns. Read the trace from the bottom up to follow the answers.",
       ],
     },
     {
-      heading: "Recursion and iteration are different shapes for repetition",
+      heading: "Recursion and iteration are two shapes for repetition",
       paragraphs: [
-        "Any recursion can be rewritten as a loop with an explicit stack, and many simple recursions become a loop with an accumulator. Iteration usually uses constant extra memory and avoids function-call overhead. Recursion usually expresses a divide-and-conquer structure more directly: a tree walk visits a node and then recursively visits its children, which mirrors the data.",
-        "The choice is not about which is more advanced. A factorial is clearer as a loop for most readers; a directory tree or a parser is clearer recursively because the data is nested. The engineering question is whether the natural expression is worth the stack depth. If the depth is bounded and small, recursion can be the better explanation; if it grows with user input, an explicit loop or stack is safer.",
+        "Any recursion can be rewritten as a loop with an explicit stack. Many simple recursions become a loop with an accumulator. Iteration usually uses constant extra memory. It also avoids the cost of a function call. Recursion can express a divide-and-conquer structure directly.",
+        "A tree walk visits a node, then visits its children. That mirrors the data. The choice is not about which shape is more advanced. A factorial is often clearer as a loop. A nested tree or a parser is often clearer as recursion. Ask whether the natural shape is worth the depth.",
+        "If the depth grows with user input, use an explicit stack. That puts the depth in memory you can measure. If the depth is small and fixed, recursion can be the better explanation.",
       ],
     },
   ],
@@ -88,31 +91,31 @@ export const COMPUTING_RECURSION = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The function has one base case and one recursive step. The parameter decreases by one on every call, so the base case is reachable for every non-negative integer.",
+        "The function has one base case and one recursive step. The parameter falls by one on each call. The base case is reachable for every non-negative integer.",
       notation:
         "def factorial(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))",
       caption:
-        "The guard rejects an input that would never reach the base case. The recursive call uses n − 1, so each level moves toward zero.",
+        "The guard rejects an input that would never reach the base case. The call uses n − 1, so each level moves toward zero. The base case returns 1 and stops the chain.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace separates the descent from the unwind. The left column records pending work; the right column records the value returned as each frame finishes.",
+        "The trace splits the descent from the unwind. The left column holds pending work. The right column holds the value returned as each frame finishes.",
       notation:
         "call factorial(4) -> pending 4 * ?\ncall factorial(3) -> pending 3 * ?\ncall factorial(2) -> pending 2 * ?\ncall factorial(1) -> pending 1 * ?\ncall factorial(0) -> return 1\nunwind: 1 * 1 = 1; 2 * 1 = 2; 3 * 2 = 6; 4 * 6 = 24",
       caption:
-        "The multiplication cannot happen until the smaller call returns. The stack holds four pending multiplications at the deepest point.",
+        "The multiplication waits until the smaller call returns. At the deepest point the stack holds four pending multiplications. The unwind applies them from the bottom up, so 4 × 6 gives 24.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The tests cover the base case, a normal case and the invalid negative input. The negative case is important because a missing guard would recurse forever rather than fail clearly.",
+        "The tests cover the base case, a normal case and a negative input. A missing guard would recurse forever instead of failing clearly. Each test states one boundary.",
       notation:
         "assert factorial(0) == 1\nassert factorial(5) == 120\nassert factorial(1) == 1\ntry:\n    factorial(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative input must be refused\")",
       caption:
-        "A base case of zero does not protect negative inputs. The guard is a second boundary, and the test makes it part of the contract.",
+        "A base case at zero does not protect negative inputs. The guard is a second boundary, and the test makes it part of the contract. Without it, −1 steps to −2 and never stops.",
     },
   ],
   workedExamples: [
@@ -121,19 +124,19 @@ export const COMPUTING_RECURSION = defineGapLesson({
       prompt: "Trace factorial(3) and state the value returned at each level.",
       steps: [
         {
-          move: "factorial(3) calls factorial(2) with a pending multiplication by 3.",
+          move: "factorial(3) calls factorial(2) and keeps a pending multiplication by 3.",
           why:
-            "The function cannot finish until the smaller result arrives. The pending work is stored on the call stack rather than lost.",
+            "The function cannot finish until the smaller result arrives. The pending work waits on the call stack.",
         },
         {
-          move: "factorial(2) calls factorial(1), which calls factorial(0). The base case returns 1.",
+          move: "factorial(2) calls factorial(1), which calls factorial(0).",
           why:
-            "Each call reduces n by one, so the chain reaches zero. The base case gives the first concrete value the unwind can use.",
+            "Each call lowers n by one. The chain reaches zero, and the base case returns the first real value.",
         },
         {
-          move: "Unwind: factorial(1) returns 1, factorial(2) returns 2, factorial(3) returns 6.",
+          move: "The unwind gives 1, then 2, then 6.",
           why:
-            "Each pending multiplication is applied as its call resumes. The final result is the product of every integer from 1 to 3.",
+            "Each pending multiplication applies as its call resumes. The final 6 is the product of 1, 2 and 3.",
         },
       ],
       answer: "factorial(3) returns 6; the intermediate returns are 1, 1, 2 and 6.",
@@ -144,19 +147,19 @@ export const COMPUTING_RECURSION = defineGapLesson({
         "A recursive directory walk visits a folder, then each child folder. Explain why it stops and why a very deep tree can still fail.",
       steps: [
         {
-          move: "The base case is a folder with no child folders: it returns after visiting its files.",
+          move: "The base case is a folder with no child folders.",
           why:
-            "A leaf has no smaller directory to recurse into, so that branch finishes and returns to its parent.",
+            "A leaf has no smaller directory to open. That branch finishes and returns to its parent.",
         },
         {
-          move: "Every recursive call moves one level down the tree, and a finite tree has finite depth.",
+          move: "Every call moves one level down a finite tree.",
           why:
-            "The input is structurally smaller at each call. That is the condition that guarantees the base case is eventually reached.",
+            "The input is structurally smaller at each call, so the base case is reached.",
         },
         {
-          move: "A pathologically deep tree can still exhaust the call stack before reaching a leaf.",
+          move: "A very deep tree can still exhaust the call stack.",
           why:
-            "Termination and resource use are separate. The recursion may be logically finite and still need more frames than the runtime allows.",
+            "Stopping and resource use are separate. A finite recursion can still need more frames than the runtime allows.",
         },
       ],
       answer:
@@ -166,11 +169,11 @@ export const COMPUTING_RECURSION = defineGapLesson({
   misconceptions: [
     {
       id: "m1",
-      belief: "A recursive function is just a function that calls itself, so any self-call is recursion.",
+      belief: "A recursive function is just a function that calls itself.",
       whyItFails:
-        "A self-call without a reachable base case or without reducing the problem is infinite recursion, not a usable recursive definition. The structure needs a smaller instance and a stopping case; the self-call alone is only the mechanism.",
+        "A self-call alone is only the mechanism. The definition also needs a smaller instance and a reachable base case. Without both, the call runs until the stack overflows.",
       correction:
-        "Check two things before calling it recursion: every path must move toward a base case, and the base case must return without another call. Then verify the depth is acceptable for the input.",
+        "Check two things. Every path must move toward a base case. The base case must return without another call. Then check that the depth is safe.",
       contrast: {
         wrong: "def count(n): return count(n + 1)",
         right: "def count(n): return 0 if n == 0 else 1 + count(n - 1)",
@@ -178,11 +181,11 @@ export const COMPUTING_RECURSION = defineGapLesson({
     },
     {
       id: "m2",
-      belief: "Recursion is always slower and should always be replaced by a loop.",
+      belief: "Recursion is always slower, so a loop is always better.",
       whyItFails:
-        "Recursion has call overhead and stack memory, so it can be slower for a simple linear repetition. But a recursive tree traversal can be clearer and less error-prone than an explicit stack, and the depth may be small. The costs depend on the shape of the data and the language.",
+        "Recursion pays call overhead and stack memory, so a simple linear repeat can be slower. A recursive tree walk can still be clearer and less error-prone. The depth may also be small.",
       correction:
-        "Compare the depth, the readability and the memory. Use iteration for a long linear repetition; use recursion when the data is naturally nested and the depth is bounded.",
+        "Compare three things: depth, readability and memory. Use a loop for a long linear repeat. Use recursion when the data is nested and the depth is bounded.",
       contrast: {
         wrong: "Never use recursion; a loop is always better.",
         right: "Use a loop for a million-step count; use recursion for a shallow tree whose structure mirrors the call.",
@@ -193,37 +196,37 @@ export const COMPUTING_RECURSION = defineGapLesson({
     {
       id: "p1",
       prompt: "What is the base case of a recursive sum of a list?",
-      hint: "What is the sum of no items?",
+      hint: "What is the sum of an empty list?",
       answer: "The empty list has sum 0; that case returns without another call.",
       feedback: {
         correct: "You chose the smallest instance with a known answer.",
         incorrect:
-          "The base case is the empty list, whose sum is zero. A one-item list can also be a base, but the empty list is the natural boundary.",
+          "The base case is the empty list, whose sum is zero. A one-item list can be a base too. The empty list is the natural boundary.",
       },
     },
     {
       id: "p2",
       prompt: "Why does factorial(-1) need an explicit guard?",
-      hint: "Subtracting one from a negative number moves away from zero, not toward it.",
+      hint: "Subtracting one from a negative number moves away from zero.",
       answer:
         "Without a guard, n − 1 becomes more negative and never reaches the base case, so the calls continue until the stack overflows.",
       feedback: {
-        correct: "You checked that the input moves toward the base case, not only that a base case exists.",
+        correct: "You checked that the input moves toward the base case. A base case alone is not enough.",
         incorrect:
-          "The base case is n = 0, but −1 steps to −2, −3 and so on. The guard refuses an input that cannot reach the base case.",
+          "The base case is n = 0, but −1 steps to −2 and then −3. The guard refuses an input that can never reach zero.",
       },
     },
     {
       id: "p3",
       prompt:
         "A file system may nest 10,000 folders deep. Would you use recursion or an explicit stack, and why?",
-      hint: "Each recursive call keeps a frame until its children finish.",
+      hint: "Each call keeps a frame until its children finish.",
       answer:
         "Use an explicit stack or an iterative walk. The logical recursion is finite, but 10,000 pending frames may exceed the runtime's stack; an explicit structure puts the depth in heap memory and can be bounded.",
       feedback: {
         correct: "You separated logical termination from the runtime's stack limit.",
         incorrect:
-          "A finite tree can still be too deep for the call stack. An explicit stack makes the depth a data structure you can monitor rather than a runtime failure.",
+          "A finite tree can still be too deep for the call stack. An explicit stack makes the depth something you can measure.",
       },
     },
   ],

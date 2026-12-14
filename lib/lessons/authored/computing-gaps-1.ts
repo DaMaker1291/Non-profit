@@ -406,30 +406,30 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
   },
   introduction: {
     hook:
-      "A teacher has a pile of 30 exam papers to put in order. Bubble sort compares neighbouring papers and swaps them until the pile is ordered; merge sort splits the pile into single papers and repeatedly merges sorted piles. Both finish, and on 30 papers the difference is small. On three million records the difference is the difference between a usable system and one that never returns.",
+      "A teacher has 30 exam papers to put in order. Bubble sort compares neighbours and swaps them until the pile is ordered. Merge sort splits the pile into single papers, then merges the sorted piles. Both finish, and on 30 papers the difference is small. On three million records one returns and the other does not.",
     why:
-      "Sorting is the clearest place to learn that an algorithm is a process with a cost curve. A program that works on a test list can still be unusable on real data. Bubble sort is worth reading because its invariant is visible; merge sort is worth reading because its divide-and-conquer shape recurs in searching, compression and databases. Comparing them by operation counts, not by seconds on one machine, is the habit this lesson builds.",
+      "Sorting is the clearest place to learn that an algorithm has a cost curve. A program can work on a test list and fail on real data. Bubble sort shows its invariant. Merge sort shows divide and conquer, which returns in searching and databases. Compare operation counts, not seconds on one machine.",
   },
   explanation: [
     {
       heading: "Bubble sort moves the largest remaining item to the end",
       paragraphs: [
-        "One bubble pass compares each neighbouring pair from left to right and swaps when the left item is larger. After the pass, the largest item has moved to the last position, because every comparison pushes it one place right. The next pass can stop one position earlier: the end is already in its final place. The invariant is “the tail is sorted and contains the largest items”, and each pass extends that tail by one.",
-        "The simple version always makes n − 1 passes. A useful optimisation stops early when a pass makes no swaps, because no swaps means every neighbour is already in order. That does not change the worst case, which is a reversed list, but it changes the best case to one pass. The algorithm is stable when equal items are never swapped, which matters when records have a second key such as a name.",
+        "One pass compares each neighbouring pair from left to right. It swaps them when the left item is larger. The largest item then sits at the end, because each swap pushes it right. The next pass can stop one place earlier, because the end is fixed. The invariant is a sorted tail holding the largest items. That tail only ever grows. It never moves back into the unsorted region, so the loop has a clear stopping point.",
+        "The simple version always makes n − 1 passes. A better version stops when a pass makes no swaps. No swaps means every neighbour is already in order. That does not change the worst case, which is a reversed list. It does change the best case to a single pass. Equal items are never swapped, so this sort is stable. A clean pass also proves the list is sorted.",
       ],
     },
     {
       heading: "Merge sort splits until the pieces are trivial, then merges",
       paragraphs: [
-        "Merge sort divides the list in half, sorts each half recursively, and merges the two sorted halves by repeatedly taking the smaller front item. A one-item list is already sorted, so the recursion stops there. The merge is where the ordering is established: at each step, the smallest remaining item must be one of the two fronts, so comparing those two fronts is enough.",
-        "The recursion has log₂ n levels because each split halves the problem. Every level merges all n items once, so the total work is about n log n comparisons. The cost is extra memory: the merge needs a second array for the combined result unless the implementation is unusually careful. That trade-off is why an in-place sort may be preferred when memory is tight even though its worst-case comparisons are worse.",
+        "Merge sort splits the list in half, sorts each half, then merges them. One item is already sorted, so the splitting stops there. The merge builds the order. The smallest remaining item is always one of the two fronts. Comparing the two fronts is enough to choose it.",
+        "The splitting has log₂ n levels, because each level halves the problem. Each level merges all n items once. The total is about n log n comparisons. The merge needs a second array for the result. That extra memory is the trade-off, and memory can decide a choice when time is equal.",
       ],
     },
     {
       heading: "Big-O describes growth, not a stopwatch",
       paragraphs: [
-        "Doubling a bubble-sorted input roughly quadruples the comparisons, because the nested passes scale with n × n. Doubling a merge-sorted input does not quadruple the work: n log n grows by a factor of about 2(1 + 1/log₂ n), which approaches 2 for large n but is higher at small sizes. Big-O keeps the fastest-growing term and discards constants, so it answers “what happens when the input gets much larger?” rather than “which program wins on this laptop today?”.",
-        "A small input can favour the simpler algorithm: bubble sort has low overhead and may beat merge sort on ten items. That is not a contradiction. Complexity describes the shape of growth; constants and memory decide the crossover. The engineering question is therefore two-part: what is the largest input this system must survive, and which cost — time, memory or stability — is the binding constraint?",
+        "Doubling a bubble-sorted input roughly quadruples the comparisons. The nested passes scale as n × n. Doubling a merge-sorted input does not quadruple the work. n log n grows by about 2(1 + 1/log₂ n), which approaches 2 for large n. Big-O keeps the fastest-growing term and drops the constants.",
+        "A small input can favour the simpler algorithm. Bubble sort has low overhead, so it may beat merge sort on ten items. That is not a contradiction. Complexity describes the shape of growth. Constants and memory decide the crossover. Ask for both numbers when a claim says efficient. The engineering question has two parts. What is the largest input, and which cost binds: time, memory or stability?",
       ],
     },
   ],
@@ -438,31 +438,31 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "This is a complete bubble sort with the early-exit flag. The swapped flag is the evidence that the list is already ordered; without it the loop would keep making passes that cannot change anything.",
+        "This bubble sort copies the list and uses an early-exit flag. The flag records that a pass made no swaps. Without the flag, the loop would keep making passes that cannot change anything.",
       notation:
         "def bubble_sort(values):\n    items = list(values)\n    for end in range(len(items) - 1, 0, -1):\n        swapped = False\n        for i in range(end):\n            if items[i] > items[i + 1]:\n                items[i], items[i + 1] = items[i + 1], items[i]\n                swapped = True\n        if not swapped:\n            break\n    return items\n\nprint(bubble_sort([4, 2, 3, 1]))",
       caption:
-        "The outer loop shrinks the unsorted region from the right. The inner loop performs one pass, and the flag turns “no swaps” into an early stop.",
+        "The outer loop shrinks the unsorted region from the right after each pass. The inner loop performs one pass across neighbours. The flag turns a clean pass into a stop. A sorted list then costs one pass.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace records the list after each pass. The vertical bar marks the sorted tail, so the shrinking region is visible rather than remembered.",
+        "The trace records the list after each pass. A vertical bar marks the sorted tail. The shrinking unsorted region is visible, so you do not have to remember it.",
       notation:
         "start:        [4, 2, 3, 1]\npass 1:       [2, 3, 1 | 4]\npass 2:       [2, 1 | 3, 4]\npass 3:       [1 | 2, 3, 4]\ncomparisons:   3 + 2 + 1 = 6",
       caption:
-        "Each pass places one more item in the sorted tail. The comparison count for this four-item list is six, which is n(n − 1)/2 for n = 4.",
+        "Each pass places one more item in the sorted tail. This four-item list needs six comparisons in total, which matches n(n − 1)/2 with n = 4. The bar shows where the fixed items begin.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The tests cover the empty list, a reversed list and duplicates. The duplicate case is the one that catches an unstable swap or a merge that drops an equal item.",
+        "The tests cover the empty list, a reversed list and duplicates. The duplicate case catches an unstable swap, or a merge that loses an equal item.",
       notation:
         "assert bubble_sort([]) == []\nassert bubble_sort([3, 2, 1]) == [1, 2, 3]\nassert bubble_sort([2, 2, 1]) == [1, 2, 2]\nassert bubble_sort([1, 2, 3, 4]) == [1, 2, 3, 4]",
       caption:
-        "The already-sorted case checks the early exit, while the duplicate case checks that equal values survive the merge or swap unchanged.",
+        "The already-sorted case checks the early exit, because a clean pass must stop the loop. The duplicate case checks that equal values survive unchanged. That is what stability means for a sort.",
     },
   ],
   workedExamples: [
@@ -471,19 +471,19 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       prompt: "Trace one bubble-sort pass over [4, 2, 3, 1] and state the list at the end of the pass.",
       steps: [
         {
-          move: "Compare 4 and 2: 4 is larger, so swap. The list becomes [2, 4, 3, 1].",
+          move: "Compare 4 and 2. The 4 is larger, so swap them, giving [2, 4, 3, 1].",
           why:
-            "Bubble sort compares neighbours and puts the larger one on the right, so the largest value travels toward the end of the pass.",
+            "Bubble sort puts the larger neighbour on the right. The largest value therefore travels toward the end of each pass.",
         },
         {
-          move: "Compare 4 and 3: swap, giving [2, 3, 4, 1]. Then compare 4 and 1: swap, giving [2, 3, 1, 4].",
+          move: "Compare 4 and 3 and swap, giving [2, 3, 4, 1]. Then compare 4 and 1 and swap, giving [2, 3, 1, 4].",
           why:
-            "The same neighbour rule is applied across the pass. The 4 keeps moving right until it meets the end, which is why one pass is enough to place the maximum.",
+            "The same neighbour rule applies across the pass. The 4 keeps moving right until it reaches the end. One pass is enough to place the maximum.",
         },
         {
-          move: "The pass ends at [2, 3, 1, 4]; the 4 is now in its final position and the next pass can stop before it.",
+          move: "The pass ends at [2, 3, 1, 4]. The 4 is fixed, so the next pass stops before it.",
           why:
-            "The sorted tail is the invariant. The next pass only needs to sort the first three items because the largest item cannot move again.",
+            "The sorted tail is the invariant. The next pass only sorts the first three items. The largest item cannot move again.",
         },
       ],
       answer: "[2, 3, 1, 4] after one pass, with 4 fixed at the end.",
@@ -493,19 +493,19 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       prompt: "Merge [1, 3, 5] and [2, 4, 6], showing which front item is chosen at each step.",
       steps: [
         {
-          move: "Compare the fronts 1 and 2: choose 1. Compare 3 and 2: choose 2. The merged prefix is [1, 2].",
+          move: "Compare the fronts 1 and 2, and choose 1. Compare 3 and 2, and choose 2. The prefix is [1, 2].",
           why:
-            "Each front is the smallest remaining item in its own sorted list, so the smaller front is the smallest item overall.",
+            "Each front is the smallest remaining item in its own sorted list. The smaller front is therefore the smallest item overall.",
         },
         {
-          move: "Compare 3 and 4: choose 3. Compare 5 and 4: choose 4. The prefix is now [1, 2, 3, 4].",
+          move: "Compare 3 and 4 and choose 3. Compare 5 and 4 and choose 4. The prefix is [1, 2, 3, 4].",
           why:
-            "The merge never needs to look deeper than the two fronts. That is why merging two sorted lists costs only a linear pass.",
+            "The merge never looks deeper than the two fronts. Merging two sorted lists costs one linear pass.",
         },
         {
-          move: "Compare 5 and 6: choose 5, then append the remaining 6. The merged list is [1, 2, 3, 4, 5, 6].",
+          move: "Compare 5 and 6 and choose 5, then append the 6. The merged list is [1, 2, 3, 4, 5, 6].",
           why:
-            "When one list is exhausted, the rest of the other is already sorted and can be copied without further comparisons.",
+            "When one list is used up, the rest of the other is already sorted. It can be copied without more comparisons.",
         },
       ],
       answer: "[1, 2, 3, 4, 5, 6].",
@@ -516,9 +516,9 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "m1",
       belief: "Merge sort is always faster, so bubble sort should never be used.",
       whyItFails:
-        "On a tiny list, merge sort's splitting, recursion and extra array can cost more than a few neighbour comparisons. Bubble sort is also easier to verify and can be stable with no extra memory. The right choice depends on input size, memory and whether stability matters, not on a slogan.",
+        "On a tiny list, merge sort pays for splitting, recursion and an extra array. A few neighbour comparisons can cost less. Bubble sort is also easy to verify and needs no extra memory. The right choice depends on input size, memory and stability. It does not depend on a slogan.",
       correction:
-        "Compare the growth first, then the constants and memory for the actual input range. A simple sort is defensible for a handful of items; it is indefensible for a million records.",
+        "Compare the growth first, then the constants and memory for your input range. A simple sort is defensible for a handful of items. It is indefensible for a million records.",
       contrast: {
         wrong: "Merge sort is O(n log n), so it wins everywhere.",
         right: "Merge sort wins as n grows, but a small in-place sort can win on a short list with tight memory.",
@@ -528,9 +528,9 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "m2",
       belief: "Big-O tells you exactly how many seconds an algorithm will take.",
       whyItFails:
-        "Big-O discards constant factors and lower-order terms. Two O(n log n) programs can differ by a large constant because of memory access, language or implementation. It describes the growth shape as n becomes large, not a runtime on one machine.",
+        "Big-O drops constant factors and smaller terms. Two O(n log n) programs can differ by a large constant. Memory access, language and implementation decide it. Big-O describes the growth shape as n becomes large. It is not a runtime on one machine.",
       correction:
-        "Use Big-O to reject algorithms that cannot scale, then benchmark the realistic input sizes and implementations. Report the machine and the input, not only the class.",
+        "Use Big-O to reject algorithms that cannot scale. Then benchmark the real input sizes and implementations. Report the machine and the input, not only the class.",
       contrast: {
         wrong: "This sort is O(n log n), so it will take 2 seconds.",
         right: "This sort grows as n log n; measure it on the target machine and input size.",
@@ -541,10 +541,10 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
     {
       id: "p1",
       prompt: "How many comparisons does one full bubble pass make on a list of 5 items?",
-      hint: "A pass compares each adjacent pair once, from the first pair to the last pair.",
+      hint: "A pass compares each adjacent pair once. Count the gaps between the items, not the items.",
       answer: "Four comparisons: (1,2), (2,3), (3,4) and (4,5).",
       feedback: {
-        correct: "You counted adjacent pairs rather than items; n items have n − 1 gaps.",
+        correct: "You counted adjacent pairs rather than items. Five items have four gaps.",
         incorrect:
           "A pass compares neighbours, so five items have four adjacent pairs. The number of passes is a separate question.",
       },
@@ -552,26 +552,26 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
     {
       id: "p2",
       prompt: "After the first bubble pass on [5, 1, 4, 2], what is the list?",
-      hint: "Move left to right, swapping whenever the left value is larger.",
+      hint: "Move left to right. Swap whenever the left value is larger than the right.",
       answer: "[1, 4, 2, 5], because 5 travels to the end.",
       feedback: {
-        correct: "You applied the neighbour rule across the whole pass and fixed the maximum at the end.",
+        correct: "You applied the neighbour rule across the whole pass. The maximum ends at the end.",
         incorrect:
-          "The 5 must be compared with every later item and swapped each time, so it ends in the last position. The other items keep their relative order until a swap moves them.",
+          "The 5 is compared with every later item. It is swapped each time, so it ends in the last position. The other items keep their order until a swap moves them.",
       },
     },
     {
       id: "p3",
       prompt:
         "A list of 1,000,000 records must be sorted, and memory is tight. Which cost matters most when choosing between bubble sort and merge sort?",
-      hint: "One algorithm needs an extra array proportional to the input; the other is in place but grows quadratically.",
+      hint: "One algorithm needs an extra array proportional to the input. The other is in place but grows quadratically.",
       answer:
         "Bubble sort's quadratic comparisons make it unusable at that size; merge sort needs extra memory but scales as n log n. A memory-tight system might choose an in-place n log n sort such as heapsort rather than either extreme.",
       feedback: {
         correct:
-          "You treated memory and time as separate constraints and rejected the false choice between only two algorithms.",
+          "You treated memory and time as separate constraints. You also rejected a false choice between two algorithms.",
         incorrect:
-          "At a million records, bubble sort's n² comparisons dominate. Merge sort is the scalable choice but its extra array is a real cost, so an in-place n log n alternative may be the engineering answer.",
+          "At a million records, bubble sort's n² comparisons dominate. Merge sort scales, but its extra array is a real cost. An in-place n log n sort may be the engineering answer.",
       },
     },
   ],
@@ -773,31 +773,31 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
   },
   introduction: {
     hook:
-      "Two programs both find a name in a sorted list. The first checks every name from the top; the second opens the middle, decides which half cannot contain the name, and repeats. On ten names the difference is a few checks. On a billion names the first program may run for hours while the second needs about thirty comparisons. Same problem, different growth.",
+      "Two programs find a name in a sorted list. The first checks every name from the top. The second opens the middle and keeps the half that may hold the name. On ten names the difference is a few checks. On a billion names the first may run for hours. The second needs about thirty comparisons.",
     why:
-      "Complexity is not notation to memorise; it is a way of asking what happens when the input becomes real. A nested loop is easy to write and can be perfectly correct, yet unusable on a large data set. The lesson therefore counts operations on small inputs, fits the count to a growth class, and then uses that class to make an engineering decision. Abstraction and decomposition are included because the choice of model often decides the cost before a line of code is written.",
+      "Complexity is not notation to memorise. It asks what happens when the input becomes real. A nested loop is easy to write and can be correct. It can still be unusable on a large data set. So count operations on small inputs, fit the count to a class, then decide. The model often sets the cost before any code is written.",
   },
   explanation: [
     {
       heading: "Decompose the problem before optimising the loop",
       paragraphs: [
-        "Decomposition splits a problem into parts that can be solved and checked separately: read the map, build a graph, find a route, render the route. Abstraction chooses what each part must expose and what it may hide. The graph needs junctions and travel times; it does not need the colour of the buildings. A good abstraction keeps the decisions that affect the answer and discards the rest, which also keeps the data small enough to process.",
-        "Optimising before decomposing often produces a fast version of the wrong model. If the graph stores every possible pair of junctions, the memory cost is quadratic before any search begins. If it stores only neighbours, the same route can be found with a smaller structure. The data model is part of the algorithm's cost, not a separate storage detail.",
+        "Decomposition splits a problem into parts that can be checked alone. Read the map, build a graph, find a route, draw the route. Abstraction chooses what each part shows and hides. The graph needs junctions and travel times. It does not need building colours. A good abstraction keeps what changes the answer.",
+        "Optimising before decomposing can produce a fast version of the wrong model. A graph of every junction pair costs quadratic memory before any search starts. A graph of neighbours only finds the same route with a smaller structure. The data model is part of the cost, not a storage detail.",
       ],
     },
     {
       heading: "Count the work, then keep the fastest-growing term",
       paragraphs: [
-        "Big-O is a statement about an upper bound on growth, not a count of seconds. O(1) means the work stays bounded as n grows; O(n) means it grows at most proportionally to n; O(log n) means it grows at most with the logarithm of n. Constants and smaller terms are discarded because the comparison is about large inputs. This is A-level notation: before using it, read O(f(n)) as “the work grows no faster than a constant multiple of f(n) for large n”.",
-        "A single statement is O(1): its cost does not depend on n. One pass through n items is O(n). A loop that halves n until it reaches one is O(log n), because the number of halvings is the logarithm. A loop inside a loop that both run n times is O(n²), because the inner work is repeated n times for each of n outer steps. These are counts of dominant operations, not seconds.",
-        "When an algorithm does n work at each of log n levels, the product is O(n log n). When a function does an O(n) pass and then an O(n²) pass, the quadratic term dominates as n grows, so the whole is O(n²). Constants and smaller terms still matter at small n; they are discarded only to describe the growth shape at large n.",
+        "Big-O is an upper bound on growth, not a count of seconds. O(1) means the work stays bounded as n grows. O(n) means it grows at most in proportion to n. O(log n) means it grows at most with the logarithm. Read O(f(n)) as “grows no faster than a constant multiple of f(n)”.",
+        "One statement is O(1), because its cost does not depend on n. One pass over n items is O(n). A loop that halves n until one is O(log n). A loop inside a loop that both run n times is O(n²). These count dominant operations, not seconds.",
+        "n work at each of log n levels gives O(n log n). An O(n) pass followed by an O(n²) pass is O(n²) as n grows. Constants and smaller terms still matter at small n. They are dropped only to describe the shape at large n. For 3n + 5, the slope soon matches n.",
       ],
     },
     {
       heading: "The input range decides which class is acceptable",
       paragraphs: [
-        "An O(n²) algorithm on 100 items is 10,000 operations, which may be instant. On 1,000,000 items it is 1,000,000,000,000, which is not. The same code can be acceptable in a classroom exercise and unusable in production. The engineering question is not “which is fastest?” in the abstract but “what is the largest input, how often does it run, and what latency does the user tolerate?”.",
-        "Memory has the same shape. An algorithm that stores every pair is O(n²) in space even if its time is linear. A cache can turn repeated work into O(1) lookups while consuming memory that another process needs. A complexity claim should therefore name the resource and the input, not only a letter. “O(n) time and O(1) extra space” is a more useful sentence than “efficient”.",
+        "O(n²) work on 100 items is 10,000 operations, which is instant. On 1,000,000 items it is 1,000,000,000,000, which is not. The same code can suit a classroom and fail in production. The real question is not “which is fastest?”. It is “what is the largest input, and how often does it run?”.",
+        "Memory has the same shape. An algorithm that stores every pair is O(n²) in space, even with linear time. A cache can turn repeated work into O(1) lookups. It also consumes memory another process may need. A complexity claim should name the resource and the input. “O(n) time and O(1) extra space” says more than “efficient”.",
       ],
     },
   ],
@@ -806,31 +806,31 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The counter makes the growth visible. The nested loop performs n × n inner steps; the binary search instead halves the remaining interval each time.",
+        "The counter makes the growth visible. The nested loop performs n × n inner steps. The binary search instead halves the remaining interval each time.",
       notation:
         "def pair_count(n):\n    operations = 0\n    for i in range(n):\n        for j in range(n):\n            operations += 1\n    return operations\n\ndef halving_steps(n):\n    steps = 0\n    while n > 1:\n        n = n // 2\n        steps += 1\n    return steps\n\nprint(pair_count(4), halving_steps(16))",
       caption:
-        "The first function returns 16 for n = 4, which is n². The second returns 4 for n = 16, which is log₂ 16. The code shapes are the complexity classes.",
+        "The first function returns 16 for n = 4, which is n². The second returns 4 for n = 16, which is log₂ 16. Each code shape is a complexity class, and the returned count is the evidence.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace records the remaining interval in a binary search. Each comparison removes half the candidates, so the number of rows is logarithmic in the list size.",
+        "The trace records the remaining interval in a binary search. Each comparison removes half the candidates. The number of rows is therefore logarithmic in the list size.",
       notation:
         "search 23 in [2, 5, 8, 12, 16, 23, 38, 56]\nstep 1: mid = 12, 23 > 12 -> keep [16, 23, 38, 56]\nstep 2: mid = 38, 23 < 38 -> keep [16, 23]\nstep 3: mid = 23 -> found\ncomparisons = 3; list size = 8; log2(8) = 3",
       caption:
-        "The interval halves at every step. This target needs three comparisons; the worst case for eight items is four, because the final one-item interval still needs a probe. Both counts grow logarithmically.",
+        "The interval halves at every step. This target needs three comparisons. The worst case for eight items is four. The last one-item interval needs a probe. Both counts grow logarithmically.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "These assertions pin the operation counts rather than a runtime. They would still pass on a slower machine, which is the point of measuring growth instead of seconds.",
+        "These assertions pin operation counts rather than a runtime. They would still pass on a slower machine. That is the point of measuring growth instead of seconds.",
       notation:
         "assert pair_count(4) == 16\nassert pair_count(10) == 100\nassert halving_steps(16) == 4\nassert halving_steps(1024) == 10\nassert halving_steps(1) == 0",
       caption:
-        "The pair count quadruples when n doubles, while the halving count increases by one. The tests demonstrate the two growth curves without timing anything.",
+        "The pair count quadruples when n doubles, while the halving count rises by one. The tests show the two growth curves without timing anything. A slow machine cannot change the result.",
     },
   ],
   workedExamples: [
@@ -839,14 +839,14 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       prompt: "Classify a linear search through 8 items and count its worst-case comparisons.",
       steps: [
         {
-          move: "The search checks one item per step until it finds the target, so the work grows with n.",
+          move: "The search checks one item per step until it finds the target. The work grows with n.",
           why:
-            "There is one comparison per item in the worst case, which is a single pass rather than a nested or halving structure.",
+            "There is one comparison per item in the worst case. That is a single pass, not a nested or halving structure.",
         },
         {
-          move: "For 8 items the worst case is 8 comparisons, so the class is O(n).",
+          move: "For 8 items the worst case is 8 comparisons. The class is O(n).",
           why:
-            "The count is proportional to the input size. Doubling the list doubles the worst-case checks, which is the defining behaviour of linear growth.",
+            "The count is proportional to the input size. Doubling the list doubles the worst-case checks. That is the defining behaviour of linear growth.",
         },
       ],
       answer: "O(n), with 8 comparisons in the worst case for 8 items.",
@@ -858,12 +858,12 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
         {
           move: "Each comparison halves the remaining interval: 8, then 4, then 2, then 1.",
           why:
-            "The search discards the half that cannot contain the target because the list is ordered. The number of halvings is logarithmic.",
+            "The search discards the half that cannot hold the target, because the list is ordered. The number of halvings is logarithmic.",
         },
         {
-          move: "For 8 items the worst case is 4 comparisons, so the class is O(log n).",
+          move: "For 8 items the worst case is 4 comparisons. The class is O(log n).",
           why:
-            "The interval sizes are 8, 4, 2 and 1, so four probes may be needed. log₂ 8 = 3 counts the halvings, but the final one-item interval still needs a comparison. The count grows by one when the list doubles, not by a factor of two.",
+            "The interval sizes are 8, 4, 2 and 1, so four probes may be needed. log₂ 8 = 3 counts the halvings. The last one-item interval still needs a comparison. Doubling the list adds one comparison.",
         },
       ],
       answer: "O(log n), with 4 comparisons in the worst case for 8 items.",
@@ -878,9 +878,9 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
             "The two parts run one after the other, so their costs add rather than multiply.",
         },
         {
-          move: "For large n, n² dominates n, so keep n² and discard the linear term.",
+          move: "For large n, n² dominates n. Keep n² and drop the linear term.",
           why:
-            "At n = 1,000, the quadratic term is 1,000,000 while the linear term is 1,000; the smaller term does not change the growth shape.",
+            "At n = 1,000 the quadratic term is 1,000,000. The linear term is 1,000. The smaller term does not change the growth shape.",
         },
       ],
       answer: "O(n²).",
@@ -891,9 +891,9 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       id: "m1",
       belief: "O(n²) means the program performs exactly n² operations.",
       whyItFails:
-        "Big-O is an upper bound on growth, and it discards constants and smaller terms. A nested loop might perform n²/2 comparisons, or 3n² + 7n operations, and still be O(n²). The notation describes the shape as n grows, not an exact instruction count.",
+        "Big-O is an upper bound on growth, and it drops constants and smaller terms. A nested loop might do n²/2 comparisons. Another might do 3n² + 7n. Both are O(n²). The notation describes the shape, not an exact count.",
       correction:
-        "Use Big-O to compare growth classes, then count or measure the actual operations when constants matter. State the input size and the operation you counted.",
+        "Use Big-O to compare growth classes. Then count or measure operations when constants matter. State the input size and the operation you counted.",
       contrast: {
         wrong: "The loop is O(n²), so it runs in exactly 100 steps for n = 10.",
         right: "The loop grows quadratically; its exact count for n = 10 depends on the constants and comparisons.",
@@ -903,9 +903,9 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       id: "m2",
       belief: "A faster computer makes an exponential algorithm practical.",
       whyItFails:
-        "Exponential growth outruns hardware improvements. Doubling the processor speed adds one to the largest n a 2ⁿ algorithm can finish; it does not change the shape. Going from n = 30 to n = 31 doubles the work, while a linear algorithm barely notices.",
+        "Exponential growth outruns hardware. Doubling processor speed adds one to the largest n for a 2ⁿ algorithm. The shape does not change. Going from n = 30 to n = 31 doubles the work. A linear algorithm barely notices.",
       correction:
-        "Change the algorithm or the model, not only the hardware. If the input can grow without bound, an exponential approach needs a different strategy such as approximation, pruning or a polynomial-time reformulation.",
+        "Change the algorithm or the model, not only the hardware. An unbounded input needs another strategy. Approximation, pruning or a polynomial-time reformulation can help.",
       contrast: {
         wrong: "Buy a faster server and the exponential search will scale.",
         right: "A faster server shifts the boundary by one input size; the exponential growth still dominates.",
@@ -916,36 +916,36 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     {
       id: "p1",
       prompt: "What is the complexity of a loop that halves n until it reaches 1?",
-      hint: "Count how many times you can divide 16 by 2 before reaching 1.",
+      hint: "Count how many times you can divide 16 by 2 before you reach 1.",
       answer: "O(log n), because the number of halvings is logarithmic in n.",
       feedback: {
-        correct: "You connected repeated halving to the logarithm rather than to a single pass.",
+        correct: "You connected repeated halving to the logarithm, not to a single pass.",
         incorrect:
-          "The loop does not visit every item; it removes half the remaining candidates each time, which is logarithmic growth.",
+          "The loop does not visit every item. It removes half the candidates each time, which is logarithmic growth.",
       },
     },
     {
       id: "p2",
       prompt: "A nested loop runs n times inside n times. What is its complexity, and what happens when n doubles?",
-      hint: "Multiply the outer repetitions by the inner repetitions, then compare n and 2n.",
+      hint: "Multiply the outer repetitions by the inner repetitions. Then compare n with 2n.",
       answer: "O(n²); doubling n roughly quadruples the inner work.",
       feedback: {
-        correct: "You multiplied the loops and translated the square into a fourfold increase.",
+        correct: "You multiplied the loops and turned the square into a fourfold increase.",
         incorrect:
-          "The inner loop runs in full for every outer step, so the total is n × n. Doubling n therefore multiplies the work by about four.",
+          "The inner loop runs in full for every outer step. The total is n × n. Doubling n therefore multiplies the work by about four.",
       },
     },
     {
       id: "p3",
       prompt:
         "Name one detail a bus-network graph can hide. Name one detail it must keep to answer a journey-time query.",
-      hint: "Think about what changes the answer versus what only makes the map look realistic.",
+      hint: "Ask what changes the answer, and what only makes the map look realistic.",
       answer:
         "It can hide building colours, road names and bus liveries. It must keep stops, connections and travel times (or frequencies) because those change the journey time.",
       feedback: {
         correct: "You separated decorative detail from the information that changes the computed answer.",
         incorrect:
-          "An abstraction may discard appearance, but it must keep the entities and costs the question depends on: stops, links and travel times.",
+          "An abstraction may discard appearance. It must keep the entities and costs the question depends on. Those are stops, links and travel times.",
       },
     },
   ],
