@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T09:47:10.943Z",
+  "generatedAt": "2026-12-14T10:48:46.610Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-14T09:27:49.782Z",
+    "at": "2026-12-14T10:19:26.708Z",
     "command": "npm run verify:lesson",
-    "passed": 3694,
+    "passed": 3750,
     "failed": 0,
     "authoredLessons": 136,
     "authoredCatalogue": 136,
@@ -4370,7 +4370,7 @@
       "conceptId": "algebraic-fractions",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -6134,7 +6134,7 @@
       "conceptId": "iteration",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -6626,7 +6626,7 @@
       "conceptId": "mixture-problems",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -7548,7 +7548,7 @@
       "conceptId": "quadratic-graphs",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,

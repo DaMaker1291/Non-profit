@@ -52,30 +52,30 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A café mixes 20 litres of juice that is 30% concentrate with x litres of pure concentrate. The new mixture is 50% concentrate. The story contains no equation, but the sentence “the amount of concentrate is half the new total” is an equation waiting to be written. The difficulty is not the algebra; it is deciding what x means and which quantities must balance.",
+      "A café mixes 20 litres of juice that is 30% concentrate with x litres of pure concentrate. The new mixture is 50% concentrate. The story holds no equation. The sentence “the concentrate is half the new total” becomes one. The hard part is not the algebra. It is deciding what x means, and which amounts must balance.",
     why:
-      "Word problems fail for a predictable reason: the learner starts manipulating numbers before defining the unknown. This lesson makes the translation explicit. It names the variable, writes the amount of the important component in the old and new mixture, and only then solves. The final step returns to the story, because an algebraically correct value can still be a nonsensical amount.",
+      "Word problems fail for a known reason. The learner moves numbers before naming the unknown. This lesson makes the translation explicit. It names the variable first. It writes the important component before and after the change. Only then does it solve. The last step returns to the story. A correct value can still be a nonsense amount.",
   },
   explanation: [
     {
       heading: "Define the unknown before writing symbols",
       paragraphs: [
-        "“Three more than twice a number is 17” contains three operations in a fixed order: double the number, add three, and the result is 17. Writing 2x + 3 = 17 preserves that order. Writing 2(x + 3) = 17 doubles the wrong quantity. The variable should be defined in words first — “let x be the number” — so the expression can be checked against the sentence.",
-        "The equals sign marks a relationship, not a command to calculate. Everything to the left describes one quantity, everything to the right another, and the equation says they are the same. That is why the same problem can produce different-looking correct equations; they are different descriptions of the same balance.",
+        "“Three more than twice a number is 17” holds three steps in a fixed order. Double the number. Add three. The result is 17. Writing 2x + 3 = 17 keeps that order. Writing 2(x + 3) = 17 doubles the wrong thing. Name the variable in words first. “Let x be the number” is that step. Then the expression can be checked against the sentence.",
+        "The equals sign states a relationship. It is not a command to calculate. The left side describes one quantity. The right side describes another. The equation says the two are the same. So one problem can give different correct equations. Each one balances the same pair of quantities.",
       ],
     },
     {
       heading: "Mixtures are conserved quantities",
       paragraphs: [
-        "In a mixture problem, track the component that is being changed. If 20 litres is 30% concentrate, it contains 6 litres of concentrate. Adding x litres of pure concentrate adds x to both the concentrate and the total. The new concentration is (6 + x) / (20 + x). Setting that equal to 0.5 gives an equation about the final state, not about the amount added.",
-        "Percentages must be converted to amounts before they can be added. Adding 30% and 50% as if they were ordinary numbers ignores the different volumes. The component equation — concentrate before plus concentrate added equals concentrate after — is the reliable structure. The same idea handles alloy, salt and paint mixtures.",
+        "In a mixture problem, track the component that changes. 20 litres at 30% holds 6 litres of concentrate. Adding x litres of pure concentrate adds x to the concentrate. It also adds x to the total. The new share is (6 + x) / (20 + x). Setting that to 0.5 gives an equation about the final mix. It is not an equation about the amount added.",
+        "Convert every percentage to an amount before adding anything. 30% of 20 litres is 6 litres. 50% of a different total is a different amount. Adding 30 and 50 as plain numbers ignores the volumes. The safe structure is the component equation. Concentrate before, plus concentrate added, equals concentrate after. Alloys, salt water and paint all follow it.",
       ],
     },
     {
       heading: "The answer must survive the story",
       paragraphs: [
-        "A solution can satisfy the equation and still be impossible. A negative time, a negative length or 2.5 people cannot be the answer to a real question. Substituting back into the original sentence is the check: does the resulting statement make sense, and does it answer what was asked rather than only the variable?",
-        "Sometimes the equation gives two solutions and the context selects one. A quadratic model of a thrown object may have a negative time root; the positive root is the physical one. Rejecting a root is not ignoring mathematics; it is applying the domain the story supplies. Writing the domain down before solving makes that choice deliberate rather than an afterthought, and it stops a plausible-looking number from being reported as a real quantity.",
+        "A solution can fit the equation and still be impossible. A negative time cannot answer a question about hours. Neither can 2.5 people. Put the value back into the original sentence and read it. Does the statement make sense? Does it answer what was asked, or only the variable? The check is quick, and it catches the impossible answers.",
+        "Sometimes the equation gives two values and the story picks one. A thrown object can have a negative time root. The positive root is the real one. Rejecting a value is not ignoring mathematics. It applies the domain the story gives. Write that domain down before solving. Then the choice is deliberate, not an afterthought. It also stops a plausible number from being reported as a real quantity.",
       ],
     },
   ],
@@ -84,28 +84,28 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The sentence is translated operation by operation. The variable is the number, and the left side is the result of doubling it and adding three.",
+        "The sentence is translated one operation at a time. The variable is the number. The left side doubles it, then adds three.",
       notation: "2x + 3 = 17",
       caption:
-        "Solving gives x = 7. The answer to the question “what is the number?” is 7, not 17.",
+        "The equation solves to x = 7. The question asked for the number, and the number is 7. The 17 is the result of the words, not the answer. So it is not the value to report.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "The mixture equation balances the concentrate. The left side is the amount after adding x litres of pure juice; the right side is half of the new total.",
+        "The mixture equation balances the concentrate. The left side counts the concentrate after x litres of pure juice go in. The right side takes half of the new total.",
       notation: "6 + x = 0.5(20 + x)",
       caption:
-        "Solving gives x = 8 litres. Substituting back gives 14 litres of concentrate in 28 litres, which is 50%.",
+        "The answer is 8 litres of pure juice. Put it back and the mix holds 14 litres of concentrate in 28 litres. That is 50%, which is the strength the story asked for.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A work-rate problem adds rates, not times. If one painter finishes in 4 hours and another in 6, their combined rate is the sum of the fractions of the job done per hour.",
+        "A work-rate problem adds rates, and not times. One painter finishes in 4 hours, so they do 1/4 of the job each hour. The other finishes in 6 hours.",
       notation: "1/4 + 1/6 = 5/12 job per hour, so the time is 12/5 = 2.4 hours",
       caption:
-        "Adding 4 and 6 would give 10 hours, which is longer than either painter alone. Rates add; times do not.",
+        "The rates add to 5/12 of the job per hour, so the job takes 12/5 = 2.4 hours. Adding 4 and 6 would give 10 hours, which is slower than either painter alone. Rates add; times do not.",
     },
   ],
   workedExamples: [
@@ -115,19 +115,19 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
         "Three more than twice a number is 17. Find the number and check it in the original sentence.",
       steps: [
         {
-          move: "Let x be the number, then twice the number is 2x and three more is 2x + 3.",
+          move: "Let x be the number. Twice the number is 2x. Three more is 2x + 3.",
           why:
-            "The order of operations in the sentence is double first, then add. The expression must preserve that order.",
+            "The sentence doubles first and adds second. The expression must keep that order.",
         },
         {
-          move: "Set 2x + 3 = 17, subtract 3 to get 2x = 14, then divide by 2.",
+          move: "Set 2x + 3 = 17. Subtract 3, so 2x = 14. Then divide by 2.",
           why:
-            "The equation is a balance. Subtracting the same amount from both sides isolates the term containing x.",
+            "The equation is a balance. Take the same amount from both sides, and the x term is left alone.",
         },
         {
           move: "x = 7. Check: twice 7 is 14, and three more is 17.",
           why:
-            "The check substitutes back into the original words, not just the simplified equation. It confirms both the value and the translation.",
+            "The check goes back to the words, not just the equation. It tests the value and the translation.",
         },
       ],
       answer: "The number is 7.",
@@ -138,24 +138,24 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
         "Twenty litres of juice is 30% concentrate. How much pure concentrate must be added to make the mixture 50% concentrate?",
       steps: [
         {
-          move: "The original concentrate is 30% of 20, which is 6 litres. Let x be the litres of pure concentrate added.",
+          move: "30% of 20 is 6 litres of concentrate. Let x be the litres of pure concentrate added.",
           why:
-            "The component is measured in litres, not percentage points. Defining x as litres keeps the units consistent.",
+            "The component is measured in litres, not in percentage points. Defining x in litres keeps the units matching.",
         },
         {
-          move: "After adding, concentrate is 6 + x and total volume is 20 + x, so 6 + x = 0.5(20 + x).",
+          move: "After adding, concentrate is 6 + x and total volume is 20 + x. So 6 + x = 0.5(20 + x).",
           why:
-            "The new concentration is the new concentrate divided by the new total. Setting it to 50% gives the equation.",
+            "The new share is the new concentrate over the new total. Setting it to 50% gives the equation.",
         },
         {
           move: "Solve: 6 + x = 10 + 0.5x, so 0.5x = 4 and x = 8 litres.",
           why:
-            "Subtracting 0.5x from both sides collects the variable. The result is positive and smaller than the original volume, which is plausible.",
+            "Taking 0.5x from both sides gathers the variable. The answer is positive and below 20, which is plausible.",
         },
         {
           move: "Check: 6 + 8 = 14 litres of concentrate in 28 litres total, which is 50%.",
           why:
-            "The check uses the new totals, not the old concentration. It confirms the answer satisfies the final state described in the question.",
+            "The check uses the new totals. It confirms the final state the question describes.",
         },
       ],
       answer: "8 litres of pure concentrate.",
@@ -166,9 +166,9 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
       id: "m1",
       belief: "“Three more than twice a number” means 2(x + 3).",
       whyItFails:
-        "2(x + 3) doubles the number and also doubles the three, giving 2x + 6. The sentence says double the number first, then add three, which is 2x + 3. At x = 7 the two expressions give 17 and 20, so the difference is visible.",
+        "2(x + 3) doubles the number and the three, which gives 2x + 6. The sentence doubles the number first, then adds three. That is 2x + 3. At x = 7 the two forms give 17 and 20, so the gap is easy to see.",
       correction:
-        "Translate the sentence in the order it is written, then test with a small value. If the expression gives a different result from the words, the grouping is wrong.",
+        "Translate the sentence in the order it is written. Test it with a small value. An expression that gives a different result from the words has the wrong grouping.",
       contrast: {
         wrong: "2(x + 3) = 17",
         right: "2x + 3 = 17",
@@ -178,9 +178,9 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
       id: "m2",
       belief: "Adding 20 litres of 30% juice to 20 litres of 50% juice gives 80% juice.",
       whyItFails:
-        "Percentages are not amounts that can be added directly. The first container has 6 litres of concentrate and the second has 10; together they have 16 litres in 40 litres, which is 40%, not 80%. The concentration of a mixture lies between the concentrations mixed, never above both.",
+        "Percentages are not amounts, so they cannot be added directly. The first container holds 6 litres of concentrate. The second holds 10. Together they hold 16 litres in 40 litres, which is 40%. A mixture sits between its two starting strengths. It never goes above both.",
       correction:
-        "Convert each percentage to an amount using its own total, add the amounts and the totals separately, then divide. Check that the result lies between the two starting concentrations.",
+        "Turn each percentage into an amount, using its own total. Add the amounts, then add the totals. Divide one by the other. Check that the answer lies between the two starting strengths.",
       contrast: {
         wrong: "30% + 50% = 80%",
         right: "6 + 10 = 16 litres in 40, so the mixture is 40%",
@@ -191,36 +191,36 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
     {
       id: "p1",
       prompt: "Five less than three times a number is 16. Write an equation and solve it.",
-      hint: "Triple the number first, then subtract five.",
+      hint: "Triple the number first. Then subtract five.",
       answer: "3x − 5 = 16, so 3x = 21 and x = 7.",
       feedback: {
-        correct: "You preserved the order: multiply first, then subtract.",
+        correct: "You kept the order: multiply first, then subtract.",
         incorrect:
-          "The expression is 3x − 5, not 3(x − 5). Adding 5 gives 3x = 21, so x = 7.",
+          "The expression is 3x − 5, not 3(x − 5). Add 5 to get 3x = 21, so x = 7.",
       },
     },
     {
       id: "p2",
       prompt:
         "Ten litres of paint is 20% white. How much pure white paint must be added to make it 50% white?",
-      hint: "The original white is 2 litres. After adding x, white is 2 + x and total is 10 + x.",
+      hint: "The original white is 2 litres. After adding x, white is 2 + x and the total is 10 + x.",
       answer: "2 + x = 0.5(10 + x), so 2 + x = 5 + 0.5x and x = 6 litres.",
       feedback: {
-        correct: "You balanced the white component against half the new total.",
+        correct: "You balanced the white against half of the new total.",
         incorrect:
-          "The equation is 2 + x = 0.5(10 + x). Solving gives 0.5x = 3, so x = 6 litres, not 8.",
+          "The equation is 2 + x = 0.5(10 + x). That gives 0.5x = 3, so x = 6 litres, not 8.",
       },
     },
     {
       id: "p3",
       prompt:
         "One painter takes 4 hours and another takes 6 hours. How long do they take together?",
-      hint: "Add their rates as fractions of the job per hour, then take the reciprocal.",
+      hint: "Add their rates as fractions of the job per hour. Then take the reciprocal.",
       answer: "1/4 + 1/6 = 5/12 job per hour, so the time is 12/5 = 2.4 hours.",
       feedback: {
-        correct: "You added rates and converted back to time.",
+        correct: "You added rates, then turned the rate back into a time.",
         incorrect:
-          "Adding 4 and 6 gives 10 hours, which is slower than either painter. Rates add: 1/4 + 1/6 = 5/12, so the job takes 12/5 hours.",
+          "4 + 6 = 10 hours would be slower than either painter. Rates add: 1/4 + 1/6 = 5/12, so the job takes 12/5 hours.",
       },
     },
   ],

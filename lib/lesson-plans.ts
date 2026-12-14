@@ -3391,6 +3391,157 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
         "A measurement rounded to 5 has a range, not a single true value. The lower bound 4.5 is included, because it rounds up to 5. The upper bound 5.5 is excluded, because it rounds up to 6.",
     },
   },
+  "quadratic-graphs": {
+    conceptId: "quadratic-graphs",
+    objective: "Sketch a quadratic from its equation, find its turning point, and use the discriminant to count its roots.",
+    intuition:
+      "A ball thrown upward rises, turns and falls. Its path is a parabola. The turning point is the highest moment, and the roots are where it meets the ground.",
+    idea: [
+      "A quadratic graph is a curve called a parabola. Its equation holds an x² term. The sign of that term decides whether the arms point up or down.",
+      "The y-intercept comes from the constant. Put x = 0 and the y value is c, so y = x² − 4x + 3 crosses the y-axis at 3.",
+      "The roots are the x values where y is 0. Factorise x² − 4x + 3 as (x − 1)(x − 3), and the roots are 1 and 3.",
+      "Complete the square to find the turning point. x² − 4x + 3 is (x − 2)² − 1, so the vertex is (2, −1) and the axis is x = 2.",
+      "The discriminant b² − 4ac counts the roots. A positive value gives two, zero gives one, and a negative value gives none.",
+      "A graph with no real roots still has a vertex. It sits above the x-axis or below it, and the curve never crosses the axis.",
+    ],
+    traps: [
+      {
+        move: "The vertex of y = (x − 2)² − 1 is (−2, −1).",
+        why: "The square is zero when x = 2, not −2. The sign inside the bracket flips, so (x − 2)² puts the vertex at 2.",
+      },
+      {
+        move: "A quadratic with no real roots has no vertex.",
+        why: "The vertex is the lowest or highest point of the curve. y = x² + 1 has its vertex at (0, 1) and never reaches the x-axis.",
+      },
+      {
+        move: "The discriminant gives you the roots themselves.",
+        why: "It counts them only. b² − 4ac = 4 means two roots, and the actual values still need factoring or the formula.",
+      },
+    ],
+    usedFor:
+      "Projectile motion and profit curves use parabolas. Optimisation looks for the vertex. The discriminant avoids solving when only the count matters.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "axes", "xMin": -1, "xMax": 5, "yMin": -2, "yMax": 10, "xLabel": "x", "yLabel": "y", "curve": {"a": 1, "b": -4, "c": 3}},
+      caption:
+        "The curve y = x² − 4x + 3 crosses the x-axis at 1 and 3, meets the y-axis at 3, and turns at (2, −1). The lowest point sits halfway between the two roots, on the axis of symmetry.",
+    },
+  },
+
+  "algebraic-fractions": {
+    conceptId: "algebraic-fractions",
+    objective: "Factorise before cancelling, combine algebraic fractions over a common denominator, and reject extraneous solutions.",
+    intuition:
+      "A fraction like (x² − 9)/(x + 3) looks stuck. Its top is a difference of squares, so (x + 3) appears top and bottom. Then the whole bracket cancels at once.",
+    idea: [
+      "Factorise the top and the bottom first. Only a factor that appears in both can cancel. x² − 9 is (x − 3)(x + 3), so the shared bracket is visible.",
+      "Cancel the whole factor, and never single terms. (x − 3)(x + 3) over (x + 3) leaves x − 3. A number is not a factor of a sum, so the 9 and the 3 stay.",
+      "Record the value the denominator forbids. The original fraction is undefined at x = −3, so state x ≠ −3 beside the simplified line, and keep it there.",
+      "To add two fractions, build a common denominator from their factors. For 1/x and 1/(x + 1) it is x(x + 1), and no larger product is needed.",
+      "Multiply each numerator by the factor its denominator lacks. Then add the numerators over the one shared denominator, which is written once.",
+      "To solve, multiply through by the denominator and check every answer. A value that makes the denominator zero must be rejected.",
+    ],
+    traps: [
+      {
+        move: "(x² − 9)/(x + 3) = x − 3, because the 9 and the 3 cancel.",
+        why: "Terms do not cancel; factors do. The top factorises to (x − 3)(x + 3), so the whole (x + 3) comes off.",
+      },
+      {
+        move: "Multiplying both sides by a denominator cannot add a solution.",
+        why: "It can add one. A value that makes the denominator zero looks valid after multiplying, and it must be rejected.",
+      },
+      {
+        move: "The common denominator is always the product of the two denominators.",
+        why: "That works, but it can be clumsy. For 1/x and 1/(x + 1) the product x(x + 1) is already the smallest option.",
+      },
+    ],
+    usedFor:
+      "Simplifying a formula before substitution saves work. Rates and proportion use algebraic fractions. Solving them appears in proof and in modelling.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "factor", "label": "factorise top and bottom", "detail": "look for a common factor", "kind": "start"}, {"id": "cancel", "label": "cancel the whole factor", "detail": "never single terms", "kind": "end"}], "edges": [{"from": "factor", "to": "cancel"}]},
+      caption:
+        "The top and the bottom are factorised first, so the shared brackets are visible. Only a whole factor cancels, and the answer keeps the value the denominator forbids. That restriction survives the cancellation.",
+    },
+  },
+
+  "iteration": {
+    conceptId: "iteration",
+    objective: "Use a rearrangement x = g(x) to generate approximations, spot convergence, and reach a stated accuracy.",
+    intuition:
+      "The equation x = (x + 5)/2 cannot be solved by eye. Start with a guess, feed it back, and watch the numbers settle. Each pass moves closer to 5.",
+    idea: [
+      "Iteration turns an equation into a recipe. Rearrange it to x = g(x), then feed each answer back in as the next input.",
+      "Start with a value x₀. For g(x) = (x + 5)/2 and x₀ = 1, the sequence runs 1, 3, 4, 4.5, 4.75 and so on, and each pass halves the gap to 5.",
+      "The values approach 5, where x = (x + 5)/2 holds. That settled value is the fixed point, and it solves the equation exactly.",
+      "Convergence means the steps get smaller. If successive values move further apart, the iteration diverges, so try another rearrangement of the same equation.",
+      "Stop when two values agree to the accuracy you need. Report the value at that accuracy, and not the whole list.",
+      "Check by substitution. Put the answer into the original equation, and the two sides should agree to that accuracy, as a marker would.",
+    ],
+    traps: [
+      {
+        move: "Any rearrangement of an equation converges to its root.",
+        why: "Divergence happens. x = 2x + 3 pushes values away from −3, so a rearrangement has to be chosen for stability.",
+      },
+      {
+        move: "Two successive values that round the same prove the answer is exact.",
+        why: "They prove agreement at that rounding only. The exact root may be irrational, as ∛18 is.",
+      },
+      {
+        move: "The fixed point is just the starting guess.",
+        why: "The start only seeds the sequence. The fixed point solves g(x) = x, and 5 answers this example whatever x₀ was.",
+      },
+    ],
+    usedFor:
+      "Computers solve equations this way. Numerical methods in science use iteration. A spreadsheet can carry the steps in its own column.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "start", "label": "start with x₀", "detail": "choose a first guess", "kind": "start"}, {"id": "formula", "label": "substitute into xₙ₊₁", "detail": "one pass of the rule"}, {"id": "settle", "label": "values close in", "detail": "stop at the accuracy asked", "kind": "end"}], "edges": [{"from": "start", "to": "formula"}, {"from": "formula", "to": "settle"}]},
+      caption:
+        "One pass of the rule turns a guess into a better guess, and the next pass feeds that value back in. The values close in on the fixed point, where the input and the output agree. Stopping at the accuracy asked keeps the answer honest.",
+    },
+  },
+
+  "mixture-problems": {
+    conceptId: "mixture-problems",
+    objective: "Name the unknown, translate each phrase into an operation, and solve a mixture by tracking one component.",
+    intuition:
+      "A jug holds 20 litres of 30% juice. You pour in pure concentrate until the mix is 50%. The amount of juice changes, and the water does not.",
+    idea: [
+      "Name the unknown in words first. 'Let x be the litres of concentrate added' is a sentence, not a symbol.",
+      "Translate each phrase into an operation. 'Three more than twice a number' is 2x + 3, and not 2(x + 3), because the word order decides.",
+      "Track one component through the change. Before, 6 litres of concentrate sit in 20 litres. After, 6 + x sits in 20 + x, because the volume grows too.",
+      "Write the condition as an equation. For a 50% mix, 6 + x = 0.5(20 + x), which gives x = 8 litres, and the usual steps solve it.",
+      "Check against the story. 6 + 8 = 14 litres of concentrate in 28 litres is 50%, so the answer fits the words. A failed check means a wrong equation.",
+      "Reject a value the story forbids. A negative volume, or a time longer than the whole job, cannot answer the question.",
+    ],
+    traps: [
+      {
+        move: "'Three more than twice a number' means 2(x + 3).",
+        why: "The doubling comes first. 2x + 3 adds three to the doubled number, so the bracket reads a different phrase.",
+      },
+      {
+        move: "Adding 20 litres of 30% juice to 20 litres of 50% juice gives 80% juice.",
+        why: "Percentages do not add like that. The mix holds 6 + 10 = 16 litres of juice in 40 litres, which is 40%.",
+      },
+      {
+        move: "The answer is the value of the expression.",
+        why: "The question asks for the unknown. In 2x + 3 = 17 the expression equals 17, and the number is x = 7.",
+      },
+    ],
+    usedFor:
+      "Mixing paints, fuels and drinks uses the same equation. Finance blends two rates. Rates of work use it too.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "a", "label": "solution A", "detail": "2 L acid + 8 L water", "kind": "start"}, {"id": "b", "label": "solution B", "detail": "3 L acid + 7 L water"}, {"id": "mix", "label": "the mix", "detail": "acid over total volume", "kind": "end"}], "edges": [{"from": "a", "to": "mix"}, {"from": "b", "to": "mix"}]},
+      caption:
+        "Each solution brings its own acid and its own water, and the mix holds both. The percentage of the mix is the total acid over the total volume, never the average of the two percentages. That is the quantity the equation tracks.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

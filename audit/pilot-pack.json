@@ -55,6 +55,10 @@
     "sets-venn",
     "financial-maths",
     "bounds",
+    "quadratic-graphs",
+    "algebraic-fractions",
+    "iteration",
+    "mixture-problems",
     "surds",
     "completing-square",
     "fractions",
@@ -73,12 +77,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 56,
-    "items": 554,
-    "promptDerived": 4,
-    "withMisconceptions": 47,
-    "foundationTier": 47,
-    "higherTier": 56
+    "concepts": 60,
+    "items": 589,
+    "promptDerived": 5,
+    "withMisconceptions": 50,
+    "foundationTier": 49,
+    "higherTier": 60
   },
   "concepts": [
     {
@@ -6184,6 +6188,225 @@
       ]
     },
     {
+      "id": "mixture-problems",
+      "title": "Word problems & modelling",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "The core skill: read, define variables, translate, solve, check against the story. 'Three more than twice a number is 17' → 2x + 3 = 17. Ratios of mixtures, journey times, work rates ('two painters together'), and money problems all become linear or simultaneous systems. Always sanity-check the solution in the original words — algebra finds the maths' answer, modelling finds the situation's.",
+      "prereqs": [
+        "linear-equations",
+        "ratio"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9124598355102352,
+      "promptDerived": true,
+      "misconceptions": [
+        {
+          "id": "bal-slip",
+          "name": "Breaks the balance when solving",
+          "pattern": "Adds to one side only: 3x + 5 = 20 becomes 3x = 25."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:mixture-problems:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "I think of a number, multiply it by 2 and add 6. I get 30. What was the number?",
+          "choices": [
+            "18",
+            "13",
+            "24",
+            "12"
+          ],
+          "answer": 3,
+          "explanation": "2x + 6 = 30 → 2x = 24 → x = 12. Undo operations in reverse order.",
+          "difficulty": 0.3,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "I think of a number, multiply it by 3 and add 9. I get 36. What was the number?",
+          "choices": [
+            "27",
+            "10",
+            "9",
+            "15"
+          ],
+          "answer": 2,
+          "explanation": "3x + 9 = 36 → 3x = 27 → x = 9. Undo operations in reverse order.",
+          "difficulty": 0.3,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "I think of a number, multiply it by 2 and add 6. I get 26. What was the number?",
+          "choices": [
+            "10",
+            "11",
+            "16",
+            "20"
+          ],
+          "answer": 0,
+          "explanation": "2x + 6 = 26 → 2x = 20 → x = 10. Undo operations in reverse order.",
+          "difficulty": 0.3,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "I think of a number, multiply it by 4 and add 8. I get 44. What was the number?",
+          "choices": [
+            "13",
+            "36",
+            "10",
+            "9"
+          ],
+          "answer": 3,
+          "explanation": "4x + 8 = 44 → 4x = 36 → x = 9. Undo operations in reverse order.",
+          "difficulty": 0.3,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "I think of a number, multiply it by 4 and add 15. I get 47. What was the number?",
+          "choices": [
+            "9",
+            "8",
+            "15.5",
+            "32"
+          ],
+          "answer": 1,
+          "explanation": "4x + 15 = 47 → 4x = 32 → x = 8. Undo operations in reverse order.",
+          "difficulty": 0.3,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "I think of a number, multiply it by 2 and add 8. I get 30. What was the number?",
+          "choices": [
+            "19",
+            "12",
+            "22",
+            "11"
+          ],
+          "answer": 3,
+          "explanation": "2x + 8 = 30 → 2x = 22 → x = 11. Undo operations in reverse order.",
+          "difficulty": 0.3,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A chemist mixes a 10% solution with a 30% solution to make 40 litres of a 20% solution.\n\nHow many litres of the 30% solution are used?",
+          "choices": [
+            "20",
+            "22",
+            "40",
+            "0"
+          ],
+          "answer": 0,
+          "explanation": "Two things are conserved, and using only one of them is how this goes wrong. The volumes add up: (10% litres) + (30% litres) = 40. The SOLUTE does not appear or vanish: 10% of the first plus 30% of the second must equal 20% of the total, so 10x + 30y = 20 × 40 = 800 per 100 — which is what makes x = 20 and y = 20 the only solution. Answering 20 gives the OTHER volume: it still adds to 40 litres, so the total looks right even though the mixture is not 20%.",
+          "difficulty": 0.6627825973648578,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A chemist mixes a 20% solution with a 50% solution to make 30 litres of a 40% solution.\n\nHow many litres of the 50% solution are used?",
+          "choices": [
+            "15",
+            "30",
+            "10",
+            "20"
+          ],
+          "answer": 3,
+          "explanation": "Two things are conserved, and using only one of them is how this goes wrong. The volumes add up: (20% litres) + (50% litres) = 30. The SOLUTE does not appear or vanish: 20% of the first plus 50% of the second must equal 40% of the total, so 20x + 50y = 40 × 30 = 1200 per 100 — which is what makes x = 10 and y = 20 the only solution. Answering 10 gives the OTHER volume: it still adds to 30 litres, so the total looks right even though the mixture is not 40%.",
+          "difficulty": 0.6710584872285835,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A chemist mixes a 30% solution with a 60% solution to make 40 litres of a 45% solution.\n\nHow many litres of the 60% solution are used?",
+          "choices": [
+            "22",
+            "0",
+            "20",
+            "40"
+          ],
+          "answer": 2,
+          "explanation": "Two things are conserved, and using only one of them is how this goes wrong. The volumes add up: (30% litres) + (60% litres) = 40. The SOLUTE does not appear or vanish: 30% of the first plus 60% of the second must equal 45% of the total, so 30x + 60y = 45 × 40 = 1800 per 100 — which is what makes x = 20 and y = 20 the only solution. Answering 20 gives the OTHER volume: it still adds to 40 litres, so the total looks right even though the mixture is not 45%.",
+          "difficulty": 0.6915486696152948,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:mixture-problems:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A shop mixes 2 kg of nuts costing £8 per kg with 2 kg of raisins costing £3 per kg. What is the cost per kg of the mixture, in pounds (2 d.p.)?",
+          "choices": [
+            "5.5",
+            "4.5",
+            "6.5",
+            "22"
+          ],
+          "answer": 0,
+          "explanation": "The cost of a mixture per kilogram is the TOTAL cost divided by the TOTAL mass, never the average of the two prices. The nuts cost 2 × £8 = £16 and the raisins 2 × £3 = £6, so £22 spread over 4 kg is £5.5 per kg. The plain average of the two prices (5.5) would only be right if the two masses were equal, which is exactly what the question varies.",
+          "difficulty": 0.6,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:mixture-problems:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A shop mixes 5 kg of nuts costing £5 per kg with 6 kg of raisins costing £4 per kg. What is the cost per kg of the mixture, in pounds (2 d.p.)?",
+          "choices": [
+            "49",
+            "4.5",
+            "4.55",
+            "4.45"
+          ],
+          "answer": 3,
+          "explanation": "The cost of a mixture per kilogram is the TOTAL cost divided by the TOTAL mass, never the average of the two prices. The nuts cost 5 × £5 = £25 and the raisins 6 × £4 = £24, so £49 spread over 11 kg is £4.45 per kg. The plain average of the two prices (4.5) would only be right if the two masses were equal, which is exactly what the question varies.",
+          "difficulty": 0.6,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:mixture-problems:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A shop mixes 7 kg of nuts costing £3 per kg with 4 kg of raisins costing £8 per kg. What is the cost per kg of the mixture, in pounds (2 d.p.)?",
+          "choices": [
+            "4.82",
+            "53",
+            "6.18",
+            "5.5"
+          ],
+          "answer": 0,
+          "explanation": "The cost of a mixture per kilogram is the TOTAL cost divided by the TOTAL mass, never the average of the two prices. The nuts cost 7 × £3 = £21 and the raisins 4 × £8 = £32, so £53 spread over 11 kg is £4.82 per kg. The plain average of the two prices (5.5) would only be right if the two masses were equal, which is exactly what the question varies.",
+          "difficulty": 0.6,
+          "numeric": true
+        }
+      ]
+    },
+    {
       "id": "number-bases",
       "title": "Number bases & binary",
       "subject": "maths",
@@ -8500,6 +8723,112 @@
       ]
     },
     {
+      "id": "algebraic-fractions",
+      "title": "Algebraic fractions",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "Factorise first, then cancel: (x² − 9)/(x + 3) = (x+3)(x−3)/(x+3) = x − 3. Adding needs a common denominator built from factors. Equations with algebraic fractions multiply through by the denominator — then check answers, because multiplying can create false solutions. Never cancel term-by-term across a plus sign.",
+      "prereqs": [
+        "fraction-ops",
+        "algebra-expand"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9250246562133543,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "cancel-term",
+          "name": "Cancels across addition",
+          "pattern": "(x² + 3x)/x becomes x + 3x or cancels the x's term-by-term."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:algebraic-fractions:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Simplify (x² + 13x + 40) / (x + 5). At x = 6, what is the simplified expression's value?",
+          "choices": [
+            "40",
+            "13",
+            "6",
+            "14"
+          ],
+          "answer": 3,
+          "explanation": "A fraction can only be cancelled once the top is written as a product, so factorise before cancelling: x² + 13x + 40 = (x + 5)(x + 8). The factor (x + 5) then cancels with the denominator, leaving x + 8, and at x = 6 that expression is worth 14. Cancelling an x from the squared term against the single x below — the mistake this question is built to catch — is not the same as cancelling a shared FACTOR, and 6 is what that route produces.",
+          "difficulty": 0.7,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:algebraic-fractions:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Simplify (x² + 14x + 48) / (x + 8). At x = 9, what is the simplified expression's value?",
+          "choices": [
+            "15",
+            "14",
+            "48",
+            "9"
+          ],
+          "answer": 0,
+          "explanation": "A fraction can only be cancelled once the top is written as a product, so factorise before cancelling: x² + 14x + 48 = (x + 8)(x + 6). The factor (x + 8) then cancels with the denominator, leaving x + 6, and at x = 9 that expression is worth 15. Cancelling an x from the squared term against the single x below — the mistake this question is built to catch — is not the same as cancelling a shared FACTOR, and 9 is what that route produces.",
+          "difficulty": 0.7,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:algebraic-fractions:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Simplify (x² + 6x + 8) / (x + 2). At x = 3, what is the simplified expression's value?",
+          "choices": [
+            "6",
+            "7",
+            "8",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "A fraction can only be cancelled once the top is written as a product, so factorise before cancelling: x² + 6x + 8 = (x + 2)(x + 4). The factor (x + 2) then cancels with the denominator, leaving x + 4, and at x = 3 that expression is worth 7. Cancelling an x from the squared term against the single x below — the mistake this question is built to catch — is not the same as cancelling a shared FACTOR, and 3 is what that route produces.",
+          "difficulty": 0.7,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:algebraic-fractions:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Simplify (x² + 11x + 30) / (x + 5). At x = 6, what is the simplified expression's value?",
+          "choices": [
+            "11",
+            "30",
+            "6",
+            "12"
+          ],
+          "answer": 3,
+          "explanation": "A fraction can only be cancelled once the top is written as a product, so factorise before cancelling: x² + 11x + 30 = (x + 5)(x + 6). The factor (x + 5) then cancels with the denominator, leaving x + 6, and at x = 6 that expression is worth 12. Cancelling an x from the squared term against the single x below — the mistake this question is built to catch — is not the same as cancelling a shared FACTOR, and 6 is what that route produces.",
+          "difficulty": 0.7,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:algebraic-fractions:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Simplify (x² + 6x + 8) / (x + 4). At x = 5, what is the simplified expression's value?",
+          "choices": [
+            "8",
+            "7",
+            "6",
+            "5"
+          ],
+          "answer": 1,
+          "explanation": "A fraction can only be cancelled once the top is written as a product, so factorise before cancelling: x² + 6x + 8 = (x + 4)(x + 2). The factor (x + 4) then cancels with the denominator, leaving x + 2, and at x = 5 that expression is worth 7. Cancelling an x from the squared term against the single x below — the mistake this question is built to catch — is not the same as cancelling a shared FACTOR, and 5 is what that route produces.",
+          "difficulty": 0.7,
+          "numeric": true
+        }
+      ]
+    },
+    {
       "id": "bounds",
       "title": "Error bounds & limits of accuracy",
       "subject": "maths",
@@ -9453,6 +9782,225 @@
       ]
     },
     {
+      "id": "quadratic-graphs",
+      "title": "Quadratic graphs",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "y = x² opens upward; the coefficient of x² controls width and direction. Roots are the x-axis crossings; completing the square y = (x − h)² + k puts the turning point at (h, k). Symmetry means the axis of symmetry sits exactly between the roots. Sketching from structure — no table of values — is the skill that scales.",
+      "prereqs": [
+        "quadratics",
+        "completing-square"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9160612214030698,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "b-half",
+          "name": "Completing the square: forgets the constant",
+          "pattern": "x² + 6x + 5 becomes (x + 3)² without subtracting the added 9."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:quadratic-graphs:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y = (x − 5)(x + 3). The graph crosses the x-axis at two points. What is the POSITIVE root?",
+          "choices": [
+            "8",
+            "3",
+            "5",
+            "-3"
+          ],
+          "answer": 2,
+          "explanation": "The graph crosses the x-axis where y = 0, and a product is zero when either factor is zero. Setting x − 5 = 0 gives x = 5, and x + 3 = 0 gives x = −3. The positive root is 5; 3 takes the sign of the factor rather than of the root, which is why it is not one.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:quadratic-graphs:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y = (x + 1)² − 2. Turning point?",
+          "choices": [
+            "(1, -2)",
+            "(-1, 2)",
+            "(-1, -2)",
+            "(1, 2)"
+          ],
+          "answer": 2,
+          "explanation": "Completed-square form gives the vertex directly: (x − h)² + k has turning point (h, k). Here x + 1 means h = -1, so (-1, -2).",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:quadratic-graphs:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y = (x − 2)(x + 5). The graph crosses the x-axis at two points. What is the POSITIVE root?",
+          "choices": [
+            "7",
+            "-5",
+            "2",
+            "5"
+          ],
+          "answer": 2,
+          "explanation": "The graph crosses the x-axis where y = 0, and a product is zero when either factor is zero. Setting x − 2 = 0 gives x = 2, and x + 5 = 0 gives x = −5. The positive root is 2; 5 takes the sign of the factor rather than of the root, which is why it is not one.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:quadratic-graphs:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y = (x − 2)(x + 6). The graph crosses the x-axis at two points. What is the POSITIVE root?",
+          "choices": [
+            "8",
+            "6",
+            "-6",
+            "2"
+          ],
+          "answer": 3,
+          "explanation": "The graph crosses the x-axis where y = 0, and a product is zero when either factor is zero. Setting x − 2 = 0 gives x = 2, and x + 6 = 0 gives x = −6. The positive root is 2; 6 takes the sign of the factor rather than of the root, which is why it is not one.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:quadratic-graphs:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y = (x + 1)² − 5. Turning point?",
+          "choices": [
+            "(1, 5)",
+            "(-1, 5)",
+            "(1, -5)",
+            "(-1, -5)"
+          ],
+          "answer": 3,
+          "explanation": "Completed-square form gives the vertex directly: (x − h)² + k has turning point (h, k). Here x + 1 means h = -1, so (-1, -5).",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:quadratic-graphs:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "y = (x − 5)(x + 6). The graph crosses the x-axis at two points. What is the POSITIVE root?",
+          "choices": [
+            "6",
+            "-6",
+            "11",
+            "5"
+          ],
+          "answer": 3,
+          "explanation": "The graph crosses the x-axis where y = 0, and a product is zero when either factor is zero. Setting x − 5 = 0 gives x = 5, and x + 6 = 0 gives x = −6. The positive root is 5; 6 takes the sign of the factor rather than of the root, which is why it is not one.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:quadratic-graphs:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The graph of y = x² − 2x − 8 has a minimum point at (1, k). Work out the value of k.",
+          "choices": [
+            "9",
+            "-8",
+            "1",
+            "-9"
+          ],
+          "answer": 3,
+          "explanation": "Complete the square: x² − 2x − 8 = (x − 1)² − 9, so the least value of y is -9 and it happens at x = 1. Notice that the k is NOT the -8 where the graph crosses the y-axis (that is the y-value at x = 0, not at the turning point), and (x−1)² is never negative, which is why -9 is a minimum and not just a value.",
+          "difficulty": 0.6594643361400813,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:quadratic-graphs:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The graph of y = x² − 6x − 4 has a minimum point at (3, k). Work out the value of k.",
+          "choices": [
+            "13",
+            "-12",
+            "-4",
+            "-13"
+          ],
+          "answer": 3,
+          "explanation": "Complete the square: x² − 6x − 4 = (x − 3)² − 13, so the least value of y is -13 and it happens at x = 3. Notice that the k is NOT the -4 where the graph crosses the y-axis (that is the y-value at x = 0, not at the turning point), and (x−3)² is never negative, which is why -13 is a minimum and not just a value.",
+          "difficulty": 0.6491906733438373,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:quadratic-graphs:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The graph of y = x² + 6x + 10 has a minimum point at (-3, k). Work out the value of k.",
+          "choices": [
+            "10",
+            "2",
+            "-1",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "Complete the square: x² + 6x + 10 = (x + 3)² + 1, so the least value of y is 1 and it happens at x = -3. Notice that the k is NOT the 10 where the graph crosses the y-axis (that is the y-value at x = 0, not at the turning point), and (x+3)² is never negative, which is why 1 is a minimum and not just a value.",
+          "difficulty": 0.6486571986461058,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:quadratic-graphs:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The graph of y = x² − 10x − 8 has a minimum point at (5, k). Work out the value of k.",
+          "choices": [
+            "-8",
+            "-32",
+            "33",
+            "-33"
+          ],
+          "answer": 3,
+          "explanation": "Complete the square: x² − 10x − 8 = (x − 5)² − 33, so the least value of y is -33 and it happens at x = 5. Notice that the k is NOT the -8 where the graph crosses the y-axis (that is the y-value at x = 0, not at the turning point), and (x−5)² is never negative, which is why -33 is a minimum and not just a value.",
+          "difficulty": 0.6479216409986839,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:quadratic-graphs:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The graph of y = x² − 12x + 10 has a minimum point at (6, k). Work out the value of k.",
+          "choices": [
+            "26",
+            "10",
+            "-25",
+            "-26"
+          ],
+          "answer": 3,
+          "explanation": "Complete the square: x² − 12x + 10 = (x − 6)² − 26, so the least value of y is -26 and it happens at x = 6. Notice that the k is NOT the 10 where the graph crosses the y-axis (that is the y-value at x = 0, not at the turning point), and (x−6)² is never negative, which is why -26 is a minimum and not just a value.",
+          "difficulty": 0.6380182823585346,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:quadratic-graphs:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The graph of y = x² + 4x + 2 has a minimum point at (-2, k). Work out the value of k.",
+          "choices": [
+            "-1",
+            "2",
+            "-2",
+            "0"
+          ],
+          "answer": 2,
+          "explanation": "Complete the square: x² + 4x + 2 = (x + 2)² − 2, so the least value of y is -2 and it happens at x = -2. Notice that the k is NOT the 2 where the graph crosses the y-axis (that is the y-value at x = 0, not at the turning point), and (x+2)² is never negative, which is why -2 is a minimum and not just a value.",
+          "difficulty": 0.647089960379526,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "quadratics",
       "title": "Quadratic equations",
       "subject": "maths",
@@ -10233,6 +10781,122 @@
           "explanation": "Alternate segment: 40°; centre: 80°. The tangent–chord angle equals the inscribed angle in the opposite segment (that IS the alternate segment theorem), and the centre angle standing on the same chord is twice any inscribed angle. Chaining two theorems is standard — each step's arc must be named.",
           "difficulty": 0.62,
           "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "iteration",
+      "title": "Numerical iteration",
+      "subject": "maths",
+      "stage": 4,
+      "lesson": "Some equations refuse algebra — x³ + x = 20 has no neat solution. Iteration rewrites x = g(x) and refines: start with a guess, feed it back in, repeat until the digits settle. Fixed-point iteration and the Newton–Raphson method converge rapidly. Numerical methods power every calculator's solve button.",
+      "prereqs": [
+        "quadratics",
+        "functions"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9273635035566986,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:iteration:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Use the iteration xₙ₊₁ = √(5 + xₙ) starting from x₀ = 2. What is x₁, to 4 decimal places?",
+          "choices": [
+            "7",
+            "2.2361",
+            "2.6458",
+            "4.5"
+          ],
+          "answer": 2,
+          "explanation": "An iteration feeds the current value back into the formula to produce the next one, so x₁ comes from putting x₀ = 2 on the right-hand side. That gives √(5 + 2) = √7 = 2.6458, and repeating it settles on the value the formula converges to. Forgetting the root (7) answers a different question, and 4.5 is a step of a different iteration.",
+          "difficulty": 0.6,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:iteration:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Use the iteration xₙ₊₁ = √(3 + xₙ) starting from x₀ = 3. What is x₁, to 4 decimal places?",
+          "choices": [
+            "2.4495",
+            "1.7321",
+            "4",
+            "6"
+          ],
+          "answer": 0,
+          "explanation": "An iteration feeds the current value back into the formula to produce the next one, so x₁ comes from putting x₀ = 3 on the right-hand side. That gives √(3 + 3) = √6 = 2.4495, and repeating it settles on the value the formula converges to. Forgetting the root (6) answers a different question, and 4 is a step of a different iteration.",
+          "difficulty": 0.6,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:iteration:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Use the iteration xₙ₊₁ = √(7 + xₙ) starting from x₀ = 3. What is x₁, to 4 decimal places?",
+          "choices": [
+            "2.6458",
+            "3.1623",
+            "10",
+            "5.3333"
+          ],
+          "answer": 1,
+          "explanation": "An iteration feeds the current value back into the formula to produce the next one, so x₁ comes from putting x₀ = 3 on the right-hand side. That gives √(7 + 3) = √10 = 3.1623, and repeating it settles on the value the formula converges to. Forgetting the root (10) answers a different question, and 5.3333 is a step of a different iteration.",
+          "difficulty": 0.6,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:iteration:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Use the iteration xₙ₊₁ = √(5 + xₙ) starting from x₀ = 4. What is x₁, to 4 decimal places?",
+          "choices": [
+            "3",
+            "2.2361",
+            "5.25",
+            "9"
+          ],
+          "answer": 0,
+          "explanation": "An iteration feeds the current value back into the formula to produce the next one, so x₁ comes from putting x₀ = 4 on the right-hand side. That gives √(5 + 4) = √9 = 3, and repeating it settles on the value the formula converges to. Forgetting the root (9) answers a different question, and 5.25 is a step of a different iteration.",
+          "difficulty": 0.6,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:iteration:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Use the iteration xₙ₊₁ = √(2 + xₙ) starting from x₀ = 2. What is x₁, to 4 decimal places?",
+          "choices": [
+            "1.4142",
+            "3",
+            "2",
+            "4"
+          ],
+          "answer": 2,
+          "explanation": "An iteration feeds the current value back into the formula to produce the next one, so x₁ comes from putting x₀ = 2 on the right-hand side. That gives √(2 + 2) = √4 = 2, and repeating it settles on the value the formula converges to. Forgetting the root (4) answers a different question, and 3 is a step of a different iteration.",
+          "difficulty": 0.6,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:iteration:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Use the iteration xₙ₊₁ = √(9 + xₙ) starting from x₀ = 2. What is x₁, to 4 decimal places?",
+          "choices": [
+            "11",
+            "3.3166",
+            "3",
+            "6.5"
+          ],
+          "answer": 1,
+          "explanation": "An iteration feeds the current value back into the formula to produce the next one, so x₁ comes from putting x₀ = 2 on the right-hand side. That gives √(9 + 2) = √11 = 3.3166, and repeating it settles on the value the formula converges to. Forgetting the root (11) answers a different question, and 6.5 is a step of a different iteration.",
+          "difficulty": 0.6,
+          "numeric": true
         }
       ]
     },

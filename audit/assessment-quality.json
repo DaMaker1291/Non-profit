@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T09:44:44.443Z",
+  "generatedAt": "2026-12-14T10:46:21.682Z",
   "seedsPerConcept": 40,
-  "pilotConcepts": 56,
+  "pilotConcepts": 60,
   "conceptsWithNoTaggedDraw": [
     "data-charts",
     "ratio",
@@ -11,6 +11,7 @@
     "number-bases",
     "functions",
     "logic-maths",
+    "iteration",
     "trig-identity"
   ],
   "failures": [],
@@ -467,6 +468,21 @@
       "repaired": false
     },
     {
+      "conceptId": "mixture-problems",
+      "title": "Word problems & modelling",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 14,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "number-bases",
       "title": "Number bases & binary",
       "subject": "maths",
@@ -647,6 +663,21 @@
       "repaired": true
     },
     {
+      "conceptId": "algebraic-fractions",
+      "title": "Algebraic fractions",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 40,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "bounds",
       "title": "Error bounds & limits of accuracy",
       "subject": "maths",
@@ -752,6 +783,21 @@
       "repaired": false
     },
     {
+      "conceptId": "quadratic-graphs",
+      "title": "Quadratic graphs",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 25,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "quadratics",
       "title": "Quadratic equations",
       "subject": "maths",
@@ -840,6 +886,21 @@
       "withoutRepair": 0,
       "missingAnswerInExplanation": 0,
       "repaired": true
+    },
+    {
+      "conceptId": "iteration",
+      "title": "Numerical iteration",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 0,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": false
     },
     {
       "conceptId": "trig-identity",

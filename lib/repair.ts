@@ -624,6 +624,78 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "b-half@quadratic-graphs": {
+    misconceptionId: "b-half",
+    conceptId: "quadratic-graphs",
+    reveals:
+      "The turning point was read from the sign in front of the bracket. A squared bracket is zero when the bracket is zero, so (x − 2)² gives x = 2. The sign outside gives the y value.",
+    contrasts: [
+      {
+        works: "y = (x − 2)² − 1 has its vertex at (2, −1), because the square is zero at x = 2, not −2.",
+        worksNote:
+          "Correct. The bracket is zero at x = 2, and the −1 outside then sets the lowest y value.",
+        fails: "y = (x − 2)² − 1 has its vertex at (−2, −1), because of the minus sign.",
+        failsNote:
+          "At x = −2 the bracket holds −4 and the square is 16, so the point is far above the vertex. The minus belongs inside the bracket.",
+        difference:
+          "The sign inside the bracket moves the vertex the other way. (x − h)² puts the vertex at x = h.",
+        move:
+          "Set the squared bracket to zero and solve. That x is the axis of symmetry, and the constant outside is the y value.",
+      },
+    ],
+    check:
+      "Write y = x² − 4x + 3 in completed-square form, then state its vertex and its axis of symmetry.",
+    review: "unreviewed",
+  },
+
+  "cancel-term@algebraic-fractions": {
+    misconceptionId: "cancel-term",
+    conceptId: "algebraic-fractions",
+    reveals:
+      "A term was cancelled against another term. Only a whole factor can cancel. The top of (x² − 9)/(x + 3) factorises to (x − 3)(x + 3), and then the bracket cancels.",
+    contrasts: [
+      {
+        works: "(x² − 9)/(x + 3) simplifies to x − 3, with the restriction x ≠ −3.",
+        worksNote:
+          "Correct. The whole factor x + 3 appears on both lines, so it cancels, and the restriction stays with the answer.",
+        fails: "(x² − 9)/(x + 3) simplifies to x − 3, because the 9 and the 3 cancel.",
+        failsNote:
+          "The answer is right by luck here and the reason is wrong. A single number is not a factor of the sum, so the method fails on the next question.",
+        difference:
+          "A factor multiplies the whole line. A term is only part of a sum, and cancelling it changes the value.",
+        move:
+          "Factorise the top and the bottom before cancelling anything. Cancel a bracket that appears on both lines, then state the excluded values.",
+      },
+    ],
+    check:
+      "Simplify (x² − 16)/(x − 4) and state the value of x that the original expression forbids.",
+    review: "unreviewed",
+  },
+
+  "bal-slip@mixture-problems": {
+    misconceptionId: "bal-slip",
+    conceptId: "mixture-problems",
+    reveals:
+      "The equation was built from the story without naming the unknown first. A mixture question needs one component tracked before and after the change. The percentage is not the thing that is added.",
+    contrasts: [
+      {
+        works: "20 litres of 30% juice plus x litres of pure concentrate gives 6 + x = 0.5(20 + x), so x = 8 litres.",
+        worksNote:
+          "Correct. The left side counts the concentrate, and the right side applies the 50% to the new total volume.",
+        fails: "20 litres of 30% juice plus x litres of concentrate means 0.3 × 20 + x = 0.5 × 20, so x = 4 litres.",
+        failsNote:
+          "That equation ignores the new volume. The 50% applies to 20 + x litres, and the missing x on the right is why the answer is short.",
+        difference:
+          "The total volume changes at the same time as the component. Both sides of the equation have to describe the same, larger mix.",
+        move:
+          "Name the unknown in words. Write the component before, then the component after. Set the after value equal to the rate times the new total.",
+      },
+    ],
+    check:
+      "20 litres of 30% juice takes x litres of pure concentrate to reach 50%. Name the unknown and write the equation.",
+    review: "unreviewed",
+  },
+
   "inv-prop@proportion": {
     misconceptionId: "inv-prop",
     conceptId: "proportion",

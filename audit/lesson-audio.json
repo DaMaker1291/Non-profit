@@ -22979,44 +22979,44 @@
       "words": 27
     },
     "maths/mixture-problems/why": {
-      "hash": "a7e4de914086f404",
-      "bytes": 39437,
-      "seconds": 9.3,
+      "hash": "47886c26da53600d",
+      "bytes": 24139,
+      "seconds": 5.7,
       "audio": "/audio/maths/mixture-problems/why.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 22
+      "words": 15
     },
     "maths/mixture-problems/idea-1": {
-      "hash": "8015bf5ef72ff364",
-      "bytes": 34024,
-      "seconds": 8.3,
+      "hash": "68ed6ab218e4319a",
+      "bytes": 24055,
+      "seconds": 5.7,
       "audio": "/audio/maths/mixture-problems/idea-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 25
+      "words": 18
     },
     "maths/mixture-problems/idea-2": {
-      "hash": "3ac2cc6de6c00ba6",
-      "bytes": 41259,
-      "seconds": 9.5,
+      "hash": "2ba8f720db8720fd",
+      "bytes": 33925,
+      "seconds": 7.7,
       "audio": "/audio/maths/mixture-problems/idea-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 25
+      "words": 20
     },
     "maths/mixture-problems/idea-3": {
-      "hash": "8af4dc1ab3c4931c",
-      "bytes": 46186,
-      "seconds": 11,
+      "hash": "9312b58262dc70b0",
+      "bytes": 33812,
+      "seconds": 8.1,
       "audio": "/audio/maths/mixture-problems/idea-3.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 27
+      "words": 19
     },
     "maths/mixture-problems/see-1": {
-      "hash": "e6b1d07657c1d234",
-      "bytes": 50996,
+      "hash": "76abedebcfc06613",
+      "bytes": 50802,
       "seconds": 11.9,
       "audio": "/audio/maths/mixture-problems/see-1.m4a",
       "subject": "maths",
@@ -23024,40 +23024,40 @@
       "words": 23
     },
     "maths/mixture-problems/see-2": {
-      "hash": "565e655f4f8d78aa",
-      "bytes": 54037,
-      "seconds": 12.5,
+      "hash": "5c9209f1c0cd354d",
+      "bytes": 48072,
+      "seconds": 11.5,
       "audio": "/audio/maths/mixture-problems/see-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 28
+      "words": 29
     },
     "maths/mixture-problems/see-3": {
-      "hash": "b0e3797d960deae4",
-      "bytes": 70672,
-      "seconds": 16.8,
+      "hash": "a0b19659ece45adc",
+      "bytes": 69812,
+      "seconds": 17,
       "audio": "/audio/maths/mixture-problems/see-3.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 36
+      "words": 34
     },
     "maths/mixture-problems/example-1-1": {
-      "hash": "8f4514006d5e3c7c",
-      "bytes": 39965,
-      "seconds": 9.7,
+      "hash": "49bfeb1e43fb734c",
+      "bytes": 16505,
+      "seconds": 3.9,
       "audio": "/audio/maths/mixture-problems/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 30
+      "words": 10
     },
     "maths/mixture-problems/example-1-2": {
-      "hash": "217a4ce8f58d5e67",
-      "bytes": 38403,
-      "seconds": 8.9,
+      "hash": "6fb838e91cd1faff",
+      "bytes": 29773,
+      "seconds": 6.7,
       "audio": "/audio/maths/mixture-problems/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 22
+      "words": 12
     },
     "maths/mixture-problems/example-1-3": {
       "hash": "992838ba4ab6fe82",
@@ -23069,18 +23069,18 @@
       "words": 13
     },
     "maths/mixture-problems/example-2-1": {
-      "hash": "cc1977d330a6330b",
-      "bytes": 32661,
-      "seconds": 7.5,
+      "hash": "7648f05814fe0d77",
+      "bytes": 28836,
+      "seconds": 6.4,
       "audio": "/audio/maths/mixture-problems/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 22
+      "words": 19
     },
     "maths/mixture-problems/example-2-2": {
-      "hash": "7b668f2e44f3b548",
-      "bytes": 40823,
-      "seconds": 10,
+      "hash": "c381f91b4202b560",
+      "bytes": 40885,
+      "seconds": 9.7,
       "audio": "/audio/maths/mixture-problems/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23096,22 +23096,22 @@
       "words": 10
     },
     "maths/mixture-problems/example-2-3": {
-      "hash": "47285a4aeb177ccf",
-      "bytes": 54863,
-      "seconds": 12.7,
+      "hash": "2464d04665c647e8",
+      "bytes": 53513,
+      "seconds": 12.8,
       "audio": "/audio/maths/mixture-problems/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
       "words": 25
     },
     "maths/mixture-problems/trap-why": {
-      "hash": "9b93af45bead22a3",
-      "bytes": 48654,
-      "seconds": 11.7,
+      "hash": "72bf0e667bda0a22",
+      "bytes": 36017,
+      "seconds": 8.4,
       "audio": "/audio/maths/mixture-problems/trap-why.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 30
+      "words": 23
     },
     "maths/mixture-problems/trap-fix": {
       "hash": "91e4d2907b60cd1d",
@@ -25607,130 +25607,130 @@
       "words": 14
     },
     "maths/quadratic-graphs/why": {
-      "hash": "436fbcb8e211ef64",
-      "bytes": 26675,
-      "seconds": 6.5,
+      "hash": "c42088e4d2e9e8b3",
+      "bytes": 22505,
+      "seconds": 5.5,
       "audio": "/audio/maths/quadratic-graphs/why.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 16
+      "words": 13
     },
     "maths/quadratic-graphs/start": {
-      "hash": "600b33ace8b09e3f",
-      "bytes": 40013,
-      "seconds": 9.6,
+      "hash": "1a80534cfa88f022",
+      "bytes": 27387,
+      "seconds": 6.7,
       "audio": "/audio/maths/quadratic-graphs/start.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 27
+      "words": 15
     },
     "maths/quadratic-graphs/idea-1": {
-      "hash": "14f6d871c6482623",
-      "bytes": 18384,
-      "seconds": 4.5,
+      "hash": "4fa2cbc49e7495bb",
+      "bytes": 33568,
+      "seconds": 7.9,
       "audio": "/audio/maths/quadratic-graphs/idea-1.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 14
+      "words": 25
     },
     "maths/quadratic-graphs/idea-2": {
-      "hash": "53d2cb17f8d1dac9",
-      "bytes": 21118,
-      "seconds": 5.2,
+      "hash": "bbad5b99401e6dba",
+      "bytes": 41790,
+      "seconds": 9.9,
       "audio": "/audio/maths/quadratic-graphs/idea-2.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 15
+      "words": 29
     },
     "maths/quadratic-graphs/idea-3": {
-      "hash": "dff52bc33de6585b",
-      "bytes": 23913,
-      "seconds": 5.9,
+      "hash": "7e58bbec18933a12",
+      "bytes": 31668,
+      "seconds": 7.7,
       "audio": "/audio/maths/quadratic-graphs/idea-3.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 15
+      "words": 17
     },
     "maths/quadratic-graphs/see-1": {
-      "hash": "14a355667c47ffd6",
-      "bytes": 65627,
-      "seconds": 15.6,
+      "hash": "c54d6108b0c95ab6",
+      "bytes": 63493,
+      "seconds": 15,
       "audio": "/audio/maths/quadratic-graphs/see-1.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 32
+      "words": 31
     },
     "maths/quadratic-graphs/see-2": {
-      "hash": "25e358f612e934b8",
-      "bytes": 74155,
-      "seconds": 17.6,
+      "hash": "98a2b88f84c16ab2",
+      "bytes": 87041,
+      "seconds": 20.8,
       "audio": "/audio/maths/quadratic-graphs/see-2.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 42
+      "words": 48
     },
     "maths/quadratic-graphs/see-3": {
-      "hash": "39b2a6fd719207f7",
-      "bytes": 70599,
-      "seconds": 16.9,
+      "hash": "d4fc252471941093",
+      "bytes": 71879,
+      "seconds": 17,
       "audio": "/audio/maths/quadratic-graphs/see-3.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
       "words": 45
     },
     "maths/quadratic-graphs/example-1-1": {
-      "hash": "9450b1df1eee36b8",
-      "bytes": 35307,
-      "seconds": 8.5,
+      "hash": "189eac890fb7848f",
+      "bytes": 26470,
+      "seconds": 6.5,
       "audio": "/audio/maths/quadratic-graphs/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 22
+      "words": 14
     },
     "maths/quadratic-graphs/example-1-2": {
-      "hash": "a4919b31ccbe8a34",
-      "bytes": 37882,
-      "seconds": 8.8,
+      "hash": "427d9430ecc332cb",
+      "bytes": 35910,
+      "seconds": 8.2,
       "audio": "/audio/maths/quadratic-graphs/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 22
+      "words": 21
     },
     "maths/quadratic-graphs/example-1-3": {
-      "hash": "4569dde08ce6dbe8",
-      "bytes": 54667,
-      "seconds": 13,
+      "hash": "9a2475746e0963f8",
+      "bytes": 34315,
+      "seconds": 8.4,
       "audio": "/audio/maths/quadratic-graphs/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 34
+      "words": 22
     },
     "maths/quadratic-graphs/example-2-1": {
-      "hash": "3ad3e50eca39fbae",
-      "bytes": 39747,
-      "seconds": 9.6,
+      "hash": "51bccf35a3086181",
+      "bytes": 20992,
+      "seconds": 4.7,
       "audio": "/audio/maths/quadratic-graphs/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 25
+      "words": 11
     },
     "maths/quadratic-graphs/example-2-2": {
-      "hash": "4f537cc3ad3d4287",
-      "bytes": 45918,
-      "seconds": 10.8,
+      "hash": "def8db6574d709cb",
+      "bytes": 37479,
+      "seconds": 8.7,
       "audio": "/audio/maths/quadratic-graphs/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 31
+      "words": 24
     },
     "maths/quadratic-graphs/example-2-3": {
-      "hash": "14f440a785e15c58",
-      "bytes": 49424,
-      "seconds": 12,
+      "hash": "2badbacc5855ff82",
+      "bytes": 40413,
+      "seconds": 9.4,
       "audio": "/audio/maths/quadratic-graphs/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 30
+      "words": 26
     },
     "maths/quadratic-graphs/trap-belief": {
       "hash": "010e75a851288d26",
@@ -25751,13 +25751,13 @@
       "words": 5
     },
     "maths/quadratic-graphs/trap-why": {
-      "hash": "0c90a69fccdcc535",
-      "bytes": 51701,
-      "seconds": 12.5,
+      "hash": "1d63ae186854f169",
+      "bytes": 22619,
+      "seconds": 5.6,
       "audio": "/audio/maths/quadratic-graphs/trap-why.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 31
+      "words": 15
     },
     "maths/quadratic-graphs/recap-1": {
       "hash": "9b4396c0c1e81cd9",
@@ -25796,130 +25796,130 @@
       "words": 12
     },
     "maths/algebraic-fractions/start": {
-      "hash": "04a2c861c4269881",
-      "bytes": 28776,
-      "seconds": 7,
+      "hash": "bb6639d79e48b0c1",
+      "bytes": 42144,
+      "seconds": 9.7,
       "audio": "/audio/maths/algebraic-fractions/start.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 15
+      "words": 27
     },
     "maths/algebraic-fractions/why": {
-      "hash": "921ac1fbb30a6a1c",
-      "bytes": 50425,
-      "seconds": 11.6,
+      "hash": "4a69ee766ec2707a",
+      "bytes": 24435,
+      "seconds": 6,
       "audio": "/audio/maths/algebraic-fractions/why.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 25
+      "words": 13
     },
     "maths/algebraic-fractions/idea-1": {
-      "hash": "e66d22c93b038ad8",
-      "bytes": 24217,
-      "seconds": 5.9,
+      "hash": "48d78a2e75e1cde2",
+      "bytes": 37476,
+      "seconds": 9.1,
       "audio": "/audio/maths/algebraic-fractions/idea-1.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 15
+      "words": 27
     },
     "maths/algebraic-fractions/idea-2": {
-      "hash": "a899302d317c43a4",
-      "bytes": 47141,
-      "seconds": 11.5,
+      "hash": "d66ae44e28c9d5e9",
+      "bytes": 48191,
+      "seconds": 11.7,
       "audio": "/audio/maths/algebraic-fractions/idea-2.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 26
+      "words": 27
     },
     "maths/algebraic-fractions/idea-3": {
-      "hash": "548cc1f7030ebbd5",
-      "bytes": 48756,
-      "seconds": 11.9,
+      "hash": "29ecec361bda8a5b",
+      "bytes": 48095,
+      "seconds": 11.4,
       "audio": "/audio/maths/algebraic-fractions/idea-3.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 25
+      "words": 24
     },
     "maths/algebraic-fractions/see-1": {
-      "hash": "cc242eedd9a1b30f",
-      "bytes": 88700,
-      "seconds": 21,
+      "hash": "9565d3493a5f75cb",
+      "bytes": 99191,
+      "seconds": 23.8,
       "audio": "/audio/maths/algebraic-fractions/see-1.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 50
+      "words": 56
     },
     "maths/algebraic-fractions/see-2": {
-      "hash": "ec90090fcad368c0",
-      "bytes": 75257,
-      "seconds": 18.1,
+      "hash": "63407a78da617489",
+      "bytes": 72912,
+      "seconds": 17.3,
       "audio": "/audio/maths/algebraic-fractions/see-2.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 39
+      "words": 37
     },
     "maths/algebraic-fractions/example-1-1": {
-      "hash": "d5b4f3a57c819062",
-      "bytes": 40981,
-      "seconds": 9.8,
+      "hash": "83bf6eec3f4e81f0",
+      "bytes": 33416,
+      "seconds": 7.9,
       "audio": "/audio/maths/algebraic-fractions/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 26
+      "words": 24
     },
     "maths/algebraic-fractions/see-3": {
-      "hash": "7293a1a6cfd280a6",
-      "bytes": 83952,
-      "seconds": 19.6,
+      "hash": "ed9dafc0a8ce5413",
+      "bytes": 83610,
+      "seconds": 20.1,
       "audio": "/audio/maths/algebraic-fractions/see-3.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 42
+      "words": 49
     },
     "maths/algebraic-fractions/example-1-2": {
-      "hash": "d0be2e8c76c23447",
-      "bytes": 42614,
-      "seconds": 10.3,
+      "hash": "3096c68a611e6b20",
+      "bytes": 20018,
+      "seconds": 4.8,
       "audio": "/audio/maths/algebraic-fractions/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 25
+      "words": 13
     },
     "maths/algebraic-fractions/example-1-3": {
-      "hash": "066ec62226e37357",
-      "bytes": 53515,
-      "seconds": 12.4,
+      "hash": "fc1ea274f298cc81",
+      "bytes": 44699,
+      "seconds": 10.8,
       "audio": "/audio/maths/algebraic-fractions/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
       "words": 29
     },
     "maths/algebraic-fractions/example-2-1": {
-      "hash": "701620c62c17de0f",
-      "bytes": 35926,
-      "seconds": 8.7,
+      "hash": "fd18f3ce53461d5f",
+      "bytes": 34992,
+      "seconds": 8.4,
       "audio": "/audio/maths/algebraic-fractions/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
       "words": 20
     },
     "maths/algebraic-fractions/example-2-2": {
-      "hash": "f622a373f75fb950",
-      "bytes": 46801,
-      "seconds": 11,
+      "hash": "c592607dfdd6264a",
+      "bytes": 48275,
+      "seconds": 10.8,
       "audio": "/audio/maths/algebraic-fractions/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
       "words": 26
     },
     "maths/algebraic-fractions/example-2-3": {
-      "hash": "67cc903e3e548c9f",
-      "bytes": 57177,
-      "seconds": 13.7,
+      "hash": "08d6b17b37777e0d",
+      "bytes": 37498,
+      "seconds": 8.9,
       "audio": "/audio/maths/algebraic-fractions/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 32
+      "words": 20
     },
     "maths/algebraic-fractions/trap-belief": {
       "hash": "05c097f277b023de",
@@ -25931,13 +25931,13 @@
       "words": 18
     },
     "maths/algebraic-fractions/trap-why": {
-      "hash": "77a4f3018e68ebbd",
-      "bytes": 30026,
-      "seconds": 7.3,
+      "hash": "e02715b199ae3f7e",
+      "bytes": 29415,
+      "seconds": 7.2,
       "audio": "/audio/maths/algebraic-fractions/trap-why.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 18
+      "words": 16
     },
     "maths/algebraic-fractions/trap-fix": {
       "hash": "713a5b1ef810fb36",
@@ -25985,130 +25985,130 @@
       "words": 14
     },
     "maths/iteration/why": {
-      "hash": "5f7912f0e3428c38",
-      "bytes": 44347,
-      "seconds": 10.3,
+      "hash": "5dba3b73ffd93b49",
+      "bytes": 38275,
+      "seconds": 9.1,
       "audio": "/audio/maths/iteration/why.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 24
+      "words": 23
     },
     "maths/iteration/start": {
-      "hash": "bd9c521b5848b638",
-      "bytes": 53647,
-      "seconds": 12.5,
+      "hash": "a2c90ba327256d8e",
+      "bytes": 33490,
+      "seconds": 7.9,
       "audio": "/audio/maths/iteration/start.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 29
+      "words": 21
     },
     "maths/iteration/idea-1": {
-      "hash": "67f1d320908e683d",
-      "bytes": 57182,
-      "seconds": 13.9,
+      "hash": "8cbd55cfcf8d04d7",
+      "bytes": 47366,
+      "seconds": 10.9,
       "audio": "/audio/maths/iteration/idea-1.m4a",
-      "subject": "maths",
-      "conceptId": "iteration",
-      "words": 30
-    },
-    "maths/iteration/idea-2": {
-      "hash": "ea6274328d8521c8",
-      "bytes": 51087,
-      "seconds": 12.2,
-      "audio": "/audio/maths/iteration/idea-2.m4a",
       "subject": "maths",
       "conceptId": "iteration",
       "words": 24
     },
+    "maths/iteration/idea-2": {
+      "hash": "8d88844db4d86fad",
+      "bytes": 47528,
+      "seconds": 11.3,
+      "audio": "/audio/maths/iteration/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "iteration",
+      "words": 25
+    },
     "maths/iteration/idea-3": {
-      "hash": "a62d5e9edb909519",
-      "bytes": 27112,
-      "seconds": 6.6,
+      "hash": "c7b945724c42f3be",
+      "bytes": 33255,
+      "seconds": 8.1,
       "audio": "/audio/maths/iteration/idea-3.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 17
+      "words": 22
     },
     "maths/iteration/see-1": {
-      "hash": "462b93454a2d82fa",
-      "bytes": 71463,
-      "seconds": 17.2,
+      "hash": "681c928fba5f6a11",
+      "bytes": 68970,
+      "seconds": 16.7,
       "audio": "/audio/maths/iteration/see-1.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 30
+      "words": 31
     },
     "maths/iteration/see-2": {
-      "hash": "b10182823380f89f",
-      "bytes": 72759,
-      "seconds": 16.8,
+      "hash": "9854093f06278884",
+      "bytes": 74840,
+      "seconds": 17.4,
       "audio": "/audio/maths/iteration/see-2.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 26
+      "words": 31
     },
     "maths/iteration/see-3": {
-      "hash": "f621b89ea8240f63",
-      "bytes": 65885,
+      "hash": "168d6d8fbecf5ca0",
+      "bytes": 65539,
       "seconds": 15.8,
       "audio": "/audio/maths/iteration/see-3.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 36
+      "words": 37
     },
     "maths/iteration/example-1-1": {
-      "hash": "42f958f13d11bf3c",
-      "bytes": 38599,
-      "seconds": 9.4,
+      "hash": "a48bc9648e19dc36",
+      "bytes": 37381,
+      "seconds": 8.2,
       "audio": "/audio/maths/iteration/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "iteration",
       "words": 20
     },
     "maths/iteration/example-1-2": {
-      "hash": "0e22e248c0775242",
-      "bytes": 37025,
-      "seconds": 9,
+      "hash": "b43f1604f94d4d40",
+      "bytes": 34729,
+      "seconds": 7.8,
       "audio": "/audio/maths/iteration/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "iteration",
+      "words": 19
+    },
+    "maths/iteration/example-1-3": {
+      "hash": "c8570b289996151a",
+      "bytes": 39227,
+      "seconds": 9.6,
+      "audio": "/audio/maths/iteration/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "iteration",
       "words": 20
     },
-    "maths/iteration/example-1-3": {
-      "hash": "e3059ae982a47a51",
-      "bytes": 42690,
-      "seconds": 9.9,
-      "audio": "/audio/maths/iteration/example-1-3.m4a",
-      "subject": "maths",
-      "conceptId": "iteration",
-      "words": 23
-    },
     "maths/iteration/example-2-1": {
-      "hash": "8925cc737a3907b3",
-      "bytes": 38579,
-      "seconds": 9.4,
+      "hash": "f8bd474e35b11320",
+      "bytes": 40473,
+      "seconds": 8.7,
       "audio": "/audio/maths/iteration/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "iteration",
       "words": 16
     },
     "maths/iteration/example-2-2": {
-      "hash": "ce85aae20216c0dc",
-      "bytes": 54026,
-      "seconds": 13.1,
+      "hash": "c8a2fc6c7e485907",
+      "bytes": 49309,
+      "seconds": 12,
       "audio": "/audio/maths/iteration/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 16
+      "words": 15
     },
     "maths/iteration/example-2-3": {
-      "hash": "6f61e71eb2a24620",
-      "bytes": 43178,
-      "seconds": 9.9,
+      "hash": "fae800b2db9b8f5a",
+      "bytes": 31485,
+      "seconds": 7.4,
       "audio": "/audio/maths/iteration/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 23
+      "words": 16
     },
     "maths/iteration/trap-belief": {
       "hash": "fe08dcb575522d2b",
@@ -26129,13 +26129,13 @@
       "words": 13
     },
     "maths/iteration/trap-why": {
-      "hash": "1bd36f6ec9ad1928",
-      "bytes": 32231,
-      "seconds": 7.8,
+      "hash": "2ea3e0080bab7383",
+      "bytes": 32882,
+      "seconds": 8,
       "audio": "/audio/maths/iteration/trap-why.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 19
+      "words": 24
     },
     "maths/iteration/recap-2": {
       "hash": "819a717bbb4f17f9",
@@ -26764,12 +26764,12 @@
     }
   },
   "lessons": {
-    "maths/bounds": {
+    "maths/mixture-problems": {
       "subject": "maths",
-      "conceptId": "bounds",
+      "conceptId": "mixture-problems",
       "frames": 21,
-      "bytes": 833177,
-      "seconds": 198.39999999999998
+      "bytes": 691418,
+      "seconds": 164.40000000000003
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26814,6 +26814,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-14T09:48:05.163Z",
+  "renderedAt": "2026-12-14T10:43:11.995Z",
   "engine": "piper"
 }

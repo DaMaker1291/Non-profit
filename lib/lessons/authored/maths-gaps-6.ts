@@ -52,30 +52,30 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A ball's height follows a quadratic. The graph crosses the ground at two times, reaches a highest point halfway between them and is symmetric about that line. The equation contains all of that structure: the roots are the ground crossings, the completed square gives the highest point, and the sign of the x² coefficient says whether the curve opens up or down. No table of values is needed to sketch it.",
+      "A ball goes up, slows, turns and falls. Its height over time is a quadratic. The graph holds the whole story. The roots are the ground crossings, and the vertex is the highest point.",
     why:
-      "Quadratic graphs are often plotted point by point, which produces a shape but not an explanation. The structure is faster and more reliable: factorise for roots, complete the square for the vertex, read the intercept from the constant. The axis of symmetry is halfway between the roots. This lesson connects the algebra to the picture so a sketch becomes an argument, not a decoration.",
+      "Plotting points gives a shape, but no reason. The algebra gives the structure. Factorise for the roots, and complete the square for the vertex. Read the y-intercept from the constant. The axis of symmetry sits halfway between the roots. Then a sketch becomes an argument.",
   },
   explanation: [
     {
       heading: "The coefficient of x² decides the shape",
       paragraphs: [
-        "The graph of y = ax² + bx + c is a parabola. If a is positive, it opens upward and has a minimum; if a is negative, it opens downward and has a maximum. The magnitude of a controls the width: a larger absolute value makes a narrower curve, while a fraction makes it wider. The constant c is the y-intercept because substituting x = 0 leaves c.",
-        "The roots are where y = 0, so they are the x-intercepts. A quadratic can have two, one repeated or no real roots. The discriminant b² − 4ac decides which before any solving: positive gives two, zero gives one repeated root, negative gives none. The graph's crossings and the discriminant must agree.",
+        "The graph of y = ax² + bx + c is a parabola. A positive a opens the arms upward and gives a minimum. A negative a opens them downward and gives a maximum. The size of a sets the width, so a large value makes a narrow curve. The constant c is the y-intercept, because x = 0 leaves c.",
+        "The roots are where y = 0, so they are the x-intercepts. A quadratic can have two roots, one repeated root, or none. The discriminant b² − 4ac decides before you solve. It is positive for two roots, zero for one, and negative for none. The crossings on the graph must agree with that sign.",
       ],
     },
     {
       heading: "Completing the square locates the vertex",
       paragraphs: [
-        "Writing y = (x − h)² + k shows the vertex at (h, k). The square is zero at x = h and cannot be negative, so k is the minimum when the bracket is added and the maximum when it is subtracted. For y = x² − 4x + 3, completing the square gives (x − 2)² − 1, so the vertex is (2, −1) and the axis of symmetry is x = 2.",
-        "The axis of symmetry is halfway between the two roots when they exist. For roots 1 and 3, the midpoint is 2, matching the vertex's x-coordinate. This is a check on both calculations: if the vertex is not halfway between the roots, one of them is wrong.",
+        "The form y = (x − h)² + k puts the vertex at (h, k). The square is zero at x = h, and it is never negative. When the bracket is added, k is the minimum. When it is subtracted, k is the maximum. For y = x² − 4x + 3, the completed square is (x − 2)² − 1. The vertex is (2, −1), and the axis is x = 2.",
+        "The axis of symmetry sits halfway between the roots when both exist. For roots 1 and 3 that midpoint is 2, which matches the vertex. This is a check on both sums. If the vertex is not halfway between the roots, one of them is wrong.",
       ],
     },
     {
       heading: "Sketch the structure, not a table of points",
       paragraphs: [
-        "A useful sketch marks the roots, the y-intercept, the vertex and the direction of opening. Those four features determine the shape well enough to answer questions about where the graph is positive, negative or increasing. A table of values can fill in detail, but it should not be the source of the structure. The sketch is a summary of the algebra, so every marked point should be traceable to a calculation.",
-        "The graph also solves inequalities. If the parabola opens upward and crosses at 1 and 3, it is below the x-axis between the roots and above outside them. Reading the regions from the sketch is faster than testing many values, provided the roots and the opening direction are correct. The sketch turns an algebraic inequality into a question about which side of the axis the curve lies on.",
+        "A useful sketch marks four things. The roots, the y-intercept, the vertex and the direction of opening. Those four fix the shape well enough to answer questions. They show where the graph is positive, negative or increasing. A table of values can add detail, but it should not be the source. Every marked point should trace back to a calculation.",
+        "The sketch also solves inequalities. Take a curve that opens upward and crosses at 1 and 3. It sits below the axis between the roots, and above the axis outside them. Reading that from the sketch is faster than testing values. It works when the roots and the opening direction are right. Then the sketch turns algebra into a question. Which side of the axis does the curve lie on?",
       ],
     },
   ],
@@ -84,10 +84,10 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Factoring gives the roots directly. The x-intercepts are the values that make each factor zero.",
+        "Factorising gives the roots directly. Each x-intercept is a value that makes one bracket zero.",
       notation: "y = x² − 4x + 3 = (x − 1)(x − 3)",
       caption:
-        "The roots are 1 and 3. The y-intercept is 3 because substituting x = 0 gives the constant. The plotted points (0, 3), (1, 0), (2, −1), (3, 0) and (4, 3) show the U shape and the symmetry about x = 2.",
+        "The roots are 1 and 3. The y-intercept is 3, because x = 0 leaves the constant. The plotted points (0, 3), (1, 0), (2, −1), (3, 0) and (4, 3) show the U shape. They also show the symmetry about the line x = 2.",
       figure: {
         spec: {
           kind: "scatter",
@@ -113,19 +113,19 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "Completing the square exposes the vertex. The bracket's constant gives the x-coordinate with the opposite sign, and the outside constant gives the y-coordinate.",
+        "Completing the square shows the vertex. The x-coordinate comes from the bracket, with its sign flipped. The y-coordinate is the constant outside.",
       notation: "y = (x − 2)² − 1; vertex (2, −1); axis x = 2",
       caption:
-        "The square is zero at x = 2, so the minimum value is −1. The axis of symmetry is the vertical line through the vertex.",
+        "The bracket is zero at x = 2, so the smallest value of y is −1. The axis of symmetry is the vertical line through the vertex, at x = 2.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "The discriminant counts the x-intercepts. A positive value gives two, zero gives a repeated root, and a negative value gives none.",
+        "The discriminant counts the x-intercepts. Positive gives two, zero gives one repeated root, and negative gives none.",
       notation: "b² − 4ac for x² − 4x + 3: 16 − 12 = 4 > 0",
       caption:
-        "A positive discriminant confirms two distinct roots, matching the crossings at 1 and 3. The sign of a tells you whether the curve opens up or down.",
+        "A positive discriminant confirms two distinct roots, and the graph crosses at 1 and 3. The sign of a decides whether the curve opens up or down.",
     },
   ],
   workedExamples: [
@@ -135,24 +135,24 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
         "Sketch y = x² − 4x + 3 by finding its roots, vertex and y-intercept.",
       steps: [
         {
-          move: "Factorise: y = (x − 1)(x − 3), so the roots are 1 and 3.",
+          move: "Factorise: y = (x − 1)(x − 3). The roots are 1 and 3.",
           why:
-            "The roots are where y = 0. A product is zero when either factor is zero, giving the two x-intercepts.",
+            "The roots are the values with y = 0. A product is zero when one factor is zero.",
         },
         {
-          move: "The y-intercept is 3 because substituting x = 0 leaves the constant.",
+          move: "The y-intercept is 3, because x = 0 leaves the constant.",
           why:
-            "The constant term is the value on the vertical axis. It gives a third point for the sketch.",
+            "The constant is where the curve meets the vertical axis. It gives a third point for the sketch.",
         },
         {
-          move: "Complete the square: (x − 2)² − 1, so the vertex is (2, −1) and the axis is x = 2.",
+          move: "Complete the square: (x − 2)² − 1. The vertex is (2, −1) and the axis is x = 2.",
           why:
-            "The vertex lies halfway between the roots, at x = 2. The minus one is the minimum value because the square is non-negative.",
+            "The vertex sits halfway between the roots, at x = 2. The −1 is the smallest value, because a square cannot be negative.",
         },
         {
-          move: "The roots are 1 and 3; the vertex is (2, −1); the curve opens upward.",
+          move: "The sketch shows roots 1 and 3, the vertex (2, −1) and arms that open upward.",
           why:
-            "The positive x² coefficient makes the parabola open upward, so the vertex is a minimum and the arms rise on both sides.",
+            "A positive x² coefficient turns the arms up. The vertex is then a minimum, and both arms rise.",
         },
       ],
       answer: "Roots 1 and 3, vertex (2, −1), y-intercept 3, opening upward.",
@@ -163,19 +163,19 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
         "Find the roots and vertex of y = (x + 2)² − 9.",
       steps: [
         {
-          move: "Set y = 0: (x + 2)² = 9.",
+          move: "Set y = 0. Then (x + 2)² = 9.",
           why:
-            "The completed-square form isolates the square, making the roots accessible by taking both square roots.",
+            "The completed square isolates the square. Taking both roots then gives the roots.",
         },
         {
-          move: "Take both roots: x + 2 = 3 or x + 2 = −3, so x = 1 or x = −5.",
+          move: "Take both roots: x + 2 = 3 or x + 2 = −3. So x = 1 or x = −5.",
           why:
-            "A positive number has two square roots. Taking only the positive one would lose the left-hand crossing.",
+            "A positive number has two square roots. Taking one loses the left-hand crossing.",
         },
         {
-          move: "The vertex is (−2, −9), because the square is zero at x = −2 and the constant is −9.",
+          move: "The vertex is (−2, −9), because the square is zero at x = −2.",
           why:
-            "The bracket's sign reverses for the x-coordinate. The outside constant is the minimum value.",
+            "The sign inside the bracket flips for the x-coordinate. The constant outside is the smallest y value.",
         },
       ],
       answer: "Roots 1 and −5; vertex (−2, −9).",
@@ -186,9 +186,9 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
       id: "m1",
       belief: "The vertex of y = (x − 2)² − 1 is (−2, −1).",
       whyItFails:
-        "The bracket is zero when x = 2, not x = −2. Substituting x = −2 gives (−4)² − 1 = 15, which is not the minimum. The sign of the x-coordinate is opposite to the sign inside the bracket.",
+        "The bracket is zero at x = 2, and not at x = −2. Put x = −2 in and you get (−4)² − 1 = 15, which is far from the minimum. The x-coordinate has the opposite sign to the one inside the bracket.",
       correction:
-        "Set the bracket equal to zero and solve for x. For (x − 2)², that gives x = 2; for (x + 2)², it gives x = −2.",
+        "Set the bracket to zero and solve. For (x − 2)² that gives x = 2, and for (x + 2)² it gives x = −2.",
       contrast: {
         wrong: "Vertex at (−2, −1)",
         right: "Vertex at (2, −1)",
@@ -196,11 +196,11 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
     },
     {
       id: "m2",
-      belief: "A quadratic with no real roots does not cross the x-axis, so it has no vertex.",
+      belief: "A quadratic with no real roots does not cross the x-axis. So it has no vertex.",
       whyItFails:
-        "The vertex is a turning point, not a root. A parabola that never reaches the x-axis still has a highest or lowest point. For example, y = (x − 1)² + 4 has vertex (1, 4) and no real roots.",
+        "A vertex is a turning point, and not a root. A parabola that never reaches the x-axis still has a highest or lowest point. For example, y = (x − 1)² + 4 has vertex (1, 4) and no real roots.",
       correction:
-        "Find the vertex from the completed-square form independently of the roots. The discriminant tells you about x-intercepts, not about the turning point.",
+        "Find the vertex from the completed square alone. The discriminant tells you about x-intercepts, and nothing about the turning point.",
       contrast: {
         wrong: "No roots means no vertex.",
         right: "No roots means no x-intercepts; the vertex still exists above or below the axis.",
@@ -211,34 +211,34 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
     {
       id: "p1",
       prompt: "Find the roots of y = x² − 5x + 6.",
-      hint: "Factorise into two brackets whose numbers multiply to 6 and add to −5.",
+      hint: "Factorise into two brackets. The numbers multiply to 6 and add to −5.",
       answer: "(x − 2)(x − 3), so the roots are 2 and 3.",
       feedback: {
         correct: "You found the factor pair and set each bracket to zero.",
         incorrect:
-          "The factors are (x − 2)(x − 3). The roots are 2 and 3, not −2 and −3.",
+          "The factors are (x − 2)(x − 3). The roots are 2 and 3, and not −2 and −3.",
       },
     },
     {
       id: "p2",
       prompt: "Find the vertex of y = (x − 3)² + 2.",
-      hint: "The bracket is zero at the x-coordinate; the outside constant is the y-coordinate.",
+      hint: "The bracket is zero at the x-coordinate. The outside constant is the y-coordinate.",
       answer: "Vertex (3, 2), a minimum.",
       feedback: {
-        correct: "You reversed the sign inside the bracket for x and kept the outside constant.",
+        correct: "You flipped the sign inside the bracket for x and kept the outside constant.",
         incorrect:
-          "The bracket is zero at x = 3, and the minimum value is 2. The vertex is (3, 2), not (−3, 2).",
+          "The bracket is zero at x = 3, and the smallest value is 2. The vertex is (3, 2), and not (−3, 2).",
       },
     },
     {
       id: "p3",
       prompt: "How many times does y = x² + 2x + 5 cross the x-axis?",
-      hint: "Compute the discriminant b² − 4ac.",
+      hint: "Work out the discriminant b² − 4ac.",
       answer: "4 − 20 = −16 < 0, so it does not cross the x-axis.",
       feedback: {
-        correct: "You used the discriminant's sign to count real roots.",
+        correct: "You used the sign of the discriminant to count the real roots.",
         incorrect:
-          "The discriminant is 2² − 4 × 1 × 5 = −16. A negative discriminant means no real roots, so there are no crossings.",
+          "The discriminant is 2² − 4 × 1 × 5 = −16. A negative value means no real roots, so the curve never crosses.",
       },
     },
   ],
@@ -388,30 +388,31 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
   },
   introduction: {
     hook:
-      "The fraction (x² − 9)/(x + 3) looks complicated until the numerator is factorised. Then it is (x − 3)(x + 3)/(x + 3), and the common factor cancels, leaving x − 3, provided x is not −3. The restriction matters: the original fraction is undefined at −3 even though the simplified expression is perfectly happy there.",
+      "The fraction (x² − 9)/(x + 3) looks hard until the top is factorised. Then it is (x − 3)(x + 3) over (x + 3). The common bracket cancels, and x − 3 is left. One condition stays: x cannot be −3.",
     why:
-      "Algebraic fractions are ordinary fractions with letters. The same rules apply: factorise before cancelling, build a common denominator before adding, and multiply through before solving. The new difficulty is the domain. Cancelling a factor removes a hole in the graph, and multiplying by an expression that can be zero can introduce a solution that does not satisfy the original equation. This lesson keeps those conditions visible.",
+      "An algebraic fraction is an ordinary fraction with letters. The same rules hold. Factorise before you cancel, and build a common denominator before you add. Multiply through before you solve. The new part is the domain. Cancelling leaves a hole, and multiplying can add a false solution. This lesson keeps both visible.",
   },
   explanation: [
     {
       heading: "Factorise before cancelling",
       paragraphs: [
-        "A fraction can be simplified only when the numerator and denominator have a common factor. In (x² − 9)/(x + 3), the numerator is a difference of squares and factors to (x − 3)(x + 3). The factor (x + 3) is common, so it cancels, leaving x − 3. Cancelling before factorising is the algebraic equivalent of cancelling the 2 in (2 + 4)/2 to get 1 + 4, which is false.",
-        "The cancelled factor may be zero. The original fraction is undefined when x + 3 = 0, so x = −3 must be excluded from the domain. The simplified expression x − 3 is defined at −3, but it is not equal to the original there because the original has no value. Stating the restriction is part of the simplification, not an optional footnote. The same reasoning applies to every cancelled factor, including ones that look harmless because they are linear.",
+        "A fraction simplifies only when the top and the bottom share a factor. The top of (x² − 9)/(x + 3) is a difference of squares. It factors to (x − 3)(x + 3). The bracket x + 3 is common, so it cancels and leaves x − 3. Cancelling before factorising is the same error as turning (2 + 4)/2 into 1 + 4.",
+        "The cancelled factor can be zero. The original fraction is undefined when x + 3 = 0, so x = −3 is excluded. At x = −3 the simplified form has a value. The original has none there, so the two are not equal at that point. Stating the restriction is part of the answer. That holds for every cancelled factor, even one that looks harmless.",
       ],
     },
     {
       heading: "A common denominator is built from factors",
       paragraphs: [
-        "To add 1/x and 1/(x + 1), multiply each fraction by the denominator it lacks: the first by (x + 1)/(x + 1), the second by x/x. The common denominator is x(x + 1), not x + (x + 1). The numerators become (x + 1) + x = 2x + 1, so the sum is (2x + 1)/(x(x + 1)).",
-        "When the denominators already share a factor, the least common multiple is smaller than the product. For 1/(x + 1) and 1/(x + 1)², the common denominator is (x + 1)², not (x + 1)³. Factoring first reveals the shared part and keeps the algebra simpler. A larger denominator is not wrong, but it creates extra cancellation and more chances for a slip.",
+        "To add 1/x and 1/(x + 1), give each fraction the factor it lacks. Multiply the first by (x + 1)/(x + 1) and the second by x/x. The common denominator is x(x + 1), and not x + (x + 1). The numerators become (x + 1) + x = 2x + 1, so the sum is (2x + 1)/(x(x + 1)).",
+        "When the bottoms already share a factor, the smallest common denominator is below the product. For 1/(x + 1) and 1/(x + 1)², it is (x + 1)², and not (x + 1)³. Factoring first shows the shared part and keeps the algebra short. A larger denominator is still correct. It brings extra cancelling, though, and with it more chances for a slip.",
       ],
     },
     {
       heading: "Multiplying through can create false solutions",
       paragraphs: [
-        "To solve 3/(x − 1) = 2, multiply both sides by x − 1 to get 3 = 2(x − 1), so x = 2.5. The step is valid only if x ≠ 1, because the original fraction is undefined there. A solution that makes a denominator zero is extraneous and must be rejected even if it satisfies the multiplied equation.",
-        "The check is substitution into the original equation, not the cleared one. If the left side is undefined at the candidate, the candidate is not a solution. This is the same domain issue as cancelling, seen through an equation rather than a simplification. A quick domain list before solving saves the later check from becoming a guessing game.",
+        "To solve 3/(x − 1) = 2, multiply both sides by x − 1. Then 3 = 2(x − 1), so x = 2.5. The step holds only when x ≠ 1, because the original fraction has no value there. A candidate that makes a bottom zero is extraneous, and it must be rejected.",
+        "Check by substituting into the original equation, and not the cleared one. The left side may have no value at the candidate. Then the candidate is not a solution. This is the same domain issue as cancelling, seen through an equation. A short list of forbidden values before solving saves a guessing game later.",
+        "Two jobs look alike and are not the same. Simplifying keeps an expression, and solving finds a value. Simplifying cancels a factor, and solving multiplies through. Both need the excluded values, so list them first for either job. Then the answer carries the condition the algebra created.",
       ],
     },
   ],
@@ -420,28 +421,28 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Factorising the difference of squares reveals the common factor. The restriction records the value that made the original denominator zero.",
+        "Factorising the difference of squares reveals the common factor. The restriction records the value that made the bottom zero.",
       notation: "(x² − 9)/(x + 3) = (x − 3)(x + 3)/(x + 3) = x − 3, x ≠ −3",
       caption:
-        "The simplified expression is x − 3, but the original fraction has a hole at x = −3. The domain restriction preserves that fact.",
+        "The simplified expression is x − 3, but the original fraction has a hole at x = −3. The value is undefined there, so the restriction travels with the answer.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Adding fractions requires a common denominator built from the product of the distinct factors.",
+        "Adding fractions needs a common denominator, built from the product of the distinct factors.",
       notation: "1/x + 1/(x + 1) = (x + 1 + x)/(x(x + 1)) = (2x + 1)/(x(x + 1))",
       caption:
-        "Each numerator is multiplied by the factor its denominator lacks. The result is one fraction, not a sum of two.",
+        "Each numerator is multiplied by the factor its own bottom lacks. Then the numerators add over one bottom. The answer is one fraction, and not a sum of two fractions.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Multiplying through by the denominator clears the fraction, but the candidate must be checked against the original domain.",
+        "Multiplying through by the bottom clears the fraction. The candidate still has to be checked against the original domain.",
       notation: "3/(x − 1) = 2 ⇒ 3 = 2(x − 1) ⇒ x = 2.5, x ≠ 1",
       caption:
-        "The solution 2.5 does not make the denominator zero, so it is valid. A candidate equal to 1 would be rejected.",
+        "The solution 2.5 does not make the bottom zero, so it is valid. A candidate equal to 1 would leave the bottom at zero and would be rejected.",
     },
   ],
   workedExamples: [
@@ -450,19 +451,19 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       prompt: "Simplify (x² − 9)/(x + 3), stating any restriction.",
       steps: [
         {
-          move: "Factorise the numerator as a difference of squares: (x − 3)(x + 3).",
+          move: "Factorise the top as a difference of squares: (x − 3)(x + 3).",
           why:
-            "The numerator has no common factor until it is written as a product. The difference of squares pattern gives the two factors directly.",
+            "The top has no common factor until it is a product. The pattern gives the two brackets at once.",
         },
         {
-          move: "Cancel the common factor x + 3, leaving x − 3.",
+          move: "Cancel the common factor x + 3. The answer is x − 3.",
           why:
-            "The same factor appears in the numerator and denominator, so it divides to 1. This is valid only where the factor is not zero.",
+            "The same bracket sits above and below, so it divides to 1. That holds only where the bracket is not zero.",
         },
         {
-          move: "State x ≠ −3, because the original denominator is zero there.",
+          move: "State x ≠ −3, because the original bottom is zero there.",
           why:
-            "The simplified expression is defined at −3, but the original fraction is not. The restriction records the original domain.",
+            "The simplified form has a value at −3, and the original does not. The restriction records the original domain.",
         },
       ],
       answer: "x − 3, with x ≠ −3.",
@@ -474,17 +475,17 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
         {
           move: "The common denominator is x(x + 1), the product of the distinct factors.",
           why:
-            "Each denominator is missing the other factor. Multiplying by that factor creates a common denominator without changing the value.",
+            "Each bottom is missing the other factor. Multiplying by it makes the two bottoms equal.",
         },
         {
           move: "Rewrite each fraction: (x + 1)/(x(x + 1)) + x/(x(x + 1)).",
           why:
-            "The first numerator is multiplied by x + 1 and the second by x. The denominators are now identical.",
+            "The first numerator takes the factor x + 1, and the second takes x. The bottoms now match.",
         },
         {
-          move: "Add the numerators: x + 1 + x = 2x + 1, so the result is (2x + 1)/(x(x + 1)).",
+          move: "Add the numerators: x + 1 + x = 2x + 1. The result is (2x + 1)/(x(x + 1)).",
           why:
-            "Only the numerators add; the denominator stays as the common denominator. The expression is undefined at x = 0 and x = −1.",
+            "Only the numerators add, and the common bottom stays. The value is undefined at x = 0 and x = −1.",
         },
       ],
       answer: "(2x + 1)/(x(x + 1)), with x ≠ 0 and x ≠ −1.",
@@ -495,9 +496,9 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       id: "m1",
       belief: "(x² − 9)/(x + 3) simplifies to x − 3 by cancelling the 9 and the 3.",
       whyItFails:
-        "Cancelling individual terms is not valid because division distributes over a product, not over a sum or difference. The numerator must be factorised first, and the common factor is x + 3, not the number 3. At x = 1 the original fraction is −2, and the correct simplification x − 3 is also −2; cancelling 9 and 3 term by term would give 1/3 − 3, which is not equal to −2.",
+        "Terms do not cancel, and factors do. The top factorises to (x − 3)(x + 3). The common factor is the bracket x + 3, and not the number 3. At x = 1 the fraction is −2, and x − 3 is also −2. Cancelling 9 with 3 gives 1/3 − 3, which is not −2.",
       correction:
-        "Factorise the numerator and denominator completely, then cancel whole factors. Never cancel a term across a plus or minus sign.",
+        "Factorise the top and the bottom completely, then cancel whole factors. Never cancel a term across a plus or a minus sign.",
       contrast: {
         wrong: "(x² − 9)/(x + 3) = x²/3 − 3",
         right: "(x² − 9)/(x + 3) = x − 3, x ≠ −3",
@@ -507,9 +508,9 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       id: "m2",
       belief: "Multiplying both sides of an equation by a denominator cannot change the solution set.",
       whyItFails:
-        "Multiplying by an expression that can be zero can introduce a value that makes the original equation undefined. For example, multiplying by x − 2 can produce x = 2 as a candidate, but the original fraction may have a zero denominator there. The new equation is not equivalent at that point.",
+        "The factor you multiply by can be zero. That can add a value the original cannot take. Multiply by x − 2, and x = 2 can appear as a candidate. The original fraction may have a zero bottom there. Then the new equation is not equivalent at that point.",
       correction:
-        "Record the values that make each denominator zero, solve the cleared equation, then reject any candidate in that excluded set. Check in the original equation.",
+        "List the values that make each bottom zero, then solve. Reject any candidate in that list, and check in the original equation.",
       contrast: {
         wrong: "Multiply by x − 2 and accept every solution.",
         right: "Multiply by x − 2, solve, then reject x = 2 because the original is undefined there.",
@@ -520,12 +521,12 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
     {
       id: "p1",
       prompt: "Simplify (x² − 4)/(x − 2).",
-      hint: "Factorise the numerator as a difference of squares.",
+      hint: "Factorise the top as a difference of squares.",
       answer: "x + 2, with x ≠ 2.",
       feedback: {
-        correct: "You factorised and cancelled the whole factor, then stated the restriction.",
+        correct: "You factorised, cancelled the whole factor and stated the restriction.",
         incorrect:
-          "The numerator is (x − 2)(x + 2), so the fraction simplifies to x + 2 for x ≠ 2. Do not cancel the 4 and 2 separately.",
+          "The top is (x − 2)(x + 2), so the fraction is x + 2 for x ≠ 2. Do not cancel the 4 and the 2 on their own.",
       },
     },
     {
@@ -536,18 +537,18 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       feedback: {
         correct: "You built the common denominator and added the numerators.",
         incorrect:
-          "The numerators are (x − 1) and x, giving 2x − 1 over x(x − 1). The denominator is not x + (x − 1).",
+          "The numerators are (x − 1) and x, so the top is 2x − 1. The bottom is x(x − 1), and not x + (x − 1).",
       },
     },
     {
       id: "p3",
       prompt: "Solve 4/(x + 2) = 2 and check the domain.",
-      hint: "Multiply both sides by x + 2, then check that the result is not −2.",
+      hint: "Multiply both sides by x + 2, then check that the answer is not −2.",
       answer: "4 = 2(x + 2), so x = 0. The denominator is 2, so the solution is valid.",
       feedback: {
-        correct: "You solved the cleared equation and checked the denominator.",
+        correct: "You solved the cleared equation and checked the bottom.",
         incorrect:
-          "Multiplying gives 4 = 2x + 4, so x = 0. The denominator at x = 0 is 2, not zero, so the solution is valid.",
+          "Multiplying gives 4 = 2x + 4, so x = 0. The bottom at x = 0 is 2, so the answer is valid.",
       },
     },
   ],
@@ -715,30 +716,31 @@ export const MATHS_ITERATION = defineGapLesson({
   },
   introduction: {
     hook:
-      "A calculator's solve button does not factorise every equation. It starts with a guess, evaluates a rearrangement, feeds the result back in, and repeats until the digits stop changing. The method is simple enough to do by hand for a few steps, and its behaviour reveals whether the rearrangement is stable or runs away.",
+      "A calculator's solve button does not factorise. It starts with a guess, applies a rule, and feeds the result back in. It repeats until the digits stop changing. The method is short enough to do by hand for a few steps.",
     why:
-      "Iteration is numerical problem solving rather than symbolic manipulation. The equation is rewritten as x = g(x), and the output becomes the next input. A good rearrangement converges quickly; an unstable one can oscillate or diverge even when the same root exists. This lesson uses a simple linear rearrangement to make convergence visible, then applies the idea to an equation with no neat factorisation.",
+      "Iteration is number work, and not symbol work. The equation is rewritten as x = g(x), and each output becomes the next input. A good rearrangement closes in fast. A poor one drifts away, even when the root is the same. This lesson starts with a simple rule, so convergence is visible.",
   },
   explanation: [
     {
       heading: "A rearrangement turns a root into a fixed point",
       paragraphs: [
-        "If x is a solution of an equation, it satisfies x = g(x) for some rearrangement. Starting with x₀, compute x₁ = g(x₀), then x₂ = g(x₁), and so on. A fixed point of g is a value that returns itself, which is exactly a root of the original equation. The iteration is a search for that fixed point.",
-        "Different rearrangements of the same equation can behave differently. For x² − x − 2 = 0, x = (x + 2)/x is one rearrangement and x = x² − 2 is another. The first may converge from a suitable start while the second diverges. The algebra is equivalent at the root, but the iteration's stability depends on the rearrangement. Choosing a good one is part of the method, not a detail after it.",
+        "A root of the equation satisfies x = g(x) for some rearrangement. Start with x₀, then compute x₁ = g(x₀) and x₂ = g(x₁). A fixed point of g returns itself, and that value is the root you want. The iteration is a search for it.",
+        "Two rearrangements of one equation can behave in two ways. Take x² − x − 2 = 0. The form x = (x + 2)/x is one, and x = x² − 2 is the other. The first may close in from a good start, and the second runs away. Both are correct at the root. Choosing a stable form is part of the method.",
       ],
     },
     {
       heading: "Convergence is a shrinking gap",
       paragraphs: [
-        "A sequence converges when successive values get closer to a limit. On a calculator, the digits settle: 3, 4, 4.5, 4.75, … approaches 5. The differences 1, 0.5, 0.25, 0.125 shrink by a constant factor. That factor is related to the gradient of g near the fixed point; a gradient smaller than one in magnitude usually contracts the gap.",
-        "Divergence is the opposite: the values move farther apart or grow without bound. Oscillation can persist between two values without settling. Checking several steps is therefore part of the method, not an optional extra. A single output that looks stable may be the first step of a slow drift.",
+        "A sequence converges when each value sits closer to a limit. On a calculator the digits settle: 3, 4, 4.5, 4.75 and on toward 5. The gaps 1, 0.5, 0.25 and 0.125 shrink by a fixed factor. That factor is tied to the slope of g near the fixed point. A slope below one in size usually shrinks the gap.",
+        "Divergence is the opposite. The values move apart or grow without limit. An oscillation can also hold two values and never settle. Checking several steps is part of the method, and not an extra. One steady-looking output can be the first step of a slow drift.",
       ],
     },
     {
       heading: "Accuracy and checking",
       paragraphs: [
-        "Iteration gives an approximation, so the answer must be reported to the accuracy the question asks for. Stopping when two successive values round to the same number is a practical criterion, but the final value should be substituted into the original equation. A value that satisfies the rearrangement but not the original is either a different root or an arithmetic slip.",
-        "The starting value matters. A rearrangement can have several fixed points, and different starts can converge to different ones. A sketch or a sign change helps choose a start near the root you want. The method does not replace understanding the equation; it refines a guess. A poor start can converge to the wrong root even when the rearrangement itself is stable.",
+        "Iteration gives an approximation, so report it to the accuracy asked. Stopping when two values round the same is a practical rule. The final value should still go into the original equation. A value may fit the rearrangement and not the original. That is a different root or a slip.",
+        "The starting value matters. A rearrangement can have several fixed points, and two starts can reach two of them. A sketch or a sign change helps you start near the root you want. The method refines a guess, and it does not replace understanding. A poor start can reach the wrong root even with a stable rule.",
+        "A table of steps makes the check easy. Write the step number, the value and the gap beside it. When the gap falls below the tolerance, the row before it is the answer. The table also shows a divergence early, before a long run wastes time. Two columns are enough for most exam questions.",
       ],
     },
   ],
@@ -747,28 +749,28 @@ export const MATHS_ITERATION = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The iteration feeds each output back as the next input. The fixed point is the value that does not change.",
+        "Each output becomes the next input. The fixed point is the value that does not change.",
       notation: "xₙ₊₁ = g(xₙ); at the limit, x = g(x)",
       caption:
-        "For g(x) = (x + 5)/2 and x₀ = 1, the sequence is 1, 3, 4, 4.5, 4.75, … approaching 5.",
+        "For g(x) = (x + 5)/2 and x₀ = 1, the sequence is 1, 3, 4, 4.5, 4.75 and on toward 5. Each value is the previous one plus five, halved, and the gaps shrink every time.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "The equation x³ + x = 20 can be rearranged as x = cube root of 20 − x. The iteration evaluates that rearrangement repeatedly.",
+        "The equation x³ + x = 20 rearranges to x = the cube root of 20 − x. The iteration applies that rule again and again.",
       notation: "xₙ₊₁ = ∛(20 − xₙ)",
       caption:
-        "Starting at 2 gives about 2.621, then 2.590, then 2.592, settling near 2.59. The exact value is not a simple surd.",
+        "Start at 2 and the values are about 2.621, then 2.590, then 2.592. They settle near 2.59, and the exact value is not a simple surd. The last two values agree to two decimal places. That is the accuracy this run aimed at.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "A fixed point is where the graph of y = g(x) meets the line y = x. A staircase or cobweb diagram shows the convergence visually.",
+        "A fixed point is where the graph of y = g(x) meets the line y = x. A staircase diagram shows the steps closing in.",
       notation: "g(x) = (x + 5)/2; fixed point at x = 5",
       caption:
-        "The line y = x and the line y = (x + 5)/2 cross at 5. Starting at 1, each step moves toward the crossing.",
+        "The line y = x and the line y = (x + 5)/2 cross at 5. Starting at 1, every step moves closer to that crossing. The crossing is the fixed point, because input and output agree there.",
     },
   ],
   workedExamples: [
@@ -778,19 +780,19 @@ export const MATHS_ITERATION = defineGapLesson({
         "Use xₙ₊₁ = (xₙ + 5)/2 with x₀ = 1 to find x₁ and x₂.",
       steps: [
         {
-          move: "Substitute x₀ = 1: x₁ = (1 + 5)/2 = 3.",
+          move: "Put x₀ = 1: x₁ = (1 + 5)/2 = 3.",
           why:
-            "The output of the rearrangement becomes the next input. The subscript records the step, not a power.",
+            "The output of the rule becomes the next input. The small number marks the step, and not a power.",
         },
         {
-          move: "Substitute x₁ = 3: x₂ = (3 + 5)/2 = 4.",
+          move: "Put x₁ = 3: x₂ = (3 + 5)/2 = 4.",
           why:
-            "The same rule is applied to the new value. The sequence is defined recursively, so each term depends on the previous one.",
+            "The same rule runs on the new value. Each term depends on the one before it.",
         },
         {
-          move: "The values are increasing toward 5, the fixed point where x = (x + 5)/2.",
+          move: "The values rise toward 5, where x = (x + 5)/2 holds.",
           why:
-            "Solving the fixed-point equation gives x = 5. The iteration approaches it because the gap halves each step.",
+            "Solving the fixed-point equation gives x = 5. The gap halves at each step, so the values close in.",
         },
       ],
       answer: "x₁ = 3 and x₂ = 4, approaching the fixed point 5.",
@@ -803,17 +805,17 @@ export const MATHS_ITERATION = defineGapLesson({
         {
           move: "x₁ = ∛(20 − 2) = ∛18 ≈ 2.621.",
           why:
-            "Substitute the starting value into the rearrangement. The cube root is the inverse of cubing, which is why it isolates x.",
+            "The starting value goes into the rule. The cube root undoes a cube, which is why it isolates x.",
         },
         {
           move: "x₂ = ∛(20 − 2.621) = ∛17.379 ≈ 2.590.",
           why:
-            "The second value uses the first approximation. The change from 2.621 to 2.590 is smaller than the first step.",
+            "The second value uses the first. The change from 2.621 to 2.590 is smaller than the first step.",
         },
         {
-          move: "The values are settling near 2.59, so the iteration appears to converge to that root.",
+          move: "The values settle near 2.59, so the iteration looks convergent.",
           why:
-            "Shrinking differences are the practical sign of convergence. The final value should be checked in x³ + x = 20.",
+            "Shrinking gaps are the practical sign. Check the answer in x³ + x = 20.",
         },
       ],
       answer: "x₁ ≈ 2.621 and x₂ ≈ 2.590, converging near 2.59.",
@@ -824,9 +826,9 @@ export const MATHS_ITERATION = defineGapLesson({
       id: "m1",
       belief: "Any rearrangement of an equation will converge to its root.",
       whyItFails:
-        "Convergence depends on the rearrangement's behaviour near the fixed point. Some rearrangements move away from the root or oscillate. The equation is equivalent at the root, but the iteration is a dynamical process, and different processes can have different stability.",
+        "Convergence depends on how the rule behaves near the fixed point. Some rules move away from the root, and some swing between two values. The equation is the same at the root. The iteration is a process, though, and processes differ in stability.",
       correction:
-        "Test several steps and check whether the differences shrink. If they grow or oscillate, choose a different rearrangement or a better starting value.",
+        "Run several steps and watch the gaps. If they grow or swing, choose another rearrangement or a better start.",
       contrast: {
         wrong: "The rearrangement is algebraically correct, so it must converge.",
         right: "The rearrangement is correct at the root, but its iteration may still diverge.",
@@ -836,9 +838,9 @@ export const MATHS_ITERATION = defineGapLesson({
       id: "m2",
       belief: "Two successive values that round to the same number prove the answer is exact.",
       whyItFails:
-        "Rounding can hide a small but growing error, and a slow convergence can produce identical rounded values while the true value is still moving. The agreement is evidence of stability at the displayed precision, not a proof of exactness.",
+        "Rounding can hide a small error that keeps growing. A slow iteration can show the same rounded value while the true value still moves. Agreement shows stability at the displayed precision, and not exactness.",
       correction:
-        "Substitute the value into the original equation and state the accuracy. Continue until the change is smaller than the required tolerance, not merely invisible at the current display.",
+        "Substitute the value into the original equation and state the accuracy. Stop when the change is smaller than the tolerance you need.",
       contrast: {
         wrong: "The calculator shows 2.59 twice, so 2.59 is exact.",
         right: "The values agree to two decimal places; check the residual in the original equation.",
@@ -849,36 +851,36 @@ export const MATHS_ITERATION = defineGapLesson({
     {
       id: "p1",
       prompt: "For xₙ₊₁ = (xₙ + 3)/2 with x₀ = 1, find x₁ and x₂.",
-      hint: "Substitute the previous value, not the original, at each step.",
+      hint: "Put in the previous value at each step, and not the first one.",
       answer: "x₁ = 2 and x₂ = 2.5.",
       feedback: {
         correct: "You fed each output back into the rule.",
         incorrect:
-          "x₁ = (1 + 3)/2 = 2; then x₂ = (2 + 3)/2 = 2.5. Do not reuse x₀ for the second step.",
+          "x₁ = (1 + 3)/2 = 2, and then x₂ = (2 + 3)/2 = 2.5. Do not reuse x₀ for the second step.",
       },
     },
     {
       id: "p2",
       prompt: "What does it mean for an iteration to converge?",
-      hint: "Look at the differences between successive values.",
+      hint: "Look at the gaps between one value and the next.",
       answer:
         "The successive values approach a fixed limit, with the differences shrinking toward zero.",
       feedback: {
-        correct: "You described convergence as a limit, not just a single stable-looking value.",
+        correct: "You described convergence as a limit, and not as one steady value.",
         incorrect:
-          "Convergence means the sequence settles toward a limit; the gaps between successive terms become smaller and approach zero.",
+          "Convergence means the values settle toward a limit. The gaps shrink and approach zero.",
       },
     },
     {
       id: "p3",
       prompt: "Why should an iterative solution be checked in the original equation?",
-      hint: "The rearrangement can have several fixed points or an arithmetic slip.",
+      hint: "The rule can have several fixed points, and arithmetic can slip.",
       answer:
         "The iteration may converge to a different root or accumulate a slip; substituting into the original confirms it satisfies the equation asked.",
       feedback: {
-        correct: "You treated the iteration as an approximation needing verification.",
+        correct: "You treated the iteration as an approximation that needs a check.",
         incorrect:
-          "A fixed point of the rearrangement should solve the original, but rounding and multiple roots mean the final value must be substituted back.",
+          "A fixed point should solve the original. Rounding and several roots mean the final value still goes back in.",
       },
     },
   ],

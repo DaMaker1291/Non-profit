@@ -59,21 +59,42 @@ function Venn({ spec }: { spec: Extract<LessonFigureSpec, { kind: "venn" }> }) {
       <circle cx={b.cx} cy={b.cy} r={b.r} fill="var(--accent)" fillOpacity={0.16} stroke="var(--accent)" strokeWidth={1.6} />
                 <text x={a.labelX} y={a.labelY} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">{a.label}</text>
       <text x={b.labelX} y={b.labelY} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--text)">{b.label}</text>
-      {L.regions.map((region) => (
-        <text
-          key={region.key}
-          data-region={region.key}
-          x={region.x}
-          y={region.y}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fontSize={16}
-          fontWeight={700}
-          fill="var(--text)"
-        >
-          {region.count}
-        </text>
-      ))}
+      {L.regions.map((region) =>
+        // THE OUTSIDE COUNT SAYS WHAT IT COUNTS. A bare number below the
+        // circles reads as an unattached figure: two circles hold three
+        // labelled counts, and the fourth number sat in the corner with no
+        // word. It now reads `neither: 5`, right-anchored so the longer text
+        // grows leftwards, away from the frame edge.
+        region.key === "neither" ? (
+          <text
+            key={region.key}
+            data-region={region.key}
+            x={L.width - 6}
+            y={region.y}
+            textAnchor="end"
+            dominantBaseline="middle"
+            fontSize={16}
+            fontWeight={700}
+            fill="var(--text)"
+          >
+            {`neither: ${region.count}`}
+          </text>
+        ) : (
+          <text
+            key={region.key}
+            data-region={region.key}
+            x={region.x}
+            y={region.y}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={16}
+            fontWeight={700}
+            fill="var(--text)"
+          >
+            {region.count}
+          </text>
+        ),
+      )}
       {L.neither === 0 && (
         <text data-venn-note="true" x={L.width - 8} y={L.height - 4} textAnchor="end" fontSize={12} fill="var(--text-muted)">
           neither = outside both circles
