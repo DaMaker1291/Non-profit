@@ -69,38 +69,38 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A joiner is fitting a diagonal brace across two parallel rails. The brace meets the top rail at 68°, and the workshop drawing marks the other cuts. Before measuring anything, the joiner can say what the other angles must be: the alternate angle is also 68°, and the angle inside the rails on the same side is 112°, because together they make a straight angle. The drawing is not to scale, but the constraints are exact.",
+      "Two parallel rails need a diagonal brace. The brace meets the top rail at 68°. The drawing is not to scale, and that is fine. The joiner can still say what the other angles are. The alternate angle is also 68°. The angle inside the rails on the same side is 112°. Together they make a straight angle.",
     why:
-      "An angle is the amount of turn between two lines, so angle facts are statements about how turns fit together. A half-turn is 180°, a full turn is 360°, and a triangle is half of a parallelogram, which is why its angles total 180°. Those facts let you deduce an angle you cannot measure and check an angle someone else reports. The lesson teaches the reason for each fact, because a diagram that looks like an F or a Z is not evidence that the lines are parallel and is not a reason a learner can use in an examination.",
+      "An angle measures the turn between two lines. Angle facts say how turns fit together. A half-turn is 180°, and a full turn is 360°. A triangle is half a parallelogram, so its angles total 180°. These facts find an angle you cannot measure. They also check a number someone else reports. The lesson gives the reason for each fact. A diagram that looks like an F or a Z is not evidence. Only the parallel marks are.",
   },
 
   explanation: [
     {
       heading: "A straight line is a half-turn, and a point is a full turn",
       paragraphs: [
-        "Angles that sit together on one side of a straight line fill a half-turn, so their total is 180°. If two of them are 52° and 63°, the third is 180° − 52° − 63° = 65°. Angles that fill the space around a point make a complete turn, so their total is 360°; if three known angles are 60°, 95° and 105°, the remaining angle is 100°. The arithmetic is not a separate rule from the geometry: it is the whole turn minus the parts already accounted for.",
-        "When two straight lines cross, the angles opposite each other are equal. The reason is again a half-turn: each of the two angles on one line makes 180° with the same neighbouring angle, so the two opposite angles must have the same size. If one angle is 30°, the angle vertically opposite is 30° and each neighbour is 150°. An angle greater than 180° is called reflex; it is still part of the same full turn, so subtracting the smaller angle from 360° gives it.",
+        "Angles on one side of a straight line fill a half-turn. Their total is 180°. The known angles are 52° and 63°. The third is 180° − 52° − 63° = 65°. Angles around a point fill a full turn. Their total is 360°. If three known angles are 60°, 95° and 105°, the last is 100°. This is not a separate rule from the geometry. It is the whole turn minus the parts you know.",
+        "Two straight lines cross and make four angles. The angles opposite each other are equal. The reason is a half-turn. Each angle makes 180° with the same neighbour. So the two opposite angles must match. If one angle is 30°, the angle opposite is 30°. Each neighbour is 150°. An angle bigger than 180° is called reflex. It is part of the same full turn. Take the smaller angle from 360° to get it.",
       ],
     },
     {
       heading: "Parallel lines make the angle pairs equal or supplementary",
       paragraphs: [
-        "A transversal is a line that crosses two other lines. When the two lines are parallel, corresponding angles are equal: they sit in the same position at each crossing, which is why the F shape is a useful cue. Alternate angles are also equal: they are on opposite sides of the transversal, between the parallel lines, and the Z shape is the usual memory picture. Neither shape is the reason. The reason is that a translation along the transversal maps one crossing onto the other, so the corresponding angle is unchanged; the alternate angle is then equal to that corresponding angle through vertically opposite angles.",
-        "Co-interior angles sit on the same side of the transversal, between the parallel lines. They are not equal: they are supplementary, adding to 180°. In the 68° example, the alternate angle is 68°, and the co-interior angle next to it makes a straight angle with that 68°, so it is 112°. The F and Z pictures can be upside down or back to front, and a Z can be drawn on lines that are not parallel; that is why a diagram must mark the parallel lines and why the written reason must name the relationship, not the letter shape.",
+        "A transversal is a line that crosses two other lines. When those lines are parallel, corresponding angles are equal. They sit in the same position at each crossing. That is why the F shape is a useful cue. Alternate angles are also equal. They sit on opposite sides of the transversal, between the parallel lines. The Z shape is the usual memory picture. Neither shape is the reason. The reason is a translation along the transversal. It maps one crossing onto the other, so the angle does not change. The alternate angle then matches that corresponding angle.",
+        "Co-interior angles sit on the same side of the transversal. Both are between the parallel lines. They are not equal: they add to 180°. In the 68° example the alternate angle is 68°. The co-interior angle next to it makes a straight angle with that 68°. So it is 112°. An F or Z picture can be upside down or back to front. A Z can also be drawn on lines that are not parallel. So the drawing must mark the parallel lines. The written reason must name the relationship, not the letter.",
       ],
     },
     {
       heading: "A triangle is half a parallelogram, and a polygon is made of triangles",
       paragraphs: [
-        "The angles in any triangle total 180°. One way to see it is to draw a line through one vertex parallel to the opposite side. The two angles made with that line are equal to the triangle's other two angles, by alternate angles, and the three angles at the vertex then make a straight line. The same argument shows why a quadrilateral totals 360°: a diagonal splits it into two triangles, each contributing 180°.",
-        "A polygon with n sides can be split from one vertex into n − 2 triangles, so its interior angles total (n − 2) × 180°. A pentagon gives three triangles and 540°; a hexagon gives four and 720°. In a regular polygon all interior angles are equal, so each one is the total divided by n: a regular hexagon has 720° ÷ 6 = 120°. The exterior angles of any convex polygon total 360°, one full turn as you walk around it, so each exterior angle of a regular polygon is 360° ÷ n. For a regular hexagon that is 60°, and 120° + 60° = 180°, as the straight angle at each vertex requires.",
+        "The angles in any triangle total 180°. Draw a line through one vertex, parallel to the opposite side. Two angles with that line equal the triangle's other two angles, by alternate angles. The three angles at the vertex then make a straight line. The same argument works for a quadrilateral. A diagonal splits it into two triangles, each with 180°, so the total is 360°.",
+        "A polygon with n sides splits into n − 2 triangles from one vertex. Its interior angles total (n − 2) × 180°. A pentagon gives three triangles and 540°. A hexagon gives four and 720°. In a regular polygon every interior angle is equal. Divide the total by n: a regular hexagon has 720° ÷ 6 = 120°. The exterior angles of any convex polygon total 360°. That is one full turn as you walk around it. So each exterior angle of a regular polygon is 360° ÷ n. For a regular hexagon that is 60°. Then 120° + 60° = 180°, as the straight angle at each vertex requires.",
       ],
     },
     {
       heading: "Write the reason with the number, then check that the answer is possible",
       paragraphs: [
-        "A complete angle calculation names the fact and shows the arithmetic. \"x = 180° − 52° − 63° = 65° because the angles on a straight line total 180°\" can be checked by someone else; \"x = 65°\" cannot. In a multi-step problem, carry the reason forward: find a corresponding angle first, use it to find a co-interior angle second, and say which fact was used at each step. A diagram that is not drawn to scale is normal; the constraints, not the apparent size, decide the answer.",
-        "Finally, check the result against the whole turn and the shape. An angle on a straight line must be between 0° and 180°, an angle around a point must fit within 360°, and the angles of a triangle must total exactly 180°. If a calculation gives 195° for an angle in a triangle, the arithmetic or the chosen fact is wrong. A useful estimate is often enough to catch a sign or subtraction slip before it becomes an answer.",
+        "A complete angle calculation names the fact and shows the arithmetic. Write x = 180° − 52° − 63° = 65°. Say the reason: angles on a straight line total 180°. Another person can check that. A bare x = 65° cannot be checked. In a multi-step problem, carry the reason forward. Find a corresponding angle first. Use it to find a co-interior angle second. Say which fact you used at each step. A diagram that is not to scale is normal. The constraints decide the answer, not the apparent size.",
+        "Check the result against the whole turn and the shape. An angle on a straight line must be between 0° and 180°. Angles around a point must fit within 360°. The angles of a triangle must total exactly 180°. If your working gives 195° for an angle in a triangle, something is wrong. The arithmetic or the chosen fact is wrong. A quick estimate often catches a subtraction slip before it becomes an answer.",
       ],
     },
   ],
@@ -110,31 +110,31 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Two angles on a straight line make a half-turn. The missing angle is the whole 180° minus the known part; around a point, the whole is 360°.",
+        "Two angles on a straight line make a half-turn. Take the known part away from 180°. Around a point the whole is 360°.",
       notation:
         "52° + 63° + x = 180°   so   x = 65°   ·   60° + 95° + 105° + y = 360°   so   y = 100°",
       caption:
-        "The equation is the angle fact written down. The missing angle is not found by guessing from the drawing; it is the part of the half-turn or full turn that is left.",
+        "The equation is the angle fact written down. Do not guess the angle from the drawing. It is the part of the half-turn, or the full turn, that is left.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A transversal crosses two parallel lines. Alternate angles are equal; co-interior angles are on the same side and add to 180°. The parallel marks are part of the given information, not decoration.",
+        "A transversal crosses two parallel lines. Alternate angles are equal. Co-interior angles sit on the same side and add to 180°. The parallel marks are given information, not decoration.",
       notation:
         "alternate:  x = 68°   ·   co-interior:  x + y = 180°   so   y = 112°",
       caption:
-        "The 68° angle and its alternate angle are equal because the lines are parallel. The co-interior angle is the supplement, not another 68°: together they make the straight angle at that crossing.",
+        "The 68° angle and its alternate angle are equal, because the lines are parallel. The co-interior angle is the supplement, not another 68°. Together they make the straight angle at that crossing.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A polygon with n sides splits into n − 2 triangles. For a regular polygon, divide the interior total by n; the exterior angles always total 360°, so each exterior angle is 360° divided by n.",
+        "A polygon with n sides splits into n − 2 triangles. For a regular polygon, divide the interior total by n. The exterior angles always total 360°, so each one is 360° divided by n.",
       notation:
         "interior sum = (n − 2) × 180°   ·   regular pentagon: 540° ÷ 5 = 108°   ·   exterior: 360° ÷ 5 = 72°",
       caption:
-        "The pentagon's five interior angles share 540°, so each is 108°. The exterior angle is the turn at each vertex; five turns of 72° make the full 360° journey around the shape.",
+        "The five interior angles of the pentagon share 540°, so each is 108°. The exterior angle is the turn at each vertex. Five turns of 72° make the full 360° journey around the shape.",
     },
   ],
 
@@ -144,19 +144,19 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
       prompt: "Two angles on a straight line are 52° and 63°. Find the third angle, x.",
       steps: [
         {
-          move: "Write the fact: the three angles on the straight line make a half-turn, so their total is 180°.",
+          move: "Write the fact. The three angles on the straight line make a half-turn, so their total is 180°.",
           why:
-            "The straight line is the whole, and the three angles are its parts. Naming the whole before subtracting prevents the common slip of treating 180° as one of the parts.",
+            "The straight line is the whole. The three angles are its parts. Naming the whole before subtracting stops the slip of treating 180° as a part.",
         },
         {
           move: "Add the known parts: 52° + 63° = 115°.",
           why:
-            "The known angles are the part of the half-turn already accounted for. Adding them first makes the remaining part a single subtraction.",
+            "The known angles are the part of the half-turn you already have. Adding them first leaves one subtraction.",
         },
         {
           move: "Subtract from 180°: x = 180° − 115° = 65°. Check: 52° + 63° + 65° = 180°.",
           why:
-            "The missing angle is what remains of the half-turn. Substituting all three values back into the straight-line total checks that no part was missed or counted twice.",
+            "The missing angle is what is left of the half-turn. Put all three values back into the total to check that no part was missed.",
         },
       ],
       answer: "x = 65°",
@@ -164,22 +164,22 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
     {
       id: "w2",
       prompt:
-        "A transversal crosses two parallel lines. One acute angle is 68°. Find its alternate angle and the co-interior angle on the same side as the 68° angle.",
+        "A transversal crosses two parallel lines. One acute angle is 68°. Find its alternate angle. Then find the co-interior angle on the same side as the 68° angle.",
       steps: [
         {
-          move: "Use the alternate-angle fact: the angle on the opposite side of the transversal, between the parallel lines, is also 68°.",
+          move: "Use the alternate-angle fact. The angle across the transversal, between the parallel lines, is also 68°.",
           why:
-            "Alternate angles are equal when the lines are parallel. The equality is justified by the parallel lines, not by the Z shape the two angles happen to make.",
+            "Alternate angles are equal when the lines are parallel. The parallel lines justify the equality. The Z shape is just how the pair looks on the page.",
         },
         {
-          move: "Use the straight-angle fact at the second crossing: the co-interior angle and the 68° alternate angle make 180°.",
+          move: "Use the straight-angle fact at the second crossing. The co-interior angle and the 68° alternate angle make 180°.",
           why:
-            "The two angles sit next to each other on the same straight line at that crossing. The co-interior angle is therefore the supplement of the alternate angle, not a second copy of it.",
+            "The two angles sit next to each other on the same straight line. So the co-interior angle is the supplement of the alternate angle. It is not a copy.",
         },
         {
           move: "Calculate the co-interior angle: 180° − 68° = 112°. Check: 68° + 112° = 180°.",
           why:
-            "The subtraction leaves the part of the straight angle that is not the 68° angle. The check confirms the pair is supplementary, which is what co-interior means.",
+            "The subtraction leaves the part of the straight angle that is not 68°. The check confirms the pair adds to 180°, which is what co-interior means.",
         },
       ],
       answer: "alternate = 68°; co-interior = 112°",
@@ -190,19 +190,19 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
         "Find each interior angle and each exterior angle of a regular pentagon.",
       steps: [
         {
-          move: "Use the polygon formula: a pentagon has five sides, so its interior angles total (5 − 2) × 180° = 3 × 180° = 540°.",
+          move: "Use the polygon formula. A pentagon has five sides. Its interior angles total (5 − 2) × 180° = 3 × 180° = 540°.",
           why:
-            "A pentagon can be split into three triangles from one vertex, and each triangle contributes 180°. The subtraction of 2 counts the triangles, not the sides.",
+            "A pentagon splits into three triangles from one vertex. Each triangle adds 180°. The subtraction of 2 counts the triangles, not the sides.",
         },
         {
           move: "Divide the total equally: 540° ÷ 5 = 108°, so each interior angle is 108°.",
           why:
-            "Regular means every interior angle has the same size. The total is shared equally, so dividing by the number of angles gives one angle; using 540° as one angle would be five times too large.",
+            "Regular means every interior angle is the same size. The total is shared equally. Divide by the number of angles to get one angle. Using 540° as one angle would be five times too large.",
         },
         {
-          move: "Use the straight angle at a vertex, or the exterior total: 180° − 108° = 72°, and 360° ÷ 5 = 72°.",
+          move: "Use the straight angle at a vertex, or the exterior total. 180° − 108° = 72°, and 360° ÷ 5 = 72°.",
           why:
-            "The interior and exterior angles at a vertex lie on a straight line, so they add to 180°. Independently, the five equal exterior turns must make the full 360°, which gives the same 72° and checks the result.",
+            "The interior and exterior angles at a vertex lie on a straight line. They add to 180°. The five equal exterior turns must make 360°. That gives the same 72° and checks the answer.",
         },
       ],
       answer: "each interior angle = 108°; each exterior angle = 72°",
@@ -213,11 +213,11 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
     {
       id: "m1",
       belief:
-        "If two angles make a Z shape, they must be equal, because that is what a Z angle is.",
+        "If two angles make a Z shape, they must be equal. That is what a Z angle means.",
       whyItFails:
-        "The Z is a shape drawn on the page, not a geometric condition. A Z-like arrangement can be drawn across two lines that are not parallel, and then the two angles are not equal. The equality depends on the lines being parallel; the letter is only a way to remember which pair to look at.",
+        "The Z is a shape drawn on the page, not a geometric condition. A Z-like pair can be drawn across two lines that are not parallel. Then the two angles are not equal. The equality depends on the lines being parallel. The letter only helps you find which pair to look at.",
       correction:
-        "Mark the parallel lines and name the relationship: alternate angles are equal because the lines are parallel. In an examination, write the reason as 'alternate angles are equal' or 'alternate angles on parallel lines', never 'Z angles'.",
+        "Mark the parallel lines and name the relationship. Alternate angles are equal because the lines are parallel. In an exam, write 'alternate angles are equal'. Write 'alternate angles on parallel lines'. Never write 'Z angles'.",
       contrast: {
         wrong: "the angles are equal because they make a Z",
         right: "the lines are parallel, so the alternate angles are equal",
@@ -226,11 +226,11 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
     {
       id: "m2",
       belief:
-        "Co-interior angles are equal because they are both inside the parallel lines.",
+        "Co-interior angles are equal, because both are inside the parallel lines.",
       whyItFails:
-        "Being on the inside does not make two angles equal. Co-interior angles are on the same side of the transversal and together make a straight angle, so they add to 180°. If the acute angle is 68°, the co-interior angle is 112°, not another 68°.",
+        "Being inside the parallel lines does not make two angles equal. Co-interior angles sit on the same side of the transversal. Together they make a straight angle, so they add to 180°. If the acute angle is 68°, the co-interior angle is 112°, not another 68°.",
       correction:
-        "Identify the pair as co-interior and write the sum: x + 68° = 180°. Then subtract. Check that the two angles are supplementary; if they are equal, you have probably chosen alternate or corresponding angles instead.",
+        "Name the pair as co-interior and write the sum: x + 68° = 180°. Then subtract. Check that the two angles add to 180°. If they are equal, you probably chose alternate or corresponding angles.",
       contrast: {
         wrong: "co-interior angles are equal, so the other angle is 68°",
         right: "co-interior angles add to 180°, so the other angle is 112°",
@@ -239,11 +239,11 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
     {
       id: "m3",
       belief:
-        "The formula (n − 2) × 180° gives each interior angle of a polygon, so a hexagon has an interior angle of 720°.",
+        "The formula (n − 2) × 180° gives each interior angle, so a hexagon has an interior angle of 720°.",
       whyItFails:
-        "The formula gives the total of all the interior angles, not one angle. A hexagon's interior angles total 720°; only in a regular hexagon are they equal, and then each is 720° ÷ 6 = 120°. Reporting 720° for one angle confuses the whole with one of its parts.",
+        "The formula gives the total of all the interior angles, not one angle. A hexagon's interior angles total 720°. They are equal only in a regular hexagon, where each is 720° ÷ 6 = 120°. Reporting 720° for one angle confuses the whole with a part.",
       correction:
-        "First calculate the total with (n − 2) × 180°, then divide by n only when the polygon is regular. Keep the total and the single angle as separate lines of working, and check that the single angle is less than 180° for a convex polygon.",
+        "First find the total with (n − 2) × 180°. Divide by n only when the polygon is regular. Keep the total and the single angle on separate lines. Check that the single angle is less than 180° for a convex polygon.",
       contrast: {
         wrong: "a regular hexagon has an interior angle of 720°",
         right: "a hexagon's interior angles total 720°, so each regular angle is 120°",
@@ -260,9 +260,9 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
       answer: "x = 180° − 47° = 133°. Check: 47° + 133° = 180°.",
       feedback: {
         correct:
-          "You used the straight-line total and checked that the two parts make the full half-turn.",
+          "You used the straight-line total. Your check showed the two parts make the full half-turn.",
         incorrect:
-          "The two angles make 180°, so x is 180° − 47° = 133°, not 47°. Add your two values to check that they total 180°.",
+          "The two angles make 180°. So x is 180° − 47° = 133°, not 47°. Add your two values to check they total 180°.",
       },
     },
     {
@@ -270,14 +270,14 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
       prompt:
         "A transversal crosses two parallel lines. One angle is 112°. Find its alternate angle and the co-interior angle next to it.",
       hint:
-        "Alternate angles are equal. Co-interior angles sit on the same side and make a straight angle, so they add to 180°.",
+        "Alternate angles are equal. Co-interior angles sit on the same side. They make a straight angle, so they add to 180°.",
       answer:
         "The alternate angle is 112°. The co-interior angle is 180° − 112° = 68°. Check: 112° + 68° = 180°.",
       feedback: {
         correct:
-          "You kept the equal pair separate from the supplementary pair and named which relationship produced each value.",
+          "You kept the equal pair separate from the supplementary pair. You named the relationship behind each value.",
         incorrect:
-          "Do not give 112° for both. The alternate angle is equal to 112°, but the co-interior angle is supplementary: 180° − 112° = 68°.",
+          "Do not give 112° for both. The alternate angle is 112°. The co-interior angle is supplementary: 180° − 112° = 68°.",
       },
     },
     {
@@ -285,14 +285,14 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
       prompt:
         "Find each interior angle and each exterior angle of a regular octagon.",
       hint:
-        "An octagon has eight sides. Find the interior total first, then divide by eight; the exterior angles total 360°.",
+        "An octagon has eight sides. Find the interior total first, then divide by eight. The exterior angles total 360°.",
       answer:
         "Interior total = (8 − 2) × 180° = 1,080°. Each interior angle = 1,080° ÷ 8 = 135°. Each exterior angle = 360° ÷ 8 = 45°. Check: 135° + 45° = 180°.",
       feedback: {
         correct:
-          "You separated the total from one angle and used the exterior total as a second check.",
+          "You kept the total separate from one angle. You used the exterior total as a second check.",
         incorrect:
-          "The 1,080° is the total for all eight interior angles, not one angle. Divide by 8 to get 135°, and use 360° ÷ 8 = 45° for the exterior angle.",
+          "The 1,080° is the total for all eight interior angles, not one angle. Divide by 8 to get 135°. The exterior angle is 360° ÷ 8 = 45°.",
       },
     },
   ],

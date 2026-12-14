@@ -68,38 +68,38 @@ export const MATHS_AVERAGES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Five weekly pay packets are £180, £220, £250, £270 and £1,080. The mean is £400, but four of the five workers earn less than that. The median is £250. Both numbers are correct, but they answer different questions: the mean is the total payroll shared equally, while the median is the middle pay packet after the five are put in order. A manager who reports only £400 has not lied about the total, but has said something misleading about a typical worker.",
+      "Five weekly pay packets are £180, £220, £250, £270 and £1,080. The mean is £400. Four of the five workers earn less than that. The median is £250. Both numbers are correct. They answer different questions. The mean shares the weekly payroll equally. The median is the middle packet once the five are in order. A manager who reports only £400 has not lied. But the number misleads about a typical worker.",
     why:
-      "An average replaces a list with one number, and the number is only useful if it answers the question being asked. The mean uses every value, so it is pulled by an extreme one. The median uses position after ordering, so it is resistant to an outlier. The mode uses frequency, which is the only one of the three that can summarise categories such as colours or makes of car. The range is not an average at all: it says how far apart the smallest and largest values are. Choosing a summary is part of the answer, and the choice should be justified by the shape of the data, not by habit.",
+      "An average replaces a long list with one number. The number only helps if it answers the question asked. The mean uses every value, so one extreme value pulls it. The median uses position after sorting, so an outlier barely moves it. The mode uses frequency. It is the only one of the three that works for categories such as colours. The range is not an average. It says how far apart the smallest and largest values sit. Choosing the summary is part of the answer. Justify the choice from the shape of the data, not from habit.",
   },
 
   explanation: [
     {
       heading: "The mean is a total shared out, not the middle value",
       paragraphs: [
-        "The mean is the total of all the values divided by how many there are. For 4, 7, 7, 9 and 13, the total is 40 and there are five values, so the mean is 40 ÷ 5 = 8. If the total is not given, it can be rebuilt from the mean and the count: a mean of 8 over five values means a total of 8 × 5 = 40. That reverse step is how a missing value is found. The mean does not have to be one of the data values — 8 is not in the list — and it must lie between the smallest and largest values unless the calculation is wrong.",
-        "Because the mean uses every value, one extreme value moves it. The list 3, 4, 4, 5, 30 has total 46 and mean 9.2, even though four of the five values are 5 or less. The median is 4. The mean is answering 'what would each value be if the total were shared equally', and 30 pounds or 30 minutes of data contributes thirty times as much as a value of 1. That is a strength when every value genuinely belongs to the same group; it is a weakness when one value is a data-entry error, a breakdown or a billionaire.",
+        "The mean is the total of the values divided by how many there are. For 4, 7, 7, 9 and 13 the total is 40. There are five values, so the mean is 40 ÷ 5 = 8. If the total is missing, rebuild it from the mean and the count. A mean of 8 over five values means a total of 40. That reverse step finds a missing value. The mean need not be one of the values. Here 8 is not in the list. It must lie between the smallest and largest values. If it does not, the arithmetic is wrong.",
+        "One extreme value moves the mean, because the mean uses every value. The list 3, 4, 4, 5, 30 has total 46 and mean 9.2. Four of those values are 5 or less. The median is 4. The mean answers a question. What would each value be if the total were shared equally? A value of 30 adds thirty times as much as a value of 1. That is a strength when every value belongs to the same group. It is a weakness when one value is a typing error. A breakdown or a billionaire does the same.",
       ],
     },
     {
-      heading: "The median is positional; the mode is frequency; the range is spread",
+      heading: "The median uses position, the mode uses frequency, the range uses spread",
       paragraphs: [
-        "The median is the middle value after the data are put in order. For 3, 4, 4, 5, 30, the middle is the third value, 4. For an even number of values there is no single middle, so the median is the mean of the two middle values: 2, 4, 5, 7, 8, 9 has middle pair 5 and 7, so the median is 6. Sorting is not optional. In 9, 2, 8, 4, 7 the unsorted middle is 8, but the ordered list is 2, 4, 7, 8, 9 and the median is 7. The median is resistant to an outlier because moving the largest value from 30 to 3,000 changes the middle position not at all.",
-        "The mode is the value that occurs most often. A data set can have one mode, several modes, or no mode at all when every value occurs once. The mode is the only average that works for categories: the modal colour of a set of cars can be blue, but the mean colour is meaningless. The range is largest minus smallest. For 4, 7, 7, 9, 13 it is 13 − 4 = 9. It is a measure of spread, not a typical value, and like the mean it is sensitive to an outlier: 3, 4, 4, 5, 30 has range 27 because of the 30. A small range means the values are packed together; it does not mean they are all close to the median.",
+        "The median is the middle value after sorting. For 3, 4, 4, 5, 30 the middle is the third value, 4. An even count has no single middle, so average the two middle values. The list 2, 4, 5, 7, 8, 9 has middle pair 5 and 7. So the median is 6. Sorting is not optional. In 9, 2, 8, 4, 7 the unsorted middle is 8. The sorted list is 2, 4, 7, 8, 9, so the median is 7. An outlier does not move the median much. Raising 30 to 3,000 leaves the middle position unchanged.",
+        "The mode is the value that occurs most often. A set can have one mode, several, or none when every value appears once. The mode is the only average that works for categories. The modal colour of a set of cars can be blue. A mean colour means nothing. The range is largest minus smallest. For 4, 7, 7, 9, 13 it is 13 − 4 = 9. The range measures spread, not a typical value. It is sensitive to an outlier. The list 3, 4, 4, 5, 30 has range 27. A small range means the values sit close together. It does not mean they sit close to the median.",
       ],
     },
     {
       heading: "Frequency tables and combined groups use totals, not shortcuts",
       paragraphs: [
-        "A frequency table records how many times each value occurs. To find the mean, multiply each value by its frequency, add those products, and divide by the total frequency. For values 0, 1, 2, 3 with frequencies 2, 5, 2, 1, the total is 0×2 + 1×5 + 2×2 + 3×1 = 12 and there are 10 values, so the mean is 1.2. The median is the middle position in the ordered list: the fifth and sixth values are both 1, so the median is 1. The mode is the value with the largest frequency, 1. The range is the largest value present minus the smallest, 3 − 0 = 3. The frequencies are counts, not values; multiplying by them reconstructs the total without writing every item out.",
-        "A combined mean needs both groups' totals, not the average of their means. Class A has 10 students with mean 60, so its total is 10 × 60 = 600. Class B has 20 students with mean 75, so its total is 20 × 75 = 1,500. Together the 30 students hold 2,100 marks, so the combined mean is 2,100 ÷ 30 = 70. The unweighted average of 60 and 75 is 67.5, which is wrong because Class B has twice as many students: its mean must count twice as much. Averaging two means is only valid when the group sizes are equal.",
+        "A frequency table records how many times each value occurs. The values 0, 1, 2, 3 have frequencies 2, 5, 2, 1. Multiply each value by its frequency. The total is 0×2 + 1×5 + 2×2 + 3×1 = 12. There are 10 values, so the mean is 1.2. The median is the middle position after ordering. The fifth and sixth values are both 1, so the median is 1. The mode is the value with the largest frequency, also 1. The range is 3 − 0 = 3. Frequencies are counts, not values. Multiplying by them rebuilds the total without writing every item.",
+        "A combined mean needs both groups' totals. It is not the average of the two means. Class A has 10 students with mean 60. Its total is 10 × 60 = 600. Class B has 20 students with mean 75. Its total is 20 × 75 = 1,500. The 30 students hold 2,100 marks. The combined mean is 2,100 ÷ 30 = 70. The unweighted average of 60 and 75 is 67.5. That is wrong because Class B has twice as many students. Its mean must count twice as much. Averaging two means works only when the group sizes are equal.",
       ],
     },
     {
       heading: "Choosing a summary is part of the answer",
       paragraphs: [
-        "Use the mean when the values are measured on a numerical scale, the distribution is reasonably balanced, and every value should contribute; use the median when there are outliers or strong skew, because it reports the middle of the data rather than the balance point of the total. Use the mode for categories, and for numerical data when the most common value is the question. Report the range alongside a measure of centre when spread matters: two classes can have the same mean and very different ranges. Do not choose an average because it is the one you remember; choose it because it answers the question without hiding the shape of the data.",
-        "A new value changes the mean by changing the total and the count. If the new value equals the old mean, the mean stays the same; if it is above the old mean, the mean rises; if it is below, the mean falls. The median may not move at all, because one extra value only shifts the middle position. Adding 100 to a group whose mean is 62 raises the mean, but the median is still controlled by the middle of the ordered list. Always check that the mean lies between the smallest and largest values, that the median is an actual value or the midpoint of two middle values, that the mode appears in the data, and that the range is not negative. The unit of the mean, median, mode and range is the unit of the data; a mean of 20 minutes is not 20.",
+        "Use the mean for a balanced number set where every value counts. Use the median when there are outliers or strong skew. The median reports the middle of the data, not the balance point. Use the mode for categories. Use it for numbers too when the commonest value is the question. Report the range beside the centre when spread matters. Two classes can share a mean and differ in range. Choose the average that answers the question. Do not choose the one you remember best.",
+        "A new value changes the mean by changing the total and the count. A value equal to the old mean leaves the mean unchanged. A value above the old mean raises it. A value below lowers it. The median may not move at all. One extra value only shifts the middle position. Adding 100 to a group with mean 62 raises the mean. The median still comes from the ordered list. Check four things at the end. The mean lies between the smallest and largest values. The median is a value or a midpoint. The mode appears in the data. The range is not negative. The unit of every summary is the unit of the data. A mean of 20 minutes is not 20.",
       ],
     },
   ],
@@ -109,31 +109,31 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "One small data set, four different questions. The mean uses the total; the median uses position after sorting; the mode uses frequency; the range uses the two extremes.",
+        "One small data set, four questions. The mean uses the total. The median uses position after sorting. The mode uses frequency. The range uses the two extremes.",
       notation:
         "4, 7, 7, 9, 13   ·   mean = 40 ÷ 5 = 8   ·   median = 7   ·   mode = 7   ·   range = 13 − 4 = 9",
       caption:
-        "The median and mode happen to be the same value here, but they were found in different ways. Changing the 13 to 130 would leave the median and mode unchanged, move the mean from 8 to 31.4, and increase the range from 9 to 126.",
+        "The median and mode are both 7 here, but they were found in different ways. Change 13 to 130 and neither moves. The mean rises from 8 to 31.4. The range rises from 9 to 126.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A frequency table stores the counts. Multiply each value by its frequency to rebuild the total, and use cumulative frequencies to locate the median.",
+        "A frequency table stores counts. Multiply each value by its frequency to rebuild the total. Use cumulative frequencies to find the median.",
       notation:
         "value 0, 1, 2, 3   ·   frequency 2, 5, 2, 1   ·   total = 0×2 + 1×5 + 2×2 + 3×1 = 12   ·   n = 10   ·   mean = 12 ÷ 10 = 1.2   ·   median = 1   ·   mode = 1   ·   range = 3",
       caption:
-        "The mean 1.2 is not one of the recorded values, which is allowed. The fifth and sixth values both fall in the frequency-five group for 1, so the median is 1; the mode is the value with the largest frequency, also 1.",
+        "The mean 1.2 is not a recorded value, and that is allowed. The fifth and sixth values both fall in the group for 1. So the median is 1. The mode is the value with the largest frequency, also 1.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Two groups with different sizes cannot be combined by averaging their means. Convert each mean back to a total first.",
+        "Two groups of different sizes cannot be combined by averaging their means. Turn each mean back into a total first.",
       notation:
         "A: 10 × 60 = 600   ·   B: 20 × 75 = 1,500   ·   combined = (600 + 1,500) ÷ 30 = 2,100 ÷ 30 = 70   ·   unweighted = (60 + 75) ÷ 2 = 67.5",
       caption:
-        "The unweighted 67.5 gives each class equal influence even though Class B has twice as many students. The correct combined mean, 70, is closer to 75 because the larger group carries more weight.",
+        "The unweighted 67.5 gives each class equal influence. Class B has twice as many students. The correct combined mean, 70, sits closer to 75. The larger group carries more weight.",
     },
   ],
 
@@ -141,27 +141,27 @@ export const MATHS_AVERAGES: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "A cafe records five daily takings in pounds: 12, 15, 15, 18 and 40. Find the mean, median, mode and range, and say which average best describes a typical day.",
+        "A cafe records five daily takings in pounds: 12, 15, 15, 18 and 40. Find the mean, median, mode and range. Say which average best describes a typical day.",
       steps: [
         {
           move: "Add the values: 12 + 15 + 15 + 18 + 40 = 100. Divide by the count, 5: mean = 100 ÷ 5 = 20.",
           why:
-            "The mean is the total shared equally among the five days. The addition must include every value, including the 40.",
+            "The mean shares the total equally among the five days. The addition must include the 40.",
         },
         {
-          move: "Put the values in order: 12, 15, 15, 18, 40. The middle (third) value is 15, so the median is 15.",
+          move: "Put the values in order: 12, 15, 15, 18, 40. The third value is the middle, so the median is 15.",
           why:
-            "With five values, the median is the third after sorting. It is not the unsorted middle and it is not the mean.",
+            "With five values the median is the third after sorting. It is not the unsorted middle and not the mean.",
         },
         {
-          move: "The value 15 occurs twice and no other value occurs more often, so the mode is 15. The range is 40 − 12 = 28.",
+          move: "The value 15 occurs twice, more than any other, so the mode is 15. The range is 40 − 12 = 28.",
           why:
-            "Frequency decides the mode; the two extremes decide the range. The range is a spread, not a typical value.",
+            "Frequency decides the mode. The two extremes decide the range. The range is a spread, not a typical value.",
         },
         {
-          move: "The mean 20 is above four of the five values because the 40 pulls it up. The median 15 describes a typical day better; report the median and the range, and mention the mean only with the outlier explained.",
+          move: "The mean 20 is above four of the five values. The 40 pulls it up. The median 15 suits a typical day better. Report the median and the range, and explain the mean beside the outlier.",
           why:
-            "A summary that hides the unusually large day would mislead. The median is resistant to it, while the range still shows that the days are not all alike.",
+            "A summary that hides the large day would mislead. The median resists it, and the range still shows the days differ.",
         },
       ],
       answer: "mean 20; median 15; mode 15; range 28; median is the better typical value here",
@@ -169,22 +169,22 @@ export const MATHS_AVERAGES: AuthoredLesson = {
     {
       id: "w2",
       prompt:
-        "A frequency table records values 1, 2, 3 and 4 with frequencies 3, 4, 2 and 1. Find the mean, median, mode and range.",
+        "A frequency table has values 1, 2, 3 and 4. Their frequencies are 3, 4, 2 and 1. Find the mean, median, mode and range.",
       steps: [
         {
           move: "Rebuild the total: 1×3 + 2×4 + 3×2 + 4×1 = 3 + 8 + 6 + 4 = 21. The total frequency is 3 + 4 + 2 + 1 = 10.",
           why:
-            "The frequency is how many times a value occurs. Multiplying reconstructs all ten values without listing them.",
+            "The frequency is how many times a value occurs. Multiplying rebuilds all ten values without listing them.",
         },
         {
-          move: "Mean = 21 ÷ 10 = 2.1. The largest value present is 4 and the smallest is 1, so the range is 3.",
+          move: "Mean = 21 ÷ 10 = 2.1. The largest value present is 4. The smallest is 1, so the range is 3.",
           why:
-            "The mean uses the total and the count. The range uses the extreme values that actually occur, not the frequency totals.",
+            "The mean uses the total and the count. The range uses the extreme values that occur, not the frequencies.",
         },
         {
-          move: "Cumulative frequencies are 3, 7, 9, 10. The fifth and sixth values both lie in the group for 2 (positions 4 to 7), so the median is 2.",
+          move: "Cumulative frequencies are 3, 7, 9 and 10. The fifth and sixth values both lie in the group for 2. So the median is 2.",
           why:
-            "With ten values, the median is the mean of the fifth and sixth. Both are 2, so the median is 2, not 2.1.",
+            "With ten values the median is the mean of the fifth and sixth. Both are 2, so the median is 2, not 2.1.",
         },
         {
           move: "The largest frequency is 4, attached to the value 2, so the mode is 2.",
@@ -200,19 +200,19 @@ export const MATHS_AVERAGES: AuthoredLesson = {
         "Class A has 12 students with a mean score of 65. Class B has 18 students with a mean score of 80. Find the mean score of both classes together.",
       steps: [
         {
-          move: "Convert each mean back to a total: Class A has 12 × 65 = 780 marks; Class B has 18 × 80 = 1,440 marks.",
+          move: "Turn each mean back into a total. Class A has 12 × 65 = 780 marks. Class B has 18 × 80 = 1,440 marks.",
           why:
-            "A mean is a total divided by a count. Multiplying recovers the total that the mean summarises, and the two group sizes are different.",
+            "A mean is a total divided by a count. Multiplying recovers the total, and the two group sizes differ.",
         },
         {
-          move: "Add the totals and the counts: 780 + 1,440 = 2,220 marks across 12 + 18 = 30 students.",
+          move: "Add the totals: 780 + 1,440 = 2,220 marks. Add the counts: 12 + 18 = 30 students.",
           why:
-            "The combined group is one group of 30 once the totals are known. The counts must be added as well as the totals.",
+            "The combined group is one group of 30 once the totals are known. The counts must be added too.",
         },
         {
-          move: "Divide: 2,220 ÷ 30 = 74. The unweighted average of 65 and 80 is 72.5, which is wrong because Class B is larger.",
+          move: "Divide: 2,220 ÷ 30 = 74. The unweighted average of 65 and 80 is 72.5. That is wrong because Class B is larger.",
           why:
-            "The combined mean must give the 18-student class more weight. Averaging the two means gives the classes equal weight and undercounts Class B.",
+            "The combined mean must give the 18-student class more weight. Averaging the two means gives both classes equal weight.",
         },
       ],
       answer: "combined mean = 74",
@@ -225,9 +225,9 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       belief:
         "The mean is the middle value. In 3, 4, 4, 5, 30 the middle is 4, so the mean is 4.",
       whyItFails:
-        "The middle value is the median, not the mean. The mean is the total divided by the count: 46 ÷ 5 = 9.2. It is pulled above four of the five values by the 30, which is exactly why the mean and median answer different questions.",
+        "The middle value is the median, not the mean. The mean is the total divided by the count: 46 ÷ 5 = 9.2. The 30 pulls it above four of the five values. That is why the mean and the median answer different questions.",
       correction:
-        "Write the formula as total ÷ count, not 'middle'. Rebuild the total first, then divide. If the data are skewed, calculate both the mean and median and compare them rather than assuming they are the same number.",
+        "Write the rule as total ÷ count, not middle. Rebuild the total first, then divide. When the data are skewed, calculate both the mean and the median. Compare them instead of assuming they match.",
       contrast: {
         wrong: "mean = 4 because 4 is in the middle",
         right: "mean = (3 + 4 + 4 + 5 + 30) ÷ 5 = 46 ÷ 5 = 9.2; median = 4",
@@ -238,9 +238,9 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       belief:
         "The median can be read from the list as written. In 9, 2, 8, 4, 7 the middle is 8, so the median is 8.",
       whyItFails:
-        "The median is positional only after the values are ordered. The sorted list is 2, 4, 7, 8, 9, so the middle is 7. The unsorted middle is just whichever value happens to be in the third position.",
+        "The median is positional only after the values are ordered. The sorted list is 2, 4, 7, 8, 9, so the middle is 7. The unsorted middle is whichever value happens to sit third.",
       correction:
-        "Sort first, then count to the middle. For an even count, average the two middle values. Write the sorted list down rather than finding the middle of the original order.",
+        "Sort first, then count to the middle. With an even count, average the two middle values. Write the sorted list down instead of reading the original order.",
       contrast: {
         wrong: "median = 8 from 9, 2, 8, 4, 7",
         right: "sorted 2, 4, 7, 8, 9 → median = 7",
@@ -249,11 +249,11 @@ export const MATHS_AVERAGES: AuthoredLesson = {
     {
       id: "m3",
       belief:
-        "The mean is always the fairest average, so a report should quote it even when one value is an extreme outlier.",
+        "The mean is always the fairest average. A report should quote it even when one value is an extreme outlier.",
       whyItFails:
-        "The mean is the total shared equally, so an outlier contributes in full proportion to its size. In 120, 140, 140, 160, 940 the mean is 300, above four of the five days. The median 140 describes a typical day; the mean 300 describes the total takings divided by five, which is a different and easily misleading claim.",
+        "The mean shares the total equally. An outlier counts in full proportion to its size. In 120, 140, 140, 160, 940 the mean is 300. That is above four of the five days. The median 140 describes a typical day. The mean 300 describes the total divided by five, which is a different claim.",
       correction:
-        "Ask what the summary is for. Use the median for a typical value when the data are skewed or contain an outlier, the mode for categories, and the mean when every value should count and the distribution is reasonably balanced. Report the range or another measure of spread beside it; never let one number stand for the whole distribution.",
+        "Ask what the summary is for. When the data are skewed, use the median for a typical value. Use the mode for categories. Use the mean when every value should count and the data are balanced. Report the range beside it. Never let one number stand for the whole set.",
       contrast: {
         wrong: "the mean is 300, so 300 is the typical day",
         right: "the median is 140; the mean 300 is pulled up by the 940 day and should be reported with that fact",
@@ -266,14 +266,14 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       id: "p1",
       prompt: "Find the mean, median, mode and range. The numbers are 6, 9, 9, 12 and 14.",
       hint:
-        "Add all five for the mean. Sort them for the median. Count repeats for the mode, and subtract the smallest from the largest for the range.",
+        "Add all five values for the mean. Sort them for the median. Count repeats for the mode. Subtract the smallest from the largest for the range.",
       answer:
         "Mean = (6 + 9 + 9 + 12 + 14) ÷ 5 = 50 ÷ 5 = 10. Sorted, the middle is 9, so the median is 9. The mode is 9. The range is 14 − 6 = 8.",
       feedback: {
         correct:
-          "You kept the total, the middle position, the frequency and the spread separate.",
+          "You kept the total, the middle position, the frequency and the spread apart.",
         incorrect:
-          "The four answers are mean 10, median 9, mode 9 and range 8. If you gave 9 for the mean, you found the middle rather than dividing the total.",
+          "The answers are mean 10, median 9, mode 9 and range 8. A mean of 9 means you found the middle, not the total.",
       },
     },
     {
@@ -281,14 +281,14 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       prompt:
         "A frequency table has values 0, 1 and 2 with frequencies 4, 3 and 3. Find the mean, median and mode.",
       hint:
-        "The total frequency is 10. Rebuild the total value with 0×4 + 1×3 + 2×3, then divide. For the median, locate the fifth and sixth values using cumulative frequencies.",
+        "The total frequency is 10. Rebuild the total value with 0×4 + 1×3 + 2×3, then divide. For the median, use cumulative frequencies to find the fifth and sixth values.",
       answer:
-        "Total = 0×4 + 1×3 + 2×3 = 0 + 3 + 6 = 9, and there are 10 values, so the mean is 0.9. The cumulative frequencies are 4 and 7; the fifth and sixth values are both 1, so the median is 1. The largest frequency is 4, attached to 0, so the mode is 0.",
+        "Total = 0×4 + 1×3 + 2×3 = 0 + 3 + 6 = 9. There are 10 values, so the mean is 0.9. The cumulative frequencies are 4 and 7. The fifth and sixth values are both 1, so the median is 1. The largest frequency is 4, attached to 0, so the mode is 0.",
       feedback: {
         correct:
-          "You used the frequencies as counts and did not mistake the most frequent value for the largest value.",
+          "You used the frequencies as counts. You did not mistake the most frequent value for the largest value.",
         incorrect:
-          "The mean is 0.9, the median is 1 and the mode is 0. The mode is the value with frequency 4, not the largest value in the table.",
+          "The mean is 0.9, the median is 1 and the mode is 0. The mode is the value with frequency 4, not the largest value.",
       },
     },
     {
@@ -296,12 +296,12 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       prompt:
         "The mean of six values is 14. Five of the values add to 67. What is the sixth value?",
       hint:
-        "Rebuild the total from the mean and the count, then subtract the five known values.",
+        "Rebuild the total from the mean and the count. Then subtract the five known values.",
       answer:
-        "The total is 6 × 14 = 84. The five known values add to 67, so the sixth is 84 − 67 = 17.",
+        "The total is 6 × 14 = 84. The five known values add to 67. So the sixth is 84 − 67 = 17.",
       feedback: {
         correct:
-          "You rebuilt the total first; multiplying the mean by the count is the step that makes a missing value findable.",
+          "You rebuilt the total first. Multiplying the mean by the count is what makes the missing value findable.",
         incorrect:
           "The total is 6 × 14 = 84, not 14 + 6. The missing value is 84 − 67 = 17.",
       },

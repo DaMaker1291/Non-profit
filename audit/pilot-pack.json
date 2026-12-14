@@ -27,6 +27,10 @@
     "proportion",
     "pythagoras",
     "area-perimeter",
+    "angles-lines",
+    "averages",
+    "data-charts",
+    "inequalities",
     "surds",
     "completing-square",
     "fractions",
@@ -45,12 +49,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 31,
-    "items": 326,
+    "concepts": 35,
+    "items": 369,
     "promptDerived": 4,
-    "withMisconceptions": 27,
-    "foundationTier": 28,
-    "higherTier": 31
+    "withMisconceptions": 30,
+    "foundationTier": 32,
+    "higherTier": 35
   },
   "concepts": [
     {
@@ -2205,6 +2209,158 @@
       ]
     },
     {
+      "id": "angles-lines",
+      "title": "Angles & polygons",
+      "subject": "maths",
+      "stage": 1,
+      "lesson": "Angles on a straight line sum to 180°, around a point to 360°, and vertically opposite angles are equal. In triangles: interior angles sum to 180°. A polygon with n sides has interior sum (n − 2) × 180°, so regular hexagon angles are 120°. Parallel lines create equal corresponding and alternate angles.",
+      "prereqs": [],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.8210530637484044,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "alt-corr",
+          "name": "Mixes alternate and corresponding angles",
+          "pattern": "Equate angles in the wrong Z or F pattern on parallel lines."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:angles-lines:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a triangle, the three angles are x°, 4x° and 80°. Work out the value of x.",
+          "choices": [
+            "80",
+            "20",
+            "36",
+            "160"
+          ],
+          "answer": 1,
+          "explanation": "The angles of a triangle add to 180°, so x + 4x + 80 = 180. The two unknown angles are 5 lots of x between them, leaving 5x = 180 − 80 = 100, so x = 100 ÷ 5 = 20. Reporting 80 gives the OTHER unknown angle, and 80 is the angle that was already given.",
+          "difficulty": 0.4949618315300904,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:angles-lines:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a triangle, the three angles are x°, 3x° and 60°. Work out the value of x.",
+          "choices": [
+            "60",
+            "90",
+            "30",
+            "150"
+          ],
+          "answer": 2,
+          "explanation": "The angles of a triangle add to 180°, so x + 3x + 60 = 180. The two unknown angles are 4 lots of x between them, leaving 4x = 180 − 60 = 120, so x = 120 ÷ 4 = 30. Reporting 90 gives the OTHER unknown angle, and 60 is the angle that was already given.",
+          "difficulty": 0.47310129720484834,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:angles-lines:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a triangle, the three angles are x°, 3x° and 80°. Work out the value of x.",
+          "choices": [
+            "75",
+            "80",
+            "25",
+            "155"
+          ],
+          "answer": 2,
+          "explanation": "The angles of a triangle add to 180°, so x + 3x + 80 = 180. The two unknown angles are 4 lots of x between them, leaving 4x = 180 − 80 = 100, so x = 100 ÷ 4 = 25. Reporting 75 gives the OTHER unknown angle, and 80 is the angle that was already given.",
+          "difficulty": 0.4902086412464268,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:angles-lines:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a triangle, the three angles are x°, 4x° and 105°. Work out the value of x.",
+          "choices": [
+            "60",
+            "15",
+            "105",
+            "165"
+          ],
+          "answer": 1,
+          "explanation": "The angles of a triangle add to 180°, so x + 4x + 105 = 180. The two unknown angles are 5 lots of x between them, leaving 5x = 180 − 105 = 75, so x = 75 ÷ 5 = 15. Reporting 60 gives the OTHER unknown angle, and 105 is the angle that was already given.",
+          "difficulty": 0.5353221373539417,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:angles-lines:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a triangle, the three angles are x°, 2x° and 90°. Work out the value of x.",
+          "choices": [
+            "150",
+            "60",
+            "30",
+            "90"
+          ],
+          "answer": 2,
+          "explanation": "The angles of a triangle add to 180°, so x + 2x + 90 = 180. The two unknown angles are 3 lots of x between them, leaving 3x = 180 − 90 = 90, so x = 90 ÷ 3 = 30. Reporting 60 gives the OTHER unknown angle, and 90 is the angle that was already given.",
+          "difficulty": 0.4767185406479984,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:angles-lines:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The three angles of a triangle are in the ratio 1 : 3 : 5. Work out the size of the largest angle.",
+          "choices": [
+            "20°",
+            "100°",
+            "80°",
+            "120°"
+          ],
+          "answer": 1,
+          "explanation": "A ratio needs the parts counted before anything can be shared out: 1 + 3 + 5 = 9 parts, and 180° ÷ 9 = 20° per part. The largest angle is the largest share, 5 parts: 5 × 20 = 100°. Answering 20° gives one part, not the biggest angle.",
+          "difficulty": 0.643024122370407,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:angles-lines:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The three angles of a triangle are in the ratio 1 : 4 : 5. Work out the size of the largest angle.",
+          "choices": [
+            "72°",
+            "18°",
+            "108°",
+            "90°"
+          ],
+          "answer": 3,
+          "explanation": "A ratio needs the parts counted before anything can be shared out: 1 + 4 + 5 = 10 parts, and 180° ÷ 10 = 18° per part. The largest angle is the largest share, 5 parts: 5 × 18 = 90°. Answering 18° gives one part, not the biggest angle.",
+          "difficulty": 0.6555193615239113,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:angles-lines:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "The three angles of a triangle are in the ratio 1 : 2 : 6. Work out the size of the largest angle.",
+          "choices": [
+            "20°",
+            "120°",
+            "140°",
+            "60°"
+          ],
+          "answer": 1,
+          "explanation": "A ratio needs the parts counted before anything can be shared out: 1 + 2 + 6 = 9 parts, and 180° ÷ 9 = 20° per part. The largest angle is the largest share, 6 parts: 6 × 20 = 120°. Answering 20° gives one part, not the biggest angle.",
+          "difficulty": 0.6528725383337587,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "area-perimeter",
       "title": "Area & perimeter",
       "subject": "maths",
@@ -2416,6 +2572,222 @@
           "answer": 3,
           "explanation": "Three steps. Find the whole rectangle: 12 × 9 = 108 m². Take off the part that is missing: 108 − 12 = 96 m². Then price it: 96 × £12 = £1152. Costing the full 108 m² (£1296) carpets the corner that is not there, and £96 is the area, not the cost.",
           "difficulty": 0.6450532709620893,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "averages",
+      "title": "Averages & spread",
+      "subject": "maths",
+      "stage": 1,
+      "lesson": "The mean adds everything and divides — sensitive to outliers. The median is the middle value when sorted — robust to extremes. The mode is the most frequent — the only average for categories. Range measures spread crudely. The honest question is always: which average answers this question without misleading?",
+      "prereqs": [],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.829417483645957,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "outlier-mean",
+          "name": "Mean everywhere",
+          "pattern": "Reports the mean even with extreme outliers or categorical data."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:averages:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "The mean of 5 readings is 21. 4 of them are 22, 11, 15, 25. What is the missing reading?",
+          "choices": [
+            "73",
+            "32",
+            "105",
+            "21"
+          ],
+          "answer": 1,
+          "explanation": "The mean is the TOTAL shared out, so start by rebuilding the total: 5 × 21 = 105. The 4 readings we have add to 73, so the missing one is 105 − 73 = 32. Answering 21 gives the mean back, and 105 is the whole total rather than the gap in it.",
+          "difficulty": 0.472765422440134,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "The mean of 5 readings is 20. 4 of them are 15, 17, 18, 27. What is the missing reading?",
+          "choices": [
+            "77",
+            "20",
+            "23",
+            "100"
+          ],
+          "answer": 2,
+          "explanation": "The mean is the TOTAL shared out, so start by rebuilding the total: 5 × 20 = 100. The 4 readings we have add to 77, so the missing one is 100 − 77 = 23. Answering 20 gives the mean back, and 100 is the whole total rather than the gap in it.",
+          "difficulty": 0.50365810850868,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "The mean of 5 readings is 22. 4 of them are 26, 20, 23, 25. What is the missing reading?",
+          "choices": [
+            "110",
+            "94",
+            "16",
+            "22"
+          ],
+          "answer": 2,
+          "explanation": "The mean is the TOTAL shared out, so start by rebuilding the total: 5 × 22 = 110. The 4 readings we have add to 94, so the missing one is 110 − 94 = 16. Answering 22 gives the mean back, and 110 is the whole total rather than the gap in it.",
+          "difficulty": 0.4762272545997984,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "The mean of 6 readings is 18. 5 of them are 11, 16, 25, 29, 12. What is the missing reading?",
+          "choices": [
+            "18",
+            "93",
+            "108",
+            "15"
+          ],
+          "answer": 3,
+          "explanation": "The mean is the TOTAL shared out, so start by rebuilding the total: 6 × 18 = 108. The 5 readings we have add to 93, so the missing one is 108 − 93 = 15. Answering 18 gives the mean back, and 108 is the whole total rather than the gap in it.",
+          "difficulty": 0.4734334788098931,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "The mean of 5 readings is 25. 4 of them are 26, 24, 18, 22. What is the missing reading?",
+          "choices": [
+            "90",
+            "35",
+            "25",
+            "125"
+          ],
+          "answer": 1,
+          "explanation": "The mean is the TOTAL shared out, so start by rebuilding the total: 5 × 25 = 125. The 4 readings we have add to 90, so the missing one is 125 − 90 = 35. Answering 25 gives the mean back, and 125 is the whole total rather than the gap in it.",
+          "difficulty": 0.47544768322259184,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "What is the MEDIAN of 7, 9, 3, 10, 10?",
+          "choices": [
+            "3",
+            "7.8",
+            "10",
+            "9"
+          ],
+          "answer": 3,
+          "explanation": "The median is the middle value once the numbers are put in order, not the value in the middle of the list as it was written. In order they are 3, 7, 9, 10, 10, so with five values the third is the median: 9. The mean (7.8) is a different average, and the smallest or largest value is an end, not a middle.",
+          "difficulty": 0.4,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:averages:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Class A has 25 students with a mean test mark of 60. Class B has 26 students with a mean test mark of 45. Work out the mean mark of both classes together. Give your answer to 2 decimal places.",
+          "choices": [
+            "52.35 marks",
+            "2670 marks",
+            "52.5 marks",
+            "60 marks"
+          ],
+          "answer": 0,
+          "explanation": "A mean cannot be averaged without its group size. Convert both back to totals first: 25 × 60 = 1500 and 26 × 45 = 1170, so the two classes hold 2670 marks between 51 students. The combined mean is 2670 ÷ 51 = 52.35. Averaging the two means (52.5) is only right when the classes are the same size, and 2670 is the total the mean describes rather than the mean itself.",
+          "difficulty": 0.6463344306265936,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Class A has 10 students with a mean test mark of 74. Class B has 22 students with a mean test mark of 77. Work out the mean mark of both classes together. Give your answer to 2 decimal places.",
+          "choices": [
+            "76.06 marks",
+            "74 marks",
+            "75.5 marks",
+            "2434 marks"
+          ],
+          "answer": 0,
+          "explanation": "A mean cannot be averaged without its group size. Convert both back to totals first: 10 × 74 = 740 and 22 × 77 = 1694, so the two classes hold 2434 marks between 32 students. The combined mean is 2434 ÷ 32 = 76.06. Averaging the two means (75.5) is only right when the classes are the same size, and 2434 is the total the mean describes rather than the mean itself.",
+          "difficulty": 0.6478608076507226,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Class A has 26 students with a mean test mark of 45. Class B has 25 students with a mean test mark of 69. Work out the mean mark of both classes together. Give your answer to 2 decimal places.",
+          "choices": [
+            "45 marks",
+            "2895 marks",
+            "57 marks",
+            "56.76 marks"
+          ],
+          "answer": 3,
+          "explanation": "A mean cannot be averaged without its group size. Convert both back to totals first: 26 × 45 = 1170 and 25 × 69 = 1725, so the two classes hold 2895 marks between 51 students. The combined mean is 2895 ÷ 51 = 56.76. Averaging the two means (57) is only right when the classes are the same size, and 2895 is the total the mean describes rather than the mean itself.",
+          "difficulty": 0.6471825708402321,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Class A has 19 students with a mean test mark of 72. Class B has 24 students with a mean test mark of 51. Work out the mean mark of both classes together. Give your answer to 2 decimal places.",
+          "choices": [
+            "72 marks",
+            "2592 marks",
+            "61.5 marks",
+            "60.28 marks"
+          ],
+          "answer": 3,
+          "explanation": "A mean cannot be averaged without its group size. Convert both back to totals first: 19 × 72 = 1368 and 24 × 51 = 1224, so the two classes hold 2592 marks between 43 students. The combined mean is 2592 ÷ 43 = 60.28. Averaging the two means (61.5) is only right when the classes are the same size, and 2592 is the total the mean describes rather than the mean itself.",
+          "difficulty": 0.6386175276339054,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Class A has 23 students with a mean test mark of 51. Class B has 19 students with a mean test mark of 46. Work out the mean mark of both classes together. Give your answer to 2 decimal places.",
+          "choices": [
+            "48.5 marks",
+            "48.74 marks",
+            "51 marks",
+            "2047 marks"
+          ],
+          "answer": 1,
+          "explanation": "A mean cannot be averaged without its group size. Convert both back to totals first: 23 × 51 = 1173 and 19 × 46 = 874, so the two classes hold 2047 marks between 42 students. The combined mean is 2047 ÷ 42 = 48.74. Averaging the two means (48.5) is only right when the classes are the same size, and 2047 is the total the mean describes rather than the mean itself.",
+          "difficulty": 0.6511631965078414,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:averages:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Class A has 17 students with a mean test mark of 55. Class B has 24 students with a mean test mark of 77. Work out the mean mark of both classes together. Give your answer to 2 decimal places.",
+          "choices": [
+            "66 marks",
+            "67.88 marks",
+            "55 marks",
+            "2783 marks"
+          ],
+          "answer": 1,
+          "explanation": "A mean cannot be averaged without its group size. Convert both back to totals first: 17 × 55 = 935 and 24 × 77 = 1848, so the two classes hold 2783 marks between 41 students. The combined mean is 2783 ÷ 41 = 67.88. Averaging the two means (66) is only right when the classes are the same size, and 2783 is the total the mean describes rather than the mean itself.",
+          "difficulty": 0.6518318162392825,
           "numeric": false
         }
       ]
@@ -2634,6 +3006,202 @@
           "answer": 2,
           "explanation": "The midpoint is halfway between the two points, so each coordinate is the AVERAGE of the two: x is (10 + 16) ÷ 2 = 13, and y is (18 + 30) ÷ 2 = 24, giving (13, 24). Adding the coordinates instead of averaging gives (26, 48), which is twice the midpoint and lies beyond both markers rather than between them.",
           "difficulty": 0.7654918277077377,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "data-charts",
+      "title": "Data representation",
+      "subject": "maths",
+      "stage": 1,
+      "lesson": "Bar charts compare categories, line graphs show trends over time, pie charts show shares of a whole, scatter graphs reveal correlation between two variables. Every chart embeds choices — scales, truncation, grouping — that can inform or mislead. Reading a chart critically is a life skill as much as a maths one.",
+      "prereqs": [
+        "averages"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.8094286070019007,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:data-charts:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A chart records how many people visited a museum. Each tally mark stands for 4 people.\n· Monday: ||\n· Tuesday: ||||\n· Wednesday: |||||||\n· Thursday: |||||\nHow many more people visited on Wednesday than on Monday?",
+          "choices": [
+            "36",
+            "20",
+            "5",
+            "28"
+          ],
+          "answer": 1,
+          "explanation": "A tally mark is a GROUP, not one person, so the key has to be applied before anything is compared. Wednesday shows 7 marks, which is 7 × 4 = 28 people; Monday shows 2 marks, which is 2 × 4 = 8 people. The difference is 28 − 8 = 20. Reporting 5 is the gap in MARKS, which answers a question about tally marks rather than about people.",
+          "difficulty": 0.48168977382360023,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A chart records how many people visited a museum. Each tally mark stands for 10 people.\n· Monday: |||\n· Tuesday: |||\n· Wednesday: |||||\n· Thursday: |||\nHow many more people visited on Wednesday than on Monday?",
+          "choices": [
+            "20",
+            "50",
+            "80",
+            "2"
+          ],
+          "answer": 0,
+          "explanation": "A tally mark is a GROUP, not one person, so the key has to be applied before anything is compared. Wednesday shows 5 marks, which is 5 × 10 = 50 people; Monday shows 3 marks, which is 3 × 10 = 30 people. The difference is 50 − 30 = 20. Reporting 2 is the gap in MARKS, which answers a question about tally marks rather than about people.",
+          "difficulty": 0.47414536245865746,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A chart records how many people visited a museum. Each tally mark stands for 5 people.\n· Monday: ||||||\n· Tuesday: ||||\n· Wednesday: |||||||\n· Thursday: ||||||\nHow many more people visited on Wednesday than on Tuesday?",
+          "choices": [
+            "3",
+            "15",
+            "35",
+            "55"
+          ],
+          "answer": 1,
+          "explanation": "A tally mark is a GROUP, not one person, so the key has to be applied before anything is compared. Wednesday shows 7 marks, which is 7 × 5 = 35 people; Tuesday shows 4 marks, which is 4 × 5 = 20 people. The difference is 35 − 20 = 15. Reporting 3 is the gap in MARKS, which answers a question about tally marks rather than about people.",
+          "difficulty": 0.4721359508042223,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A chart records how many people visited a museum. Each tally mark stands for 5 people.\n· Monday: ||||||\n· Tuesday: |||\n· Wednesday: |||||||\n· Thursday: ||\nHow many more people visited on Wednesday than on Thursday?",
+          "choices": [
+            "25",
+            "35",
+            "45",
+            "5"
+          ],
+          "answer": 0,
+          "explanation": "A tally mark is a GROUP, not one person, so the key has to be applied before anything is compared. Wednesday shows 7 marks, which is 7 × 5 = 35 people; Thursday shows 2 marks, which is 2 × 5 = 10 people. The difference is 35 − 10 = 25. Reporting 5 is the gap in MARKS, which answers a question about tally marks rather than about people.",
+          "difficulty": 0.4708347617043182,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A chart records how many people visited a museum. Each tally mark stands for 5 people.\n· Monday: ||||||\n· Tuesday: |||\n· Wednesday: ||||\n· Thursday: |||\nHow many more people visited on Monday than on Tuesday?",
+          "choices": [
+            "15",
+            "3",
+            "45",
+            "30"
+          ],
+          "answer": 0,
+          "explanation": "A tally mark is a GROUP, not one person, so the key has to be applied before anything is compared. Monday shows 6 marks, which is 6 × 5 = 30 people; Tuesday shows 3 marks, which is 3 × 5 = 15 people. The difference is 30 − 15 = 15. Reporting 3 is the gap in MARKS, which answers a question about tally marks rather than about people.",
+          "difficulty": 0.4810803854721598,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A chart records how many people visited a museum. Each tally mark stands for 10 people.\n· Monday: |||\n· Tuesday: |||\n· Wednesday: ||||\n· Thursday: |||\nHow many more people visited on Wednesday than on Monday?",
+          "choices": [
+            "1",
+            "70",
+            "10",
+            "40"
+          ],
+          "answer": 2,
+          "explanation": "A tally mark is a GROUP, not one person, so the key has to be applied before anything is compared. Wednesday shows 4 marks, which is 4 × 10 = 40 people; Monday shows 3 marks, which is 3 × 10 = 30 people. The difference is 40 − 30 = 10. Reporting 1 is the gap in MARKS, which answers a question about tally marks rather than about people.",
+          "difficulty": 0.4773271014704369,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A survey of 800 people recorded their preferred way to travel:\nbike: 40%\nbus: 15%\ntrain: the rest\nHow many people chose the train?",
+          "choices": [
+            "120",
+            "360",
+            "45",
+            "320"
+          ],
+          "answer": 1,
+          "explanation": "The shares must add to 100, so the train share is 100 − 40 − 15 = 45%. A percentage is a share, not a count: 45% of 800 is 45/100 × 800 = 360 people. Answering 45 (or another group's count) is the slip this question exists to catch.",
+          "difficulty": 0.763167234826833,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A survey of 400 people recorded their preferred way to travel:\nbike: 40%\nbus: 20%\ntrain: the rest\nHow many people chose the train?",
+          "choices": [
+            "160",
+            "40",
+            "80",
+            "164"
+          ],
+          "answer": 0,
+          "explanation": "The shares must add to 100, so the train share is 100 − 40 − 20 = 40%. A percentage is a share, not a count: 40% of 400 is 40/100 × 400 = 160 people. Answering 40 (or another group's count) is the slip this question exists to catch.",
+          "difficulty": 0.7657733834860847,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A survey of 200 people recorded their preferred way to travel:\nbike: 40%\nbus: 20%\ntrain: the rest\nHow many people chose the train?",
+          "choices": [
+            "40",
+            "82",
+            "120",
+            "80"
+          ],
+          "answer": 3,
+          "explanation": "The shares must add to 100, so the train share is 100 − 40 − 20 = 40%. A percentage is a share, not a count: 40% of 200 is 40/100 × 200 = 80 people. Answering 40 (or another group's count) is the slip this question exists to catch.",
+          "difficulty": 0.782095737757627,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A survey of 200 people recorded their preferred way to travel:\nbike: 35%\nbus: 25%\ntrain: the rest\nHow many people chose the train?",
+          "choices": [
+            "80",
+            "50",
+            "70",
+            "40"
+          ],
+          "answer": 0,
+          "explanation": "The shares must add to 100, so the train share is 100 − 35 − 25 = 40%. A percentage is a share, not a count: 40% of 200 is 40/100 × 200 = 80 people. Answering 40 (or another group's count) is the slip this question exists to catch.",
+          "difficulty": 0.7862497363123111,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:data-charts:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A survey of 400 people recorded their preferred way to travel:\nbike: 30%\nbus: 15%\ntrain: the rest\nHow many people chose the train?",
+          "choices": [
+            "55",
+            "120",
+            "220",
+            "60"
+          ],
+          "answer": 2,
+          "explanation": "The shares must add to 100, so the train share is 100 − 30 − 15 = 55%. A percentage is a share, not a count: 55% of 400 is 55/100 × 400 = 220 people. Answering 55 (or another group's count) is the slip this question exists to catch.",
+          "difficulty": 0.778261730838567,
           "numeric": false
         }
       ]
@@ -4604,6 +5172,224 @@
           "answer": 2,
           "explanation": "An arc is that fraction of the full circumference: (90/360) × 2π × 6 = 9.42 cm. The first distractor is the sector's AREA (the same fraction of πr²) and the second is the whole circumference — forgetting the fraction. Using 90/180 double-counts the fraction, because 2πr already carries the full 360°.",
           "difficulty": 0.6483451673528179,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "inequalities",
+      "title": "Inequalities",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "x > 3 is every number bigger than 3, drawn as an open circle with an arrow. Solving works like equations, with one famous exception: multiplying or dividing by a negative flips the sign (−2x < 6 becomes x > −3). Compound forms like 3 ≤ x < 8 describe a range; inequalities in two variables describe regions of the plane.",
+      "prereqs": [
+        "linear-equations"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9199111998011358,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "ineq-flip",
+          "name": "Doesn't flip the inequality",
+          "pattern": "Divides −2x < 6 by −2 and writes x < −3."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:inequalities:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve 5x + 5 > 35. What is the smallest whole number that works?",
+          "choices": [
+            "7",
+            "6",
+            "8",
+            "5"
+          ],
+          "answer": 0,
+          "explanation": "Solve it the way an equation is solved, one operation at a time on both sides: subtracting 5 leaves 5x > 30, and dividing by 5 gives x > 6. The question asks for the smallest WHOLE number of all, and a strict inequality excludes 6 itself, so the answer is 7.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:inequalities:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve 4x + 8 > 20. What is the smallest whole number that works?",
+          "choices": [
+            "4",
+            "2",
+            "5",
+            "3"
+          ],
+          "answer": 0,
+          "explanation": "Solve it the way an equation is solved, one operation at a time on both sides: subtracting 8 leaves 4x > 12, and dividing by 4 gives x > 3. The question asks for the smallest WHOLE number of all, and a strict inequality excludes 3 itself, so the answer is 4.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:inequalities:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve 5x + 1 > 16. What is the smallest whole number that works?",
+          "choices": [
+            "5",
+            "2",
+            "4",
+            "3"
+          ],
+          "answer": 2,
+          "explanation": "Solve it the way an equation is solved, one operation at a time on both sides: subtracting 1 leaves 5x > 15, and dividing by 5 gives x > 3. The question asks for the smallest WHOLE number of all, and a strict inequality excludes 3 itself, so the answer is 4.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:inequalities:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve 6x + 4 > 22. What is the smallest whole number that works?",
+          "choices": [
+            "5",
+            "3",
+            "2",
+            "4"
+          ],
+          "answer": 3,
+          "explanation": "Solve it the way an equation is solved, one operation at a time on both sides: subtracting 4 leaves 6x > 18, and dividing by 6 gives x > 3. The question asks for the smallest WHOLE number of all, and a strict inequality excludes 3 itself, so the answer is 4.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:inequalities:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve 2x + 5 > 17. What is the smallest whole number that works?",
+          "choices": [
+            "6",
+            "7",
+            "5",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "Solve it the way an equation is solved, one operation at a time on both sides: subtracting 5 leaves 2x > 12, and dividing by 2 gives x > 6. The question asks for the smallest WHOLE number of all, and a strict inequality excludes 6 itself, so the answer is 7.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:inequalities:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve 5x + 3 > 28. What is the smallest whole number that works?",
+          "choices": [
+            "5",
+            "6",
+            "7",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "Solve it the way an equation is solved, one operation at a time on both sides: subtracting 3 leaves 5x > 25, and dividing by 5 gives x > 5. The question asks for the smallest WHOLE number of all, and a strict inequality excludes 5 itself, so the answer is 6.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:inequalities:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Find the largest integer value of x for which 4x − 6 < 1x + 5.",
+          "choices": [
+            "3",
+            "2",
+            "3.5",
+            "4"
+          ],
+          "answer": 0,
+          "explanation": "Collect the x-terms on one side first: subtracting 1x from both sides gives 3x − 6 < 5, and adding 6 gives 3x < 11 = 11. Dividing by 3: x < 11/3. Since 11/3 lies strictly between 3 and 4, x can be at most 3 — and 4 does NOT satisfy the inequality, because the sign is < and not ≤. That slip is the whole trap: dividing by 3 when the answer should stay a whole number gives 4, which is one too big.",
+          "difficulty": 0.6640156484604813,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:inequalities:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Find the largest integer value of x for which 10x − 20 < 5x + 7.",
+          "choices": [
+            "5",
+            "4",
+            "6",
+            "5.5"
+          ],
+          "answer": 0,
+          "explanation": "Collect the x-terms on one side first: subtracting 5x from both sides gives 5x − 20 < 7, and adding 20 gives 5x < 27 = 27. Dividing by 5: x < 27/5. Since 27/5 lies strictly between 5 and 6, x can be at most 5 — and 6 does NOT satisfy the inequality, because the sign is < and not ≤. That slip is the whole trap: dividing by 5 when the answer should stay a whole number gives 6, which is one too big.",
+          "difficulty": 0.6845749939163216,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:inequalities:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the inequality -19 ≤ 5x − 9 < 11.\n\nHow many integer values of x satisfy it?",
+          "choices": [
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "Every part moves together. Subtract -9: -10 ≤ 5x < 20. Divide each part by 5: -2 ≤ x < 4. The integers from -2 up to but NOT INCLUDING 4 are -2, -1, 0, 1, 2, … — that is 6 values. Counting 4 as well (7 values) reads the second inequality as “≤”, and 4 does not satisfy it.",
+          "difficulty": 0.6653568354994059,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:inequalities:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the inequality -9 ≤ 3x − 3 < 6.\n\nHow many integer values of x satisfy it?",
+          "choices": [
+            "5",
+            "4",
+            "3",
+            "6"
+          ],
+          "answer": 0,
+          "explanation": "Every part moves together. Subtract -3: -6 ≤ 3x < 9. Divide each part by 3: -2 ≤ x < 3. The integers from -2 up to but NOT INCLUDING 3 are -2, -1, 0, 1, 2 — that is 5 values. Counting 3 as well (6 values) reads the second inequality as “≤”, and 3 does not satisfy it.",
+          "difficulty": 0.6622028637467884,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:inequalities:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve −2x < -10. What is the smallest whole number that works?",
+          "choices": [
+            "4",
+            "-5",
+            "5",
+            "6"
+          ],
+          "answer": 3,
+          "explanation": "Dividing both sides by a negative number REVERSES the inequality: dividing −2x < -10 by −2 gives x > 5. The smallest whole number strictly greater than 5 is 6, and 5 itself fails because it makes the two sides equal. Forgetting the reversal is the mistake the question is built to catch, and it produces 4.",
+          "difficulty": 0.6,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:inequalities:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the inequality -17 ≤ 3x − 5 < -8.\n\nHow many integer values of x satisfy it?",
+          "choices": [
+            "3",
+            "4",
+            "-1",
+            "2"
+          ],
+          "answer": 0,
+          "explanation": "Every part moves together. Subtract -5: -12 ≤ 3x < -3. Divide each part by 3: -4 ≤ x < -1. The integers from -4 up to but NOT INCLUDING -1 are -4, -3, -2 — that is 3 values. Counting -1 as well (4 values) reads the second inequality as “≤”, and -1 does not satisfy it.",
+          "difficulty": 0.6743349979445339,
           "numeric": false
         }
       ]

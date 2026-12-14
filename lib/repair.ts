@@ -143,6 +143,78 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "alt-corr@angles-lines": {
+    misconceptionId: "alt-corr",
+    conceptId: "angles-lines",
+    reveals:
+      "Alternate and corresponding angles were mixed up. Both pairs come from parallel lines, and both are equal. The shapes tell them apart: alternate angles sit in a Z, and corresponding angles sit in an F.",
+    contrasts: [
+      {
+        works: "Two parallel lines are cut by a line. The 68° angle and the angle in the same corner at the next crossing are both 68°.",
+        worksNote:
+          "Correct, and these are corresponding angles. They sit in the same position at each crossing, so the values match.",
+        fails: "The 68° angle and the matching Z corner at the next crossing add to 180°.",
+        failsNote:
+          "The Z pair are alternate angles, and alternate angles are equal. Only angles on one straight line add to 180°.",
+        difference:
+          "Which pair was used: an F shape for corresponding angles, or a Z shape for alternate angles. Both pairs are equal.",
+        move:
+          "Name the shape first. An F means corresponding and equal. A Z means alternate and equal. Angles that add to 180° lie on one straight line.",
+      },
+    ],
+    check:
+      "Draw two parallel lines cut by a third. Mark one corresponding pair and one alternate pair. Name each pair before you read a value.",
+    review: "unreviewed",
+  },
+
+  "outlier-mean@averages": {
+    misconceptionId: "outlier-mean",
+    conceptId: "averages",
+    reveals:
+      "The mean was used for every set of data. The mean moves with every value, so one extreme reading drags it away. The median counts position only, so an extreme reading barely moves it.",
+    contrasts: [
+      {
+        works: "Incomes of £14,000, £15,000, £16,000 and £155,000 have a median of £15,500.",
+        worksNote:
+          "Correct. The middle two values average to £15,500, which is close to what three of the four people earn.",
+        fails: "The same four incomes have a mean of £50,000, so £50,000 is the typical income.",
+        failsNote:
+          "One reading of £155,000 pulls the mean far above three of the four people. A typical value should sit among the data.",
+        difference:
+          "Whether one extreme value is allowed to move the answer. The mean lets it, and the median does not.",
+        move:
+          "Look at the data before choosing. With a lopsided set, report the median and say why. Use the mean when every value should count.",
+      },
+    ],
+    check:
+      "Take five numbers with one outlier. Work out the mean and the median, then say which one you would report and why.",
+    review: "unreviewed",
+  },
+
+  "ineq-flip@inequalities": {
+    misconceptionId: "ineq-flip",
+    conceptId: "inequalities",
+    reveals:
+      "Dividing by a negative number reverses which side is larger. The symbol has to reverse with it. Keeping the symbol gives the set of values that fail.",
+    contrasts: [
+      {
+        works: "−2x < 6 becomes x > −3, and x = 0 satisfies it: −2 × 0 = 0, and 0 < 6.",
+        worksNote:
+          "Correct, and the test proves the direction. 0 is greater than −3, and it makes the inequality true.",
+        fails: "−2x < 6 becomes x < −3, so x = 0 is an answer.",
+        failsNote:
+          "0 is not less than −3. Test x = −4: −2 × (−4) = 8, and 8 < 6 is false. The unreversed symbol keeps the values that fail.",
+        difference:
+          "Whether the symbol was reversed when both sides were divided by a negative number.",
+        move:
+          "Divide, then flip the symbol as soon as the divisor is negative. Test one value to check the arrow points the right way.",
+      },
+    ],
+    check:
+      "Solve three inequalities that need a negative division. Test one value in each answer before you move on.",
+    review: "unreviewed",
+  },
+
   "inv-prop@proportion": {
     misconceptionId: "inv-prop",
     conceptId: "proportion",

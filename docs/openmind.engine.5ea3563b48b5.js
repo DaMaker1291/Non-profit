@@ -12566,6 +12566,9 @@ const es = {
     // `mcp.*` sigue mostrando solo el nombre del error (lib/content-i18n#mcCoaching).
     "mcp.neg-slip": "Dos ideas lo arreglan para siempre: (1) restar un negativo es sumar — quitar una deuda te hace más rico: 5 − (−3) = 8. (2) Dos negativos multiplicados dan positivo porque «el opuesto del opuesto» es la dirección original. Practica diciendo la regla en voz alta antes de cada paso.",
     "mcp.order-ops": "La multiplicación y la división se agrupan con más fuerza que la suma y la resta — siempre. 3 + 4 × 2 = 3 + 8 = 11. Primero los paréntesis, luego los índices, después × y ÷ de izquierda a derecha, y por último + y −. Si te ves trabajando de izquierda a derecha, párate y pregunta qué se agrupa con más fuerza.",
+    "mcp.alt-corr": "Dos parejas de ángulos se confunden: las alternas y las correspondientes. Las dos son iguales cuando las rectas son paralelas. La forma las distingue: las alternas forman una Z y las correspondientes forman una F. Di la forma antes de escribir el valor.",
+    "mcp.outlier-mean": "La media se mueve con todos los valores, así que un dato extremo la arrastra. La mediana solo cuenta posiciones, así que un dato extremo casi no la mueve. Con ingresos de £14.000, £15.000, £16.000 y £155.000 la mediana es £15.500 y la media £50.000. Si los datos están torcidos, informa de la mediana y di por qué.",
+    "mcp.ineq-flip": "Al dividir o multiplicar por un número negativo, el signo de la desigualdad se invierte. −2x < 6 pasa a x > −3. Comprueba siempre con un valor: x = 0 da 0 < 6, que es cierto, y 0 > −3 también. Si la comprobación falla, el signo no se invirtió.",
     "mcp.like-terms": "Solo se combinan los términos con la MISMA parte literal: 3x + 2x = 5x. x e y son especies distintas — 3 manzanas más 2 plátanos son 3 manzanas y 2 plátanos, no 5 manzanoplátanos. Y x por x es x², nunca 2x. Primero ordena los términos en familias y después agrupa dentro de cada familia.",
     "mcp.axis-swap": "Un par de coordenadas es una instrucción, así que el orden tiene significado: el primer número es siempre cuánto a lo ANCHO (x) y el segundo cuánto hacia ARRIBA (y). (3, 5) es 3 a la derecha y 5 arriba; (5, 3) es otro punto distinto del plano. Empieza siempre desde el origen por el eje horizontal y luego sube.",
     "mcp.neg-exp": "Un índice negativo significa «pasar a fracción»: a⁻² = 1/a². El signo del índice nunca cambia el signo del valor — 2⁻³ = 1/8, positivo. Índice negativo = recíproco; no significa nada más.",
@@ -14235,6 +14238,9 @@ const fr = {
     // `mcp.*` n'affiche que le nom de l'erreur (lib/content-i18n#mcCoaching).
     "mcp.neg-slip": "Deux idées règlent cela définitivement : (1) soustraire un négatif revient à ajouter — retirer une dette t'enrichit : 5 − (−3) = 8. (2) Deux négatifs multipliés donnent un positif car « l'opposé de l'opposé » ramène au sens d'origine. Entraîne-toi à dire la règle à voix haute avant chaque étape.",
     "mcp.order-ops": "La multiplication et la division lient plus fort que l'addition et la soustraction — toujours. 3 + 4 × 2 = 3 + 8 = 11. D'abord les parenthèses, puis les puissances, ensuite × et ÷ de gauche à droite, enfin + et −. Si tu te surprends à calculer de gauche à droite, arrête-toi et demande ce qui lie le plus fort.",
+    "mcp.alt-corr": "Deux paires d'angles se confondent : les alternes et les correspondants. Les deux sont égaux quand les droites sont parallèles. La forme les sépare : les alternes dessinent un Z, les correspondants un F. Nomme la forme avant d'écrire la valeur.",
+    "mcp.outlier-mean": "La moyenne bouge avec toutes les valeurs, donc une valeur extrême la tire. La médiane ne compte que les positions, donc une valeur extrême la déplace à peine. Avec des revenus de £14 000, £15 000, £16 000 et £155 000 la médiane est £15 500 et la moyenne £50 000. Si les données sont dissymétriques, donne la médiane et explique pourquoi.",
+    "mcp.ineq-flip": "Quand on divise ou multiplie par un nombre négatif, le signe de l'inégalité s'inverse. −2x < 6 devient x > −3. Vérifie toujours avec une valeur : x = 0 donne 0 < 6, qui est vrai, et 0 > −3 aussi. Si la vérification échoue, le signe n'a pas été inversé.",
     "mcp.like-terms": "Seuls les termes ayant la MÊME partie littérale s'additionnent : 3x + 2x = 5x. x et y sont des espèces différentes — 3 pommes plus 2 bananes font 3 pommes et 2 bananes, pas 5 pommesbananes. Et x fois x donne x², jamais 2x. Trie d'abord les termes par familles, puis regroupe à l'intérieur de chaque famille.",
     "mcp.axis-swap": "Un couple de coordonnées est une consigne : l'ordre porte le sens. Le premier nombre est toujours l'écart HORIZONTAL (x), le second l'écart VERTICAL (y). (3, 5) se lit 3 vers la droite puis 5 vers le haut ; (5, 3) est un autre point du plan. Pars toujours de l'origine le long de l'axe horizontal, puis monte.",
     "mcp.neg-exp": "Un exposant négatif signifie « passe en fraction » : a⁻² = 1/a². Le signe de l'exposant ne change jamais le signe de la valeur — 2⁻³ = 1/8, positif. Exposant négatif = inverse ; cela ne veut jamais dire autre chose.",
@@ -15904,6 +15910,9 @@ const pt = {
     // `mcp.*` mostra apenas o nome do erro (lib/content-i18n#mcCoaching).
     "mcp.neg-slip": "Duas ideias resolvem isto de vez: (1) subtrair um negativo é somar — tirar uma dívida deixa-te mais rico: 5 − (−3) = 8. (2) Dois negativos multiplicados dão positivo porque «o oposto do oposto» é a direção original. Treina dizendo a regra em voz alta antes de cada passo.",
     "mcp.order-ops": "A multiplicação e a divisão ligam mais forte do que a soma e a subtração — sempre. 3 + 4 × 2 = 3 + 8 = 11. Primeiro os parênteses, depois os índices, depois × e ÷ da esquerda para a direita, e por fim + e −. Se te apanhares a calcular da esquerda para a direita, para e pergunta o que liga mais forte.",
+    "mcp.alt-corr": "Confundem-se dois pares de ângulos: os alternos e os correspondentes. Os dois são iguais quando as retas são paralelas. A forma distingue-os: os alternos desenham um Z e os correspondentes um F. Diz a forma antes de escrever o valor.",
+    "mcp.outlier-mean": "A média mexe com todos os valores, por isso um valor extremo arrasta-a. A mediana só conta posições, por isso um valor extremo quase não a move. Com rendimentos de £14.000, £15.000, £16.000 e £155.000 a mediana é £15.500 e a média £50.000. Se os dados forem enviesados, apresenta a mediana e explica por quê.",
+    "mcp.ineq-flip": "Ao dividir ou multiplicar por um número negativo, o sinal da desigualdade inverte-se. −2x < 6 passa a x > −3. Confirma sempre com um valor: x = 0 dá 0 < 6, que é verdade, e 0 > −3 também. Se a confirmação falhar, o sinal não foi invertido.",
     "mcp.like-terms": "Só se combinam os termos com a MESMA parte literal: 3x + 2x = 5x. x e y são espécies diferentes — 3 maçãs mais 2 bananas são 3 maçãs e 2 bananas, não 5 maçãbananas. E x vezes x é x², nunca 2x. Ordena primeiro os termos por famílias e só depois junta dentro de cada família.",
     "mcp.axis-swap": "Um par de coordenadas é uma instrução, por isso a ordem carrega o significado: o primeiro número é sempre o quanto na HORIZONTAL (x) e o segundo o quanto para CIMA (y). (3, 5) é 3 para a direita e 5 para cima; (5, 3) é outro ponto. Parte sempre da origem pelo eixo horizontal e só depois sobe.",
     "mcp.neg-exp": "Um índice negativo significa «passa para fração»: a⁻² = 1/a². O sinal do índice nunca muda o sinal do valor — 2⁻³ = 1/8, positivo. Índice negativo = inverso; nunca quer dizer outra coisa.",
@@ -25765,6 +25774,9 @@ const de = {
     // `mcp.*` zeigt nur den Namen des Fehlers (lib/content-i18n#mcCoaching).
     "mcp.neg-slip": "Zwei Einsichten lösen das dauerhaft: (1) Einen negativen Wert zu subtrahieren heißt addieren — eine Schuld loszuwerden macht dich reicher: 5 − (−3) = 8. (2) Zwei negative Faktoren ergeben ein Positives, weil „das Gegenteil vom Gegenteil“ die ursprüngliche Richtung ist. Sprich die Regel vor jedem Schritt laut aus.",
     "mcp.order-ops": "Malnehmen und Teilen binden stärker als Addieren und Subtrahieren — immer. 3 + 4 × 2 = 3 + 8 = 11. Zuerst Klammern, dann Potenzen, danach × und ÷ von links nach rechts, zuletzt + und −. Wenn du von links nach rechts rechnest, halte an und frage, was am stärksten bindet.",
+    "mcp.alt-corr": "Zwei Winkelpaare werden verwechselt: Wechselwinkel und Stufenwinkel. Beide sind gleich, wenn die Geraden parallel sind. Die Form unterscheidet sie: Wechselwinkel bilden ein Z, Stufenwinkel ein F. Nenne die Form, bevor du den Wert schreibst.",
+    "mcp.outlier-mean": "Der Mittelwert bewegt sich mit allen Werten, ein Extremwert zieht ihn mit. Der Median zählt nur Positionen, ein Extremwert verschiebt ihn kaum. Bei Einkommen von £14.000, £15.000, £16.000 und £155.000 ist der Median £15.500 und der Mittelwert £50.000. Bei schiefen Daten nenne den Median und sage warum.",
+    "mcp.ineq-flip": "Beim Teilen oder Malnehmen mit einer negativen Zahl dreht sich das Ungleichheitszeichen um. −2x < 6 wird zu x > −3. Prüfe immer mit einem Wert: x = 0 ergibt 0 < 6, das stimmt, und 0 > −3 auch. Schlägt die Prüfung fehl, wurde das Zeichen nicht gedreht.",
     "mcp.like-terms": "Nur Terme mit DERSELBEN Variablen lassen sich zusammenfassen: 3x + 2x = 5x. x und y sind verschiedene Arten — 3 Äpfel plus 2 Bananen sind 3 Äpfel und 2 Bananen, nicht 5 Äpfelbananen. Und x mal x ist x², nie 2x. Sortiere die Terme erst in Familien und fasse dann innerhalb jeder Familie zusammen.",
     "mcp.axis-swap": "Ein Koordinatenpaar ist eine Anweisung, deshalb trägt die Reihenfolge die Bedeutung: die erste Zahl ist immer der Weg nach RECHTS (x), die zweite der Weg nach OBEN (y). (3, 5) heißt 3 nach rechts, dann 5 nach oben; (5, 3) ist ein anderer Punkt. Zeichne immer vom Ursprung waagerecht und dann senkrecht.",
     "mcp.neg-exp": "Ein negativer Exponent bedeutet „in einen Bruch umdrehen“: a⁻² = 1/a². Das Vorzeichen des Exponenten ändert nie das Vorzeichen des Werts — 2⁻³ = 1/8, positiv. Negativer Exponent = Kehrwert; mehr bedeutet es nie.",
@@ -42202,6 +42214,176 @@ const MATHS_GAPS_PLANS = {
         usedFor: "Fencing, flooring, paint and turf are sold by these two measures. Volume adds a third dimension to the same idea. Compound shapes are split into rectangles and triangles, then added.",
         review: "unreviewed",
         provenance: "authored",
+    },
+    "angles-lines": {
+        conceptId: "angles-lines",
+        objective: "Find a missing angle on a straight line, at a point and between parallel lines.",
+        intuition: "A door swings open. The corner of the room does not move. The open angle and the angle left over add to 90°. Straight lines and points work the same way. Angles fit together like pieces of a pie.",
+        idea: [
+            "Angles on a straight line add to 180°. A straight line is two right angles laid end to end. So a 120° angle leaves 60° beside it. Add the two and the total is 180°.",
+            "Angles around a point add to 360°. A full turn is four right angles. Angles of 100°, 120° and 140° fill it exactly. Change one and the rest must still reach 360°.",
+            "Angles in a triangle add to 180°. This is the straight-line fact folded up. The three corners of any triangle fit along a line. So two known angles give the third.",
+            "Vertically opposite angles are equal. Two straight lines cross and make four angles. The angles across from each other match. The angles next to each other add to 180°.",
+            "Parallel lines make matching angles. A line cutting across two parallel lines makes a Z shape. The inside corners of the Z are equal. These are called alternate angles.",
+            "Write the reason beside the answer. Name the rule you used: straight line, around a point, triangle or alternate. A bare number is a guess in an exam.",
+        ],
+        traps: [
+            {
+                move: "Angles on a straight line add to 360°.",
+                why: "A full turn is 360°. A straight line is half a turn, so angles on it add to 180°. If your answer is bigger than 180°, you used the full-turn rule.",
+            },
+            {
+                move: "The angles in a triangle add to 360°.",
+                why: "The three corners of a triangle fit on a straight line, so they add to 180°. A total of 360° would use the full circle instead.",
+            },
+            {
+                move: "Alternate angles add to 180°.",
+                why: "Alternate angles are the ones inside the Z. They are equal, not supplementary. The pair that adds to 180° inside parallel lines is the co-interior pair.",
+            },
+        ],
+        usedFor: "Builders set corners, surveyors read bearings and designers turn shapes. Parallel-line angles prove a quadrilateral is a parallelogram. Trigonometry begins with a right angle of 90°.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: {
+                kind: "axes",
+                xMin: 0, xMax: 5, yMin: 0, yMax: 5,
+                lines: [
+                    { from: [0, 2], to: [5, 2], label: "parallel" },
+                    { from: [0, 4], to: [5, 4] },
+                    { from: [0.5, 0.5], to: [4.5, 4.5], label: "transversal" },
+                ],
+                points: [{ at: [2, 2], label: "45°" }, { at: [4, 4], label: "45°" }],
+            },
+            caption: "A line cuts two parallel lines. The two marked angles sit in the same corner at each crossing, so both are 45°. Equal corners like this are the evidence that the lines stay parallel.",
+        },
+    },
+    averages: {
+        conceptId: "averages",
+        objective: "Find the mean, median, mode and range, and pick the average a question needs.",
+        intuition: "Five friends count their stickers: 3, 5, 5, 8, 14. The mean shares all the stickers out equally. The median is the middle number once they line up. The mode is the number seen most often. The range says how spread out they are.",
+        idea: [
+            "The mean shares the total equally. Add the values, then divide by how many there are. For 3, 5, 5, 8 and 14 the total is 35. Divide by five to get a mean of 7.",
+            "The median is the middle value. Put the numbers in order first. With five values the third is the middle, which is 5. With an even count, average the two middle values.",
+            "The mode is the value that appears most often. In 3, 5, 5, 8 and 14 the mode is 5. A set can have no mode, or several. The mode can be a word, such as a colour.",
+            "The range measures spread. Subtract the smallest value from the largest. Here 14 − 3 = 11. The range is one number, not a pair of numbers.",
+            "The mean is pulled by an outlier. Change 14 to 100 and the mean rises to 24.2. The median stays at 5. House prices are reported as a median for this reason.",
+            "Choose the average the question needs. Use the median for skewed data and the mode for categories. Use the mean when every value should count, and say which you used.",
+        ],
+        traps: [
+            {
+                move: "The mean of 3, 5, 5, 8, 14 is 7.5.",
+                why: "The total is 35 and there are five values, so the mean is 7. Divide by the number of values, not by the range or the largest value.",
+            },
+            {
+                move: "The median of 3, 5, 14, 5, 8 is 14.",
+                why: "The median needs the values sorted first. In order they are 3, 5, 5, 8, 14, so the middle value is 5. Sorting is part of the method.",
+            },
+            {
+                move: "The range is the smallest and largest values.",
+                why: "The range is one number: the gap between them. For 3 and 14 the range is 11. Two numbers written side by side are not a range.",
+            },
+        ],
+        usedFor: "Averages describe test scores, rainfall, prices and sports results. Income and house prices use the median. The mean and the range together describe a whole data set.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: {
+                kind: "distribution",
+                bins: [
+                    { label: "4", count: 1 }, { label: "5", count: 2 },
+                    { label: "6", count: 3 }, { label: "7", count: 1 },
+                ],
+                markers: [
+                    { at: 1.85, label: "mean 5.6", tone: "muted" },
+                    { at: 2, label: "median 6", tone: "accent" },
+                ],
+                xLabel: "value", yLabel: "frequency",
+            },
+            caption: "Seven values drawn as bars. The median 6 is the middle value. The mean 5.6 sits to its left, because the single 4 pulls the balance point down.",
+        },
+    },
+    "data-charts": {
+        conceptId: "data-charts",
+        objective: "Read a bar chart, a pictogram and a line graph, and say what a chart hides.",
+        intuition: "A bar chart of favourite sports shows football tallest. A pictogram uses small pictures instead of bars. A line graph joins points to show change over time. Each one answers a question faster than a table, and each one can mislead.",
+        idea: [
+            "Read the axes before the bars. One axis names the groups and the other gives the count. Check the scale: does one square mean 1, 2 or 10? A wrong scale changes every answer.",
+            "A bar chart compares groups. The bars do not touch, because the groups are separate. The tallest bar is the most common choice. Read its value from the axis, not from the picture.",
+            "A pictogram uses symbols and a key. The key says what one symbol is worth. Half a symbol means half that value. Count the symbols, then multiply by the key.",
+            "A line graph shows change over time. The points sit on a continuous scale and the line joins them. A steep part means fast change. A flat part means no change.",
+            "A broken axis makes small gaps look big. If the vertical axis starts at 90, a two-unit gap looks huge. Read the starting value before you compare two bars.",
+            "Say what the chart does not show. A bar chart gives totals, not reasons. A line between two points may hide a fall in between. A good answer names the limit.",
+        ],
+        traps: [
+            {
+                move: "The tallest bar is the biggest value, whatever the axis says.",
+                why: "The bar height is drawn to the axis scale. When the axis starts at 90, a small gap looks tall. Read the number on the axis, not the picture.",
+            },
+            {
+                move: "Half a symbol in a pictogram means half a group.",
+                why: "The key fixes what one symbol is worth. Half a symbol is half that value: with a key of 4 it is 2. Multiply by the key, then add the symbols.",
+            },
+            {
+                move: "A line graph proves the value changed smoothly between the points.",
+                why: "The line is a drawing choice; the data exist only at the points. Between them the value may have jumped. More readings would be needed to show that.",
+            },
+        ],
+        usedFor: "Charts report attendance, sales, temperature and survey results. Newspapers use them to argue a point, so the scale matters. Statistics and spreadsheets build on these shapes.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: {
+                kind: "distribution",
+                bins: [
+                    { label: "0–4", count: 2 }, { label: "5–9", count: 5 },
+                    { label: "10–14", count: 9 }, { label: "15–19", count: 4 },
+                    { label: "20–24", count: 1 },
+                ],
+                xLabel: "value", yLabel: "frequency",
+            },
+            caption: "A bar chart of a set of values. The tallest bar is the 10–14 group, with 9 values. The short bars at both ends are the few readings outside that group.",
+        },
+    },
+    inequalities: {
+        conceptId: "inequalities",
+        objective: "Solve an inequality and show its answer on a number line.",
+        intuition: "A lift holds at most 8 people. Write that as p ≤ 8. The answer is not one number; it is every number up to 8. An inequality describes a range, and its symbol says which end counts.",
+        idea: [
+            "An inequality compares two sides with <, >, ≤ or ≥. The open end of the symbol faces the larger side. So 5 < 9 and 9 > 5 say the same thing.",
+            "Solve an inequality the way you solve an equation. Add or subtract the same amount on both sides. Multiply or divide by the same positive number. The answer is still a range.",
+            "Multiplying or dividing by a negative number flips the symbol. From −2x < 6, divide by −2 to get x > −3. Test a value to check the direction of the arrow.",
+            "Draw the answer on a number line. An open circle means the end value is not included. A filled circle means it is included. The arrow shows the side that works.",
+            "Write the variable first. x ≥ 4 is easy to read, and 4 ≤ x says the same. Keep the same order in every line of working so a reader can follow.",
+            "Check by substituting a value. Put x = 5 into x ≥ 4 and it works. Put x = 3 in and it fails. That test catches a flipped symbol before the exam does.",
+        ],
+        traps: [
+            {
+                move: "Divide by −2 and keep the symbol the same.",
+                why: "Dividing by a negative number reverses the order. −2x < 6 becomes x > −3. Substitute a value to confirm which side works.",
+            },
+            {
+                move: "x ≥ 4 means only the number 4.",
+                why: "The symbol means 4 and every number above it. A single value is an equation's answer. A range is the inequality's answer.",
+            },
+            {
+                move: "A filled circle means the end value is excluded.",
+                why: "It is the other way round. A filled circle includes the end value and an open circle excludes it. The symbols ≤ and ≥ go with a filled circle.",
+            },
+        ],
+        usedFor: "Budgets, speed limits, tolerances and run times are all ranges. Every condition in a program is an inequality. A graph of two variables uses inequalities to shade a region.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: {
+                kind: "axes",
+                xMin: 0, xMax: 6, yMin: 0, yMax: 1,
+                points: [{ at: [2, 0.5], label: "2", open: true }],
+                lines: [{ from: [2, 0.5], to: [6, 0.5], arrow: true, label: "x > 2" }],
+                xLabel: "x",
+            },
+            caption: "The arrow marks every value greater than 2. The open circle at 2 shows that 2 itself is not in the set. A filled circle would include it.",
+        },
     },
 };
 const BASE_LESSON_PLANS = {
@@ -66164,6 +66346,57 @@ exports.REPAIRS = {
             },
         ],
         check: "Draw three rectangles on squared paper, find both the area and the perimeter of each, and say out loud which one is squares and which is a distance.",
+        review: "unreviewed",
+    },
+    "alt-corr@angles-lines": {
+        misconceptionId: "alt-corr",
+        conceptId: "angles-lines",
+        reveals: "Alternate and corresponding angles were mixed up. Both pairs come from parallel lines, and both are equal. The shapes tell them apart: alternate angles sit in a Z, and corresponding angles sit in an F.",
+        contrasts: [
+            {
+                works: "Two parallel lines are cut by a line. The 68° angle and the angle in the same corner at the next crossing are both 68°.",
+                worksNote: "Correct, and these are corresponding angles. They sit in the same position at each crossing, so the values match.",
+                fails: "The 68° angle and the matching Z corner at the next crossing add to 180°.",
+                failsNote: "The Z pair are alternate angles, and alternate angles are equal. Only angles on one straight line add to 180°.",
+                difference: "Which pair was used: an F shape for corresponding angles, or a Z shape for alternate angles. Both pairs are equal.",
+                move: "Name the shape first. An F means corresponding and equal. A Z means alternate and equal. Angles that add to 180° lie on one straight line.",
+            },
+        ],
+        check: "Draw two parallel lines cut by a third. Mark one corresponding pair and one alternate pair. Name each pair before you read a value.",
+        review: "unreviewed",
+    },
+    "outlier-mean@averages": {
+        misconceptionId: "outlier-mean",
+        conceptId: "averages",
+        reveals: "The mean was used for every set of data. The mean moves with every value, so one extreme reading drags it away. The median counts position only, so an extreme reading barely moves it.",
+        contrasts: [
+            {
+                works: "Incomes of £14,000, £15,000, £16,000 and £155,000 have a median of £15,500.",
+                worksNote: "Correct. The middle two values average to £15,500, which is close to what three of the four people earn.",
+                fails: "The same four incomes have a mean of £50,000, so £50,000 is the typical income.",
+                failsNote: "One reading of £155,000 pulls the mean far above three of the four people. A typical value should sit among the data.",
+                difference: "Whether one extreme value is allowed to move the answer. The mean lets it, and the median does not.",
+                move: "Look at the data before choosing. With a lopsided set, report the median and say why. Use the mean when every value should count.",
+            },
+        ],
+        check: "Take five numbers with one outlier. Work out the mean and the median, then say which one you would report and why.",
+        review: "unreviewed",
+    },
+    "ineq-flip@inequalities": {
+        misconceptionId: "ineq-flip",
+        conceptId: "inequalities",
+        reveals: "Dividing by a negative number reverses which side is larger. The symbol has to reverse with it. Keeping the symbol gives the set of values that fail.",
+        contrasts: [
+            {
+                works: "−2x < 6 becomes x > −3, and x = 0 satisfies it: −2 × 0 = 0, and 0 < 6.",
+                worksNote: "Correct, and the test proves the direction. 0 is greater than −3, and it makes the inequality true.",
+                fails: "−2x < 6 becomes x < −3, so x = 0 is an answer.",
+                failsNote: "0 is not less than −3. Test x = −4: −2 × (−4) = 8, and 8 < 6 is false. The unreversed symbol keeps the values that fail.",
+                difference: "Whether the symbol was reversed when both sides were divided by a negative number.",
+                move: "Divide, then flip the symbol as soon as the divisor is negative. Test one value to check the arrow points the right way.",
+            },
+        ],
+        check: "Solve three inequalities that need a negative division. Test one value in each answer before you move on.",
         review: "unreviewed",
     },
     "inv-prop@proportion": {

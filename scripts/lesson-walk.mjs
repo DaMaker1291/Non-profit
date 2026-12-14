@@ -98,6 +98,10 @@ const FIGURED = [
   ["proportion", "scatter"],
   ["pythagoras", "right-triangle"],
   ["area-perimeter", "rectangle"],
+  ["angles-lines", "axes"],
+  ["averages", "distribution"],
+  ["data-charts", "distribution"],
+  ["inequalities", "axes"],
   ["factors-primes", "rectangle"],
   ["fraction-ops", "number-line"],
   ["percentages", "number-line"],
@@ -176,9 +180,9 @@ const FLOW_FIGURED = [
  *  a failure rather than a different picture that happens to paint. */
 const MORE_FIGURED = [
   ["order-ops", "flow"], ["standard-form", "flow"], ["inequalities", "axes"],
-  ["trig-identity", "axes"], ["circle-theorems", "circle"], ["angles-lines", "axes"],
+  ["trig-identity", "axes"], ["circle-theorems", "circle"],
   ["volume", "axes"], ["transformations", "axes"], ["vectors", "axes"],
-  ["averages", "distribution"], ["data-charts", "distribution"], ["binomial", "rectangle"],
+  ["binomial", "rectangle"],
   ["trig-rule", "axes"], ["mixture-problems", "flow"], ["calculus-int", "axes"],
   ["proof", "flow"], ["matrices-intro", "rectangle"], ["financial-maths", "flow"],
   ["bounds", "axes"], ["loci-constructions", "circle"],

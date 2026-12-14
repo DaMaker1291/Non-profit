@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-14T01:56:49.652Z",
+  "generatedAt": "2026-12-14T02:52:27.755Z",
   "seedsPerConcept": 40,
-  "pilotConcepts": 31,
+  "pilotConcepts": 35,
   "conceptsWithNoTaggedDraw": [
+    "data-charts",
     "ratio",
     "bearings",
     "circle-area-arc",
@@ -162,11 +163,41 @@
       "repaired": true
     },
     {
+      "conceptId": "angles-lines",
+      "title": "Angles & polygons",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 21,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "area-perimeter",
       "title": "Area & perimeter",
       "subject": "maths",
       "draws": 40,
       "tagged": 9,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
+      "conceptId": "averages",
+      "title": "Averages & spread",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 25,
       "numeric": 20,
       "multipleChoice": 20,
       "choiceTagged": 0,
@@ -190,6 +221,21 @@
       "withoutRepair": 0,
       "missingAnswerInExplanation": 0,
       "repaired": true
+    },
+    {
+      "conceptId": "data-charts",
+      "title": "Data representation",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 0,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": false
     },
     {
       "conceptId": "factors-primes",
@@ -340,6 +386,21 @@
       "withoutRepair": 0,
       "missingAnswerInExplanation": 0,
       "repaired": false
+    },
+    {
+      "conceptId": "inequalities",
+      "title": "Inequalities",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 30,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
     },
     {
       "conceptId": "number-bases",

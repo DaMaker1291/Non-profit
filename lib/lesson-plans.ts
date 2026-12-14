@@ -2199,6 +2199,192 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
     review: "unreviewed",
     provenance: "authored",
   },
+
+  "angles-lines": {
+    conceptId: "angles-lines",
+    objective: "Find a missing angle on a straight line, at a point and between parallel lines.",
+    intuition:
+      "A door swings open. The corner of the room does not move. The open angle and the angle left over add to 90°. Straight lines and points work the same way. Angles fit together like pieces of a pie.",
+    idea: [
+      "Angles on a straight line add to 180°. A straight line is two right angles laid end to end. So a 120° angle leaves 60° beside it. Add the two and the total is 180°.",
+      "Angles around a point add to 360°. A full turn is four right angles. Angles of 100°, 120° and 140° fill it exactly. Change one and the rest must still reach 360°.",
+      "Angles in a triangle add to 180°. This is the straight-line fact folded up. The three corners of any triangle fit along a line. So two known angles give the third.",
+      "Vertically opposite angles are equal. Two straight lines cross and make four angles. The angles across from each other match. The angles next to each other add to 180°.",
+      "Parallel lines make matching angles. A line cutting across two parallel lines makes a Z shape. The inside corners of the Z are equal. These are called alternate angles.",
+      "Write the reason beside the answer. Name the rule you used: straight line, around a point, triangle or alternate. A bare number is a guess in an exam.",
+    ],
+    traps: [
+      {
+        move: "Angles on a straight line add to 360°.",
+        why: "A full turn is 360°. A straight line is half a turn, so angles on it add to 180°. If your answer is bigger than 180°, you used the full-turn rule.",
+      },
+      {
+        move: "The angles in a triangle add to 360°.",
+        why: "The three corners of a triangle fit on a straight line, so they add to 180°. A total of 360° would use the full circle instead.",
+      },
+      {
+        move: "Alternate angles add to 180°.",
+        why: "Alternate angles are the ones inside the Z. They are equal, not supplementary. The pair that adds to 180° inside parallel lines is the co-interior pair.",
+      },
+    ],
+    usedFor:
+      "Builders set corners, surveyors read bearings and designers turn shapes. Parallel-line angles prove a quadrilateral is a parallelogram. Trigonometry begins with a right angle of 90°.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0, xMax: 5, yMin: 0, yMax: 5,
+        lines: [
+          { from: [0, 2], to: [5, 2], label: "parallel" },
+          { from: [0, 4], to: [5, 4] },
+          { from: [0.5, 0.5], to: [4.5, 4.5], label: "transversal" },
+        ],
+        points: [{ at: [2, 2], label: "45°" }, { at: [4, 4], label: "45°" }],
+      },
+      caption:
+        "A line cuts two parallel lines. The two marked angles sit in the same corner at each crossing, so both are 45°. Equal corners like this are the evidence that the lines stay parallel.",
+    },
+  },
+
+  averages: {
+    conceptId: "averages",
+    objective: "Find the mean, median, mode and range, and pick the average a question needs.",
+    intuition:
+      "Five friends count their stickers: 3, 5, 5, 8, 14. The mean shares all the stickers out equally. The median is the middle number once they line up. The mode is the number seen most often. The range says how spread out they are.",
+    idea: [
+      "The mean shares the total equally. Add the values, then divide by how many there are. For 3, 5, 5, 8 and 14 the total is 35. Divide by five to get a mean of 7.",
+      "The median is the middle value. Put the numbers in order first. With five values the third is the middle, which is 5. With an even count, average the two middle values.",
+      "The mode is the value that appears most often. In 3, 5, 5, 8 and 14 the mode is 5. A set can have no mode, or several. The mode can be a word, such as a colour.",
+      "The range measures spread. Subtract the smallest value from the largest. Here 14 − 3 = 11. The range is one number, not a pair of numbers.",
+      "The mean is pulled by an outlier. Change 14 to 100 and the mean rises to 24.2. The median stays at 5. House prices are reported as a median for this reason.",
+      "Choose the average the question needs. Use the median for skewed data and the mode for categories. Use the mean when every value should count, and say which you used.",
+    ],
+    traps: [
+      {
+        move: "The mean of 3, 5, 5, 8, 14 is 7.5.",
+        why: "The total is 35 and there are five values, so the mean is 7. Divide by the number of values, not by the range or the largest value.",
+      },
+      {
+        move: "The median of 3, 5, 14, 5, 8 is 14.",
+        why: "The median needs the values sorted first. In order they are 3, 5, 5, 8, 14, so the middle value is 5. Sorting is part of the method.",
+      },
+      {
+        move: "The range is the smallest and largest values.",
+        why: "The range is one number: the gap between them. For 3 and 14 the range is 11. Two numbers written side by side are not a range.",
+      },
+    ],
+    usedFor:
+      "Averages describe test scores, rainfall, prices and sports results. Income and house prices use the median. The mean and the range together describe a whole data set.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "distribution",
+        bins: [
+          { label: "4", count: 1 }, { label: "5", count: 2 },
+          { label: "6", count: 3 }, { label: "7", count: 1 },
+        ],
+        markers: [
+          { at: 1.85, label: "mean 5.6", tone: "muted" },
+          { at: 2, label: "median 6", tone: "accent" },
+        ],
+        xLabel: "value", yLabel: "frequency",
+      },
+      caption:
+        "Seven values drawn as bars. The median 6 is the middle value. The mean 5.6 sits to its left, because the single 4 pulls the balance point down.",
+    },
+  },
+
+  "data-charts": {
+    conceptId: "data-charts",
+    objective: "Read a bar chart, a pictogram and a line graph, and say what a chart hides.",
+    intuition:
+      "A bar chart of favourite sports shows football tallest. A pictogram uses small pictures instead of bars. A line graph joins points to show change over time. Each one answers a question faster than a table, and each one can mislead.",
+    idea: [
+      "Read the axes before the bars. One axis names the groups and the other gives the count. Check the scale: does one square mean 1, 2 or 10? A wrong scale changes every answer.",
+      "A bar chart compares groups. The bars do not touch, because the groups are separate. The tallest bar is the most common choice. Read its value from the axis, not from the picture.",
+      "A pictogram uses symbols and a key. The key says what one symbol is worth. Half a symbol means half that value. Count the symbols, then multiply by the key.",
+      "A line graph shows change over time. The points sit on a continuous scale and the line joins them. A steep part means fast change. A flat part means no change.",
+      "A broken axis makes small gaps look big. If the vertical axis starts at 90, a two-unit gap looks huge. Read the starting value before you compare two bars.",
+      "Say what the chart does not show. A bar chart gives totals, not reasons. A line between two points may hide a fall in between. A good answer names the limit.",
+    ],
+    traps: [
+      {
+        move: "The tallest bar is the biggest value, whatever the axis says.",
+        why: "The bar height is drawn to the axis scale. When the axis starts at 90, a small gap looks tall. Read the number on the axis, not the picture.",
+      },
+      {
+        move: "Half a symbol in a pictogram means half a group.",
+        why: "The key fixes what one symbol is worth. Half a symbol is half that value: with a key of 4 it is 2. Multiply by the key, then add the symbols.",
+      },
+      {
+        move: "A line graph proves the value changed smoothly between the points.",
+        why: "The line is a drawing choice; the data exist only at the points. Between them the value may have jumped. More readings would be needed to show that.",
+      },
+    ],
+    usedFor:
+      "Charts report attendance, sales, temperature and survey results. Newspapers use them to argue a point, so the scale matters. Statistics and spreadsheets build on these shapes.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "distribution",
+        bins: [
+          { label: "0–4", count: 2 }, { label: "5–9", count: 5 },
+          { label: "10–14", count: 9 }, { label: "15–19", count: 4 },
+          { label: "20–24", count: 1 },
+        ],
+        xLabel: "value", yLabel: "frequency",
+      },
+      caption:
+        "A bar chart of a set of values. The tallest bar is the 10–14 group, with 9 values. The short bars at both ends are the few readings outside that group.",
+    },
+  },
+
+  inequalities: {
+    conceptId: "inequalities",
+    objective: "Solve an inequality and show its answer on a number line.",
+    intuition:
+      "A lift holds at most 8 people. Write that as p ≤ 8. The answer is not one number; it is every number up to 8. An inequality describes a range, and its symbol says which end counts.",
+    idea: [
+      "An inequality compares two sides with <, >, ≤ or ≥. The open end of the symbol faces the larger side. So 5 < 9 and 9 > 5 say the same thing.",
+      "Solve an inequality the way you solve an equation. Add or subtract the same amount on both sides. Multiply or divide by the same positive number. The answer is still a range.",
+      "Multiplying or dividing by a negative number flips the symbol. From −2x < 6, divide by −2 to get x > −3. Test a value to check the direction of the arrow.",
+      "Draw the answer on a number line. An open circle means the end value is not included. A filled circle means it is included. The arrow shows the side that works.",
+      "Write the variable first. x ≥ 4 is easy to read, and 4 ≤ x says the same. Keep the same order in every line of working so a reader can follow.",
+      "Check by substituting a value. Put x = 5 into x ≥ 4 and it works. Put x = 3 in and it fails. That test catches a flipped symbol before the exam does.",
+    ],
+    traps: [
+      {
+        move: "Divide by −2 and keep the symbol the same.",
+        why: "Dividing by a negative number reverses the order. −2x < 6 becomes x > −3. Substitute a value to confirm which side works.",
+      },
+      {
+        move: "x ≥ 4 means only the number 4.",
+        why: "The symbol means 4 and every number above it. A single value is an equation's answer. A range is the inequality's answer.",
+      },
+      {
+        move: "A filled circle means the end value is excluded.",
+        why: "It is the other way round. A filled circle includes the end value and an open circle excludes it. The symbols ≤ and ≥ go with a filled circle.",
+      },
+    ],
+    usedFor:
+      "Budgets, speed limits, tolerances and run times are all ranges. Every condition in a program is an inequality. A graph of two variables uses inequalities to shade a region.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0, xMax: 6, yMin: 0, yMax: 1,
+        points: [{ at: [2, 0.5], label: "2", open: true }],
+        lines: [{ from: [2, 0.5], to: [6, 0.5], arrow: true, label: "x > 2" }],
+        xLabel: "x",
+      },
+      caption:
+        "The arrow marks every value greater than 2. The open circle at 2 shows that 2 itself is not in the set. A filled circle would include it.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

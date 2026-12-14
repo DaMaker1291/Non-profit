@@ -79,42 +79,42 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A lift has a maximum load of 400 kilograms. If each crate weighs 25 kilograms and the porter weighs 80 kilograms, the number of crates c must satisfy 25c + 80 ≤ 400. Solving gives c ≤ 12.8, so the practical answer is at most 12 crates: 13 would exceed the limit, and a fraction of a crate is not a possible load. The algebra produces a range, and the situation decides which values in that range make sense.",
+      "A lift can carry at most 400 kilograms. Each crate weighs 25 kilograms. The porter weighs 80 kilograms. So 25c + 80 ≤ 400, where c is the number of crates. Solve it: c ≤ 12.8. Only whole crates count, so the most is 12. Thirteen crates would be too heavy. The algebra gives a range. The situation says which values make sense.",
     why:
-      "Equations ask for one value; inequalities ask for a set of values that satisfy a condition. That difference matters whenever a quantity is bounded by a budget, a speed limit, a temperature range or a maximum load. The mathematics is almost the same as solving an equation, with one genuine exception: multiplying or dividing by a negative reverses the order. Learners who memorise the exception without seeing why often apply it in the wrong place, while learners who understand the reflection can check any solution by substituting a value on each side.",
+      "An equation asks for one value. An inequality asks for a set of values. That matters when a budget, a speed limit or a load sets a bound. The working is nearly the same as an equation. One step is different: dividing by a negative reverses the order. A learner who only remembers the rule often applies it in the wrong place. A learner who sees the reflection can test any answer with one value.",
   },
 
   explanation: [
     {
       heading: "The solution is a range, not a single number",
       paragraphs: [
-        "An inequality compares two expressions rather than asserting that they are equal. The statement x > 3 is true for every number greater than 3, so its solution is an infinite set. On a number line it is an open circle at 3 with an arrow pointing right: the circle excludes 3 and the arrow shows the direction of the values that work. For x ≥ 3 the circle is filled because 3 is included. The boundary and the direction are two separate pieces of information, and both must be shown.",
-        "Solving uses the same inverse operations as an equation. For 4x − 3 ≤ 17, add 3 to both sides to get 4x ≤ 20, then divide by 4 to get x ≤ 5. Adding or subtracting the same quantity shifts both expressions equally, so their order is unchanged. Multiplying or dividing by a positive number scales both expressions by the same positive factor, which also preserves the order. These operations are safe for the same reason they are safe in an equation.",
-        "The answer should be checked by substitution, not by rereading the working. For x ≤ 5, choose 5 and a number on the other side, such as 6. The original gives 17 at x = 5, which satisfies ≤ 17, and 21 at x = 6, which does not. One value inside and one outside the boundary tests both the boundary and the direction. A solution that passes only the boundary check may still have its arrow pointing the wrong way.",
+        "An inequality compares two expressions instead of saying they are equal. x > 3 is true for every number above 3. So the solution is a whole set of numbers. On a number line, draw an open circle at 3. The circle says 3 is not included. An arrow to the right shows which values work. For x ≥ 3, fill the circle, because 3 is included. The boundary and the direction are two separate facts. Show both.",
+        "Solve an inequality with the same steps as an equation. Take 4x − 3 ≤ 17. Add 3 to both sides: 4x ≤ 20. Divide by 4: x ≤ 5. Adding or subtracting the same amount moves both sides equally. The order does not change. Multiplying or dividing by a positive number scales both sides by the same factor. That keeps the order too. These steps are safe for the same reason they are safe in an equation.",
+        "Check the answer by substituting values. Do not just reread your working. For x ≤ 5, try 5 and 6. At x = 5 the left side is 17, which is ≤ 17. At x = 6 it is 21, which is not. One value inside and one outside tests the boundary and the arrow. An answer that only passes the boundary test may point the wrong way.",
       ],
     },
     {
       heading: "Multiplying by a negative reflects the number line",
       paragraphs: [
-        "The order of two numbers reverses when both are multiplied by a negative. On the number line, 2 is to the right of 1, but −2 is to the left of −1. The same reflection happens to every point, so the whole line is turned around. This is why −3x > 9 becomes x < −3 rather than x > −3: dividing by −3 reverses the comparison, just as multiplying by −1 reflects the positions.",
-        "The rule applies to multiplication and division by a negative, not to addition or subtraction. Adding −5 to both sides does not reverse the inequality, because addition slides the line without flipping it. For −3x + 2 > 11, first subtract 2 to get −3x > 9, then divide by −3 and reverse: x < −3. The first step preserves order and the second reverses it. Doing both operations correctly is what makes the final direction trustworthy.",
-        "A substitution check is especially valuable here because a sign error is easy to make and hard to see. Test x = −4, which should satisfy x < −3: the original gives 12 + 2 = 14, and 14 > 11 is true. Test x = 0, which should fail: the original gives 2, and 2 > 11 is false. If the direction had been left as x > −3, the test at −4 would fail immediately.",
+        "The order of two numbers flips when you multiply both by a negative. On a number line, 2 sits right of 1. But −2 sits left of −1. Every point reflects across zero, so the whole line turns around. That is why −3x > 9 becomes x < −3. Dividing by −3 reverses the order. Multiplying by −1 does the same thing.",
+        "The rule covers multiplication and division by a negative. It does not cover addition or subtraction. Adding −5 to both sides slides the line. It does not flip it. Take −3x + 2 > 11. Subtract 2 to get −3x > 9. Divide by −3 and reverse: x < −3. The first step keeps the order. The second step flips it. Both steps must be right for the arrow to be right.",
+        "A sign error is easy to make and hard to see. So test values on both sides. Try x = −4, which should work for x < −3. The left side is 12 + 2 = 14, and 14 > 11 is true. Try x = 0, which should fail. The left side is 2, and 2 > 11 is false. A wrong answer of x > −3 fails the test at −4 at once.",
       ],
     },
     {
       heading: "A compound inequality is one interval with two boundaries",
       paragraphs: [
-        "A statement such as −2 ≤ 2x + 4 < 10 says that the middle expression is at least −2 and strictly less than 10. It is one range, not two separate problems. The operations are applied to all three parts at once: subtract 4 to get −6 ≤ 2x < 6, then divide by 2 to get −3 ≤ x < 3. The lower boundary is included and the upper boundary is not, which is why the integer list stops at 2 rather than 3.",
-        "The two boundaries can have different inclusion rules, and that difference is part of the answer. A filled circle at −3 and an open circle at 3 describe the same set as the symbols. If the original had been −2 < 2x + 4 ≤ 10, the endpoints would reverse their inclusion: −3 would be excluded and 3 included. Reading the symbols carefully is therefore not pedantry; it changes which values are in the solution.",
-        "When the variable is in the middle, every operation must be applied to all three parts. If the coefficient of x is negative, dividing all three parts by it reverses both comparisons: −6 ≤ −2x < 4 becomes 3 ≥ x > −2, usually rewritten as −2 < x ≤ 3. The range is the same, but every boundary and direction has been turned around.",
+        "Take −2 ≤ 2x + 4 < 10. This says the middle part is at least −2 and less than 10. It is one range, not two problems. Apply each step to all three parts. Subtract 4: −6 ≤ 2x < 6. Divide by 2: −3 ≤ x < 3. The lower end is included and the upper end is not. So the integers stop at 2, not 3.",
+        "The two ends can follow different rules. That difference is part of the answer. Fill the circle at −3 and leave it open at 3. That matches the symbols. Suppose the question said −2 < 2x + 4 ≤ 10. Then −3 would be out and 3 would be in. Read the symbols with care. They change which values count.",
+        "When the variable sits in the middle, change all three parts. If you divide by a negative, both signs reverse. So −6 ≤ −2x < 4 becomes 3 ≥ x > −2. Write that as −2 < x ≤ 3. The range is the same. Every boundary and every arrow has turned around.",
       ],
     },
     {
-      heading: "The context decides which values are admissible",
+      heading: "The situation decides which values make sense",
       paragraphs: [
-        "The solution set of an inequality is a mathematical range, but a real problem may allow only some of its values. A number of tickets must be whole, a length must be positive, and a time cannot be negative. The lift example gives c ≤ 12.8, but c must be an integer, so the greatest possible number of crates is 12. The inequality has found the boundary; the context says how to read it.",
-        "A useful answer states the inequality, solves it, and then translates the result back into words. Writing c ≤ 12.8 alone leaves the reader to decide whether 12.8 crates is possible. Writing “at most 12 crates” answers the question that was asked. The final sentence should name the quantity and the direction of the bound, not merely repeat the algebra.",
-        "Boundary cases deserve special attention. If the limit is exactly reached, the answer may be included or excluded depending on the wording. “No more than 400 kg” includes 400, while “less than 400 kg” does not. The symbol should match the wording before solving begins, because a correct calculation from the wrong inequality is still the wrong answer to the problem.",
+        "An inequality gives a mathematical range. A real problem may allow only some of it. Tickets must be whole. A length must be positive. A time cannot be negative. The lift gives c ≤ 12.8. Crates are whole, so the most is 12. The algebra finds the boundary. The situation says how to read it.",
+        "A good answer does three jobs. It writes the inequality. It solves it. It says what the answer means. 'c ≤ 12.8' alone leaves the reader to decide about 0.8 of a crate. 'At most 12 crates' answers the question. End by naming the quantity and the direction of the bound.",
+        "Watch the boundary itself. Reaching the limit exactly may count or not. 'No more than 400 kg' includes 400. 'Less than 400 kg' does not. Match the symbol to the words before you solve. A correct calculation from the wrong inequality is still a wrong answer.",
       ],
     },
   ],
@@ -124,37 +124,37 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "A solution set is drawn with a circle at the boundary and an arrow in the direction of the values that satisfy it. A filled circle includes the boundary; an open circle excludes it.",
+        "A solution set is drawn as a circle at the boundary and an arrow. The arrow points to the values that work. A filled circle includes the boundary. An open circle excludes it.",
       notation: "x ≤ 5: filled circle at 5, arrow left   ·   x > 3: open circle at 3, arrow right",
       caption:
-        "The boundary and the direction are separate claims. A filled circle with the arrow pointing the wrong way would describe a different set, so both must be read from the symbols.",
+        "The circle and the arrow are two separate claims. A filled circle with the arrow pointing the wrong way describes a different set. Read both from the symbols.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Addition and subtraction preserve order; multiplication or division by a negative reverses it. The reversal is a reflection of the number line.",
+        "Adding or subtracting keeps the order. Multiplying or dividing by a negative reverses it. The reversal is a reflection of the number line.",
       notation: "−3x + 2 > 11   →   −3x > 9   →   x < −3",
       caption:
-        "Subtracting 2 preserves the direction. Dividing by −3 flips it, because every point on the line is reflected to the opposite side of zero.",
+        "Subtracting 2 keeps the direction. Dividing by −3 flips it, because every point crosses to the other side of zero.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A compound inequality applies the same operation to all three parts. Its answer is one interval with a lower and an upper boundary.",
+        "A compound inequality changes all three parts with each step. Its answer is one interval with two ends.",
       notation: "−2 ≤ 2x + 4 < 10   →   −6 ≤ 2x < 6   →   −3 ≤ x < 3",
       caption:
-        "The integer solutions are −3, −2, −1, 0, 1 and 2. The value 3 is excluded because the upper comparison is strict, and −3 is included because the lower comparison includes equality.",
+        "The integers are −3, −2, −1, 0, 1 and 2. Three is left out because the upper sign is strict. −3 is included because the lower sign allows equality.",
     },
     {
       id: "r4",
       kind: "maths.proof",
       body:
-        "The sign-flip rule follows from order. If one number is less than another, multiplying both by a negative reflects them across zero.",
+        "The flip rule follows from order. Multiplying two numbers by a negative reflects them across zero.",
       notation: "1 < 2   ·   multiply by −1   ·   −1 > −2",
       caption:
-        "The smaller number becomes the larger after reflection. The same reflection applies to every pair of values, which is why the inequality sign reverses when both sides are multiplied or divided by a negative.",
+        "The smaller number becomes the larger after the reflection. Every pair of values reflects the same way. That is why the sign reverses when you multiply or divide by a negative.",
     },
   ],
 
@@ -166,22 +166,22 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
         {
           move: "Add 3 to both sides: 4x ≤ 20.",
           why:
-            "Adding the same quantity to both sides shifts both expressions equally, so the order is unchanged.",
+            "Adding the same amount to both sides moves them equally. The order does not change.",
         },
         {
           move: "Divide both sides by 4: x ≤ 5.",
           why:
-            "Dividing by a positive number scales both sides by the same positive factor and preserves the direction.",
+            "Dividing by a positive number keeps the direction. Both sides shrink by the same factor.",
         },
         {
           move: "Draw a filled circle at 5 with an arrow pointing left.",
           why:
-            "The filled circle shows that 5 satisfies ≤, and the leftward arrow shows that every smaller value also satisfies it.",
+            "The filled circle says 5 works. The arrow shows that smaller values work too.",
         },
         {
-          move: "Check 5 and 6: 4 × 5 − 3 = 17 satisfies the inequality, while 4 × 6 − 3 = 21 does not.",
+          move: "Check 5 and 6. 4 × 5 − 3 = 17 works. 4 × 6 − 3 = 21 does not.",
           why:
-            "One value inside and one outside the boundary tests both the boundary and the direction.",
+            "One value inside and one outside tests the boundary and the arrow.",
         },
       ],
       answer: "x ≤ 5",
@@ -193,17 +193,17 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
         {
           move: "Subtract 2 from both sides: −3x > 9.",
           why:
-            "Subtraction is addition of a negative and does not reverse the order, so the inequality sign stays as it is.",
+            "Subtraction is adding a negative. It does not reverse the order, so the sign stays.",
         },
         {
-          move: "Divide both sides by −3 and reverse the inequality: x < −3.",
+          move: "Divide both sides by −3 and reverse the sign: x < −3.",
           why:
-            "Dividing by a negative reflects every point on the number line, so the direction of the comparison must reverse as well.",
+            "Dividing by a negative reflects every point. So the comparison must reverse too.",
         },
         {
-          move: "Check x = −4: the original gives 12 + 2 = 14, and 14 > 11 is true. Check x = 0: the original gives 2, and 2 > 11 is false. The boundary is x = −3, and the true side is below it.",
+          move: "Check x = −4: 12 + 2 = 14. And 14 > 11 is true. Check x = 0: 2 > 11 is false. The boundary is x = −3, and the true side is below it.",
           why:
-            "A value on each side of the boundary confirms both the direction and the position of the solution.",
+            "A value on each side of the boundary confirms the direction and the position.",
         },
       ],
       answer: "x < −3",
@@ -211,27 +211,27 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
     {
       id: "w3",
       prompt:
-        "A school trip costs £5 per learner for entry plus a £40 coach charge. The total budget is £160. Write an inequality for the number of learners n, solve it, and state the greatest possible number of learners.",
+        "A school trip costs £5 per learner for entry. The coach costs £40. The total budget is £160. Write an inequality for the number of learners n. Solve it. State the greatest possible number of learners.",
       steps: [
         {
           move: "Write the total cost as 5n + 40 and require it to be at most 160: 5n + 40 ≤ 160.",
           why:
-            "The entry cost changes with the number of learners, while the coach charge is fixed; the budget sets an upper bound on the total.",
+            "The entry cost grows with the learners. The coach charge is fixed. The budget sets the upper bound.",
         },
         {
           move: "Subtract 40 from both sides: 5n ≤ 120.",
           why:
-            "Removing the fixed charge leaves the part of the budget available for learner tickets, and subtraction preserves the inequality.",
+            "This takes off the fixed charge. What is left pays for learner tickets. Subtraction keeps the sign.",
         },
         {
           move: "Divide by 5: n ≤ 24.",
           why:
-            "Dividing by a positive number keeps the direction and gives the maximum number of learner tickets the remaining budget can buy.",
+            "Dividing by a positive number keeps the direction. The answer is the most learner tickets.",
         },
         {
           move: "The greatest whole number of learners is 24, with total cost 5 × 24 + 40 = 160.",
           why:
-            "The context requires a whole number of learners, and checking the boundary shows that the budget is exactly exhausted rather than exceeded.",
+            "Learners come in whole numbers. A check at the boundary shows the budget is used exactly.",
         },
       ],
       answer: "5n + 40 ≤ 160, so n ≤ 24; at most 24 learners.",
@@ -241,11 +241,11 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "The inequality sign only reverses when the variable is negative.",
+      belief: "The sign reverses only when the variable is negative.",
       whyItFails:
-        "The sign reverses when both sides are multiplied or divided by a negative number, regardless of whether the variable is negative. Dividing 4x ≤ 20 by positive 4 keeps the direction. Dividing −4x ≤ 20 by negative 4 reverses it to x ≥ −5. The trigger is the operation, not the appearance of a minus sign in the answer.",
+        "The sign reverses when you multiply or divide by a negative number. It does not matter whether the variable is negative. Dividing 4x ≤ 20 by positive 4 keeps the direction. Dividing −4x ≤ 20 by −4 reverses it to x ≥ −5. Look at the number you divide by. Not at the answer.",
       correction:
-        "Look at the number being divided or multiplied. If it is negative, reverse the sign; if it is positive, leave it alone. Addition and subtraction never reverse it.",
+        "Look at the number you multiply or divide by. A negative reverses the sign. A positive leaves it. Addition and subtraction never reverse it.",
       contrast: {
         wrong: "−4x ≤ 20 becomes x ≤ −5 because the answer is negative",
         right: "−4x ≤ 20 becomes x ≥ −5 because both sides are divided by −4",
@@ -253,11 +253,11 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "The circle on a number line is always open because the statement is an inequality.",
+      belief: "The circle is always open, because the statement is an inequality.",
       whyItFails:
-        "The circle records whether the boundary itself is in the solution set, not whether the statement is an inequality. For x ≤ 5 the boundary 5 satisfies the inequality, so the circle is filled. For x < 5 the boundary does not satisfy it, so the circle is open. Making every circle open would exclude values that the symbol includes.",
+        "The circle shows whether the boundary itself counts. It does not show that the statement is an inequality. For x ≤ 5, the boundary 5 satisfies the inequality, so the circle is filled. For x < 5 it does not, so the circle is open. An open circle would drop 5 when 5 belongs.",
       correction:
-        "Match the circle to the symbol: fill it for ≤ or ≥, leave it open for < or >. Then check the boundary value in the original inequality.",
+        "Match the circle to the symbol. Fill it for ≤ or ≥. Leave it open for < or >. Then test the boundary value in the original.",
       contrast: {
         wrong: "x ≤ 5 is drawn with an open circle at 5",
         right: "x ≤ 5 is drawn with a filled circle at 5 and an arrow to the left",
@@ -265,11 +265,11 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "A compound inequality can be solved by working on the middle expression alone.",
+      belief: "A compound inequality can be solved by changing the middle only.",
       whyItFails:
-        "The comparisons connect the middle expression to both outer quantities. Applying an operation only to the middle changes it without changing the two sides in the same way, so the inequalities no longer describe the same range. Subtracting 4 from 2x alone in −2 ≤ 2x + 4 < 10 would compare the wrong quantities.",
+        "The two comparisons tie the middle part to both outer parts. Changing only the middle breaks that link. The inequalities then describe a different range. Subtracting 4 from 2x alone in −2 ≤ 2x + 4 < 10 compares the wrong things.",
       correction:
-        "Apply every operation to all three parts. If dividing by a negative, reverse both comparison signs, because both comparisons have been reflected.",
+        "Apply every step to all three parts. If you divide by a negative, reverse both signs. Both comparisons have been reflected.",
       contrast: {
         wrong: "−2 ≤ 2x + 4 < 10 is solved by subtracting 4 only from 2x",
         right: "−2 ≤ 2x + 4 < 10 becomes −6 ≤ 2x < 6, then −3 ≤ x < 3",
@@ -281,37 +281,37 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
     {
       id: "p1",
       prompt: "Solve 7x + 2 < 30.",
-      hint: "Subtract 2 from both sides, then divide by the positive coefficient 7. The direction should not change.",
+      hint: "Subtract 2 from both sides. Then divide by the positive 7. The direction should not change.",
       answer: "x < 4",
       feedback: {
         correct:
-          "Subtracting 2 gives 7x < 28, and dividing by 7 gives x < 4. The boundary 4 is excluded because the sign is strict.",
+          "Subtract 2: 7x < 28. Divide by 7: x < 4. The boundary 4 is open because the sign is strict.",
         incorrect:
-          "The operations give 7x < 28 and then x < 4. Dividing by positive 7 does not reverse the sign, and the boundary is open because the inequality is < rather than ≤.",
+          "The steps give 7x < 28, then x < 4. Dividing by positive 7 does not reverse the sign. The circle at 4 is open because the sign is <, not ≤.",
       },
     },
     {
       id: "p2",
       prompt: "Solve −2x ≥ 10.",
-      hint: "Divide both sides by −2. Decide what happens to the direction before writing the answer.",
+      hint: "Divide both sides by −2. Decide the direction before you write the answer.",
       answer: "x ≤ −5",
       feedback: {
         correct:
-          "Dividing by a negative reverses the order, so −2x ≥ 10 becomes x ≤ −5. Check x = −6: −2 × −6 = 12, and 12 ≥ 10 is true.",
+          "Dividing by a negative reverses the order. So −2x ≥ 10 becomes x ≤ −5. Check x = −6. −2 × −6 = 12, and 12 ≥ 10 is true.",
         incorrect:
-          "The division by −2 reverses the sign. The answer is x ≤ −5, not x ≥ −5; the check at x = −6 satisfies the original, while x = 0 does not.",
+          "Dividing by −2 reverses the sign. The answer is x ≤ −5, not x ≥ −5. The check at x = −6 works. The check at x = 0 fails.",
       },
     },
     {
       id: "p3",
       prompt: "Solve 1 < 3x − 5 ≤ 13. List the integer solutions.",
-      hint: "Add 5 to all three parts, then divide all three by 3. Keep track of which boundaries are included.",
+      hint: "Add 5 to all three parts. Then divide all three by 3. Note which ends are included.",
       answer: "2 < x ≤ 6, so the integer solutions are 3, 4, 5 and 6.",
       feedback: {
         correct:
-          "Adding 5 gives 6 < 3x ≤ 18, and dividing by 3 gives 2 < x ≤ 6. The lower boundary is excluded and the upper boundary is included.",
+          "Adding 5 gives 6 < 3x ≤ 18. Dividing by 3 gives 2 < x ≤ 6. The lower end is out and the upper end is in.",
         incorrect:
-          "All three parts must be changed: 1 + 5 < 3x ≤ 13 + 5 gives 6 < 3x ≤ 18, then 2 < x ≤ 6. The integers start at 3 because 2 is excluded, and include 6 because ≤ includes it.",
+          "Every part must change. 1 + 5 < 3x ≤ 13 + 5 gives 6 < 3x ≤ 18. Then 2 < x ≤ 6. The integers start at 3, because 2 is out. They include 6, because ≤ includes it.",
       },
     },
   ],
