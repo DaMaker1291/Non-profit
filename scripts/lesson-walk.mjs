@@ -195,7 +195,7 @@ const FLOW_FIGURED = [
   ["what-is-code", "computing"], ["variables", "computing"], ["conditionals", "computing"],
   ["loops", "computing"], ["lists-arrays", "computing"], ["functions-code", "computing"],
   ["dictionaries", "computing"], ["algorithms-search", "computing"], ["algorithms-sort", "computing"],
-  ["recursion", "computing"], ["complexity", "computing"], ["binary-data", "computing"],
+  ["recursion", "computing"],
   ["networks", "computing"], ["cybersecurity", "computing"], ["databases-sql", "computing"],
   ["web-stack", "computing"], ["ai-basics", "computing"],
   ["microscopy", "biology"], ["enzymes", "biology"], ["digestion", "biology"],
@@ -226,6 +226,10 @@ const MORE_FIGURED = [
   ["sound-acoustics", "wave"], ["magnetism", "axes"], ["em-induction", "flow"],
   ["astrophysics", "flow"], ["gravity-fields", "axes"],
   ["statistics-data", "distribution"], ["biodiversity", "hierarchy"],
+  // MOVED OUT OF FLOW_FIGURED when their drawings changed: a growth curve and a
+  // place-value grid are not process flows, and a row that names the wrong kind
+  // must fail rather than measure a different picture.
+  ["complexity", "axes"], ["binary-data", "grid"],
 ];
 
 /** AUTHORED DRAWINGS THAT ARE THE ONLY FIGURE OF THEIR KIND ON THE PAGE.

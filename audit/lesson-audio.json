@@ -11846,58 +11846,58 @@
       "words": 17
     },
     "computing/complexity/idea-1": {
-      "hash": "689280138933ac99",
-      "bytes": 33902,
-      "seconds": 8.2,
+      "hash": "938ce6b6c8d05863",
+      "bytes": 24280,
+      "seconds": 5.8,
       "audio": "/audio/computing/complexity/idea-1.m4a",
+      "subject": "computing",
+      "conceptId": "complexity",
+      "words": 20
+    },
+    "computing/complexity/idea-2": {
+      "hash": "9e0741759db21af1",
+      "bytes": 28366,
+      "seconds": 6.8,
+      "audio": "/audio/computing/complexity/idea-2.m4a",
       "subject": "computing",
       "conceptId": "complexity",
       "words": 23
     },
-    "computing/complexity/idea-2": {
-      "hash": "70f27218dc08c2f1",
-      "bytes": 31557,
-      "seconds": 7.4,
-      "audio": "/audio/computing/complexity/idea-2.m4a",
-      "subject": "computing",
-      "conceptId": "complexity",
-      "words": 21
-    },
     "computing/complexity/idea-3": {
-      "hash": "75c9c02751e3a53f",
-      "bytes": 37718,
-      "seconds": 9.1,
+      "hash": "76ae932cc86c29d8",
+      "bytes": 41404,
+      "seconds": 9.8,
       "audio": "/audio/computing/complexity/idea-3.m4a",
       "subject": "computing",
       "conceptId": "complexity",
-      "words": 21
+      "words": 29
     },
     "computing/complexity/see-1": {
-      "hash": "09a0250371a5b53f",
-      "bytes": 43581,
-      "seconds": 9.9,
+      "hash": "ac53e314a863ec7c",
+      "bytes": 28796,
+      "seconds": 6.3,
       "audio": "/audio/computing/complexity/see-1.m4a",
+      "subject": "computing",
+      "conceptId": "complexity",
+      "words": 19
+    },
+    "computing/complexity/see-2": {
+      "hash": "09a0250371a5b53f",
+      "bytes": 45690,
+      "seconds": 10.3,
+      "audio": "/audio/computing/complexity/see-2.m4a",
       "subject": "computing",
       "conceptId": "complexity",
       "words": 25
     },
-    "computing/complexity/see-2": {
-      "hash": "2ffeb49a183468aa",
-      "bytes": 21117,
-      "seconds": 4.9,
-      "audio": "/audio/computing/complexity/see-2.m4a",
-      "subject": "computing",
-      "conceptId": "complexity",
-      "words": 11
-    },
     "computing/complexity/see-3": {
-      "hash": "c18302b666a2f955",
-      "bytes": 34865,
-      "seconds": 8.5,
+      "hash": "2ffeb49a183468aa",
+      "bytes": 20987,
+      "seconds": 5.1,
       "audio": "/audio/computing/complexity/see-3.m4a",
       "subject": "computing",
       "conceptId": "complexity",
-      "words": 24
+      "words": 11
     },
     "computing/complexity/example-1-1": {
       "hash": "e9513a6d1362b077",
@@ -11954,49 +11954,49 @@
       "words": 17
     },
     "computing/complexity/trap-why": {
-      "hash": "05f5ed0411904030",
-      "bytes": 37152,
-      "seconds": 8.9,
+      "hash": "88ce6340ded185ee",
+      "bytes": 34621,
+      "seconds": 8.3,
       "audio": "/audio/computing/complexity/trap-why.m4a",
       "subject": "computing",
       "conceptId": "complexity",
       "words": 23
     },
     "computing/complexity/recap-2": {
-      "hash": "b20ef85b0ada0c35",
-      "bytes": 25107,
-      "seconds": 6.1,
+      "hash": "da0aa2c559986e2b",
+      "bytes": 18574,
+      "seconds": 4.4,
       "audio": "/audio/computing/complexity/recap-2.m4a",
       "subject": "computing",
       "conceptId": "complexity",
-      "words": 14
+      "words": 10
     },
     "computing/complexity/recap-1": {
-      "hash": "888e6bc5d253e125",
-      "bytes": 26260,
-      "seconds": 6.4,
+      "hash": "c7d9a0034837753d",
+      "bytes": 30671,
+      "seconds": 7.1,
       "audio": "/audio/computing/complexity/recap-1.m4a",
       "subject": "computing",
       "conceptId": "complexity",
-      "words": 14
+      "words": 22
     },
     "computing/complexity/recap-4": {
-      "hash": "15f02e0c49903c25",
-      "bytes": 27644,
-      "seconds": 6.7,
+      "hash": "e6736e7f59cfcbd5",
+      "bytes": 24922,
+      "seconds": 6.1,
       "audio": "/audio/computing/complexity/recap-4.m4a",
       "subject": "computing",
       "conceptId": "complexity",
-      "words": 18
+      "words": 17
     },
     "computing/complexity/recap-3": {
-      "hash": "061627b7db158fad",
-      "bytes": 34334,
-      "seconds": 8.4,
+      "hash": "9d720b0df5bd5b17",
+      "bytes": 16475,
+      "seconds": 3.9,
       "audio": "/audio/computing/complexity/recap-3.m4a",
       "subject": "computing",
       "conceptId": "complexity",
-      "words": 24
+      "words": 8
     },
     "computing/binary-data/start": {
       "hash": "809e47cb8ca21aeb",
@@ -26748,6 +26748,15 @@
       "subject": "maths",
       "conceptId": "instructions",
       "words": 48
+    },
+    "computing/complexity/idea-4": {
+      "hash": "71da5698f0ae8e26",
+      "bytes": 22691,
+      "seconds": 5.4,
+      "audio": "/audio/computing/complexity/idea-4.m4a",
+      "subject": "computing",
+      "conceptId": "complexity",
+      "words": 15
     }
   },
   "config": {
@@ -26764,12 +26773,12 @@
     }
   },
   "lessons": {
-    "physics/waves-basics": {
-      "subject": "physics",
-      "conceptId": "waves-basics",
-      "frames": 21,
-      "bytes": 778590,
-      "seconds": 186.2
+    "computing/complexity": {
+      "subject": "computing",
+      "conceptId": "complexity",
+      "frames": 20,
+      "bytes": 553814,
+      "seconds": 128.70000000000002
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26814,6 +26823,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-14T17:46:07.994Z",
+  "renderedAt": "2026-12-14T20:40:29.991Z",
   "engine": "piper"
 }

@@ -745,42 +745,22 @@ export const LESSON_FIGURES: Record<string, NonNullable<LessonPlan["figure"]>> =
   },
   complexity: {
     spec: {
-      kind: "flow",
-      nodes: [
-        { id: "n", label: "n = 100 items", kind: "start", row: 0 },
-        { id: "linear", label: "O(n): about 100 steps", row: 1, col: 0 },
-        { id: "quadratic", label: "O(n²): about 10,000 steps", row: 1, col: 1 },
-        { id: "lesson", label: "the growth class is the difference", kind: "end", row: 2 },
-      ],
-      edges: [
-        { from: "n", to: "linear" },
-        { from: "n", to: "quadratic" },
-        { from: "linear", to: "lesson" },
-        { from: "quadratic", to: "lesson" },
-      ],
+      kind: "axes",
+      xMin: 0, xMax: 10, yMin: 0, yMax: 100,
+      xLabel: "items in the list, n", yLabel: "steps worked",
+      lines: [{ from: [0, 0], to: [10, 10], label: "one pass, n steps" }],
+      curve: { a: 1, b: 0, c: 0 },
     },
     caption:
-      "At 100 items a single pass and a nested pair differ by a factor of 100; at 100,000 the difference is ten billion operations. Big-O names that growth, not the milliseconds on one machine, so it predicts which algorithm survives a larger input.",
+      "The straight line is one pass over the list: 10 items take 10 steps. The curve is the nested pair: 10 items take 100 steps. Double the list and the line doubles, but the curve quadruples. That difference is what a growth class names.",
   },
   "binary-data": {
-    spec: {
-      kind: "flow",
-      nodes: [
-        { id: "denary", label: "denary 13", kind: "start" },
-        { id: "divide", label: "divide by 2, keep the remainder", detail: "13 → 6 r 1" },
-        { id: "repeat", label: "repeat until the quotient is 0", detail: "6 → 3 r 0, 3 → 1 r 1, 1 → 0 r 1" },
-        { id: "read", label: "read remainders upwards", detail: "1 1 0 1" },
-        { id: "binary", label: "binary 1101", kind: "end" },
-      ],
-      edges: [
-        { from: "denary", to: "divide" },
-        { from: "divide", to: "repeat" },
-        { from: "repeat", to: "read" },
-        { from: "read", to: "binary" },
-      ],
-    },
+    // THE SAME DRAWING AS THE PLAN'S, and the same reason: the caption is about
+    // bits under weights, so the picture has to be columns of weights with the
+    // digits under them. A flow of four sentences said nothing about either.
+    spec: { kind: "grid", digits: [1, 0, 1, 1], base: 2 },
     caption:
-      "Converting 13 to binary repeatedly divides by two and records the remainder, then reads the remainders from the last one back to the first. The result 1101 is the same number in base two; the positions are powers of two, not decimal columns.",
+      "Four columns, one per bit, each printing what its place is worth: 8, 4, 2 and 1. Only the 1s count, so 1011 is 8 + 2 + 1, which is 11. A full byte adds four more columns to the left, and eight bits reach 255.",
   },
   networks: {
     spec: {

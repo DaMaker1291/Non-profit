@@ -185,7 +185,7 @@ export default function PublicLessonProgress({ conceptId, nextHref, nextTitle, a
       {notice && <p className="small muted" role="status" aria-live="polite" style={{ margin: "8px 0 0" }}>{notice}</p>}
 
       <details className="public-device-progress-settings">
-        <summary className="small">Device progress settings</summary>
+        <summary className="small disclosure-row">Device progress settings</summary>
         <p className="small muted" style={{ margin: "6px 0" }}>
           This clears this browser&apos;s reading checkpoints, marked-check summary and cached
           verdicts for the public lessons. It does not delete a marked answer on the server, a

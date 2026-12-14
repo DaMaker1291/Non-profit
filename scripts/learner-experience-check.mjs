@@ -824,14 +824,19 @@ function next(state, ledger = { events: [] }) {
     "a Spanish walkthrough labels its idea frames in Spanish");
   ok(esStudio.frames.some((frame) => /Recta numérica/.test(frame.title)),
     "a Spanish representation frame names the drawing in Spanish");
-  ok(esStudio.frames.filter((frame) => frame.figure).every((frame) => frame.title === "Recta numérica"),
+  /* A REPRESENTATION FRAME IS THE ONE THAT NAMES ITS DRAWING. The opening frame
+     now carries the lesson's first picture too (the audit found two lessons whose
+     walkthrough opened on a title and two sentences with nothing to look at), and
+     its title is the lesson's aim, not the drawing's kind — so these three checks
+     read representation frames, which is the population they were written about. */
+  ok(esStudio.frames.filter((frame) => frame.kind === "representation" && frame.figure).every((frame) => frame.title === "Recta numérica"),
     "a figured frame is titled by the DRAWING's kind, not by the authored block kind");
   const fractionStudio = storyboard.lessonStudioFor(authored.AUTHORED_BY_CONCEPT.fractions);
-  const barFrame = fractionStudio.frames.find((frame) => frame.figure?.spec.kind === "bar");
+  const barFrame = fractionStudio.frames.find((frame) => frame.kind === "representation" && frame.figure?.spec.kind === "bar");
   eq(barFrame?.title, "Part-whole bar",
     "a part-whole bar is not mislabelled as the area-model block it was authored in");
   const setStudio = storyboard.lessonStudioFor(authored.AUTHORED_BY_CONCEPT["sets-venn"]);
-  const vennFrame = setStudio.frames.find((frame) => frame.figure?.spec.kind === "venn");
+  const vennFrame = setStudio.frames.find((frame) => frame.kind === "representation" && frame.figure?.spec.kind === "venn");
   eq(vennFrame?.title, "Venn diagram",
     "a Venn in a graph block is titled a Venn diagram, not a graph");
   ok(esStudio.cards.some((card) => card.front.startsWith("Verdadero o falso:")),
@@ -870,7 +875,7 @@ function next(state, ledger = { events: [] }) {
   ok(conceptPage.includes("<LessonStudio studio={studio} />") && conceptPage.includes("lessonStudioFor(authoredLesson, teachLang)"),
     "the interactive lesson renders the walkthrough, cards and quick check from memoised data");
   const publicLesson = fs.readFileSync("app/concepts/[concept]/page.tsx", "utf8");
-  ok(publicLesson.includes("<LessonStudio studio={lessonStudioFor(lesson)} />"),
+  ok(publicLesson.includes('<LessonStudio studio={lessonStudioFor(lesson)} />'),
     "the public lesson renders the same studio, so every visitor has more than a wall of text");
   const studioSource = fs.readFileSync("components/lesson-studio.tsx", "utf8");
   ok(studioSource.includes('key={`${currentQuick.id}-${language}-${checkAttempt}`}'),

@@ -1113,6 +1113,21 @@ h3 { font-weight: 650; letter-spacing: 0; font-size: var(--t16); margin: 0 0 6px
 /* 44px, the smallest target a finger hits reliably. `small` means "secondary in
    a dense row", never "smaller than a touchscreen can take". */
 .btn.small { padding: 9px 16px; font-size: var(--t14); min-height: 44px; }
+/* A FOLD-OUT ROW IS A CONTROL TOO, AND IT HELD THE ANSWER.
+   Measured on the live site at 320 px: "Contents", the three "A hint, not the
+   answer" rows, "Model answer and marking", "Provenance and authorship" and
+   "Device progress settings" were 22–24 px tall — one line of text with no
+   padding of its own — while every button already met the 44 px rule. The hint
+   and the model answer sit inside those rows, so a thumb that misses costs the
+   learner the exact thing they opened the row for. The marker stays: only the
+   height and the inline padding change, so the disclosure still reads as one. */
+summary.disclosure-row {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+summary.disclosure-row::marker { color: var(--text-muted); }
+summary.disclosure-row:hover { color: var(--text); }
 /* A button may carry an icon. Sized here so no caller has to remember to, and
    `flex: none` so a label that wraps never squashes it. */
 .btn svg { flex: none; width: 18px; height: 18px; }

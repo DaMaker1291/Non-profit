@@ -183,35 +183,25 @@ export default async function PublicLessonPage(
           : `${path.index + 1} of ${path.total} in ${subjectName} · teaching order`}
       </p>
 
+      {/* THE FIRST WORDS UNDER THE TITLE ARE FOR THE LEARNER, NOT FOR US.
+          This card used to open a 130-word paragraph of teaching-method words —
+          the vocabulary of instructional design rather than of the subject —
+          before a single idea was taught. A 14-year-old with weak English cannot
+          read it, and it was the first text on every lesson page. What a learner
+          needs on arrival is three facts: it is free, it is a draft nobody has
+          checked yet, and the check at the end is what opens the next lesson.
+          The rest is true and worth keeping, so it is one tap away under "How
+          this page works" — and the suite refuses the method words on this
+          screen, so the paragraph cannot come back. */}
       <section className="card soft public-lesson-note" aria-label="How to use this lesson">
         <p className="reading" style={{ margin: 0 }}>
-          <strong>Free. No account needed.</strong> This is a teaching sequence, not a page to
-          skim: a walkthrough, flashcards and a quick check first, then the full explanation,
-          worked example and a marked assessment. It uses worked examples, faded guidance,
-          misconception contrast and retrieval prompts labelled for the next day, week and
-          month. Where an item has a
-          deterministic key, the server marks it against this device&apos;s anonymous profile, or
-          against your account when you are signed in, and shows you the reasoning. A constructed
-          response is checked against its criteria, never given a made-up score. The sequence is
-          authored by OpenMind; publisher links are a second explanation, not its source. None of
-          this has been validated in a learner trial yet.
-        </p>
-        <p className="small" style={{ margin: "10px 0 0" }}>
-          <strong>Don&apos;t start with the wall of text.</strong>{" "}
-          <a href="#lesson-studio">Open the guided walkthrough, flashcards and quick check →</a>{" "}
-          The marked check below decides whether this route&apos;s next step opens: every marked item must be
-          answered and at least {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% of the marks met. Reading alone is not the
-          route&apos;s checkpoint. This is a local review gate, not a validated mastery score.
-        </p>
-        <p className="small muted" style={{ margin: "10px 0 0" }}>
-          The teaching text is in English, and the read-aloud voice speaks English. OpenMind&apos;s
-          interface is available in 15 languages; these complete lesson texts are not translated.{" "}
-          {hasTeachingSources && (
-            <a href={`#teaching-sources-${c.id}`}>Need a second explanation? See the sources below.</a>
-          )}
-        </p>
+          <strong>Free. No account needed.</strong> This lesson is a draft. No subject
+          teacher has checked it yet. Start with the guided walkthrough below, one small step
+          at a time. The marked check at the end opens the next lesson: answer every marked
+          question and get {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% of the marks right.</p>
         <div className="actions" style={{ marginTop: 10 }}>
-          <Link className="btn small" href={`/try/${c.id}`}>Try another marked question →</Link>
+          <a className="btn" href="#lesson-studio">Start the walkthrough →</a>
+          <Link className="btn secondary" href={`/try/${c.id}`}>Try another marked question →</Link>
           {spoken && (
             <SpeakButton
               text={spoken}
@@ -222,6 +212,33 @@ export default async function PublicLessonPage(
           )}
           <PublicLessonAccountCta />
         </div>
+        <details style={{ marginTop: 10 }}>
+          <summary className="small disclosure-row">How this page works</summary>
+          <div className="small muted" style={{ marginTop: 4 }}>
+            <p style={{ margin: "0 0 6px" }}>
+              Each lesson gives the idea, a worked example, the common wrong moves and a
+              short check. The walkthrough, the flashcards and the quick check come first,
+              and the full teaching text follows below them.
+            </p>
+            <p style={{ margin: "0 0 6px" }}>
+              The marked questions have one right answer each. The server marks them on this
+              device, or on your account when you are signed in, and shows the reasoning. A
+              written answer is compared with its criteria. Nothing is given a made-up score.
+            </p>
+            <p style={{ margin: "0 0 6px" }}>
+              The lesson text is written by OpenMind. The publisher links are a second
+              explanation, not the source. Nobody has tested this lesson with learners yet,
+              so no one can claim it improves learning.
+            </p>
+            <p style={{ margin: 0 }}>
+              The teaching text is in English, and the read-aloud voice speaks English.
+              The interface is available in 15 languages. These full lesson texts are not translated.{" "}
+              {hasTeachingSources && (
+                <a href={`#teaching-sources-${c.id}`}>See the second explanation.</a>
+              )}
+            </p>
+          </div>
+        </details>
       </section>
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a

@@ -474,9 +474,20 @@ console.log("\n▸ A failing marked check closes the next idea instead of advanc
   ok((assessment.match(/restoreLocalMark\(/g) ?? []).length >= 4 &&
     assessment.includes("if (read.progress.lessons[conceptId]?.assessment?.items[itemId]) return;"),
     "a cached verdict from an older build backfills its missing local mark, but never overwrites a newer one");
-  ok(lessonPage.includes("Open the guided walkthrough, flashcards and quick check") &&
-    lessonPage.includes("faded guidance"),
-    "the route names the multimodal and faded-guidance methods instead of presenting only prose");
+  /* THE FIRST SCREEN IS FOR A LEARNER, AND THIS IS THE ASSERTION THAT KEEPS IT
+     SO. The old check looked for the literal method words ("Open the guided
+     walkthrough…", "faded guidance") because that sentence was the proof the
+     route offered more than prose. It was also a 130-word paragraph of jargon
+     above the lesson — the audit read it with a 14-year-old's English in mind and
+     could not. So the check now asks the two things that matter: the page SENDS
+     the visitor to the walkthrough first, and it does NOT open with the method
+     words. Both can fail, and the negative one is what stops the jargon coming
+     back. */
+  ok(lessonPage.includes("Start the walkthrough") &&
+    lessonPage.includes("The walkthrough, the flashcards and the quick check come first"),
+    "the route sends a learner to the walkthrough, the flashcards and the check before the prose");
+  ok(!/faded guidance|misconception contrast|retrieval prompts|deterministic key|constructed response|validated mastery score/.test(lessonPage),
+    "the first screen names no method jargon a weak reader could not follow");
   const module = text("lib/public-progress.ts");
   ok(module.includes("PUBLIC_PROGRESS_EVENT") && progressCard.includes("addEventListener(PUBLIC_PROGRESS_EVENT"),
     "the gate updates when the assessment writes without a reload");

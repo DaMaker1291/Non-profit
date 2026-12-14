@@ -4246,9 +4246,22 @@ const COMPUTING_AUTHORED_PLANS: Readonly<Record<string, LessonPlan>> = {
     review: "unreviewed",
     provenance: "authored",
     figure: {
-      spec: {"kind": "flow", "nodes": [{"id": "count", "label": "count the work", "detail": "one pass over n items", "kind": "start"}, {"id": "grow", "label": "keep the biggest term", "detail": "3n + 5 becomes n"}, {"id": "drop", "label": "drop the constant", "detail": "the 3 does not change growth"}, {"id": "name", "label": "name the class", "detail": "O(n), linear", "kind": "end"}], "edges": [{"from": "count", "to": "grow"}, {"from": "grow", "to": "drop"}, {"from": "drop", "to": "name"}]},
+      /* THE LESSON'S ONE IDEA IS GROWTH, AND THE DRAWING WAS A PROCEDURE.
+         Four word boxes — "count the work", "keep the biggest term", "drop the
+         constant", "name the class" — in a lesson whose whole point is that a
+         straight line and a curve behave differently as the input grows. The
+         boxes described the method and showed the idea nowhere. This is the idea
+         itself: one pass, and a nested pair, drawn from the same counts the
+         lesson asks the learner to work out for 10 items. */
+      spec: {
+        kind: "axes",
+        xMin: 0, xMax: 10, yMin: 0, yMax: 100,
+        xLabel: "items in the list, n", yLabel: "steps worked",
+        lines: [{ from: [0, 0], to: [10, 10], label: "one pass, n steps" }],
+        curve: { a: 1, b: 0, c: 0 },
+      },
       caption:
-        "The picture is the order of the reasoning. Count the repeated work against the input size, keep the fastest-growing term, drop the constant, then name the class. Here one pass gives O(n).",
+        "The straight line is one pass over the list: 10 items take 10 steps. The curve is the nested pair: 10 items take 100 steps. Double the list and the line doubles, but the curve quadruples. That difference is what a growth class names.",
     },
   },
 
@@ -4285,9 +4298,16 @@ const COMPUTING_AUTHORED_PLANS: Readonly<Record<string, LessonPlan>> = {
     review: "unreviewed",
     provenance: "authored",
     figure: {
-      spec: {"kind": "flow", "nodes": [{"id": "bits", "label": "00001011", "detail": "eight bits, one byte", "kind": "start"}, {"id": "weights", "label": "8, 4, 2 and 1", "detail": "the weights of the 1 bits"}, {"id": "sum", "label": "8 + 2 + 1 = 11", "detail": "the denary value"}, {"id": "range", "label": "0 to 255", "detail": "256 values in one byte", "kind": "end"}], "edges": [{"from": "bits", "to": "weights"}, {"from": "weights", "to": "sum"}, {"from": "sum", "to": "range"}]},
+      /* THE DRAWING WAS FOUR WORD BOXES UNDER A CAPTION ABOUT WEIGHTS.
+         The caption said "each bit sits under a weight, doubling from the right"
+         and the picture showed a flow of four sentences — no bits and no weights
+         anywhere in it, so the sentence taught a drawing that was not there
+         (seen on the live page). A place-value grid draws exactly that claim:
+         eight columns, each printing what its place is worth, with the digit
+         under it. The caption is rewritten to describe the grid it sits beside. */
+      spec: { kind: "grid", digits: [1, 0, 1, 1], base: 2 },
       caption:
-        "Each bit sits under a weight, doubling from the right. Only the positions holding a 1 are added, so 00001011 is 8 + 2 + 1, which is 11. Eight bits in total give 256 values, from 0 to 255.",
+        "Four columns, one per bit, each printing what its place is worth: 8, 4, 2 and 1. Only the 1s count, so 1011 is 8 + 2 + 1, which is 11. A full byte adds four more columns to the left, and eight bits reach 255.",
     },
   },
 

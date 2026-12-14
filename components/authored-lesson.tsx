@@ -86,8 +86,18 @@ export function AuthoredLessonReading({
       <section className="card soft" aria-label="Lesson overview" style={{ marginBottom: 18 }}>
         <p className="eyebrow" style={{ margin: 0 }}>Lesson overview</p>
         <p className="small" style={{ margin: "8px 0 4px" }}>
+          {/* THE READING AND THE ANSWERING ARE DIFFERENT COSTS, AND THE SECOND
+              ONE IS THE REASON THE FIRST MATTERS. "About 30 minutes" was printed
+              on a 5,300-word lesson, which is over twenty minutes of reading
+              alone at a careful pace plus the practice — the estimate was not
+              wrong so much as unreadable, because a learner could not tell what
+              the number included. The word count is the measured part, so it is
+              printed; the minutes stay approximate and say what they add up. */}
           <strong>About {scope.minutes} minutes</strong>{" "}
-          <span className="muted">(approximate) · {sections.length} sections</span>
+          <span className="muted">
+            ({scope.words.toLocaleString("en-GB")} words to read, plus the worked examples and the check
+            · {sections.length} sections)
+          </span>
         </p>
         <p className="small muted" style={{ margin: 0 }}>
           {statusLabel(lesson.declaredStatus)} ·{" "}
@@ -97,7 +107,7 @@ export function AuthoredLessonReading({
         </p>
         {sections.length > 3 && (
           <details style={{ marginTop: 8 }}>
-            <summary className="small">Contents</summary>
+            <summary className="small disclosure-row">Contents</summary>
             <nav aria-label="Lesson sections">
               <ol className="small" style={{ margin: "6px 0 0", paddingInlineStart: 18 }}>
                 {sections.map((section) => (
@@ -244,7 +254,7 @@ export function AuthoredLessonReading({
               <p className="reading" style={{ margin: 0 }}>{item.prompt}</p>
               <p className="reading small muted" style={{ marginTop: 6 }}>Why this is a different problem: {item.whyItTransfers}</p>
               <details className="authored-answer" style={{ marginTop: 6 }}>
-                <summary className="reading small">Model answer and marking</summary>
+                <summary className="reading small disclosure-row">Model answer and marking</summary>
                 <p className="reading lesson-text small" style={{ marginTop: 6 }}>{item.answer}</p>
                 <ul className="reading small muted" style={{ marginTop: 6 }}>
                   {item.marking.map((criterion) => <li key={criterion}>{criterion}</li>)}
@@ -309,7 +319,7 @@ export function AuthoredLessonReading({
             : `${lesson.learnerTesting.length} learner-testing record${lesson.learnerTesting.length === 1 ? "" : "s"}`}
         </p>
         <details style={{ marginTop: 6 }}>
-          <summary className="reading small">Provenance and authorship</summary>
+          <summary className="reading small disclosure-row">Provenance and authorship</summary>
           <p className="reading small muted" style={{ marginTop: 6 }}>
             Written by {lesson.authors.map((a) => `${a.author} (${a.method.replace(/-/g, " ")})`).join(", ")}.
             {" "}

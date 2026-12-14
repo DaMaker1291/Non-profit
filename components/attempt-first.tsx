@@ -88,7 +88,7 @@ export default function AttemptFirst({
 
       {hint && !checked && (
         <details className="authored-hint" style={{ marginTop: 8 }}>
-          <summary className="reading small">{hintLabel}</summary>
+          <summary className="reading small disclosure-row">{hintLabel}</summary>
           <p className="reading lesson-text small" style={{ marginTop: 6 }}>{hint}</p>
         </details>
       )}

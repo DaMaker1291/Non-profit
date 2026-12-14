@@ -741,7 +741,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     },
     {
       statement:
-        "Use decomposition and abstraction to describe a problem before choosing an algorithm, naming what detail is deliberately hidden.",
+        "Describe a problem in parts before choosing an algorithm. Say which detail it hides.",
       evidence:
         "For a route-planning problem, the learner separates map data, graph model and search, and says which real-world detail the graph omits.",
     },
@@ -775,33 +775,76 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     hook:
       "Two programs find a name in a sorted list. The first checks every name from the top. The second opens the middle and keeps the half that may hold the name. On ten names the difference is a few checks. On a billion names the first may run for hours. The second needs about thirty comparisons.",
     why:
-      "Complexity is not notation to memorise. It asks what happens when the input becomes real. A nested loop is easy to write and can be correct. It can still be unusable on a large data set. So count operations on small inputs, fit the count to a class, then decide. The model often sets the cost before any code is written.",
+      "Complexity is not notation to memorise. It asks what happens when the input becomes real. A nested loop is easy to write and can be correct. It can still be unusable on a large data set. So count the steps on small inputs first. Then name the growth and decide. The data model often sets the cost before any code is written.",
   },
   explanation: [
     {
-      heading: "Decompose the problem before optimising the loop",
+      heading: "Count the work before you name it",
       paragraphs: [
-        "Decomposition splits a problem into parts that can be checked alone. Read the map, build a graph, find a route, draw the route. Abstraction chooses what each part shows and hides. The graph needs junctions and travel times. It does not need building colours. A good abstraction keeps what changes the answer.",
-        "Optimising before decomposing can produce a fast version of the wrong model. A graph of every junction pair costs quadratic memory before any search starts. A graph of neighbours only finds the same route with a smaller structure. The data model is part of the cost, not a storage detail.",
+        "A list of twelve names is small enough to count by hand. Find one name by reading from the top. That is at most twelve looks, one per name. Now compare each name with every other name. Every one of the twelve is checked against all twelve. The work is twelve times twelve.",
+        "Do the same count for larger lists. One pass over ten items takes ten looks. One pass over a hundred items takes a hundred looks. One pass over a thousand items takes a thousand looks. Each time the list grows ten times, the work grows ten times.",
+        "The nested pair grows much faster. At ten items the work is ten times ten, which is one hundred looks. At a hundred items it is one hundred squared: ten thousand looks. At a thousand items it is one thousand squared: one million looks.",
+        "The list grew a hundred times, from ten items to a thousand. The work grew ten thousand times, from a hundred looks to one million. Write those numbers down before you read any name for the growth. A name that arrives before the count is a label you cannot check.",
       ],
     },
     {
-      heading: "Count the work, then keep the fastest-growing term",
+      heading: "Name the growth from the count",
       paragraphs: [
-        "Big-O is an upper bound on growth, not a count of seconds. O(1) means the work stays bounded as n grows. O(n) means it grows at most in proportion to n. O(log n) means it grows at most with the logarithm. Read O(f(n)) as “grows no faster than a constant multiple of f(n)”.",
-        "One statement is O(1), because its cost does not depend on n. One pass over n items is O(n). A loop that halves n until one is O(log n). A loop inside a loop that both run n times is O(n²). These count dominant operations, not seconds.",
-        "n work at each of log n levels gives O(n log n). An O(n) pass followed by an O(n²) pass is O(n²) as n grows. Constants and smaller terms still matter at small n. They are dropped only to describe the shape at large n. For 3n + 5, the slope soon matches n.",
+        "The growth class is the shape of the count, not a stopwatch. O(1) means the work stays the same as the list grows. O(n) means the work grows with the list. O(log n) means the work grows with the number of halvings. Read O(f(n)) as “grows no faster than a fixed multiple of f(n)”.",
+        "One statement is O(1), because its cost does not depend on n. One pass over n items is O(n). A loop that halves n until one is O(log n). A loop inside a loop that both run n times is O(n²). These count the steps that grow, not the seconds.",
+        "Work at each of log n levels gives O(n log n). An O(n) pass followed by an O(n²) pass is O(n²). The bigger term wins as n grows. Small terms still matter at small n. They are dropped only to describe the shape at large n. For 3n + 5, the slope soon matches n.",
       ],
     },
     {
-      heading: "The input range decides which class is acceptable",
+      heading: "The input size decides what is acceptable",
       paragraphs: [
-        "O(n²) work on 100 items is 10,000 operations, which is instant. On 1,000,000 items it is 1,000,000,000,000, which is not. The same code can suit a classroom and fail in production. The real question is not “which is fastest?”. It is “what is the largest input, and how often does it run?”.",
-        "Memory has the same shape. An algorithm that stores every pair is O(n²) in space, even with linear time. A cache can turn repeated work into O(1) lookups. It also consumes memory another process may need. A complexity claim should name the resource and the input. “O(n) time and O(1) extra space” says more than “efficient”.",
+        "A nested pair on a hundred items is ten thousand steps, which is instant. On a million items it is a million × a million steps, which is not. The same code can suit a classroom and fail in production. Ask what the largest input is, and how often the code runs.",
+        "Memory grows the same way. Storing every pair of items needs a table of n × n entries. A cache turns repeated work into one lookup. It also takes memory another part of the program may need. A claim should name the resource and the input. “O(n) time and O(1) extra space” says more than “efficient”.",
+      ],
+    },
+    {
+      heading: "Hide detail, but keep what changes the answer",
+      paragraphs: [
+        "A big problem is easier to solve in parts. A route planner has four steps. Read the map. Build a graph. Find the route. Draw it. Each part hides detail the next part does not need. The graph needs junctions and travel times. It does not need the colour of the buildings.",
+        "Hiding detail is safe only when the hidden detail cannot change the answer. Keep what the question depends on. A graph of every junction pair needs a table of n × n entries. That table is built before any search starts. A graph of neighbours finds the same route with far less memory. The data model is part of the cost.",
       ],
     },
   ],
+
   representations: [
+    {
+      id: "r0",
+      // A GRAPH BLOCK, not a trace: the picture IS the count, plotted from the
+      // numbers in the paragraph above it. A trace block must record values in
+      // code, and this block's job is the shape a learner can see before any
+      // notation, so it says so with the drawing.
+      kind: "maths.graph",
+      body:
+        "The dots are the count you did by hand, plotted. The first dot is one item and one step. The last dot is eight items and sixty-four steps. The shape is the growth class, and it is visible before any notation is needed.",
+      figure: {
+        spec: {
+          kind: "scatter",
+          xLabel: "items in the list",
+          yLabel: "steps for the nested pair",
+          xMin: 0,
+          xMax: 10,
+          yMin: 0,
+          yMax: 70,
+          points: [
+            { x: 1, y: 1 },
+            { x: 2, y: 4 },
+            { x: 3, y: 9 },
+            { x: 4, y: 16 },
+            { x: 5, y: 25 },
+            { x: 6, y: 36 },
+            { x: 7, y: 49 },
+            { x: 8, y: 64 },
+          ],
+        },
+        caption:
+          "Each dot is the count for a nested pair. At eight items it takes sixty-four steps. The dots bend upward. Doubling the items multiplies the steps by about four. A single pass over the same eight names takes only eight steps. Its line would stay near the bottom.",
+      },
+    },
     {
       id: "r1",
       kind: "computing.code",
@@ -891,7 +934,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       id: "m1",
       belief: "O(n²) means the program performs exactly n² operations.",
       whyItFails:
-        "Big-O is an upper bound on growth, and it drops constants and smaller terms. A nested loop might do n²/2 comparisons. Another might do 3n² + 7n. Both are O(n²). The notation describes the shape, not an exact count.",
+        "Big-O is an upper limit on growth, and it drops constants and smaller terms. A nested loop might do n²/2 comparisons. Another might do 3n² + 7n. Both are O(n²). The notation describes the shape, not an exact count.",
       correction:
         "Use Big-O to compare growth classes. Then count or measure operations when constants matter. State the input size and the operation you counted.",
       contrast: {
@@ -903,7 +946,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       id: "m2",
       belief: "A faster computer makes an exponential algorithm practical.",
       whyItFails:
-        "Exponential growth outruns hardware. Doubling processor speed adds one to the largest n for a 2ⁿ algorithm. The shape does not change. Going from n = 30 to n = 31 doubles the work. A linear algorithm barely notices.",
+        "Exponential growth outruns hardware. Doubling the speed adds one to the largest n for a 2ⁿ algorithm. The shape does not change. Going from n = 30 to n = 31 doubles the work. A linear algorithm barely notices.",
       correction:
         "Change the algorithm or the model, not only the hardware. An unbounded input needs another strategy. Approximation, pruning or a polynomial-time reformulation can help.",
       contrast: {
@@ -913,6 +956,19 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     },
   ],
   guidedPractice: [
+    {
+      id: "p0",
+      prompt:
+        "A single pass looks at each item once. A nested pair looks at every item once for every item. Work out the steps at 10, 100 and 1,000 items for both.",
+      hint: "The single pass is just n. The nested pair is n × n, so square the list size.",
+      answer:
+        "Single pass: 10, 100 and 1,000 steps. Nested pair: 100, 10,000 and 1,000,000 steps.",
+      feedback: {
+        correct: "You counted both shapes at three sizes. That count is the evidence behind the class name.",
+        incorrect:
+          "Multiply the outer count by the inner count for the pair. At 100 items that is 100 × 100 = 10,000, not 200.",
+      },
+    },
     {
       id: "p1",
       prompt: "What is the complexity of a loop that halves n until it reaches 1?",
@@ -1061,9 +1117,9 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
     },
   ],
   summary: [
-    "Decomposition splits a problem into parts; abstraction chooses the detail each part must expose.",
-    "Count the dominant operations, then keep the fastest-growing term to describe the complexity class.",
-    "Halving gives O(log n), a pass gives O(n), nested passes give O(n²), and n work at log n levels gives O(n log n).",
-    "The acceptable class depends on the largest input, the available memory and the latency the user can tolerate.",
+    "Splitting a problem into parts lets you check each part alone. Each part hides the detail the next part does not need.",
+    "Count the steps first. Keep the term that grows fastest. Name the class from that count.",
+    "Halving gives O(log n). A pass gives O(n). Nested passes give O(n²). Work at log n levels gives O(n log n).",
+    "The right class depends on the largest input, the memory available and the delay a user accepts.",
   ],
 });

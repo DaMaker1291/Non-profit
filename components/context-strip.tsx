@@ -45,14 +45,29 @@ export function ContextStrip() {
   if (!p) return null;
 
   // WHICH SUBJECT'S COURSE IS IN VIEW. On a Learn page it is the subject in the
-  // URL — a learner reading Physics must not be told their maths tier. Everywhere
-  // else it is their first declared subject, which is the one the shell's
-  // "where am I" line already names.
-  const fromUrl = /^\/learn\/([^/]+)/.exec(path ?? "")?.[1];
+  // URL — a learner reading Physics must not be told their maths tier.
+  //
+  // AND THE LESSON'S SUBJECT WINS EVEN WHEN IT IS NOT THE LEARNER'S COURSE.
+  // This used to fall back to `declared[0]` whenever the route's subject was not
+  // one of the learner's declared subjects: a maths GCSE learner opening
+  // /learn/computing/binary-data saw "Binary & data representation · … GCSE · AQA
+  // · Mathematics", with the page's own breadcrumb reading LESSONS · COMPUTING
+  // underneath — the header contradicting the page. Measured on the live site.
+  // So the strip names the page's subject, and the qualification, board and
+  // tier belong to the learner's course only when that course IS this subject.
+  //
+  // A PUBLIC CONCEPT PAGE (/concepts/<id>) knows no subject here, and its title
+  // sits beside this line, so the subject part is withheld rather than guessed:
+  // the country and the year group are still true of the learner.
+  const fromUrl = /^\/learn\/([^/]+)/.exec(path ?? "")?.[1] as SubjectId | undefined;
+  const onConceptPage = /^\/concepts\//.test(path ?? "");
   const declared = (p.subjects ?? []) as SubjectId[];
-  const subject: SubjectId | undefined =
-    fromUrl && declared.includes(fromUrl as SubjectId) ? (fromUrl as SubjectId) : declared[0];
+  const subject: SubjectId | undefined = fromUrl ?? declared[0];
   if (!subject) return null;
+  /** The page's subject is the learner's course subject. Only then may the strip
+   *  name a qualification, a board or a tier — otherwise it would attribute one
+   *  subject's course to another subject's lesson. */
+  const inCourse = declared.includes(subject) && !onConceptPage;
 
   // A course that cannot be resolved is reported as ABSENT, never guessed: an
   // honest gap is better than naming a qualification this learner never chose.
@@ -68,7 +83,7 @@ export function ContextStrip() {
   // gate's own test, so the strip and the gate cannot disagree.
   const courseIncomplete = incompleteSubjects(p).some((x) => x.subject === subject);
   let active: ActiveSpec | null = null;
-  if (!courseIncomplete) {
+  if (!courseIncomplete && inCourse) {
     try {
       active = specForProfile(p, subject);
     } catch {
@@ -98,15 +113,20 @@ export function ContextStrip() {
    */
   const parts: { key: string; text: string }[] = [
     { key: "country", text: country },
-    { key: "qualification", text: active?.spec.name ?? "" },
+    { key: "qualification", text: inCourse ? active?.spec.name ?? "" : "" },
     // The course's own board when we have a course; the profile's board
     // otherwise. Never both, or a learner with a stale profile board would read
     // two awarding bodies at once.
-    { key: "board", text: active ? boardName(active.spec.board) : boardName(p.board) },
+    { key: "board", text: inCourse ? (active ? boardName(active.spec.board) : boardName(p.board)) : "" },
     { key: "grade", text: p.grade ?? "" },
     {
       key: "subject",
-      text: active?.level?.name ? `${subjectLabel} ${active.level.name}` : subjectLabel,
+      // On a /learn route the subject IS the page's, so it is named — with the
+      // tier only when the course on screen is this learner's. On a concept page
+      // it is withheld (see `onConceptPage` above).
+      text: fromUrl
+        ? inCourse && active?.level?.name ? `${subjectLabel} ${active.level.name}` : subjectLabel
+        : "",
     },
   ].filter((x) => x.text && x.text.trim().length > 0);
 

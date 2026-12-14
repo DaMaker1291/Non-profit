@@ -131,12 +131,30 @@ export function storyboardFor(lesson: AuthoredLesson, language = "en"): Storyboa
   const hook = line(lesson.introduction.hook);
   const why = line(lesson.introduction.why);
   if (hook || why) {
+    /* A HOOK IS A COMPARISON, AND TWO SENTENCES CAN CUT ONE IN HALF. Measured
+       on `percentages` frame 1 of 12: "Two shops both say 15% off. One takes it
+       off a £40 item." and then the note "That is what makes percentages
+       useful." — the second shop, which is the whole point, had been trimmed
+       away, so "That" pointed at nothing. A short hook (60 words or fewer) is
+       therefore shown whole; only a long one is trimmed to its first two
+       sentences, and the full lesson stays below either way. */
+    const hookWords = hook.split(/\s+/).filter(Boolean).length;
+    /* A DRAWING DOES NOT GO ON THIS FRAME, AND THAT IS MEASURED. The audit asked
+       for the opening frame's missing picture (`percentages`, `algebra-expressions`),
+       so the plan's drawing was rendered here — and the browser walk measured
+       every plan figure at 320 px reporting labels of 7.5 px, because a walkthrough
+       frame is narrower than the page and the SVG scales with it: 62 failures, all
+       legible labels turned unreadable. A picture a learner cannot read is worse
+       than none, so the drawing stays where it is drawn at full width (the read
+       below, and the frame that owns it), and this frame carries the whole hook
+       instead — which is the half of the audit's point that survived.
+    */
     frames.push({
       id: "hook",
       kind: "hook",
       eyebrow: chrome.startEyebrow,
       title: firstSentences(lesson.objectives[0]?.statement ?? "", 1) || chrome.fallbackHookTitle,
-      body: firstSentences(hook, 2),
+      body: hook && hookWords <= 60 ? hook : firstSentences(hook, 2),
       note: firstSentences(why, 2),
       speech: "",
     });
