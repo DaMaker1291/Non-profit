@@ -758,30 +758,30 @@ export const COMPUTING_NETWORKS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A message leaves a phone as one file and arrives at a server as many small packets. Some take a different route, one arrives late, and one is lost. The receiver still reconstructs the original message in the right order. The internet is not a wire from your device to a website; it is a collection of networks that agree on how to pass small addressed pieces toward a destination.",
+      "A message leaves a phone as one file. It reaches the server as many small packets. Some packets take a different route. One arrives late, and one is lost. The receiver still rebuilds the original message in the right order. The internet is not one wire to the site. It is many networks that pass small addressed pieces along.",
     why:
-      "Most explanations of the internet stop at “data travels in packets”. That is true and nearly useless without the addressing, routing and reassembly that make packets work. This lesson separates the jobs: IP moves a packet toward an address, TCP checks that the stream is complete and ordered, DNS turns a name into an address, and HTTP gives meaning to the request. Keeping those layers separate explains why a DNS failure, a packet loss and a slow server produce different symptoms.",
+      "Most explanations stop at “data travels in packets”. That is true and nearly useless on its own. Packets only work because of the addressing, routing and rebuilding around them. This lesson keeps the jobs apart. IP moves a packet toward an address. TCP checks that the stream is complete and in order. DNS turns a name into an address. HTTP gives the request its meaning. Keeping the layers apart explains three symptoms. A name that will not resolve. A packet that is lost. A server that is slow. Each one looks different.",
   },
   explanation: [
     {
       heading: "Packets are addressed pieces, not tiny messages",
       paragraphs: [
-        "A packet carries a header and a payload. The header includes source and destination IP addresses, a protocol number and enough information for routers to forward it. The payload is a slice of the original data. An IP address is itself a fixed-width binary number: its bits are grouped into a notation people can read, but routers compare the binary network and host parts. Splitting a file into packets lets different pieces travel independently and lets the network share links among many conversations. A packet does not need to know the whole route; each router chooses the next hop toward the destination.",
-        "Packets can arrive out of order, be duplicated or be lost. IP itself does not repair that; it is a best-effort delivery service. TCP adds sequence numbers, acknowledgements and retransmission so an application sees a reliable, ordered stream. UDP omits those guarantees and is used where timeliness matters more than completeness, such as a live call. The choice of transport is a design decision, not a detail hidden from the programmer.",
+        "A packet carries a header and a payload. The header holds the source and destination IP addresses. It also holds a protocol number, so routers can forward the packet. The payload is one slice of the original data. An IP address is a fixed-width binary number. People write it in a shorter notation. Routers compare its network part and its host part. Splitting a file lets the pieces travel on their own. Many conversations can then share one link. A packet does not need the whole route. Each router picks the next hop toward the destination.",
+        "Packets can arrive out of order. They can be duplicated, and they can be lost. IP does not repair any of that. It is a best-effort service. TCP adds sequence numbers, acknowledgements and retransmission. The application then sees a stream that is complete and in order. UDP drops those guarantees. It suits a live call, where timeliness beats completeness. The choice of transport is a design decision. It is not a hidden detail.",
       ],
     },
     {
       heading: "DNS is a distributed name service",
       paragraphs: [
-        "People use names; routers use addresses. DNS resolves a domain name to an IP address through a hierarchy of servers and caches. A resolver may answer from its cache, or ask a root server, a top-level-domain server and the authoritative server for the domain. The answer has a time-to-live so caches eventually refresh. DNS is itself a distributed database, and its caching is why a change can take time to appear everywhere.",
-        "A DNS failure looks different from a server failure. If the name cannot resolve, the browser never reaches the address; if the address resolves but the server is down, the connection fails later. Understanding the order narrows the diagnosis. It also explains why a stale cache can send a user to an old address even after the service has moved.",
+        "People use names, and routers use addresses. DNS turns a domain name into an IP address. It works through a hierarchy of servers and caches. A resolver may answer from its cache. Otherwise it asks a root server, a top-level-domain server and the domain's own server. Each answer has a time-to-live, so caches refresh later. DNS is itself a distributed database. Its caching is why a change takes time to reach everyone.",
+        "A DNS failure looks different from a server failure. If the name does not resolve, the browser never reaches an address. If the name resolves but the server is down, the connection fails later. The order of the steps narrows the diagnosis. It also explains a stale cache. A user can be sent to an old address after the service has moved.",
       ],
     },
     {
-      heading: "Latency and bandwidth are different constraints",
+      heading: "Latency and bandwidth are different limits",
       paragraphs: [
-        "Bandwidth is the amount of data a link can carry per second; latency is the time a small message takes to travel to the destination and back. A satellite link can have high bandwidth and high latency. A large file may download quickly once started, while a video call still feels delayed because each turn taking a long round trip. Jitter is variation in latency, and it is what makes a call stutter even when the average delay looks acceptable.",
-        "A network engineer measures the constraint that matters. Upgrading bandwidth will not fix a turn-taking delay caused by distance; moving a server closer or using a relay can reduce latency without adding capacity. Conversely, lowering latency will not make a huge backup transfer faster if the link is saturated. The symptom should decide the metric, not the other way round.",
+        "Bandwidth is the data a link carries each second. Latency is the time a small message takes to go and return. A satellite link can have high bandwidth and high latency. A large file may still download quickly. A video call can still feel delayed, because every turn waits a long round trip. Jitter is a change in latency. It makes a call stutter even when the average delay looks fine.",
+        "A network engineer measures the limit that matters. More bandwidth will not fix a delay caused by distance. A closer server or a relay can cut latency without more capacity. In the same way, lower latency will not speed a huge backup. A full link stays the limit. The symptom should choose the metric. Not the other way round.",
       ],
     },
   ],
@@ -790,31 +790,31 @@ export const COMPUTING_NETWORKS = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The simulation splits a message into numbered packets and reassembles them by sequence number. It is a model, not a real TCP stack, but it shows why the number is necessary.",
+        "The program splits a message into numbered packets. It then rebuilds them by sequence number. This is a model, not a real TCP stack. It still shows why the number matters.",
       notation:
         "def packetize(message, size=4):\n    return [(i, message[i:i + size]) for i in range(0, len(message), size)]\n\ndef reassemble(packets):\n    ordered = sorted(packets, key=lambda packet: packet[0])\n    return \"\".join(payload for _, payload in ordered)\n\nparts = packetize(\"NETWORKS\")\nprint(reassemble(list(reversed(parts))))",
       caption:
-        "The sequence number is the index of the slice. Sorting by it restores the original order even when the packets arrive reversed, which is the core of TCP's ordering job.",
+        "The sequence number is the index of each slice. Sorting by it restores the original order, even when the packets arrive reversed. That sorting is the core of the ordering job TCP does for a stream.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace follows one request through resolution, connection and response. Each line names the layer doing the work, so a failure can be located rather than described as “the internet is down”.",
+        "The trace follows one request. It covers name resolution, the connection and the response. Each line names the layer at work. A failure can then be located, not just called “the internet is down”.",
       notation:
         "browser: GET https://school.example\nDNS result = 203.0.113.10 (cache miss)\nTCP connection = established on 443 (3-way handshake)\nTLS session keys = derived; certificate = valid\nHTTP status = 200 OK; body = 18 KB HTML\nbrowser: parse HTML, request CSS and images",
       caption:
-        "DNS happens before a connection can be made. The HTTP request happens after the connection and TLS are established, so a certificate error and a 404 are different failures.",
+        "DNS happens before any connection can be made. The HTTP request happens after the connection and its TLS handshake. A certificate error and a missing page are therefore different failures at different steps.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The test checks loss and reordering, the two behaviours a toy reassembler must survive. A test that only sends packets in order would not exercise the sequence number at all.",
+        "The test checks loss and reordering. Those are the two things a small reassembler must survive. A test that only sends packets in order never uses the sequence number.",
       notation:
         "parts = packetize(\"ABCDEFGH\", 2)\nassert reassemble(parts) == \"ABCDEFGH\"\nassert reassemble(list(reversed(parts))) == \"ABCDEFGH\"\nassert reassemble([parts[2], parts[0], parts[3], parts[1]]) == \"ABCDEFGH\"\n# A missing packet would leave a gap; TCP requests it again.",
       caption:
-        "Reversing and shuffling the packets proves that reassembly uses the sequence number rather than arrival order. A missing packet is a separate reliability case.",
+        "Reversing and shuffling the packets proves one thing. Reassembly reads the sequence number, not the arrival order. A missing packet is a separate problem, and that one is the reliability case.",
     },
   ],
   workedExamples: [
@@ -824,19 +824,19 @@ export const COMPUTING_NETWORKS = defineGapLesson({
         "A 12 KB file is split into 1 KB packets. Explain what the receiver needs besides the payloads to reconstruct the file.",
       steps: [
         {
-          move: "Each packet needs a sequence number or byte offset so the receiver knows where its payload belongs.",
+          move: "Each packet needs a sequence number or a byte offset. The receiver then knows where its payload belongs.",
           why:
-            "Arrival order is not guaranteed. Without a position, the receiver can collect every piece and still not know how to join them.",
+            "Arrival order is not guaranteed. Without a position, the receiver can hold every piece and still not join them.",
         },
         {
-          move: "The receiver needs a known total length or an end marker to know when the file is complete.",
+          move: "The receiver also needs a total length or an end marker. That is how it knows the file is complete.",
           why:
-            "A missing final packet can look like a shorter file. The end condition distinguishes “finished” from “still waiting”.",
+            "A missing last packet can look like a shorter file. The end condition tells “finished” apart from “still waiting”.",
         },
         {
-          move: "TCP acknowledgements and retransmission recover a missing packet; IP alone would leave a gap.",
+          move: "TCP acknowledgements and retransmission recover a missing packet. IP alone leaves a gap.",
           why:
-            "IP is best effort. The reliability guarantee belongs to the transport layer, which is why the application can read a continuous stream.",
+            "IP is best effort. The reliability promise belongs to the transport layer. That promise is why the application reads a continuous stream.",
         },
       ],
       answer:
@@ -848,19 +848,19 @@ export const COMPUTING_NETWORKS = defineGapLesson({
         "A user can load a small page quickly but a video call lags. Which metric explains the call, and why is bandwidth not the first suspect?",
       steps: [
         {
-          move: "The small page proves the connection works and has enough bandwidth for a modest transfer.",
+          move: "The small page proves the link works. It also shows enough bandwidth for a modest transfer.",
           why:
-            "A page loading quickly is evidence about capacity and reachability, but it does not measure how long a round trip takes under continuous interaction.",
+            "A quick page is evidence about capacity and reachability. It does not measure how long one round trip takes during a conversation.",
         },
         {
-          move: "A call depends on round-trip latency and jitter, because each participant waits for the other's audio.",
+          move: "A call depends on round-trip latency and jitter. Each person waits for the other's audio.",
           why:
-            "Conversation is turn-taking. A long or variable delay is audible even when the link can carry the video stream's bitrate.",
+            "A conversation takes turns. A long or changing delay is audible. It is audible even when the link can carry the video rate.",
         },
         {
-          move: "Measure round-trip time and jitter before adding bandwidth; a closer relay may help more.",
+          move: "Measure round-trip time and jitter before adding bandwidth. A closer relay may help more.",
           why:
-            "The symptom points to delay, not capacity. Buying more bandwidth would not shorten the distance or stabilise the delay.",
+            "The symptom points to delay, not to capacity. More bandwidth will not shorten the distance or steady the delay.",
         },
       ],
       answer:
@@ -872,9 +872,9 @@ export const COMPUTING_NETWORKS = defineGapLesson({
       id: "m1",
       belief: "A packet always follows the same route from sender to receiver.",
       whyItFails:
-        "Routers choose a next hop based on their current routing information, and different packets can take different paths. A route can change while a connection is active. That is why packets carry addresses and sequence information rather than relying on a fixed circuit.",
+        "Routers choose the next hop from their current routing information. Different packets can take different paths. A route can also change during a connection. That is why packets carry addresses and sequence numbers. They cannot rely on a fixed circuit.",
       correction:
-        "Think of each packet as addressed independently. The receiver reassembles by sequence number, and TCP handles loss or reordering across whatever paths were used.",
+        "Treat each packet as addressed on its own. The receiver rebuilds the message by sequence number. TCP handles loss and reordering across whatever paths were used.",
       contrast: {
         wrong: "The file travels down one wire from the server to me.",
         right: "The file is split into addressed packets that may take different routes and are reassembled at my device.",
@@ -884,9 +884,9 @@ export const COMPUTING_NETWORKS = defineGapLesson({
       id: "m2",
       belief: "More bandwidth always fixes a slow internet connection.",
       whyItFails:
-        "Bandwidth is capacity, not delay. A call or game can be slow because each round trip takes too long, even when the link is mostly idle. Adding capacity does not reduce the speed of light or the number of hops.",
+        "Bandwidth is capacity, not delay. A call or a game can feel slow because each round trip takes too long. That happens even on a mostly idle link. More capacity does not shorten the distance or remove hops.",
       correction:
-        "Measure latency, jitter and packet loss as well as throughput. Choose the fix that matches the symptom: capacity for bulk transfer, proximity or routing for delay, and loss recovery for a damaged link.",
+        "Measure latency, jitter and packet loss as well as throughput. Then choose the fix that matches the symptom. Capacity helps bulk transfer. Proximity or routing helps delay. Loss recovery helps a damaged link.",
       contrast: {
         wrong: "The video call lags, so upgrade to a faster plan.",
         right: "The call lags because round-trip time is high; a closer server or relay may help more than extra bandwidth.",
@@ -897,38 +897,38 @@ export const COMPUTING_NETWORKS = defineGapLesson({
     {
       id: "p1",
       prompt: "What does DNS return for a domain name?",
-      hint: "It is not the web page itself; it is the address a connection can use.",
+      hint: "It is not the page. It is the address a connection can use.",
       answer: "An IP address (and related records) that the client can use to reach the service.",
       feedback: {
-        correct: "You separated name resolution from the page request.",
+        correct: "You kept name resolution apart from the page request.",
         incorrect:
-          "DNS resolves the name to an address. The HTTP request for the page happens after the client knows where to connect.",
+          "DNS turns the name into an address. The page request happens after the client knows where to connect.",
       },
     },
     {
       id: "p2",
       prompt:
         "Why can a packet arrive after a later packet, and what restores the order?",
-      hint: "Routers forward independently; the transport layer has a number for each piece.",
+      hint: "Routers forward each packet on its own. The transport layer numbers each piece.",
       answer:
         "Different packets can take different routes or wait in different queues, so arrival order varies. TCP uses sequence numbers to restore the original order.",
       feedback: {
-        correct: "You separated routing from the transport-layer ordering guarantee.",
+        correct: "You kept routing apart from the ordering promise.",
         incorrect:
-          "IP does not promise order. TCP's sequence numbers let the receiver sort the stream and detect a missing piece.",
+          "IP does not promise order. TCP uses sequence numbers to sort the stream and to spot a missing piece.",
       },
     },
     {
       id: "p3",
       prompt:
         "A school has a 1 Gbit/s link but a video call still stutters. Name one measurement to take before buying more bandwidth.",
-      hint: "The link has capacity; what else affects a live conversation?",
+      hint: "The link has capacity. What else affects a live conversation?",
       answer:
         "Measure round-trip latency, jitter and packet loss. A call can stutter because delay varies or packets are lost even when throughput is plentiful.",
       feedback: {
-        correct: "You measured the quality of the path rather than assuming capacity is the only constraint.",
+        correct: "You measured the quality of the path. You did not assume capacity is the only limit.",
         incorrect:
-          "Bandwidth is only one property. Latency, jitter and loss directly affect a live call and can be poor on a fast link.",
+          "Bandwidth is one property only. Delay, jitter and loss affect a live call. A fast link can still be poor.",
       },
     },
   ],

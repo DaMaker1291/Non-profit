@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T12:58:35.300Z",
+  "generatedAt": "2026-12-14T14:01:55.048Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-14T12:36:41.948Z",
+    "at": "2026-12-14T13:44:18.596Z",
     "command": "npm run verify:lesson",
-    "passed": 3862,
+    "passed": 3890,
     "failed": 0,
     "authoredLessons": 136,
     "authoredCatalogue": 136,
@@ -3220,7 +3220,7 @@
       "conceptId": "conditionals",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -3580,7 +3580,7 @@
       "conceptId": "lists-arrays",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -3724,7 +3724,7 @@
       "conceptId": "networks",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -3940,7 +3940,7 @@
       "conceptId": "variables",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,

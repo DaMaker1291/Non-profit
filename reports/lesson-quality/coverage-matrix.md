@@ -1,6 +1,6 @@
 # Authored lesson coverage matrix
 
-Generated 2026-12-14T12:58:35.300Z.
+Generated 2026-12-14T14:01:55.048Z.
 
 All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.
 
@@ -13,7 +13,7 @@ All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exis
 - Short-answer items with a deterministic key: **278**; without a key: **51** in **26** lessons.
 - Constructed responses: **234**; structured items: **15**; code labs: **19**; gap fill: **1**; matching: **2**; ordering: **1**; diagram items: **3**.
 - Authored block figures: **30** blocks across **27** lessons. Interactive fraction model: **1** lesson; probability models: **2** lessons.
-- All 136 lesson pages were painted by the last recorded browser walk (3862 passed, 0 failed at 2026-12-14T12:36:41.948Z).
+- All 136 lesson pages were painted by the last recorded browser walk (3890 passed, 0 failed at 2026-12-14T13:44:18.596Z).
 - All three retrieval intervals exist in **136 / 136** lessons; **0** use only next-day and/or week-later.
 - Subject-teacher reviewed: **0**; learner-tested: **0**. No review or learner claim is inferred here.
 
@@ -111,17 +111,17 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | algorithms-sort | computing | supplemental | 15/18 | SsK | S | page K |
 | binary-data | computing | supplemental | 15/18 | SsK | S | page K |
 | complexity | computing | supplemental | 15/18 | SsK | S | page K |
-| conditionals | computing | supplemental | 15/18 | SsK | S | page K |
+| conditionals | computing | authored | 15/18 | SsK | S | page K |
 | cybersecurity | computing | supplemental | 15/18 | SsK | S | page K |
 | databases-sql | computing | supplemental | 15/18 | SsK | S | page K |
 | dictionaries | computing | supplemental | 15/18 | SsK | S | page K |
 | functions-code | computing | supplemental | 15/18 | SsK | S | page K |
-| lists-arrays | computing | supplemental | 15/18 | SsK | S | page K |
+| lists-arrays | computing | authored | 15/18 | SsK | S | page K |
 | loops | computing | supplemental | 15/18 | SsK | S | page K |
-| networks | computing | supplemental | 15/18 | SsK | S | page K |
+| networks | computing | authored | 15/18 | SsK | S | page K |
 | recursion | computing | supplemental | 15/18 | SsK | S | page K |
 | statistics-data | computing | supplemental | 15/18 | SsK | S | page K |
-| variables | computing | supplemental | 15/18 | SsK | S | page K |
+| variables | computing | authored | 15/18 | SsK | S | page K |
 | web-stack | computing | supplemental | 15/18 | SsK | S | page K |
 | what-is-code | computing | supplemental | 15/18 | sKHO | HO | page K H O |
 | addition | maths | authored | 15/18 | SC | S | page |

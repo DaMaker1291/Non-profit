@@ -112,7 +112,7 @@ const PILOT_LESSON_PLANS = {
     // pictures.
     decimals: {
         conceptId: "decimals",
-        objective: "Read 0.45 aloud as 45 hundredths, put a list of decimals in size order, multiply two of them without losing the point, and change a recurring decimal into a fraction.",
+        objective: "Read a decimal aloud by its place value. Order decimals, multiply them and change a recurring decimal into a fraction.",
         intuition: "Two prices on a shelf: £0.50 and £0.45. The second one has MORE digits, and the first is worth more — 50p beats 45p. That is the whole difficulty of decimals in one comparison: the digits are not the amount, their position is. A decimal continues the place-value system whole numbers already use, past a point and into tenths, hundredths and thousandths, so the column a digit sits in decides what it counts.",
         idea: [
             "Read the point as the word \"and\": 0.45 is 4 tenths and 5 hundredths, which is 45/100. Everything to the right of the point is a fraction whose denominator is a power of ten, and each step further right divides the value by ten again — tenths, then hundredths, then thousandths. A digit's position is doing exactly the work it does in 452, where the 4 means 400, except now it continues into amounts smaller than one.",
@@ -146,7 +146,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The ellipsis means the 3s continue without end, which is exactly 1/3. Dividing 1 by 3 leaves remainder 1 at every step, so the digit 3 repeats forever. Rounding to 0.33 would be an approximation, but the recurring decimal is exact.",
             },
         ],
-        usedFor: "Percentages (0.45 is 45%), measurement to a stated precision, ratio and standard form all read decimals, and rounding an answer to one decimal place is a judgement about which column the question cares about. Recurring decimals also decide whether a fraction can be written exactly as a terminating decimal, which matters in measurement and in algebra.",
+        usedFor: "Percentages read decimals: 0.45 is 45%. Measurement to a stated precision, ratio and standard form read decimals too. Rounding an answer to one decimal place is a choice about the column. Recurring decimals decide whether a fraction can be written exactly as a terminating decimal. That matters in measurement and in algebra.",
         review: "unreviewed",
         // THE WORKED-ON-SCREEN ROUTE. This plan deliberately draws no static figure
         // because the figure vocabulary has no place-value table; a real video is
@@ -163,7 +163,7 @@ const PILOT_LESSON_PLANS = {
     },
     fractions: {
         conceptId: "fractions",
-        objective: "Read a fraction as a number, compare two of them, and say why 1/8 is smaller than 1/4 when 8 is bigger.",
+        objective: "Read a fraction as a number. Compare two fractions. Say why 1/8 is smaller than 1/4, although 8 is bigger.",
         intuition: "Two chocolate bars, identical. One is broken into four pieces, the other into eight, and you are handed one piece of each. The eight-piece bar gave you the SMALLER piece even though 8 is the bigger number — because the number underneath the fraction is not how much you get, it is how many pieces the bar was cut into. Every fraction question starts by asking which of those two things the number is doing.",
         idea: [
             "A fraction counts equal pieces of one whole. In 3/4 the bottom number, 4, says the whole was cut into four equal pieces; the top number, 3, says how many of them you have. Say it out loud that way — \"three pieces, each a quarter\" — and the notation stops being two numbers stacked up.",
@@ -197,7 +197,7 @@ const PILOT_LESSON_PLANS = {
                 why: "That holds only while both fractions are taken from the SAME whole. 3/5 of a short bar can be a shorter piece than 1/5 of a long one — cut two bars of different lengths and check. A fraction describes a share of a particular whole, so the first question is always what the whole is; a comparison that never names its whole is not yet a comparison.",
             },
         ],
-        usedFor: "Percentages and decimals are fractions in another notation, ratio compares two of them, and probability is one: the chance of a six is 1/6, which is a fraction before it is ever a percentage.",
+        usedFor: "Percentages and decimals are fractions in another notation. Ratio compares two fractions. Probability is a fraction too: the chance of a six is 1/6. That is a fraction before it is ever a percentage.",
         review: "unreviewed",
         // THE SECOND ROUTE FOR A LEARNER THE FIRST ROUTE DID NOT REACH. Measured
         // need, not a hunch: `fractions` is a stage-0 concept and the first
@@ -229,7 +229,7 @@ const PILOT_LESSON_PLANS = {
         // these slices fill it.
         figure: {
             spec: { kind: "pie", sectorDegrees: 270, label: "3/4", slices: 4 },
-            caption: "Three quarters of one whole: the circle is the 1, and the shaded part is three of its four equal slices. A quarter is one slice, so three of them are 3/4 — and four of them would fill the circle exactly.",
+            caption: "Three quarters of one whole. The circle is the 1. The shaded part is three of its four equal slices. A quarter is one slice. Three of them make 3/4. Four of them would fill the circle.",
         },
     },
     // ── THE LINK BETWEEN THE TWO, AND THE MOST-HIT BELIEF IN THE BANK ────────
@@ -266,7 +266,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The whole parts may be added directly, but the fraction parts are counted in halves and thirds, so they need a shared size first: 3/6 + 2/6 = 5/6, giving 3 5/6. The 2/5 comes from adding halves to thirds as if the bottoms were quantities — the same slip as 1/2 + 1/3 = 2/5.",
             },
         ],
-        usedFor: "Percentages (a percentage is a fraction with 100 on the bottom), ratio and proportion, probability added along a tree's branches, and algebraic fractions — x/2 + x/3 needs exactly this shared-denominator move with letters in it.",
+        usedFor: "Percentages use it. A percentage is a fraction with 100 on the bottom. Ratio and proportion use it. So does probability, when you add along a tree's branches. Algebra uses it too. You solve x/2 + x/3 with exactly this shared-denominator move, with letters in place of numbers.",
         review: "unreviewed",
         // THE PICTURE STATES THE MOVE THE METHOD ASKS FOR. A shaded sector says "this
         // much"; the same shading with the circle cut into six says "four of six",
@@ -280,7 +280,7 @@ const PILOT_LESSON_PLANS = {
     },
     "factors-primes": {
         conceptId: "factors-primes",
-        objective: "Decide whether a number is a factor or a multiple, write a whole number as a product of primes, and use the prime factorisations to find the HCF and LCM of two numbers.",
+        objective: "Decide whether a number is a factor or a multiple. Write a whole number as a product of primes. Use both prime factorisations to find the HCF and LCM.",
         intuition: "A tiler has 36 identical square tiles and arranges them as a rectangle with no gaps. She can make 1 row of 36, 2 rows of 18, 3 rows of 12, 4 rows of 9, or 6 rows of 6. Nothing about the tiles changed; each arrangement is a factor pair. Turn the same multiplication around and 36 is a multiple of 6 — the two words describe the two directions of one fact.",
         idea: [
             "A factor of a number divides it exactly, leaving no remainder. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18 and 36. They come in pairs because a multiplication fact and a division fact say the same thing: 4 × 9 = 36, so 4 and 9 are both factors. The pair 6 × 6 appears once because the two factors are the same. A multiple of 6 is made by multiplying 6 by a whole number: 6, 12, 18, 24, 30, and so on. 36 is a multiple of 6; 6 is a factor of 36. The relationship has a direction, and swapping the words changes the truth.",
@@ -308,7 +308,7 @@ const PILOT_LESSON_PLANS = {
                 why: "864 is a common multiple, since both numbers divide it, but it is not the LOWEST. The product counts the shared primes twice. Taking each prime at its highest power gives 2³ × 3² = 72, and 72 ÷ 24 = 3 and 72 ÷ 36 = 2. The product is an upper bound, not the answer to 'lowest'.",
             },
         ],
-        usedFor: "Simplifying fractions uses the HCF of the numerator and denominator; adding fractions uses the LCM of the denominators. Ratio, probability, algebra with integer factors and every later factorising skill depend on seeing a number as a product of primes.",
+        usedFor: "Simplifying fractions uses the highest common factor of the numerator and the denominator. Adding fractions uses the lowest common multiple of the denominators. Ratio uses it. Probability uses it. So does algebra with whole-number factors. Every later factorising skill depends on seeing a number as a product of primes.",
         review: "unreviewed",
         provenance: "pilot",
         terms: [
@@ -327,7 +327,7 @@ const PILOT_LESSON_PLANS = {
     },
     percentages: {
         conceptId: "percentages",
-        objective: "Find a percentage of an amount, work out a percentage change, and explain why a 20% rise followed by a 20% fall does not return to where you started.",
+        objective: "Find a percentage of an amount. Work out a percentage change. Explain why a 20% rise then a 20% fall changes the amount.",
         intuition: "A shop raises a £100 jacket by 20%, and the price tag now reads £120. A month later it takes 20% off — and the tag reads £96, not £100. Nobody made a mistake and nothing was hidden: the second 20% was taken off a bigger number, because the first one had already changed what \"the price\" is. Percentages always act on whatever the amount is NOW, and almost every percentage error is a question about which amount that is.",
         idea: [
             "Per cent means \"per hundred\", so a percentage is a fraction with 100 on the bottom. 45% = 45/100 = 0.45, and 7% = 0.07. Writing the percentage as a decimal is not a shortcut, it is the definition: it is the number you can multiply by.",
@@ -351,7 +351,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The change is measured against the amount before it happened, which was 80: 12/80 = 15%. Dividing by the new value understates every increase and overstates every decrease, and the error is largest exactly where percentages matter most — big changes.",
             },
         ],
-        usedFor: "Interest and depreciation, every statistic in a news report, concentration in chemistry and efficiency in physics, and the ratio and proportion work that follows it.",
+        usedFor: "Interest and depreciation use percentages. So does every statistic in a news report. So do concentration in chemistry and efficiency in physics. So does the ratio and proportion work that comes next.",
         review: "unreviewed",
         video: {
             url: "https://www.khanacademy.org/math/pre-algebra/xb4832e56:percentages/xb4832e56:equivalent-representations-of-percent-problems/v/taking-a-percentage-example",
@@ -370,7 +370,7 @@ const PILOT_LESSON_PLANS = {
     },
     negatives: {
         conceptId: "negatives",
-        objective: "Read, compare and calculate with numbers below zero, including negative fractions, and know which way the answer goes.",
+        objective: "Read, compare and calculate with numbers below zero. Include negative fractions, and know which way the answer goes.",
         intuition: "An underground car park already uses this idea. You are parked on level −2 and you drive up four floors. You do not arrive at 5: you arrive at 3, because you started below street level and passing zero changes nothing about the counting. Every rule about negatives is that one picture — a number line where zero is not a wall you stop at, but a line you can walk straight past.",
         idea: [
             "A negative number is an amount below zero. −4 sits the same distance from zero as 4 does, on the other side, which is why the sign is the only thing separating them: the distance of −4 from zero is 4, exactly as it is for 4. The sign says direction, not size.",
@@ -402,7 +402,7 @@ const PILOT_LESSON_PLANS = {
                 why: "Dividing by two fifths asks how many two-fifths fit, so the second fraction is inverted: −3/4 × 5/2 = −15/8. Multiplying by 2/5 instead would make the result smaller and would reverse the operation.",
             },
         ],
-        usedFor: "Coordinates, gradients and inequalities all stand on this: a point below the axis, a line falling to the right, or any inequality you multiply by −1. Negative fractions carry the same reading into ratio, probability and algebraic fractions.",
+        usedFor: "Coordinates, gradients and inequalities stand on this. A point below the axis. A line falling to the right. Any inequality you multiply by −1. Negative fractions carry the same reading into ratio, probability and algebraic fractions.",
         review: "unreviewed",
         // THE ADVANCED ROUTE. A learner whose evidence shows mastery of the moves is
         // handed the same picture as an ALGEBRA (numbers are positions, operations are
@@ -438,7 +438,7 @@ const PILOT_LESSON_PLANS = {
     // order they must land, traps that say WHY the wrong move fails.
     "place-value": {
         conceptId: "place-value",
-        objective: "Read and write any number by what each digit is actually worth, and explain what multiplying or dividing by ten does to it.",
+        objective: "Read and write any number by what each digit is worth. Explain what multiplying or dividing by ten does to it.",
         intuition: "A bus goes past with the number 45 on the front. A price tag reads £45. The digits are the same, but each digit's value comes from its column, not from its shape: move the 4 one place to the left and it is worth ten times as much. That is why 405 and 45 are not the same amount of anything.",
         idea: [
             "Every column is ten times the column on its right. So 452 is not \"four, five, two\": it is 4 hundreds + 5 tens + 2 ones = 400 + 50 + 2. The digit 4 is worth 400 here, 40 in 45, and 4 in 4 — the same symbol, three different amounts.",
@@ -472,7 +472,7 @@ const PILOT_LESSON_PLANS = {
             "Zero holds a column open; 405 is not 45.",
             "Multiplying by 10 moves the digits one column left; the decimal point stays put.",
         ],
-        usedFor: "Column addition and subtraction, long multiplication and division, decimals, rounding and standard form all read the columns this way.",
+        usedFor: "Column addition and subtraction read the columns this way. So do long multiplication and division. So do decimals, rounding and standard form.",
         review: "unreviewed",
         video: {
             url: "https://www.youtube.com/watch?v=wx2gI8iwMCA",
@@ -522,7 +522,7 @@ const PILOT_LESSON_PLANS = {
             "Partition by place value: 23 × 4 = 80 + 12 = 92.",
             "The second row of a long multiplication is TENS, so it is shifted; estimate to check.",
         ],
-        usedFor: "Division, fractions, ratio and proportion, area, algebra (3x means 3 times x) and every formula that multiplies a rate by a time.",
+        usedFor: "Division and fractions use it. So do ratio and proportion, and area. So does algebra, where 3x means 3 times x. So does every formula that multiplies a rate by a time.",
         review: "unreviewed",
         // THE ARRAY IS THE IDEA. Four rows of three is the picture the intuition
         // opens with, and the same rectangle on its side is why 4 × 3 = 3 × 4 — a
@@ -562,7 +562,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The power binds to 3 alone and the minus is applied afterwards: −(3²) = −9. If the negative is meant to be squared, it has to be bracketed as (−3)², which is why that bracket gets written.",
             },
         ],
-        usedFor: "Every formula you meet later — substituting into 3x² + 2, evaluating a physics equation, simplifying an expression — is this order applied to letters instead of numbers.",
+        usedFor: "Every formula you meet later uses this order. That includes substituting into 3x² + 2. It includes evaluating a physics equation. It includes simplifying an expression. Letters replace the numbers, and the order stays the same.",
         review: "unreviewed",
         video: {
             url: "https://www.youtube.com/watch?v=eoYThjIAhOc",
@@ -576,7 +576,7 @@ const PILOT_LESSON_PLANS = {
     },
     "algebra-expressions": {
         conceptId: "algebra-expressions",
-        objective: "Write an expression for a situation, simplify it by collecting like terms, and evaluate it for a given value.",
+        objective: "Write an expression for a situation. Simplify it by collecting like terms. Evaluate it for a given value.",
         intuition: "A letter is a label on a box you have not opened. \"3x + 2\" says: three boxes of the same size, and two loose counters. You can merge boxes with boxes — 2x + 3x is five boxes — but a box cannot be added to a counter, which is exactly why 3x + 2y stays as it is.",
         idea: [
             "A term is built from a coefficient and a letter part: in 5x the 5 multiplies the x. 5x means x + x + x + x + x. It does not mean 5 followed by x, and it does not mean 5 + x.",
@@ -599,7 +599,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The power belongs to x alone. With x = 3, 2x² = 2 × 9 = 18, while (2x)² = 36. Whenever the coefficient is meant to be squared too, the bracket has to be written.",
             },
         ],
-        usedFor: "Solving equations, expanding and factorising, and every formula in science: once you can read 3x + 2 as a quantity, the rest of algebra is the same language.",
+        usedFor: "Solving equations uses this. So do expanding and factorising. So does every formula in science. Read 3x + 2 as one quantity, and the rest of algebra uses the same language.",
         review: "unreviewed",
         // THE AREA MODEL OF EXPANSION. "Every term inside is multiplied" is a rule a
         // learner can recite and still not apply; a rectangle whose corner cell is
@@ -639,7 +639,7 @@ const PILOT_LESSON_PLANS = {
                 why: "Two points are enough to fix a straight line, so a curve on a linear equation means a mistake in the table. Checking one plotted point by substituting its x into the equation catches it before the line is drawn.",
             },
         ],
-        usedFor: "Straight-line graphs, gradients, quadratics and every graph in science: this is where algebra becomes something you can see.",
+        usedFor: "Straight-line graphs use this. So do gradients and quadratics. So does every graph in science. Here algebra becomes something you can see.",
         review: "unreviewed",
         // THE POINTS AND THE LINE THEY MAKE. A table of values plus a rule is how
         // the idea is taught; the picture is what makes "constant step in x, constant
@@ -685,7 +685,7 @@ const PILOT_LESSON_PLANS = {
                 why: "Those numbers multiply to 6 but add to 7, and the middle term says 5. Both clues have to hold at once; check by expanding the pair back and seeing whether you recover the expression you started with.",
             },
         ],
-        usedFor: "Quadratics, completing the square, the quadratic formula and any area problem with an unknown side — this is the multiplication that all of them are built on.",
+        usedFor: "Quadratics use this. So do completing the square and the quadratic formula. So does any area problem with an unknown side. All of them build on this multiplication.",
         review: "unreviewed",
         // THE FOUR BEDS OF THE GARDEN. "Every term meets every term" is a rule a
         // learner can recite and still leave a cross piece out; the grid makes the
@@ -703,7 +703,7 @@ const PILOT_LESSON_PLANS = {
     },
     "straight-lines": {
         conceptId: "straight-lines",
-        objective: "Find the gradient and intercept of a line from its equation or from two points, and say what each number does to the picture.",
+        objective: "Find a line's gradient and intercept from its equation or two points. Say what each number does to the picture.",
         intuition: "A taxi fare is a fixed charge to get in plus a price per mile: 3 + 2d. Change d and the fare changes at a steady rate; that rate is the whole line. Every straight line is a starting value plus a rate — and a graph is the fare chart you could read without doing the arithmetic again.",
         idea: [
             "y = mx + c carries two numbers. m is the gradient — how much y changes for each 1 across — and c is the value of y when x is 0, which is where the line crosses the vertical axis.",
@@ -727,7 +727,7 @@ const PILOT_LESSON_PLANS = {
                 why: "c is the value at x = 0, so 4 is where it crosses the VERTICAL axis. The horizontal crossing solves 2x + 4 = 0, which is x = −2. Substituting 0 for x, and separately 0 for y, tells you which is which without memorising anything.",
             },
         ],
-        usedFor: "Distance–time and velocity–time graphs, every rate in science, simultaneous equations solved by graphs, and finding the equation of a line through two given points.",
+        usedFor: "Distance–time graphs use this. So do velocity–time graphs. So does every rate in science. So do simultaneous equations solved by graphs, and the equation of a line through two points.",
         review: "unreviewed",
         // THE TRIANGLE IS THE DEFINITION. `m = rise ÷ run` is a sentence a learner can
         // recite while reading a steep line as shallow; drawn on the line, the two
@@ -776,7 +776,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The half of −6 is −3, not +3, so the bracket is (x − 3)². Expanding your answer is the test: (x + 3)² − 4 gives x² + 6x + 5 — the wrong sign on the middle term, which the expansion makes obvious in one line.",
             },
         ],
-        usedFor: "Turning points and curve sketching, maximum and minimum problems, solving quadratics that do not factorise, and the derivation of the quadratic formula itself.",
+        usedFor: "Curve sketching uses this. So do turning points. So do maximum and minimum problems. So does solving a quadratic that will not factorise. So does the derivation of the quadratic formula.",
         review: "unreviewed",
         // THE MISSING CORNER, DRAWN. x² + 6x is a square with two strips and a notch;
         // the 9 is the piece that closes it, and it has to READ as the added piece
@@ -795,7 +795,7 @@ const PILOT_LESSON_PLANS = {
     },
     quadratics: {
         conceptId: "quadratics",
-        objective: "Solve a quadratic equation by factorising, and know from the equation itself when to reach for the formula instead.",
+        objective: "Solve a quadratic equation by factorising. Know from the equation itself when to use the formula.",
         intuition: "A ball thrown upwards is at 6 metres on the way up and again on the way down. \"When is it 6 metres high?\" has two answers, and that is not a quirk of the ball — it is what a quadratic equation is: the same value reached twice, before and after the turning point. A quadratic can have two solutions, one, or none, and the equation itself tells you which.",
         idea: [
             "Put it in standard form first: everything on one side, zero on the other. x² + 5x = −6 becomes x² + 5x + 6 = 0. Factorising only works against zero, because the whole method rests on a product being zero — so this rearrangement is the first step, not tidying up.",
@@ -823,7 +823,7 @@ const PILOT_LESSON_PLANS = {
                 why: "It is information: the parabola sits entirely above or below the axis, so there is no real x making the expression zero. Say so, and support it with the sign of a — that is a complete answer, not a failed one.",
             },
         ],
-        usedFor: "Curve sketching, where a line meets a curve, maximum-area and optimisation problems, and any \"when does it reach\" question in physics — the two roots are the two times.",
+        usedFor: "Curve sketching uses this. So does a line meeting a curve. So do maximum-area and optimisation problems. So does any \"when does it reach\" question in physics. The two roots are the two times.",
         review: "unreviewed",
         // THE CROSSINGS ARE THE ROOTS, DRAWN. The plan's last idea says a sketch is a
         // check on the algebra; this is that sketch, computed from the same
@@ -843,7 +843,7 @@ const PILOT_LESSON_PLANS = {
     },
     surds: {
         conceptId: "surds",
-        objective: "Simplify, combine and rationalise surds, and say why an exact root can be a better answer than a decimal.",
+        objective: "Simplify, combine and rationalise surds. Say why an exact root can beat a decimal answer.",
         intuition: "Draw a square one metre by one metre and measure its diagonal. The length is real — you can cut a piece of string for it — but no fraction names it exactly. That length is √2, and a surd is how mathematics writes a number it can point at precisely but cannot write as a decimal that stops.",
         idea: [
             "A surd is a root of a number that is not a perfect square, kept in root form. √2 is about 1.41421356, and the digits never end and never repeat, so any decimal you write is an approximation — while √2 is the number itself. That is the whole reason surds are kept rather than evaluated.",
@@ -871,7 +871,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The roots are different sizes, so they do not combine — the same reason 3x + 5y is not 8xy. Numerically √2 + √3 ≈ 3.146 while √5 ≈ 2.236, and one decimal place of checking shows the sum is not the root of the sum.",
             },
         ],
-        usedFor: "Pythagoras and trig questions that need exact lengths, the quadratic formula (whose answers are often surds), circle geometry, and any calculation where rounding early would compound the error.",
+        usedFor: "Pythagoras and trig questions that need exact lengths use this. So does the quadratic formula, whose answers are often surds. So does circle geometry. So does any calculation where rounding early would compound the error.",
         review: "unreviewed",
         // THE SIMPLIFICATION IS A TILING. "Pull out the largest square factor" is a
         // procedure; a square of area 50 that is exactly 25 squares of area 2, five
@@ -885,7 +885,7 @@ const PILOT_LESSON_PLANS = {
     },
     "indices-intro": {
         conceptId: "indices-intro",
-        objective: "Use the index laws to multiply, divide and simplify powers — and say why each law is true.",
+        objective: "Use the index laws to multiply, divide and simplify powers. Say why each law is true.",
         intuition: "a³ is shorthand, not a new operation: it is a × a × a. Almost every index law is just counting how many copies of a you have written down, which is why the laws are simple — multiplying two powers does not need a rule so much as a tally.",
         idea: [
             "aᵐ means m copies of a multiplied together, so a⁵ = a × a × a × a × a. The base is the a; the index is the 5. The index counts copies, and it is not a value — a⁵ is not 5a.",
@@ -909,7 +909,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The power binds to the a alone, and the 2 is not inside it. With a = 2, 2a³ is 2 × 8 = 16, while (2a)³ is 2 × 2 × 2 × 8 = 64 — so a bracket has to be written whenever the coefficient was meant to be cubed too.",
             },
         ],
-        usedFor: "Standard form, growth and decay, surds and quadratic formulae all rest on these laws — and they are the difference between manipulating algebra and guessing at it.",
+        usedFor: "Standard form rests on these laws. So do growth and decay. So do surds. So do quadratic formulae. These laws are the difference between working with algebra and guessing at it.",
         review: "unreviewed",
         video: {
             url: "https://www.youtube.com/watch?v=XZRQhkii0h0",
@@ -923,7 +923,7 @@ const PILOT_LESSON_PLANS = {
     },
     "linear-equations": {
         conceptId: "linear-equations",
-        objective: "Solve one- and two-step equations, including with unknowns on both sides, and check the answer.",
+        objective: "Solve one- and two-step equations, including with unknowns on both sides. Check the answer.",
         intuition: "The equals sign is a balance beam. 3x + 5 = 20 says: three identical bags plus five weights balance twenty weights. Whatever you take off one pan you must take off the other, or the beam tips and the two sides are no longer equal — which is the whole reason the rules of solving work.",
         idea: [
             "An equation is a claim: these two expressions are equal. Solving means finding the value of x that makes the claim true. A value that breaks the balance is not a solution, however tidy the working looked.",
@@ -947,7 +947,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The 3 multiplies both terms inside the bracket, so the left side is 3x + 6, not 3x + 2. Missing it gives 3x + 2 = 15, x = 13/3 — an answer that a single check by substitution would have refused.",
             },
         ],
-        usedFor: "Formulae, simultaneous equations, rearranging, and every \"find the value of\" question in maths and science; also the discipline of checking an answer by substituting it back.",
+        usedFor: "Formulae use this. So does rearranging. So do simultaneous equations. So does every \"find the value of\" question in maths and science. It also teaches the habit of checking an answer by substituting it back.",
         review: "unreviewed",
         // THE BALANCE, AS COUNTS. 3x + 5 = 20 drawn as three bags and five weights
         // against twenty weights: the picture supplies the reason the operation is
@@ -966,7 +966,7 @@ const PILOT_LESSON_PLANS = {
     // the CBSE English-medium classroom, not translated from a UK worksheet.
     cells: {
         conceptId: "cells",
-        objective: "Name the parts of an animal and a plant cell, and explain how each part's structure helps it do its job.",
+        objective: "Name the parts of an animal and a plant cell. Explain how each part's structure helps it do its job.",
         intuition: "A brick wall and a living factory look equally solid from a distance, and only one of them is doing anything. A cell is the smallest piece of a living thing that can carry out all the processes of life: it takes in materials, releases energy, makes what it needs and gets rid of waste. Most cells are too small to see without a microscope, which is why the idea feels abstract until you look at one.",
         idea: [
             "A cell is the basic structural and functional unit of life. Every living organism is made of one cell (a bacterium) or many cells (a plant, an animal, you). The cell is not a container with parts floating in it by accident: each part, or organelle, has a job, and the shape of the part is tied to that job.",
@@ -1017,7 +1017,7 @@ const PILOT_LESSON_PLANS = {
                 why: "A mature human red blood cell loses its nucleus during development. That leaves more space for haemoglobin, so each cell can carry more oxygen. The absence is a specialisation, not a mistake in the diagram.",
             },
         ],
-        usedFor: "Photosynthesis, respiration, gas exchange and transport all depend on cell structure: chloroplasts, mitochondria, membranes and surface area are the same ideas used again in every later biology lesson.",
+        usedFor: "Photosynthesis and respiration depend on cell structure. So do gas exchange and transport. Chloroplasts, mitochondria, membranes and surface area come back in every later biology lesson.",
         recap: [
             "A cell is the smallest unit that carries out all the processes of life; its parts are organelles with specific jobs.",
             "Animal and plant cells share a membrane, cytoplasm, nucleus and mitochondria; plant cells also have a wall, chloroplasts and a large vacuole.",
@@ -1038,7 +1038,7 @@ const PILOT_LESSON_PLANS = {
     // things a learner is asked to use, not merely recall.
     photosynthesis: {
         conceptId: "photosynthesis",
-        objective: "Write the balanced equation for photosynthesis, explain what limits its rate, and interpret a rate-versus-light graph.",
+        objective: "Write the balanced equation for photosynthesis. Explain what limits its rate. Interpret a rate-versus-light graph.",
         intuition: "A leaf is a solar-powered factory with no chimney. It takes carbon dioxide in through tiny pores, draws water up from the roots, and uses light energy to build glucose — while releasing oxygen that every animal, including you, needs. The mass of a tree does not come mostly from the soil; it comes mostly from carbon dioxide in the air. That is the surprising idea this lesson makes visible.",
         idea: [
             "Photosynthesis is the process by which plants, algae and some bacteria use light energy to convert carbon dioxide and water into glucose and oxygen. The balanced symbol equation is 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Read it as six carbon dioxide molecules plus six water molecules, using light energy and chlorophyll, forming one glucose molecule and six oxygen molecules.",
@@ -1089,7 +1089,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The equations look like reverses, but the processes are not interchangeable. Photosynthesis stores energy in glucose using light; respiration releases that energy in a controlled series of reactions. They happen in different organelles and are active at different times.",
             },
         ],
-        usedFor: "Every food chain begins with photosynthesis, and the carbon and oxygen cycles are its large-scale consequences. Respiration, ecosystems and climate change all depend on the rate at which plants fix carbon.",
+        usedFor: "Every food chain starts with photosynthesis. The carbon cycle and the oxygen cycle are its large effects. Respiration, ecosystems and climate change all depend on how fast plants fix carbon.",
         recap: [
             "Photosynthesis uses light energy to turn carbon dioxide and water into glucose and oxygen: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.",
             "Chloroplasts contain chlorophyll; the leaf's broad, thin shape and stomata make gas exchange and light capture efficient.",
@@ -1175,7 +1175,7 @@ const PILOT_LESSON_PLANS = {
                 why: "The coefficients describe the ratio in which the substances react; they do not create extra mass. Four hydrogen atoms and two oxygen atoms are rearranged into two water molecules, and the total mass is unchanged.",
             },
         ],
-        usedFor: "Every later chemistry calculation — moles, concentrations, limiting reagents, electrolysis and energy changes — starts from a balanced equation, because the coefficients are the ratio in which particles react.",
+        usedFor: "Every later chemistry calculation starts from a balanced equation. That covers moles and concentrations. It covers limiting reagents. It covers electrolysis and energy changes. The coefficients are the ratio in which particles react.",
         recap: [
             "A balanced equation has the same number of each kind of atom on both sides; only coefficients may be changed.",
             "State symbols record solid, liquid, gas or aqueous form and are part of the chemistry, not decoration.",
@@ -1204,7 +1204,7 @@ const PILOT_LESSON_PLANS = {
     // learner must actually calculate with.
     "electricity-circuits": {
         conceptId: "electricity-circuits",
-        objective: "Use V = IR to calculate current, voltage or resistance, and apply the series and parallel rules to a simple circuit.",
+        objective: "Use V = IR to calculate current, voltage or resistance. Apply the series and parallel rules to a simple circuit.",
         intuition: "A circuit is a closed path with a pump, a flow and a narrow place. The battery is the pump that gives charge energy; current is the rate at which charge flows; resistance is the narrowness that turns some of that energy into heat. The analogy is useful only up to a point — charge is not water, and it is not used up as it goes round — so the lesson replaces the picture with the quantities as soon as they are defined.",
         idea: [
             "Electric current is the rate of flow of electric charge: I = Q/t, measured in amperes (A), where one ampere is one coulomb per second. Conventional current is drawn from the positive terminal to the negative terminal, even though electrons move the other way. An ammeter measures current and is connected in series, because the same current must pass through it and the component.",
@@ -1259,7 +1259,7 @@ const PILOT_LESSON_PLANS = {
                 why: "A voltmeter has a very high resistance and is connected in parallel, so it measures the potential difference across the component without diverting much current. An ammeter has a very low resistance and goes in series. Swapping them gives a reading that is not the quantity asked for.",
             },
         ],
-        usedFor: "Household wiring, fuses, the heating effect, electrical power bills and the transmission of electricity all use these rules; later electromagnetism and electronics depend on them.",
+        usedFor: "Household wiring uses these rules. So do fuses and the heating effect. So do power bills and the transmission of electricity. Later electromagnetism and electronics depend on them too.",
         recap: [
             "Current is charge flow per second, voltage is energy per unit charge, and resistance is the opposition that links them: V = IR.",
             "Series: same current, voltages add, resistances add. Parallel: same voltage, currents add, total resistance is less than the smallest branch.",
@@ -1457,7 +1457,7 @@ const ENERGY_SECTIONS = [
 const CHEMISTRY_AUTHORED_PLANS = {
     "moles-calcs": {
         conceptId: "moles-calcs",
-        objective: "Convert between mass, moles and concentration, use a balanced equation's mole ratio, and identify the limiting reagent in a reaction.",
+        objective: "Convert between mass, moles and concentration. Use a balanced equation's mole ratio. Identify the limiting reagent.",
         intuition: "A recipe for one cake uses two eggs for every 200 g of flour. If you have 400 g of flour but only two eggs, the eggs limit how many cakes you can make — the flour is in excess. Chemistry has the same arithmetic: a balanced equation gives the ratio, and the reactant that runs out first decides how much product forms. The mole is the unit that makes the recipe countable.",
         idea: MOLES_SECTIONS.flatMap((section) => section.body),
         sections: MOLES_SECTIONS,
@@ -1605,10 +1605,140 @@ const CHEMISTRY_AUTHORED_PLANS = {
 // they were live. Found by reading the registry (`place-value` reported
 // `provenance: "supplemental"`) rather than by trusting the file diff. The
 // generated plan is the FALLBACK; it is never allowed to shadow taught content.
+// ── THE FOUR GAP LESSONS THAT HAD PROSE AND NO PLAN ─────────────────────────
+//
+// These four were rewritten in plain English first, and they were still not
+// finished lessons: the read stage had no objective, no order and no traps. Each
+// plan below is written against the same concept the page already draws, so the
+// figure does not change — it is supplied by LESSON_FIGURES, and the walk's row
+// names it. They are `unreviewed` because no subject teacher has read them.
+const MATHS_GAPS_PLANS = {
+    "circle-area-arc": {
+        conceptId: "circle-area-arc",
+        objective: "Find an arc's length and a sector's area as fractions of the whole circle.",
+        intuition: "A running track has an inside lane and an outside lane. Around the bends the two lanes are different lengths, and neither is a full circle. A bend is part of a circle, so its length must be part of the circle's circumference. That is the only idea in this lesson: find what fraction of the circle the bend is, then take that fraction of the whole length or the whole area.",
+        idea: [
+            "A full turn is 360°. A sector is the region between two radii, and its angle at the centre says how much of the circle it is. A 90° sector is a quarter, because 90 out of 360 is one quarter. A 60° sector is one sixth, because 60 out of 360 is one sixth. The fraction is always the sector's angle divided by 360.",
+            "Arc length is the distance along the curve. The whole curve is the circumference, 2πr. So the arc is the fraction times 2πr. For radius 6 cm and angle 60°, the fraction is 60/360, which is 1/6. The circumference is 2π × 6, which is 12π. One sixth of 12π is 2π, so the arc is about 6.28 cm.",
+            "Sector area uses the same fraction and a different whole. The whole area is πr². So the sector's area is the fraction times πr². With the same radius and angle, πr² is 36π, and one sixth of 36π is 6π, about 18.85 cm². Notice that the fraction is identical in both sums; only the whole changes.",
+            "The angle must be the one at the centre, between the two radii. An angle drawn on the rim is not the fraction of the circle. If a diagram gives an angle elsewhere, find the central angle first, or the fraction will be wrong even though the arithmetic looks right.",
+            "Work back the other way too, because exams ask it. If an arc of 10 cm sits on a circle of radius 5 cm, the whole circumference is 10π, so the fraction is 10/(10π), and the angle is that fraction times 360. The same move finds a missing radius or a missing angle, and it uses one relationship three ways.",
+            "A semicircle is the easy check. Half a turn is 180°, so the fraction is one half. The arc is half the circumference, πr, and the area is half the circle, ½πr². If a method gives a different answer for a semicircle, the method is wrong. Use that check before writing down any sector answer.",
+        ],
+        traps: [
+            {
+                move: "\"The arc is θ/360 × πr².\"",
+                why: "The arc is a length along the edge, so the whole it comes from is a length: the circumference, 2πr. πr² is an area, and multiplying it by a fraction gives an area. Mixing the two is the commonest slip here. Ask what kind of quantity the answer is before choosing the whole.",
+            },
+            {
+                move: "\"Use the diameter in 2πr, because the diagram gives the diameter.\"",
+                why: "Both formulas are written with the radius. A diameter of 12 cm means a radius of 6 cm. Substituting 12 for r doubles the answer. Convert once, at the start, and write r = 6 cm on your working so the mistake cannot survive.",
+            },
+            {
+                move: "\"A 60° sector is a sixth, so multiply by 6.\"",
+                why: "The fraction of the circle is 60/360 = 1/6, so the part is SMALLER than the whole. Multiplying by 6 gives something six times the circle. The fraction is always less than 1 for a sector, and that inequality is a free check on every answer.",
+            },
+        ],
+        usedFor: "Circle theorems use these fractions. So does the area of a segment, which is a sector minus a triangle. Radians are the same fraction written another way: the angle divided by 2π instead of 360. Engineering and design use sectors for gears, bends and pie charts.",
+        review: "unreviewed",
+        provenance: "authored",
+    },
+    bearings: {
+        conceptId: "bearings",
+        objective: "Read, write and reverse a three-figure bearing, and use one to describe a journey.",
+        intuition: "You are in a car park and someone asks which way the station is. \"Left a bit\" is useless to a person who is facing a different way. \"North-east\" is better, and still vague. A bearing fixes one starting line, north, and one direction of turning, clockwise. Then a single number names the direction, and it means the same thing to everybody.",
+        idea: [
+            "A bearing is an angle measured clockwise from north. It is measured at the point you start from, and the north line is always drawn straight up the page. Turn clockwise from that line and stop when you face the way you are going; the size of that turn is the bearing. Nothing else is needed to describe the direction.",
+            "Bearings are written with three digits. 45° is written 045°, and 5° is 005°. The leading zeros look fussy and they carry information: three digits mean a bearing rather than an ordinary angle. A examiner marking 45 instead of 045 is marking an angle, and the convention loses that signal.",
+            "The return journey has its own bearing, and it is not the same one. If you travel out on 045°, the way home is 225°. The two directions are opposite, so they differ by 180°. Add 180 when the bearing is under 180, and subtract 180 when it is 180 or more. Either way the answer must stay between 000 and 359.",
+            "Bearings combine with triangle work. A ship leaves a port on 060° and sails 8 km, then turns and sails 5 km on 150°. Drawing the north line at each point gives the angle inside the triangle, which is usually not the bearing itself. Find the angle between the two legs, then use the cosine rule for the distance and the sine rule for the final bearing.",
+            "The diagram carries the work, so draw it before calculating. Mark north at every point, put the start at the bottom, and label each leg with its bearing. A quick sketch shows whether the answer should be bigger or smaller than 180°, and that catches a reversed subtraction before it costs marks.",
+            "Direction also has a scale, and the scale is a separate number. A bearing says where, not how far. A journey is described by both: 045° for 8 km. Keep the two apart in your working, because an answer in kilometres to a question about direction is a unit slip, not an arithmetic one.",
+        ],
+        traps: [
+            {
+                move: "\"Measure the angle anticlockwise from north, the short way round.\"",
+                why: "Bearings turn clockwise, always. An anticlockwise turn of 45° and a clockwise turn of 315° end up facing the same way, so both describe the direction and only one is a bearing. Read the number off the clockwise side, even when the anticlockwise angle is smaller and easier to see.",
+            },
+            {
+                move: "\"The way back is 045° as well, because it is the same road.\"",
+                why: "The road is the same and the direction is opposite. Facing 045° means facing up and to the right; the way home faces down and to the left, which is 225°. The two bearings differ by 180°. Write both arrows on your sketch and the difference is visible.",
+            },
+            {
+                move: "\"Write 45° and 225°, because the degrees sign says it is an angle.\"",
+                why: "A bearing is written with three figures: 045° and 225°. The degrees sign is still used, and the leading zero is still required. Three figures is the convention that separates a bearing from an angle measured off some other line.",
+            },
+        ],
+        usedFor: "Maps and navigation use bearings, and so does any route description. The sine and cosine rules turn a bearing and a distance into a position. Physics uses the same idea for a force at an angle, and computing uses it for the heading of a robot or a character on screen.",
+        review: "unreviewed",
+        provenance: "authored",
+    },
+    "proportional-graphs": {
+        conceptId: "proportional-graphs",
+        objective: "Tell direct from inverse proportion using a graph, a table or a rule.",
+        intuition: "A taxi charges the same amount for every kilometre. Twice as far costs twice as much, and the graph of cost against distance is a straight line through zero. Now think of a fixed 12 km journey: at 60 km/h it takes 12 minutes, and at 120 km/h it takes 6. Double the speed, and the time halves. Two relationships, two different shapes, and the shape tells you which one you have.",
+        idea: [
+            "Direct proportion means one quantity is a constant multiple of the other: y = kx. Double x and y doubles; halve x and y halves. The graph is a straight line through the origin, and its gradient is k. A line that is straight but misses the origin is not direct proportion, because zero of one does not give zero of the other.",
+            "Inverse proportion means the product is constant: y = k/x. Double x and y halves. The graph is a curve that falls steeply, then flattens, and it never touches either axis. It cannot touch them, because x = 0 would need a division by zero, and y = 0 would need k = 0, which is no relationship at all.",
+            "A table is often faster than a graph. For each pair, divide: if y ÷ x is the same every time, the relationship is direct and that number is k. Or multiply: if x × y is the same every time, it is inverse and that product is k. One row that breaks the pattern means neither rule holds for the whole table.",
+            "Read k from a single point only after the shape has told you the type. For direct proportion, k is y ÷ x at any point. For inverse, k is x × y. That is why the shape comes first: the same pair of numbers gives two different constants depending on which rule you apply, and only the graph says which rule is right.",
+            "Real relationships obey the same test. Cost against quantity is direct while the price per item stays fixed. Speed against time for a fixed distance is inverse, because the distance is speed × time. Pressure and volume of a fixed amount of gas are inverse at constant temperature. Naming the constant, in its own units, is part of the answer.",
+            "Do not judge by one point. Two points always fit some rule, and one point fits every rule. The claim needs several points, or the shape, or the constant checked twice. A graph drawn through the points is the quickest check that the relationship is not merely approximate.",
+        ],
+        traps: [
+            {
+                move: "\"The graph is a straight line, so it is direct proportion.\"",
+                why: "Straight is not enough. Direct proportion must also pass through the origin, because zero of the input must give zero of the output. A taxi with a fixed £3 charge gives y = 3 + 2x: straight, and not proportional. Check where the line crosses the y-axis before naming the relationship.",
+            },
+            {
+                move: "\"The inverse graph is a straight line going down.\"",
+                why: "A falling straight line is y = c − mx, which is linear and not inverse. Inverse proportion is a curve, and the test is the product: x × y constant. Two points such as (2, 6) and (4, 3) have the same product, and no straight line through them would keep that product constant.",
+            },
+            {
+                move: "\"Use the first row to find k, then apply it to everything.\"",
+                why: "If the first row is a misread, every later answer inherits the error. Check k on two rows, ideally ones far apart, and only then use it. The constant is a claim about the whole table, so it deserves more than one test.",
+            },
+        ],
+        usedFor: "Rates, exchange rates and recipe scaling are direct proportion. Speed, time and pressure–volume problems are inverse. Straight-line graphs build on the same gradient, and physics uses both shapes constantly. Recognising the shape is what decides which formula to reach for.",
+        review: "unreviewed",
+        provenance: "authored",
+    },
+    "number-bases": {
+        conceptId: "number-bases",
+        objective: "Read a number in any base and convert between base 2, base 10 and base 16.",
+        intuition: "You have ten fingers, so ten became the size of a group. Count to nine, then start a new column: 10 means one group of ten. Nothing about the world forced that. A computer has two states, on and off, so its group size is two. Count 0, 1, then a new column: 10 in base two is two, not ten.",
+        idea: [
+            "A base is the size of the group that moves to the next column. In base 10 the columns are 1, 10, 100: powers of ten. In base 2 they are 1, 2, 4, 8: powers of two. The digit in a column counts how many of that column's value you have, and no digit may reach the base itself.",
+            "Reading works the same way in every base: multiply each digit by its column value, then add. So 1101 in base two is 1×8 + 1×4 + 0×2 + 1×1, which is 8 + 4 + 0 + 1 = 13. The same digits in base ten are 1×1000 + 1×100 + 0×10 + 1×1 = 1101. The digits did not change; the columns did.",
+            "Converting the other way divides repeatedly and reads the remainders upward. Take 13 and divide by 2: 13 = 6 remainder 1, 6 = 3 remainder 0, 3 = 1 remainder 1, 1 = 0 remainder 1. Stop when the quotient is 0. The remainders, read from the last to the first, are 1101.",
+            "Why upward: the first remainder is the ones column, because the division took out groups of two. Each later remainder is a bigger column. Reading them in the order they were written puts the smallest column first, which is back to front. That single ordering rule is where most base conversion marks are lost.",
+            "Base 16 uses the digits 0 to 9 and then A to F for ten to fifteen. It is used because one hex digit is exactly four binary digits: 1111 is F, and 1010 is A. So 1101 0110 splits into 1101 and 0110, which are D and 6, giving D6. Converting through hex is quicker than writing sixteen binary digits.",
+            "Always check by converting back. Multiply out the answer in its own base and see whether you get the number you started with. If 1101 in base two should be 13, then 8 + 4 + 0 + 1 must come to 13, and it does. The check is short and it catches both a wrong digit and a wrong column.",
+        ],
+        traps: [
+            {
+                move: "\"1101 in base two is one thousand one hundred and one.\"",
+                why: "The digits only mean thousands and hundreds in base ten. In base two the columns are 8, 4, 2, 1, so 1101 is 13. Read the base before reading the digits. A number's value comes from its columns, not from what the digits look like.",
+            },
+            {
+                move: "\"Divide by the base and write the remainders in the order they come out.\"",
+                why: "The first remainder is the ones column, so writing it first puts the number back to front. Read the remainders from the last one to the first. A quick conversion back will show the mistake at once, because the wrong order gives a much larger or smaller value.",
+            },
+            {
+                move: "\"Convert to binary by using place values of ten and two side by side.\"",
+                why: "Each base has its own columns: powers of ten for base ten, powers of two for base two. Mixing them produces a number that is in neither base. Work in one base at a time, and check the result by multiplying out in the base you ended in.",
+            },
+        ],
+        usedFor: "Computing uses binary for everything a machine stores, and hex to write it compactly: colours, memory addresses and machine code. The same place-value reasoning explains scientific notation and standard form. Adding in another base uses the same carrying rule, with the base as the carry point.",
+        review: "unreviewed",
+        provenance: "authored",
+    },
+};
 const BASE_LESSON_PLANS = {
     ...lesson_plans_supplemental_1.SUPPLEMENTAL_LESSON_PLANS,
     ...CHEMISTRY_AUTHORED_PLANS,
     ...PILOT_LESSON_PLANS,
+    ...MATHS_GAPS_PLANS,
 };
 /** THE FIGURE OVERLAY. A plan owns its prose and its traps; a figure is a
  *  separate representation of the same idea and may be added without rewriting

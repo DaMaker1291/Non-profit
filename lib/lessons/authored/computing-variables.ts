@@ -62,38 +62,38 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A game shows your score in the corner of the screen. It starts at zero, rises when you collect something, and is still there after the next level loads. The computer is not remembering the number because it is displayed; it is remembering it because the program gave that value a name and kept updating it. Remove the name and the score would be lost between lines.",
+      "A game shows your score in the corner of the screen. It starts at zero. It rises when you collect something. It is still there after the next level loads. The computer is not remembering the number because it is displayed. The program gave that value a name and keeps updating it. Remove the name, and the score is lost between lines.",
     why:
-      "A variable is a name for a stored value. The name lets one part of a program write a value and another part read it later, which is what makes a program more than a single calculation. The type of the value decides what operations mean: adding two numbers is arithmetic, while adding two strings joins them together. Most beginner bugs are not mysterious; they are a value of the wrong type, or a variable read before it was changed.",
+      "A variable is a name for a stored value. One part of a program writes a value. Another part reads it later. That is what makes a program more than one calculation. The type decides what an operation means. Adding two numbers is arithmetic. Adding two strings joins them. Most beginner bugs are not mysterious. They are a value of the wrong type, or a name read before it changed.",
   },
 
   explanation: [
     {
       heading: "A variable is a name for a stored value",
       paragraphs: [
-        "An assignment statement stores a value under a name. In score = 0, the name score is created, or its old value is replaced, and the value 0 is stored. Reading the name later gives the stored value back. The name is not the value itself; it is a label the program uses to find it, which is why two names can hold equal values without being the same storage location.",
-        "Reassignment uses the same form. score = score + 10 reads the current value of score, adds 10, and stores the result back under the same name. The right-hand side is evaluated first, using the old value; only then does the name take the new value. That order is why the statement increases the score rather than producing an error about an undefined name.",
+        "An assignment statement stores a value under a name. In score = 0, the name score is created or replaced. The value 0 is stored there. Reading the name later gives the stored value back. The name is not the value itself. It is a label the program uses to find it. Two names can hold equal values without sharing storage.",
+        "Reassignment uses the same form. score = score + 10 reads the current value. It adds 10 and stores the result back. The right-hand side is evaluated first, using the old value. Only then does the name take the new value. That order is why the statement increases the score. It is also why reading an undefined name raises an error.",
       ],
     },
     {
       heading: "Types decide what an operation means",
       paragraphs: [
-        "A value has a type, and the type determines which operations are valid. Integers are whole numbers, floats are numbers with a decimal part, strings are sequences of characters in quotes, and booleans are true or false. The symbols may look the same to a reader, but 3 + 4 uses arithmetic while \"3\" + \"4\" joins two strings into \"34\".",
-        "Some conversions are explicit. int(\"42\") turns the string \"42\" into the number 42, and str(42) turns the number back into text. Python will not silently add a string to an integer; it raises a TypeError instead. That error is useful: it says the program has mixed two kinds of value that do not share an operation, which is usually a sign that input has not been converted.",
+        "A value has a type, and the type decides which operations are valid. Integers are whole numbers. Floats have a decimal part. Strings are characters inside quotes, and booleans are true or false. The symbols can look the same to a reader. Yet 3 + 4 uses arithmetic, while \"3\" + \"4\" joins two strings into \"34\".",
+        "Some conversions are explicit. int(\"42\") turns the string \"42\" into the number 42. str(42) turns the number back into text. Python will not silently add a string to an integer. It raises a TypeError instead. That error is useful. It says the program has mixed two kinds of value. Input is usually the reason.",
       ],
     },
     {
       heading: "Assignment happens right to left",
       paragraphs: [
-        "The equals sign in an assignment is not the equals sign of algebra. x = 5 means store 5 under the name x; it does not ask whether x already equals 5. A comparison uses two equals signs: x == 5 asks a question and produces True or False. Mixing them up is common because both are read as equals in ordinary English.",
-        "The direction matters in a trace. After a = 5 and then b = a, both names hold 5, but they hold it independently: changing a afterwards does not change b, because the value was copied when b was assigned. For the numbers and strings in this lesson, the old value stays as it was. Lists and other mutable objects behave differently, which is a later topic, not a reason to abandon the simple rule now.",
+        "The equals sign in an assignment is not the equals sign of algebra. x = 5 means store 5 under the name x. It does not ask whether x already equals 5. A comparison uses two equals signs. x == 5 asks a question and produces True or False. Mixing them up is common, because both are read as equals in English.",
+        "The direction matters in a trace. After a = 5 and then b = a, both names hold 5. They hold it independently. Changing a afterwards does not change b, because the value was copied. For the numbers and strings in this lesson, the old value stays as it was. Lists behave differently, and that is a later topic.",
       ],
     },
     {
       heading: "Trace the state, not the text",
       paragraphs: [
-        "A trace is a table with one row per line and one column per variable. For each line, record the values after that line has run. The table turns a program from a block of text into a sequence of states, and it makes an unexpected output easy to locate: the first row where a value differs from your prediction is the line to examine.",
-        "Testing is the second check. A test states an input and the output that should result, so a wrong program fails visibly instead of quietly producing a plausible number. Good tests include a normal case, a boundary case such as zero, and a case with text where a number was expected. Names help too: total_score is easier to trace than t, but a good name cannot rescue a program whose types are wrong.",
+        "A trace is a table with one row per line and one column per variable. For each line, record the values after that line has run. The table turns a program into a sequence of states. It makes an unexpected output easy to locate. The first row that differs from your prediction is the line to examine.",
+        "Testing is the second check. A test states an input and the output that should result. A wrong program then fails visibly. It does not quietly produce a plausible number. Good tests include a normal case and a boundary case such as zero. They also include text where a number was expected. A good name helps, but it cannot rescue wrong types.",
       ],
     },
   ],
@@ -103,39 +103,39 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "The program stores a score, increases it by reading the old value and adding ten, stores a name, and prints a sentence built from both. The print line converts the number to text because a string can only be joined to another string.",
+        "The program stores a score and increases it by ten. It then stores a name. The print line builds a sentence from both values. The number is converted to text first, because a string can only join another string.",
       notation:
         "score = 0\nscore = score + 10\nname = \"Ada\"\nprint(name + \" scored \" + str(score))",
       caption:
-        "Line 2 is the important one: score appears on both sides, but the right-hand score is read before the left-hand name is updated.",
+        "Line 2 is the important one. The name score appears on both sides. The right-hand score is read first. Only then is the left-hand name updated, so the old value is used.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "After line 1, score = 0. After line 2, score = 10, because the right-hand side read the old value of 0 before storing the sum. After line 3, name = \"Ada\". The output is the sentence Ada scored 10.",
+        "After line 1, score = 0. After line 2, score = 10. The right-hand side read the old value of 0 first. After line 3, name = \"Ada\". The output is the sentence Ada scored 10.",
       notation: "line 2: score = 0 + 10 = 10 · line 4: \"Ada\" + \" scored \" + \"10\"",
       caption:
-        "A trace records the value after each line, not the value you expect at the end. The intermediate rows are where a wrong prediction becomes visible.",
+        "A trace records the value after each line. It does not record the value you expect at the end. A wrong prediction shows in the middle rows. Fill them in one at a time.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "A test fixes the expected output so the program can fail honestly. The normal case expects Ada scored 10; changing line 2 to add the string \"10\" instead should raise a TypeError, which is the behaviour the test records.",
+        "A test fixes the expected output, so the program can fail honestly. The normal case expects Ada scored 10. Change line 2 to add the string \"10\", and it should raise a TypeError. The test records that behaviour too.",
       notation: "expected: \"Ada scored 10\" · error case: score + \"10\" raises TypeError",
       caption:
-        "A test that only checks the final sentence would miss a wrong intermediate score if the sentence happened to print the same text. Test the value as well as the output.",
+        "A test that only checks the final sentence could miss a wrong intermediate score. The sentence might print the same text by luck. Test the value as well as the printed output.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "This program asks for an age and tries to add one, but input returns a string. Adding the integer 1 to a string raises a TypeError, so the repair is to convert the input before doing arithmetic.",
+        "This program asks for an age and tries to add one. But input returns a string. Adding the integer 1 to a string raises a TypeError. The repair is to convert the input before the arithmetic.",
       notation:
         "age = input(\"Age: \")\nnext_age = age + 1\nprint(next_age)\n\n# repair\nage = int(input(\"Age: \"))\nnext_age = age + 1",
       caption:
-        "The error names the line and the types involved. Read it as evidence about the value, not as a message to hide with a try block.",
+        "The error names the line and the types involved. Read it as evidence about the value. Do not hide it with a try block. The value arrived as text, so convert it at the input line.",
     },
   ],
 
@@ -146,19 +146,19 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
         "Trace this program and state its output:\nx = 5\ny = x + 2\nx = y + y\nprint(x)",
       steps: [
         {
-          move: "Trace line 1: x becomes 5.",
+          move: "Trace line 1. x becomes 5.",
           why:
-            "The first assignment creates the name and stores the value. Nothing on the right-hand side needs an earlier value.",
+            "The first assignment creates the name and stores the value. Nothing on the right needs an earlier value.",
         },
         {
-          move: "Trace line 2: y becomes 5 + 2, which is 7.",
+          move: "Trace line 2. y becomes 5 + 2, which is 7.",
           why:
-            "The right-hand side is evaluated using the current value of x, which is 5. The result is stored under y, so x is unchanged.",
+            "The right-hand side uses the current value of x, which is 5. The result is stored under y, so x is unchanged.",
         },
         {
-          move: "Trace line 3: x becomes 7 + 7, which is 14.",
+          move: "Trace line 3. x becomes 7 + 7, which is 14.",
           why:
-            "Both references to y read the value stored on line 2. The old value of x is not used, because the name x is being overwritten rather than read.",
+            "Both references to y read the value stored on line 2. The old x is not used, because the name x is overwritten.",
         },
       ],
       answer:
@@ -172,17 +172,17 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
         {
           move: "Identify the type that input returns.",
           why:
-            "input always returns a string, even when the characters look like a number. The value stored in age is the text \"12\", not the integer 12.",
+            "input always returns a string, even when the characters look like a number. The value in age is the text \"12\", not the integer 12.",
         },
         {
           move: "Explain the operation that fails.",
           why:
-            "The expression age + 1 tries to add an integer to a string. Python does not define that operation, so it raises a TypeError at the line where the addition happens.",
+            "The expression age + 1 adds an integer to a string. Python does not define that operation. It raises a TypeError at the addition.",
         },
         {
           move: "Repair the input line with an explicit conversion.",
           why:
-            "Wrapping the input in int converts the text to a number before the addition: int(input(\"Age: \")). The conversion can fail for non-numeric text, which is a separate case to handle later.",
+            "Wrapping the input in int converts the text to a number first: int(input(\"Age: \")). That conversion can fail for non-numeric text, which is a later case.",
         },
       ],
       answer:
@@ -195,9 +195,9 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
       id: "m1",
       belief: "The equals sign in a program checks whether two values are equal.",
       whyItFails:
-        "A single equals sign is an assignment: it stores the value on the right under the name on the left. A comparison uses two equals signs and produces a boolean. That is why score = score + 10 is a sensible instruction rather than a false equation.",
+        "A single equals sign assigns. It stores the right-hand value under the left-hand name. A comparison uses two equals signs and produces a boolean. That is why score = score + 10 is a sensible instruction. It is not a false equation.",
       correction:
-        "Read a single equals sign as becomes or stores. If you want to ask a question, use == and expect True or False as the result.",
+        "Read a single equals sign as becomes or stores. To ask a question, use == and expect True or False.",
       contrast: {
         wrong: "score = score + 10 asks whether the score has increased",
         right: "score = score + 10 stores the old score plus ten back in score",
@@ -207,9 +207,9 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
       id: "m2",
       belief: "input returns a number when the user types digits.",
       whyItFails:
-        "input returns a string of characters regardless of what those characters look like. The program must convert the string to an integer or float before doing arithmetic. Without the conversion, adding 1 raises a TypeError rather than producing the next number.",
+        "input returns a string of characters. It does this whatever the characters look like. The program must convert the string before arithmetic. Without that conversion, adding 1 raises a TypeError. It does not produce the next number.",
       correction:
-        "Name the type at the boundary: text comes in, so convert it before it reaches the arithmetic. int(input(...)) for whole numbers, float(input(...)) when decimals are allowed.",
+        "Name the type at the boundary. Text comes in, so convert it before the arithmetic. Use int(input(...)) for whole numbers and float(input(...)) for decimals.",
       contrast: {
         wrong: "typing 12 makes age the number 12",
         right: "typing 12 makes age the string \"12\" until it is converted",
@@ -217,11 +217,11 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "Assigning a new value to a variable also changes every other variable that was set from it.",
+      belief: "Assigning a new value to a variable also changes every other variable set from it.",
       whyItFails:
-        "For the numbers and strings in this lesson, assignment copies the value. After a = 5 and b = a, b holds 5; changing a to 10 does not reach back and change b. The two names refer to values independently, which is why a trace can treat them as separate columns.",
+        "For the numbers and strings here, assignment copies the value. After a = 5 and b = a, b holds 5. Changing a to 10 does not change b. The two names refer to values independently. That is why a trace can treat them as separate columns.",
       correction:
-        "Trace each name separately. If two variables should stay in step, the program must update both; assuming they are linked is how a total and a count drift apart.",
+        "Trace each name separately. If two variables should stay in step, the program must update both. Assuming they are linked makes a total and a count drift apart.",
       contrast: {
         wrong: "b was set from a, so b changes when a changes",
         right: "b copied a's value at the moment of assignment and keeps it",
@@ -233,12 +233,12 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
     {
       id: "p1",
       prompt: "What does this program print?\na = 3\nb = a\na = 10\nprint(b)",
-      hint: "Trace each line. Which value was copied into b, and does the later change to a reach it?",
+      hint: "Trace each line. Which value was copied into b? Does the later change to a reach it?",
       answer:
         "It prints 3. b received the value of a at line 2, before a was changed; line 3 changes only a.",
       feedback: {
         correct:
-          "You traced the copy at the moment of assignment instead of assuming the names stay linked.",
+          "You traced the copy at the moment of assignment. You did not assume the names stay linked.",
         incorrect:
           "b does not follow a. Look at the value a had on the line where b was assigned.",
       },
@@ -251,9 +251,9 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
         "The value is the string \"55\", because + joins two strings rather than adding their numerical values.",
       feedback: {
         correct:
-          "You recognised that the quotes make these strings, so the operator joins rather than adds.",
+          "You recognised the quotes, so the operator joins rather than adds.",
         incorrect:
-          "The quotes are part of the value. Adding two strings does not produce the number 10.",
+          "The quotes are part of the value. Two strings do not add up to the number 10.",
       },
     },
     {
@@ -265,9 +265,9 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
         "score is an integer and \"1\" is a string, so the addition is undefined and raises a TypeError. Use score = score + 1, or convert with int(\"1\") if the value really arrives as text.",
       feedback: {
         correct:
-          "You named both types and repaired the operation rather than removing the addition.",
+          "You named both types and repaired the operation. You did not remove the addition.",
         incorrect:
-          "The problem is not that score is zero. The two values on either side of + are different types.",
+          "The problem is not that score is zero. The two values beside + have different types.",
       },
     },
   ],

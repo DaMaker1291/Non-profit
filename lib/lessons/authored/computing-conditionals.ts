@@ -61,38 +61,38 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A thermostat does not heat the room all the time. It checks the temperature, compares it with a target, and chooses one of two actions: switch the heater on, or switch it off. That choice is a conditional. The same three-line idea runs inside a game that decides whether a player has won, a website that checks a password, and a phone that warns you when storage is nearly full.",
+      "A thermostat does not heat a room all the time. It checks the temperature. It compares that reading with a target. Then it chooses one action: heat the room, or stop. That choice is a conditional. A game uses the same idea to decide if you have won. A website uses it to check a password. A phone uses it to warn you about storage.",
     why:
-      "A conditional lets a program choose a path instead of running every statement in order. The condition is a Boolean expression: something that evaluates to True or False, built with comparisons such as ==, !=, < and >, and combined with and, or and not. An if runs its block only when the condition is true. An elif is tested only when every previous condition was false. An else runs when none of the earlier conditions matched. The order of the tests is part of the logic, not decoration, and most conditional bugs are boundary or ordering bugs.",
+      "A conditional lets a program choose a path. Without one, every line runs in order. The condition is a Boolean expression. It evaluates to True or False. Comparisons such as ==, !=, < and > build one. The words and, or and not combine them. An if runs its block only when the condition is true. An elif is tested only after every earlier test was false. An else runs when nothing matched. The order of the tests is part of the logic. It is not decoration. Most conditional bugs are boundary bugs or ordering bugs.",
   },
 
   explanation: [
     {
       heading: "A condition is a question with a True or False answer",
       paragraphs: [
-        "A comparison such as temperature >= 30 produces a Boolean value, True or False. The program can use that value directly in an if statement. The comparison is not the same as assignment: temperature = 30 stores 30 in the variable, while temperature == 30 asks whether the variable already holds 30. Mixing the two is a syntax error in Python, and in languages where it is not, it is a silent bug that changes the program's meaning.",
-        "Conditions can be combined. and requires both sides to be true; or requires at least one; not reverses a Boolean. A range check written as 0 < score < 100 is valid Python and means both comparisons must hold. When a condition becomes long, name it in a variable with a descriptive name. That does not make the program faster, but it makes the branch readable, and a branch nobody can read is a branch nobody can check.",
+        "A comparison such as temperature >= 30 produces a Boolean value. That value is True or False. An if statement can use it directly. A comparison is not an assignment. temperature = 30 stores 30 in the variable. temperature == 30 asks whether the variable already holds 30. Python rejects the mixed use as a syntax error. In some other languages the same slip becomes a silent bug.",
+        "Conditions combine with and, or and not. The word and needs both sides true. The word or needs at least one. The word not reverses a Boolean. A range check written as 0 < score < 100 is valid Python. It means both comparisons must hold. A long condition can be named in a variable. A good name makes the branch readable. A branch nobody can read is a branch nobody can check.",
       ],
     },
     {
       heading: "if, elif and else choose one path, in order",
       paragraphs: [
-        "Python tests the if condition first. If it is true, the indented block runs and every later elif and else is skipped. If it is false, the next elif condition is tested, and so on. The else block runs only when no earlier condition was true. This is why an elif chain can print at most one label, while a series of separate if statements can print several.",
-        "The order of the tests matters when the ranges overlap. If the first condition is temperature >= 20 and the second is temperature >= 30, a temperature of 35 matches the first test, prints the warmer label and never reaches the hotter one. The more specific or more extreme condition must come first. Writing the ranges in ascending order is a common habit, but it is wrong for an elif chain that is meant to classify by threshold.",
+        "Python tests the if condition first. If it is true, the indented block runs. Every later elif and else is then skipped. If it is false, the next elif condition is tested. The else block runs only when no earlier condition was true. This is why an elif chain prints at most one label. A series of separate if statements can print several.",
+        "The order of the tests matters when the ranges overlap. Suppose the first test is temperature >= 20 and the second is >= 30. A temperature of 35 matches the first test. It prints the warm label and never reaches hot. The more specific or extreme condition must come first. Writing the ranges in ascending order is a common habit. It is wrong for a chain that classifies by threshold.",
       ],
     },
     {
       heading: "Boundaries decide whether a value belongs to this branch or the next",
       paragraphs: [
-        "A boundary is the value at which one range ends and another begins. The choice between > and >= changes which branch owns that value. For a classification where 30 should count as hot, the test must be >= 30; with > 30, a temperature of exactly 30 falls through to the warm branch. Neither operator is universally correct: the specification of the ranges decides, and the test cases must include the boundary itself.",
-        "A complete set of branches has no gaps and no overlaps. For a temperature classifier, the branches might be below 20, from 20 to 29, and 30 or above. If the first test is < 20, the second is < 30 and the else handles the rest, every number has exactly one home. Testing 19, 20, 29, 30 and 35 checks both boundaries and the two interior regions. Testing only 25 proves almost nothing.",
+        "A boundary is the value where one range ends and another begins. The choice between > and >= decides which branch owns that value. Say 30 should count as hot. Then the test must be >= 30. With > 30, a temperature of exactly 30 falls to the warm branch. Neither operator is right in every case. The ranges decide, and the tests must include the boundary.",
+        "A complete set of branches has no gaps and no overlaps. A temperature classifier might use three ranges. They are below 20, from 20 to 29, and 30 or above. Take a first test of < 20, a second of < 30, and an else for the rest. Every number then has one home. Test 19, 20, 29, 30 and 35. That covers both boundaries and the two interior regions. Testing only 25 proves almost nothing.",
       ],
     },
     {
       heading: "Trace the condition, not just the output",
       paragraphs: [
-        "A trace for a conditional records the value of each condition and the branch it selects. For temperature = 26, the first test 26 >= 30 is False, the second 26 >= 20 is True, and the program prints warm. The trace makes the decision visible: a learner who writes only the output can be right for the wrong reason, while a learner who records False then True has shown why the second branch ran.",
-        "The same trace exposes unreachable branches. If the first condition is always true for every value that reaches it, the later branches can never run. That is not a runtime error; the program simply behaves as if the later code did not exist. Reading the trace is how you notice that a branch is dead, and testing a value that should have reached it is how you prove the bug.",
+        "A trace for a conditional records each test and its result. It also records the branch each result selects. Take temperature = 26. The first test 26 >= 30 is False. The second test 26 >= 20 is True. The program prints warm. A learner who writes only the output can be right by luck. A learner who records False then True has shown why the branch ran.",
+        "The same trace exposes a dead branch. If the first condition is always true, the later branches can never run. That is not a runtime error. The program behaves as if the later code were absent. Reading the trace is how you notice a dead branch. Testing a value that should reach it is how you prove the bug.",
       ],
     },
   ],
@@ -102,41 +102,41 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This program classifies a temperature into one of three labels. The tests are ordered from the highest threshold downwards, so a hot day cannot be caught by the warm branch first.",
+        "This program sorts a temperature into one of three labels. The tests run from the highest threshold down. A hot day cannot be caught by the warm branch first.",
       notation:
         "temperature = 26\nif temperature >= 30:\n    print(\"hot\")\nelif temperature >= 20:\n    print(\"warm\")\nelse:\n    print(\"cool\")",
       caption:
-        "Only one branch can run. If the first condition is true, the elif and else are skipped entirely.",
+        "Only one branch can run. A true first condition skips the elif and the else completely. The program prints hot once and then moves on.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Trace the program with temperature = 26. The first comparison is false, the second is true, and the else is skipped because a branch has already run.",
+        "Trace the program with temperature = 26. The first comparison is false. The second comparison is true. The else is skipped, because a branch has already run.",
       notation:
         "temperature = 26 · 26 >= 30 = False · 26 >= 20 = True · output = \"warm\"",
       caption:
-        "The trace records the value of each test, not just the final print. That is how the branch is justified.",
+        "The trace records the value of each test, not just the final print. That is how the branch is justified, and how a wrong prediction becomes visible.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "Five tests cover the two boundaries and the three regions. The values 30 and 20 are the important ones: they are where an incorrect operator changes the branch.",
+        "Five tests cover the two boundaries and the three regions. The values 30 and 20 matter most. A wrong operator changes the branch at exactly those values.",
       notation:
         "35 → \"hot\" · 30 → \"hot\" · 29 → \"warm\" · 20 → \"warm\" · 19 → \"cool\"",
       caption:
-        "Testing only 26 would pass even if the boundary operators were wrong. The boundary tests are what distinguish a correct classifier from a plausible one.",
+        "Testing only 26 would pass even if the boundary operators were wrong. The boundary tests separate a correct classifier from one that only looks correct at a glance.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "This program is meant to print one label, but a temperature of 35 prints both warm and hot. The two if statements are independent, so the first one does not stop the second from running.",
+        "This program should print one label. A temperature of 35 prints both warm and hot. The two if statements are independent, so the first one does not stop the second.",
       notation:
         "temperature = 35\nif temperature >= 20:\n    print(\"warm\")\nif temperature >= 30:\n    print(\"hot\")\n\n# repair: use elif so only one branch runs\nif temperature >= 30:\n    print(\"hot\")\nelif temperature >= 20:\n    print(\"warm\")\nelse:\n    print(\"cool\")",
       caption:
-        "The bug is not the comparison; it is the independence of the two branches and the order of the thresholds.",
+        "The comparison is not the bug. The bug is that the two branches are independent. The lower threshold is also tested first, so the hotter branch never runs alone.",
     },
   ],
 
@@ -149,7 +149,7 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
         {
           move: "Evaluate the first condition: 18 >= 30 is False.",
           why:
-            "The if branch is tested first. A false result means its block is skipped and the program moves to the next test.",
+            "The if branch is tested first. A false result skips its block. The program then moves to the next test.",
         },
         {
           move: "Evaluate the second condition: 18 >= 20 is False.",
@@ -157,9 +157,9 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
             "The elif is reached only because the first test failed. It is also false, so the warm branch is skipped.",
         },
         {
-          move: "No earlier branch ran, so execute the else block and print cool.",
+          move: "No earlier branch ran, so run the else block and print cool.",
           why:
-            "The else is the fallback for every value that matched none of the tests. It is not a test of its own.",
+            "The else is the fallback for every value that matched nothing. It is not a test of its own.",
         },
       ],
       answer:
@@ -172,21 +172,21 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Notice that the two if statements are independent, so the first does not prevent the second from running.",
+            "Notice that the two if statements are independent. The first does not stop the second.",
           why:
-            "An elif is skipped once an earlier branch has run. A new if starts a new decision, so both blocks can execute for the same value.",
+            "An elif is skipped once an earlier branch has run. A new if starts a new decision, so both blocks can run for one value.",
         },
         {
           move:
-            "Check the order of the thresholds: the lower threshold is tested first.",
+            "Check the order of the thresholds: the lower one is tested first.",
           why:
-            "A value of 35 satisfies the lower test, so it prints warm before the program ever considers the hot branch. Even with elif, this order would make hot unreachable for values that also satisfy warm.",
+            "A value of 35 satisfies the lower test, so it prints warm first. Even with elif, hot would stay unreachable for that value.",
         },
         {
           move:
-            "Repair the program by testing the higher threshold first and using elif for the lower one.",
+            "Repair the program: test the higher threshold first, then use elif.",
           why:
-            "The most specific condition must be evaluated before the more general one, and elif ensures that exactly one branch runs.",
+            "The most specific condition must be evaluated before the general one. The elif makes exactly one branch run.",
         },
       ],
       answer:
@@ -197,11 +197,11 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "A single equals sign can be used for comparison; == is just a style choice.",
+      belief: "A single equals sign can compare two values; == is only a style choice.",
       whyItFails:
-        "In Python, = assigns a value and == compares two values. Writing if score = 90 is a syntax error because the condition must produce True or False, not store a value. In a language that allows assignment inside a condition, the same mistake can silently change the variable instead of testing it.",
+        "In Python, = assigns a value and == compares two values. Writing if score = 90 is a syntax error. The condition must produce True or False, not store a value. A language that allows assignment inside a condition can change the variable instead.",
       correction:
-        "Read = as 'becomes' and == as 'is equal to'. If the line is asking a question, it needs two equals signs.",
+        "Read = as 'becomes' and == as 'is equal to'. A line that asks a question needs two equals signs.",
       contrast: {
         wrong: "if score = 90:",
         right: "if score == 90:",
@@ -209,11 +209,11 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "elif is just another way to write if, so it makes no difference to the output.",
+      belief: "elif is another way to write if, so it cannot change the output.",
       whyItFails:
-        "An elif is tested only when every earlier condition was false, and it is skipped once a branch has run. A separate if always gets tested. Two independent if statements can therefore print two labels for one value, while an if/elif chain prints at most one.",
+        "An elif is tested only after every earlier condition was false. It is skipped once a branch has run. A separate if is always tested. Two independent if statements can print two labels for one value. An if/elif chain prints at most one.",
       correction:
-        "Choose elif when the conditions are alternatives that should exclude one another. Choose separate if statements only when more than one action genuinely should happen.",
+        "Use elif when the conditions are alternatives that exclude each other. Use separate if statements only when more than one action should happen.",
       contrast: {
         wrong: "if hot: print hot; if warm: print warm (both can run)",
         right: "if hot: print hot; elif warm: print warm (only one runs)",
@@ -223,9 +223,9 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       id: "m3",
       belief: "The order of the tests does not matter, because the program checks them all.",
       whyItFails:
-        "An if/elif chain stops at the first true branch. If a broad condition such as temperature >= 20 is tested before a narrower one such as temperature >= 30, every hot value is caught by the broad test and the hot branch is never reached.",
+        "An if/elif chain stops at the first true branch. A broad test such as temperature >= 20 can come before a narrow one such as >= 30. Then every hot value is caught by the broad test. The hot branch is never reached.",
       correction:
-        "Order the tests from the most specific or most extreme range to the least. Then test a value from every range, including both boundaries, to prove each branch is reachable.",
+        "Order the tests from the most specific range to the least. Test a value from every range, including both boundaries, to prove each branch is reachable.",
       contrast: {
         wrong: "test >= 20 before >= 30, so 35 is labelled warm",
         right: "test >= 30 before >= 20, so 35 is labelled hot",
@@ -239,14 +239,14 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       prompt:
         "Trace this program for n = 7 and state the output.\nProgram:\nn = 7\nif n > 10:\n    print(\"large\")\nelif n > 5:\n    print(\"medium\")\nelse:\n    print(\"small\")",
       hint:
-        "Evaluate n > 10 first. If it is false, evaluate n > 5 before deciding on the else.",
+        "Evaluate n > 10 first. If it is false, evaluate n > 5 before you choose the else.",
       answer:
         "7 > 10 is false, and 7 > 5 is true, so the program prints medium. The else is skipped.",
       feedback: {
         correct:
           "You evaluated both tests in order and stopped at the first true branch.",
         incorrect:
-          "The first test is false, but the second is true. The else only runs when every test is false.",
+          "The first test is false, but the second is true. The else runs only when every test is false.",
       },
     },
     {
@@ -254,14 +254,14 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       prompt:
         "A score of exactly 50 should count as a pass. The program uses if score > 50: print(\"pass\"). What is wrong, and how do you repair it?",
       hint:
-        "Decide which side of the boundary 50 belongs to, then choose > or >=.",
+        "Decide which side of the boundary 50 belongs to. Then choose > or >=.",
       answer:
         "The test excludes 50, so a learner who scores exactly 50 is not given the pass label. Change the comparison to score >= 50 so the boundary value is included.",
       feedback: {
         correct:
-          "You identified the boundary as the bug and changed the operator rather than adding a special case.",
+          "You found the boundary bug and changed the operator. You did not add a special case.",
         incorrect:
-          "The issue is exactly at 50. Decide whether 50 should satisfy the condition, then choose the operator that includes it.",
+          "The problem is exactly 50. Decide whether 50 should pass, then choose the operator that includes it.",
       },
     },
     {
@@ -274,9 +274,9 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
         "The two if statements are independent, so both conditions are tested. A temperature of 35 satisfies both, so both blocks run. Using elif for the second test makes the branches alternatives and ensures only one label prints.",
       feedback: {
         correct:
-          "You explained the independence of the two decisions, not just the output.",
+          "You explained that the two decisions are independent, not just the output.",
         incorrect:
-          "There is no elif between them. Each if starts a new decision, so the first true branch does not skip the second.",
+          "There is no elif between them. Each if starts a new decision. So the first true branch does not skip the second.",
       },
     },
   ],

@@ -10064,49 +10064,49 @@
       "words": 16
     },
     "computing/variables/why": {
-      "hash": "779d28b6fb4aa585",
-      "bytes": 13130,
-      "seconds": 3.3,
+      "hash": "cf837e8c82414845",
+      "bytes": 23826,
+      "seconds": 5.7,
       "audio": "/audio/computing/variables/why.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 9
+      "words": 17
     },
     "computing/variables/start": {
-      "hash": "38c21601ce3c1a20",
-      "bytes": 38113,
-      "seconds": 9.1,
+      "hash": "aaa589141f0afdf0",
+      "bytes": 21698,
+      "seconds": 4.7,
       "audio": "/audio/computing/variables/start.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 29
+      "words": 15
     },
     "computing/variables/idea-1": {
-      "hash": "3adb4e42b7450337",
-      "bytes": 48389,
-      "seconds": 11.6,
+      "hash": "fe51737074773c4f",
+      "bytes": 32675,
+      "seconds": 8,
       "audio": "/audio/computing/variables/idea-1.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 30
+      "words": 20
     },
     "computing/variables/idea-2": {
-      "hash": "4dcc32ef5dc2e7a0",
-      "bytes": 20624,
-      "seconds": 5,
+      "hash": "c86c54fbb41831a5",
+      "bytes": 28571,
+      "seconds": 6.7,
       "audio": "/audio/computing/variables/idea-2.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 13
+      "words": 17
     },
     "computing/variables/idea-3": {
-      "hash": "76526ba5b3682616",
-      "bytes": 37362,
-      "seconds": 8.7,
+      "hash": "60bf88f60c21a029",
+      "bytes": 54131,
+      "seconds": 12.6,
       "audio": "/audio/computing/variables/idea-3.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 23
+      "words": 32
     },
     "computing/variables/idea-4": {
       "hash": "b3363ee98943ac20",
@@ -10118,76 +10118,76 @@
       "words": 26
     },
     "computing/variables/see-1": {
-      "hash": "b4c5d8a429d347ca",
-      "bytes": 29716,
-      "seconds": 7.3,
+      "hash": "3a648968cdebf455",
+      "bytes": 20598,
+      "seconds": 5,
       "audio": "/audio/computing/variables/see-1.m4a",
+      "subject": "computing",
+      "conceptId": "variables",
+      "words": 13
+    },
+    "computing/variables/see-2": {
+      "hash": "d9df8028d375abff",
+      "bytes": 28966,
+      "seconds": 6.3,
+      "audio": "/audio/computing/variables/see-2.m4a",
+      "subject": "computing",
+      "conceptId": "variables",
+      "words": 19
+    },
+    "computing/variables/see-3": {
+      "hash": "f7c594c5d14348fb",
+      "bytes": 30968,
+      "seconds": 7.5,
+      "audio": "/audio/computing/variables/see-3.m4a",
       "subject": "computing",
       "conceptId": "variables",
       "words": 23
     },
-    "computing/variables/see-2": {
-      "hash": "33c741325e75e007",
-      "bytes": 35180,
-      "seconds": 8.6,
-      "audio": "/audio/computing/variables/see-2.m4a",
-      "subject": "computing",
-      "conceptId": "variables",
-      "words": 26
-    },
-    "computing/variables/see-3": {
-      "hash": "c79d7e2a6aa952f6",
-      "bytes": 41884,
-      "seconds": 9.8,
-      "audio": "/audio/computing/variables/see-3.m4a",
-      "subject": "computing",
-      "conceptId": "variables",
-      "words": 31
-    },
     "computing/variables/example-1-1": {
-      "hash": "0f14e25010064e85",
-      "bytes": 28075,
-      "seconds": 6.7,
+      "hash": "73cf4b9623d56094",
+      "bytes": 33634,
+      "seconds": 7.5,
       "audio": "/audio/computing/variables/example-1-1.m4a",
       "subject": "computing",
       "conceptId": "variables",
       "words": 16
     },
     "computing/variables/example-1-2": {
-      "hash": "45e5cf61b7624ce4",
-      "bytes": 42008,
-      "seconds": 10.2,
+      "hash": "e6d5f0ae43fe1c8e",
+      "bytes": 42591,
+      "seconds": 10.3,
       "audio": "/audio/computing/variables/example-1-2.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 25
+      "words": 23
     },
     "computing/variables/example-1-3": {
-      "hash": "2cf7159d59558a03",
-      "bytes": 34101,
-      "seconds": 8,
+      "hash": "37f8c24d3dc9c0a9",
+      "bytes": 41277,
+      "seconds": 8.6,
       "audio": "/audio/computing/variables/example-1-3.m4a",
       "subject": "computing",
       "conceptId": "variables",
       "words": 22
     },
     "computing/variables/example-2-2": {
-      "hash": "c25f19a648c04aa3",
-      "bytes": 28161,
-      "seconds": 6.7,
+      "hash": "2ae62197df789802",
+      "bytes": 28843,
+      "seconds": 6.6,
       "audio": "/audio/computing/variables/example-2-2.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 18
+      "words": 16
     },
     "computing/variables/example-2-1": {
-      "hash": "162d5681714914cc",
-      "bytes": 51168,
+      "hash": "a9529a732f28f849",
+      "bytes": 52132,
       "seconds": 12.2,
       "audio": "/audio/computing/variables/example-2-1.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 32
+      "words": 31
     },
     "computing/variables/trap-belief": {
       "hash": "8d4d2904ca69c26c",
@@ -10199,13 +10199,13 @@
       "words": 12
     },
     "computing/variables/example-2-3": {
-      "hash": "740a09717ee7f2d7",
-      "bytes": 35109,
-      "seconds": 8.4,
+      "hash": "f31cb425b58022ef",
+      "bytes": 33611,
+      "seconds": 8.1,
       "audio": "/audio/computing/variables/example-2-3.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 24
+      "words": 22
     },
     "computing/variables/trap-fix": {
       "hash": "6730e6ee67a18944",
@@ -10217,13 +10217,13 @@
       "words": 14
     },
     "computing/variables/trap-why": {
-      "hash": "102ea2e8babcd576",
-      "bytes": 45655,
-      "seconds": 10.3,
+      "hash": "352e93afc5fd8e1b",
+      "bytes": 25777,
+      "seconds": 6.1,
       "audio": "/audio/computing/variables/trap-why.m4a",
       "subject": "computing",
       "conceptId": "variables",
-      "words": 30
+      "words": 14
     },
     "computing/variables/recap-1": {
       "hash": "c852468002089cf4",
@@ -10262,76 +10262,76 @@
       "words": 19
     },
     "computing/conditionals/start": {
-      "hash": "03fc2bd98274b377",
-      "bytes": 12584,
-      "seconds": 3.1,
+      "hash": "9bd9138b6852016e",
+      "bytes": 22683,
+      "seconds": 4.7,
       "audio": "/audio/computing/conditionals/start.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 10
+      "words": 14
     },
     "computing/conditionals/why": {
-      "hash": "48fae1c4468ac5e6",
-      "bytes": 19738,
-      "seconds": 4.9,
+      "hash": "4f2cd735ce4bf3a2",
+      "bytes": 24005,
+      "seconds": 5.8,
       "audio": "/audio/computing/conditionals/why.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
       "words": 15
     },
     "computing/conditionals/idea-1": {
-      "hash": "c74d950ac1b10774",
-      "bytes": 43451,
-      "seconds": 10.3,
+      "hash": "31d2584d79eb1b8a",
+      "bytes": 34842,
+      "seconds": 8.4,
       "audio": "/audio/computing/conditionals/idea-1.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 25
+      "words": 17
     },
     "computing/conditionals/idea-2": {
-      "hash": "cf0f8906ddb09180",
-      "bytes": 32357,
-      "seconds": 7.9,
+      "hash": "004b19fdbceb132d",
+      "bytes": 24737,
+      "seconds": 5.9,
       "audio": "/audio/computing/conditionals/idea-2.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 22
+      "words": 14
     },
     "computing/conditionals/idea-3": {
-      "hash": "7faf6369ceeb36a1",
-      "bytes": 41777,
-      "seconds": 9.9,
+      "hash": "893a3455b27c81e5",
+      "bytes": 37401,
+      "seconds": 9.1,
       "audio": "/audio/computing/conditionals/idea-3.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 25
+      "words": 24
     },
     "computing/conditionals/idea-4": {
-      "hash": "b1b656b8532e5014",
-      "bytes": 22781,
-      "seconds": 5.6,
+      "hash": "e37839c34b6f674e",
+      "bytes": 31208,
+      "seconds": 7.4,
       "audio": "/audio/computing/conditionals/idea-4.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 16
+      "words": 19
     },
     "computing/conditionals/see-2": {
-      "hash": "0ca95102c83228ad",
-      "bytes": 30585,
-      "seconds": 7,
+      "hash": "23b3cf5f2b119fbc",
+      "bytes": 37915,
+      "seconds": 9.3,
       "audio": "/audio/computing/conditionals/see-2.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 20
+      "words": 27
     },
     "computing/conditionals/see-1": {
-      "hash": "f27487505785671e",
-      "bytes": 28000,
-      "seconds": 6.8,
+      "hash": "9e678025858b4fce",
+      "bytes": 27225,
+      "seconds": 6.1,
       "audio": "/audio/computing/conditionals/see-1.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 18
+      "words": 16
     },
     "computing/conditionals/example-1-1": {
       "hash": "bb25d6bb6163e01d",
@@ -10343,13 +10343,13 @@
       "words": 15
     },
     "computing/conditionals/see-3": {
-      "hash": "d38707c56f058c17",
-      "bytes": 37943,
-      "seconds": 8.7,
+      "hash": "7d3fce75154b35d3",
+      "bytes": 45197,
+      "seconds": 10.6,
       "audio": "/audio/computing/conditionals/see-3.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 25
+      "words": 28
     },
     "computing/conditionals/example-1-2": {
       "hash": "2cffb4eaca2aba0c",
@@ -10361,49 +10361,49 @@
       "words": 19
     },
     "computing/conditionals/example-1-3": {
-      "hash": "077962ebb1910265",
-      "bytes": 40219,
-      "seconds": 9.5,
+      "hash": "65c73cc6a7a0996c",
+      "bytes": 36790,
+      "seconds": 8.9,
       "audio": "/audio/computing/conditionals/example-1-3.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 26
+      "words": 23
     },
     "computing/conditionals/example-2-1": {
-      "hash": "b19482b97563ac81",
-      "bytes": 37552,
-      "seconds": 8.5,
+      "hash": "3dfe0b3791c6b11d",
+      "bytes": 21337,
+      "seconds": 5.1,
       "audio": "/audio/computing/conditionals/example-2-1.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 28
+      "words": 15
     },
     "computing/conditionals/example-2-2": {
-      "hash": "87acaa583a0f7be3",
-      "bytes": 47171,
-      "seconds": 11.3,
+      "hash": "aca754c67beabfe4",
+      "bytes": 39748,
+      "seconds": 9.5,
       "audio": "/audio/computing/conditionals/example-2-2.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 32
+      "words": 25
     },
     "computing/conditionals/example-2-3": {
-      "hash": "690aa13ec6da4f52",
-      "bytes": 21032,
-      "seconds": 5.2,
+      "hash": "7d2af1ae5e1c87d5",
+      "bytes": 35763,
+      "seconds": 8.7,
       "audio": "/audio/computing/conditionals/example-2-3.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 16
+      "words": 22
     },
     "computing/conditionals/trap-belief": {
-      "hash": "dfb7e52d7cc1ee4b",
-      "bytes": 27324,
-      "seconds": 6.7,
+      "hash": "f39a68e3b2360798",
+      "bytes": 29384,
+      "seconds": 7.2,
       "audio": "/audio/computing/conditionals/trap-belief.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 15
+      "words": 14
     },
     "computing/conditionals/trap-fix": {
       "hash": "ef71015ff39e6198",
@@ -10415,13 +10415,13 @@
       "words": 4
     },
     "computing/conditionals/trap-why": {
-      "hash": "ef2ef942dcfc1b1e",
-      "bytes": 54020,
-      "seconds": 13,
+      "hash": "741ff95cc43d88b0",
+      "bytes": 37069,
+      "seconds": 9,
       "audio": "/audio/computing/conditionals/trap-why.m4a",
       "subject": "computing",
       "conceptId": "conditionals",
-      "words": 32
+      "words": 20
     },
     "computing/conditionals/recap-2": {
       "hash": "6f56134df612b5c3",
@@ -10658,139 +10658,139 @@
       "words": 19
     },
     "computing/lists-arrays/start": {
-      "hash": "4a3f6b828362322d",
-      "bytes": 39971,
-      "seconds": 9.5,
+      "hash": "77437b7bcc66ee01",
+      "bytes": 22465,
+      "seconds": 4.9,
       "audio": "/audio/computing/lists-arrays/start.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
-      "words": 25
+      "words": 13
     },
     "computing/lists-arrays/why": {
-      "hash": "820aa8b0c52725a9",
-      "bytes": 37129,
-      "seconds": 8.6,
+      "hash": "f5fde301bd25d42f",
+      "bytes": 22063,
+      "seconds": 5.1,
       "audio": "/audio/computing/lists-arrays/why.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
-      "words": 23
+      "words": 13
     },
     "computing/lists-arrays/idea-1": {
-      "hash": "229f861b21a899ef",
-      "bytes": 49604,
-      "seconds": 11.6,
+      "hash": "d2ee8f2075460670",
+      "bytes": 51988,
+      "seconds": 12.4,
       "audio": "/audio/computing/lists-arrays/idea-1.m4a",
-      "subject": "computing",
-      "conceptId": "lists-arrays",
-      "words": 22
-    },
-    "computing/lists-arrays/idea-2": {
-      "hash": "a4092af3d5cf3f24",
-      "bytes": 33933,
-      "seconds": 8.3,
-      "audio": "/audio/computing/lists-arrays/idea-2.m4a",
-      "subject": "computing",
-      "conceptId": "lists-arrays",
-      "words": 25
-    },
-    "computing/lists-arrays/idea-3": {
-      "hash": "1ff80d27b411e058",
-      "bytes": 42279,
-      "seconds": 10.1,
-      "audio": "/audio/computing/lists-arrays/idea-3.m4a",
-      "subject": "computing",
-      "conceptId": "lists-arrays",
-      "words": 25
-    },
-    "computing/lists-arrays/idea-4": {
-      "hash": "b60c841106d63143",
-      "bytes": 30810,
-      "seconds": 7.5,
-      "audio": "/audio/computing/lists-arrays/idea-4.m4a",
-      "subject": "computing",
-      "conceptId": "lists-arrays",
-      "words": 24
-    },
-    "computing/lists-arrays/see-1": {
-      "hash": "2fd2b3187709bbe5",
-      "bytes": 41890,
-      "seconds": 10.2,
-      "audio": "/audio/computing/lists-arrays/see-1.m4a",
-      "subject": "computing",
-      "conceptId": "lists-arrays",
-      "words": 22
-    },
-    "computing/lists-arrays/see-3": {
-      "hash": "6abd72521bb426dc",
-      "bytes": 30756,
-      "seconds": 7.5,
-      "audio": "/audio/computing/lists-arrays/see-3.m4a",
-      "subject": "computing",
-      "conceptId": "lists-arrays",
-      "words": 26
-    },
-    "computing/lists-arrays/example-1-1": {
-      "hash": "cd8755135f4b4a89",
-      "bytes": 37697,
-      "seconds": 9,
-      "audio": "/audio/computing/lists-arrays/example-1-1.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
       "words": 21
     },
+    "computing/lists-arrays/idea-2": {
+      "hash": "843a53d13e4fe684",
+      "bytes": 37316,
+      "seconds": 7.8,
+      "audio": "/audio/computing/lists-arrays/idea-2.m4a",
+      "subject": "computing",
+      "conceptId": "lists-arrays",
+      "words": 22
+    },
+    "computing/lists-arrays/idea-3": {
+      "hash": "4bfe69ed617e033a",
+      "bytes": 36849,
+      "seconds": 8.2,
+      "audio": "/audio/computing/lists-arrays/idea-3.m4a",
+      "subject": "computing",
+      "conceptId": "lists-arrays",
+      "words": 16
+    },
+    "computing/lists-arrays/idea-4": {
+      "hash": "feffc78565e33703",
+      "bytes": 26612,
+      "seconds": 6.4,
+      "audio": "/audio/computing/lists-arrays/idea-4.m4a",
+      "subject": "computing",
+      "conceptId": "lists-arrays",
+      "words": 16
+    },
+    "computing/lists-arrays/see-1": {
+      "hash": "f6e1a62908a0e4f0",
+      "bytes": 36175,
+      "seconds": 8.6,
+      "audio": "/audio/computing/lists-arrays/see-1.m4a",
+      "subject": "computing",
+      "conceptId": "lists-arrays",
+      "words": 16
+    },
+    "computing/lists-arrays/see-3": {
+      "hash": "48506571155a7c67",
+      "bytes": 27670,
+      "seconds": 6.5,
+      "audio": "/audio/computing/lists-arrays/see-3.m4a",
+      "subject": "computing",
+      "conceptId": "lists-arrays",
+      "words": 22
+    },
+    "computing/lists-arrays/example-1-1": {
+      "hash": "788eaf7ae42d71dc",
+      "bytes": 37007,
+      "seconds": 8.8,
+      "audio": "/audio/computing/lists-arrays/example-1-1.m4a",
+      "subject": "computing",
+      "conceptId": "lists-arrays",
+      "words": 20
+    },
     "computing/lists-arrays/see-2": {
-      "hash": "5c48c8800633d83f",
-      "bytes": 28451,
-      "seconds": 7,
+      "hash": "32eae7da6f067c7e",
+      "bytes": 27179,
+      "seconds": 6.7,
       "audio": "/audio/computing/lists-arrays/see-2.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
       "words": 17
     },
     "computing/lists-arrays/example-1-2": {
-      "hash": "810b4a187f0f773b",
-      "bytes": 37917,
-      "seconds": 9.1,
+      "hash": "0c3359abd5c9b47f",
+      "bytes": 32817,
+      "seconds": 8,
       "audio": "/audio/computing/lists-arrays/example-1-2.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
-      "words": 21
+      "words": 18
     },
     "computing/lists-arrays/example-1-3": {
-      "hash": "bf99e0009526d673",
-      "bytes": 46391,
-      "seconds": 10.8,
+      "hash": "5503535f9b82c8e7",
+      "bytes": 39877,
+      "seconds": 9.4,
       "audio": "/audio/computing/lists-arrays/example-1-3.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
-      "words": 23
+      "words": 22
     },
     "computing/lists-arrays/example-2-1": {
-      "hash": "5b8de04e782de842",
-      "bytes": 32229,
-      "seconds": 7.2,
+      "hash": "6ac7751b30c723b7",
+      "bytes": 28719,
+      "seconds": 6.8,
       "audio": "/audio/computing/lists-arrays/example-2-1.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
       "words": 19
     },
     "computing/lists-arrays/example-2-2": {
-      "hash": "0df95a6e8e8ae8b8",
-      "bytes": 40550,
-      "seconds": 9.9,
+      "hash": "78e9f026d43a8eb4",
+      "bytes": 40959,
+      "seconds": 9.5,
       "audio": "/audio/computing/lists-arrays/example-2-2.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
       "words": 18
     },
     "computing/lists-arrays/example-2-3": {
-      "hash": "8391307a0afac749",
-      "bytes": 27557,
-      "seconds": 6.6,
+      "hash": "b56898b982026f66",
+      "bytes": 25896,
+      "seconds": 6.2,
       "audio": "/audio/computing/lists-arrays/example-2-3.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
-      "words": 17
+      "words": 15
     },
     "computing/lists-arrays/trap-fix": {
       "hash": "389ed3bb1898dac3",
@@ -10802,22 +10802,22 @@
       "words": 12
     },
     "computing/lists-arrays/trap-belief": {
-      "hash": "172bdb8ca58206ae",
-      "bytes": 25588,
-      "seconds": 6.3,
+      "hash": "63c7889e53d56e08",
+      "bytes": 13175,
+      "seconds": 3.3,
       "audio": "/audio/computing/lists-arrays/trap-belief.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
-      "words": 19
+      "words": 10
     },
     "computing/lists-arrays/trap-why": {
-      "hash": "aa541f5d6888b1bd",
-      "bytes": 36118,
-      "seconds": 8.7,
+      "hash": "2ebba481a1ba9ed7",
+      "bytes": 33357,
+      "seconds": 8,
       "audio": "/audio/computing/lists-arrays/trap-why.m4a",
       "subject": "computing",
       "conceptId": "lists-arrays",
-      "words": 27
+      "words": 23
     },
     "computing/lists-arrays/recap-1": {
       "hash": "0df7ca6b851f9be6",
@@ -12197,121 +12197,121 @@
       "words": 29
     },
     "computing/networks/start": {
-      "hash": "938ccad23758b5df",
-      "bytes": 39402,
-      "seconds": 9.6,
+      "hash": "8c1f1ff6e8bd4bc4",
+      "bytes": 23189,
+      "seconds": 5.4,
       "audio": "/audio/computing/networks/start.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 29
+      "words": 16
     },
     "computing/networks/idea-1": {
-      "hash": "ecb5356bf5771bdc",
-      "bytes": 41144,
-      "seconds": 9.9,
+      "hash": "4572ea16295c01d1",
+      "bytes": 30365,
+      "seconds": 6.6,
       "audio": "/audio/computing/networks/idea-1.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 27
+      "words": 17
     },
     "computing/networks/why": {
-      "hash": "79fa12e6208ab38b",
-      "bytes": 45636,
-      "seconds": 10.8,
+      "hash": "47401d9526f5fd77",
+      "bytes": 28601,
+      "seconds": 6.6,
       "audio": "/audio/computing/networks/why.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 27
+      "words": 17
     },
     "computing/networks/idea-2": {
-      "hash": "cdd49a9904100898",
-      "bytes": 38556,
-      "seconds": 8.8,
+      "hash": "3b36e5ab1af3065d",
+      "bytes": 33794,
+      "seconds": 7.1,
       "audio": "/audio/computing/networks/idea-2.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 22
+      "words": 16
     },
     "computing/networks/idea-3": {
-      "hash": "01a92f9a0a039339",
-      "bytes": 32922,
-      "seconds": 8,
+      "hash": "94ea1d1adfc64d7a",
+      "bytes": 30574,
+      "seconds": 6.6,
       "audio": "/audio/computing/networks/idea-3.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 27
+      "words": 21
     },
     "computing/networks/see-1": {
-      "hash": "7e06a850f3751b53",
-      "bytes": 42455,
-      "seconds": 9.9,
+      "hash": "96186e11241fd4b9",
+      "bytes": 33003,
+      "seconds": 8,
       "audio": "/audio/computing/networks/see-1.m4a",
-      "subject": "computing",
-      "conceptId": "networks",
-      "words": 30
-    },
-    "computing/networks/see-2": {
-      "hash": "e4c7aa8e19577e22",
-      "bytes": 51130,
-      "seconds": 12.2,
-      "audio": "/audio/computing/networks/see-2.m4a",
-      "subject": "computing",
-      "conceptId": "networks",
-      "words": 29
-    },
-    "computing/networks/see-3": {
-      "hash": "4f50aa50a972e241",
-      "bytes": 40585,
-      "seconds": 9.7,
-      "audio": "/audio/computing/networks/see-3.m4a",
-      "subject": "computing",
-      "conceptId": "networks",
-      "words": 24
-    },
-    "computing/networks/example-1-1": {
-      "hash": "ffa155577b5ec4e5",
-      "bytes": 34698,
-      "seconds": 8.3,
-      "audio": "/audio/computing/networks/example-1-1.m4a",
       "subject": "computing",
       "conceptId": "networks",
       "words": 22
     },
-    "computing/networks/example-1-3": {
-      "hash": "959395d2e02656ed",
-      "bytes": 37457,
-      "seconds": 8.9,
-      "audio": "/audio/computing/networks/example-1-3.m4a",
+    "computing/networks/see-2": {
+      "hash": "5e8c468d5a947619",
+      "bytes": 35537,
+      "seconds": 8.6,
+      "audio": "/audio/computing/networks/see-2.m4a",
+      "subject": "computing",
+      "conceptId": "networks",
+      "words": 19
+    },
+    "computing/networks/see-3": {
+      "hash": "5d2aa90a54596c35",
+      "bytes": 30408,
+      "seconds": 7.4,
+      "audio": "/audio/computing/networks/see-3.m4a",
+      "subject": "computing",
+      "conceptId": "networks",
+      "words": 17
+    },
+    "computing/networks/example-1-1": {
+      "hash": "b3b5354caefc656a",
+      "bytes": 25497,
+      "seconds": 6.2,
+      "audio": "/audio/computing/networks/example-1-1.m4a",
       "subject": "computing",
       "conceptId": "networks",
       "words": 18
     },
+    "computing/networks/example-1-3": {
+      "hash": "1911f45fd977c829",
+      "bytes": 27618,
+      "seconds": 6.6,
+      "audio": "/audio/computing/networks/example-1-3.m4a",
+      "subject": "computing",
+      "conceptId": "networks",
+      "words": 13
+    },
     "computing/networks/example-1-2": {
-      "hash": "13b8133da869dbbf",
-      "bytes": 34881,
-      "seconds": 8.4,
+      "hash": "3d981f1a42ad1cd2",
+      "bytes": 26288,
+      "seconds": 6.4,
       "audio": "/audio/computing/networks/example-1-2.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 28
+      "words": 20
     },
     "computing/networks/example-2-1": {
-      "hash": "4cd4619b9569f565",
-      "bytes": 21361,
-      "seconds": 5.2,
+      "hash": "123366e37d1d6b29",
+      "bytes": 23946,
+      "seconds": 5.9,
       "audio": "/audio/computing/networks/example-2-1.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 15
+      "words": 16
     },
     "computing/networks/example-2-2": {
-      "hash": "cd53428ba0e24e12",
-      "bytes": 34489,
-      "seconds": 8.3,
+      "hash": "dbc8d6b4c728b3d3",
+      "bytes": 26317,
+      "seconds": 6.1,
       "audio": "/audio/computing/networks/example-2-2.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 19
+      "words": 15
     },
     "computing/networks/trap-belief": {
       "hash": "a5dc3b28d57c1ffa",
@@ -12323,22 +12323,22 @@
       "words": 11
     },
     "computing/networks/example-2-3": {
-      "hash": "38cb28534d368bc9",
-      "bytes": 43808,
-      "seconds": 9.9,
+      "hash": "e82f2cb5e3f6b423",
+      "bytes": 24362,
+      "seconds": 5.9,
       "audio": "/audio/computing/networks/example-2-3.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 21
+      "words": 14
     },
     "computing/networks/trap-why": {
-      "hash": "afe161871d8d5f81",
-      "bytes": 39764,
-      "seconds": 9.5,
+      "hash": "295cba289ff57f12",
+      "bytes": 29312,
+      "seconds": 6.6,
       "audio": "/audio/computing/networks/trap-why.m4a",
       "subject": "computing",
       "conceptId": "networks",
-      "words": 27
+      "words": 16
     },
     "computing/networks/trap-fix": {
       "hash": "c9edf8e2500eb52f",
@@ -26764,12 +26764,12 @@
     }
   },
   "lessons": {
-    "maths/proof": {
-      "subject": "maths",
-      "conceptId": "proof",
+    "computing/networks": {
+      "subject": "computing",
+      "conceptId": "networks",
       "frames": 21,
-      "bytes": 749594,
-      "seconds": 178.00000000000003
+      "bytes": 590240,
+      "seconds": 139.60000000000002
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26814,6 +26814,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-14T12:52:17.704Z",
+  "renderedAt": "2026-12-14T13:56:29.717Z",
   "engine": "piper"
 }

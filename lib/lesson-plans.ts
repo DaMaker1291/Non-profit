@@ -3771,9 +3771,180 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
   },
 };
 
+// ── THE COMPUTING PLANS ─────────────────────────────────────────────────────
+//
+// The computing lessons were authored first and their plans were generated, so
+// the page had teaching but a machine-written objective and four idea
+// paragraphs. These four records replace that with a plan written against the
+// concept the lesson already teaches: variables, lists and arrays, conditionals
+// and networks are the four computing concepts most other pages depend on.
+//
+// Each carries its own flow figure, because a process is what these ideas are:
+// a value stored under a name, an item found by index, a branch chosen, a
+// packet routed. They are `unreviewed`: no subject teacher has read them.
+const COMPUTING_AUTHORED_PLANS: Readonly<Record<string, LessonPlan>> = {
+
+  "variables": {
+    conceptId: "variables",
+    objective:
+      "Predict what a variable holds after each line, name its type, and trace a short program.",
+    intuition:
+      "A game shows your score in the corner. It starts at zero, rises when you collect a coin, and is still there on the next level. The program gave that number a name and keeps updating it.",
+    idea: [
+      "A variable is a name for a stored value. The line score = 0 stores 0 under the name score, and reading the name later gives 0 back.",
+      "Assignment works from right to left. score = score + 10 reads the old value, adds 10, and stores the result. The name then holds 10.",
+      "The type decides what an operator means. 3 + 4 is arithmetic and gives 7, while two quoted strings join at the end instead and give 34.",
+      "Input arrives as text. A number typed by a learner is still a string, so int() or float() must convert it before any arithmetic.",
+      "Assignment copies the value. After a = 5 and b = a, both names hold 5. Changing a later leaves b at 5, because b took a copy.",
+      "A trace is a table with one row per line and one column per name. The first row that differs from your prediction is the line to examine.",
+    ],
+    traps: [
+      {
+        move: "x = 5 asks whether x equals 5.",
+        why: "One equals sign stores a value. Two equals signs ask a question and give True or False. Python refuses the mixed use, and other languages read it as a silent mistake.",
+      },
+      {
+        move: "\"3\" + \"4\" gives 7.",
+        why: "Quotes make text. Adding two strings joins them end to end, so the answer is 34. Only numbers add as arithmetic.",
+      },
+      {
+        move: "Changing a after b = a also changes b.",
+        why: "The assignment copied the value at that moment. Numbers and strings in this lesson stay independent, and mutable lists are the later topic.",
+      },
+    ],
+    usedFor:
+      "Every program keeps state in variables. A trace is the fastest way to find a wrong value. Type errors are the most common beginner bug.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "init", "label": "score = 0", "detail": "the name now holds 0", "kind": "start"}, {"id": "read", "label": "score + 10", "detail": "read the old value, 0 + 10"}, {"id": "store", "label": "score = 10", "detail": "the name now holds 10"}, {"id": "print", "label": "print score", "detail": "10 appears on screen", "kind": "end"}], "edges": [{"from": "init", "to": "read"}, {"from": "read", "to": "store"}, {"from": "store", "to": "print"}]},
+      caption:
+        "The picture follows one name through the program. Line one stores 0. Line two reads that 0, adds 10 and stores 10 under the same name. The print line then finds 10, not 0.",
+    },
+  },
+
+  "lists-arrays": {
+    conceptId: "lists-arrays",
+    objective:
+      "Index a list from zero, add and remove items, and predict what a loop prints.",
+    intuition:
+      "A shopping list keeps its lines in order. The first line is easy to find because it is first. A program list works the same way, and the position is called the index.",
+    idea: [
+      "A list holds many values in one name. fruits = [\"apple\", \"pear\", \"fig\"] keeps the three items in the order they were written.",
+      "Counting starts at zero. fruits[0] is \"apple\" and fruits[2] is \"fig\", so the last index is one less than the length.",
+      "append adds to the end and remove takes out the first match. Both change the length, so len() gives the honest count after either call.",
+      "A for loop visits each item once, in order. The loop body reads the item itself, while an index loop reads the position and looks the item up.",
+      "An index past the end raises an error instead of returning nothing. Asking for fruits[3] on a three-item list is a bug in the program, not in the list.",
+      "One list can hold mixed types, but a list of one type is easier to reason about. Sort expects comparable items, and text and numbers do not compare.",
+    ],
+    traps: [
+      {
+        move: "The first item is at index 1.",
+        why: "Counting starts at 0, so index 1 is the second item. A loop that starts at 1 silently skips the first item.",
+      },
+      {
+        move: "len(fruits) gives you the last index of the list.",
+        why: "len gives the count of items in the list. The last index is len − 1, because the count includes index 0.",
+      },
+      {
+        move: "Removing an item leaves the later indexes alone.",
+        why: "Every item after the gap shifts down by one. An index you saved before the removal may now name a different item.",
+      },
+    ],
+    usedFor:
+      "Lists hold marks, names and readings. A loop over a list is the usual way to total or search them. Index errors are a common exam trap.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "list", "label": "fruits = [apple, pear, fig]", "detail": "three items, in order", "kind": "start"}, {"id": "first", "label": "fruits[0]", "detail": "the first item is apple"}, {"id": "append", "label": "fruits.append(plum)", "detail": "the list now has four items"}, {"id": "length", "label": "len(fruits)", "detail": "four, so the last index is 3", "kind": "end"}], "edges": [{"from": "list", "to": "first"}, {"from": "first", "to": "append"}, {"from": "append", "to": "length"}]},
+      caption:
+        "The order is the address. fruits[0] is the first item, because counting starts at zero. Adding a plum makes four items, so the last one sits at index 3 and len returns 4.",
+    },
+  },
+
+  "conditionals": {
+    conceptId: "conditionals",
+    objective:
+      "Write an if, elif and else that chooses exactly one branch, and trace which branch runs.",
+    intuition:
+      "A thermostat checks the temperature and chooses one action: heat or stop. It never does both. A conditional is that choice, written so the program can make it.",
+    idea: [
+      "A condition is a question with a True or False answer. temperature >= 30 compares two values and produces one of those two results.",
+      "An if runs its block only when the condition is true. The block is marked by indentation, so the lines that belong to the branch are the ones indented under it.",
+      "An elif is tested only when every earlier condition was false. An else runs when none of them matched, so an if, elif and else chain runs at most one block.",
+      "The order of the tests is part of the logic. Put the narrower or higher range first, or a broad first test can catch values meant for a later branch.",
+      "The boundary operator decides who owns the exact value. With > 30 a temperature of 30 falls to the next branch, and with >= 30 it stays here.",
+      "Separate if statements are not a chain. Each one is tested on its own, so two of them can print two labels for one value.",
+    ],
+    traps: [
+      {
+        move: "An elif is tested even after the if was true.",
+        why: "A true branch skips the rest of the chain. Only a false if lets the next test run.",
+      },
+      {
+        move: "A temperature of exactly 30 counts as hot with > 30.",
+        why: "The strict operator excludes its own value. The boundary belongs to the next branch, so use >= when 30 should count.",
+      },
+      {
+        move: "Two separate if statements print one label.",
+        why: "Each if is tested on its own. Two true tests print twice, which is why a classification uses elif.",
+      },
+    ],
+    usedFor:
+      "Every menu, login check and game rule is a branch. Boundary tests catch most conditional bugs. An order of tests is a design choice, not decoration.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "read", "label": "temperature = 26", "detail": "the value to classify", "kind": "start"}, {"id": "t1", "label": "26 >= 30 ?", "detail": "False"}, {"id": "t2", "label": "26 >= 20 ?", "detail": "True"}, {"id": "out", "label": "print warm", "detail": "later tests are skipped", "kind": "end"}], "edges": [{"from": "read", "to": "t1"}, {"from": "t1", "to": "t2"}, {"from": "t2", "to": "out"}]},
+      caption:
+        "The first test is false, so the program moves on. The second test is true, so it prints warm and skips the rest. Exactly one branch runs, and the order of the tests decides which.",
+    },
+  },
+
+  "networks": {
+    conceptId: "networks",
+    objective:
+      "Explain how a message crosses the internet in packets, and say what an address and TCP do.",
+    intuition:
+      "A long letter is easier to carry in numbered pages. Each page can take a different route, and the numbers put them back in order at the end. The internet sends messages the same way.",
+    idea: [
+      "A message is split into packets. Each packet carries a piece of the data and a number that records its place in the whole.",
+      "Every packet carries a destination address. A router reads that address and forwards the packet along a route it believes is best right now.",
+      "Routers work packet by packet, so two packets from one message can take different paths. They can also arrive out of order or not at all.",
+      "TCP adds order and reliability. It numbers the packets, acknowledges what arrived, asks again for what did not, and hands the data up in order.",
+      "An IP address names a device on a network, and DNS turns a name people type into one of those addresses. Neither one is a physical location.",
+      "Bandwidth is how much data fits per second, and latency is how long one round trip takes. A satellite link can have high bandwidth and still feel slow.",
+    ],
+    traps: [
+      {
+        move: "A message travels as one piece along one path.",
+        why: "Data is split into packets, and each packet is routed on its own. A busy route only slows some packets.",
+      },
+      {
+        move: "Packets always arrive in the order they were sent.",
+        why: "Routes differ, so order is not guaranteed. TCP uses the numbers to rebuild the message in the right order.",
+      },
+      {
+        move: "IP delivers every packet, so nothing is lost.",
+        why: "IP makes a best effort and drops packets under load. TCP detects the gap and asks for the missing packet again.",
+      },
+    ],
+    usedFor:
+      "Streaming, calls and games all depend on these layers. A slow page is a bandwidth or latency question. Exam answers often ask which layer does what.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "msg", "label": "send a photo", "detail": "one message", "kind": "start"}, {"id": "split", "label": "split into packets", "detail": "each one is numbered"}, {"id": "route", "label": "route each packet", "detail": "routers pick a path"}, {"id": "join", "label": "reassemble with TCP", "detail": "lost packets are resent", "kind": "end"}], "edges": [{"from": "msg", "to": "split"}, {"from": "split", "to": "route"}, {"from": "route", "to": "join"}]},
+      caption:
+        "The message leaves as numbered packets. Each packet finds its own way, so they can arrive out of order. TCP puts them back in order and asks again for any packet that went missing.",
+    },
+  },
+};
+
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {
   ...SUPPLEMENTAL_LESSON_PLANS,
   ...CHEMISTRY_AUTHORED_PLANS,
+  ...COMPUTING_AUTHORED_PLANS,
   ...PILOT_LESSON_PLANS,
   ...MATHS_GAPS_PLANS,
 };
