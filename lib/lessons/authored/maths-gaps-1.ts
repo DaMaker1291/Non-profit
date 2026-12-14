@@ -1006,22 +1006,22 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
     {
       heading: "The angle at the centre gives the fraction",
       paragraphs: [
-        "A full turn is 360°. Angles here are measured in degrees. A sector with centre angle θ is θ/360 of the circle. At 60° the fraction is one sixth. At 90° it is one quarter. At 180° it is one half. The fraction compares two angles. So it has no units. It works for every length around the circle. It works for every area inside it too.",
-        "The arc is the curved part of the edge. Its length is the same fraction of the circumference. The circumference is the distance all the way round. So arc length is (θ/360) × 2πr. The sector's area is the same fraction of the circle's area. So the area is (θ/360) × πr². The two formulas differ only in the whole they take a fraction of. π is the same number for every circle. It is about 3.14.",
+        "A full turn is 360 degrees. A sector is a slice cut by two radii. Its angle at the centre tells you how big the slice is. Divide that angle by 360. The answer is the fraction of the circle the sector takes. At 60° the fraction is one sixth. At 90° it is one quarter. At 180° it is one half. A 30° slice is one twelfth. A 120° slice is one third. The fraction compares two angles, so it has no units. It works for every part of the same circle.",
+        "The arc is the curved part of the edge. Its length is that fraction of the circumference. A circle's circumference is 2πr, so the arc is (θ/360) × 2πr. The sector's area is the same fraction of the circle's area. A circle's area is πr², so the sector's area is (θ/360) × πr². The two formulas look alike. Only the whole they take a fraction of is different. π is about 3.14 for every circle.",
       ],
     },
     {
       heading: "Perimeter is not the same as arc length",
       paragraphs: [
-        "A sector's edge has three parts. One is the arc. The other two are the radii from the centre. So the perimeter is the arc plus 2r. A learner who reports only the arc has measured the curved part. The straight sides are still part of the distance round the shape. A slice of paper shows this clearly.",
-        "A semicircle is a good check. Its angle is 180°, so its fraction is one half. Its arc is πr. Its perimeter is πr + 2r. A full circle has no straight radii in its edge. That is why its perimeter is just 2πr. The formula changes at the ends because the shape changes. The fraction rule still holds.",
+        "A sector's edge has three parts. One part is the arc. The other two are the radii from the centre. Each radius runs from the centre to the end of the arc. So the perimeter is the arc plus 2r. A 60° sector with radius 6 cm has an arc of 2π cm. Its perimeter is 2π + 12 cm. A learner who writes 2π cm has measured only the curve. The straight sides are still part of the distance round. Think of a slice of pizza. The crust is the arc. The two cut edges are the radii.",
+        "A semicircle is a good check on the rule. Its angle is 180°, so its fraction is one half. Its arc is half the circumference, which is πr. Its straight edge is the diameter, which is 2r. So its perimeter is πr + 2r. A full circle has no straight radii on its edge. That is why its perimeter is just 2πr. The fraction rule still holds in every case. The shape at the ends is what changes.",
       ],
     },
     {
       heading: "Check every sector against the whole circle",
       paragraphs: [
-        "A sector's area must be smaller than πr². Its arc must be shorter than 2πr. That holds for every angle below 360°. An answer bigger than the whole circle is impossible. An answer equal to the whole circle means the fraction was 1. Check the angle you used.",
-        "The units follow the operation. Area uses square units, because two lengths multiply. Arc length and perimeter use the same unit as the radius. A radius in centimetres gives an area in square centimetres. It gives a perimeter in centimetres. Carrying the units finds a formula that multiplies the wrong things.",
+        "Every sector answer must be smaller than the whole circle. Its area is less than πr². Its arc is shorter than 2πr. That is true for every angle below 360°. An area bigger than πr² cannot be right. An arc longer than the circumference cannot be right either. An answer equal to the whole circle means the fraction came out as 1. Check the angle you put in. One sixth of 36π is 6π. That is well under 36π, so it passes. A 300° slice is large, but its area is still under πr².",
+        "The units follow the maths. Area multiplies two lengths, so it uses square units. Arc length and perimeter are lengths, so they use the unit of the radius. A radius of 6 cm gives an area in cm². It gives an arc and a perimeter in cm. Watch the units when you check an answer. A sector area in cm means 2πr was used by mistake. If the question asks for cm², it wants the area, not the arc. Match the unit in the question with the unit in your answer.",
       ],
     },
   ],

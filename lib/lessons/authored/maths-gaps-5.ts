@@ -771,22 +771,22 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
     {
       heading: "Direct proportion keeps the ratio fixed",
       paragraphs: [
-        "In direct proportion, y divided by x never changes. Call that constant k. Then y = kx. The graph is a straight line. It passes through the origin, because zero of x gives zero of y. The gradient of that line is k. Double x and y doubles. Triple x and y triples. That is what direct proportion means.",
-        "A straight line that misses the origin is not direct proportion. It may have a fixed starting cost. Then the ratio y/x changes as x grows. The origin is part of the definition. It is not a drawing detail. Check two points on the line before you call it direct. A taxi fare with a fixed charge is one example. Its graph starts above zero.",
+        "In direct proportion, y divided by x never changes. Call that fixed value k. Then the rule is y = kx. Every pair on the line gives the same ratio. The ratio is the same at every point on the line. The graph is a straight line, and it passes through the origin. Zero of x gives zero of y. The gradient of that line is k. So the steepness of the line is the constant. Double x and y doubles. Triple x and y triples. That is the whole meaning of direct proportion.",
+        "A straight line that misses the origin is not direct proportion. It may have a fixed starting cost. Then the ratio y/x changes as x grows. The origin is part of the definition, not a drawing detail. Check two points on the line before you name the model. Read the axes before you decide. A taxi fare with a fixed charge is one example. Its graph starts above zero, so cost is not proportional to distance. The 5 in y = 2x + 5 is that starting charge. At x = 0 the fare is already 5.",
       ],
     },
     {
       heading: "Inverse proportion keeps the product fixed",
       paragraphs: [
-        "In inverse proportion, x times y never changes. Call that product k. Then y = k/x. The graph is a hyperbola, a curve that bends towards both axes. It never touches an axis. As x grows, y shrinks. As x gets close to zero, y grows without limit.",
-        "The inverse graph is not a straight line falling to the right. A straight line would cross an axis. This curve never does. Doubling x halves y. That is a different pattern from subtracting a fixed amount. Multiply the pair to test it. A fixed journey is the common example. Twice the speed takes half the time.",
+        "Inverse proportion keeps a product fixed, not a ratio. Multiply the two quantities and the answer never changes. Call that product k. Then the rule is y = k/x. The graph is a curve that bends towards both axes. It never touches an axis, because y can never be zero. As x grows, y shrinks. As x gets close to zero, y grows without limit. Doubling x halves y. A curve that halves when x doubles is inverse. That is the pattern to look for.",
+        "A falling straight line is not inverse proportion. That line also drops as x rises, so the pattern looks similar. But a straight line crosses an axis in the end. Its product xy is not constant. Multiply a few pairs on y = 10 − x and see the product change. Inverse proportion keeps xy at 24 in every pair. A subtraction pattern would fall by a fixed amount instead. A fixed journey is the everyday example. Twice the speed takes half the time, so speed times time stays the same.",
       ],
     },
     {
       heading: "Choose the model from the relationship",
       paragraphs: [
-        "Two points can fit more than one model. Direct proportion needs a constant ratio. Inverse proportion needs a constant product. With several pairs, work out both. The one that stays steady is the model. With a description, reason about the cause. A fixed distance makes speed and time inverse. A fixed price makes cost and quantity direct. Ask what happens when one quantity doubles. The answer names the model.",
-        "The constant carries units. In a direct model, k is the amount of y for each unit of x. In an inverse model, k is a product, so its units are multiplied. Units tell a rate from a total. Units also catch an upside-down model. A tidy number with the wrong units is still wrong. The units say what one unit of k means.",
+        "Two points can fit more than one model, so test both. Direct proportion needs a constant ratio. Inverse proportion needs a constant product. With several pairs, work out both values in a table. The one that stays steady is the model. A steady difference means neither model fits. With a description, reason about the cause instead. A fixed distance makes speed and time inverse. A fixed price makes cost and quantity direct. Ask what happens when one quantity doubles. The answer names the model.",
+        "The constant carries units, and the units say what it means. In a direct model, k is the amount of y for each unit of x. In an inverse model, k is a product, so its units are multiplied. Units tell a rate from a total. Units also catch an upside-down model. A tidy number with the wrong units is still wrong. Suppose 4 pens cost £6. Then k is £1.50 for each pen. Suppose 6 painters take 4 days. Then k is 24 painter-days. Read the units before you trust the number.",
       ],
     },
   ],

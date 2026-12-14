@@ -220,6 +220,41 @@ function FrameWave({ spec }: { spec: Extract<FrameFigureSpec, { kind: "frame-wav
   );
 }
 
+/** A circle with one sector marked. The angle is drawn as a share of the whole,
+ *  because that is the relation the lesson asks the learner to use. */
+function CircleSector({ spec }: { spec: Extract<FrameFigureSpec, { kind: "frame-circle" }> }) {
+  const cx = 150;
+  const cy = 104;
+  const r = 58;
+  const start = -Math.PI / 2;
+  const end = start + (Math.max(1, Math.min(359, spec.sectorDegrees)) * Math.PI) / 180;
+  const x1 = cx + r * Math.cos(start);
+  const y1 = cy + r * Math.sin(start);
+  const x2 = cx + r * Math.cos(end);
+  const y2 = cy + r * Math.sin(end);
+  const large = spec.sectorDegrees > 180 ? 1 : 0;
+  return (
+    <svg viewBox="0 0 300 176" role="presentation" aria-hidden="true">
+      {/* The note stays near the top edge but INSIDE it: drawn at y = 16 a
+          20-unit label still clears the viewBox by a few units. */}
+      <text x={150} y={26} textAnchor="middle" fontSize={18} fontWeight={650} fill="var(--text)">
+        {spec.noteLabel}
+      </text>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--line)" strokeWidth={1.6} />
+      <path
+        d={`M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`}
+        fill="var(--accent-soft)"
+        stroke="var(--accent)"
+        strokeWidth={1.6}
+      />
+      <circle cx={cx} cy={cy} r={2.5} fill="var(--text)" />
+      <text x={cx + 30} y={cy - 12} textAnchor="middle" fontSize={18} fontWeight={700} fill="var(--text)">
+        {spec.angleLabel}
+      </text>
+    </svg>
+  );
+}
+
 export function FrameFigureView({ figure }: { figure: FrameFigure }) {
   return (
     <div
@@ -235,6 +270,8 @@ export function FrameFigureView({ figure }: { figure: FrameFigure }) {
         <BarParts spec={figure.spec} />
       ) : figure.spec.kind === "bars" ? (
         <Bars spec={figure.spec} />
+      ) : figure.spec.kind === "frame-circle" ? (
+        <CircleSector spec={figure.spec} />
       ) : (
         <FrameWave spec={figure.spec} />
       )}

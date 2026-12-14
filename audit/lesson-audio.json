@@ -22799,31 +22799,31 @@
       "words": 15
     },
     "maths/circle-area-arc/idea-1": {
-      "hash": "19c31045bdc105ae",
-      "bytes": 23226,
-      "seconds": 5.5,
+      "hash": "2db758a0a8d955a1",
+      "bytes": 28313,
+      "seconds": 6,
       "audio": "/audio/maths/circle-area-arc/idea-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 12
+      "words": 15
     },
     "maths/circle-area-arc/idea-2": {
-      "hash": "801ce0ccb9ac1139",
-      "bytes": 15563,
-      "seconds": 3.6,
+      "hash": "ffc1fad79f04139b",
+      "bytes": 17086,
+      "seconds": 3.9,
       "audio": "/audio/maths/circle-area-arc/idea-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 10
+      "words": 11
     },
     "maths/circle-area-arc/idea-3": {
-      "hash": "ae9f868427a72cd3",
-      "bytes": 26079,
+      "hash": "3f6dcae9ab248f19",
+      "bytes": 25765,
       "seconds": 6.2,
       "audio": "/audio/maths/circle-area-arc/idea-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 19
+      "words": 18
     },
     "maths/circle-area-arc/see-2": {
       "hash": "009be5f109ad0d69",
@@ -22970,13 +22970,13 @@
       "words": 19
     },
     "maths/mixture-problems/start": {
-      "hash": "95467e5783175103",
-      "bytes": 35761,
-      "seconds": 8.7,
+      "hash": "e8b3f2847fc82e97",
+      "bytes": 22845,
+      "seconds": 5.5,
       "audio": "/audio/maths/mixture-problems/start.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 27
+      "words": 14
     },
     "maths/mixture-problems/why": {
       "hash": "47886c26da53600d",
@@ -22988,22 +22988,22 @@
       "words": 15
     },
     "maths/mixture-problems/idea-1": {
-      "hash": "68ed6ab218e4319a",
-      "bytes": 24055,
-      "seconds": 5.7,
+      "hash": "cb931d17d47d41bb",
+      "bytes": 25851,
+      "seconds": 6,
       "audio": "/audio/maths/mixture-problems/idea-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 18
+      "words": 19
     },
     "maths/mixture-problems/idea-2": {
-      "hash": "2ba8f720db8720fd",
-      "bytes": 33925,
-      "seconds": 7.7,
+      "hash": "aed59ea946dc56be",
+      "bytes": 32585,
+      "seconds": 7.6,
       "audio": "/audio/maths/mixture-problems/idea-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 20
+      "words": 27
     },
     "maths/mixture-problems/idea-3": {
       "hash": "9312b58262dc70b0",
@@ -25436,31 +25436,31 @@
       "words": 17
     },
     "maths/proportional-graphs/idea-2": {
-      "hash": "10898a13c3233559",
-      "bytes": 25576,
-      "seconds": 6.1,
+      "hash": "b9743fe3714fd5ee",
+      "bytes": 33796,
+      "seconds": 8.2,
       "audio": "/audio/maths/proportional-graphs/idea-2.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 12
+      "words": 18
     },
     "maths/proportional-graphs/idea-1": {
-      "hash": "40bcb023f2373af9",
-      "bytes": 25940,
-      "seconds": 6.2,
+      "hash": "bfd680b301d7d19d",
+      "bytes": 24743,
+      "seconds": 5.9,
       "audio": "/audio/maths/proportional-graphs/idea-1.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 13
+      "words": 14
     },
     "maths/proportional-graphs/idea-3": {
-      "hash": "01579301dd11cb4e",
-      "bytes": 22814,
-      "seconds": 5.4,
+      "hash": "267b6d740d9a0019",
+      "bytes": 30352,
+      "seconds": 7,
       "audio": "/audio/maths/proportional-graphs/idea-3.m4a",
       "subject": "maths",
       "conceptId": "proportional-graphs",
-      "words": 14
+      "words": 17
     },
     "maths/proportional-graphs/see-1": {
       "hash": "363304d57bc9e25c",
@@ -26192,31 +26192,31 @@
       "words": 13
     },
     "maths/circle-geometry-adv/idea-2": {
-      "hash": "e315e233aa32d976",
-      "bytes": 31523,
-      "seconds": 7.4,
+      "hash": "1ea30b9212256f2a",
+      "bytes": 34899,
+      "seconds": 8.4,
       "audio": "/audio/maths/circle-geometry-adv/idea-2.m4a",
       "subject": "maths",
       "conceptId": "circle-geometry-adv",
-      "words": 24
+      "words": 26
     },
     "maths/circle-geometry-adv/idea-1": {
-      "hash": "72dc37ab65fba761",
-      "bytes": 33282,
-      "seconds": 7.9,
+      "hash": "de65d91fa75a2fec",
+      "bytes": 29576,
+      "seconds": 7.3,
       "audio": "/audio/maths/circle-geometry-adv/idea-1.m4a",
       "subject": "maths",
       "conceptId": "circle-geometry-adv",
       "words": 19
     },
     "maths/circle-geometry-adv/idea-3": {
-      "hash": "feef07f13c7a5516",
-      "bytes": 31574,
-      "seconds": 7.2,
+      "hash": "1919305a216a391d",
+      "bytes": 31612,
+      "seconds": 7.4,
       "audio": "/audio/maths/circle-geometry-adv/idea-3.m4a",
       "subject": "maths",
       "conceptId": "circle-geometry-adv",
-      "words": 22
+      "words": 27
     },
     "maths/circle-geometry-adv/see-1": {
       "hash": "202e41a89823013a",
@@ -26766,6 +26766,24 @@
       "subject": "physics",
       "conceptId": "radioactivity",
       "words": 12
+    },
+    "maths/circle-geometry-adv/idea-4": {
+      "hash": "f9afd2dae42ff86c",
+      "bytes": 34406,
+      "seconds": 8.3,
+      "audio": "/audio/maths/circle-geometry-adv/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "circle-geometry-adv",
+      "words": 19
+    },
+    "maths/circle-geometry-adv/idea-5": {
+      "hash": "feef07f13c7a5516",
+      "bytes": 32249,
+      "seconds": 7.3,
+      "audio": "/audio/maths/circle-geometry-adv/idea-5.m4a",
+      "subject": "maths",
+      "conceptId": "circle-geometry-adv",
+      "words": 22
     }
   },
   "config": {
@@ -26782,12 +26800,12 @@
     }
   },
   "lessons": {
-    "biology/respiration": {
-      "subject": "biology",
-      "conceptId": "respiration",
-      "frames": 22,
-      "bytes": 825648,
-      "seconds": 195.60000000000002
+    "maths/circle-area-arc": {
+      "subject": "maths",
+      "conceptId": "circle-area-arc",
+      "frames": 21,
+      "bytes": 760630,
+      "seconds": 179.1
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26832,6 +26850,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-14T22:35:06.104Z",
+  "renderedAt": "2026-12-14T23:22:11.327Z",
   "engine": "piper"
 }

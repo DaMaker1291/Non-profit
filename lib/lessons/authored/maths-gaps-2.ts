@@ -52,7 +52,7 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A café mixes 20 litres of juice that is 30% concentrate with x litres of pure concentrate. The new mixture is 50% concentrate. The story holds no equation. The sentence “the concentrate is half the new total” becomes one. The hard part is not the algebra. It is deciding what x means, and which amounts must balance.",
+      "A café mixes 20 litres of juice. That juice is 30% concentrate. The café adds x litres of pure concentrate. The new mixture is 50% concentrate. The story holds no equation yet. The sentence “the concentrate is half the new total” becomes one. The hard part is not the algebra. It is deciding what x means. It is also choosing which amounts must balance.",
     why:
       "Word problems fail for a known reason. The learner moves numbers before naming the unknown. This lesson makes the translation explicit. It names the variable first. It writes the important component before and after the change. Only then does it solve. The last step returns to the story. A correct value can still be a nonsense amount.",
   },
@@ -60,22 +60,22 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
     {
       heading: "Define the unknown before writing symbols",
       paragraphs: [
-        "“Three more than twice a number is 17” holds three steps in a fixed order. Double the number. Add three. The result is 17. Writing 2x + 3 = 17 keeps that order. Writing 2(x + 3) = 17 doubles the wrong thing. Name the variable in words first. “Let x be the number” is that step. Then the expression can be checked against the sentence.",
-        "The equals sign states a relationship. It is not a command to calculate. The left side describes one quantity. The right side describes another. The equation says the two are the same. So one problem can give different correct equations. Each one balances the same pair of quantities.",
+        "“Three more than twice a number is 17” holds three steps in a fixed order. Double the number first. Add three next. The result is 17. Writing 2x + 3 = 17 keeps that order. Writing 2(x + 3) = 17 doubles the three as well. Name the variable in words before any symbol. “Let x be the number” is that naming step. Then read the sentence back to front to test the expression. If the order changes, the expression is wrong.",
+        "The equals sign states a relationship. It is not a command to calculate. The left side describes one quantity. The right side describes another. The equation says the two are the same. So one problem can give several correct equations. Each one balances the same pair of quantities. Pick the one you can explain in a sentence. Write that sentence under the equation before you solve. It keeps the symbols tied to the story.",
       ],
     },
     {
       heading: "Mixtures are conserved quantities",
       paragraphs: [
-        "In a mixture problem, track the component that changes. 20 litres at 30% holds 6 litres of concentrate. Adding x litres of pure concentrate adds x to the concentrate. It also adds x to the total. The new share is (6 + x) / (20 + x). Setting that to 0.5 gives an equation about the final mix. It is not an equation about the amount added.",
-        "Convert every percentage to an amount before adding anything. 30% of 20 litres is 6 litres. 50% of a different total is a different amount. Adding 30 and 50 as plain numbers ignores the volumes. The safe structure is the component equation. Concentrate before, plus concentrate added, equals concentrate after. Alloys, salt water and paint all follow it.",
+        "A mixture written as 2 parts to 3 is a statement about the whole. The whole has five parts: two of one thing and three of another. So the first amount is 2/5 of the mixture. The second amount is 3/5. One amount gives the other. If the whole is 40 litres, the parts are 16 and 24 litres. If one part is 12 litres, the whole is 30 litres. The parts add to 5, not 2 or 3. Always add them before you share out.",
+        "In a mixture problem, track the substance that changes. 20 litres at 30% holds 6 litres of concentrate. Adding x litres of pure concentrate adds x to the concentrate. It also adds x to the whole volume. The new share is (6 + x) / (20 + x). Setting that share to 0.5 gives an equation about the final mixture. The equation is about the end state, not the amount added. Keep the units in litres on both sides.",
+        "Turn every percentage into an amount before you add anything. 30% of 20 litres is 6 litres. 50% of a different total is a different amount. Adding 30 and 50 as plain numbers ignores the two volumes. The safe structure is the component equation. Concentrate before, plus concentrate added, equals concentrate after. The totals follow the same rule. Alloys, salt water and paint all obey it. A mixture always sits between its two starting strengths.",
       ],
     },
     {
       heading: "The answer must survive the story",
       paragraphs: [
-        "A solution can fit the equation and still be impossible. A negative time cannot answer a question about hours. Neither can 2.5 people. Put the value back into the original sentence and read it. Does the statement make sense? Does it answer what was asked, or only the variable? The check is quick, and it catches the impossible answers.",
-        "Sometimes the equation gives two values and the story picks one. A thrown object can have a negative time root. The positive root is the real one. Rejecting a value is not ignoring mathematics. It applies the domain the story gives. Write that domain down before solving. Then the choice is deliberate, not an afterthought. It also stops a plausible number from being reported as a real quantity.",
+        "A solution can fit the equation and still be impossible. A negative time cannot answer a question about hours. Neither can 2.5 people. Put the value back into the original sentence and read it. Does the statement make sense now? Does it answer what was asked, or only the variable? Write down the possible values before you solve. Then the choice is deliberate, not an afterthought. Sometimes the equation gives two values and the story picks one. A thrown object can have a negative time root. The positive root is the real one. Read the story for the limits first. Lengths are positive amounts. Times are positive. A share sits between 0 and 1. Check the answer against those limits. A plausible number can still describe something that cannot happen. Rejecting a value is not ignoring the mathematics. It applies the limit the story gives.",
       ],
     },
   ],

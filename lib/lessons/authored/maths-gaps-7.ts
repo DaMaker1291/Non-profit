@@ -58,24 +58,34 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
   },
   explanation: [
     {
-      heading: "Intersecting chords multiply to the same product",
+      heading: "Two chords that cross inside the circle",
       paragraphs: [
-        "Two chords AB and CD cross at P inside a circle. Then PA × PB = PC × PD. Joining the endpoints makes similar triangles. Their sides are in proportion, and cross-multiplying gives the product rule. The rule holds for any two chords, a diameter included. The chords need not be perpendicular. The same product holds when the crossing point moves. Only the parts on each chord change.",
-        "Measure each part from the crossing point. A chord of total 10 with one part 4 has other part 6. Mixing up a whole chord with a part is the usual arithmetic error. Label the parts from P before you substitute.",
+        "Two chords AB and CD cross at P inside the circle. Join the four endpoints to make two triangles. Those triangles share two angles, so they are similar. Their sides are in proportion. Cross-multiplying that proportion gives PA × PB = PC × PD. The rule works for any two chords. It still works when the chords are not perpendicular. It works with a diameter as well. Measure each part from the crossing point P. The whole chord is 10 cm. One part is 4 cm, so the other part is 6 cm. The usual arithmetic error is mixing a whole chord with a part. Label both parts at P before you substitute. Then the product on each chord is safe.",
       ],
     },
     {
-      heading: "A tangent squared matches the secant product",
+      heading: "A tangent and a secant from the same point",
       paragraphs: [
-        "A tangent from P touches the circle at T. A secant from P meets the circle at A and B, with A nearer P. Then PT² = PA × PB. Here PA is the outside part and PB is the whole secant. The square comes from the secant similarity, where the tangent counts twice. Equal tangents explain equal lengths, not the square. Tangents from one point have the same length on each side.",
-        "Measure the secant as the whole length from P to the far point. Do not use only the part outside the circle. With an outside part of 4 and a total of 9, the product is 36. The tangent is then 6. Using 4 × 5 would take the inner chord instead.",
+        "A tangent from P touches the circle at one point, T. A secant from P cuts the circle at A and B, with A nearer P. Then PT² = PA × PB. Here PA is the outside part and PB is the whole secant. The square appears because the tangent counts twice in the similarity. The product uses the whole secant, not only the piece outside the circle. The outside part is 4 cm and the whole secant is 9 cm. The product is 36. The tangent is 6 cm, because 6 × 6 = 36. Using 4 × 5 would take only the inner chord. That gives 20, and the square root is not a whole number.",
       ],
     },
     {
-      heading: "The alternate segment moves an angle",
+      heading: "The angle at the centre is twice the angle at the edge",
       paragraphs: [
-        "A tangent and a chord meet at the point of contact. The angle between them equals the angle in the alternate segment. That segment is on the other side of the chord. The rule turns a tangent angle into a circle angle. Two tangents from one point are equal, so their triangle is isosceles.",
-        "A longer problem chains these steps. Move an angle with the alternate segment rule. Mark the isosceles triangle from equal tangents. Then use the angle sum. Name the theorem at each step. A right number with no reason is not a full answer. Named reasons also make a wrong turn easy to spot. Write the name beside each angle you find. A last check confirms the angle you were asked for.",
+        "Two points A and B on a circle subtend an angle at the centre. They subtend another angle at a point on the rest of the circle. The centre angle is twice the edge angle. Both angles stand on the same arc AB. If the centre angle is 80°, the edge angle is 40°. The rule holds for every point on that arc.",
+        "A special case is the angle in a semicircle. The centre angle is then 180°, so the edge angle is 90°. That is the reason. A triangle with a diameter as its longest side has a right angle.",
+      ],
+    },
+    {
+      heading: "A cyclic quadrilateral has opposite angles that add to 180°",
+      paragraphs: [
+        "Every corner of a cyclic quadrilateral sits on one circle. Each pair of opposite angles adds to 180°. If one angle is 95°, the angle opposite it is 85°. The rule finds an angle from one fact. Check the pairing first. Opposite means across the shape, not next to it. The reason uses the centre angle. Each opposite angle is half of its own arc. The two arcs together make the whole circle, so the two halves add to 180°.",
+      ],
+    },
+    {
+      heading: "The alternate segment, equal tangents and a chain of reasons",
+      paragraphs: [
+        "A tangent and a chord meet at the point of contact. The angle between them equals the angle in the alternate segment. That segment lies on the other side of the chord. The rule turns a tangent angle into a circle angle. Two tangents from one external point are equal in length, so their triangle is isosceles. A longer problem chains these steps. Move an angle with the alternate segment rule. Mark the isosceles triangle made by the equal tangents. Then use the angle sum of the triangle. Write the name of the theorem beside each step. A correct number with no reason is not a full answer. A named reason also makes a wrong turn easy to spot.",
       ],
     },
   ],

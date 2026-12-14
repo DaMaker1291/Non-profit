@@ -51,7 +51,17 @@ export interface FrameWaveSpec {
   readonly traces: readonly { readonly label: string; readonly cycles: number }[];
 }
 
-export type FrameFigureSpec = PriceCardsSpec | BarPartsSpec | BarsSpec | FrameWaveSpec;
+/** A circle with one sector marked: the angle is the fraction, so the slice is
+ *  the picture. Two labels at most, both inside the frame. */
+export interface CircleSectorSpec {
+  readonly kind: "frame-circle";
+  /** The marked sector, in degrees, counted clockwise from 12 o'clock. */
+  readonly sectorDegrees: number;
+  readonly angleLabel: string;
+  readonly noteLabel: string;
+}
+
+export type FrameFigureSpec = PriceCardsSpec | BarPartsSpec | CircleSectorSpec | BarsSpec | FrameWaveSpec;
 
 export interface FrameFigure {
   readonly spec: FrameFigureSpec;
@@ -171,6 +181,45 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     },
     description:
       "Energy captured from one glucose molecule. Aerobic respiration yields about thirty ATP. With no oxygen it yields two, because the breakdown stops early.",
+  },
+
+  "circle-geometry-adv": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "at centre", value: "80°", weight: 1 },
+        { label: "at edge", value: "40°", weight: 0.5 },
+      ],
+    },
+    description:
+      "Two angles on the same arc. The angle at the centre is 80 degrees. The angle at the edge is 40 degrees, exactly half.",
+  },
+  "proportional-graphs": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "4 pens", value: "£6", weight: 0.5 },
+        { label: "8 pens", value: "£12", weight: 1 },
+      ],
+    },
+    description:
+      "Twice as many pens cost twice as much. Four pens cost six pounds, and eight cost twelve. The rate stays the same, which is what direct proportion means.",
+  },
+  "mixture-problems": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "acid", value: "2 parts", weight: 0.4 },
+        { label: "water", value: "3 parts", weight: 0.6 },
+      ],
+    },
+    description:
+      "A mixture in two parts acid and three parts water. The whole is five parts, so acid is two fifths and water is three fifths.",
+  },
+  "circle-area-arc": {
+    spec: { kind: "frame-circle", sectorDegrees: 90, angleLabel: "90°", noteLabel: "quarter of the circle" },
+    description:
+      "A circle with a quarter of it marked. A 90 degree slice is one quarter of 360, so its arc is one quarter of the circumference and its area is one quarter of the circle's area.",
   },
 };
 
