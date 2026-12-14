@@ -1,13 +1,15 @@
 {
-  "generatedAt": "2026-12-14T02:52:27.755Z",
+  "generatedAt": "2026-12-14T04:05:35.984Z",
   "seedsPerConcept": 40,
-  "pilotConcepts": 35,
+  "pilotConcepts": 40,
   "conceptsWithNoTaggedDraw": [
     "data-charts",
     "ratio",
     "bearings",
     "circle-area-arc",
-    "number-bases"
+    "number-bases",
+    "functions",
+    "trig-identity"
   ],
   "failures": [],
   "note": "A numeric draw has no options; it can carry an item-level belief but not a per-option one. A per-option belief is accepted only when it sits on a wrong option, is catalogued for that concept, has a repair, and the explanation states the item's own answer. The six foundations are additionally checked against independent arithmetic and against the specific wrong values their distractors claim. Human subject review remains the authority.",
@@ -343,6 +345,21 @@
       "repaired": false
     },
     {
+      "conceptId": "sequences",
+      "title": "Sequences",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 28,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "algebra-expand",
       "title": "Expanding & factorising",
       "subject": "maths",
@@ -448,6 +465,36 @@
       "repaired": true
     },
     {
+      "conceptId": "simultaneous",
+      "title": "Simultaneous equations",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 38,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
+      "conceptId": "standard-form",
+      "title": "Standard form",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 20,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "straight-lines",
       "title": "Straight line graphs",
       "subject": "maths",
@@ -493,6 +540,21 @@
       "repaired": true
     },
     {
+      "conceptId": "functions",
+      "title": "Functions & notation",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 0,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": false
+    },
+    {
       "conceptId": "quadratics",
       "title": "Quadratic equations",
       "subject": "maths",
@@ -536,6 +598,21 @@
       "withoutRepair": 0,
       "missingAnswerInExplanation": 0,
       "repaired": true
+    },
+    {
+      "conceptId": "trig-identity",
+      "title": "Trig identities & graphs",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 0,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": false
     }
   ]
 }

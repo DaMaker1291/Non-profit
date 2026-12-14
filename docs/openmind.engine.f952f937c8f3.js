@@ -12566,6 +12566,9 @@ const es = {
     // `mcp.*` sigue mostrando solo el nombre del error (lib/content-i18n#mcCoaching).
     "mcp.neg-slip": "Dos ideas lo arreglan para siempre: (1) restar un negativo es sumar — quitar una deuda te hace más rico: 5 − (−3) = 8. (2) Dos negativos multiplicados dan positivo porque «el opuesto del opuesto» es la dirección original. Practica diciendo la regla en voz alta antes de cada paso.",
     "mcp.order-ops": "La multiplicación y la división se agrupan con más fuerza que la suma y la resta — siempre. 3 + 4 × 2 = 3 + 8 = 11. Primero los paréntesis, luego los índices, después × y ÷ de izquierda a derecha, y por último + y −. Si te ves trabajando de izquierda a derecha, párate y pregunta qué se agrupa con más fuerza.",
+    "mcp.nth-term": "El término n de una sucesión aritmética es dn + c. d es la diferencia entre términos consecutivos. Calcula c probando n = 1: para 3, 7, 11, 15 la regla es 4n − 1, porque 4 × 1 − 1 = 3. Prueba también n = 3 antes de aceptar la regla.",
+    "mcp.sf-sig": "La forma estándar tiene dos partes: un número de 1 hasta 10 y una potencia de diez. 32 × 10³ vale lo mismo que 32.000, pero no es forma estándar porque 32 es mayor que 10. Escríbelo como 3,2 × 10⁴, moviendo una posición a la potencia.",
+    "mcp.sub-sign": "Al restar una ecuación, resta TODOS los términos, también los del lado derecho y los que ya llevan signo menos. De 5x + 3y = 21 y 2x + 3y = 12 sale 3x = 9. Si aparece un término y que debería desaparecer, revisa los signos.",
     "mcp.alt-corr": "Dos parejas de ángulos se confunden: las alternas y las correspondientes. Las dos son iguales cuando las rectas son paralelas. La forma las distingue: las alternas forman una Z y las correspondientes forman una F. Di la forma antes de escribir el valor.",
     "mcp.outlier-mean": "La media se mueve con todos los valores, así que un dato extremo la arrastra. La mediana solo cuenta posiciones, así que un dato extremo casi no la mueve. Con ingresos de £14.000, £15.000, £16.000 y £155.000 la mediana es £15.500 y la media £50.000. Si los datos están torcidos, informa de la mediana y di por qué.",
     "mcp.ineq-flip": "Al dividir o multiplicar por un número negativo, el signo de la desigualdad se invierte. −2x < 6 pasa a x > −3. Comprueba siempre con un valor: x = 0 da 0 < 6, que es cierto, y 0 > −3 también. Si la comprobación falla, el signo no se invirtió.",
@@ -14238,6 +14241,9 @@ const fr = {
     // `mcp.*` n'affiche que le nom de l'erreur (lib/content-i18n#mcCoaching).
     "mcp.neg-slip": "Deux idées règlent cela définitivement : (1) soustraire un négatif revient à ajouter — retirer une dette t'enrichit : 5 − (−3) = 8. (2) Deux négatifs multipliés donnent un positif car « l'opposé de l'opposé » ramène au sens d'origine. Entraîne-toi à dire la règle à voix haute avant chaque étape.",
     "mcp.order-ops": "La multiplication et la division lient plus fort que l'addition et la soustraction — toujours. 3 + 4 × 2 = 3 + 8 = 11. D'abord les parenthèses, puis les puissances, ensuite × et ÷ de gauche à droite, enfin + et −. Si tu te surprends à calculer de gauche à droite, arrête-toi et demande ce qui lie le plus fort.",
+    "mcp.nth-term": "Le terme n d'une suite arithmétique est dn + c. d est la différence entre deux termes voisins. Trouve c en essayant n = 1 : pour 3, 7, 11, 15 la règle est 4n − 1, car 4 × 1 − 1 = 3. Essaie aussi n = 3 avant d'accepter la règle.",
+    "mcp.sf-sig": "L'écriture scientifique a deux parties : un nombre de 1 à 10 et une puissance de dix. 32 × 10³ vaut bien 32 000, mais ce n'est pas l'écriture scientifique, car 32 dépasse 10. Écris 3,2 × 10⁴ en déplaçant une position dans la puissance.",
+    "mcp.sub-sign": "Quand tu soustrais une équation, soustrais TOUS les termes, y compris le membre de droite et ceux qui ont déjà un signe moins. De 5x + 3y = 21 et 2x + 3y = 12 vient 3x = 9. Si un terme en y qui devait disparaître reste, vérifie les signes.",
     "mcp.alt-corr": "Deux paires d'angles se confondent : les alternes et les correspondants. Les deux sont égaux quand les droites sont parallèles. La forme les sépare : les alternes dessinent un Z, les correspondants un F. Nomme la forme avant d'écrire la valeur.",
     "mcp.outlier-mean": "La moyenne bouge avec toutes les valeurs, donc une valeur extrême la tire. La médiane ne compte que les positions, donc une valeur extrême la déplace à peine. Avec des revenus de £14 000, £15 000, £16 000 et £155 000 la médiane est £15 500 et la moyenne £50 000. Si les données sont dissymétriques, donne la médiane et explique pourquoi.",
     "mcp.ineq-flip": "Quand on divise ou multiplie par un nombre négatif, le signe de l'inégalité s'inverse. −2x < 6 devient x > −3. Vérifie toujours avec une valeur : x = 0 donne 0 < 6, qui est vrai, et 0 > −3 aussi. Si la vérification échoue, le signe n'a pas été inversé.",
@@ -15910,6 +15916,9 @@ const pt = {
     // `mcp.*` mostra apenas o nome do erro (lib/content-i18n#mcCoaching).
     "mcp.neg-slip": "Duas ideias resolvem isto de vez: (1) subtrair um negativo é somar — tirar uma dívida deixa-te mais rico: 5 − (−3) = 8. (2) Dois negativos multiplicados dão positivo porque «o oposto do oposto» é a direção original. Treina dizendo a regra em voz alta antes de cada passo.",
     "mcp.order-ops": "A multiplicação e a divisão ligam mais forte do que a soma e a subtração — sempre. 3 + 4 × 2 = 3 + 8 = 11. Primeiro os parênteses, depois os índices, depois × e ÷ da esquerda para a direita, e por fim + e −. Se te apanhares a calcular da esquerda para a direita, para e pergunta o que liga mais forte.",
+    "mcp.nth-term": "O termo n de uma progressão aritmética é dn + c. d é a diferença entre termos seguidos. Descobre c testando n = 1: para 3, 7, 11, 15 a regra é 4n − 1, porque 4 × 1 − 1 = 3. Testa também n = 3 antes de aceitar a regra.",
+    "mcp.sf-sig": "A notação científica tem duas partes: um número de 1 até 10 e uma potência de dez. 32 × 10³ vale 32.000, mas não é notação científica porque 32 é maior do que 10. Escreve 3,2 × 10⁴ passando uma casa para a potência.",
+    "mcp.sub-sign": "Ao subtrair uma equação, subtrai TODOS os termos, incluindo o lado direito e os que já têm sinal menos. De 5x + 3y = 21 e 2x + 3y = 12 resulta 3x = 9. Se sobrar um termo em y que devia desaparecer, revê os sinais.",
     "mcp.alt-corr": "Confundem-se dois pares de ângulos: os alternos e os correspondentes. Os dois são iguais quando as retas são paralelas. A forma distingue-os: os alternos desenham um Z e os correspondentes um F. Diz a forma antes de escrever o valor.",
     "mcp.outlier-mean": "A média mexe com todos os valores, por isso um valor extremo arrasta-a. A mediana só conta posições, por isso um valor extremo quase não a move. Com rendimentos de £14.000, £15.000, £16.000 e £155.000 a mediana é £15.500 e a média £50.000. Se os dados forem enviesados, apresenta a mediana e explica por quê.",
     "mcp.ineq-flip": "Ao dividir ou multiplicar por um número negativo, o sinal da desigualdade inverte-se. −2x < 6 passa a x > −3. Confirma sempre com um valor: x = 0 dá 0 < 6, que é verdade, e 0 > −3 também. Se a confirmação falhar, o sinal não foi invertido.",
@@ -25774,6 +25783,9 @@ const de = {
     // `mcp.*` zeigt nur den Namen des Fehlers (lib/content-i18n#mcCoaching).
     "mcp.neg-slip": "Zwei Einsichten lösen das dauerhaft: (1) Einen negativen Wert zu subtrahieren heißt addieren — eine Schuld loszuwerden macht dich reicher: 5 − (−3) = 8. (2) Zwei negative Faktoren ergeben ein Positives, weil „das Gegenteil vom Gegenteil“ die ursprüngliche Richtung ist. Sprich die Regel vor jedem Schritt laut aus.",
     "mcp.order-ops": "Malnehmen und Teilen binden stärker als Addieren und Subtrahieren — immer. 3 + 4 × 2 = 3 + 8 = 11. Zuerst Klammern, dann Potenzen, danach × und ÷ von links nach rechts, zuletzt + und −. Wenn du von links nach rechts rechnest, halte an und frage, was am stärksten bindet.",
+    "mcp.nth-term": "Das n-te Glied einer arithmetischen Folge ist dn + c. Dabei ist d der Unterschied zwischen zwei benachbarten Gliedern. Finde c mit n = 1: für 3, 7, 11, 15 lautet die Regel 4n − 1, denn 4 × 1 − 1 = 3. Prüfe auch n = 3, bevor du die Regel annimmst.",
+    "mcp.sf-sig": "Die wissenschaftliche Schreibweise hat zwei Teile: eine Zahl von 1 bis 10 und eine Zehnerpotenz. 32 × 10³ ergibt zwar 32.000, ist aber keine wissenschaftliche Schreibweise, weil 32 über 10 liegt. Schreibe 3,2 × 10⁴ und verschiebe eine Stelle in die Potenz.",
+    "mcp.sub-sign": "Beim Abziehen einer Gleichung ziehst du JEDEN Term ab, auch die rechte Seite und die Terme mit Minuszeichen. Aus 5x + 3y = 21 und 2x + 3y = 12 wird 3x = 9. Bleibt ein y-Term übrig, der verschwinden müsste, prüfe die Vorzeichen.",
     "mcp.alt-corr": "Zwei Winkelpaare werden verwechselt: Wechselwinkel und Stufenwinkel. Beide sind gleich, wenn die Geraden parallel sind. Die Form unterscheidet sie: Wechselwinkel bilden ein Z, Stufenwinkel ein F. Nenne die Form, bevor du den Wert schreibst.",
     "mcp.outlier-mean": "Der Mittelwert bewegt sich mit allen Werten, ein Extremwert zieht ihn mit. Der Median zählt nur Positionen, ein Extremwert verschiebt ihn kaum. Bei Einkommen von £14.000, £15.000, £16.000 und £155.000 ist der Median £15.500 und der Mittelwert £50.000. Bei schiefen Daten nenne den Median und sage warum.",
     "mcp.ineq-flip": "Beim Teilen oder Malnehmen mit einer negativen Zahl dreht sich das Ungleichheitszeichen um. −2x < 6 wird zu x > −3. Prüfe immer mit einem Wert: x = 0 ergibt 0 < 6, das stimmt, und 0 > −3 auch. Schlägt die Prüfung fehl, wurde das Zeichen nicht gedreht.",
@@ -42383,6 +42395,181 @@ const MATHS_GAPS_PLANS = {
                 xLabel: "x",
             },
             caption: "The arrow marks every value greater than 2. The open circle at 2 shows that 2 itself is not in the set. A filled circle would include it.",
+        },
+    },
+    sequences: {
+        conceptId: "sequences",
+        objective: "Find the rule for a sequence and use it to get any term.",
+        intuition: "Odd numbers go 1, 3, 5, 7. Each step adds 2. The rule is 2n − 1, and n is the position. Put n = 10 in and you get 19 without writing ten numbers.",
+        idea: [
+            "A sequence is a list of numbers in order. Each term has a position: first, second, third. The rule links the position to the value.",
+            "An arithmetic sequence adds the same amount each time. That amount is the common difference. In 3, 7, 11, 15 the difference is 4. The difference is the step from one term to the next.",
+            "The nth term of an arithmetic sequence is dn + c. Here d is the common difference. The constant c makes the first term come out right. For 3, 7, 11, 15 the rule is 4n − 1.",
+            "Check the rule on two terms. Put n = 1: 4 × 1 − 1 = 3. Put n = 4: 4 × 4 − 1 = 15. Two matching terms is good evidence, and a third is safer.",
+            "A geometric sequence multiplies by the same amount. 2, 6, 18, 54 multiplies by 3 each time. Its rule uses a power, not a multiple: 2 × 3ⁿ⁻¹.",
+            "To test whether a number belongs, solve the rule. Ask whether n comes out a whole number. For 4n − 1 = 99, n = 25, so 99 is in the sequence.",
+        ],
+        traps: [
+            {
+                move: "The nth term of 3, 7, 11, 15 is 4n + 3.",
+                why: "Put n = 1 into 4n + 3 and you get 7, not 3. The rule must give the first term. 4n − 1 gives 3, so the constant is −1.",
+            },
+            {
+                move: "The nth term of 3, 7, 11, 15 is 4n.",
+                why: "4n gives 4, 8, 12, 16. Every answer is one too big. Compare 4n with the terms and subtract the gap of 1.",
+            },
+            {
+                move: "Doubling each term is what makes a sequence geometric.",
+                why: "A geometric sequence multiplies by a fixed number at every step. 2, 4, 8 doubles each time, so it is geometric. 2, 4, 6 does not.",
+            },
+        ],
+        usedFor: "Sequences describe savings plans, shape patterns and timetables. The same rule idea runs in spreadsheets and in programming loops. Later work on series adds them up.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: {
+                kind: "axes",
+                xMin: 0,
+                xMax: 5,
+                yMin: 0,
+                yMax: 16,
+                points: [{ at: [1, 3] }, { at: [2, 7] }, { at: [3, 11] }, { at: [4, 15] }],
+            },
+            caption: "The terms 3, 7, 11 and 15 drawn against their position. The points sit on one straight line, because each step adds the same 4. The line rises steadily. A geometric sequence would curve upwards instead of running straight.",
+        },
+    },
+    "standard-form": {
+        conceptId: "standard-form",
+        objective: "Write very large and very small numbers in standard form, and back again.",
+        intuition: "The distance to the Sun is about 150,000,000 km. That is long to read and easy to miscount. Standard form writes it as 1.5 × 10⁸. The power counts the places the point moved.",
+        idea: [
+            "Standard form is a number from 1 up to 10 times a power of ten. 3.2 × 10⁴ is standard form. 32 × 10³ is not, because 32 is above 10.",
+            "A positive power means a large number. The power counts the places the point moves right. 3.2 × 10⁴ becomes 32,000, which is four places.",
+            "A negative power means a small number. The point moves left instead. 2.5 × 10⁻³ becomes 0.0025, which is three places left of 2.5. Move right for a large number, and left for a small one.",
+            "For a large number, put the point after the first digit. 150,000,000 becomes 1.5, with eight places moved. So the answer is 1.5 × 10⁸.",
+            "For a small number, put the point after the first non-zero digit. 0.00042 becomes 4.2, with four places moved. So it is 4.2 × 10⁻⁴.",
+            "To multiply, multiply the front numbers and add the powers. To divide, divide the fronts and subtract the powers. Adjust the front number if it leaves the range from 1 to 10.",
+        ],
+        traps: [
+            {
+                move: "32 × 10³ is standard form.",
+                why: "The front number must be at least 1 and below 10. Here 32 is too big. Write it as 3.2 × 10⁴, moving one place into the power.",
+            },
+            {
+                move: "0.00042 is 42 × 10⁻⁵ in standard form.",
+                why: "42 is above 10, so this is not standard form. 0.00042 is 4.2 × 10⁻⁴, with the front number between 1 and 10.",
+            },
+            {
+                move: "A negative power makes the number negative.",
+                why: "The power says which way the point moves, not the sign of the number. 2.5 × 10⁻³ is 0.0025, which is positive and small.",
+            },
+        ],
+        usedFor: "Science uses standard form for atoms, distances and huge counts. Computers store very large and very small values the same way. Exams ask for an answer in standard form to a set accuracy.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: {
+                kind: "flow",
+                nodes: [
+                    { id: "form", label: "3.2 × 10⁴", kind: "start" },
+                    { id: "move", label: "move the point 4 places", detail: "the power of ten counts the places" },
+                    { id: "plain", label: "32,000", kind: "end" },
+                ],
+                edges: [{ from: "form", to: "move" }, { from: "move", to: "plain" }],
+            },
+            caption: "One number, two ways. The power of ten says how far the point moves. Four positive places turn 3.2 into 32,000. A negative power moves the point left instead, and that makes a small number.",
+        },
+    },
+    simultaneous: {
+        conceptId: "simultaneous",
+        objective: "Solve two equations at once, and check the pair in both.",
+        intuition: "Two straight lines cross at one point. That point is the only pair of values that fits both equations. Solving simultaneous equations means finding that crossing point with algebra.",
+        idea: [
+            "Two equations with two unknowns are solved together. The answer is a pair, written x = 3, y = 2. One value alone is not the answer.",
+            "Add the equations when one unknown has opposite signs. x + y = 5 and x − y = 1 add to 2x = 6, so x = 3. The opposite signs cancel when the equations are added.",
+            "Subtract when the coefficients of an unknown are the same. Check each sign as you go. Subtracting 2x + 3y from 5x + 3y leaves 3x.",
+            "Substitute the value you found into either equation. Put x = 3 into x + y = 5 and you get y = 2. The pair is (3, 2).",
+            "Check the pair in the other equation. Put x = 3 and y = 2 into x − y = 1 and the result is 1. Both equations must hold.",
+            "On a graph, the answer is where the lines cross. Parallel lines never cross, so those equations have no solution. One line on another gives infinitely many.",
+        ],
+        traps: [
+            {
+                move: "Subtracting 2x + 3y from 5x + 3y gives 3x, so the right side is left alone.",
+                why: "Check the signs term by term: 5x − 2x = 3x, and 3y − 3y = 0. The right side must be subtracted too, or the equation changes.",
+            },
+            {
+                move: "x = 3 is the answer to x + y = 5 and x − y = 1.",
+                why: "The answer needs both values. With x = 3, y = 2. Writing one value leaves the question half answered.",
+            },
+            {
+                move: "The pair fits the first equation, so checking one is enough.",
+                why: "A pair can fit one equation and fail the other. Check both, because the solution is the pair that fits them together.",
+            },
+        ],
+        usedFor: "Simultaneous equations solve mixture, ticket and speed problems. Two real relationships on a graph cross at the answer. Later work solves three unknowns the same way.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: {
+                kind: "axes",
+                xMin: 0,
+                xMax: 6,
+                yMin: 0,
+                yMax: 6,
+                xLabel: "x",
+                yLabel: "y",
+                lines: [
+                    { from: [0, 1], to: [5, 6], label: "y = x + 1" },
+                    { from: [0, 5], to: [5, 0], label: "y = -x + 5" },
+                ],
+            },
+            caption: "Two lines that cross at (2, 3). That point sits on both lines, so x = 2 and y = 3 solve both equations at once. No other point is on both lines. The pair is the only solution.",
+        },
+    },
+    "trig-identity": {
+        conceptId: "trig-identity",
+        objective: "Use sin²θ + cos²θ = 1 and tanθ = sinθ / cosθ to simplify expressions.",
+        intuition: "Take a right triangle with hypotenuse 1. The two shorter sides are sinθ and cosθ. Pythagoras says their squares add to 1. That one fact proves the first identity.",
+        idea: [
+            "The identity sin²θ + cos²θ = 1 holds for every angle. It comes from Pythagoras on a triangle with hypotenuse 1. The square of sin plus the square of cos is always 1.",
+            "The identity tanθ = sinθ / cosθ holds as well. Tan is opposite over adjacent. Dividing sin by cos cancels the hypotenuse, which leaves the same ratio.",
+            "Use the first identity to find one value from the other. If sinθ = 0.6, then cos²θ = 1 − 0.36 = 0.64. So cosθ = 0.8 in the first quadrant.",
+            "Watch the signs in other quadrants. The square of cos is 0.64 either way. The value itself may be 0.8 or −0.8, so the quadrant decides.",
+            "Simplify by replacing a whole expression. sin²θ + cos²θ becomes 1, so 3sin²θ + 3cos²θ becomes 3. Look for the pair before you expand anything.",
+            "Prove an identity by changing one side only. Start with the messier side and work until it matches the other. Do not move terms across the equals sign.",
+        ],
+        traps: [
+            {
+                move: "sin²θ + cos²θ = 1 means sinθ + cosθ = 1.",
+                why: "The identity squares each value first. sin 30° + cos 30° is about 1.37, not 1. Squaring changes the answer, so the plain sum is not fixed.",
+            },
+            {
+                move: "sin²θ means sin(θ²).",
+                why: "The square belongs to the value of sin, not to the angle. sin²θ means (sinθ)². Write the bracket when you are unsure.",
+            },
+            {
+                move: "Divide both sides by cos²θ to prove the identity.",
+                why: "Changing both sides at once can hide a mistake, because a false statement can be made to look true. Work one side into the other.",
+            },
+        ],
+        usedFor: "These identities simplify expressions in physics and calculus. They turn sine into cosine in wave problems. Exam proofs ask for one side changed into the other.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: {
+                kind: "axes",
+                xMin: 0,
+                xMax: 6,
+                yMin: 0,
+                yMax: 6,
+                xLabel: "x",
+                yLabel: "y",
+                lines: [
+                    { from: [0, 0], to: [5, 5], label: "y = x" },
+                    { from: [0, 6], to: [6, 0], label: "y = 6 − x" },
+                ],
+            },
+            caption: "Two graphs of the same angle's sine and cosine. They cross where sinθ = cosθ. That happens at 45° in the first quadrant. The crossing is the angle where both values are equal. There is one crossing in each 360° turn.",
         },
     },
 };
@@ -66397,6 +66584,57 @@ exports.REPAIRS = {
             },
         ],
         check: "Solve three inequalities that need a negative division. Test one value in each answer before you move on.",
+        review: "unreviewed",
+    },
+    "nth-term@sequences": {
+        misconceptionId: "nth-term",
+        conceptId: "sequences",
+        reveals: "The rule was written without testing the first term. The nth term has to give the first term when n = 1. A rule that gives 7 there is one place out, even though it grows by the right step.",
+        contrasts: [
+            {
+                works: "For 3, 7, 11, 15 the rule is 4n − 1, and n = 1 gives 4 × 1 − 1 = 3.",
+                worksNote: "Correct. The common difference 4 gives the 4n, and the −1 brings the first term down to 3.",
+                fails: "For 3, 7, 11, 15 the rule is 4n + 3, and n = 1 gives 7.",
+                failsNote: "7 is the second term, so the rule fails its first test. 4n + 3 gives 7, 11, 15, 19, which is the same sequence moved along by one place.",
+                difference: "Where the check was made. Substituting n = 1 decides between the two rules in one step.",
+                move: "Write the common difference times n, then test n = 1. Adjust the constant until the first term matches, then test one more term.",
+            },
+        ],
+        check: "Write three sequences with their rules. For each, test n = 1 and n = 3 before you accept the rule.",
+        review: "unreviewed",
+    },
+    "sf-sig@standard-form": {
+        misconceptionId: "sf-sig",
+        conceptId: "standard-form",
+        reveals: "The front number was allowed to leave its range. Standard form has two parts, and the front part must be at least 1 and below 10. A front number of 32 or of 0.42 is a different notation.",
+        contrasts: [
+            {
+                works: "32,000 is 3.2 × 10⁴ in standard form.",
+                worksNote: "Correct. 3.2 sits between 1 and 10, and the point moved four places, so the power is 4.",
+                fails: "32,000 is 32 × 10³ in standard form.",
+                failsNote: "32 is above the allowed range, so this is not standard form. The value is right and the shape is wrong.",
+                difference: "The size of the front number. Standard form keeps it between 1 and 10, and the power carries the rest.",
+                move: "Move the point until one digit sits before it, then count the places. The count becomes the power, negative for small numbers.",
+            },
+        ],
+        check: "Write five numbers in standard form and convert each one back. Check the front number is at least 1 and below 10 every time.",
+        review: "unreviewed",
+    },
+    "sub-sign@simultaneous": {
+        misconceptionId: "sub-sign",
+        conceptId: "simultaneous",
+        reveals: "A sign was lost when one equation was subtracted from the other. Subtracting an equation takes every term away, including the terms with a minus sign already in them.",
+        contrasts: [
+            {
+                works: "From 5x + 3y = 21 and 2x + 3y = 12, subtracting gives 3x = 9, so x = 3 and y = 2.",
+                worksNote: "Correct. 5x − 2x = 3x, 3y − 3y = 0, and 21 − 12 = 9. Every term was subtracted, the right side too.",
+                fails: "Subtracting the same pair gives 3x + 6y = 9.",
+                failsNote: "The y terms cancel, so no y should be left. 3y − 3y is 0, not 6y. A 6y means the equations were added, not subtracted.",
+                difference: "Whether every term of the second equation was subtracted, signs and right side included.",
+                move: "Subtract term by term and write each result. If a term does not vanish when you expected it to, a sign went wrong.",
+            },
+        ],
+        check: "Solve two pairs of equations by subtraction, and check each answer in both of the original equations.",
         review: "unreviewed",
     },
     "inv-prop@proportion": {

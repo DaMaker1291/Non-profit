@@ -2385,6 +2385,197 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
         "The arrow marks every value greater than 2. The open circle at 2 shows that 2 itself is not in the set. A filled circle would include it.",
     },
   },
+
+  sequences: {
+    conceptId: "sequences",
+    objective: "Find the rule for a sequence and use it to get any term.",
+    intuition:
+      "Odd numbers go 1, 3, 5, 7. Each step adds 2. The rule is 2n − 1, and n is the position. Put n = 10 in and you get 19 without writing ten numbers.",
+    idea: [
+      "A sequence is a list of numbers in order. Each term has a position: first, second, third. The rule links the position to the value.",
+      "An arithmetic sequence adds the same amount each time. That amount is the common difference. In 3, 7, 11, 15 the difference is 4. The difference is the step from one term to the next.",
+      "The nth term of an arithmetic sequence is dn + c. Here d is the common difference. The constant c makes the first term come out right. For 3, 7, 11, 15 the rule is 4n − 1.",
+      "Check the rule on two terms. Put n = 1: 4 × 1 − 1 = 3. Put n = 4: 4 × 4 − 1 = 15. Two matching terms is good evidence, and a third is safer.",
+      "A geometric sequence multiplies by the same amount. 2, 6, 18, 54 multiplies by 3 each time. Its rule uses a power, not a multiple: 2 × 3ⁿ⁻¹.",
+      "To test whether a number belongs, solve the rule. Ask whether n comes out a whole number. For 4n − 1 = 99, n = 25, so 99 is in the sequence.",
+    ],
+    traps: [
+      {
+        move: "The nth term of 3, 7, 11, 15 is 4n + 3.",
+        why: "Put n = 1 into 4n + 3 and you get 7, not 3. The rule must give the first term. 4n − 1 gives 3, so the constant is −1.",
+      },
+      {
+        move: "The nth term of 3, 7, 11, 15 is 4n.",
+        why: "4n gives 4, 8, 12, 16. Every answer is one too big. Compare 4n with the terms and subtract the gap of 1.",
+      },
+      {
+        move: "Doubling each term is what makes a sequence geometric.",
+        why: "A geometric sequence multiplies by a fixed number at every step. 2, 4, 8 doubles each time, so it is geometric. 2, 4, 6 does not.",
+      },
+    ],
+    usedFor:
+      "Sequences describe savings plans, shape patterns and timetables. The same rule idea runs in spreadsheets and in programming loops. Later work on series adds them up.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0,
+        xMax: 5,
+        yMin: 0,
+        yMax: 16,
+        points: [{ at: [1, 3] }, { at: [2, 7] }, { at: [3, 11] }, { at: [4, 15] }],
+      },
+      caption:
+        "The terms 3, 7, 11 and 15 drawn against their position. The points sit on one straight line, because each step adds the same 4. The line rises steadily. A geometric sequence would curve upwards instead of running straight.",
+    },
+  },
+
+  "standard-form": {
+    conceptId: "standard-form",
+    objective: "Write very large and very small numbers in standard form, and back again.",
+    intuition:
+      "The distance to the Sun is about 150,000,000 km. That is long to read and easy to miscount. Standard form writes it as 1.5 × 10⁸. The power counts the places the point moved.",
+    idea: [
+      "Standard form is a number from 1 up to 10 times a power of ten. 3.2 × 10⁴ is standard form. 32 × 10³ is not, because 32 is above 10.",
+      "A positive power means a large number. The power counts the places the point moves right. 3.2 × 10⁴ becomes 32,000, which is four places.",
+      "A negative power means a small number. The point moves left instead. 2.5 × 10⁻³ becomes 0.0025, which is three places left of 2.5. Move right for a large number, and left for a small one.",
+      "For a large number, put the point after the first digit. 150,000,000 becomes 1.5, with eight places moved. So the answer is 1.5 × 10⁸.",
+      "For a small number, put the point after the first non-zero digit. 0.00042 becomes 4.2, with four places moved. So it is 4.2 × 10⁻⁴.",
+      "To multiply, multiply the front numbers and add the powers. To divide, divide the fronts and subtract the powers. Adjust the front number if it leaves the range from 1 to 10.",
+    ],
+    traps: [
+      {
+        move: "32 × 10³ is standard form.",
+        why: "The front number must be at least 1 and below 10. Here 32 is too big. Write it as 3.2 × 10⁴, moving one place into the power.",
+      },
+      {
+        move: "0.00042 is 42 × 10⁻⁵ in standard form.",
+        why: "42 is above 10, so this is not standard form. 0.00042 is 4.2 × 10⁻⁴, with the front number between 1 and 10.",
+      },
+      {
+        move: "A negative power makes the number negative.",
+        why: "The power says which way the point moves, not the sign of the number. 2.5 × 10⁻³ is 0.0025, which is positive and small.",
+      },
+    ],
+    usedFor:
+      "Science uses standard form for atoms, distances and huge counts. Computers store very large and very small values the same way. Exams ask for an answer in standard form to a set accuracy.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "flow",
+        nodes: [
+          { id: "form", label: "3.2 × 10⁴", kind: "start" },
+          { id: "move", label: "move the point 4 places", detail: "the power of ten counts the places" },
+          { id: "plain", label: "32,000", kind: "end" },
+        ],
+        edges: [{ from: "form", to: "move" }, { from: "move", to: "plain" }],
+      },
+      caption:
+        "One number, two ways. The power of ten says how far the point moves. Four positive places turn 3.2 into 32,000. A negative power moves the point left instead, and that makes a small number.",
+    },
+  },
+
+  simultaneous: {
+    conceptId: "simultaneous",
+    objective: "Solve two equations at once, and check the pair in both.",
+    intuition:
+      "Two straight lines cross at one point. That point is the only pair of values that fits both equations. Solving simultaneous equations means finding that crossing point with algebra.",
+    idea: [
+      "Two equations with two unknowns are solved together. The answer is a pair, written x = 3, y = 2. One value alone is not the answer.",
+      "Add the equations when one unknown has opposite signs. x + y = 5 and x − y = 1 add to 2x = 6, so x = 3. The opposite signs cancel when the equations are added.",
+      "Subtract when the coefficients of an unknown are the same. Check each sign as you go. Subtracting 2x + 3y from 5x + 3y leaves 3x.",
+      "Substitute the value you found into either equation. Put x = 3 into x + y = 5 and you get y = 2. The pair is (3, 2).",
+      "Check the pair in the other equation. Put x = 3 and y = 2 into x − y = 1 and the result is 1. Both equations must hold.",
+      "On a graph, the answer is where the lines cross. Parallel lines never cross, so those equations have no solution. One line on another gives infinitely many.",
+    ],
+    traps: [
+      {
+        move: "Subtracting 2x + 3y from 5x + 3y gives 3x, so the right side is left alone.",
+        why: "Check the signs term by term: 5x − 2x = 3x, and 3y − 3y = 0. The right side must be subtracted too, or the equation changes.",
+      },
+      {
+        move: "x = 3 is the answer to x + y = 5 and x − y = 1.",
+        why: "The answer needs both values. With x = 3, y = 2. Writing one value leaves the question half answered.",
+      },
+      {
+        move: "The pair fits the first equation, so checking one is enough.",
+        why: "A pair can fit one equation and fail the other. Check both, because the solution is the pair that fits them together.",
+      },
+    ],
+    usedFor:
+      "Simultaneous equations solve mixture, ticket and speed problems. Two real relationships on a graph cross at the answer. Later work solves three unknowns the same way.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0,
+        xMax: 6,
+        yMin: 0,
+        yMax: 6,
+        xLabel: "x",
+        yLabel: "y",
+        lines: [
+          { from: [0, 1], to: [5, 6], label: "y = x + 1" },
+          { from: [0, 5], to: [5, 0], label: "y = -x + 5" },
+        ],
+      },
+      caption:
+        "Two lines that cross at (2, 3). That point sits on both lines, so x = 2 and y = 3 solve both equations at once. No other point is on both lines. The pair is the only solution.",
+    },
+  },
+
+  "trig-identity": {
+    conceptId: "trig-identity",
+    objective: "Use sin²θ + cos²θ = 1 and tanθ = sinθ / cosθ to simplify expressions.",
+    intuition:
+      "Take a right triangle with hypotenuse 1. The two shorter sides are sinθ and cosθ. Pythagoras says their squares add to 1. That one fact proves the first identity.",
+    idea: [
+      "The identity sin²θ + cos²θ = 1 holds for every angle. It comes from Pythagoras on a triangle with hypotenuse 1. The square of sin plus the square of cos is always 1.",
+      "The identity tanθ = sinθ / cosθ holds as well. Tan is opposite over adjacent. Dividing sin by cos cancels the hypotenuse, which leaves the same ratio.",
+      "Use the first identity to find one value from the other. If sinθ = 0.6, then cos²θ = 1 − 0.36 = 0.64. So cosθ = 0.8 in the first quadrant.",
+      "Watch the signs in other quadrants. The square of cos is 0.64 either way. The value itself may be 0.8 or −0.8, so the quadrant decides.",
+      "Simplify by replacing a whole expression. sin²θ + cos²θ becomes 1, so 3sin²θ + 3cos²θ becomes 3. Look for the pair before you expand anything.",
+      "Prove an identity by changing one side only. Start with the messier side and work until it matches the other. Do not move terms across the equals sign.",
+    ],
+    traps: [
+      {
+        move: "sin²θ + cos²θ = 1 means sinθ + cosθ = 1.",
+        why: "The identity squares each value first. sin 30° + cos 30° is about 1.37, not 1. Squaring changes the answer, so the plain sum is not fixed.",
+      },
+      {
+        move: "sin²θ means sin(θ²).",
+        why: "The square belongs to the value of sin, not to the angle. sin²θ means (sinθ)². Write the bracket when you are unsure.",
+      },
+      {
+        move: "Divide both sides by cos²θ to prove the identity.",
+        why: "Changing both sides at once can hide a mistake, because a false statement can be made to look true. Work one side into the other.",
+      },
+    ],
+    usedFor:
+      "These identities simplify expressions in physics and calculus. They turn sine into cosine in wave problems. Exam proofs ask for one side changed into the other.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0,
+        xMax: 6,
+        yMin: 0,
+        yMax: 6,
+        xLabel: "x",
+        yLabel: "y",
+        lines: [
+          { from: [0, 0], to: [5, 5], label: "y = x" },
+          { from: [0, 6], to: [6, 0], label: "y = 6 − x" },
+        ],
+      },
+      caption:
+        "Two graphs of the same angle's sine and cosine. They cross where sinθ = cosθ. That happens at 45° in the first quadrant. The crossing is the angle where both values are equal. There is one crossing in each 360° turn.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

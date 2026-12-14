@@ -215,6 +215,78 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "nth-term@sequences": {
+    misconceptionId: "nth-term",
+    conceptId: "sequences",
+    reveals:
+      "The rule was written without testing the first term. The nth term has to give the first term when n = 1. A rule that gives 7 there is one place out, even though it grows by the right step.",
+    contrasts: [
+      {
+        works: "For 3, 7, 11, 15 the rule is 4n − 1, and n = 1 gives 4 × 1 − 1 = 3.",
+        worksNote:
+          "Correct. The common difference 4 gives the 4n, and the −1 brings the first term down to 3.",
+        fails: "For 3, 7, 11, 15 the rule is 4n + 3, and n = 1 gives 7.",
+        failsNote:
+          "7 is the second term, so the rule fails its first test. 4n + 3 gives 7, 11, 15, 19, which is the same sequence moved along by one place.",
+        difference:
+          "Where the check was made. Substituting n = 1 decides between the two rules in one step.",
+        move:
+          "Write the common difference times n, then test n = 1. Adjust the constant until the first term matches, then test one more term.",
+      },
+    ],
+    check:
+      "Write three sequences with their rules. For each, test n = 1 and n = 3 before you accept the rule.",
+    review: "unreviewed",
+  },
+
+  "sf-sig@standard-form": {
+    misconceptionId: "sf-sig",
+    conceptId: "standard-form",
+    reveals:
+      "The front number was allowed to leave its range. Standard form has two parts, and the front part must be at least 1 and below 10. A front number of 32 or of 0.42 is a different notation.",
+    contrasts: [
+      {
+        works: "32,000 is 3.2 × 10⁴ in standard form.",
+        worksNote:
+          "Correct. 3.2 sits between 1 and 10, and the point moved four places, so the power is 4.",
+        fails: "32,000 is 32 × 10³ in standard form.",
+        failsNote:
+          "32 is above the allowed range, so this is not standard form. The value is right and the shape is wrong.",
+        difference:
+          "The size of the front number. Standard form keeps it between 1 and 10, and the power carries the rest.",
+        move:
+          "Move the point until one digit sits before it, then count the places. The count becomes the power, negative for small numbers.",
+      },
+    ],
+    check:
+      "Write five numbers in standard form and convert each one back. Check the front number is at least 1 and below 10 every time.",
+    review: "unreviewed",
+  },
+
+  "sub-sign@simultaneous": {
+    misconceptionId: "sub-sign",
+    conceptId: "simultaneous",
+    reveals:
+      "A sign was lost when one equation was subtracted from the other. Subtracting an equation takes every term away, including the terms with a minus sign already in them.",
+    contrasts: [
+      {
+        works: "From 5x + 3y = 21 and 2x + 3y = 12, subtracting gives 3x = 9, so x = 3 and y = 2.",
+        worksNote:
+          "Correct. 5x − 2x = 3x, 3y − 3y = 0, and 21 − 12 = 9. Every term was subtracted, the right side too.",
+        fails: "Subtracting the same pair gives 3x + 6y = 9.",
+        failsNote:
+          "The y terms cancel, so no y should be left. 3y − 3y is 0, not 6y. A 6y means the equations were added, not subtracted.",
+        difference:
+          "Whether every term of the second equation was subtracted, signs and right side included.",
+        move:
+          "Subtract term by term and write each result. If a term does not vanish when you expected it to, a sign went wrong.",
+      },
+    ],
+    check:
+      "Solve two pairs of equations by subtraction, and check each answer in both of the original equations.",
+    review: "unreviewed",
+  },
+
   "inv-prop@proportion": {
     misconceptionId: "inv-prop",
     conceptId: "proportion",

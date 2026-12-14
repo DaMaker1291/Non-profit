@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:52:32.033Z",
+  "generatedAt": "2026-12-14T04:05:40.054Z",
   "command": "npm run verify:multilingual",
   "method": "Measured from lib/i18n.ts, lib/lesson-plans.ts, lib/exact-resources.ts and lib/pilot.ts. A missing translation is reported as missing.",
   "summary": {

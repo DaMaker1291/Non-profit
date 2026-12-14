@@ -31,6 +31,10 @@
     "averages",
     "data-charts",
     "inequalities",
+    "sequences",
+    "standard-form",
+    "simultaneous",
+    "trig-identity",
     "surds",
     "completing-square",
     "fractions",
@@ -49,12 +53,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 35,
-    "items": 369,
+    "concepts": 40,
+    "items": 416,
     "promptDerived": 4,
-    "withMisconceptions": 30,
-    "foundationTier": 32,
-    "higherTier": 35
+    "withMisconceptions": 33,
+    "foundationTier": 35,
+    "higherTier": 40
   },
   "concepts": [
     {
@@ -4567,6 +4571,222 @@
       ]
     },
     {
+      "id": "sequences",
+      "title": "Sequences",
+      "subject": "maths",
+      "stage": 1,
+      "lesson": "A sequence follows a rule: 4, 7, 10, 13 grows by 3 each time — an arithmetic sequence with term-to-term rule +3. Its nth term is 3n + 1 (the common difference times n, adjusted to hit the first term). Quadratic sequences have a constant second difference; geometric ones multiply by a fixed ratio.",
+      "prereqs": [],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.8097488634986802,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "nth-term",
+          "name": "nth-term off-by-one",
+          "pattern": "Writes 4, 7, 10 as 3n instead of 3n + 1, or starts counting n from 0."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:sequences:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sequence has nth term 2n + 7. What is the 7th term?",
+          "choices": [
+            "63",
+            "21",
+            "14",
+            "23"
+          ],
+          "answer": 1,
+          "explanation": "The nth term is a rule written in n, so finding the 7th term means putting 7 where n is. 2 × 7 = 14, and adding 7 gives 21. Leaving out the +7 (14) drops the constant term, and 23 uses the next term number — which is why an off-by-one always fails on the very first term.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:sequences:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sequence has nth term 5n + 2. What is the 7th term?",
+          "choices": [
+            "42",
+            "37",
+            "35",
+            "49"
+          ],
+          "answer": 1,
+          "explanation": "The nth term is a rule written in n, so finding the 7th term means putting 7 where n is. 5 × 7 = 35, and adding 2 gives 37. Leaving out the +2 (35) drops the constant term, and 42 uses the next term number — which is why an off-by-one always fails on the very first term.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:sequences:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sequence has nth term 4n + 6. What is the 5th term?",
+          "choices": [
+            "50",
+            "20",
+            "30",
+            "26"
+          ],
+          "answer": 3,
+          "explanation": "The nth term is a rule written in n, so finding the 5th term means putting 5 where n is. 4 × 5 = 20, and adding 6 gives 26. Leaving out the +6 (20) drops the constant term, and 30 uses the next term number — which is why an off-by-one always fails on the very first term.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:sequences:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sequence has nth term 5n + 4. What is the 9th term?",
+          "choices": [
+            "49",
+            "45",
+            "54",
+            "81"
+          ],
+          "answer": 0,
+          "explanation": "The nth term is a rule written in n, so finding the 9th term means putting 9 where n is. 5 × 9 = 45, and adding 4 gives 49. Leaving out the +4 (45) drops the constant term, and 54 uses the next term number — which is why an off-by-one always fails on the very first term.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:sequences:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sequence has nth term 7n + 3. What is the 6th term?",
+          "choices": [
+            "42",
+            "45",
+            "52",
+            "60"
+          ],
+          "answer": 1,
+          "explanation": "The nth term is a rule written in n, so finding the 6th term means putting 6 where n is. 7 × 6 = 42, and adding 3 gives 45. Leaving out the +3 (42) drops the constant term, and 52 uses the next term number — which is why an off-by-one always fails on the very first term.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:sequences:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A sequence has nth term 5n + 5. What is the 7th term?",
+          "choices": [
+            "40",
+            "70",
+            "45",
+            "35"
+          ],
+          "answer": 0,
+          "explanation": "The nth term is a rule written in n, so finding the 7th term means putting 7 where n is. 5 × 7 = 35, and adding 5 gives 40. Leaving out the +5 (35) drops the constant term, and 45 uses the next term number — which is why an off-by-one always fails on the very first term.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:sequences:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sequence begins 7, 14, 25, 40 and its second differences are constant. What is the nth term?",
+          "choices": [
+            "3n² + 1n + 4",
+            "7n + 0",
+            "2n² + 1n + 4",
+            "2n² + 4"
+          ],
+          "answer": 2,
+          "explanation": "First differences: 7, 11, 15. They are not constant, but they change by a constant 4, so the sequence is quadratic and 2a = 4, giving a = 2. Subtracting 2n² from each term leaves the LINEAR sequence 1n + 4. Check with n = 1: 2 + 1 + 4 = 7 ✓. A linear nth term (7n + 0) fits the first two terms and then walks away from the sequence.",
+          "difficulty": 0.6529710918292403,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sequences:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sequence begins 11, 18, 27, 38 and its second differences are constant. What is the nth term?",
+          "choices": [
+            "n² + 4n + 6",
+            "2n² + 4n + 6",
+            "n² + 6",
+            "7n + 4"
+          ],
+          "answer": 0,
+          "explanation": "First differences: 7, 9, 11. They are not constant, but they change by a constant 2, so the sequence is quadratic and 2a = 2, giving a = 1. Subtracting 1n² from each term leaves the LINEAR sequence 4n + 6. Check with n = 1: 1 + 4 + 6 = 11 ✓. A linear nth term (7n + 4) fits the first two terms and then walks away from the sequence.",
+          "difficulty": 0.6456962333992123,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sequences:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sequence begins 10, 17, 26, 37 and its second differences are constant. What is the nth term?",
+          "choices": [
+            "2n² + 4n + 5",
+            "7n + 3",
+            "n² + 5",
+            "n² + 4n + 5"
+          ],
+          "answer": 3,
+          "explanation": "First differences: 7, 9, 11. They are not constant, but they change by a constant 2, so the sequence is quadratic and 2a = 2, giving a = 1. Subtracting 1n² from each term leaves the LINEAR sequence 4n + 5. Check with n = 1: 1 + 4 + 5 = 10 ✓. A linear nth term (7n + 3) fits the first two terms and then walks away from the sequence.",
+          "difficulty": 0.6556025579757988,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sequences:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sequence begins 8, 12, 18, 26 and its second differences are constant. What is the nth term?",
+          "choices": [
+            "2n² + 1n + 6",
+            "4n + 4",
+            "n² + 6",
+            "n² + 1n + 6"
+          ],
+          "answer": 3,
+          "explanation": "First differences: 4, 6, 8. They are not constant, but they change by a constant 2, so the sequence is quadratic and 2a = 2, giving a = 1. Subtracting 1n² from each term leaves the LINEAR sequence 1n + 6. Check with n = 1: 1 + 1 + 6 = 8 ✓. A linear nth term (4n + 4) fits the first two terms and then walks away from the sequence.",
+          "difficulty": 0.6490058567374944,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sequences:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sequence begins 6, 13, 24, 39 and its second differences are constant. What is the nth term?",
+          "choices": [
+            "2n² + 1n + 3",
+            "7n − 1",
+            "2n² + 3",
+            "3n² + 1n + 3"
+          ],
+          "answer": 0,
+          "explanation": "First differences: 7, 11, 15. They are not constant, but they change by a constant 4, so the sequence is quadratic and 2a = 4, giving a = 2. Subtracting 2n² from each term leaves the LINEAR sequence 1n + 3. Check with n = 1: 2 + 1 + 3 = 6 ✓. A linear nth term (7n + -1) fits the first two terms and then walks away from the sequence.",
+          "difficulty": 0.659665584564209,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sequences:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A sequence begins 4, 9, 16, 25 and its second differences are constant. What is the nth term?",
+          "choices": [
+            "2n² + 2n + 1",
+            "5n − 1",
+            "n² + 1",
+            "n² + 2n + 1"
+          ],
+          "answer": 3,
+          "explanation": "First differences: 5, 7, 9. They are not constant, but they change by a constant 2, so the sequence is quadratic and 2a = 2, giving a = 1. Subtracting 1n² from each term leaves the LINEAR sequence 2n + 1. Check with n = 1: 1 + 2 + 1 = 4 ✓. A linear nth term (5n + -1) fits the first two terms and then walks away from the sequence.",
+          "difficulty": 0.6307258806750178,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "algebra-expand",
       "title": "Expanding & factorising",
       "subject": "maths",
@@ -5948,6 +6168,443 @@
       ]
     },
     {
+      "id": "simultaneous",
+      "title": "Simultaneous equations",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "Two unknowns need two independent equations. Elimination lines terms up and subtracts: 3x + 2y = 16 and 3x + y = 10, subtract to get y = 6, then back-substitute. Substitution solves one equation for a letter and inserts it into the other. Graphically, the solution is the single point where the two lines cross.",
+      "prereqs": [
+        "linear-equations"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9179497254500165,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "sub-sign",
+          "name": "Back-substitution sign error",
+          "pattern": "Finds y correctly, then substitutes wrongly: uses −6 as +6 or vice versa."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:simultaneous:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve: 1x + y = -1 and 3x + 3y = -3. What is x + y?",
+          "choices": [
+            "3",
+            "-2",
+            "1",
+            "-1"
+          ],
+          "answer": 3,
+          "explanation": "Divide the second by 3: x + y = -1. (First equation gives 1x + y = -1; subtracting gives x = 1, then y = -2.)",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve: 2x + y = 7 and 3x + 3y = 6. What is x + y?",
+          "choices": [
+            "8",
+            "2",
+            "5",
+            "-3"
+          ],
+          "answer": 1,
+          "explanation": "Divide the second by 3: x + y = 2. (First equation gives 2x + y = 7; subtracting gives x = 5, then y = -3.)",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve: 2x + y = 3 and 2x + 2y = 4. What is x + y?",
+          "choices": [
+            "1",
+            "2",
+            "0",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "Divide the second by 2: x + y = 2. (First equation gives 2x + y = 3; subtracting gives x = 1, then y = 1.)",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve: 3x + y = 8 and 1x + 1y = 6. What is x + y?",
+          "choices": [
+            "6",
+            "5",
+            "1",
+            "-4"
+          ],
+          "answer": 0,
+          "explanation": "Divide the second by 1: x + y = 6. (First equation gives 3x + y = 8; subtracting gives x = 1, then y = 5.)",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve: 3x + y = 12 and 1x + 1y = 8. What is x + y?",
+          "choices": [
+            "2",
+            "8",
+            "-4",
+            "6"
+          ],
+          "answer": 1,
+          "explanation": "Divide the second by 1: x + y = 8. (First equation gives 3x + y = 12; subtracting gives x = 2, then y = 6.)",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Solve: 1x + y = 5 and 3x + 3y = 15. What is x + y?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "5"
+          ],
+          "answer": 3,
+          "explanation": "Divide the second by 3: x + y = 5. (First equation gives 1x + y = 5; subtracting gives x = 3, then y = 2.)",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the simultaneous equations:\nx + y = 17\n2x − 3y = -21\nWhat is the value of x?",
+          "choices": [
+            "x = -1.33",
+            "x = 50",
+            "x = 6",
+            "x = 11"
+          ],
+          "answer": 2,
+          "explanation": "The coefficients do not match, so SCALE before eliminating: the y-terms are +1y and −3y. Multiplying the first equation by 3 and the second by 1 makes them 3y and −3y, which cancel when the equations are added, leaving x = 6. Then back-substitute to get y = 11, writing the substitution out — a sign lost there is the most common way this question is failed after the hard part is already done.",
+          "difficulty": 0.6409978612884879,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the simultaneous equations:\nx + y = 12\n3x − y = 4\nWhat is the value of x?",
+          "choices": [
+            "x = 8",
+            "x = 4",
+            "x = 12",
+            "x = 20"
+          ],
+          "answer": 1,
+          "explanation": "The coefficients do not match, so SCALE before eliminating: the y-terms are +1y and −1y. Multiplying the first equation by 1 and the second by 1 makes them 1y and −1y, which cancel when the equations are added, leaving x = 4. Then back-substitute to get y = 8, writing the substitution out — a sign lost there is the most common way this question is failed after the hard part is already done.",
+          "difficulty": 0.6304451605863869,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the simultaneous equations:\nx + 3y = 21\n2x − 2y = -6\nWhat is the value of x?",
+          "choices": [
+            "x = 6",
+            "x = 3",
+            "x = 33",
+            "x = 5"
+          ],
+          "answer": 1,
+          "explanation": "The coefficients do not match, so SCALE before eliminating: the y-terms are +3y and −2y. Multiplying the first equation by 2 and the second by 3 makes them 6y and −6y, which cancel when the equations are added, leaving x = 3. Then back-substitute to get y = 6, writing the substitution out — a sign lost there is the most common way this question is failed after the hard part is already done.",
+          "difficulty": 0.650045702792704,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the simultaneous equations:\n3x + 3y = 51\nx − y = -5\nWhat is the value of x?",
+          "choices": [
+            "x = 11.5",
+            "x = 6",
+            "x = 20.67",
+            "x = 11"
+          ],
+          "answer": 1,
+          "explanation": "The coefficients do not match, so SCALE before eliminating: the y-terms are +3y and −1y. Multiplying the first equation by 1 and the second by 3 makes them 3y and −3y, which cancel when the equations are added, leaving x = 6. Then back-substitute to get y = 11, writing the substitution out — a sign lost there is the most common way this question is failed after the hard part is already done.",
+          "difficulty": 0.6129407483711838,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the simultaneous equations:\nx + 2y = 14\nx − 3y = -11\nWhat is the value of x?",
+          "choices": [
+            "x = 5",
+            "x = 4",
+            "x = 29",
+            "x = 1.5"
+          ],
+          "answer": 1,
+          "explanation": "The coefficients do not match, so SCALE before eliminating: the y-terms are +2y and −3y. Multiplying the first equation by 3 and the second by 2 makes them 6y and −6y, which cancel when the equations are added, leaving x = 4. Then back-substitute to get y = 5, writing the substitution out — a sign lost there is the most common way this question is failed after the hard part is already done.",
+          "difficulty": 0.649194426946342,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:simultaneous:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve the simultaneous equations:\n2x + 3y = 13\n3x − y = 3\nWhat is the value of x?",
+          "choices": [
+            "x = 2",
+            "x = 3",
+            "x = 3.2",
+            "x = 8"
+          ],
+          "answer": 0,
+          "explanation": "The coefficients do not match, so SCALE before eliminating: the y-terms are +3y and −1y. Multiplying the first equation by 1 and the second by 3 makes them 3y and −3y, which cancel when the equations are added, leaving x = 2. Then back-substitute to get y = 3, writing the substitution out — a sign lost there is the most common way this question is failed after the hard part is already done.",
+          "difficulty": 0.6553909777663648,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "standard-form",
+      "title": "Standard form",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "Standard form is A × 10ⁿ where 1 ≤ A < 10. The Sun's mass 2 000 000 000 000 000 000 000 000 000 000 kg becomes 2 × 10³⁰ kg; a red blood cell's 0.000008 m becomes 8 × 10⁻⁶ m. Multiplying multiplies the A's and adds the n's. It is the working language of physics, chemistry and astronomy.",
+      "prereqs": [
+        "indices-intro",
+        "place-value"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9265160934207961,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "sf-sig",
+          "name": "Standard form: A out of range",
+          "pattern": "Writes 45 × 10⁶ or 0.5 × 10⁷ instead of 4.5 × 10⁷."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:standard-form:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Work out (8 × 10^7) × (4 × 10^4), giving your answer as A × 10ⁿ. What is n?",
+          "choices": [
+            "12",
+            "28",
+            "11",
+            "3"
+          ],
+          "answer": 2,
+          "explanation": "Multiplying two standard-form numbers multiplies the front numbers and ADDS the powers, because each power of ten is another factor of ten. So 10^7 × 10^4 = 10^11, and n = 11. Multiplying the powers (28) is the rule for a power of a power, not for a product of two numbers.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:standard-form:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Work out (7 × 10^8) × (3 × 10^3), giving your answer as A × 10ⁿ. What is n?",
+          "choices": [
+            "5",
+            "11",
+            "12",
+            "24"
+          ],
+          "answer": 1,
+          "explanation": "Multiplying two standard-form numbers multiplies the front numbers and ADDS the powers, because each power of ten is another factor of ten. So 10^8 × 10^3 = 10^11, and n = 11. Multiplying the powers (24) is the rule for a power of a power, not for a product of two numbers.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:standard-form:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Work out (2 × 10^3) × (3 × 10^3), giving your answer as A × 10ⁿ. What is n?",
+          "choices": [
+            "7",
+            "6",
+            "0",
+            "9"
+          ],
+          "answer": 1,
+          "explanation": "Multiplying two standard-form numbers multiplies the front numbers and ADDS the powers, because each power of ten is another factor of ten. So 10^3 × 10^3 = 10^6, and n = 6. Multiplying the powers (9) is the rule for a power of a power, not for a product of two numbers.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:standard-form:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Work out (3 × 10^7) × (1 × 10^1), giving your answer as A × 10ⁿ. What is n?",
+          "choices": [
+            "6",
+            "9",
+            "7",
+            "8"
+          ],
+          "answer": 3,
+          "explanation": "Multiplying two standard-form numbers multiplies the front numbers and ADDS the powers, because each power of ten is another factor of ten. So 10^7 × 10^1 = 10^8, and n = 8. Multiplying the powers (7) is the rule for a power of a power, not for a product of two numbers.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:standard-form:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Work out (6 × 10^6) × (3 × 10^3), giving your answer as A × 10ⁿ. What is n?",
+          "choices": [
+            "10",
+            "9",
+            "18",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "Multiplying two standard-form numbers multiplies the front numbers and ADDS the powers, because each power of ten is another factor of ten. So 10^6 × 10^3 = 10^9, and n = 9. Multiplying the powers (18) is the rule for a power of a power, not for a product of two numbers.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:standard-form:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Work out (8 × 10^9) × (5 × 10^5), giving your answer as A × 10ⁿ. What is n?",
+          "choices": [
+            "45",
+            "15",
+            "14",
+            "4"
+          ],
+          "answer": 2,
+          "explanation": "Multiplying two standard-form numbers multiplies the front numbers and ADDS the powers, because each power of ten is another factor of ten. So 10^9 × 10^5 = 10^14, and n = 14. Multiplying the powers (45) is the rule for a power of a power, not for a product of two numbers.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:standard-form:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out (4 × 10⁵) × (6 × 10²). Give your answer in standard form.",
+          "choices": [
+            "2.4 × 10⁸",
+            "2.4 × 10¹¹",
+            "24 × 10⁷",
+            "2.4 × 10⁹"
+          ],
+          "answer": 0,
+          "explanation": "Multiply the coefficients and add the indices: 4 × 6 = 24 and 10⁵ × 10² = 10⁷. That gives 24 × 10⁷, which is NOT standard form because 24 is not between 1 and 10. One more step: rewrite the coefficient so it sits between 1 and 10 — 24 = 2.4 × 10, raising the index by one — so the answer is 2.4 × 10⁸. Adding the indices rather than multiplying them (10¹⁰) is the other common slip.",
+          "difficulty": 0.6477870513452216,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:standard-form:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out (6 × 10²) × (8 × 10⁶). Give your answer in standard form.",
+          "choices": [
+            "48 × 10⁸",
+            "4.8 × 10⁹",
+            "4.8 × 10¹⁰",
+            "4.8 × 10¹³"
+          ],
+          "answer": 1,
+          "explanation": "Multiply the coefficients and add the indices: 6 × 8 = 48 and 10² × 10⁶ = 10⁸. That gives 48 × 10⁸, which is NOT standard form because 48 is not between 1 and 10. One more step: rewrite the coefficient so it sits between 1 and 10 — 48 = 4.8 × 10, raising the index by one — so the answer is 4.8 × 10⁹. Adding the indices rather than multiplying them (10¹²) is the other common slip.",
+          "difficulty": 0.6475669114035554,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:standard-form:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out (8 × 10⁶) × (3 × 10⁵). Give your answer in standard form.",
+          "choices": [
+            "2.4 × 10¹³",
+            "24 × 10¹¹",
+            "2.4 × 10³¹",
+            "2.4 × 10¹²"
+          ],
+          "answer": 3,
+          "explanation": "Multiply the coefficients and add the indices: 8 × 3 = 24 and 10⁶ × 10⁵ = 10¹¹. That gives 24 × 10¹¹, which is NOT standard form because 24 is not between 1 and 10. One more step: rewrite the coefficient so it sits between 1 and 10 — 24 = 2.4 × 10, raising the index by one — so the answer is 2.4 × 10¹². Adding the indices rather than multiplying them (10³⁰) is the other common slip.",
+          "difficulty": 0.6388367914897389,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:standard-form:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out (5 × 10⁶) × (2 × 10⁵). Give your answer in standard form.",
+          "choices": [
+            "1 × 10¹²",
+            "1 × 10³¹",
+            "10 × 10¹¹",
+            "1 × 10¹³"
+          ],
+          "answer": 0,
+          "explanation": "Multiply the coefficients and add the indices: 5 × 2 = 10 and 10⁶ × 10⁵ = 10¹¹. That gives 10 × 10¹¹, which is NOT standard form because 10 is not between 1 and 10. One more step: rewrite the coefficient so it sits between 1 and 10 — 10 = 1 × 10, raising the index by one — so the answer is 1 × 10¹². Adding the indices rather than multiplying them (10³⁰) is the other common slip.",
+          "difficulty": 0.6610116561222821,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:standard-form:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out (7 × 10²) × (6 × 10⁶). Give your answer in standard form.",
+          "choices": [
+            "4.2 × 10¹³",
+            "4.2 × 10¹⁰",
+            "42 × 10⁸",
+            "4.2 × 10⁹"
+          ],
+          "answer": 3,
+          "explanation": "Multiply the coefficients and add the indices: 7 × 6 = 42 and 10² × 10⁶ = 10⁸. That gives 42 × 10⁸, which is NOT standard form because 42 is not between 1 and 10. One more step: rewrite the coefficient so it sits between 1 and 10 — 42 = 4.2 × 10, raising the index by one — so the answer is 4.2 × 10⁹. Adding the indices rather than multiplying them (10¹²) is the other common slip.",
+          "difficulty": 0.643830311782658,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:standard-form:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Work out (8 × 10⁴) × (2 × 10³). Give your answer in standard form.",
+          "choices": [
+            "1.6 × 10¹³",
+            "16 × 10⁷",
+            "1.6 × 10⁹",
+            "1.6 × 10⁸"
+          ],
+          "answer": 3,
+          "explanation": "Multiply the coefficients and add the indices: 8 × 2 = 16 and 10⁴ × 10³ = 10⁷. That gives 16 × 10⁷, which is NOT standard form because 16 is not between 1 and 10. One more step: rewrite the coefficient so it sits between 1 and 10 — 16 = 1.6 × 10, raising the index by one — so the answer is 1.6 × 10⁸. Adding the indices rather than multiplying them (10¹²) is the other common slip.",
+          "difficulty": 0.6448398663965054,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "straight-lines",
       "title": "Straight line graphs",
       "subject": "maths",
@@ -6432,6 +7089,122 @@
       ]
     },
     {
+      "id": "functions",
+      "title": "Functions & notation",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "A function is a rule assigning each input exactly one output. f(x) = 2x + 3 means: take x, double it, add three. f(4) = 11. Composition chains machines: g(f(x)) applies f first, then g. Inverse functions run the machine backwards, swapping x and y. Domain is what goes in; range is what can come out.",
+      "prereqs": [
+        "algebra-expressions",
+        "coordinates"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9161667446233333,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:functions:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "f(x) = 2x + 8 and g(x) = 8x + 4. Work out the value of g(f(7)).",
+          "choices": [
+            "22",
+            "1320",
+            "128",
+            "180"
+          ],
+          "answer": 3,
+          "explanation": "g(f(7)) is read inside out, and the brackets say so. First f(7) = 2 × 7 + 8 = 22. That value becomes the input to g: g(22) = 8 × 22 + 4 = 180. Stopping at 22 answers f(7), and f(g(7)) = 128 exists too — but it is a different function, because composition does not commute.",
+          "difficulty": 0.6698252995917574,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:functions:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "f(x) = 6x + 8 and g(x) = 4x + 7. Work out the value of g(f(11)).",
+          "choices": [
+            "314",
+            "3774",
+            "303",
+            "74"
+          ],
+          "answer": 2,
+          "explanation": "g(f(11)) is read inside out, and the brackets say so. First f(11) = 6 × 11 + 8 = 74. That value becomes the input to g: g(74) = 4 × 74 + 7 = 303. Stopping at 74 answers f(11), and f(g(11)) = 314 exists too — but it is a different function, because composition does not commute.",
+          "difficulty": 0.6570581248123198,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:functions:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "f(x) = 7x + 6 and g(x) = 7x + 8. Work out the value of g(f(4)).",
+          "choices": [
+            "1224",
+            "34",
+            "246",
+            "258"
+          ],
+          "answer": 2,
+          "explanation": "g(f(4)) is read inside out, and the brackets say so. First f(4) = 7 × 4 + 6 = 34. That value becomes the input to g: g(34) = 7 × 34 + 8 = 246. Stopping at 34 answers f(4), and f(g(4)) = 258 exists too — but it is a different function, because composition does not commute.",
+          "difficulty": 0.7034608578076587,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:functions:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "f(x) = 7x + 8 and g(x) = 7x + 8. Work out the value of g(f(11)).",
+          "choices": [
+            "7225",
+            "85",
+            "603",
+            "170"
+          ],
+          "answer": 2,
+          "explanation": "g(f(11)) is read inside out, and the brackets say so. First f(11) = 7 × 11 + 8 = 85. That value becomes the input to g: g(85) = 7 × 85 + 8 = 603. Stopping at 85 answers f(11), and f(g(11)) = 603 exists too — but it is a different function, because composition does not commute.",
+          "difficulty": 0.6343142987648025,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:functions:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "f(x) = 7x + 10 and g(x) = 8x + 11. Work out the value of g(f(5)).",
+          "choices": [
+            "2295",
+            "367",
+            "371",
+            "45"
+          ],
+          "answer": 2,
+          "explanation": "g(f(5)) is read inside out, and the brackets say so. First f(5) = 7 × 5 + 10 = 45. That value becomes the input to g: g(45) = 8 × 45 + 11 = 371. Stopping at 45 answers f(5), and f(g(5)) = 367 exists too — but it is a different function, because composition does not commute.",
+          "difficulty": 0.6516441790526732,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:functions:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "f(x) = 3x + 9 and g(x) = 7x + 12. Work out the value of g(f(6)).",
+          "choices": [
+            "27",
+            "1458",
+            "171",
+            "201"
+          ],
+          "answer": 3,
+          "explanation": "g(f(6)) is read inside out, and the brackets say so. First f(6) = 3 × 6 + 9 = 27. That value becomes the input to g: g(27) = 7 × 27 + 12 = 201. Stopping at 27 answers f(6), and f(g(6)) = 171 exists too — but it is a different function, because composition does not commute.",
+          "difficulty": 0.6892064700555056,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "quadratics",
       "title": "Quadratic equations",
       "subject": "maths",
@@ -6825,6 +7598,106 @@
           "answer": 3,
           "explanation": "sin A = (8 × sin 30°) / 4 = 1, so A = 90° — Sine rule gives A. Two working habits decide these: write the rule BEFORE substituting, and sanity-check the sine rule's output — sin A > 1 means the given triangle cannot exist, not that the calculator is broken.",
           "difficulty": 0.65,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "trig-identity",
+      "title": "Trig identities & graphs",
+      "subject": "maths",
+      "stage": 4,
+      "lesson": "sin²θ + cos²θ = 1 for every angle — it is Pythagoras living on the unit circle. tan θ = sin θ / cos θ. The sine and cosine graphs are waves of period 360°, amplitude 1; tan repeats every 180°. Exact values (sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1) come from the half-square and half-equilateral triangles.",
+      "prereqs": [
+        "trig-ratios",
+        "functions"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9140427282755264,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:trig-identity:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "θ is an obtuse angle and cos θ = −0.28.\n\nWork out the value of sin θ.",
+          "choices": [
+            "0.96",
+            "0.28",
+            "-0.96",
+            "0.72"
+          ],
+          "answer": 0,
+          "explanation": "Use sin²θ + cos²θ = 1: sin²θ = 1 − (−0.28)² = 1 − 0.08 = 0.92. Squaring loses the sign, so both roots are possible — and the QUADRANT decides. An obtuse angle lies between 90° and 180°, where sin is POSITIVE and cos is negative, so sin θ = +0.96. Answering −0.96 is not a slip in the algebra: it is the reflex angle's root, and the second step of this question is knowing which of the two it is.",
+          "difficulty": 0.6789958577230573,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-identity:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "θ is an obtuse angle and cos θ = −0.8.\n\nWork out the value of sin θ.",
+          "choices": [
+            "0.2",
+            "0.8",
+            "-0.6",
+            "0.6"
+          ],
+          "answer": 3,
+          "explanation": "Use sin²θ + cos²θ = 1: sin²θ = 1 − (−0.8)² = 1 − 0.64 = 0.36. Squaring loses the sign, so both roots are possible — and the QUADRANT decides. An obtuse angle lies between 90° and 180°, where sin is POSITIVE and cos is negative, so sin θ = +0.6. Answering −0.6 is not a slip in the algebra: it is the reflex angle's root, and the second step of this question is knowing which of the two it is.",
+          "difficulty": 0.7672199675254524,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-identity:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "θ is an acute angle and sin θ = 20/29.\n\nWork out the exact value of tan θ.",
+          "choices": [
+            "20/21",
+            "29/20",
+            "21/29",
+            "21/20"
+          ],
+          "answer": 0,
+          "explanation": "sin θ = opposite ÷ hypotenuse, so draw the right-angled triangle with opposite 20 and hypotenuse 29. The third side comes from Pythagoras: √(29² − 20²) = √441 = 21. Then tan θ = opposite ÷ adjacent = 20/21. Turning the fraction over (21/20) gives cot θ, and 21/29 is cos θ — the ratio that shares its adjacent side but has the hypotenuse underneath.",
+          "difficulty": 0.6644431162625551,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-identity:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "θ is an acute angle and sin θ = 8/17.\n\nWork out the exact value of tan θ.",
+          "choices": [
+            "15/8",
+            "8/15",
+            "17/8",
+            "15/17"
+          ],
+          "answer": 1,
+          "explanation": "sin θ = opposite ÷ hypotenuse, so draw the right-angled triangle with opposite 8 and hypotenuse 17. The third side comes from Pythagoras: √(17² − 8²) = √225 = 15. Then tan θ = opposite ÷ adjacent = 8/15. Turning the fraction over (15/8) gives cot θ, and 15/17 is cos θ — the ratio that shares its adjacent side but has the hypotenuse underneath.",
+          "difficulty": 0.6769467666232959,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:trig-identity:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "θ is an acute angle and sin θ = 7/25.\n\nWork out the exact value of tan θ.",
+          "choices": [
+            "7/24",
+            "25/7",
+            "24/25",
+            "24/7"
+          ],
+          "answer": 0,
+          "explanation": "sin θ = opposite ÷ hypotenuse, so draw the right-angled triangle with opposite 7 and hypotenuse 25. The third side comes from Pythagoras: √(25² − 7²) = √576 = 24. Then tan θ = opposite ÷ adjacent = 7/24. Turning the fraction over (24/7) gives cot θ, and 24/25 is cos θ — the ratio that shares its adjacent side but has the hypotenuse underneath.",
+          "difficulty": 0.7267176505341195,
           "numeric": false
         }
       ]

@@ -82,42 +82,42 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A cinema sells adult tickets for £9 and child tickets for £5. One evening 40 tickets are sold and the total taken is £260. Let a be the number of adult tickets and c the number of child tickets. Then a + c = 40 and 9a + 5c = 260. Neither equation alone determines a and c: many pairs add to 40. Together they describe the same evening, and only one pair satisfies both. Solving the pair is the mathematics of finding the one story that fits all the facts.",
+      "A cinema sells adult tickets for £9 and child tickets for £5. One evening 40 tickets are sold and the total is £260. Let a be adults and c be children. Then a + c = 40 and 9a + 5c = 260. One equation alone does not fix a and c. Many pairs add to 40. The two equations describe the same evening. Only one pair satisfies both. Solving the pair finds that one story.",
     why:
-      "Simultaneous equations appear wherever two conditions constrain the same two quantities: mixing two ingredients to hit a target, comparing two tariffs that meet, finding where a line crosses a curve. The method is not a new kind of algebra. It is the same balancing used in one equation, applied to two equations so that one unknown is removed. The graphical view is equally important: each equation is a line, and solving the pair asks where the lines meet. That picture explains why some pairs have no solution and others have infinitely many.",
+      "Two conditions often constrain the same two amounts. Mixing ingredients to hit a target is one case. Finding where two tariffs meet is another. The method is not new algebra. It is the same balance as one equation, used on two equations. One unknown is removed so the other can be found. The graph matters too. Each equation is a line, and the answer is where they meet. That picture explains no solution and infinitely many.",
   },
 
   explanation: [
     {
       heading: "One equation is a relationship, not a value",
       paragraphs: [
-        "An equation such as x + y = 10 is true for infinitely many pairs: (1, 9), (4, 6), (10, 0) and every other pair whose sum is 10. It constrains the two unknowns to a relationship but does not choose one pair. A second equation adds a different relationship. If the second is x − y = 4, only the pair (7, 3) satisfies both. The two equations are independent when one cannot be rearranged into the other; if the second were 2x + 2y = 20, it would say exactly the same thing as the first and add no information.",
-        "The graphical reading makes the count of solutions visible. Each linear equation is a straight line, and every point on the line is a pair that satisfies it. A solution of the pair is a point on both lines, so it is their intersection. Two non-parallel lines meet once; parallel lines never meet; identical lines meet everywhere. The algebra and the picture must agree, and when they seem not to, one of them has been drawn or solved incorrectly.",
-        "A solution is a pair of values, not two separate answers. Writing x = 3 and y = 2 is complete only when both values together satisfy both equations. Checking only the first equation is not enough: a pair can satisfy one line and miss the other. The check must substitute both values into both original equations, and both must be true.",
+        "An equation such as x + y = 10 holds for many pairs. (1, 9), (4, 6) and (10, 0) all work. It fixes a relationship, not one pair. A second equation adds another relationship. With x − y = 4, only (7, 3) satisfies both. The equations are independent when one cannot be rearranged into the other. If the second were 2x + 2y = 20, it would repeat the first.",
+        "The graph shows how many solutions exist. Each linear equation is a straight line. Every point on that line is a pair that fits it. A solution sits on both lines, so it is their crossing point. Two lines that are not parallel cross once. Parallel lines never cross. The same line twice crosses everywhere. The algebra and the picture must agree. When they do not, one of them is wrong.",
+        "A solution is a pair of values, not two separate answers. A pair is complete only when both values fit both equations. Checking one equation is not enough. A pair can fit one line and miss the other. Substitute both values into both original equations. Both must be true.",
       ],
     },
     {
       heading: "Elimination removes one unknown by combining the equations",
       paragraphs: [
-        "Elimination uses the fact that adding equal quantities to both sides of an equation preserves it. If two equations are both true, their left sides can be added and their right sides can be added, producing another true equation. When the coefficients of one unknown are equal and opposite, that unknown cancels. For 2x + 3y = 12 and 4x − 3y = 6, adding gives 6x = 18, so x = 3. The y terms disappeared because +3y and −3y sum to zero.",
-        "Once one unknown is known, substitute it into either original equation to find the other. With x = 3 in 2x + 3y = 12, 6 + 3y = 12, so 3y = 6 and y = 2. Substituting into the other equation as a check gives 12 − 6 = 6, which is true. The pair (3, 2) satisfies both equations, so it is the solution.",
-        "If the coefficients are not already equal or opposite, multiply one or both equations to make them so. For 3x + 2y = 16 and x + y = 6, multiplying the second equation by 2 gives 2x + 2y = 12. Subtracting that from the first gives x = 4, and substituting back gives y = 2. The multiplier must be applied to the whole equation, not only to the term containing the unknown being eliminated.",
+        "Adding equal amounts to both sides keeps an equation true. Two true equations can be added side by side. The result is another true equation. When one unknown has equal and opposite coefficients, it cancels. Take 2x + 3y = 12 and 4x − 3y = 6. Adding gives 6x = 18, so x = 3. The y terms vanished because +3y and −3y make zero.",
+        "Once one unknown is known, substitute it into either equation. Put x = 3 into 2x + 3y = 12. You get 6 + 3y = 12. So 3y = 6 and y = 2. Check in the other equation: 12 − 6 = 6, which is true. The pair (3, 2) satisfies both, so it is the solution.",
+        "If the coefficients do not match, multiply one or both equations. Take 3x + 2y = 16 and x + y = 6. Multiplying the second by 2 gives 2x + 2y = 12. Subtracting that from the first gives x = 4. Back-substitution then gives y = 2. Multiply the whole equation, not one term.",
       ],
     },
     {
       heading: "Substitution uses one equation to name an unknown",
       paragraphs: [
-        "When one equation is already in the form y = ..., substitution is often shorter than elimination. For y = 2x + 1 and 3x + 2y = 16, replace y in the second equation with 2x + 1: 3x + 2(2x + 1) = 16. Expanding gives 3x + 4x + 2 = 16, so 7x = 14 and x = 2. Then y = 2 × 2 + 1 = 5. The pair (2, 5) satisfies both equations.",
-        "The substituted expression must be treated as a single quantity. Writing 2(2x + 1) as 4x + 1 loses the multiplication of the 1 by 2, which changes the equation. Brackets are not decoration; they keep the whole expression together while it is substituted. Expanding carefully after the substitution is the step that protects the solution.",
-        "Substitution also works when neither equation is solved for a variable. Rearranging one equation to make x or y the subject is the same operation as solving a one-variable equation. The choice of which unknown to isolate is a practical one: choose the one with coefficient 1 or −1 if possible, because it avoids fractions. The method is not different in kind from elimination; it is a different way of using one equation to reduce the other to a single unknown.",
+        "When one equation says y = ..., substitution is often quicker. Take y = 2x + 1 and 3x + 2y = 16. Replace y in the second equation with 2x + 1. That gives 3x + 2(2x + 1) = 16. Expand: 3x + 4x + 2 = 16. So 7x = 14 and x = 2. Then y = 2 × 2 + 1 = 5. The pair (2, 5) fits both.",
+        "Treat the substituted expression as one quantity. Writing 2(2x + 1) as 4x + 1 loses the 1 × 2. That changes the equation and the answer. The brackets keep the expression together while it moves. Expand carefully after the substitution. That step protects the solution.",
+        "Substitution also works when no equation starts as y = .... Rearrange one equation to make x or y the subject. That is the same work as solving a one-variable equation. Choose the unknown with coefficient 1 or −1 if you can. Then you avoid fractions. The method is the same idea as elimination. Each one reduces the pair to a single unknown.",
       ],
     },
     {
       heading: "No solution and infinitely many are real answers",
       paragraphs: [
-        "Two lines with the same gradient but different intercepts are parallel and never meet, so the pair has no solution. The algebra reflects this by producing a false statement such as 0 = 5 after elimination. That is not an arithmetic mistake; it is the equations saying that no pair can satisfy both. A learner who forces a value for x at that point has ignored the contradiction.",
-        "Two equations that describe the same line have infinitely many solutions. Multiplying x + y = 4 by 2 gives 2x + 2y = 8, which is the same relationship. Elimination produces 0 = 0, which is true for every point on the line. The correct answer is that the solution is the whole line, not a single pair. Recognising the dependent case prevents a learner from dividing by zero or inventing an intersection.",
-        "In a modelling problem, the number of solutions has a meaning. A unique intersection means one break-even point; no intersection means two cost models never meet; infinitely many means the two descriptions are the same. The algebra should be translated back into the situation, because a bare “no solution” can look like a failure when it is actually the answer to the question.",
+        "Two lines with the same gradient but different intercepts never meet. The pair then has no solution. The algebra shows this with a false statement, such as 0 = 5. That is not a mistake in the arithmetic. The equations are saying that no pair fits both. Do not force a value for x at that point.",
+        "Two equations for the same line have infinitely many solutions. Multiplying x + y = 4 by 2 gives 2x + 2y = 8. That is the same relationship. Elimination then gives 0 = 0, which is true for every point. The answer is the whole line, not one pair. Spotting this case stops a learner inventing an answer.",
+        "In a real problem, the number of solutions has meaning. One crossing means one break-even point. No crossing means two cost models never meet. Infinitely many means the two descriptions are the same. Translate the algebra back into the situation. A bare “no solution” can look like failure when it is the answer.",
       ],
     },
   ],
@@ -127,37 +127,37 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Elimination combines the equations so that one unknown has coefficients that cancel. The resulting equation contains only the other unknown.",
+        "Elimination combines the equations so one unknown cancels. The new equation holds only the other unknown.",
       notation: "2x + 3y = 12   ·   4x − 3y = 6   ·   add: 6x = 18   ·   x = 3, y = 2",
       caption:
-        "The y terms are +3y and −3y, so they cancel. The resulting equation gives x directly, and back-substitution gives y.",
+        "The y terms are +3y and −3y, so they cancel. The new equation gives x, and back-substitution gives y.",
     },
     {
       id: "r2",
       kind: "maths.graph",
       body:
-        "Each equation is a line. A solution is a point on both lines, so it is the intersection of the two graphs.",
+        "Each equation is a line. A solution is a point on both lines, so it is where they cross.",
       notation: "x + y = 10 and x − y = 4   ·   intersection (7, 3)",
       caption:
-        "The point (7, 3) lies on both lines: 7 + 3 = 10 and 7 − 3 = 4. Parallel lines would have no shared point; identical lines would share every point.",
+        "The point (7, 3) lies on both lines. Check: 7 + 3 = 10 and 7 − 3 = 4. Parallel lines share no point. Identical lines share every point.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Substitution replaces one unknown with an expression from the other equation, reducing the pair to a single equation.",
+        "Substitution replaces one unknown with an expression from the other equation. The pair becomes one equation.",
       notation: "y = 2x + 1 into 3x + 2y = 16   →   3x + 2(2x + 1) = 16   →   7x + 2 = 16   →   x = 2, y = 5",
       caption:
-        "The bracket keeps the whole expression 2x + 1 together while it is substituted. Expanding it before solving gives one equation in x.",
+        "The bracket keeps 2x + 1 together while it is substituted. Expanding it first gives one equation in x.",
     },
     {
       id: "r4",
       kind: "maths.proof",
       body:
-        "Adding two true equations produces a true equation. That is why elimination is legitimate rather than a trick.",
+        "Adding two true equations gives a true equation. That is why elimination is sound, not a trick.",
       notation: "if A = B and C = D, then A + C = B + D",
       caption:
-        "The rule is the same balance used in one equation. Equal quantities are added to equal quantities, so the resulting equation remains true.",
+        "This is the same balance used in one equation. Equal amounts are added to equal amounts, so the result stays true.",
     },
   ],
 
@@ -167,24 +167,24 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       prompt: "Solve the simultaneous equations 2x + 3y = 12 and 4x − 3y = 6.",
       steps: [
         {
-          move: "Add the two equations: 2x + 4x = 6x, 3y + (−3y) = 0, and 12 + 6 = 18, so 6x = 18.",
+          move: "Add the two equations. 2x + 4x = 6x, and 3y + (−3y) = 0. The right sides give 12 + 6 = 18. So 6x = 18.",
           why:
-            "The y coefficients are equal and opposite, so adding makes the y terms cancel and leaves one equation in x.",
+            "The y coefficients are equal and opposite. Adding makes the y terms cancel and leaves one equation in x.",
         },
         {
           move: "Divide by 6: x = 3.",
           why:
-            "The resulting equation contains only x, so dividing by its coefficient gives the value of x.",
+            "The new equation holds only x. Dividing by its coefficient gives x.",
         },
         {
-          move: "Substitute x = 3 into 2x + 3y = 12: 6 + 3y = 12, so 3y = 6 and y = 2.",
+          move: "Substitute x = 3 into 2x + 3y = 12. 6 + 3y = 12, so 3y = 6 and y = 2.",
           why:
-            "Once one unknown is known, either original equation becomes a one-variable equation for the other.",
+            "Once one unknown is known, either equation becomes a one-variable equation.",
         },
         {
-          move: "Check the pair (3, 2) in both equations: 2 × 3 + 3 × 2 = 12 and 4 × 3 − 3 × 2 = 6.",
+          move: "Check (3, 2) in both: 2 × 3 + 3 × 2 = 12 and 4 × 3 − 3 × 2 = 6.",
           why:
-            "A solution must satisfy both original equations, not just the one used for back-substitution.",
+            "A solution must satisfy both original equations, not only the one used for substitution.",
         },
       ],
       answer: "x = 3, y = 2",
@@ -194,24 +194,24 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       prompt: "Solve y = 2x + 1 and 3x + 2y = 16 by substitution.",
       steps: [
         {
-          move: "Replace y in the second equation with 2x + 1: 3x + 2(2x + 1) = 16.",
+          move: "Replace y in 3x + 2y = 16 with 2x + 1. That gives 3x + 2(2x + 1) = 16.",
           why:
-            "Substitution uses the first equation to express y entirely in terms of x, leaving one unknown in the second equation.",
+            "The first equation expresses y in terms of x. That leaves one unknown in the second.",
         },
         {
-          move: "Expand the bracket: 3x + 4x + 2 = 16, so 7x + 2 = 16.",
+          move: "Expand the bracket. 3x + 4x + 2 = 16, so 7x + 2 = 16.",
           why:
-            "Every term inside the bracket is multiplied by 2; dropping the +2 would change the equation and the solution.",
+            "Every term inside the bracket is multiplied by 2. Dropping the +2 changes the equation.",
         },
         {
           move: "Subtract 2 and divide by 7: 7x = 14, so x = 2. Then y = 2 × 2 + 1 = 5.",
           why:
-            "The one-variable equation gives x, and the original expression for y then gives the matching value.",
+            "The one-variable equation gives x. The expression for y then gives its value.",
         },
         {
           move: "Check (2, 5) in 3x + 2y = 16: 6 + 10 = 16.",
           why:
-            "The second equation was used for substitution, so checking it confirms the pair and catches any bracket error.",
+            "The second equation was used for substitution. Checking it catches a bracket error.",
         },
       ],
       answer: "x = 2, y = 5",
@@ -219,27 +219,27 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
     {
       id: "w3",
       prompt:
-        "A theatre sells 40 tickets. Adult tickets cost £9 and child tickets cost £5, and the total taken is £260. Find the number of adult and child tickets.",
+        "A theatre sells 40 tickets. Adult tickets cost £9 and child tickets cost £5. The total taken is £260. Find the number of adult and child tickets.",
       steps: [
         {
           move: "Let a be adult tickets and c child tickets. Write a + c = 40 and 9a + 5c = 260.",
           why:
-            "The first equation counts tickets and the second counts money; they are independent facts about the same two unknowns.",
+            "One equation counts tickets. The other counts money. They are independent facts about the same two amounts.",
         },
         {
           move: "Multiply the first equation by 5: 5a + 5c = 200. Subtract it from the money equation: 4a = 60.",
           why:
-            "Making the coefficients of c equal lets subtraction eliminate c, leaving the cost difference per adult ticket.",
+            "Equal c coefficients let subtraction remove c. What is left is the cost difference per adult ticket.",
         },
         {
           move: "Divide by 4: a = 15. Then c = 40 − 15 = 25.",
           why:
-            "The number of adult tickets is found first, and the ticket-count equation gives the child tickets directly.",
+            "The adult count is found first. The ticket-count equation then gives the child tickets.",
         },
         {
-          move: "Check the money: 15 × 9 + 25 × 5 = 135 + 125 = 260.",
+          move: "Check the money: 15 × 9 + 25 × 5. That is 135 + 125 = 260.",
           why:
-            "The total confirms that both the count and the prices have been used correctly.",
+            "The total confirms that the count and the prices were both used correctly.",
         },
       ],
       answer: "15 adult tickets and 25 child tickets",
@@ -249,11 +249,11 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "Adding the equations always eliminates one of the unknowns.",
+      belief: "Adding the equations always removes one unknown.",
       whyItFails:
-        "Adding only eliminates an unknown when its coefficients are equal and opposite. For 2x + 3y = 12 and 4x + 3y = 18, adding gives 6x + 6y = 30, which still contains both unknowns. Subtracting would eliminate y because the coefficients are equal and have the same sign. The operation must be chosen from the coefficients, not applied automatically.",
+        "Adding only removes an unknown when its coefficients are equal and opposite. Take 2x + 3y = 12 and 4x + 3y = 18. Adding gives 6x + 6y = 30, which still holds both unknowns. Subtracting would remove y, because the coefficients are equal and have the same sign. Choose the operation from the coefficients.",
       correction:
-        "Compare the coefficients of one unknown. If they are opposite, add; if they are equal, subtract; if neither, multiply one or both equations to make them match first.",
+        "Compare the coefficients of one unknown. Opposite signs mean add. Equal signs mean subtract. If neither, multiply first to make them match.",
       contrast: {
         wrong: "always add the equations to eliminate a variable",
         right: "add when the coefficients are opposite, subtract when they are equal; otherwise scale first",
@@ -261,11 +261,11 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "Once x is found, any value of y will do because the hard part is over.",
+      belief: "Once x is found, any y will do.",
       whyItFails:
-        "The solution is a pair, and the second value must satisfy both equations. For 2x + 3y = 12 with x = 3, the equation requires 6 + 3y = 12, so y must be 2. Choosing y = 0 gives 6, not 12. The pair is only a solution when both values are correct together.",
+        "The answer is a pair, and both values must fit both equations. Put x = 3 into 2x + 3y = 12. Then 6 + 3y = 12, so y must be 2. Choosing y = 0 gives 6, not 12. A pair is a solution only when both values are right.",
       correction:
-        "Back-substitute the known value into an original equation and solve for the other unknown. Then check the pair in the other equation as well.",
+        "Put the known value back into an original equation. Solve for the other unknown. Then check the pair in the other equation.",
       contrast: {
         wrong: "x = 3, so any y works",
         right: "x = 3 forces y = 2 in 2x + 3y = 12",
@@ -275,9 +275,9 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       id: "m3",
       belief: "Two equations always have exactly one solution.",
       whyItFails:
-        "Two lines can be parallel, in which case they never meet and the pair has no solution. They can also be the same line, in which case every point on it is a solution. For example, x + y = 4 and 2x + 2y = 8 are the same relationship, so there are infinitely many pairs. The number of solutions is a property of the pair, not a guarantee of the method.",
+        "Two lines can be parallel. Then they never meet and there is no solution. They can also be the same line. Then every point on it is a solution. x + y = 4 and 2x + 2y = 8 are one relationship. So there are infinitely many pairs. The count belongs to the pair of equations.",
       correction:
-        "Compare the gradients and intercepts, or interpret the result of elimination. A false statement means no solution; a statement that is always true means infinitely many.",
+        "Compare the gradients and intercepts, or read the result of elimination. A false statement means none. A statement always true means infinitely many.",
       contrast: {
         wrong: "every pair of linear equations has one solution",
         right: "parallel lines give none, identical lines give infinitely many, and crossing lines give one",
@@ -289,35 +289,35 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
     {
       id: "p1",
       prompt: "Solve x + y = 10 and x − y = 4.",
-      hint: "Add the equations: the y terms are opposite, so they cancel. Then substitute the x-value into either equation.",
+      hint: "Add the equations. The y terms are opposite, so they cancel. Then substitute the x-value into either equation.",
       answer: "x = 7, y = 3",
       feedback: {
         correct:
-          "Adding gives 2x = 14, so x = 7, and substituting gives y = 3. The pair satisfies both equations.",
+          "Adding gives 2x = 14, so x = 7. Substituting gives y = 3. The pair satisfies both equations.",
         incorrect:
-          "Adding eliminates y because +y and −y cancel: 2x = 14, so x = 7. Then 7 + y = 10 gives y = 3, not another value.",
+          "Adding removes y because +y and −y cancel. 2x = 14, so x = 7. Then 7 + y = 10 gives y = 3.",
       },
     },
     {
       id: "p2",
       prompt: "Solve 3x + y = 11 and y = x + 3.",
-      hint: "Substitute x + 3 for y in the first equation, expand carefully, and solve for x.",
+      hint: "Substitute x + 3 for y in the first equation. Expand carefully, then solve for x.",
       answer: "x = 2, y = 5",
       feedback: {
         correct:
-          "Substitution gives 3x + x + 3 = 11, so 4x = 8 and x = 2. Then y = 2 + 3 = 5, and 6 + 5 = 11 confirms the first equation.",
+          "Substitution gives 3x + x + 3 = 11, so 4x = 8 and x = 2. Then y = 2 + 3 = 5. 6 + 5 = 11 confirms the first equation.",
         incorrect:
-          "Replace y by the whole expression x + 3: 3x + (x + 3) = 11, so 4x + 3 = 11 and x = 2. Then y = 5.",
+          "Replace y with the whole expression x + 3. 3x + (x + 3) = 11, so 4x + 3 = 11 and x = 2. Then y = 5.",
       },
     },
     {
       id: "p3",
       prompt: "Solve 2x + 3y = 16 and x + y = 6.",
-      hint: "Multiply the second equation by 2 so the x coefficients match, then subtract.",
+      hint: "Multiply the second equation by 2 so the x coefficients match. Then subtract.",
       answer: "x = 2, y = 4",
       feedback: {
         correct:
-          "Multiplying x + y = 6 by 2 gives 2x + 2y = 12. Subtracting from 2x + 3y = 16 leaves y = 4; substituting back gives x + 4 = 6, so x = 2. Check: 4 + 12 = 16.",
+          "Multiplying x + y = 6 by 2 gives 2x + 2y = 12. Subtracting from 2x + 3y = 16 leaves y = 4. Then x + 4 = 6, so x = 2. Check: 4 + 12 = 16.",
         incorrect:
           "Scale the whole second equation: 2x + 2y = 12. Subtracting from 2x + 3y = 16 gives y = 4, then x = 2. The pair is (2, 4), not (4, 2).",
       },

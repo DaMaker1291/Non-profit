@@ -83,58 +83,58 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A point moves anticlockwise around a circle of radius 1. Its coordinates are (cos θ, sin θ). At 0° it is at (1, 0); at 90° it is at (0, 1); at 180° it is at (−1, 0). The distance from the origin never changes, so the squares of the two coordinates always add to 1. That single geometric fact is the identity sin²θ + cos²θ = 1. The same moving point also explains why sine and cosine become negative in some quadrants, and why the tangent graph has a vertical asymptote at 90°.",
+      "A point moves anticlockwise around a circle of radius 1. Its coordinates are (cos θ, sin θ). At 0° it is at (1, 0). At 90° it is at (0, 1). At 180° it is at (−1, 0). The distance from the origin never changes. So the squares of the two coordinates always add to 1. That fact is the identity sin²θ + cos²θ = 1. The same point shows why sine and cosine turn negative in some quadrants. It also shows why tangent has a gap at 90°.",
     why:
-      "The identities are the algebra that lets one trig ratio stand in for another. They turn a messy expression into a simple one and connect a triangle's sides to a circle's coordinates. The graphs are the same information over a full turn: a sine wave repeats every 360°, a cosine wave is the same shape shifted, and tangent repeats every 180° with gaps where cosine is zero. Exact values let you work without a calculator, and the graph explains why an equation such as sin θ = 1/2 has two solutions in one turn rather than the one an inverse function returns.",
+      "The identities let one trig ratio stand in for another. They turn a messy expression into a simple one. They also link a triangle's sides to a circle's coordinates. The graphs show the same facts over a full turn. A sine wave repeats every 360°. A cosine wave is the same shape, shifted. Tangent repeats every 180° and has gaps where cosine is zero. Exact values let you work without a calculator. A graph shows why sin θ = 1/2 has two answers in one turn. The inverse function gives only one.",
   },
 
   explanation: [
     {
       heading: "The unit circle extends the triangle ratios to every angle",
       paragraphs: [
-        "A unit circle has centre at the origin and radius 1. Start at (1, 0) and rotate anticlockwise through an angle θ. The point you reach has coordinates (cos θ, sin θ). At 0° the point is (1, 0), so cos 0° = 1 and sin 0° = 0. At 90° it is (0, 1), so cos 90° = 0 and sin 90° = 1. At 180° it is (−1, 0), so cos 180° = −1 and sin 180° = 0. This agrees with the right-triangle ratios in the first quadrant and extends them to angles that no right triangle can show.",
-        "The x-coordinate is the cosine and the y-coordinate is the sine. That is the whole definition. A point in the second quadrant has a negative x and a positive y, so cos θ is negative and sin θ is positive. A point in the third quadrant has both negative. A point in the fourth has positive cosine and negative sine. The signs are not arbitrary rules to memorise; they are the signs of the coordinates in that part of the plane.",
-        "The tangent is the ratio of the coordinates: tan θ = y/x = sin θ/cos θ. It is the gradient of the radius from the origin to the point. When the point is on the y-axis, x = 0, so the gradient is undefined and tangent has no value. That happens at 90°, 270° and every angle coterminal with them. The tangent graph's asymptotes are exactly those places.",
+        "A unit circle has its centre at the origin and radius 1. Start at (1, 0) and turn anticlockwise by an angle θ. The point you reach has coordinates (cos θ, sin θ). At 0° the point is (1, 0). So cos 0° = 1 and sin 0° = 0. At 90° it is (0, 1). So cos 90° = 0 and sin 90° = 1. At 180° it is (−1, 0). So cos 180° = −1 and sin 180° = 0. These values agree with the right-triangle ratios in the first quadrant. They also cover angles that no right triangle can show.",
+        "The x-coordinate is the cosine. The y-coordinate is the sine. That is the whole definition. A point in the second quadrant has negative x and positive y. So cos θ is negative and sin θ is positive there. The third quadrant has both coordinates negative. The fourth has positive cosine and negative sine. These signs are not rules to memorise. They are the signs of the coordinates in that part of the plane.",
+        "The tangent is the ratio of the coordinates. tan θ = y/x = sin θ/cos θ. It is the gradient of the line from the origin to the point. When the point is on the y-axis, x = 0. Then the gradient is undefined and tangent has no value. That happens at 90°, 270° and every angle on that line. The tangent graph's asymptotes are exactly those places.",
       ],
     },
     {
       heading: "The Pythagorean identity is a distance that does not change",
       paragraphs: [
-        "The point (cos θ, sin θ) lies on the unit circle, so its distance from the origin is 1. By Pythagoras, x² + y² = 1², which gives cos²θ + sin²θ = 1. The notation sin²θ means (sin θ)², not sin(θ²). The identity holds for every angle, not only acute ones, because the point stays on the circle through every quadrant.",
-        "The identity lets you replace one squared ratio with the other. If sin θ = 3/5, then (3/5)² + cos²θ = 1, so cos²θ = 1 − 9/25 = 16/25. The acute angle has a positive cosine, so cos θ = 4/5. If the angle were in the second quadrant, the same squared value would give cos θ = −4/5, because the x-coordinate is negative there. The identity fixes the size of the cosine; the quadrant fixes its sign.",
-        "The identity does not say sin θ + cos θ = 1. Squaring changes the sum. At θ = 30°, sin 30° + cos 30° = 0.5 + 0.866 ≈ 1.366, not 1, while (0.5)² + (0.866)² = 0.25 + 0.75 = 1. The squares add to 1 because they are the two legs of a right triangle with hypotenuse 1; the unsquared lengths do not.",
+        "The point (cos θ, sin θ) lies on the unit circle. Its distance from the origin is 1. By Pythagoras, x² + y² = 1². So cos²θ + sin²θ = 1. The note sin²θ means (sin θ)². It does not mean sin(θ²). The identity holds for every angle, not only acute ones. The point stays on the circle through every quadrant.",
+        "The identity lets you replace one squared ratio with the other. If sin θ = 3/5, then (3/5)² + cos²θ = 1. So cos²θ = 1 − 9/25 = 16/25. The acute angle has a positive cosine, so cos θ = 4/5. In the second quadrant the same square gives cos θ = −4/5. The x-coordinate is negative there. The identity fixes the size of the cosine. The quadrant fixes its sign.",
+        "The identity does not say sin θ + cos θ = 1. Squaring changes the sum. At θ = 30°, sin 30° + cos 30° = 0.5 + 0.866 ≈ 1.366. That is not 1. But (0.5)² + (0.866)² = 0.25 + 0.75 = 1. The squares add to 1 because they are the legs of a right triangle. Its hypotenuse is 1. The unsquared lengths do not add to 1.",
       ],
     },
     {
       heading: "The quotient identity turns tangent into sine and cosine",
       paragraphs: [
-        "Because tan θ = y/x and the coordinates are sin θ and cos θ, tan θ = sin θ/cos θ wherever cos θ ≠ 0. This is not a new definition; it is the unit-circle definition written in the two coordinates. It is useful when an expression mixes tangent with sine and cosine, because it gives every term the same two ingredients.",
-        "The restriction matters. At 90°, cos 90° = 0, so the fraction has a zero denominator and tangent is undefined. Writing tan 90° = sin 90°/cos 90° = 1/0 does not produce a very large number; it produces no value at all. A graph drawn through that point would be a lie, which is why the tangent graph is drawn as separate branches with a vertical asymptote.",
-        "The quotient identity also explains the sign of tangent. In the first quadrant both coordinates are positive, so tan is positive. In the second, sine is positive and cosine negative, so tan is negative. In the third both are negative, so their quotient is positive. In the fourth, sine is negative and cosine positive, so tan is negative. The ASTC pattern — all, sine, tangent, cosine positive — is a summary of the coordinate signs, not a separate rule.",
+        "tan θ = y/x, and the coordinates are sin θ and cos θ. So tan θ = sin θ/cos θ wherever cos θ ≠ 0. This is not a new definition. It is the unit-circle definition written in two coordinates. It helps when an expression mixes tangent with sine and cosine. It gives every term the same two ingredients.",
+        "The restriction matters. At 90°, cos 90° = 0. The fraction then has a zero denominator, so tangent is undefined. tan 90° = sin 90°/cos 90° = 1/0 does not give a very large number. It gives no value at all. A graph drawn through that point would be a lie. That is why the tangent graph has separate branches.",
+        "The quotient identity also explains the sign of tangent. In the first quadrant both coordinates are positive, so tan is positive. In the second, sine is positive and cosine negative, so tan is negative. In the third both are negative, so tan is positive. In the fourth, sine is negative and cosine positive, so tan is negative. The ASTC pattern is a summary of these signs. It is not a separate rule.",
       ],
     },
     {
       heading: "Exact values come from two triangles",
       paragraphs: [
-        "A 45° right triangle is half a square. If the two equal legs are 1, the hypotenuse is √2, so sin 45° = 1/√2 = √2/2 and cos 45° = √2/2. The tangent is 1/1 = 1. A 30°–60°–90° triangle is half an equilateral triangle of side 2. Its shortest side is 1, its hypotenuse is 2 and its remaining side is √3, so sin 30° = 1/2, cos 30° = √3/2 and tan 30° = 1/√3 = √3/3. Swapping the angle swaps sine and cosine and gives the 60° values.",
-        "The exact values at 0° and 90° come from the unit circle, not from a triangle. At 0° the point is (1, 0), so sin 0° = 0, cos 0° = 1 and tan 0° = 0. At 90° the point is (0, 1), so sin 90° = 1 and cos 90° = 0; tangent is undefined. These values are the endpoints of the first-quadrant table and the reason the sine graph starts at 0 and the cosine graph starts at 1.",
-        "The same angles in radians are π/6, π/4, π/3 and π/2. The values of sine and cosine do not change when the unit changes; only the number used to name the angle changes. A calculator in degree mode returns 0.5 for sin 30; in radian mode it evaluates 30 radians and returns a different number. The exact-value table is a check on the mode as well as a set of facts.",
+        "A 45° right triangle is half a square. Let the two equal legs be 1. Then the hypotenuse is √2. So sin 45° = 1/√2 = √2/2 and cos 45° = √2/2. The tangent is 1/1 = 1. A 30°–60°–90° triangle is half an equilateral triangle of side 2. Its shortest side is 1 and its hypotenuse is 2. Its remaining side is √3. So sin 30° = 1/2 and cos 30° = √3/2. And tan 30° = 1/√3 = √3/3. Swapping the angle swaps sine and cosine. That gives the 60° values.",
+        "The exact values at 0° and 90° come from the unit circle. They do not come from a triangle. At 0° the point is (1, 0). So sin 0° = 0, cos 0° = 1 and tan 0° = 0. At 90° the point is (0, 1). So sin 90° = 1 and cos 90° = 0. There tangent is undefined. These values end the first-quadrant table. They are why the sine graph starts at 0. The cosine graph starts at 1.",
+        "The same angles in radians are π/6, π/4, π/3 and π/2. The sine and cosine values do not change. Only the number used to name the angle changes. A calculator in degree mode returns 0.5 for sin 30. In radian mode it evaluates 30 radians and returns a different number. The exact-value table checks the mode as well as the facts.",
       ],
     },
     {
       heading: "The graphs are the identities over a full turn",
       paragraphs: [
-        "The sine graph starts at 0, rises to 1 at 90°, returns to 0 at 180°, falls to −1 at 270° and returns to 0 at 360°. It repeats every 360°, so its period is 360°, and it oscillates between −1 and 1, so its amplitude is 1. The cosine graph starts at 1, reaches 0 at 90°, −1 at 180°, 0 at 270° and 1 at 360°. It has the same period and amplitude but is the sine graph shifted by 90°.",
-        "The tangent graph starts at 0, rises through 1 at 45°, and becomes arbitrarily large as the angle approaches 90° from below. Immediately after 90° it reappears from far below, rises through 0 at 180°, and repeats. Its period is 180°, not 360°, because tan(θ + 180°) = tan θ: adding half a turn sends the point to the opposite side of the circle, changing the signs of both coordinates, so their quotient is unchanged. Tangent has no amplitude because it takes every real value.",
-        "A trig equation over a full turn usually has more than one solution. The inverse sine of 1/2 returns 30°, but sin 150° is also 1/2, because the point at 150° has the same positive y-coordinate. The graph shows both crossings. For cosine, the symmetry is about the y-axis: cos θ = −1/2 has solutions at 120° and 240°. Reading the graph or the unit circle after the inverse function is what prevents a learner from stopping at the principal value.",
+        "The sine graph starts at 0. It rises to 1 at 90° and returns to 0 at 180°. It falls to −1 at 270° and returns to 0 at 360°. It repeats every 360°, so its period is 360°. It moves between −1 and 1, so its amplitude is 1. The cosine graph starts at 1. It reaches 0 at 90°, −1 at 180°, 0 at 270° and 1 at 360°. It has the same period and amplitude. It is the sine graph shifted by 90°.",
+        "The tangent graph starts at 0. It rises through 1 at 45°. It grows without bound as the angle nears 90° from below. Just after 90° it reappears from far below. It rises through 0 at 180° and repeats. Its period is 180°, not 360°, because tan(θ + 180°) = tan θ. Adding half a turn sends the point to the opposite side. Both coordinates change sign, so the quotient stays the same. Tangent has no amplitude because it takes every real value.",
+        "A trig equation over a full turn often has more than one answer. The inverse sine of 1/2 returns 30°. But sin 150° is also 1/2. The point at 150° has the same positive y-coordinate. The graph shows both crossings. For cosine the symmetry is about the y-axis. cos θ = −1/2 has answers at 120° and 240°. Reading the graph after the inverse function finds the rest.",
       ],
     },
     {
       heading: "Simplify by replacing, never by cancelling a term",
       paragraphs: [
-        "An identity is used by replacing a whole expression with an equal one. In (1 − sin²θ)/cos θ, the numerator is cos²θ by the Pythagorean identity, so the fraction becomes cos²θ/cos θ = cos θ, provided cos θ ≠ 0. The replacement is legitimate because 1 − sin²θ and cos²θ are equal for every θ. The division is legitimate only where the denominator is not zero, which is why the restriction is part of the answer.",
-        "Cancelling is different. You may cancel a factor that multiplies the whole numerator and the whole denominator, not a term that is added to something else. In (sin²θ + cos²θ)/cos²θ, the numerator is 1, so the expression is 1/cos²θ. You may not cancel cos²θ from the sum to leave sin²θ; that removes a term rather than a factor and changes the value.",
-        "A numerical check catches this class of error. At θ = 45°, sin²θ + cos²θ = 1, while sin²θ alone is 1/2. If a simplification turns 1 into 1/2, it has done something illegal. Identities are proved by showing both sides are the same expression for every allowed angle, not by performing the same operation on each side until they happen to look alike.",
+        "An identity is used by replacing a whole expression with an equal one. Take (1 − sin²θ)/cos θ. The numerator is cos²θ by the Pythagorean identity. So the fraction becomes cos²θ/cos θ = cos θ, provided cos θ ≠ 0. The replacement is allowed because the two numerators are equal for every θ. The division is allowed only where the denominator is not zero. That is why the restriction is part of the answer.",
+        "Cancelling is different. You may cancel a factor of the whole numerator and denominator. You may not cancel a term added to something else. In (sin²θ + cos²θ)/cos²θ the numerator is 1. So the expression is 1/cos²θ. You may not cancel cos²θ from the sum to leave sin²θ. That removes a term, not a factor, and changes the value.",
+        "A numerical check catches this kind of error. At θ = 45°, sin²θ + cos²θ = 1. sin²θ alone is 1/2. If a simplification turns 1 into 1/2, it did something illegal. Identities are proved by showing both sides are the same expression. That must hold for every allowed angle. It is not done by changing both sides until they look alike.",
       ],
     },
   ],
@@ -144,41 +144,41 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A point on the unit circle has coordinates (cos θ, sin θ), so the distance from the origin gives the Pythagorean identity.",
+        "A point on the unit circle has coordinates (cos θ, sin θ). Its distance from the origin gives the Pythagorean identity.",
       notation:
         "x² + y² = 1  →  cos²θ + sin²θ = 1   ·   sin²θ means (sin θ)²",
       caption:
-        "The identity holds in every quadrant because the point stays on the circle. The signs of sin θ and cos θ change, but their squares do not.",
+        "The identity holds in every quadrant because the point stays on the circle. The signs of sin θ and cos θ change. Their squares do not.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Tangent is the quotient of the coordinates, so it is undefined wherever cosine is zero.",
+        "Tangent is the ratio of the coordinates. It is undefined wherever cosine is zero.",
       notation:
         "tan θ = sin θ / cos θ   ·   tan 90° is undefined because cos 90° = 0   ·   tan(θ + 180°) = tan θ",
       caption:
-        "The quotient identity is why the tangent graph repeats every 180° and why it has a vertical asymptote at 90°, 270° and every half-turn after them.",
+        "The quotient identity is why the tangent graph repeats every 180°. It is also why the graph has a gap at 90° and 270°.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The exact values at the special angles are read from a half-square and a half-equilateral triangle.",
+        "The exact values at the special angles come from two triangles. One is half a square, and the other is half an equilateral triangle.",
       notation:
         "sin 0° = 0, cos 0° = 1   ·   sin 30° = 1/2, cos 30° = √3/2   ·   sin 45° = cos 45° = √2/2   ·   sin 60° = √3/2, cos 60° = 1/2   ·   sin 90° = 1, cos 90° = 0",
       caption:
-        "Tangent is the quotient: tan 30° = 1/√3 = √3/3, tan 45° = 1, tan 60° = √3. At 90° it is undefined, not zero.",
+        "Tangent is the quotient. tan 30° = 1/√3 = √3/3, tan 45° = 1 and tan 60° = √3. At 90° it is undefined, not zero.",
     },
     {
       id: "r4",
       kind: "maths.graph",
       body:
-        "The sine and cosine graphs repeat every 360° with amplitude 1; the tangent graph repeats every 180° and has asymptotes where cosine is zero.",
+        "The sine and cosine graphs repeat every 360° with amplitude 1. The tangent graph repeats every 180° and has gaps where cosine is zero.",
       notation:
         "y = sin θ: 0, 1, 0, −1, 0 at 0°, 90°, 180°, 270°, 360°   ·   y = cos θ: 1, 0, −1, 0, 1 at the same angles   ·   y = tan θ: asymptote at 90° and 270°",
       caption:
-        "The equations sin θ = 1/2 and cos θ = −1/2 each have two solutions in one full turn because the graph crosses the horizontal line twice.",
+        "sin θ = 1/2 and cos θ = −1/2 each have two answers in one turn. The graph crosses the horizontal line twice, which is why.",
     },
   ],
 
@@ -186,32 +186,32 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "Given sin θ = 3/5 and θ is acute, find cos θ and tan θ without a calculator.",
+        "Given sin θ = 3/5 and θ is acute. Find cos θ and tan θ without a calculator.",
       steps: [
         {
-          move: "Use the Pythagorean identity: sin²θ + cos²θ = 1, so (3/5)² + cos²θ = 1.",
+          move: "Use the Pythagorean identity. sin²θ + cos²θ = 1, so (3/5)² + cos²θ = 1.",
           why:
             "The identity connects the two squared ratios for every angle. It is the unit-circle distance written in coordinates.",
         },
         {
-          move: "Compute (3/5)² = 9/25, so cos²θ = 1 − 9/25 = 16/25.",
+          move: "Compute (3/5)² = 9/25. So cos²θ = 1 − 9/25 = 16/25.",
           why:
-            "Subtracting the known square isolates the unknown square. The arithmetic is on the squares, not on the ratios themselves.",
+            "Subtracting the known square leaves the unknown square. The arithmetic is on the squares, not on the ratios.",
         },
         {
-          move: "Take the square root: cos θ = ±4/5. Because θ is acute, the point is in the first quadrant, where cosine is positive, so cos θ = 4/5.",
+          move: "Take the square root: cos θ = ±4/5. Because θ is acute, the point is in the first quadrant. Cosine is positive there, so cos θ = 4/5.",
           why:
-            "The identity fixes the size of cosine but not its sign. The quadrant decides the sign from the coordinates of the unit-circle point.",
+            "The identity fixes the size of cosine, not its sign. The quadrant decides the sign from the coordinates.",
         },
         {
-          move: "Use the quotient identity: tan θ = sin θ/cos θ = (3/5)/(4/5) = 3/4.",
+          move: "Use the quotient identity. tan θ = sin θ/cos θ = (3/5)/(4/5) = 3/4.",
           why:
-            "Dividing by a fraction multiplies by its reciprocal: (3/5) × (5/4) = 3/4. The result is positive, as tangent is in the first quadrant.",
+            "Dividing by a fraction multiplies by its reciprocal: (3/5) × (5/4) = 3/4. The answer is positive, as tangent is in the first quadrant.",
         },
         {
-          move: "Check: cos²θ + sin²θ = (4/5)² + (3/5)² = 16/25 + 9/25 = 1, and tan θ = 3/4.",
+          move: "Check: cos²θ + sin²θ = (4/5)² + (3/5)² = 16/25 + 9/25 = 1. And tan θ = 3/4.",
           why:
-            "The check confirms both the identity and the quotient. The 3–4–5 triangle is the same ratio scaled, which is why the numbers are familiar.",
+            "The check confirms both the identity and the quotient. The 3–4–5 triangle is the same ratio scaled. That is why the numbers look familiar.",
         },
       ],
       answer: "cos θ = 4/5 and tan θ = 3/4",
@@ -222,29 +222,29 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
         "Simplify (1 − sin²θ)/cos θ, stating any restriction.",
       steps: [
         {
-          move: "Recognise the numerator as a rearrangement of the Pythagorean identity: 1 − sin²θ = cos²θ.",
+          move: "Recognise the numerator as a rearrangement of the Pythagorean identity. 1 − sin²θ = cos²θ.",
           why:
-            "The identity is sin²θ + cos²θ = 1, so subtracting sin²θ from both sides gives 1 − sin²θ = cos²θ. This is a replacement of the whole numerator.",
+            "The identity is sin²θ + cos²θ = 1. Subtracting sin²θ from both sides gives 1 − sin²θ = cos²θ. This replaces the whole numerator.",
         },
         {
           move: "Substitute: (1 − sin²θ)/cos θ = cos²θ/cos θ.",
           why:
-            "The numerator and denominator now use the same ratio, so the fraction can be reduced by cancelling a common FACTOR.",
+            "The numerator and denominator now use the same ratio. The fraction can be reduced by cancelling a common factor.",
         },
         {
-          move: "Cancel one factor of cos θ: cos²θ/cos θ = cos θ.",
+          move: "Cancel one factor of cos θ. cos²θ/cos θ = cos θ.",
           why:
-            "cos²θ means cos θ × cos θ, so one factor cancels with the denominator. The result is cos θ, not cos²θ.",
+            "cos²θ means cos θ × cos θ. One factor cancels with the denominator. The result is cos θ, not cos²θ.",
         },
         {
           move: "State the restriction cos θ ≠ 0, so θ ≠ 90° + 180°n.",
           why:
-            "The original fraction is undefined where the denominator is zero. The simplification is valid only on the domain where the original expression exists.",
+            "The original fraction is undefined where the denominator is zero. The simplification is valid only where the original expression exists.",
         },
         {
           move: "The simplified expression is cos θ, provided cos θ ≠ 0.",
           why:
-            "The check is structural: replacing 1 − sin²θ by cos²θ is an identity, and the only excluded values are the zeros of the original denominator.",
+            "The check is structural. Replacing 1 − sin²θ by cos²θ is an identity. The only excluded values are the zeros of the original denominator.",
         },
       ],
       answer: "cos θ, for cos θ ≠ 0",
@@ -257,27 +257,27 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
         {
           move: "Find the principal value: sin⁻¹(1/2) = 30°.",
           why:
-            "The inverse sine returns the angle in the first quadrant whose sine is 1/2. This is one solution, not necessarily all of them.",
+            "The inverse sine returns the first-quadrant angle whose sine is 1/2. That is one answer, not always all of them.",
         },
         {
-          move: "Use the unit circle: sine is the y-coordinate. The horizontal line y = 1/2 cuts the circle at two points, one in the first quadrant and one in the second.",
+          move: "Use the unit circle. Sine is the y-coordinate. The line y = 1/2 cuts the circle at two points. One is in the first quadrant and one in the second.",
           why:
             "The second point has the same positive y-coordinate, so it has the same sine. The angle is 180° − 30° = 150°.",
         },
         {
           move: "Check both: sin 30° = 1/2 and sin 150° = 1/2.",
           why:
-            "The reference angle is 30° in both cases; the second-quadrant angle has the same sine because its y-coordinate is the same.",
+            "The reference angle is 30° in both cases. The second-quadrant angle has the same sine because its y-coordinate is the same.",
         },
         {
-          move: "No other angle in 0° to 360° has sine 1/2: the third and fourth quadrants have negative y-coordinates.",
+          move: "No other angle in 0° to 360° has sine 1/2. The third and fourth quadrants have negative y-coordinates.",
           why:
-            "Sine is negative below the x-axis, so the line y = 1/2 cannot meet the circle there. The two intersections are the complete solution set for this interval.",
+            "Sine is negative below the x-axis. The line y = 1/2 cannot meet the circle there. The two crossings are the whole answer for this interval.",
         },
         {
           move: "The solutions are θ = 30° and θ = 150°, and both have sine 1/2.",
           why:
-            "Writing both values is the answer to the equation over the full turn. Stopping at 30° answers only the inverse-function question.",
+            "Both values are the answer over the full turn. Stopping at 30° answers only the inverse-function question.",
         },
       ],
       answer: "θ = 30° or 150°",
@@ -289,9 +289,9 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       id: "m1",
       belief: "sin²θ + cos²θ = 1 means sin θ + cos θ = 1.",
       whyItFails:
-        "Squaring a sum is not the same as adding the squares. At θ = 30°, sin 30° + cos 30° ≈ 0.5 + 0.866 = 1.366, while sin²30° + cos²30° = 0.25 + 0.75 = 1. The identity is about the squares, because those are the two legs of the unit-circle right triangle.",
+        "Squaring a sum is not the same as adding the squares. At θ = 30°, sin 30° + cos 30° ≈ 0.5 + 0.866 = 1.366. But sin²30° + cos²30° = 0.25 + 0.75 = 1. The identity is about the squares. Those squares are the legs of the unit-circle right triangle.",
       correction:
-        "Keep the squares until the identity has done its job. Replace a squared ratio with the other squared ratio, then take a square root only when the sign is decided by the quadrant.",
+        "Keep the squares until the identity has done its job. Replace one squared ratio with the other. Take a square root only when the quadrant decides the sign.",
       contrast: {
         wrong: "sin θ + cos θ = 1",
         right: "sin²θ + cos²θ = 1",
@@ -301,9 +301,9 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       id: "m2",
       belief: "I can cancel sin²θ from sin²θ + cos²θ because it is one of the terms.",
       whyItFails:
-        "There is no sin²θ on the other side to cancel with; 1 is a separate term. Cancelling a term from a sum changes the value. At θ = 45°, sin²θ + cos²θ = 1, but sin²θ alone is 1/2. The operation has turned a true identity into a false statement.",
+        "There is no sin²θ on the other side to cancel with. The 1 is a separate term. Cancelling a term from a sum changes the value. At θ = 45°, sin²θ + cos²θ = 1, but sin²θ alone is 1/2. The step turns a true identity into a false statement.",
       correction:
-        "Cancel only a factor common to the whole numerator and denominator. In (sin²θ + cos²θ)/cos²θ, replace the numerator by 1; do not remove one of its terms.",
+        "Cancel only a factor common to the whole numerator and denominator. In (sin²θ + cos²θ)/cos²θ, replace the numerator by 1. Do not remove one of its terms.",
       contrast: {
         wrong: "(sin²θ + cos²θ)/cos²θ = sin²θ",
         right: "(sin²θ + cos²θ)/cos²θ = 1/cos²θ",
@@ -311,11 +311,11 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "The sine graph has period 180° and amplitude 2 because it goes from −1 to 1.",
+      belief: "The sine graph has period 180° and amplitude 2.",
       whyItFails:
-        "The sine graph returns to the same value and the same direction after 360°, not 180°. After 180° it is at 0 but heading downward, whereas at 0° it was heading upward. Amplitude is half the distance from the minimum to the maximum: (1 − (−1))/2 = 1, not 2.",
+        "The sine graph returns to the same value and direction after 360°, not 180°. After 180° it is at 0 but heading downward. At 0° it was heading upward. Amplitude is half the distance from the minimum to the maximum. That is (1 − (−1))/2 = 1, not 2.",
       correction:
-        "Read a full cycle from one peak to the next, or from one rising zero crossing to the next. The sine and cosine periods are 360°; the tangent period is 180° because both coordinates change sign together.",
+        "Read a full cycle from one peak to the next, or between rising zero crossings. The sine and cosine periods are 360°. The tangent period is 180° because both coordinates change sign together.",
       contrast: {
         wrong: "y = sin θ has period 180° and amplitude 2",
         right: "y = sin θ has period 360° and amplitude 1",
@@ -325,9 +325,9 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       id: "m4",
       belief: "The inverse sine gives every solution of a trig equation.",
       whyItFails:
-        "The inverse sine is defined to return one principal value, usually between −90° and 90°. It cannot return 150° for sin θ = 1/2, even though 150° is a solution, because a function must give one output. The equation has two solutions in a full turn; the inverse function reports one of them.",
+        "The inverse sine returns one principal value, usually between −90° and 90°. It cannot return 150° for sin θ = 1/2, even though 150° is a solution. A function must give one output. The equation has two solutions in a full turn. The inverse function reports one.",
       correction:
-        "Use the inverse to find the reference angle, then use the unit circle or graph to find every angle in the required interval with the same sine or cosine. Check the quadrant signs.",
+        "Use the inverse to find the reference angle. Then use the unit circle or graph to find every angle in the interval. Check the quadrant signs.",
       contrast: {
         wrong: "sin θ = 1/2 has the only solution θ = 30°",
         right: "sin θ = 1/2 has θ = 30° and θ = 150° in 0° to 360°",
@@ -335,11 +335,11 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
     },
     {
       id: "m5",
-      belief: "tan 90° is a very large number because sin 90° is 1 and cos 90° is close to 0.",
+      belief: "tan 90° is a very large number.",
       whyItFails:
-        "cos 90° is exactly 0, not a small positive number. The quotient 1/0 is undefined. As the angle approaches 90° the tangent grows without bound, but at 90° there is no point on the y-axis with a finite gradient.",
+        "cos 90° is exactly 0, not a small positive number. The quotient 1/0 is undefined. As the angle nears 90° the tangent grows without bound. At 90° there is no point on the y-axis with a finite gradient.",
       correction:
-        "State that tangent is undefined where cosine is zero. The graph has a vertical asymptote there, and the value is not a number to be approximated.",
+        "State that tangent is undefined where cosine is zero. The graph has a gap there. The value is not a number to approximate.",
       contrast: {
         wrong: "tan 90° = a very large number",
         right: "tan 90° is undefined; the graph has an asymptote",
@@ -353,13 +353,13 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       prompt:
         "Given cos θ = 5/13 and θ is acute, find sin θ and tan θ.",
       hint:
-        "Use sin²θ = 1 − cos²θ. The acute angle has positive sine; then use tan θ = sin θ/cos θ.",
+        "Use sin²θ = 1 − cos²θ. The acute angle has positive sine. Then use tan θ = sin θ/cos θ.",
       answer: "sin θ = 12/13 and tan θ = 12/5",
       feedback: {
         correct:
           "sin²θ = 1 − 25/169 = 144/169, so sin θ = 12/13. Then tan θ = (12/13)/(5/13) = 12/5. The 5–12–13 triangle is the scaled check.",
         incorrect:
-          "Square the cosine first: cos²θ = 25/169. Then sin²θ = 144/169 and, because θ is acute, sin θ = 12/13. Divide sine by cosine to get tan θ = 12/5.",
+          "Square the cosine first: cos²θ = 25/169. Then sin²θ = 144/169. Because θ is acute, sin θ = 12/13. Divide sine by cosine to get tan θ = 12/5.",
       },
     },
     {
@@ -367,13 +367,13 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       prompt:
         "Simplify (1 − cos²θ)/sin θ, stating any restriction.",
       hint:
-        "Replace 1 − cos²θ using the Pythagorean identity, then cancel the common factor.",
+        "Replace 1 − cos²θ using the Pythagorean identity. Then cancel the common factor.",
       answer: "sin θ, for sin θ ≠ 0",
       feedback: {
         correct:
-          "1 − cos²θ = sin²θ, so the fraction is sin²θ/sin θ = sin θ. The original denominator cannot be zero, so θ ≠ 0°, 180°, 360°, …",
+          "1 − cos²θ = sin²θ, so the fraction is sin²θ/sin θ = sin θ. The original denominator cannot be zero. So θ ≠ 0°, 180°, 360°, …",
         incorrect:
-          "The numerator becomes sin²θ, not sin θ. Then sin²θ/sin θ = sin θ. State that sin θ cannot be zero because it was the original denominator.",
+          "The numerator becomes sin²θ, not sin θ. Then sin²θ/sin θ = sin θ. State that sin θ cannot be zero. It was the original denominator.",
       },
     },
     {
@@ -381,13 +381,13 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       prompt:
         "Solve sin θ = √3/2 for 0° ≤ θ ≤ 360°.",
       hint:
-        "The principal value is 60°. Sine is positive in the first and second quadrants; find the second-quadrant angle with the same reference angle.",
+        "The principal value is 60°. Sine is positive in the first and second quadrants. Find the second-quadrant angle with the same reference angle.",
       answer: "θ = 60° or 120°",
       feedback: {
         correct:
           "sin⁻¹(√3/2) = 60°. The other point with the same positive y-coordinate is 180° − 60° = 120°. Both have sine √3/2.",
         incorrect:
-          "Start with 60° from the inverse sine. The second solution is 180° − 60° = 120°, not 360° − 60°, because sine is positive in the second quadrant and negative in the fourth.",
+          "Start with 60° from the inverse sine. The second answer is 180° − 60° = 120°, not 360° − 60°. Sine is positive in the second quadrant and negative in the fourth.",
       },
     },
   ],

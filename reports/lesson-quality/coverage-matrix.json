@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T02:54:59.020Z",
+  "generatedAt": "2026-12-14T04:08:00.645Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-14T02:29:42.611Z",
+    "at": "2026-12-14T03:30:45.518Z",
     "command": "npm run verify:lesson",
-    "passed": 3382,
+    "passed": 3420,
     "failed": 0,
     "authoredLessons": 136,
     "authoredCatalogue": 136,
@@ -7903,7 +7903,7 @@
       "conceptId": "sequences",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -8114,7 +8114,7 @@
       "conceptId": "simultaneous",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -8184,7 +8184,7 @@
       "conceptId": "standard-form",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -8607,7 +8607,7 @@
       "conceptId": "trig-identity",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,

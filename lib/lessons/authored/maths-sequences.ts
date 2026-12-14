@@ -67,31 +67,31 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A theatre has 20 seats in the first row, 23 in the second, 26 in the third and 29 in the fourth. You could add three seats row by row until you reach row 30, but that is twenty-six additions. The position-to-term rule is faster: the number of seats is 3n + 17, so row 30 has 3 × 30 + 17 = 107 seats. The pattern is not a list to continue by memory; it is a rule that turns a position into a term.",
+      "A theatre has 20 seats in row one. Row two has 23 and row three has 26. Row four has 29. You could add three seats row by row until row 30. That is twenty-six additions. A rule is faster: seats = 3n + 17. Row 30 has 3 × 30 + 17 = 107 seats. The pattern is not a list to remember. It is a rule that turns a position into a term.",
     why:
-      "Sequences are the first place algebra is used to describe a pattern rather than solve an equation. The term-to-term rule answers what happens next, and the position-to-term rule answers what happens at any position. Learners often stop at the first and then try to count their way to a distant term, which is both slow and easy to lose. This lesson separates the two rules, derives the nth term from the common difference, and uses the same position idea for geometric and quadratic patterns so that 'sequence' does not become a synonym for 'add the same number'. If 4n is unfamiliar, read it as 4 × n: the letter n stands for the position number, and the coefficient tells you how many copies of that position the rule uses.",
+      "Sequences are the first place algebra describes a pattern. It does not solve an equation here. A term-to-term rule says what comes next. A position-to-term rule says what happens at any position. Learners often stop at the first rule. Then they count to a distant term, which is slow and easy to lose. This lesson separates the two rules. It builds the nth term from the common difference. It uses the same position idea for geometric and quadratic patterns. So sequence does not mean add the same number. If 4n is unfamiliar, read it as 4 × n. The letter n stands for the position number.",
   },
 
   explanation: [
     {
       heading: "A sequence is ordered, and a rule explains the order",
       paragraphs: [
-        "A sequence is a list of numbers in a definite order, and each number is called a term. The order matters: 2, 5, 8 is not the same sequence as 8, 5, 2. A term-to-term rule describes how to get from one term to the next. In 4, 7, 10, 13 the rule is add 3, so the next terms are 16 and 19. In 3, 6, 12, 24 the rule is multiply by 2, so the next terms are 48 and 96. The first is an arithmetic sequence because the difference is constant; the second is geometric because the ratio is constant.",
-        "Writing the rule in words is not a preliminary to the mathematics; it is the mathematics. A rule that says add 3 predicts every later term, while a list of four terms predicts nothing beyond itself. The difference between consecutive terms is found by subtracting, and the ratio is found by dividing one term by the previous one. Arithmetic sequences have a common difference; geometric sequences have a common ratio. A sequence can be neither: the square numbers 1, 4, 9, 16 have differences 3, 5, 7, which change, so their rule is not a single addition.",
+        "A sequence is a list of numbers in a fixed order. Each number is a term. The order matters: 2, 5, 8 is a different sequence from 8, 5, 2. A term-to-term rule says how to get from one term to the next. In 4, 7, 10, 13 the rule is add 3. The next terms are 16 and 19. In 3, 6, 12, 24 the rule is multiply by 2. The next terms are 48 and 96. The first is arithmetic, because the difference is constant. The second is geometric, because the ratio is constant.",
+        "Writing the rule in words is the mathematics, not a warm-up. A rule that says add 3 predicts every later term. A list of four terms predicts nothing beyond itself. Subtract to find the difference between terms. Divide one term by the previous one to find the ratio. Arithmetic sequences have a common difference. Geometric sequences have a common ratio. Some sequences are neither. The square numbers 1, 4, 9, 16 have differences 3, 5, 7. Those differences change, so no single addition fits.",
       ],
     },
     {
       heading: "The nth term turns a position into a term",
       paragraphs: [
-        "The position of a term is its term number: the first term is at position 1, the second at position 2, and the general position is n. A position-to-term rule, or nth term, is an expression that gives the term directly from n. For the arithmetic sequence 5, 9, 13, 17 the common difference is 4, so the rule begins 4n. At n = 1, 4n gives 4, but the first term is 5, so the rule needs one more: 4n + 1. Checking n = 2 gives 9 and n = 4 gives 17, so the adjustment works for every term.",
-        "The coefficient of n is the common difference because each step from one position to the next adds one more copy of that difference. The constant at the end is the adjustment that makes the first term correct. This gives a reliable method: find the difference, write that number before n, compare the first term with the value the coefficient alone gives, and add or subtract the difference. The method is not a trick to memorise; it follows from the sequence being a straight-line relationship between position and term.",
+        "The position of a term is its term number. The first term is at position 1 and the second at position 2. The general position is n. A position-to-term rule, or nth term, gives the term from n. For 5, 9, 13, 17 the difference is 4, so the rule starts 4n. At n = 1, 4n gives 4, but the first term is 5. So the rule needs one more: 4n + 1. Checking n = 2 gives 9 and n = 4 gives 17. The adjustment works for every term.",
+        "The coefficient of n is the common difference. Each step from one position to the next adds one more copy of that difference. The constant at the end makes the first term correct. That gives a reliable method. Find the difference and write it before n. Compare the first term with the value at n = 1. Then add or subtract the gap. The method is not a trick. It follows because the sequence is a straight-line link between position and term.",
       ],
     },
     {
       heading: "Not every sequence is arithmetic",
       paragraphs: [
-        "Geometric sequences multiply by a fixed ratio instead of adding a fixed difference. The sequence 3, 6, 12, 24 has ratio 2, so its nth term is 3 × 2ⁿ⁻¹: the first term is 3, and each later position doubles one more time. The exponent is n − 1 because the first term has not been doubled yet. A geometric sequence can grow quickly, and its graph curves upward rather than forming a straight line.",
-        "Quadratic sequences have a constant second difference. For 1, 4, 9, 16, the first differences are 3, 5, 7 and the second differences are 2, 2, so the rule contains an n² term rather than a single n term. A learner who tries to fit 4n + something to a quadratic sequence will find that no constant works. The first step is always to inspect the differences: a constant first difference means arithmetic, a constant second difference means quadratic, and a constant ratio means geometric.",
+        "Geometric sequences multiply by a fixed ratio. The sequence 3, 6, 12, 24 has ratio 2. Its nth term is 3 × 2ⁿ⁻¹. The first term is 3 and each later position doubles one more time. The exponent is n − 1 because the first term is not doubled yet. A geometric sequence can grow fast. Its graph curves upward rather than forming a straight line.",
+        "Quadratic sequences have a constant second difference. For 1, 4, 9, 16 the first differences are 3, 5, 7. The second differences are 2, 2, so the rule holds an n² term. A learner who fits 4n + something to a quadratic will find no constant works. Inspect the differences first. A constant first difference means arithmetic. A constant second difference means quadratic. A constant ratio means geometric.",
       ],
     },
   ],
@@ -101,28 +101,28 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The term-to-term rule describes the step; the position-to-term rule describes the term at any position. The second is what makes a distant term reachable without listing every term before it.",
+        "The term-to-term rule describes the step. The position-to-term rule describes the term at any position. The second rule reaches a distant term without listing every term before it.",
       notation: "4, 7, 10, 13, ...   ·   term-to-term: add 3   ·   position-to-term: 3n + 1   ·   n = 10 → 31",
       caption:
-        "The common difference is 3, so the rule starts with 3n. At n = 1, 3n is 3 but the first term is 4, so the rule is 3n + 1. The tenth term is 31 without listing ten terms.",
+        "The common difference is 3, so the rule starts with 3n. At n = 1, 3n is 3 but the first term is 4. So the rule is 3n + 1. The tenth term is 31, without listing ten terms.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A table makes the position and the term separate quantities. Substituting the position into the rule must reproduce the term in the same column.",
+        "A table keeps the position and the term as separate quantities. Substituting the position into the rule must give the term in the same column.",
       notation: "n: 1, 2, 3, 4   ·   term: 5, 9, 13, 17   ·   rule: 4n + 1   ·   4(1) + 1 = 5, 4(4) + 1 = 17",
       caption:
-        "The table is the check on the rule. Every pair must satisfy the same expression, so a rule that fits the first term but fails the fourth has not been found; it has only been guessed.",
+        "The table checks the rule. Every pair must satisfy the same expression. A rule that fits the first term but fails the fourth has only been guessed.",
     },
     {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Plotting the terms against their positions shows whether the sequence is linear. An arithmetic sequence gives equally spaced points on a straight line; a geometric sequence curves upward.",
+        "Plotting the terms against their positions shows whether the sequence is linear. An arithmetic sequence gives equally spaced points on a straight line. A geometric sequence curves upward.",
       notation: "positions 1, 2, 3, 4 → terms 3, 6, 12, 24   ·   ratio 2   ·   nth term 3 × 2ⁿ⁻¹",
       caption:
-        "The points for 3, 6, 12, 24 do not rise by equal steps; they double. The ratio is constant even though the difference is not, which is why the sequence is geometric rather than arithmetic.",
+        "The points for 3, 6, 12, 24 do not rise by equal steps. They double. The ratio is constant even though the difference is not, so the sequence is geometric.",
     },
   ],
 
@@ -133,21 +133,21 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       steps: [
         {
           move:
-            "Subtract consecutive terms: 9 − 5 = 4, 13 − 9 = 4 and 17 − 13 = 4, so the common difference is 4.",
+            "Subtract consecutive terms: 9 − 5 = 4, 13 − 9 = 4 and 17 − 13 = 4. The common difference is 4.",
           why:
-            "The common difference is the amount added at each position. It is also the coefficient of n, because moving one position along adds one more copy of that difference.",
+            "The common difference is the amount added at each position. It is also the coefficient of n. One more position adds one more copy of the difference.",
         },
         {
           move:
-            "Write 4n and test the first position: at n = 1, 4n = 4, but the first term is 5, so the rule needs an adjustment of +1.",
+            "Write 4n and test the first position. At n = 1, 4n = 4, but the first term is 5. So the rule needs +1.",
           why:
-            "The coefficient alone gives the right step but the wrong starting value. The constant is found by comparing the first term with the value at n = 1, not by guessing.",
+            "The coefficient gives the right step and the wrong starting value. Compare the first term with the value at n = 1 to find the constant.",
         },
         {
           move:
-            "The rule is 4n + 1. Check n = 4: 4 × 4 + 1 = 17, so the fourth term is 17, matching the sequence.",
+            "The rule is 4n + 1. Check n = 4: 4 × 4 + 1 = 17, which matches the fourth term.",
           why:
-            "A rule is only correct if it reproduces every given term. Checking the fourth term catches an adjustment that happened to fit only the first one.",
+            "A rule is correct only if it reproduces every given term. Checking the fourth term catches an adjustment that fits only the first one.",
         },
       ],
       answer: "4n + 1",
@@ -158,21 +158,21 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       steps: [
         {
           move:
-            "Divide each term by the one before it: 6 ÷ 3 = 2, 12 ÷ 6 = 2 and 24 ÷ 12 = 2, so the common ratio is 2.",
+            "Divide each term by the one before it: 6 ÷ 3 = 2, 12 ÷ 6 = 2 and 24 ÷ 12 = 2. The common ratio is 2.",
           why:
-            "A geometric sequence has a constant ratio, not a constant difference. Dividing is the test that distinguishes it from an arithmetic sequence whose differences happen to grow.",
+            "A geometric sequence has a constant ratio, not a constant difference. Dividing is the test that tells the two apart.",
         },
         {
           move:
-            "Multiply the last term by 2 twice: 24 × 2 = 48 and 48 × 2 = 96, so the next two terms are 48 and 96.",
+            "Multiply the last term by 2 twice: 24 × 2 = 48 and 48 × 2 = 96. The next two terms are 48 and 96.",
           why:
-            "The term-to-term rule applies the same multiplier at every step. Applying it twice gives the next two terms without needing the nth term first.",
+            "The term-to-term rule applies the same multiplier at every step. Two applications give the next two terms without the nth term.",
         },
         {
           move:
-            "The first term is 3 and each later position doubles one more time, so the nth term is 3 × 2ⁿ⁻¹. Check n = 4: 3 × 2³ = 24, the fourth term.",
+            "The first term is 3 and each later position doubles one more time. So the nth term is 3 × 2ⁿ⁻¹. Check n = 4: 3 × 2³ = 24.",
           why:
-            "The exponent is n − 1 because the first term has not yet been doubled. Substituting the fourth position and recovering 24 checks both the first term and the number of doublings.",
+            "The exponent is n − 1 because the first term is not doubled yet. Recovering 24 checks the first term and the number of doublings.",
         },
       ],
       answer: "48 and 96; nth term 3 × 2ⁿ⁻¹",
@@ -183,21 +183,21 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       steps: [
         {
           move:
-            "Find the common difference from the terms on either side of the gap: 7 − 2 = 5, and 22 is two steps after 12, so 22 − 12 = 10 and each step is 5.",
+            "Find the common difference from the terms beside the gap. 7 − 2 = 5. Then 22 is two steps after 12, so each step is 5.",
           why:
-            "The gap does not prevent the difference being found. The known terms are enough to establish the step, and the missing term must fit the same rule.",
+            "The gap does not stop the difference being found. The known terms fix the step. The missing term must follow the same rule.",
         },
         {
           move:
-            "Add 5 to 12 to get 17, and check 17 + 5 = 22. The missing term is 17.",
+            "Add 5 to 12 to get 17. Check 17 + 5 = 22. The missing term is 17.",
           why:
-            "The missing term is one step after 12, so the common difference gives it directly. The following term confirms that the same difference continues.",
+            "The missing term is one step after 12, so the difference gives it. The next term confirms that the same difference continues.",
         },
         {
           move:
-            "The difference is 5, so start with 5n. At n = 1, 5n = 5 but the first term is 2, so subtract 3: the rule is 5n − 3. Check n = 4: 5 × 4 − 3 = 17.",
+            "The difference is 5, so start with 5n. At n = 1, 5n = 5 but the first term is 2, so subtract 3. The rule is 5n − 3. Check n = 4: 5 × 4 − 3 = 17.",
           why:
-            "The coefficient is the difference and the constant adjusts the first term. Checking the missing position reproduces 17, so the rule and the gap agree.",
+            "The coefficient is the difference and the constant adjusts the first term. Checking position four gives 17, so rule and gap agree.",
         },
       ],
       answer: "17; nth term 5n − 3",
@@ -207,11 +207,11 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "The nth term is just the common difference multiplied by n.",
+      belief: "The nth term is the common difference multiplied by n.",
       whyItFails:
-        "The coefficient gives the right step but not necessarily the right starting value. For 5, 9, 13, 17 the difference is 4, but 4n gives 4, 8, 12, 16, which is the sequence shifted down by one. The first term is 5, so the rule needs +1. Without the adjustment, every term is wrong even though the gaps are right.",
+        "The coefficient gives the right step and maybe the wrong starting value. For 5, 9, 13, 17 the difference is 4. But 4n gives 4, 8, 12, 16, which is the sequence shifted down by one. The first term is 5, so the rule needs +1. Without that adjustment every term is wrong, even though the gaps are right.",
       correction:
-        "Find the difference, write it before n, then compare the first term with the value at n = 1 and adjust by the difference. Check the rule at a later term as well.",
+        "Find the difference and write it before n. Compare the first term with the value at n = 1. Adjust by the gap, then check a later term.",
       contrast: {
         wrong: "5, 9, 13, 17 has nth term 4n",
         right: "5, 9, 13, 17 has nth term 4n + 1, because 4(1) + 1 = 5",
@@ -221,9 +221,9 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       id: "m2",
       belief: "A sequence that grows quickly is arithmetic if the differences look like a pattern.",
       whyItFails:
-        "Arithmetic sequences have a constant first difference. The sequence 3, 6, 12, 24 has differences 3, 6 and 12, which are not constant; its ratio is 2 every time. It is geometric, not arithmetic. Calling it arithmetic because the terms increase would predict 36 next, while the actual rule gives 48.",
+        "Arithmetic sequences have a constant first difference. The sequence 3, 6, 12, 24 has differences 3, 6 and 12. Those are not constant. Its ratio is 2 every time, so it is geometric. Adding to fit the gaps would predict 36 next. The rule gives 48.",
       correction:
-        "Test the differences and the ratios. A constant difference means arithmetic; a constant ratio means geometric. If neither is constant, the sequence is a different kind, such as quadratic.",
+        "Test the differences and the ratios. A constant difference means arithmetic. A constant ratio means geometric. If neither is constant, look for a quadratic or another kind.",
       contrast: {
         wrong: "3, 6, 12, 24 adds increasing amounts, so it is arithmetic",
         right: "3, 6, 12, 24 multiplies by 2 each time, so it is geometric",
@@ -231,11 +231,11 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "The 10th term is found by substituting the term's value into the rule instead of its position.",
+      belief: "The 10th term comes from substituting the term's value into the rule, not its position.",
       whyItFails:
-        "The input to an nth-term rule is the position, not the term. For 4n + 1, the 10th term is 4 × 10 + 1 = 41. Substituting 41 into the rule gives 165, which is the term at position 41, not the 10th term. The confusion reverses the direction of the rule.",
+        "The input to an nth-term rule is the position, not the term. For 4n + 1, the 10th term is 4 × 10 + 1 = 41. Substituting 41 gives 165, which is the term at position 41. The confusion reverses the direction of the rule.",
       correction:
-        "Decide whether the number you have is a position or a term. To find a term, substitute its position for n. To find which position a term occupies, solve the rule equal to that term.",
+        "Decide whether the number you have is a position or a term. To find a term, substitute its position for n. To find a position, solve the rule equal to that term.",
       contrast: {
         wrong: "the 10th term of 4n + 1 is 4(41) + 1 = 165",
         right: "the 10th term is 4(10) + 1 = 41",
@@ -248,13 +248,13 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       id: "p1",
       prompt: "Find the nth term of 6, 10, 14, 18. Use it to find the 20th term.",
       hint:
-        "The common difference is 4, so start with 4n. Compare 4n at n = 1 with the first term, then adjust.",
+        "The common difference is 4, so start with 4n. Compare 4n at n = 1 with the first term. Then adjust.",
       answer: "4n + 2; the 20th term is 4 × 20 + 2 = 82",
       feedback: {
         correct:
-          "The difference gave the coefficient, the first term gave the adjustment, and substituting n = 20 gave the distant term without listing it.",
+          "The difference gave the coefficient. The first term gave the adjustment. Substituting n = 20 gave the distant term without listing it.",
         incorrect:
-          "The difference is 4, but 4n gives 4 at n = 1, so the rule is 4n + 2. The 20th term is 82, not 80; the adjustment applies at every position.",
+          "The difference is 4, but 4n gives 4 at n = 1. So the rule is 4n + 2. The 20th term is 82, not 80. The adjustment applies at every position.",
       },
     },
     {
@@ -265,9 +265,9 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       answer: "162 and 486, because the common ratio is 3",
       feedback: {
         correct:
-          "You tested the ratio rather than the difference, so you recognised a geometric sequence and applied the multiplier twice.",
+          "You tested the ratio, not the difference. That recognised a geometric sequence, and you applied the multiplier twice.",
         incorrect:
-          "The terms multiply by 3 each time: 6 ÷ 2 = 3, 18 ÷ 6 = 3 and 54 ÷ 18 = 3. The next terms are 162 and 486, not 58 and 62.",
+          "The terms multiply by 3 each time. 6 ÷ 2 = 3, 18 ÷ 6 = 3 and 54 ÷ 18 = 3. The next terms are 162 and 486, not 58 and 62.",
       },
     },
     {
@@ -275,14 +275,14 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       prompt:
         "Find the nth term of 10, 16, 22, 28. Use it to find the 50th term.",
       hint:
-        "The common difference is 6, so start with 6n. Compare 6n at n = 1 with the first term, then adjust.",
+        "The common difference is 6, so start with 6n. Compare 6n at n = 1 with the first term. Then adjust.",
       answer:
         "6n + 4; the 50th term is 6 × 50 + 4 = 304",
       feedback: {
         correct:
-          "The difference gave the coefficient, the first term gave the adjustment, and substituting n = 50 reached the distant term directly.",
+          "The difference gave the coefficient. The first term gave the adjustment. Substituting n = 50 reached the distant term directly.",
         incorrect:
-          "The difference is 6 and 6n gives 6 at n = 1, so the rule is 6n + 4. The 50th term is 304, not 300; the adjustment applies at every position.",
+          "The difference is 6 and 6n gives 6 at n = 1. So the rule is 6n + 4. The 50th term is 304, not 300.",
       },
     },
   ],

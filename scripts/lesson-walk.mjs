@@ -102,6 +102,10 @@ const FIGURED = [
   ["averages", "distribution"],
   ["data-charts", "distribution"],
   ["inequalities", "axes"],
+  ["sequences", "axes"],
+  ["standard-form", "flow"],
+  ["simultaneous", "axes"],
+  ["trig-identity", "axes"],
   ["factors-primes", "rectangle"],
   ["fraction-ops", "number-line"],
   ["percentages", "number-line"],
@@ -180,7 +184,7 @@ const FLOW_FIGURED = [
  *  a failure rather than a different picture that happens to paint. */
 const MORE_FIGURED = [
   ["order-ops", "flow"], ["standard-form", "flow"], ["inequalities", "axes"],
-  ["trig-identity", "axes"], ["circle-theorems", "circle"],
+  ["circle-theorems", "circle"],
   ["volume", "axes"], ["transformations", "axes"], ["vectors", "axes"],
   ["binomial", "rectangle"],
   ["trig-rule", "axes"], ["mixture-problems", "flow"], ["calculus-int", "axes"],
