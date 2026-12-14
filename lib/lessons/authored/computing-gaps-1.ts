@@ -57,30 +57,30 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A spam filter labels one hundred emails. Ninety are sorted correctly, but a hospital appointment reminder lands in spam and a fake invoice reaches the inbox. The overall score looks excellent; the two mistakes are the ones a person notices. The question is not whether the filter is “intelligent”, but what examples it learned from and which mistake its threshold makes more likely.",
+      "A spam filter labels one hundred emails. Ninety get the right label. Then a hospital reminder lands in spam. A fake invoice reaches the inbox. The overall score looks excellent. The two mistakes are the ones a person notices. The question is not whether the filter is intelligent. It is what examples the filter learned from. It is also which mistake its threshold makes more likely.",
     why:
-      "Machine learning is introduced as a mysterious box far too often. The useful idea is modest: instead of writing every rule by hand, give a program many examples of inputs and correct outputs, and let it adjust a rule so those examples are reproduced. That changes the engineering problem. The difficulty moves from imagining every case to collecting representative examples, measuring errors and deciding which error matters more.",
+      "Machine learning is often described as a mysterious box. The useful idea is modest. A person writes every rule by hand. Or a program fits a rule to many labelled examples. That changes the engineering problem. The hard part moves from imagining every case to collecting good examples and measuring errors. It also moves to the question of which error matters more.",
   },
   explanation: [
     {
       heading: "Rules and examples are two different programs",
       paragraphs: [
-        "A classical program is written by a person who states the rule. A spam filter might say that a message is spam when it contains more than two links and the phrase “claim your prize”. The programmer can read that rule, test it on a message and change it. A learned filter is given messages already labelled spam or not spam; it adjusts numerical weights until its own labels match the examples well enough. Nobody writes the final boundary by hand, though somebody chose the features, the examples and the threshold.",
-        "Both approaches can produce the same output, so the output alone does not tell you which is running. The evidence is in how the system changes. A rule-based filter changes when a developer edits a condition. A learned filter changes when its training data or weights change, and it can produce a boundary no person wrote down. That is why questions about responsibility do not disappear when the model is learned; they move to the people who chose the data and the objective.",
+        "A classical program is written by a person who states the rule. A spam filter might mark a message with two links and a prize claim. The programmer can read that rule, test it, and change it. A learned filter is given messages already labelled spam or not spam. It adjusts numerical weights until its labels match those examples. Nobody writes the final boundary by hand. Somebody still chose the features, the examples and the threshold.",
+        "Both approaches can produce the same label. The label alone does not tell you which one is running. The evidence is how the system changes. A rule-based filter changes when a developer edits a condition. A learned filter changes when its data or weights change. It can produce a boundary no person wrote down. Responsibility does not vanish with a learned model. It moves to the people who chose the data and the objective.",
       ],
     },
     {
       heading: "Training is practice; testing is the exam",
       paragraphs: [
-        "A model is fitted on a training set and then evaluated on examples it did not see. If it scores highly on the training set but poorly on the held-out set, it has memorised particular examples rather than learned a pattern that generalises. This is overfitting. A model that is too simple can instead underfit: it misses the pattern in both sets. The train/test split is therefore not administration; it is the experiment that asks whether the rule survives new cases.",
-        "Features are the measurements the model is allowed to use, such as the number of links, the sender's domain or the time of day. Labels are the correct answers supplied during training. A feature that is present when the label is assigned but absent when the model is used — the colour of a form, for example — creates leakage: the model learns a shortcut that cannot exist in production. Good evaluation asks whether the test data was collected in the same way as the data the model will meet.",
+        "A model is fitted on a training set. It is then evaluated on examples it did not see. A high training score and a low test score means it memorised examples. That is overfitting. A model that is too simple can underfit instead. It misses the pattern in both sets. The train and test split is not administration. It is the experiment that asks whether the rule survives new cases.",
+        "Features are the measurements the model may use. Examples are the number of links, the sender's domain, or the time of day. Labels are the correct answers supplied during training. A feature present when the label is made can cause leakage. The colour of a form is one example. It exists only at labelling time. Good evaluation asks whether test data was collected the same way as production data.",
       ],
     },
     {
       heading: "A model inherits the priorities in its data",
       paragraphs: [
-        "If the training examples under-represent one group, the model has less evidence about that group and its errors can be concentrated there. If the labels were produced by a biased process, the model learns that bias and can reproduce it at scale. The problem is not that the algorithm is malicious; it is that “fit the examples” has no built-in instruction to be fair. Fairness has to be named as a requirement, measured separately and traded off explicitly against other errors.",
-        "The threshold is a decision, not a law of nature. Lowering a spam threshold catches more spam but also catches more genuine mail: more false positives. Raising it does the reverse. In medical screening, a false negative can delay treatment while a false positive causes an anxious follow-up test, so the two errors do not carry equal cost. A single accuracy percentage hides that difference; a confusion matrix and a stated cost make it visible.",
+        "A training set can under-represent one group. The model then has less evidence about that group. Its errors can concentrate there. A biased labelling process produces a biased model. The model can reproduce that bias at scale. The algorithm is not malicious. Fitting the examples has no built-in instruction to be fair. Fairness must be named, measured, and traded off against other errors.",
+        "The threshold is a decision, not a law of nature. Lowering a spam threshold catches more spam. It also catches more genuine mail, which adds false positives. Raising it does the reverse. In screening, a false negative can delay treatment. A false positive causes an anxious follow-up test. The two errors do not carry equal cost. One accuracy percentage hides that difference. A confusion matrix and a stated cost make it visible.",
       ],
     },
   ],
@@ -89,31 +89,31 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "A rule-based classifier is readable line by line. This program does not learn; every decision is an explicit condition a person can inspect and change.",
+        "A rule-based classifier is readable line by line. This program does not learn. Every decision is an explicit condition a person can inspect and change.",
       notation:
         "def classify(links, subject):\n    if links > 2 and \"prize\" in subject.lower():\n        return \"spam\"\n    return \"ham\"\n\nfor email in emails:\n    print(email[\"id\"], classify(email[\"links\"], email[\"subject\"]))",
       caption:
-        "The function is the complete rule. If a genuine newsletter is misclassified, a developer edits the condition rather than retraining a model.",
+        "The function is the complete rule. If a genuine newsletter is misclassified, a developer edits the condition. No training data is involved, and no weights are stored. The rule changes only when a person changes it.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "A learned model is followed through one example. The score is a weighted sum, and the threshold turns that number into a label. The trace records the value at each step so a prediction can be checked rather than guessed.",
+        "A learned model is followed through one example. The score is a weighted sum. The threshold turns that number into a label. The trace records each step, so a prediction can be checked rather than guessed.",
       notation:
         "links = 3        -> weight 0.4 × 3 = 1.2\nprize = True     -> weight 0.5 × 1 = 0.5\nknown_sender = 0 -> weight -0.3 × 0 = 0.0\nscore = 1.7; threshold = 1.0; label = spam",
       caption:
-        "The score is not a probability unless the model has been calibrated. It is a number compared with a chosen threshold, and moving the threshold changes which mistakes the system makes.",
+        "The score is not a probability unless the model has been calibrated. It is a number compared with a chosen threshold. Moving the threshold changes which mistakes the system makes. That choice belongs to a person.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "A learned model is evaluated through its weighted score and threshold, not through a hand-written condition. The weights below are treated as values fitted on training data; the test set is independent of those weights.",
+        "The model is evaluated through its weighted score and threshold. The weights below are fitted values from training data. The test cases are independent of those weights, so they measure new examples.",
       notation:
         "def learned_score(links, prize, known_sender):\n    return 0.4 * links + 0.5 * prize - 0.3 * known_sender\n\ndef label(score, threshold=1.0):\n    return \"spam\" if score >= threshold else \"ham\"\n\nassert label(learned_score(0, False, False)) == \"ham\"\nassert label(learned_score(4, True, False)) == \"spam\"\nassert label(learned_score(1, True, True)) == \"ham\"\nassert label(learned_score(3, False, False)) == \"spam\"\n# The last case is the hard one: three links score above the threshold even without the prize word.",
       caption:
-        "The labels come from a weighted score compared with a threshold. A test that reuses the training examples measures memory; these held-out cases show where the fitted boundary succeeds and where a link-heavy genuine message is still misclassified.",
+        "The labels come from a weighted score compared with a threshold. A test that reuses the training examples measures memory. These held-out cases show where the boundary works. One link-heavy genuine message still fails.",
     },
   ],
   workedExamples: [
@@ -123,19 +123,19 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
         "A school writes a rule: a message is urgent when it contains “today” and comes from a teacher. Classify “Music rehearsal today” from a teacher and “Trip forms today” from the office.",
       steps: [
         {
-          move: "Check the sender condition first: the music message comes from a teacher, while the office message does not.",
+          move: "Check the sender condition first. The music message comes from a teacher. The office message does not.",
           why:
-            "The rule uses “and”, so both conditions must be true. Checking one condition at a time keeps the failure visible instead of collapsing the rule into a guess.",
+            "The rule uses and, so both conditions must hold. Checking one at a time keeps a failure visible. Collapsing the rule into a guess hides it.",
         },
         {
-          move: "Check the word condition for the music message: it contains “today”, so both parts are true and the label is urgent.",
+          move: "Check the word condition for the music message. It contains today, so both parts are true. The label is urgent.",
           why:
-            "The message satisfies the complete conjunction. A rule-based label is justified by the conditions, not by whether the message feels urgent to a reader.",
+            "The message satisfies the complete conjunction. The conditions justify the label. A reader's feeling that the message matters does not.",
         },
         {
-          move: "The office message contains “today” but fails the sender condition, so it is not urgent under this rule.",
+          move: "The office message contains today but fails the sender condition. Under this rule it is not urgent.",
           why:
-            "One false part is enough to make an “and” false. The example also shows a limitation: a genuinely urgent office message is missed because the rule only trusts teachers.",
+            "One false part makes an and false. The example also shows a limit. A genuinely urgent office message is missed.",
         },
       ],
       answer: "The music message is urgent; the office message is not urgent under this rule.",
@@ -146,19 +146,19 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
         "Four labelled examples have scores 0.2, 0.4, 0.6 and 0.8, with labels ham, ham, spam, spam. Choose a threshold between the two groups and classify a new message scoring 0.55.",
       steps: [
         {
-          move: "Put the examples in score order: 0.2 ham, 0.4 ham, 0.6 spam, 0.8 spam.",
+          move: "Put the examples in score order. 0.2 is ham, 0.4 is ham, 0.6 is spam, 0.8 is spam.",
           why:
-            "A threshold can separate the classes only if the ordering agrees with the labels. Sorting makes any overlap visible before a number is chosen.",
+            "A threshold can separate the classes only if the order agrees with the labels. Sorting shows any overlap before a number is chosen.",
         },
         {
-          move: "Place the threshold at 0.5, halfway between the highest ham and the lowest spam.",
+          move: "Place the threshold at 0.5. It sits halfway between the highest ham and the lowest spam.",
           why:
-            "Any value between 0.4 and 0.6 would separate these four examples; 0.5 is a simple choice, not a discovered truth. The midpoint is a decision about this sample.",
+            "Any value between 0.4 and 0.6 would separate these four examples. The midpoint is a decision about this sample, not a discovered truth.",
         },
         {
-          move: "The new score 0.55 is above 0.5, so the model predicts spam.",
+          move: "The new score is 0.55. It is above 0.5, so the model predicts spam.",
           why:
-            "The threshold converts a continuous score into a discrete label. A score close to the boundary is exactly where a small change in weights can flip the answer.",
+            "The threshold turns a continuous score into a label. A score near the boundary is where a small weight change flips the answer.",
         },
       ],
       answer: "A threshold of 0.5 classifies the new score 0.55 as spam.",
@@ -169,9 +169,9 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
       id: "m1",
       belief: "A machine-learning model understands the task in the way a person does.",
       whyItFails:
-        "The model has learned statistical associations between the features it was given and the labels it was trained on. It has no model of the meaning of a word, the purpose of an email or the consequence of a mistake. It can reproduce a pattern while being fooled by a small change that a person would immediately notice.",
+        "The model has learned statistical links between features and labels. It has no model of meaning, purpose or consequence. It can reproduce a pattern and still be fooled by a small change. A person would notice that change at once.",
       correction:
-        "Describe what the system actually does: it computes a score from features and compares it with a threshold or decision rule. Then ask separately whether that score is a good proxy for the outcome we care about.",
+        "Describe what the system does. It computes a score from features and compares it with a threshold. Then ask whether that score is a good proxy for the outcome we care about.",
       contrast: {
         wrong: "The filter knows that this invoice is fake.",
         right: "The filter has learned that invoices with these features were labelled fake in its training data.",
@@ -181,9 +181,9 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
       id: "m2",
       belief: "Collecting more data always makes a model better.",
       whyItFails:
-        "More of the same biased or unrepresentative data makes the model more confident about the same narrow pattern. If the new examples all come from one school, one region or one labelling process, they add volume without adding the cases the model is failing. Data quality and coverage matter before quantity.",
+        "More of the same biased data adds volume, not coverage. The model becomes more confident about the same narrow pattern. If every new example comes from one school, the failing cases stay unseen. Data quality and coverage matter before quantity.",
       correction:
-        "Ask what the new data adds: which groups, edge cases or error types it represents. Measure performance on a held-out set that includes those cases rather than assuming a larger row count is progress.",
+        "Ask what the new data adds. Which groups, edge cases or error types does it represent? Measure the held-out error on those cases. A larger row count is not progress by itself.",
       contrast: {
         wrong: "We doubled the training set, so the model must be twice as reliable.",
         right: "We added examples from the groups the model was failing, so the held-out error for those groups can now be measured.",
@@ -196,14 +196,14 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
       prompt:
         "A photo app labels every picture of a dog as “pet”. Is that a rule-based program or a learned model? What evidence would you ask for?",
       hint:
-        "Look for where the decision boundary lives. Is it a written condition, or a set of weights fitted to labelled photos?",
+        "Look for where the decision boundary lives. Is it a written condition? Or is it weights fitted to labelled photos?",
       answer:
         "The label alone does not decide. Ask whether a developer wrote breed or shape conditions, or whether the app was trained on labelled photos and stores weights. The presence of training data and a held-out evaluation points to a learned model.",
       feedback: {
         correct:
-          "You separated the output from the mechanism and asked for the evidence that would distinguish them.",
+          "You separated the output from the mechanism. You asked for the evidence that would tell them apart.",
         incorrect:
-          "A correct-looking label can come from either approach. The distinguishing evidence is how the rule was produced: written by a person or fitted to examples.",
+          "A correct-looking label can come from either approach. The evidence is how the rule was made. Was it written by a person or fitted to examples?",
       },
     },
     {
@@ -211,14 +211,14 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
       prompt:
         "A model scores 99% on its training set and 62% on new emails. What is the most likely problem, and what would you change first?",
       hint:
-        "Compare the two numbers. A large gap between memorised examples and unseen examples has a name.",
+        "Compare the two numbers. A large gap between memorised examples and new examples has a name.",
       answer:
         "The model is overfitting. Check for leakage, reduce model complexity, add regularization, and evaluate on a properly held-out set that matches the messages it will meet.",
       feedback: {
         correct:
-          "You named the gap as overfitting and proposed an evaluation and complexity fix rather than simply adding more rows.",
+          "You named the gap as overfitting. You proposed an evaluation and complexity fix, not just more rows.",
         incorrect:
-          "The 99% is not the achievement; the 62% is the result that matters. The gap points to memorisation or leakage, so inspect the split before celebrating the training score.",
+          "The 99% is not the achievement. The 62% is the result that matters. The gap points to memorisation or leakage, so inspect the split first.",
       },
     },
     {
@@ -226,14 +226,14 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
       prompt:
         "A screening model misses 8 cancers in 1,000 patients and flags 40 healthy patients for further tests. Which error is a false negative, and why might the threshold be lowered?",
       hint:
-        "A false negative is the case the model labelled healthy when the patient was not. Lowering the threshold makes it easier to flag someone.",
+        "A false negative is a missed true case. Lowering the threshold makes flagging easier.",
       answer:
         "The 8 missed cancers are false negatives. Lowering the threshold flags more patients, which can catch more cancers but also increases false positives and follow-up tests; the trade-off depends on the harm and capacity of each error.",
       feedback: {
         correct:
-          "You identified the dangerous error and explained the cost on the other side of the trade-off.",
+          "You named the dangerous error. You also explained the cost on the other side of the trade-off.",
         incorrect:
-          "A false negative is a missed true case, so the eight cancers are the false negatives. Lowering the threshold usually catches more of them while also flagging more healthy people.",
+          "Eight missed cancers are false negatives. Lowering the threshold usually catches more of them. It also flags more healthy people.",
       },
     },
   ],

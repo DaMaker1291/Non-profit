@@ -4007,166 +4007,166 @@
       "words": 11
     },
     "physics/energy-conservation/start": {
-      "hash": "b168ec53447314c5",
-      "bytes": 25349,
-      "seconds": 6.2,
+      "hash": "ceac43c27960d3e2",
+      "bytes": 32941,
+      "seconds": 7.8,
       "audio": "/audio/physics/energy-conservation/start.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 19
-    },
-    "physics/energy-conservation/why": {
-      "hash": "631ba1a6396812b8",
-      "bytes": 19257,
-      "seconds": 4.8,
-      "audio": "/audio/physics/energy-conservation/why.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 11
-    },
-    "physics/energy-conservation/idea-1": {
-      "hash": "fd41ba5c3fa3c2b1",
-      "bytes": 12236,
-      "seconds": 2.99,
-      "audio": "/audio/physics/energy-conservation/idea-1.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 10
-    },
-    "physics/energy-conservation/idea-2": {
-      "hash": "91aea29a6e3aa868",
-      "bytes": 23418,
-      "seconds": 5.7,
-      "audio": "/audio/physics/energy-conservation/idea-2.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 16
-    },
-    "physics/energy-conservation/idea-3": {
-      "hash": "ccd1e77b5e58ce0b",
-      "bytes": 47798,
-      "seconds": 11.4,
-      "audio": "/audio/physics/energy-conservation/idea-3.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 32
-    },
-    "physics/energy-conservation/idea-4": {
-      "hash": "88de2624daf2a038",
-      "bytes": 45379,
-      "seconds": 10.8,
-      "audio": "/audio/physics/energy-conservation/idea-4.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 28
-    },
-    "physics/energy-conservation/see-1": {
-      "hash": "967e25bd9aa4ee38",
-      "bytes": 80766,
-      "seconds": 19.2,
-      "audio": "/audio/physics/energy-conservation/see-1.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 39
-    },
-    "physics/energy-conservation/see-2": {
-      "hash": "d13869a61ac23859",
-      "bytes": 78337,
-      "seconds": 18.7,
-      "audio": "/audio/physics/energy-conservation/see-2.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 36
-    },
-    "physics/energy-conservation/see-3": {
-      "hash": "5d135f9342287a36",
-      "bytes": 66262,
-      "seconds": 15.4,
-      "audio": "/audio/physics/energy-conservation/see-3.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 40
-    },
-    "physics/energy-conservation/example-1-1": {
-      "hash": "e83fece0a10c4de7",
-      "bytes": 52190,
-      "seconds": 12.7,
-      "audio": "/audio/physics/energy-conservation/example-1-1.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
       "words": 24
     },
-    "physics/energy-conservation/example-1-2": {
-      "hash": "d26be17fe043205b",
-      "bytes": 31319,
-      "seconds": 7.6,
-      "audio": "/audio/physics/energy-conservation/example-1-2.m4a",
+    "physics/energy-conservation/why": {
+      "hash": "a26a7ae47681e7b3",
+      "bytes": 31070,
+      "seconds": 7.2,
+      "audio": "/audio/physics/energy-conservation/why.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 20
+    },
+    "physics/energy-conservation/idea-1": {
+      "hash": "e17d6d0012dca7c7",
+      "bytes": 23223,
+      "seconds": 5.4,
+      "audio": "/audio/physics/energy-conservation/idea-1.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
       "words": 17
     },
-    "physics/energy-conservation/example-1-3": {
-      "hash": "30097bfdb07723c1",
-      "bytes": 66928,
-      "seconds": 16.3,
-      "audio": "/audio/physics/energy-conservation/example-1-3.m4a",
+    "physics/energy-conservation/idea-2": {
+      "hash": "0b6f9d70a8edc85b",
+      "bytes": 33074,
+      "seconds": 8,
+      "audio": "/audio/physics/energy-conservation/idea-2.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
-      "words": 33
+      "words": 20
     },
-    "physics/energy-conservation/example-2-1": {
-      "hash": "43661eb94cca4e29",
-      "bytes": 51800,
-      "seconds": 12.6,
-      "audio": "/audio/physics/energy-conservation/example-2-1.m4a",
+    "physics/energy-conservation/idea-3": {
+      "hash": "23db5d90df5f65c9",
+      "bytes": 21889,
+      "seconds": 5,
+      "audio": "/audio/physics/energy-conservation/idea-3.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
-      "words": 24
+      "words": 13
     },
-    "physics/energy-conservation/example-2-2": {
-      "hash": "5497b8cec9147b42",
-      "bytes": 34532,
-      "seconds": 8.5,
-      "audio": "/audio/physics/energy-conservation/example-2-2.m4a",
-      "subject": "physics",
-      "conceptId": "energy-conservation",
-      "words": 18
-    },
-    "physics/energy-conservation/example-2-3": {
-      "hash": "0b0aac9ad2c2e6e5",
-      "bytes": 58167,
-      "seconds": 14.1,
-      "audio": "/audio/physics/energy-conservation/example-2-3.m4a",
+    "physics/energy-conservation/idea-4": {
+      "hash": "10c203f31662f2d4",
+      "bytes": 35240,
+      "seconds": 8.3,
+      "audio": "/audio/physics/energy-conservation/idea-4.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
       "words": 23
     },
-    "physics/energy-conservation/trap-belief": {
-      "hash": "3a1aff8466fd788a",
-      "bytes": 25680,
-      "seconds": 6.3,
-      "audio": "/audio/physics/energy-conservation/trap-belief.m4a",
+    "physics/energy-conservation/see-1": {
+      "hash": "40fbed268b3a1470",
+      "bytes": 47129,
+      "seconds": 11.2,
+      "audio": "/audio/physics/energy-conservation/see-1.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
-      "words": 15
+      "words": 19
     },
-    "physics/energy-conservation/trap-why": {
-      "hash": "2639a0c6e7f1bca1",
-      "bytes": 38521,
-      "seconds": 9.4,
-      "audio": "/audio/physics/energy-conservation/trap-why.m4a",
+    "physics/energy-conservation/see-2": {
+      "hash": "1aaa7a4d2e210d5e",
+      "bytes": 42069,
+      "seconds": 10.3,
+      "audio": "/audio/physics/energy-conservation/see-2.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 23
+    },
+    "physics/energy-conservation/see-3": {
+      "hash": "cf4bcf2b99ef35a2",
+      "bytes": 44565,
+      "seconds": 10.5,
+      "audio": "/audio/physics/energy-conservation/see-3.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 24
+    },
+    "physics/energy-conservation/example-1-1": {
+      "hash": "244c7fb9b3c1f0d3",
+      "bytes": 61125,
+      "seconds": 14.5,
+      "audio": "/audio/physics/energy-conservation/example-1-1.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 30
+    },
+    "physics/energy-conservation/example-1-2": {
+      "hash": "db0c17eaa575727f",
+      "bytes": 42170,
+      "seconds": 10,
+      "audio": "/audio/physics/energy-conservation/example-1-2.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 25
+    },
+    "physics/energy-conservation/example-1-3": {
+      "hash": "cfe1975cf6206c69",
+      "bytes": 64411,
+      "seconds": 15.7,
+      "audio": "/audio/physics/energy-conservation/example-1-3.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 32
+    },
+    "physics/energy-conservation/example-2-1": {
+      "hash": "cda56addfbdebaa3",
+      "bytes": 57816,
+      "seconds": 14,
+      "audio": "/audio/physics/energy-conservation/example-2-1.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 29
+    },
+    "physics/energy-conservation/example-2-2": {
+      "hash": "6a9e8cc8d77d2698",
+      "bytes": 50819,
+      "seconds": 12,
+      "audio": "/audio/physics/energy-conservation/example-2-2.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
       "words": 27
     },
+    "physics/energy-conservation/example-2-3": {
+      "hash": "7f7cf455f7871541",
+      "bytes": 55156,
+      "seconds": 13.4,
+      "audio": "/audio/physics/energy-conservation/example-2-3.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 27
+    },
+    "physics/energy-conservation/trap-belief": {
+      "hash": "90b35ad22c992c4c",
+      "bytes": 18298,
+      "seconds": 4.5,
+      "audio": "/audio/physics/energy-conservation/trap-belief.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 11
+    },
+    "physics/energy-conservation/trap-why": {
+      "hash": "db7b195a2425b9ba",
+      "bytes": 27578,
+      "seconds": 6.7,
+      "audio": "/audio/physics/energy-conservation/trap-why.m4a",
+      "subject": "physics",
+      "conceptId": "energy-conservation",
+      "words": 18
+    },
     "physics/energy-conservation/trap-fix": {
-      "hash": "a325379c37631d6e",
-      "bytes": 28165,
-      "seconds": 6.9,
+      "hash": "8691e8f576fa28d7",
+      "bytes": 26485,
+      "seconds": 6.4,
       "audio": "/audio/physics/energy-conservation/trap-fix.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
-      "words": 21
+      "words": 20
     },
     "physics/energy-conservation/recap-2": {
       "hash": "b6b60b8522aa1d6a",
@@ -4394,76 +4394,76 @@
       "words": 15
     },
     "physics/waves-basics/start": {
-      "hash": "c642f636233fa2af",
-      "bytes": 27560,
-      "seconds": 6.7,
+      "hash": "f48404508511f3b7",
+      "bytes": 21021,
+      "seconds": 5.1,
       "audio": "/audio/physics/waves-basics/start.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 19
+      "words": 13
     },
     "physics/waves-basics/why": {
-      "hash": "2f2f82bb85444aae",
-      "bytes": 35383,
-      "seconds": 8.6,
+      "hash": "54f4b2f4f03c52df",
+      "bytes": 26008,
+      "seconds": 6.2,
       "audio": "/audio/physics/waves-basics/why.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 27
+      "words": 18
     },
     "physics/waves-basics/idea-1": {
-      "hash": "0a8bee9f6cdd2e95",
-      "bytes": 28222,
-      "seconds": 6.9,
+      "hash": "e3fb4378e6120097",
+      "bytes": 23632,
+      "seconds": 5.8,
       "audio": "/audio/physics/waves-basics/idea-1.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 16
+      "words": 13
     },
     "physics/waves-basics/idea-2": {
-      "hash": "d5dee0fcfdca15e3",
-      "bytes": 16543,
-      "seconds": 4.1,
+      "hash": "1f3cf607e2a9be50",
+      "bytes": 24053,
+      "seconds": 5.3,
       "audio": "/audio/physics/waves-basics/idea-2.m4a",
+      "subject": "physics",
+      "conceptId": "waves-basics",
+      "words": 12
+    },
+    "physics/waves-basics/idea-3": {
+      "hash": "cb629c1ae951cef1",
+      "bytes": 32400,
+      "seconds": 7.6,
+      "audio": "/audio/physics/waves-basics/idea-3.m4a",
+      "subject": "physics",
+      "conceptId": "waves-basics",
+      "words": 20
+    },
+    "physics/waves-basics/idea-4": {
+      "hash": "9154fcc76086e227",
+      "bytes": 22773,
+      "seconds": 4.9,
+      "audio": "/audio/physics/waves-basics/idea-4.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
       "words": 10
     },
-    "physics/waves-basics/idea-3": {
-      "hash": "ef86b7de1bdbe128",
-      "bytes": 16088,
-      "seconds": 4,
-      "audio": "/audio/physics/waves-basics/idea-3.m4a",
-      "subject": "physics",
-      "conceptId": "waves-basics",
-      "words": 9
-    },
-    "physics/waves-basics/idea-4": {
-      "hash": "053d32258227b6f9",
-      "bytes": 48420,
-      "seconds": 11.7,
-      "audio": "/audio/physics/waves-basics/idea-4.m4a",
-      "subject": "physics",
-      "conceptId": "waves-basics",
-      "words": 28
-    },
     "physics/waves-basics/see-2": {
-      "hash": "a2a7dcad2d2f08dd",
-      "bytes": 65078,
-      "seconds": 15,
+      "hash": "bbf15535cbb30918",
+      "bytes": 68787,
+      "seconds": 16,
       "audio": "/audio/physics/waves-basics/see-2.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 32
+      "words": 37
     },
     "physics/waves-basics/see-1": {
-      "hash": "34558887600f35d0",
-      "bytes": 83876,
-      "seconds": 20.1,
+      "hash": "1ac420a3af0b6a32",
+      "bytes": 70448,
+      "seconds": 17.1,
       "audio": "/audio/physics/waves-basics/see-1.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 37
+      "words": 26
     },
     "physics/waves-basics/see-3": {
       "hash": "f50b1a9284ed946c",
@@ -4475,67 +4475,67 @@
       "words": 26
     },
     "physics/waves-basics/example-1-1": {
-      "hash": "a8694bc76fac284c",
-      "bytes": 65825,
-      "seconds": 15.7,
+      "hash": "dd08a69de5e8904e",
+      "bytes": 31217,
+      "seconds": 7.5,
       "audio": "/audio/physics/waves-basics/example-1-1.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 31
+      "words": 15
     },
     "physics/waves-basics/example-1-3": {
-      "hash": "c39265e7ad64ddf6",
-      "bytes": 47026,
+      "hash": "ddc79d9e8006f9f2",
+      "bytes": 47078,
       "seconds": 11.5,
       "audio": "/audio/physics/waves-basics/example-1-3.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 14
+      "words": 21
     },
     "physics/waves-basics/example-1-2": {
-      "hash": "ae510c14054aa63a",
-      "bytes": 53889,
-      "seconds": 13.1,
+      "hash": "f9218d099cccac5f",
+      "bytes": 43726,
+      "seconds": 10.4,
       "audio": "/audio/physics/waves-basics/example-1-2.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 30
+      "words": 21
     },
     "physics/waves-basics/example-2-1": {
-      "hash": "8262157fdb5e52d0",
-      "bytes": 40632,
-      "seconds": 9.9,
+      "hash": "98d5f1eade21b6bb",
+      "bytes": 60598,
+      "seconds": 14.8,
       "audio": "/audio/physics/waves-basics/example-2-1.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 14
+      "words": 29
     },
     "physics/waves-basics/trap-belief": {
-      "hash": "dd5187090a86ab1f",
-      "bytes": 18800,
-      "seconds": 4.6,
+      "hash": "0d567822ed6261da",
+      "bytes": 18294,
+      "seconds": 4.5,
       "audio": "/audio/physics/waves-basics/trap-belief.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
       "words": 12
     },
     "physics/waves-basics/trap-why": {
-      "hash": "65c6a1289e4c8a01",
-      "bytes": 11522,
-      "seconds": 2.81,
+      "hash": "824ec4d440e6be78",
+      "bytes": 32146,
+      "seconds": 7.6,
       "audio": "/audio/physics/waves-basics/trap-why.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 6
+      "words": 18
     },
     "physics/waves-basics/example-2-2": {
-      "hash": "97b0d89d73ad9756",
-      "bytes": 60800,
-      "seconds": 14.7,
+      "hash": "0df9d6ed6fa56aa6",
+      "bytes": 42778,
+      "seconds": 10.5,
       "audio": "/audio/physics/waves-basics/example-2-2.m4a",
       "subject": "physics",
       "conceptId": "waves-basics",
-      "words": 30
+      "words": 20
     },
     "physics/waves-basics/trap-fix": {
       "hash": "36c2211e4c9ad945",
@@ -12953,121 +12953,121 @@
       "words": 14
     },
     "computing/ai-basics/why": {
-      "hash": "34052684df4337e8",
-      "bytes": 16873,
-      "seconds": 4.1,
+      "hash": "64433d326c68bb02",
+      "bytes": 25623,
+      "seconds": 6.2,
       "audio": "/audio/computing/ai-basics/why.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 11
+      "words": 14
     },
     "computing/ai-basics/start": {
-      "hash": "55c6c97f26bd78d6",
-      "bytes": 43594,
-      "seconds": 9.9,
+      "hash": "5ee9c2283b0df584",
+      "bytes": 20117,
+      "seconds": 4.9,
       "audio": "/audio/computing/ai-basics/start.m4a",
-      "subject": "computing",
-      "conceptId": "ai-basics",
-      "words": 26
-    },
-    "computing/ai-basics/idea-1": {
-      "hash": "0ba240745fbe9409",
-      "bytes": 14737,
-      "seconds": 3.6,
-      "audio": "/audio/computing/ai-basics/idea-1.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
       "words": 12
     },
+    "computing/ai-basics/idea-1": {
+      "hash": "c9c9cddd3a3e6778",
+      "bytes": 33102,
+      "seconds": 7.9,
+      "audio": "/audio/computing/ai-basics/idea-1.m4a",
+      "subject": "computing",
+      "conceptId": "ai-basics",
+      "words": 26
+    },
     "computing/ai-basics/idea-2": {
-      "hash": "299111cc376d1355",
-      "bytes": 22412,
-      "seconds": 5.5,
+      "hash": "32fc51dfe15eac72",
+      "bytes": 24562,
+      "seconds": 6,
       "audio": "/audio/computing/ai-basics/idea-2.m4a",
+      "subject": "computing",
+      "conceptId": "ai-basics",
+      "words": 18
+    },
+    "computing/ai-basics/idea-3": {
+      "hash": "646510e8afef757f",
+      "bytes": 25536,
+      "seconds": 5.9,
+      "audio": "/audio/computing/ai-basics/idea-3.m4a",
+      "subject": "computing",
+      "conceptId": "ai-basics",
+      "words": 16
+    },
+    "computing/ai-basics/see-1": {
+      "hash": "b769bfb936820ab0",
+      "bytes": 30166,
+      "seconds": 7.1,
+      "audio": "/audio/computing/ai-basics/see-1.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
       "words": 17
     },
-    "computing/ai-basics/idea-3": {
-      "hash": "dcd3a2b6643bf6db",
-      "bytes": 31889,
-      "seconds": 7.8,
-      "audio": "/audio/computing/ai-basics/idea-3.m4a",
-      "subject": "computing",
-      "conceptId": "ai-basics",
-      "words": 22
-    },
-    "computing/ai-basics/see-1": {
-      "hash": "6be94f36f8b85622",
-      "bytes": 35282,
-      "seconds": 8.4,
-      "audio": "/audio/computing/ai-basics/see-1.m4a",
-      "subject": "computing",
-      "conceptId": "ai-basics",
-      "words": 22
-    },
     "computing/ai-basics/see-2": {
-      "hash": "6d142beca16dc573",
-      "bytes": 44713,
-      "seconds": 10.7,
+      "hash": "b8160b920253fec0",
+      "bytes": 31501,
+      "seconds": 7,
       "audio": "/audio/computing/ai-basics/see-2.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 31
+      "words": 21
     },
     "computing/ai-basics/see-3": {
-      "hash": "bb8c3c0ed97b6337",
-      "bytes": 14872,
-      "seconds": 3.7,
+      "hash": "9f4b495f38f855a3",
+      "bytes": 31106,
+      "seconds": 7,
       "audio": "/audio/computing/ai-basics/see-3.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 11
+      "words": 20
     },
     "computing/ai-basics/example-1-1": {
-      "hash": "e714b55d793eca65",
-      "bytes": 42161,
-      "seconds": 10.2,
+      "hash": "9a31bd0de9c352a7",
+      "bytes": 18833,
+      "seconds": 4.6,
       "audio": "/audio/computing/ai-basics/example-1-1.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 28
+      "words": 12
     },
     "computing/ai-basics/example-1-2": {
-      "hash": "10d4e5b4bd0deca1",
-      "bytes": 41136,
-      "seconds": 9.8,
+      "hash": "9392b7faf7c85a5d",
+      "bytes": 29439,
+      "seconds": 6.6,
       "audio": "/audio/computing/ai-basics/example-1-2.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 27
+      "words": 16
     },
     "computing/ai-basics/example-1-3": {
-      "hash": "9fb62264298fd270",
-      "bytes": 40107,
-      "seconds": 9.8,
+      "hash": "d0b4d89545bd7b4a",
+      "bytes": 28136,
+      "seconds": 6.3,
       "audio": "/audio/computing/ai-basics/example-1-3.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 28
+      "words": 17
     },
     "computing/ai-basics/example-2-1": {
-      "hash": "75ced76fdbac8232",
-      "bytes": 56636,
-      "seconds": 13.7,
+      "hash": "9b175a775b6cf0b6",
+      "bytes": 39862,
+      "seconds": 9.8,
       "audio": "/audio/computing/ai-basics/example-2-1.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 28
+      "words": 18
     },
     "computing/ai-basics/example-2-2": {
-      "hash": "f0c75d5aa8411d1f",
-      "bytes": 24068,
-      "seconds": 5.9,
+      "hash": "ed43812d78a12cd5",
+      "bytes": 26737,
+      "seconds": 6.5,
       "audio": "/audio/computing/ai-basics/example-2-2.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 14
+      "words": 16
     },
     "computing/ai-basics/trap-belief": {
       "hash": "c51014041e1b3190",
@@ -13079,18 +13079,18 @@
       "words": 12
     },
     "computing/ai-basics/example-2-3": {
-      "hash": "f4c53b2d7081b011",
-      "bytes": 41492,
-      "seconds": 10.1,
+      "hash": "3f34f804c433e369",
+      "bytes": 28717,
+      "seconds": 6.9,
       "audio": "/audio/computing/ai-basics/example-2-3.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
-      "words": 22
+      "words": 14
     },
     "computing/ai-basics/trap-why": {
-      "hash": "a8d76b3af26e9dbe",
-      "bytes": 25456,
-      "seconds": 6.2,
+      "hash": "f3f9ea0d1e443f77",
+      "bytes": 34831,
+      "seconds": 8.1,
       "audio": "/audio/computing/ai-basics/trap-why.m4a",
       "subject": "computing",
       "conceptId": "ai-basics",
@@ -13151,125 +13151,125 @@
       "words": 19
     },
     "computing/statistics-data/why": {
-      "hash": "1336b36c88de56fb",
-      "bytes": 49780,
-      "seconds": 12.1,
+      "hash": "e94cc601197c0697",
+      "bytes": 30052,
+      "seconds": 7.2,
       "audio": "/audio/computing/statistics-data/why.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
-      "words": 32
+      "words": 22
     },
     "computing/statistics-data/idea-1": {
-      "hash": "2eddca1e1d603aeb",
-      "bytes": 31090,
-      "seconds": 7.6,
+      "hash": "0378206d41b1916a",
+      "bytes": 31354,
+      "seconds": 7.4,
       "audio": "/audio/computing/statistics-data/idea-1.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
       "words": 22
     },
     "computing/statistics-data/idea-2": {
-      "hash": "7bc1a6c6980a21ef",
-      "bytes": 35469,
-      "seconds": 8.4,
+      "hash": "d884b5f91d3b58dc",
+      "bytes": 33950,
+      "seconds": 8,
       "audio": "/audio/computing/statistics-data/idea-2.m4a",
-      "subject": "computing",
-      "conceptId": "statistics-data",
-      "words": 23
-    },
-    "computing/statistics-data/idea-3": {
-      "hash": "dfd29a0f9c73363c",
-      "bytes": 17098,
-      "seconds": 4.2,
-      "audio": "/audio/computing/statistics-data/idea-3.m4a",
-      "subject": "computing",
-      "conceptId": "statistics-data",
-      "words": 13
-    },
-    "computing/statistics-data/see-2": {
-      "hash": "5f7598376a99d971",
-      "bytes": 37362,
-      "seconds": 9.1,
-      "audio": "/audio/computing/statistics-data/see-2.m4a",
-      "subject": "computing",
-      "conceptId": "statistics-data",
-      "words": 26
-    },
-    "computing/statistics-data/see-1": {
-      "hash": "059726d8d23a3387",
-      "bytes": 37843,
-      "seconds": 9.2,
-      "audio": "/audio/computing/statistics-data/see-1.m4a",
-      "subject": "computing",
-      "conceptId": "statistics-data",
-      "words": 26
-    },
-    "computing/statistics-data/see-3": {
-      "hash": "552acd15f715a698",
-      "bytes": 44158,
-      "seconds": 10.2,
-      "audio": "/audio/computing/statistics-data/see-3.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
       "words": 22
     },
-    "computing/statistics-data/example-1-1": {
-      "hash": "b0072de0ca33ddad",
-      "bytes": 39513,
-      "seconds": 9.6,
-      "audio": "/audio/computing/statistics-data/example-1-1.m4a",
+    "computing/statistics-data/idea-3": {
+      "hash": "0b5cc3162f535e7c",
+      "bytes": 33353,
+      "seconds": 7.7,
+      "audio": "/audio/computing/statistics-data/idea-3.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
-      "words": 30
+      "words": 22
     },
-    "computing/statistics-data/example-1-2": {
-      "hash": "9d147d40bdad01b5",
-      "bytes": 21428,
-      "seconds": 5.3,
-      "audio": "/audio/computing/statistics-data/example-1-2.m4a",
+    "computing/statistics-data/see-2": {
+      "hash": "2e6b3c4731c9a1e0",
+      "bytes": 25422,
+      "seconds": 6.2,
+      "audio": "/audio/computing/statistics-data/see-2.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
       "words": 17
     },
-    "computing/statistics-data/example-1-3": {
-      "hash": "0dd0c021b6553ca1",
-      "bytes": 44932,
-      "seconds": 10.8,
-      "audio": "/audio/computing/statistics-data/example-1-3.m4a",
+    "computing/statistics-data/see-1": {
+      "hash": "dac0e814cf835e91",
+      "bytes": 36443,
+      "seconds": 8.4,
+      "audio": "/audio/computing/statistics-data/see-1.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
-      "words": 32
+      "words": 22
     },
-    "computing/statistics-data/example-2-1": {
-      "hash": "487f5ff86721a119",
-      "bytes": 46107,
-      "seconds": 11.1,
-      "audio": "/audio/computing/statistics-data/example-2-1.m4a",
+    "computing/statistics-data/see-3": {
+      "hash": "6d87a671bd39a91e",
+      "bytes": 32066,
+      "seconds": 7.8,
+      "audio": "/audio/computing/statistics-data/see-3.m4a",
+      "subject": "computing",
+      "conceptId": "statistics-data",
+      "words": 17
+    },
+    "computing/statistics-data/example-1-1": {
+      "hash": "1df7585dfdf35987",
+      "bytes": 31546,
+      "seconds": 7.3,
+      "audio": "/audio/computing/statistics-data/example-1-1.m4a",
+      "subject": "computing",
+      "conceptId": "statistics-data",
+      "words": 21
+    },
+    "computing/statistics-data/example-1-2": {
+      "hash": "f04cb5b65b49e984",
+      "bytes": 37395,
+      "seconds": 8.5,
+      "audio": "/audio/computing/statistics-data/example-1-2.m4a",
+      "subject": "computing",
+      "conceptId": "statistics-data",
+      "words": 23
+    },
+    "computing/statistics-data/example-1-3": {
+      "hash": "01cf5fe62d37c716",
+      "bytes": 43676,
+      "seconds": 10.6,
+      "audio": "/audio/computing/statistics-data/example-1-3.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
       "words": 29
     },
+    "computing/statistics-data/example-2-1": {
+      "hash": "282af74d4f717536",
+      "bytes": 43430,
+      "seconds": 10.6,
+      "audio": "/audio/computing/statistics-data/example-2-1.m4a",
+      "subject": "computing",
+      "conceptId": "statistics-data",
+      "words": 26
+    },
     "computing/statistics-data/example-2-2": {
-      "hash": "9ffcb5c8ef8184ef",
-      "bytes": 49483,
-      "seconds": 11.6,
+      "hash": "a9f209671014f3da",
+      "bytes": 47844,
+      "seconds": 11.5,
       "audio": "/audio/computing/statistics-data/example-2-2.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
-      "words": 32
+      "words": 31
     },
     "computing/statistics-data/trap-belief": {
-      "hash": "f45b353babb72f9f",
-      "bytes": 19375,
-      "seconds": 4.8,
+      "hash": "6c5f530639c84e74",
+      "bytes": 20174,
+      "seconds": 5,
       "audio": "/audio/computing/statistics-data/trap-belief.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
       "words": 12
     },
     "computing/statistics-data/example-2-3": {
-      "hash": "4fde4ffaefc988f4",
-      "bytes": 43183,
+      "hash": "984967448d9b1e10",
+      "bytes": 42838,
       "seconds": 10.4,
       "audio": "/audio/computing/statistics-data/example-2-3.m4a",
       "subject": "computing",
@@ -13277,13 +13277,13 @@
       "words": 32
     },
     "computing/statistics-data/trap-why": {
-      "hash": "a3f41f37be149206",
-      "bytes": 24203,
-      "seconds": 5.9,
+      "hash": "942fc0c0653d7040",
+      "bytes": 37930,
+      "seconds": 8.2,
       "audio": "/audio/computing/statistics-data/trap-why.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
-      "words": 17
+      "words": 25
     },
     "computing/statistics-data/trap-fix": {
       "hash": "ba7d3091f6de842a",
@@ -26764,12 +26764,12 @@
     }
   },
   "lessons": {
-    "computing/web-stack": {
-      "subject": "computing",
-      "conceptId": "web-stack",
+    "physics/waves-basics": {
+      "subject": "physics",
+      "conceptId": "waves-basics",
       "frames": 21,
-      "bytes": 620447,
-      "seconds": 145.99999999999997
+      "bytes": 778590,
+      "seconds": 186.2
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26814,6 +26814,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-14T16:23:13.073Z",
+  "renderedAt": "2026-12-14T17:46:07.994Z",
   "engine": "piper"
 }

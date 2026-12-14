@@ -4407,6 +4407,162 @@ const COMPUTING_AUTHORED_PLANS: Readonly<Record<string, LessonPlan>> = {
         "The browser sends a request with a method and a path. The server checks the session, reads the data it is allowed to read, and answers with a status and a page. The browser then draws what came back.",
     },
   },
+
+  "ai-basics": {
+    conceptId: "ai-basics",
+    objective:
+      "Tell a rule-based program from a learned model, and say what the training data decides.",
+    intuition:
+      "A weather rule says take an umbrella when the sky is dark. A learned model sees thousands of days and finds its own clues. Both predict rain, and only the rule can explain itself.",
+    idea: [
+      "A rule-based program follows steps a person wrote. It gives the same answer every time, and the reason can be read in the code.",
+      "A machine-learning model learns from examples. Training adjusts numbers inside the model until its answers match the labels it was shown.",
+      "Training and testing use different data. A score taken on the examples the model learned from reports a skill it has not shown.",
+      "The model inherits the priorities in its data. Skewed examples produce skewed answers, with no line of code that made the choice.",
+      "An output is a prediction with a confidence. A confident wrong answer is still wrong, and a cautious one may still be useful.",
+      "A model needs a check a person can read. Overall accuracy hides which groups it fails, so the failures need naming separately.",
+    ],
+    traps: [
+      {
+        move: "A machine-learning model understands the task.",
+        why: "It finds statistical patterns in examples. Nothing in it holds the meaning of a cat or a word, so a new setting can defeat it.",
+      },
+      {
+        move: "Collecting more data always makes a model better.",
+        why: "More of the same bias repeats the bias with more confidence. Balance and quality decide, and a bigger sample of one group stays one group.",
+      },
+      {
+        move: "An answer is a fact because software produced it.",
+        why: "The answer is a prediction from examples. It carries a confidence and a known failure rate, and a person stays responsible for using it.",
+      },
+    ],
+    usedFor:
+      "Recommendations, spam filters and marking helpers all use models. Exam questions ask what data a model needs. A failure report names the missing check.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "rules", "label": "a rule a person wrote", "detail": "if sky is dark, take a coat", "kind": "start"}, {"id": "train", "label": "or learn from examples", "detail": "labelled days in, a model out"}, {"id": "test", "label": "test on new data", "detail": "the honest score"}, {"id": "use", "label": "a prediction with a check", "detail": "a person decides", "kind": "end"}], "edges": [{"from": "rules", "to": "train"}, {"from": "train", "to": "test"}, {"from": "test", "to": "use"}]},
+      caption:
+        "The picture sets two ways to decide side by side. A rule is written by a person and can be read. A model is fitted to examples, scored on new data, and used as a prediction rather than a fact.",
+    },
+  },
+
+  "statistics-data": {
+    conceptId: "statistics-data",
+    objective:
+      "Choose an average, read the spread, and say what a sample can support.",
+    intuition:
+      "Two classes both average 60 marks. In one, every mark sits near 60. In the other, half are 90 and half are 30. The mean hides that difference, and the spread shows it.",
+    idea: [
+      "The mean adds every value and divides by the count. Each value has a share, so one extreme value moves the mean a long way.",
+      "The median is the middle value once the data is in order. Half the values sit either side, so an outlier moves it far less.",
+      "The range is the largest value minus the smallest. It uses only two values, so one extreme reading can change it completely.",
+      "The interquartile range covers the middle half of the data. It ignores the tails, which is why a skewed set is often described with it.",
+      "The shape decides the average to quote. A skewed set reads better with a median, and a symmetric set with a mean.",
+      "A sample supports a claim only about what it represents. A biased sample gives a precise number for the wrong group.",
+    ],
+    traps: [
+      {
+        move: "The mean is always the best average.",
+        why: "One very high value drags the mean above most of the data. The median describes that set better, and both should be quoted with the spread.",
+      },
+      {
+        move: "A larger sample is always more trustworthy.",
+        why: "Size does not fix bias. A million responses from one group describe that group precisely and the population badly.",
+      },
+      {
+        move: "The range shows the spread of the middle of the data.",
+        why: "The range uses the two most extreme values. The interquartile range is the one that describes the middle half.",
+      },
+    ],
+    usedFor:
+      "Reports, experiments and school data all use these numbers. A headline can hide a skewed set. One biased sample can mislead a whole decision.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "distribution", "bins": [{"label": "0-15", "count": 1}, {"label": "15-30", "count": 2}, {"label": "30-45", "count": 4}, {"label": "45-60", "count": 7, "highlight": true}, {"label": "60-75", "count": 4}, {"label": "75-90", "count": 2}, {"label": "90-105", "count": 1}], "xLabel": "daily minutes", "yLabel": "learners"},
+      caption:
+        "The picture is a spread rather than a single number. Most learners sit in the middle, and a few sit far out on each side. The mean and the median agree here, and the range still grows with the two furthest points.",
+    },
+  },
+
+  "energy-conservation": {
+    conceptId: "energy-conservation",
+    objective:
+      "Track energy between stores, say where it leaves useful use, and calculate an efficiency.",
+    intuition:
+      "A ball at the top of a ramp holds energy because of its height. At the bottom it moves fast. The total is a little short of the start, because friction and air have warmed the ramp.",
+    idea: [
+      "Energy is conserved in a closed system. It moves between stores and never disappears, although it can leave the system as heat or sound.",
+      "The gravitational store is mass × g × height. A 2 kg ball at 5 m holds 2 × 10 × 5 = 100 J, taking g as 10 N/kg on Earth.",
+      "The kinetic store is half × mass × speed squared. The square means a doubled speed stores four times as much energy in the same mass.",
+      "A falling ball trades height for speed. At the bottom 100 J of kinetic energy gives half × 2 × v squared = 100, so v = 10 m/s.",
+      "Real systems lose energy to friction and air resistance. The energy still exists, and it is no longer useful for lifting the ball again.",
+      "Efficiency is useful output divided by total input. An input of 100 J with 40 J of light is 40%, and the rest becomes heat.",
+    ],
+    traps: [
+      {
+        move: "Energy is used up when a machine runs.",
+        why: "Energy is transferred and dissipated, not destroyed. What runs out is the useful store, which is why the word wasted is used for heat.",
+      },
+      {
+        move: "A heavier ball always falls faster.",
+        why: "Without air resistance every mass falls at the same rate. Weight raises the energy and the mass together, so the speed stays the same.",
+      },
+      {
+        move: "An efficiency above 100% would mean a very good machine.",
+        why: "Efficiency cannot pass 100% in a closed system. A reading above it means the input or the output was measured wrongly.",
+      },
+    ],
+    usedFor:
+      "Motors, lamps and braking all turn on this balance. Exam questions ask for the missing store. A claimed efficiency is a checkable number.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "high", "label": "100 J at 5 m", "detail": "gravitational store", "kind": "start"}, {"id": "fall", "label": "the ball falls", "detail": "height becomes speed"}, {"id": "low", "label": "100 J at the bottom", "detail": "kinetic store, 10 m/s"}, {"id": "loss", "label": "a little heat", "detail": "friction and air", "kind": "end"}], "edges": [{"from": "high", "to": "fall"}, {"from": "fall", "to": "low"}, {"from": "low", "to": "loss"}]},
+      caption:
+        "The picture follows one ball down a ramp. The height store falls to zero as the speed store rises. A small part leaves as heat and sound, which is why a real ball arrives slightly slower than the ideal answer.",
+    },
+  },
+
+  "waves-basics": {
+    conceptId: "waves-basics",
+    objective:
+      "Read amplitude, wavelength and frequency from a wave, and use speed = frequency × wavelength.",
+    intuition:
+      "A wave on a rope carries a shape, not the rope itself. The rope moves up and down in place while the shape travels along it.",
+    idea: [
+      "A wave transfers energy without carrying the material far. A water wave lifts a boat and sets it down near the place it started.",
+      "Amplitude is the height from the middle to a crest. It carries the wave's energy, and it does not change the speed at all.",
+      "Wavelength is the distance from one crest to the next. Frequency is how many crests pass a point each second.",
+      "Speed is frequency multiplied by wavelength. A wave of 2 Hz with a wavelength of 1.5 m travels at 3 m/s from crest to crest.",
+      "A transverse wave moves the material across the direction of travel, as light does. A longitudinal wave moves it along the travel, as sound does.",
+      "The medium sets the speed. Changing the frequency changes the wavelength, and the product of the two stays at the same speed in that medium.",
+    ],
+    traps: [
+      {
+        move: "A wave carries the material along with it.",
+        why: "The material oscillates around a rest position. The energy and the shape travel, and the water or rope stays close to where it was.",
+      },
+      {
+        move: "A bigger amplitude means a faster wave.",
+        why: "Amplitude raises the energy carried. The speed comes from the medium, so the same rope carries a bigger wave at the same speed.",
+      },
+      {
+        move: "Doubling the frequency doubles the speed.",
+        why: "The speed is fixed by the medium, so doubling the frequency halves the wavelength and keeps the product the same.",
+      },
+    ],
+    usedFor:
+      "Sound, light and signals all use this relation. Exam questions give two of the three values. A wrong unit here breaks every later wave topic.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "wave", "cycles": 2.5, "amplitude": 1, "xLabel": "distance", "yLabel": "displacement"},
+      caption:
+        "The picture shows the three readings at once. The height from the middle line is the amplitude. The distance from one crest to the next is the wavelength, and the number of cycles per second is the frequency.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

@@ -626,32 +626,46 @@ async function main() {
       // that frame: the control existed and measured 0×0, which is a harness race
       // rather than a missing control. The loop still fails if the step does not
       // move, so a real breakage is not hidden by the retry.
-      let pressed = false;
-      for (let attempt = 0; attempt < 3 && !pressed; attempt++) {
-        try {
-          // CENTRED FIRST. The step bar is sticky at the top, so a control that
-          // `clickExpr` brings just into view can land under it and the press
-          // hits the bar instead — which read as "never became clickable" on a
-          // control a learner can press. Centring it removes the overlap without
-          // changing what is pressed.
+      // A PRESS IS AWAITED AND RETRIED UNTIL THE STEP MOVES. `clickExpr` sends
+      // one real press and waits for the page to see it, but a press can still
+      // arrive and change nothing (a repaint landing under the handler). The
+      // step is re-read after every attempt, and the element's own click is the
+      // last resort — never a second press after a press that already arrived.
+      // Before this, `pressed` meant "clickExpr did not throw", so a press that
+      // happened to arrive late was followed by its duplicate, two steps
+      // advanced, and the loop oscillated until it gave up.
+      // THE STEP BAR IS PRESSED ON THE ELEMENT, AND THE MOVE IS AWAITED.
+      //
+      // A pointer press worked out an (x, y) centre and dispatched a mouse
+      // event there. At a phone width the sticky step bar sits over that point
+      // and the bottom bar sits over the control, so the press landed on a bar
+      // and the page received nothing — measured as 54 drops in one run. The
+      // element's own click runs the same handler and cannot miss, so that is
+      // the press here; a real pointer press is still tried when the element's
+      // click changes nothing. After every attempt the step is re-read until it
+      // moves, which is the retry a dropped press needs.
+      let moved = false;
+      for (let attempt = 0; attempt < 3 && !moved; attempt++) {
+        if (attempt === 0) {
           await p.evaluate(`const el = ${control}; if (el) el.scrollIntoView({ block: "center", behavior: "instant" }); return true;`);
+          await sleep(80);
+          await p.evaluate(`const el = ${control}; if (el) el.click(); return true;`);
+        } else {
+          try {
+            await p.evaluate(`const el = ${control}; if (el) el.scrollIntoView({ block: "center", behavior: "instant" }); return true;`);
+            await sleep(120);
+            await p.clickExpr(control, `${forward ? "next" : "back"} to step ${n}`);
+          } catch {
+            await sleep(250);
+          }
+        }
+        for (let wait = 0; wait < 12 && !moved; wait++) {
           await sleep(120);
-          await p.clickExpr(control, `${forward ? "next" : "back"} to step ${n}`);
-          pressed = true;
-        } catch {
-          await sleep(250);
+          const now = await stepState();
+          moved = now.flat || now.step !== s.step;
         }
       }
-      // A PRESS THE POINTER CANNOT LAND IS STILL THE LEARNER'S PRESS. At a phone
-      // width a fixed control (the bottom bar, the sticky step bar) can sit over
-      // a Next that is visible and enabled; the element's own click runs the same
-      // handler. The step is re-read at the top of the loop, so a press that
-      // changed nothing still fails the walk.
-      if (!pressed) {
-        await p.evaluate(`const el = ${control}; if (el) el.click(); return true;`);
-        await sleep(220);
-      }
-      await sleep(160);
+      await sleep(120);
     }
     throw new Error(`could not reach step ${n}${why ? ` (${why})` : ""}`);
   };

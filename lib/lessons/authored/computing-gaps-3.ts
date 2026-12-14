@@ -386,30 +386,30 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
   },
   introduction: {
     hook:
-      "Two classes both average 60% on a test. In one, every pupil scored between 55 and 65. In the other, half scored 90 and half scored 30. The mean is identical and the experiences were not. A summary that reports only the average has thrown away the shape of the data, which is often the part that matters.",
+      "Two classes both average 60% on a test. In one, every pupil scored between 55 and 65. In the other, half scored 90 and half scored 30. The mean is the same, and the two experiences were not. A single average has thrown away the shape.",
     why:
-      "Data analysis is not a hunt for a single number. The useful questions are: what is typical, how spread out is it, is any point pulling the summary, and who was measured? Code makes it easy to compute a thousand means and just as easy to compute a misleading one. This lesson pairs the calculation with the judgement, so a learner does not mistake a precise-looking output for a valid conclusion.",
+      "Data analysis is not a hunt for one number. Ask what is typical, how far the values spread, and who was measured. A short program computes a mean in one line. It computes a misleading mean just as quickly. This lesson puts the calculation beside the judgement. A precise output is not a sound conclusion.",
   },
   explanation: [
     {
       heading: "Mean, median and range answer different questions",
       paragraphs: [
-        "The mean adds every value and divides by the count; it uses all the data and is pulled by an extreme value. The median sorts the values and takes the middle one (or the mean of the two middle values), so it is resistant to outliers. The range is the largest minus the smallest and describes the total spread, but a single extreme value can make it large without saying where the rest of the data sits.",
-        "A good summary names the question. For a salary distribution with one very high earner, the median is a better description of a typical worker; the mean is useful if the total payroll matters. For a quality-control process, the range may matter because any value outside the limits is a fault. Reporting all three and explaining the choice is stronger than choosing one number and calling it “the average”.",
+        "The mean adds every value and divides by the count. It uses all the data, so one extreme value can pull it. The median puts the values in order and takes the middle. With an even count it averages the two middle values. That is why the median ignores a distant outlier. The range is the largest value minus the smallest. It describes the whole spread, and one extreme value can make it large.",
+        "A good summary names the question first. With one very high earner, the median describes a typical worker. The mean describes the payroll. For a quality check, the range matters. A value past the limit is a fault. Reporting all three and explaining the choice is stronger. One number called the average hides the argument.",
       ],
     },
     {
       heading: "The shape of the data changes the conclusion",
       paragraphs: [
-        "A histogram groups values into bins and shows where they cluster. A box plot marks the median and quartiles and makes skew visible. A line chart implies an order over time, so using one for unordered categories invents a trend. The chart type is an argument about the data, not decoration; a truncated vertical axis exaggerates a small difference, and a pie chart with too many slices hides the comparison it claims to show.",
-        "An outlier is a value far from the rest, but “far” needs a reason. It may be a data-entry error, a different population or a genuine rare event. Removing it silently is a form of editing the evidence. The defensible move is to identify it, investigate its source and report the summary with and without it when the choice changes the conclusion.",
+        "The interquartile range covers the middle half of the values. It ignores both tails, so one extreme value does not move it. The range is easier to work out and tells you less. A histogram groups values into bins and shows where they cluster. A box plot marks the median and the quartiles, so skew is visible. A line chart claims an order over time. On unordered categories it invents a trend. A cut vertical axis exaggerates a small gap.",
+        "An outlier is a value far from the rest, and far needs a reason. It may be a typing error, a different population or a real rare event. Removing it without a word edits the evidence. Name it, find its source, and report the summary with and without it. Do that whenever the choice changes the conclusion.",
       ],
     },
     {
       heading: "Sampling decides what the number can support",
       paragraphs: [
-        "A sample that is not representative cannot be repaired by making it larger. A survey of the school chess club may have ten thousand responses and still say nothing about the school's favourite sport. Random selection, a clear population and a check for non-response bias are what let a sample support a claim about a wider group.",
-        "Correlation is not causation. Two quantities can move together because a third factor drives both, or by coincidence. A dataset can show that ice-cream sales and drowning incidents rise together without either causing the other; hot weather is the common cause. Before making a causal claim, ask whether the data came from a controlled comparison, whether the order is known and whether a plausible confounder was measured.",
+        "A sample that is not representative cannot be repaired by size. A survey of the chess club may collect ten thousand replies. It still says nothing about the school's favourite sport. Random selection lets a sample speak for a wider group. So does a named population and a check for non-response.",
+        "Correlation is not causation. Two quantities can rise together because a third factor drives both. Ice-cream sales and drowning rise together in summer, and heat is the common cause. Before a causal claim, ask what comparison produced the data. Also ask whether the order is known and what else was measured.",
       ],
     },
   ],
@@ -418,31 +418,31 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The function returns a summary dictionary and handles the empty list explicitly. The loop accumulates a count and a total, so the mean is computed from the data rather than typed in.",
+        "The function returns a summary dictionary and handles the empty list first. The loop counts the values and adds them, so the mean comes from the data and not from a typed number.",
       notation:
         "def summarise(values):\n    if not values:\n        return {\"count\": 0, \"mean\": None, \"median\": None}\n    ordered = sorted(values)\n    middle = len(ordered) // 2\n    median = ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2\n    return {\"count\": len(ordered), \"mean\": sum(ordered) / len(ordered), \"median\": median}\n\nprint(summarise([4, 6, 8, 10]))",
       caption:
-        "Sorting is needed only for the median; the mean uses the original values. The empty case returns null rather than crashing on a division by zero.",
+        "Sorting is needed only for the median, because the mean uses the original values. An empty list returns null for each summary. That avoids a division by zero and a crash.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace records how a single extreme value moves the mean but not the median. The two summaries are computed from the same list.",
+        "The trace shows one extreme value moving the mean and leaving the median alone. Both summaries come from the same five numbers.",
       notation:
         "data = [10, 12, 12, 14, 100]\nsum = 148; count = 5; mean = 29.6\nsorted = [10, 12, 12, 14, 100]; median = 12\nwithout outlier: mean = 12; median = 12\noutlier = 100; range = 90",
       caption:
-        "The mean moves from 12 to 29.6 when the 100 is included, while the median stays at 12. The outlier changes the story a mean tells.",
+        "The mean moves from 12 to 29.6 when the 100 is included. The median stays at 12. One unusual value changes the story the mean tells, and the median does not move at all.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The tests cover an even count, an odd count and the empty list. The even case is where a median needs the mean of two middle values, a step that is easy to omit.",
+        "The tests cover an even count, an odd count and the empty list. The even case is where the median needs the mean of two middle values.",
       notation:
         "assert summarise([]) == {\"count\": 0, \"mean\": None, \"median\": None}\nassert summarise([1, 3, 5])[\"median\"] == 3\nassert summarise([1, 2, 3, 4])[\"median\"] == 2.5\nassert summarise([10, 12, 12, 14, 100])[\"mean\"] == 29.6",
       caption:
-        "The even-length median is 2.5, not 2 or 3. The extreme-value case shows the mean being pulled while the median remains 12.",
+        "The even-length median is 2.5, not 2 or 3. The extreme-value case shows the mean being pulled. The median stays at 12, and that gap is what this lesson is about.",
     },
   ],
   workedExamples: [
@@ -452,19 +452,19 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
         "Find the mean and median of [4, 6, 8, 10] and explain which better represents a typical value.",
       steps: [
         {
-          move: "Add the values: 4 + 6 + 8 + 10 = 28, then divide by 4 to get a mean of 7.",
+          move: "Add the values: 4 + 6 + 8 + 10 = 28. Divide by 4 to get a mean of 7.",
           why:
-            "The mean uses every value and the count. It is the balance point of the data, not necessarily a value that appears in the list.",
+            "The mean uses every value and the count. It is the balance point of the data, and it need not be a value in the list.",
         },
         {
-          move: "Sort the four values and average the two middle ones: (6 + 8) / 2 = 7.",
+          move: "Sort the values and average the middle two: (6 + 8) / 2 = 7.",
           why:
-            "With an even count there is no single middle item, so the median is the midpoint of the two central values.",
+            "An even count leaves no single middle item. The median is the midpoint of the two central values.",
         },
         {
-          move: "Both summaries are 7 here, so the data is symmetric enough that the choice does not change the description.",
+          move: "Both summaries are 7, so this set is symmetric enough that the choice changes nothing.",
           why:
-            "The mean and median agree when the data is balanced around the centre. Comparing them is a quick check for skew or an outlier.",
+            "The mean and the median agree when the data is balanced around its centre. Comparing them is a quick check for skew or an outlier.",
         },
       ],
       answer: "Mean 7 and median 7; either represents this symmetric set.",
@@ -475,19 +475,19 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
         "The values [10, 12, 12, 14, 100] have a mean of 29.6 and a median of 12. Which is more representative, and what should be investigated?",
       steps: [
         {
-          move: "Compare the mean with the median: 29.6 is far above 12, which signals a right-skewed set.",
+          move: "Compare the two: 29.6 sits far above 12, which signals a right-skewed set.",
           why:
-            "The mean is pulled toward the large value while the median counts positions. A large gap is evidence of skew or an outlier, not a reason to pick the friendlier number.",
+            "The mean is pulled toward the large value and the median counts positions. A wide gap is evidence of skew, not a reason to pick the friendlier number.",
         },
         {
-          move: "Identify 100 as the extreme value and ask whether it is a data error or a genuine case.",
+          move: "Treat 100 as the extreme value and ask whether it is a data error or a real case.",
           why:
-            "An outlier can be a typo, a different population or a real rare event. The source determines whether it should be corrected, kept or reported separately.",
+            "An outlier can be a typo, a different population or a rare event. Its source decides whether you correct it, keep it or report it apart.",
         },
         {
-          move: "Report the median as the typical value and the mean with a note about the outlier.",
+          move: "Report 12 as the typical value and the mean beside a note about the outlier.",
           why:
-            "The median answers “what is typical?” while the mean answers “what is the total per item?”. Naming both prevents the summary from hiding the spread.",
+            "The median answers what is typical and the mean answers what each item gets of the total. Naming both stops the summary hiding the spread.",
         },
       ],
       answer:
@@ -497,11 +497,11 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
   misconceptions: [
     {
       id: "m1",
-      belief: "The mean is always the best average because it uses every value.",
+      belief: "The mean is always the best average, because it uses every value.",
       whyItFails:
-        "Using every value also means an extreme value can pull the mean away from the typical case. A salary or house-price distribution with a few very large values can have a mean that almost nobody earns or pays. The median can describe the typical case better.",
+        "Using every value also lets one extreme value pull the mean from the typical case. A salary list can hold a few very large values. Its mean can then sit where almost nobody earns. The median can describe the typical case better.",
       correction:
-        "Choose the summary that matches the question and report the shape. If the total matters, use the mean; if the typical case matters and the data is skewed, use the median; show the spread as well.",
+        "Choose the summary that matches the question, and report the shape. Use the mean when the total matters. Use the median for a typical case when the data is skewed. Show the spread as well.",
       contrast: {
         wrong: "The average salary is 80,000, so most staff earn around that.",
         right: "The median salary is 32,000; the mean is 80,000 because a few senior salaries pull it up.",
@@ -509,11 +509,11 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
     },
     {
       id: "m2",
-      belief: "A larger sample is always more trustworthy, even if it comes from one group.",
+      belief: "A larger sample is always more trustworthy, even from one group.",
       whyItFails:
-        "Sample size reduces random noise but does not remove bias. A huge sample from a chess club is still a chess-club sample and cannot estimate the whole school's favourite sport. The selection mechanism, not only the count, determines what the data can represent.",
+        "Size reduces random noise and does nothing about bias. A huge sample from a chess club is still a chess-club sample. It cannot estimate the favourite sport of the whole school. The selection decides what the data can represent.",
       correction:
-        "Describe the population and how the sample was selected. A smaller random sample with a known response rate can support a broader claim than a huge convenience sample.",
+        "Describe the population and how the sample was chosen. A smaller random sample with a known response rate can support a wider claim. A huge convenience sample often cannot.",
       contrast: {
         wrong: "We surveyed 5,000 chess-club members, so this is the school's favourite sport.",
         right: "The sample is large but selected from one club, so it describes that club, not the whole school.",
@@ -524,37 +524,37 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
     {
       id: "p1",
       prompt: "Find the median of [3, 7, 9, 12].",
-      hint: "Sort first, then average the two middle values because the count is even.",
+      hint: "Sort the values first. With an even count, average the two middle values.",
       answer: "The middle pair is 7 and 9, so the median is 8.",
       feedback: {
         correct: "You handled the even count by averaging the two central values.",
         incorrect:
-          "With four values there is no single middle item. The median is (7 + 9) / 2 = 8, not 7 or 9.",
+          "Four values leave no single middle item. The median is (7 + 9) / 2 = 8, not 7 or 9.",
       },
     },
     {
       id: "p2",
       prompt: "A list has mean 20 and median 12. What does the difference suggest?",
-      hint: "Which summary is pulled by a few large values?",
+      hint: "Ask which summary a few large values pull upward.",
       answer:
         "The data is likely right-skewed or contains a high outlier, because the mean is above the median. Inspect the largest values before choosing a summary.",
       feedback: {
-        correct: "You read the gap as a shape clue rather than treating the two numbers as interchangeable.",
+        correct: "You read the gap as a clue about shape, not as two interchangeable numbers.",
         incorrect:
-          "A mean above the median usually means a long right tail or an outlier pulling the mean up. The median is more resistant to that pull.",
+          "A mean above the median usually means a long right tail. The median resists that pull, so inspect the largest values.",
       },
     },
     {
       id: "p3",
       prompt:
         "A bar chart starts its vertical axis at 90 instead of 0, and two bars are 92 and 96. What impression does the chart create?",
-      hint: "Compare the visible heights with the actual difference.",
+      hint: "Compare the visible heights with the real difference.",
       answer:
         "The 96 bar appears several times taller than the 92 bar even though the values differ by four. A truncated axis exaggerates a small difference and should be labelled clearly.",
       feedback: {
-        correct: "You separated the visual ratio from the numerical difference.",
+        correct: "You separated the visual ratio from the numeric difference.",
         incorrect:
-          "Starting at 90 cuts off the common baseline, so small differences look large. The chart is not necessarily lying, but it is making a stronger visual claim than the data supports.",
+          "A baseline of 90 cuts off the common start, so a small gap looks large. The chart overstates what the data supports.",
       },
     },
   ],

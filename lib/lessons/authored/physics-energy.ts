@@ -66,38 +66,38 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A roller coaster climbs slowly to the top of its first hill, pauses for a moment, then races down. At the top it is barely moving; at the bottom it is moving fastest. Nothing has been added to the car between those two points. The climb stored something, and the descent spent it. The same story is told by a book lifted onto a shelf, a stretched rubber band and a battery powering a torch.",
+      "A roller coaster climbs slowly, pauses at the top, then races down. It is barely moving at the top and fastest at the bottom. Nothing was added to the car on the way. The climb stored something, and the descent spent it.",
     why:
-      "Energy is the quantity physicists use to keep that story honest. It is not a substance that flows through wires or hides inside a moving object; it is a number that can be counted in different stores and followed through a transfer. Once a learner can say which store is emptying, which store is filling, and where the rest went, a large family of problems becomes one accounting question. The formulas for gravitational potential energy and kinetic energy are the two most common ways of counting those stores.",
+      "Energy is the number physicists use to keep that story honest. It is not a substance inside a moving object. It is a count of energy in different stores, followed through a transfer. The two formulas below are the common ways to count a store.",
   },
 
   explanation: [
     {
       heading: "Energy is stored, not used up",
       paragraphs: [
-        "A system has energy when it can cause a change. A moving ball can dent a wall, a raised mass can turn a turbine as it falls, and a stretched spring can launch a toy. Physicists describe these possibilities as energy stores: kinetic for motion, gravitational potential for position in a gravitational field, elastic potential for a stretched or compressed shape, thermal for the random motion of particles, chemical for the arrangement of atoms in a fuel or food, and nuclear for the arrangement of particles in a nucleus.",
-        "A transfer moves energy from one store to another. Lifting a box transfers energy from the chemical store of your muscles to the gravitational potential store of the box and the Earth. Dropping the box reverses that transfer: the gravitational store empties as the kinetic store fills. When the box lands, the kinetic store empties and the thermal store of the box, floor and air fills. The energy has not been used up; it has been spread into stores that are harder to use. That spreading is what physicists mean by dissipation.",
+        "A system has energy when it can cause a change. A moving ball can dent a wall. A raised mass can turn a turbine as it falls. A stretched spring can launch a toy. Physicists call these possibilities stores. Kinetic is motion. Gravitational is height. Elastic is a stretched shape. Thermal is particle motion. Chemical is fuel or food. Nuclear is inside a nucleus.",
+        "A transfer moves energy from one store to another. Lifting a box moves energy from your muscles to the box and the Earth. Dropping it reverses that transfer. The gravitational store empties as the kinetic store fills. When the box lands, the kinetic store empties and the thermal store fills. The energy has spread out, not vanished. Physicists call that spreading dissipation.",
       ],
     },
     {
       heading: "Gravitational potential energy depends on mass, height and gravity",
       paragraphs: [
-        "The gravitational potential energy gained by lifting an object is the work done against its weight. Weight is mass times gravitational field strength, and the distance moved is the change in height, so the energy transferred is mass times gravitational field strength times height. Near the Earth's surface the field strength is about 9.8 newtons per kilogram, and it is treated as constant over the heights in a school laboratory. That is an assumption: over hundreds of kilometres, the field strength changes and the simple formula no longer applies.",
-        "The formula counts a change, not an absolute amount. A book on a table has zero gravitational potential energy only because we chose the table as the reference level. Lifting it one metre above the table gives it the same increase in energy as lifting it one metre above the floor, even though the absolute height is different. The reference level cancels when the object falls back to where it started, which is why energy problems can choose any convenient zero.",
+        "Lifting an object works against its weight. Weight is mass times field strength, and the distance is the height change. So the energy transferred is mass times field strength times height. Near the ground the field strength is about 9.8 newtons per kilogram. Over hundreds of kilometres it changes, and the simple formula stops being exact.",
+        "The formula counts a change, not an absolute amount. A book on a table has no store, because the table was chosen as zero. Lifting it one metre adds the same energy wherever the zero sits. The reference level cancels when the object comes back to its start.",
       ],
     },
     {
       heading: "Kinetic energy depends on mass and the square of speed",
       paragraphs: [
-        "An object's kinetic energy is the energy it has because it is moving. Doubling the mass doubles the kinetic energy, but doubling the speed multiplies it by four, because speed appears squared. That is why a car's braking distance grows so quickly with speed: at twice the speed, the brakes must remove four times as much kinetic energy, and the distance needed is much greater than double. The relationship is not a linear rule that can be read off a graph by eye.",
-        "The square also explains why a light object can carry more kinetic energy than a heavy one. A 0.10 kg ball moving at 20 m/s has 20 J, while a 2.0 kg ball moving at 2 m/s has only 4 J. Mass matters, but speed matters more sharply. A learner who compares only masses will predict the wrong object, which is why the lesson separates the two factors before any calculation.",
+        "Kinetic energy is the energy of motion. Doubling the mass doubles the store. Doubling the speed multiplies it by four, because speed is squared. That is why braking distance grows so fast. At twice the speed the brakes remove four times the energy. The distance is much more than double.",
+        "The square also means a light object can carry more energy than a heavy one. A 0.10 kg ball at 20 m/s has 20 J. A 2.0 kg ball at 2 m/s has 4 J. Mass matters, and speed matters more sharply. Comparing masses alone predicts the wrong object every time.",
       ],
     },
     {
       heading: "Conservation lets you follow the whole transfer",
       paragraphs: [
-        "In a closed system, the total energy stays constant. Energy can move between stores and can be transferred to the surroundings, but it cannot be created or destroyed. A falling ball is a closed system only if the ball, the Earth and the surrounding air are all included. If the system is just the ball, its gravitational and kinetic energy decrease as thermal energy is transferred to the air and ground, and the missing energy is outside the system rather than gone.",
-        "This is the rule that turns a description into a calculation. If no energy is transferred to the surroundings by friction or air resistance, the loss from the gravitational store equals the gain in the kinetic store. If some energy is transferred by heating, the same accounting still works, but the kinetic energy gained is smaller than the gravitational energy lost. The difference is not a loss of energy; it is the amount transferred to the thermal store of the surroundings.",
+        "In a closed system the total energy stays constant. Energy moves between stores, and it can leave the system as heat or sound. It is never created or destroyed. A falling ball is closed only with the Earth and the air included. With the ball alone, the missing energy sits outside the system.",
+        "This rule turns a description into a calculation. With no friction, the gravitational loss equals the kinetic gain. With heating, the same accounting works and the kinetic gain is smaller. The difference went to the thermal store of the surroundings. Nothing was lost.",
       ],
     },
   ],
@@ -107,37 +107,37 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "Gravitational potential energy is the energy stored by raising a mass. The formula counts the change in height, so the reference level cancels when the object returns to its starting point.",
+        "Gravitational potential energy is stored by raising a mass. The formula counts a change in height. The reference level cancels when the object comes back.",
       notation: "GPE = m × g × h",
       caption:
-        "GPE is in joules, m in kilograms, g in newtons per kilogram and h in metres. A 2 kg book lifted 1.5 m gains 2 × 9.8 × 1.5 = 29.4 J.",
+        "GPE is in joules. Mass is in kilograms and height in metres. Field strength is in newtons per kilogram. A 2 kg book lifted 1.5 m gains 29.4 J, and the unit comes out as joules.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "Kinetic energy is the energy of motion. Speed is squared, so a small change in speed can change the energy much more than the same proportional change in mass.",
+        "Kinetic energy is the energy of motion. Speed is squared. A small speed change moves the store far more than the same mass change.",
       notation: "KE = ½ × m × v²",
       caption:
-        "KE is in joules, m in kilograms and v in metres per second. A 0.20 kg ball at 5 m/s has ½ × 0.20 × 25 = 2.5 J.",
+        "KE is in joules. Mass is in kilograms and speed is in metres per second. A 0.20 kg ball at 5 m/s has 2.5 J. The square of the speed is why this number grows so fast.",
     },
     {
       id: "r3",
       kind: "physics.units",
       body:
-        "Every quantity in an energy calculation has a unit, and the unit is how you check that the formula has been rearranged correctly. A bare number is not a physical answer.",
+        "Every quantity in an energy calculation has a unit. The unit is how you check that the formula was rearranged correctly. A bare number is not a physical answer.",
       notation: "energy: J · mass: kg · height: m · speed: m/s · g: N/kg",
       caption:
-        "Kilograms times newtons per kilogram gives newtons; newtons times metres gives joules. If the unit does not come out as joules, the rearrangement or the substitution is wrong.",
+        "Kilograms times newtons per kilogram gives newtons. Newtons times metres gives joules. If the unit is not joules, the substitution or the rearrangement is wrong.",
     },
     {
       id: "r4",
       kind: "physics.model",
       body:
-        "A roller coaster car at the top of a hill has a large gravitational potential store and almost no kinetic store. As it descends, the gravitational store empties and the kinetic store fills; at the bottom, friction and air resistance have also transferred some energy to the thermal store of the track and air.",
+        "A coaster car at the top has a large gravitational store. Its kinetic store is almost zero. As it descends the gravitational store empties and the kinetic store fills. Friction and air also move some energy to the thermal store.",
       notation: "top: GPE large, KE small → bottom: GPE small, KE large + thermal + sound",
       caption:
-        "The car is not creating energy as it speeds up. It is converting stored gravitational energy into kinetic energy, while some is dissipated to the surroundings.",
+        "The car does not create energy as it speeds up. It converts stored gravitational energy into kinetic energy. Some is dissipated to the track and the air.",
     },
   ],
 
@@ -148,21 +148,21 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
         "A 0.50 kg ball is released from rest and falls 1.8 m. Take g = 9.8 N/kg and ignore air resistance. Calculate the gravitational potential energy lost and the speed of the ball just before it lands.",
       steps: [
         {
-          move: "Use GPE = m × g × h and substitute the values: GPE = 0.50 kg × 9.8 N/kg × 1.8 m = 8.82 J.",
+          move: "Use GPE = m × g × h, then substitute: 0.50 × 9.8 × 1.8 = 8.82 J.",
           why:
-            "The ball loses gravitational potential energy as its height falls by 1.8 m. Multiplying mass, field strength and height counts that loss in joules.",
+            "The ball falls 1.8 m, so its gravitational store loses this much. Mass times field strength times height counts that loss in joules.",
         },
         {
           move:
-            "With no air resistance, the gravitational energy lost equals the kinetic energy gained: KE = 8.82 J.",
+            "Ignore air resistance, so the kinetic gain equals the gravitational loss: KE = 8.82 J.",
           why:
-            "The ball and the Earth form a closed system, and the only transfer is from the gravitational store to the kinetic store. No energy is transferred to the air by heating.",
+            "The ball and the Earth form a closed system here. The only transfer is from the gravitational store to the kinetic store.",
         },
         {
           move:
-            "Rearrange KE = ½ × m × v² to make v the subject: v = √(2 × KE ÷ m) = √(2 × 8.82 J ÷ 0.50 kg) = 5.94 m/s.",
+            "Rearrange KE = ½ × m × v²: v = √(2 × 8.82 ÷ 0.50) = 5.94 m/s.",
           why:
-            "Dividing the kinetic energy by half the mass gives the square of the speed; taking the square root returns the speed in metres per second.",
+            "Dividing the energy by half the mass gives the square of the speed. The square root returns the speed in metres per second.",
         },
       ],
       answer:
@@ -174,21 +174,21 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
         "A 60 kg cyclist freewheels from rest down a 12 m hill. Take g = 9.8 N/kg and ignore friction and air resistance. Calculate the gravitational potential energy lost and the speed at the bottom.",
       steps: [
         {
-          move: "Name the equation GPE = m × g × h, then substitute: GPE = 60 kg × 9.8 N/kg × 12 m = 7056 J.",
+          move: "Name the equation, then substitute: 60 × 9.8 × 12 = 7056 J.",
           why:
-            "The cyclist's height falls by 12 m, so the gravitational store empties by the mass times the field strength times that height. The result is about 7.1 kilojoules.",
+            "The cyclist falls 12 m, so the store empties by mass times field strength times height. That is about 7.1 kilojoules.",
         },
         {
           move:
-            "Use conservation: the kinetic energy at the bottom equals the gravitational energy lost, so KE = 7056 J.",
+            "Use conservation: the kinetic energy at the bottom is also 7056 J.",
           why:
-            "Ignoring friction and air resistance makes the cyclist and the Earth a closed system with only one transfer, from the gravitational store to the kinetic store.",
+            "Ignoring friction and air leaves one transfer, from the gravitational store to the kinetic store.",
         },
         {
           move:
-            "Rearrange KE = ½ × m × v²: v = √(2 × 7056 J ÷ 60 kg) = √235.2 = 15.3 m/s.",
+            "Rearrange to v = √(2 × 7056 ÷ 60) = √235.2 = 15.3 m/s.",
           why:
-            "The speed is found from the energy and the mass, not from the height directly. The square root is needed because the formula contains the square of the speed.",
+            "The speed comes from the energy and the mass, not from the height. The square root is needed because the speed is squared.",
         },
       ],
       answer:
@@ -199,41 +199,41 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "When a moving object stops, its energy has been used up and no longer exists.",
+      belief: "When a moving object stops, its energy has been used up.",
       whyItFails:
-        "The object's kinetic store empties, but the energy is transferred by friction, air resistance or an impact to the thermal store of the object and its surroundings. The total energy of the wider system is unchanged; only its usefulness for making the object move has gone.",
+        "The object's kinetic store empties. The energy moves to the thermal store of the object and the surroundings. Friction, air or an impact does the transfer. The total energy of the wider system is unchanged. Only its usefulness for moving the object has gone.",
       correction:
-        "Follow the energy into the surroundings. Say that the kinetic store empties and the thermal store of the surfaces and air fills, rather than saying the energy disappears.",
+        "Follow the energy into the surroundings. Say the kinetic store empties and the thermal store fills. Do not say the energy disappeared.",
       contrast: {
         wrong: "the ball stopped, so its energy was used up",
         right:
-          "the ball's kinetic store emptied into the thermal store of the floor and air, so the total energy stayed the same",
+          "the ball's kinetic store emptied into the thermal store of the floor and air. The total energy stayed the same",
       },
     },
     {
       id: "m2",
-      belief: "A heavier object always has more kinetic energy than a lighter object.",
+      belief: "A heavier object always has more kinetic energy.",
       whyItFails:
-        "Kinetic energy depends on the square of speed as well as on mass. A 0.10 kg ball at 20 m/s has 20 J, while a 2.0 kg ball at 2 m/s has only 4 J, so the lighter object can have five times as much kinetic energy.",
+        "Kinetic energy depends on the square of speed as well. A 0.10 kg ball at 20 m/s has 20 J. A 2.0 kg ball at 2 m/s has 4 J. The lighter ball carries five times as much energy.",
       correction:
-        "Compare both mass and speed before deciding. Calculate one half times mass times speed squared, or compare the products of mass and speed squared when the factor of one half is common.",
+        "Compare mass and speed together. Calculate one half times mass times speed squared. Or compare mass times speed squared, since the half is common to both.",
       contrast: {
         wrong: "the 2 kg ball must have more kinetic energy because it is heavier",
         right:
-          "the 0.10 kg ball at 20 m/s has 20 J, which is more than the 2.0 kg ball's 4 J at 2 m/s",
+          "the 0.10 kg ball at 20 m/s has 20 J. The 2.0 kg ball at 2 m/s has 4 J",
       },
     },
     {
       id: "m3",
-      belief: "An object at the top of a hill has no energy until it starts moving.",
+      belief: "An object at the top of a hill has no energy until it moves.",
       whyItFails:
-        "Gravitational potential energy is stored because of the object's position in the gravitational field, not because of its motion. The raised object can do work if it is released, which is exactly what having a store of energy means.",
+        "Gravitational potential energy comes from position in the field, not from motion. The raised object can do work if it is released. That is exactly what having a store of energy means.",
       correction:
-        "Treat height above a chosen reference level as a store. The object at rest at the top has gravitational potential energy even though its kinetic energy is zero.",
+        "Treat height above a chosen level as a store. The object at rest at the top has gravitational potential energy. Its kinetic energy is zero.",
       contrast: {
         wrong: "the car is stationary at the top, so it has no energy",
         right:
-          "the car has gravitational potential energy because of its height, and that store can be transferred to kinetic energy as it descends",
+          "the car has gravitational potential energy because of its height. That store can be transferred to kinetic energy as it descends",
       },
     },
   ],
@@ -244,13 +244,13 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       prompt:
         "A 2.0 kg book is lifted from a table to a shelf 1.5 m above it. Take g = 9.8 N/kg. Calculate the gravitational potential energy gained.",
       hint:
-        "Use mass times gravitational field strength times the change in height. The table can be the reference level, so the height change is 1.5 m.",
+        "Use mass times field strength times the height change. The table is the reference level, so the change is 1.5 m.",
       answer: "GPE = 2.0 kg × 9.8 N/kg × 1.5 m = 29.4 J.",
       feedback: {
         correct:
-          "You used the change in height rather than an absolute height, and the unit is joules because the calculation counts energy.",
+          "You used the change in height, not an absolute height. The unit is joules because the calculation counts energy.",
         incorrect:
-          "Check that you multiplied by both the mass and the height change. A common slip is to use only the mass or only the height, which cannot give an energy in joules.",
+          "Check that you multiplied the mass and the height change. Using only one of them cannot give an energy in joules.",
       },
     },
     {
@@ -262,9 +262,9 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       answer: "KE = ½ × 0.20 kg × (5.0 m/s)² = 2.5 J.",
       feedback: {
         correct:
-          "You squared the speed first, then multiplied by the mass and one half, and the answer is in joules.",
+          "You squared the speed first, then multiplied by the mass and one half. The answer is in joules.",
         incorrect:
-          "If you multiplied by 5 rather than by 25, you used the speed instead of its square. Kinetic energy depends on the square of the speed.",
+          "If you multiplied by 5 instead of 25, you used the speed, not its square. Kinetic energy uses the square of the speed.",
       },
     },
     {
@@ -272,14 +272,14 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       prompt:
         "A roller coaster car has 20,000 J of gravitational potential energy at the top of a hill. At the bottom it has 15,000 J of kinetic energy. Explain what happened to the other 5,000 J.",
       hint:
-        "The car is not a perfectly closed system on its own. Look for a transfer to the track and the air.",
+        "The car is not a closed system on its own. Look for a transfer to the track and the air.",
       answer:
         "The missing 5,000 J was transferred by friction and air resistance to the thermal store of the track, the car and the surrounding air, and some became sound. The total energy is still 20,000 J.",
       feedback: {
         correct:
-          "You accounted for the difference as a transfer to the surroundings rather than as energy that vanished.",
+          "You accounted for the difference as a transfer. The energy went to the surroundings and did not vanish.",
         incorrect:
-          "Energy is conserved. The 5,000 J did not disappear; it was transferred to the thermal store of the surroundings and to sound by friction and air resistance.",
+          "Energy is conserved. The 5,000 J moved to the thermal store of the surroundings and to sound. It did not disappear.",
       },
     },
   ],

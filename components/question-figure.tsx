@@ -754,15 +754,25 @@ function DistributionGraphic({ spec }: { spec: Extract<FigureSpec, { kind: "dist
     <svg viewBox={`0 0 ${L.width} ${L.height}`} role="presentation" aria-hidden="true">
       <line x1={L.width - 28} y1={L.plotTop} x2={L.width - 28} y2={L.baselineY} stroke="var(--line)" strokeWidth={1.4} />
       <line x1={28} y1={L.baselineY} x2={L.width - 24} y2={L.baselineY} stroke="var(--line)" strokeWidth={1.4} />
-      {L.bars.map((bar, i) => (
+      {L.bars.map((bar, i) => {
+        // A COUNT INSIDE A HIGHLIGHTED BAR IS DARK ON TEAL. Measured on the
+        // statistics-data page at 320 px: the highlight fill is --accent and the
+        // label is --text, which is about 2.6:1 — under AA, and in the
+        // screenshot the number on the bar the page points at was the one number
+        // a reader could not see. A tall bar keeps its count inside only when the
+        // bar is not highlighted; a highlighted bar's count sits above it, on the
+        // page's own background.
+        const insideBar = bar.h >= 26 && !bar.highlight;
+        return (
         <g key={i}>
           <rect x={bar.x} y={bar.y} width={bar.w} height={Math.max(0, bar.h)} rx={3}
             fill={bar.highlight ? "var(--accent)" : "var(--surface-sunken)"}
             stroke={bar.highlight ? "var(--accent)" : "var(--line)"} strokeWidth={1.4} />
-          <text x={bar.x + bar.w / 2} y={bar.h >= 26 ? bar.y + 16 : bar.y - 5} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">{bar.count}</text>
+          <text x={bar.x + bar.w / 2} y={insideBar ? bar.y + 16 : bar.y - 5} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">{bar.count}</text>
           <text x={bar.x + bar.w / 2} y={L.baselineY + 16} textAnchor="middle" fontSize={12} fill="var(--text-muted)">{bar.label}</text>
         </g>
-      ))}
+        );
+      })}
       {L.markers.map((marker, i) => (
         <g key={`m${i}`}>
           <line x1={marker.x} y1={L.plotTop + 8} x2={marker.x} y2={L.baselineY} stroke={marker.tone === "accent" ? "var(--accent)" : "var(--text-muted)"} strokeWidth={1.6} strokeDasharray="5 4" />

@@ -513,19 +513,35 @@ export function pageFor(send) {
     // broken. One click is watched here so a press that never arrived can be told
     // apart from a press the page handled, and only then is the element's own
     // click used, so the same handler still runs and the run says which happened.
+    // NO TIMED REMOVAL. The listener used to remove itself after 1.5 s, so a
+    // press the page handled later than that could never be seen and read as a
+    // drop — the fallback press then ran as well, and two presses for one meant
+    // two steps. `once` removes it on the first click, which is the only
+    // removal that is needed here.
     await evaluate(`const el = ${expr};
       window.__clickSeen = 0;
       if (el) {
         const on = () => { window.__clickSeen++; };
         el.addEventListener("click", on, { once: true });
-        setTimeout(() => el.removeEventListener("click", on), 1500);
       }
       return true;`);
     await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: p.x, y: p.y });
     await send("Input.dispatchMouseEvent", { type: "mousePressed", x: p.x, y: p.y, button: "left", clickCount: 1 });
     await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: p.x, y: p.y, button: "left", clickCount: 1 });
-    await sleep(150);
-    if (!(await evaluate("return window.__clickSeen || 0"))) {
+    // A PRESS IS AWAITED, NOT SAMPLED. The first version slept 150 ms and read
+    // the flag once, so a press the page handled late (a hydration frame, a slow
+    // repaint) read as a DROP and the element's own click was sent as well. Two
+    // presses for one intended press advanced two steps, and the lesson walk then
+    // oscillated and reported "could not reach step 3" — the dropped-press
+    // warning was the symptom, the second press was the fault. Poll for the flag
+    // instead, and only fall back when it never arrives within the window.
+    const pressBy = Date.now() + 2000;
+    let arrived = false;
+    while (!arrived && Date.now() < pressBy) {
+      arrived = !!(await evaluate("return window.__clickSeen || 0"));
+      if (!arrived) await sleep(60);
+    }
+    if (!arrived) {
       console.warn(`   ! ${what}: the browser dropped the press, so the element's own click was used`);
       await evaluate(`const el = ${expr}; if (el) el.click(); return true;`);
       await sleep(120);

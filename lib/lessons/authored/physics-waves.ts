@@ -66,38 +66,38 @@ export const PHYSICS_WAVES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A stadium crowd does a wave: each person stands up and sits down, but nobody walks around the stadium. The wave travels around the stands while the people stay roughly where they were. A rope shaken at one end does the same thing: the disturbance moves along the rope, but the rope's particles oscillate around their resting positions.",
+      "A stadium crowd does a wave. Each person stands up and sits down. Nobody walks around the stands. The wave travels while the people stay near their seats. A rope shaken at one end does the same. The disturbance moves along the rope. The rope's own particles move in place.",
     why:
-      "That separation is the idea the rest of the topic depends on. A wave transfers energy from one place to another without a net transfer of matter. Once a learner can see the oscillation and the travel as two different things, amplitude, wavelength and frequency stop being a list of definitions: they are measurements of the same moving pattern, and the wave equation connects them.",
+      "That split is the idea the whole topic rests on. A wave carries energy from place to place. It does not carry the material with it. The oscillation and the travel are two separate things. Then amplitude, wavelength and frequency stop being a list. They become measurements of one moving pattern, and the wave equation joins them.",
   },
 
   explanation: [
     {
       heading: "The oscillation and the travel are two different motions",
       paragraphs: [
-        "In a wave, particles oscillate around a resting position while the disturbance moves through the material. The particles do not travel along with the wave; they pass the disturbance on to their neighbours. A rope's particles move up and down, while the wave moves sideways along the rope. A sound wave's particles oscillate back and forth, while the compression moves through the air.",
-        "This is why a wave can carry energy through a medium without carrying the medium away. The energy arrives at the far end, but the same particles are still there. A floating leaf on a water wave bobs up and down rather than being carried all the way to the shore, which is the everyday version of the same distinction.",
+        "The particles oscillate around a resting position. The disturbance moves through the material. The particles do not travel with the wave. They pass the disturbance to their neighbours. A rope's particles move up and down, and the wave moves along the rope. Sound's particles move back and forth, and the compression moves through the air.",
+        "A wave carries energy through a material without carrying the material away. The energy arrives at the far end. The same particles are still there. A leaf on a pond bobs up and down as a wave passes. It is not carried to the far bank. That is the everyday version of this split.",
       ],
     },
     {
       heading: "Transverse and longitudinal describe the direction of oscillation",
       paragraphs: [
-        "A transverse wave oscillates perpendicular to the direction of travel. Light is transverse, and so is a wave on a rope: the rope moves up and down while the wave moves along it. A longitudinal wave oscillates parallel to the direction of travel. Sound is longitudinal: the air particles move back and forth along the same line as the wave, creating regions of compression and rarefaction.",
-        "The labels describe the geometry, not the medium. Water surface waves are mostly transverse, sound in air is longitudinal, and an earthquake produces both kinds at once. A learner who labels a wave by what it travels through, rather than by the direction of its oscillation, will misclassify the same wave when it changes medium.",
+        "A transverse wave oscillates across the direction of travel. Light is transverse. So is a rope wave. The rope moves up and down while the wave moves along it. A longitudinal wave oscillates along the direction of travel. Sound is longitudinal. Its air particles move back and forth along the line the wave takes. That motion makes compressions and rarefactions.",
+        "The two labels describe the geometry, not the material. Water surface waves are mostly transverse. Sound in air is longitudinal. An earthquake makes both kinds at once. A learner may label a wave by what it travels through. That learner will misclassify the wave after it changes medium.",
       ],
     },
     {
       heading: "Amplitude, wavelength and frequency measure different features",
       paragraphs: [
-        "Amplitude is the maximum displacement from the resting position. It is a distance, measured in metres, and it carries the energy: a larger amplitude means more energy is transferred, which is why a louder sound or a brighter light has a larger amplitude. Wavelength is the distance between two consecutive corresponding points on the wave, such as two crests, measured in metres. Frequency is the number of complete oscillations each second, measured in hertz.",
-        "Frequency and period are reciprocals: a wave with a frequency of 4 Hz has a period of one quarter of a second. The source sets the frequency. A loudspeaker driven at 170 Hz produces 170 compressions each second in the air, whatever the air is doing. The medium sets the speed. Those two facts together decide the wavelength, because the wave must fit one complete oscillation into the distance it travels during one period.",
+        "Amplitude is the largest displacement from the resting position. It is a distance in metres, and it carries the energy. A larger amplitude means more energy, so a louder sound has a larger amplitude. Wavelength is the distance between two neighbouring crests, also in metres. Frequency counts the complete oscillations each second, and it is measured in hertz.",
+        "Frequency and period are reciprocals. A wave at 4 Hz has a period of a quarter of a second. The source sets the frequency. A speaker driven at 170 Hz makes 170 compressions each second in the air. The medium sets the speed. Those two facts then fix the wavelength.",
       ],
     },
     {
       heading: "The wave equation is a consistency check, not a fourth definition",
       paragraphs: [
-        "Wave speed is frequency times wavelength. The units confirm the relationship: hertz is oscillations per second, wavelength is metres per oscillation, and the product is metres per second. The equation does not say that increasing frequency always increases speed. In the same medium, the speed is a property of the medium, so a higher frequency produces a shorter wavelength.",
-        "The model assumes the medium is uniform and the wave is travelling through it at a steady speed. Near a boundary, or in a medium whose properties change, the speed can change and the wave can refract. Those are extensions of the same relationship, not exceptions to it, and a good answer says which assumption is being made.",
+        "Wave speed is frequency times wavelength. The units show why. Hertz counts oscillations per second. Wavelength counts metres per oscillation. Their product is metres per second. The equation does not say a higher frequency always gives a higher speed. In one medium the speed is fixed, so a higher frequency means a shorter wavelength.",
+        "The model assumes a uniform medium and a steady speed. The speed can change near a boundary. It can also change where the material changes, and then the wave bends. Those are extensions of the same relationship. A good answer names the assumption it uses.",
       ],
     },
   ],
@@ -107,39 +107,39 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "Wave speed is the distance one complete oscillation travels each second. Frequency counts the oscillations and wavelength measures the distance of one, so their product is the speed.",
+        "Wave speed is the distance one complete oscillation travels each second. Frequency counts the oscillations. Wavelength measures one of them. Their product is the speed, because hertz is per second and wavelength is metres.",
       notation: "wave speed = frequency × wavelength",
       caption:
-        "A wave with frequency 4.0 Hz and wavelength 0.75 m travels 4.0 × 0.75 = 3.0 m/s. The unit is metres per second because hertz is per second and wavelength is metres.",
+        "A wave with a frequency of 4.0 Hz and a wavelength of 0.75 m travels 4.0 × 0.75 = 3.0 m/s. The unit is metres per second, because hertz counts per second and wavelength counts metres.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "The period is the time for one complete oscillation. It is the reciprocal of frequency, so a higher frequency means a shorter period.",
+        "The period is the time for one complete oscillation. It is the reciprocal of the frequency, so a higher frequency gives a shorter period.",
       notation: "period = 1 / frequency",
       caption:
-        "A frequency of 2 Hz means two oscillations each second, so one oscillation takes 0.5 s. A frequency of 10 Hz has a period of 0.1 s.",
+        "A frequency of 2 Hz means two oscillations each second, so one oscillation takes 0.5 s. A frequency of 10 Hz means ten each second, which gives a period of 0.1 s. The period is a time, so it is measured in seconds.",
     },
     {
       id: "r3",
       kind: "physics.units",
       body:
-        "Each wave quantity has its own unit, and the units are how you check that the wave equation has been used correctly. A bare number cannot tell you whether it is a frequency, a wavelength or a speed.",
+        "Each quantity has its own unit. The units are how you check that the equation was used correctly. A bare number cannot tell you which one it is. It could be a frequency, a wavelength or a speed.",
       notation:
         "frequency: Hz · period: s · wavelength: m · amplitude: m · wave speed: m/s",
       caption:
-        "Hertz means per second. Multiplying hertz by metres gives metres per second. If the unit is not a speed, the frequency and wavelength have not been multiplied in the right order.",
+        "Hertz means per second. Multiplying hertz by metres gives metres per second. If the unit is not a speed, the order is wrong. The frequency and the wavelength have not been multiplied.",
     },
     {
       id: "r4",
       kind: "physics.model",
       body:
-        "The same wave can be described by its pattern in space or its pattern in time. Wavelength is the spatial repeat; period is the temporal repeat; speed connects the two.",
+        "One wave has a pattern in space and a pattern in time. Either one can describe it. Wavelength is the repeat in space. Period is the repeat in time. Speed joins the two.",
       notation:
         "transverse: oscillation perpendicular to travel\nlongitudinal: oscillation parallel to travel\none wavelength per period → speed = wavelength / period",
       caption:
-        "A wave that repeats every 1.5 m and completes one oscillation every 0.5 s travels 1.5 m in 0.5 s, which is 3.0 m/s. The two descriptions are two views of the same motion.",
+        "A wave repeats every 1.5 m. It completes one oscillation every 0.5 s, so it travels 1.5 m in that time. That is 3.0 m/s. The two descriptions are two views of the same motion.",
     },
   ],
 
@@ -151,21 +151,21 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       steps: [
         {
           move:
-            "Frequency = number of oscillations / time = 12 / 6.0 s = 2.0 Hz.",
+            "Frequency is the count divided by the time. 12 / 6.0 s = 2.0 Hz.",
           why:
-            "Frequency counts complete oscillations each second, so twelve oscillations in six seconds is two each second.",
+            "Frequency counts complete oscillations each second. Twelve oscillations in six seconds is two each second.",
         },
         {
           move:
             "Period = 1 / frequency = 1 / 2.0 Hz = 0.5 s.",
           why:
-            "The period is the time for one complete oscillation, and it is the reciprocal of the frequency.",
+            "The period is the time for one oscillation. It is the reciprocal of the frequency.",
         },
         {
           move:
             "Wave speed = frequency × wavelength = 2.0 Hz × 1.5 m = 3.0 m/s.",
           why:
-            "Each second the wave completes two oscillations, and each oscillation occupies 1.5 m, so the disturbance advances 3.0 m each second.",
+            "Each second the wave makes two oscillations. Each one takes 1.5 m, so the disturbance moves 3.0 m each second.",
         },
       ],
       answer:
@@ -180,13 +180,13 @@ export const PHYSICS_WAVES: AuthoredLesson = {
           move:
             "Wave speed = frequency × wavelength = 170 Hz × 2.0 m = 340 m/s.",
           why:
-            "Multiplying the number of oscillations each second by the length of one oscillation gives the distance travelled each second.",
+            "Multiplying the oscillations each second by the length of one gives the distance each second.",
         },
         {
           move:
             "Time = distance / speed = 680 m / 340 m/s = 2.0 s.",
           why:
-            "The sound travels 340 m each second, so 680 m takes two seconds at that steady speed.",
+            "The sound covers 340 m each second. So 680 m takes two seconds at that speed.",
         },
       ],
       answer:
@@ -197,11 +197,11 @@ export const PHYSICS_WAVES: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "A louder sound must have a higher frequency than a quieter sound.",
+      belief: "A louder sound must have a higher frequency than a quieter one.",
       whyItFails:
-        "Loudness and pitch are separate measurements. Amplitude controls how much energy the wave carries and therefore how loud it sounds, while frequency controls how many oscillations occur each second and therefore the pitch. A loud low note and a quiet high note can have either property without the other, so loudness cannot be used to infer frequency.",
+        "Loudness and pitch are separate measurements. Amplitude sets how much energy the wave carries, so it sets loudness. Frequency sets how many oscillations happen each second, so it sets pitch. A loud low note and a quiet high note are both possible. So loudness cannot tell you the frequency.",
       correction:
-        "Read loudness from amplitude and pitch from frequency. They are independent features of the same wave, and changing one does not require changing the other.",
+        "Read loudness from the amplitude and pitch from the frequency. They are independent features of one wave. Changing one does not require changing the other.",
       contrast: {
         wrong: "the sound is louder, so its frequency must have increased",
         right: "the amplitude increased, so the sound is louder while the pitch stays the same",
@@ -211,9 +211,9 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "m2",
       belief: "A wave carries the material of the medium along with it.",
       whyItFails:
-        "The particles of the medium oscillate around their resting positions and pass the disturbance to their neighbours; they do not travel with the wave. A floating leaf bobs as a water wave passes but is not carried all the way across the pond. What moves forward is the disturbance and the energy it carries, not the matter.",
+        "The particles oscillate around their resting positions and pass the disturbance on. They do not travel with the wave. A leaf bobs as a water wave passes. It is not carried across the pond. What moves forward is the disturbance and its energy.",
       correction:
-        "Separate the oscillation from the travel. The particles oscillate locally while the wave pattern and its energy move through the medium.",
+        "Separate the oscillation from the travel. The particles oscillate locally while the pattern and its energy move through the material.",
       contrast: {
         wrong: "the wave carries the water across the pond",
         right: "the wave carries energy across the pond while the water oscillates in place",
@@ -223,9 +223,9 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "m3",
       belief: "Increasing a wave's frequency always increases its speed.",
       whyItFails:
-        "In a given uniform medium, the wave speed is set by the medium, not by the source. The source sets the frequency. If the frequency rises while the speed stays the same, the wavelength must shorten, because the wave still has to fit one oscillation into the distance it travels during one period.",
+        "In one uniform medium, the medium sets the speed and the source sets the frequency. If frequency rises while speed stays the same, the wavelength must shorten. The wave still fits one oscillation into the distance it covers in one period.",
       correction:
-        "Use the wave equation as a relationship among three quantities. In the same medium, changing frequency changes wavelength; it does not change the speed.",
+        "Use the wave equation as a link between three quantities. In the same medium, a change in frequency changes the wavelength, not the speed.",
       contrast: {
         wrong: "the frequency doubled, so the wave must travel twice as fast",
         right: "the frequency doubled and the speed stayed the same, so the wavelength halved",
@@ -239,14 +239,14 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       prompt:
         "A wave completes 20 oscillations in 5.0 s and has a wavelength of 0.50 m. Calculate its frequency, period and speed.",
       hint:
-        "Divide the number of oscillations by the time for frequency. The period is the reciprocal of frequency, and speed is frequency times wavelength.",
+        "Divide the count by the time to get frequency. The period is its reciprocal, and speed is frequency times wavelength.",
       answer:
         "Frequency = 20 / 5.0 s = 4.0 Hz. Period = 1 / 4.0 Hz = 0.25 s. Speed = 4.0 Hz × 0.50 m = 2.0 m/s.",
       feedback: {
         correct:
-          "You kept the three quantities separate: frequency from the count, period as its reciprocal, and speed from frequency times wavelength.",
+          "You kept the three quantities apart. Frequency came from the count, period from its reciprocal, and speed from frequency times wavelength.",
         incorrect:
-          "A common slip is to divide wavelength by frequency. The wave equation multiplies them, because hertz is per second and wavelength is metres per oscillation.",
+          "A common slip is to divide wavelength by frequency. The equation multiplies them, because hertz is per second and wavelength is metres per oscillation.",
       },
     },
     {
@@ -254,14 +254,14 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       prompt:
         "Light travels at 3.0 × 10⁸ m/s in a vacuum and has a frequency of 6.0 × 10¹⁴ Hz. Calculate its wavelength.",
       hint:
-        "Rearrange the wave equation to make wavelength the subject, then divide the speed by the frequency.",
+        "Rearrange the wave equation to make wavelength the subject. Then divide the speed by the frequency.",
       answer:
         "Wavelength = speed / frequency = 3.0 × 10⁸ m/s / 6.0 × 10¹⁴ Hz = 5.0 × 10⁻⁷ m, or 500 nm.",
       feedback: {
         correct:
-          "You rearranged the equation before substituting, and the powers of ten give a wavelength of 5.0 × 10⁻⁷ m, which is 500 nanometres.",
+          "You rearranged the equation before substituting. The powers of ten give 5.0 × 10⁻⁷ m, which is 500 nanometres.",
         incorrect:
-          "If you multiplied the speed by the frequency, the units would not cancel to metres. The equation must be rearranged to wavelength = speed / frequency first.",
+          "If you multiplied speed by frequency, the units would not come out as metres. Rearrange to wavelength = speed / frequency first.",
       },
     },
     {
@@ -269,14 +269,14 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       prompt:
         "A sound wave passes from air into water, where it travels faster. State what happens to its frequency and its wavelength, and explain why.",
       hint:
-        "The source sets the frequency at the boundary; the medium sets the speed. Use the wave equation to see what must adjust.",
+        "The source sets the frequency at the boundary, and the medium sets the speed. Use the equation to see what adjusts.",
       answer:
         "The frequency stays the same because it is set by the source. The speed increases in water, so the wavelength must increase, because speed = frequency × wavelength and the frequency is unchanged.",
       feedback: {
         correct:
-          "You kept the source's frequency fixed and let the medium change the speed, so the wavelength adjusted to keep the equation true.",
+          "You held the source's frequency fixed and let the medium change the speed. The wavelength then adjusted to keep the equation true.",
         incorrect:
-          "The frequency does not change at a boundary; the wave is still driven by the same source. It is the speed and wavelength that change when the medium changes.",
+          "The frequency does not change at a boundary. The same source still drives the wave. It is the speed and the wavelength that change with the medium.",
       },
     },
   ],
