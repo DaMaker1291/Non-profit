@@ -62,38 +62,38 @@ export const COMPUTING_BINARY: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A photograph on a phone is not stored as a tiny picture. It is stored as a very long pattern of ones and zeros: each pixel contributes numbers for red, green and blue, and each of those numbers is itself a pattern of bits. A text message works the same way. The computer is not storing the letter or the colour directly; it is storing patterns and a rule that says what those patterns mean.",
+      "A photo on a phone is not stored as a tiny picture. It is stored as a long pattern of ones and zeros. Each pixel adds numbers for red, green and blue. Each of those numbers is itself a pattern of bits. A text message works the same way. The computer does not store the letter or the colour. It stores patterns, plus a rule that says what they mean.",
     why:
-      "A bit is a value with exactly two possibilities, written 0 and 1. Eight bits make a byte, and a byte has 256 possible patterns. Binary is a positional notation: the rightmost bit is worth 1, the next is worth 2, then 4, 8 and so on, so the pattern 1000 is eight, not one thousand. Hexadecimal groups four bits into one digit, which is why a byte is written with two hexadecimal digits. Encoding adds the meaning: the same eight bits can be the number 65, the character A, or one channel of a colour. This lesson keeps the pattern, the value and the meaning separate, because confusing them is the main source of errors in data representation.",
+      "A bit has exactly two states, written 0 and 1. Eight bits make a byte, and a byte has 256 patterns. Binary is positional. The rightmost bit is worth 1. The next is worth 2, then 4, then 8, and so on. So the pattern 1000 is eight, not a thousand. Hex packs four bits into one digit. That is why a byte takes two hex digits. Encoding adds the meaning. The same eight bits can be the number 65, the letter A, or one colour channel. This lesson keeps pattern, value and meaning apart. Mixing them up causes most data errors.",
   },
 
   explanation: [
     {
       heading: "A bit is one choice; a byte is eight of them",
       paragraphs: [
-        "A bit has two states, 0 and 1. One bit can therefore distinguish two possibilities, two bits can distinguish four, and n bits can distinguish 2ⁿ patterns. A byte is eight bits, so it has 2⁸ = 256 patterns. Those patterns are normally used for the whole numbers 0 to 255, which is 256 values because zero is one of them.",
-        "The same pattern can mean different things. The byte 01000001 is the denary number 65, and it is also the ASCII code for the capital letter A. A red pixel channel with the value 255 is a bright red contribution; the same byte could be a small integer in a calculation. The bits do not carry their meaning inside them. A convention, called an encoding, says how to interpret them.",
+        "A bit has two states, 0 and 1. One bit tells two possibilities apart. Two bits tell four apart. Eight bits tell 256 apart, because 2 to the power 8 is 256. A byte is eight bits, so it holds 256 patterns. Those patterns usually stand for the numbers 0 to 255. Zero is one of them, which is why the largest is 255.",
+        "The same pattern can mean different things. The byte 01000001 is 65. It is also the ASCII code for a capital A. A red channel at 255 is a bright red part of a pixel. The same byte could be a small number in a sum. The bits carry no meaning inside them. A rule, called an encoding, says how to read them.",
       ],
     },
     {
       heading: "Place value turns a bit pattern into a number",
       paragraphs: [
-        "Write the place values above an eight-bit pattern from left to right: 128, 64, 32, 16, 8, 4, 2, 1. Each place is a power of two. Multiply each bit by its place value and add the results. For 1001 1100, the ones sit in the 128, 16, 8 and 4 columns, so the value is 128 + 16 + 8 + 4 = 156. The spaces between nibbles are only for readability; they do not change the value.",
-        "To convert in the other direction, subtract the largest place value that fits, write a 1 there, and continue with the remainder. For 202, 128 fits and leaves 74; 64 fits and leaves 10; 8 fits and leaves 2; 2 fits and leaves 0. The remaining places receive 0, giving 1100 1010. Always add the selected place values back at the end. That check catches a bit placed in the wrong column, which is the most common conversion error.",
+        "Write the place values above an eight-bit pattern: 128, 64, 32, 16, 8, 4, 2 and 1. Each place is a power of two. Multiply each bit by its place and add the results. In 1001 1100 the ones sit at 128, 16, 8 and 4. The value is 128 + 16 + 8 + 4, which is 156. The gap between nibbles is only for reading. It does not change the value.",
+        "To go the other way, subtract the largest place that fits. Write a 1 there and keep the remainder. For 202, 128 fits and leaves 74. Then 64 fits and leaves 10. Then 8 fits and leaves 2, and 2 fits. The other places get 0, giving 1100 1010. Add the chosen places back at the end. That check catches a bit in the wrong column.",
       ],
     },
     {
       heading: "Addition carries left, and a fixed width can overflow",
       paragraphs: [
-        "Binary addition uses the same column method as denary. Starting at the right, 0 + 0 = 0 and 1 + 0 = 1. When 1 + 1 = 10 in binary, write 0 in the current column and carry 1 to the next column to the left. Three ones in a column produce 11: write 1 and carry 1. The carry is not an extra number added at the end; it is part of the next column's sum.",
-        "An eight-bit register has only eight columns. Adding 1111 1111 (255) and 0000 0001 (1) produces a 1 in a ninth column and zeros in the original eight. If the carry out is discarded, the stored byte reads 0000 0000, which is not the arithmetic answer. That is overflow: the true result needs more bits than the storage provides. A program must detect it, use a wider type, or reject the value rather than silently treating the wrapped result as correct.",
+        "Binary addition uses the column method from denary. Start at the right. 0 + 0 is 0 and 1 + 0 is 1. When 1 + 1 gives 10, write 0 and carry 1 left. Three ones in a column give 11: write 1 and carry 1. The carry joins the next column's sum. It is not an extra number added at the end.",
+        "An eight-bit register has eight columns. Add 1111 1111 (255) and 0000 0001 (1). The sum has a 1 in a ninth column and zeros in the first eight. If that carry is dropped, the stored byte reads 0000 0000. That is not the arithmetic answer. This is overflow: the true result needs more bits. A program must detect it, widen the type, or reject the value. It must not treat the wrapped byte as correct.",
       ],
     },
     {
       heading: "Hexadecimal is shorthand, and encoding supplies meaning",
       paragraphs: [
-        "Four bits have 16 possible patterns, so one hexadecimal digit can stand for exactly one nibble. The digits are 0 to 9 and A to F, where A is ten and F is fifteen. A byte is two nibbles, so it is always two hexadecimal digits: 1001 1100 becomes 9C. Hexadecimal is not what the processor stores; the hardware stores bit states. Hex is a compact notation that makes long binary patterns easier for a person to read, copy and compare.",
-        "Encoding is a separate decision. ASCII maps a limited set of characters to numbers, while Unicode provides a much larger set, including characters from many writing systems and emoji. An image encoder might store three bytes per pixel for red, green and blue, and a sound encoder stores samples of amplitude at regular time intervals. In every case the bits are the same kind of thing; the encoding is the rule that turns them into a character, a colour or a sound. Changing the encoding can change the meaning without changing a single bit.",
+        "Four bits make 16 patterns, so one hex digit stands for one nibble. The digits are 0 to 9 and A to F. A is ten and F is fifteen. A byte is two nibbles, so it takes two hex digits. 1001 1100 becomes 9C. The processor does not store hex. It stores bit states. Hex is a short notation that helps a person read and copy long patterns.",
+        "Encoding is a separate choice. ASCII maps a small set of characters to numbers. Unicode maps a much larger set, across many writing systems. An image may store three bytes per pixel, for red, green and blue. A sound file stores samples of loudness over time. The bits are the same kind of thing each time. The encoding turns them into a letter, a colour or a sound. Change the encoding and the meaning changes, with no bit changed.",
       ],
     },
   ],
@@ -103,7 +103,7 @@ export const COMPUTING_BINARY: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This function converts a whole number from 0 to 255 into an eight-bit string. It checks the range first, then tests each place value from 128 down to 1, subtracting a place whenever it fits. The returned string shows leading zeros, because an eight-bit byte always has eight positions.",
+        "This function turns a whole number from 0 to 255 into eight bits. It checks the range first. It then tests each place from 128 down to 1. A place that fits gives a 1, and its value is subtracted. The result keeps leading zeros, because a byte always has eight positions.",
       notation: `def to_binary(value):
     if value < 0 or value > 255:
         raise ValueError("one byte holds 0 to 255")
@@ -118,38 +118,38 @@ export const COMPUTING_BINARY: AuthoredLesson = {
 
 print(to_binary(156))`,
       caption:
-        "Run it with 156, 0 and 255. The guard is part of the representation: a function that silently accepts 256 is not converting to one byte.",
+        "Run it with 156, 0 and 255. The guard is part of the job. A function that quietly accepts 256 is not converting to one byte. A byte holds 0 to 255, and nothing more.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Trace the function with value = 156. The place values that fit are 128, 16, 8 and 4; each subtraction leaves a smaller remainder, and every other place receives a zero.",
+        "Trace the function with the value 156. The places that fit are 128, 16, 8 and 4. Each subtraction leaves a smaller remainder. Every other place gets a zero.",
       notation:
         "place 128: 156 >= 128 -> bit 1, remainder 28 · place 64: 28 < 64 -> 0, remainder 28 · place 32: 28 < 32 -> 0, remainder 28 · place 16: 28 >= 16 -> 1, remainder 12 · place 8: 12 >= 8 -> 1, remainder 4 · place 4: 4 >= 4 -> 1, remainder 0 · place 2: 0 < 2 -> 0 · place 1: 0 < 1 -> 0 · result = 10011100",
       caption:
-        "The trace records the remainder after each decision, so the final bits can be checked against the arithmetic rather than trusted as a string.",
+        "The trace records the remainder after each decision. You can check the final bits against the arithmetic instead of trusting the string. That is how a bit in the wrong column shows up.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "These tests cover both ends of the byte range, a normal value and the first value that cannot fit. The boundary cases are the ones that expose an off-by-one error or a missing range check.",
+        "These tests cover both ends of the byte range. They also cover a normal value and the first value that cannot fit. The boundary cases catch an off-by-one error or a missing guard.",
       notation:
         'to_binary(0) = "00000000" · to_binary(156) = "10011100" · to_binary(255) = "11111111" · to_binary(256) raises ValueError',
       caption:
-        "Testing only 156 would pass even if the function had no leading zeros and accepted values above 255.",
+        "Testing only 156 would still pass if the function lost leading zeros. It would also pass if the function accepted 256. The two boundary tests are what make the check real.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "A learner wants to display the byte 9C but prints 0x9c. Python's hex function adds a prefix and uses lower-case letters. Formatting the value with two upper-case hexadecimal digits gives the byte-sized notation the learner intended.",
+        "A learner wants to show the byte 9C but prints 0x9c. Python's hex function adds a prefix and uses lower case. Formatting the value as two upper-case digits gives byte notation.",
       notation: `value = 156
 print(hex(value))            # 0x9c
 print(format(value, "02X"))  # 9C`,
       caption:
-        "The prefix and case are notation choices, not a different value. The repair is to choose the display format, not to change the number.",
+        "The prefix and the letter case are notation choices, not a different value. The repair is to pick the display format. It is not to change the number itself.",
     },
   ],
 
@@ -159,27 +159,27 @@ print(format(value, "02X"))  # 9C`,
       prompt: "Convert the denary number 156 into an eight-bit binary pattern. Show how the place values are used.",
       steps: [
         {
-          move: "Write the eight place values above the columns: 128, 64, 32, 16, 8, 4, 2, 1.",
+          move: "Label the columns with the place values: 128, 64, 32, 16, 8, 4, 2 and 1.",
           why:
-            "Binary is positional. The leftmost bit is worth 128 in an eight-bit byte, not 10 or 100 as it would be in denary, so the columns must be labelled before any bit is chosen.",
+            "Binary is positional. The leftmost bit is worth 128 in a byte, not 10 or 100, so label the columns first.",
         },
         {
           move:
-            "The largest place that fits is 128, so write 1 there and subtract: 156 − 128 = 28. The next two places, 64 and 32, are larger than 28, so write 0 and 0.",
+            "128 fits, so write 1 and subtract: 156 − 128 = 28. The places 64 and 32 are too big, so write 0 and 0.",
           why:
-            "A place value is either used once or not at all. Subtracting the used place keeps the remainder as the value still to be represented.",
+            "A place is used once or not at all. Subtracting it keeps the part still to be represented.",
         },
         {
           move:
-            "16 fits into 28, leaving 12; 8 fits, leaving 4; 4 fits, leaving 0. The remaining places, 2 and 1, receive 0.",
+            "16 fits into 28 and leaves 12. Then 8 leaves 4, and 4 leaves 0. The places 2 and 1 get 0.",
           why:
-            "Each subtraction removes the part of the value already represented by a 1. When the remainder reaches zero, every remaining place must be 0.",
+            "Each subtraction removes the part already shown by a 1. At zero, every remaining place is 0.",
         },
         {
           move:
-            "Read the bits left to right: 1001 1100. Check: 128 + 16 + 8 + 4 = 156.",
+            "Read the bits: 1001 1100. Check: 128 + 16 + 8 + 4 = 156.",
           why:
-            "Adding the selected place values back is an independent check. It catches a bit written in the wrong column, even if the pattern looks plausible.",
+            "Adding the chosen places back is an independent check. It catches a bit in the wrong column.",
         },
       ],
       answer:
@@ -192,27 +192,27 @@ print(format(value, "02X"))  # 9C`,
       steps: [
         {
           move:
-            "Read the values as a check: 1011 0110 is 182, and 0010 1101 is 45. The true sum is 227, which is below 256, so an eight-bit result is possible.",
+            "Check in denary: 1011 0110 is 182 and 0010 1101 is 45. The sum is 227, below 256, so eight bits can hold it.",
           why:
-            "A denary estimate tells you whether a carry out should exist. Without it, a missing carry can look like a valid but wrong byte.",
+            "A denary estimate tells you whether a carry out should appear. Without it, a missing carry looks valid.",
         },
         {
           move:
-            "Add the right nibble: 0110 (6) + 1101 (13) = 19, which is 1 0011 in binary. Write 0011 and carry 1 into the next nibble.",
+            "Add the right nibble: 0110 (6) + 1101 (13) = 19, which is 1 0011. Write 0011 and carry 1.",
           why:
-            "Nineteen needs five bits, but only four belong to this nibble. The fifth bit is the carry into the next column, not a digit that can be dropped.",
+            "Nineteen needs five bits, and only four belong here. The fifth bit is the carry, not a digit to drop.",
         },
         {
           move:
-            "Add the left nibble, including the carry: 1011 (11) + 0010 (2) + 1 = 14, which is 1110. There is no carry out of the eighth bit.",
+            "Add the left nibble with the carry: 1011 (11) + 0010 (2) + 1 = 14, which is 1110. No carry leaves the eighth bit.",
           why:
-            "The carry from the lower nibble is part of the next column's sum. Leaving it out produces 1101, which is 13 instead of 14 and gives the wrong final byte.",
+            "The lower carry is part of this sum. Leaving it out gives 1101, which is 13 and a wrong byte.",
         },
         {
           move:
-            "Combine the nibbles: 1110 0011. In denary this is 128 + 64 + 32 + 2 + 1 = 227, matching 182 + 45.",
+            "Join the nibbles: 1110 0011. In denary that is 128 + 64 + 32 + 2 + 1 = 227, matching 182 + 45.",
           why:
-            "Checking both the denary sum and the place-value sum verifies the result. No ninth bit was produced, so the byte has not overflowed.",
+            "Both checks verify the result. No ninth bit appeared, so the byte did not overflow.",
         },
       ],
       answer:
@@ -223,11 +223,11 @@ print(format(value, "02X"))  # 9C`,
   misconceptions: [
     {
       id: "m1",
-      belief: "The binary pattern 10 means ten, because the digits are read as a decimal number.",
+      belief: "The pattern 10 means ten, because the digits look like a decimal number.",
       whyItFails:
-        "The digits in a positional system are multiplied by the place values of that base. In binary the places are powers of two, so 10 means one 2 and zero 1s, which is two. In denary the same two digits mean ten because the place values are powers of ten.",
+        "A digit's value comes from its place in that base. In binary the places are powers of two. So 10 means one 2 and zero 1s, which is two. In denary the same digits mean ten, because there the places are powers of ten.",
       correction:
-        "Label the columns before reading a pattern. In an eight-bit value, 0000 0010 is two and 0000 1010 is ten; the written digits alone do not tell you the value.",
+        "Label the columns before you read a pattern. In a byte, 0000 0010 is two and 0000 1010 is ten. The digits alone do not give the value.",
       contrast: {
         wrong: "10 in binary is ten because the digits are 1 and 0",
         right: "10 in binary is 2, because the left digit is worth 2 and the right is worth 1",
@@ -235,11 +235,11 @@ print(format(value, "02X"))  # 9C`,
     },
     {
       id: "m2",
-      belief: "Hexadecimal is the language the computer uses internally, so a program stores hex digits.",
+      belief: "Hexadecimal is the language the computer uses inside, so a program stores hex digits.",
       whyItFails:
-        "The hardware stores bit states. Hexadecimal is a base-16 notation that groups four bits into one digit, which makes a byte readable as two characters instead of eight. The processor does not need hex; a person reads it.",
+        "The hardware stores bit states. Hex is a base-16 notation that packs four bits into one digit. It turns a byte into two characters instead of eight. The processor does not need hex; a person reads it.",
       correction:
-        "Treat hexadecimal as a display and editing notation. Convert it back to nibbles when you need to see the actual bits: 9C is 1001 1100, not a separate kind of storage.",
+        "Treat hex as a display and editing notation. Convert it back to nibbles to see the bits: 9C is 1001 1100. It is not a separate kind of storage.",
       contrast: {
         wrong: "The byte is stored as the characters 9C",
         right: "The byte is stored as eight bits; 9C is a compact way to write those bits",
@@ -247,11 +247,11 @@ print(format(value, "02X"))  # 9C`,
     },
     {
       id: "m3",
-      belief: "An eight-bit byte can store 256, because 2⁸ = 256.",
+      belief: "An eight-bit byte can store 256, because 2 to the power 8 is 256.",
       whyItFails:
-        "256 is the number of distinct patterns, not the largest value. The patterns run from 0000 0000 (0) to 1111 1111 (255). Adding one to 255 requires a ninth bit, so 256 cannot be represented in one byte.",
+        "256 is the number of patterns, not the largest value. The patterns run from 0000 0000 (0) to 1111 1111 (255). Adding one to 255 needs a ninth bit. So 256 does not fit in one byte.",
       correction:
-        "Count the patterns and the endpoints separately: n bits give 2ⁿ patterns and, for unsigned whole numbers, a maximum of 2ⁿ − 1. For eight bits that is 256 patterns from 0 to 255.",
+        "Count patterns and endpoints apart. n bits give 2 to the power n patterns. For unsigned numbers the largest is 2 to the power n minus 1. Eight bits give 256 patterns from 0 to 255.",
       contrast: {
         wrong: "eight bits can hold any value up to 256",
         right: "eight bits hold 256 patterns, representing 0 to 255",
@@ -264,28 +264,28 @@ print(format(value, "02X"))  # 9C`,
       id: "p1",
       prompt: "Convert the binary pattern 1011 0110 into denary. Show the place values you use.",
       hint:
-        "Start at the left with 128 and halve the place value each time. Add only the places where the bit is 1.",
+        "Start at the left with 128 and halve the place each time. Add only the places where the bit is 1.",
       answer:
         "1011 0110 = 128 + 32 + 16 + 4 + 2 = 182.",
       feedback: {
         correct:
-          "You labelled the positions with powers of two and added only the selected places, rather than reading the digits as a denary number.",
+          "You labelled the places with powers of two. You added only the chosen places, instead of reading the digits as denary.",
         incorrect:
-          "The leftmost bit is worth 128, not 100. Check each 1 against its place value before adding.",
+          "The leftmost bit is worth 128, not 100. Check each 1 against its place before you add.",
       },
     },
     {
       id: "p2",
       prompt: "Convert 202 into an eight-bit binary pattern.",
       hint:
-        "Subtract the largest power of two that fits, then continue with the remainder. Remember to keep leading zeros.",
+        "Subtract the largest power of two that fits. Then repeat with the remainder. Keep the leading zeros.",
       answer:
         "202 = 128 + 64 + 8 + 2, so the pattern is 1100 1010.",
       feedback: {
         correct:
-          "You used the largest fitting place values and kept all eight positions, including the trailing zero.",
+          "You used the largest fitting places and kept all eight positions, including the trailing zero.",
         incorrect:
-          "Start with 128 and subtract it. The remainder is 74, then 64 fits, and the remaining 10 is made from 8 and 2.",
+          "Start with 128 and subtract it, which leaves 74. Then 64 fits, and the last 10 comes from 8 and 2.",
       },
     },
     {
@@ -293,14 +293,14 @@ print(format(value, "02X"))  # 9C`,
       prompt:
         "Add 1011 and 0110 in a four-bit register. Give the four-bit result and explain whether overflow occurred.",
       hint:
-        "Add from the right. When a column produces 1 + 1, write 0 and carry 1. Does the final carry have a column inside four bits?",
+        "Add from the right. When a column gives 1 + 1, write 0 and carry 1. Does the last carry have a column in four bits?",
       answer:
         "1011 (11) + 0110 (6) = 10001 (17), which needs five bits. A four-bit register keeps 0001 and produces a carry out, so the stored result 0001 is not the true sum: overflow occurred.",
       feedback: {
         correct:
-          "You separated the five-bit arithmetic result from the four-bit stored result and named the discarded carry as overflow.",
+          "You kept the five-bit sum and the four-bit stored result apart. You named the dropped carry as overflow.",
         incorrect:
-          "The sum is not 1001. Work from the right: 1 + 0 = 1, 1 + 1 = 0 carry 1, 0 + 1 + 1 = 0 carry 1, and the final 1 + 0 + 1 produces a carry out.",
+          "The sum is not 1001. Work from the right. 1 + 0 = 1. Then 1 + 1 gives 0 and carries 1. Then 0 + 1 + 1 gives 0 and carries 1. The last column carries out.",
       },
     },
   ],

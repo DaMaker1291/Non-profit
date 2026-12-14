@@ -56,30 +56,32 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
   },
   introduction: {
     hook:
-      "A pupil receives an email that looks exactly like the school's password-reset page. It asks them to sign in, and the page passes the password to an attacker. The school's server was never broken into, its encryption was never cracked, and its firewall did nothing wrong. The weakest link was a person making a fast judgement about a link.",
+      "A pupil gets an email that looks like the school's password page. It asks them to sign in. The page passes the password to an attacker. Nobody broke into the school's server. Nobody cracked its encryption. The firewall did its job. The weak link was a person who trusted a link.",
     why:
-      "Security is usually taught as a glossary: malware, phishing, firewall, encryption. That list does not help a learner decide what to do when a message asks for a password. The useful model is a chain: an attacker wants something, finds a way in, and the defender tries to raise the cost or reduce the damage. Every control protects a particular link, and every control leaves something out. Naming that remainder is the difference between security awareness and a poster.",
+      "Security is often taught as a word list. That list does not help when a message asks for a password. The useful model is a chain. An attacker wants something. They find a way in. The defender raises the cost or cuts the damage. Each control guards one link, and each control leaves a gap. Naming that gap is real security, not a poster.",
   },
   explanation: [
     {
       heading: "A threat needs a route into a system",
       paragraphs: [
-        "A threat is something that can cause harm: a phishing campaign, a stolen laptop, a malicious insider. A vulnerability is a weakness the threat can use: a reused password, an unpatched server, an input field that trusts whatever it receives. A defence reduces the chance or the impact of the threat reaching the vulnerability. These are different objects, and mixing them produces useless advice such as “the threat is weak passwords” when the password is the vulnerability and the attacker is the threat.",
-        "The route matters because defences are local. A firewall filters network traffic but cannot stop a user typing a password into a fake page. Two-factor authentication helps when a password is stolen but does not repair a server that exposes every record. Good security work starts by drawing the path from attacker to asset, then asks which step is cheapest to block and what remains if that block fails.",
+        "A threat is something that can cause harm. It might be a phishing campaign or a stolen laptop. A vulnerability is the weakness the threat uses. It might be a reused password or an input field that trusts anything. A defence lowers the chance or the damage. These are different objects, and mixing them gives useless advice.",
+        "The route matters because a defence is local. A firewall filters traffic. It cannot stop a person typing a password into a fake page. Two-factor authentication helps after a password is stolen. It does not fix a server that exposes every record. Start by drawing the path from attacker to asset.",
+        "Least privilege is a cheap control. An account that can read one table cannot leak the rest. Logging is the other half. An attack seen late costs more than one caught at the first odd login.",
       ],
     },
     {
       heading: "Hashing is a fingerprint; encryption is a locked box",
       paragraphs: [
-        "A cryptographic hash turns any input into a fixed-length value. It is designed to be one-way and collision-resistant: changing the password changes the hash unpredictably, and finding two inputs with the same hash should be impractical. A site stores the hash, not the password. At login it hashes the attempt and compares the results. A stolen database therefore does not hand the attacker the passwords directly, though a fast hash is still vulnerable to guessing, which is why a slow password hash with a salt is used.",
-        "Encryption is reversible with the right key. It is the right tool for a message or a file that must be read later by someone authorised. Sending encrypted data without protecting the key just moves the problem. Hashing cannot be used for a message that must be decrypted, and encryption should not be used as a password store because anyone with the key can recover every password. The purpose decides the primitive: verification uses a hash; confidentiality uses encryption.",
+        "A hash turns any input into a fixed-length value. It is one way, and a change to the input changes the value. A site stores the hash, not the password. At login it hashes the attempt and compares the two. A stolen database does not hand over the passwords. A fast hash is still guessable, so a slow salted hash is used.",
+        "Encryption is reversible with the right key. It suits a message or file that someone must read later. Sending encrypted data without protecting the key only moves the problem. A hash cannot be decrypted. Encryption is a poor password store, because the key opens every password. The purpose picks the tool.",
       ],
     },
     {
       heading: "Input is data until it is proved otherwise",
       paragraphs: [
-        "Injection happens when a program treats user input as code or as part of a query. A login form that builds a database query by pasting the typed username can be made to return every row. The defence is not a longer blocklist of punctuation; it is parameterised queries and validation that accepts only the shape the field needs. Output encoding is the matching defence when data is placed into a page, because the same character can be harmless as text and dangerous as markup.",
-        "No single control removes every risk. Validation stops malformed input but not a correct password entered on a fake site. Patching closes a known hole but not a new one. Backups reduce the impact of ransomware but do not stop the infection. A defensible answer therefore names the attack, the control, and the residual risk. That last sentence is what makes a security plan honest rather than a checklist.",
+        "Injection happens when a program treats input as code. A form that pastes a typed name into a query can return every row. The repair is not a longer blocklist. Use a parameterised query, and accept only the shape the field needs. Encode output when data goes into a page.",
+        "No single control removes every risk. Validation stops malformed input. It does not stop a correct password typed into a fake site. Patching closes a known hole. It does not close a new one. A good answer names the attack, the control and the risk that remains.",
+        "A control also needs a way to notice failure. A log nobody reads is not detection. A backup nobody restores is not recovery.",
       ],
     },
   ],
@@ -88,31 +90,31 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The function checks a password's shape before it is hashed. It returns a reason, not only a boolean, so the learner can see which requirement failed.",
+        "The function tests a password's shape before anything is hashed. It returns a reason, not only a yes or no. A learner can then see which rule failed.",
       notation:
         "def password_problem(password):\n    if len(password) < 12:\n        return \"too short\"\n    if password.lower() == password:\n        return \"add an uppercase letter\"\n    if password.isalpha():\n        return \"add a digit or symbol\"\n    return \"ok\"\n\nprint(password_problem(\"correcthorse\"))\nprint(password_problem(\"CorrectHorse7!\"))",
       caption:
-        "Length is checked first because it gives the largest gain against guessing. The function describes a policy, not a guarantee: a long password can still be phished.",
+        "Length is checked first, because it buys the most against guessing. The function states a policy, not a promise. A long password can still be phished from its owner.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace follows a phishing attempt through the user, the fake page and the real service. It shows where each defence acts and which step has no control at all.",
+        "The trace follows a phishing attempt. It moves from the user, to the fake page, to the real service. It shows where each defence acts, and which step has no control at all.",
       notation:
         "step 1: attacker sends link -> user clicks\nstep 2: fake page collects password = true\nstep 3: attacker logs in -> MFA challenge -> access = denied\nstep 4: no MFA -> access = granted; server logs one new-country login",
       caption:
-        "MFA blocks the stolen password at the login step, but it does not stop the fake page from collecting it. The trace makes the residual risk visible.",
+        "MFA blocks the stolen password at the login step. It does not stop the fake page from collecting it. The trace shows the risk that remains after the control.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "A test for a security control should include the attack it is meant to stop and a legitimate case it must not break.",
+        "A test for a control needs the attack it should stop. It also needs a valid case that must still work. Both belong in the suite.",
       notation:
         "assert password_problem(\"short\") == \"too short\"\nassert password_problem(\"CorrectHorse7!\") == \"ok\"\nassert password_problem(\"alllowercase1\") == \"add an uppercase letter\"\n# A rejected valid password is a denial of service against the user.",
       caption:
-        "The legitimate long password is as important as the attack case. A control that blocks everything is secure and unusable.",
+        "The long valid password matters as much as the attack case. A control that blocks everything is secure and useless. Both cases belong in the test.",
     },
   ],
   workedExamples: [
@@ -122,23 +124,23 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
         "A school stores pupils' passwords. Explain why it should store a salted password hash rather than an encrypted password.",
       steps: [
         {
-          move: "The server only needs to verify a login attempt, not recover the original password.",
+          move: "The server only checks a login attempt. It never needs the original password.",
           why:
-            "Verification is a yes/no comparison. Reversibility is unnecessary, and unnecessary capability becomes a liability if the key or database is stolen.",
+            "Verification is a yes or no comparison. Reversibility goes unused. Unused power becomes a liability when a key or database is stolen.",
         },
         {
-          move: "Hash the attempt with the same salt and compare the hashes; store the salt beside the hash.",
+          move: "Hash the attempt with the same salt, then compare the two hashes.",
           why:
-            "The salt makes precomputed tables useless and ensures two pupils with the same password do not share a stored value. The comparison still works without keeping the original.",
+            "The salt defeats precomputed tables. Two pupils with the same password then store different values. The comparison still works.",
         },
         {
-          move: "Use a deliberately slow password hash so guessing many candidates is expensive.",
+          move: "Use a slow password hash, so guessing many candidates costs a lot.",
           why:
-            "A general-purpose fast hash makes a stolen database cheap to attack. A password hash is designed to make each guess costly while a legitimate login remains tolerable.",
+            "A fast general hash makes a stolen database cheap to attack. A password hash makes each guess costly, while a real login stays quick.",
         },
       ],
       answer:
-        "Store a salted, slow hash; verify by hashing the attempt, never by decrypting the original.",
+        "Store a salted, slow hash. Verify by hashing the attempt, never by decrypting the original.",
     },
     {
       id: "w2",
@@ -146,23 +148,23 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
         "A login form builds a user query by pasting the typed name into the SQL string. Explain the injection and one repair.",
       steps: [
         {
-          move: "If the learner types a quote and a condition, the typed text becomes part of the SQL structure rather than a value.",
+          move: "A typed quote can turn text into part of the SQL structure.",
           why:
-            "String concatenation erases the boundary between the query the developer wrote and the data the user supplied. The database cannot tell which quote was intended.",
+            "Concatenation erases the boundary between the query and the data. The database cannot tell which quote the developer meant.",
         },
         {
-          move: "Replace concatenation with a parameterised query that sends the typed value separately.",
+          move: "Send the typed value as a parameter instead of pasting it.",
           why:
-            "The database parses the query first and treats the parameter as data, so a quote in the value cannot change the query's structure.",
+            "The database parses the query first, then treats the value as data. A quote in the value cannot change the structure.",
         },
         {
-          move: "Validate the expected shape and return a generic error, but do not rely on blocking a list of “bad” characters.",
+          move: "Check the expected shape and return a plain error. Do not rely on blocking bad characters.",
           why:
-            "Blocklists are incomplete and can be bypassed by encoding. Parameterisation removes the structural risk; validation reduces malformed input and error leakage.",
+            "A blocklist is incomplete and can be bypassed by encoding. Parameterisation removes the structural risk; validation cuts bad input and error leakage.",
         },
       ],
       answer:
-        "Use a parameterised query; validation is a second layer, not a substitute for separating code from data.",
+        "Use a parameterised query. Validation is a second layer, not a substitute for separating code from data.",
     },
   ],
   misconceptions: [
@@ -170,9 +172,9 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
       id: "m1",
       belief: "Encryption and hashing are two words for the same protection.",
       whyItFails:
-        "Encryption is reversible with a key, so it is suitable for data that must be read later. A hash is designed to be one-way, so it is suitable for verifying a password without storing it. Using encryption for passwords gives anyone with the key every password; using a hash for a message destroys the message.",
+        "Encryption is reversible with a key, so data can be read later. A hash is one way, so it verifies a password without storing it. Encrypting passwords hands anyone with the key every password. Hashing a message destroys the message.",
       correction:
-        "Ask what the system must do next: recover the original (encryption) or compare a new input with a stored fingerprint (hashing). Choose the primitive from that purpose.",
+        "Ask what the system must do next. Recover the original: encrypt. Compare a new input with a stored fingerprint: hash. Pick from that purpose.",
       contrast: {
         wrong: "We encrypted the passwords, so even we cannot read them.",
         right: "We stored salted hashes, so we can verify a password without storing a reversible copy.",
@@ -182,9 +184,9 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
       id: "m2",
       belief: "A firewall is enough to keep a system secure.",
       whyItFails:
-        "A firewall controls network traffic at its boundary, but it does not stop a user entering a password on a fake site, a colleague installing malware, or an application with a broken permission check. Security is a property of the whole system, including people and code.",
+        "A firewall filters traffic at the boundary. It cannot stop a person typing a password into a fake site. It cannot stop a colleague installing malware. It cannot fix a broken permission check. Security covers the whole system, people and code.",
       correction:
-        "Layer controls and name what each one covers. A firewall, patching, least privilege, input validation, MFA and backups protect different links; none replaces the others.",
+        "Layer the controls and say what each one covers. A firewall, patches, least privilege, validation, MFA and backups guard different links. None replaces another.",
       contrast: {
         wrong: "We have a firewall, so phishing cannot affect us.",
         right: "The firewall filters traffic; MFA and user reporting reduce the chance a phished password becomes an account takeover.",
@@ -197,39 +199,39 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
       prompt:
         "A pupil uses the same password for school and a gaming site. The gaming site is breached. What is the vulnerability, and what defence would have limited the damage?",
       hint:
-        "The attacker now has a working password. What makes it work on the school account?",
+        "The attacker now holds a working password. What makes it work on the school account?",
       answer:
-        "Password reuse is the vulnerability. A unique password per service, a password manager and MFA would limit the damage because the stolen password would not open the school account alone.",
+        "Password reuse is the vulnerability. A unique password per service, a password manager and MFA limit the damage. The stolen password alone would not open the school account.",
       feedback: {
-        correct: "You separated the breach from the reuse that turned it into a school compromise.",
+        correct: "You separated the breach from the reuse that turned it into a school problem.",
         incorrect:
-          "The breach is the threat event; reuse is the weakness that lets it spread. Unique passwords and MFA are the controls that break the chain.",
+          "The breach is the threat event. Reuse is the weakness that spreads it. Unique passwords and MFA break the chain.",
       },
     },
     {
       id: "p2",
       prompt:
         "Why does a salted hash make a stolen password database harder to attack than an unsalted one?",
-      hint: "What can an attacker precompute for common passwords, and what does a unique salt do to that work?",
+      hint: "What can an attacker precompute for common passwords? What does one unique salt do to that work?",
       answer:
-        "A salt makes the same password hash differently for each user, so an attacker cannot reuse one precomputed table across the database and must attack each hash separately.",
+        "A salt makes the same password hash differently for each user. An attacker cannot reuse one precomputed table. Each hash must be attacked on its own.",
       feedback: {
-        correct: "You explained the salt as uniqueness per record, not as a secret key.",
+        correct: "You explained the salt as per-record uniqueness, not as a secret key.",
         incorrect:
-          "A salt is stored with the hash; its job is to make precomputation and identical hashes useless, not to encrypt the password by itself.",
+          "A salt is stored beside the hash. Its job is to defeat precomputation and identical hashes, not to encrypt the password.",
       },
     },
     {
       id: "p3",
       prompt:
         "A school blocks every email from outside its domain. Name one security benefit and one serious cost.",
-      hint: "Think about legitimate senders such as parents, universities or exam boards.",
+      hint: "Think of legitimate senders: parents, universities and exam boards.",
       answer:
-        "It reduces some phishing, but it blocks legitimate external mail and can push users to personal accounts where the school has less control. The control is disproportionate without an allowlist or quarantine.",
+        "It cuts some phishing. It also blocks legitimate outside mail. Users may move to personal accounts, where the school has less control. Without an allowlist the control is too blunt.",
       feedback: {
-        correct: "You named a real benefit and a cost that changes how people work around the control.",
+        correct: "You named a real benefit and a cost that changes how people work.",
         incorrect:
-          "A block can reduce one route, but it also blocks legitimate senders and may create a shadow channel. Security controls have usability costs that must be designed for.",
+          "A block closes one route and blocks good senders too. People may then use a channel the school cannot see. Usability is part of the design.",
       },
     },
   ],
@@ -402,30 +404,32 @@ export const COMPUTING_DATABASES = defineGapLesson({
   },
   introduction: {
     hook:
-      "A school secretary needs every Year 10 pupil whose art grade is above 80, with their tutor group. The names and grades are in one table, the tutor groups in another, and the year group is a number in a third column. Asking a person to read a printout is possible for 200 pupils and impossible for a national dataset. A query states the rows and columns once, and the database does the repetition.",
+      "A school secretary needs every Year 10 pupil with an art grade above 80. The names and grades sit in one table. The tutor groups sit in another. Reading a printout works for 200 pupils and fails for a national set. A query states the rows and columns once, and the database does the repetition.",
     why:
-      "A database is not a spreadsheet with more rows. Its power comes from separating entities into tables, linking them by keys and letting a query combine them without copying data. SQL is the language of that request. The lesson teaches the shape of a query before syntax: which rows, which columns, which related table, and in what order. That order also explains why a filter can use an index while a calculation on every row cannot.",
+      "A database is not a big spreadsheet. It separates entities into tables, links them by keys, and lets a query combine them. SQL is the language of that request. Learn the shape of a query before the syntax. Which rows, which columns, which table, and in what order? That order explains why a filter can use an index.",
   },
   explanation: [
     {
       heading: "Tables, rows and keys",
       paragraphs: [
-        "A relational table stores one kind of entity: students, courses, enrolments. Each row is one instance and each column is one attribute with a type. A primary key is a column (or combination) that uniquely identifies a row, so no two students share it and it cannot be null. A foreign key is a column that refers to a primary key in another table, such as an enrolment's student_id. The database can then enforce that an enrolment cannot point at a student who does not exist.",
-        "Separating entities avoids duplication. If every enrolment repeated the student's name, address and tutor group, changing an address would require finding every copy. In a normalised design the address lives once in students and the enrolment stores only the key. The join reconstructs the view when it is needed. This is a trade: fewer inconsistencies and less storage, at the cost of a join at query time.",
+        "A relational table holds one kind of entity, such as students or enrolments. A row is one instance. A column is one attribute with a type. A primary key uniquely identifies a row and cannot be null. A foreign key points at a primary key in another table. The database then refuses an enrolment that names a missing student.",
+        "Splitting entities avoids duplication. Suppose every enrolment repeated a name, address and tutor group. A change of address would then mean finding every copy. In a normalised design the address lives once. The enrolment stores only the key. A join rebuilds the view when it is needed. The cost is that join at query time.",
+        "A table also has a rule for each column. A grade column holds numbers, not text. A tutor group holds a short code. The database refuses a row that breaks these rules. Bad data then stops at the door.",
       ],
     },
     {
       heading: "A query has a logical order",
       paragraphs: [
-        "SELECT chooses columns, FROM names the table, WHERE filters rows, GROUP BY combines rows, HAVING filters groups, and ORDER BY sorts the result. Written SQL puts SELECT first, but the logical evaluation starts with FROM and WHERE: the rows are found and filtered before the chosen columns are produced. That is why a WHERE clause cannot usually refer to a column alias defined in SELECT.",
-        "A join combines rows from two tables using a matching condition, usually a foreign key equals a primary key. An inner join keeps only matches; a left join keeps every row from the left table and fills missing right-side values with null. The choice changes the answer, not just the formatting. A query that silently uses an inner join can drop pupils with no enrolments, which is a data-quality bug disguised as a report.",
+        "SELECT chooses columns. FROM names tables. WHERE filters rows. GROUP BY combines rows. HAVING filters groups. ORDER BY sorts the result. The written query starts with SELECT. The database starts with FROM and WHERE, so rows are found and filtered first. That is why WHERE usually cannot use an alias from SELECT.",
+        "A join matches rows in two tables, usually a foreign key against a primary key. An inner join keeps matches only. A left join keeps every row on the left and fills the right with null. The choice changes the answer, not the layout. An inner join can drop pupils with no enrolments, and that is a data bug.",
       ],
     },
     {
       heading: "Indexes trade write work for read speed",
       paragraphs: [
-        "An index is a separate structure that keeps a column's values in an order that supports fast lookup, much like a book's index. A query filtering on an indexed column can jump to the matching rows instead of scanning the table. The benefit grows with table size and selectivity: an index on a column with two possible values may still leave half the table to read.",
-        "Every insert, update or delete must also maintain the index, so indexes are not free. A table with many indexes writes more slowly and uses more storage. The engineering question is which queries are frequent and important enough to justify that cost. A primary key is normally indexed because uniqueness and joins depend on fast lookup; a low-value report column may not be.",
+        "An index orders one column, much like a book's index. A lookup can then jump ahead instead of reading every row. A query filtering on that column finds its rows without a full scan. The gain grows with size and selectivity. An index on a two-value column may still leave half the table to read.",
+        "Every insert, update or delete must also update the index. Indexes are not free. More indexes mean slower writes and more storage. The question is which queries matter enough to pay that cost. A primary key is normally indexed. A rarely used report column may not be.",
+        "An index is usually kept as a tree. A lookup walks a few levels instead of every row. A scan is fine when the table is small or when most rows match.",
       ],
     },
   ],
@@ -434,31 +438,31 @@ export const COMPUTING_DATABASES = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The query names the columns it needs, filters on a numeric condition and sorts the result. It does not use SELECT star, so a later schema change cannot silently add columns to the report.",
+        "The query names the columns it needs. It filters on a number and sorts the result. It avoids SELECT star, so a later schema change cannot add columns to the report.",
       notation:
         "SELECT name, tutor_group\nFROM students\nWHERE year_group = 10 AND art_grade > 80\nORDER BY name ASC;",
       caption:
-        "FROM chooses the table, WHERE filters rows, SELECT projects two columns and ORDER BY sorts. The order of the written clauses is not the order the database evaluates them.",
+        "FROM chooses the table. WHERE filters rows. SELECT keeps two columns. ORDER BY sorts. The written order is not the order the database evaluates. A named column list also keeps a later schema change out of the report.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace follows a join from an enrolment to a student. The foreign key is the bridge; a missing match is visible as a null rather than silently disappearing.",
+        "The trace follows one join, from an enrolment to a student. The foreign key is the bridge. A missing match appears as a null instead of vanishing.",
       notation:
         "students: (id=7, name=\"Ada\", tutor=\"10B\")\nenrolments: (student_id=7, course=\"Art\")\njoin on students.id = enrolments.student_id\nresult: (name=\"Ada\", course=\"Art\")\nmissing student 9 -> left join keeps the enrolment with name = NULL",
       caption:
-        "An inner join would drop the unmatched enrolment. A left join keeps it and exposes the missing reference, which is why the join type is part of the question.",
+        "An inner join would drop the enrolment with no matching student. A left join keeps it and shows the missing reference as null. The join type is part of the question.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The test checks the query's result shape and a boundary value, not only that the SQL runs without an error.",
+        "The test checks the query's result and a boundary value. It does not stop at a query that runs without an error.",
       notation:
         "assert query(\"grade > 80\") == [\"Ada\", \"Ben\"]\nassert query(\"grade > 81\") == [\"Ben\"]\nassert query(\"grade = 80\") == [\"Cleo\"]\n# A grade exactly 80 is included by >= and excluded by >.",
       caption:
-        "The boundary case distinguishes a strict comparison from an inclusive one. A query can be syntactically valid and still answer the wrong question.",
+        "The boundary case separates a strict comparison from an inclusive one. A query can run without error and still answer the wrong question. Both cases belong in the test.",
     },
   ],
   workedExamples: [
@@ -468,19 +472,19 @@ export const COMPUTING_DATABASES = defineGapLesson({
         "Write a query returning the names of Year 10 pupils with an art grade of at least 80, highest first.",
       steps: [
         {
-          move: "Start with FROM students because the rows come from one table.",
+          move: "Start with FROM students, because the rows come from one table.",
           why:
-            "The logical evaluation begins with the table. Naming it first keeps the source of the rows separate from the columns the report will show.",
+            "The database begins with the table. Naming it first keeps the row source apart from the columns the report shows.",
         },
         {
           move: "Filter with WHERE year_group = 10 AND art_grade >= 80.",
           why:
-            "Both conditions must hold. The >= includes a pupil exactly on the boundary, which is different from the > in the lesson's earlier example.",
+            "Both conditions must hold. The >= keeps a pupil exactly on the boundary. The earlier example used >, which drops that pupil.",
         },
         {
           move: "Project name and sort with ORDER BY art_grade DESC.",
           why:
-            "The report asks for names in grade order. Sorting after filtering avoids sorting rows that will be discarded.",
+            "The report wants names in grade order. Sorting after filtering avoids sorting rows that are then discarded.",
         },
       ],
       answer:
@@ -492,19 +496,19 @@ export const COMPUTING_DATABASES = defineGapLesson({
         "Explain why an enrolment table stores student_id rather than the student's name and address.",
       steps: [
         {
-          move: "The student's name and address describe the student, so they belong in the students table.",
+          move: "The name and address describe the student, so they belong in students.",
           why:
-            "Each fact should have one home. Repeating an address in every enrolment creates multiple copies that can disagree.",
+            "Each fact needs one home. An address repeated in every enrolment makes copies that can disagree.",
         },
         {
-          move: "The enrolment stores student_id as a foreign key referencing students.id.",
+          move: "The enrolment stores student_id as a foreign key to students.id.",
           why:
-            "The key is stable and compact, and the database can enforce that it points to a real student. The join reconstructs the name when a report needs it.",
+            "The key is small and stable. The database enforces that it names a real student, and a join rebuilds the name.",
         },
         {
-          move: "An address change is then one update in students, not a search through every enrolment.",
+          move: "An address change is then one update in students, not a search.",
           why:
-            "Normalisation reduces the chance of an inconsistent record. The cost is a join, which is usually cheaper than repairing duplicated data.",
+            "Normalisation lowers the chance of an inconsistent record. The cost is a join, which is cheaper than repairing duplicated data.",
         },
       ],
       answer:
@@ -516,9 +520,9 @@ export const COMPUTING_DATABASES = defineGapLesson({
       id: "m1",
       belief: "Selecting every column is always the safest query because it returns everything.",
       whyItFails:
-        "Returning every column transfers data the report does not need and makes the result depend on the table's current shape. A later schema change can add a sensitive column to a report nobody reviewed. It also prevents the database from using a covering index for a narrow query.",
+        "Returning every column moves data the report does not need. It also ties the result to the table's current shape. A later column can appear in a report nobody reviewed. It blocks a covering index for a narrow query.",
       correction:
-        "Name the columns the consumer actually needs. That makes the query's contract explicit, reduces transfer and keeps a schema change from silently changing the output.",
+        "Name the columns the reader needs. The query's contract is then explicit. Less data moves. A schema change also cannot alter the output.",
       contrast: {
         wrong: "SELECT * FROM students;",
         right: "SELECT name, tutor_group FROM students;",
@@ -528,9 +532,9 @@ export const COMPUTING_DATABASES = defineGapLesson({
       id: "m2",
       belief: "A primary key and a foreign key are the same thing in every table.",
       whyItFails:
-        "A primary key uniquely identifies a row in its own table and cannot be null. A foreign key is a reference to a primary key in another table and may be null when the relationship is optional. The same column can be both in a one-to-one design, but the roles are not interchangeable.",
+        "A primary key identifies a row in its own table and cannot be null. A foreign key refers to a primary key in another table. It may be null when the link is optional. One column can play both roles when the link is one to one.",
       correction:
-        "Ask which table owns the identity and which table refers to it. The owner has the primary key; the referring table has the foreign key and a referential constraint.",
+        "Ask which table owns the identity and which table refers to it. The owner holds the primary key. The other table holds the foreign key and its constraint.",
       contrast: {
         wrong: "enrolments.id is the foreign key because it is called id.",
         right: "enrolments.student_id is the foreign key; students.id is the primary key it references.",
@@ -541,38 +545,38 @@ export const COMPUTING_DATABASES = defineGapLesson({
     {
       id: "p1",
       prompt: "Which SQL clause filters individual rows before grouping?",
-      hint: "It is not HAVING, which filters groups after aggregation.",
-      answer: "WHERE filters rows before grouping; HAVING filters the groups afterwards.",
+      hint: "It is not HAVING, which filters groups after a count.",
+      answer: "WHERE filters rows before grouping. HAVING filters the groups afterwards.",
       feedback: {
         correct: "You separated row filtering from group filtering.",
         incorrect:
-          "WHERE acts on rows before grouping; HAVING acts on the aggregated groups. Using HAVING for a row condition can produce the right answer slowly or not at all.",
+          "WHERE acts on rows before grouping. HAVING acts on the groups after a count. A row condition in HAVING can be slow or wrong.",
       },
     },
     {
       id: "p2",
       prompt:
         "A query joins students to enrolments with an inner join. A pupil with no enrolments disappears. Which join keeps that pupil?",
-      hint: "Which table must be preserved even when the other side has no match?",
+      hint: "Which table must survive even when the other side has no match?",
       answer:
-        "A LEFT JOIN with students on the left keeps every pupil and fills the enrolment columns with null where no match exists.",
+        "A LEFT JOIN with students on the left keeps every pupil. The enrolment columns become null where no match exists.",
       feedback: {
-        correct: "You preserved the left table and accepted nulls on the missing side.",
+        correct: "You kept the left table and accepted nulls on the missing side.",
         incorrect:
-          "An inner join keeps only matches. A left join starting from students keeps the pupil and shows the absent enrolment as null.",
+          "An inner join keeps matches only. A left join from students keeps the pupil and shows the absent enrolment as null.",
       },
     },
     {
       id: "p3",
       prompt:
         "Why can an index on a low-selectivity column fail to speed up a query?",
-      hint: "Think about how many rows still match when the column has only two possible values.",
+      hint: "How many rows still match when the column has two possible values?",
       answer:
-        "If half the rows match, the database may still read a large fraction of the table; the index adds lookup work without narrowing the search enough. The optimiser may ignore it.",
+        "If half the rows match, the database still reads much of the table. The index adds lookup work without narrowing the search. The optimiser may ignore it.",
       feedback: {
-        correct: "You connected selectivity to the fraction of rows the query must still read.",
+        correct: "You linked selectivity to the fraction of rows still to read.",
         incorrect:
-          "An index is useful when it eliminates most rows. A column with two values leaves too many matches, so a scan may be cheaper than following many index entries.",
+          "An index earns its keep when it removes most rows. Two values leave too many matches, so a scan can be cheaper.",
       },
     },
   ],

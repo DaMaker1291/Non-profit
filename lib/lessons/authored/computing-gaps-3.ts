@@ -730,30 +730,31 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
   },
   introduction: {
     hook:
-      "A button on a shop page says “Add to basket”. HTML creates the button, CSS makes it look pressable, and JavaScript sends the request when it is clicked. If the page is refreshed and the basket is still there, a server and a database were involved. If the count changes instantly but disappears on refresh, it lived only in the browser. One interaction crosses three languages and a network boundary.",
+      "A shop page shows a button that says Add to basket. HTML makes the button. CSS makes it look pressable. JavaScript sends the request when you click. If the basket is still there after a refresh, a server kept it. If it vanishes, the count lived only in the browser.",
     why:
-      "The web is often taught as three separate syntax courses, so a learner can write a heading and still not explain where the data goes. This lesson keeps the boundary visible. Structure, style and behaviour are separate jobs; the client and server have different trust levels; and a request is a message with a method, a path, headers and a body. That model makes debugging possible: a layout bug, a failed request and a rejected password are different layers.",
+      "The web is often taught as three separate syntax courses. A learner can write a heading and still not say where the data goes. This lesson keeps the boundary in view. Structure, style and behaviour are separate jobs. The client and the server trust different things. A request is a message with a method, a path, headers and a body. That model makes a bug easier to place. A layout fault, a failed request and a rejected password sit in different layers.",
   },
   explanation: [
     {
       heading: "Structure, presentation and behaviour are separate jobs",
       paragraphs: [
-        "HTML describes meaning: headings, paragraphs, lists, links, forms. CSS describes presentation: colour, spacing, layout and responsive rules. JavaScript describes behaviour: respond to an event, change the DOM, fetch data. Keeping them separate makes a page easier to change: a new colour scheme should not require rewriting the content, and a new interaction should not require duplicating the markup.",
-        "The DOM is the browser's live tree of the page. HTML is parsed into that tree, CSS is applied to it, and JavaScript can read or modify it. A change to the DOM is a change to the running page, not to the original HTML file. That distinction explains why “view source” may not show what is currently on screen and why a script error can leave a page half-rendered.",
+        "HTML describes meaning. Headings, paragraphs, lists, links and forms are its work. CSS describes presentation: colour, spacing, layout and the rules for a smaller screen. JavaScript describes behaviour: react to a click, change the page, fetch data. Keep them apart and the page is easier to change. A new colour should not mean rewriting the content.",
+        "Two small rules keep the three apart. The markup says what a thing is, and the stylesheet says how it looks. The script attaches to that markup and changes it only when something happens.",
+        "The DOM is the browser's live tree of the page. The browser parses the HTML into that tree. CSS is applied to the tree, and JavaScript can read or change it. A change to the DOM changes the running page, not the file. That is why view source may not match the screen. It is also why a script error can leave a page half drawn.",
       ],
     },
     {
       heading: "A request is a message with a method and a path",
       paragraphs: [
-        "A browser sends an HTTP request with a method such as GET or POST, a path, headers and sometimes a body. GET asks for a resource and should not change server state; POST submits data and may create or update something. The server chooses a status code: 200 for success, 404 for not found, 401 for unauthenticated, 403 for forbidden, 500 for a server fault. The code is part of the response's meaning, not decoration.",
-        "The client-server boundary is a trust boundary. The browser runs on a device the user controls, so any JavaScript validation can be skipped, modified or replayed. The server must validate the same input again and enforce permissions. A client-side check is a usability feature: it gives fast feedback and reduces wasted requests. It is not a security control.",
+        "A browser sends an HTTP request. The request has a method such as GET or POST. It also has a path, some headers and sometimes a body. GET asks for a resource and should not change anything. POST submits data and may create or update a record. The server answers with a status code. Success is 200. Not found is 404. Not signed in is 401. Refused is 403. A server fault is 500. The code carries meaning, and it is not decoration.",
+        "The client-server boundary is a trust boundary. The browser runs on a device the user controls. Any check written in JavaScript can be skipped, edited or replayed. The server must check the same input again and enforce permissions. A client check is a usability feature. It gives fast feedback and saves wasted requests. It is not a security control.",
       ],
     },
     {
       heading: "The back end owns data and authority",
       paragraphs: [
-        "A back-end service receives a request, authenticates the caller, applies business rules, reads or writes a database and returns a response. The browser never needs the database credentials or the SQL. It receives only the data the server chooses to expose. This separation limits what a malicious client can do: it can send any request, but the server decides whether that request is allowed.",
-        "Caching and rendering decide how fresh and how fast the page feels. A static asset can be cached for a long time because its URL changes when the content changes; an API response may need a short lifetime or revalidation. Rendering can happen on the server, in the browser or both. The choice affects first paint, searchability and how much JavaScript the device must run, so it is an engineering decision rather than a framework preference.",
+        "A back-end service receives a request. It identifies the caller and applies the business rules. Then it reads or writes the database and returns a response. The browser never needs the database password or the SQL. It receives only the data the server chooses to send. That limit is what stops a hostile client. The client can send any request, and the server decides whether to allow it.",
+        "Caching and rendering decide how fresh and how fast the page feels. A static file can be cached for a long time. Its URL changes when the content changes. An API answer may need a short life or a check before reuse. Rendering can happen on the server, in the browser or in both. The choice changes the first paint, the searchability and the script the device runs. That is an engineering decision, not a framework habit.",
       ],
     },
   ],
@@ -762,31 +763,31 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The page has one heading, one button and one script. The HTML supplies structure, the CSS supplies appearance and the JavaScript supplies the click behaviour; none of the three depends on a framework.",
+        "The page has one heading, one button and one script. The HTML supplies structure. The CSS supplies the look. The JavaScript supplies the click, and none of the three needs a framework.",
       notation:
         "<main>\n  <h1>Revision planner</h1>\n  <p id=\"count\">0 topics</p>\n  <button id=\"add\">Add topic</button>\n</main>\n<style>\n  button { padding: 0.6rem 1rem; }\n</style>\n<script>\n  let count = 0;\n  document.querySelector(\"#add\").addEventListener(\"click\", () => {\n    count += 1;\n    document.querySelector(\"#count\").textContent = count + \" topics\";\n  });\n</script>",
       caption:
-        "The button's appearance is CSS; its label and page position are HTML; the counter and click response are JavaScript. The script changes the DOM's text, not the source file.",
+        "The button's look is CSS. Its label and page position are HTML. The counter and the click response are JavaScript. The script changes the text in the DOM, not the source file.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace follows a form submission across the boundary. The client's validation happens before the request, but the server repeats it because the client cannot be trusted.",
+        "The trace follows a form across the boundary. The browser checks the email first. The server repeats the check because the client cannot be trusted.",
       notation:
         "browser: user submits email=\"ada@example.com\"\nclient: check contains @ -> pass\nPOST /api/signup  body={\"email\":\"ada@example.com\"}\nserver: validate again -> insert row -> 201 Created\nbrowser: receive 201 -> show confirmation\n# A modified request can skip the client check; the server still validates.",
       caption:
-        "The server's validation is the one that protects the database. The client check only saves a round trip for the honest user.",
+        "The server's check is the one that protects the database. The browser check only saves a round trip for an honest user. A changed request skips it, and the server still validates.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The test checks the rendered output for a small data set. It treats the HTML string as the product, so escaping and structure can be observed without a browser.",
+        "The test checks the rendered HTML for a small set of rows. It treats the HTML string as the product. The structure and the escaping can be seen without a browser.",
       notation:
         "from html import escape\n\ndef render_rows(rows):\n    items = \"\".join(\"<li>\" + escape(name) + \": \" + str(score) + \"</li>\" for name, score in rows)\n    return \"<ul>\" + items + \"</ul>\"\n\nrows = [(\"Ada\", 82), (\"Ben\", 79)]\nhtml = render_rows(rows)\nassert \"<li>Ada: 82</li>\" in html\nassert \"<li>Ben: 79</li>\" in html\nassert html.count(\"<li>\") == 2\n# A name containing < is escaped by escape() before it reaches the page.",
       caption:
-        "The count checks that the loop rendered every row, and the escaping note names the injection risk that a string-building renderer must handle.",
+        "The count proves that the loop rendered every row. The escaping note names the injection risk that a renderer has to handle. A name holding a bracket must not become markup.",
     },
   ],
   workedExamples: [
@@ -796,19 +797,19 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
         "A page shows a list of topics from a server. Explain which parts run in the browser and which run on the server when the page loads.",
       steps: [
         {
-          move: "The browser sends GET /topics and the server authenticates the request and queries its database.",
+          move: "The browser sends GET /topics. The server signs the caller in and reads its database.",
           why:
-            "The database credentials and query stay on the server. The browser only asks for a resource it is allowed to see.",
+            "The database password and the query stay on the server. The browser asks only for a resource it may see.",
         },
         {
-          move: "The server returns a response, such as JSON or HTML, with a status code.",
+          move: "The server returns a response with a status code and a body.",
           why:
-            "The response is the boundary object. A 200 with data and a 401 without data lead to different client behaviour.",
+            "The response is the object that crosses the boundary. A 200 with data and a 401 without data act differently on the client.",
         },
         {
-          move: "The browser parses the response, builds or updates the DOM and applies CSS.",
+          move: "The browser parses the response, updates the DOM and applies the CSS.",
           why:
-            "Rendering is a client job. The server may send HTML or data, but the browser decides how it is displayed on this device.",
+            "Drawing is a client job. The server may send HTML or data. The browser decides how this device shows it.",
         },
       ],
       answer:
@@ -820,19 +821,19 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
         "A sign-up form checks that an email contains “@” in JavaScript. Explain why the server must check it again.",
       steps: [
         {
-          move: "The JavaScript runs on the user's device, where the user can edit it, disable it or send a request directly.",
+          move: "The JavaScript runs on the user's device. The user can edit it or switch it off. The user can also send a request by hand.",
           why:
-            "The client is not a trusted environment. Any check that exists only there can be bypassed without using the page at all.",
+            "The client is not a trusted place. A check that lives only there can be skipped without opening the page.",
         },
         {
-          move: "The server receives the request body and must validate its shape and its meaning before writing to the database.",
+          move: "The server reads the request body and checks its shape and its meaning.",
           why:
-            "The server is the authority for stored data. It cannot assume the request came from its own page or that the page's script ran.",
+            "The server is the authority for stored data. It cannot assume the request came from its own page.",
         },
         {
-          move: "Return a clear 400 response for invalid input and keep the client check for fast feedback.",
+          move: "Return a clear 400 for bad input, and keep the client check for fast feedback.",
           why:
-            "The two checks have different jobs: usability on the client, integrity and permission on the server. Removing either weakens a different property.",
+            "The two checks do different jobs. One gives speed to an honest user. The other guards the data and the permissions.",
         },
       ],
       answer:
@@ -842,11 +843,11 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
   misconceptions: [
     {
       id: "m1",
-      belief: "HTML, CSS and JavaScript all do the same job, so a page can use any of them for anything.",
+      belief: "HTML, CSS and JavaScript do the same job, so any of them can do anything.",
       whyItFails:
-        "HTML describes structure and meaning, CSS describes presentation and JavaScript describes behaviour. A page can be made to look or behave in a way that ignores the separation, but that makes it harder to maintain, accessible and secure. Using a div with a click handler instead of a button also removes keyboard and screen-reader behaviour that the element provides.",
+        "The three have separate work. HTML gives structure and meaning, CSS gives appearance and JavaScript gives behaviour. A page can be forced across those lines. That makes the page harder to keep. It also makes it harder to read with a screen reader and to secure. A div with a click handler replaces a button and loses keyboard behaviour.",
       correction:
-        "Choose the element for its meaning, the stylesheet for appearance and the script for interaction. Semantic HTML is part of the interface contract, not a stylistic preference.",
+        "Treat every request as untrusted. Check and authorise on the server. Use the browser check only to give honest users a faster answer.",
       contrast: {
         wrong: "<div onclick=\"save()\">Save</div>",
         right: "<button type=\"button\" onclick=\"save()\">Save</button>",
@@ -854,11 +855,11 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
     },
     {
       id: "m2",
-      belief: "Client-side validation is enough because users cannot bypass the page.",
+      belief: "A check in the browser is enough, because users cannot get past the page.",
       whyItFails:
-        "Users can disable JavaScript, edit the page or send an HTTP request without the browser UI. An attacker will do exactly that. If the server trusts the client's validation, invalid or malicious data reaches the database and can break other users.",
+        "A user can turn off JavaScript or edit the page. A user can also send an HTTP request with no browser at all. An attacker will do exactly that. If the server trusts the browser check, bad data reaches the database. It can then harm other users.",
       correction:
-        "Treat every request as untrusted. Validate and authorise on the server, then use client validation only to give honest users faster feedback.",
+        "Treat every request as untrusted. Check and authorise on the server. Use the browser check only to give honest users a faster answer.",
       contrast: {
         wrong: "The form checks the email, so the API can trust it.",
         right: "The form checks for speed; the API validates again because the request may not come from the form.",
@@ -869,37 +870,37 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
     {
       id: "p1",
       prompt: "Which language should define a page's heading and paragraph structure?",
-      hint: "It is the language of meaning, not appearance or behaviour.",
+      hint: "It is the language of meaning, not of look or action.",
       answer: "HTML defines the heading and paragraph structure; CSS and JavaScript should not be the source of that meaning.",
       feedback: {
-        correct: "You chose the language whose job is structure and meaning.",
+        correct: "You named the language whose job is structure and meaning.",
         incorrect:
-          "HTML supplies headings, paragraphs and other semantic structure. CSS changes how they look and JavaScript changes what they do.",
+          "HTML gives headings, paragraphs and the rest of the structure. CSS changes the look and JavaScript changes the behaviour.",
       },
     },
     {
       id: "p2",
       prompt: "What does an HTTP 404 status mean, and whose responsibility is it?",
-      hint: "The request reached a server, but the resource was not found.",
+      hint: "The request reached a server, but no resource sits at that path.",
       answer:
         "404 means the server could not find the requested resource. It is a server-side response about the request path, not a network failure.",
       feedback: {
-        correct: "You distinguished a server response from a connection failure.",
+        correct: "You told a server answer apart from a failed connection.",
         incorrect:
-          "A 404 is an HTTP response: the server was reached but has no resource at that path. A DNS or connection failure would happen earlier.",
+          "A 404 is an HTTP answer. The server was reached and found nothing at that path. A DNS or connection fault happens earlier.",
       },
     },
     {
       id: "p3",
       prompt:
         "Why is a button element better than a clickable div for an action?",
-      hint: "Think about keyboard focus, Enter/Space and screen-reader announcement.",
+      hint: "Think of focus, the Enter key and what a screen reader says.",
       answer:
         "A button is focusable, activates with the keyboard and is announced as a button; a div needs those behaviours recreated and is usually inaccessible without extra work.",
       feedback: {
-        correct: "You connected semantic HTML to behaviour that users and assistive technology rely on.",
+        correct: "You tied semantic HTML to behaviour that users and assistive tools depend on.",
         incorrect:
-          "A div has no built-in button role, focus or keyboard activation. The native button supplies them, which is why semantics are functional.",
+          "A div has no button role, no focus and no key to press. The button supplies all three, so the markup carries behaviour.",
       },
     },
   ],

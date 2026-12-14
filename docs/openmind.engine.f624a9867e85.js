@@ -44117,6 +44117,142 @@ const COMPUTING_AUTHORED_PLANS = {
             caption: "The picture is the order of the reasoning. Count the repeated work against the input size, keep the fastest-growing term, drop the constant, then name the class. Here one pass gives O(n).",
         },
     },
+    "binary-data": {
+        conceptId: "binary-data",
+        objective: "Read a byte, convert between binary and denary, and say why a fixed width can overflow.",
+        intuition: "A light switch is on or off. Eight switches in a row can describe 256 different states. A computer stores everything with switches like these, and the pattern is what carries the meaning.",
+        idea: [
+            "A bit holds one of two values, 0 or 1. A byte is eight bits, and the computer works in these patterns rather than in digits people read.",
+            "Each position has a place value, which doubles as you move left. The eight weights run 128, 64, 32, 16, 8, 4, 2 and 1, and leading zeros can be ignored.",
+            "To read a pattern, add the weights where a 1 sits. 00001011 is 8 + 2 + 1 = 11, so a leading zero changes nothing. The same number is written as 1011.",
+            "Adding 1 carries to the left when a column is full. Eight bits hold 0 to 255, so 255 + 1 wraps to 0 and the carry is lost.",
+            "Hexadecimal groups four bits into one digit. 1011 0011 is B3, which is shorter to read and easier to check than twelve bits.",
+            "Numbers are only one use. Text, images and sound are stored by an agreed code, such as UTF-8 for characters or a fixed grid for pixels.",
+        ],
+        traps: [
+            {
+                move: "The binary pattern 10 means ten, because the digits look the same.",
+                why: "The place values are 2 and 1, so 10 in binary is 2. Ten in binary is 1010, which is 8 + 2.",
+            },
+            {
+                move: "Hexadecimal is the language the computer uses internally.",
+                why: "The machine stores binary. Hexadecimal is shorthand for people, because four bits fit one digit.",
+            },
+            {
+                move: "An eight-bit byte can store 256, because 2 to the power 8 is 256.",
+                why: "It can store 256 different values, from 0 to 255. The count of values and the largest value are not the same number.",
+            },
+        ],
+        usedFor: "Colours, memory sizes and file formats are counted in bytes. Exam questions convert both ways. An overflow is a real bug, not a rounding error.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "bits", "label": "00001011", "detail": "eight bits, one byte", "kind": "start" }, { "id": "weights", "label": "8, 4, 2 and 1", "detail": "the weights of the 1 bits" }, { "id": "sum", "label": "8 + 2 + 1 = 11", "detail": "the denary value" }, { "id": "range", "label": "0 to 255", "detail": "256 values in one byte", "kind": "end" }], "edges": [{ "from": "bits", "to": "weights" }, { "from": "weights", "to": "sum" }, { "from": "sum", "to": "range" }] },
+            caption: "Each bit sits under a weight, doubling from the right. Only the positions holding a 1 are added, so 00001011 is 8 + 2 + 1, which is 11. Eight bits in total give 256 values, from 0 to 255.",
+        },
+    },
+    "cybersecurity": {
+        conceptId: "cybersecurity",
+        objective: "Name the route a threat takes, choose a control for it, and say what a hash and an encryption key each do.",
+        intuition: "A house is protected by a lock, a light and a neighbour who watches. No single one stops a burglar, and each covers a different way in. A computer system is protected the same way.",
+        idea: [
+            "A threat needs a route into a system. An attacker uses a message, a login form, a stolen password or an unpatched service, and the route is what a defence must close.",
+            "Hashing turns data into a fixed-length fingerprint. It is one way, so the original cannot be read back, and the same input always gives the same hash.",
+            "Encryption is reversible with a key. The ciphertext cannot be read without the key, and the key must stay secret while the ciphertext travels.",
+            "Input is data until it is proved otherwise. Validate it, reject what does not fit, and use parameters rather than gluing user text into a query.",
+            "Least privilege limits what a failure can reach. An account, a service and a script should hold only the access its job needs.",
+            "No single control is enough. Updates, filtering, logging and staff training cover each other, and logs are how an incident is noticed at all.",
+        ],
+        traps: [
+            {
+                move: "Encryption and hashing are two words for the same thing.",
+                why: "A hash cannot be undone. Encryption can be undone with the key, which is why passwords are hashed and messages are encrypted.",
+            },
+            {
+                move: "A firewall is enough to keep a system secure.",
+                why: "A firewall filters traffic, and a logged-in user with a weak password passes straight through it. Other controls cover other routes.",
+            },
+            {
+                move: "A strong password protects the account whatever happens.",
+                why: "A reused password or a convincing phishing page hands it over. Strength helps, and it is not the only control.",
+            },
+        ],
+        usedFor: "Passwords, payments and school accounts all depend on these choices. Exam questions ask which control blocks which threat. A breach report names the missing control.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "threat", "label": "a phishing email", "detail": "the threat", "kind": "start" }, { "id": "route", "label": "a link is clicked", "detail": "the route into the system" }, { "id": "control", "label": "filter and least privilege", "detail": "the control for that route" }, { "id": "log", "label": "log and review", "detail": "the incident is seen", "kind": "end" }], "edges": [{ "from": "threat", "to": "route" }, { "from": "route", "to": "control" }, { "from": "control", "to": "log" }] },
+            caption: "The picture pairs a threat with the route it uses. A phishing email needs a click, so filtering and least privilege limit the damage. Logging makes the attempt visible, which is how a defence gets better.",
+        },
+    },
+    "databases-sql": {
+        conceptId: "databases-sql",
+        objective: "Read a table, write a query, and say what a key, a filter and an index each do.",
+        intuition: "A school keeps one list of learners and one list of clubs. Writing a name in both lists is how a club knows its members. A database is those lists, with a rule that stops them disagreeing.",
+        idea: [
+            "A table is a set of rows, and each row has the same fields. One row is one record, and a column is one attribute of every record.",
+            "A primary key is unique and identifies a row. A foreign key holds another table's key, and that reference is what joins two tables.",
+            "A query is written in one order and run in another. FROM picks the table, WHERE filters rows, and SELECT chooses the columns that come back.",
+            "WHERE filters single rows and HAVING filters groups. Using WHERE on a count asks the question at the wrong moment, so the database refuses it.",
+            "An index is a sorted lookup that makes a read faster. It costs work on every insert and update, so it is a trade rather than a free gain.",
+            "Never glue user text into a query. A parameter keeps the value separate from the command, which is what blocks the classic injection attack.",
+        ],
+        traps: [
+            {
+                move: "Selecting every column is always the safest query.",
+                why: "It returns data nobody needs and breaks when a column changes. Naming the columns is clearer and safer.",
+            },
+            {
+                move: "A primary key and a foreign key are the same thing.",
+                why: "A primary key is the unique identifier in its own table. A foreign key is a reference to another table's key.",
+            },
+            {
+                move: "WHERE can filter the result of a count.",
+                why: "WHERE runs before grouping. Filtering a group needs HAVING, which is why the query is rejected as written.",
+            },
+        ],
+        usedFor: "School records, shops and bank ledgers all rest on keys. Exam questions ask for a query and its result. One duplicated key can break a report.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "from", "label": "FROM learners", "detail": "pick the table first", "kind": "start" }, { "id": "where", "label": "WHERE year = 10", "detail": "filter the rows" }, { "id": "select", "label": "SELECT name", "detail": "choose the columns" }, { "id": "order", "label": "ORDER BY name", "detail": "sort what comes back", "kind": "end" }], "edges": [{ "from": "from", "to": "where" }, { "from": "where", "to": "select" }, { "from": "select", "to": "order" }] },
+            caption: "A query runs in a different order from the way it is written. The table is chosen first, rows are filtered next, columns are chosen after that, and the result is sorted last. Reading it in that order explains most errors.",
+        },
+    },
+    "web-stack": {
+        conceptId: "web-stack",
+        objective: "Follow a request from the browser to the database and back, naming what each layer decides.",
+        intuition: "A restaurant has a menu, a kitchen and a waiter. You read the menu, the waiter carries your order, and the kitchen decides what it can cook. A web page works with the same three roles.",
+        idea: [
+            "HTML gives the page structure, CSS gives it appearance and JavaScript gives it behaviour. One file per job keeps each one changeable.",
+            "A request is a message with a method, a path and headers. GET asks for a resource, and POST sends data that changes something on the server.",
+            "The server owns the data and the authority. It checks who is asking, reads the database and decides what may be returned.",
+            "A response carries a status code and a body. 200 means success, 404 means the resource is not there and 500 means the server failed.",
+            "Client-side validation is a convenience, not a control. Anyone can send a request without the page, so the server must check the same rules again.",
+            "HTTPS protects the connection with TLS. It stops reading and tampering in transit, and it says nothing about whether the server's data is correct.",
+        ],
+        traps: [
+            {
+                move: "HTML, CSS and JavaScript all do the same job, so one file is enough.",
+                why: "Structure, appearance and behaviour are different jobs. Mixing them makes a page hard to change and hard to test.",
+            },
+            {
+                move: "Client-side validation is enough, because the user cannot get past it.",
+                why: "A request can be sent without the page at all. Only the server's own check protects the data.",
+            },
+            {
+                move: "The page's data is stored in the HTML file on the server disk.",
+                why: "The server builds the page when asked. The database holds the data, and the HTML is the answer to one request.",
+            },
+        ],
+        usedFor: "Every page you load uses these layers. Errors are read from the status code. Most security bugs sit at a missing server check.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "request", "label": "GET /clubs", "detail": "the browser asks", "kind": "start" }, { "id": "server", "label": "the server checks the session", "detail": "who is asking" }, { "id": "db", "label": "the database is read", "detail": "the data is the authority" }, { "id": "page", "label": "200 with HTML", "detail": "the browser renders it", "kind": "end" }], "edges": [{ "from": "request", "to": "server" }, { "from": "server", "to": "db" }, { "from": "db", "to": "page" }] },
+            caption: "The browser sends a request with a method and a path. The server checks the session, reads the data it is allowed to read, and answers with a status and a page. The browser then draws what came back.",
+        },
+    },
 };
 const BASE_LESSON_PLANS = {
     ...lesson_plans_supplemental_1.SUPPLEMENTAL_LESSON_PLANS,
