@@ -59,38 +59,38 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A program that prints one name is useful once. A program that prints every name on a register needs the same instruction to run once per name, without the programmer writing it out a hundred times. A loop is that instruction: a block of code that repeats, with a variable that changes each time so the repetitions are not identical.",
+      "A program that prints one name is useful once. A program that prints every name on a register repeats one instruction. A loop does that. A block runs again and again, and a variable changes on each pass.",
     why:
-      "Iteration is what lets a program handle data whose size it does not know in advance. A for loop walks through a known sequence, such as a range of numbers or the items in a list. A while loop repeats as long as a condition is true, which suits a task whose end depends on what happens inside it. The accumulator pattern, a variable updated on every pass, is the shape behind totals, counts and searches. Most loop bugs are boundary bugs, and a trace is how you see them.",
+      "Iteration lets a program handle data whose size it does not know. A for loop walks a known sequence. A range of numbers or a list will do. A while loop repeats while a condition is true. The accumulator pattern updates one variable on every pass, which gives totals, counts and searches. Most loop bugs sit at a boundary, and a trace shows them.",
   },
 
   explanation: [
     {
       heading: "A loop repeats a block, with a variable that changes",
       paragraphs: [
-        "A for loop takes a sequence and runs its body once for each item. In for n in range(1, 6), n takes the values 1, 2, 3, 4 and 5 in turn, and the body runs five times. The loop variable is reassigned automatically at the start of each pass, which is why changing it inside the body does not change the sequence. The range's stop value is excluded, a rule that causes more bugs than any other part of the syntax.",
-        "A while loop repeats as long as its condition is true. It does not have a built-in sequence, so the program must change something inside the body that eventually makes the condition false. If it does not, the loop runs forever. That is not a rare failure mode; it is the defining risk of while, and the reason a counter or a sentinel value usually appears in the body.",
+        "A for loop takes a sequence and runs its body once for each item. In for n in range(1, 6), n takes 1, 2, 3, 4 and 5 in turn. The body runs five times. The loop variable is set again at the start of each pass. The stop value is excluded. That rule causes more bugs than any other part of the syntax.",
+        "A while loop repeats while its condition is true. It has no built-in sequence. The body must change something that makes the condition false. If it does not, the loop runs forever. That is the defining risk of while. A counter or a sentinel usually appears in the body.",
       ],
     },
     {
       heading: "Choose the loop from the task, not from habit",
       paragraphs: [
-        "Use a for loop when the number of repetitions is known before the loop starts, or when every item in a sequence must be processed. Summing a list, printing a times table and checking each character in a string are for-loop tasks. The sequence already defines the boundary, so the programmer does not have to maintain a counter by hand.",
-        "Use a while loop when the end depends on a condition rather than a count: keep asking until the user enters zero, keep rolling until the total exceeds a target, keep searching while there are items left. A for loop can imitate this with break, but a while loop states the condition directly. The choice is about which form makes the termination condition visible, because that is the part a reader must be able to check.",
+        "Use a for loop when the number of repetitions is known before the loop starts. Use it too when every item in a sequence must be processed. Summing a list and printing a times table are for-loop tasks. The sequence already fixes the boundary, so nobody has to keep a counter by hand.",
+        "Use a while loop when the end depends on a condition rather than a count. Keep asking until the user enters zero. Or keep rolling until the total passes a target. A for loop can imitate this with break. A while loop states the condition directly, which lets a reader check it.",
       ],
     },
     {
       heading: "The accumulator pattern: a variable updated every pass",
       paragraphs: [
-        "Many loops build a result rather than print one. The pattern is always the same: create the starting value before the loop, update it inside the loop, and use it after the loop. For a total, start at 0 and add each item. For a count, start at 0 and add 1 when a condition holds. For a maximum, start with the first item or a very small value and replace it when a larger one appears.",
-        "The starting value is not decoration. A total must start at 0 because 0 is the identity for addition; a product must start at 1 because 1 is the identity for multiplication. Starting a total at the first item and then also adding the first item inside the loop is a common double-count. The trace makes this visible: the accumulator column shows the value after every pass, so a wrong start appears on the first row.",
+        "Many loops build a result rather than print one. The pattern is always the same. Create the starting value before the loop. Update it inside the loop, then use it after the loop. A total starts at 0 and adds each item. A count adds 1 when a condition holds. A maximum starts with the first item and is replaced by a larger one.",
+        "The starting value is not decoration. A total starts at 0, because 0 is the identity for addition. A product starts at 1, because 1 is the identity for multiplication. Adding the first item twice is a common double count. The trace shows it: a wrong start appears on the first row.",
       ],
     },
     {
       heading: "Boundaries are where loops fail",
       paragraphs: [
-        "An off-by-one error means the loop runs one time too many or one time too few. In Python, range(1, 5) produces 1, 2, 3 and 4, not 5. If the task is to include 5, the stop must be 6. The same issue appears with list indices: the last valid index is one less than the length, so looping to the length includes an index that does not exist.",
-        "A trace and a boundary test are the two checks that catch this. Trace a small case by hand and compare it with the output. Then test the boundaries deliberately: an empty sequence, a sequence with one item, and a case at the exact limit. A loop that works for five items may still fail for zero, and the zero case is often the one a user meets first.",
+        "An off-by-one error runs the loop one time too many or one time too few. In Python, range(1, 5) gives 1, 2, 3 and 4, not 5. If the task includes 5, the stop must be 6. List indices work the same way. The last valid index is one less than the length.",
+        "A trace and a boundary test catch this. Trace a small case by hand and compare it with the output. Then test the edges. Run an empty sequence, one item, and the exact limit. A loop that works for five items may still fail for zero.",
       ],
     },
   ],
@@ -100,39 +100,39 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This program adds the numbers 1 to 5. The total is created before the loop, updated on every pass, and printed once after the loop finishes.",
+        "This program adds the numbers 1 to 5. The total is created before the loop. It is updated on every pass, and it is printed once after the loop ends.",
       notation:
         "total = 0\nfor n in range(1, 6):\n    total = total + n\nprint(total)",
       caption:
-        "range(1, 6) gives 1, 2, 3, 4 and 5. The stop value 6 is excluded, which is why the loop includes 5.",
+        "range(1, 6) gives 1, 2, 3, 4 and 5. The stop value 6 is left out, which is why a loop that reaches 5 is written with 6 and why the total reaches 15.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Before the loop, total = 0. On the first pass n = 1, so total = 0 + 1 = 1. On the second pass n = 2, so total = 1 + 2 = 3. The passes continue until n = 5, after which total = 15 and the loop ends.",
+        "Before the loop, total = 0. On the first pass n = 1, so total = 0 + 1 = 1. On the second pass n = 2, so total = 1 + 2 = 3. The passes continue to n = 5. The total is then 15 and the loop ends.",
       notation: "n = 1 → total = 1 · n = 2 → total = 3 · n = 5 → total = 15",
       caption:
-        "The trace records the values after each pass. The final row is the value the program prints, not the value at the start of the last pass.",
+        "The trace records the values after each pass. The final row is the value the program prints. It is not the value at the start of the last pass. Read the bottom row.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The normal test expects 15 for range(1, 6). A boundary test with range(1, 1) expects 0, because the range is empty and the body never runs. A one-item test with range(1, 2) expects 1. These three cases separate a correct loop from one that is off by one.",
+        "The normal test expects 15 for range(1, 6). A boundary test with range(1, 1) expects 0: the range is empty and the body never runs. A one-item test with range(1, 2) expects 1. These three cases separate a correct loop from one that is off by one.",
       notation: "range(1, 6) → 15 · range(1, 1) → 0 · range(1, 2) → 1",
       caption:
-        "An empty range is not a broken test; it is the case that catches a loop that assumes at least one item.",
+        "An empty range is not a broken test. It catches a loop that assumes at least one item. It costs one line beside the normal case.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "This while loop never ends because count is never changed inside the body. The condition count < 5 stays true forever, so the program prints 0 repeatedly. The repair adds an update to count on every pass.",
+        "This while loop never ends because count never changes inside the body. The condition count < 5 stays true, so the program prints 0 again and again. The repair adds an update to count on every pass.",
       notation:
         "count = 0\nwhile count < 5:\n    print(count)\n\n# repair\ncount = 0\nwhile count < 5:\n    print(count)\n    count = count + 1",
       caption:
-        "A while loop needs a change that moves the condition towards false. Without it, the loop is valid syntax and an infinite program.",
+        "A while loop needs a change that moves the condition towards false. Without that change the loop is valid syntax. It never ends, and the screen fills with the same line.",
     },
   ],
 
@@ -145,17 +145,17 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
         {
           move: "Write the values the loop variable takes: 1, 2 and 3.",
           why:
-            "range(1, 4) starts at 1 and stops before 4, so the body runs three times. Reading the stop value as inclusive would produce one extra pass.",
+            "range(1, 4) starts at 1 and stops before 4, so the body runs three times. Reading the stop as inclusive would give one extra pass.",
         },
         {
-          move: "Update the accumulator after each pass: 1, then 3, then 6.",
+          move: "Update the total after each pass: 1, then 3, then 6.",
           why:
-            "Each pass adds the current n to the previous total. The accumulator carries its value from one pass to the next, which is what makes the loop build a single result.",
+            "Each pass adds the current n to the total so far. The total carries its value from one pass to the next. That is what builds one answer.",
         },
         {
           move: "Print the total after the loop ends.",
           why:
-            "The print is outside the loop, so it runs once, after the final update. Printing inside the loop would show every intermediate total instead of the answer.",
+            "The print sits outside the loop, so it runs once, after the last update. A print inside the loop would show every middle total instead of the answer.",
         },
       ],
       answer:
@@ -169,17 +169,17 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
         {
           move: "Identify the condition that controls the loop.",
           why:
-            "The loop continues while count < 5. For it to end, count must reach 5 or more at some point.",
+            "The loop continues while count < 5. To end, count must reach 5 or more at some point.",
         },
         {
           move: "Check what changes count inside the body.",
           why:
-            "Nothing changes count, so it stays 0 forever. The condition is always true, and the loop has no route to termination.",
+            "Nothing changes count, so it stays 0. The condition is always true, and the loop has no way to end.",
         },
         {
           move: "Add an update that moves count towards the boundary.",
           why:
-            "Adding count = count + 1 at the end of the body makes count rise by one each pass, so the condition eventually becomes false after the pass with count = 4.",
+            "Add count = count + 1 at the end of the body. Count then rises by one on each pass. The condition then becomes false after the pass with count = 4.",
         },
       ],
       answer:
@@ -192,9 +192,9 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "m1",
       belief: "range(1, 5) includes 5.",
       whyItFails:
-        "The second argument is the stop value and is excluded. range(1, 5) produces 1, 2, 3 and 4. A loop meant to include 5 must use range(1, 6). This is the most common off-by-one error in Python, and it produces an answer that is wrong by exactly the missing term.",
+        "The second argument is the stop value and is excluded. range(1, 5) gives 1, 2, 3 and 4. A loop that must include 5 uses range(1, 6). This is the most common off-by-one error in Python. It makes the answer wrong by exactly the missing term.",
       correction:
-        "Read range(start, stop) as 'start is included, stop is not'. Test the boundary with a one-item range and count the passes before trusting a longer one.",
+        "Read range(start, stop) as start is included and stop is not. Count the passes of a one-item range before you trust a longer one.",
       contrast: {
         wrong: "range(1, 5) gives 1, 2, 3, 4, 5",
         right: "range(1, 5) gives 1, 2, 3, 4; use range(1, 6) to include 5",
@@ -204,9 +204,9 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "m2",
       belief: "A while loop repeats forever by nature.",
       whyItFails:
-        "A while loop repeats while its condition is true, and it stops when the condition becomes false. It only runs forever when nothing inside the body changes the condition. The infinite loop is a bug in the body, not a property of while.",
+        "A while loop repeats while its condition is true. It stops when that condition becomes false. It runs forever only when nothing in the body changes the condition. The endless loop is a bug in the body, not a property of while.",
       correction:
-        "For every while loop, name the thing that changes and the value at which the condition becomes false. If you cannot name both, the loop is not finished.",
+        "For every while loop, name the thing that changes. Name the value that makes the condition false. If you cannot name both, the loop is not finished.",
       contrast: {
         wrong: "while always loops forever",
         right: "while stops when its condition becomes false; the body must make that happen",
@@ -216,9 +216,9 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "m3",
       belief: "A for loop automatically adds up the items it visits.",
       whyItFails:
-        "The for loop only assigns each item to the loop variable and runs the body. It does not accumulate anything unless the body updates an accumulator. Without total = total + n, the loop visits every number and produces no total at all.",
+        "The for loop only gives each item to the loop variable and runs the body. It adds nothing unless the body updates a total. Without total = total + n, the loop visits every number and produces no sum.",
       correction:
-        "Separate the loop from the calculation. The loop supplies the sequence; the accumulator, created before the loop and updated inside it, produces the result.",
+        "Separate the loop from the calculation. The loop supplies the sequence. A total created before the loop and updated inside it produces the result.",
       contrast: {
         wrong: "for n in range(1, 6) already calculates the sum",
         right: "the loop visits n; total = total + n builds the sum",
@@ -229,12 +229,12 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
   guidedPractice: [
     {
       id: "p1",        prompt: "The range below starts at 3 and stops before 8. Count the passes the body makes:\nfor i in range(3, 8):\n    print(i)",
-      hint: "List the values range(3, 8) produces before counting them.",
+      hint: "List the values range(3, 8) produces before you count them.",
       answer:
         "It runs five times, for i = 3, 4, 5, 6 and 7. The stop value 8 is excluded.",
       feedback: {
         correct:
-          "You listed the values rather than subtracting the endpoints, which is the reliable way to count a range.",
+          "You listed the values instead of subtracting the endpoints. That is the reliable way to count a range.",
         incorrect:
           "The stop value is not included. Count the values 3, 4, 5, 6 and 7.",
       },
@@ -243,14 +243,14 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "p2",
       prompt:
         "What is the value of total after this program runs?\ntotal = 0\nfor n in range(1, 4):\n    total = total + n\nprint(total)",
-      hint: "Trace the accumulator after each pass: 1, then add 2, then add 3.",
+      hint: "Trace the total after each pass: 1, then add 2, then add 3.",
       answer:
         "The total is 6, because the passes add 1, then 2, then 3. The loop stops before 4.",
       feedback: {
         correct:
-          "You traced the accumulator across passes instead of adding the endpoints.",
+          "You traced the total across the passes instead of adding the endpoints.",
         incorrect:
-          "Add each value the loop visits in turn: 1 + 2 + 3. The value 4 is not visited.",
+          "Add each value the loop visits in turn: 1 + 2 + 3. The value 4 is never visited.",
       },
     },
     {
@@ -262,9 +262,9 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
         "count is never updated, so the condition stays true. Add count = count + 1 inside the body after the print, so count reaches 3 and the loop ends.",
       feedback: {
         correct:
-          "You named the missing update and placed it inside the body.",
+          "You named the missing update and put it inside the body.",
         incorrect:
-          "Changing the condition outside the loop does not help while it is running. The body must move count towards the boundary.",
+          "Changing the condition outside the loop does not help while it runs. The body must move count towards the boundary.",
       },
     },
   ],

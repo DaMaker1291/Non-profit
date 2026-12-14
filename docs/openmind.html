@@ -45106,6 +45106,142 @@ const COMPUTING_AUTHORED_PLANS = {
             caption: "The message leaves as numbered packets. Each packet finds its own way, so they can arrive out of order. TCP puts them back in order and asks again for any packet that went missing.",
         },
     },
+    "what-is-code": {
+        conceptId: "what-is-code",
+        objective: "Read a short program, predict its output, and trace the values that lead to it.",
+        intuition: "A recipe says chop, then heat, then stir. Change the order and the meal changes. A program is a list of steps a machine follows in order, and the order carries meaning.",
+        idea: [
+            "A program is a sequence of instructions. The computer runs them one after another, so the order of two lines can change the result.",
+            "Each instruction can change stored state. A value stored under a name stays there until a later line replaces it, and that is how a program remembers.",
+            "Some lines choose a path. A comparison decides whether a block runs, so only the chosen lines take effect on that run.",
+            "Some lines repeat. A loop runs its block many times, which is how a short program can handle a long list of items.",
+            "A program that runs without an error can still be wrong. The machine follows exactly what you wrote, not what you meant to write.",
+            "A trace records each name's value after each line. The first row that differs from your prediction is the line worth reading twice.",
+        ],
+        traps: [
+            {
+                move: "The computer understands what you meant.",
+                why: "It follows the characters you wrote. A small slip such as a missing bracket changes the meaning, and the machine has no idea of your intention.",
+            },
+            {
+                move: "A program with no error message is correct.",
+                why: "An error message only reports something the machine could not run. A program that runs can still print a wrong answer.",
+            },
+            {
+                move: "total = total + 5 is an equation to solve.",
+                why: "It is an instruction. The right side is read first, 5 is added, and the result is stored back under the same name.",
+            },
+        ],
+        usedFor: "Every later concept assumes you can read a program in order. A trace is the fastest way to find a fault. Predictions make a run a test.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "step", "label": "read a line", "detail": "the machine takes one instruction", "kind": "start" }, { "id": "store", "label": "store a value", "detail": "the name keeps it for later" }, { "id": "test", "label": "choose a branch", "detail": "a comparison picks the path" }, { "id": "trace", "label": "record the values", "detail": "the trace shows what ran", "kind": "end" }], "edges": [{ "from": "step", "to": "store" }, { "from": "store", "to": "test" }, { "from": "test", "to": "trace" }] },
+            caption: "The picture is the order a machine follows. It takes one line, stores what that line produced, chooses a branch if there is a test, and moves on. The trace at the end shows what actually happened.",
+        },
+    },
+    "loops": {
+        conceptId: "loops",
+        objective: "Choose a for loop or a while loop, trace the loop variable, and state what the loop prints.",
+        intuition: "Counting a pile of coins one by one is a loop. You do the same move again and again, and stop when the pile is empty. A loop writes that repetition once instead of many times.",
+        idea: [
+            "A loop repeats a block. The loop variable changes on each pass, and the block runs until the loop's condition or range is finished.",
+            "A for loop visits a known set. for mark in marks runs the block once for each item, in order, and the loop ends by itself.",
+            "A while loop repeats while a condition is true. The condition is tested before each pass, so the program must change something inside to end.",
+            "The accumulator pattern starts a total at 0 and adds to it on each pass. The total must be created before the loop, or each pass would restart it.",
+            "range(1, 5) gives 1, 2, 3 and 4. The first number is included and the second is not, which is why a loop to 5 is written range(1, 6).",
+            "A loop that never changes its condition runs forever. Printing inside the loop is the usual way to see what each pass did.",
+        ],
+        traps: [
+            {
+                move: "range(1, 5) includes 5.",
+                why: "The stop value is excluded, so the loop ends at 4. A loop meant to reach 5 needs range(1, 6).",
+            },
+            {
+                move: "A while loop repeats forever by nature.",
+                why: "It repeats while its condition stays true. The body must change a value the condition reads, or the loop cannot finish.",
+            },
+            {
+                move: "A for loop adds up the items it visits.",
+                why: "It only visits them. A total exists because the body adds each item to a variable you created.",
+            },
+        ],
+        usedFor: "Totals, searches and repeats over a list all use loops. An off-by-one error is a common exam mark lost. A trace makes a loop's end visible.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "init", "label": "total = 0", "detail": "made before the loop", "kind": "start" }, { "id": "each", "label": "for mark in marks", "detail": "three marks: 8, 7 and 9" }, { "id": "add", "label": "total = total + mark", "detail": "pass one gives 8" }, { "id": "out", "label": "print total", "detail": "24", "kind": "end" }], "edges": [{ "from": "init", "to": "each" }, { "from": "each", "to": "add" }, { "from": "add", "to": "out" }] },
+            caption: "The total starts at 0 before the loop. Each pass adds one mark, so the passes give 8, then 15, then 24. The last line prints 24, and the loop ends because the list is finished.",
+        },
+    },
+    "functions-code": {
+        conceptId: "functions-code",
+        objective: "Define a function with parameters and a return value, and trace the values bound in a call.",
+        intuition: "A recipe card for pastry is written once and used many times. A function is that card in code: one name, some inputs, and one result handed back to whoever asked.",
+        idea: [
+            "A definition describes a job. The def line gives the function a name and lists its parameters, and nothing runs until something calls it.",
+            "A call performs the job. area(3, 4) passes two arguments, and Python binds them to the parameters in the order they are written.",
+            "The return statement hands a value back to the caller. The call then stands for that value, so it can be stored, added or printed.",
+            "Printing is not returning. A printed value appears on screen and the call itself still holds nothing usable for the next line.",
+            "A name created inside a call is local. It exists during the call and disappears after it, so the same name outside keeps its own value.",
+            "Small functions are easier to test. One job per function gives one thing to check, and a wrong answer points at a short piece of code.",
+        ],
+        traps: [
+            {
+                move: "Printing a value inside a function is the same as returning it.",
+                why: "A print writes to the screen. A return gives a value to the caller, and only a return lets the next line use it.",
+            },
+            {
+                move: "A function runs as soon as Python reads its def line.",
+                why: "The def line only stores the definition. The body runs when a call reaches it, and not before.",
+            },
+            {
+                move: "A name created inside a function can be read anywhere.",
+                why: "That name is local to the call. Outside it, the name is either undefined or a different variable with the same spelling.",
+            },
+        ],
+        usedFor: "Every large program is built from small functions. Marking schemes award a return where a print would fail. Tests name one function at a time.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "def", "label": "def area(w, h)", "detail": "the job is described", "kind": "start" }, { "id": "call", "label": "area(3, 4)", "detail": "w = 3, h = 4" }, { "id": "ret", "label": "return w * h", "detail": "the value is 12" }, { "id": "use", "label": "use the result", "detail": "12 arrives at the caller", "kind": "end" }], "edges": [{ "from": "def", "to": "call" }, { "from": "call", "to": "ret" }, { "from": "ret", "to": "use" }] },
+            caption: "The picture follows one call. The definition is read first and does nothing yet. The call binds 3 to w and 4 to h, the return sends 12 back, and the caller uses that number on the next line.",
+        },
+    },
+    "dictionaries": {
+        conceptId: "dictionaries",
+        objective: "Look a value up by key, update it safely, and explain what happens when a key is missing.",
+        intuition: "A phone book is searched by name, not by page number. You know the name and want the number. A dictionary works the same way, and the name is called the key.",
+        idea: [
+            "A dictionary stores pairs of a key and a value. The key does the finding, and the value is what comes back from the lookup.",
+            "A list is read by position, so order carries the meaning. A dictionary is read by key, and the order of its entries is not how you find anything.",
+            "Reading a key that is not there raises KeyError. The program stops, which is better than quietly returning a wrong number.",
+            "Writing to a key that is not there creates the entry. scores[\"Lin\"] = 7 adds Lin, and writing to an existing key replaces its value.",
+            "A get(key, 0) call returns a default instead of raising. That is the usual shape for counting, because the first sight of a word has no count yet.",
+            "Iterating a dictionary gives its keys. Ask for .items() when the loop needs the key and the value together on each pass.",
+        ],
+        traps: [
+            {
+                move: "A dictionary is read by a number, like a list.",
+                why: "A dictionary is read by its key, which may be text. Using an index number on one raises KeyError unless that number is a key.",
+            },
+            {
+                move: "Reading a missing key returns 0 or None.",
+                why: "A plain lookup raises KeyError and stops the program. Only get() can return a default, and only because you asked for one.",
+            },
+            {
+                move: "Assigning a value to an existing key adds a second entry.",
+                why: "One key holds one value. The new value replaces the old, so the dictionary keeps its size.",
+            },
+        ],
+        usedFor: "Counting words, storing scores and caching results all use keys. Exam questions ask for a dictionary over a list. A KeyError names the missing key.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "make", "label": "scores = {Ada: 9}", "detail": "one key, one value", "kind": "start" }, { "id": "read", "label": "scores[Ada]", "detail": "9 comes back" }, { "id": "add", "label": "scores[Lin] = 7", "detail": "a new key is created" }, { "id": "miss", "label": "scores[Sam]", "detail": "KeyError, the key is absent", "kind": "end" }], "edges": [{ "from": "make", "to": "read" }, { "from": "read", "to": "add" }, { "from": "add", "to": "miss" }] },
+            caption: "The picture reads by key, never by position. Ada returns 9 because the key exists. Writing Lin creates a second entry. Asking for Sam stops the program, because no value is stored under that name.",
+        },
+    },
 };
 const BASE_LESSON_PLANS = {
     ...lesson_plans_supplemental_1.SUPPLEMENTAL_LESSON_PLANS,

@@ -63,38 +63,38 @@ export const COMPUTING_DICTIONARIES: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A school office does not identify a pupil by position in a queue. It uses the pupil's name or admission number, and that label points to one record: year group, tutor, emergency contact, dinner balance. Reordering the queue changes every position but no record's label. A dictionary is the programming version of that idea: a key identifies a value directly, without counting through everything before it.",
+      "A school office finds a pupil by name or admission number. It does not count places in a queue. Reordering the queue changes every position, but no pupil's label changes. A dictionary works the same way. A key finds a value directly, without counting through what came before.",
     why:
-      "A dictionary stores key-value pairs. The key is a label, not a position: scores[\"Ada\"] asks for the value stored under the key \"Ada\". Keys are unique, so assigning to an existing key replaces its value rather than adding a duplicate. Looking up a missing key raises KeyError unless the program asks safely with get or checks membership first. Dictionaries are especially useful when the labels are meaningful and the collection must be searched repeatedly, as in a frequency count or a small database. They are not a replacement for a list when order and position are the point.",
+      "A dictionary stores pairs. Each key is a label, and each key holds one value. scores[\"Ada\"] asks for the value under the key \"Ada\". Keys are unique. Assigning to an existing key replaces its value. Reading a key that is absent raises KeyError. A program can read safely with get, or check membership first. A dictionary suits meaningful labels and repeated lookups, such as a frequency count. It does not replace a list when order and position are the point.",
   },
 
   explanation: [
     {
-      heading: "A key identifies a value; an index identifies a position",
+      heading: "A key labels a value, while an index counts a position",
       paragraphs: [
-        "Create a dictionary with curly braces and colon-separated pairs: scores = {\"Ada\": 8, \"Lin\": 10, \"Sam\": 7}. The strings are keys and the integers are values. scores[\"Lin\"] returns 10. There is no scores[1] that means the second pupil; 1 would be a key, and the dictionary has no integer key 1. This is the central difference from a list: a lookup is by label rather than by counting positions.",
-        "Keys are unique. Assigning scores[\"Ada\"] = 9 updates Ada's existing entry; it does not create a second Ada. The dictionary's length counts distinct keys, not assignments. A duplicate key written in a literal keeps only the last value. Keys must be immutable and hashable, so strings, numbers and tuples can be keys, while a list cannot. Values can be any type, including lists or other dictionaries.",
+        "Make a dictionary with curly braces and colon pairs. For example, scores = {\"Ada\": 8, \"Lin\": 10, \"Sam\": 7}. The strings are keys and the numbers are values. scores[\"Lin\"] returns 10. There is no scores[1] that means the second pupil. The number 1 would be a key, and no such key exists. A list counts positions, and a dictionary matches labels.",
+        "Keys are unique. The line scores[\"Ada\"] = 9 updates Ada's entry. It does not create a second Ada. The length counts distinct keys, not assignments. A literal with a repeated key keeps the last value. A key must be immutable. A string, a number or a tuple can be a key. A list cannot be a key. A value can be any type, including a list or another dictionary.",
       ],
     },
     {
-      heading: "Missing keys are a decision, not an accident",
+      heading: "A missing key is a decision, not an accident",
       paragraphs: [
-        "Reading a key that is absent raises KeyError. That is useful when absence is a bug: a program that expects every pupil to have a score should stop rather than silently invent one. It is inconvenient when absence is normal, such as checking whether a new word has been seen. The program must choose which meaning it intends instead of hoping the missing case behaves like zero.",
-        "The get method makes the choice explicit. scores.get(\"Ada\") returns 8, while scores.get(\"Kai\") returns None. scores.get(\"Kai\", 0) returns 0 as a default. The default is used only when the key is absent; an existing key with the value 0 still returns 0. Membership with \"Kai\" in scores also returns a Boolean without raising. Use get for a read with a fallback, and use an explicit in check when the program needs to distinguish 'absent' from 'present with a false-looking value'.",
+        "Reading an absent key raises KeyError. That is useful when absence is a bug. A program that expects every pupil to have a score should stop. It should not invent a score. Absence is normal when the program checks a new word. The program must choose a meaning rather than hope for zero.",
+        "The get method makes the choice explicit. scores.get(\"Ada\") returns 8. scores.get(\"Kai\") returns None. scores.get(\"Kai\", 0) returns 0 as a default. The default applies only when the key is absent. A stored 0 still returns 0. The check \"Kai\" in scores gives a Boolean and never raises. Use get for a read with a fallback. Use an in check when absence and a stored zero need different handling.",
       ],
     },
     {
-      heading: "Counting is the dictionary's natural worked example",
+      heading: "Counting is the natural worked example",
       paragraphs: [
-        "To count words, start with an empty dictionary. For each word, read the current count and add one, then store it back under the same key. The safe expression is counts[word] = counts.get(word, 0) + 1. When the key is new, get supplies 0 and the assignment creates the key with 1. When the key exists, get supplies its current count and the assignment updates it.",
-        "The unsafe expression counts[word] = counts[word] + 1 assumes the key already exists. On the first occurrence it raises KeyError and stops the whole program, so no later word is counted. The safe form does not hide errors in general; it states the correct meaning of an unseen word: its previous count is zero. That is a semantic decision about the data, not a trick for avoiding error messages.",
+        "Counting words is the natural example. Start with an empty dictionary. For each word, read the count, add one, and store it back. The safe line is counts[word] = counts.get(word, 0) + 1. A new key gets 0 from get, so the assignment stores 1. An existing key gets its count, so the assignment updates it.",
+        "The unsafe line counts[word] = counts[word] + 1 assumes the key exists. On the first occurrence it raises KeyError. The program then stops, and no later word is counted. The safe form does not hide errors in general. It states the meaning of an unseen word: the previous count is zero. That is a decision about the data, not a trick.",
       ],
     },
     {
       heading: "Choose by the question the program asks",
       paragraphs: [
-        "A list is ordered and accessed by position; finding a value usually means checking items until it appears, which is linear in the number of items. A dictionary is accessed by key and, on average, finds a value without scanning the whole collection. That is why a dictionary is appropriate for a register keyed by admission number or a frequency table keyed by word. It is inappropriate when the program needs the item in position 3 or must preserve an order that is not the key order.",
-        "Dictionaries also make good records: a pupil can be represented by name, year and balance, with each field a named key. A list of such dictionaries is a small table. Iterating with for name in scores visits keys, while scores.values() visits values and scores.items() gives key-value pairs. Choose the iteration form that names what the body needs, and do not assume a dictionary is a sequence just because it can be looped over.",
+        "A list is ordered and read by position. Finding a value usually means checking items until it appears. A dictionary is read by key and finds a value without scanning everything. That suits a register keyed by admission number. It also suits a frequency table keyed by word. It is wrong when the program needs the item at position 3. It is also wrong when a stored order matters.",
+        "A dictionary also makes a good record. A pupil can be stored as name, year and balance. Each field is a named key. A list of such dictionaries is a small table. The loop for name in scores visits keys. scores.values() visits values. scores.items() gives key and value pairs. Choose the form that names what the body needs. A dictionary is not a sequence just because it can be looped over.",
       ],
     },
   ],
@@ -104,39 +104,39 @@ export const COMPUTING_DICTIONARIES: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This program is meant to count three words, but the first unseen word raises KeyError before anything is printed. Run it, then make an unseen word mean a previous count of zero.",
+        "This program counts three words, but it crashes first. The first unseen word raises KeyError. Run it, then make an unseen word mean a count of zero.",
       notation: `counts = {}
 for word in ["pen", "book", "pen"]:
     counts[word] = counts[word] + 1
 print(counts["pen"])`,
       caption:
-        "The first word has no existing count, so counts[word] cannot be read. The fix must define the initial count, not catch the error and continue.",
+        "The first word has no stored count, so counts[word] cannot be read. The repair must define the starting count. Catching the error and carrying on would leave every count one short.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Trace a frequency count with get. The second column is the value read before the update; the third is what is stored back.",
+        "This trace follows a count with get. The second column is the value read before the update. The third column is what is stored back.",
       notation:
         "word = pen: get(pen, 0) → 0; pen becomes 1 · word = book: get(book, 0) → 0; book becomes 1 · word = pen: get(pen, 0) → 1; pen becomes 2",
       caption:
-        "The default 0 is used only on the first two words. On the third word the key exists, so get returns the stored count 1.",
+        "The default 0 is used only for the first two words. On the third word the key exists. get returns the stored count of 1, not the default.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "These checks separate an existing key, an absent key with a default and an absent key without one. The last case is expected to raise; that is part of the contract.",
+        "These checks separate three cases. One is an existing key. One is an absent key with a default. One is an absent key without a default. The last case should raise, and that is part of the contract.",
       notation:
         "scores = {\"Ada\": 8} · scores.get(\"Ada\", 0) = 8 · scores.get(\"Kai\", 0) = 0 · \"Kai\" in scores = False · scores[\"Kai\"] raises KeyError",
       caption:
-        "A test for absence is not the same as a test for a value of zero. get can return 0 for both, while membership can tell them apart.",
+        "A test for absence is not the same as a test for the value zero. get returns 0 in both cases shown here, while membership tells the two apart clearly.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "The key already exists, so assignment replaces the old value. If the intention is to add stock, read the old value before assigning the new one.",
+        "The key already exists, so the assignment replaces the old value. To add to the stock, read the old value first. Then assign the new total.",
       notation: `stock = {"pens": 3}
 stock["pens"] = 5
 print(stock["pens"])  # 5, not 8
@@ -144,7 +144,7 @@ print(stock["pens"])  # 5, not 8
 stock["pens"] = stock["pens"] + 5
 print(stock["pens"])  # 10`,
       caption:
-        "A dictionary assignment is not an append. It sets the value for that key; the previous value survives only if the new expression uses it.",
+        "A dictionary assignment is not an append. It sets the value for that key. The old value survives only when the new expression reads it. Without that read, the previous count is lost.",
     },
   ],
 
@@ -155,24 +155,24 @@ print(stock["pens"])  # 10`,
         "Trace this program and state what is printed:\ncounts = {}\nfor word in [\"pen\", \"book\", \"pen\"]:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts[\"pen\"])\nprint(counts[\"book\"])\nprint(len(counts))",
       steps: [
         {
-          move: "Start with an empty dictionary; there are no keys and len is 0.",
+          move: "Start with an empty dictionary. There are no keys, and len is 0.",
           why:
-            "A frequency table has no entries before any item has been seen. Starting empty is what makes the first occurrence a genuine new case.",
+            "A frequency table has no entries before the first item. Starting empty makes the first occurrence a real new case.",
         },
         {
-          move: "For pen, get(pen, 0) returns 0; assign 0 + 1 = 1 under pen.",
+          move: "For pen, get(pen, 0) returns 0. Assign 0 + 1 = 1 under pen.",
           why:
             "The key is absent, so the default applies. The assignment creates the key and stores the first count.",
         },
         {
-          move: "For book, the same step creates book = 1; for the second pen, get returns 1 and stores 2.",
+          move: "For book, the same step creates book = 1. The second pen reads 1 and stores 2.",
           why:
-            "The repeated key is updated, not duplicated. The number of keys is still two, while the sum of the counts is three.",
+            "The repeated key is updated, not duplicated. The dictionary still has two keys, while the counts sum to three.",
         },
         {
-          move: "The three print statements produce 2, 1 and 2.",
+          move: "The three print statements give 2, then 1, then 2.",
           why:
-            "pen was seen twice, book once, and len counts distinct keys. The dictionary has two keys, not three occurrences.",
+            "pen was seen twice and book once. len counts distinct keys, so the answer is two.",
         },
       ],
       answer:
@@ -184,24 +184,24 @@ print(stock["pens"])  # 10`,
         "A register stores scores = {\"Ada\": 8, \"Lin\": 10}. A new pupil Kai has no entry. Explain what scores[\"Kai\"] does, what scores.get(\"Kai\", 0) does, and which one a program should use when it wants to treat an unseen pupil as having zero.",
       steps: [
         {
-          move: "scores[\"Kai\"] looks for an existing key and finds none, so it raises KeyError.",
+          move: "scores[\"Kai\"] looks for the key and finds none. It raises KeyError.",
           why:
-            "Square-bracket access makes a claim that the key exists. Python does not invent a value, because silently returning zero would hide a misspelled name or a missing record.",
+            "Bracket access claims the key exists. Python does not invent a value, because a silent zero would hide a typo.",
         },
         {
-          move: "scores.get(\"Kai\", 0) returns the supplied default 0 without adding Kai to the dictionary.",
+          move: "scores.get(\"Kai\", 0) returns 0 and adds no key.",
           why:
-            "get reads with an explicit fallback. The fallback is a return value, not an insertion; the register still has only Ada and Lin.",
+            "get reads with an explicit fallback. The fallback is a return value, not an insertion. The register still holds Ada and Lin.",
         },
         {
-          move: "Use get when absence means zero for this calculation, and use an in check when the program must know whether the entry exists.",
+          move: "Use get when absence means zero for this sum. Use an in check when the program must know the entry exists.",
           why:
-            "The two intentions differ. A zero score and no record at all can require different actions, even though both produce the number 0 in a total.",
+            "The two intentions differ. A zero score and no record at all may need different actions.",
         },
         {
-          move: "If the program should add Kai, assign scores[\"Kai\"] = 0 first, then update normally.",
+          move: "To add Kai, assign scores[\"Kai\"] = 0 first. Then update normally.",
           why:
-            "Creating the record is a separate decision from reading a default. Making it explicit keeps the dictionary's contents understandable.",
+            "Creating the record is a separate decision from reading a default. Stating it keeps the dictionary's contents clear.",
         },
       ],
       answer:
@@ -212,11 +212,11 @@ print(stock["pens"])  # 10`,
   misconceptions: [
     {
       id: "m1",
-      belief: "A dictionary is accessed by a number in the same way as a list, so scores[1] means the second pupil.",
+      belief: "A dictionary is read by a number like a list. So scores[1] means the second pupil.",
       whyItFails:
-        "The value in brackets is a key, not a position. If the keys are names, scores[1] looks for the key 1 and raises KeyError unless an integer key exists. A dictionary is not a sequence with a first, second and third item.",
+        "The value in brackets is a key, not a position. When keys are names, scores[1] looks for the key 1. It raises KeyError unless a number key exists. A dictionary has no first, second or third item.",
       correction:
-        "Read the bracket as 'value stored under this label'. Use the actual key, such as scores[\"Lin\"], and iterate the dictionary when position is not the question.",
+        "Read the bracket as the value under this label. Use the real key, such as scores[\"Lin\"]. Iterate the dictionary when position is not the question.",
       contrast: {
         wrong: "scores[1] returns the second pupil",
         right: "scores[\"Lin\"] returns the value stored under the key Lin",
@@ -224,11 +224,11 @@ print(stock["pens"])  # 10`,
     },
     {
       id: "m2",
-      belief: "Reading a missing key returns 0 or None, so a dictionary can be used without checking.",
+      belief: "A missing key returns 0 or None, so a dictionary needs no check.",
       whyItFails:
-        "Square-bracket access raises KeyError for a missing key. It does not guess a default. A missing entry and an entry whose value is zero are different states, and a program that treats them as the same can hide a misspelled key.",
+        "Bracket access raises KeyError for a missing key. It does not guess a default. A missing entry and a stored zero are different states. Treating them as one can hide a misspelled key.",
       correction:
-        "Decide what absence means. Use get(key, default) for a read with a stated fallback, or check key in dictionary before accessing it when the two states need different handling.",
+        "Decide what absence means. Use get(key, default) for a read with a stated fallback. Use key in dictionary when the two states need different handling.",
       contrast: {
         wrong: "counts[word] starts at 0 automatically",
         right: "counts.get(word, 0) supplies zero only for the read; the assignment then creates or updates the entry",
@@ -238,9 +238,9 @@ print(stock["pens"])  # 10`,
       id: "m3",
       belief: "Assigning a value to an existing key adds a second entry with the same name.",
       whyItFails:
-        "Keys are unique. Assignment updates the value associated with the key; it does not append a duplicate. The length counts distinct keys, so replacing Ada's score leaves the dictionary the same size.",
+        "Keys are unique. Assignment updates the value for that key, and it does not append a copy. The length counts distinct keys, so replacing Ada's score leaves the size alone.",
       correction:
-        "Separate creating a key from updating a key. Both use the same bracket syntax, but the dictionary's length tells you whether a new key was created. Use a new key only when the label is genuinely new.",
+        "Separate creating a key from updating one. Both use the same brackets, and len shows whether a key was created. Use a new key only for a truly new label.",
       contrast: {
         wrong: "scores[\"Ada\"] = 9 makes a second Ada entry",
         right: "scores[\"Ada\"] = 9 replaces Ada's value and leaves the key count unchanged",
@@ -253,42 +253,42 @@ print(stock["pens"])  # 10`,
       id: "p1",
       prompt:
         "What is printed?\nages = {\"Ada\": 15, \"Lin\": 16}\nprint(ages[\"Lin\"])\nages[\"Ada\"] = 16\nprint(ages[\"Ada\"])\nprint(ages.get(\"Sam\", 0))",
-      hint: "Read the key in brackets. Assignment to an existing key updates its value; get supplies the default only when the key is absent.",
+      hint: "Read the key in brackets. An assignment to an existing key updates it. get uses the default only when the key is absent.",
       answer:
         "It prints 16, then 16, then 0. Lin's value is 16; Ada's value is updated to 16; Sam is absent, so get returns the supplied default 0 without adding Sam.",
       feedback: {
         correct:
-          "You distinguished a lookup, an update to an existing key and a read of an absent key with a default.",
+          "You separated three cases. One is a lookup. One is an update to an existing key. One is a read of an absent key with a default.",
         incorrect:
-          "ages[\"Ada\"] = 16 does not create a second Ada. The third print reads Sam, who is not in the dictionary, so get uses 0.",
+          "ages[\"Ada\"] = 16 does not create a second Ada. The third print reads Sam, who is not there, so get uses 0.",
       },
     },
     {
       id: "p2",
       prompt:
         "What is printed?\ncounts = {}\nfor letter in [\"a\", \"b\", \"a\"]:\n    counts[letter] = counts.get(letter, 0) + 1\nprint(counts[\"a\"])\nprint(counts.get(\"z\", 0))",
-      hint: "Trace the count after each letter. The key z is never added by get.",
+      hint: "Trace the count after each letter. A get call never adds the key z.",
       answer:
         "It prints 2, then 0. The first a creates count 1, b creates count 1, and the second a updates count to 2. z was never seen, so get returns 0.",
       feedback: {
         correct:
-          "You traced the stored count and also noticed that get does not insert the absent key.",
+          "You traced the stored count and noticed that get does not insert the absent key.",
         incorrect:
-          "The second a reads the existing count 1 and stores 2. The final get(\"z\", 0) returns 0 without adding z to the dictionary.",
+          "The second a reads the stored count 1 and stores 2. The last get(\"z\", 0) returns 0 and adds no key.",
       },
     },
     {
       id: "p3",
       prompt:
         "This program crashes on its second line:\ninventory = {\"pen\": 3}\ninventory[\"book\"] += 1\nExplain the error and repair it so book starts at 1 if it is missing.",
-      hint: "The right-hand side reads book before the assignment. Does book exist in the literal?",
+      hint: "The right side reads book before the assignment. Does book exist in the literal?",
       answer:
         "book is not a key, so inventory[\"book\"] raises KeyError before the addition can happen. Repair it with inventory[\"book\"] = inventory.get(\"book\", 0) + 1, which supplies 0 for the missing key and stores 1.",
       feedback: {
         correct:
-          "You located the missing-key read and repaired the meaning of an unseen item rather than catching the error blindly.",
+          "You found the missing-key read. You repaired the meaning of an unseen item instead of catching the error.",
         incorrect:
-          "The dictionary literal contains only pen. Reading inventory[\"book\"] on the right-hand side raises KeyError; use get with 0 to define the initial stock.",
+          "The literal holds only pen. Reading inventory[\"book\"] on the right raises KeyError. Use get with 0 to set the first stock.",
       },
     },
   ],

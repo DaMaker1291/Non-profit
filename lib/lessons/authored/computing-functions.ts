@@ -64,38 +64,38 @@ export const COMPUTING_FUNCTIONS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A school calculates the cost of a trip for every pupil. The same three steps happen each time: multiply the ticket price by the number of pupils, add the coach cost, then subtract any deposit already paid. Copying those steps into every button and every report guarantees that one copy will eventually use a different rule. A function gives the calculation one name, one place to edit and one result to test.",
+      "A school works out the cost of a trip for every pupil. The steps are always the same. Multiply the ticket price by the number of pupils. Add the coach cost. Subtract the deposit already paid. Copying those steps into every button means one copy will drift. A function gives that calculation one name. It also gives one place to edit and one result to test.",
     why:
-      "A function is a named block of code that runs when it is called. Its parameters are names for the inputs, and its arguments are the actual values supplied at the call. The body can create local variables, make decisions and call other functions. A return statement sends one value back to the caller and ends the function immediately. Printing is different: it displays a value for a human but does not hand it back to the program. Scope decides where a name exists, so a variable made inside a function is not available in the caller unless it is returned or stored somewhere the caller can read.",
+      "A function is a named block of code. It runs when something calls it. Its parameters are names for the inputs. Its arguments are the values given at the call. The body can make decisions and call other functions. A return statement sends one value back and ends the call at once. Printing is different. It shows a value to a person and hands nothing back. A name made inside a function stays inside it, unless the function returns that value.",
   },
 
   explanation: [
     {
-      heading: "A definition describes a job; a call performs it",
+      heading: "A definition describes a job, and a call performs it",
       paragraphs: [
-        "The def keyword defines a function. The indented body does not run when Python reads the definition; it runs when a later line calls the function by name with parentheses. area(3, 4) is a call: Python binds 3 to width and 4 to height, executes the body, and uses the returned value in the expression where the call appeared. A definition with no call produces no calculation and no output.",
-        "A function should have one clear job. A name such as total_area says what the caller gets back; a name such as do_stuff forces the reader to inspect the body. The name is not checked by Python, but it is checked by every person who later has to change the program. Small functions with descriptive names also make tests specific: area can be tested independently of the trip calculation that uses it.",
+        "The def keyword defines a function. The indented body does not run when Python reads that line. It runs when a later line calls the function by name. area(3, 4) is a call. Python binds 3 to width and 4 to height. It runs the body and returns a value. A definition with no call does no calculation.",
+        "A function should have one clear job. The name total_area says what the caller gets back. The name do_stuff forces a reader to inspect the body. Python does not check the name. Every person who later edits the program does. Small functions also make tests specific. area can be tested on its own, apart from the trip calculation.",
       ],
     },
     {
-      heading: "Arguments bind to parameters in order",
+      heading: "Arguments bind to parameters in the order written",
       paragraphs: [
-        "Parameters are the names in the definition; arguments are the values in the call. In def area(width, height), width and height are parameters. In area(3, 4), 3 is bound to width and 4 to height. The order matters when the values have different meanings: a call that swaps them may raise no error and still produce a plausible but wrong answer.",
-        "A function can return a value with return expression. The expression is evaluated, the function stops, and that value becomes the result of the call. Code after a return in the same branch does not run. A function with no explicit return returns None, which is a real value and can travel silently into later arithmetic. The caller must know what type and meaning it is receiving.",
+        "Parameters are the names in the definition. Arguments are the values in the call. In def area(width, height), width and height are parameters. In area(3, 4), 3 goes to width and 4 goes to height. The order matters when the values mean different things. Swapping them may raise no error and still give a wrong answer.",
+        "A function returns a value with return. The expression is worked out, the call stops, and that value becomes the result. Code after a return in the same branch does not run. A function with no return gives None. None is a real value and can travel into later arithmetic. The caller must know what it receives.",
       ],
     },
     {
-      heading: "A local name exists inside the call, not outside it",
+      heading: "A local name lives inside the call, not outside it",
       paragraphs: [
-        "Variables assigned inside a function are local to that call. A local named subtotal is created when the function runs and disappears when it returns. The caller cannot read subtotal afterwards; doing so raises NameError. This is useful: the function can use a short internal name without colliding with the caller's variables, and a bug in one function is less likely to leak into another.",
-        "Parameters are local too. Rebinding a parameter inside the function does not change the caller's variable, because the parameter holds a value supplied to the call. For mutable objects such as lists, changing the object's contents is different from rebinding the name; that distinction becomes important later. In this lesson, keep the rule concrete: return the value the caller needs instead of expecting an internal name to survive.",
+        "A variable assigned inside a function is local to that call. A local called subtotal is made when the call starts. It is gone when the call returns. The caller cannot read subtotal afterwards. Doing so raises NameError. That is useful. The function can use a short internal name. That name cannot collide with the caller's names.",
+        "Parameters are local too. Rebinding a parameter inside the function does not change the caller's variable. The parameter holds a copy of the value passed in. A list behaves differently, and that is a later topic. For now keep one rule. Return the value the caller needs. Do not expect an internal name to survive.",
       ],
     },
     {
-      heading: "Decomposition makes a program testable one piece at a time",
+      heading: "Break the program into jobs you can test one at a time",
       paragraphs: [
-        "Decomposition means splitting a problem into named jobs. A trip cost can become ticket_cost, coach_cost and amount_due. Each function has a small contract: its parameters describe what it needs, and its return value describes what it produces. A larger function composes them. When the total is wrong, each piece can be called and checked separately instead of searching a long block of code.",
-        "Trace a call from the outside in. Write the arguments, bind them to the parameters, evaluate the body, then replace the call with its return value. For total_area(3, 4, 5), first area(3, 4) returns 12, then 12 × 5 returns 60. If a function prints instead of returning, the trace shows the printed line but the call's value is None, which is exactly the defect the caller will experience.",
+        "Decomposition means splitting a problem into named jobs. A trip cost can become ticket_cost, coach_cost and amount_due. Each function has a small contract. Its parameters say what it needs. Its return value says what it gives back. A larger function joins them. When the total is wrong, each piece can be called and checked alone.",
+        "Trace a call from the outside in. Write the arguments and bind them to the parameters. Work out the body, then replace the call with its return value. For total_area(3, 4, 5), area(3, 4) returns 12, and 12 × 5 gives 60. The function may print instead of returning. The trace then shows the printed line, and the call still holds None.",
       ],
     },
   ],
@@ -105,39 +105,39 @@ export const COMPUTING_FUNCTIONS: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This function is meant to return a discounted price, but it prints the answer and returns nothing. Run it and notice the extra None: the caller receives None, not the number that appeared on screen.",
+        "This function should return a discounted price. It prints the answer and returns nothing instead. Run it and look for the extra None. The caller receives None, not the number that appeared on screen.",
       notation: `def apply_discount(price, percent):
     print(price - price * percent / 100)
 
 print(apply_discount(80, 25))`,
       caption:
-        "The screen shows 60.0 and then None. Printing is output for a person; returning is the value the program can use.",
+        "The screen shows 60.0 and then None. Printing is output for a person. Returning is the value the program can use, and this function never returns one.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Trace a nested call. The inner function runs first and its return value replaces the inner call in the outer expression.",
+        "A nested call runs from the inside out. The inner function returns a value. That value takes the place of the inner call.",
       notation:
         "total_area(3, 4, 5) → bind width = 3, height = 4, count = 5 · area(3, 4) → 3 × 4 = 12 · 12 × 5 = 60, because count = 5 · total_area returns 60",
       caption:
-        "The outer function does not need to know how area works; it needs the contract area returns a number.",
+        "The outer function does not need to know how area works. It needs the contract. The contract says area returns a number. So 12 can be multiplied by 5 on the next line.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "A function contract is tested at its boundaries. These calls check a normal value, a zero, and a value that should expose a missing return.",
+        "Test a contract at its boundaries. These calls check three things. One is a normal value. Another is a zero. The third shows a missing return.",
       notation:
         "apply_discount(80, 25) = 60.0 · apply_discount(80, 0) = 80.0 · apply_discount(80, 100) = 0.0 · a function that prints instead of returning gives None",
       caption:
-        "Testing only the normal case would miss both the zero boundary and the difference between a printed value and a returned one.",
+        "Testing only the normal case misses the zero boundary. It also hides the difference between a printed value and a returned one. That difference is the bug in this lesson.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "The function creates subtotal locally, then the caller tries to read it. The name does not exist outside the call, so Python raises NameError.",
+        "The function makes subtotal inside the call. The caller then tries to read it. The name does not exist outside the call, so Python raises NameError.",
       notation: `def total(prices):
     subtotal = 0
     for price in prices:
@@ -147,7 +147,7 @@ print(apply_discount(80, 25))`,
 print(total([4, 6]))  # 10
 print(subtotal)       # NameError`,
       caption:
-        "Returning subtotal is what makes the value available. The caller should store the return value in a name it owns.",
+        "Returning subtotal is what makes the value available. The caller should store the return value in a name that it owns. A local name is never a shared name.",
     },
   ],
 
@@ -160,22 +160,22 @@ print(subtotal)       # NameError`,
         {
           move: "x is assigned 3 before any function is called.",
           why:
-            "A function call can only use values that exist at the moment of the call. The assignment establishes the argument for the first call.",
+            "A call can only use values that already exist. This assignment sets the argument for the first call.",
         },
         {
           move: "add_ten(x) binds n = 3, evaluates 3 + 10 and returns 13; y becomes 13.",
           why:
-            "The return value replaces the call in the assignment. The local n disappears after the call, but its returned value survives in y.",
+            "The return value replaces the call in the assignment. The local n is gone after the call, but 13 survives in y.",
         },
         {
           move: "add_ten(y) binds n = 13, evaluates 13 + 10 and returns 23.",
           why:
-            "Each call creates a fresh local binding. The second call does not reuse the first call's n; it receives y's value, 13.",
+            "Each call makes a fresh local binding. The second call does not reuse the first n. It receives y, which is 13.",
         },
         {
           move: "print receives 23 and displays it.",
           why:
-            "The outer call returns a value to print. If add_ten had only printed, print would receive None and display None.",
+            "The outer call returns a value to print. If add_ten only printed, print would receive None.",
         },
       ],
       answer:
@@ -189,22 +189,22 @@ print(subtotal)       # NameError`,
         {
           move: "Identify the first output as the function's print.",
           why:
-            "The function displays the price with the fee added while it is running. That line is output, not a value handed back to the caller.",
+            "The function displays the price plus the fee while it runs. That line is output, not a value handed back.",
         },
         {
           move: "Identify the second output as the caller printing the function's return value.",
           why:
-            "A function with no return statement returns None. The outer print therefore displays None, even though the number appeared above it.",
+            "A function with no return statement gives None. The outer print shows None, even though a number appeared above it.",
         },
         {
           move: "Replace print inside the function with return.",
           why:
-            "The caller needs the number for further work, not only for display. Returning it makes the call evaluate to 15.",
+            "The caller needs the number for more work, not only to see it. Returning it makes the call equal 15.",
         },
         {
           move: "Keep one print in the caller, then check the output is only 15.",
           why:
-            "The caller decides whether to display the result. Mixing display inside the function with display outside it creates two outputs for one calculation.",
+            "The caller decides whether to display the result. Display inside and outside gives two outputs for one calculation.",
         },
       ],
       answer:
@@ -217,9 +217,9 @@ print(subtotal)       # NameError`,
       id: "m1",
       belief: "Printing a value inside a function is the same as returning it.",
       whyItFails:
-        "Print sends characters to the screen for a human. Return sends a value back to the caller and ends the function. A caller that tries to calculate with a printed value receives None, because printing does not become the call's result.",
+        "Print sends characters to the screen for a person. Return sends a value back and ends the call. A caller that calculates with a printed value receives None. Printing never becomes the result of the call.",
       correction:
-        "Ask who needs the value. If the caller will use it, return it. If a human only needs to see it, the caller can print the returned value.",
+        "Ask who needs the value. If the caller uses it, return it. If a person only needs to see it, the caller can print the returned value.",
       contrast: {
         wrong: "the function prints 60, so the caller can multiply it",
         right: "the function returns 60; the caller stores or prints that returned value",
@@ -229,9 +229,9 @@ print(subtotal)       # NameError`,
       id: "m2",
       belief: "A function runs as soon as Python reads its def line.",
       whyItFails:
-        "A definition creates a name for a block of code; it does not execute the body. The body runs when a call supplies arguments and Python enters the function. A program with a definition and no call does no work beyond creating the function.",
+        "A definition only makes a name for a block of code. The body does not run. It runs when a call supplies arguments and Python enters the function. A program with a definition and no call does no work.",
       correction:
-        "Separate definition from invocation. Read def as 'here is the recipe' and read name(...) as 'make it now with these inputs'.",
+        "Keep a definition apart from a call. Read def as 'here is the recipe'. Read name(...) as 'make it now with these inputs'.",
       contrast: {
         wrong: "def area(width, height): is the calculation",
         right: "area(3, 4) is the call that performs the calculation",
@@ -241,9 +241,9 @@ print(subtotal)       # NameError`,
       id: "m3",
       belief: "A variable created inside a function can be read anywhere after the function runs.",
       whyItFails:
-        "Local variables belong to one call. When the function returns, its local names are gone. The caller cannot read them, even if the function was called on the previous line. The returned value is the supported way to pass a result out.",
+        "A local name belongs to one call. When the function returns, its local names are gone. The caller cannot read them, even on the next line. Returning the value is the supported way out.",
       correction:
-        "Return the value and store it in a caller-owned name. If a name must be shared, pass it in as a parameter or use an explicit structure rather than relying on a local leaking out.",
+        "Return the value and store it in a caller-owned name. If a name must be shared, pass it in as a parameter. Do not rely on a local leaking out.",
       contrast: {
         wrong: "print(subtotal) works because total() created subtotal",
         right: "result = total(prices); print(result) uses the returned value",
@@ -256,42 +256,42 @@ print(subtotal)       # NameError`,
       id: "p1",
       prompt:
         "What is printed?\ndef add_two(n):\n    return n + 2\n\nprint(add_two(add_two(3)))",
-      hint: "Evaluate the inner call first. Its return value becomes the argument to the outer call.",
+      hint: "Work out the inner call first. Its return value becomes the argument for the outer call.",
       answer:
         "The inner add_two(3) returns 5, then add_two(5) returns 7, so the program prints 7.",
       feedback: {
         correct:
-          "You traced from the inner call outward and replaced each call with its return value.",
+          "You traced from the inner call outward and replaced each call with its value.",
         incorrect:
-          "The inner call is not skipped. add_two(3) returns 5, and that 5 is passed to the outer call.",
+          "The inner call is not skipped. add_two(3) returns 5, and that 5 goes to the outer call.",
       },
     },
     {
       id: "p2",
       prompt:
         "What is printed, and why?\ndef add_five(n):\n    n + 5\n\nprint(add_five(10))",
-      hint: "Trace the function to its end. What value does a function return when it has no return statement?",
+      hint: "Trace the function to its end. What does a function return when it has no return statement?",
       answer:
         "It prints None. The function calculates 10 + 5 but never returns it, so the call's value is None; the outer print displays that None.",
       feedback: {
         correct:
-          "You noticed the missing return rather than assuming the expression's value escapes the function.",
+          "You spotted the missing return instead of assuming the value escapes the function.",
         incorrect:
-          "The expression's result is not automatically returned. Without return, the function returns None.",
+          "The result is not returned on its own. Without a return, the function gives None.",
       },
     },
     {
       id: "p3",
       prompt:
         "This function is called with the arguments reversed from the intended calculation:\ndef subtract(first, second):\n    return first - second\n\nprint(subtract(10, 4))\nWhat does it print, what would subtract(4, 10) print, and which call gives 4 - 10?",
-      hint: "Bind the first argument to first and the second to second. Do not reorder the parameters to fit this one call.",
+      hint: "Bind the first argument to first and the second to second. Do not reorder the parameters for one call.",
       answer:
         "It prints 6, because first = 10 and second = 4. subtract(4, 10) prints -6, which is 4 - 10. The argument order must match the parameter meanings.",
       feedback: {
         correct:
-          "You bound the arguments in order and separated the intended calculation from the call that produced it.",
+          "You bound the arguments in order and kept the intended sum apart from the call.",
         incorrect:
-          "The call subtract(10, 4) means first 10 and second 4, so it is 6. The call for 4 - 10 is subtract(4, 10), which prints -6.",
+          "The call subtract(10, 4) means first 10 and second 4, so it gives 6. The call for 4 - 10 is subtract(4, 10), and it prints -6.",
       },
     },
   ],

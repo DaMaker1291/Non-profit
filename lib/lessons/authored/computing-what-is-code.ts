@@ -62,38 +62,38 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A calculator has no idea what a number is. Press the buttons in one order and you get an answer; press the same buttons in another order and you get a different one. The machine did exactly what it was told both times.",
+      "A calculator does not know what a number is. Press the buttons in one order and you get an answer. Press the same buttons in another order and the answer changes. The machine did exactly what you told it both times.",
     why:
-      "Code is a list of instructions a computer follows exactly, in order, without judgement. That is why a program can be wrong while running perfectly: the computer has no idea what you meant. Learning to read code is learning to predict what the machine will do, which is the only reliable way to find out why it did something else.",
+      "Code is a list of instructions. A computer follows them exactly, in order, with no judgement. That is why a program can be wrong and still run perfectly. The computer has no idea what you meant. Reading code means predicting what the machine will do. It is the only reliable way to find out why it did something else.",
   },
 
   explanation: [
     {
       heading: "A program is a sequence of instructions",
       paragraphs: [
-        "Code is written as a list of statements, and the computer executes them one after another, top to bottom, unless a statement changes the order. Each statement does one small thing: stores a value, adds two numbers, compares two values, prints something. Nothing happens by implication — if the program does not say it, it does not happen.",
-        "That is why the same instructions in a different order produce a different result. It is also why a program that runs is not necessarily correct: the computer will faithfully execute a wrong instruction.",
+        "Code is a list of statements. The computer runs them one after another, from the top. A statement that changes the order is the one exception. Each statement does one small thing. It stores a value, adds two numbers, compares two values, or prints. Nothing happens by implication. If the program does not say it, it does not happen.",
+        "That is why the same instructions in a new order give a new result. It is also why a running program can be wrong. The computer carries out a wrong instruction just as faithfully as a right one. The order is part of the meaning, not a detail around it.",
       ],
     },
     {
       heading: "Variables are named boxes",
       paragraphs: [
-        "A variable is a name for a stored value. Writing total = 0 puts zero in a box labelled total. Later, total = total + 5 reads the value in the box, adds five, and puts the new value back in the same box. The equals sign here is not a mathematical claim that both sides are equal; it is an instruction to store.",
-        "Understanding that distinction is what makes a trace possible. After total = total + 5 you can say exactly what is in the box, and that is the state of the program at that moment.",
+        "A variable is a name for a stored value. total = 0 puts zero in a box marked total. Later, total = total + 5 reads the box and adds five. The new value goes back in the same box. The equals sign is not a claim that both sides are equal. It is an instruction to store.",
+        "That difference makes a trace possible. After total = total + 5 you can say what the box holds. That value is the state of the program at that moment. The trace records it.",
       ],
     },
     {
       heading: "Selection and iteration change which lines run",
       paragraphs: [
-        "An if statement runs a block only when a condition is true. A for loop runs a block once for each value in a sequence. Between them they are why a program can be short and still do a great deal of work.",
-        "A for loop is not a vague repetition. It names a variable, gives it each value in turn, and runs the body once per value. Knowing how many times the body runs is the difference between predicting the output and guessing it.",
+        "An if statement runs a block only when a condition is true. A for loop runs a block once for each value in a sequence. Together they let a short program do a great deal of work. They are also where most wrong predictions begin.",
+        "A for loop is not vague repetition. It names a variable and gives it each value in turn. The body then runs once per value. Knowing the number of passes is the difference between predicting the output and guessing it.",
       ],
     },
     {
-      heading: "A trace is how you find out what a program actually did",
+      heading: "A trace shows what a program actually did",
       paragraphs: [
-        "A trace is a table with one row per iteration and one column per variable that changes. Fill it in by hand, following the program line by line. At the end, the last row tells you the values the program finished with, which is what the output must be.",
-        "Tracing is also the debugging method. If the intended answer is fifteen and the trace ends at ten, the difference is not a mystery: the last iteration did not run, or the running total started in the wrong place. The trace localises the fault to a line, which a guess cannot do.",
+        "A trace is a table. It has one row per pass and one column per variable that changes. Fill it in by hand, line by line, as the program runs. The last row holds the values the program finished with, so it gives the output.",
+        "Tracing is also the debugging method. The intended answer is fifteen and the trace ends at ten. The cause is not a mystery. The last pass did not run, or the total started in the wrong place. A trace points at a line, and a guess cannot do that.",
       ],
     },
   ],
@@ -103,37 +103,37 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "A program that adds the numbers from one to five. Read it as five instructions plus a loop, not as a sentence.",
+        "This program adds the numbers from one to five. Read it as five small instructions plus one loop. Do not read it as a sentence.",
       notation: "total = 0\nfor n in range(1, 6):\n    total = total + n\nprint(total)",
       caption:
-        "The loop variable n takes the values one, two, three, four and five. The running total is updated once per value, and the print happens after the loop.",
+        "The loop variable n takes the values one, two, three, four and five. The running total is updated once for each value. The print happens after the loop ends.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace of the program above. Each row is one pass through the loop; the last row is the state when the loop ends.",
+        "This is the trace of the program above. Each row is one pass through the loop. The last row shows the state when the loop ends.",
       notation: "n = 1  total = 1\nn = 2  total = 3\nn = 3  total = 6\nn = 4  total = 10\nn = 5  total = 15",
       caption:
-        "The total after the final iteration is fifteen, so that is what the program prints. If your prediction is different, the disagreement is in one of these five rows.",
+        "The total after the last pass is fifteen, so the program prints fifteen. If your prediction differs, the disagreement sits in one of these five rows.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "Three tests for a program that is meant to add the numbers from one to n. One normal case, one boundary case and one invalid case, because a program that works for five may fail at zero.",
+        "Three tests for a program that adds the numbers from one to n. One case is normal, one sits on the boundary, and one is invalid. A program that works for five can still fail at zero.",
       notation: "n = 5 → 15\nn = 1 → 1\nn = 0 → 0",
       caption:
-        "The boundary case is the one that catches a loop written as range(1, n) instead of range(1, n + 1): it returns zero for n equal to one.",
+        "The boundary case catches a loop written as range(1, n) instead of range(1, n + 1). With n equal to one, the faulty loop adds nothing and returns zero.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "A faulty version of the same program. The loop stops one value early, so the last addition never happens.",
+        "A faulty version of the same program. The loop stops one value early. The last addition never happens.",
       notation: "total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)",
       caption:
-        "The output is ten rather than fifteen. The fault is the upper bound of the range, not the addition and not the print.",
+        "The output is ten rather than fifteen. The fault sits in the upper bound of the range. The addition is right and the print is right.",
     },
   ],
 
@@ -145,20 +145,20 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       steps: [
         {
           move:
-            "Work out how many times the loop body runs: range(1, 6) gives one, two, three, four and five, so five times.",
+            "Count the passes first. range(1, 6) gives one, two, three, four and five, so five passes.",
           why:
-            "The upper bound in a range is exclusive in Python. Reading it as inclusive gives four iterations and a wrong total, which is the most common prediction error in this shape.",
+            "The upper bound of a range is exclusive in Python. Reading it as inclusive gives four passes and a wrong total. That is the most common prediction error in this shape.",
         },
         {
           move:
-            "Trace the running total: after one it is one, after two it is three, after three it is six, after four it is ten, after five it is fifteen.",
+            "Trace the total. After one it is one. After two it is three. After three it is six. After four it is ten. After five it is fifteen.",
           why:
-            "Each iteration adds the current loop value to what is already in the box. Writing the intermediate values down is what makes the final answer checkable rather than remembered.",
+            "Each pass adds the current loop value to what the box already holds. Writing the values down makes the final answer checkable instead of remembered.",
         },
         {
-          move: "Read the print statement: it is outside the loop, so it prints once, after the last iteration, giving fifteen.",
+          move: "Read the print line. It sits outside the loop. It runs once, after the last pass, and prints fifteen.",
           why:
-            "Indentation decides which lines are inside the loop. A print inside the loop would print five times, once per iteration.",
+            "Indentation decides which lines belong to the loop. A print inside the loop would print five times, once per pass.",
         },
       ],
       answer: "The program prints 15.",
@@ -170,20 +170,20 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       steps: [
         {
           move:
-            "Trace the program as written: n takes one to four, giving totals one, three, six and ten.",
+            "Trace the program as written. n takes one to four, so the totals are one, three, six and ten.",
           why:
-            "A trace turns 'it is wrong' into 'it stops after four'. Debugging starts from what the program did, not from what it was meant to do.",
+            "A trace turns 'it is wrong' into 'it stops after four'. Debugging starts from what the program did, not from what it should have done.",
         },
         {
           move:
-            "Compare the trace with the intended behaviour: the addition is correct and the print is correct, but the last iteration is missing.",
+            "Compare the trace with the intent. The addition is right and the print is right, but the last pass is missing.",
           why:
-            "Two of the three parts of the program behave correctly, which narrows the fault to the loop bound. Changing the addition would break a part that already works.",
+            "Two parts of the program behave correctly, so the fault is in the loop bound. Editing the addition would break a part that works.",
         },
         {
-          move: "Repair the range to range(1, 6), then re-trace: the final total is fifteen, which is the intended output.",
+          move: "Repair the range to range(1, 6), then trace again. The final total is fifteen, which is the output you wanted.",
           why:
-            "An exclusive upper bound must be one more than the last value you want. Re-tracing confirms the repair rather than assuming it.",
+            "An exclusive upper bound is one more than the last value you need. Tracing again confirms the repair instead of assuming it.",
         },
       ],
       answer: "Change range(1, 5) to range(1, 6). The output becomes 15.",
@@ -193,11 +193,11 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "The computer understands what you meant, so small mistakes in the code will be worked out.",
+      belief: "The computer works out what you meant, so small code mistakes are harmless.",
       whyItFails:
-        "A computer executes exactly the instructions it is given. There is no step that checks intent. A loop that runs four times instead of five is not a rough approximation of the intended program; it is a different program that happens to look similar.",
+        "A computer runs the instructions it is given. No step checks intent. A loop that runs four times is not a rough version of five. It is a different program that looks similar.",
       correction:
-        "Read the program as written, not as intended. If the code does not say it, it does not happen — which is what makes a trace more reliable than intuition.",
+        "Read the program as written, not as intended. If the code does not say it, it does not happen. That is why a trace beats intuition.",
       contrast: {
         wrong: "it obviously means one to five, so the computer will add all five",
         right: "range(1, 5) stops at four, so the computer adds four numbers",
@@ -207,9 +207,9 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "m2",
       belief: "A program that runs without an error message is correct.",
       whyItFails:
-        "An error message only reports that the program could not run. A program that produces the wrong answer runs perfectly. Ten is a perfectly valid output of the faulty loop, and the computer has no way to know that fifteen was wanted.",
+        "An error message only says the program could not run. A program with the wrong answer runs perfectly. Ten is a valid output of the faulty loop. The computer cannot know that fifteen was wanted.",
       correction:
-        "Correctness is tested against expected outputs, not against the absence of crashes. Test a normal case, a boundary case and an invalid case.",
+        "Test correctness against expected outputs. Never against the absence of a crash. Use a normal case, a boundary case and an invalid case.",
       contrast: {
         wrong: "no error, so it works",
         right: "it runs and prints 10, but the test says 15, so it is wrong",
@@ -219,9 +219,9 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "m3",
       belief: "The equals sign in total = total + 5 is a mathematical equation.",
       whyItFails:
-        "Read as an equation, total would have to equal itself plus five, which is impossible. The statement is not a claim about equality; it is an instruction to evaluate the right-hand side and store the result in the named box.",
+        "As an equation it says total equals itself plus five, which cannot be. The line is not a claim about equality. It is an instruction to work out the right side and store the result.",
       correction:
-        "Read assignment as 'becomes'. The right-hand side is calculated first using the current value, and the result replaces what was in the variable.",
+        "Read assignment as 'becomes'. The right side is worked out first with the current value. The result then replaces what the variable held.",
       contrast: {
         wrong: "total = total + 5 is impossible, so nothing changes",
         right: "total becomes its old value plus five",
@@ -234,39 +234,39 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "p1",
       prompt:
         "How many times does the body of this loop run?\n\nfor i in range(0, 4):\n    print(i)",
-      hint: "List the values range(0, 4) produces before counting them.",
+      hint: "List the values range(0, 4) produces before you count them.",
       answer: "Four times, printing 0, 1, 2 and 3.",
       feedback: {
         correct:
-          "You listed the values the range produces rather than counting to the end number, which is the reliable method.",
+          "You listed the values the range produces. That beats counting to the end number, and it is the reliable method.",
         incorrect:
-          "The upper bound is exclusive, so 4 is not produced. List the values first and count the list.",
+          "The upper bound is exclusive, so 4 never appears. List the values first, then count the list.",
       },
     },
     {
       id: "p2",
       prompt:
         "Trace this program and state its output.\n\nProgram:\ntotal = 1\nfor n in range(1, 4):\n    total = total + n\nprint(total)",
-      hint: "Start from one, and add each of one, two and three in turn.",
+      hint: "Start from one. Add one, then two, then three.",
       answer: "Seven: one plus one is two, plus two is four, plus three is seven.",
       feedback: {
         correct:
-          "Your trace carried the running total forward from the previous iteration rather than restarting at the loop value.",
+          "Your trace carried the running total forward from the pass before. It did not restart at the loop value.",
         incorrect:
-          "Check whether you restarted from the loop value each time. Each iteration updates whatever is already in the box.",
+          "Check whether you restarted from the loop value. Each pass updates what the box already holds.",
       },
     },
     {
       id: "p3",
       prompt:
         "This loop is meant to print the numbers 1 to 5 but prints 1 to 4. What single change fixes it?\n\nfor i in range(1, 5):\n    print(i)",
-      hint: "Decide which value is missing, then ask what the upper bound must be to include it.",
+      hint: "Find the missing value first. Then ask what the upper bound must be.",
       answer: "Change the range to range(1, 6).",
       feedback: {
         correct:
-          "You changed the bound rather than the starting value, which is the only edit that includes five without adding a duplicate.",
+          "You changed the bound and left the start alone. That is the only edit that adds five without a duplicate.",
         incorrect:
-          "Changing the start to zero would add a number you do not want. The missing value is at the top of the range.",
+          "Starting at zero would add a number you do not want. The missing value sits at the top of the range.",
       },
     },
   ],

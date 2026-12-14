@@ -17191,8 +17191,8 @@ console.log("▸ Every door that costs money or CPU names its bound");
   const authored = Object.values(plans.LESSON_PLANS).filter((p) => p.provenance !== "supplemental");
   ok(counts.authoredBaseConcepts === new Set(authored.map((p) => p.conceptId)).size,
     "the audience ledger counts distinct authored concepts, not plan objects");
-  ok(counts.authoredBaseConcepts === 74,
-    `74 concepts have a base lesson a reviewer could be shown — not the ${counts.planObjects} plan keys (${counts.authoredBaseConcepts})`);
+  ok(counts.authoredBaseConcepts === 78,
+    `78 concepts have a base lesson a reviewer could be shown — not the ${counts.planObjects} plan keys (${counts.authoredBaseConcepts})`);
   ok(counts.generalAudiencePlans === counts.planObjects && counts.stageSpecificBasePlans === 0,
     `every base lesson is declared general, because none has been validated for a stage (${counts.generalAudiencePlans} of ${counts.planObjects})`);
   ok(Object.values(plans.LESSON_PLANS).every((p) => plans.audienceOf(p) === "general"),
