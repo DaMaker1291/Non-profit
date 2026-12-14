@@ -35,6 +35,10 @@
     "standard-form",
     "simultaneous",
     "trig-identity",
+    "circle-theorems",
+    "sim-equations-quad",
+    "volume",
+    "trig-ratios",
     "surds",
     "completing-square",
     "fractions",
@@ -53,12 +57,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 40,
-    "items": 416,
+    "concepts": 43,
+    "items": 437,
     "promptDerived": 4,
-    "withMisconceptions": 33,
-    "foundationTier": 35,
-    "higherTier": 40
+    "withMisconceptions": 36,
+    "foundationTier": 36,
+    "higherTier": 43
   },
   "concepts": [
     {
@@ -6968,6 +6972,345 @@
       ]
     },
     {
+      "id": "volume",
+      "title": "Volume & surface area",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "Volume counts unit cubes: cuboid V = lwh; prism V = (cross-section area) × length; cylinder V = πr²h. Surface area wraps every face — nets make it visible. Cones (V = ⅓πr²h) and spheres (V = 4/3 πr³) follow. Scale factor k on lengths scales area by k² and volume by k³ — the reason big animals can't look like small ones.",
+      "prereqs": [
+        "area-perimeter"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9266609733877703,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "unit-sq",
+          "name": "Area/volume unit confusion",
+          "pattern": "Converts 1 m² as 100 cm², or adds cm to m in one calculation."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:volume:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A cylinder has radius 6 cm and height 2 cm. Its volume is kπ cm³. What is k?",
+          "choices": [
+            "36",
+            "12",
+            "72",
+            "24"
+          ],
+          "answer": 2,
+          "explanation": "A cylinder is a stack of circular slices, so its volume is the area of the circle multiplied by the height: π × 6² × 2 = 72π cm³, which makes k = 72. The radius is squared — using 2r instead (24) gives the circumference times the height, a curved surface area rather than a volume.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:volume:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A cylinder has radius 3 cm and height 6 cm. Its volume is kπ cm³. What is k?",
+          "choices": [
+            "36",
+            "54",
+            "9",
+            "18"
+          ],
+          "answer": 1,
+          "explanation": "A cylinder is a stack of circular slices, so its volume is the area of the circle multiplied by the height: π × 3² × 6 = 54π cm³, which makes k = 54. The radius is squared — using 2r instead (36) gives the circumference times the height, a curved surface area rather than a volume.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:volume:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A cylinder has radius 3 cm and height 5 cm. Its volume is kπ cm³. What is k?",
+          "choices": [
+            "30",
+            "9",
+            "15",
+            "45"
+          ],
+          "answer": 3,
+          "explanation": "A cylinder is a stack of circular slices, so its volume is the area of the circle multiplied by the height: π × 3² × 5 = 45π cm³, which makes k = 45. The radius is squared — using 2r instead (30) gives the circumference times the height, a curved surface area rather than a volume.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:volume:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A cylinder has radius 3 cm and height 4 cm. Its volume is kπ cm³. What is k?",
+          "choices": [
+            "24",
+            "9",
+            "12",
+            "36"
+          ],
+          "answer": 3,
+          "explanation": "A cylinder is a stack of circular slices, so its volume is the area of the circle multiplied by the height: π × 3² × 4 = 36π cm³, which makes k = 36. The radius is squared — using 2r instead (24) gives the circumference times the height, a curved surface area rather than a volume.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:volume:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A cylinder has radius 5 cm and height 7 cm. Its volume is kπ cm³. What is k?",
+          "choices": [
+            "70",
+            "175",
+            "35",
+            "25"
+          ],
+          "answer": 1,
+          "explanation": "A cylinder is a stack of circular slices, so its volume is the area of the circle multiplied by the height: π × 5² × 7 = 175π cm³, which makes k = 175. The radius is squared — using 2r instead (70) gives the circumference times the height, a curved surface area rather than a volume.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:volume:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A cylinder has radius 4 cm and height 5 cm. Its volume is kπ cm³. What is k?",
+          "choices": [
+            "16",
+            "80",
+            "20",
+            "40"
+          ],
+          "answer": 1,
+          "explanation": "A cylinder is a stack of circular slices, so its volume is the area of the circle multiplied by the height: π × 4² × 5 = 80π cm³, which makes k = 80. The radius is squared — using 2r instead (40) gives the circumference times the height, a curved surface area rather than a volume.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:volume:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A model of a machine is built to a scale of 1 : 4. The model's volume is 24 cm³. What is the volume of the real machine, in litres? (1 litre = 1000 cm³)",
+          "choices": [
+            "0.096 litres",
+            "0.384 litres",
+            "1.536 litres",
+            "0.024 litres"
+          ],
+          "answer": 2,
+          "explanation": "Lengths scale by 4, so VOLUMES scale by 4³ = 64: 24 × 64 = 1536 cm³. The question asks in litres, so the unit changes too: 1536 ÷ 1000 = 1.536 litres. Scaling by 4 (a length factor) or 16 (an area factor) leaves the volume short by a factor of 16 or 4, and stopping at cm³ answers a question nobody asked.",
+          "difficulty": 0.7833979567140341,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:volume:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A cylinder has radius 5 cm and height 7 cm. Its volume is kπ cm³. What is k?",
+          "choices": [
+            "25",
+            "35",
+            "175",
+            "70"
+          ],
+          "answer": 2,
+          "explanation": "A cylinder is a stack of circular slices, so its volume is the area of the circle multiplied by the height: π × 5² × 7 = 175π cm³, which makes k = 175. The radius is squared — using 2r instead (70) gives the circumference times the height, a curved surface area rather than a volume.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:volume:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A model of a machine is built to a scale of 1 : 5. The model's volume is 16 cm³. What is the volume of the real machine, in litres? (1 litre = 1000 cm³)",
+          "choices": [
+            "2 litres",
+            "0.016 litres",
+            "0.4 litres",
+            "0.08 litres"
+          ],
+          "answer": 0,
+          "explanation": "Lengths scale by 5, so VOLUMES scale by 5³ = 125: 16 × 125 = 2000 cm³. The question asks in litres, so the unit changes too: 2000 ÷ 1000 = 2 litres. Scaling by 5 (a length factor) or 25 (an area factor) leaves the volume short by a factor of 25 or 5, and stopping at cm³ answers a question nobody asked.",
+          "difficulty": 0.7806206545326859,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:volume:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A cylinder has radius 5 cm and height 6 cm. Its volume is kπ cm³. What is k?",
+          "choices": [
+            "30",
+            "25",
+            "150",
+            "60"
+          ],
+          "answer": 2,
+          "explanation": "A cylinder is a stack of circular slices, so its volume is the area of the circle multiplied by the height: π × 5² × 6 = 150π cm³, which makes k = 150. The radius is squared — using 2r instead (60) gives the circumference times the height, a curved surface area rather than a volume.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:volume:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A model of a machine is built to a scale of 1 : 5. The model's volume is 40 cm³. What is the volume of the real machine, in litres? (1 litre = 1000 cm³)",
+          "choices": [
+            "0.2 litres",
+            "0.04 litres",
+            "5 litres",
+            "1 litres"
+          ],
+          "answer": 2,
+          "explanation": "Lengths scale by 5, so VOLUMES scale by 5³ = 125: 40 × 125 = 5000 cm³. The question asks in litres, so the unit changes too: 5000 ÷ 1000 = 5 litres. Scaling by 5 (a length factor) or 25 (an area factor) leaves the volume short by a factor of 25 or 5, and stopping at cm³ answers a question nobody asked.",
+          "difficulty": 0.7865964945824817,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:volume:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A model of a machine is built to a scale of 1 : 10. The model's volume is 40 cm³. What is the volume of the real machine, in litres? (1 litre = 1000 cm³)",
+          "choices": [
+            "40 litres",
+            "0.04 litres",
+            "4 litres",
+            "0.4 litres"
+          ],
+          "answer": 0,
+          "explanation": "Lengths scale by 10, so VOLUMES scale by 10³ = 1000: 40 × 1000 = 40000 cm³. The question asks in litres, so the unit changes too: 40000 ÷ 1000 = 40 litres. Scaling by 10 (a length factor) or 100 (an area factor) leaves the volume short by a factor of 100 or 10, and stopping at cm³ answers a question nobody asked.",
+          "difficulty": 0.7857973303087056,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "circle-theorems",
+      "title": "Circle theorems",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "The angle at the centre is twice the angle at the circumference from the same arc. Angles in the same segment are equal. The angle in a semicircle is 90°. Opposite angles of a cyclic quadrilateral sum to 180°. A tangent meets a radius at 90°. These facts crack geometry problems that look impossible at first glance.",
+      "prereqs": [
+        "angles-lines"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9188199073681608,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "same-seg",
+          "name": "Misapplies circle angle theorems",
+          "pattern": "Equates angles from DIFFERENT arcs, or forgets the centre-is-double rule."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:circle-theorems:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A, B, C and D are four points on a circle, in that order. The chord AC passes through the centre of the circle. Angle BAC = 55° and angle CAD = 30°. Work out the size of angle BCD.",
+          "choices": [
+            "60°",
+            "35°",
+            "95°",
+            "120°"
+          ],
+          "answer": 2,
+          "explanation": "AC is a diameter, so the angle in a semicircle makes both triangles right-angled: angle ABC = 90° and angle ADC = 90°. Two steps follow, one per triangle. In ABC, angle ACB = 180 − 90 − 55 = 35. In ACD, angle ACD = 180 − 90 − 30 = 60. Angle BCD is those two together — 35 + 60 = 95. Using only one triangle gives 35°, and 120° adds the semicircle's 90° to the given angle instead of taking it away, which is the same theorem with the subtraction backwards. 85° is the angle at A, which is the angle the two interior angles are measured from, not the answer.",
+          "difficulty": 0.6622691149543971,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-theorems:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A, B, C and D are four points on a circle, in that order. The chord AC passes through the centre of the circle. Angle BAC = 55° and angle CAD = 20°. Work out the size of angle BCD.",
+          "choices": [
+            "110°",
+            "70°",
+            "35°",
+            "105°"
+          ],
+          "answer": 3,
+          "explanation": "AC is a diameter, so the angle in a semicircle makes both triangles right-angled: angle ABC = 90° and angle ADC = 90°. Two steps follow, one per triangle. In ABC, angle ACB = 180 − 90 − 55 = 35. In ACD, angle ACD = 180 − 90 − 20 = 70. Angle BCD is those two together — 35 + 70 = 105. Using only one triangle gives 35°, and 110° adds the semicircle's 90° to the given angle instead of taking it away, which is the same theorem with the subtraction backwards. 75° is the angle at A, which is the angle the two interior angles are measured from, not the answer.",
+          "difficulty": 0.6407564715808257,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-theorems:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A, B, C and D are four points on a circle, in that order. The chord AC passes through the centre of the circle. Angle BAC = 65° and angle CAD = 60°. Work out the size of angle BCD.",
+          "choices": [
+            "150°",
+            "55°",
+            "25°",
+            "30°"
+          ],
+          "answer": 1,
+          "explanation": "AC is a diameter, so the angle in a semicircle makes both triangles right-angled: angle ABC = 90° and angle ADC = 90°. Two steps follow, one per triangle. In ABC, angle ACB = 180 − 90 − 65 = 25. In ACD, angle ACD = 180 − 90 − 60 = 30. Angle BCD is those two together — 25 + 30 = 55. Using only one triangle gives 25°, and 150° adds the semicircle's 90° to the given angle instead of taking it away, which is the same theorem with the subtraction backwards. 125° is the angle at A, which is the angle the two interior angles are measured from, not the answer.",
+          "difficulty": 0.633181479210034,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-theorems:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A, B, C and D are four points on a circle, in that order. The chord AC passes through the centre of the circle. Angle BAC = 45° and angle CAD = 30°. Work out the size of angle BCD.",
+          "choices": [
+            "105°",
+            "60°",
+            "120°",
+            "45°"
+          ],
+          "answer": 0,
+          "explanation": "AC is a diameter, so the angle in a semicircle makes both triangles right-angled: angle ABC = 90° and angle ADC = 90°. Two steps follow, one per triangle. In ABC, angle ACB = 180 − 90 − 45 = 45. In ACD, angle ACD = 180 − 90 − 30 = 60. Angle BCD is those two together — 45 + 60 = 105. Using only one triangle gives 45°, and 120° adds the semicircle's 90° to the given angle instead of taking it away, which is the same theorem with the subtraction backwards. 75° is the angle at A, which is the angle the two interior angles are measured from, not the answer.",
+          "difficulty": 0.6534169184137136,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-theorems:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A, B, C and D are four points on a circle, in that order. The chord AC passes through the centre of the circle. Angle BAC = 45° and angle CAD = 20°. Work out the size of angle BCD.",
+          "choices": [
+            "115°",
+            "45°",
+            "70°",
+            "110°"
+          ],
+          "answer": 0,
+          "explanation": "AC is a diameter, so the angle in a semicircle makes both triangles right-angled: angle ABC = 90° and angle ADC = 90°. Two steps follow, one per triangle. In ABC, angle ACB = 180 − 90 − 45 = 45. In ACD, angle ACD = 180 − 90 − 20 = 70. Angle BCD is those two together — 45 + 70 = 115. Using only one triangle gives 45°, and 110° adds the semicircle's 90° to the given angle instead of taking it away, which is the same theorem with the subtraction backwards. 65° is the angle at A, which is the angle the two interior angles are measured from, not the answer.",
+          "difficulty": 0.6456135867489502,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-theorems:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A, B, C and D are four points on a circle, in that order. The chord AC passes through the centre of the circle. Angle BAC = 35° and angle CAD = 20°. Work out the size of angle BCD.",
+          "choices": [
+            "70°",
+            "110°",
+            "55°",
+            "125°"
+          ],
+          "answer": 3,
+          "explanation": "AC is a diameter, so the angle in a semicircle makes both triangles right-angled: angle ABC = 90° and angle ADC = 90°. Two steps follow, one per triangle. In ABC, angle ACB = 180 − 90 − 35 = 55. In ACD, angle ACD = 180 − 90 − 20 = 70. Angle BCD is those two together — 55 + 70 = 125. Using only one triangle gives 55°, and 110° adds the semicircle's 90° to the given angle instead of taking it away, which is the same theorem with the subtraction backwards. 55° is the angle at A, which is the angle the two interior angles are measured from, not the answer.",
+          "difficulty": 0.6484719593077898,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "completing-square",
       "title": "Completing the square",
       "subject": "maths",
@@ -7404,6 +7747,80 @@
           "explanation": "The crossings are where y = 0, so solve x² + 1x − 2 = 0 by factorising: two numbers that multiply to -2 and add to 1 are 1 and -2, giving (x − 1)(x + 2) = 0. A product is zero when either factor is zero, so x = -2 OR x = 1 — reporting one root throws away half the answer.",
           "difficulty": 0.6564389933273196,
           "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "sim-equations-quad",
+      "title": "Simultaneous with quadratics",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "Substitute the linear equation into the quadratic: y = x + 3 into y = x² + 1 gives x + 3 = x² + 1, a quadratic in x alone. Solve it, then back-substitute for y. Each real pair (x, y) is an intersection point of the line and the curve — up to two for a line and a quadratic.",
+      "prereqs": [
+        "quadratics",
+        "simultaneous"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9185790118994192,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "lost-root",
+          "name": "Loses a root when solving quadratics",
+          "pattern": "Divides by x instead of factorising, or takes only one ± branch."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:sim-equations-quad:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve y = x² and y = 6x − 5. The line meets the curve at two points. What is the LARGER x?",
+          "choices": [
+            "1",
+            "5",
+            "6",
+            "4"
+          ],
+          "answer": 1,
+          "explanation": "The line and the curve meet where their y values agree, so set the right-hand sides equal: x² = 6x − 5, which rearranges to x² − 6x + 5 = 0. Factorising gives (x − 5)(x − 1) = 0, so x = 5 or x = 1, and the larger is 5. Giving the smaller root (1) drops the fact that a line can cut a parabola twice.",
+          "difficulty": 0.65,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:sim-equations-quad:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve y = x² and y = 6x − 8. The line meets the curve at two points. What is the LARGER x?",
+          "choices": [
+            "8",
+            "6",
+            "4",
+            "2"
+          ],
+          "answer": 2,
+          "explanation": "The line and the curve meet where their y values agree, so set the right-hand sides equal: x² = 6x − 8, which rearranges to x² − 6x + 8 = 0. Factorising gives (x − 4)(x − 2) = 0, so x = 4 or x = 2, and the larger is 4. Giving the smaller root (2) drops the fact that a line can cut a parabola twice.",
+          "difficulty": 0.65,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:sim-equations-quad:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Solve y = x² and y = 2x − 1. The line meets the curve at two points. What is the LARGER x?",
+          "choices": [
+            "11",
+            "0",
+            "2",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "The line and the curve meet where their y values agree, so set the right-hand sides equal: x² = 2x − 1, which rearranges to x² − 2x + 1 = 0. Factorising gives (x − 1)(x − 1) = 0, so x = 1 or x = 1, and the larger is 1. Giving the smaller root (1) drops the fact that a line can cut a parabola twice.",
+          "difficulty": 0.65,
+          "numeric": true
         }
       ]
     },

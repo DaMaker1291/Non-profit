@@ -2576,6 +2576,196 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
         "Two graphs of the same angle's sine and cosine. They cross where sinθ = cosθ. That happens at 45° in the first quadrant. The crossing is the angle where both values are equal. There is one crossing in each 360° turn.",
     },
   },
+
+  "circle-theorems": {
+    conceptId: "circle-theorems",
+    objective: "Find angles in a circle from the arc, the centre and the same segment.",
+    intuition:
+      "Draw a circle and mark two points on it. The angle at the centre is wide. An angle at the edge on the same arc is half as wide. Every angle in the same segment is equal, wherever its point sits on that arc.",
+    idea: [
+      "An arc is a piece of the circle. A chord joins two points on it. The angle at the centre stands on one arc, and it is twice any angle at the edge on the same arc. A 120° centre angle gives 60° at the edge.",
+      "Angles in the same segment are equal. Two points at the edge on the same side of a chord see the same arc. Their angles match, even though the points differ. Drawing both makes the equality visible.",
+      "A triangle drawn in a semicircle has a right angle. The diameter is a 180° arc, and the edge angle is half of that, so 90°. This angle-in-a-semicircle rule is a special case of the centre rule.",
+      "A cyclic quadrilateral fills all four corners of a circle. Its opposite angles add to 180°. Check one pair with numbers: 80° and 100° are opposite and supplementary. That pair is a quick exam test.",
+      "A tangent meets the radius at a right angle. The tangent touches the circle at one point only. The radius drawn to that point is perpendicular to it, so both make 90° and give right triangles.",
+      "Two tangents from one outside point are equal in length. They also make equal angles at the centre. That turns a circle problem into two matching right triangles, with the same names for the parts.",
+    ],
+    traps: [
+      {
+        move: "The angle at the centre is half the angle at the edge.",
+        why: "It is the other way round: the centre angle is twice the edge angle on the same arc. A 120° centre angle gives 60° at the edge, so the centre one is larger.",
+      },
+      {
+        move: "Two angles on the same arc differ when the points are far apart.",
+        why: "Angles in the same segment are equal wherever the point sits on the arc. Only the arc decides the size. Slide the point along the arc and the angle does not change.",
+      },
+      {
+        move: "A cyclic quadrilateral has opposite angles adding to 360°.",
+        why: "Opposite angles add to 180°, and all four add to 360°. Check one pair: 80° + 100° = 180°. A pair summing to 360° would leave nothing for the other two corners.",
+      },
+    ],
+    usedFor:
+      "Circle rules find angles in wheels, arches, gears and camera lenses. Navigation fixes a position from two bearings and a circle. Proof questions in exams chain these rules together.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "circle",
+        points: [
+          { angle: 0, label: "A" }, { angle: 90, label: "B" },
+          { angle: 180, label: "C" },
+        ],
+        chords: [[0, 1], [1, 2], [0, 2]],
+        radii: [0, 1],
+        angles: [
+          { at: "center", from: 0, to: 1, label: "2θ", radius: 34 },
+          { at: 2, from: 0, to: 1, label: "θ", radius: 27 },
+        ],
+        centerLabel: "O",
+      },
+      caption:
+        "A chord AB with the two radii to A and B. The angle at the centre O is marked 2θ. The angle at C, on the same arc, is marked θ. The centre angle is twice the angle at the edge.",
+    },
+  },
+
+  "sim-equations-quad": {
+    conceptId: "sim-equations-quad",
+    objective: "Solve a line and a curve together, and find every point they share.",
+    intuition:
+      "A straight line can cut a curve twice. Each crossing is a solution, so the answer often has two pairs. Missing the second crossing is the usual error, and a sketch shows where it hides.",
+    idea: [
+      "A line and a curve can meet at no point, one point or two. A line and a quadratic curve meet twice at most. Each meeting point gives an x and a y that fit both equations.",
+      "Substitute the line into the curve to make one equation. If y = x − 1, put x − 1 where y belongs. The result is a quadratic in x alone, and its roots are the x values you need.",
+      "Rearrange to zero before you factorise. The quadratic x² − 4x + 3 gives (x − 1)(x − 4). So x = 1 or x = 4, and both values are answers rather than one.",
+      "Find the y value for each x. Substitute both values back into the simpler equation, which is the line. x = 1 gives y = 0, and x = 4 gives y = 3, so the pairs are (1, 0) and (4, 3).",
+      "A quadratic can have two roots, one repeated root or none. A repeated root means the line touches the curve at a single point. No real roots means the line and the curve never meet.",
+      "Sketch the two graphs to check the count. The curve and the line should cross where the algebra says. A crossing missing from the sketch usually means a lost root.",
+    ],
+    traps: [
+      {
+        move: "x = 1 is the solution to y = x − 1 and y = x² − 4x + 3.",
+        why: "There are two solutions: (1, 0) and (4, 3). A quadratic usually gives two x values, and each needs a y value. One pair answers half the question.",
+      },
+      {
+        move: "Divide the quadratic by x to simplify it.",
+        why: "Dividing by x throws away the root x = 0 and changes the equation. Factorise or use the formula instead, so every root the quadratic has is kept.",
+      },
+      {
+        move: "Keep only the positive root of x² − 4x + 3.",
+        why: "Both roots here are positive, 1 and 4. A negative root still counts when it appears, because a crossing can sit left of the y-axis.",
+      },
+    ],
+    usedFor:
+      "This finds where a thrown ball meets a slope or a fence. Economics uses it where cost and revenue cross twice. Later work solves a line with a circle the same way.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0,
+        xMax: 5,
+        yMin: -1,
+        yMax: 8,
+        xLabel: "x",
+        yLabel: "y",
+        curve: { a: 1, b: -4, c: 3 },
+        lines: [{ from: [0, -1], to: [5, 4], label: "y = x - 1" }],
+      },
+      caption:
+        "The curve y = x² − 4x + 3 and the line y = x − 1. They meet at two points, (1, 0) and (4, 3). Both points fit both equations, so the answer is the pair of pairs.",
+    },
+  },
+
+  volume: {
+    conceptId: "volume",
+    objective: "Find the volume of a cuboid, a prism and a cylinder, and keep the unit cubed.",
+    intuition:
+      "A box holds small cubes. Count them and you have the volume. A 4 cm by 2 cm by 3 cm box holds 24 cubes of 1 cm³. Volume is the space inside, so its unit is cubed.",
+    idea: [
+      "Volume measures the space inside a solid. A cuboid's volume is length × width × height. For 4 cm, 2 cm and 3 cm the answer is 24 cm³.",
+      "The unit is cubed, because three lengths were multiplied. 24 cm³ means twenty-four cubes of 1 cm. Writing 24 cm describes a length, not a space.",
+      "A prism has the same cross-section all the way through. Its volume is the area of that face times the length. A triangular prism with face area 12 cm² and length 5 cm holds 60 cm³.",
+      "A cylinder is a prism with a circular face. The face area is πr², so the volume is πr²h. With r = 3 cm and h = 10 cm the volume is about 283 cm³.",
+      "Convert the units before you multiply. 1 m = 100 cm, so 1 m³ = 1,000,000 cm³. A box of 2 m by 50 cm by 40 cm is 0.4 m³, which is 400,000 cm³.",
+      "A capacity in litres is a volume in disguise. 1 litre is 1,000 cm³, and 1 m³ is 1,000 litres. Check the unit the question asks for before you finish.",
+    ],
+    traps: [
+      {
+        move: "The volume of a 4 cm by 2 cm by 3 cm box is 24 cm.",
+        why: "Three lengths were multiplied, so the unit is cubed: 24 cm³. A plain centimetre measures a line, and volume is not a line.",
+      },
+      {
+        move: "A 2 m by 50 cm by 40 cm box has volume 2 × 50 × 40 = 4,000.",
+        why: "The lengths use different units, so they cannot be multiplied as they stand. Convert first: 200 × 50 × 40 = 400,000 cm³, which is 0.4 m³.",
+      },
+      {
+        move: "A cylinder's volume is 2πr × h.",
+        why: "2πr is the distance round the circle, which is a length. Volume needs the area of the face, πr², multiplied by the height.",
+      },
+    ],
+    usedFor:
+      "Packaging, tanks, concrete and medicine doses all use volume. Capacity in litres follows the same arithmetic. Density later divides mass by this volume.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0, xMax: 6, yMin: 0, yMax: 5,
+        lines: [
+          { from: [0, 0], to: [4, 0], label: "4 cm" },
+          { from: [4, 0], to: [4, 3], label: "3 cm" },
+          { from: [4, 3], to: [0, 3] },
+          { from: [0, 3], to: [0, 0] },
+          { from: [1, 1], to: [5, 1], label: "2 cm" },
+          { from: [5, 1], to: [5, 4] },
+          { from: [5, 4], to: [1, 4] },
+          { from: [1, 4], to: [1, 1] },
+          { from: [0, 0], to: [1, 1] }, { from: [4, 0], to: [5, 1] },
+          { from: [4, 3], to: [5, 4] }, { from: [0, 3], to: [1, 4] },
+        ],
+      },
+      caption:
+        "A cuboid with its three edges labelled 4 cm, 2 cm and 3 cm. Multiplying them gives 4 × 2 × 3 = 24 cm³, the number of cubes of 1 cm that fill it. That count is the space inside the box.",
+    },
+  },
+
+  "trig-ratios": {
+    conceptId: "trig-ratios",
+    objective: "Choose sine, cosine or tangent from the sides you know in a right triangle.",
+    intuition:
+      "A ramp rises 3 metres over 4 metres along the ground. Those two lengths fix the angle at the bottom. Trigonometry names the link: tangent of the angle is opposite over adjacent.",
+    idea: [
+      "A right triangle has three sides and a marked angle. The hypotenuse is opposite the right angle. The opposite side faces the marked angle, and the adjacent side sits beside it.",
+      "The three ratios compare those sides. Sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent, all for the marked angle.",
+      "Choose the ratio by the sides you have. Two sides are known and one is wanted, so name them, then pick the ratio holding all three. That choice is the whole method.",
+      "The tangent of 36.9° is about 3/4. Inversing the ratio gives the angle back, because tan⁻¹(0.75) is about 36.9°. One calculator key does the inverse step.",
+      "Keep the calculator in degrees for angle questions. Radians give a different answer for the same ratio. Check with a known value: sin 30° is 0.5 in degrees.",
+      "Label the triangle before calculating. Write H, O and A on the sketch, then write the ratio. That order stops the wrong side being used in the wrong place.",
+    ],
+    traps: [
+      {
+        move: "Sine is opposite over adjacent.",
+        why: "Sine is opposite over hypotenuse. Opposite over adjacent is tangent. Write SOH CAH TOA once and check the middle letter each time.",
+      },
+      {
+        move: "The hypotenuse is the side next to the marked angle.",
+        why: "The hypotenuse is opposite the right angle and is the longest side. The side next to the marked angle is the adjacent one, which is shorter.",
+      },
+      {
+        move: "Leave the calculator in radians because it was already set there.",
+        why: "Degrees and radians give different answers for one ratio. An angle in degrees needs degree mode. sin 30° is 0.5, but in radians it is about −0.99.",
+      },
+    ],
+    usedFor:
+      "Surveyors, pilots and roofers use these ratios every day. Physics uses them to split a force into parts. The sine and cosine rules extend the same idea past right angles.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: { kind: "right-triangle", legA: 3, legB: 4, labelA: true, labelB: true, labelC: false },
+      caption:
+        "A right triangle with legs 3 and 4 and hypotenuse 5. Standing at the marked angle, the opposite side is 3 and the adjacent side is 4. The tangent of that angle is 3/4.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

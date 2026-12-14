@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T04:05:35.984Z",
+  "generatedAt": "2026-12-14T04:56:55.137Z",
   "seedsPerConcept": 40,
-  "pilotConcepts": 40,
+  "pilotConcepts": 43,
   "conceptsWithNoTaggedDraw": [
     "data-charts",
     "ratio",
@@ -525,6 +525,36 @@
       "repaired": true
     },
     {
+      "conceptId": "volume",
+      "title": "Volume & surface area",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 20,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
+      "conceptId": "circle-theorems",
+      "title": "Circle theorems",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 33,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "completing-square",
       "title": "Completing the square",
       "subject": "maths",
@@ -557,6 +587,21 @@
     {
       "conceptId": "quadratics",
       "title": "Quadratic equations",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 40,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
+      "conceptId": "sim-equations-quad",
+      "title": "Simultaneous with quadratics",
       "subject": "maths",
       "draws": 40,
       "tagged": 40,

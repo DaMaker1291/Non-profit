@@ -81,50 +81,50 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A skateboard ramp is modelled by the straight line y = x + 3 and a curved bank by the parabola y = x² + 1. The two surfaces meet where both equations are true at once. Setting the expressions equal gives x + 3 = x² + 1, which rearranges to x² − x − 2 = 0. Its solutions are x = 2 and x = −1, and the matching points are (2, 5) and (−1, 2). The algebra has found two crossings — but only because the equation had two real roots. Change the ramp's height and the same method can return one touching point or none at all.",
+      "A ramp is a straight line: y = x + 3. A curved bank is a parabola: y = x² + 1. The two surfaces meet where both equations are true. Set them equal: x + 3 = x² + 1. Rearranging gives x² − x − 2 = 0. The roots are x = 2 and x = −1. The matching points are (2, 5) and (−1, 2). The line crossed the curve twice. Change the ramp's height and you can get one touching point, or none.",
     why:
-      "A line–curve pair is the first simultaneous system where the number of solutions is not fixed. Two straight lines meet once, never, or everywhere; a line and a quadratic meet at most twice, and may miss entirely. Substitution is the same move as before, but the resulting equation is quadratic, so its discriminant and its graph now decide how many points are real. This is also the algebra behind break-even analysis, where a linear cost meets a quadratic revenue, and behind any question that asks where a straight path crosses a curved one.",
+      "Two lines meet once, never, or everywhere. A line and a quadratic meet twice at most. The algebra is the same substitution as before. The new part is the quadratic that comes out. Its discriminant and its graph decide how many points are real. This is also the algebra behind break-even. A linear cost meets a quadratic revenue, and both roots matter.",
   },
 
   explanation: [
     {
       heading: "Substitution turns two equations into one quadratic",
       paragraphs: [
-        "The linear equation is the useful one to rearrange because it has no squared term. If it is already written as y = x + 3, then every y in the quadratic can be replaced by x + 3. Substituting into y = x² + 1 gives x + 3 = x² + 1. The y has gone, and what remains is a quadratic in x.",
-        "Collect every term on one side before solving. x + 3 = x² + 1 becomes 0 = x² − x − 2, or equivalently x² − x − 2 = 0. Rearranging is not cosmetic: a quadratic must equal zero before the zero-product rule or the quadratic formula can be used. The same operation must be applied to the whole expression, so subtracting x and 3 from both sides changes every term, not only the first one.",
-        "Factorising x² − x − 2 gives (x − 2)(x + 1) = 0, so x = 2 or x = −1. Those are the x-coordinates of the intersections. They are not the final answer on their own. A point on a graph has two coordinates, and the question asks where the line and curve meet, so each x must be paired with its y.",
+        "Rearrange the line, because it has no squared term. If the line is y = x + 3, put x + 3 in place of y. Then x + 3 = x² + 1. The y has gone. What is left is a quadratic in x.",
+        "Collect every term on one side before you solve. x + 3 = x² + 1 becomes x² − x − 2 = 0. A quadratic must equal zero before you factorise it. Subtract x and 3 from both sides. Every term changes, not just the first.",
+        "Factorising gives (x − 2)(x + 1) = 0. So x = 2 or x = −1. These are the x-coordinates of the crossings. They are not the final answer. A point on a graph has two coordinates.",
       ],
     },
     {
       heading: "Each x becomes a point through the line",
       paragraphs: [
-        "Substitute each x into the simpler original equation, which is the line. For x = 2, y = 2 + 3 = 5, giving (2, 5). For x = −1, y = −1 + 3 = 2, giving (−1, 2). Using the line is not a shortcut that skips checking: it is the same relationship the pair must satisfy, and it gives the y-value with less arithmetic than the quadratic.",
-        "Pair the values by their own x. The point (2, 5) uses the x = 2 root and the y that root produced; it is not (2, 2) or (−1, 5). A common error is to find two x-values and two y-values and then match them by position rather than by substitution. Writing the working as x = 2 → y = 5 and x = −1 → y = 2 keeps each pair together and makes the wrong matching visible.",
-        "Check each point in both original equations. For (2, 5): 5 = 2 + 3 and 5 = 2² + 1 = 5. For (−1, 2): 2 = −1 + 3 and 2 = (−1)² + 1 = 2. The check is not redundant. It catches a sign error in the rearrangement, a lost root, or a y-value taken from the wrong equation. A point that satisfies only the line is not an intersection with the curve.",
+        "Put each x into the simpler equation, which is the line. For x = 2, y = 2 + 3 = 5. That gives (2, 5). For x = −1, y = −1 + 3 = 2. That gives (−1, 2).",
+        "Pair each value with its own x. (2, 5) uses the root x = 2. It is not (2, 2) or (−1, 5). Write x = 2 → y = 5 and x = −1 → y = 2. That keeps each pair together.",
+        "Check each point in both original equations. For (2, 5): 5 = 2 + 3 and 5 = 2² + 1 = 5. For (−1, 2): 2 = −1 + 3 and 2 = (−1)² + 1 = 2. The check catches a sign error or a lost root. A point on the line alone is not a crossing.",
       ],
     },
     {
-      heading: "The discriminant counts the intersections before you draw",
+      heading: "The discriminant counts the crossings",
       paragraphs: [
-        "A line and a quadratic can meet twice, touch once, or miss. After substitution and rearrangement, the quadratic's discriminant b² − 4ac reports which case is real. In x² − x − 2 = 0, the discriminant is (−1)² − 4(1)(−2) = 9, which is positive, so there are two distinct real roots and two intersection points.",
-        "If the discriminant is zero, the quadratic has one repeated root and the line touches the curve at a single point. The line is then a tangent. For y = 2x − 3 and y = x² − 4x + 6, substitution gives x² − 6x + 9 = 0, whose discriminant is 36 − 36 = 0. The repeated root is x = 3, and the line gives y = 3, so the only intersection is (3, 3). Saying “one solution” is correct here, but it is one point with a repeated root, not an equation that failed to produce a second answer.",
-        "If the discriminant is negative, there are no real roots and the line never meets the curve. For y = x + 1 and y = x² + 2, substitution gives x² − x + 1 = 0, whose discriminant is 1 − 4 = −3. A graph of the two would show the line below the parabola with a gap between them. The algebra and the picture agree; neither is a special exception to the method.",
+        "A line and a quadratic cross twice, touch once, or miss. After substitution, the discriminant b² − 4ac reports which case is real. In x² − x − 2 = 0, it is (−1)² − 4(1)(−2) = 9. A positive value means two distinct roots, so two crossing points.",
+        "If the discriminant is zero, the quadratic has one repeated root. The line then touches the curve at one point. The line is a tangent. For y = 2x − 3 and y = x² − 4x + 6, you get x² − 6x + 9 = 0. The discriminant is 36 − 36 = 0. The root is x = 3, so the only point is (3, 3).",
+        "If the discriminant is negative, there are no real roots. The line never meets the curve. For y = x + 1 and y = x² + 2, you get x² − x + 1 = 0. The discriminant is 1 − 4 = −3. The line sits below the parabola with a gap. The algebra and the picture agree.",
       ],
     },
     {
-      heading: "Do not lose a root by dividing by the unknown",
+      heading: "Do not lose a root by dividing",
       paragraphs: [
-        "Some substitutions produce a quadratic with no constant term. For y = x and y = x², substitution gives x = x², or x² − x = 0. Factorising gives x(x − 1) = 0, so x = 0 or x = 1. The points are (0, 0) and (1, 1). Dividing both sides by x before factorising would give x = 1 and silently delete the intersection at the origin.",
-        "The zero-product rule is safe precisely because it keeps both factors. Dividing by a variable is only legitimate when the variable is known to be non-zero, and here x = 0 is one of the answers being sought. Move every term to one side and factorise, even when the factor looks inconvenient. The same warning applies to a common numerical factor: divide the whole equation by it, but never divide away a factor that contains the unknown.",
-        "A repeated root is not a lost root. (x − 3)² = 0 has two equal roots, x = 3 and x = 3, which describe one point. A learner who counts “two roots” and expects two distinct points has confused multiplicity with the number of intersections. The graph shows one touching point because the two roots coincide.",
+        "Some substitutions give a quadratic with no constant term. For y = x and y = x², you get x = x², so x² − x = 0. Factorise: x(x − 1) = 0. So x = 0 or x = 1. The points are (0, 0) and (1, 1).",
+        "Dividing both sides by x leaves x = 1 only. That deletes the crossing at (0, 0). Dividing by a variable is safe only when it cannot be zero. Here x = 0 is one of the answers. Move every term to one side and factorise.",
+        "A repeated root is not a lost root. (x − 3)² = 0 has two equal roots, x = 3 and x = 3. Those describe one point. Counting two roots and expecting two points confuses the count with the picture.",
       ],
     },
     {
-      heading: "Read the answer as a geometric statement",
+      heading: "Read the answer as a statement about the graph",
       paragraphs: [
-        "Each solution is a point on both graphs. Two points mean the line cuts the parabola twice; one point means it is tangent; no real point means the line misses. The number of points is visible before solving if the discriminant is computed, and visible after solving if the points are plotted. When a question asks for an intersection, both coordinates are part of the answer; when it asks for the x-coordinates only, the wording must say so.",
-        "The graph also shows why there cannot be three intersections. A line can cut a parabola at most twice, because substituting the line into the quadratic produces a quadratic equation, and a quadratic has at most two real roots. That is an argument from the structure of the equations, not a fact to memorise from a picture. It also explains why the method generalises: a line meeting a curve of higher degree can produce more intersections, and the substituted equation's degree tells you the maximum.",
-        "In a modelling question, the coordinates need interpretation. If x is time and y is height, a negative x may be outside the physical situation even though it is a valid algebraic root; if x is a quantity that cannot be negative, say so and reject that root with a reason. Rejecting a root is not the same as losing it: the algebra found it, and the context decided it was not admissible. The distinction belongs in the answer.",
+        "Each solution is a point on both graphs. Two points mean the line cuts the parabola twice. One point means it is tangent. No real point means the line misses. The discriminant tells you the count before you solve.",
+        "A line cannot cut a parabola three times. Substitution gives a quadratic, and a quadratic has at most two real roots. That is an argument from the equation, not from the picture. It also explains why a higher curve can give more crossings.",
+        "In a modelling question, the coordinates need meaning. Suppose x is time and y is height. A negative x may be outside the real situation. Reject that root with a reason. Rejecting a root is not the same as losing one. The algebra found it, and the context ruled it out.",
       ],
     },
   ],
@@ -134,11 +134,11 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Substituting the line into the curve leaves a quadratic in one unknown. Its roots are the x-coordinates of the intersections.",
+        "Substituting the line into the curve leaves a quadratic in one unknown. Its roots are the x-coordinates of the crossings.",
       notation:
         "y = x + 3 and y = x² + 1  →  x + 3 = x² + 1  →  x² − x − 2 = 0  →  (x − 2)(x + 1) = 0  →  x = 2 or x = −1",
       caption:
-        "The matching points are (2, 5) and (−1, 2). Each y comes from the line, and each pair satisfies both original equations.",
+        "The line is y = x + 3 and the curve is y = x² + 1. Together they give x² − x − 2 = 0. The points are (2, 5) and (−1, 2), and each pair fits both equations.",
     },
     {
       id: "r2",
@@ -148,26 +148,26 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       notation:
         "b² − 4ac > 0: two points   ·   b² − 4ac = 0: one tangent point   ·   b² − 4ac < 0: no real point",
       caption:
-        "For y = x + 3 and y = x² + 1, the rearranged quadratic has discriminant 9, so the graphs cross twice. A tangent has discriminant zero; a miss has a negative discriminant.",
+        "For y = x + 3 and y = x² + 1 the rearranged quadratic has discriminant 9. A positive value gives two points. Zero gives one tangent point, and a negative value gives no real point at all.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A common factor must be factorised, not divided away, because the zero root is a real intersection.",
+        "A common factor must be factorised, not divided away. The root x = 0 is a real crossing.",
       notation: "x = x²  →  x² − x = 0  →  x(x − 1) = 0  →  x = 0 or x = 1  →  (0, 0) and (1, 1)",
       caption:
-        "Dividing by x would leave x = 1 only and delete the intersection at the origin. The zero-product rule keeps both factors and both roots.",
+        "For y = x and y = x² the substitution gives x² − x = 0. Factorising gives x(x − 1) = 0, so x = 0 or x = 1. The points are (0, 0) and (1, 1), and dividing by x deletes the origin.",
     },
     {
       id: "r4",
       kind: "maths.proof",
       body:
-        "The number of intersections is at most the degree of the substituted equation, because each intersection is a real root of that equation.",
+        "The number of crossings is at most the degree of the substituted equation. Each crossing is a real root of it.",
       notation:
         "line into quadratic  →  quadratic in x  →  at most two real roots  →  at most two intersection points",
       caption:
-        "A line and a parabola cannot meet three times. The algebra explains the geometric limit rather than merely illustrating it.",
+        "A line into a quadratic gives a quadratic in x. It has at most two real roots. So a line and a parabola cannot meet three times. The equation explains the limit, and the picture only shows it.",
     },
   ],
 
@@ -177,29 +177,29 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       prompt: "Solve y = x + 3 and y = x² + 1.",
       steps: [
         {
-          move: "Substitute x + 3 for y in the quadratic: x + 3 = x² + 1.",
+          move: "Substitute x + 3 for y in the curve: x + 3 = x² + 1.",
           why:
-            "Both expressions equal y, so they equal each other. Substitution removes y and leaves one equation in x.",
+            "Both expressions equal y, so they equal each other. This removes y and leaves one unknown.",
         },
         {
-          move: "Collect everything on one side: x² − x − 2 = 0.",
+          move: "Collect every term on one side: x² − x − 2 = 0.",
           why:
-            "A quadratic must equal zero before it can be factorised or solved. Subtract x and 3 from both sides and combine like terms.",
+            "A quadratic must equal zero before you factorise. Subtract x and 3 from both sides.",
         },
         {
           move: "Factorise: (x − 2)(x + 1) = 0, so x = 2 or x = −1.",
           why:
-            "A product is zero only when a factor is zero. Both factors give a possible x-coordinate.",
+            "A product is zero only when one factor is zero. Each factor gives a possible x.",
         },
         {
-          move: "Use the line for each y: x = 2 gives y = 5; x = −1 gives y = 2. The points are (2, 5) and (−1, 2).",
+          move: "Put each x into the line. x = 2 gives y = 5. x = −1 gives y = 2.",
           why:
-            "An intersection is a point, not an x-value. The line is the simpler equation for producing the matching y.",
+            "A crossing is a point, not an x-value. The line gives its y with less work.",
         },
         {
-          move: "Check both points in both equations: 5 = 2 + 3 and 5 = 2² + 1; 2 = −1 + 3 and 2 = (−1)² + 1.",
+          move: "Check both points in both equations: (2, 5) and (−1, 2) both fit.",
           why:
-            "A valid intersection must satisfy the line and the curve. The check catches a pairing or sign error before it becomes the final answer.",
+            "The check catches a pairing error or a sign error. Both equations must hold for each point.",
         },
       ],
       answer: "(2, 5) and (−1, 2)",
@@ -211,22 +211,22 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
         {
           move: "Substitute 2x − 3 for y: 2x − 3 = x² − 4x + 6.",
           why:
-            "The line is already in y = ... form, so it can replace y in the quadratic directly.",
+            "The line is already in y = ... form. It can replace y in the curve directly.",
         },
         {
           move: "Rearrange: x² − 6x + 9 = 0.",
           why:
-            "Subtract 2x and add 3 to both sides, then combine like terms. The result is a quadratic equal to zero.",
+            "Subtract 2x and add 3 on both sides. Then combine the like terms.",
         },
         {
           move: "Factorise: (x − 3)² = 0, so x = 3 is a repeated root.",
           why:
-            "A repeated root is one x-value counted twice. It does not produce two different points.",
+            "A repeated root counts one x-value twice. It does not give two different points.",
         },
         {
-          move: "The line gives y = 2(3) − 3 = 3, so the only point is (3, 3). Check: 3 = 2(3) − 3 and 3 = 3² − 4(3) + 6.",
+          move: "The line gives y = 2(3) − 3 = 3, so the only point is (3, 3).",
           why:
-            "The discriminant is zero, so the line is tangent to the parabola. The graph touches at one point rather than crossing twice.",
+            "The discriminant is zero, so the line touches the curve. The check is 3 = 2(3) − 3 and 3 = 3² − 4(3) + 6.",
         },
       ],
       answer: "(3, 3), a tangent point with a repeated root",
@@ -238,22 +238,22 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
         {
           move: "Substitute: x + 1 = x² + 2.",
           why:
-            "The linear expression replaces y in the quadratic, leaving one unknown.",
+            "The linear expression replaces y in the curve. One unknown is left.",
         },
         {
           move: "Rearrange: x² − x + 1 = 0.",
           why:
-            "Subtract x and 1 from both sides so the quadratic is equal to zero.",
+            "Subtract x and 1 from both sides, so the quadratic equals zero.",
         },
         {
-          move: "Compute the discriminant: (−1)² − 4(1)(1) = 1 − 4 = −3.",
+          move: "Find the discriminant: (−1)² − 4(1)(1) = 1 − 4 = −3.",
           why:
-            "A negative discriminant means the quadratic has no real roots, so there is no real x-coordinate to pair with a y.",
+            "A negative discriminant means no real roots. There is no real x to pair with a y.",
         },
         {
-          move: "There is no real intersection: the discriminant is −3, so the line and the parabola never meet.",
+          move: "There is no real crossing: the discriminant is −3, so the graphs never meet.",
           why:
-            "The absence of a real root is a geometric answer, not a failure to finish the calculation.",
+            "No real root is a geometric answer. It is not a failure to finish.",
         },
       ],
       answer: "No real intersection; the discriminant is −3",
@@ -263,11 +263,11 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "The x-values are the final answer; the y-values are optional.",
+      belief: "The x-values are the final answer, and the y-values are optional.",
       whyItFails:
-        "The question asks where two graphs meet, and a meeting place is a point. x = 2 and x = −1 on their own describe vertical lines, not the intersections of y = x + 3 and y = x² + 1. The points are (2, 5) and (−1, 2); a learner who stops at the x-values has answered a different question.",
+        "A crossing is a point, and a point has two coordinates. x = 2 and x = −1 alone describe vertical lines. They are not the crossings of y = x + 3 and y = x² + 1. The points are (2, 5) and (−1, 2).",
       correction:
-        "After finding each x, substitute it into the line to obtain its y. Write each pair together, then check the pair in both original equations.",
+        "After each x, put it into the line to get its y. Write the pair together. Then check the pair in both equations.",
       contrast: {
         wrong: "x = 2 or x = −1",
         right: "(2, 5) and (−1, 2)",
@@ -275,11 +275,11 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "A quadratic always has two intersections with a line.",
+      belief: "A quadratic always has two crossings with a line.",
       whyItFails:
-        "A quadratic can have two distinct real roots, one repeated root or no real roots. y = 2x − 3 and y = x² − 4x + 6 give (x − 3)² = 0, so there is one tangent point. y = x + 1 and y = x² + 2 give a negative discriminant, so there is no real point at all. Two is the maximum, not a guarantee.",
+        "A quadratic can have two roots, one repeated root, or none. Take y = 2x − 3 and y = x² − 4x + 6. They give (x − 3)² = 0, so there is one tangent point. Take y = x + 1 and y = x² + 2. They give a negative discriminant, so there is no real point. Two is the maximum, not a promise.",
       correction:
-        "Use the discriminant or the graph to decide the number of intersections before or after solving. Positive means two, zero means one repeated point, negative means none.",
+        "Use the discriminant or the graph to count the crossings. Positive gives two, zero gives one, and negative gives none.",
       contrast: {
         wrong: "every line–quadratic pair has two solutions",
         right: "two, one tangent point, or none, according to the discriminant",
@@ -289,9 +289,9 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "m3",
       belief: "Dividing both sides by x is a harmless simplification.",
       whyItFails:
-        "For y = x and y = x², substitution gives x = x². Dividing by x assumes x is not zero, but x = 0 gives the valid intersection (0, 0). The division deletes that root and leaves only (1, 1).",
+        "For y = x and y = x², substitution gives x = x². Dividing by x assumes x is not zero. But x = 0 gives the crossing (0, 0). The division deletes that root and leaves only (1, 1).",
       correction:
-        "Move every term to one side and factorise: x² − x = x(x − 1) = 0, so x = 0 or x = 1. Never divide by a variable whose zero value could be a solution.",
+        "Move every term to one side and factorise: x² − x = x(x − 1) = 0. Then x = 0 or x = 1. Never divide by a variable that could be zero.",
       contrast: {
         wrong: "x = x², divide by x, so x = 1",
         right: "x² − x = x(x − 1) = 0, so x = 0 or x = 1",
@@ -301,11 +301,11 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "m4",
       belief: "The two x-values can be paired with the two y-values in either order.",
       whyItFails:
-        "Each y belongs to one x through the line. For y = x + 3, x = 2 gives y = 5 and x = −1 gives y = 2. Pairing 2 with 2 gives (2, 2), which lies on neither graph; the y-values are not interchangeable.",
+        "Each y belongs to one x through the line. For y = x + 3, x = 2 gives y = 5 and x = −1 gives y = 2. So (2, 2) lies on neither graph. The y-values are not interchangeable.",
       correction:
-        "Substitute each x separately and write the arrow from that x to its y. Check each finished pair in both equations.",
+        "Put each x in separately. Write the arrow from that x to its y. Then check each finished pair in both equations.",
       contrast: {
-        wrong: "x = 2, −1 and y = 5, 2, so the points are (2, 2) and (−1, 5)",
+        wrong: "x = 2 or −1. So the points are (2, 2) and (−1, 5)",
         right: "(2, 5) and (−1, 2), each y produced by its own x",
       },
     },
@@ -316,39 +316,39 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "p1",
       prompt: "Solve y = x + 2 and y = x².",
       hint:
-        "Substitute x + 2 for y, rearrange to x² − x − 2 = 0, factorise, then use the line for each y.",
+        "Substitute x + 2 for y. Rearrange to x² − x − 2 = 0, factorise, then use the line for each y.",
       answer: "(2, 4) and (−1, 1)",
       feedback: {
         correct:
-          "x + 2 = x² gives x² − x − 2 = (x − 2)(x + 1) = 0, so x = 2 or x = −1. The line gives y = 4 and y = 1. Both points check in y = x².",
+          "x + 2 = x² gives x² − x − 2 = 0. Its factors are (x − 2)(x + 1), so x = 2 or x = −1. The line gives y = 4 and y = 1. Both points fit y = x².",
         incorrect:
-          "Move every term to one side before factorising: x² − x − 2 = 0. The factors are (x − 2)(x + 1), and each x must still be put into the line to find its y.",
+          "Move every term to one side: x² − x − 2 = 0. The factors are (x − 2)(x + 1). Then put each x into the line to find its y.",
       },
     },
     {
       id: "p2",
       prompt: "Solve y = 2x and y = x² + 1. How many intersections are there?",
       hint:
-        "Substitute 2x for y, rearrange to x² − 2x + 1 = 0, and recognise a perfect square.",
+        "Substitute 2x for y. Rearrange to x² − 2x + 1 = 0 and spot the perfect square.",
       answer: "One intersection at (1, 2), because (x − 1)² = 0 has a repeated root.",
       feedback: {
         correct:
-          "2x = x² + 1 gives x² − 2x + 1 = (x − 1)² = 0, so x = 1 and y = 2. The discriminant is zero, so the line is tangent at one point.",
+          "2x = x² + 1 gives x² − 2x + 1 = 0. That is (x − 1)², so x = 1 and y = 2. The discriminant is zero, so the line touches at one point.",
         incorrect:
-          "The quadratic is x² − 2x + 1 = 0, which factorises as (x − 1)². A repeated root gives one point, not two: x = 1 and y = 2.",
+          "The quadratic is x² − 2x + 1 = 0, which is (x − 1)². A repeated root gives one point, not two: (1, 2).",
       },
     },
     {
       id: "p3",
       prompt: "Solve y = x + 4 and y = x² + 2.",
       hint:
-        "Substitute x + 4 for y, rearrange, and factorise the resulting quadratic.",
+        "Substitute x + 4 for y. Rearrange, then factorise the quadratic you get.",
       answer: "(2, 6) and (−1, 3)",
       feedback: {
         correct:
-          "x + 4 = x² + 2 gives x² − x − 2 = 0, so x = 2 or x = −1. The line gives y = 6 and y = 3, and both pairs satisfy the curve.",
+          "x + 4 = x² + 2 gives x² − x − 2 = 0, so x = 2 or x = −1. The line gives y = 6 and y = 3. Both pairs fit the curve.",
         incorrect:
-          "Collect on one side: x² − x − 2 = 0. Its factors are (x − 2)(x + 1), and substituting each x into y = x + 4 gives the matching y-values.",
+          "Collect on one side: x² − x − 2 = 0. The factors are (x − 2)(x + 1). Put each x into y = x + 4 to get its y.",
       },
     },
   ],

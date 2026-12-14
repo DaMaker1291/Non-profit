@@ -287,6 +287,79 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "same-seg@circle-theorems": {
+    misconceptionId: "same-seg",
+    conceptId: "circle-theorems",
+    reveals:
+      "Two points were treated as being in the same segment when they sit on opposite sides of the chord. Same-segment angles stand on the same arc and are equal. Opposite segments make supplementary angles instead.",
+    contrasts: [
+      {
+        works:
+          "∠ACB = ∠ADB because C and D are in the same segment, each half the same centre angle.",
+        worksNote:
+          "Correct. Both angles stand on arc AB from the same side, so they are equal.",
+        fails: "∠ACB = ∠ADB for any two points C and D on the circle.",
+        failsNote:
+          "The two points may sit on opposite arcs. There the angles are supplementary, not equal.",
+        difference:
+          "Which side of the chord the two vertices sit on. Same side: equal. Opposite sides: 180° together.",
+        move:
+          "Shade the region between the chord and one arc. Use equality only when both vertices are in that shaded region.",
+      },
+    ],
+    check:
+      "Draw one chord with a shaded segment. Put two points inside it and one outside, then say which angles are equal and why.",
+    review: "unreviewed",
+  },
+
+  "lost-root@sim-equations-quad": {
+    misconceptionId: "lost-root",
+    conceptId: "sim-equations-quad",
+    reveals:
+      "One x value was dropped. A line and a quadratic can meet twice, so a quadratic in x usually gives two roots. Dividing by x, or stopping at one root, removes a real intersection.",
+    contrasts: [
+      {
+        works: "y = x and y = x² give x² − x = 0, so x(x − 1) = 0 and x = 0 or x = 1.",
+        worksNote:
+          "Correct. Factorising keeps both roots, and the points are (0, 0) and (1, 1).",
+        fails: "y = x and y = x², so x = x², and dividing by x gives x = 1.",
+        failsNote:
+          "The division assumes x is not zero, but x = 0 is a real intersection. That root is gone.",
+        difference:
+          "Whether the unknown was divided away. Factorising keeps the zero root and the other one.",
+        move:
+          "Move every term to one side, then factorise. Never divide by a variable that could be zero.",
+      },
+    ],
+    check:
+      "Solve y = x and y = x², and name both points. Then say what dividing by x would have lost.",
+    review: "unreviewed",
+  },
+
+  "unit-sq@volume": {
+    misconceptionId: "unit-sq",
+    conceptId: "volume",
+    reveals:
+      "The unit was left as a length. Three lengths were multiplied, so the unit is cubed. A volume answers in cm³ or m³, never in cm or m.",
+    contrasts: [
+      {
+        works: "A 4 cm by 2 cm by 3 cm box has volume 24 cm³.",
+        worksNote:
+          "Correct. Three lengths in centimetres give centimetres cubed.",
+        fails: "A 4 cm by 2 cm by 3 cm box has volume 24 cm.",
+        failsNote:
+          "24 cm measures a line, and volume is a space. The number 24 is right and the unit is wrong.",
+        difference:
+          "The unit and its power. Length is cm, area is cm², and volume is cm³.",
+        move:
+          "Write the unit with each length before multiplying. Multiply the units too, then give the answer cubed.",
+      },
+    ],
+    check:
+      "Find the volume of three boxes and write the unit each time. Say what 24 cm would measure instead.",
+    review: "unreviewed",
+  },
+
   "inv-prop@proportion": {
     misconceptionId: "inv-prop",
     conceptId: "proportion",

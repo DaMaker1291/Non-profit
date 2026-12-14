@@ -93,58 +93,58 @@ export const MATHS_VOLUME: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A fish tank is 60 cm long, 30 cm wide and 40 cm high. How much water will fill it? How much glass is needed to make it? The same three measurements answer both questions, but the answers are not the same kind of quantity: the water is 72,000 cm³ (72 litres), while the glass is 9,000 cm². One is a count of cubic centimetres inside the tank; the other is a count of square centimetres on its surface. Confusing them is the central error in this topic, and the units are the clue that tells them apart.",
+      "A fish tank is 60 cm long, 30 cm wide and 40 cm high. Two questions use the same three lengths. How much water fills the tank? How much glass makes its sides? The water is 72,000 cm³, which is 72 litres. The glass is 9,000 cm². One answer counts cubes inside the tank. The other counts squares on its surface. Mixing them up is the main error here, and the unit shows which is which.",
     why:
-      "Volume and surface area describe the two things a container does: it holds something, and it is made of something. Builders order concrete by the cubic metre and paint by the square metre; cooks convert millilitres to cubic centimetres; biologists use the surface-area-to-volume ratio to explain why cells stay small and large animals cannot simply be scaled-up mice. The formulas are short, but the reasoning — choose the right cross-section, keep the units, and scale by the right power — is what transfers to every unfamiliar solid.",
+      "Volume and surface area describe two jobs of a container. It holds something, and it is made of something. Builders order concrete by the cubic metre and paint by the square metre. Cooks change millilitres into cubic centimetres. Biologists use the surface-to-volume ratio to explain why cells stay small. The formulas are short. The thinking is what transfers. Choose the face, keep the unit, and scale by the right power.",
   },
 
   explanation: [
     {
       heading: "Volume counts unit cubes",
       paragraphs: [
-        "A cubic centimetre is a cube with every edge 1 cm. A cuboid 3 cm by 4 cm by 5 cm can be packed with a layer of 3 × 4 = 12 cubes, and there are 5 such layers, so it holds 12 × 5 = 60 cubes. Its volume is 60 cm³. The multiplication l × w × h is not a formula to memorise separately from the picture: it is the count of cubes in one layer times the number of layers.",
-        "Every length is measured in the same unit before multiplying. If a box is 1 m by 40 cm by 30 cm, converting to centimetres gives 100 × 40 × 30 = 120,000 cm³. Multiplying 1 × 40 × 30 gives 1,200, but the unit of that calculation is not a centimetre cubed or a metre cubed — it is a mixture, and a mixed-unit answer is not a volume. Convert first, then calculate.",
-        "The answer is always in cubic units: cm³, m³, mm³. A volume cannot be 60 cm². The index is the number of dimensions multiplied, and it is the quickest check that the right quantity was calculated.",
+        "A cubic centimetre is a cube with 1 cm edges. A cuboid 3 cm by 4 cm by 5 cm packs in layers. One layer holds 3 × 4 = 12 cubes. There are 5 layers, so it holds 12 × 5 = 60 cubes. Its volume is 60 cm³. The rule l × w × h is that count in short form.",
+        "Measure every length in the same unit first. A box 1 m by 40 cm by 30 cm needs one unit. In centimetres it is 100 × 40 × 30 = 120,000 cm³. Multiplying 1 × 40 × 30 gives 1,200, but the unit is mixed. A mixed-unit answer is not a volume.",
+        "The answer is always in cubic units: cm³, m³ or mm³. A volume cannot be 60 cm². The index counts the dimensions you multiplied. That index is the fastest check on the quantity.",
       ],
     },
     {
       heading: "A prism is a constant cross-section pushed through a length",
       paragraphs: [
-        "A prism has the same cross-section all the way along. A toblerone box, a triangular tent and a circular pipe are prisms in this sense. The volume is the area of the cross-section multiplied by the length or height through which it is pushed: V = A × l. The cross-section can be a triangle, a trapezium, a circle or any other flat shape; the rule is the same.",
-        "A cylinder is the circular case. Its cross-section is a circle of area πr², so V = πr²h. A cylinder with radius 2 cm and height 10 cm has V = π × 2² × 10 = 40π cm³, approximately 125.7 cm³. The radius is 2 cm, not the diameter 4 cm. Using the diameter by mistake gives π × 4² × 10 = 160π cm³, four times too large, because the diameter is twice the radius and the radius is squared.",
-        "The height must be perpendicular to the cross-section. A slanted cylinder has a longer slant edge, but the volume uses the perpendicular height between the two circular faces, not the slant length. The same distinction appears with a slanted prism: the cross-section area times the perpendicular length is the volume.",
+        "A prism has the same cross-section all the way along. A chocolate box, a tent and a pipe are prisms. Multiply the cross-section area by the length. V = A × l. The face can be a triangle, a trapezium or a circle. The rule does not change.",
+        "A cylinder is the circular case. Its face area is πr², so V = πr²h. Take radius 2 cm and height 10 cm. Then V = π × 2² × 10 = 40π cm³, about 125.7 cm³. The radius is 2 cm, not the diameter 4 cm. Using the diameter gives 160π cm³, four times too large.",
+        "The height must be perpendicular to the face. A slanted cylinder has a longer slant edge. The volume uses the perpendicular height between the two faces. The same rule holds for a slanted prism.",
       ],
     },
     {
       heading: "Surface area wraps every face",
       paragraphs: [
-        "Surface area is the total area of the outside. Imagine cutting a box along its edges and unfolding it into a net. A cuboid's net has six rectangles: top and bottom, front and back, and two ends. For length l, width w and height h, the area is 2lw + 2lh + 2wh, usually written 2(lw + lh + wh). The factor 2 is there because each pair of opposite faces is congruent.",
-        "For the 3 cm by 4 cm by 5 cm cuboid, the three different face areas are 3 × 4 = 12, 3 × 5 = 15 and 4 × 5 = 20 cm². Each appears twice, so the surface area is 2(12 + 15 + 20) = 2 × 47 = 94 cm². The volume of the same cuboid is 3 × 4 × 5 = 60 cm³. There is no reason for 94 and 60 to match, and they do not: one counts the wrapping, the other counts the filling.",
-        "A cylinder's surface area has two circular ends and one curved rectangle. The rectangle's width is the circumference 2πr and its height is h, so its area is 2πrh. The total is 2πr² + 2πrh. For radius 2 cm and height 10 cm: 2π(4) + 2π(2)(10) = 8π + 40π = 48π cm², approximately 150.8 cm². If the cylinder is open at one end, subtract one circle; if it is a pipe open at both ends, subtract both. Read what the object actually is before choosing the number of faces.",
+        "Surface area is the total area of the outside. Cut a box along its edges and unfold it. A cuboid's net has six rectangles. The area is 2lw + 2lh + 2wh, or 2(lw + lh + wh). The 2 covers each opposite pair.",
+        "For the 3 cm by 4 cm by 5 cm cuboid, the faces are 12, 15 and 20 cm². Each appears twice, so the area is 2(12 + 15 + 20) = 94 cm². The volume is 3 × 4 × 5 = 60 cm³. The two numbers answer different questions. They have no reason to match.",
+        "A closed cylinder has two circles and one curved rectangle. The rectangle is 2πr wide and h tall, so its area is 2πrh. The total is 2πr² + 2πrh. With r = 2 cm and h = 10 cm that is 8π + 40π = 48π cm², about 150.8 cm². An open end removes one circle.",
       ],
     },
     {
       heading: "Scaling: lengths once, area twice, volume three times",
       paragraphs: [
-        "If every length of a solid is multiplied by the same factor k, the area is multiplied by k² and the volume by k³. A cube of side 3 cm has volume 27 cm³ and surface area 6 × 9 = 54 cm². A cube of side 6 cm has volume 216 cm³ and surface area 6 × 36 = 216 cm². The side doubled, so the volume became 8 times larger (2³) and the surface area became 4 times larger (2²).",
-        "The rule follows from the formulas. Volume multiplies three lengths, so each factor k contributes once: k × k × k = k³. Surface area multiplies two lengths, so it gets k². A single length, such as a perimeter or an edge, gets k. This is why the rule is about dimensions rather than about cubes: it applies to any solid, not only to a cube.",
-        "The same rule explains the surface-area-to-volume ratio. A small object has a large surface compared with its volume; a large object of the same shape has a smaller ratio, because volume grows as k³ while surface area grows only as k². This is why a large animal cannot lose heat as easily as a small one, and why a single cell cannot grow indefinitely: its surface cannot supply its increasing volume.",
+        "Multiply every length by k. Then area becomes k² times larger and volume k³. A 3 cm cube has volume 27 cm³ and surface area 54 cm². A 6 cm cube has 216 cm³ and 216 cm². The side doubled, so volume grew 8 times and area 4 times.",
+        "The rule follows from the formulas. Volume multiplies three lengths, so each k counts once: k × k × k = k³. Area multiplies two lengths, so it gets k². A single length gets just k. The rule is about dimensions, so it fits every solid.",
+        "The same rule explains the surface-to-volume ratio. A small object has much surface for its volume. A large one of the same shape has less. Volume grows as k³ and surface area only as k². That is why a cell cannot grow forever: its surface cannot feed its volume.",
       ],
     },
     {
       heading: "Capacity is volume in everyday units",
       paragraphs: [
-        "A cubic centimetre holds one millilitre: 1 cm³ = 1 mL. A litre is 1,000 millilitres, so 1 L = 1,000 cm³. A cubic metre is 100 cm by 100 cm by 100 cm, so 1 m³ = 100 × 100 × 100 = 1,000,000 cm³ = 1,000 L. That last conversion is the one to remember: a cubic metre is a thousand litres, not a hundred.",
-        "The fish tank's volume is 60 × 30 × 40 = 72,000 cm³. Dividing by 1,000 gives 72 L. A 2.5 L bottle holds 2,500 cm³. The arithmetic is the same volume calculation as before; the conversion only changes the unit to one a person can picture. Keep the unit with the number at every step, so the final sentence can say what the answer means.",
-        "Capacity is conventionally used for the space inside a container, and volume for the space a solid occupies, but the underlying quantity is the same. A tank that holds 72 L has an internal volume of 72,000 cm³. The distinction matters when the walls have thickness: the outside dimensions give the external volume, while the capacity uses the inside dimensions. The difference is the volume of the material itself.",
+        "One cubic centimetre holds one millilitre: 1 cm³ = 1 mL. A litre is 1,000 millilitres, so 1 L = 1,000 cm³. A cubic metre is 100 cm on each edge. So 1 m³ = 100 × 100 × 100 = 1,000,000 cm³ = 1,000 L. A cubic metre is a thousand litres, not a hundred.",
+        "The fish tank holds 60 × 30 × 40 = 72,000 cm³. Divide by 1,000 to get 72 L. A 2.5 L bottle holds 2,500 cm³. The sum is the same volume calculation. The conversion only changes the unit to one you can picture.",
+        "Capacity usually means the space inside a container. Volume usually means the space a solid takes. The quantity underneath is the same. A tank that holds 72 L has 72,000 cm³ inside. With thick walls, the outside dimensions give a larger volume than the capacity.",
       ],
     },
     {
       heading: "Check the quantity, the units and the size",
       paragraphs: [
-        "Before calculating, name what is wanted: filling (volume), wrapping (surface area), or a length (edge, height, radius). The formula follows from that choice. If the question asks how much water, how much concrete or how much air, it is volume. If it asks how much paint, how much glass or how much wrapping paper, it is surface area. If it asks how long, it is neither.",
-        "After calculating, check the unit and the size. A volume must be in cubic units; a surface area must be in square units. A box 3 cm by 4 cm by 5 cm has a volume of 60 cm³, so a claim of 94 cm³ or 60 cm² is wrong even if the multiplication is right. A cylinder's volume should be roughly three times the volume of a cuboid with the same base square and height, because π is a little more than 3.",
-        "Keep exact values until the end. Writing 40π cm³ and then rounding to 125.7 cm³ is better than rounding π at the start and carrying the error through several steps. If the final answer is rounded, say so, and keep the same number of significant figures as the measurements justify. A check is part of the solution: it catches a diameter used as a radius, a missing factor of 2, or a volume reported as an area.",
+        "Name what is wanted before you calculate. Filling means volume, and wrapping means surface area. A length is neither. Water, concrete and air ask for volume. Paint, glass and wrapping paper ask for surface area. How long asks for a length.",
+        "Check the unit and the size after you calculate. Volume is in cubic units and surface area in square units. A 3 cm by 4 cm by 5 cm box holds 60 cm³. A claim of 94 cm³ or 60 cm² is wrong, even with correct multiplication. A cylinder's volume is about three times a matching cuboid, because π is a little over 3.",
+        "Keep exact values until the end. Write 40π cm³, then round to 125.7 cm³. Rounding π first carries the error through every step. Say when an answer is rounded, and keep the same precision as the measurements. The check catches a diameter used as a radius or a missing factor of 2.",
       ],
     },
   ],
@@ -154,51 +154,51 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A cuboid's volume is the number of unit cubes it contains: one layer of length times width, repeated height times.",
+        "A cuboid's volume is the number of unit cubes inside it. One layer is length times width, and the height fixes how many layers there are.",
       notation:
         "V = lwh   ·   3 cm × 4 cm × 5 cm → V = 60 cm³",
       caption:
-        "The three lengths are multiplied, so the unit is cubed. A layer holds 12 cubes and there are 5 layers.",
+        "Three lengths are multiplied, so the unit is cubed. One layer holds 12 unit cubes and the box has 5 layers. That gives 60 cm³ in total, which is a count of cubes.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A prism's volume is its constant cross-section area times the length through which it is pushed. A cylinder is the circular case.",
+        "A prism's volume is its cross-section area times the length. A cylinder is the circular case of the same rule.",
       notation:
         "V = A × h   ·   cylinder: V = πr²h   ·   r = 2 cm, h = 10 cm → V = 40π ≈ 125.7 cm³",
       caption:
-        "The radius is 2 cm; the diameter is 4 cm. Squaring the diameter instead would make the volume four times too large.",
+        "The radius is 2 cm and the diameter is 4 cm. The formulas use the radius. Squaring the diameter instead makes the volume four times too large. Check the answer against three times the matching cuboid.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Surface area is the area of the net. A cuboid has three pairs of congruent faces; a closed cylinder has two circles and one curved rectangle.",
+        "Surface area is the area of the net. A cuboid has three pairs of matching faces. A closed cylinder has two circles and one curved rectangle.",
       notation:
         "cuboid: S = 2(lw + lh + wh)   ·   2(12 + 15 + 20) = 94 cm²   ·   cylinder: S = 2πr² + 2πrh",
       caption:
-        "Surface area is in square units. The same 3 × 4 × 5 cuboid has volume 60 cm³ and surface area 94 cm²; the numbers answer different questions.",
+        "Surface area is measured in square units. The same 3 cm by 4 cm by 5 cm cuboid has volume 60 cm³ and surface area 94 cm². The two numbers answer different questions, so they need not match.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Under a scale factor k, every length is multiplied by k, every area by k² and every volume by k³.",
+        "Under a scale factor k, each length is multiplied by k. Each area is multiplied by k² and each volume by k³.",
       notation:
         "k = 2: length × 2   ·   area × 4   ·   volume × 8   ·   cube 3 cm → 6 cm: 27 cm³ → 216 cm³",
       caption:
-        "The volume factor is 2 × 2 × 2, not 2. The surface area factor is 2 × 2, not 2.",
+        "The volume factor is 2 × 2 × 2, which is 8, and not 2. The surface area factor is 2 × 2, which is 4. A doubled cube goes from 27 cm³ to 216 cm³, and from 54 cm² to 216 cm².",
     },
     {
       id: "r5",
       kind: "maths.expression",
       body:
-        "Capacity converts a volume into litres or millilitres using the size of the unit, not a different volume formula.",
+        "Capacity changes a volume into litres or millilitres. It uses the size of the unit, not a new volume formula.",
       notation:
         "1 cm³ = 1 mL   ·   1 L = 1,000 cm³   ·   1 m³ = 1,000,000 cm³ = 1,000 L   ·   72,000 cm³ = 72 L",
       caption:
-        "A cubic metre is 100 cm on every edge, so the factor is 100³ = 1,000,000, not 100.",
+        "A cubic metre is 100 cm on every edge, so the factor is 100³ = 1,000,000 and not 100. One litre is 1,000 cm³, so 72,000 cm³ is 72 litres of water in the tank.",
     },
   ],
 
@@ -210,33 +210,33 @@ export const MATHS_VOLUME: AuthoredLesson = {
       steps: [
         {
           move:
-            "Name the two quantities: volume is the filling, surface area is the wrapping. They need separate calculations even though the dimensions are shared.",
+            "Name both quantities first. Volume is the filling and surface area is the wrapping. They need separate sums, even with the same three lengths.",
           why:
-            "Choosing the quantity first prevents a volume formula being used for a surface-area question, or a square unit being reported for a volume.",
+            "Naming the quantity first stops a volume formula being used for area. It also stops a square unit being reported for a volume.",
         },
         {
           move:
             "Volume: multiply the three lengths, 3 × 4 × 5 = 60. The unit is cm³ because three lengths are multiplied.",
           why:
-            "The multiplication counts a 3-by-4 layer of cubes, repeated 5 times. The cubic unit records the three dimensions.",
+            "The sum counts a 3-by-4 layer of cubes 5 times. The cubic unit records those three lengths.",
         },
         {
           move:
-            "Surface area: list the three different faces, 3 × 4 = 12, 3 × 5 = 15 and 4 × 5 = 20 cm². Each appears twice on opposite sides.",
+            "Surface area: list the faces, 3 × 4 = 12, 3 × 5 = 15 and 4 × 5 = 20 cm². Each face appears twice.",
           why:
-            "A cuboid has six faces in three congruent pairs. Missing the factor of 2 is the most common surface-area error.",
+            "A cuboid has six faces in three matching pairs. A missing factor of 2 is the usual surface-area error.",
         },
         {
           move:
-            "Add one of each pair and double: 2 × (12 + 15 + 20) = 2 × 47 = 94 cm².",
+            "Add one of each pair and double the total: 2 × (12 + 15 + 20) = 2 × 47 = 94 cm².",
           why:
-            "The bracket is the area of three different faces; doubling accounts for the opposite face of each pair. The unit is square because area multiplies two lengths.",
+            "The bracket is three different faces. Doubling adds the opposite face of each pair. The unit is square because area multiplies two lengths.",
         },
         {
           move:
-            "The volume is 60 cm³ and the surface area is 94 cm². Check: the volume counts 60 unit cubes, while the surface area counts 94 unit squares, so the two numbers need not match.",
+            "The volume is 60 cm³ and the surface area is 94 cm². Check: 60 counts cubes and 94 counts squares, so the numbers need not match.",
           why:
-            "The final sentence names both quantities with their own units. Reporting 94 cm³ would confuse the wrapping with the filling.",
+            "The last line names both quantities with their own units. Writing 94 cm³ would mix the wrapping with the filling.",
         },
       ],
       answer: "Volume 60 cm³; surface area 94 cm²",
@@ -248,33 +248,33 @@ export const MATHS_VOLUME: AuthoredLesson = {
       steps: [
         {
           move:
-            "Identify the radius and height: r = 2 cm and h = 10 cm. The diameter is 4 cm, but the formulas use the radius.",
+            "Find the radius and the height: r = 2 cm and h = 10 cm. The diameter is 4 cm, but the formulas use the radius.",
           why:
-            "The radius is the distance from the centre to the edge. Substituting the diameter would make every circular area four times too large.",
+            "The radius is the distance from the centre to the edge. Using the diameter would make each circular area four times too large.",
         },
         {
           move:
             "Volume: V = πr²h = π × 2² × 10 = π × 4 × 10 = 40π cm³.",
           why:
-            "The circular cross-section has area πr² = 4π cm², and the cylinder is that cross-section pushed through 10 cm.",
+            "The circular face has area πr² = 4π cm². The cylinder is that face pushed through 10 cm.",
         },
         {
           move:
-            "Surface area: two circular ends give 2πr² = 2π × 4 = 8π cm². The curved rectangle has width equal to the circumference 2πr = 4π cm and height 10 cm, so its area is 40π cm².",
+            "Surface area: two ends give 2πr² = 2π × 4 = 8π cm². The curved part is 2πr wide and 10 cm tall, so 40π cm².",
           why:
-            "Unrolling the curved surface produces a rectangle. Its width is the distance around the circle, not the diameter.",
+            "Unrolling the curved surface gives a rectangle. Its width is the distance round the circle, not the diameter.",
         },
         {
           move:
-            "Add the parts: 8π + 40π = 48π cm². The exact volume is 40π cm³ and the exact surface area is 48π cm².",
+            "Add the parts: 8π + 40π = 48π cm². The exact volume is 40π cm³ and the exact area is 48π cm².",
           why:
-            "The two answers have different units. The volume is cubic because it fills space; the surface area is square because it covers the outside.",
+            "The units differ. Volume is cubic because it fills space. Surface area is square because it covers the outside.",
         },
         {
           move:
-            "Approximate with π ≈ 3.14159: the volume is about 125.7 cm³ and the surface area is about 150.8 cm². Check that the volume is a little more than 3 × 4 × 10 = 120 cm³, as π is a little more than 3.",
+            "Use π ≈ 3.14159: the volume is about 125.7 cm³ and the area about 150.8 cm². Check the volume against 3 × 4 × 10 = 120 cm³.",
           why:
-            "The rough cuboid comparison catches a missing factor of π or a diameter used as a radius. The decimal answers keep the units.",
+            "That rough cuboid comparison catches a missing π or a diameter used as a radius. The decimals keep their units.",
         },
       ],
       answer: "Volume 40π ≈ 125.7 cm³; surface area 48π ≈ 150.8 cm²",
@@ -286,33 +286,33 @@ export const MATHS_VOLUME: AuthoredLesson = {
       steps: [
         {
           move:
-            "Start with the smaller cube: volume = 3³ = 27 cm³ and surface area = 6 × 3² = 6 × 9 = 54 cm².",
+            "Start with the small cube: volume = 3³ = 27 cm³ and surface area = 6 × 3² = 6 × 9 = 54 cm².",
           why:
-            "A cube is a cuboid with all three lengths equal. Its six faces are congruent squares.",
+            "A cube is a cuboid with three equal lengths. Its six faces are matching squares.",
         },
         {
           move:
-            "Calculate the larger cube: volume = 6³ = 216 cm³ and surface area = 6 × 6² = 6 × 36 = 216 cm².",
+            "Do the larger cube: volume = 6³ = 216 cm³ and surface area = 6 × 6² = 6 × 36 = 216 cm².",
           why:
-            "The side has doubled, so each length in the formulas is replaced by 2 × 3. The arithmetic gives the new totals directly.",
+            "The side has doubled, so each length is replaced by 2 × 3. The arithmetic gives the new totals at once.",
         },
         {
           move:
-            "Compare the volumes: 216 ÷ 27 = 8. The volume has been multiplied by 8.",
+            "Compare the volumes: 216 ÷ 27 = 8. The volume has multiplied by 8.",
           why:
-            "Three lengths each double, so the volume factor is 2 × 2 × 2 = 2³ = 8. It is not 2.",
+            "Three lengths each double, so the factor is 2 × 2 × 2 = 2³ = 8. It is not 2.",
         },
         {
           move:
-            "Compare the surface areas: 216 ÷ 54 = 4. The surface area has been multiplied by 4.",
+            "Compare the areas: 216 ÷ 54 = 4. The surface area has multiplied by 4.",
           why:
-            "Area multiplies two lengths, so its factor is 2 × 2 = 2² = 4. The surface area grows, but not as fast as the volume.",
+            "Area multiplies two lengths, so its factor is 2 × 2 = 2² = 4. Area grows, but slower than volume.",
         },
         {
           move:
-            "The volume changes by a factor of 8 and the surface area by a factor of 4: 27 → 216 cm³ and 54 → 216 cm², because k = 2 gives k³ = 8 and k² = 4.",
+            "Volume changes by 8 and area by 4: 27 → 216 cm³ and 54 → 216 cm². With k = 2, k³ = 8 and k² = 4.",
           why:
-            "The final line states the general rule as well as this example. The larger cube has eight times the filling but only four times the wrapping.",
+            "The last line states the general rule beside this example. The larger cube holds eight times more and needs only four times the wrapping.",
         },
       ],
       answer: "Volume ×8 (27 cm³ → 216 cm³); surface area ×4 (54 cm² → 216 cm²)",
@@ -322,11 +322,11 @@ export const MATHS_VOLUME: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "Volume and surface area are the same calculation, so either number will do.",
+      belief: "Volume and surface area are the same sum, so either number will do.",
       whyItFails:
-        "Volume counts unit cubes inside a solid; surface area counts unit squares on its outside. For a 3 cm by 4 cm by 5 cm cuboid the volume is 60 cm³ and the surface area is 94 cm². They are different quantities with different units, and one cannot substitute for the other.",
+        "Volume counts unit cubes inside a solid. Surface area counts unit squares on its outside. A 3 cm by 4 cm by 5 cm cuboid has volume 60 cm³ and surface area 94 cm². They are different quantities with different units.",
       correction:
-        "Decide first whether the question is about filling or wrapping. Use lwh or cross-section × length for volume, and add every face for surface area. Keep cm³ for volume and cm² for area.",
+        "Decide first whether the question is filling or wrapping. Use lwh or cross-section × length for volume. Add every face for surface area. Keep cm³ for volume and cm² for area.",
       contrast: {
         wrong: "The box holds 94 cm³ because 2(12 + 15 + 20) = 94",
         right: "The box holds 60 cm³ (3 × 4 × 5); its surface area is 94 cm²",
@@ -336,9 +336,9 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "m2",
       belief: "If every length doubles, the volume doubles too.",
       whyItFails:
-        "Volume multiplies three lengths, so doubling each one multiplies the volume by 2 × 2 × 2 = 8. A 3 cm cube has volume 27 cm³; a 6 cm cube has 216 cm³, which is eight times larger. Surface area multiplies only two lengths, so it grows by 4.",
+        "Volume multiplies three lengths. Doubling each one multiplies the volume by 2 × 2 × 2 = 8. A 3 cm cube holds 27 cm³ and a 6 cm cube holds 216 cm³. Surface area grows by only 4.",
       correction:
-        "Use the dimension count: length × k, area × k², volume × k³. For k = 2, volume ×8 and surface area ×4. Check with a simple cube before applying the rule to a complicated solid.",
+        "Count the dimensions: length × k, area × k², volume × k³. For k = 2, volume ×8 and area ×4. Test the rule on a simple cube first.",
       contrast: {
         wrong: "Double the sides, so double the volume",
         right: "Double the sides, so volume ×2³ = ×8 and surface area ×2² = ×4",
@@ -348,9 +348,9 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "m3",
       belief: "1 m³ is 100 cm³, because 1 m is 100 cm.",
       whyItFails:
-        "A cubic metre is 100 cm long, 100 cm wide and 100 cm high, so it contains 100 × 100 × 100 = 1,000,000 cm³. The length factor is 100, but volume uses the cube of that factor. Similarly, 1 m² is 10,000 cm², not 100 cm².",
+        "A cubic metre is 100 cm long, wide and high. So it holds 100 × 100 × 100 = 1,000,000 cm³. The length factor is 100, but volume uses its cube. In the same way, 1 m² is 10,000 cm².",
       correction:
-        "Convert every length to the same unit before multiplying, or raise the length conversion factor to the power of the dimension: 100² for area, 100³ for volume. Then 1 m³ = 1,000,000 cm³ = 1,000 L.",
+        "Change every length to one unit before multiplying. Or raise the factor to the power of the dimension: 100² for area and 100³ for volume. Then 1 m³ = 1,000,000 cm³ = 1,000 L.",
       contrast: {
         wrong: "1 m³ = 100 cm³ = 0.1 L",
         right: "1 m³ = 1,000,000 cm³ = 1,000 L",
@@ -360,9 +360,9 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "m4",
       belief: "A cylinder's volume is πrh, or πd²h using the diameter.",
       whyItFails:
-        "The circular cross-section has area πr², not πr. Using πrh omits one factor of r and gives an answer in the wrong dimension. Using the diameter in place of the radius makes the area four times too large, because d = 2r and d² = 4r².",
+        "The circular face has area πr², not πr. Using πrh loses one r and gives the wrong dimension. Using the diameter makes the area four times too large. The reason is that d = 2r and d² = 4r².",
       correction:
-        "Write the cross-section area first: A = πr². Then multiply by the height: V = πr²h. Identify the radius before substituting; if the diameter is given, halve it first.",
+        "Write the face area first: A = πr². Then multiply by the height: V = πr²h. Find the radius before you substitute, and halve a diameter first.",
       contrast: {
         wrong: "r = 2, h = 10, so V = π × 2 × 10 = 20π",
         right: "r = 2, h = 10, so V = π × 2² × 10 = 40π cm³",
@@ -372,9 +372,9 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "m5",
       belief: "The surface area of a cuboid is the sum of its three different faces.",
       whyItFails:
-        "A cuboid has six faces, not three. Each of the three different rectangles has an opposite face with the same area. Adding only 12 + 15 + 20 = 47 cm² omits the other three faces and gives half the true surface area.",
+        "A cuboid has six faces, not three. Each of the three rectangles has an opposite face of the same area. Adding 12 + 15 + 20 = 47 cm² gives half the true surface area.",
       correction:
-        "Use the net or the formula 2(lw + lh + wh). The factor 2 accounts for each pair of opposite faces. For an open box, subtract only the faces that are actually missing.",
+        "Use the net or the rule 2(lw + lh + wh). The 2 adds the matching opposite face of each pair. For an open box, remove only the faces that are missing.",
       contrast: {
         wrong: "Surface area = 12 + 15 + 20 = 47 cm²",
         right: "Surface area = 2(12 + 15 + 20) = 94 cm²",
@@ -386,7 +386,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
     {
       id: "p1",
       prompt: "A cuboid is 2 cm by 7 cm by 10 cm. Find its volume.",
-      hint: "Multiply the three lengths, then use cubic units.",
+      hint: "Multiply the three lengths, then write cubic units.",
       answer: "140 cm³",
       feedback: {
         correct:
@@ -398,38 +398,38 @@ export const MATHS_VOLUME: AuthoredLesson = {
     {
       id: "p2",
       prompt: "A cylinder has radius 3 cm and height 5 cm. Find its volume, leaving π in the answer.",
-      hint: "The circular cross-section has area πr²; multiply that by the height.",
+      hint: "The circular face has area πr². Multiply that by the height.",
       answer: "45π cm³",
       feedback: {
         correct:
-          "V = πr²h = π × 3² × 5 = 45π cm³, approximately 141.4 cm³. The radius is squared before multiplying by the height.",
+          "V = πr²h = π × 3² × 5 = 45π cm³, about 141.4 cm³. Square the radius before you multiply by the height.",
         incorrect:
-          "Square the radius first: 3² = 9. Then V = π × 9 × 5 = 45π cm³. Using 3 × 5 alone would give 15π, which is not a volume.",
+          "Square the radius first: 3² = 9. Then V = π × 9 × 5 = 45π cm³. Using 3 × 5 alone gives 15π, which is not a volume.",
       },
     },
     {
       id: "p3",
       prompt: "A cube has side 4 cm. Find its total surface area.",
-      hint: "A cube has six congruent square faces.",
+      hint: "A cube has six matching square faces.",
       answer: "96 cm²",
       feedback: {
         correct:
           "Each face is 4 × 4 = 16 cm². Six faces give 6 × 16 = 96 cm².",
         incorrect:
-          "Find one face first: 4² = 16 cm². A cube has six faces, so the surface area is 6 × 16 = 96 cm², not 64 cm² (which would be the volume).",
+          "Find one face first: 4² = 16 cm². A cube has six faces, so the area is 6 × 16 = 96 cm². The 64 cm² is the volume.",
       },
     },
     {
       id: "p4",
       prompt:
         "Every length of a solid is multiplied by 3. By what factors do its surface area and volume change?",
-      hint: "Area uses two lengths; volume uses three.",
+      hint: "Area uses two lengths and volume uses three.",
       answer: "Surface area ×9; volume ×27",
       feedback: {
         correct:
-          "k = 3, so surface area ×k² = ×9 and volume ×k³ = ×27. The volume grows three times faster than the surface area in factor terms.",
+          "k = 3, so area ×k² = ×9 and volume ×k³ = ×27. Volume grows three times faster than area in factor terms.",
         incorrect:
-          "Use the powers of the scale factor: area ×3² = ×9 and volume ×3³ = ×27. Multiplying both by 3 would ignore the dimensions.",
+          "Use the powers of 3: area ×3² = ×9 and volume ×3³ = ×27. Multiplying both by 3 ignores the dimensions.",
       },
     },
     {
@@ -442,7 +442,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
         correct:
           "V = 50 × 20 × 30 = 30,000 cm³. Since 1 L = 1,000 cm³, the capacity is 30,000 ÷ 1,000 = 30 L.",
         incorrect:
-          "The volume is 30,000 cm³. A litre is 1,000 cm³, so divide by 1,000 to get 30 L; do not divide by 100.",
+          "The volume is 30,000 cm³. A litre is 1,000 cm³, so divide by 1,000 to get 30 L. Do not divide by 100.",
       },
     },
   ],

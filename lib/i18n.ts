@@ -2095,6 +2095,7 @@ const es: Dict = {
   "mcp.nth-term": "El término n de una sucesión aritmética es dn + c. d es la diferencia entre términos consecutivos. Calcula c probando n = 1: para 3, 7, 11, 15 la regla es 4n − 1, porque 4 × 1 − 1 = 3. Prueba también n = 3 antes de aceptar la regla.",
   "mcp.sf-sig": "La forma estándar tiene dos partes: un número de 1 hasta 10 y una potencia de diez. 32 × 10³ vale lo mismo que 32.000, pero no es forma estándar porque 32 es mayor que 10. Escríbelo como 3,2 × 10⁴, moviendo una posición a la potencia.",
   "mcp.sub-sign": "Al restar una ecuación, resta TODOS los términos, también los del lado derecho y los que ya llevan signo menos. De 5x + 3y = 21 y 2x + 3y = 12 sale 3x = 9. Si aparece un término y que debería desaparecer, revisa los signos.",
+  "mcp.same-seg": "Los ángulos en el mismo segmento son iguales porque ambos se apoyan en el mismo arco. Con el centro O y el arco AB, cada uno vale la mitad del ángulo central. Si C y D están en lados opuestos de la cuerda, suman 180° y no son iguales. Sombrea el segmento antes de decidir.",
   "mcp.alt-corr": "Dos parejas de ángulos se confunden: las alternas y las correspondientes. Las dos son iguales cuando las rectas son paralelas. La forma las distingue: las alternas forman una Z y las correspondientes forman una F. Di la forma antes de escribir el valor.",
   "mcp.outlier-mean": "La media se mueve con todos los valores, así que un dato extremo la arrastra. La mediana solo cuenta posiciones, así que un dato extremo casi no la mueve. Con ingresos de £14.000, £15.000, £16.000 y £155.000 la mediana es £15.500 y la media £50.000. Si los datos están torcidos, informa de la mediana y di por qué.",
   "mcp.ineq-flip": "Al dividir o multiplicar por un número negativo, el signo de la desigualdad se invierte. −2x < 6 pasa a x > −3. Comprueba siempre con un valor: x = 0 da 0 < 6, que es cierto, y 0 > −3 también. Si la comprobación falla, el signo no se invirtió.",
@@ -3770,6 +3771,7 @@ const fr: Dict = {
   // `mcp.*` n'affiche que le nom de l'erreur (lib/content-i18n#mcCoaching).
   "mcp.neg-slip": "Deux idées règlent cela définitivement : (1) soustraire un négatif revient à ajouter — retirer une dette t'enrichit : 5 − (−3) = 8. (2) Deux négatifs multipliés donnent un positif car « l'opposé de l'opposé » ramène au sens d'origine. Entraîne-toi à dire la règle à voix haute avant chaque étape.",
   "mcp.order-ops": "La multiplication et la division lient plus fort que l'addition et la soustraction — toujours. 3 + 4 × 2 = 3 + 8 = 11. D'abord les parenthèses, puis les puissances, ensuite × et ÷ de gauche à droite, enfin + et −. Si tu te surprends à calculer de gauche à droite, arrête-toi et demande ce qui lie le plus fort.",
+  "mcp.same-seg": "Les angles du même segment sont égaux car ils s'appuient sur le même arc. Avec le centre O et l'arc AB, chacun vaut la moitié de l'angle au centre. Si C et D sont de part et d'autre de la corde, ils sont supplémentaires et non égaux. Hachure le segment avant de choisir.",
   "mcp.nth-term": "Le terme n d'une suite arithmétique est dn + c. d est la différence entre deux termes voisins. Trouve c en essayant n = 1 : pour 3, 7, 11, 15 la règle est 4n − 1, car 4 × 1 − 1 = 3. Essaie aussi n = 3 avant d'accepter la règle.",
   "mcp.sf-sig": "L'écriture scientifique a deux parties : un nombre de 1 à 10 et une puissance de dix. 32 × 10³ vaut bien 32 000, mais ce n'est pas l'écriture scientifique, car 32 dépasse 10. Écris 3,2 × 10⁴ en déplaçant une position dans la puissance.",
   "mcp.sub-sign": "Quand tu soustrais une équation, soustrais TOUS les termes, y compris le membre de droite et ceux qui ont déjà un signe moins. De 5x + 3y = 21 et 2x + 3y = 12 vient 3x = 9. Si un terme en y qui devait disparaître reste, vérifie les signes.",
@@ -5445,6 +5447,7 @@ const pt: Dict = {
   "lq.teachNoteAll": "Só a interface está traduzida: esta lição, as suas perguntas e as explicações estão em inglês.",
   // ── O TEXTO DE UM ERRO CONCRETO, SÓ PARA O PILOTO (11 de 52) ────────────
   // Traduzido, não revisto por um professor da disciplina. Uma língua sem
+  "mcp.same-seg": "Ângulos no mesmo segmento são iguais porque assentam no mesmo arco. Com o centro O e o arco AB, cada um vale metade do ângulo ao centro. Se C e D estão em lados opostos da corda, somam 180° e não são iguais. Sombreia o segmento antes de decidir.",
   // `mcp.*` mostra apenas o nome do erro (lib/content-i18n#mcCoaching).
   "mcp.neg-slip": "Duas ideias resolvem isto de vez: (1) subtrair um negativo é somar — tirar uma dívida deixa-te mais rico: 5 − (−3) = 8. (2) Dois negativos multiplicados dão positivo porque «o oposto do oposto» é a direção original. Treina dizendo a regra em voz alta antes de cada passo.",
   "mcp.order-ops": "A multiplicação e a divisão ligam mais forte do que a soma e a subtração — sempre. 3 + 4 × 2 = 3 + 8 = 11. Primeiro os parênteses, depois os índices, depois × e ÷ da esquerda para a direita, e por fim + e −. Se te apanhares a calcular da esquerda para a direita, para e pergunta o que liga mais forte.",
@@ -15328,6 +15331,7 @@ const de: Dict = {
   "lq.interface": "Oberfläche",
   "lq.teaching": "Unterricht",
   "lq.teachNote": "Konzeptnamen, Kurzfassungen und Namen typischer Fehler erscheinen auf Deutsch; vollständige Lektionen und erzeugte Aufgaben sind noch englisch.",
+  "mcp.same-seg": "Winkel im selben Segment sind gleich, weil sie auf demselben Bogen stehen. Mit Mittelpunkt O und Bogen AB ist jeder halb so groß wie der Mittelpunktswinkel. Liegen C und D auf verschiedenen Seiten der Sehne, ergänzen sie sich zu 180°. Schraffiere das Segment zuerst.",
   "lq.teachNoteAll": "Nur die Oberfläche ist übersetzt: diese Lektion, ihre Aufgaben und Erklärungen sind auf Englisch.",
   // ── DER TEXT ZU EINEM KONKRETEN FEHLER, NUR FÜR DAS PILOTPROJEKT (11 von 52)
   // Übersetzt, nicht von einer Fachlehrkraft geprüft. Eine Sprache ohne
