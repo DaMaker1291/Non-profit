@@ -713,30 +713,32 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A website says: “If you are a member, you get free delivery.” When is that promise broken? Only when someone is a member and does not get free delivery. A non-member getting free delivery does not break it, and a non-member not getting it does not break it either. That asymmetry is the truth table for implication, and it is why “if” is not the same as “if and only if”.",
+      "A website promises free delivery to members. When is that promise broken? Only when a member does not get free delivery. A non-member who gets free delivery does not break it. A non-member without it does not break it either. That one-sided failure is the truth table for implication. It is why “if” is not the same as “if and only if”.",
     why:
-      "Logic turns everyday connectives into rules with exact truth conditions. AND, OR and NOT behave like intersection, union and complement, which is why set diagrams and truth tables reinforce each other. Implication is the one that surprises people: it is false only in the case where the premise is true and the conclusion is false. This lesson builds truth tables systematically so the result is checked rather than guessed.",
+      "Logic turns everyday words into rules with exact truth conditions. AND, OR and NOT work like intersection, union and complement. Set diagrams and truth tables therefore support each other. Implication is the one that surprises people. It fails only when the premise is true and the conclusion is false. This lesson builds truth tables step by step. You check each result rather than guess it.",
   },
   explanation: [
     {
       heading: "Propositions and the basic connectives",
       paragraphs: [
-        "A proposition is a statement that is either true or false, not a question or a command. “It is raining” is a proposition; “Is it raining?” is not. Compound propositions combine simpler ones with AND, OR and NOT. P AND Q is true only when both are true. P OR Q is true when at least one is true, including the case where both are.",
-        "NOT reverses the truth value. These connectives match set operations: AND is intersection, OR is union, NOT is complement. A truth table lists every combination of truth values for the inputs and evaluates the compound statement for each row. With two inputs there are four rows; with three, eight. The number doubles with each additional proposition.",
+        "A proposition is a statement that is true or false. It is not a question and not a command. “It is raining” is a proposition, while “Is it raining?” is not. Compound propositions join simpler ones with AND, OR and NOT. P AND Q is true only when both parts are true. P OR Q is true when at least one part is true. That includes the case where both are true.",
+        "NOT reverses a truth value. These connectives match set operations. AND is intersection, OR is union and NOT is complement. A truth table lists every combination of the input values. It then evaluates the compound statement for each row. Two inputs give four rows, and three inputs give eight. Each extra proposition doubles the number of rows.",
       ],
     },
     {
       heading: "Implication has one false case",
       paragraphs: [
-        "P → Q means “if P then Q”. It is false only when P is true and Q is false. In every other row it is true, including the rows where P is false. This is not a claim that P causes Q; it is a promise that the combination P true and Q false does not occur. A false premise makes the implication vacuously true.",
-        "The converse Q → P swaps the premise and conclusion and is a different proposition. “If it is a square, it is a rectangle” is true, but its converse “if it is a rectangle, it is a square” is false. The inverse and contrapositive are further variations; the contrapositive NOT Q → NOT P is logically equivalent to the original implication, while the converse is not.",
+        "P → Q reads “if P then Q”. It is false only when P is true and Q is false. Every other row is true, and that includes the rows where P is false. The statement does not claim that P causes Q. It promises only that P true with Q false never happens. A false premise makes the implication vacuously true.",
+        "The converse Q → P swaps the premise and the conclusion. It is a different proposition. “If it is a square, it is a rectangle” is true. Its converse, “if it is a rectangle, it is a square”, is false. The contrapositive NOT Q → NOT P is equivalent to the original implication. The converse is not, and that difference matters in a proof.",
+        "Two more forms sit beside these. The inverse NOT P → NOT Q negates both parts and keeps their order. It is equivalent to the converse, not to the original. Write each form out, then test it on a case with an obvious answer. The rectangle example separates all four forms in one step.",
       ],
     },
     {
       heading: "Truth tables test equivalence",
       paragraphs: [
-        "Two compound propositions are logically equivalent when their truth tables have identical output columns for every row. This is a mechanical check that does not depend on intuition. For example, NOT (P AND Q) and (NOT P) OR (NOT Q) have the same column, which is one of De Morgan's laws.",
-        "A single mismatching row is enough to disprove equivalence. Construct the tables with the same input order and compare row by row. The table is also a proof: it covers every possible case, so no counterexample can be hiding outside it. That completeness is why truth tables are accepted as a rigorous method for finite propositional logic.",
+        "Two compound propositions are equivalent when their tables match in every row. The check is mechanical and does not depend on intuition. NOT (P AND Q) and (NOT P) OR (NOT Q) share the same column. That pair is one of De Morgan's laws.",
+        "One mismatching row is enough to disprove equivalence. Build both tables with the same input order. Then compare them row by row. The table is also a proof, because it covers every possible case. No counterexample can hide outside a complete table. That completeness is why truth tables count as rigorous for finite logic.",
+        "Keep the rows in a fixed order, such as TT, TF, FT and FF. A change of order makes a false mismatch easy to see. Label the output columns, so the comparison is about values and not about position. Then say in one sentence what the matching columns prove.",
       ],
     },
   ],
@@ -745,19 +747,19 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "AND is true only when both inputs are true. OR is true when at least one is true.",
+        "AND is true only when both inputs are true. OR is true when at least one input is true.",
       notation: "P AND Q; P OR Q",
       caption:
-        "For P true and Q false, P AND Q is false, while P OR Q is true. The connectives differ on exactly that row.",
+        "For P true and Q false, P AND Q is false. P OR Q is true on that same row. The two connectives differ here and on no other row of the four.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "An implication is false only when the premise is true and the conclusion is false.",
+        "An implication is false in one case only. The premise is true and the conclusion is false.",
       notation: "P → Q is false exactly when P is true and Q is false",
       caption:
-        "The three other rows are true, including the rows where P is false. The promise is not broken by a false premise.",
+        "The three other rows are true, and they include the rows where P is false. A promise is not broken when its premise never happens, so the implication still stands.",
     },
     {
       id: "r3",
@@ -766,17 +768,17 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
         "De Morgan's law rewrites a negated conjunction as a disjunction of negations.",
       notation: "NOT (P AND Q) = (NOT P) OR (NOT Q)",
       caption:
-        "The two expressions have identical truth columns. A truth table proves the equivalence by covering all four rows.",
+        "The two expressions have identical truth columns. That match is what equivalence means. A truth table proves the match by covering all four rows at once.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A truth table is a grid with one row per combination of inputs. The table below is the complete four-row table for two propositions; read across a row to evaluate each compound statement.",
+        "A truth table is a grid. It has one row per combination of inputs. The table below holds all four rows for two propositions. Read across a row to evaluate each compound statement.",
       notation:
         "P  Q  |  P AND Q  |  P OR Q  |  P → Q\nT  T  |    T      |    T     |    T\nT  F  |    F      |    T     |    F\nF  T  |    F      |    T     |    T\nF  F  |    F      |    F     |    T",
       caption:
-        "The AND column is true only in the first row. The OR column is true in the first three rows. The implication is false only in the second row, where P is true and Q is false. A screen reader can read each row as a sentence: P true, Q false, P AND Q false, P OR Q true, P implies Q false.",
+        "The AND column is true only in the first row. The OR column is true in the first three rows. The implication is false only in the second row. That is the row where P is true and Q is false. A screen reader can read each row as a sentence. Take the row with P true and Q false. It reads false for P AND Q and true for P OR Q.",
     },
   ],
   workedExamples: [
@@ -788,23 +790,23 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
         {
           move: "List the four combinations of P and Q: TT, TF, FT, FF.",
           why:
-            "Two propositions have two possible values each, so there are 2 × 2 = 4 rows. Every combination must appear exactly once.",
+            "Each proposition has two values, so there are 2 × 2 = 4 rows. Every combination must appear exactly once.",
         },
         {
           move: "Evaluate AND on each row: TT gives true; TF, FT and FF give false.",
           why:
-            "AND requires both inputs to be true. A single false input makes the conjunction false.",
+            "AND needs both inputs to be true. One false input makes the conjunction false.",
         },
         {
           move: "The compound proposition is true only in the TT row.",
           why:
-            "That is the only row where both P and Q hold. The other three rows each contain at least one false.",
+            "That is the only row where P and Q both hold. The other three rows each hold at least one false.",
         },
         {
           move:
             "Write the table: P Q | P AND Q; T T | T; T F | F; F T | F; F F | F.",
           why:
-            "The grid lists every combination, so the single true row for P AND Q is visible without guessing.",
+            "The grid lists every combination. The single true row for P AND Q is then visible without guessing.",
         },
       ],
       answer: "P AND Q is true only when both P and Q are true.",
@@ -817,23 +819,23 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
         {
           move: "List the four rows: TT, TF, FT, FF.",
           why:
-            "The implication has two inputs, so the same four combinations apply.",
+            "The implication takes two inputs, so the same four combinations apply.",
         },
         {
-          move: "Mark the implication false only in the TF row, where P is true and Q is false.",
+          move: "Mark the implication false only in the TF row. That row has P true and Q is false.",
           why:
-            "That is the only case that breaks the promise “if P then Q”. The other rows do not exhibit P true with Q false.",
+            "That row alone breaks the promise “if P then Q”. No other row shows P true with Q false.",
         },
         {
-          move: "The FT and FF rows are true because the premise is false; the implication is vacuously satisfied.",
+          move: "The FT and FF rows are true because the premise is false. A false premise leaves the implication vacuously satisfied.",
           why:
-            "A false premise cannot produce the forbidden combination. The statement does not claim that P is true, only what follows if it is.",
+            "A false premise cannot produce the forbidden combination. The statement does not claim that P is true. It claims only what follows if P is true.",
         },
         {
           move:
             "Write the table: P Q | P → Q; T T | T; T F | F; F T | T; F F | T.",
           why:
-            "The grid makes the single false row for P → Q visible and confirms that every row with a false premise is true.",
+            "The grid shows the single false row of P → Q. It also confirms that every row with a false premise is true.",
         },
       ],
       answer:
@@ -845,9 +847,9 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "m1",
       belief: "P → Q is false whenever Q is false.",
       whyItFails:
-        "If P is also false, the implication is true because the forbidden combination (P true, Q false) has not occurred. For example, “if it is a square, it has four sides” is not refuted by a triangle, which is not a square and does not have four sides.",
+        "A false Q can sit beside a false P. No row then breaks the promise. The forbidden pair is P true with Q false. Take “if it is a square, it has four sides”. A triangle is not a square, so it cannot refute the statement at all.",
       correction:
-        "Check the premise first. The implication fails only in the row where P is true and Q is false. A false Q with a false P does not break it.",
+        "Check the premise first. The implication fails only where P is true and Q is false. A false Q beside a false P does not break it.",
       contrast: {
         wrong: "P false, Q false makes P → Q false.",
         right: "P false, Q false makes P → Q true.",
@@ -857,9 +859,9 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "m2",
       belief: "A statement and its converse are logically equivalent.",
       whyItFails:
-        "Swapping premise and conclusion changes the truth conditions. “If it is a square, it is a rectangle” is true, but “if it is a rectangle, it is a square” is false for a non-square rectangle. The two propositions have different truth tables.",
+        "Swapping the premise and the conclusion changes the truth conditions. “If it is a square, it is a rectangle” is true. “If it is a rectangle, it is a square” fails for a long thin rectangle. The two propositions have different truth tables.",
       correction:
-        "Write the converse separately and test it with a counterexample. Only the contrapositive is equivalent to the original implication.",
+        "Write the converse as its own statement and test it. One counterexample settles it. Only the contrapositive matches the original implication.",
       contrast: {
         wrong: "P → Q and Q → P are the same.",
         right: "P → Q and Q → P can differ; only NOT Q → NOT P is equivalent to P → Q.",
@@ -875,7 +877,7 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       feedback: {
         correct: "You applied the inclusive OR.",
         incorrect:
-          "OR is true when at least one input is true. Since P is true, P OR Q is true even though Q is false.",
+          "OR is true when at least one input is true. P is true here, so P OR Q is true even though Q is false.",
       },
     },
     {
@@ -884,9 +886,9 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       hint: "This is the one row where the implication fails.",
       answer: "False.",
       feedback: {
-        correct: "You identified the only false row for implication.",
+        correct: "You found the only false row for an implication.",
         incorrect:
-          "An implication is false when the premise is true and the conclusion is false, so P → Q is false here.",
+          "An implication fails when the premise is true and the conclusion is false. That is the case here, so P → Q is false.",
       },
     },
     {
@@ -897,7 +899,7 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       feedback: {
         correct: "You used 2³ = 8.",
         incorrect:
-          "Three propositions give 2 × 2 × 2 = 8 combinations, so the table needs 8 rows.",
+          "Three propositions give 2 × 2 × 2 = 8 combinations. The table needs 8 rows for that reason.",
       },
     },
   ],

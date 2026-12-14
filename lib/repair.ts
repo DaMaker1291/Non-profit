@@ -528,6 +528,102 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "sum-one@sets-venn": {
+    misconceptionId: "sum-one",
+    conceptId: "sets-venn",
+    reveals:
+      "The two set totals were added and the shared members were counted in both. The overlap has to come off once. With A of 5 and B of 4 sharing 2, the union holds 7, not 9.",
+    contrasts: [
+      {
+        works: "With A of 5 and B of 4 sharing 2 members, the union holds 5 + 4 − 2 = 7.",
+        worksNote:
+          "Correct. The two shared members sat in both totals, so one subtraction puts each of them back to a single count.",
+        fails: "With A of 5 and B of 4, the union holds 5 + 4 = 9 members.",
+        failsNote:
+          "That sum counts the two shared members twice. The universal set holds only 7 members of the union, so the total is two too high.",
+        difference:
+          "The shared members were counted twice. The overlap has to be subtracted once, and only once.",
+        move:
+          "Fill the overlap first. Then take it off each set total to get the only regions. Add the three inside regions last.",
+      },
+    ],
+    check:
+      "In a class of 30, 18 play football, 12 play tennis and 5 play both. Find the number who play at least one, and the number who play neither.",
+    review: "unreviewed",
+  },
+
+  "simple-cp@financial-maths": {
+    misconceptionId: "simple-cp",
+    conceptId: "financial-maths",
+    reveals:
+      "The interest was worked out from the starting amount every year. Compound interest is taken from the new balance each time. So each year earns a little more than the year before.",
+    contrasts: [
+      {
+        works: "£500 at 4% for three years grows to 500 × 1.04³ = £562.43, because each year's 4% is taken from the new balance.",
+        worksNote:
+          "Correct. The multiplier 1.04 is applied three times, so the second and third years earn interest on interest.",
+        fails: "£500 at 4% for three years grows to £560, so compound interest adds 4% of the £60 interest.",
+        failsNote:
+          "£560 is the simple-interest total. The compound balance is £562.43, and the £2.43 gap is the interest the first two years' interest earned.",
+        difference:
+          "The base of each percentage. Simple interest keeps £500 as the base, and compound interest moves it up each year.",
+        move:
+          "Write the multiplier 1 + r and raise it to the number of periods. Multiply the principal once, at the end.",
+      },
+    ],
+    check:
+      "Find the compound amount on £500 at 4% per year for three years, then say how much more it is than the simple-interest total.",
+    review: "unreviewed",
+  },
+
+  "simple-cp@growth-decay": {
+    misconceptionId: "simple-cp",
+    conceptId: "growth-decay",
+    reveals:
+      "The growth was worked out from the starting amount each year. A multiplier above 1 is applied to the new amount, so each period earns more than the last. That is why 10% for two years gives 21% growth, not 20%.",
+    contrasts: [
+      {
+        works: "£200 grows at 10% for two years to 200 × 1.1² = £242, because the second year's 10% is taken from £220.",
+        worksNote:
+          "Correct. The second year earns £22, not £20, because the balance already holds the first year's interest.",
+        fails: "£200 grows at 10% for two years by £20 a year, so the amount is £240.",
+        failsNote:
+          "£240 is the simple-interest total. Compound growth gives £242, and the £2 gap is interest earned on the first year's interest.",
+        difference:
+          "The base of each percentage. Simple growth keeps £200 as the base, and compound growth moves the base up each period.",
+        move:
+          "Write the growth factor 1 + r and raise it to the number of periods. Multiply the start amount once, at the end.",
+      },
+    ],
+    check:
+      "Grow £200 at 10% per year for two years, then say how much more it is than adding £20 twice.",
+    review: "unreviewed",
+  },
+
+  "round-half@bounds": {
+    misconceptionId: "round-half",
+    conceptId: "bounds",
+    reveals:
+      "The upper bound was cut short of the half-step. The half-step is half of the rounding place. For a whole number that is 0.5, so 12 stands for 11.5 ≤ x < 12.5.",
+    contrasts: [
+      {
+        works: "12 rounded to the nearest whole number has the interval 11.5 ≤ x < 12.5, so its upper bound is 12.5.",
+        worksNote:
+          "Correct. The upper bound is not included, because a value of exactly 12.5 would round up to 13.",
+        fails: "12 rounded to the nearest whole number has an upper bound of 12.4.",
+        failsNote:
+          "A value of 12.4 rounds to 12, and so does 12.49. The true upper edge is the half-step of 0.5, which is 12.5.",
+        difference:
+          "The half-step size comes from the rounding place, not from the digits in the report. A whole number keeps 0.5, and one decimal place keeps 0.05.",
+        move:
+          "Halve the place value you rounded to. Subtract it for the lower bound and add it for the upper bound, then exclude the upper end.",
+      },
+    ],
+    check:
+      "Write the error interval of 12 rounded to the nearest whole number, then of 3.6 rounded to one decimal place.",
+    review: "unreviewed",
+  },
+
   "inv-prop@proportion": {
     misconceptionId: "inv-prop",
     conceptId: "proportion",

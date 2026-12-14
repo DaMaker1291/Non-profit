@@ -51,30 +51,33 @@ export const MATHS_SETS_VENN = defineGapLesson({
   },
   introduction: {
     hook:
-      "A survey asks 30 pupils whether they play football or tennis. Eighteen play football, twelve play tennis, and five play both. Adding 18 and 12 gives 30, which would suggest nobody plays neither. But the five who play both have been counted twice. The correct count in at least one sport is 25, leaving five pupils outside both. A Venn diagram makes the double count visible.",
+      "A survey asks 30 pupils about football and tennis. Eighteen play football, twelve play tennis and five play both. Add 18 and 12 and you get 30. That would mean nobody plays neither. But the five who play both were counted twice. The count in at least one sport is 25. So five pupils sit outside both, and a Venn diagram makes that double count visible.",
     why:
-      "Set notation is compact, but the compactness can hide the decision that matters: whether an element belongs to one set, the other, both or neither. The addition rule is not a formula to memorise; it is what happens when two lists overlap. This lesson builds the diagram from the overlap outward, so the arithmetic follows the regions rather than guessing which numbers to add or subtract.",
+      "Set notation is short, and the short form can hide the decision that matters. Does a pupil sit in one set, the other, both, or neither? The addition rule is what happens when two lists overlap. It is not a formula to memorise. This lesson fills the diagram from the overlap outward. Then the arithmetic follows the regions.",
   },
   explanation: [
     {
       heading: "The four regions of a two-set diagram",
       paragraphs: [
-        "Two sets divide the universal set into four regions: only A, only B, both, and neither. The union A ∪ B contains the first three; the intersection A ∩ B is the middle region; the complement of A is everything outside the A circle, including the neither region. A number written in a region belongs to exactly that combination, so the regions must not overlap in the diagram's meaning.",
-        "The “both” region is the one that causes double counting. If you add the number in A to the number in B, each member of the overlap is counted twice. Subtracting the overlap once repairs the count. This is the addition rule in words: count A, count B, then remove the duplication.",
+        "Two sets cut the whole group into four regions. They are only A, only B, both, and neither. The union A ∪ B holds the first three. The intersection A ∩ B is the middle region alone. The complement of A is everything outside its circle, and that includes the neither region. A number in a region belongs to exactly that combination. So the regions must not overlap in meaning.",
+        "Union and intersection have names that help. Union joins, so it takes everything in either circle. Intersection is the cross-over, so it takes only what both circles hold. Read the symbol before you count. A small slip in reading changes which region you fill.",
+        "The both region causes the double count. Add the number in A to the number in B. Then each member of the overlap is counted twice. Take the overlap off once and the count is repaired. That is the addition rule in words. Count A, count B, then remove the duplication.",
       ],
     },
     {
       heading: "Build from the overlap outward",
       paragraphs: [
-        "When a problem gives the overlap, fill it first. Then subtract it from each set's total to get the “only” regions. Finally, subtract the three inside regions from the universal total to get “neither”. Filling in this order avoids the common error of putting the full set total in the only region, which counts the overlap twice again.",
-        "When the problem does not give the overlap, use the total and the neither count to find it. Let x be the overlap; the union is the sum of the set totals minus x, and the universal total is the union plus neither. Solving that equation is the same region logic with one unknown.",
+        "When a problem gives the overlap, fill it first. Then take it off each set total to get the only regions. Last, take the three inside regions off the universal total to get neither. This order avoids a common error. The error is putting the full set total in the only region. That counts the overlap twice again.",
+        "Sometimes the overlap is missing. Then use the total and the neither count to find it. Let x be the overlap. The union is the two set totals minus x. The universal total is the union plus neither. Solving that equation is the same region logic with one unknown.",
+        "Check the regions at the end. The four counts must add to the universal total. In the survey, 13 + 7 + 5 + 5 = 30. When they do not add up, a region was filled from the wrong base. Fix the base before you fix the arithmetic.",
       ],
     },
     {
       heading: "“Either” and “only one” are different questions",
       paragraphs: [
-        "“Plays football or tennis” usually means the union, including those who play both. “Plays only football” excludes the overlap. A question can turn on that word, and a correct diagram can still produce a wrong answer if the region is misread. Underline the exact phrase before selecting a region.",
-        "Probability follows the same regions. If a pupil is chosen at random, the probability of the union is the number in the union divided by the universal total. The complement's probability is one minus the event's probability, which is often faster than counting the outside region directly. The diagram and the probability rule should agree, and a mismatch usually means a region was filled from the wrong total. Checking the regions sum to the universal total catches that error immediately.",
+        "Plays football or tennis usually means the union, and that includes both. Plays only football leaves the overlap out. A question can turn on that word. A correct diagram can still give a wrong answer if the region is misread. Underline the exact phrase before you pick a region.",
+        "Probability uses the same regions. Choose a pupil at random. The chance of the union is its count over the total. The chance of neither is one minus the union's chance. That is often faster than counting the outside region. The diagram and the rule should agree. A mismatch usually means a region was filled from the wrong total. Check that the regions add to the universal total.",
+        "A probability answer has a quick test. Every chance lies between 0 and 1. A union's chance cannot be smaller than either set's chance. If it is, the overlap was added instead of taken off.",
       ],
     },
   ],
@@ -83,10 +86,10 @@ export const MATHS_SETS_VENN = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The union counts everything in either set; the intersection counts only the shared elements. The addition rule subtracts the shared part once.",
+        "The union counts everything in either set. The intersection counts only the shared elements. The addition rule takes the shared part off once.",
       notation: "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
       caption:
-        "For A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7}, 5 + 4 − 2 = 7. The union has seven elements.",
+        "For A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7}, the shared elements are 4 and 5, which is two elements. The sum 5 + 4 − 2 = 7 gives the union, because the two shared elements were counted once each.",
     },
     {
       id: "r2",
@@ -95,16 +98,16 @@ export const MATHS_SETS_VENN = defineGapLesson({
         "The complement of A is everything outside A. Its probability is one minus the probability of A.",
       notation: "P(A′) = 1 − P(A)",
       caption:
-        "If 25 of 30 pupils play at least one of the two sports, the probability of neither is 5/30, which is also 1 − 25/30.",
+        "If 25 of 30 pupils play at least one of the two sports, then 5 play neither. The probability of neither is 5/30, and that is also 1 − 25/30, so both routes agree.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "The four regions are only A, only B, both and neither. Filling the overlap first makes the other regions follow by subtraction.",
+        "The four regions are only A, only B, both and neither. Fill the overlap first, and the other regions follow by subtraction.",
       notation: "football only = 18 − 5 = 13; tennis only = 12 − 5 = 7; both = 5; neither = 30 − 25 = 5",
       caption:
-        "The union is 13 + 5 + 7 = 25. Adding 18 and 12 without subtracting the 5 would count the overlap twice.",
+        "The union is 13 + 5 + 7 = 25. Adding 18 and 12 would count the five who play both twice and give 30. The five outside both circles are the pupils a count of the circles would miss.",
       figure: {
         spec: {
           kind: "venn",
@@ -127,19 +130,19 @@ export const MATHS_SETS_VENN = defineGapLesson({
         "A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7}. Find A ∪ B, A ∩ B and the number in neither if the universal set is {1, 2, 3, 4, 5, 6, 7, 8}.",
       steps: [
         {
-          move: "List the shared elements: A ∩ B = {4, 5}, so the intersection has two elements.",
+          move: "List the shared elements first. A ∩ B = {4, 5}, so the intersection holds two elements.",
           why:
-            "The intersection contains elements that appear in both sets. Listing it first makes the double count visible.",
+            "The intersection holds the elements in both sets. Listing it first makes the double count visible.",
         },
         {
-          move: "Combine the sets without repeating the shared elements: A ∪ B = {1, 2, 3, 4, 5, 6, 7}, seven elements.",
+          move: "Combine the sets and write each shared element once. A ∪ B = {1, 2, 3, 4, 5, 6, 7}, which is seven elements.",
           why:
-            "The union contains each element once, even if it belongs to both sets. Repeating 4 and 5 would overcount the union.",
+            "The union holds each element once, even when it belongs to both sets. Repeating 4 and 5 would overcount the union.",
         },
         {
-          move: "The universal set has 8, and the union has 7, so one element, 8, is in neither.",
+          move: "The universal set holds 8 elements and the union holds 7. So one element, 8, is in neither.",
           why:
-            "The neither region is the complement of the union. It is found by subtracting the union from the universal total.",
+            "The neither region is the complement of the union. Take the union off the universal total to find it.",
         },
       ],
       answer: "A ∪ B has 7 elements, A ∩ B has 2, and 1 element is in neither.",
@@ -150,19 +153,19 @@ export const MATHS_SETS_VENN = defineGapLesson({
         "In a class of 30, 18 play football, 12 play tennis and 5 play both. How many play at least one, and how many play neither?",
       steps: [
         {
-          move: "Put 5 in the both region, then subtract: football only = 18 − 5 = 13 and tennis only = 12 − 5 = 7.",
+          move: "Put 5 in the both region. Then football only is 18 − 5 = 13 and tennis only is 12 − 5 = 7.",
           why:
-            "The set totals include the overlap. Subtracting it once gives the regions that belong to only one set.",
+            "The set totals include the overlap. Taking it off once gives the regions that belong to only one set.",
         },
         {
           move: "Add the three inside regions: 13 + 5 + 7 = 25 play at least one.",
           why:
-            "The union is the sum of the disjoint regions. Adding 18 and 12 directly would count the five twice and give 30.",
+            "The union is the sum of regions that do not overlap. Adding 18 and 12 would count the five twice and give 30.",
         },
         {
-          move: "Subtract from the class total: 30 − 25 = 5 play neither.",
+          move: "Take the union off the class total: 30 − 25 = 5 play neither.",
           why:
-            "The neither region is outside both circles. It is not part of either set total.",
+            "The neither region sits outside both circles. No set total includes those pupils.",
         },
       ],
       answer: "25 play at least one sport and 5 play neither.",
@@ -173,9 +176,9 @@ export const MATHS_SETS_VENN = defineGapLesson({
       id: "m1",
       belief: "The number in A ∪ B is always n(A) + n(B).",
       whyItFails:
-        "That sum counts every element in the overlap twice. If five pupils play both sports, adding 18 and 12 counts those five twice, producing 30 instead of 25. The union needs the overlap subtracted once.",
+        "That sum counts every element of the overlap twice. Five pupils play both sports, so adding 18 and 12 counts those five twice and gives 30. The union is 25. The overlap has to come off once.",
       correction:
-        "Use n(A ∪ B) = n(A) + n(B) − n(A ∩ B). If the overlap is unknown, fill the Venn regions or solve for it using the total.",
+        "Use n(A ∪ B) = n(A) + n(B) − n(A ∩ B). If the overlap is unknown, fill the regions or solve from the total.",
       contrast: {
         wrong: "18 + 12 = 30 play at least one.",
         right: "18 + 12 − 5 = 25 play at least one.",
@@ -185,9 +188,9 @@ export const MATHS_SETS_VENN = defineGapLesson({
       id: "m2",
       belief: "“A or B” means only A or only B, never both.",
       whyItFails:
-        "In set notation, “or” is inclusive unless the question says “exclusive”. A ∪ B includes the intersection. A pupil who plays both still plays football or tennis, so excluding them undercounts the union.",
+        "In set notation, or is inclusive unless the question says otherwise. A ∪ B includes the intersection. A pupil who plays both still plays football or tennis. Leaving them out undercounts the union.",
       correction:
-        "Read “or” as “at least one” and “only” as the exclusive region. If the question means one but not both, it will usually say “only one” or “exactly one”.",
+        "Read or as at least one, and only as the exclusive region. A question that means one but not both will say only one or exactly one.",
       contrast: {
         wrong: "Football or tennis means 13 + 7 = 20.",
         right: "Football or tennis includes both, so 13 + 7 + 5 = 25.",
@@ -198,34 +201,34 @@ export const MATHS_SETS_VENN = defineGapLesson({
     {
       id: "p1",
       prompt: "If n(A) = 10, n(B) = 7 and n(A ∩ B) = 3, what is n(A ∪ B)?",
-      hint: "Add the set sizes and subtract the overlap once.",
+      hint: "Add the two set sizes and take the overlap off once.",
       answer: "10 + 7 − 3 = 14.",
       feedback: {
         correct: "You removed the double count.",
         incorrect:
-          "Adding 10 and 7 counts the three shared elements twice. Subtracting 3 gives 14.",
+          "Adding 10 and 7 counts the three shared elements twice. Take 3 off and you get 14.",
       },
     },
     {
       id: "p2",
       prompt:
         "In a survey, 20 like tea, 15 like coffee and 8 like both. How many like at least one?",
-      hint: "Use the addition rule with the overlap.",
+      hint: "Use the addition rule, with the overlap taken off once.",
       answer: "20 + 15 − 8 = 27.",
       feedback: {
-        correct: "You subtracted the overlap once from the sum.",
+        correct: "You took the overlap off the sum once.",
         incorrect:
-          "The overlap is counted in both totals, so 20 + 15 − 8 = 27 like at least one.",
+          "The overlap sits in both totals. So 20 + 15 − 8 = 27 like at least one.",
       },
     },
     {
       id: "p3",
       prompt:
         "A class of 25 has 12 cyclists and 9 swimmers, with 4 who do both. How many do neither?",
-      hint: "Find the union first, then subtract from 25.",
+      hint: "Find the union first. Then take it off 25.",
       answer: "Union = 12 + 9 − 4 = 17, so 25 − 17 = 8 do neither.",
       feedback: {
-        correct: "You found the union before using the class total.",
+        correct: "You found the union before you used the class total.",
         incorrect:
           "The union is 17. The neither group is 25 − 17 = 8, not 25 − 12 − 9.",
       },
@@ -377,30 +380,33 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
   },
   introduction: {
     hook:
-      "Two savings accounts both advertise 4%. One pays simple interest, the other compound. After one year they are identical. After ten years the compound account is ahead, and the gap keeps growing because it pays interest on interest. The headline rate is the same; the structure of the calculation is not.",
+      "Two accounts both advertise 4%. One pays simple interest and the other pays compound. After one year the balances match. After ten years the compound account is ahead. It pays interest on interest, so the gap keeps growing. The headline rate is the same. The calculation is not.",
     why:
-      "Financial mathematics is percentage change with a time dimension. The key decisions are whether the rate applies to the original amount or the current balance, whether the rate is annual or monthly, and whether fees are paid once or repeatedly. This lesson computes both interest types, applies the same multiplier logic to depreciation, and compares offers by total cost. The arithmetic is simple; the assumptions are where the money is.",
+      "Financial maths is percentage change with time added. Three choices decide the answer. Does the rate act on the original amount or the current balance? Is the rate yearly or monthly? Are fees paid once or every period? This lesson computes both interest types and applies the same multipliers to depreciation. Then it compares offers by total cost.",
   },
   explanation: [
     {
       heading: "Simple interest uses the original amount every time",
       paragraphs: [
-        "Simple interest pays a fixed percentage of the principal each period. For £500 at 4% for three years, each year pays £20, so the total interest is £60 and the balance is £560. The calculation is linear: principal × rate × number of years. The interest does not earn interest because it is not added to the base for the next calculation.",
-        "Simple interest is useful for short-term loans and as a comparison, but most savings and loans compound. The difference is small at first and grows with time. A three-year comparison may look almost identical; a thirty-year comparison does not. The reason is that the interest itself becomes part of the base, so the growth is proportional to the growing balance rather than to a fixed principal.",
+        "Simple interest pays a fixed percentage of the principal each period. Take £500 at 4% for three years. Each year pays £20, so the interest is £60 and the balance is £560. The calculation is linear: principal × rate × years. The interest never earns interest, because it is not added to the base.",
+        "Simple interest suits a short loan and a quick comparison. Most savings and loans compound, though. The gap is small at first and grows with time. A three-year gap looks tiny and a thirty-year gap does not. The interest becomes part of the base, so growth follows the growing balance.",
+        "Read the wording for the base. Interest on the amount invested names the original sum. Interest on the balance names the current amount. The two sentences give different totals, and only one of them compounds.",
       ],
     },
     {
       heading: "Compound interest applies the rate to the current balance",
       paragraphs: [
-        "Compound interest adds the interest to the balance before the next period, so the next percentage is taken from a larger amount. The multiplier is 1 + r, and after n periods the balance is P(1 + r)ⁿ. For £500 at 4% for three years, 500 × 1.04³ = £562.43. The extra £2.43 over simple interest is interest on the first two years' interest.",
-        "The compounding period must match the rate. A nominal annual rate compounded monthly uses r/12 for each month and 12n periods. That is not the same as applying the annual rate once. The difference is the effective annual rate, which is the number a saver should compare across accounts.",
+        "Compound interest adds the interest to the balance before the next period. So the next percentage comes from a larger amount. The multiplier is 1 + r, and after n periods the balance is P(1 + r)ⁿ. Take £500 at 4% for three years. Then 500 × 1.04³ = £562.43. The extra £2.43 over simple interest is interest on interest.",
+        "The period must match the rate. A yearly rate of 4% compounded monthly uses 4%/12 each month, over 12n periods for n years. That is not the same as one yearly application. The difference is the effective annual rate. That is the number to compare across accounts.",
+        "Round only at the end. Rounding each year's interest and carrying that figure forward drifts from the exact value. Keep the full figure while you work, then round the final amount.",
       ],
     },
     {
       heading: "Depreciation and loans are the same structure",
       paragraphs: [
-        "Depreciation is repeated percentage decrease, so the multiplier is below one. A car losing 15% per year retains 85%, and after three years its value is 12000 × 0.85³ ≈ £7,369.50. Subtracting 15% of the original each year would overstate the value, because the later losses are taken from a smaller base.",
-        "A loan repayment splits each payment between interest and principal. Early payments are mostly interest because the balance is large; later payments reduce the principal faster. Comparing offers by monthly payment alone can hide a longer term or a large final payment. The honest comparison is total amount repaid, including fees, over the same period. That total is the number that leaves the borrower's account, so it is the fairest single figure for a like-for-like choice.",
+        "Depreciation is repeated percentage decrease, so the multiplier is below one. A car losing 15% a year keeps 85%. After three years its value is 12000 × 0.85³ ≈ £7,369.50. Taking 15% of the original each year would overstate the value. The later losses come from a smaller base.",
+        "A loan payment splits between interest and principal. Early payments are mostly interest, because the balance is large. Later payments cut the principal faster. A monthly payment alone can hide a longer term or a large final payment. The honest comparison is the total repaid, fees included, over the same period. That total is what leaves the borrower's account.",
+        "Compare like with like. Use the same number of years on both offers. Add every fee. Then state the assumption about when the money is repaid. A total without those three facts is not a comparison.",
       ],
     },
   ],
@@ -409,28 +415,28 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Simple interest is linear in time because the same principal is used each period.",
+        "Simple interest is linear in time, because the same principal is used each period.",
       notation: "I = P × r × t; A = P + I",
       caption:
-        "For P = 500, r = 0.04 and t = 3, the interest is £60 and the amount is £560.",
+        "For P = 500, r = 0.04 and t = 3, each year pays £20. The interest is £60 and the amount is £560. The base stays at £500 in every year, so the interest never grows.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Compound interest multiplies the current balance by the same factor each period. The exponent counts periods.",
+        "Compound interest multiplies the current balance by the same factor each period. The exponent counts the periods.",
       notation: "A = P(1 + r)ⁿ",
       caption:
-        "For the same £500 at 4% for three years, 500 × 1.04³ = £562.43. The extra comes from interest on earlier interest.",
+        "For the same £500 at 4% over three years, 500 × 1.04³ = £562.43. The extra £2.43 comes from interest on interest. Each year's percentage acts on a larger balance, so the gap grows with time.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Depreciation uses a multiplier below one. The value falls quickly at first and then more slowly in absolute terms, but never reaches zero in the model.",
+        "Depreciation uses a multiplier below one. The value falls fast at first, then more slowly in pounds. The model never reaches zero.",
       notation: "V = 12000 × 0.85ᵗ; after 3 years V ≈ 7369.50",
       caption:
-        "The car loses 15% of its current value each year, not 15% of the original £12,000. The difference grows with time.",
+        "The car loses 15% of its current value each year, not 15% of the original £12,000. So the first year takes £1,800 and the second only £1,530. The curve flattens as the value falls.",
       figure: {
         spec: {
           kind: "scatter",
@@ -460,14 +466,14 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       prompt: "Find the simple interest on £500 at 4% per year for three years.",
       steps: [
         {
-          move: "Convert the rate to a decimal: 4% = 0.04.",
+          move: "Change the rate to a decimal: 4% = 0.04.",
           why:
-            "A percentage is a fraction of 100. Using 4 instead of 0.04 would multiply the interest by 100.",
+            "A percentage is a part of 100. Using 4 in place of 0.04 would multiply the interest by 100.",
         },
         {
           move: "Multiply principal × rate × time: 500 × 0.04 × 3 = 60.",
           why:
-            "Simple interest takes the same percentage of the original principal each year, so the annual interest is constant.",
+            "Simple interest takes the same percentage of the original sum each year. So the yearly interest stays at £20.",
         },
         {
           move: "Add the interest to the principal: 500 + 60 = 560.",
@@ -482,9 +488,9 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       prompt: "Find the compound amount on £500 at 4% per year for three years.",
       steps: [
         {
-          move: "Write the annual multiplier: 1 + 0.04 = 1.04.",
+          move: "Write the yearly multiplier: 1 + 0.04 = 1.04.",
           why:
-            "Each year's balance is 104% of the previous balance. The multiplier applies to the current amount, not the original.",
+            "Each year's balance is 104% of the year before. The multiplier acts on the current amount.",
         },
         {
           move: "Raise the multiplier to the third power: 1.04³ ≈ 1.124864.",
@@ -494,7 +500,7 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
         {
           move: "Multiply by the principal: 500 × 1.124864 = 562.432, which is £562.43.",
           why:
-            "The result is £2.43 more than simple interest because the interest earns interest in later years.",
+            "This is £2.43 above simple interest. The extra comes from interest that earns interest in later years.",
         },
       ],
       answer: "£562.43 after three years.",
@@ -505,9 +511,9 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       id: "m1",
       belief: "Compound interest is just simple interest plus 4% of the interest.",
       whyItFails:
-        "That description misses the recursion: each year's interest is added to the balance, and the next year's percentage applies to the new balance. The extra is not a fixed 4% of the first year's interest; it grows because the base grows.",
+        "That misses the repeat. Each year's interest is added to the balance. The next percentage acts on the new balance. The extra is not a fixed 4% of the first year's interest. It grows, because the base grows.",
       correction:
-        "Use the multiplier 1.04 for each year and raise it to the number of years. Compare the result with simple interest to see the compounding effect.",
+        "Use the multiplier 1.04 for each year and raise it to the number of years. Compare the result with simple interest to see the effect.",
       contrast: {
         wrong: "Add 4% of £20 each year to the simple interest.",
         right: "Multiply the whole balance by 1.04 each year.",
@@ -517,9 +523,9 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       id: "m2",
       belief: "A 15% annual depreciation means subtracting 15% of the original price every year.",
       whyItFails:
-        "Depreciation applies to the current value, which is smaller each year. Subtracting 15% of the original £12,000 every year removes £1,800 each time and reaches zero after fewer than seven years, while the percentage model never reaches zero in finite time.",
+        "Depreciation acts on the current value, which falls each year. Taking 15% of the original £12,000 removes £1,800 every year. That reaches zero in under seven years. The percentage model never reaches zero in finite time.",
       correction:
-        "Use the multiplier 0.85 each year. The absolute loss shrinks as the value shrinks, which is why the curve flattens.",
+        "Use the multiplier 0.85 each year. The loss in pounds shrinks as the value shrinks, so the curve flattens.",
       contrast: {
         wrong: "£12,000 − 3 × £1,800 = £6,600",
         right: "£12,000 × 0.85³ ≈ £7,369.50",
@@ -530,23 +536,23 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
     {
       id: "p1",
       prompt: "Find the simple interest on £800 at 3% for four years.",
-      hint: "Use P × r × t with the rate as a decimal.",
+      hint: "Use P × r × t, with the rate as a decimal.",
       answer: "800 × 0.03 × 4 = £96.",
       feedback: {
         correct: "You kept the principal fixed and multiplied by the number of years.",
         incorrect:
-          "The annual interest is 0.03 × 800 = £24; over four years that is £96, not £24.",
+          "The yearly interest is 0.03 × 800 = £24. Over four years that is £96, not £24.",
       },
     },
     {
       id: "p2",
       prompt: "Find the compound amount on £800 at 3% for four years.",
-      hint: "Raise the compound multiplier 1.03 to the fourth power and multiply by 800.",
+      hint: "Raise 1.03 to the fourth power, then multiply by 800.",
       answer: "800 × 1.03⁴ ≈ £900.41.",
       feedback: {
         correct: "You raised the multiplier to the number of years.",
         incorrect:
-          "The multiplier is 1.03 and the exponent is 4, giving about £900.41. Adding four separate 3% amounts to the original would be simple interest.",
+          "The multiplier is 1.03 and the exponent is 4. That gives about £900.41. Four separate 3% amounts on the original would be simple interest.",
       },
     },
     {
@@ -557,7 +563,7 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       feedback: {
         correct: "You applied the percentage to the current value each year.",
         incorrect:
-          "The multiplier is 0.85 for each year. Three years gives about £7,369.50, which is higher than subtracting three fixed £1,800 losses.",
+          "The multiplier is 0.85 for each year. Three years gives about £7,369.50, above three fixed £1,800 losses.",
       },
     },
   ],
@@ -719,30 +725,32 @@ export const MATHS_BOUNDS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A table is measured as 120 cm to the nearest centimetre. Its true length is not exactly 120; it could be 119.6 or 120.3. If the width is also rounded, the area calculated from the two rounded values has a range. Reporting “area = 7,200 cm²” as if it were exact hides that range, and in engineering the range can decide whether a part fits.",
+      "A table is measured as 120 cm to the nearest centimetre. Its true length is not exactly 120. It could be 119.6 cm or 120.3 cm. The width is rounded too, so the area from the two values has a range. Reporting the area as one exact number hides that range. In engineering the range decides whether a part fits.",
     why:
-      "Bounds are the arithmetic of uncertainty. Every rounded measurement stands for an interval, and calculations combine those intervals. The combination rules are not arbitrary: a maximum product uses both upper bounds because both factors can be at their largest, while a minimum difference uses the lower bound of the first and the upper bound of the second. This lesson derives the rules from the interval rather than listing them as formulas to memorise.",
+      "Bounds are the arithmetic of uncertainty. A rounded measurement stands for an interval, and a calculation combines intervals. The rules are not arbitrary. A maximum product uses both upper bounds, because both factors can be largest. A minimum difference uses the lower first value and the upper second. This lesson builds the rules from the interval.",
   },
   explanation: [
     {
       heading: "A rounded value represents an interval",
       paragraphs: [
-        "Rounding to the nearest whole number means the true value is within 0.5 of the reported value. A report of 12 therefore represents 11.5 ≤ x < 12.5. The lower bound is included and the upper bound is not, because a value exactly 12.5 would round up to 13. The half-unit width comes from the rounding precision, not from the number of digits in the report.",
-        "For one decimal place, the half-unit is 0.05: 3.6 represents 3.55 ≤ x < 3.65. For two decimal places, it is 0.005. The pattern is half of the place value of the last reported digit. Writing the interval first makes the later calculation a question about ranges, not a hunt for a formula.",
+        "Rounding to the nearest whole number puts the true value within 0.5 of the report. So 12 stands for 11.5 ≤ x < 12.5. The lower bound is included and the upper bound is not. A value of exactly 12.5 would round up to 13. The half-width comes from the rounding place, not from the digits in the report.",
+        "One decimal place gives a half-step of 0.05, so 3.6 stands for 3.55 ≤ x < 3.65. Two decimal places give 0.005. The pattern is half of the place value of the last digit you wrote. Writing the interval first turns the next step into a question about ranges.",
+        "The inequality signs matter. The lower end is included. A value just above it rounds up to the report. The upper end is excluded, because that value rounds to the next report. Writing ≤ at both ends gives 12.5 to two different reports.",
       ],
     },
     {
       heading: "Combine bounds according to the operation",
       paragraphs: [
-        "For a sum, the maximum uses both upper bounds and the minimum uses both lower bounds. For a difference, the maximum uses the upper bound of the first minus the lower bound of the second; the minimum reverses that. Subtraction is where learners often add the wrong pair, because the operation's direction matters.",
-        "For a product, the maximum uses upper × upper and the minimum uses lower × lower when both quantities are positive. For a quotient, the maximum uses the upper bound of the numerator divided by the lower bound of the denominator, and the minimum uses the lower numerator over the upper denominator. These rules follow from choosing the values that make the result as large or small as possible within the intervals.",
+        "For a sum, the maximum uses both upper bounds. The minimum uses both lower bounds. For a difference, take the upper first and the lower second for the maximum. The minimum reverses that pair. Subtraction is where the wrong pair is easy, because its direction matters.",
+        "For a product of positive amounts, the maximum uses upper × upper. The minimum uses lower × lower. For a quotient, the maximum divides the upper numerator by the lower denominator. The minimum divides the lower numerator by the upper denominator. Each rule picks the values that make the result as large or small as possible.",
+        "Test one case by hand. A 5 cm by 4 cm rectangle has sides rounded to the nearest centimetre. Its minimum area is 4.5 × 3.5 = 15.75. The maximum is 5.5 × 4.5 = 24.75. The reported 20 cm² sits between them, and neither end is 20.",
       ],
     },
     {
       heading: "Report the interval, not a false precision",
       paragraphs: [
-        "A calculated value cannot be more precise than the measurements that produced it. If the sides are known only to the nearest centimetre, an area reported to five decimal places suggests an accuracy the data does not support. The honest report is the central estimate with its bounds, or a suitably rounded value with the interval stated separately.",
-        "Bounds also reveal when a claim is unsafe. If a component's minimum length is below a required threshold, the measurement does not prove it fits, even if the central estimate is above the threshold. The decision should use the bound that matters, not the rounded number that looks convenient. That is the practical reason tolerance is part of the drawing, not an afterthought.",
+        "A result cannot be sharper than the measurements behind it. The sides are known only to the nearest centimetre. An area to five decimal places claims accuracy the data lacks. The honest report gives the central value with its bounds. A rounded value with the interval stated separately also works.",
+        "Bounds show when a claim is unsafe. A component's minimum length may sit below the threshold. Then the measurement does not prove a fit. That holds even when the central value sits above the threshold. Use the bound that matters, not the rounded number that looks neat. That is why tolerance appears on a drawing.",
       ],
     },
   ],
@@ -751,28 +759,28 @@ export const MATHS_BOUNDS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The error interval is centred on the reported value and extends half a unit of the last place in each direction.",
+        "The error interval is centred on the reported value. It reaches half a unit of the last place in each direction.",
       notation: "12 rounded to nearest whole: 11.5 ≤ x < 12.5",
       caption:
-        "The lower bound is 11.5 and the upper bound is 12.5. The upper bound is excluded because 12.5 would round to 13.",
+        "The lower bound is 11.5 and the upper bound is 12.5. The upper bound is excluded, because 12.5 would round to 13. The interval has a width of one centimetre.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "For a difference, the maximum reverses the combination: the larger first value minus the smaller second value.",
+        "For a difference, the maximum turns the pair around. It takes the larger first value minus the smaller second.",
       notation: "max(a − b) = a_upper − b_lower; min(a − b) = a_lower − b_upper",
       caption:
-        "If a is between 7 and 8 and b is between 2 and 3, the difference ranges from 4 to 6, not from 5 to 5.",
+        "If a lies between 7 and 8 and b between 2 and 3, the difference ranges from 4 to 6. It does not stay at 5. The maximum uses the upper a and the lower b.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "For a product of positive quantities, the maximum uses both upper bounds and the minimum uses both lower bounds.",
+        "For a product of positive amounts, the maximum uses both upper bounds. The minimum uses both lower bounds.",
       notation: "max(ab) = a_upper × b_upper; min(ab) = a_lower × b_lower",
       caption:
-        "A 5 cm by 4 cm rectangle measured to the nearest centimetre has area between 4.5 × 3.5 = 15.75 and 5.5 × 4.5 = 24.75 cm².",
+        "A 5 cm by 4 cm rectangle is measured to the nearest centimetre. Its area lies between 4.5 × 3.5 = 15.75 and 5.5 × 4.5 = 24.75 cm². The reported 20 cm² is not one of the ends.",
     },
   ],
   workedExamples: [
@@ -782,19 +790,19 @@ export const MATHS_BOUNDS = defineGapLesson({
         "A length is 12 cm to the nearest centimetre. Write its error interval and state the lower and upper bounds.",
       steps: [
         {
-          move: "The rounding precision is one whole centimetre, so half a unit is 0.5 cm.",
+          move: "The rounding place is one whole centimetre, so the half-step is 0.5 cm.",
           why:
-            "The nearest whole number changes at the half-unit point. That half-unit is the maximum distance between the true value and the report.",
+            "The nearest whole number changes at the half-step. That half-step is the largest gap between the true value and the report.",
         },
         {
-          move: "Subtract and add 0.5: the lower bound is 11.5 and the upper bound is 12.5.",
+          move: "Take 0.5 away and add 0.5: the lower bound is 11.5 and the upper bound is 12.5.",
           why:
-            "The interval is centred on 12. A value below 11.5 would round to 11; a value of 12.5 or more would round to 13.",
+            "The interval is centred on 12. A value below 11.5 rounds to 11, and a value of 12.5 or more rounds to 13.",
         },
         {
           move: "Write 11.5 ≤ x < 12.5, with the upper bound excluded.",
           why:
-            "The strict inequality matters at the boundary because 12.5 rounds up. The interval has width 1 cm.",
+            "The strict sign matters at the edge, because 12.5 rounds up. The interval has a width of 1 cm.",
         },
       ],
       answer: "11.5 ≤ x < 12.5; lower bound 11.5 cm, upper bound 12.5 cm.",
@@ -805,17 +813,17 @@ export const MATHS_BOUNDS = defineGapLesson({
         "A square has side 5.0 cm to one decimal place. Find the lower and upper bounds of its perimeter.",
       steps: [
         {
-          move: "The half-unit for one decimal place is 0.05, so the side is between 4.95 and 5.05 cm.",
+          move: "The half-step for one decimal place is 0.05, so the side lies between 4.95 and 5.05 cm.",
           why:
-            "The last reported digit is the tenths place; half of 0.1 is 0.05. The true side lies in that interval.",
+            "The last digit is tenths, and half of 0.1 is 0.05. The true side lies in that interval.",
         },
         {
-          move: "The minimum perimeter uses the lower side four times: 4 × 4.95 = 19.8 cm.",
+          move: "The smallest perimeter uses the lower side four times: 4 × 4.95 = 19.8 cm.",
           why:
-            "All four sides are the same measured length, so the smallest possible perimeter uses the smallest possible side.",
+            "All four sides share the measured length. The smallest perimeter uses the smallest possible side.",
         },
         {
-          move: "The maximum uses 4 × 5.05 = 20.2 cm, so the perimeter is between 19.8 and 20.2 cm.",
+          move: "The largest uses 4 × 5.05 = 20.2 cm, so the perimeter is between 19.8 and 20.2 cm.",
           why:
             "The upper bound is the largest possible perimeter. Reporting 20 cm alone would hide the range.",
         },
@@ -828,9 +836,9 @@ export const MATHS_BOUNDS = defineGapLesson({
       id: "m1",
       belief: "The upper bound of 12 rounded to the nearest whole number is 12.4.",
       whyItFails:
-        "The rounding boundary is halfway to the next whole number, which is 12.5. A value of 12.4 still rounds to 12; a value of 12.5 rounds to 13. Using 12.4 excludes valid measurements between 12.4 and 12.5.",
+        "The boundary is halfway to the next whole number, which is 12.5. A value of 12.4 still rounds to 12. A value of 12.5 rounds to 13. Using 12.4 drops valid measurements between 12.4 and 12.5.",
       correction:
-        "Take half of the place value of the last reported digit and add it to the reported value. For whole numbers the half-unit is 0.5.",
+        "Halve the place value of the last reported digit and add it to the report. For whole numbers the half-step is 0.5.",
       contrast: {
         wrong: "11.6 ≤ x ≤ 12.4",
         right: "11.5 ≤ x < 12.5",
@@ -840,9 +848,9 @@ export const MATHS_BOUNDS = defineGapLesson({
       id: "m2",
       belief: "To find the maximum of a difference, subtract the upper bound from the upper bound.",
       whyItFails:
-        "Upper minus upper can be smaller than other combinations. To make a difference as large as possible, the first quantity must be as large as possible and the second as small as possible. The combination is upper minus lower, not upper minus upper.",
+        "Upper minus upper can be smaller than other pairs. To make a difference large, the first amount must be large and the second small. The pair is upper minus lower, not upper minus upper.",
       correction:
-        "Think about the direction of the operation: addition pushes both bounds the same way; subtraction reverses the second. For a difference, use upper − lower for the maximum.",
+        "Watch the direction of the operation. Addition pushes both bounds the same way, and subtraction turns the second around. For a difference, use upper − lower for the maximum.",
       contrast: {
         wrong: "max(a − b) = a_upper − b_upper",
         right: "max(a − b) = a_upper − b_lower",
@@ -858,31 +866,31 @@ export const MATHS_BOUNDS = defineGapLesson({
       feedback: {
         correct: "You used half the place value of the last digit.",
         incorrect:
-          "The last digit is tenths, so the half-unit is 0.05. The interval is 3.55 to 3.65, with the upper bound excluded.",
+          "The last digit is tenths, so the half-step is 0.05. The interval is 3.55 to 3.65, with the upper end excluded.",
       },
     },
     {
       id: "p2",
       prompt:
         "A length is 8 cm to the nearest centimetre. What are its lower and upper bounds?",
-      hint: "Subtract and add half a centimetre.",
+      hint: "Take away and add half a centimetre.",
       answer: "7.5 cm and 8.5 cm.",
       feedback: {
         correct: "You centred the interval on the reported value.",
         incorrect:
-          "The half-unit is 0.5 cm, so the bounds are 7.5 and 8.5, not 7 and 9.",
+          "The half-step is 0.5 cm, so the bounds are 7.5 and 8.5, not 7 and 9.",
       },
     },
     {
       id: "p3",
       prompt:
         "A rectangle is 5 cm by 4 cm, each measured to the nearest centimetre. Find the minimum possible area.",
-      hint: "The minimum area uses both lower bounds.",
+      hint: "The smallest area uses both lower bounds.",
       answer: "4.5 × 3.5 = 15.75 cm².",
       feedback: {
         correct: "You multiplied the two lower bounds for the minimum.",
         incorrect:
-          "The lower bounds are 4.5 and 3.5, so the minimum area is 15.75 cm², not 20 cm².",
+          "The lower bounds are 4.5 and 3.5, so the smallest area is 15.75 cm², not 20 cm².",
       },
     },
   ],

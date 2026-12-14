@@ -51,6 +51,10 @@
     "addition",
     "subtraction",
     "rounding",
+    "logic-maths",
+    "sets-venn",
+    "financial-maths",
+    "bounds",
     "surds",
     "completing-square",
     "fractions",
@@ -69,12 +73,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 51,
-    "items": 511,
+    "concepts": 56,
+    "items": 554,
     "promptDerived": 4,
-    "withMisconceptions": 43,
-    "foundationTier": 43,
-    "higherTier": 51
+    "withMisconceptions": 47,
+    "foundationTier": 47,
+    "higherTier": 56
   },
   "concepts": [
     {
@@ -6888,6 +6892,224 @@
       ]
     },
     {
+      "id": "sets-venn",
+      "title": "Sets & Venn diagrams",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "A set is a collection; Venn diagrams picture overlap. Union (∪) is 'in either', intersection (∩) is 'in both', complement is 'outside'. Two sets: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) — the subtraction stops the overlap being counted twice. Venn diagrams make counting problems, survey data and probability additions visual.",
+      "prereqs": [
+        "probability-basics"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.8945343743241392,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "sum-one",
+          "name": "Probabilities don't sum to 1",
+          "pattern": "Lists outcomes whose probabilities add to more or less than 1, or double-counts overlaps."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:sets-venn:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a class of 18: 9 like maths, 11 like physics, 3 like both. How like NEITHER?",
+          "choices": [
+            "2",
+            "14",
+            "4",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "Union = 9 + 11 − 3 (don't double-count) = 17. Neither = 18 − 17 = 1.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a class of 22: 12 like maths, 11 like physics, 6 like both. How like NEITHER?",
+          "choices": [
+            "4",
+            "5",
+            "11",
+            "6"
+          ],
+          "answer": 1,
+          "explanation": "Union = 12 + 11 − 6 (don't double-count) = 17. Neither = 22 − 17 = 5.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a class of 19: 11 like maths, 14 like physics, 7 like both. How like NEITHER?",
+          "choices": [
+            "1",
+            "8",
+            "11",
+            "2"
+          ],
+          "answer": 0,
+          "explanation": "Union = 11 + 14 − 7 (don't double-count) = 18. Neither = 19 − 18 = 1.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a class of 15: 9 like maths, 8 like physics, 4 like both. How like NEITHER?",
+          "choices": [
+            "9",
+            "6",
+            "3",
+            "2"
+          ],
+          "answer": 3,
+          "explanation": "Union = 9 + 8 − 4 (don't double-count) = 13. Neither = 15 − 13 = 2.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a class of 15: 12 like maths, 10 like physics, 8 like both. How like NEITHER?",
+          "choices": [
+            "9",
+            "2",
+            "6",
+            "1"
+          ],
+          "answer": 3,
+          "explanation": "Union = 12 + 10 − 8 (don't double-count) = 14. Neither = 15 − 14 = 1.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "In a class of 25: 13 like maths, 12 like physics, 5 like both. How like NEITHER?",
+          "choices": [
+            "6",
+            "5",
+            "10",
+            "15"
+          ],
+          "answer": 1,
+          "explanation": "Union = 13 + 12 − 5 (don't double-count) = 20. Neither = 25 − 20 = 5.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In a survey of 27 people, 14 like tea, 13 like coffee and 6 like both. How many like EXACTLY ONE of the two drinks?",
+          "choices": [
+            "15",
+            "6",
+            "27",
+            "21"
+          ],
+          "answer": 0,
+          "explanation": "Subtract the overlap before splitting: the people who like at least one drink number 14 + 13 − 6 = 21. Of those, 6 like both, so exactly one drink is liked by 21 − 6 = 15. Stopping at 21 answers \"at least one\", and 27 counts the 6 people who like both a second time — which is why the two totals cannot simply be added.",
+          "difficulty": 0.6470306555042044,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In a survey of 29 people, 16 like tea, 12 like coffee and 8 like both. How many like EXACTLY ONE of the two drinks?",
+          "choices": [
+            "20",
+            "28",
+            "12",
+            "9"
+          ],
+          "answer": 2,
+          "explanation": "Subtract the overlap before splitting: the people who like at least one drink number 16 + 12 − 8 = 20. Of those, 8 like both, so exactly one drink is liked by 20 − 8 = 12. Stopping at 20 answers \"at least one\", and 28 counts the 8 people who like both a second time — which is why the two totals cannot simply be added.",
+          "difficulty": 0.6601509044645354,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In a survey of 41 people, 26 like tea, 24 like coffee and 12 like both. How many like EXACTLY ONE of the two drinks?",
+          "choices": [
+            "26",
+            "38",
+            "50",
+            "3"
+          ],
+          "answer": 0,
+          "explanation": "Subtract the overlap before splitting: the people who like at least one drink number 26 + 24 − 12 = 38. Of those, 12 like both, so exactly one drink is liked by 38 − 12 = 26. Stopping at 38 answers \"at least one\", and 50 counts the 12 people who like both a second time — which is why the two totals cannot simply be added.",
+          "difficulty": 0.651918431329541,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In a survey of 33 people, 19 like tea, 14 like coffee and 5 like both. How many like EXACTLY ONE of the two drinks?",
+          "choices": [
+            "5",
+            "28",
+            "23",
+            "33"
+          ],
+          "answer": 2,
+          "explanation": "Subtract the overlap before splitting: the people who like at least one drink number 19 + 14 − 5 = 28. Of those, 5 like both, so exactly one drink is liked by 28 − 5 = 23. Stopping at 28 answers \"at least one\", and 33 counts the 5 people who like both a second time — which is why the two totals cannot simply be added.",
+          "difficulty": 0.6522334877727554,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In a survey of 42 people, 21 like tea, 24 like coffee and 10 like both. How many like EXACTLY ONE of the two drinks?",
+          "choices": [
+            "25",
+            "45",
+            "35",
+            "7"
+          ],
+          "answer": 0,
+          "explanation": "Subtract the overlap before splitting: the people who like at least one drink number 21 + 24 − 10 = 35. Of those, 10 like both, so exactly one drink is liked by 35 − 10 = 25. Stopping at 35 answers \"at least one\", and 45 counts the 10 people who like both a second time — which is why the two totals cannot simply be added.",
+          "difficulty": 0.6528051348775625,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:sets-venn:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "In a survey of 37 people, 21 like tea, 11 like coffee and 6 like both. How many like EXACTLY ONE of the two drinks?",
+          "choices": [
+            "32",
+            "11",
+            "26",
+            "20"
+          ],
+          "answer": 3,
+          "explanation": "Subtract the overlap before splitting: the people who like at least one drink number 21 + 11 − 6 = 26. Of those, 6 like both, so exactly one drink is liked by 26 − 6 = 20. Stopping at 26 answers \"at least one\", and 32 counts the 6 people who like both a second time — which is why the two totals cannot simply be added.",
+          "difficulty": 0.6750676216138527,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "simultaneous",
       "title": "Simultaneous equations",
       "subject": "maths",
@@ -8278,6 +8500,127 @@
       ]
     },
     {
+      "id": "bounds",
+      "title": "Error bounds & limits of accuracy",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "A measurement of 3.6 to 1 d.p. really lies in [3.55, 3.65). Calculations on rounded values inherit error: the maximum of a product uses both upper bounds, the minimum both lower. Extreme questions ask for the bounds of a difference or quotient — mixing upper and lower bounds. Engineers live by this: tolerances compound.",
+      "prereqs": [
+        "rounding"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9210940365865826,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "round-half",
+          "name": "Rounds halves down / rounds too early",
+          "pattern": "Rounds 0.5 boundaries the wrong way, or rounds mid-calculation and accumulates error."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:bounds:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A rectangle measures 8.5 cm by 3.2 cm, each measured to the nearest 0.1 cm. What is the largest possible value of its area, in cm²? Give your answer to 2 decimal places.",
+          "choices": [
+            "27.20 cm²",
+            "28.38 cm²",
+            "27.79 cm²",
+            "23.60 cm²"
+          ],
+          "answer": 2,
+          "explanation": "To the nearest 0.1 cm, the true length is at most 8.55 cm and the true width at most 3.25 cm. The largest area uses BOTH upper bounds: 8.55 × 3.25 = 27.79 cm². Using the measurements as written (27.20) ignores the rounding altogether, and adding the whole 0.1 step assumes twice the real uncertainty.",
+          "difficulty": 0.7823233512137086,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bounds:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A length is measured as 2.6 cm, rounded to 1 decimal place. What is the UPPER bound, in cm?",
+          "choices": [
+            "2.55",
+            "2.65",
+            "2.6",
+            "2.7"
+          ],
+          "answer": 1,
+          "explanation": "Rounding a measurement to one decimal place means the true value could be up to half of that last place either side of what was written down, because anything inside that band rounds to the same figure. Half of 0.1 is 0.05, so the upper bound is 2.6 + 0.05 = 2.65 cm. 2.55 is the LOWER bound rather than the upper one, and 2.7 uses a whole place value instead of half of one.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:bounds:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A rectangle measures 3.8 cm by 7 cm, each measured to the nearest 0.1 cm. What is the largest possible value of its area, in cm²? Give your answer to 2 decimal places.",
+          "choices": [
+            "21.80 cm²",
+            "26.60 cm²",
+            "27.69 cm²",
+            "27.14 cm²"
+          ],
+          "answer": 3,
+          "explanation": "To the nearest 0.1 cm, the true length is at most 3.85 cm and the true width at most 7.05 cm. The largest area uses BOTH upper bounds: 3.85 × 7.05 = 27.14 cm². Using the measurements as written (26.60) ignores the rounding altogether, and adding the whole 0.1 step assumes twice the real uncertainty.",
+          "difficulty": 0.7849862565239891,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bounds:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A rectangle measures 2.9 cm by 4.6 cm, each measured to the nearest 0.1 cm. What is the largest possible value of its area, in cm²? Give your answer to 2 decimal places.",
+          "choices": [
+            "13.72 cm²",
+            "14.10 cm²",
+            "15.20 cm²",
+            "13.34 cm²"
+          ],
+          "answer": 0,
+          "explanation": "To the nearest 0.1 cm, the true length is at most 2.95 cm and the true width at most 4.65 cm. The largest area uses BOTH upper bounds: 2.95 × 4.65 = 13.72 cm². Using the measurements as written (13.34) ignores the rounding altogether, and adding the whole 0.1 step assumes twice the real uncertainty.",
+          "difficulty": 0.7906216872436926,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:bounds:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A length is measured as 2.9 cm, rounded to 1 decimal place. What is the UPPER bound, in cm?",
+          "choices": [
+            "2.95",
+            "2.85",
+            "3",
+            "2.9"
+          ],
+          "answer": 0,
+          "explanation": "Rounding a measurement to one decimal place means the true value could be up to half of that last place either side of what was written down, because anything inside that band rounds to the same figure. Half of 0.1 is 0.05, so the upper bound is 2.9 + 0.05 = 2.95 cm. 2.85 is the LOWER bound rather than the upper one, and 3 uses a whole place value instead of half of one.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:bounds:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A length is measured as 4.8 cm, rounded to 1 decimal place. What is the UPPER bound, in cm?",
+          "choices": [
+            "4.8",
+            "4.85",
+            "4.9",
+            "4.75"
+          ],
+          "answer": 1,
+          "explanation": "Rounding a measurement to one decimal place means the true value could be up to half of that last place either side of what was written down, because anything inside that band rounds to the same figure. Half of 0.1 is 0.05, so the upper bound is 4.8 + 0.05 = 4.85 cm. 4.75 is the LOWER bound rather than the upper one, and 4.9 uses a whole place value instead of half of one.",
+          "difficulty": 0.55,
+          "numeric": true
+        }
+      ]
+    },
+    {
       "id": "circle-theorems",
       "title": "Circle theorems",
       "subject": "maths",
@@ -8520,6 +8863,209 @@
       ]
     },
     {
+      "id": "financial-maths",
+      "title": "Financial mathematics",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "Simple interest adds the same amount each period; compound interest adds interest on interest: A = P(1 + r/100)ⁿ. Over 30 years at 7%, money roughly ×8. Depreciation runs the same formula downward. Amortisation splits loan payments between interest and principal. Understanding this topic is worth real money across your whole life.",
+      "prereqs": [
+        "percentages",
+        "growth-decay"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9335907010454685,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "simple-cp",
+          "name": "Simple vs compound confusion",
+          "pattern": "Uses simple interest formula for compound growth, or forgets to convert the rate/period."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:financial-maths:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£3600 earns simple interest at 5% per year for 4 years. How much INTEREST is earned, in pounds?",
+          "choices": [
+            "4320",
+            "2880",
+            "180",
+            "720"
+          ],
+          "answer": 3,
+          "explanation": "Simple interest is a fixed percentage of the ORIGINAL amount, charged once for each year, so it is one multiplication: 3600 × 5 × 4 ÷ 100 = £720. The question asks for the interest alone, so £4320 — the interest added back to the money already there — answers a different question. 180 is one year's interest when 4 years were asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:financial-maths:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£1200 earns simple interest at 4% per year for 4 years. How much INTEREST is earned, in pounds?",
+          "choices": [
+            "1392",
+            "48",
+            "768",
+            "192"
+          ],
+          "answer": 3,
+          "explanation": "Simple interest is a fixed percentage of the ORIGINAL amount, charged once for each year, so it is one multiplication: 1200 × 4 × 4 ÷ 100 = £192. The question asks for the interest alone, so £1392 — the interest added back to the money already there — answers a different question. 48 is one year's interest when 4 years were asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:financial-maths:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£3600 earns simple interest at 3% per year for 3 years. How much INTEREST is earned, in pounds?",
+          "choices": [
+            "108",
+            "324",
+            "3924",
+            "972"
+          ],
+          "answer": 1,
+          "explanation": "Simple interest is a fixed percentage of the ORIGINAL amount, charged once for each year, so it is one multiplication: 3600 × 3 × 3 ÷ 100 = £324. The question asks for the interest alone, so £3924 — the interest added back to the money already there — answers a different question. 108 is one year's interest when 3 years were asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:financial-maths:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£2400 earns simple interest at 4% per year for 3 years. How much INTEREST is earned, in pounds?",
+          "choices": [
+            "288",
+            "864",
+            "96",
+            "2688"
+          ],
+          "answer": 0,
+          "explanation": "Simple interest is a fixed percentage of the ORIGINAL amount, charged once for each year, so it is one multiplication: 2400 × 4 × 3 ÷ 100 = £288. The question asks for the interest alone, so £2688 — the interest added back to the money already there — answers a different question. 96 is one year's interest when 3 years were asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:financial-maths:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "£2400 earns simple interest at 4% per year for 2 years. How much INTEREST is earned, in pounds?",
+          "choices": [
+            "2592",
+            "192",
+            "96",
+            "384"
+          ],
+          "answer": 1,
+          "explanation": "Simple interest is a fixed percentage of the ORIGINAL amount, charged once for each year, so it is one multiplication: 2400 × 4 × 2 ÷ 100 = £192. The question asks for the interest alone, so £2592 — the interest added back to the money already there — answers a different question. 96 is one year's interest when 2 years were asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:financial-maths:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£400.00 is invested at 5% compound interest per year for 2 years. A management fee then takes 3% of the balance at the end of each of the next 2 years. What is the balance then?",
+          "choices": [
+            "£427.77",
+            "£432.97",
+            "£414.94",
+            "£441.00"
+          ],
+          "answer": 2,
+          "explanation": "Apply each change as a multiplier, in order: growth is ×1.05 each year for 2 years, then ×0.97 twice for the two fee years. £441.00 is the balance BEFORE the fees, and £432.97 comes from subtracting 3% from 5% — percentages of different amounts are not additive, so they cannot be combined into one rate.",
+          "difficulty": 0.7812129099480808,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:financial-maths:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£400.00 is invested at 3% compound interest per year for 4 years. A management fee then takes 2% of the balance at the end of each of the next 2 years. What is the balance then?",
+          "choices": [
+            "£432.38",
+            "£424.61",
+            "£441.20",
+            "£450.20"
+          ],
+          "answer": 0,
+          "explanation": "Apply each change as a multiplier, in order: growth is ×1.03 each year for 4 years, then ×0.98 twice for the two fee years. £450.20 is the balance BEFORE the fees, and £424.61 comes from subtracting 2% from 3% — percentages of different amounts are not additive, so they cannot be combined into one rate.",
+          "difficulty": 0.7938949785428122,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:financial-maths:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£600.00 is invested at 4% compound interest per year for 3 years. A management fee then takes 2% of the balance at the end of each of the next 2 years. What is the balance then?",
+          "choices": [
+            "£674.92",
+            "£648.19",
+            "£662.45",
+            "£661.42"
+          ],
+          "answer": 1,
+          "explanation": "Apply each change as a multiplier, in order: growth is ×1.04 each year for 3 years, then ×0.98 twice for the two fee years. £674.92 is the balance BEFORE the fees, and £662.45 comes from subtracting 2% from 4% — percentages of different amounts are not additive, so they cannot be combined into one rate.",
+          "difficulty": 0.7909497092803941,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:financial-maths:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£1250.00 is invested at 5% compound interest per year for 2 years. A management fee then takes 2% of the balance at the end of each of the next 2 years. What is the balance then?",
+          "choices": [
+            "£1378.13",
+            "£1323.55",
+            "£1350.56",
+            "£1406.89"
+          ],
+          "answer": 1,
+          "explanation": "Apply each change as a multiplier, in order: growth is ×1.05 each year for 2 years, then ×0.98 twice for the two fee years. £1378.13 is the balance BEFORE the fees, and £1406.89 comes from subtracting 2% from 5% — percentages of different amounts are not additive, so they cannot be combined into one rate.",
+          "difficulty": 0.7930596142541617,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:financial-maths:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£1250.00 is invested at 3% compound interest per year for 4 years. A management fee then takes 3% of the balance at the end of each of the next 2 years. What is the balance then?",
+          "choices": [
+            "£1406.89",
+            "£1323.74",
+            "£1250.00",
+            "£1364.68"
+          ],
+          "answer": 1,
+          "explanation": "Apply each change as a multiplier, in order: growth is ×1.03 each year for 4 years, then ×0.97 twice for the two fee years. £1406.89 is the balance BEFORE the fees, and £1250.00 comes from subtracting 3% from 3% — percentages of different amounts are not additive, so they cannot be combined into one rate.",
+          "difficulty": 0.7810783466510475,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:financial-maths:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£600.00 is invested at 4% compound interest per year for 4 years. A management fee then takes 3% of the balance at the end of each of the next 2 years. What is the balance then?",
+          "choices": [
+            "£680.86",
+            "£660.43",
+            "£636.91",
+            "£701.92"
+          ],
+          "answer": 1,
+          "explanation": "Apply each change as a multiplier, in order: growth is ×1.04 each year for 4 years, then ×0.97 twice for the two fee years. £701.92 is the balance BEFORE the fees, and £636.91 comes from subtracting 3% from 4% — percentages of different amounts are not additive, so they cannot be combined into one rate.",
+          "difficulty": 0.7840892032999546,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "functions",
       "title": "Functions & notation",
       "subject": "maths",
@@ -8631,6 +9177,277 @@
           "answer": 3,
           "explanation": "g(f(6)) is read inside out, and the brackets say so. First f(6) = 3 × 6 + 9 = 27. That value becomes the input to g: g(27) = 7 × 27 + 12 = 201. Stopping at 27 answers f(6), and f(g(6)) = 171 exists too — but it is a different function, because composition does not commute.",
           "difficulty": 0.6892064700555056,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "growth-decay",
+      "title": "Exponential growth & decay",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "Processes where change is proportional to current size grow exponentially: compound interest A = P(1 + r)ⁿ, population growth, radioactive decay A = A₀·(1/2)^(t/h). Doubling time and half-life are the fingerprints. Exponential beats any polynomial eventually — the reason compound interest and epidemics surprise people.",
+      "prereqs": [
+        "indices-intro",
+        "percentages"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9189302419591695,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "simple-cp",
+          "name": "Simple vs compound confusion",
+          "pattern": "Uses simple interest formula for compound growth, or forgets to convert the rate/period."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:growth-decay:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "$100 grows 20% per year, compounded. Value after 2 years (to nearest $)?",
+          "choices": [
+            "44 profit",
+            "144",
+            "158",
+            "140"
+          ],
+          "answer": 1,
+          "explanation": "Compound: 100 × (1.20)^2 = 144. Simple interest would give only $140 — interest earns interest.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "$200 grows 10% per year, compounded. Value after 2 years (to nearest $)?",
+          "choices": [
+            "266",
+            "42 profit",
+            "242",
+            "240"
+          ],
+          "answer": 2,
+          "explanation": "Compound: 200 × (1.10)^2 = 242. Simple interest would give only $240 — interest earns interest.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "$1000 grows 20% per year, compounded. Value after 2 years (to nearest $)?",
+          "choices": [
+            "1400",
+            "440 profit",
+            "1584",
+            "1440"
+          ],
+          "answer": 3,
+          "explanation": "Compound: 1000 × (1.20)^2 = 1440. Simple interest would give only $1400 — interest earns interest.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "$1000 grows 10% per year, compounded. Value after 2 years (to nearest $)?",
+          "choices": [
+            "1200",
+            "210 profit",
+            "1331",
+            "1210"
+          ],
+          "answer": 3,
+          "explanation": "Compound: 1000 × (1.10)^2 = 1210. Simple interest would give only $1200 — interest earns interest.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£1500.00 is invested at 4% compound interest per year. What is the value after 4 years?",
+          "choices": [
+            "£1740.00",
+            "£1687.30",
+            "£1800.00",
+            "£1754.79"
+          ],
+          "answer": 3,
+          "explanation": "Compound interest earns interest on interest, so the multiplier is applied once per year: £1500.00 × 1.04^4 = £1754.79. £1740.00 is the SIMPLE interest total — it adds 4% of the original each year and never lets the interest itself earn anything. The word \"compound\" is the whole difference.",
+          "difficulty": 0.6426380397216417,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£1200.00 is invested at 5% compound interest per year. What is the value after 2 years?",
+          "choices": [
+            "£1260.00",
+            "£1320.00",
+            "£1380.00",
+            "£1323.00"
+          ],
+          "answer": 3,
+          "explanation": "Compound interest earns interest on interest, so the multiplier is applied once per year: £1200.00 × 1.05^2 = £1323.00. £1320.00 is the SIMPLE interest total — it adds 5% of the original each year and never lets the interest itself earn anything. The word \"compound\" is the whole difference.",
+          "difficulty": 0.6459111295663751,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£3000.00 is invested at 5% compound interest per year. What is the value after 3 years?",
+          "choices": [
+            "£3450.00",
+            "£3307.50",
+            "£3472.88",
+            "£3600.00"
+          ],
+          "answer": 2,
+          "explanation": "Compound interest earns interest on interest, so the multiplier is applied once per year: £3000.00 × 1.05^3 = £3472.88. £3450.00 is the SIMPLE interest total — it adds 5% of the original each year and never lets the interest itself earn anything. The word \"compound\" is the whole difference.",
+          "difficulty": 0.6476006439491175,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£1500.00 is invested at 4% compound interest per year. What is the value after 3 years?",
+          "choices": [
+            "£1680.00",
+            "£1740.00",
+            "£1687.30",
+            "£1622.40"
+          ],
+          "answer": 2,
+          "explanation": "Compound interest earns interest on interest, so the multiplier is applied once per year: £1500.00 × 1.04^3 = £1687.30. £1680.00 is the SIMPLE interest total — it adds 4% of the original each year and never lets the interest itself earn anything. The word \"compound\" is the whole difference.",
+          "difficulty": 0.6453994685178622,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£800.00 is invested at 3% compound interest per year. What is the value after 3 years?",
+          "choices": [
+            "£896.00",
+            "£848.72",
+            "£874.18",
+            "£872.00"
+          ],
+          "answer": 2,
+          "explanation": "Compound interest earns interest on interest, so the multiplier is applied once per year: £800.00 × 1.03^3 = £874.18. £872.00 is the SIMPLE interest total — it adds 3% of the original each year and never lets the interest itself earn anything. The word \"compound\" is the whole difference.",
+          "difficulty": 0.6183139838138595,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:growth-decay:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "£3000.00 is invested at 2% compound interest per year. What is the value after 3 years?",
+          "choices": [
+            "£3183.62",
+            "£3240.00",
+            "£3121.20",
+            "£3180.00"
+          ],
+          "answer": 0,
+          "explanation": "Compound interest earns interest on interest, so the multiplier is applied once per year: £3000.00 × 1.02^3 = £3183.62. £3180.00 is the SIMPLE interest total — it adds 2% of the original each year and never lets the interest itself earn anything. The word \"compound\" is the whole difference.",
+          "difficulty": 0.6150644770753569,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "logic-maths",
+      "title": "Logic & truth tables",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "A proposition is true or false. Connectives combine them: AND needs both true, OR needs at least one, NOT flips. Truth tables enumerate every case — two inputs give four rows. The same algebra (Boolean logic) runs digital circuits and database queries; conditional statements and their converse sharpen everyday argument.",
+      "prereqs": [
+        "sets-venn"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.91998070867965,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:logic-maths:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "\"If a shape is a square, it has 4 sides.\" This shape has 4 sides. What follows?",
+          "choices": [
+            "Nothing — a rectangle or rhombus also has 4 sides",
+            "It is a square, because four sides is what a square has",
+            "The statement is false",
+            "It is not a square"
+          ],
+          "answer": 0,
+          "explanation": "B does not give you A ('affirming the consequent'): squares are a SUBSET of 4-sided shapes. Only the reverse implication would hold.",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:logic-maths:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "\"Some prime numbers are odd.\" Which statement follows?",
+          "choices": [
+            "All prime numbers are odd — 2 is the exception that proves the rule",
+            "No prime number is even",
+            "Some primes are even — infinitely many",
+            "At least one prime number is odd — and in fact all but one are"
+          ],
+          "answer": 3,
+          "explanation": "At least one prime number is odd — and in fact all but one are. Quantifiers have exact force: ALL licenses its contrapositive, SOME licenses only existence, NO works like 'all … are not'. The distractors each overstate or understate the quantifier — that is the whole error class.",
+          "difficulty": 0.6,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:logic-maths:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "\"Every number of the form 2ⁿ − 1 is prime.\" Which response disposes of it?",
+          "choices": [
+            "True — 1, 3, 7, 15… are all prime",
+            "It is undecidable — no counterexample can be written down",
+            "n = 1 gives 1, which is prime, confirming the pattern",
+            "n = 4: 2⁴ − 1 = 15 = 3 × 5 — composite, so the claim fails"
+          ],
+          "answer": 3,
+          "explanation": "n = 4: 2⁴ − 1 = 15 = 3 × 5 — composite, so the claim fails. A universal claim ('every', 'never') dies by a single counterexample, and survives only by a general argument. Checking finitely many cases proves nothing about 'all' — but one bad case destroys everything.",
+          "difficulty": 0.7,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:logic-maths:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "\"No reptile is warm-blooded.\" A python is a reptile. What follows?",
+          "choices": [
+            "Warm-blooded animals might still include pythons",
+            "The python may or may not be warm-blooded",
+            "The python is not warm-blooded — the universal rule applies to every reptile",
+            "Nothing — universals never apply to specific cases"
+          ],
+          "answer": 2,
+          "explanation": "The python is not warm-blooded — the universal rule applies to every reptile. Quantifiers have exact force: ALL licenses its contrapositive, SOME licenses only existence, NO works like 'all … are not'. The distractors each overstate or understate the quantifier — that is the whole error class.",
+          "difficulty": 0.6,
           "numeric": false
         }
       ]

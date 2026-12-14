@@ -3245,6 +3245,152 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
         "27 sits three places from 30 and seven places from 20, so it rounds to 30. The nearest ten is the closer end of the interval, not simply the next number along.",
     },
   },
+  "logic-maths": {
+    conceptId: "logic-maths",
+    objective: "Combine statements with AND, OR and NOT, build a truth table, and test two statements for equivalence.",
+    intuition:
+      "A promise says that if it rains, an umbrella comes out. It breaks only when rain arrives and no umbrella does. One failing row is the whole idea.",
+    idea: [
+      "A statement is either true or false, and nothing else. That rules out a question and a command. 'It is raining' is a statement, while 'Is it raining?' is not.",
+      "AND is true only when both parts are true. OR is true when at least one part is true, and that includes the case where both are. NOT flips the value.",
+      "A truth table lists every combination of the inputs. Two statements give four rows, and three statements give eight. Each new statement doubles the row count.",
+      "An implication P → Q is false in one row only: P true and Q false. Every other row is true, and that includes the rows where P is false.",
+      "The converse swaps the premise and the conclusion. 'If it is a square, it is a rectangle' is true, but its converse is false. The contrapositive keeps the truth value.",
+      "Two statements are equivalent when their tables match row for row. NOT (P AND Q) equals (NOT P) OR (NOT Q). A single unmatched row disproves the claim.",
+    ],
+    traps: [
+      {
+        move: "P → Q is false whenever Q is false.",
+        why: "Q false with P false leaves the promise unbroken, so that row is true. Only P true with Q false breaks it, which is one row of four.",
+      },
+      {
+        move: "A statement and its converse say the same thing.",
+        why: "The square and rectangle pair settles it. Being a square forces being a rectangle, and the reverse does not follow at all.",
+      },
+      {
+        move: "A truth table needs only the rows you can think of.",
+        why: "An equivalence claim covers every combination. A missing row can hide the counterexample, so the table must be complete to be a proof.",
+      },
+    ],
+    usedFor:
+      "Chip design tests logic gates with truth tables. A database filter joins conditions with the two connectives AND, OR. Proof writing leans on the contrapositive.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "rectangle", "widthParts": [{"units": 1, "label": "P true"}, {"units": 1, "label": "P false"}], "heightParts": [{"units": 1, "label": "Q true"}, {"units": 1, "label": "Q false"}], "cellLabels": ["T", "T", "F", "T"]},
+      caption:
+        "A truth table handles every combination of two statements. P → Q is false only when P is true and Q is false. The other three rows are true, which is why the table holds one F and three T rather than a balance.",
+    },
+  },
+
+  "sets-venn": {
+    conceptId: "sets-venn",
+    objective: "Fill the four regions of a two-set Venn diagram, apply the addition rule, and read a union or intersection count.",
+    intuition:
+      "In a class of thirty, some play football and some play tennis. One pupil may play both. Two overlapping circles show that pupil once, in the overlap.",
+    idea: [
+      "Two sets split the whole group into four regions. The regions are only A, only B, both, and neither. Each region holds one kind of member, and no member sits in two.",
+      "The union A ∪ B covers the first three regions. The intersection A ∩ B is the overlap alone. The complement of A is everything outside its circle, including neither.",
+      "Adding the two set totals counts the overlap twice. Subtracting the overlap once repairs the count. So n(A ∪ B) = n(A) + n(B) − n(A ∩ B), and this is the addition rule.",
+      "Fill the overlap first. Then subtract it from each set total to get the only regions. Last, subtract the three inside regions from the whole group to get neither.",
+      "'Football or tennis' usually means the union, and both players belong. 'Only football' leaves the overlap out. Read the exact words before choosing a region.",
+      "Probability uses the same regions. Pick a pupil at random and the chance of the union is its count over the total. The chance of neither is one minus the union's chance.",
+    ],
+    traps: [
+      {
+        move: "The number in A ∪ B is always n(A) + n(B).",
+        why: "The overlap is counted twice in that sum. With A of 5 and B of 4 sharing 2, 5 + 4 gives 9 while the union holds 7.",
+      },
+      {
+        move: "'A or B' means only A or only B, never both.",
+        why: "The word or includes both in this work. The union is 13 + 5 + 7 = 25, and the answer 13 + 7 = 20 belongs to a different question.",
+      },
+      {
+        move: "Put each set's full total in its only region.",
+        why: "The overlap then sits inside both totals and is counted twice again. Subtract the overlap first, so 18 − 5 = 13 and 12 − 5 = 7.",
+      },
+    ],
+    usedFor:
+      "Venn regions count survey answers, shared customers and overlapping skills. Probability questions reuse the same counts.",
+    review: "unreviewed",
+    provenance: "authored",
+  },
+
+  "financial-maths": {
+    conceptId: "financial-maths",
+    objective: "Compute simple and compound interest, apply a depreciation multiplier, and compare two offers on total cost.",
+    intuition:
+      "A car loses 15% of its value each year. The second year's loss is smaller, because it is taken from a smaller value. Growth and decay work on the current amount.",
+    idea: [
+      "Simple interest pays a fixed percentage of the original amount each period. For £500 at 4% over three years, each year pays £20, so the interest is £60.",
+      "Compound interest adds the interest to the balance first. The next percentage is then taken from a larger amount. A 4% rate gives a multiplier of 1.04.",
+      "After n periods the balance is P(1 + r)ⁿ. For £500 at 4% over three years, 500 × 1.04³ gives £562.43. The extra £2.43 is interest paid on interest.",
+      "Depreciation repeats a percentage decrease, so the multiplier sits below 1. A car losing 15% a year keeps 85%, and 12000 × 0.85³ gives about £7,370, not £6,600.",
+      "The compounding period must match the rate. A 4% annual rate compounded monthly uses 4% ÷ 12 each month, over thirty-six months for three years.",
+      "Compare offers on the total repaid, not the monthly payment. A smaller payment over a longer term can cost more. Fees belong in that total as well.",
+    ],
+    traps: [
+      {
+        move: "Compound interest is simple interest plus 4% of the interest.",
+        why: "Each year's percentage applies to the whole balance, and that balance already holds earlier interest. The gap grows with every extra period.",
+      },
+      {
+        move: "A 15% annual depreciation means subtracting 15% of the original price every year.",
+        why: "The loss is taken from the current value, which falls each year. Subtracting £1,800 every year overstates the value after three years.",
+      },
+      {
+        move: "A longer loan with a lower monthly payment is cheaper.",
+        why: "The monthly payment hides the number of payments. Compare the total amount repaid, fees included, over the same period.",
+      },
+    ],
+    usedFor:
+      "Savings and loan quotes use these multipliers. Depreciation values a car or a machine. A total-cost comparison protects a borrower.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "flow", "nodes": [{"id": "start", "label": "£1,000 invested", "kind": "start"}, {"id": "one", "label": "after year 1", "detail": "× 1.05 = £1,050"}, {"id": "two", "label": "after year 2", "detail": "× 1.05 = £1,102.50"}, {"id": "end", "label": "interest earns interest", "kind": "end"}], "edges": [{"from": "start", "to": "one"}, {"from": "one", "to": "two"}, {"from": "two", "to": "end"}]},
+      caption:
+        "Compound interest multiplies the whole balance each year, so the second year's interest is earned on the first year's interest too. £1,000 at 5% becomes £1,050 and then £1,102.50, which is more than adding £50 twice.",
+    },
+  },
+
+  "bounds": {
+    conceptId: "bounds",
+    objective: "Write the error interval of a rounded value, combine bounds through an operation, and report a result with its interval.",
+    intuition:
+      "A plank is 120 cm to the nearest centimetre. It may be 119.5 cm or 120.4 cm. The reported number stands for a range, and a fit depends on that range.",
+    idea: [
+      "A rounded value stands for an interval. Rounding to the nearest whole number keeps the true value within 0.5, so 12 means 11.5 ≤ x < 12.5.",
+      "The lower bound is included and the upper bound is not. A value of exactly 12.5 rounds up to 13, so it cannot belong to 12. Write the interval with <.",
+      "The half-step comes from the rounding place, not from the digit count. To one decimal place the half-step is 0.05, so 3.6 means 3.55 ≤ x < 3.65.",
+      "For a sum, add the two upper bounds for the maximum and the two lower bounds for the minimum. Both ends move in the same direction.",
+      "For a difference, the maximum takes the upper bound of the first number and the lower bound of the second. The minimum reverses that pair.",
+      "For a product or a quotient, choose the values that make the result largest and smallest. A quotient's maximum divides the upper numerator by the lower denominator.",
+    ],
+    traps: [
+      {
+        move: "The upper bound of 12 rounded to the nearest whole number is 12.4.",
+        why: "The half-step is 0.5, not 0.4. A value of 12.4 rounds to 12, and so does 12.49, so the upper bound is 12.5.",
+      },
+      {
+        move: "To find the maximum of a difference, subtract the upper bound from the upper bound.",
+        why: "That subtraction removes the largest amount and gives a small result. For a − b the maximum uses the upper a and the lower b.",
+      },
+      {
+        move: "A calculated value can be reported to many decimal places.",
+        why: "The inputs are known only to their rounding place. Extra digits claim an accuracy the data does not hold, so report the interval.",
+      },
+    ],
+    usedFor:
+      "Tolerance in engineering uses bounds. A fit decision uses the worst end, not the middle. A science measurement travels with its uncertainty.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {"kind": "axes", "xMin": 4, "xMax": 6, "yMin": 0, "yMax": 1, "points": [{"at": [4.5, 0.5], "label": "4.5"}, {"at": [5, 0.5], "label": "5"}, {"at": [5.5, 0.5], "label": "5.5", "open": true}], "lines": [{"from": [4.5, 0.5], "to": [5.5, 0.5]}], "xLabel": "value"},
+      caption:
+        "A measurement rounded to 5 has a range, not a single true value. The lower bound 4.5 is included, because it rounds up to 5. The upper bound 5.5 is excluded, because it rounds up to 6.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

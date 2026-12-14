@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T08:53:40.210Z",
+  "generatedAt": "2026-12-14T09:44:44.443Z",
   "seedsPerConcept": 40,
-  "pilotConcepts": 51,
+  "pilotConcepts": 56,
   "conceptsWithNoTaggedDraw": [
     "data-charts",
     "ratio",
@@ -10,6 +10,7 @@
     "loci-constructions",
     "number-bases",
     "functions",
+    "logic-maths",
     "trig-identity"
   ],
   "failures": [],
@@ -526,6 +527,21 @@
       "repaired": true
     },
     {
+      "conceptId": "sets-venn",
+      "title": "Sets & Venn diagrams",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 30,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "simultaneous",
       "title": "Simultaneous equations",
       "subject": "maths",
@@ -631,6 +647,21 @@
       "repaired": true
     },
     {
+      "conceptId": "bounds",
+      "title": "Error bounds & limits of accuracy",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 40,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "circle-theorems",
       "title": "Circle theorems",
       "subject": "maths",
@@ -661,8 +692,53 @@
       "repaired": true
     },
     {
+      "conceptId": "financial-maths",
+      "title": "Financial mathematics",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 40,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "functions",
       "title": "Functions & notation",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 0,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": false
+    },
+    {
+      "conceptId": "growth-decay",
+      "title": "Exponential growth & decay",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 38,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
+      "conceptId": "logic-maths",
+      "title": "Logic & truth tables",
       "subject": "maths",
       "draws": 40,
       "tagged": 0,
