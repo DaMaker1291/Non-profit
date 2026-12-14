@@ -2766,6 +2766,162 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
         "A right triangle with legs 3 and 4 and hypotenuse 5. Standing at the marked angle, the opposite side is 3 and the adjacent side is 4. The tangent of that angle is 3/4.",
     },
   },
+
+  functions: {
+    conceptId: "functions",
+    objective: "Read a function as a rule, a table and a graph, and test whether a graph is a function.",
+    intuition:
+      "A drinks machine takes a button and gives one drink. Press the same button twice and the same drink comes out. A function keeps that promise: one input, one output.",
+    idea: [
+      "A function is a rule from an input to exactly one output. Write it f(x) = 2x + 1, so each x has one f(x). Put in 3 and you always get 7.",
+      "A table lists the pairs. For f(x) = 2x + 1, x = 0, 1 and 2 give 1, 3 and 5. A graph plots the same pairs as points.",
+      "A straight-line function changes by a constant amount. Each step of 1 in x adds 2 in y, because 2 is the multiplier. That constant step keeps the graph straight.",
+      "A curve can still be a function. f(x) = x² gives one output for each input, and the graph is a U shape. Every vertical line meets it once.",
+      "A graph is a function when no vertical line meets it twice. A circle fails that test, because one x has two y values. The test is quick and decisive.",
+      "The domain is the set of allowed inputs, and the range is the set of outputs. For f(x) = √x the domain is x ≥ 0, because a negative number has no real square root.",
+    ],
+    traps: [
+      {
+        move: "A circle's graph is a function because the shape is closed.",
+        why: "A vertical line through a circle cuts it twice, so one input has two outputs. A function gives exactly one output per input, whatever the shape looks like.",
+      },
+      {
+        move: "f(x) = x² is not a function because its graph curves.",
+        why: "Curving does not matter; one output per input does. Every vertical line meets y = x² once, so the graph is a function.",
+      },
+      {
+        move: "The domain of f(x) = √x is every real number.",
+        why: "The square root of a negative number is not real. So the domain stops at x ≥ 0, and the range is f(x) ≥ 0.",
+      },
+    ],
+    usedFor:
+      "Functions model cost per item, speed against time and temperature by hour. Spreadsheets use them in every formula. Later work composes one function with another and reverses it.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0, xMax: 5, yMin: 0, yMax: 12,
+        xLabel: "x", yLabel: "f(x)",
+        lines: [{ from: [0, 1], to: [5, 11], label: "f(x) = 2x + 1" }],
+      },
+      caption:
+        "The graph of f(x) = 2x + 1 drawn against x and f(x). At x = 2 the output is 5. Each input has exactly one point on the line, which is what makes the rule a function.",
+    },
+  },
+
+  "tree-diagrams": {
+    conceptId: "tree-diagrams",
+    objective: "Use a tree diagram to find the probability of two events, with and without replacement.",
+    intuition:
+      "Two draws from a bag make four routes. Each route is a pair of branches, and its chance is the product of the two. Add the routes that answer the question.",
+    idea: [
+      "A tree diagram shows the stages from left to right. Each branch is one outcome, labelled with its probability. The branches leaving one node always add to 1, so the labels can be checked at a glance.",
+      "Multiply along a path to get one combined outcome. Red then blue is 3/5 × 2/4 = 3/10 when a red counter has just left the bag.",
+      "Add the paths that answer the question. Red then blue plus blue then red gives both orders, so the total is 3/10 + 3/10 = 3/5.",
+      "Without replacement the second fraction changes. The bag holds one fewer counter, and the drawn colour holds one fewer too.",
+      "With replacement the fractions stay the same. Put the counter back, and the second draw repeats the first probabilities. Red then red is then 3/5 × 3/5 = 9/25, not 3/10.",
+      "Check that the whole tree sums to 1. All the paths together use the whole chance, so a total away from 1 signals a slip.",
+    ],
+    traps: [
+      {
+        move: "Multiply one path's branches, then add the other paths to get that one path.",
+        why: "One path is a product, not a product plus others. Adding paths answers a question about either order, which is a different question.",
+      },
+      {
+        move: "The second draw is still 3/5 without replacement, because the bag has not changed.",
+        why: "Without replacement the bag has changed: 4 counters, and 2 red if a red went. The second fraction must use the new counts.",
+      },
+      {
+        move: "Add the probabilities along a single path.",
+        why: "Along one path the stages happen together, so multiply. Adding can give a number above 1, and no single route can be more than certain.",
+      },
+    ],
+    usedFor:
+      "Tree diagrams answer questions about medical tests and quality checks. Games and insurance use the same products and sums. Sampling without replacement depends on the changed fraction.",
+    review: "unreviewed",
+    provenance: "authored",
+  },
+
+  "scatter-correlation": {
+    conceptId: "scatter-correlation",
+    objective: "Describe a scatter graph by its correlation, and say what the pattern cannot prove.",
+    intuition:
+      "Taller people tend to weigh more. Plot height against weight and the dots climb to the right. That pattern is correlation, and it does not prove that one causes the other.",
+    idea: [
+      "A scatter graph plots one variable against another, one dot per case. Each dot is a person, a town or a day. The pattern of dots is what you read.",
+      "Positive correlation means the dots rise to the right. Negative correlation means they fall. No pattern means the two variables do not move together.",
+      "The strength is how close the dots sit to a line. A tight line is strong and a loose cloud is weak. An outlier is a single dot far from the rest.",
+      "Correlation does not prove cause. Ice cream sales and drownings rise together, but warm weather causes both. A third variable explains the pair.",
+      "The line of best fit shows the trend. It passes through the middle of the dots, with about as many above as below, and it is used to predict.",
+      "A prediction outside the plotted range is a guess. The pattern may not continue past the data, so extrapolation is weaker than a reading inside it.",
+    ],
+    traps: [
+      {
+        move: "A strong correlation proves that one variable causes the other.",
+        why: "A pattern shows that the two move together, not why. A third factor such as weather or income can drive both, so a claim about cause needs more evidence.",
+      },
+      {
+        move: "An outlier may be ignored because it spoils the line.",
+        why: "An outlier may be a measurement error or a real case. Check it and say why it is left out; deleting it silently changes the story the data tells.",
+      },
+      {
+        move: "The line of best fit must pass through the first and last dots.",
+        why: "It follows the whole cloud, with as many dots above as below. Forcing it through the end dots tilts it away from the trend.",
+      },
+    ],
+    usedFor:
+      "Scatter graphs test links in science, business and public health. Exam questions ask for a description and a warning about cause. Later work measures the strength with a correlation coefficient.",
+    review: "unreviewed",
+    provenance: "authored",
+  },
+
+  transformations: {
+    conceptId: "transformations",
+    objective: "Describe a translation, rotation, reflection and enlargement, and scale an area by the factor squared.",
+    intuition:
+      "Slide a shape across the page and nothing changes size. Double every length and the area goes up four times, not two. Scale factors work on areas squared.",
+    idea: [
+      "A translation slides a shape without turning it. Every point moves the same distance in the same direction. Lengths, angles and area stay the same.",
+      "A reflection flips a shape over a line. Each point and its image sit the same distance from the mirror line. The shape stays congruent.",
+      "A rotation turns a shape about a point. State the centre, the angle and the direction. The shape keeps its size and shape.",
+      "An enlargement changes size from a centre by a scale factor. A factor of 2 doubles every length. A factor between 0 and 1 shrinks the shape.",
+      "Area scales by the square of the factor. Doubling the lengths gives four times the area, and tripling gives nine times. A 2 cm square becomes 4 cm and 16 cm².",
+      "A negative scale factor puts the image on the other side of the centre. The shape also turns through 180°, so check the position as well as the size.",
+    ],
+    traps: [
+      {
+        move: "Doubling the sides of a shape doubles its area.",
+        why: "Each length doubles, so the area grows by 2 × 2 = 4. A 2 cm by 3 cm rectangle of 6 cm² becomes 4 cm by 6 cm, which is 24 cm².",
+      },
+      {
+        move: "A reflection changes the size of the shape.",
+        why: "A reflection keeps every length and angle, so the image is congruent. Only the position and the orientation change.",
+      },
+      {
+        move: "A rotation moves a shape to a new place without a centre.",
+        why: "A rotation needs a centre, an angle and a direction. Without the centre, the same turn gives a different image.",
+      },
+    ],
+    usedFor:
+      "Design software, maps and wallpaper patterns use these moves. Enlargement explains scale models and similar shapes. Area scaling matters for paint, tiles and fabric.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0, xMax: 6, yMin: 0, yMax: 5,
+        lines: [
+          { from: [0, 0], to: [2, 0] }, { from: [2, 0], to: [0, 2] }, { from: [0, 2], to: [0, 0] },
+          { from: [2, 1], to: [4, 1] }, { from: [4, 1], to: [2, 3] }, { from: [2, 3], to: [2, 1] },
+          { from: [1, 0.5], to: [3, 1.5], arrow: true, label: "translation" },
+        ],
+        points: [{ at: [0, 0], label: "A" }, { at: [2, 1], label: "A′" }],
+      },
+      caption:
+        "A triangle with corners at (0, 0), (2, 0) and (0, 2), and its image moved by the arrow. Point A has moved to A′. Every length and angle is unchanged, so the image is congruent.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

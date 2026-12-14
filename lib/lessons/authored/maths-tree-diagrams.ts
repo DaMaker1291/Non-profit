@@ -92,66 +92,66 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A spinner lands on red with probability 1/3 and blue with probability 2/3. Spin it twice. There are four ordered results: red-red, red-blue, blue-red and blue-blue. The tree draws the first spin as two branches and repeats the same two branches from each result. Multiply along a path to get its probability, then add the paths that answer the question. Red then red is 1/3 × 1/3 = 1/9; exactly one red is 2/9 + 2/9 = 4/9; at least one red is 1 − 4/9 = 5/9. Every path has a place, and the four probabilities add to 1.",
+      "A spinner lands on red with probability 1/3 and blue with probability 2/3. Spin it twice. There are four ordered results: red-red, red-blue, blue-red and blue-blue. The tree draws the first spin as two branches. It then repeats the same two branches from each result. Multiply along a path to get its chance. Add the paths that answer the question. Red then red is 1/3 × 1/3 = 1/9. Exactly one red is 2/9 + 2/9 = 4/9. At least one red is 1 − 4/9 = 5/9. The four paths add to 1.",
     why:
-      "Tree diagrams turn a compound event into a sequence of simpler choices. They make the sample space visible, which is exactly what is needed when events are not independent: a second draw from a bag without replacement has a different denominator, and a tree shows that change instead of hiding it. The same structure models medical tests, games of chance, quality control and multi-stage decisions. The multiplication and addition rules are not two tricks to memorise; they are the two ways paths combine — along a path for 'and', across paths for 'or'.",
+      "A tree turns a compound event into a chain of simple choices. It makes the sample space visible, which matters when events are not independent. A second draw from a bag without replacement has a different denominator. A tree shows that change instead of hiding it. The same structure models medical tests, games and quality checks. The two rules are not tricks to memorise. Along a path for 'and', multiply. Across paths for 'or', add.",
   },
 
   explanation: [
     {
       heading: "A tree lists the order of events",
       paragraphs: [
-        "A tree diagram represents a sequence of stages. The first set of branches shows the possible results of the first stage. From the end of each first branch, a second set shows the possible results of the second stage. A complete path from the start to a final tip is one ordered outcome, such as red then blue. The order matters: red then blue and blue then red are different paths even when the final counts are the same.",
-        "The probability written on a branch is conditional on reaching that point. A first branch uses the original sample space. A second branch uses the sample space that remains after the first result. For independent stages, the second set of branches is the same regardless of the first; for dependent stages, it changes. The tree makes this distinction visible because the numbers sit on the branches rather than in a formula.",
-        "The number of complete paths is the product of the numbers of choices at each stage. Two stages with two choices each give four paths; three coin flips give 2 × 2 × 2 = 8 paths. Listing the paths is a check on the tree: if the count is wrong, a branch is missing or duplicated.",
+        "A tree diagram shows a sequence of stages. The first branches are the results of the first stage. From each of those, a second set shows the second stage. One path from start to tip is one ordered outcome, such as red then blue. The order matters here. Red then blue and blue then red are different paths.",
+        "A branch chance depends on reaching that point. The first branch uses the whole sample space. A second branch uses what is left after the first result. Independent stages repeat the same second branches. Dependent stages change them. The tree shows this because the numbers sit on the branches.",
+        "The number of paths is the product of the choices at each stage. Two stages with two choices give four paths. Three coin flips give 2 × 2 × 2 = 8 paths. Count the paths as a check on the tree. A wrong count means a branch is missing or doubled.",
       ],
     },
     {
       heading: "Multiply along a path for 'and'",
       paragraphs: [
-        "A complete path means the first result and the second result both happen. To find its probability, multiply the probabilities on its branches. For the spinner, red then red is 1/3 × 1/3 = 1/9. Red then blue is 1/3 × 2/3 = 2/9. Blue then red is 2/3 × 1/3 = 2/9, and blue then blue is 2/3 × 2/3 = 4/9.",
-        "Multiplication is not adding the branch probabilities. Adding 1/3 + 1/3 would give 2/3, which is far larger than the chance of two reds in a row. The product is smaller than either factor because both conditions must hold. A quick sanity check is that a path probability cannot exceed the probability of any branch on it.",
-        "The four spinner paths total 1/9 + 2/9 + 2/9 + 4/9 = 9/9 = 1. This is not a coincidence: the paths are mutually exclusive and together cover every possible pair of spins. If a tree's complete paths do not total 1, either a path is missing, a path is counted twice, or a branch probability is wrong.",
+        "A path means the first result and the second both happen. To find its chance, multiply the branches on it. For the spinner, red then red is 1/3 × 1/3 = 1/9. Red then blue is 1/3 × 2/3 = 2/9. Blue then red is 2/3 × 1/3 = 2/9. Blue then blue is 2/3 × 2/3 = 4/9.",
+        "Multiplying is not adding the branches. Adding 1/3 + 1/3 gives 2/3, which is far too large. A product is smaller than either factor, because both conditions must hold. A path chance cannot exceed the chance of any branch on it. Use that as a quick check.",
+        "The four spinner paths add to 1/9 + 2/9 + 2/9 + 4/9 = 9/9 = 1. That is not luck. The paths are separate and cover every pair of spins. If the total is not 1, a path is missing, doubled or mislabelled.",
       ],
     },
     {
       heading: "Add across paths for 'or'",
       paragraphs: [
-        "Different complete paths are mutually exclusive: the spinner cannot land red-red and blue-blue on the same two spins. When an event can happen through more than one path, add the probabilities of those paths. Exactly one red happens through red-blue or blue-red, so P(exactly one red) = 2/9 + 2/9 = 4/9. Adding is correct because the two paths are separate ways for the same event to occur.",
-        "Do not add branches within one path. Red then blue is a single sequence: its probability is the product 1/3 × 2/3. The addition rule applies between complete paths, not between stages. A useful sentence to keep the two rules apart is: 'and' multiplies along a path; 'or' adds between paths.",
-        "The paths that satisfy an event may not be equally likely. The two 'exactly one red' paths happen to have the same probability here because the spinner is symmetric, but a bag with different counts can give different path probabilities. Add the actual path probabilities, not a count of paths multiplied by one convenient value.",
+        "Complete paths are separate outcomes. The spinner cannot land red-red and blue-blue on the same two spins. When an event has more than one path, add those paths. Exactly one red comes from red-blue or blue-red. So the chance is 2/9 + 2/9 = 4/9.",
+        "Do not add branches inside one path. Red then blue is one sequence, so multiply 1/3 × 2/3. Addition works between whole paths, never between stages. Keep the sentence: 'and' multiplies along a path, 'or' adds between paths.",
+        "Paths that fit an event need not be equally likely. The two 'exactly one red' paths match here only because the spinner is symmetric. A bag with uneven counts gives different path chances. Add the real chances, not a count of paths.",
       ],
     },
     {
       heading: "Without replacement changes the second denominator",
       paragraphs: [
-        "Removing a counter instead of putting it back changes the next draw. Start with 5 red and 3 blue: the first denominator is 8. If that counter is red, the bag left behind holds 4 red and 3 blue, so the second fraction has denominator 7. If it is blue, the leftover bag holds 5 red and 2 blue, again over 7. The stages are dependent, and the tree needs two different second-stage rows.",
-        "The red-red path is 5/8 × 4/7 = 20/56 = 5/14. The blue-blue path is 3/8 × 2/7 = 6/56 = 3/28. The mixed paths are 5/8 × 3/7 = 15/56 and 3/8 × 5/7 = 15/56. The four paths total 20/56 + 15/56 + 15/56 + 6/56 = 56/56 = 1, which confirms that both the numerators and denominators have been handled consistently.",
-        "With replacement, the item is put back, so the second denominator stays 8 and the stages are independent. The phrase 'without replacement' is the signal to change the denominator. A tree drawn with the same second denominator after a removal is not a small arithmetic slip; it models a different experiment.",
+        "Not putting a counter back changes the next draw. Start with 5 red and 3 blue, so the first denominator is 8. If that counter is red, 4 red and 3 blue remain, over 7. If it is blue, 5 red and 2 blue remain, again over 7. The stages are dependent.",
+        "Red then red is 5/8 × 4/7 = 20/56 = 5/14. Blue then blue is 3/8 × 2/7 = 6/56 = 3/28. The mixed paths are 5/8 × 3/7 = 15/56 and 3/8 × 5/7 = 15/56. All four add to 56/56 = 1.",
+        "With replacement the counter goes back, so the second denominator stays 8. The stages are then independent. The words 'without replacement' are the signal to change the denominator. A tree that keeps 8 after a removal models a different experiment.",
       ],
     },
     {
       heading: "'At least one' is usually a complement",
       paragraphs: [
-        "For four coin flips, 'at least one head' includes one head, two heads, three heads and four heads. Listing those paths means adding fifteen of the sixteen equally likely outcomes. The complement is 'no heads', which is the single path tails-tails-tails-tails with probability (1/2)⁴ = 1/16. So P(at least one head) = 1 − 1/16 = 15/16.",
-        "The complement method works because an event and its complement partition the sample space. Every outcome is in exactly one of them, so their probabilities add to 1. Choose the smaller side: 'at least one' is the complement of 'none'; 'at most one' is the complement of 'two or more'. The tree still shows the paths, but the calculation can use the one path that is easier to count.",
-        "For the spinner, P(at least one red) = 1 − P(no red) = 1 − P(blue-blue) = 1 − 4/9 = 5/9. This agrees with adding red-red, red-blue and blue-red: 1/9 + 2/9 + 2/9 = 5/9. The two methods must agree; if they do not, one of the paths has been misread.",
+        "For four coin flips, 'at least one head' covers one, two, three and four heads. Listing those paths means adding fifteen of the sixteen outcomes. The complement is 'no heads', the single path tails-tails-tails-tails. Its chance is (1/2)⁴ = 1/16, so the answer is 15/16.",
+        "The complement works because an event and its complement split the sample space. Every outcome sits in exactly one of them, so the two chances add to 1. Pick the smaller side. 'At least one' pairs with 'none'. 'At most one' pairs with 'two or more'.",
+        "For the spinner, at least one red is 1 − P(blue-blue) = 1 − 4/9 = 5/9. Adding red-red, red-blue and blue-red gives 1/9 + 2/9 + 2/9 = 5/9. The two methods must agree. If they differ, a path has been misread.",
       ],
     },
     {
       heading: "Independent and dependent trees look different",
       paragraphs: [
-        "In an independent tree, the second-stage branches are identical after every first-stage result. A coin does not remember the previous flip, and a spinner does not change after a spin. In a dependent tree, the second-stage branches differ by first result because the sample space has changed. A bag without replacement is the standard example.",
-        "You can test independence numerically: if P(A and B) = P(A) × P(B), the events are independent. For the spinner, P(red then red) = 1/9 and P(red) × P(red) = 1/3 × 1/3 = 1/9, so the spins are independent. For the bag, P(red then red) = 5/14, while P(red) × P(red) = 5/8 × 5/8 = 25/64; these are not equal, so the draws are dependent.",
-        "Independence is a property of the events, not of the picture. A tree with two stages can be either; the numbers on the second branches tell you which. Do not assume that every tree means independent events just because the branches look tidy.",
+        "In an independent tree, the second branches repeat after every first result. A coin has no memory, and a spinner does not change. In a dependent tree, the second branches depend on the first result. A bag without replacement is the standard case.",
+        "Test independence with numbers. If P(A and B) = P(A) × P(B), the events are independent. For the spinner, 1/9 = 1/3 × 1/3, so the spins are independent. For the bag, 5/14 is not 5/8 × 5/8 = 25/64, so the draws are dependent.",
+        "Independence belongs to the events, not to the drawing. A two-stage tree can be either kind. The numbers on the second branches tell you which. Do not assume independence just because the branches look tidy.",
       ],
     },
     {
-      heading: "Reading a tree backwards and checking an answer",
+      heading: "Read a tree backwards and check the answer",
       paragraphs: [
-        "A completed tree can answer questions in both directions. Given a path probability, you can identify the sequence; given a sequence, you can calculate its probability. If a question gives P(red then blue) and asks for a missing branch probability, divide the path probability by the known branch. This is the same multiplication rule rearranged.",
-        "Always run three checks. First, each branch probability lies between 0 and 1. Second, the branches leaving any one node total 1, because from that point the next stage must produce one of those results. Third, all complete paths total 1. These checks catch a missing branch, a denominator that was not updated and a path that was added instead of multiplied.",
-        "A tree is a representation, not a substitute for the question. The final sentence must say what event was found and in which order. '4/9' is a number; 'the probability of exactly one red in two spins is 4/9' is an answer. Writing the event beside the number is what makes the work checkable by someone else.",
+        "A finished tree answers questions both ways. A path chance points to its sequence. A sequence gives its path chance. Suppose a question gives P(red then blue) and asks for a branch. Divide by the known branch. That is the multiplication rule rearranged.",
+        "Run three checks. Every branch chance lies between 0 and 1. The branches leaving one node add to 1. All complete paths add to 1. These catch a missing branch, an old denominator and a path added instead of multiplied.",
+        "A tree is a picture, not the answer. The last sentence must name the event and its order. '4/9' is a number. 'The chance of exactly one red in two spins is 4/9' is an answer. Write the event beside the number.",
       ],
     },
   ],
@@ -161,15 +161,15 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The spinner tree has two stages. The same branches repeat because the spinner is unchanged, and each complete path is a product.",
+        "The spinner tree has two stages. The same branches repeat, because the spinner does not change. Each complete path is a product of two branches.",
       notation:
         "first: red 1/3, blue 2/3   ·   second: red 1/3, blue 2/3   ·   paths: 1/9, 2/9, 2/9, 4/9",
       caption:
-        "The four ordered paths are red-red, red-blue, blue-red and blue-blue. Their probabilities total 1.",
+        "The four ordered paths are red-red, red-blue, blue-red and blue-blue. Their chances are 1/9, 2/9, 2/9 and 4/9. These four chances add to 1, and that total is the check on the tree.",
       figure: {
         spec: TREE_DIAGRAMS_TREE,
         caption:
-          "A two-stage probability tree for two independent spins. The first branches are red with probability one third and blue with probability two thirds; the same pair repeats on the second stage. The four complete paths have probabilities one ninth, two ninths, two ninths and four ninths.",
+          "A two-stage probability tree for two independent spins. The first branches are red with probability one third and blue with probability two thirds. The same pair repeats on the second stage. The four complete paths have probabilities one ninth, two ninths, two ninths and four ninths.",
       },
     },
     {
@@ -180,7 +180,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       notation:
         "P(red then blue) = 1/3 × 2/3 = 2/9   ·   P(exactly one red) = 2/9 + 2/9 = 4/9",
       caption:
-        "The two exactly-one-red paths are different orders. They are added because either one satisfies the event.",
+        "The two exactly-one-red paths are different orders, red-blue and blue-red. Either order satisfies the event, so both chances are added rather than multiplied together. The two orders are never multiplied.",
     },
     {
       id: "r3",
@@ -190,7 +190,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       notation:
         "bag 5 red, 3 blue: P(red then red) = 5/8 × 4/7 = 20/56 = 5/14",
       caption:
-        "After a red, 4 red and 3 blue remain out of 7. After a blue, 5 red and 2 blue remain out of 7. The stages are dependent.",
+        "After a red, 4 red and 3 blue remain out of 7. After a blue, 5 red and 2 blue remain out of 7. The second draw depends on the first, so the stages are dependent.",
     },
     {
       id: "r4",
@@ -200,7 +200,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       notation:
         "P(at least one head in 3 flips) = 1 − (1/2)³ = 1 − 1/8 = 7/8",
       caption:
-        "The complement is the single path tails-tails-tails. The event and its complement partition all eight equally likely outcomes.",
+        "The complement of at least one head is no head. That is the single path tails-tails-tails. The eight equally likely outcomes split between the event and its complement. So their chances add to 1.",
     },
   ],
 
@@ -212,27 +212,27 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Draw two first-stage branches: red with probability 1/3 and blue with probability 2/3. They total 1.",
+            "Draw two first branches. Red has chance 1/3 and blue has chance 2/3.",
           why:
-            "The first spin must produce one of these two results, and the probabilities of a complete set of first-stage outcomes sum to 1.",
+            "The first spin must give one of these two results. Their chances add to 1.",
         },
         {
           move:
-            "From each first branch, draw the same two second-stage branches: red 1/3 and blue 2/3.",
+            "From each first branch, draw the same two second branches: red 1/3 and blue 2/3.",
           why:
-            "The spinner is unchanged between spins, so the second spin is independent of the first. Repeating the branches is what independence looks like in a tree.",
+            "The spinner does not change between spins, so the second spin is independent. Repeating the branches shows that.",
         },
         {
           move:
-            "Multiply along each path: red-red = 1/3 × 1/3 = 1/9; red-blue = 1/3 × 2/3 = 2/9; blue-red = 2/3 × 1/3 = 2/9; blue-blue = 2/3 × 2/3 = 4/9.",
+            "Multiply along each path. Red-red is 1/3 × 1/3 = 1/9. Red-blue is 1/3 × 2/3 = 2/9. Blue-red is 2/3 × 1/3 = 2/9. Blue-blue is 2/3 × 2/3 = 4/9.",
           why:
-            "A path means both results happen in order, so the branch probabilities multiply. The order red-blue differs from blue-red even though both contain one of each colour.",
+            "A path means both results happen in order, so the branches multiply. Red-blue is a different order from blue-red.",
         },
         {
           move:
-            "Check the total: 1/9 + 2/9 + 2/9 + 4/9 = 9/9 = 1. The four ordered results are red-red 1/9, red-blue 2/9, blue-red 2/9 and blue-blue 4/9.",
+            "Check the total: 1/9 + 2/9 + 2/9 + 4/9 = 9/9 = 1.",
           why:
-            "The four paths are mutually exclusive and cover the whole sample space, so they must total 1. Any other total signals a missing or duplicated path.",
+            "The four paths are separate and cover every pair of spins. They must add to 1, or a path is missing or doubled.",
         },
       ],
       answer: "red-red 1/9, red-blue 2/9, blue-red 2/9, blue-blue 4/9",
@@ -244,33 +244,33 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       steps: [
         {
           move:
-            "The first draw is from 8 counters: P(red) = 5/8 and P(blue) = 3/8.",
+            "The first draw is from 8 counters. Red is 5/8 and blue is 3/8.",
           why:
-            "The denominator is the total number of counters before anything is removed. The numerators are the counts of each colour.",
+            "The denominator counts every counter before anything is removed. The numerators count each colour.",
         },
         {
           move:
-            "After a red, 4 red and 3 blue remain, so the second draw is from 7: P(red) = 4/7. After a blue, 5 red and 2 blue remain, so P(red) = 5/7.",
+            "After a red, 4 red and 3 blue remain, so the second red is 4/7. After a blue, 5 red and 2 blue remain, so red is 5/7.",
           why:
-            "Without replacement, the first counter is not available for the second draw. Both the colour count and the total have changed.",
+            "The first counter is gone. Both the colour count and the total fall by one.",
         },
         {
           move:
-            "Multiply along the red-red path: 5/8 × 4/7 = 20/56 = 5/14.",
+            "Multiply the red-red path: 5/8 × 4/7 = 20/56 = 5/14.",
           why:
-            "The path means red on the first draw and red on the second, so the conditional probabilities multiply.",
+            "The path means red on the first draw and red on the second. Those two chances multiply.",
         },
         {
           move:
-            "For at least one red, use the complement: the only path with no red is blue-blue = 3/8 × 2/7 = 6/56 = 3/28. So P(at least one red) = 1 − 3/28 = 25/28.",
+            "Use the complement for at least one red. No red is blue-blue: 3/8 × 2/7 = 6/56 = 3/28. So the answer is 1 − 3/28 = 25/28.",
           why:
-            "The complement of 'at least one red' is 'no red', a single path. The event and its complement cover the sample space, so their probabilities total 1.",
+            "No red is one path. The event and its complement cover the sample space, so their chances add to 1.",
         },
         {
           move:
-            "P(red then red) = 5/14 and P(at least one red) = 25/28. The draws are dependent because the second denominator changed from 8 to 7.",
+            "The answers are 5/14 for red then red and 25/28 for at least one red.",
           why:
-            "The numbers alone do not establish dependence; the changed sample space does. The tree shows that change on its second branches.",
+            "The second denominator changed from 8 to 7. That change is what makes the draws dependent.",
         },
       ],
       answer: "P(red then red) = 5/14; P(at least one red) = 25/28; the draws are dependent",
@@ -282,27 +282,27 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Each flip has two equally likely results, so the tree has 2 × 2 × 2 = 8 complete paths, each with probability 1/8.",
+            "Each flip has two results, so the tree has 2 × 2 × 2 = 8 paths. Each path has chance 1/8.",
           why:
-            "The flips are independent, so each path multiplies three factors of 1/2. There are eight ordered sequences from HHH to TTT.",
+            "The flips are independent, so each path multiplies three factors of 1/2. There are eight ordered sequences.",
         },
         {
           move:
-            "The complement of 'at least one head' is 'no heads', which is the single path TTT.",
+            "The complement of at least one head is no head. That is the single path TTT.",
           why:
-            "Every sequence either contains a head or contains no head. Those two cases are mutually exclusive and cover all eight paths.",
+            "Every sequence either holds a head or holds none. Those two cases split the eight paths.",
         },
         {
           move:
-            "P(TTT) = 1/2 × 1/2 × 1/2 = 1/8, so P(at least one head) = 1 − 1/8 = 7/8.",
+            "P(TTT) = 1/2 × 1/2 × 1/2 = 1/8. So at least one head is 1 − 1/8 = 7/8.",
           why:
-            "The complement has one path, while the event has seven. Using the complement avoids listing HHH, HHT, HTH, HTT, THH, THT and TTH.",
+            "The complement has one path and the event has seven. Counting the smaller side is quicker.",
         },
         {
           move:
-            "The probability of at least one head in three flips is 7/8. The complement method is shorter because 'none' is one path, not because the event is impossible to list.",
+            "The answer is 7/8.",
           why:
-            "The method is a choice about which side of the partition to count. The tree still represents all eight paths, and the answer agrees with adding the seven successful ones.",
+            "The method chooses which side of the split to count. The tree still holds all eight paths.",
         },
       ],
       answer: "P(at least one head) = 7/8",
@@ -314,27 +314,27 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Identify the paths with exactly one red: red-blue and blue-red. Their probabilities are 2/9 and 2/9.",
+            "The paths with exactly one red are red-blue and blue-red. Their chances are 2/9 and 2/9.",
           why:
-            "Exactly one red can happen in two orders. The paths are distinct because the first and second results are different.",
+            "Exactly one red can come in two orders. The paths differ because the order differs.",
         },
         {
           move:
-            "Add the path probabilities: P(exactly one red) = 2/9 + 2/9 = 4/9.",
+            "Add the two paths: 2/9 + 2/9 = 4/9.",
           why:
-            "The two paths are mutually exclusive ways for the same event to happen, so their probabilities add.",
+            "The two orders are separate ways for one event to happen. So their chances add.",
         },
         {
           move:
-            "Check with the complement: P(exactly one red) = 1 − P(red-red) − P(blue-blue) = 1 − 1/9 − 4/9 = 4/9.",
+            "Check with the complement: 1 − 1/9 − 4/9 = 4/9.",
           why:
-            "The sample space splits into no red, exactly one red, and two reds. Subtracting the two paths that do not satisfy the event leaves the same answer.",
+            "The sample space splits into no red, exactly one red and two reds. Taking away the other two paths leaves the same answer.",
         },
         {
           move:
-            "P(exactly one red) = 4/9. The two orders are added; they are not multiplied together, because either order satisfies the event.",
+            "The answer is 4/9. The two orders are added, not multiplied.",
           why:
-            "Multiplying 2/9 by 2/9 would give the chance of both paths occurring on one pair of spins, which is impossible. The addition rule is the one for alternative paths.",
+            "Multiplying 2/9 by 2/9 would ask both orders to happen at once. On one pair of spins that cannot occur.",
         },
       ],
       answer: "P(exactly one red) = 4/9",
@@ -344,11 +344,11 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "Multiply along a path by multiplying the first probability by itself, even when the item is not replaced.",
+      belief: "The second branch is the same as the first, even when nothing is replaced.",
       whyItFails:
-        "Without replacement, the second draw is from a smaller sample space. In a bag of 5 red and 3 blue, the first red has probability 5/8, but the second red has probability 4/7 because one red has gone. Using 5/8 × 5/8 models drawing with replacement, a different experiment.",
+        "Without replacement the bag shrinks before the second draw. In a bag of 5 red and 3 blue, the first red is 5/8. The second red is 4/7, because one red has gone. Using 5/8 twice models replacement, which is a different experiment.",
       correction:
-        "Change both the numerator and the denominator on the second branch. After a red, 4 red and 3 blue remain out of 7; after a blue, 5 red and 2 blue remain out of 7. Write the remaining counts beside the second branches so the change is visible.",
+        "Change the numerator and the denominator on the second branch. After a red, 4 red and 3 blue remain out of 7. After a blue, 5 red and 2 blue remain out of 7. Write the remaining counts beside the branches.",
       contrast: {
         wrong: "P(red then red) = 5/8 × 5/8 = 25/64",
         right: "P(red then red) = 5/8 × 4/7 = 20/56 = 5/14",
@@ -356,11 +356,11 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "Add the probabilities along a path to find the chance of both events.",
+      belief: "Add the branches along a path to find the chance that both happen.",
       whyItFails:
-        "A path means both events happen, so the branch probabilities multiply. Adding 1/3 + 1/3 gives 2/3 for two reds in a row, which is larger than the chance of either single red and cannot be a probability of a more specific event.",
+        "A path means both events happen, so the chances multiply. Adding 1/3 + 1/3 gives 2/3 for two reds in a row. That is larger than one red, and it cannot describe a more specific event.",
       correction:
-        "Use 'and multiplies along a path; or adds between paths'. For red then red, multiply 1/3 × 1/3 = 1/9. For red-red or blue-blue, add the two complete path probabilities.",
+        "Keep the sentence 'and multiplies along a path, or adds between paths'. Red then red is 1/3 × 1/3 = 1/9. Red-red or blue-blue adds two finished paths.",
       contrast: {
         wrong: "P(red then red) = 1/3 + 1/3 = 2/3",
         right: "P(red then red) = 1/3 × 1/3 = 1/9",
@@ -368,11 +368,11 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "For 'exactly one red', multiply the two paths together.",
+      belief: "For exactly one red, multiply the two orders together.",
       whyItFails:
-        "Red-blue and blue-red are alternative orders, not conditions that must both happen. Multiplying their probabilities gives the chance of both orders occurring on the same two spins, which is impossible. The event is satisfied when either order occurs.",
+        "Red-blue and blue-red are two alternative orders. They do not both happen on one pair of spins. Multiplying gives the chance of both orders at once, which cannot occur.",
       correction:
-        "Add the probabilities of the distinct paths that satisfy the event: 2/9 + 2/9 = 4/9. Multiplication is for stages within one path; addition is for separate paths.",
+        "Add the separate paths that fit the event: 2/9 + 2/9 = 4/9. Multiply inside one path and add between paths.",
       contrast: {
         wrong: "P(exactly one red) = 2/9 × 2/9 = 4/81",
         right: "P(exactly one red) = 2/9 + 2/9 = 4/9",
@@ -380,11 +380,11 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
     },
     {
       id: "m4",
-      belief: "Every tree diagram represents independent events because the branches look separate.",
+      belief: "Every tree shows independent events, because the branches look separate.",
       whyItFails:
-        "Independence is about whether the first event changes the second event's sample space. A tree can show either kind. The bag without replacement has different second branches after red and after blue, so the events are dependent even though the drawing is a tree.",
+        "Independence asks whether the first event changes the second one's sample space. A tree can show either kind. The bag without replacement has different second branches after red and after blue. So the draws are dependent.",
       correction:
-        "Compare the second-stage branches after different first results. If they are identical, the stages are independent; if they differ, they are dependent. Numerically, check whether P(A and B) = P(A) × P(B).",
+        "Compare the second branches after each first result. Same branches mean independence. Different branches mean dependence. The number test is P(A and B) = P(A) × P(B).",
       contrast: {
         wrong: "It is a tree, so the two draws are independent",
         right: "The second branches differ after red and blue, so the draws are dependent",
@@ -392,11 +392,11 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
     },
     {
       id: "m5",
-      belief: "'At least one' can be found by multiplying the probability of one by the number of stages.",
+      belief: "'At least one' is the single-event chance multiplied by the number of stages.",
       whyItFails:
-        "Multiplying 1/3 by 2 for two spins gives 2/3, but P(at least one red) is 5/9. The multiplication double-counts the red-red path and treats overlapping events as if they were separate. The number of stages is not the number of successful paths.",
+        "Multiplying 1/3 by 2 gives 2/3, but at least one red is 5/9. That product counts red-red twice and treats overlapping events as separate. The number of stages is not the number of paths.",
       correction:
-        "Use the complement of 'none': P(at least one red) = 1 − P(blue-blue) = 1 − 4/9 = 5/9. Alternatively, add the three paths that contain a red and check that the total agrees.",
+        "Use the complement of none: 1 − P(blue-blue) = 1 − 4/9 = 5/9. Or add the three paths that hold a red and check that the total matches.",
       contrast: {
         wrong: "P(at least one red) = 2 × 1/3 = 2/3",
         right: "P(at least one red) = 1 − 4/9 = 5/9",
@@ -404,11 +404,11 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
     },
     {
       id: "m6",
-      belief: "A tree's branch probabilities should total 1 at every stage, including the second branches after different first results.",
+      belief: "The second-stage branches should add to 1 as one set.",
       whyItFails:
-        "The branches leaving any one node total 1, but branches at different nodes are not one set. The four second-stage branches in a two-stage tree are two separate pairs, each conditional on a different first result. Adding all four can exceed 1 without anything being wrong.",
+        "The branches leaving one node add to 1. Branches at different nodes are separate sets. In a two-stage tree the four second branches are two pairs. Each pair is tied to a different first result. Adding all four can exceed 1 with nothing wrong.",
       correction:
-        "Check totals node by node: the first-stage branches total 1, and the second-stage branches leaving each first result total 1. Then check that all complete paths total 1.",
+        "Check totals at each node, then check the complete paths. Each pair of second branches adds to 1. All complete paths add to 1.",
       contrast: {
         wrong: "The four second branches add to 2, so the tree is wrong",
         right: "Each pair of second branches totals 1; the four complete paths total 1",
@@ -421,39 +421,39 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       id: "p1",
       prompt:
         "For the spinner with P(red) = 1/3 and P(blue) = 2/3, find P(red then red) in two spins.",
-      hint: "The spins are independent. Multiply the probability of red by itself.",
+      hint: "The spins are independent, so multiply red by itself.",
       answer: "1/9",
       feedback: {
         correct:
           "1/3 × 1/3 = 1/9. The path means red on the first spin and red on the second.",
         incorrect:
-          "Multiply along the path, not add: 1/3 × 1/3 = 1/9. Adding would give 2/3, which is the chance of a red on one spin, not two.",
+          "Multiply along the path: 1/3 × 1/3 = 1/9. Adding gives 2/3, which is the chance of one red, not two.",
       },
     },
     {
       id: "p2",
       prompt:
         "For the same spinner, find P(exactly one red) in two spins.",
-      hint: "There are two orders: red-blue and blue-red. Find each path, then add.",
+      hint: "Two orders fit: red-blue and blue-red. Find each, then add.",
       answer: "4/9",
       feedback: {
         correct:
-          "2/9 + 2/9 = 4/9. The two orders are separate paths, so their probabilities add.",
+          "2/9 + 2/9 = 4/9. The two orders are separate paths, so their chances add.",
         incorrect:
-          "Red-blue is 1/3 × 2/3 = 2/9 and blue-red is 2/3 × 1/3 = 2/9. Add the two orders: 4/9. Do not multiply them together.",
+          "Red-blue is 1/3 × 2/3 = 2/9. Blue-red is 2/3 × 1/3 = 2/9. Add them: 4/9. Do not multiply them.",
       },
     },
     {
       id: "p3",
       prompt:
         "A bag has 5 red and 3 blue counters. Two are drawn without replacement. Find P(red then red).",
-      hint: "After one red is removed, 4 red and 3 blue remain out of 7.",
+      hint: "After one red, 4 red and 3 blue remain out of 7.",
       answer: "5/14",
       feedback: {
         correct:
-          "5/8 × 4/7 = 20/56 = 5/14. Both the red count and the total count fall by one.",
+          "5/8 × 4/7 = 20/56 = 5/14. The red count and the total both fall by one.",
         incorrect:
-          "The first red is 5/8; after it is removed, the second red is 4/7. Multiply: 20/56 = 5/14. Using 5/8 twice would model replacement.",
+          "The first red is 5/8. The second is 4/7, because one red has gone. Multiply to get 20/56 = 5/14. Using 5/8 twice models replacement.",
       },
     },
     {
@@ -464,22 +464,22 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       answer: "25/28",
       feedback: {
         correct:
-          "P(blue-blue) = 3/8 × 2/7 = 6/56 = 3/28, so P(at least one red) = 1 − 3/28 = 25/28.",
+          "Blue-blue is 3/8 × 2/7 = 6/56 = 3/28. So at least one red is 1 − 3/28 = 25/28.",
         incorrect:
-          "Use the complement: blue-blue = 3/8 × 2/7 = 6/56. Then 1 − 6/56 = 50/56 = 25/28. Adding 5/8 and 4/7 would double-count the red-red path.",
+          "Use the complement: blue-blue = 6/56. Then 1 − 6/56 = 50/56 = 25/28. Adding 5/8 and 4/7 would count red-red twice.",
       },
     },
     {
       id: "p5",
       prompt:
         "A fair coin is flipped three times. Find P(at least one head).",
-      hint: "The complement is three tails. Each flip has probability 1/2.",
+      hint: "The complement is three tails, each with chance 1/2.",
       answer: "7/8",
       feedback: {
         correct:
-          "P(TTT) = 1/2 × 1/2 × 1/2 = 1/8, so P(at least one head) = 1 − 1/8 = 7/8.",
+          "P(TTT) = 1/2 × 1/2 × 1/2 = 1/8. So at least one head is 1 − 1/8 = 7/8.",
         incorrect:
-          "The complement is TTT with probability 1/8. Subtract from 1: 7/8. Multiplying 1/2 by 3 gives 3/2, which cannot be a probability.",
+          "The complement is TTT with chance 1/8. Subtract from 1 to get 7/8. Multiplying 1/2 by 3 gives 3/2, which cannot be a chance.",
       },
     },
   ],

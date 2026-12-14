@@ -39,6 +39,10 @@
     "sim-equations-quad",
     "volume",
     "trig-ratios",
+    "functions",
+    "tree-diagrams",
+    "scatter-correlation",
+    "transformations",
     "surds",
     "completing-square",
     "fractions",
@@ -57,12 +61,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 43,
-    "items": 437,
+    "concepts": 47,
+    "items": 475,
     "promptDerived": 4,
-    "withMisconceptions": 36,
-    "foundationTier": 36,
-    "higherTier": 43
+    "withMisconceptions": 40,
+    "foundationTier": 40,
+    "higherTier": 47
   },
   "concepts": [
     {
@@ -4147,6 +4151,190 @@
       ]
     },
     {
+      "id": "probability-basics",
+      "title": "Probability",
+      "subject": "maths",
+      "stage": 1,
+      "lesson": "Probability = favourable outcomes ÷ total outcomes, always between 0 (impossible) and 1 (certain). Flipping a fair coin: P(heads) = 0.5. All outcomes sum to 1, so P(not A) = 1 − P(A). Experimental probability converges on theory as trials grow — the law of large numbers in miniature.",
+      "prereqs": [],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.8277351058041678,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "sum-one",
+          "name": "Probabilities don't sum to 1",
+          "pattern": "Lists outcomes whose probabilities add to more or less than 1, or double-counts overlaps."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:probability-basics:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A bag holds 4 red, 2 blue and 2 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "3/4",
+            "1/3",
+            "1/4",
+            "1/2"
+          ],
+          "answer": 0,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 1/4 = 3/4. The answer 3/4 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.5900207018619403,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:probability-basics:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A bag holds 4 red, 4 blue and 2 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "2/5",
+            "4/5",
+            "3/5",
+            "1/5"
+          ],
+          "answer": 1,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 1/5 = 4/5. The answer 3/5 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.5909194241021759,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:probability-basics:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A bag holds 2 red and 2 blue counters. One is taken at random. Give P(red) as a decimal.",
+          "choices": [
+            "1",
+            "0.25",
+            "0.5",
+            "1.5"
+          ],
+          "answer": 2,
+          "explanation": "The bottom of the fraction is the WHOLE bag, not the other colour, so it is 2 + 2 = 4 counters in total. That makes P(red) = 2/4 = 0.5. Comparing the two colours (1) describes the mix but is not the chance of drawing red, and a probability of 0.25 would treat red as a single counter.",
+          "difficulty": 0.4,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:probability-basics:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A bag holds 2 red, 2 blue and 6 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "4/5",
+            "2/5",
+            "3/5",
+            "1/5"
+          ],
+          "answer": 1,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 3/5 = 2/5. The answer 4/5 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.5817323591420427,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:probability-basics:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A bag holds 6 red, 4 blue and 4 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "3/7",
+            "5/7",
+            "4/7",
+            "2/7"
+          ],
+          "answer": 1,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 2/7 = 5/7. The answer 5/7 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.5802720132376998,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:probability-basics:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A bag holds 4 red, 2 blue and 6 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "1/2",
+            "2/3",
+            "1/3",
+            "5/6"
+          ],
+          "answer": 0,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 1/2 = 1/2. The answer 5/6 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.5807014892436564,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:probability-basics:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A bag holds 4 red, 4 blue and 4 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "2/3",
+            "2/3.5",
+            "1/3",
+            "1/2"
+          ],
+          "answer": 0,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 1/3 = 2/3. The answer 2/3 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.6498950926703401,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:probability-basics:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A bag holds 6 red, 2 blue and 4 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "5/6",
+            "1/2",
+            "1/3",
+            "2/3"
+          ],
+          "answer": 3,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 1/3 = 2/3. The answer 5/6 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.6426910977787338,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:probability-basics:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A bag holds 2 red, 2 blue and 6 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "3/5",
+            "1/5",
+            "4/5",
+            "2/5"
+          ],
+          "answer": 3,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 3/5 = 2/5. The answer 4/5 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.6448043024074286,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:probability-basics:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A bag holds 2 red, 4 blue and 2 green counters. One counter is taken at random. What is the probability that it is NOT green? Give your answer as a fraction in its simplest form.",
+          "choices": [
+            "1/3",
+            "3/4",
+            "1/4",
+            "1/2"
+          ],
+          "answer": 1,
+          "explanation": "Every outcome together has probability 1, so P(not green) = 1 − P(green) = 1 − 1/4 = 3/4. The answer 1/2 counts the green counters a second time in the numerator — the double-counting that breaks the sum-to-1 rule.",
+          "difficulty": 0.6471182838524692,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "proportion",
       "title": "Proportion",
       "subject": "maths",
@@ -6172,6 +6360,161 @@
       ]
     },
     {
+      "id": "scatter-correlation",
+      "title": "Correlation & regression basics",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "Scatter graphs show correlation: positive (both rise), negative (one rises, one falls), or none. Correlation is not causation — ice-cream sales and drownings rise together because of summer. A line of best fit lets you interpolate safely and extrapolate with caution. Outliers can drag the whole line.",
+      "prereqs": [
+        "data-charts",
+        "straight-lines"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.9384587772167288,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "corr-cause",
+          "name": "Correlation = causation",
+          "pattern": "Concludes A causes B from a correlation alone."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:scatter-correlation:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Five points on a scatter graph are (1, 2), (2, 4), (3, 6), (4, 8) and (5, 10). Using the line of best fit y = 2x, what is the predicted y when x = 1?",
+          "choices": [
+            "4",
+            "2",
+            "1",
+            "3"
+          ],
+          "answer": 1,
+          "explanation": "Substitute the x value into the equation of the line of best fit: y = 2 × 1 = 2. That is what the line PREDICTS — a point need not sit exactly there — and here all five points do lie on it, so the correlation is perfect, which real data almost never is. Reading the x value back as the answer (1) or adding two to it (3) does not use the line at all.",
+          "difficulty": 0.4,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:scatter-correlation:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Ice-cream sales and drowning deaths rise together every summer. What does this show?",
+          "choices": [
+            "Drowning causes ice-cream buying",
+            "A third factor (heat) causes both",
+            "Ice cream causes drowning",
+            "Nothing — the data must be wrong"
+          ],
+          "answer": 1,
+          "explanation": "Two quantities rising together across a summer is a correlation, and a correlation is not a cause. Heat drives both: hot weather sells ice cream and puts more people in the water, so the two rise on the same days without either producing the other. Only a controlled comparison, where one factor is changed on purpose and the rest are held fixed, can establish causation.",
+          "difficulty": 0.4,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:scatter-correlation:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Five points on a scatter graph are (1, 2), (2, 4), (3, 6), (4, 8) and (5, 10). Using the line of best fit y = 2x, what is the predicted y when x = 4?",
+          "choices": [
+            "4",
+            "6",
+            "8",
+            "10"
+          ],
+          "answer": 2,
+          "explanation": "Substitute the x value into the equation of the line of best fit: y = 2 × 4 = 8. That is what the line PREDICTS — a point need not sit exactly there — and here all five points do lie on it, so the correlation is perfect, which real data almost never is. Reading the x value back as the answer (4) or adding two to it (6) does not use the line at all.",
+          "difficulty": 0.4,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:scatter-correlation:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A scatter graph plots 40 towns: average temperature (x °C) against hot-drink sales (y per day). The points slope downward, and a line of best fit passes through (10, 45) and (50, 22).\nUse the line to estimate hot-drink sales at 30 °C.",
+          "choices": [
+            "43.5 per day",
+            "33.5 per day",
+            "22 per day",
+            "45 per day"
+          ],
+          "answer": 1,
+          "explanation": "The line's gradient is (22 − 45) ÷ (50 − 10) = -0.575, so each extra degree costs about 0.57 sales. At 30 °C: 45 + -0.575 × (30 − 10) = 33.5 per day. Reading a value off at one of the given points ignores where 30 °C actually sits on the line.",
+          "difficulty": 0.7877235945872962,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:scatter-correlation:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A scatter graph plots 40 towns: average temperature (x °C) against hot-drink sales (y per day). The points slope downward, and a line of best fit passes through (10, 53) and (50, 24).\nUse the line to estimate hot-drink sales at 30 °C.",
+          "choices": [
+            "24 per day",
+            "38.5 per day",
+            "53 per day",
+            "48.5 per day"
+          ],
+          "answer": 1,
+          "explanation": "The line's gradient is (24 − 53) ÷ (50 − 10) = -0.725, so each extra degree costs about 0.72 sales. At 30 °C: 53 + -0.725 × (30 − 10) = 38.5 per day. Reading a value off at one of the given points ignores where 30 °C actually sits on the line.",
+          "difficulty": 0.7990745243104175,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:scatter-correlation:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A study finds a strong positive correlation between shoe size and reading ability in young children. Which conclusion is justified?",
+          "choices": [
+            "Reading ability in young children cause shoe size",
+            "Only that the two move together — age could plausibly be driving both",
+            "Shoe size cause reading ability in young children",
+            "Nothing at all can be concluded from a correlation"
+          ],
+          "answer": 1,
+          "explanation": "A correlation says two sets of numbers move together; it says nothing about mechanism. A third factor — age — explains the pair without either causing the other, and only a controlled experiment separates cause from coincidence. That does not make the correlation worthless: it makes it a question worth investigating.",
+          "difficulty": 0.8134155204240233,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:scatter-correlation:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A scatter graph plots 40 towns: average temperature (x °C) against hot-drink sales (y per day). The points slope downward, and a line of best fit passes through (10, 56) and (50, 26).\nUse the line to estimate hot-drink sales at 30 °C.",
+          "choices": [
+            "26 per day",
+            "56 per day",
+            "51 per day",
+            "41 per day"
+          ],
+          "answer": 3,
+          "explanation": "The line's gradient is (26 − 56) ÷ (50 − 10) = -0.75, so each extra degree costs about 0.75 sales. At 30 °C: 56 + -0.75 × (30 − 10) = 41 per day. Reading a value off at one of the given points ignores where 30 °C actually sits on the line.",
+          "difficulty": 0.8031885267421603,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:scatter-correlation:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A scatter graph plots 40 towns: average temperature (x °C) against hot-drink sales (y per day). The points slope downward, and a line of best fit passes through (10, 59) and (50, 36).\nUse the line to estimate hot-drink sales at 30 °C.",
+          "choices": [
+            "36 per day",
+            "57.5 per day",
+            "59 per day",
+            "47.5 per day"
+          ],
+          "answer": 3,
+          "explanation": "The line's gradient is (36 − 59) ÷ (50 − 10) = -0.575, so each extra degree costs about 0.57 sales. At 30 °C: 59 + -0.575 × (30 − 10) = 47.5 per day. Reading a value off at one of the given points ignores where 30 °C actually sits on the line.",
+          "difficulty": 0.7953989811474458,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "simultaneous",
       "title": "Simultaneous equations",
       "subject": "maths",
@@ -6823,6 +7166,378 @@
           "answer": 1,
           "explanation": "The line is y = 6x + 57: the gradient 6 is the change per minute and 57 is the volume at x = 0, the intercept. After 5 minutes: 6 × 5 + 57 = 87 litres. Answering 30 reports the water ADDED rather than the water in the tank — the intercept dropped because it was never written down.",
           "difficulty": 0.6423883739951998,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "transformations",
+      "title": "Transformations",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "Four moves: translation slides, rotation spins about a centre, reflection flips in a mirror line, enlargement scales from a centre by a scale factor. Describe each fully — direction, angle/centre, line, factor — or perform them on grid. Negative and fractional scale factors take it further: k = ½ shrinks, k = −1 rotates 180° and flips.",
+      "prereqs": [
+        "coordinates"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.8860667922883294,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "sf-area",
+          "name": "Applies scale factor to area directly",
+          "pattern": "Doubles lengths and claims area doubles."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:transformations:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A vertex at (5, −4) is enlarged by scale factor −1 about the origin. Where does it move to?",
+          "choices": [
+            "(4, −5)",
+            "(−1, −1)",
+            "(−5, 4)",
+            "(−4, 4)"
+          ],
+          "answer": 2,
+          "explanation": "Enlargement multiplies both coordinates by the scale factor from the centre: (5, −4) × −1 = (−5, 4). A negative k also rotates 180° about the centre.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A square of side 2 cm is enlarged by scale factor 3. What is its new AREA, in cm²?",
+          "choices": [
+            "12",
+            "6",
+            "18",
+            "36"
+          ],
+          "answer": 3,
+          "explanation": "An enlargement scales every length by the scale factor, so a side of 2 cm becomes 6 cm. Area is two lengths multiplied, which is why it scales by the factor twice: 3 × 3 = 9, giving 9 × 2² = 36 cm². Scaling the area by 3 once (12) is the classic error — the factor is applied to each dimension, not to the result.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:transformations:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A vertex at (6, 4) is enlarged by scale factor −2 about the origin. Where does it move to?",
+          "choices": [
+            "(−12, −8)",
+            "(−3, −2)",
+            "(−2, −2)",
+            "(4, 2)"
+          ],
+          "answer": 0,
+          "explanation": "Enlargement multiplies both coordinates by the scale factor from the centre: (6, 4) × −2 = (−12, −8). A negative k also rotates 180° about the centre.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A square of side 7 cm is enlarged by scale factor 3. What is its new AREA, in cm²?",
+          "choices": [
+            "63",
+            "21",
+            "441",
+            "147"
+          ],
+          "answer": 2,
+          "explanation": "An enlargement scales every length by the scale factor, so a side of 7 cm becomes 21 cm. Area is two lengths multiplied, which is why it scales by the factor twice: 3 × 3 = 9, giving 9 × 7² = 441 cm². Scaling the area by 3 once (147) is the classic error — the factor is applied to each dimension, not to the result.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:transformations:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A vertex at (−3, 1) is enlarged by scale factor 2 about the origin. Where does it move to?",
+          "choices": [
+            "(−1, 3)",
+            "(−6, 2)",
+            "(−1, 1)",
+            "(2, 2)"
+          ],
+          "answer": 1,
+          "explanation": "Enlargement multiplies both coordinates by the scale factor from the centre: (−3, 1) × 2 = (−6, 2). A negative k also rotates 180° about the centre.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A vertex at (4, 3) is enlarged by scale factor 3 about the origin. Where does it move to?",
+          "choices": [
+            "(12, 9)",
+            "(3, 3)",
+            "(7, 6)",
+            "(1, 1)"
+          ],
+          "answer": 0,
+          "explanation": "Enlargement multiplies both coordinates by the scale factor from the centre: (4, 3) × 3 = (12, 9). A negative k also rotates 180° about the centre.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Point A is at (5, 5). A shape containing A is rotated 90° clockwise about the origin, and then translated by 5 to the right and 2 up. What are the coordinates of the image of A?",
+          "choices": [
+            "(0, 7)",
+            "(5, -5)",
+            "(10, 7)",
+            "(10, -3)"
+          ],
+          "answer": 3,
+          "explanation": "Do them in the order given. A 90° clockwise turn about the origin sends (x, y) to (y, −x), so A goes to (5, -5). The translation then moves that point 5 right and 2 up: (5 + 5, -5 + 2) = (10, -3). Translating the ORIGINAL point (10, 7) skips the rotation, and a 90° anticlockwise turn — (x, y) → (−y, x) — is the commonest mix-up because both are \"90 degrees\".",
+          "difficulty": 0.6568762724241242,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Point A is at (4, 6). A shape containing A is enlarged by scale factor 4 about the origin, and then reflected in the x-axis. What are the coordinates of the image of A?",
+          "choices": [
+            "(-16, 24)",
+            "(16, -24)",
+            "(4, -6)",
+            "(8, 10)"
+          ],
+          "answer": 1,
+          "explanation": "An enlargement about the origin MULTIPLIES both coordinates: (4, 6) → (16, 24). A reflection in the x-axis leaves the x-coordinate alone and flips the sign of the y-coordinate, giving (16, -24). Reflecting in the y-axis flips the other one (-16, 24), and adding the scale factor (8, 10) is the slip that confuses \"scale factor 4\" with \"move 4 squares\".",
+          "difficulty": 0.6527688830113039,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Point A is at (4, 1). A shape containing A is rotated 90° clockwise about the origin, and then translated by 5 to the right and 3 up. What are the coordinates of the image of A?",
+          "choices": [
+            "(6, -1)",
+            "(1, -4)",
+            "(4, 7)",
+            "(9, 4)"
+          ],
+          "answer": 0,
+          "explanation": "Do them in the order given. A 90° clockwise turn about the origin sends (x, y) to (y, −x), so A goes to (1, -4). The translation then moves that point 5 right and 3 up: (1 + 5, -4 + 3) = (6, -1). Translating the ORIGINAL point (9, 4) skips the rotation, and a 90° anticlockwise turn — (x, y) → (−y, x) — is the commonest mix-up because both are \"90 degrees\".",
+          "difficulty": 0.6384751869365572,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Point A is at (2, 1). A shape containing A is rotated 90° clockwise about the origin, and then translated by 5 to the right and 6 up. What are the coordinates of the image of A?",
+          "choices": [
+            "(4, 8)",
+            "(6, 4)",
+            "(7, 7)",
+            "(1, -2)"
+          ],
+          "answer": 1,
+          "explanation": "Do them in the order given. A 90° clockwise turn about the origin sends (x, y) to (y, −x), so A goes to (1, -2). The translation then moves that point 5 right and 6 up: (1 + 5, -2 + 6) = (6, 4). Translating the ORIGINAL point (7, 7) skips the rotation, and a 90° anticlockwise turn — (x, y) → (−y, x) — is the commonest mix-up because both are \"90 degrees\".",
+          "difficulty": 0.6546738397050649,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Point A is at (2, 8). A shape containing A is enlarged by scale factor 2 about the origin, and then reflected in the x-axis. What are the coordinates of the image of A?",
+          "choices": [
+            "(-4, 16)",
+            "(4, 10)",
+            "(2, -8)",
+            "(4, -16)"
+          ],
+          "answer": 3,
+          "explanation": "An enlargement about the origin MULTIPLIES both coordinates: (2, 8) → (4, 16). A reflection in the x-axis leaves the x-coordinate alone and flips the sign of the y-coordinate, giving (4, -16). Reflecting in the y-axis flips the other one (-4, 16), and adding the scale factor (4, 10) is the slip that confuses \"scale factor 2\" with \"move 2 squares\".",
+          "difficulty": 0.646201467816718,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:transformations:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Point A is at (5, 4). A shape containing A is rotated 90° clockwise about the origin, and then translated by 2 to the right and 5 up. What are the coordinates of the image of A?",
+          "choices": [
+            "(-2, 10)",
+            "(4, -5)",
+            "(6, 0)",
+            "(7, 9)"
+          ],
+          "answer": 2,
+          "explanation": "Do them in the order given. A 90° clockwise turn about the origin sends (x, y) to (y, −x), so A goes to (4, -5). The translation then moves that point 2 right and 5 up: (4 + 2, -5 + 5) = (6, 0). Translating the ORIGINAL point (7, 9) skips the rotation, and a 90° anticlockwise turn — (x, y) → (−y, x) — is the commonest mix-up because both are \"90 degrees\".",
+          "difficulty": 0.6448405989119783,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "tree-diagrams",
+      "title": "Tree diagrams & combined events",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "For independent events, multiply along a path: two heads in a row = ½ × ½ = ¼. Tree diagrams lay every path out; probabilities of complete outcome sets sum to 1. 'At least one' is easiest via the complement: P(at least one head in 3 flips) = 1 − (½)³ = 7/8. Without replacement, denominators shrink — the branches are not equal.",
+      "prereqs": [
+        "probability-basics"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.927869419818744,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "ind-dep",
+          "name": "Assumes independence",
+          "pattern": "Multiplies probabilities for events that influence each other (picking without replacement)."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:tree-diagrams:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Two independent events each have probability 1/4. Give the probability that BOTH happen, as a decimal.",
+          "choices": [
+            "0.9375",
+            "0.25",
+            "0.0625",
+            "0.5"
+          ],
+          "answer": 2,
+          "explanation": "For independent events the probabilities MULTIPLY along the branches, because both outcomes have to happen and the second does not depend on the first: 1/4 × 1/4 = 0.0625. Adding the two (0.5) answers \"either one or the other\", and 0.9375 is the chance that neither happens.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:tree-diagrams:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Two independent events each have probability 1/2. Give the probability that BOTH happen, as a decimal.",
+          "choices": [
+            "0.5",
+            "1",
+            "0.25",
+            "0.75"
+          ],
+          "answer": 2,
+          "explanation": "For independent events the probabilities MULTIPLY along the branches, because both outcomes have to happen and the second does not depend on the first: 1/2 × 1/2 = 0.25. Adding the two (1) answers \"either one or the other\", and 0.75 is the chance that neither happens.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:tree-diagrams:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Two independent events each have probability 1/3. Give the probability that BOTH happen, as a decimal.",
+          "choices": [
+            "0.1111",
+            "0.3333",
+            "0.6667",
+            "0.8889"
+          ],
+          "answer": 0,
+          "explanation": "For independent events the probabilities MULTIPLY along the branches, because both outcomes have to happen and the second does not depend on the first: 1/3 × 1/3 = 0.1111. Adding the two (0.6667) answers \"either one or the other\", and 0.8889 is the chance that neither happens.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:tree-diagrams:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Two independent events each have probability 2/5. Give the probability that BOTH happen, as a decimal.",
+          "choices": [
+            "0.16",
+            "0.4",
+            "0.84",
+            "0.8"
+          ],
+          "answer": 0,
+          "explanation": "For independent events the probabilities MULTIPLY along the branches, because both outcomes have to happen and the second does not depend on the first: 2/5 × 2/5 = 0.16. Adding the two (0.8) answers \"either one or the other\", and 0.84 is the chance that neither happens.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:tree-diagrams:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A bag holds 3 red and 2 blue counters. One is drawn, REPLACED, and a second is drawn. What is P(both red)?",
+          "choices": [
+            "3/5",
+            "3/10",
+            "9/25",
+            "6/25"
+          ],
+          "answer": 2,
+          "explanation": "9/25. Replacement makes the second draw independent of the first: (3/5)² = 9/25. Without replacement the denominator shrinks and the events become dependent — the tree's second layer must be re-drawn with the new counts.",
+          "difficulty": 0.62,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:tree-diagrams:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A bag holds 3 red and 1 blue counters. One is drawn, REPLACED, and a second is drawn. What is P(both red)?",
+          "choices": [
+            "3/4",
+            "3/16",
+            "1/2",
+            "9/16"
+          ],
+          "answer": 3,
+          "explanation": "9/16. Replacement makes the second draw independent of the first: (3/4)² = 9/16. Without replacement the denominator shrinks and the events become dependent — the tree's second layer must be re-drawn with the new counts.",
+          "difficulty": 0.62,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:tree-diagrams:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A bag holds 4 red and 2 blue counters. One is drawn, REPLACED, and a second is drawn. What is P(both red)?",
+          "choices": [
+            "2/5",
+            "4/9",
+            "2/9",
+            "2/3"
+          ],
+          "answer": 1,
+          "explanation": "4/9. Replacement makes the second draw independent of the first: (2/3)² = 4/9. Without replacement the denominator shrinks and the events become dependent — the tree's second layer must be re-drawn with the new counts.",
+          "difficulty": 0.62,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:tree-diagrams:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A bag holds 2 red and 1 blue counters. One is drawn, REPLACED, and a second is drawn. What is P(both red)?",
+          "choices": [
+            "2/9",
+            "4/9",
+            "2/3",
+            "1/3"
+          ],
+          "answer": 1,
+          "explanation": "4/9. Replacement makes the second draw independent of the first: (2/3)² = 4/9. Without replacement the denominator shrinks and the events become dependent — the tree's second layer must be re-drawn with the new counts.",
+          "difficulty": 0.62,
           "numeric": false
         }
       ]

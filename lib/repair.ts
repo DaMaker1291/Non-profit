@@ -360,6 +360,102 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "ind-dep@tree-diagrams": {
+    misconceptionId: "ind-dep",
+    conceptId: "tree-diagrams",
+    reveals:
+      "The second branch was copied from the first. Without replacement the bag changes, so the second fraction uses the new counts. With replacement it repeats, and that is a different question.",
+    contrasts: [
+      {
+        works: "Two draws from 3 red and 2 blue without replacement: P(red, red) = 3/5 × 2/4 = 3/10.",
+        worksNote:
+          "Correct. One red has left, so the second fraction is 2/4, not 3/5.",
+        fails: "Two draws without replacement: P(red, red) = 3/5 × 3/5 = 9/25.",
+        failsNote:
+          "That is the with-replacement answer. The counter was not put back, so 9/25 is too high.",
+        difference:
+          "Whether the drawer replaced the counter. Without replacement the counts drop by one.",
+        move:
+          "Write the bag's counts above the second node. Update them after each draw, then read the fraction from the new counts.",
+      },
+    ],
+    check:
+      "Draw one tree with replacement and one without. Say where the two differ and why.",
+    review: "unreviewed",
+  },
+
+  "corr-cause@scatter-correlation": {
+    misconceptionId: "corr-cause",
+    conceptId: "scatter-correlation",
+    reveals:
+      "A pattern in the dots was read as proof of cause. Correlation shows that two variables move together. A third variable, or plain chance, can make the pattern without either one causing the other.",
+    contrasts: [
+      {
+        works: "Ice cream sales and drownings rise together, and hot weather causes both.",
+        worksNote:
+          "Correct. The third variable explains the pair, so neither one causes the other.",
+        fails: "Ice cream sales cause drownings, because the two rise together.",
+        failsNote:
+          "The pattern is real and the cause is not. Warm weather raises both numbers, so a claim about cause needs more evidence.",
+        difference:
+          "What the pattern can support. It supports a link; it does not name a cause.",
+        move:
+          "Say what the graph shows, then name a third variable that could drive both. Keep the causal claim out unless a test supports it.",
+      },
+    ],
+    check:
+      "Find one real pair of variables that rise together. Name a third variable that could explain both.",
+    review: "unreviewed",
+  },
+
+  "sf-area@transformations": {
+    misconceptionId: "sf-area",
+    conceptId: "transformations",
+    reveals:
+      "The scale factor was applied to the area once instead of squared. An enlargement multiplies every length by the factor, so the area is multiplied by the factor twice.",
+    contrasts: [
+      {
+        works: "A 2 cm by 3 cm rectangle is enlarged by 2, so the area goes from 6 cm² to 24 cm².",
+        worksNote:
+          "Correct. The sides become 4 cm and 6 cm, and 4 × 6 = 24, which is 4 times 6.",
+        fails: "A 6 cm² rectangle enlarged by 2 has area 12 cm².",
+        failsNote:
+          "12 cm² is only 2 times the area. The sides doubled, so the area grows by 2 × 2 = 4.",
+        difference:
+          "The power on the factor. Lengths scale by the factor, areas by the factor squared, volumes by the factor cubed.",
+        move:
+          "Write the new sides first, then multiply them. Square the factor only to predict the area.",
+      },
+    ],
+    check:
+      "Enlarge a 3 cm square by 3 and find both areas. Say what the factor squared gives.",
+    review: "unreviewed",
+  },
+
+  "sum-one@probability-basics": {
+    misconceptionId: "sum-one",
+    conceptId: "probability-basics",
+    reveals:
+      "The chances of the outcomes were not checked against 1. Every outcome of one event together uses the whole certainty, so the labels must add to 1. A total above or below 1 leaves a gap.",
+    contrasts: [
+      {
+        works: "A bag holds 3 red and 5 blue. P(red) = 3/8 and P(blue) = 5/8, and 3/8 + 5/8 = 1.",
+        worksNote:
+          "Correct. The two outcomes cover every case, so their chances use the whole of 1.",
+        fails: "A bag holds 3 red and 5 blue, so P(red) = 3/8 and P(blue) = 3/8.",
+        failsNote:
+          "The two chances add to 3/4, which leaves 1/4 of the whole chance unaccounted for. Blue must be 5/8, because five of the eight counters are blue.",
+        difference:
+          "Whether the second chance was read from the bag or copied from the first.",
+        move:
+          "Add every outcome's chance before you finish. If the total is not 1, re-read the counts.",
+      },
+    ],
+    check:
+      "Write the chances for one event with three outcomes. Add them and say what the total must be.",
+    review: "unreviewed",
+  },
+
   "inv-prop@proportion": {
     misconceptionId: "inv-prop",
     conceptId: "proportion",

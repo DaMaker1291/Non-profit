@@ -2117,7 +2117,7 @@
         {
           "conceptId": "tree-diagrams",
           "lessonFile": true,
-          "teachingSequence": false,
+          "teachingSequence": true,
           "modality": "plan-text",
           "interaction": null,
           "browserVerified": false,

@@ -94,66 +94,66 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A logo is a triangle with vertices at (1, 1), (3, 1) and (1, 2). A designer slides it right, flips it, turns it and enlarges it. Each move has a complete description: a translation by a vector, a reflection in a named line, a rotation about a named centre through a named angle and direction, or an enlargement from a named centre by a named scale factor. The picture alone is not enough. Two different rotations can produce the same image if their centres differ, and a reflection can look like a slide if you only glance at the result. The coordinates are what make the description testable.",
+      "A logo is a triangle with corners at (1, 1), (3, 1) and (1, 2). A designer slides it, flips it, turns it and enlarges it. Each move needs a full description. A slide needs a vector. A flip needs the mirror line. A turn needs a centre, an angle and a direction. An enlargement needs a centre and a scale factor. A picture alone does not say which move was made. Two turns with different centres can give the same picture. A flip can look like a slide at a glance. The coordinates make the description testable.",
     why:
-      "Transformations are the grammar of shape: they describe how patterns repeat, how maps and screens are composed, how molecules and crystals are arranged, and how animations move. They also carry two ideas that run through mathematics — invariance (what stays the same under a change) and similarity (what changes by a common factor). A learner who can say exactly which points move and which stay fixed can reason about symmetry, tessellation and scale instead of relying on a diagram that happens to look right.",
+      "Transformations describe how shapes repeat and how screens move. They also carry two big ideas. One is invariance: what stays the same. The other is similarity: what changes by a common factor. A learner who can name the points that move can reason about patterns and scale. That learner does not depend on a picture that happens to look right.",
   },
 
   explanation: [
     {
       heading: "A transformation is a rule for every point",
       paragraphs: [
-        "A transformation maps each point of a shape to an image point. The original is the object; the result is the image. A prime mark distinguishes them: A maps to A′. The rule must be applied to every vertex, not only to the ones that are easy to see. Once the vertices are placed, the sides follow because a straight side maps to a straight side.",
-        "Translations, reflections and rotations are rigid motions: they preserve every length and every angle, so the image is congruent to the object. An enlargement preserves every angle but multiplies every length by the same scale factor, so the image is similar but not congruent unless the factor is 1 or −1. This is the first check on any description: if the image is a different size, the transformation cannot be a translation, reflection or rotation alone.",
-        "Orientation is the second check. A translation keeps the shape facing the same way. A reflection reverses the order of the vertices — a clockwise triangle becomes anticlockwise — which is why a reflected word reads backwards. A rotation keeps the order but turns the shape. An enlargement with a positive factor keeps the order; a negative factor reverses it as well as turning the shape through 180° about the centre.",
+        "A transformation maps each point of a shape to an image point. The original is the object and the result is the image. A prime mark tells them apart: A maps to A′. Apply the rule to every vertex, not just the easy ones. Once the vertices sit in place, the sides follow.",
+        "A translation, a reflection and a rotation are rigid moves. They keep every length and every angle, so the image is congruent. An enlargement keeps every angle and multiplies every length by the same factor. So its image is similar, not congruent, unless the factor is 1 or −1. A different size rules out a rigid move.",
+        "Orientation is the second check. A translation keeps the shape facing the same way. A reflection reverses the vertex order, so a clockwise triangle becomes anticlockwise. That is why a reflected word reads backwards. A rotation keeps the order and turns the shape. A negative factor reverses it and turns the shape through 180°.",
       ],
     },
     {
       heading: "Translation: add the same vector to every point",
       paragraphs: [
-        "A translation slides a shape without turning or flipping it. It is described by a column vector: the top number is the horizontal change, the bottom number the vertical change. Right and up are positive; left and down are negative. The vector (4, −1) means 4 right and 1 down.",
-        "To translate a point, add the vector to its coordinates. A triangle with vertices A(1, 2), B(3, 2) and C(2, 4), translated by (4, −1), has images A′(1 + 4, 2 − 1) = (5, 1), B′(3 + 4, 2 − 1) = (7, 1) and C′(2 + 4, 4 − 1) = (6, 3). Every vertex moves the same distance in the same direction, so the sides remain parallel and equal and the angles are unchanged.",
-        "A translation has no fixed points unless the vector is zero. Every point moves. The description is complete when the vector is given; saying “it moved right” is not enough, because the distance and the vertical change are part of the rule. A translation never changes the size, the orientation or the order of the vertices.",
+        "A translation slides a shape. It does not turn it or flip it. A column vector describes it. The top number is the horizontal change and the bottom number the vertical change. Right and up are positive, and left and down are negative. The vector (4, −1) means 4 right and 1 down.",
+        "To translate a point, add the vector to its coordinates. Take A(1, 2), B(3, 2) and C(2, 4) and the vector (4, −1). The images are A′(5, 1), B′(7, 1) and C′(6, 3). Every vertex moves the same distance in the same direction. So the sides stay parallel and equal, and the angles do not change.",
+        "A translation has no fixed points unless the vector is zero. Every point moves. The vector makes the description complete. “It moved right” is not enough. The distance and the vertical change are part of the rule. A translation never changes the size, the facing or the vertex order.",
       ],
     },
     {
-      heading: "Reflection: every point crosses the mirror line at the same distance",
+      heading: "Reflection: each point crosses the line at the same distance",
       paragraphs: [
-        "A reflection flips a shape across a mirror line. Each point and its image are the same perpendicular distance from the line, on opposite sides, and the segment joining them is perpendicular to the mirror. Points on the mirror line do not move; the mirror line is invariant. A reflection reverses orientation: a clockwise labelling becomes anticlockwise.",
-        "For a vertical line x = a, the y-coordinate stays the same and the x-coordinate is reflected: x′ = 2a − x. For a horizontal line y = b, the x-coordinate stays the same and y′ = 2b − y. For the line y = x, the coordinates swap: (x, y) maps to (y, x). For the line y = −x, (x, y) maps to (−y, −x). These rules are shortcuts for the perpendicular construction, not a separate theory.",
-        "Reflect the triangle A(1, 2), B(3, 2), C(2, 4) in y = x. A′ = (2, 1), B′ = (2, 3) and C′ = (4, 2). The side AB was horizontal; its image is vertical, because the mirror line is diagonal. Lengths and angles are unchanged, but the order of the vertices is reversed. Check that a point on the mirror, such as (5, 5), maps to itself; that is the invariant line doing its job.",
+        "A reflection flips a shape across a mirror line. A point and its image sit on opposite sides. Each is the same perpendicular distance from the line. Points on the line do not move, so the line is fixed. A reflection reverses the order of the vertices: a clockwise label becomes anticlockwise.",
+        "Each mirror line has a coordinate rule. For the vertical line x = a, y stays and x becomes 2a − x. For the horizontal line y = b, x stays and y becomes 2b − y. For y = x the coordinates swap, so (x, y) becomes (y, x). For y = −x, (x, y) becomes (−y, −x). These rules are shortcuts for the same construction.",
+        "Reflect A(1, 2), B(3, 2) and C(2, 4) in y = x. The images are A′(2, 1), B′(2, 3) and C′(4, 2). The side AB was horizontal. Its image is vertical, because the mirror line is diagonal. Lengths and angles stay the same and the vertex order reverses. A point on the line, such as (5, 5), maps to itself.",
       ],
     },
     {
       heading: "Rotation: turn about a centre through a stated angle",
       paragraphs: [
-        "A rotation turns a shape about a fixed centre. A complete description needs three things: the angle, the direction (clockwise or anticlockwise) and the centre. The centre is a point, not a shape; without it the same angle produces a different image. A rotation preserves lengths, angles and orientation — the shape is congruent — but it changes the direction the shape faces.",
-        "About the origin, the common rotations have coordinate rules. A 90° clockwise rotation maps (x, y) to (y, −x). A 180° rotation maps (x, y) to (−x, −y). A 90° anticlockwise rotation maps (x, y) to (−y, x). A 270° clockwise rotation is the same as 90° anticlockwise. For a centre that is not the origin, subtract the centre's coordinates, apply the rule, then add the centre back.",
-        "Rotate the triangle A(1, 1), B(3, 1), C(1, 2) by 90° clockwise about the origin. A′ = (1, −1), B′ = (1, −3) and C′ = (2, −1). The right angle at A is still a right angle, and the side lengths are unchanged. The triangle has turned, not flipped: the order A, B, C remains clockwise. A 180° rotation about the origin would give (−1, −1), (−3, −1) and (−1, −2), which is the same as an enlargement by scale factor −1 from the origin.",
+        "A rotation turns a shape about a fixed centre. A full description needs three things: the angle, the direction and the centre. The centre is a point, not a shape. Without it, the same angle gives a different image. A rotation keeps lengths, angles and order, but the shape faces a new way.",
+        "About the origin, the common turns have simple rules. A 90° clockwise turn maps (x, y) to (y, −x). A 180° turn maps (x, y) to (−x, −y). A 90° anticlockwise turn maps (x, y) to (−y, x). A 270° clockwise turn is the same as a 90° anticlockwise turn. For another centre, subtract it, apply the rule, then add it back.",
+        "Turn A(1, 1), B(3, 1) and C(1, 2) by 90° clockwise about the origin. The images are A′(1, −1), B′(1, −3) and C′(2, −1). The right angle at A is still a right angle and the sides are unchanged. The shape has turned, not flipped, so the order A, B, C still runs clockwise. A 180° turn gives (−1, −1), (−3, −1) and (−1, −2). That matches a factor of −1 from the origin.",
       ],
     },
     {
-      heading: "Enlargement: multiply distances from the centre by the scale factor",
+      heading: "Enlargement: multiply the distance from the centre",
       paragraphs: [
-        "An enlargement needs a centre and a scale factor. For every vertex, draw a ray from the centre through the vertex and measure its distance. The image lies on the same ray at the scale factor times that distance. A factor greater than 1 enlarges; a factor between 0 and 1 shrinks; a factor of 1 leaves the shape unchanged. The centre itself is fixed.",
-        "For an enlargement from the origin with factor k, (x, y) maps to (kx, ky). With k = 2, A(1, 1) maps to (2, 2), B(3, 1) to (6, 2) and C(1, 2) to (2, 4). Every side is twice as long, so the perimeter is twice as long. Every angle is unchanged, so the image is similar to the object, not congruent. The area is multiplied by k²: with k = 2 the area is four times as large; with k = 3 it is nine times as large; with k = 1/2 it is one quarter.",
-        "A negative scale factor places the image on the opposite ray from the centre. A factor of −1 maps (x, y) to (−x, −y): the image is the same size, turned through 180° about the centre. A factor of −2 also turns it 180° and makes every length twice as long. A negative enlargement is not a reflection; it is a rotation through 180° combined with a scaling. The area factor is k², so it is positive even when k is negative.",
+        "An enlargement needs a centre and a scale factor. Draw a ray from the centre through each vertex and measure its distance. The image sits on the same ray at the factor times that distance. A factor above 1 enlarges and a factor between 0 and 1 shrinks. A factor of 1 changes nothing, and the centre is fixed.",
+        "From the origin with factor k, (x, y) maps to (kx, ky). With k = 2 the rule gives A′(2, 2), B′(6, 2) and C′(2, 4). Every side is twice as long, so the perimeter doubles. Every angle is unchanged, so the image is similar and not congruent. Area is multiplied by k²: with k = 2 the area is 4 times as large.",
+        "A negative factor puts the image on the opposite ray. A factor of −1 maps (x, y) to (−x, −y). The size stays and the shape turns 180°. A factor of −2 also turns it 180° and doubles every length. A negative enlargement is not a reflection. It is a 180° turn plus a scaling. The area factor is k², so it stays positive.",
       ],
     },
     {
       heading: "Describe fully, then check the invariants",
       paragraphs: [
-        "A complete description has a different shape for each transformation. Translation: give the vector. Reflection: give the equation of the mirror line. Rotation: give the angle, the direction and the centre. Enlargement: give the centre and the scale factor. “It turned” or “it flipped” is not a description; the mark scheme needs the parameters that determine the image uniquely.",
-        "Check congruence and orientation first. If lengths and angles are unchanged and the order of the vertices is unchanged, the transformation may be a translation or rotation. If lengths and angles are unchanged but the order is reversed, it is a reflection (or a combination containing one). If lengths have changed by a common factor and angles are unchanged, it is an enlargement. A mixture of size change and reversal indicates an enlargement with a negative factor, or a sequence.",
-        "Finally, check a point. Apply the proposed rule to one vertex and see whether it lands on the stated image. For a rotation, the distance from the centre must be the same before and after. For a reflection, the mirror line must be the perpendicular bisector of the segment joining a point and its image. For an enlargement, the centre, the object point and the image point must be collinear, and the distance ratio must equal the scale factor. These checks catch a wrong centre, a sign error and a reflection confused with a rotation.",
+        "Each transformation has its own full description. Give the vector for a translation, and the mirror line for a reflection. Give the angle, the direction and the centre for a rotation. Give the centre and the factor for an enlargement. “It turned” is not a description. The marks need the values that fix the image.",
+        "Check size and order first. Equal lengths and angles with the same order mean a translation or a rotation. Equal lengths and angles with a reversed order mean a reflection. Lengths changed by a common factor, with angles unchanged, mean an enlargement. A size change with a reversal means a negative factor or a sequence.",
+        "Then test one point. Apply the rule to a vertex and see where it lands. For a rotation, the distance from the centre must not change. For a reflection, the mirror line halves the segment between the point and its image. For an enlargement, the centre, the point and the image lie on one line. These checks catch a wrong centre, a sign slip or a swap.",
       ],
     },
     {
-      heading: "Sequences and a single equivalent transformation",
+      heading: "Sequences and a single equal transformation",
       paragraphs: [
-        "Two transformations applied one after the other can produce an image that a single transformation could also produce. For example, a 180° rotation about the origin maps (x, y) to (−x, −y), and a reflection in the x-axis maps that to (−x, y), which is exactly a reflection in the y-axis. The two-step sequence and the single reflection have the same effect on every point, so they are equivalent.",
-        "Not every sequence collapses to one of the four basic transformations. A reflection followed by a translation parallel to the mirror line is a glide reflection, which is not a translation, a reflection, a rotation or an enlargement. The lesson's claim is narrower and safer: check whether the final coordinates match a single candidate rule; if they do not, describe the sequence rather than inventing a transformation.",
-        "Order matters. A translation after a rotation generally gives a different image from the same rotation after the translation. When a question asks for a sequence, apply the transformations in the order stated and track each vertex. When it asks for a single equivalent transformation, test a candidate on all vertices, not just the one that suggested it.",
+        "Two transformations in a row can match one single transformation. A 180° turn about the origin maps (x, y) to (−x, −y). A reflection in the x-axis then maps that to (−x, y). That is exactly a reflection in the y-axis. Both routes move every point the same way, so they are equivalent.",
+        "Not every pair reduces to one basic move. A reflection followed by a slide along its own line is a glide reflection. That is not a translation, a reflection, a rotation or an enlargement. The safe claim is narrower. Test whether the coordinates match a single rule. If they do not, describe the pair.",
+        "Order matters. A rotation then a translation usually differs from the translation then the rotation. When a question asks for a sequence, apply the moves in order. Track each vertex. When it asks for one equal move, test a candidate on all vertices. Do not test only the vertex that gave you the idea.",
       ],
     },
   ],
@@ -163,51 +163,51 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A translation adds one vector to every vertex. The shape keeps its size and orientation.",
+        "A translation adds one vector to every vertex. The shape keeps its size and its orientation.",
       notation:
         "A(1, 2) + (4, −1) = A′(5, 1)   ·   B(3, 2) → B′(7, 1)   ·   C(2, 4) → C′(6, 3)",
       caption:
-        "The top number of the vector is the horizontal change and the bottom number the vertical change. Right and up are positive.",
+        "The top number of the vector is the horizontal change. The bottom number is the vertical change. Right and up are positive. Every vertex moves the same way, so the image stays congruent to the object.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A reflection puts each point the same perpendicular distance on the other side of the mirror line. Points on the line do not move.",
+        "A reflection puts each point the same distance on the other side. The distance is measured at a right angle. Points on the line do not move.",
       notation:
         "in y = x: (x, y) → (y, x)   ·   (1, 2) → (2, 1)   ·   in y = −x: (x, y) → (−y, −x)",
       caption:
-        "The mirror line is the perpendicular bisector of every segment joining a point to its image. Reflection reverses orientation.",
+        "The mirror line cuts every segment between a point and its image. The cut is at a right angle, in the middle. Points on the line stay where they are. A reflection reverses the order of the vertices.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A rotation about the origin has a coordinate rule. A complete description also names the centre and the direction.",
+        "A rotation about the origin has a coordinate rule. A full description also names the centre and the direction.",
       notation:
         "90° clockwise: (x, y) → (y, −x)   ·   180°: (x, y) → (−x, −y)   ·   90° anticlockwise: (x, y) → (−y, x)",
       caption:
-        "For a centre other than the origin, subtract the centre, apply the rule, then add the centre back. Rotation preserves orientation.",
+        "For another centre, subtract the centre. Apply the rule, then add the centre back. A rotation keeps the vertex order and turns the shape through the stated angle.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "An enlargement from the origin multiplies each coordinate by the scale factor. Lengths change by k; area changes by k².",
+        "An enlargement from the origin multiplies each coordinate by the factor. Lengths change by k and area changes by k².",
       notation:
         "k = 2: (x, y) → (2x, 2y)   ·   lengths ×2   ·   area ×4   ·   k = −1: (x, y) → (−x, −y)",
       caption:
-        "The image is similar, not congruent, unless |k| = 1. A negative factor puts the image on the opposite ray and turns it through 180°.",
+        "The image is similar, not congruent, unless |k| = 1. A negative factor puts the image on the opposite ray. It also turns the shape through 180° about the centre.",
     },
     {
       id: "r5",
       kind: "maths.expression",
       body:
-        "The invariants identify the transformation family before any coordinates are calculated.",
+        "The invariants name the transformation family before you calculate any coordinates.",
       notation:
         "translation/rotation: lengths and orientation preserved   ·   reflection: lengths preserved, orientation reversed   ·   enlargement: angles preserved, lengths ×k, area ×k²",
       caption:
-        "If the image is a different size, it is not a rigid motion. If the vertex order is reversed with no size change, a reflection is involved.",
+        "If the image is a different size, the move is not rigid. If the vertex order reverses with no size change, a reflection is involved. A translation and a rotation keep both.",
     },
   ],
 
@@ -219,30 +219,30 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Identify the vector: 4 right and 1 down. A translation adds the same vector to every vertex.",
+            "Read the vector: 4 right and 1 down. A translation adds the same vector to every vertex.",
           why:
-            "The top number is horizontal and the bottom number vertical. The signs say right and down, not left and up.",
+            "The top number is horizontal and the bottom is vertical. The signs say right and down.",
         },
         {
           move: "A′ = (1 + 4, 2 − 1) = (5, 1).",
           why:
-            "Add the horizontal component to x and the vertical component to y. The prime marks the image point.",
+            "Add the horizontal part to x and the vertical part to y. The prime marks the image point.",
         },
         {
           move: "B′ = (3 + 4, 2 − 1) = (7, 1).",
           why:
-            "Every vertex moves by the same vector, so B moves exactly as A did. The side AB stays horizontal and the same length.",
+            "Every vertex moves by the same vector. So AB stays horizontal and the same length.",
         },
         {
           move: "C′ = (2 + 4, 4 − 1) = (6, 3).",
           why:
-            "Applying the rule to all three vertices avoids drawing a shape that is the right size but in the wrong place.",
+            "Rule every vertex, or you may draw the right size in the wrong place.",
         },
         {
           move:
-            "The image is A′(5, 1), B′(7, 1), C′(6, 3). It is congruent to the object and faces the same way, as a translation must.",
+            "The images are A′(5, 1), B′(7, 1) and C′(6, 3). The image is congruent and faces the same way.",
           why:
-            "The final check uses the invariants of a translation: equal lengths, equal angles and unchanged orientation.",
+            "A translation keeps the lengths, the angles and the facing. That is the check.",
         },
       ],
       answer: "A′(5, 1), B′(7, 1), C′(6, 3)",
@@ -254,31 +254,31 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Use the rule for reflection in y = x: swap the coordinates, (x, y) → (y, x).",
+            "For a reflection in y = x, swap the coordinates: (x, y) → (y, x).",
           why:
-            "The line y = x is the set of points whose two coordinates are equal. A reflection in it exchanges the horizontal and vertical distances.",
+            "Every point on y = x has equal coordinates, so a flip swaps the two distances.",
         },
         {
           move: "A′ = (2, 1) and B′ = (2, 3).",
           why:
-            "Swapping each pair places the image on the opposite side of y = x at the same perpendicular distance.",
+            "Each swap puts the image across y = x at the same perpendicular distance.",
         },
         {
           move: "C′ = (4, 2).",
           why:
-            "Every vertex follows the same rule. The side AC, originally vertical, becomes horizontal in the image.",
+            "Every vertex follows the same rule. The vertical side AC becomes horizontal.",
         },
         {
           move:
-            "The mirror line y = x is invariant: a point such as (5, 5) maps to itself because its coordinates are already equal.",
+            "The line y = x is fixed. A point such as (5, 5) maps to itself.",
           why:
-            "Points on the mirror line have zero distance from it, so they cannot move. This is the fixed set of the reflection.",
+            "A point on the mirror line has no distance from it, so it cannot move.",
         },
         {
           move:
-            "The image is A′(2, 1), B′(2, 3), C′(4, 2); lengths and angles are unchanged and the vertex order is reversed.",
+            "The images are A′(2, 1), B′(2, 3) and C′(4, 2). The order of the vertices is reversed.",
           why:
-            "The final sentence checks the defining invariants of a reflection: congruence with reversed orientation.",
+            "Equal lengths with a reversed order is the mark of a reflection.",
         },
       ],
       answer: "A′(2, 1), B′(2, 3), C′(4, 2); the line y = x is fixed",
@@ -290,31 +290,31 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Write the rule for a 90° clockwise rotation about the origin: (x, y) → (y, −x).",
+            "For a 90° clockwise turn about the origin, use (x, y) → (y, −x).",
           why:
-            "A quarter turn clockwise takes the positive x-direction to the negative y-direction. The rule encodes that turn for every point.",
+            "A quarter turn clockwise sends the positive x-direction to the negative y-direction.",
         },
         {
           move: "A′ = (1, −1) and B′ = (1, −3).",
           why:
-            "The old y-coordinate becomes the new x-coordinate, and the old x-coordinate becomes the new y with its sign changed.",
+            "The old y becomes the new x. The old x becomes the new y with its sign changed.",
         },
         {
           move: "C′ = (2, −1).",
           why:
-            "The vertex C was above A; after the turn it lies to the right of A′. A sketch of the three image points confirms the quarter turn.",
+            "C sat above A, and after the turn it sits right of A′. A sketch confirms the quarter turn.",
         },
         {
           move:
-            "The full description is a rotation of 90° clockwise about the origin (0, 0).",
+            "The full description is a 90° clockwise rotation about the origin (0, 0).",
           why:
-            "Angle, direction and centre are all required. Saying only “90°” would leave the image undetermined.",
+            "Angle, direction and centre are all needed. “90°” alone leaves the image open.",
         },
         {
           move:
-            "The image is A′(1, −1), B′(1, −3), C′(2, −1). Lengths and angles are unchanged and the order of the vertices still turns the same way, anticlockwise.",
+            "The images are A′(1, −1), B′(1, −3) and C′(2, −1). The vertex order still turns the same way.",
           why:
-            "A rotation is a rigid motion and preserves orientation, unlike a reflection. The distances from the origin are unchanged.",
+            "A rotation keeps orientation, so the image is congruent. The distance from the origin does not change.",
         },
       ],
       answer: "A′(1, −1), B′(1, −3), C′(2, −1); 90° clockwise about the origin",
@@ -326,32 +326,32 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Use the enlargement rule from the origin: (x, y) → (2x, 2y).",
+            "For an enlargement from the origin, use (x, y) → (2x, 2y).",
           why:
-            "Each coordinate is a distance from the origin along its axis. Multiplying both by 2 puts every image point twice as far from the centre.",
+            "Each coordinate is a distance from the origin. Doubling both puts every point twice as far away.",
         },
         {
           move: "A′ = (2, 2), B′ = (6, 2) and C′ = (2, 4).",
           why:
-            "Every vertex is doubled. The image sides are parallel to the object sides because the same factor is applied to both coordinates.",
+            "Every vertex is doubled. The image sides stay parallel to the object sides.",
         },
         {
           move:
-            "The object's area is ½ × 2 × 1 = 1 square unit; the image's area is ½ × 4 × 2 = 4 square units.",
+            "The object area is ½ × 2 × 1 = 1 square unit. The image area is ½ × 4 × 2 = 4 square units.",
           why:
-            "The base and height both double, so the area is multiplied by 2 × 2. A direct count of grid squares confirms the factor of 4.",
+            "The base and the height both double, so the area grows by 2 × 2. A grid count confirms 4.",
         },
         {
           move:
-            "The length scale factor is 2 and the area scale factor is 2² = 4. The image is similar but not congruent.",
+            "The length factor is 2 and the area factor is 2² = 4. The image is similar, not congruent.",
           why:
-            "Enlargement preserves angles, so the shape is the same in form; it changes every length by k and every area by k².",
+            "An enlargement keeps the angles, so the shape is the same in form. It changes lengths by k and area by k².",
         },
         {
           move:
-            "The image is A′(2, 2), B′(6, 2), C′(2, 4), with every length twice as long and the area 4 times as large.",
+            "The images are A′(2, 2), B′(6, 2) and C′(2, 4). Every length doubles and the area is 4 times as large.",
           why:
-            "The final line names both factors. Saying “area doubles” would confuse the length factor with the area factor.",
+            "Both factors belong in the answer. “Area doubles” confuses the length factor with the area factor.",
         },
       ],
       answer: "A′(2, 2), B′(6, 2), C′(2, 4); area ×4",
@@ -363,9 +363,9 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "m1",
       belief: "A reflection in the x-axis changes the x-coordinate, because the mirror is horizontal.",
       whyItFails:
-        "Reflection in the x-axis keeps each point's horizontal position and reverses its vertical distance from the axis: (x, y) → (x, −y). Changing the x-coordinate is a reflection in the y-axis. The axis named in the mirror line is the coordinate that stays the same, not the one that changes.",
+        "A reflection in the x-axis keeps the horizontal position and flips the vertical distance: (x, y) → (x, −y). Changing x would be a reflection in the y-axis. The axis in the name is the line the point moves across, so the other coordinate stays.",
       correction:
-        "For a reflection in the x-axis, the image of (3, 4) is (3, −4). For a reflection in the y-axis, it is (−3, 4). Sketch the mirror line and check which coordinate is measured perpendicular to it.",
+        "Reflect (3, 4) in the x-axis and you get (3, −4). Reflect it in the y-axis and you get (−3, 4). Sketch the mirror line and see which coordinate is perpendicular to it.",
       contrast: {
         wrong: "Reflect (3, 4) in the x-axis → (−3, 4)",
         right: "Reflect (3, 4) in the x-axis → (3, −4)",
@@ -375,9 +375,9 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "m2",
       belief: "A rotation is fully described by its angle.",
       whyItFails:
-        "The same angle about different centres produces different images. A 90° clockwise rotation about the origin and a 90° clockwise rotation about (5, 0) move the same triangle to different places. The direction also matters: clockwise and anticlockwise are different rotations unless the angle is 180°.",
+        "The same angle about different centres gives different images. A 90° clockwise turn about the origin differs from the same turn about (5, 0). The direction matters too, unless the angle is 180°.",
       correction:
-        "Give three facts: angle, direction and centre. Check the description by rotating one vertex and confirming that its distance from the centre is unchanged.",
+        "Give three facts: the angle, the direction and the centre. Then turn one vertex and check that its distance from the centre is the same.",
       contrast: {
         wrong: "Rotate 90°",
         right: "Rotate 90° clockwise about the origin (0, 0)",
@@ -387,9 +387,9 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "m3",
       belief: "An enlargement by scale factor 2 doubles the area.",
       whyItFails:
-        "An enlargement by factor k multiplies every length by k, so it multiplies area by k². A 3 cm by 2 cm rectangle has area 6 cm²; its image under k = 2 is 6 cm by 4 cm with area 24 cm², four times as large. Doubling the area would correspond to a length factor of √2, not 2.",
+        "A factor of k multiplies every length by k, so it multiplies area by k². A 3 cm by 2 cm rectangle has area 6 cm². Its image with k = 2 is 6 cm by 4 cm. The area is 24 cm², which is 4 times as large. Doubling the area would need a length factor of √2.",
       correction:
-        "Keep the length factor and the area factor separate: lengths ×k, area ×k². For k = 3, lengths ×3 and area ×9; for k = 1/2, lengths ×1/2 and area ×1/4.",
+        "Keep the two factors apart: lengths ×k and area ×k². For k = 3 the lengths are ×3 and the area is ×9. For k = 1/2 the lengths are ×1/2 and the area is ×1/4.",
       contrast: {
         wrong: "k = 2, so the area doubles from 6 cm² to 12 cm²",
         right: "k = 2, so the area is 4 × 6 = 24 cm²",
@@ -397,11 +397,11 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
     },
     {
       id: "m4",
-      belief: "A negative scale factor is impossible, or it gives the same image as the positive factor.",
+      belief: "A negative scale factor is impossible, or it gives the same image.",
       whyItFails:
-        "A negative scale factor places the image on the opposite ray from the centre. With k = −1, (x, y) maps to (−x, −y): the image is the same size but turned through 180° about the centre. With k = −2, it is also twice as large. The area factor is k², which is positive, so the image is not “negative area”.",
+        "A negative factor puts the image on the opposite ray from the centre. With k = −1, (x, y) maps to (−x, −y). The size is the same and the shape turns 180°. With k = −2 it is also twice as large. The area factor is k², so it is positive.",
       correction:
-        "Plot the centre, the object point and the image point. For a negative factor they are collinear with the centre between the object and the image. A factor of −1 is a 180° rotation about the centre, not a reflection.",
+        "Plot the centre, the object point and the image point. With a negative factor the centre sits between them. A factor of −1 is a half-turn, not a reflection.",
       contrast: {
         wrong: "k = −1 gives the same image as k = 1",
         right: "k = −1 gives (−x, −y), a half-turn about the centre",
@@ -411,9 +411,9 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "m5",
       belief: "A translation changes the shape's size or turns it around.",
       whyItFails:
-        "A translation only slides: every point moves by the same vector. Lengths, angles and orientation are unchanged, so the image is congruent and faces the same way. A size change indicates an enlargement; a turn indicates a rotation; a reversal indicates a reflection.",
+        "A translation only slides. Every point moves by the same vector, so lengths, angles and order stay. A size change means an enlargement. A turn means a rotation, and a reversal means a reflection.",
       correction:
-        "Compare one side and one angle before and after. If they are equal and the shape faces the same way, the move is a translation. Then check the vector by subtracting an object coordinate from its image coordinate.",
+        "Compare one side and one angle before and after. If both match and the shape faces the same way, the move is a translation. Then find the vector by subtracting the object from the image.",
       contrast: {
         wrong: "The triangle got bigger, so it was translated",
         right: "The triangle kept its size and orientation, so it was translated; its vector is image − object",
@@ -421,11 +421,11 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
     },
     {
       id: "m6",
-      belief: "Any sequence of two transformations is equivalent to one of the four basic transformations.",
+      belief: "Any two transformations together equal one of the four basic moves.",
       whyItFails:
-        "A reflection followed by a translation parallel to the mirror line is a glide reflection, which is not a translation, reflection, rotation or enlargement. Even when a single equivalent exists, the order matters: a rotation then a translation generally differs from the translation then the rotation.",
+        "A reflection followed by a slide along its own line is a glide reflection. That is not a translation, reflection, rotation or enlargement. Even when one move is equivalent, the order matters. A rotation then a slide differs from the slide then the rotation.",
       correction:
-        "Test a candidate single rule on every vertex. If the coordinates do not match, keep the sequence as the answer. Do not force a sequence into a named transformation just because the final picture looks familiar.",
+        "Test a candidate single rule on every vertex. If the coordinates disagree, keep the sequence in the answer. Do not force a pair into a name just because the picture looks familiar.",
       contrast: {
         wrong: "Reflect then slide is just a translation",
         right: "Reflect in a line then slide along it is a glide reflection, not one of the four basic moves",
@@ -437,25 +437,25 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
     {
       id: "p1",
       prompt: "Translate the point (−2, 3) by the vector (5, −4).",
-      hint: "Add the horizontal component to x and the vertical component to y.",
+      hint: "Add the horizontal part to x and the vertical part to y.",
       answer: "(3, −1)",
       feedback: {
         correct:
           "(−2 + 5, 3 − 4) = (3, −1). The point moves 5 right and 4 down.",
         incorrect:
-          "Add each component separately: x = −2 + 5 = 3 and y = 3 − 4 = −1. The image is (3, −1), not (7, −1) or (3, 7).",
+          "Add each part on its own: x = −2 + 5 = 3 and y = 3 − 4 = −1. The image is (3, −1), not (7, −1) or (3, 7).",
       },
     },
     {
       id: "p2",
       prompt: "Reflect the point (4, −1) in the x-axis.",
-      hint: "The x-axis is horizontal, so the x-coordinate stays and the y-coordinate changes sign.",
+      hint: "The x-axis is horizontal, so x stays and y changes sign.",
       answer: "(4, 1)",
       feedback: {
         correct:
-          "(4, −1) → (4, 1). The point crosses the x-axis vertically and stays the same distance from it.",
+          "(4, −1) → (4, 1). The point crosses the x-axis and stays the same distance from it.",
         incorrect:
-          "Reflection in the x-axis changes the sign of y only: (4, −1) → (4, 1). Changing x would be a reflection in the y-axis.",
+          "A reflection in the x-axis changes only the sign of y: (4, −1) → (4, 1). Changing x would be a reflection in the y-axis.",
       },
     },
     {
@@ -465,22 +465,22 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       answer: "(−2, −5)",
       feedback: {
         correct:
-          "(2, 5) → (−2, −5). The point ends on the opposite side of the origin, the same distance away.",
+          "(2, 5) → (−2, −5). The point lands opposite the origin, the same distance away.",
         incorrect:
-          "For 180° about the origin, both coordinates change sign: (−2, −5). Changing only one sign would be a reflection, not a half-turn.",
+          "For 180° about the origin, both signs change: (−2, −5). One sign alone would be a reflection, not a half-turn.",
       },
     },
     {
       id: "p4",
       prompt:
         "Enlarge the point (3, −2) by scale factor 3 from the origin. Give the image and the area factor.",
-      hint: "Multiply both coordinates by 3; the area factor is the square of the length factor.",
+      hint: "Multiply both coordinates by 3. The area factor is the square of the length factor.",
       answer: "(9, −6); area ×9",
       feedback: {
         correct:
-          "(3 × 3, −2 × 3) = (9, −6). Lengths are three times as long, so area is 3² = 9 times as large.",
+          "(3 × 3, −2 × 3) = (9, −6). Lengths are 3 times as long, so the area is 3² = 9 times as large.",
         incorrect:
-          "Multiply each coordinate by the scale factor: (9, −6). The area factor is 9, not 3, because area uses two dimensions.",
+          "Multiply each coordinate by the factor: (9, −6). The area factor is 9, not 3, because area has two dimensions.",
       },
     },
     {
@@ -490,9 +490,9 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       answer: "(5, 2)",
       feedback: {
         correct:
-          "(2, 5) → (5, 2). The point and its image are the same perpendicular distance from the diagonal line.",
+          "(2, 5) → (5, 2). The point and its image sit the same perpendicular distance from the diagonal.",
         incorrect:
-          "Swap the coordinates for y = x: (5, 2). Changing signs would be a reflection in y = −x, not y = x.",
+          "Swap the coordinates for y = x: (5, 2). Changing the signs would be a reflection in y = −x.",
       },
     },
     {
@@ -502,9 +502,9 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       answer: "(−1, 3)",
       feedback: {
         correct:
-          "(−1, 3). The old y becomes the new negative x, and the old x becomes the new y.",
+          "(−1, 3). The old y becomes the new negative x. The old x becomes the new y.",
         incorrect:
-          "Use (x, y) → (−y, x): (3, 1) → (−1, 3). The clockwise rule would give (1, −3), a different quarter turn.",
+          "Use (x, y) → (−y, x): (3, 1) → (−1, 3). The clockwise rule gives (1, −3), a different quarter turn.",
       },
     },
   ],

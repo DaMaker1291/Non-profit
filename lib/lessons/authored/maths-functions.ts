@@ -77,50 +77,50 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A vending machine takes one code and returns one item. Type the same code twice and you get the same item; type a code that does not exist and the machine does nothing. A function is that kind of rule: each allowed input has exactly one output. The notation f(4) = 11 means “the rule called f turns 4 into 11”, not “f multiplied by 4”. Once the bracket is read as the input slot, composition and inverses stop being symbol puzzles and become questions about machines joined in a row.",
+      "A vending machine takes one code and gives one item. Type the same code twice and you get the same item. A function is a rule of that kind. Each input it allows has exactly one output. So f(4) = 11 means the rule f turns 4 into 11. It does not mean f times 4. Read the bracket as the input slot, and composition becomes simple. It is machines joined in a row.",
     why:
-      "Functions are the language later mathematics uses to describe change. A conversion formula, a cost model, a curve and a sequence rule are all functions, and an inverse answers “what input would produce this output?”. The same notation also carries the restrictions that keep a model honest: a denominator cannot be zero and a square root cannot be negative. Getting the notation right now prevents errors that would otherwise survive into graphs, calculus and data work.",
+      "Functions are the language later mathematics uses to describe change. A conversion formula is a function. So is a cost model, a curve and a sequence rule. An inverse answers a useful question. Which input would give this output? The same notation states the limits that keep a model honest. A denominator cannot be zero, and a square root cannot be negative. Get the notation right now, and graphs and calculus come easier later.",
   },
 
   explanation: [
     {
       heading: "The bracket is the input, not a multiplication",
       paragraphs: [
-        "The statement f(x) = 2x + 3 defines a rule. To evaluate f(4), replace every x in the rule with 4: f(4) = 2(4) + 3 = 11. The brackets around the 4 are function notation, not multiplication. Writing f × 4 would be a different operation and would not use the rule at all.",
-        "The same substitution works when the input is an expression. f(x + 1) means “put the whole expression x + 1 wherever the rule has x”: f(x + 1) = 2(x + 1) + 3 = 2x + 2 + 3 = 2x + 5. It does not mean f(x) + 1 = 2x + 4. The function acts on the entire bracket, so the +1 is doubled along with the x.",
-        "This is why brackets matter in composition as well. For f(x) = x² and an input x + 2, f(x + 2) = (x + 2)² = x² + 4x + 4, not x² + 4. The square applies to the whole input, and expanding it produces the cross term. A learner who treats the bracket as decoration loses that term and changes the function.",
+        "The statement f(x) = 2x + 3 defines a rule. To find f(4), put 4 everywhere the rule has x. So f(4) = 2(4) + 3 = 11. The brackets round the 4 are function notation. They do not mean multiply. Writing f × 4 would use a different operation, not the rule.",
+        "The same substitution works when the input is an expression. f(x + 1) means put the whole of x + 1 where the rule has x. So f(x + 1) = 2(x + 1) + 3 = 2x + 2 + 3 = 2x + 5. It does not mean f(x) + 1 = 2x + 4. The function acts on the whole bracket, so the 1 is doubled as well.",
+        "This is why brackets matter in composition too. Take f(x) = x² with the input x + 2. Then f(x + 2) = (x + 2)² = x² + 4x + 4, not x² + 4. The square applies to the whole input, and expanding gives the cross term. Treat the bracket as decoration and that term disappears.",
       ],
     },
     {
-      heading: "Composition is a row of machines, applied inside out",
+      heading: "Composition is a row of machines, read inside out",
       paragraphs: [
-        "The composite g(f(x)) means “do f first, then feed its output into g”. With f(x) = 2x + 3 and g(x) = x², f(2) = 7, and then g(7) = 49, so g(f(2)) = 49. The inner function is evaluated first because its output is the input to the outer one.",
-        "The reverse order is usually different. f(g(2)) = f(4) = 11, not 49. Composition is not generally commutative: putting on socks and then shoes is not the same as putting on shoes and then socks. A function is a process with an order, and the notation reads from the inside out.",
-        "An algebraic composite can be formed before any number is chosen. g(f(x)) = g(2x + 3) = (2x + 3)². Expanding is optional unless the question asks for a simplified expression, but the substitution must keep the whole inner expression in the outer function's input slot. Evaluating at a particular x is then a check on the composite, not a substitute for forming it.",
+        "The composite g(f(x)) means do f first, then feed the result into g. Take f(x) = 2x + 3 and g(x) = x². Here f(2) = 7, so g(7) = 49, and g(f(2)) = 49. The inner function runs first, because its output is the outer input.",
+        "The other order usually gives a different answer. f(g(2)) = f(4) = 11, not 49. Composition does not commute in general. Socks then shoes is not the same as shoes then socks. A function is a process with an order, and the notation reads from inside out.",
+        "You can form an algebraic composite before choosing a number. g(f(x)) = g(2x + 3) = (2x + 3)². Expanding is optional unless the question asks for a simplified form. The substitution must keep the whole inner expression in the outer slot. Evaluating at one x is a check, not a substitute for forming it.",
       ],
     },
     {
       heading: "An inverse runs the machine backwards",
       paragraphs: [
-        "The inverse function f⁻¹ undoes f. If f(4) = 11, then f⁻¹(11) = 4. To find it, write y = f(x), swap x and y, and solve for the new y. For f(x) = 2x + 3: y = 2x + 3 becomes x = 2y + 3 after the swap. Then x − 3 = 2y and y = (x − 3)/2, so f⁻¹(x) = (x − 3)/2.",
-        "The notation f⁻¹(x) does not mean 1/f(x). The reciprocal of 2x + 3 is 1/(2x + 3), which is a different function entirely. The superscript −1 on a function name means “the inverse process”, while a power on a number means “reciprocal”. The context of the symbol decides which meaning applies.",
-        "Composition verifies an inverse. f(f⁻¹(x)) should return x, and f⁻¹(f(x)) should also return x wherever both are defined. For f(x) = 2x + 3 and f⁻¹(x) = (x − 3)/2, f(f⁻¹(x)) = 2((x − 3)/2) + 3 = x, and f⁻¹(f(x)) = ((2x + 3) − 3)/2 = x. A claimed inverse that fails either composition is not the inverse, even if it looks plausible.",
+        "The inverse function f⁻¹ undoes f. If f(4) = 11, then f⁻¹(11) = 4. To find it, write y = f(x) and swap x with y. Then solve for the new y. For f(x) = 2x + 3, y = 2x + 3 becomes x = 2y + 3. Then x − 3 = 2y, so y = (x − 3)/2 and f⁻¹(x) = (x − 3)/2.",
+        "The notation f⁻¹(x) does not mean 1/f(x). The reciprocal of 2x + 3 is 1/(2x + 3), which is a different function. A superscript −1 on a function name means the inverse process. A power on a number means the reciprocal. The symbol's own context decides which applies.",
+        "Composition is the test for an inverse. f(f⁻¹(x)) should give x, and f⁻¹(f(x)) should also give x, wherever both are defined. For f(x) = 2x + 3 and f⁻¹(x) = (x − 3)/2, f(f⁻¹(x)) = 2((x − 3)/2) + 3 = x. And f⁻¹(f(x)) = ((2x + 3) − 3)/2 = x. A claimed inverse that fails either test is not the inverse. It can still look plausible.",
       ],
     },
     {
       heading: "Domain and range are part of the rule",
       paragraphs: [
-        "The domain is the set of inputs the function accepts; the range is the set of outputs it can produce. For f(x) = 1/(x − 5), the denominator cannot be zero, so x = 5 is excluded and the domain is all real numbers except 5. For f(x) = √(x + 3), the expression under the square root cannot be negative, so x + 3 ≥ 0 and x ≥ −3.",
-        "A graph shows the domain as the horizontal spread of the curve and the range as its vertical spread. The vertical line test asks whether any input has more than one output: if a vertical line crosses the graph twice, the rule is not a function because one input has two outputs. The horizontal line test asks whether an inverse will also be a function: if a horizontal line crosses twice, two different inputs share an output, so undoing it would not know which input to return.",
-        "The square function f(x) = x² fails the horizontal line test on all real numbers: f(2) = 4 and f(−2) = 4. Its inverse would have to return both 2 and −2 from the input 4, which is not a single output. Restricting the domain to x ≥ 0 makes the inverse √x a function. A restriction is not a technicality; it selects the part of the original process that can be reversed unambiguously.",
+        "The domain is the set of inputs the function accepts. The range is the set of outputs it gives. For f(x) = 1/(x − 5) the denominator cannot be zero, so x = 5 is out. The domain is every real number except 5. For f(x) = √(x + 3) the root cannot be negative, so x + 3 ≥ 0 and x ≥ −3.",
+        "A graph shows the domain as the horizontal spread. The range is the vertical spread. The vertical line test asks a simple question. Does any input have two outputs? A vertical line that crosses twice says the rule is not a function. The horizontal line test asks about the inverse. A line that crosses twice means two inputs share an output. Undoing it cannot choose which one to return.",
+        "The square function f(x) = x² fails the horizontal line test on all reals. f(2) = 4 and f(−2) = 4. Its inverse would have to return 2 and −2 from the input 4, which is not one output. Restrict the domain to x ≥ 0 and the inverse √x is a function. The restriction is not a technicality. It selects the part that can be reversed without doubt.",
       ],
     },
     {
       heading: "Functions describe relationships, not only formulas",
       paragraphs: [
-        "A function can be given by a formula, a table, a graph or a rule in words, provided each allowed input has one output. A table of train fares by destination is a function if every destination has exactly one fare. A graph is a function if it passes the vertical line test. The notation f(x) names the output, not the formula, so different formulas can define the same function on the same domain.",
-        "In a modelling context, the domain is often narrower than the algebra suggests. A cost function C(n) = 3n + 20 may make sense for whole numbers of items, not for n = −4 or n = 2.5. The formula can be evaluated at those inputs, but the model cannot. Stating the domain is part of interpreting the answer, not an optional extra.",
-        "The range follows from the domain and the rule. For f(x) = x² with domain x ≥ 0, the outputs are all non-negative, so the range is y ≥ 0. For the same formula with domain all real numbers, the range is still y ≥ 0, but the inverse is not a function. Domain and invertibility are connected: a one-to-one function, one output per input in both directions, has an inverse on that domain.",
+        "A function can come as a formula, a table or a graph. It can also come as a rule in words. Each input must have one output. A table of train fares by destination is a function. Each destination must have exactly one fare. A graph is a function if it passes the vertical line test. The notation f(x) names the output, not the formula. So two formulas can define the same function.",
+        "In a model the domain is often narrower than the algebra. A cost function C(n) = 3n + 20 fits whole numbers of items. It does not fit n = −4 or n = 2.5. The formula can be evaluated at those inputs, but the model cannot. Stating the domain is part of reading the answer, not an extra.",
+        "The range follows from the domain and the rule. For f(x) = x² with x ≥ 0, the outputs are not negative, so the range is y ≥ 0. With domain all reals the range is still y ≥ 0. But the inverse is not a function. Domain and invertibility are linked. A one-to-one function has an inverse on that domain.",
       ],
     },
   ],
@@ -133,26 +133,26 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
         "The bracket is the input slot. The whole expression inside it replaces every x in the rule.",
       notation: "f(x) = 2x + 3  →  f(4) = 2(4) + 3 = 11  ·  f(x + 1) = 2(x + 1) + 3 = 2x + 5",
       caption:
-        "f(x + 1) is not f(x) + 1. The +1 is part of the input, so it is doubled along with x.",
+        "f(x + 1) is not f(x) + 1. The + 1 is part of the input, so it doubles along with x. For f(x) = 2x + 3, f(x + 1) = 2x + 5, which is one more than 2x + 4.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A composite function applies the inner function first and feeds its output into the outer function.",
+        "A composite function applies the inner one first. Its output becomes the outer function's input.",
       notation: "f(x) = 2x + 3, g(x) = x²  →  g(f(2)) = g(7) = 49  ·  f(g(2)) = f(4) = 11",
       caption:
-        "The order matters. g(f(x)) and f(g(x)) are generally different functions, just as shoes-then-socks differs from socks-then-shoes.",
+        "The order matters. g(f(x)) and f(g(x)) are usually different functions. Socks then shoes is not the same as shoes then socks. The outputs differ too.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "A function passes the vertical line test; an inverse is a function only when the original passes the horizontal line test.",
+        "A function passes the vertical line test. An inverse is a function only when the original passes the horizontal line test.",
       notation:
         "f(x) = x² on all real x: vertical test passes, horizontal test fails  ·  on x ≥ 0: both pass, inverse √x",
       caption:
-        "f(2) = 4 and f(−2) = 4, so undoing 4 would not know whether to return 2 or −2. Restricting the domain to x ≥ 0 removes the ambiguity.",
+        "f(2) = 4 and f(−2) = 4. Undoing 4 would not know whether to return 2 or −2. Restricting the domain to x ≥ 0 removes the doubt and makes the inverse √x a function.",
       figure: {
         spec: { kind: "vertical-line", probe: 1 },
         caption:
@@ -166,7 +166,7 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
         "An inverse is verified by composing it with the original function in both orders.",
       notation: "f(f⁻¹(x)) = x and f⁻¹(f(x)) = x",
       caption:
-        "For f(x) = 2x + 3 and f⁻¹(x) = (x − 3)/2, both compositions return x. A reciprocal 1/(2x + 3) does not.",
+        "For f(x) = 2x + 3 the inverse is f⁻¹(x) = (x − 3)/2. Both compositions return x. The reciprocal 1/(2x + 3) fails both tests, so it is not the inverse.",
     },
   ],
 
@@ -178,22 +178,22 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
         {
           move: "Replace x with 4: f(4) = 2(4) + 3 = 8 + 3 = 11.",
           why:
-            "The number in the bracket is the input. Substituting it into the rule gives the output.",
+            "The number in the bracket is the input. Substitution into the rule gives the output.",
         },
         {
-          move: "Replace every x with the whole expression x + 1: f(x + 1) = 2(x + 1) + 3.",
+          move: "Replace every x with the whole expression: f(x + 1) = 2(x + 1) + 3.",
           why:
-            "The bracket is the input slot. The +1 is part of the input and must be multiplied by 2 as well.",
+            "The bracket is the input slot. The 1 is part of the input, so the 2 multiplies it too.",
         },
         {
           move: "Expand: 2x + 2 + 3 = 2x + 5.",
           why:
-            "Expanding the bracket gives the simplified output. It is not 2x + 4, because the constant is doubled too.",
+            "Expanding gives the simplified output. It is not 2x + 4, because the constant is doubled as well.",
         },
         {
-          move: "Check: f(4) = 11, and for x = 1, f(2) = 7 = 2(1) + 5, so f(x + 1) = 2x + 5.",
+          move: "Check: f(4) = 11. And at x = 1, f(2) = 7 = 2(1) + 5.",
           why:
-            "A numerical check confirms the algebraic form and catches a missed term.",
+            "One numerical check confirms the algebra and catches a missed term.",
         },
       ],
       answer: "f(4) = 11 and f(x + 1) = 2x + 5",
@@ -205,7 +205,7 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
         {
           move: "Evaluate the inner function first: f(2) = 2(2) + 3 = 7.",
           why:
-            "g(f(2)) means the output of f is the input to g, so f must be evaluated before g.",
+            "In g(f(2)) the output of f is the input of g. So f runs first.",
         },
         {
           move: "Feed 7 into g: g(7) = 7² = 49, so g(f(2)) = 49.",
@@ -213,14 +213,14 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
             "The outer function acts on the inner function's output.",
         },
         {
-          move: "For f(g(2)), start with g(2) = 2² = 4, then f(4) = 11.",
+          move: "For f(g(2)), start with g(2) = 2² = 4. Then f(4) = 11.",
           why:
-            "The order is inside out again, but the inner function is now g.",
+            "The order is inside out again, but now the inner function is g.",
         },
         {
-          move: "Compare: 49 ≠ 11, so composition is not commutative here.",
+          move: "Compare: 49 ≠ 11, so the order changes the result.",
           why:
-            "The two composites are different functions of the input, not two names for the same value.",
+            "The two composites are different functions, not two names for one value.",
         },
       ],
       answer: "g(f(2)) = 49 and f(g(2)) = 11",
@@ -232,12 +232,12 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
         {
           move: "Write y = 2x + 3.",
           why:
-            "Naming the output y makes the swap of input and output explicit.",
+            "Naming the output y makes the swap of input and output clear.",
         },
         {
           move: "Swap x and y: x = 2y + 3.",
           why:
-            "The inverse must take the old output x and return the old input y, so the two roles are exchanged.",
+            "The inverse takes the old output and returns the old input, so the roles exchange.",
         },
         {
           move: "Solve for y: x − 3 = 2y, so y = (x − 3)/2.",
@@ -245,9 +245,14 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
             "Rearranging isolates the new output and gives the inverse rule.",
         },
         {
-          move: "Check f(f⁻¹(x)) = 2((x − 3)/2) + 3 = x and f⁻¹(f(x)) = ((2x + 3) − 3)/2 = x.",
+          move: "Check the first way: f(f⁻¹(x)) = 2((x − 3)/2) + 3 = x.",
           why:
-            "Both compositions must return the original input. A reciprocal would fail this test.",
+            "Both compositions must return the input. A reciprocal fails this test.",
+        },
+        {
+          move: "Check the second way: f⁻¹(f(x)) = ((2x + 3) − 3)/2 = x.",
+          why:
+            "The inverse also undoes the function when it runs first. So both orders must give x.",
         },
       ],
       answer: "f⁻¹(x) = (x − 3)/2",
@@ -259,9 +264,9 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "m1",
       belief: "f(x + 1) means f(x) + 1.",
       whyItFails:
-        "The bracket is the input, so f(x + 1) replaces every x with x + 1. For f(x) = 2x + 3, f(x + 1) = 2(x + 1) + 3 = 2x + 5, while f(x) + 1 = 2x + 4. The two differ by 1 for every x, so they are different functions.",
+        "The bracket is the input, so every x becomes x + 1. For f(x) = 2x + 3, f(x + 1) = 2(x + 1) + 3 = 2x + 5. But f(x) + 1 = 2x + 4. The two differ by 1 for every x, so they are different functions.",
       correction:
-        "Substitute the whole bracket into the rule, then expand. Check with a number: if x = 1, f(2) = 7, not f(1) + 1 = 5 + 1 = 6.",
+        "Put the whole bracket into the rule, then expand. Check with a number: if x = 1, f(2) = 7. That is not f(1) + 1 = 5 + 1 = 6.",
       contrast: {
         wrong: "f(x + 1) = f(x) + 1 = 2x + 4",
         right: "f(x + 1) = 2(x + 1) + 3 = 2x + 5",
@@ -269,11 +274,11 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "g(f(x)) and f(g(x)) are the same because both use f and g.",
+      belief: "g(f(x)) and f(g(x)) are the same, because both use f and g.",
       whyItFails:
-        "Composition is ordered. With f(x) = 2x + 3 and g(x) = x², g(f(2)) = g(7) = 49, while f(g(2)) = f(4) = 11. The inner function's output is the outer function's input, so swapping the order changes the process and usually the result.",
+        "Composition has an order. With f(x) = 2x + 3 and g(x) = x², g(f(2)) = g(7) = 49. But f(g(2)) = f(4) = 11. The inner output becomes the outer input, so swapping the order changes the result.",
       correction:
-        "Read composition from the inside out and name each stage. If the question asks for g(f(x)), form g with f(x) in its input slot; do not reverse the order.",
+        "Read composition from inside out and name each stage. For g(f(x)), put f(x) in the input slot of g. Do not reverse the order.",
       contrast: {
         wrong: "g(f(x)) = f(g(x))",
         right: "g(f(x)) applies f first, then g; f(g(x)) applies g first, then f",
@@ -283,9 +288,9 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "m3",
       belief: "f⁻¹(x) means 1/f(x).",
       whyItFails:
-        "The inverse undoes the function, while the reciprocal divides 1 by its output. For f(x) = 2x + 3, f⁻¹(11) = 4 because f(4) = 11, but 1/f(11) = 1/25. The reciprocal does not return the input.",
+        "The inverse undoes the function. The reciprocal divides 1 by the output. For f(x) = 2x + 3, f⁻¹(11) = 4 because f(4) = 11. But 1/f(11) = 1/25, which does not return the input.",
       correction:
-        "Find the inverse by writing y = f(x), swapping x and y, and solving for y. Verify with f(f⁻¹(x)) = x. The notation f⁻¹ is an inverse process, not a power.",
+        "Write y = f(x), swap x and y, then solve for y. Check with f(f⁻¹(x)) = x. The mark f⁻¹ means the inverse process, not a power.",
       contrast: {
         wrong: "f⁻¹(x) = 1/(2x + 3)",
         right: "f⁻¹(x) = (x − 3)/2",
@@ -295,9 +300,9 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "m4",
       belief: "Every function has an inverse on its whole domain.",
       whyItFails:
-        "An inverse must return exactly one input for each output. f(x) = x² gives f(2) = 4 and f(−2) = 4, so undoing 4 would have to return both 2 and −2. That is not one output, so the inverse is not a function on the full domain.",
+        "An inverse must return one input for each output. For f(x) = x², f(2) = 4 and f(−2) = 4. Undoing 4 would have to return both 2 and −2. That is two outputs, so the inverse is not a function there.",
       correction:
-        "Restrict the domain until each output has one input. For x², use x ≥ 0 and the inverse is √x. A function with an inverse on its domain is one-to-one there.",
+        "Restrict the domain until each output has one input. For x², use x ≥ 0 and the inverse is √x. A function with an inverse there is one-to-one on that domain.",
       contrast: {
         wrong: "x² has inverse ±√x everywhere",
         right: "x² on x ≥ 0 has inverse √x; the full-domain inverse is not a function",
@@ -309,13 +314,13 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
     {
       id: "p1",
       prompt: "For f(x) = 3x − 2, find f(4) and f(−2).",
-      hint: "Replace x with each input separately. Keep the sign on −2 inside the bracket.",
+      hint: "Replace x with each input in turn. Keep the sign on −2 inside the bracket.",
       answer: "f(4) = 10 and f(−2) = −8",
       feedback: {
         correct:
-          "f(4) = 3(4) − 2 = 10 and f(−2) = 3(−2) − 2 = −6 − 2 = −8. Each input is substituted as a whole.",
+          "f(4) = 3(4) − 2 = 10. And f(−2) = 3(−2) − 2 = −6 − 2 = −8. Each input goes in as a whole.",
         incorrect:
-          "Substitute the whole input: 3(4) − 2 = 10 for 4, and 3(−2) − 2 = −8 for −2. The negative sign belongs to the input.",
+          "Put the whole input into the rule. For 4: 3(4) − 2 = 10. For −2: 3(−2) − 2 = −8. The negative sign belongs to the input.",
       },
     },
     {
@@ -325,21 +330,21 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       answer: "g(f(3)) = 20 and f(g(3)) = 37",
       feedback: {
         correct:
-          "f(3) = 10, so g(10) = 20. g(3) = 6, so f(6) = 37. The different results show the order matters.",
+          "f(3) = 10, so g(10) = 20. g(3) = 6, so f(6) = 37. The two answers differ, so the order matters.",
         incorrect:
-          "Start with the inner function: f(3) = 3² + 1 = 10, then g(10) = 20. For the other order, g(3) = 6, then f(6) = 37.",
+          "Start with the inner function. f(3) = 3² + 1 = 10, then g(10) = 20. For the other order, g(3) = 6, then f(6) = 37.",
       },
     },
     {
       id: "p3",
       prompt: "Find the inverse of f(x) = 5x − 4, then check f⁻¹(11).",
-      hint: "Write y = 5x − 4, swap x and y, and solve for y. Then substitute 11.",
+      hint: "Write y = 5x − 4, swap x and y, then solve for y. After that, put in 11.",
       answer: "f⁻¹(x) = (x + 4)/5 and f⁻¹(11) = 3",
       feedback: {
         correct:
-          "Swapping gives x = 5y − 4, so y = (x + 4)/5. Then f⁻¹(11) = 15/5 = 3, and f(3) = 11 confirms it.",
+          "Swapping gives x = 5y − 4, so y = (x + 4)/5. Then f⁻¹(11) = 15/5 = 3. And f(3) = 11 confirms it.",
         incorrect:
-          "The inverse is y = (x + 4)/5, not 1/(5x − 4). Substitute 11 to get 3, and check that f(3) = 11.",
+          "The inverse is y = (x + 4)/5, not 1/(5x − 4). Put in 11 to get 3, then check that f(3) = 11.",
       },
     },
   ],

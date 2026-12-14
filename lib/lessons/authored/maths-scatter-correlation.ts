@@ -92,66 +92,66 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A café records the outdoor temperature and its hot-drink sales for ten days. On a scatter graph, the points tend to fall as temperature rises: hotter days, fewer hot drinks. That is negative correlation. A second graph of hours studied against test score tends to rise: positive correlation. A third graph of shoe size against test score is a formless cloud: no useful correlation. The direction and the tightness of the cloud are the first things to read. The second thing is what the pattern does not say: none of these graphs, by itself, proves that one variable causes the other.",
+      "A café records the temperature and its hot-drink sales for ten days. The dots fall to the right: hotter days mean fewer hot drinks. That is negative correlation. Hours studied and test score rise together instead, which is positive correlation. Shoe size and test score show no pattern at all, so there is no correlation. Read the direction first, then the tightness of the cloud. The graph does not prove that one thing caused the other.",
     why:
-      "Scatter graphs are how data with two measurements is inspected before a model is fitted. They appear in science practicals, economics, public health and machine learning. The line of best fit is a summary, and a summary is only useful inside the range and conditions it was made from. Interpolation is a reading inside that range; extrapolation is a claim beyond it. Correlation is a description of how two variables move together; causation is a claim about mechanism, which needs a controlled comparison or a credible explanation, not a sloping cloud.",
+      "People plot two measurements on one graph before they fit a model. Science practicals, economics, public health and machine learning all use this step. The line of best fit is a summary of the data you collected. It is strong inside that range and weak outside it. A prediction inside the range is interpolation, and one beyond it is extrapolation. Correlation says the two variables move together. Cause says why, and that needs a controlled comparison, not a sloping cloud.",
   },
 
   explanation: [
     {
-      heading: "One point is one individual, with two measurements",
+      heading: "One point is one person, with two measurements",
       paragraphs: [
-        "A scatter graph plots one point for each individual or trial. The horizontal axis holds one measured variable and the vertical axis holds the other. Unlike a bar chart, neither axis is a category; unlike a line graph, the points are not joined in time order. The order of the points does not matter, and joining them would invent a sequence the data does not have.",
-        "Label both axes with the variable and its unit. The scales should be uniform and chosen so the pattern is visible without distorting it. A point's position is a pair of measurements, not an answer to a question; the pair is read together with every other pair. A single point far from the rest is an outlier, and it deserves a check before it is interpreted.",
-        "The pattern is a property of the cloud, not of any two points. Two points always define a line, so choosing a convenient pair can make almost any slope look convincing. Read the whole cloud first, then fit a line through its middle.",
+        "A scatter graph draws one point for each person or trial. One measured variable sits on the horizontal axis. The other sits on the vertical axis. Neither axis is a category, so this is not a bar chart. The points are not joined in time order, so it is not a line graph either. Joining them would invent a sequence the data does not have.",
+        "Label both axes with the variable and its unit. Keep the scales even, so the pattern shows without being stretched. Each point is a pair of measurements, not an answer. Read it beside every other pair. A point far from the rest is an outlier, so check it before you explain it.",
+        "The pattern belongs to the whole cloud, not to two points. Any two points make a line, so a handy pair can sell almost any slope. Read the cloud first. Then fit a line through its middle.",
       ],
     },
     {
-      heading: "Direction: positive, negative or none",
+      heading: "Direction: up, down or no pattern",
       paragraphs: [
-        "Positive correlation means that as one variable increases, the other tends to increase. Hours studied and test score usually show this. Negative correlation means that as one variable increases, the other tends to decrease; temperature and hot-drink sales usually show this. No correlation means the points form no clear upward or downward pattern.",
-        "Direction is not the same as steepness. A shallow rising cloud is still positive correlation; a steep falling cloud is still negative. The sign of the relationship is about which way the pattern runs, while the strength is about how closely the points cluster around it.",
-        "A correlation can be strong or weak. Strong correlation means the points lie close to a clear line or curve; weak correlation means the pattern is visible but loose. A single outlier can make a strong pattern look weak, or a weak pattern look strong, which is why the point is inspected rather than automatically deleted.",
+        "Positive correlation means both variables rise together. Hours studied and test score usually behave this way. Negative correlation means one falls as the other rises. Temperature and hot-drink sales behave this way. No correlation means the cloud shows no clear upward or downward run.",
+        "Direction is not steepness. A shallow rising cloud is still positive, and a steep falling cloud is still negative. Direction asks which way the pattern runs. Strength asks how tightly the points hug it.",
+        "A correlation can be strong or weak. Strong means the points lie close to a clear line. Weak means the pattern is there but loose. One outlier can make a strong pattern look weak, or a weak one look strong. Check the point instead of deleting it.",
       ],
     },
     {
-      heading: "A line of best fit summarises the middle of the cloud",
+      heading: "A line of best fit runs through the middle of the cloud",
       paragraphs: [
-        "A line of best fit is a straight line through the middle of the points, chosen so that the vertical distances of the points above and below it are balanced. It does not have to pass through any particular point, and it should not be forced through the origin unless the context requires it. It is a model of the trend, not a join-the-dots path.",
-        "For a roughly linear cloud, take two points on the line — not necessarily data points — and calculate its equation. If the line passes through (2, 58) and (6, 78), the gradient is (78 − 58) ÷ (6 − 2) = 20 ÷ 4 = 5. Using y = mx + c at (2, 58): 58 = 5 × 2 + c, so c = 48. The line is y = 5x + 48.",
-        "The equation turns a reading into a prediction. At x = 4.5, y = 5 × 4.5 + 48 = 70.5. The prediction is an estimate from the model, not a measurement. Report it with the same care as the data: a test score cannot be 70.5 marks if marks are whole numbers, and the context may require rounding.",
+        "A line of best fit is a straight line through the middle of the points. It balances the vertical distances above and below it. It need not pass through any data point. Do not force it through the origin unless the context needs that. It models the trend; it does not join the dots.",
+        "For a roughly straight cloud, take two points on the line. They need not be data points. If the line passes through (2, 58) and (6, 78), the gradient is (78 − 58) ÷ (6 − 2) = 20 ÷ 4 = 5. Use y = mx + c at (2, 58): 58 = 5 × 2 + c, so c = 48.",
+        "The equation turns a reading into a prediction. At x = 4.5, y = 5 × 4.5 + 48 = 70.5. That number is a model estimate, not a measurement. A test score is usually a whole number, so say if the context needs rounding.",
       ],
     },
     {
-      heading: "Interpolation is inside the data; extrapolation is beyond it",
+      heading: "Inside the data is interpolation; beyond it is extrapolation",
       paragraphs: [
-        "Interpolation means predicting within the range of x-values that were observed. If the data run from x = 1 to x = 7, a prediction at x = 4.5 is interpolation. The line has support from points on both sides, so the estimate is reasonably trustworthy, though still an estimate.",
-        "Extrapolation means predicting outside the observed range. A prediction at x = 12 from data ending at x = 7 is extrapolation. The straight-line pattern may not continue: the relationship may curve, flatten or break down. In a test-score context, a prediction above 100 is impossible, which is an immediate signal that the model has left its valid range.",
-        "The distinction is about the data range, not the distance from the mean. A small extrapolation is still extrapolation. If a question asks for a prediction, state whether it is inside or outside the observed range and give the reason for your confidence. A number without that qualification hides the model's main limitation.",
+        "Interpolation means predicting inside the range of x-values you observed. If the data run from x = 1 to x = 7, a prediction at x = 4.5 is interpolation. Points sit on both sides of it, so the estimate is fairly sound. It is still an estimate.",
+        "Extrapolation means predicting outside that range. A prediction at x = 12, from data that stops at x = 7, is extrapolation. The straight pattern may bend, flatten or break. A test score above 100 is impossible, so the model has left its range.",
+        "The range decides, not the distance from the mean. A small step outside is still extrapolation. When you give a prediction, say whether it is inside or outside the data. Then say how far you trust it.",
       ],
     },
     {
-      heading: "Outliers can pull the line and change the story",
+      heading: "An outlier can pull the line and change the story",
       paragraphs: [
-        "An outlier is a point that does not follow the overall pattern. It may be a recording error, a different population, or a genuine unusual case. Before deciding, check the original measurements and the context. Deleting a point merely because it weakens the preferred conclusion is not analysis.",
-        "A line of best fit is influenced by every point, so an outlier can tilt it toward itself. In a rising cloud, a low outlier at a high x-value pulls the right end of the line down, reducing the gradient. The line may then pass below the main cluster and give poor predictions for ordinary points.",
-        "An outlier can also create the appearance of correlation where none exists, especially in a small data set. Report the outlier, show the line with and without it if the decision matters, and explain which version is more defensible for the question. The goal is not a tidy graph; it is an honest summary.",
+        "An outlier is a point that breaks the overall pattern. It may be a recording error, a different group or a real extreme case. Check the original measurement and the context first. Deleting a point because it spoils your conclusion is not analysis.",
+        "Every point pulls on a line of best fit, so an outlier tilts it. In a rising cloud, a low point at a high x-value drags the right end down. The gradient falls, and the line may sit below the main cluster.",
+        "An outlier can also invent a correlation that is not there, mainly in small data sets. Report the point. Show the line with and without it when the choice matters. Say which version suits the question. The aim is an honest summary, not a tidy graph.",
       ],
     },
     {
-      heading: "Correlation is not causation",
+      heading: "Correlation is not cause",
       paragraphs: [
-        "A correlation says the variables move together. It does not say which one drives the other, or whether a third variable drives both. Ice-cream sales and drowning deaths rise together across the year, but buying ice cream does not cause drowning. Hot weather increases both: more people buy ice cream and more people swim.",
-        "Three common alternatives to a direct causal link are a common cause, reverse causation and chance. A common cause explains both variables at once, as temperature does. Reverse causation means the proposed effect is actually influencing the proposed cause. Chance means the pattern may be a coincidence in a small sample, which is why the size and selection of the data matter.",
-        "A controlled experiment, or a credible mechanism supported by other evidence, is needed before a causal claim. A scatter graph can suggest a hypothesis; it cannot confirm one. The correct sentence is 'the data show a positive association between x and y', not 'x causes y', unless the study design supports the stronger claim.",
+        "A correlation says the two variables move together. It does not say which one drives the other. It does not say whether a third thing drives both. Ice-cream sales and drownings rise together over a year. Buying ice cream does not drown anyone. Hot weather raises both: more ice cream, more swimming.",
+        "Three other explanations often fit. A common cause explains both at once, as hot weather does. Reverse causation means the effect drives the proposed cause. Chance means a small sample produced a coincidence, so sample size matters. A graph alone cannot choose between these three.",
+        "A causal claim needs a controlled experiment or a mechanism backed by other evidence. A scatter graph can suggest a hypothesis. It cannot confirm one. Say 'the data show a positive association' unless the design supports the stronger sentence.",
       ],
     },
     {
-      heading: "Reading a correlation claim critically",
+      heading: "Read a correlation claim with care",
       paragraphs: [
-        "Ask what was measured, on whom, and over what range. A correlation computed over a narrow range can be strong without saying much outside it. A correlation in a selected group may not hold in the wider population. A correlation based on averages can differ from one based on individuals, sometimes reversing sign entirely.",
-        "Ask how the variables were defined. Changing the units does not change the correlation, but changing the definition can. Ask whether the relationship is linear; a strong curved relationship can have a modest straight-line correlation, and a straight line can be a poor summary even when the correlation is high.",
-        "Finally, separate the numerical summary from the causal story. A correlation coefficient near 1 or −1 describes a tight linear pattern; it does not describe a mechanism. The graph and the coefficient are evidence about association, and the causal claim needs its own evidence.",
+        "Ask what was measured, on whom, and over what range. A strong link in a narrow range says little outside it. A link in a selected group may fail in the wider population. A link between averages can differ from one between individuals, and can even reverse.",
+        "Ask how the variables were defined. Changing units does not change the correlation, but changing a definition can. Ask whether the link is straight. A strong curve can give a modest straight-line correlation, and a straight line can be a poor summary.",
+        "Keep the number apart from the story. A coefficient near 1 or −1 means a tight straight pattern. It does not mean a mechanism. The graph and the coefficient are evidence of association, and the cause needs its own evidence.",
       ],
     },
   ],
@@ -161,7 +161,7 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "r1",
       kind: "maths.graph",
       body:
-        "Each point pairs one individual's two measurements. The cloud's direction and tightness describe the correlation.",
+        "Each point pairs one person's two measurements. The direction and tightness of the cloud describe the correlation.",
       notation:
         "hours studied x: 1, 2, 3, 4, 5, 6, 7   ·   test score y: 52, 58, 61, 68, 72, 79, 83",
       figure: {
@@ -188,37 +188,37 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
           "Seven dots plot hours studied against test score. The cloud rises from left to right and lies fairly close to a straight pattern, so the correlation is strong and positive. The dashed line is the fitted line y = 5x + 48, passing through (2, 58) and (6, 78); it summarises the middle of the cloud rather than joining the points in order.",
       },
       caption:
-        "The table above gives the seven paired measurements; the drawing plots each pair as one point without joining the points in row order.",
+        "The notation line lists seven pairs of hours and scores. The drawing plots each pair as one dot. No dots are joined, so the graph shows a pattern rather than a time order.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A line of best fit through the middle of the cloud can be written as an equation and used for predictions.",
+        "A line of best fit through the middle of the cloud has an equation. You can use that equation to predict.",
       notation:
         "through (2, 58) and (6, 78): gradient = (78 − 58)/(6 − 2) = 5   ·   y = 5x + 48   ·   at x = 4.5, y = 70.5",
       caption:
-        "The gradient is the change in the predicted score per extra hour. The intercept is the model's value at x = 0, which may or may not be meaningful in context.",
+        "The gradient 5 is the extra predicted score for each extra hour. The intercept 48 is the model's value at x = 0. Zero hours may not mean much here, so read the intercept with care.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Interpolation stays inside the observed x-range; extrapolation goes beyond it and relies on the pattern continuing.",
+        "Interpolation stays inside the observed x-range. Extrapolation goes beyond it and relies on the pattern holding.",
       notation:
         "observed x: 1 to 7   ·   x = 4.5 is interpolation   ·   x = 12 is extrapolation",
       caption:
-        "A prediction at x = 12 from data ending at x = 7 is a claim about the model, not a reading from the data. The straight line may not continue.",
+        "A prediction at x = 12, from data ending at x = 7, is a claim about the model. It is not a reading from the data. The line may bend out there, so treat the number as a guess.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A correlation can have a common cause, reverse causation or chance behind it. The graph alone does not choose between them.",
+        "A correlation can rest on a common cause, reverse causation or chance. The graph alone cannot pick between them.",
       notation:
         "ice-cream sales ↑ and drowning deaths ↑   ·   common cause: hot weather   ·   not: ice cream causes drowning",
       caption:
-        "The association is real; the causal direction is not established by the scatter graph. A controlled comparison or a plausible mechanism is needed.",
+        "The link between ice-cream sales and drownings is real, and the cause is not. Hot weather raises both, so the scatter graph cannot say which drove which. A controlled comparison or a clear mechanism is needed.",
     },
   ],
 
@@ -230,27 +230,27 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       steps: [
         {
           move:
-            "Read the direction first: as hours studied increases from 1 to 7, the test scores tend to increase from about 52 to about 83.",
+            "Read the direction first. As hours studied goes from 1 to 7, the scores go from about 52 to about 83.",
           why:
-            "The overall movement from left to right describes the sign of the relationship. One pair of points is not enough; the pattern across the cloud is what matters.",
+            "The movement left to right gives the sign. One pair of points cannot do this; the whole cloud does.",
         },
         {
           move:
-            "Read the strength: the points lie fairly close to a line, so the positive correlation is strong rather than weak.",
+            "Read the strength. The dots lie close to a line, so the positive correlation is strong.",
           why:
-            "Strength is about how tightly the points cluster around the trend. A rising cloud with wide scatter would still be positive but weaker.",
+            "Strength is how tightly the dots hug the trend. A rising cloud with wide scatter would still be positive, but weaker.",
         },
         {
           move:
-            "State the association without claiming a cause: more study time is associated with higher scores, but the graph does not prove that studying caused the increase.",
+            "State the link without a cause. More study goes with higher scores. The graph does not prove that study raised them.",
           why:
-            "Other variables, such as prior attainment or motivation, could influence both. A correlation describes co-movement, not a mechanism.",
+            "Other things, such as prior attainment or motivation, could drive both. A correlation shows that two variables move together, not why.",
         },
         {
           move:
-            "The correlation is strong and positive: as study time rises by 1 hour, the score tends to rise by about 5 marks. The graph shows an association, not proof that studying causes the higher score.",
+            "The correlation is strong and positive. Each extra hour adds about 5 marks. The graph shows a link, not proof that study causes the score.",
           why:
-            "The approximate rate comes from the overall slope, not from a single pair. The final clause keeps the causal claim separate from the numerical description.",
+            "The rate comes from the overall slope, not from one pair. The last clause keeps cause apart from the description.",
         },
       ],
       answer: "strong positive correlation; about 5 marks per extra hour, but not proof of causation",
@@ -262,27 +262,27 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       steps: [
         {
           move:
-            "Find the gradient: change in y ÷ change in x = (78 − 58) ÷ (6 − 2) = 20 ÷ 4 = 5.",
+            "Find the gradient. Change in y ÷ change in x = (78 − 58) ÷ (6 − 2) = 20 ÷ 4 = 5.",
           why:
-            "The gradient is the predicted change in the vertical variable for each one-unit increase in the horizontal variable.",
+            "The gradient is the predicted rise in y for each one-unit rise in x.",
         },
         {
           move:
-            "Use y = mx + c with one point: 58 = 5 × 2 + c, so c = 58 − 10 = 48. The equation is y = 5x + 48.",
+            "Use y = mx + c with one point on the line: 58 = 5 × 2 + c, so c = 58 − 10 = 48. The equation is y = 5x + 48.",
           why:
-            "Substituting a point on the line fixes the intercept. Using a point not on the line would give a different, wrong intercept.",
+            "A point on the line fixes the intercept. A point off the line would give a different, wrong intercept.",
         },
         {
           move:
-            "Substitute x = 4.5: y = 5 × 4.5 + 48 = 22.5 + 48 = 70.5.",
+            "Substitute x = 4.5. Then y = 5 × 4.5 + 48 = 22.5 + 48 = 70.5.",
           why:
-            "The prediction is inside the observed range 1 to 7, so it is interpolation. It is still an estimate from the model, not a measurement.",
+            "4.5 sits inside the observed range from 1 to 7, so this is interpolation. It is still a model estimate, not a measurement.",
         },
         {
           move:
-            "The equation is y = 5x + 48, and the predicted score at 4.5 hours is 70.5. The prediction is interpolation because 4.5 lies inside the data range 1 to 7.",
+            "The equation is y = 5x + 48. The predicted score at 4.5 hours is 70.5. This is interpolation, because 4.5 sits inside the range 1 to 7.",
           why:
-            "Naming the range separates a supported estimate from an extrapolation. It also tells the reader why this prediction is more defensible than one at x = 12.",
+            "Naming the range marks a supported estimate. It also shows why a prediction at x = 12 is weaker.",
         },
       ],
       answer: "y = 5x + 48; predicted score 70.5 at 4.5 hours (interpolation)",
@@ -294,27 +294,27 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       steps: [
         {
           move:
-            "Substitute x = 12: y = 5 × 12 + 48 = 60 + 48 = 108.",
+            "Substitute x = 12. Then y = 5 × 12 + 48 = 60 + 48 = 108.",
           why:
-            "The equation can be evaluated at any x. Arithmetic validity is not the same as contextual validity.",
+            "The equation works at any x. Correct arithmetic is not the same as a sensible answer.",
         },
         {
           move:
-            "Compare 12 with the observed range 1 to 7: 12 is outside the range, so this is extrapolation.",
+            "Compare 12 with the observed range 1 to 7. 12 is outside it, so this is extrapolation.",
           why:
-            "The line was fitted to data between 1 and 7. Outside that interval, there is no evidence that the same straight-line pattern continues.",
+            "The line was fitted between 1 and 7. Outside that interval nothing shows the same straight pattern holds.",
         },
         {
           move:
-            "Check the context: a test score of 108 is impossible if the maximum is 100, so the model has produced a value that cannot occur.",
+            "Check the context. A score of 108 is impossible when the maximum is 100. The model has produced a value that cannot happen.",
           why:
-            "A prediction that violates a known bound is a signal that the model is being used beyond its range. The arithmetic is correct; the application is not.",
+            "A prediction that breaks a known limit shows the model is outside its range. The arithmetic is right and the use of it is wrong.",
         },
         {
           move:
-            "The predicted value is 108, but it is an extrapolation beyond the data range 1 to 7 and exceeds the possible score, so it should not be trusted.",
+            "The value is 108, but it is extrapolation beyond 1 to 7 and above the top score. Do not trust it.",
           why:
-            "The final sentence gives both reasons: distance beyond the observed range and a context bound. Either one is enough to reject the prediction as a real forecast.",
+            "The last line gives both reasons: far outside the data, and against a known limit. Either reason can reject the prediction.",
         },
       ],
       answer: "108 at 12 hours; extrapolation beyond 1–7 and above the maximum score, so unreliable",
@@ -326,27 +326,27 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       steps: [
         {
           move:
-            "Compare the observed value 15 with the prediction 9 at the same x = 4. The point is 6 units above the line.",
+            "Compare the measured 15 with the predicted 9 at the same x = 4. The point sits 6 units above the line.",
           why:
-            "A residual is the vertical distance between the observed point and the model's prediction. A large residual marks a point the model does not explain well.",
+            "A residual is the vertical gap between a point and the model's value. A big residual marks a point the model does not explain.",
         },
         {
           move:
-            "The point (4, 15) is an outlier relative to the pattern summarised by y = 2x + 1.",
+            "So (4, 15) is an outlier against the pattern that y = 2x + 1 summarises.",
           why:
-            "An outlier is a point that does not follow the overall pattern. It may be a genuine extreme case or a measurement error, so it should be checked before it is removed.",
+            "An outlier does not follow the overall pattern. It may be a real extreme case or a measuring error. Check it before removing it.",
         },
         {
           move:
-            "If the line is refitted with this point, it will be pulled upward at the right-hand end, which tends to increase the gradient and the intercept.",
+            "Refit the line with this point included. It is pulled up at the right end. The gradient and the intercept tend to rise.",
           why:
-            "A line of best fit balances all points. A high point at a large x-value exerts leverage on the right end, so the line tilts toward it.",
+            "A line of best fit balances all points. A high point at a large x-value has leverage on that end. The line tilts toward it.",
         },
         {
           move:
-            "The new point (4, 15) is an outlier 6 units above the prediction 9; refitting can tilt the line upward, so the original data and the reason for the point must be checked first.",
+            "So (4, 15) is an outlier 6 units above the prediction 9. Refitting can tilt the line up. Check the data and the reason for the point first.",
           why:
-            "The explanation connects the residual to the line's leverage and then to the decision. Deleting the point without checking would hide a real observation or a real error.",
+            "The chain runs from residual to leverage to decision. Deleting the point unchecked would hide a real case or a real error.",
         },
       ],
       answer: "outlier 6 units above the predicted 9; it can tilt the line upward, so check it before refitting",
@@ -358,45 +358,45 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "m1",
       belief: "If two variables are correlated, one must cause the other.",
       whyItFails:
-        "Correlation describes co-movement, not mechanism. A third variable can drive both, the causal direction can be reversed, or the pattern can be chance. Ice-cream sales and drowning deaths rise together because hot weather increases both, not because ice cream causes drowning.",
+        "Correlation shows that two variables move together, not why. A third variable can drive both. The cause may run the other way. The pattern may be chance. Ice-cream sales and drownings rise together because hot weather raises both. Ice cream does not cause drowning.",
       correction:
-        "State the association first, then ask what else could explain it. A causal claim needs a controlled comparison or a credible mechanism supported by evidence beyond the scatter graph.",
+        "State the link first, then ask what else could explain it. A claim about cause needs a controlled comparison. A clear mechanism backed by other evidence also counts. A scatter graph alone never does.",
       contrast: {
         wrong: "The graph rises, so studying causes higher scores",
-        right: "The graph shows a positive association; a controlled study is needed before claiming that studying causes higher scores",
+        right: "The graph shows a positive association. A controlled study is needed before a claim that studying raises scores",
       },
     },
     {
       id: "m2",
       belief: "A line of best fit must pass through the first and last data points.",
       whyItFails:
-        "A line of best fit summarises the middle of the cloud. It need not pass through any data point, and forcing it through the extremes lets two unusual points control the whole model. The best line balances the vertical distances of all points.",
+        "The line summarises the middle of the cloud. It need not touch any data point. Forcing it through the extremes lets two odd points control the whole model. The trend then bends to suit them.",
       correction:
-        "Draw the line through the middle of the pattern, with roughly equal numbers of points above and below. Choose two points on the line itself to calculate its equation, not two data points that happen to be convenient.",
+        "Draw the line through the middle of the pattern. Aim for about as many points above it as below. Then take two points on the line for the equation. Do not use two handy data points.",
       contrast: {
         wrong: "Join the lowest and highest points and call it the line of best fit",
-        right: "Draw a line through the middle of the cloud; it may pass through no data point at all",
+        right: "Draw a line through the middle of the cloud. It may pass through no data point",
       },
     },
     {
       id: "m3",
-      belief: "A prediction from the line is equally reliable anywhere the equation can be evaluated.",
+      belief: "A prediction from the line is equally reliable anywhere the equation works.",
       whyItFails:
-        "The line is supported only by the observed range. Outside that range the relationship may curve, flatten or break down, and context bounds may make the prediction impossible. A test score above 100 is the clearest example: the arithmetic works, but the answer cannot occur.",
+        "Only the observed range supports the line. Outside it the link may curve, flatten or break. Real limits can also rule the answer out. A score above 100 shows this: the arithmetic works and the result cannot happen.",
       correction:
-        "State whether the prediction is interpolation (inside the observed range) or extrapolation (outside it). Treat extrapolation as a cautious hypothesis, and check it against context bounds and any reason the pattern might change.",
+        "Say whether a prediction is interpolation or extrapolation. Interpolation sits inside the observed range; extrapolation sits outside it. Treat extrapolation as a guess, and check it against real limits.",
       contrast: {
         wrong: "The equation gives 108 at 12 hours, so the score will be 108",
-        right: "108 is an extrapolation beyond the observed 1–7 hours and above the maximum score, so it is not a credible forecast",
+        right: "108 is extrapolation beyond the observed 1–7 hours. It also beats the maximum score, so it is no forecast",
       },
     },
     {
       id: "m4",
       belief: "A negative correlation means there is no relationship.",
       whyItFails:
-        "Negative correlation is a relationship in which one variable tends to fall as the other rises. It can be just as strong as a positive correlation. 'No correlation' is the formless cloud, not a falling one.",
+        "A negative correlation is still a link. One variable tends to fall as the other rises. It can be as strong as a positive one. No correlation is the formless cloud, and a falling cloud is not that.",
       correction:
-        "Read the direction from the slope of the cloud: rising is positive, falling is negative, formless is none. Strength is separate: a steep falling cloud can be a strong negative relationship.",
+        "Read direction from the cloud: rising is positive, falling is negative, formless is none. Strength is a separate question. A steep falling cloud is a strong negative link.",
       contrast: {
         wrong: "Hotter days mean fewer hot drinks, so there is no correlation",
         right: "Hotter days mean fewer hot drinks: that is a negative correlation",
@@ -406,21 +406,21 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "m5",
       belief: "An outlier should always be deleted because it spoils the pattern.",
       whyItFails:
-        "An outlier may be a recording error, a different population, or a genuine extreme case. Deleting it without checking can hide a real effect or a data-quality problem. It can also change the line and the correlation in ways that matter to the conclusion.",
+        "An outlier may be a recording error, a different group or a real extreme case. Deleting it unchecked can hide a real effect or a data fault. It can also change the line and the correlation, so the conclusion moves with it.",
       correction:
-        "Check the original measurement and context first. If the point is valid, report the line with and without it and explain which is more appropriate. Never remove a point only because it weakens the desired story.",
+        "Check the original measurement and the context first. If the point is valid, report the line with and without it. Say which version suits the question. Never drop a point just because it spoils your story.",
       contrast: {
         wrong: "Remove the low point so the rising line looks stronger",
-        right: "Check the low point; if it is valid, show how it changes the line and discuss both fits",
+        right: "Check the low point. If it is valid, show how it moves the line and discuss both fits",
       },
     },
     {
       id: "m6",
-      belief: "A strong correlation means the line will predict every individual accurately.",
+      belief: "A strong correlation means the line will predict every person accurately.",
       whyItFails:
-        "A correlation describes the overall pattern, not each point. Even a strong correlation leaves scatter around the line, and an individual can be well above or below the prediction. The line predicts an average tendency, not a guarantee.",
+        "A correlation describes the whole pattern, not each point. Even a strong one leaves scatter around the line. One person can sit well above or well below it. The line gives a typical value.",
       correction:
-        "Report the prediction as an estimate with the scatter visible. Use the graph to see the spread around the line, and do not turn a group-level trend into a claim about one person.",
+        "Give the prediction as an estimate and keep the scatter in view. Read the spread around the line on the graph. Do not turn a trend for a group into a promise for one person.",
       contrast: {
         wrong: "The correlation is strong, so this learner will score exactly 70.5",
         right: "The line predicts about 70.5 on average; individual scores vary around it",
@@ -433,65 +433,65 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "p1",
       prompt:
         "A line of best fit passes through (2, 58) and (6, 78). Find its gradient.",
-      hint: "Gradient = change in y ÷ change in x.",
+      hint: "Gradient is the change in y divided by the change in x.",
       answer: "5",
       feedback: {
         correct:
-          "(78 − 58) ÷ (6 − 2) = 20 ÷ 4 = 5. The predicted score rises 5 marks per extra hour.",
+          "(78 − 58) ÷ (6 − 2) = 20 ÷ 4 = 5. The predicted score rises by 5 marks per extra hour.",
         incorrect:
-          "Subtract in the same order on both axes: (78 − 58) ÷ (6 − 2) = 20 ÷ 4 = 5. Reversing one subtraction gives −5, the wrong sign.",
+          "Subtract in the same order on both axes. Then (78 − 58) ÷ (6 − 2) = 20 ÷ 4 = 5. Reversing one subtraction gives −5, the wrong sign.",
       },
     },
     {
       id: "p2",
       prompt:
         "Using the line y = 5x + 48, predict the score at 3 hours.",
-      hint: "Substitute x = 3 into the equation.",
+      hint: "Put x = 3 into the equation.",
       answer: "63",
       feedback: {
         correct:
-          "y = 5 × 3 + 48 = 15 + 48 = 63. This is interpolation because 3 lies inside the observed range 1 to 7.",
+          "y = 5 × 3 + 48 = 15 + 48 = 63. This is interpolation, because 3 sits inside the range 1 to 7.",
         incorrect:
-          "Substitute x = 3: 5 × 3 = 15, then add 48 to get 63. Multiplying 5 by 48 would use the intercept as part of the gradient.",
+          "Put x = 3 in: 5 × 3 = 15, then add 48 to get 63. Multiplying 5 by 48 would treat the intercept as part of the gradient.",
       },
     },
     {
       id: "p3",
       prompt:
         "The data range is x = 1 to x = 7. Is a prediction at x = 10 interpolation or extrapolation?",
-      hint: "Compare 10 with the observed range.",
+      hint: "Compare 10 with the range you observed.",
       answer: "extrapolation",
       feedback: {
         correct:
-          "10 is outside the observed range 1 to 7, so the prediction is extrapolation and relies on the pattern continuing.",
+          "10 is outside the observed range 1 to 7, so this is extrapolation. It assumes the pattern continues.",
         incorrect:
-          "The line can be evaluated at 10, but 10 is outside the data range. That makes it extrapolation, not interpolation.",
+          "The line can be worked out at 10, but 10 is outside the data range. That makes it extrapolation, not interpolation.",
       },
     },
     {
       id: "p4",
       prompt:
         "A rising cloud has one point far below the line at a high x-value. What happens to the line of best fit if that point is included?",
-      hint: "A line balances all points, so a low point at the right end pulls that end down.",
+      hint: "The line balances every point. A low point at the right end drags it down.",
       answer: "the line tilts downward at the right, reducing the gradient",
       feedback: {
         correct:
-          "The low outlier pulls the right-hand end of the line down, so the gradient decreases and the line may sit below the main cluster.",
+          "The low outlier drags the right end down. The gradient falls, and the line may sit below the main cluster.",
         incorrect:
-          "The line is pulled toward every point. A low point at a high x-value lowers the right end, reducing the gradient; it does not leave the line unchanged.",
+          "The line is pulled toward every point. A low point at a high x-value lowers the right end and cuts the gradient. It does not leave the line as it was.",
       },
     },
     {
       id: "p5",
       prompt:
         "As temperature rises, hot-drink sales fall. What type of correlation is this?",
-      hint: "The variables move in opposite directions.",
+      hint: "The two variables move in opposite directions.",
       answer: "negative correlation",
       feedback: {
         correct:
-          "One variable rises while the other falls, so the correlation is negative. It is a relationship, not an absence of one.",
+          "One variable rises as the other falls, so the correlation is negative. That is a link, not the absence of one.",
         incorrect:
-          "A falling pattern is negative correlation. 'No correlation' would be a formless cloud, not a clear downward trend.",
+          "A falling pattern is negative correlation. No correlation would look like a formless cloud, not a clear downward run.",
       },
     },
   ],

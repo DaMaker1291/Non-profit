@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T04:56:55.137Z",
+  "generatedAt": "2026-12-14T05:56:12.038Z",
   "seedsPerConcept": 40,
-  "pilotConcepts": 43,
+  "pilotConcepts": 47,
   "conceptsWithNoTaggedDraw": [
     "data-charts",
     "ratio",
@@ -315,6 +315,21 @@
       "repaired": true
     },
     {
+      "conceptId": "probability-basics",
+      "title": "Probability",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 32,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "proportion",
       "title": "Proportion",
       "subject": "maths",
@@ -465,6 +480,21 @@
       "repaired": true
     },
     {
+      "conceptId": "scatter-correlation",
+      "title": "Correlation & regression basics",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 37,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
       "conceptId": "simultaneous",
       "title": "Simultaneous equations",
       "subject": "maths",
@@ -500,6 +530,36 @@
       "subject": "maths",
       "draws": 40,
       "tagged": 39,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
+      "conceptId": "transformations",
+      "title": "Transformations",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 30,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": true
+    },
+    {
+      "conceptId": "tree-diagrams",
+      "title": "Tree diagrams & combined events",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 40,
       "numeric": 20,
       "multipleChoice": 20,
       "choiceTagged": 0,
