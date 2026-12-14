@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T05:58:37.401Z",
+  "generatedAt": "2026-12-14T08:38:00.268Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-14T05:35:50.179Z",
+    "at": "2026-12-14T08:34:09.548Z",
     "command": "npm run verify:lesson",
-    "passed": 3526,
+    "passed": 3638,
     "failed": 0,
     "authoredLessons": 136,
     "authoredCatalogue": 136,
@@ -5071,7 +5071,7 @@
       "conceptId": "circle-geometry-adv",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -6344,7 +6344,7 @@
       "conceptId": "loci-constructions",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -7188,7 +7188,7 @@
       "conceptId": "probability-basics",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -8817,7 +8817,7 @@
       "conceptId": "vectors",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,

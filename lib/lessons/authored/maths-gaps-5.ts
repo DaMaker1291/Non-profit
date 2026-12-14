@@ -54,30 +54,30 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A gardener can plant a tree anywhere that is exactly 5 metres from a wall and 3 metres from a tap. The first condition alone gives two parallel lines, one on each side of the wall. The second gives a circle around the tap. The possible positions are where the circle crosses those lines, not the whole shaded area. A locus is the boundary described by a rule, and combining rules means intersecting boundaries.",
+      "A gardener wants a tree 5 metres from a wall. The tree must also be 3 metres from a tap. The wall rule alone gives two parallel lines, one on each side. The tap rule gives a circle around the tap. The tree can stand only where the circle meets those lines. A locus is the set of points that fit a rule.",
     why:
-      "Loci are often reduced to a list of shapes to recognise. The list is useful, but the reasoning is what transfers: a fixed distance from a point is a circle because every radius is equal; a fixed distance from two points is a perpendicular bisector because every point on it is equidistant. The constructions produce those loci exactly, which is why compasses are used rather than measuring with a ruler.",
+      "Loci are often taught as a list of shapes to learn. The reasoning matters more, because it carries over to new problems. A fixed distance from a point gives a circle, since every radius is equal. A fixed distance from two points gives the perpendicular bisector of the two points. Every point on that line is equally far from both. The constructions build those shapes exactly, which is why compasses beat rulers here.",
   },
   explanation: [
     {
       heading: "A locus is a set defined by a condition",
       paragraphs: [
-        "A locus is every point that satisfies a stated rule, not a single point and not the region inside the boundary. “Exactly 4 cm from A” is a circle of radius 4 cm. “No more than 4 cm from A” is the filled disc, including its boundary. The word “exactly” gives a curve; “at most” gives a region. Read the inequality before drawing.",
-        "The distance from a line is measured perpendicularly. Points a fixed distance from a straight line form two parallel lines, one on each side. If the line is a segment rather than an infinite line, the ends also produce semicircles, because a point beyond the end can be closest to the endpoint rather than to the segment. The shape changes at the ends, and a complete locus accounts for that.",
+        "A locus is every point that satisfies one stated rule. It is not a single point, and not the region inside a boundary. “Exactly 4 cm from A” is a circle of radius 4 cm. “No more than 4 cm from A” is the filled disc, boundary included. The word “exactly” gives a curve. The words “at most” give a region. Read the inequality before you draw anything.",
+        "Distance from a line is measured at right angles to it. Points a fixed distance from a line form two parallel lines, one on each side. A segment is not an infinite line. Past each end, the nearest point is the endpoint, not the segment. That part of the locus is a semicircle. The shape changes at the ends, so a complete locus covers them.",
       ],
     },
     {
       heading: "Equal distances produce bisectors",
       paragraphs: [
-        "The perpendicular bisector of AB is the set of points equidistant from A and B. Every point on it forms an isosceles triangle with A and B, so the two distances are equal. The construction uses arcs of the same radius from A and B; the two intersections define the line. A point not on the line is closer to one endpoint, which is why the boundary is exact.",
-        "The angle bisector is the set of points equidistant from the two arms of an angle. A point on the bisector has the same perpendicular distance to each arm. The compass construction marks equal distances along the arms and intersects arcs from those marks, producing a line that splits the angle equally.",
+        "The perpendicular bisector of AB holds every point equally far from A and from B. Each point on it makes an isosceles triangle with A and B. The two distances then match. The construction uses arcs of equal radius from A and from B. Their two crossing points fix the line. A point off the line is closer to one endpoint, so the boundary is exact.",
+        "The angle bisector holds every point equally far from the two arms of an angle. A point on the bisector has the same perpendicular distance to each arm. An arc from the corner marks equal distances along the arms, at D and E. Equal arcs from D and E cross at F. The line from the corner through F splits the angle equally.",
       ],
     },
     {
       heading: "Combine loci by intersecting their boundaries",
       paragraphs: [
-        "When a point must satisfy two conditions, each condition gives a locus and the solution is their intersection. “5 m from the wall and 3 m from the tap” means the circle around the tap meets the parallel lines at particular points. If the conditions are inequalities, the solution is the overlap of regions, and the boundary is made of pieces of each locus.",
-        "A region problem needs a clear final description: which boundary arcs and line segments enclose it, and which side of each boundary is included. Shading the wrong side is a common error even when the construction is accurate. Testing one point inside the proposed region against both conditions is a quick check that the shading matches the rule.",
+        "When a point must satisfy two conditions, each condition gives a locus of its own. The solution is where the two loci meet. Take “5 m from the wall and 3 m from the tap”. The circle meets the parallel lines at particular points. With inequalities, the solution is the overlap of two regions. Its boundary is made of pieces of each locus.",
+        "A region problem needs a clear final description. Say which arcs and segments enclose it. Say which side of each boundary is included. Shading the wrong side is a common error, even when the construction is right. Test one point inside the region against both conditions. That check shows whether the shading matches the rule.",
       ],
     },
   ],
@@ -86,38 +86,38 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The locus of points at a fixed distance r from a point O is a circle. The distance condition is the definition of the radius.",
+        "Take every point a fixed distance r from a point O. That set is a circle. The distance r is the radius, so the rule itself draws the circle.",
       notation: "locus = {P : OP = r}",
       caption:
-        "For r = 3 cm, every point on the circle is exactly 3 cm from O. The interior is not part of the locus unless the condition says “at most”.",
+        "For r = 3 cm, every point on the circle is exactly 3 cm from O. The inside of the circle is not part of the locus. Only a rule of “at most” includes it.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "The perpendicular bisector is defined by equal distances to the two endpoints. The construction creates that equality with equal-radius arcs.",
+        "The perpendicular bisector is defined by equal distances to the two endpoints. The construction makes that equality with arcs of equal radius.",
       notation: "locus = {P : PA = PB}",
       caption:
-        "Every point on the perpendicular bisector of AB is equidistant from A and B. The line crosses AB at its midpoint at a right angle.",
+        "Every point on the perpendicular bisector of AB is equally far from A. It is equally far from B too. The line crosses AB at its midpoint, and it meets AB at a right angle.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Combining a circle and a parallel-line locus gives intersection points or arcs. The solution is the overlap, not the union, when both conditions must hold.",
+        "A circle and a pair of parallel lines can meet in points or arcs. When both conditions must hold, the answer is the overlap, not the union.",
       notation: "5 m from a wall: two parallel lines; 3 m from a tap: a circle; solution = intersections",
       caption:
-        "The circle may meet each parallel line twice, once or not at all. The number of intersections is part of the answer.",
+        "The circle may meet each parallel line twice, once or not at all. The number of meeting points is part of the answer. Count them before you shade.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A compass-and-straight-edge construction is a sequence of equal-distance steps, not a measured guess. The sequence below builds the perpendicular bisector of AB.",
+        "A construction with compasses and a straight edge is a sequence of equal-distance steps. It is not a measured guess. The steps below build the perpendicular bisector of AB.",
       notation:
         "1. Open the compass to more than half of AB.\n2. With the point on A, draw an arc above and below AB.\n3. With the same radius and the point on B, draw arcs cutting the first pair at X and Y.\n4. Draw the straight line through X and Y.\n5. Check: XA = XB and YA = YB; the line meets AB at its midpoint at 90°.",
       caption:
-        "The equal radius is what guarantees XA = XB and YA = YB. The straight edge only joins the two intersections; it does not measure. A learner who cannot draw with a compass can follow the same equal-distance argument from the written sequence.",
+        "The equal radius is what makes XA = XB and YA = YB. The straight edge only joins the two crossing points, and it does not measure anything. A learner without a compass can follow the same equal-distance argument in words.",
     },
   ],
   workedExamples: [
@@ -127,19 +127,19 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
         "Describe and construct the locus of points equidistant from two points A and B.",
       steps: [
         {
-          move: "Open the compass to more than half of AB and draw arcs of the same radius from A and from B, above and below the segment.",
+          move: "Open the compass to more than half of AB. Draw arcs of the same radius from A and from B. Draw them above and below the segment.",
           why:
-            "Equal radii guarantee that each intersection is the same distance from A and from B. The radius must be large enough for the arcs to meet.",
+            "Equal radii make each crossing point the same distance from A and from B. The radius must be long enough for the arcs to meet.",
         },
         {
-          move: "Join the two intersection points with a straight line.",
+          move: "Join the two crossing points with a straight line.",
           why:
-            "Both intersections satisfy PA = PB, and the line through them is the perpendicular bisector of AB.",
+            "Both crossing points satisfy PA = PB. The line through them is the perpendicular bisector of AB.",
         },
         {
-          move: "Check a point on the line: its distances to A and B are equal, and the line crosses AB at its midpoint at 90°.",
+          move: "Check a point on the line. Its distances to A and to B are equal. The line also meets AB at 90° at the midpoint.",
           why:
-            "The construction is exact because it uses equal distances, not measurement. The check confirms both the equidistance and the right angle.",
+            "The construction is exact because it uses equal distances, not measurement. The check confirms the equal distances and the right angle.",
         },
       ],
       answer:
@@ -151,19 +151,19 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
         "A point must be 5 m from a straight hedge and 3 m from a tap. Describe the possible positions.",
       steps: [
         {
-          move: "The hedge condition gives two parallel lines 5 m from the hedge, one on each side.",
+          move: "The hedge rule gives two parallel lines 5 m from the hedge, one on each side.",
           why:
-            "Distance from a line is measured perpendicularly, so every point on each parallel line is exactly 5 m away.",
+            "Distance from a line is measured at right angles. So every point on either line is exactly 5 m away.",
         },
         {
-          move: "The tap condition gives a circle of radius 3 m centred on the tap.",
+          move: "The tap rule gives a circle of radius 3 m, centred on the tap.",
           why:
             "A fixed distance from a point is the definition of a circle. The circle is the boundary, not the filled disc.",
         },
         {
-          move: "The possible positions are the intersections of the circle with the two parallel lines.",
+          move: "The possible positions are where the circle meets the two parallel lines.",
           why:
-            "Both conditions must hold, so the solution is the intersection. The circle may meet each line twice, once or not at all.",
+            "Both conditions must hold, so the answer is the meeting points. The circle may meet each line twice, once or not at all.",
         },
       ],
       answer:
@@ -175,9 +175,9 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "m1",
       belief: "The locus of points 3 cm from a point is a filled circle of radius 3 cm.",
       whyItFails:
-        "“Exactly 3 cm” describes the boundary, not the interior. A point 1 cm from the centre is not 3 cm away, so it does not satisfy the condition. The filled disc answers “at most 3 cm” instead.",
+        "“Exactly 3 cm” describes the boundary, not the inside. A point 1 cm from the centre is not 3 cm away, so it fails the rule. The filled disc answers “at most 3 cm” instead.",
       correction:
-        "Read the condition as an equality or an inequality. Draw the circle for “exactly” and shade the disc only for “at most” or “within”.",
+        "Decide whether the rule is an equality or an inequality. Draw the circle for “exactly”. Shade the disc only for “at most” or “within”.",
       contrast: {
         wrong: "Shade the whole disc for “3 cm from A”.",
         right: "Draw the circle of radius 3 cm for “exactly 3 cm from A”.",
@@ -187,9 +187,9 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "m2",
       belief: "The perpendicular bisector is any line through the midpoint of AB.",
       whyItFails:
-        "Many lines pass through the midpoint, but only one is perpendicular to AB. A slanted line through the midpoint gives different distances to A and B for most of its points, so it does not satisfy the equidistance condition.",
+        "Many lines pass through the midpoint, and only one is perpendicular to AB. A slanted line through the midpoint gives different distances. Most of its points are not equally far from A and B. It fails the equal-distance rule.",
       correction:
-        "Construct equal-radius arcs from both endpoints and join their intersections. The resulting line is both perpendicular to AB and through its midpoint.",
+        "Draw arcs of equal radius from both endpoints. Join the two crossing points. The line you get is perpendicular to AB and passes through its midpoint.",
       contrast: {
         wrong: "Draw any line through the midpoint.",
         right: "Draw the line through the two arc intersections, perpendicular to AB.",
@@ -200,36 +200,36 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
     {
       id: "p1",
       prompt: "What is the locus of points exactly 4 cm from a point P?",
-      hint: "A fixed distance from one point traces a familiar curve.",
+      hint: "A fixed distance from one point traces a familiar curve. Which one?",
       answer: "A circle of radius 4 cm centred on P.",
       feedback: {
         correct: "You described the boundary, not the filled region.",
         incorrect:
-          "Every point at the same distance from a centre lies on a circle. The locus is the circle of radius 4 cm.",
+          "Every point the same distance from a centre lies on a circle. The locus is the circle of radius 4 cm.",
       },
     },
     {
       id: "p2",
       prompt: "What is the locus of points equidistant from two intersecting lines?",
-      hint: "Think about the angle between the lines and the line that splits it.",
+      hint: "Think about the angle between the lines. Which line splits that angle in half?",
       answer: "The two angle bisectors of the angles formed by the lines.",
       feedback: {
         correct: "You included both bisectors, not only one.",
         incorrect:
-          "Two intersecting lines form four angles; the points equidistant from both lines lie on the two angle bisectors.",
+          "Two crossing lines form four angles. The points equally far from both lines lie on the two angle bisectors.",
       },
     },
     {
       id: "p3",
       prompt:
         "A point must be within 2 m of a wall and within 3 m of a post. Describe the region.",
-      hint: "Each “within” gives a region; the answer is their overlap.",
+      hint: "Each “within” gives a region, not a line. The answer is their overlap.",
       answer:
         "The strip within 2 m of the wall intersected with the disc of radius 3 m around the post.",
       feedback: {
         correct: "You intersected the two regions rather than adding their boundaries.",
         incorrect:
-          "Both conditions must hold, so the solution is the overlap of the strip and the disc, not the union of the two shapes.",
+          "Both conditions must hold. The answer is the overlap of the strip and the disc. It is not the union of the two shapes.",
       },
     },
   ],

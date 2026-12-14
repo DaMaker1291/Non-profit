@@ -2922,6 +2922,177 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
         "A triangle with corners at (0, 0), (2, 0) and (0, 2), and its image moved by the arrow. Point A has moved to A′. Every length and angle is unchanged, so the image is congruent.",
     },
   },
+
+  vectors: {
+    conceptId: "vectors",
+    objective: "Add, subtract and scale vectors, and describe one by its size and direction.",
+    intuition:
+      "A walk to school can be two moves: 3 east, then 4 north. One arrow from start to finish makes the same journey. A vector holds a size and a direction.",
+    idea: [
+      "A vector has a size and a direction. Write it as a column, such as 3 above 4, or as an arrow. The arrow shows the direction and its length gives the size.",
+      "Adding vectors puts them tip to tail. (3, 4) plus (1, 2) gives (4, 6), because each part adds to its own part. The arrow from start to end is the sum.",
+      "Subtracting a vector reverses its arrow. a − b is a plus the reverse of b. In columns, subtract the parts: (3, 4) − (1, 2) = (2, 2).",
+      "A scalar multiplies both parts. 2(3, 4) = (6, 8), so the arrow doubles in length and keeps its direction. A negative scalar reverses the arrow.",
+      "The size of (3, 4) is 5, because 3² + 4² = 25 and the square root of 25 is 5. That is Pythagoras on the two parts, and it gives the arrow's length.",
+      "Equal vectors share a size and a direction, wherever they sit. Position does not decide the vector, so two parallel arrows of equal length are the same one.",
+    ],
+    traps: [
+      {
+        move: "The vector (3, 4) has size 7, because 3 + 4 = 7.",
+        why: "Size uses the squares: 3² + 4² = 25, so the size is 5. Adding the parts gives a number with no meaning for an arrow.",
+      },
+      {
+        move: "Vector subtraction gives the same answer whichever vector comes first.",
+        why: "Order matters. a − b is not b − a, and the two arrows point opposite ways. Keep the first vector first in every part.",
+      },
+      {
+        move: "A vector's position on the page changes which vector it is.",
+        why: "A vector is size and direction only. Move the arrow without turning or stretching it and it is the same vector.",
+      },
+    ],
+    usedFor:
+      "Vectors describe forces, velocity and displacement in physics. Games use them for movement. Maps and navigation add them to reach a chosen point.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "axes",
+        xMin: 0, xMax: 5, yMin: 0, yMax: 5,
+        lines: [
+          { from: [1, 1], to: [4, 2], arrow: true, label: "a" },
+          { from: [1, 1], to: [2, 4], arrow: true, label: "b" },
+          { from: [1, 1], to: [5, 5], arrow: true, label: "a + b" },
+          { from: [4, 2], to: [5, 5], dashed: true },
+          { from: [2, 4], to: [5, 5], dashed: true },
+        ],
+      },
+      caption:
+        "A vector carries a length and a direction. Laying a and b head to tail gives a + b. The dashed sides complete the parallelogram, so adding in either order reaches the same point.",
+    },
+  },
+
+  "probability-basics": {
+    conceptId: "probability-basics",
+    objective: "Find the chance of one event, and check that the outcomes of that event add to 1.",
+    intuition:
+      "A bag holds 3 red and 5 blue counters. Pull one out blind and red is less likely than blue. Chance counts the wanted outcomes against all of them.",
+    idea: [
+      "The chance of an event is the number of wanted outcomes over the number possible. With 3 red and 5 blue counters, P(red) = 3/8.",
+      "A chance lies between 0 and 1. Zero means impossible, 1 means certain, and 1/2 means an even split. A number above 1 or below 0 is not a chance at all, so check the range every time.",
+      "The outcomes of one event add to 1, because between them they cover every case. P(red) + P(blue) = 3/8 + 5/8 = 1. That total is a free check on every answer you give.",
+      "The complement is everything the event is not. P(not red) = 1 − P(red) = 5/8 here. Use it when the opposite is easier to count.",
+      "Fractions, decimals and percentages describe the same chance. 3/8 = 0.375 = 37.5%. Give the form the question asks for, and convert back to check that the value stayed the same.",
+      "A fair dice has six equally likely outcomes. P(a 4) = 1/6, and P(even) = 3/6 = 1/2, because three faces are even. Count the faces that fit.",
+    ],
+    traps: [
+      {
+        move: "The bag has 3 red and 5 blue, so P(blue) = 3/8 too.",
+        why: "Blue has 5 counters, not 3, so P(blue) = 5/8. The wrong answer gives 3/8 + 3/8 = 3/4, which leaves 1/4 of the whole chance unaccounted for.",
+      },
+      {
+        move: "A chance of 1.2 is possible when an event nearly always happens.",
+        why: "A chance cannot pass 1. The whole set of outcomes is 1, so an answer above 1 means the counts or the total went wrong.",
+      },
+      {
+        move: "P(not red) has no link to P(red).",
+        why: "The two are complements, so together they cover every outcome. P(not red) = 1 − P(red), which is 5/8 here.",
+      },
+    ],
+    usedFor:
+      "Probability underlies weather forecasts, insurance and medical tests. Games and lotteries use it to price a ticket. Later work combines two events with a tree.",
+    review: "unreviewed",
+    provenance: "authored",
+  },
+
+  "circle-geometry-adv": {
+    conceptId: "circle-geometry-adv",
+    objective: "Use the alternate segment and intersecting chord rules to find angles and lengths.",
+    intuition:
+      "A tangent touches a circle at one point. The angle between the tangent and a chord equals the angle in the opposite segment. Two chords crossing inside split lengths by equal products.",
+    idea: [
+      "The alternate segment rule links a tangent angle to an angle in the circle. The angle between the tangent and a chord equals the angle in the alternate segment.",
+      "The tangent–chord angle is taken at the point of contact. The angle in the alternate segment stands on the same chord from the other side of it.",
+      "Two chords crossing inside a circle split into parts. The product of the two parts of one chord equals the product of the parts of the other.",
+      "Take chords of 4 cm and 6 cm crossing. They multiply to 24, so the other chord's parts multiply to 24 too. A part of 3 cm leaves 8 cm.",
+      "A tangent and a secant from one outside point follow the same pattern. The tangent squared equals the whole secant times its outside part.",
+      "Take a tangent of 6 cm and a secant of 9 cm with outside part 4 cm. Then 36 = 4 × 9, and the product matches. Check the product before you trust the answer.",
+    ],
+    traps: [
+      {
+        move: "The tangent angle equals the angle in the segment on its own side of the chord.",
+        why: "The equal angle sits in the alternate segment, on the other side of the chord. Pick the far angle, not the near one.",
+      },
+      {
+        move: "Chords crossing inside a circle add their parts.",
+        why: "The rule multiplies the two parts of each chord. Adding gives a length-like number, and that number answers no part of this rule.",
+      },
+      {
+        move: "The tangent–secant rule uses the inside part of the secant.",
+        why: "It uses the whole secant and its outside part, so 4 × 9 here and not 4 × 5. Squaring the tangent must match that product.",
+      },
+    ],
+    usedFor:
+      "These rules find distances that cannot be measured directly, such as across a pipe or to a mast. Engineering drawings and surveying use them. They complete the circle theorems begun earlier.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "circle",
+        points: [
+          { angle: 20, label: "A" }, { angle: 110, label: "B" },
+          { angle: 200, label: "C" }, { angle: 290, label: "D" },
+        ],
+        chords: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]],
+        centerLabel: "O",
+      },
+      caption:
+        "A cyclic quadrilateral has all four vertices on the circle. Both diagonals are drawn. They show the structure of the proof: opposite angles add to 180°, and the diagonals split the shape into triangles.",
+    },
+  },
+
+  "loci-constructions": {
+    conceptId: "loci-constructions",
+    objective: "Draw and describe the locus of points that meet a distance or position rule.",
+    intuition:
+      "A goat tied to a post walks a circle. The rope sets the distance, so the path is every point at that distance. A locus is the set of all points that fit a rule.",
+    idea: [
+      "A locus is every point that satisfies one rule. The rule names a distance, a line or a point. The drawing is the whole set, not one example.",
+      "A fixed distance from a point gives a circle. The point is the centre and the distance is the radius. A rope on a post draws exactly this.",
+      "A fixed distance from a line gives two parallel lines. One sits on each side, because distance ignores direction. A point must be that far from the line, either way.",
+      "Points the same distance from two points lie on a perpendicular bisector. Draw the line halfway between them, square to the join. Every point on it is equidistant.",
+      "Points the same distance from two lines lie on an angle bisector. The bisector splits the angle in half, and a compass draws it. Distance is measured at right angles to each line.",
+      "A region uses an inequality, not an equation. Closer than 3 cm to P is the inside of a circle, and shading shows the answer.",
+    ],
+    traps: [
+      {
+        move: "The locus of points 3 cm from a line is one line, 3 cm away.",
+        why: "Distance from a line has two sides. The locus is two parallel lines, one on each side, and a single line misses half the points.",
+      },
+      {
+        move: "The locus equidistant from two points is the line joining them.",
+        why: "Moving along that join changes the two distances. The locus is the perpendicular bisector, which crosses the join at a right angle.",
+      },
+      {
+        move: "A region and a line are the same kind of locus.",
+        why: "A region holds every point that satisfies an inequality, so it needs shading. A line is the exact set for an equality, and it is the boundary of a region.",
+      },
+    ],
+    usedFor:
+      "Loci plan gardens, roads and machine parts. Radio masts and sound use distance rules. Design and construction use bisectors to place walls and joints.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: {
+        kind: "circle",
+        points: [{ angle: 25, label: "P" }],
+        radii: [0],
+        centerLabel: "fixed point",
+        radiusLabel: "r",
+      },
+      caption:
+        "A fixed point with a radius r, and point P on the circle. Every point at distance r from the fixed point lies on this circle. The circle is the locus, not one position on it.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

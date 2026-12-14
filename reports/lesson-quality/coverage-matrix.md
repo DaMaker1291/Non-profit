@@ -1,6 +1,6 @@
 # Authored lesson coverage matrix
 
-Generated 2026-12-14T05:58:37.401Z.
+Generated 2026-12-14T08:38:00.268Z.
 
 All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.
 
@@ -13,7 +13,7 @@ All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exis
 - Short-answer items with a deterministic key: **278**; without a key: **51** in **26** lessons.
 - Constructed responses: **234**; structured items: **15**; code labs: **19**; gap fill: **1**; matching: **2**; ordering: **1**; diagram items: **3**.
 - Authored block figures: **30** blocks across **27** lessons. Interactive fraction model: **1** lesson; probability models: **2** lessons.
-- All 136 lesson pages were painted by the last recorded browser walk (3526 passed, 0 failed at 2026-12-14T05:35:50.179Z).
+- All 136 lesson pages were painted by the last recorded browser walk (3638 passed, 0 failed at 2026-12-14T08:34:09.548Z).
 - All three retrieval intervals exist in **136 / 136** lessons; **0** use only next-day and/or week-later.
 - Subject-teacher reviewed: **0**; learner-tested: **0**. No review or learner claim is inferred here.
 
@@ -137,7 +137,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | calculus-diff | maths | supplemental | 16/18 | SC | S | page |
 | calculus-int | maths | supplemental | 16/18 | SC | S | page |
 | circle-area-arc | maths | authored | 15/18 | SC | S | page |
-| circle-geometry-adv | maths | supplemental | 15/18 | SsC | S | page |
+| circle-geometry-adv | maths | authored | 15/18 | SsC | S | page |
 | circle-theorems | maths | authored | 15/18 | SC | S | page |
 | completing-square | maths | pilot | 16/18 | SC | S | page S |
 | coordinates | maths | pilot | 15/18 | SC | S | page |
@@ -155,7 +155,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | iteration | maths | supplemental | 15/18 | SC | S | page |
 | kinematics | maths | supplemental | 16/18 | SC | S | page |
 | linear-equations | maths | pilot | 15/18 | SC | S | page |
-| loci-constructions | maths | supplemental | 15/18 | SsC | S | page |
+| loci-constructions | maths | authored | 15/18 | SsC | S | page |
 | logic-maths | maths | supplemental | 15/18 | SsC | S | page |
 | logs | maths | supplemental | 15/18 | SC | S | page |
 | matrices-intro | maths | supplemental | 15/18 | SC | S | page |
@@ -167,7 +167,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | percentages | maths | pilot | 16/18 | SC | S | page |
 | place-value | maths | pilot | 16/18 | SC | S | page |
 | polynomials | maths | supplemental | 15/18 | SC | S | page |
-| probability-basics | maths | supplemental | 17/18 | SCVTM | SVT | page S V T M |
+| probability-basics | maths | authored | 17/18 | SCVTM | SVT | page S V T M |
 | proof | maths | supplemental | 15/18 | SC | S | page |
 | proportion | maths | authored | 16/18 | SC | S | page S |
 | proportional-graphs | maths | authored | 16/18 | SC | S | page |
@@ -190,7 +190,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | trig-identity | maths | authored | 15/18 | SC | S | page |
 | trig-ratios | maths | authored | 16/18 | SC | S | page |
 | trig-rule | maths | supplemental | 15/18 | SC | S | page |
-| vectors | maths | supplemental | 15/18 | SC | S | page |
+| vectors | maths | authored | 15/18 | SC | S | page |
 | volume | maths | authored | 15/18 | SC | S | page |
 | astrophysics | physics | supplemental | 15/18 | SC | S | page |
 | atoms-nucleus | physics | supplemental | 15/18 | SC | S | page |

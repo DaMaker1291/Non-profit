@@ -114,6 +114,10 @@ const FIGURED = [
   ["tree-diagrams", "tree"],
   ["scatter-correlation", "scatter"],
   ["transformations", "axes"],
+  ["vectors", "axes"],
+  ["probability-basics", "venn"],
+  ["circle-geometry-adv", "circle"],
+  ["loci-constructions", "circle"],
   ["factors-primes", "rectangle"],
   ["fraction-ops", "number-line"],
   ["percentages", "number-line"],
@@ -491,7 +495,7 @@ const GAP_ASSESSMENTS = [
 /** Every kind a plan OR an authored representation can display. The two
  *  unions overlap but are not the same: `bar` and `scatter` belong to the
  *  authored lesson figure, while `flow` belongs to the plan figure. */
-const KINDS = ["axes", "pie", "bar", "scatter", "flow", "right-triangle", "number-line", "balance", "rectangle", "surd-square", "particles", "circuit", "cell", "atom", "chem", "energy-profile", "distribution", "hierarchy", "circle", "wave", "ray", "grid", "vertical-line", "tree"];
+const KINDS = ["axes", "pie", "bar", "scatter", "flow", "right-triangle", "number-line", "balance", "rectangle", "surd-square", "particles", "circuit", "cell", "atom", "chem", "energy-profile", "distribution", "hierarchy", "circle", "wave", "ray", "grid", "vertical-line", "tree", "venn"];
 
 async function main() {
   try {

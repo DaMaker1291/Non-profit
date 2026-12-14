@@ -71,45 +71,45 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "In a group of 30 students, 18 like football, 12 like tennis and 6 like both. How many like at least one? The tempting answer is 18 + 12 = 30, which would leave nobody out. But the 6 students who like both have been counted twice, so the true number is 24, and 6 students like neither. The overlap is not a detail to tidy up at the end; it is the reason the addition rule contains a subtraction. A probability is a measure on a set of outcomes, and the set has to be built before the arithmetic can be trusted.",
+      "In a group of 30 students, 18 like football. Twelve like tennis and 6 like both. How many like at least one sport? The tempting answer is 18 + 12 = 30. That would leave nobody out. But the 6 who like both were counted twice. The true number is 24, so 6 students like neither. The overlap decides the rule, not a detail at the end. A probability measures a set of outcomes. Build the set first, then do the arithmetic.",
     why:
-      "Probability looks like a collection of formulas because the formulas are easy to write down. The hard part is deciding which one the situation allows. Three questions decide almost every school probability problem: what are the possible outcomes, and are they equally likely? Do the events overlap? Are the trials independent, or does one change the chances of the next? A fair coin and a biased coin both have two outcomes, but only one has probability 1/2 for heads. Two events can be mutually exclusive, independent, both or neither, and the words are not synonyms. This lesson answers the three questions from the sample space, then uses the answers to choose the rule.",
+      "Probability looks like a list of formulas. The formulas are easy to write down. The hard part is choosing the right one. Three questions decide most school problems. What are the possible outcomes, and are they equally likely? Do the two events overlap? Are the trials independent, or does one change the next? A fair coin and a biased coin both have two outcomes. Only the fair one has probability 1/2 for heads. Two events can be mutually exclusive, independent, both or neither. The words are not synonyms. This lesson answers the three questions from the sample space.",
   },
 
   explanation: [
     {
       heading: "Outcomes, events and the sample space",
       paragraphs: [
-        "An outcome is one result of a trial: a coin lands heads, a die shows 4, a counter drawn from a bag is red. An event is a set of outcomes. 'The die shows an even number' contains three outcomes, {2, 4, 6}, and its probability is the total probability of those outcomes. The sample space is the set of all possible outcomes, listed once each. For one fair die the sample space is {1, 2, 3, 4, 5, 6}; for two dice it is the 36 ordered pairs (1,1), (1,2), …, (6,6), because a 3 then a 5 is a different outcome from a 5 then a 3 even though the total is the same.",
-        "For equally likely outcomes, the probability of an event is the number of favourable outcomes divided by the total number of outcomes. Every probability lies between 0 and 1: 0 for an impossible event, 1 for a certain one, and the probabilities of all the outcomes in the sample space sum to 1 because the list contains every possibility exactly once. The equally-likely condition is an assumption, not a fact about the word 'random'. A bag with 3 red and 2 blue counters has two colours but five counters, so P(red) = 3/5, not 1/2. A weighted die has six faces but may not have six equally likely outcomes. Before counting, say what makes the outcomes equally likely — a fair coin, a fair die, a well-mixed bag, a random draw from a complete list.",
+        "An outcome is one result of a trial. A coin lands heads, a die shows 4, or a drawn counter is red. An event is a set of outcomes. 'The die shows an even number' holds three outcomes: 2, 4 and 6. Its probability is the total of those outcomes. The sample space lists every possible outcome once. For one fair die the list is 1, 2, 3, 4, 5 and 6. For two dice the list holds 36 ordered pairs. A 3 then a 5 differs from a 5 then a 3. The totals match and the pairs do not.",
+        "When outcomes are equally likely, count the favourable ones and divide by the total. Every probability lies from 0 to 1. Zero means impossible and 1 means certain. All the outcomes together add to 1, because the list holds every case once. Equal likelihood is an assumption, not a fact about the word random. A bag with 3 red and 2 blue counters has two colours and five counters. So P(red) = 3/5, not 1/2. A weighted die has six faces and may not have six equal chances. Before you count, say what makes the outcomes equally likely. A fair coin or a fair die does. So does a well-mixed bag or a random draw from a full list.",
       ],
     },
     {
       heading: "Theoretical probability and relative frequency",
       paragraphs: [
-        "Theoretical probability comes from the structure of the situation: a fair coin has P(heads) = 1/2 because there are two equally likely outcomes and one is heads. Experimental probability, or relative frequency, comes from what happened: if a coin lands heads 47 times in 100 tosses, the relative frequency is 47/100 = 0.47. The two numbers need not be equal in a finite experiment. A fair coin can produce 47 heads, or 55, without being biased; the variation is the point of running the experiment, not evidence that the model is wrong.",
-        "As the number of trials grows, the relative frequency of a fair coin tends to settle near 1/2, but it is never guaranteed to equal it exactly and a run of ten tosses says very little. A result of 7 heads in 10 tosses is unremarkable; 700 in 1000 would be surprising for a fair coin. Experimental probability is an estimate of the underlying probability, not a replacement for it, and a simulation is not an observation of the real world. If a computer simulates 10,000 coin tosses, it shows what the model produces; it does not tell you whether the physical coin in your hand is fair.",
+        "Theoretical probability comes from the structure of the situation. A fair coin has P(heads) = 1/2, because one of two equal outcomes is heads. Experimental probability comes from what happened. If a coin lands heads 47 times in 100 tosses, the relative frequency is 47/100 = 0.47. The two numbers need not match in a short experiment. A fair coin can give 47 heads, or 55. That variation is why we run the experiment, and it is not proof of bias.",
+        "With many trials, the relative frequency of a fair coin settles near 1/2. It never has to equal 1/2 exactly. Ten tosses say very little. Seven heads in ten tosses is ordinary. Seven hundred in a thousand would be a surprise for a fair coin. Experimental probability estimates the true chance. It does not replace it. A simulation is not an observation of the real world. If a computer simulates 10,000 tosses, it shows what the model does. It says nothing about the coin in your hand.",
       ],
     },
     {
       heading: "The complement, and the two meanings of 'one'",
       paragraphs: [
-        "The complement of an event A is 'A does not happen', written not A. Because an event either happens or does not, P(not A) = 1 − P(A). If P(rain) = 0.35, P(no rain) = 0.65. The rule is useful because the complement is sometimes much easier to count: the chance of at least one head in three tosses is not easy to add directly, but the only way to fail is to toss no heads at all, which is TTT with probability 1/8. So P(at least one head) = 1 − 1/8 = 7/8.",
-        "'At least one' and 'exactly one' are different events, and the complement trick answers only the first. In three tosses, exactly one head means HTT, THT or TTH: three of the eight equally likely lists, so P(exactly one head) = 3/8. At least one head is seven of the eight lists, because it also includes two heads and three heads. The same distinction appears with repeated independent trials: if each trial succeeds with probability p, the chance of at least one success in n trials is 1 − (1 − p)ⁿ, because every trial fails with probability 1 − p and independence lets those failures be multiplied. For four rolls of a fair die, P(at least one six) = 1 − (5/6)⁴ = 671/1296 ≈ 0.5177, while P(exactly one six) = 4 × (1/6) × (5/6)³ = 500/1296 ≈ 0.3858.",
+        "The complement of an event A is 'A does not happen'. Write it as not A. An event either happens or it does not, so P(not A) = 1 − P(A). If P(rain) = 0.35, then P(no rain) = 0.65. The rule helps when the opposite is easier to count. Take at least one head in three tosses. Adding the cases is long. The only way to fail is no head at all, which is TTT with probability 1/8. So P(at least one head) = 1 − 1/8 = 7/8.",
+        "'At least one' and 'exactly one' are different events. The complement trick answers only the first. In three tosses, exactly one head means HTT, THT or TTH. That is 3 of the 8 lists, so P(exactly one head) = 3/8. At least one head counts 7 of the 8 lists. It also counts two heads and three heads. The same split appears with repeated independent trials. Each trial succeeds with probability p and fails with 1 − p. Independence lets the failures multiply: P(at least one success) = 1 − (1 − p)ⁿ. For four rolls of a fair die, P(at least one six) = 1 − (5/6)⁴ = 671/1296 ≈ 0.5177. P(exactly one six) is 4 × (1/6) × (5/6)³ = 500/1296 ≈ 0.3858.",
       ],
     },
     {
       heading: "Mutually exclusive is not independent",
       paragraphs: [
-        "Two events are mutually exclusive when they cannot both happen in the same trial: a single card cannot be a heart and a spade, and a single die roll cannot be even and 1. For mutually exclusive events, P(A ∩ B) = 0, so P(A ∪ B) = P(A) + P(B). Two events are independent when one happening does not change the probability of the other: the first toss of a coin does not affect the second, and a card's suit does not change the chance that it is a king. For independent events, P(A ∩ B) = P(A) × P(B).",
-        "The two ideas answer different questions. Exclusivity is about a single trial and forbids the overlap; independence is about information across trials or attributes and permits it. A heart and a king can both happen — the king of hearts — and they are independent, because P(heart) = 13/52, P(king) = 4/52 and P(heart and king) = 1/52 = (13/52) × (4/52). A heart and a spade are mutually exclusive but not independent: knowing the card is a heart makes it certain it is not a spade. In fact, two events with non-zero probability cannot be both mutually exclusive and independent, because exclusivity makes their joint probability 0 while independence makes it the product of two positive numbers.",
+        "Two events are mutually exclusive when both cannot happen in one trial. A card cannot be a heart and a spade. A die roll cannot be even and 1. For such events P(A ∩ B) = 0, so P(A ∪ B) = P(A) + P(B). Two events are independent when one does not change the chance of the other. The first coin toss does not affect the second. A card's suit does not change the chance it is a king. For independent events P(A ∩ B) = P(A) × P(B).",
+        "The two ideas answer different questions. Exclusivity is about one trial and forbids the overlap. Independence is about information and allows it. A heart and a king can both happen: the king of hearts. They are independent, because P(heart) = 13/52, P(king) = 4/52 and P(heart and king) = 1/52. A heart and a spade are mutually exclusive and not independent. If the card is a heart, it is certainly not a spade. In fact, two events with non-zero probability cannot be both exclusive and independent. Exclusivity makes the joint probability 0. Independence makes it the product of two positive numbers.",
       ],
     },
     {
       heading: "The addition rule, the Venn diagram and the tree",
       paragraphs: [
-        "For any two events, P(A ∪ B) = P(A) + P(B) − P(A ∩ B). The subtraction removes the outcomes counted in both events. In the group of 30 students, 18 like football, 12 like tennis and 6 like both: 18 + 12 counts the 6 twice, so P(football or tennis) = 18/30 + 12/30 − 6/30 = 24/30 = 4/5. The Venn diagram makes the counts visible: 12 like football only, 6 like tennis only, 6 like both and 6 like neither, and 12 + 6 + 6 + 6 = 30. Exactly one sport is 12 + 6 = 18, so its probability is 18/30 = 3/5; neither is 6/30 = 1/5.",
-        "A tree diagram handles trials where the probabilities change. A bag has 3 red and 2 blue counters; two are drawn without replacement. On the first draw P(red) = 3/5 and P(blue) = 2/5. If red is drawn, 2 red and 2 blue remain, so the second draw is red with probability 2/4; if blue is drawn, 3 red and 1 blue remain, so red is 3/4. Multiplying along each path gives P(red then red) = (3/5)(2/4) = 6/20, P(red then blue) = (3/5)(2/4) = 6/20, P(blue then red) = (2/5)(3/4) = 6/20 and P(blue then blue) = (2/5)(1/4) = 2/20. The four path probabilities sum to 20/20, and P(at least one red) = 1 − P(blue then blue) = 1 − 2/20 = 18/20 = 9/10. With replacement, the second draw would not depend on the first, and 1 − (2/5)² = 21/25 would be correct instead. The formula is not wrong; it is answering a different case.",
+        "For any two events, P(A ∪ B) = P(A) + P(B) − P(A ∩ B). The subtraction removes the outcomes counted twice. In the group of 30, 18 like football and 12 like tennis. Six like both. Adding 18 and 12 counts those 6 twice. So P(football or tennis) = 18/30 + 12/30 − 6/30 = 24/30 = 4/5. The Venn diagram shows the counts. Twelve like football only, 6 like tennis only, 6 like both and 6 like neither. Those add to 30. Exactly one sport is 12 + 6 = 18, so its probability is 18/30 = 3/5. Neither is 6/30 = 1/5.",
+        "A tree diagram helps when the chances change. A bag holds 3 red and 2 blue counters. Draw two without replacement. On the first draw P(red) = 3/5 and P(blue) = 2/5. After a red, 2 red and 2 blue remain, so the next red is 2/4. After a blue, 3 red and 1 blue remain, so the next red is 3/4. Multiply along each path. P(red then red) = (3/5)(2/4) = 6/20, P(red then blue) = 6/20, P(blue then red) = (2/5)(3/4) = 6/20 and P(blue then blue) = (2/5)(1/4) = 2/20. The four paths sum to 20/20. P(at least one red) = 1 − 2/20 = 18/20 = 9/10. With replacement the second draw ignores the first. Then P(at least one red) = 1 − (2/5)² = 21/25. The formula is not wrong. It answers a different case.",
       ],
     },
   ],
@@ -119,31 +119,31 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A probability is a position on a scale from impossible to certain, and the marked values are fractions of the whole sample space.",
+        "A probability sits on a scale from impossible to certain. The marked values are fractions of the whole sample space.",
       notation:
         "0 impossible · 1/8 · 1/4 · 1/2 · 3/4 · 7/8 · 1 certain   ·   P(not A) = 1 − P(A)",
       caption:
-        "The scale runs from 0 to 1, never below or above. The marks are not equally spaced by accident: 1/8 and 7/8 are the chances of no heads and at least one head in three tosses, and their sum is 1 because they are complements.",
+        "The scale runs from 0 to 1 and never past either end. The marks are 1/8, 1/4, 1/2, 3/4 and 7/8. The 1/8 is the chance of no heads in three tosses. The 7/8 is at least one head. They are complements, so they add to 1.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Two fair dice produce 36 ordered outcomes. Counting the pairs that give each total is the sample-space method; the total 7 has six ways and the total 12 has one.",
+        "Two fair dice give 36 ordered outcomes. Count the pairs that make each total. The total 7 has six ways and the total 12 has one.",
       notation:
         "sum 7: (1,6) (2,5) (3,4) (4,3) (5,2) (6,1) = 6 ways   ·   sum 12: (6,6) = 1 way   ·   P(7) = 6/36 = 1/6   ·   P(12) = 1/36",
       caption:
-        "The six ways to make 7 are different outcomes even though they share a total, because the dice are distinguishable. The pair (3,4) and the pair (4,3) are counted separately for the same reason: there are two ways for the dice to fall that way.",
+        "The six ways to make 7 are different outcomes, even though the totals match. The dice are distinguishable, so (3,4) and (4,3) are counted apart. The total 12 has one way only, the pair (6,6). So P(7) = 6/36 = 1/6 and P(12) = 1/36.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A Venn diagram turns the addition rule into counts of four regions: only A, only B, both, and neither.",
+        "A Venn diagram turns the addition rule into counts of four regions. The regions are only A, only B, both and neither.",
       notation:
         "30 students: football 18, tennis 12, both 6   ·   football only 12 · tennis only 6 · both 6 · neither 6   ·   P(F ∪ T) = 24/30 = 4/5   ·   P(neither) = 6/30 = 1/5",
       caption:
-        "The 18 football lovers include the 6 who also like tennis, and the 12 tennis lovers include the same 6. Adding 18 and 12 counts the both-region twice, which is why the union is 24 rather than 30; the 6 who like neither were never in either count.",
+        "The 18 football lovers include the 6 who also like tennis. The 12 tennis lovers include the same 6. Adding 18 and 12 counts the both-region twice. That is why the union is 24 and not 30. The 6 who like neither were never in either count.",
       figure: {
         spec: {
           kind: "venn",
@@ -162,11 +162,11 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A tree diagram records what remains after each draw. Multiplying along a path gives the probability of that whole sequence, and the complete paths sum to 1.",
+        "A tree records what remains after each draw. Multiply along a path to get that whole sequence. The complete paths add to 1.",
       notation:
         "3 red, 2 blue, two draws without replacement   ·   RR 3/5 × 2/4 = 6/20 · RB 3/5 × 2/4 = 6/20 · BR 2/5 × 3/4 = 6/20 · BB 2/5 × 1/4 = 2/20   ·   P(at least one red) = 1 − 2/20 = 9/10",
       caption:
-        "The second branch uses the counters that remain, so the denominator falls from 5 to 4 and the numerator depends on the first draw. The four path probabilities sum to 20/20; only BB has no red, so the complement gives the chance of at least one red.",
+        "The second branch uses the counters that remain. The denominator falls from 5 to 4, and the numerator depends on the first draw. The four path chances are 6/20, 6/20, 6/20 and 2/20, and they sum to 1. Only blue then blue has no red, so the complement gives 9/10.",
       figure: {
         spec: {
           kind: "tree",
@@ -199,11 +199,11 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "r5",
       kind: "maths.expression",
       body:
-        "Repeated independent trials are handled by the complement: the chance of at least one success is one minus the chance that every trial fails.",
+        "Independent trials use the complement here. The chance of at least one success is 1 minus the chance that every trial fails.",
       notation:
         "four fair dice rolls   ·   P(no six) = (5/6)⁴ = 625/1296   ·   P(at least one six) = 1 − 625/1296 = 671/1296 ≈ 0.5177   ·   P(exactly one six) = 4 × (1/6) × (5/6)³ = 500/1296 ≈ 0.3858",
       caption:
-        "At least one six and exactly one six are different events. The complement counts every outcome with one, two, three or four sixes; exactly one counts only the four lists with a single six and three other results. Their probabilities are close, which is why the words have to be read carefully.",
+        "At least one six and exactly one six are different events. The complement counts one, two, three or four sixes. Exactly one counts only the four lists with a single six. The two chances are close, 671/1296 and 500/1296, which is why the words need care.",
     },
   ],
 
@@ -213,24 +213,24 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       prompt: "Two fair dice are rolled. Find the probability that the total is 7 or 12.",
       steps: [
         {
-          move: "List the sample space as 36 ordered pairs, because each die is distinguishable and each pair is equally likely.",
+          move: "List all 36 ordered pairs. Each die is distinguishable and each pair has the same chance.",
           why:
-            "The count of favourable outcomes is only valid if every outcome in the list has the same probability. Two fair dice give 6 × 6 = 36 equally likely ordered pairs.",
+            "Counting favourable outcomes only works if every outcome is equally likely. Two fair dice give 6 × 6 = 36 equal pairs.",
         },
         {
-          move: "Count the ways to make 7: (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1), so six outcomes.",
+          move: "Count the pairs that make 7: (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1). That is six outcomes.",
           why:
-            "The total 7 can be made in six different ways. The order matters in the sample space, so (3,4) and (4,3) are two outcomes even though both total 7.",
+            "The total 7 comes in six ways. Order counts in the sample space, so (3,4) and (4,3) are separate outcomes.",
         },
         {
-          move: "Count the ways to make 12: only (6,6), so one outcome. The events 'total 7' and 'total 12' cannot both happen, so they are mutually exclusive.",
+          move: "Count the pairs that make 12. Only (6,6) works, so there is one. The two events cannot both happen.",
           why:
-            "A single roll cannot have two different totals. With no overlap, the addition rule needs no subtraction, and the favourable counts can simply be added.",
+            "One roll gives one total, so the totals 7 and 12 never occur together. With no overlap, no subtraction is needed.",
         },
         {
-          move: "Add the counts: 6 + 1 = 7 favourable outcomes out of 36, so P(7 or 12) = 7/36.",
+          move: "Add the counts: 6 + 1 = 7 outcomes out of 36. So P(7 or 12) = 7/36.",
           why:
-            "The two events are disjoint, so the number of favourable outcomes is 7 and the probability is 7/36. If the events had overlapped, adding the counts would have counted the shared outcomes twice.",
+            "The events share no outcome, so the counts add. If they had overlapped, the shared outcomes would be counted twice.",
         },
       ],
       answer: "7/36",
@@ -240,24 +240,24 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       prompt: "A fair coin is tossed three times. Find the probability of at least one head, and the probability of exactly one head.",
       steps: [
         {
-          move: "List the eight equally likely outcomes: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT.",
+          move: "List the eight lists: HHH, HHT, HTH, HTT, THH, THT, TTH and TTT.",
           why:
-            "Three independent tosses give 2 × 2 × 2 = 8 ordered lists. Each list is equally likely because the coin is fair and the tosses do not affect one another.",
+            "Three tosses give 2 × 2 × 2 = 8 ordered lists. Each list has the same chance, because the coin is fair.",
         },
         {
-          move: "For at least one head, count the complement instead: the only list with no head is TTT, with probability 1/8.",
+          move: "Count the other side for at least one head. The only list with no head is TTT, at 1/8.",
           why:
-            "Counting at least one directly means counting seven lists. Counting none is one list, and the complement rule turns that into the answer with a single subtraction.",
+            "Counting at least one head means counting seven lists. Counting none means one list, and the complement does the rest.",
         },
         {
           move: "Subtract from 1: P(at least one head) = 1 − 1/8 = 7/8.",
           why:
-            "At least one head and no heads are complements, so their probabilities sum to 1. The subtraction is exact because the two events cover the whole sample space exactly once.",
+            "At least one head and no head are complements, so their chances add to 1. The subtraction is exact.",
         },
         {
-          move: "For exactly one head, count HTT, THT and TTH: three lists, so P(exactly one head) = 3/8. At least one head is 7/8, which includes the three lists with two heads and HHH as well.",
+          move: "For exactly one head, count HTT, THT and TTH. That is three lists, so P(exactly one head) = 3/8.",
           why:
-            "Exactly one is a smaller event than at least one, and it is not the complement of none. The 7/8 and 3/8 are different answers to different questions, and the eight lists account for both.",
+            "At least one head is 7/8, which also counts two heads and HHH. Exactly one head is a smaller event with a different answer.",
         },
       ],
       answer: "7/8 for at least one head; 3/8 for exactly one head",
@@ -268,24 +268,24 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
         "In a group of 30 students, 18 like football, 12 like tennis and 6 like both. Find the probability that a student chosen at random likes football or tennis, and the probability that they like neither.",
       steps: [
         {
-          move: "Draw the Venn diagram with four regions: football only, tennis only, both, and neither.",
+          move: "Draw the Venn diagram with four regions: football only, tennis only, both and neither.",
           why:
-            "The two groups overlap, so the counts cannot be put in two separate circles without deciding where the 6 students who like both belong. The four regions make every student counted once.",
+            "The groups overlap, so two circles alone cannot show where the 6 belong. Four regions count each student once.",
         },
         {
-          move: "Put 6 in the overlap. Then football only is 18 − 6 = 12 and tennis only is 12 − 6 = 6. The three sport regions total 12 + 6 + 6 = 24, so neither is 30 − 24 = 6.",
+          move: "Place 6 in the overlap. Football only is 18 − 6 = 12 and tennis only is 12 − 6 = 6. The three regions total 24, so neither is 30 − 24 = 6.",
           why:
-            "The 18 who like football include the 6 who also like tennis, so subtracting the overlap gives the football-only count. The same subtraction on the tennis side prevents the overlap being counted twice.",
+            "The 18 football lovers include the 6 who also like tennis. Subtracting the overlap stops those 6 being counted twice.",
         },
         {
-          move: "Use the addition rule: P(football or tennis) = 18/30 + 12/30 − 6/30 = 24/30 = 4/5.",
+          move: "Apply the addition rule: P(football or tennis) = 18/30 + 12/30 − 6/30 = 24/30 = 4/5.",
           why:
-            "Adding the two event probabilities counts the 6 students in both twice. Subtracting the intersection once restores the correct union, which is the 24 students in at least one sport.",
+            "Adding the two chances counts the 6 in both twice. Subtracting the overlap once leaves the 24 in at least one sport.",
         },
         {
-          move: "The students in neither sport are the complement of the union: 6 of the 30, so P(neither) = 6/30 = 1/5. The union is 24 of 30, so 24/30 = 4/5, and 4/5 + 1/5 = 1.",
+          move: "The rest is the complement: 6 of 30, so P(neither) = 6/30 = 1/5. Check 4/5 + 1/5 = 1.",
           why:
-            "Every student is in the union or outside it, so the two probabilities must sum to 1. The 24 and the 30 are the counts the fractions use, and the 4 and 5 are the simplified fraction.",
+            "Every student is inside the union or outside it. The two chances must add to 1.",
         },
       ],
       answer: "4/5 for football or tennis; 1/5 for neither",
@@ -296,24 +296,24 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
         "A bag contains 3 red and 2 blue counters. Two counters are drawn without replacement. Find the probability of at least one red.",
       steps: [
         {
-          move: "Treat the two draws as ordered: 5 choices for the first and 4 for the second, so 20 equally likely ordered pairs.",
+          move: "Use ordered draws: 5 choices first and 4 second, so 20 equal pairs.",
           why:
-            "Without replacement the second draw has one fewer counter. Listing ordered pairs keeps every sequence distinct and gives a sample space in which each pair is equally likely.",
+            "Without replacement the second draw has one fewer counter. Ordered pairs keep each sequence distinct.",
         },
         {
-          move: "Count the pairs with no red: both must be blue, so 2 choices for the first blue and 1 for the second, which is 2 pairs.",
+          move: "Count the pairs with no red. Both counters are blue: 2 choices then 1, which is 2 pairs.",
           why:
-            "No red means blue on both draws. The second blue is drawn from the single blue that remains, so there are 2 × 1 = 2 ordered pairs.",
+            "No red means blue twice. Only one blue is left for the second draw, so there are 2 × 1 = 2 pairs.",
         },
         {
           move: "Use the complement: P(at least one red) = 1 − 2/20 = 18/20 = 9/10.",
           why:
-            "The complement of at least one red is no red at all, which is the 2 blue-blue pairs. Subtracting their probability from 1 counts every other pair, including the red-blue and blue-red sequences.",
+            "The complement of at least one red is no red at all. That is the 2 blue-blue pairs.",
         },
         {
-          move: "Compare with replacement: the second draw would still have 2 blue out of 5, so P(no red) = (2/5)² = 4/25 and P(at least one red) = 21/25, not 9/10. The two cases differ because the first draw changes the second.",
+          move: "With replacement the second draw still has 2 blue in 5. Then P(no red) = (2/5)² = 4/25 and P(at least one red) = 21/25, not 9/10.",
           why:
-            "Without replacement the trials are dependent, so the probabilities on the second branch change. With replacement they are independent and the product rule applies to both draws; 9/10 and 21/25 are the two different answers.",
+            "The first draw changes the bag without replacement, so the second chance changes. With replacement the draws are independent and the same chance repeats.",
         },
       ],
       answer: "9/10",
@@ -323,24 +323,24 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       prompt: "A fair die is rolled four times. Find the probability of at least one six, and the probability of exactly one six.",
       steps: [
         {
-          move: "For at least one six, start with the complement: no six on any roll. Each roll has probability 5/6 of not being a six.",
+          move: "Start from the complement: no six on any of the four rolls. Each roll fails with probability 5/6.",
           why:
-            "The rolls are independent, so the chance of no six on all four is the product of the four individual chances. Independence is what allows the multiplication.",
+            "The rolls are independent, so the failures multiply. That independence is what allows the product.",
         },
         {
           move: "Multiply: P(no six) = (5/6)⁴ = 625/1296.",
           why:
-            "Four independent failures, each with probability 5/6, multiply to 625/1296. The denominator 1296 is 6⁴, the number of ordered results of four rolls.",
+            "Four independent failures at 5/6 each give 625/1296. The denominator 1296 is 6⁴, the number of four-roll lists.",
         },
         {
-          move: "Subtract from 1: P(at least one six) = 1 − 625/1296 = 671/1296 ≈ 0.5177.",
+          move: "Subtract: P(at least one six) = 1 − 625/1296 = 671/1296 ≈ 0.5177.",
           why:
-            "At least one six and no six are complements, so their probabilities sum to 1. The result is slightly more than half, which is plausible for four rolls but not obvious without the calculation.",
+            "At least one six and no six are complements. The answer is a little over half, which is hard to guess.",
         },
         {
-          move: "For exactly one six, choose which roll is the six in 4 ways, give it probability 1/6, and give the other three rolls 5/6 each: 4 × (1/6) × (5/6)³ = 500/1296 ≈ 0.3858. The at-least-one answer is 671/1296 ≈ 0.5177, and the two are not the same event.",
+          move: "For exactly one six, choose which roll is the six in 4 ways. Then 4 × (1/6) × (5/6)³ = 500/1296 ≈ 0.3858.",
           why:
-            "Exactly one six fixes one success and three failures, and the four choices of which roll succeeds are separate outcomes. The at-least-one event also includes two, three and four sixes, so its probability must be larger.",
+            "Exactly one fixes one success and three failures. The four choices of roll are separate outcomes. At least one also counts two, three and four sixes.",
         },
       ],
       answer: "671/1296 ≈ 0.5177 for at least one six; 500/1296 ≈ 0.3858 for exactly one six",
@@ -353,9 +353,9 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       belief:
         "P(A or B) = P(A) + P(B), even when A and B can happen together.",
       whyItFails:
-        "Adding the probabilities counts the outcomes in both events twice. In the group of 30, 18 like football and 12 like tennis, but 6 like both: 18 + 12 counts those 6 twice and gives 30, as though nobody liked neither. The union is 24, not 30, and the 6 who like neither are the visible sign that the count has gone wrong.",
+        "Adding counts the outcomes in both events twice. In the group of 30, 18 like football and 12 like tennis. Six like both. Adding 18 and 12 gives 30, as though nobody liked neither. The union is 24. The 6 outside both groups show the count went wrong.",
       correction:
-        "Subtract the intersection once: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Draw the Venn diagram and count the four regions before adding anything, so the overlap is placed rather than double-counted.",
+        "Subtract the overlap once: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Draw the Venn diagram and count the four regions first. Then the overlap is placed, not counted twice.",
       contrast: {
         wrong: "18/30 + 12/30 = 30/30, so every student likes a sport",
         right: "18/30 + 12/30 − 6/30 = 24/30 = 4/5, and 6 students like neither",
@@ -364,11 +364,11 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
     {
       id: "m2",
       belief:
-        "Mutually exclusive and independent mean the same thing: if two events cannot happen together, they do not affect each other.",
+        "Mutually exclusive and independent mean the same thing. If two events cannot happen together, they do not affect each other.",
       whyItFails:
-        "Exclusivity is about one trial and forbids the overlap; independence is about information and permits it. A heart and a spade cannot both be drawn, but knowing the card is a heart makes it certain it is not a spade, so they are as dependent as events can be. A heart and a king can both happen, and they are independent, because the king of hearts is exactly the overlap the product rule predicts.",
+        "Exclusivity is about one trial and forbids the overlap. Independence is about information and allows it. A heart and a spade cannot both be drawn. Knowing the card is a heart makes a spade impossible, so they are dependent. A heart and a king can both happen. They are independent: P(heart and king) = 1/52 = (13/52) × (4/52).",
       correction:
-        "Ask two separate questions. Can they both happen in this trial? If no, they are mutually exclusive and the joint probability is 0. Does one happening change the other's probability? If no, they are independent and the joint probability is the product. Two events with non-zero probability cannot be both.",
+        "Ask two questions. Can both happen in this trial? If no, they are mutually exclusive and the joint chance is 0. Does one change the other's chance? If no, they are independent and the joint chance is the product. Two events with non-zero chance cannot be both.",
       contrast: {
         wrong: "a heart and a spade are independent because a card cannot be both",
         right: "a heart and a spade are mutually exclusive, but knowing one rules out the other, so they are dependent",
@@ -379,9 +379,9 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       belief:
         "\"At least one\" and \"exactly one\" are the same, so the complement formula answers both.",
       whyItFails:
-        "\"At least one head in three tosses\" includes HTT, THT, TTH, HHT, HTH, THH and HHH, which is 7 of the 8 lists. \"Exactly one\" includes only HTT, THT and TTH, which is 3 of the 8. The complement of \"none\" counts every list with one or more heads, not the lists with precisely one.",
+        "At least one head in three tosses counts 7 of the 8 lists. They are HTT, THT, TTH, HHT, HTH, THH and HHH. Exactly one counts only HTT, THT and TTH, so 3 of 8. The complement of none counts every list with one or more heads. It does not count the lists with precisely one.",
       correction:
-        "Read the words as sets. At least one means one or more, so use 1 − P(none). Exactly one means precisely one, so count the positions of the single success and multiply by the probability of the failures: n × p × (1 − p)ⁿ⁻¹.",
+        "Read the words as sets. At least one means one or more, so use 1 − P(none). Exactly one means precisely one. Count the places for the single success: n × p × (1 − p)ⁿ⁻¹.",
       contrast: {
         wrong: "at least one head in three tosses is 3/8, the same as exactly one",
         right: "at least one head is 7/8, while exactly one head is 3/8",
@@ -390,11 +390,11 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
     {
       id: "m4",
       belief:
-        "If an experiment gives 7 heads in 10 tosses, the coin is biased, because the theoretical probability is 1/2.",
+        "Seven heads in ten tosses proves the coin is biased, because the true chance is 1/2.",
       whyItFails:
-        "A fair coin can produce 7 heads in 10 tosses; the probability of doing so is not negligible. Relative frequency varies around the theoretical probability, and ten trials is far too few to distinguish a fair coin from a slightly biased one. The theoretical probability describes the long-run tendency, not a promise about a short run.",
+        "A fair coin can give 7 heads in 10 tosses. The chance of that is not small. Relative frequency moves around the true chance. Ten trials cannot separate a fair coin from a slightly biased one. The true chance describes the long run, not a short run.",
       correction:
-        "Treat relative frequency as an estimate with variation. Compare the observed proportion with what the model predicts over a reasonable number of trials, and remember that a simulation tests the model, not the physical coin. Increasing the number of trials generally narrows the variation but never guarantees an exact match.",
+        "Treat relative frequency as an estimate with variation. Compare it with the model over many trials. Remember that a simulation tests the model and not the physical coin. More trials narrow the variation and never guarantee an exact match.",
       contrast: {
         wrong: "7 heads in 10 tosses proves the coin is biased",
         right: "7 heads in 10 tosses is unsurprising for a fair coin; 700 in 1000 would need explaining",
@@ -403,11 +403,11 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
     {
       id: "m5",
       belief:
-        "The formula 1 − (1 − p)ⁿ applies to any repeated trial, including drawing without replacement.",
+        "The formula 1 − (1 − p)ⁿ works for any repeated trial, including a draw without replacement.",
       whyItFails:
-        "The formula multiplies the failure probability n times, which is only valid when the trials are independent and p stays the same. Drawing without replacement changes the bag: after one blue counter is removed, the chance of a second blue is smaller, so the second factor is not 1 − p. Using the formula there gives the with-replacement answer to a without-replacement question.",
+        "The formula multiplies the same failure chance n times. That is only right when trials are independent and p stays fixed. Without replacement the bag changes. After one blue is gone, the next blue is less likely. So the second factor is not 1 − p, and the formula gives the with-replacement answer.",
       correction:
-        "Check independence before using the power formula. If the trials are dependent, draw a tree and multiply along each path using the probabilities that actually apply at that branch. If the probabilities differ from trial to trial, there is no single p to put in the formula.",
+        "Check independence before using the power formula. If the trials depend on each other, draw a tree. Multiply each path with the chance that applies on that branch.",
       contrast: {
         wrong: "for 3 red and 2 blue drawn twice without replacement, P(no red) = (2/5)²",
         right: "P(blue then blue) = (2/5)(1/4) = 2/20, because only one blue remains",
@@ -416,11 +416,11 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
     {
       id: "m6",
       belief:
-        "A situation with two possible outcomes has probability 1/2 for each, because the outcomes are equally likely.",
+        "A situation with two possible outcomes gives 1/2 to each, because the outcomes are equally likely.",
       whyItFails:
-        "Two outcomes are not automatically equally likely. A bag with 3 red and 2 blue counters has two colours but five counters, so P(red) = 3/5. A biased coin has two faces but not probability 1/2 for heads. The word 'equally likely' is an assumption about the mechanism, not a consequence of the number of categories.",
+        "Two outcomes are not automatically equally likely. A bag with 3 red and 2 blue counters has two colours and five counters, so P(red) = 3/5. A biased coin has two faces and not 1/2 for heads. Equal likelihood is an assumption about the mechanism, not a result of counting categories.",
       correction:
-        "Justify equal likelihood from the mechanism — a fair coin, a fair die, a well-mixed bag, a random draw from a complete list — or count the individual outcomes rather than the categories. If the mechanism is unknown, the probabilities must be estimated or left unknown.",
+        "Justify equal likelihood from the mechanism. A fair coin or a fair die will do. So will a well-mixed bag or a random draw from a full list. Otherwise count the individual outcomes, not the categories. If the mechanism is unknown, the chances stay unknown.",
       contrast: {
         wrong: "there are two colours, so P(red) = 1/2",
         right: "there are five counters and three are red, so P(red) = 3/5",
@@ -429,11 +429,11 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
     {
       id: "m7",
       belief:
-        "The probabilities of the outcomes in a sample space do not have to add to 1, as long as each one is between 0 and 1.",
+        "The outcomes of a sample space add to 1. Each one still lies between 0 and 1.",
       whyItFails:
-        "The sample space lists every possible outcome exactly once, so the total probability must be 1. If the probabilities sum to 0.9, an outcome is missing; if they sum to 1.1, an outcome has been counted twice or the outcomes overlap. The sum is the check that the list is complete and disjoint.",
+        "The sample space lists every outcome once, so the total chance is 1. A total of 0.9 means an outcome is missing. A total of 1.1 means an outcome is counted twice or the outcomes overlap. The sum is the check that the list is complete and disjoint.",
       correction:
-        "List the outcomes once each, check that they are mutually exclusive, and add the probabilities. If the total is not 1, find the missing or duplicated outcome before using any of the probabilities.",
+        "List the outcomes once each. Check that no two can happen together. Add the chances. If the total is not 1, find the missing or doubled outcome. Do this before you use any of them.",
       contrast: {
         wrong: "0.6 + 0.5 = 1.1 is acceptable because both values are below 1",
         right: "the total must be 1, so 1.1 means an outcome was counted twice",
@@ -446,28 +446,28 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "p1",
       prompt: "A bag has 5 red and 3 green counters. Find P(red) and P(not red).",
       hint:
-        "Count all the counters for the denominator, not the number of colours. The complement rule gives the second answer from the first.",
+        "Count all the counters for the denominator, not the number of colours. The complement then gives the second answer from the first.",
       answer:
         "There are 8 counters and 5 are red, so P(red) = 5/8. P(not red) = 1 − 5/8 = 3/8, which is also the 3 green counters out of 8.",
       feedback: {
         correct:
-          "You used the total number of counters, not the number of colours, and the complement matched the green count.",
+          "You used the 8 counters rather than the two colours, and the complement matched the 3 green counters.",
         incorrect:
-          "The denominator is 5 + 3 = 8 counters, so P(red) = 5/8. The complement is 1 − 5/8 = 3/8, which is the chance of green.",
+          "The denominator is 5 + 3 = 8, so P(red) = 5/8. The complement is 1 − 5/8 = 3/8, which is the chance of green.",
       },
     },
     {
       id: "p2",
       prompt: "A fair coin is tossed twice. Find P(at least one head) and P(exactly one head).",
       hint:
-        "List the four outcomes HH, HT, TH, TT. At least one head is the complement of TT; exactly one head is the two lists with one H and one T.",
+        "List the four outcomes HH, HT, TH and TT. At least one head is the complement of TT. Exactly one head is HT or TH.",
       answer:
         "The outcomes are HH, HT, TH and TT, each with probability 1/4. At least one head is 1 − P(TT) = 1 − 1/4 = 3/4. Exactly one head is HT or TH, so 2/4 = 1/2.",
       feedback: {
         correct:
-          "You separated the event with one or more heads from the event with precisely one, and both counts came from the same four outcomes.",
+          "You separated one-or-more from precisely one, and both counts came from the same four outcomes.",
         incorrect:
-          "At least one head is 3/4, because only TT has none. Exactly one head is 2/4 = 1/2, because only HT and TH have one; HH has two.",
+          "At least one head is 3/4, because only TT has none. Exactly one head is 2/4 = 1/2, because HH has two heads.",
       },
     },
     {
@@ -475,14 +475,14 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       prompt:
         "In a group of 40 students, 25 like tea, 15 like coffee and 8 like both. Find P(tea or coffee) and P(neither).",
       hint:
-        "Subtract the 8 who like both once before adding. The students in neither are the complement of the union.",
+        "Subtract the 8 who like both once, then add. The students in neither are the complement of the union.",
       answer:
         "P(tea or coffee) = 25/40 + 15/40 − 8/40 = 32/40 = 4/5. The union has 32 students, so 8 of the 40 like neither and P(neither) = 8/40 = 1/5.",
       feedback: {
         correct:
-          "You subtracted the overlap once and used the complement for the students outside both groups.",
+          "You subtracted the overlap once and used the complement for the students in neither group.",
         incorrect:
-          "Adding 25 and 15 counts the 8 who like both twice: the union is 25 + 15 − 8 = 32, so P(tea or coffee) = 32/40 = 4/5. The remaining 8 give P(neither) = 1/5.",
+          "Adding 25 and 15 counts the 8 who like both twice. The union is 25 + 15 − 8 = 32, so P(tea or coffee) = 32/40 = 4/5. The other 8 give P(neither) = 1/5.",
       },
     },
     {
@@ -490,14 +490,14 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       prompt:
         "A bag has 4 red and 2 blue counters. Two are drawn without replacement. Find P(both blue) and P(at least one red).",
       hint:
-        "The second draw has one fewer counter. Multiply along the blue-blue branch, then use the complement for at least one red.",
+        "The second draw has one fewer counter. Multiply the blue-blue branch, then take the complement for at least one red.",
       answer:
         "P(blue then blue) = (2/6)(1/5) = 2/30 = 1/15. P(at least one red) = 1 − 1/15 = 14/15.",
       feedback: {
         correct:
           "You changed the denominator on the second draw and used the complement of the blue-blue path.",
         incorrect:
-          "The first blue is 2/6; after it, one blue and five counters remain, so the second is 1/5. The product is 2/30 = 1/15, and the complement gives P(at least one red) = 14/15.",
+          "The first blue is 2/6. After it, one blue and five counters remain, so the second is 1/5. The product is 2/30 = 1/15, and the complement gives 14/15.",
       },
     },
   ],

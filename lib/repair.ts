@@ -456,6 +456,54 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "vec-dir@vectors": {
+    misconceptionId: "vec-dir",
+    conceptId: "vectors",
+    reveals:
+      "The two parts of the vector were treated as a length. Size uses the squares of the parts, not their sum. A vector also keeps a direction, so two vectors with the same size can differ.",
+    contrasts: [
+      {
+        works: "The size of (3, 4) is 5, because 3² + 4² = 25 and the square root of 25 is 5.",
+        worksNote:
+          "Correct. Pythagoras on the two parts gives the length of the arrow.",
+        fails: "The size of (3, 4) is 7, because 3 + 4 = 7.",
+        failsNote:
+          "Adding the parts gives 7, which is not a length. The arrow from (0, 0) to (3, 4) measures 5 by Pythagoras.",
+        difference:
+          "Whether the parts are squared before they are added. Size squares first, then takes the root.",
+        move:
+          "Square both parts, add the squares, then take the square root. That is the length of the arrow.",
+      },
+    ],
+    check:
+      "Find the size of (6, 8) and of (5, 12). Say what adding the parts instead would have given.",
+    review: "unreviewed",
+  },
+
+  "alt-seg@circle-geometry-adv": {
+    misconceptionId: "alt-seg",
+    conceptId: "circle-geometry-adv",
+    reveals:
+      "The tangent angle was matched with the angle on its own side of the chord. The equal angle lies in the alternate segment, on the other side of the chord, so the wrong angle is chosen.",
+    contrasts: [
+      {
+        works: "A tangent at A and chord AB: the angle between them equals the angle at C in the alternate segment.",
+        worksNote:
+          "Correct. C sits on the far side of chord AB, which is what makes the segments alternate.",
+        fails: "A tangent at A and chord AB: the angle between them equals the angle at D on the near side.",
+        failsNote:
+          "D is in the same segment as the tangent angle, not the alternate one. The two angles are supplementary there, not equal.",
+        difference:
+          "Which side of the chord the matching vertex sits on. The alternate segment is the far side.",
+        move:
+          "Shade the segment that holds the tangent angle. The equal angle has its vertex in the unshaded segment, on the other side of the chord.",
+      },
+    ],
+    check:
+      "Draw a tangent, a chord and two points, one on each side of the chord. Mark which angle equals the tangent angle and why.",
+    review: "unreviewed",
+  },
+
   "inv-prop@proportion": {
     misconceptionId: "inv-prop",
     conceptId: "proportion",

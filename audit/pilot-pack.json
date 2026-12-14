@@ -43,6 +43,10 @@
     "tree-diagrams",
     "scatter-correlation",
     "transformations",
+    "vectors",
+    "probability-basics",
+    "circle-geometry-adv",
+    "loci-constructions",
     "surds",
     "completing-square",
     "fractions",
@@ -61,12 +65,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 47,
-    "items": 475,
+    "concepts": 50,
+    "items": 499,
     "promptDerived": 4,
-    "withMisconceptions": 40,
-    "foundationTier": 40,
-    "higherTier": 47
+    "withMisconceptions": 42,
+    "foundationTier": 42,
+    "higherTier": 50
   },
   "concepts": [
     {
@@ -5807,6 +5811,155 @@
       ]
     },
     {
+      "id": "loci-constructions",
+      "title": "Loci & constructions",
+      "subject": "maths",
+      "stage": 2,
+      "lesson": "A locus is the set of points obeying a rule: fixed distance from a point is a circle; equidistant from two points is the perpendicular bisector; equidistant from two lines is an angle bisector. Compasses-only constructions produce these exactly. Combined loci answer real questions: where can you build 5 m from a hedge and 10 m from a well?",
+      "prereqs": [
+        "area-perimeter",
+        "angles-lines"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.918623316171579,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:loci-constructions:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "A fence must be built no more than 3 m from a straight hedge. Which region shows where the fence may go?",
+          "choices": [
+            "A line exactly 3 m from the hedge",
+            "A strip of width 3 m running along the hedge",
+            "A 3 m × 3 m square at each end",
+            "A circle of radius 3 m"
+          ],
+          "answer": 1,
+          "explanation": "\"Within 3 m of a line\" is a band: every point up to 3 m perpendicular distance. Combined loci like this (with, say, 10 m from a well) carve real site plans into allowed regions.",
+          "difficulty": 0.5,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:loci-constructions:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Points equidistant from two straight roads that cross lie on...",
+          "choices": [
+            "a line parallel to one road",
+            "the perpendicular bisector of the roads",
+            "a circle centred where they cross",
+            "the angle bisectors of the roads"
+          ],
+          "answer": 3,
+          "explanation": "Equal distance from two lines means equal perpendicular distance to each — that locus is the pair of angle bisectors. Bisect the angle where the roads cross with compasses.",
+          "difficulty": 0.45,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:loci-constructions:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A goat is tied to a point on a straight fence with a rope 12 m long. The wall blocks part of the circle the goat could otherwise reach, so it can graze 1/2 of that circle. Work out the area the goat can graze, in terms of π.",
+          "choices": [
+            "72π m²",
+            "79.2π m²",
+            "36π m²",
+            "144π m²"
+          ],
+          "answer": 0,
+          "explanation": "Two steps before the fraction means anything. First the circle the full rope would reach: πr² = π × 12² = 144π m². Then the share the wall leaves: 1/2 of 144π = 72π m². Reporting 144π m² forgets that the wall is there at all — the rule that defines the locus is \"how far from the tie, WITHIN what the wall leaves\", and both halves have to be used.",
+          "difficulty": 0.6580697093112394,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:loci-constructions:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A goat is tied to the corner of a square barn with a rope 4 m long. The wall blocks part of the circle the goat could otherwise reach, so it can graze 3/4 of that circle. Work out the area the goat can graze, in terms of π.",
+          "choices": [
+            "12π m²",
+            "4π m²",
+            "16π m²",
+            "8π m²"
+          ],
+          "answer": 0,
+          "explanation": "Two steps before the fraction means anything. First the circle the full rope would reach: πr² = π × 4² = 16π m². Then the share the wall leaves: 3/4 of 16π = 12π m². Reporting 16π m² forgets that the wall is there at all — the rule that defines the locus is \"how far from the tie, WITHIN what the wall leaves\", and both halves have to be used.",
+          "difficulty": 0.6555745667638258,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:loci-constructions:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A goat is tied to the point where two walls meet at a right angle with a rope 8 m long. The wall blocks part of the circle the goat could otherwise reach, so it can graze 1/4 of that circle. Work out the area the goat can graze, in terms of π.",
+          "choices": [
+            "32π m²",
+            "16π m²",
+            "8π m²",
+            "64π m²"
+          ],
+          "answer": 1,
+          "explanation": "Two steps before the fraction means anything. First the circle the full rope would reach: πr² = π × 8² = 64π m². Then the share the wall leaves: 1/4 of 64π = 16π m². Reporting 64π m² forgets that the wall is there at all — the rule that defines the locus is \"how far from the tie, WITHIN what the wall leaves\", and both halves have to be used.",
+          "difficulty": 0.6484919941937551,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:loci-constructions:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A goat is tied to the point where two walls meet at a right angle with a rope 10 m long. The wall blocks part of the circle the goat could otherwise reach, so it can graze 1/4 of that circle. Work out the area the goat can graze, in terms of π.",
+          "choices": [
+            "100π m²",
+            "12.5π m²",
+            "50π m²",
+            "25π m²"
+          ],
+          "answer": 3,
+          "explanation": "Two steps before the fraction means anything. First the circle the full rope would reach: πr² = π × 10² = 100π m². Then the share the wall leaves: 1/4 of 100π = 25π m². Reporting 100π m² forgets that the wall is there at all — the rule that defines the locus is \"how far from the tie, WITHIN what the wall leaves\", and both halves have to be used.",
+          "difficulty": 0.6479216429870576,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:loci-constructions:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A goat is tied to a point on a straight fence with a rope 10 m long. The wall blocks part of the circle the goat could otherwise reach, so it can graze 1/2 of that circle. Work out the area the goat can graze, in terms of π.",
+          "choices": [
+            "55π m²",
+            "50π m²",
+            "100π m²",
+            "25π m²"
+          ],
+          "answer": 1,
+          "explanation": "Two steps before the fraction means anything. First the circle the full rope would reach: πr² = π × 10² = 100π m². Then the share the wall leaves: 1/2 of 100π = 50π m². Reporting 100π m² forgets that the wall is there at all — the rule that defines the locus is \"how far from the tie, WITHIN what the wall leaves\", and both halves have to be used.",
+          "difficulty": 0.6442103167856112,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:loci-constructions:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A goat is tied to the point where two walls meet at a right angle with a rope 4 m long. The wall blocks part of the circle the goat could otherwise reach, so it can graze 1/4 of that circle. Work out the area the goat can graze, in terms of π.",
+          "choices": [
+            "4π m²",
+            "16π m²",
+            "2π m²",
+            "8π m²"
+          ],
+          "answer": 0,
+          "explanation": "Two steps before the fraction means anything. First the circle the full rope would reach: πr² = π × 4² = 16π m². Then the share the wall leaves: 1/4 of 16π = 4π m². Reporting 16π m² forgets that the wall is there at all — the rule that defines the locus is \"how far from the tie, WITHIN what the wall leaves\", and both halves have to be used.",
+          "difficulty": 0.6620320487208664,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "number-bases",
       "title": "Number bases & binary",
       "subject": "maths",
@@ -8730,6 +8883,318 @@
           "answer": 3,
           "explanation": "sin A = (8 × sin 30°) / 4 = 1, so A = 90° — Sine rule gives A. Two working habits decide these: write the rule BEFORE substituting, and sanity-check the sine rule's output — sin A > 1 means the given triangle cannot exist, not that the calculator is broken.",
           "difficulty": 0.65,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "subject": "maths",
+      "stage": 3,
+      "lesson": "A vector carries both magnitude and direction, written (3, −2) or as a journey '3 right, 2 down'. Equal vectors match components; scalar multiples stretch them; adding chains journeys tip-to-tail. Vector arithmetic proves geometric facts (parallel midpoints, collinearity) without measuring a single angle.",
+      "prereqs": [
+        "coordinates"
+      ],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.926281491976697,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "vec-dir",
+          "name": "Ignores vector direction",
+          "pattern": "Adds vectors ignoring sign, or reverses AB and BA."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:vectors:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Vector a = (-5, -1) and b = (6, 1). What is the x-component of a + b?",
+          "choices": [
+            "-30",
+            "1",
+            "0",
+            "-11"
+          ],
+          "answer": 1,
+          "explanation": "Vectors add component by component, so the x-components are added separately from the y-components. -5 + 6 = 1, and that is the new x-component. Subtracting instead (-11) reverses one of them, and 0 is the y-component — the other row of the same addition.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:vectors:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Vector a = (2, -4) and b = (6, -5). What is the x-component of a + b?",
+          "choices": [
+            "-4",
+            "-9",
+            "12",
+            "8"
+          ],
+          "answer": 3,
+          "explanation": "Vectors add component by component, so the x-components are added separately from the y-components. 2 + 6 = 8, and that is the new x-component. Subtracting instead (-4) reverses one of them, and -9 is the y-component — the other row of the same addition.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:vectors:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Vector a = (2, -3) and b = (4, 5). What is the x-component of a + b?",
+          "choices": [
+            "8",
+            "-2",
+            "2",
+            "6"
+          ],
+          "answer": 3,
+          "explanation": "Vectors add component by component, so the x-components are added separately from the y-components. 2 + 4 = 6, and that is the new x-component. Subtracting instead (-2) reverses one of them, and 2 is the y-component — the other row of the same addition.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:vectors:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Vector a = (0, 2) and b = (-2, 0). What is the x-component of a + b?",
+          "choices": [
+            "8",
+            "-2",
+            "2",
+            "0"
+          ],
+          "answer": 1,
+          "explanation": "Vectors add component by component, so the x-components are added separately from the y-components. 0 + -2 = -2, and that is the new x-component. Subtracting instead (2) reverses one of them, and 2 is the y-component — the other row of the same addition.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:vectors:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Vector a = (-4, 4) and b = (-5, 1). What is the x-component of a + b?",
+          "choices": [
+            "1",
+            "-9",
+            "5",
+            "20"
+          ],
+          "answer": 1,
+          "explanation": "Vectors add component by component, so the x-components are added separately from the y-components. -4 + -5 = -9, and that is the new x-component. Subtracting instead (1) reverses one of them, and 5 is the y-component — the other row of the same addition.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:vectors:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Vector a = (5, -4) and b = (3, 1). What is the x-component of a + b?",
+          "choices": [
+            "8",
+            "2",
+            "15",
+            "-3"
+          ],
+          "answer": 0,
+          "explanation": "Vectors add component by component, so the x-components are added separately from the y-components. 5 + 3 = 8, and that is the new x-component. Subtracting instead (2) reverses one of them, and -3 is the y-component — the other row of the same addition.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:vectors:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A, B and C are points. AB = 3a + 3b and BC = 6a + 6b, where a and b are not parallel.\nWhat does this tell you about the points?",
+          "choices": [
+            "Parallel but in opposite directions — the coefficients got larger",
+            "Parallel — BC is 2 times AB, so the vectors have the same direction",
+            "Nothing — a and b are different vectors, so the two cannot be compared",
+            "Not parallel — the coefficients in BC are different from those in AB"
+          ],
+          "answer": 1,
+          "explanation": "Compare the two vectors as VECTORS, not coefficient by coefficient: BC = 6a + 6b = 2(3a + 3b) = 2·AB. A scalar multiple means the same direction (positive scalar) and 2 times the length, so AB and BC are parallel — and because they share the point B, A, B and C are collinear. The coefficients looking different is exactly what a scalar multiple produces; the test is whether ONE number reproduces both, and here 2 does.",
+          "difficulty": 0.6628781054913998,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:vectors:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A, B and C are points. AB = 2a + 1b and BC = 4a + 2b, where a and b are not parallel.\nWhat does this tell you about the points?",
+          "choices": [
+            "Not parallel — the coefficients in BC are different from those in AB",
+            "Parallel — BC is 2 times AB, so the vectors have the same direction",
+            "Nothing — a and b are different vectors, so the two cannot be compared",
+            "Parallel but in opposite directions — the coefficients got larger"
+          ],
+          "answer": 1,
+          "explanation": "Compare the two vectors as VECTORS, not coefficient by coefficient: BC = 4a + 2b = 2(2a + 1b) = 2·AB. A scalar multiple means the same direction (positive scalar) and 2 times the length, so AB and BC are parallel — and because they share the point B, A, B and C are collinear. The coefficients looking different is exactly what a scalar multiple produces; the test is whether ONE number reproduces both, and here 2 does.",
+          "difficulty": 0.728683833424002,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:vectors:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A is (-2, -3) and B is (-8, 5).\nWork out the length of AB.",
+          "choices": [
+            "-2",
+            "100",
+            "10",
+            "14"
+          ],
+          "answer": 2,
+          "explanation": "AB is a displacement, so find its components first: (-8 − -2, 5 − -3) = (-6, 8). Its length is Pythagoras on those components: √((-6)² + (8)²) = √100 = 10. Adding the components gives a longer path along the edges, not the straight distance — which is why the answer is never the sum.",
+          "difficulty": 0.6559477371163666,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:vectors:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A is (-3, 2) and B is (3, -6).\nWork out the length of AB.",
+          "choices": [
+            "-2",
+            "14",
+            "10",
+            "100"
+          ],
+          "answer": 2,
+          "explanation": "AB is a displacement, so find its components first: (3 − -3, -6 − 2) = (6, -8). Its length is Pythagoras on those components: √((6)² + (-8)²) = √100 = 10. Adding the components gives a longer path along the edges, not the straight distance — which is why the answer is never the sum.",
+          "difficulty": 0.647123606801033,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:vectors:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A is (9, 9) and B is (3, 1).\nWork out the length of AB.",
+          "choices": [
+            "100",
+            "14",
+            "-2",
+            "10"
+          ],
+          "answer": 3,
+          "explanation": "AB is a displacement, so find its components first: (3 − 9, 1 − 9) = (-6, -8). Its length is Pythagoras on those components: √((-6)² + (-8)²) = √100 = 10. Adding the components gives a longer path along the edges, not the straight distance — which is why the answer is never the sum.",
+          "difficulty": 0.6543073039315641,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:vectors:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A is (-6, -8) and B is (0, -16).\nWork out the length of AB.",
+          "choices": [
+            "-2",
+            "100",
+            "10",
+            "14"
+          ],
+          "answer": 2,
+          "explanation": "AB is a displacement, so find its components first: (0 − -6, -16 − -8) = (6, -8). Its length is Pythagoras on those components: √((6)² + (-8)²) = √100 = 10. Adding the components gives a longer path along the edges, not the straight distance — which is why the answer is never the sum.",
+          "difficulty": 0.6565230233967304,
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "circle-geometry-adv",
+      "title": "Advanced circle geometry",
+      "subject": "maths",
+      "stage": 4,
+      "lesson": "Two tangents from an external point are equal in length. The alternate segment theorem: the angle between tangent and chord equals the angle in the alternate segment. Intersecting chords: PA × PB = PC × PD. These theorems, chained together, solve the hardest geometry problems at the top of the paper.",
+      "prereqs": [
+        "circle-theorems"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9293469161447138,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "alt-seg",
+          "name": "Alternate segment theorem misapplied",
+          "pattern": "Uses the angle at the centre, or doubles the alternate-segment angle, for the angle between a tangent and a chord."
+        },
+        {
+          "id": "same-seg",
+          "name": "Misapplies circle angle theorems",
+          "pattern": "Equates angles from DIFFERENT arcs, or forgets the centre-is-double rule."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:circle-geometry-adv:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A tangent and a chord meet at 40°. By the alternate segment theorem, what is the angle in the alternate segment, in degrees?",
+          "choices": [
+            "140",
+            "80",
+            "50",
+            "40"
+          ],
+          "answer": 3,
+          "explanation": "The angle between a tangent and a chord equals the angle that chord subtends in the alternate segment, so the answer is the same 40°. Doubling it (80°) applies the centre rule, which needs an angle at the centre, and 140 supplements it — neither is what the alternate segment theorem says.",
+          "difficulty": 0.55,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:circle-geometry-adv:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A tangent meets a chord at the point of contact; the angle between them is 48°. Find the angle the chord subtends in the alternate segment, and the angle at the centre standing on the same chord.",
+          "choices": [
+            "Alternate segment: 48°. Centre angle: 48° — the centre angle equals the inscribed angle",
+            "Alternate segment: 48°. Centre angle: 96° — the inscribed angle on the same chord is the tangent–chord angle, and the centre angle doubles any inscribed angle",
+            "Alternate segment: 42°. Centre angle: 84° — the complementary angle was used",
+            "Alternate segment: 132°. Centre angle: 264° — the supplement was taken"
+          ],
+          "answer": 1,
+          "explanation": "Alternate segment: 48°; centre: 96°. The tangent–chord angle equals the inscribed angle in the opposite segment (that IS the alternate segment theorem), and the centre angle standing on the same chord is twice any inscribed angle. Chaining two theorems is standard — each step's arc must be named.",
+          "difficulty": 0.62,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-geometry-adv:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A tangent meets a chord at the point of contact; the angle between them is 32°. Find the angle the chord subtends in the alternate segment, and the angle at the centre standing on the same chord.",
+          "choices": [
+            "Alternate segment: 148°. Centre angle: 296° — the supplement was taken",
+            "Alternate segment: 32°. Centre angle: 32° — the centre angle equals the inscribed angle",
+            "Alternate segment: 58°. Centre angle: 116° — the complementary angle was used",
+            "Alternate segment: 32°. Centre angle: 64° — the inscribed angle on the same chord is the tangent–chord angle, and the centre angle doubles any inscribed angle"
+          ],
+          "answer": 3,
+          "explanation": "Alternate segment: 32°; centre: 64°. The tangent–chord angle equals the inscribed angle in the opposite segment (that IS the alternate segment theorem), and the centre angle standing on the same chord is twice any inscribed angle. Chaining two theorems is standard — each step's arc must be named.",
+          "difficulty": 0.62,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:circle-geometry-adv:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A tangent meets a chord at the point of contact; the angle between them is 40°. Find the angle the chord subtends in the alternate segment, and the angle at the centre standing on the same chord.",
+          "choices": [
+            "Alternate segment: 50°. Centre angle: 100° — the complementary angle was used",
+            "Alternate segment: 40°. Centre angle: 40° — the centre angle equals the inscribed angle",
+            "Alternate segment: 140°. Centre angle: 280° — the supplement was taken",
+            "Alternate segment: 40°. Centre angle: 80° — the inscribed angle on the same chord is the tangent–chord angle, and the centre angle doubles any inscribed angle"
+          ],
+          "answer": 3,
+          "explanation": "Alternate segment: 40°; centre: 80°. The tangent–chord angle equals the inscribed angle in the opposite segment (that IS the alternate segment theorem), and the centre angle standing on the same chord is twice any inscribed angle. Chaining two theorems is standard — each step's arc must be named.",
+          "difficulty": 0.62,
           "numeric": false
         }
       ]

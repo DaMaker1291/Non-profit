@@ -93,66 +93,66 @@ export const MATHS_VECTORS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A delivery drone starts at a depot, flies 3 km east and 2 km south, then 1 km west and 4 km north. Where does it end relative to the depot? The two legs can be replaced by one displacement: 3 − 1 = 2 km east and −2 + 4 = 2 km north. The drone's path is not the same as the straight-line displacement — it flew further — but the resultant is the single vector that has the same effect. That distinction between the journey and the resultant is the heart of vector arithmetic.",
+      "A delivery drone leaves a depot. It flies 3 km east and 2 km south, then 1 km west and 4 km north. Where is it now? The two legs become one displacement: 2 km east and 2 km north. The drone flew further than that straight line. The single arrow with the same effect is the resultant. The journey and the resultant are not the same thing.",
     why:
-      "Vectors describe anything with both size and direction: forces, velocities, displacements, electric fields and changes in computer graphics. They also give geometry an algebraic engine. Instead of measuring a diagram, you can show that two sides are parallel by showing that one vector is a scalar multiple of the other, or that a midpoint divides a side in half by calculating the midpoint vector. The same component rules work in two and three dimensions, which is why they appear again in mechanics, physics and machine learning.",
+      "Vectors describe size and direction together. Forces, velocities and displacements are vectors. Computer graphics moves objects with them. Vectors also turn geometry into algebra. You can show two sides are parallel without measuring them. You can prove a midpoint result in one line. The same part rules work in three dimensions.",
   },
 
   explanation: [
     {
-      heading: "A vector is a displacement, not a point",
+      heading: "A vector is a change, not a place",
       paragraphs: [
-        "A vector records a change: how far to move horizontally and how far to move vertically, with signs giving the direction. In column notation the top number is the horizontal component and the bottom number is the vertical component. The vector (3, −2) means 3 right and 2 down. Right and up are positive; left and down are negative.",
-        "A point such as (3, −2) is a position. A vector such as (3, −2) is a displacement. The point is fixed to the origin; the vector can be drawn starting anywhere. The arrow from (1, 1) to (4, −1) and the arrow from (5, 5) to (8, 3) are different arrows in different places, but they represent the same vector (3, −2). Equal vectors have equal components, not equal starting points.",
-        "This distinction matters when a question gives two points. The vector from A to B is found by subtracting A's coordinates from B's: AB = B − A. Reversing the order gives BA = A − B = −AB. The arrow's direction is part of the vector, so AB and BA are not the same vector even though they have the same length.",
+        "A vector records a change. It says how far to move across and how far to move up. The top number is the horizontal part. The bottom number is the vertical part. So (3, −2) means 3 right and 2 down. Right and up are positive. Left and down are negative.",
+        "The point (3, −2) is a position. The vector (3, −2) is a change of place. The point sits at the origin. The vector can start anywhere. The arrow from (1, 1) to (4, −1) has parts (3, −2). So does the arrow from (5, 5) to (8, 3). They are the same vector in two places.",
+        "A question with two points uses one rule. The vector from A to B is B − A. The reverse, BA, is A − B, which is −AB. The two arrows have the same length and opposite directions. They are not the same vector.",
       ],
     },
     {
       heading: "Adding vectors: place them tip to tail",
       paragraphs: [
-        "To add two vectors, add their horizontal components and add their vertical components separately. If a = (3, −2) and b = (−1, 4), then a + b = (3 + (−1), −2 + 4) = (2, 2). Geometrically, draw a, then start b where a ends. The resultant runs from the start of a to the end of b.",
-        "The order of addition does not matter: a + b = b + a. The parallelogram formed by the two vectors has the same diagonal either way. This is useful for forces and velocities, where two effects act at the same time rather than one after the other. The component calculation gives the same resultant as the tip-to-tail diagram.",
-        "The zero vector (0, 0) represents no displacement. Adding it changes nothing. A journey that returns to its starting point has resultant zero, even though the distance travelled is not zero. Distance and displacement are different quantities: distance adds the lengths of the legs, while displacement adds the vectors.",
+        "Add vectors part by part. Add the horizontal parts to each other. Then add the vertical parts. With a = (3, −2) and b = (−1, 4), a + b = (2, 2). Draw a first. Start b where a ends. The resultant runs from the start to the finish.",
+        "The order of addition does not matter. a + b = b + a. The two vectors form a parallelogram. Both orders give the same diagonal. Two forces acting together add in the same way. The parts give the same answer as the drawing.",
+        "The zero vector (0, 0) means no displacement. Adding it changes nothing. A journey back to the start has a zero resultant. Its distance is still not zero. Distance adds the lengths of the legs. Displacement adds the vectors.",
       ],
     },
     {
       heading: "Subtracting vectors: add the negative",
       paragraphs: [
-        "Subtraction is addition of the opposite vector: a − b = a + (−b). The negative of a vector has both components' signs changed, so it points in exactly the opposite direction. If b = (4, 1), then −b = (−4, −1).",
-        "The vector from A to B is B − A. For A(−2, 5) and B(4, 1), AB = (4 − (−2), 1 − 5) = (6, −4). Check by adding the vector to A: (−2 + 6, 5 − 4) = (4, 1) = B. The vector BA is A − B = (−6, 4), which is −AB. Both point along the same line but in opposite directions.",
-        "A common error is to subtract the coordinates in the wrong order. The finishing point comes first in the subtraction. Writing the rule as “image minus object” or “end minus start” keeps the order fixed. A quick check is to add the result back to the starting point; it must recover the finishing point.",
+        "Subtraction means adding the opposite. a − b = a + (−b). The opposite vector has both signs flipped. It points the other way. If b = (4, 1), then −b = (−4, −1).",
+        "The vector from A to B is B − A. Take A(−2, 5) and B(4, 1). Then AB = (6, −4). Check by adding it to A. You get (4, 1), which is B. The reverse vector BA is (−6, 4). It is −AB.",
+        "The finishing point comes first in the subtraction. Write the rule as end minus start. That keeps the order fixed. A quick check adds the result back to the start. It must give the finish.",
       ],
     },
     {
-      heading: "Scalar multiples: stretching, shrinking and reversing",
+      heading: "Scalar multiples stretch, shrink or reverse",
       paragraphs: [
-        "Multiplying a vector by a scalar multiplies both components by that number. If a = (−2, 1), then 3a = (−6, 3) and −2a = (4, −2). A positive scalar greater than 1 stretches the vector; a positive scalar between 0 and 1 shrinks it; a negative scalar reverses its direction as well as changing its length.",
-        "Two vectors are parallel exactly when one is a scalar multiple of the other. (6, −9) = 3(2, −3) and (−4, 6) = −2(2, −3), so both are parallel to (2, −3). They are not equal to each other: the first points the same way as (2, −3), the second points the opposite way. “Parallel” allows both directions; “same direction” requires a positive scalar.",
-        "To test parallelism, try to find one number k with both components satisfying the same equation. For (4, −6) and (2, −3), the horizontal equation gives k = 2 and the vertical equation gives k = 2, so they are parallel. For (4, 6) and (2, −3), the horizontal equation gives k = 2 but the vertical equation gives k = −2; no single k works, so they are not parallel. Comparing only one component, or only the slopes without checking the signs, can miss the distinction.",
+        "A scalar multiplies both parts. If a = (−2, 1), then 3a = (−6, 3). And −2a = (4, −2). A scalar above 1 stretches the vector. A scalar between 0 and 1 shrinks it. A negative scalar also reverses the arrow.",
+        "Two vectors are parallel when one is a scalar multiple of the other. (6, −9) = 3(2, −3). And (−4, 6) = −2(2, −3). Both are parallel to (2, −3). They are not equal to each other. The first points the same way as (2, −3). The second points the opposite way.",
+        "Test parallelism with one number k. It must work in both parts. For (4, −6) and (2, −3), k = 2 in both parts. So they are parallel. For (4, 6) and (2, −3), the parts give k = 2 and k = −2. No single k works, so they are not parallel.",
       ],
     },
     {
       heading: "Resultants and reverse journeys",
       paragraphs: [
-        "A resultant is the single vector equivalent to a sequence of displacements. Add the legs in order. A drone that moves (3, −2), then (−1, 4), then (2, 1) has resultant (3 − 1 + 2, −2 + 4 + 1) = (4, 3). The resultant does not record the route; it records the net change.",
-        "The reverse of a resultant is its negative. If the outward journey has resultant (4, 3), the return journey that ends at the start has vector (−4, −3). Adding them gives (0, 0). This is the vector form of “back to where you began”.",
-        "Forces and velocities use the same rule. Two forces acting on an object have a resultant found by adding their vectors. If the resultant is zero, the forces are balanced. This is not the same as saying the forces have equal magnitudes: two forces of equal magnitude in opposite directions balance, but two forces of equal magnitude at right angles do not.",
+        "A resultant replaces a sequence of legs. Add the legs in order. A drone that moves (3, −2), then (−1, 4), then (2, 1) ends at (4, 3). The resultant records the net change. It does not record the route.",
+        "The reverse journey is the negative. An outward resultant of (4, 3) is undone by (−4, −3). The two add to (0, 0). This is the vector form of back to the start.",
+        "Forces and velocities use the same rule. Add their vectors to get the resultant. A zero resultant means the forces balance. That is not the same as equal sizes. Two equal forces at right angles do not balance.",
       ],
     },
     {
       heading: "Vector proof: let the algebra do the geometry",
       paragraphs: [
-        "Vector proof replaces measurement with calculation. To prove that two segments are parallel, express each as a vector and show that one is a scalar multiple of the other. To prove that two segments are equal, show that their vectors are equal. To prove that a point is a midpoint, show that the vector to it is half the whole side vector.",
-        "A standard midpoint proof: in triangle OAB, let M be the midpoint of OA and N the midpoint of OB. Then OM = ½OA and ON = ½OB. The vector MN = ON − OM = ½OB − ½OA = ½(OB − OA) = ½AB. So MN is parallel to AB and half its length. The result does not depend on the particular triangle, because the calculation uses only the midpoint definitions and the distributive rule.",
-        "A proof should name each vector and each rule. “It looks half as long” is not a proof. The chain MN = ON − OM = ½OB − ½OA = ½AB is a proof because each equality follows from a definition or a vector law. The same structure proves collinearity: points P, Q and R are collinear when PQ is a scalar multiple of PR and they share a point.",
+        "Vector proof replaces measurement with calculation. For parallel segments, show one vector is a scalar multiple of the other. For equal segments, show their vectors are equal. For a midpoint, show its vector is half the side vector.",
+        "Here is the midpoint proof. In triangle OAB, M is the midpoint of OA and N of OB. So OM = ½OA and ON = ½OB. Then MN = ON − OM = ½OB − ½OA = ½(OB − OA) = ½AB. So MN is parallel to AB and half as long.",
+        "A proof names each vector and each rule. It looks half as long is not a proof. Each step above follows from a definition or a vector law. The same chain proves collinearity. Points P, Q and R are collinear when PQ is a scalar multiple of PR.",
       ],
     },
     {
-      heading: "Checking a vector answer",
+      heading: "How to check a vector answer",
       paragraphs: [
-        "Check the components separately. For an addition, the horizontal component of the result should equal the sum of the horizontal components, and likewise for the vertical. For a subtraction, add the result back to the vector being subtracted and recover the first vector. For a scalar multiple, divide each component by the scalar and recover the original.",
-        "Check the geometry. A resultant should point roughly where the combined arrows point. A reverse vector should point the opposite way. A parallel pair should have components in the same ratio, including signs. If a calculation gives a vector that is much longer than either input in an addition, suspect that magnitudes were added instead of components.",
-        "Check the notation. A vector may be written as a column, as a bold lowercase letter, or with an arrow above it. A point is written with parentheses and is not a vector. The vector from A to B is AB with an arrow, not AB as a distance. Keeping the notation straight prevents the common mistake of treating a displacement as a position.",
+        "Check the parts one at a time. For an addition, each part of the result is the sum of that part. For a subtraction, add the result back to recover the first vector. For a scalar multiple, divide each part by the scalar.",
+        "Check the picture. A resultant should point where the arrows point. A reverse vector should point the other way. A parallel pair should have parts in the same ratio, signs included. A much longer sum suggests you added lengths, not parts.",
+        "Check the notation. A vector can be a column, a bold letter or an arrow. A point uses brackets and is not a vector. AB with an arrow is a vector. AB without one is a length. This keeps a change apart from a place.",
       ],
     },
   ],
@@ -166,17 +166,17 @@ export const MATHS_VECTORS: AuthoredLesson = {
       notation:
         "(3, −2) means 3 right and 2 down   ·   from A(1, 2) to B(4, 0): AB = (3, −2)",
       caption:
-        "The top component is horizontal and the bottom is vertical. Equal vectors have equal components, regardless of where they are drawn.",
+        "The top part is the horizontal change. The bottom part is the vertical change. Two arrows with the same parts are the same vector, wherever they are drawn. Position does not change the vector.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Add vectors component by component. Tip to tail, the resultant runs from the start of the first to the end of the second.",
+        "Add vectors part by part. Tip to tail, the resultant runs from the first start to the second end.",
       notation:
         "a = (3, −2), b = (−1, 4)   ·   a + b = (3 + (−1), −2 + 4) = (2, 2)",
       caption:
-        "Addition is commutative: a + b = b + a. The two orders trace different sides of the same parallelogram and share the same diagonal.",
+        "Addition is commutative, so a + b = b + a. The two orders trace different sides of one parallelogram. Both finish on the same diagonal, which is the resultant. The parts give the same answer as the drawing.",
     },
     {
       id: "r3",
@@ -186,7 +186,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       notation:
         "A(−2, 5), B(4, 1)   ·   AB = B − A = (6, −4)   ·   BA = −AB = (−6, 4)",
       caption:
-        "Add AB back to A to check: (−2 + 6, 5 − 4) = (4, 1) = B. Reversing the arrow changes both signs.",
+        "Add the result back to the start as a check on the working. With A(−2, 5), adding (6, −4) gives (4, 1), which is B. Reversing the arrow flips both signs, so BA is (−6, 4).",
     },
     {
       id: "r4",
@@ -196,7 +196,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       notation:
         "3(−2, 1) = (−6, 3)   ·   −2(4, −3) = (−8, 6)   ·   (6, −9) = 3(2, −3)",
       caption:
-        "A positive scalar keeps the direction; a negative scalar reverses it. Both are still parallel to the original vector.",
+        "A positive scalar keeps the direction and changes the length. A negative scalar also reverses the arrow. Both cases count as parallel, because one vector is still a multiple of the other.",
     },
     {
       id: "r5",
@@ -206,7 +206,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       notation:
         "A(1, 2) → B(5, 1) by (4, −1) → C(3, 4) by (−2, 3)   ·   AC = (4, −1) + (−2, 3) = (2, 2)",
       caption:
-        "The route A → B → C and the single displacement A → C have the same start and end. The reverse C → A is (−2, −2).",
+        "The route through B and the direct move share both ends. Their parts agree, so the resultant is (2, 2). The reverse C to A is (−2, −2), which undoes the journey.",
     },
   ],
 
@@ -218,27 +218,27 @@ export const MATHS_VECTORS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Add the horizontal components: 3 + (−1) = 2. The resultant moves 2 units right.",
+            "Add the horizontal parts: 3 + (−1) = 2. The resultant moves 2 right.",
           why:
-            "The horizontal changes combine independently of the vertical changes. A rightward move and a leftward move partly cancel.",
+            "The two horizontal changes act on their own. A move right and a move left partly cancel.",
         },
         {
           move:
-            "Add the vertical components: −2 + 4 = 2. The resultant moves 2 units up.",
+            "Add the vertical parts: −2 + 4 = 2. The resultant moves 2 up.",
           why:
-            "A downward move and an upward move combine on the vertical axis. The signs carry the directions.",
+            "The vertical changes combine on the vertical axis. The signs carry the direction.",
         },
         {
           move:
-            "The resultant is a + b = (2, 2). Tip to tail, start at any point, draw a, then draw b from the end of a; the resultant joins the start to the final point.",
+            "The resultant is a + b = (2, 2). Draw a from any point. Draw b from the end of a. The resultant joins the start to the finish.",
           why:
-            "The column calculation and the diagram agree because both add the same two component changes. The resultant is one vector with the same net effect as the two legs.",
+            "The parts and the drawing add the same two changes. One vector has the same effect as the two legs.",
         },
         {
           move:
-            "Check by adding in the other order: b + a = (−1 + 3, 4 + (−2)) = (2, 2). The same result confirms commutativity.",
+            "Check with the other order: b + a = (−1 + 3, 4 + (−2)) = (2, 2). The answer matches.",
           why:
-            "Vector addition forms a parallelogram; both orders trace two sides and share the same diagonal. A different result would signal a component error.",
+            "Both orders trace two sides of one parallelogram. They share the same diagonal. A mismatch would mean a part was wrong.",
         },
       ],
       answer: "a + b = (2, 2)",
@@ -250,27 +250,27 @@ export const MATHS_VECTORS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Use AB = B − A. Subtract the starting coordinates from the finishing coordinates: (4 − (−2), 1 − 5).",
+            "Use AB = B − A. Subtract the start from the finish: (4 − (−2), 1 − 5).",
           why:
-            "The vector records the change from A to B, so B is the end and A is the start. Reversing this order would give the opposite arrow.",
+            "The vector records the change from A to B. B is the end and A is the start. The other order gives the opposite arrow.",
         },
         {
           move:
-            "Simplify the components: 4 − (−2) = 6 and 1 − 5 = −4. So AB = (6, −4).",
+            "Work out the parts: 4 − (−2) = 6 and 1 − 5 = −4. So AB = (6, −4).",
           why:
-            "Subtracting a negative is addition: the horizontal change is 6 units right. The vertical change is 4 units down.",
+            "Subtracting a negative is addition. The move is 6 right and 4 down.",
         },
         {
           move:
-            "For BA, reverse the subtraction: A − B = (−2 − 4, 5 − 1) = (−6, 4).",
+            "For BA, reverse the order: A − B = (−2 − 4, 5 − 1) = (−6, 4).",
           why:
-            "BA is the same journey in the opposite direction. Every component changes sign, so BA = −AB.",
+            "BA is the same journey the other way. Each part changes sign, so BA = −AB.",
         },
         {
           move:
-            "Check AB by adding it to A: (−2 + 6, 5 + (−4)) = (4, 1) = B. The vector AB = (6, −4) and BA = (−6, 4).",
+            "Check by adding AB to A: (−2 + 6, 5 + (−4)) = (4, 1) = B. So AB = (6, −4) and BA = (−6, 4).",
           why:
-            "Adding a displacement to its starting point must recover the finishing point. This catches a sign error that a plausible-looking arrow might hide.",
+            "Adding a displacement to its start must give the finish. This catches a sign error that an arrow may hide.",
         },
       ],
       answer: "AB = (6, −4) and BA = (−6, 4)",
@@ -282,27 +282,27 @@ export const MATHS_VECTORS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Multiply each component of a by 3: 3a = (3 × (−2), 3 × 1) = (−6, 3).",
+            "Multiply each part of a by 3: 3a = (3 × (−2), 3 × 1) = (−6, 3).",
           why:
-            "A scalar multiplies both components. Multiplying only the first would change the direction of the vector, not just its length.",
+            "The scalar multiplies both parts. One part alone would change the direction, not just the length.",
         },
         {
           move:
-            "Multiply each component of b by −2: −2b = (−2 × 4, −2 × (−3)) = (−8, 6).",
+            "Multiply each part of b by −2: −2b = (−2 × 4, −2 × (−3)) = (−8, 6).",
           why:
-            "The negative scalar reverses the direction; the factor 2 doubles the length. Both components must receive the same factor.",
+            "The negative sign reverses the arrow. The 2 doubles its length. Both parts get the same factor.",
         },
         {
           move:
-            "Test for one common scalar: divide the matching components. For 3a = (−6, 3), the vertical-to-horizontal ratio is 3 ÷ (−6) = −1/2. For −2b = (−8, 6), it is 6 ÷ (−8) = −3/4.",
+            "Test for one shared scalar. For 3a = (−6, 3), 3 ÷ (−6) = −1/2. For −2b = (−8, 6), 6 ÷ (−8) = −3/4.",
           why:
-            "Parallel vectors must have proportional components. Dividing one component by the other is a quick ratio test, provided neither horizontal component is zero.",
+            "Parallel vectors have parts in proportion. Comparing one part with the other is a quick test. It needs a non-zero horizontal part.",
         },
         {
           move:
-            "The ratios −1/2 and −3/4 are different, so 3a = (−6, 3) and −2b = (−8, 6) are not parallel. They both point up and to the left, but at different slopes.",
+            "The ratios −1/2 and −3/4 differ, so the two vectors are not parallel. They both lean up and left, at different slopes.",
           why:
-            "A shared general direction is not enough: the components must share the same scale factor. Checking only the signs, or only one component, would wrongly call these parallel.",
+            "A shared general direction is not enough. The parts must share one scale factor. Signs alone can look alike and still fail.",
         },
       ],
       answer: "3a = (−6, 3), −2b = (−8, 6); they are not parallel",
@@ -314,27 +314,27 @@ export const MATHS_VECTORS: AuthoredLesson = {
       steps: [
         {
           move:
-            "Add the two legs component by component: (4 + (−2), −1 + 3) = (2, 2).",
+            "Add the two legs part by part: (4 + (−2), −1 + 3) = (2, 2).",
           why:
-            "The resultant is the single displacement with the same net effect as the two-leg journey. The intermediate point B does not appear in the resultant.",
+            "The resultant has the same net effect as the two legs. The middle point B drops out.",
         },
         {
           move:
-            "Check by subtracting the endpoints: C − A = (3 − 1, 4 − 2) = (2, 2).",
+            "Check with the endpoints: C − A = (3 − 1, 4 − 2) = (2, 2).",
           why:
-            "The direct vector from the start to the finish must equal the sum of the legs. Both routes agree, so the resultant is correct.",
+            "The direct vector must equal the sum of the legs. Both routes agree, so the answer is right.",
         },
         {
           move:
-            "Reverse the resultant: CA = −AC = (−2, −2).",
+            "Reverse it: CA = −AC = (−2, −2).",
           why:
-            "The return journey must undo the outward displacement. Adding AC and CA gives (0, 0), the zero vector.",
+            "The return journey undoes the outward one. AC plus CA gives (0, 0).",
         },
         {
           move:
-            "The resultant is AC = (2, 2) and the reverse is CA = (−2, −2). The drone ends 2 units right and 2 units up from its start.",
+            "So AC = (2, 2) and CA = (−2, −2). The drone ends 2 right and 2 up from its start.",
           why:
-            "The result records net displacement, not total distance. The two legs could be long while the resultant is short, or even zero if the journey returns to its start.",
+            "The answer is net displacement, not total distance. Long legs can give a short resultant. A full loop gives zero.",
         },
       ],
       answer: "AC = (2, 2), CA = (−2, −2)",
@@ -346,9 +346,9 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "m1",
       belief: "To add vectors, add their lengths and keep the direction of the larger one.",
       whyItFails:
-        "Vectors have direction as well as size, so their components must be added. Two displacements of length 5 can produce a resultant anywhere from 0 to 10 depending on their directions. Adding lengths ignores the angle between them and can give a result that no actual journey produces.",
+        "Vectors carry direction as well as size. Their parts must be added, not their lengths. Two moves of length 5 can give a resultant from 0 to 10. The angle between them decides. Adding lengths ignores that angle.",
       correction:
-        "Add the horizontal components and the vertical components separately. For (3, 4) and (4, −3), the resultant is (7, 1), not a vector of length 5 + 5 = 10. Sketch the tip-to-tail diagram to see the difference.",
+        "Add the horizontal parts and the vertical parts. (3, 4) and (4, −3) give (7, 1). The length of (7, 1) is √50, not 10. A sketch shows the difference at once.",
       contrast: {
         wrong: "(3, 4) + (4, −3) has length 5 + 5 = 10",
         right: "(3, 4) + (4, −3) = (7, 1), whose length is √50, not 10",
@@ -358,9 +358,9 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "m2",
       belief: "The vector from A to B is A − B.",
       whyItFails:
-        "The vector from A to B records the change needed to get from A to B, so it is B − A. Using A − B gives the arrow from B to A. The two vectors have the same length but opposite directions, so the sign error reverses the journey.",
+        "The vector from A to B records the change from A to B. So it is B − A. A − B gives the arrow from B to A. The lengths match and the directions do not.",
       correction:
-        "Use “end minus start”. For A(1, 2) and B(4, 0), AB = (4 − 1, 0 − 2) = (3, −2). Check by adding AB to A: (1 + 3, 2 − 2) = (4, 0) = B.",
+        "Use end minus start. For A(1, 2) and B(4, 0), AB = (4 − 1, 0 − 2) = (3, −2). Check by adding AB to A: (1 + 3, 2 − 2) = (4, 0) = B.",
       contrast: {
         wrong: "AB = A − B = (1 − 4, 2 − 0) = (−3, 2)",
         right: "AB = B − A = (4 − 1, 0 − 2) = (3, −2)",
@@ -368,11 +368,11 @@ export const MATHS_VECTORS: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "Multiplying a vector by a scalar means multiplying only the top component.",
+      belief: "Multiplying a vector by a scalar means multiplying only the top part.",
       whyItFails:
-        "A scalar changes the whole displacement, both horizontally and vertically. Multiplying only one component changes the direction of the vector rather than stretching it along the same line. For example, 3(2, 1) is (6, 3), not (6, 1).",
+        "A scalar changes the whole displacement, across and up. Multiplying one part only tilts the vector. It no longer lies on the same line. For example, 3(2, 1) is (6, 3), not (6, 1).",
       correction:
-        "Multiply every component by the scalar. To check, divide each component of the result by the scalar and recover the original vector. If one component does not return, the multiplication was incomplete.",
+        "Multiply every part by the scalar. To check, divide each part of the answer by the scalar. A part that does not return means the work is incomplete.",
       contrast: {
         wrong: "3(2, 1) = (6, 1)",
         right: "3(2, 1) = (6, 3)",
@@ -382,9 +382,9 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "m4",
       belief: "Parallel vectors must point in the same direction.",
       whyItFails:
-        "Parallel lines never meet, and that includes lines that run in opposite directions. A vector and its negative are parallel because one is a scalar multiple of the other with a negative factor. They point in opposite directions but lie along the same line.",
+        "Parallel lines never meet, and that includes lines that run opposite ways. A vector and its negative are parallel. One is the other times a negative scalar. They lie on the same line and point apart.",
       correction:
-        "Test for a single scalar k. If b = ka, the vectors are parallel. If k > 0 they point the same way; if k < 0 they point in opposite directions. Both cases count as parallel.",
+        "Find one scalar k with b = ka. Then the vectors are parallel. A positive k means the same way. A negative k means opposite ways. Both are parallel.",
       contrast: {
         wrong: "(2, 3) and (−4, −6) are not parallel because they point opposite ways",
         right: "(2, 3) and (−4, −6) are parallel: (−4, −6) = −2(2, 3)",
@@ -392,11 +392,11 @@ export const MATHS_VECTORS: AuthoredLesson = {
     },
     {
       id: "m5",
-      belief: "A vector's coordinates depend on where the arrow starts.",
+      belief: "A vector's numbers depend on where the arrow starts.",
       whyItFails:
-        "A vector records a displacement, not a location. The arrow from (1, 1) to (4, −1) and the arrow from (5, 5) to (8, 3) both have components (3, −2). They are the same vector drawn in different places. Only the endpoints' coordinates differ.",
+        "A vector records a change, not a place. The arrow from (1, 1) to (4, −1) has parts (3, −2). So does the arrow from (5, 5) to (8, 3). They are the same vector in two places. Only the endpoints differ.",
       correction:
-        "Calculate the vector as end minus start. If two arrows have the same component differences, they represent the same vector. Translating an arrow without rotating or stretching it does not change the vector.",
+        "Work out end minus start. Two arrows with the same part differences are the same vector. Sliding an arrow without turning or stretching it changes nothing.",
       contrast: {
         wrong: "The vector from (1, 1) to (4, −1) is (1, 1) because that is where it starts",
         right: "The vector is (4 − 1, −1 − 1) = (3, −2), wherever it is drawn",
@@ -404,11 +404,11 @@ export const MATHS_VECTORS: AuthoredLesson = {
     },
     {
       id: "m6",
-      belief: "If two vectors have proportional components, they must be equal.",
+      belief: "If two vectors have proportional parts, they must be equal.",
       whyItFails:
-        "Proportional components show parallelism, not equality. (1, 1) and (2, 2) have the same direction but different lengths; they are scalar multiples, not the same vector. Equality requires both components to match exactly.",
+        "Proportional parts show parallelism, not equality. (1, 1) and (2, 2) point the same way. Their lengths differ, so they are not equal. Equality needs both parts to match exactly.",
       correction:
-        "Check equality component by component. If the components differ but share a common ratio, describe the vectors as parallel and give the scale factor. Only a scale factor of 1 makes them equal.",
+        "Check equality part by part. If the parts differ but share a ratio, call them parallel. Give the scale factor. Only a factor of 1 makes them equal.",
       contrast: {
         wrong: "(1, 1) and (2, 2) are equal because they point the same way",
         right: "(2, 2) = 2(1, 1): parallel, but not equal",
@@ -420,50 +420,50 @@ export const MATHS_VECTORS: AuthoredLesson = {
     {
       id: "p1",
       prompt: "Add the vectors (3, −2) and (1, 4).",
-      hint: "Add the horizontal components, then add the vertical components.",
+      hint: "Add the horizontal parts first. Then add the vertical parts.",
       answer: "(4, 2)",
       feedback: {
         correct:
           "(3 + 1, −2 + 4) = (4, 2). The resultant moves 4 right and 2 up.",
         incorrect:
-          "Keep the components separate: x = 3 + 1 = 4 and y = −2 + 4 = 2. The answer is (4, 2), not (4, −6) or (3, 4).",
+          "Keep the parts apart. x = 3 + 1 = 4 and y = −2 + 4 = 2. The answer is (4, 2).",
       },
     },
     {
       id: "p2",
       prompt: "Subtract (4, 1) from (−2, 5).",
-      hint: "Subtract component by component: (−2 − 4, 5 − 1).",
+      hint: "Subtract part by part: (−2 − 4, 5 − 1).",
       answer: "(−6, 4)",
       feedback: {
         correct:
           "(−2 − 4, 5 − 1) = (−6, 4). This is the vector from (4, 1) to (−2, 5).",
         incorrect:
-          "Subtract the second vector from the first: x = −2 − 4 = −6 and y = 5 − 1 = 4. Reversing the order would give (6, −4), the opposite arrow.",
+          "Subtract the second vector from the first. x = −2 − 4 = −6 and y = 5 − 1 = 4. The other order gives (6, −4).",
       },
     },
     {
       id: "p3",
       prompt: "Multiply the vector (2, −1) by the scalar 3.",
-      hint: "Multiply both components by 3.",
+      hint: "Multiply both parts by 3.",
       answer: "(6, −3)",
       feedback: {
         correct:
           "3(2, −1) = (6, −3). The vector is three times as long and points the same way.",
         incorrect:
-          "Both components are multiplied: (3 × 2, 3 × (−1)) = (6, −3). Multiplying only the first gives (6, −1), which changes the direction.",
+          "Multiply both parts: (3 × 2, 3 × (−1)) = (6, −3). One part alone gives (6, −1) and tilts the vector.",
       },
     },
     {
       id: "p4",
       prompt:
         "Find the scalar k such that (4, −6) = k(2, −3). What does this tell you about the two vectors?",
-      hint: "Divide either component of (4, −6) by the matching component of (2, −3), then check the other component.",
+      hint: "Divide one part of (4, −6) by the matching part of (2, −3). Then check the other part.",
       answer: "k = 2; the vectors are parallel and point the same way",
       feedback: {
         correct:
           "4 ÷ 2 = 2 and −6 ÷ (−3) = 2, so k = 2. The vectors are parallel and (4, −6) is twice as long as (2, −3).",
         incorrect:
-          "The same k must work in both components: 4/2 = 2 and −6/(−3) = 2. Since both give 2, the vectors are parallel, with (4, −6) twice as long.",
+          "The same k must work in both parts: 4/2 = 2 and −6/(−3) = 2. So k = 2 and the vectors are parallel.",
       },
     },
     {
@@ -476,7 +476,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
         correct:
           "(2 − 1, −3 + 4) = (1, 1). The reverse journey is (−1, −1), which returns to the start.",
         incorrect:
-          "Add component by component: (2 + (−1), −3 + 4) = (1, 1). The reverse is the negative of the resultant, (−1, −1), not the negative of one leg.",
+          "Add part by part: (2 + (−1), −3 + 4) = (1, 1). The reverse is −(1, 1) = (−1, −1).",
       },
     },
   ],

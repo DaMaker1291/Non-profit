@@ -52,30 +52,30 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
   },
   introduction: {
     hook:
-      "Two chords cross inside a circle. The products of their two parts are equal, even though the chords have different lengths and cross at an awkward angle. Move the crossing point and the individual lengths change, but the product stays fixed. That invariant is one of a small set of circle theorems that turn a tangle of lines into a solvable equation.",
+      "Two chords cross inside a circle. Multiply the two parts of one chord. Do the same for the other. The two products match, even when the chords differ in length. They may also cross at an odd angle. Move the crossing point and each part changes. The product stays the same. That fixed product is one circle theorem among a small set. Each one turns a tangle of lines into an equation you can solve.",
     why:
-      "The advanced circle theorems are often memorised as separate facts, which makes it hard to know which one to use. The underlying idea is similarity: triangles formed by chords and tangents share angles, so their sides are in proportion. The product rules are the similarity ratios written without the fractions. This lesson states each theorem, shows the product or angle it produces, and chains them in a multi-step problem.",
+      "People often learn the advanced circle theorems as separate facts. Then they cannot tell which one a diagram needs. The shared idea is similarity. Triangles made by chords and tangents share angles, so their sides are in proportion. The product rules are those ratios written without fractions. This lesson states each theorem and shows the product or angle it gives. Then it chains the steps in one problem.",
   },
   explanation: [
     {
-      heading: "Intersecting chords: equal products",
+      heading: "Intersecting chords multiply to the same product",
       paragraphs: [
-        "When two chords AB and CD intersect at P inside a circle, PA × PB = PC × PD. The triangles formed by joining the endpoints are similar, so the ratios of corresponding sides are equal; cross-multiplying gives the product rule. The rule works for any two chords, including a diameter, and does not require the chords to be perpendicular.",
-        "The product uses the two parts of each chord measured from the intersection. If a chord has total length 10 and one part is 4, the other part is 6. Confusing a whole chord with a part is the most common arithmetic error. Label the parts from the crossing point before substituting.",
+        "Two chords AB and CD cross at P inside a circle. Then PA × PB = PC × PD. Joining the endpoints makes similar triangles. Their sides are in proportion, and cross-multiplying gives the product rule. The rule holds for any two chords, a diameter included. The chords need not be perpendicular. The same product holds when the crossing point moves. Only the parts on each chord change.",
+        "Measure each part from the crossing point. A chord of total 10 with one part 4 has other part 6. Mixing up a whole chord with a part is the usual arithmetic error. Label the parts from P before you substitute.",
       ],
     },
     {
-      heading: "Tangent and secant: the tangent squared",
+      heading: "A tangent squared matches the secant product",
       paragraphs: [
-        "From an external point P, a tangent touches the circle at T and a secant meets the circle at A and B, with A nearer P. Then PT² = PA × PB, where PA is the external part and PB is the whole secant. The square comes from the secant similarity: the tangent is the repeated side in the limiting case where the two intersections of the secant coincide at T. The equal-tangent property explains why two tangents drawn from P have the same length, but the square itself comes from that similarity, not from equal tangents alone.",
-        "The secant must be measured as the whole length from P to the far intersection, not only the part outside the circle. For an external part of 4 and a total of 9, the product is 36 and the tangent is 6. Using 4 × 5 would incorrectly use the internal chord instead of the whole secant.",
+        "A tangent from P touches the circle at T. A secant from P meets the circle at A and B, with A nearer P. Then PT² = PA × PB. Here PA is the outside part and PB is the whole secant. The square comes from the secant similarity, where the tangent counts twice. Equal tangents explain equal lengths, not the square. Tangents from one point have the same length on each side.",
+        "Measure the secant as the whole length from P to the far point. Do not use only the part outside the circle. With an outside part of 4 and a total of 9, the product is 36. The tangent is then 6. Using 4 × 5 would take the inner chord instead.",
       ],
     },
     {
-      heading: "Alternate segment and equal tangents",
+      heading: "The alternate segment moves an angle",
       paragraphs: [
-        "The angle between a tangent and a chord at the point of contact equals the angle in the alternate segment, on the other side of the chord. This converts a tangent-chord angle into a circumference angle. The equal-tangent property then supplies equal lengths and an isosceles triangle when two tangents meet at an external point.",
-        "A multi-step problem usually chains these: use the alternate segment theorem to move an angle, use the equal tangent lengths to mark a triangle isosceles, then use the angle sum or an exterior angle. Each step should name the theorem that licenses it. A correct number without a reason is not a complete solution. Writing the theorem beside the step also makes a wrong turn easy to find.",
+        "A tangent and a chord meet at the point of contact. The angle between them equals the angle in the alternate segment. That segment is on the other side of the chord. The rule turns a tangent angle into a circle angle. Two tangents from one point are equal, so their triangle is isosceles.",
+        "A longer problem chains these steps. Move an angle with the alternate segment rule. Mark the isosceles triangle from equal tangents. Then use the angle sum. Name the theorem at each step. A right number with no reason is not a full answer. Named reasons also make a wrong turn easy to spot. Write the name beside each angle you find. A last check confirms the angle you were asked for.",
       ],
     },
   ],
@@ -84,28 +84,28 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "For two chords crossing at P, the product of the parts of one chord equals the product of the parts of the other.",
+        "Two chords crossing at P split each one into two parts. The two products are equal.",
       notation: "PA × PB = PC × PD",
       caption:
-        "With PA = 4, PB = 6 and PC = 3, the product is 24, so PD = 24/3 = 8.",
+        "Chords AB and CD cross at P. With PA = 4, PB = 6 and PC = 3, the first product is 4 × 6 = 24. So PD = 24 ÷ 3 = 8. The second product is 3 × 8 = 24, so both chords agree.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "For a tangent and a secant from the same external point, the tangent squared equals the external part times the whole secant.",
+        "A tangent and a secant share an external point. The tangent squared equals the outside part times the whole secant.",
       notation: "PT² = PA × PB",
       caption:
-        "With external part 4 and whole secant 9, PT² = 36, so the tangent is 6.",
+        "A tangent PT and a secant from P. The outside part PA is 4 and the whole secant PB is 9, so PT² = 4 × 9 = 36. The tangent is 6, because 6² = 36.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The alternate segment theorem moves an angle from the tangent-chord boundary to the opposite arc. The two angles are equal.",
+        "The alternate segment theorem moves an angle. The angle between tangent and chord equals the angle in the opposite segment.",
       notation: "angle between tangent and chord = angle in the alternate segment",
       caption:
-        "The theorem is an angle equality, not a length rule. It is often paired with the equal-tangent property, which gives an isosceles triangle.",
+        "The tangent meets a chord at the point of contact. The angle between them equals the angle in the alternate segment. That angle stands on the same chord. This rule gives an angle, not a length.",
     },
   ],
   workedExamples: [
@@ -115,19 +115,19 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
         "Chords AB and CD intersect at P inside a circle. PA = 4 cm, PB = 6 cm and PC = 3 cm. Find PD.",
       steps: [
         {
-          move: "Apply the intersecting-chords theorem: PA × PB = PC × PD.",
+          move: "Use the intersecting-chords theorem: PA × PB = PC × PD.",
           why:
-            "The two chords cross inside the circle, so the products of their parts are equal.",
+            "The chords cross inside the circle. That is the condition the theorem needs.",
         },
         {
-          move: "Substitute: 4 × 6 = 3 × PD, so 24 = 3PD.",
+          move: "Substitute the parts: 4 × 6 = 3 × PD. So 24 = 3 × PD.",
           why:
-            "Both parts of the first chord are known. The second chord has one known part and one unknown part.",
+            "Both parts of the first chord are known. The second chord has one known part.",
         },
         {
-          move: "Divide by 3: PD = 8 cm.",
+          move: "Divide both sides by 3: PD = 8 cm.",
           why:
-            "The result is a length, so it must be positive. It is also longer than PC, which is consistent with the product staying fixed.",
+            "A length must be positive. PD is also longer than PC, and the product still holds.",
         },
       ],
       answer: "PD = 8 cm.",
@@ -138,19 +138,19 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
         "From an external point P, a tangent PT touches a circle and a secant meets the circle at A and B. PA = 4 cm and AB = 5 cm. Find PT.",
       steps: [
         {
-          move: "The whole secant is PB = PA + AB = 4 + 5 = 9 cm.",
+          move: "Find the whole secant: PB = PA + AB = 4 + 5 = 9 cm.",
           why:
-            "The tangent-secant theorem uses the whole secant from the external point, not only the part outside the circle.",
+            "The theorem uses the whole secant from P. The outside part alone is not enough.",
         },
         {
-          move: "Apply PT² = PA × PB = 4 × 9 = 36.",
+          move: "Apply the theorem: PT² = PA × PB = 4 × 9 = 36.",
           why:
-            "The tangent length squared equals the product of the external part and the whole secant.",
+            "The tangent squared equals the outside part times the whole secant.",
         },
         {
           move: "Take the positive square root: PT = 6 cm.",
           why:
-            "A length cannot be negative, so only the positive root is meaningful.",
+            "A length is positive, so only the positive root makes sense here.",
         },
       ],
       answer: "PT = 6 cm.",
@@ -161,19 +161,19 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
         "Two tangents PA and PB are drawn from an external point P to a circle. Angle APB = 40°. Find angle PAB and the angle between tangent PA and chord AB.",
       steps: [
         {
-          move: "PA and PB are equal tangents, so triangle APB is isosceles with PA = PB.",
+          move: "PA and PB are equal tangents, so triangle APB is isosceles and PA = PB.",
           why:
-            "The two tangent lengths from the same external point are equal, so the base angles opposite them are equal.",
+            "Two tangents from one external point are equal. The angles opposite them are then equal too.",
         },
         {
-          move: "The base angles are (180° − 40°) / 2 = 70°, so angle PAB = 70°.",
+          move: "The base angles are (180° − 40°) ÷ 2 = 70°. So angle PAB = 70°.",
           why:
-            "The angle sum of a triangle is 180°, and the two base angles are equal because the triangle is isosceles.",
+            "A triangle's angles add to 180°. The two base angles match because the triangle is isosceles.",
         },
         {
-          move: "The angle between tangent PA and chord AB is 70°. By the alternate segment theorem, the angle in the alternate segment is also 70°.",
+          move: "The angle between tangent PA and chord AB is 70°. The alternate segment angle is also 70°.",
           why:
-            "The tangent-chord angle equals the angle in the alternate segment. The equal-tangent step supplies the 70° angle that the theorem moves.",
+            "The tangent-chord angle equals the angle in the alternate segment. The isosceles step gave the angle the rule moves.",
         },
       ],
       answer: "Angle PAB = 70° and the angle in the alternate segment is 70°.",
@@ -184,9 +184,9 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "m1",
       belief: "The intersecting-chords rule is PA + PB = PC + PD.",
       whyItFails:
-        "The theorem comes from similar triangles, whose sides are in proportion, not from equal sums. A sum rule would fail as soon as the crossing point moves: the parts change in opposite directions, keeping the product fixed, not the sum.",
+        "The rule comes from similar triangles, and their sides are in proportion. It is a product, not a sum. A sum rule fails as soon as the crossing moves. The parts shift in opposite ways. The product stays fixed, and the sum does not.",
       correction:
-        "Multiply the two parts of each chord. Check with a simple case such as two diameters crossing at the centre, where all four parts are radii and the products are equal.",
+        "Multiply the two parts of each chord. Test it on two diameters crossing at the centre. All four parts are radii, so the products match.",
       contrast: {
         wrong: "4 + 6 = 3 + PD, so PD = 7",
         right: "4 × 6 = 3 × PD, so PD = 8",
@@ -196,9 +196,9 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "m2",
       belief: "The secant length in the tangent-secant theorem is only the part outside the circle.",
       whyItFails:
-        "The theorem uses the whole secant from the external point to the far intersection. Using only the external part would pair a tangent with a shorter segment and give the wrong length. The similar-triangle ratio includes the chord inside the circle.",
+        "The theorem uses the whole secant, from P to the far point. Using only the outside part pairs the tangent with a shorter segment. The answer then comes out too small. The similar-triangle ratio includes the chord inside the circle.",
       correction:
-        "Add the external part and the internal chord to get the whole secant before multiplying. Label P, A and B so the whole length is unambiguous.",
+        "Add the outside part and the inner chord first. Then multiply. Name P, A and B so the whole length is clear.",
       contrast: {
         wrong: "PT² = 4 × 5",
         right: "PT² = 4 × 9",
@@ -210,36 +210,36 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "p1",
       prompt:
         "Two chords cross at P. One has parts 5 cm and 8 cm; the other has parts 4 cm and x. Find x.",
-      hint: "Set the products of the parts equal.",
+      hint: "Set the two products equal. Then divide by the known part.",
       answer: "5 × 8 = 4x, so x = 10 cm.",
       feedback: {
-        correct: "You multiplied the parts and divided by the known part.",
+        correct: "You multiplied the parts and divided by the known one. 5 × 8 = 40, so x = 10 cm.",
         incorrect:
-          "The product is 40, so x = 40/4 = 10 cm. The rule is a product, not a sum.",
+          "The product is 5 × 8 = 40, so x = 40 ÷ 4 = 10 cm. The rule multiplies; it does not add.",
       },
     },
     {
       id: "p2",
       prompt:
         "A tangent of length 8 cm is drawn from P, and a secant from P has external part 4 cm. Find the whole secant.",
-      hint: "Square the tangent and set it equal to the external part times the whole secant.",
+      hint: "Square the tangent. Set it equal to the outside part times the whole secant.",
       answer: "64 = 4 × whole, so the whole secant is 16 cm.",
       feedback: {
-        correct: "You solved for the whole secant, not just the internal chord.",
+        correct: "You solved for the whole secant. 64 ÷ 4 = 16 cm, not the inner chord.",
         incorrect:
-          "The whole secant is 64/4 = 16 cm. The internal chord would be 12 cm, but the theorem uses the whole length.",
+          "The whole secant is 64 ÷ 4 = 16 cm. The inner chord would be 12 cm, and the theorem wants the whole length.",
       },
     },
     {
       id: "p3",
       prompt:
         "What is the angle between a tangent and a chord equal to?",
-      hint: "Look at the angle in the segment on the other side of the chord.",
+      hint: "Look at the angle on the other side of the chord.",
       answer: "The angle in the alternate segment.",
       feedback: {
         correct: "You named the alternate segment theorem.",
         incorrect:
-          "The tangent-chord angle equals the angle in the alternate segment, the segment on the opposite side of the chord.",
+          "The tangent-chord angle equals the angle in the alternate segment. That segment lies on the opposite side of the chord.",
       },
     },
   ],

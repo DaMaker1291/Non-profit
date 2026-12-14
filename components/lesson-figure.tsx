@@ -74,9 +74,11 @@ function Venn({ spec }: { spec: Extract<LessonFigureSpec, { kind: "venn" }> }) {
           {region.count}
         </text>
       ))}
-      <text data-venn-note="true" x={L.width - 8} y={L.height - 4} textAnchor="end" fontSize={12} fill="var(--text-muted)">
-        neither = outside both circles
-      </text>
+      {L.neither === 0 && (
+        <text data-venn-note="true" x={L.width - 8} y={L.height - 4} textAnchor="end" fontSize={12} fill="var(--text-muted)">
+          neither = outside both circles
+        </text>
+      )}
     </svg>
   );
 }
