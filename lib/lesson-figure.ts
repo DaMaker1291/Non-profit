@@ -813,7 +813,9 @@ export const SCATTER_H = 250;
 const SCATTER_LEFT = 88;
 const SCATTER_RIGHT = 12;
 const SCATTER_TOP = 18;
-const SCATTER_BOTTOM = 52;
+// 66, NOT 52. The x-axis title sits under the tick labels, and at 250 units of
+// height a 52-unit gutter put the title's box on the ticks (proportion, 1280).
+const SCATTER_BOTTOM = 66;
 
 export interface ScatterTick {
   value: number;

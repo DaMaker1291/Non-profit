@@ -6373,7 +6373,10 @@ function figureCaption(spec) {
 // ── rectangle (area model) ──────────────────────────────────────────────────
 exports.RECT_W = 340;
 const RECT_MAX_H = 200;
-const RECT_MARGIN = 34;
+// 48, NOT 34. The height label is drawn right-aligned into the left gutter, so
+// a 15-unit label such as "3 cm" needs the room or it crosses the frame edge
+// (area-perimeter, 320 px).
+const RECT_MARGIN = 48;
 /** WHAT ONE CELL OF AN AREA MODEL STANDS FOR.
  *
  *  The cells are the teaching, not decoration: 3 rows of an x-band and a 4-band
@@ -36647,7 +36650,7 @@ __def("lesson-figure.js", function (module, exports, require) {
 // SVG; it does not decide where a region goes or what a path is worth.
 // ─────────────────────────────────────────────────────────────────────────────
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.RTRI_H = exports.RTRI_W = exports.VLINE_H = exports.VLINE_W = exports.SCATTER_H = exports.SCATTER_W = exports.NUMBER_LINE_H = exports.NUMBER_LINE_W = exports.BAR_H = exports.BAR_W = exports.TREE_H = exports.TREE_W = exports.VENN_CY = exports.VENN_R = exports.VENN_H = exports.VENN_W = exports.RAY_REACH = exports.RAY_SIDE = exports.LESSON_FIGURE_KINDS = exports.rectangleLayout = void 0;
+exports.RTRI_H = exports.RTRI_W = exports.VLINE_H = exports.VLINE_W = exports.SCATTER_H = exports.SCATTER_W = exports.NUMBER_LINE_H = exports.NUMBER_LINE_W = exports.BAR_H = exports.BAR_W = exports.TREE_H = exports.TREE_W = exports.VENN_CY = exports.VENN_R = exports.VENN_H = exports.VENN_W = exports.BEARING_LABEL_RADIUS = exports.RAY_REACH = exports.RAY_SIDE = exports.LESSON_FIGURE_KINDS = exports.rectangleLayout = void 0;
 exports.gridLayout = gridLayout;
 exports.rayLayout = rayLayout;
 exports.lessonPieLayout = lessonPieLayout;
@@ -36693,6 +36696,9 @@ exports.RAY_SIDE = 240;
  *  "N" and the distance label off a 320-px screen. The browser walk found it,
  *  not a geometry assertion: the angles were right all along. */
 exports.RAY_REACH = 0.34;
+/** The bearing label's distance from the centre: inside the 0.3 arc, low enough
+ *  to clear the leg's own label for every bearing the lessons draw. */
+exports.BEARING_LABEL_RADIUS = 26;
 function rayLayout(spec) {
     const cx = exports.RAY_SIDE / 2;
     const cy = exports.RAY_SIDE / 2;
@@ -36729,11 +36735,17 @@ function rayLayout(spec) {
         // INSIDE THE ARC, not outside it. Outside, the angle label reached the north
         // mark's own "N" at 320 (measured: "N × 045°"); inside, it sits between the
         // centre and the arc, where the drawing is already empty.
-        bearingLabel: point(bearing / 2, arcRadius - 20),
+        // MEASURED SEPARATION, NOT HOPED-FOR. On a 035° bearing the angle label
+        // (near the arc) and the distance label (past the leg) sat 21 units apart
+        // vertically and collided at 320 px: "035° × 5 km". The angle now sits low
+        // on the bisector, INSIDE the arc, and the distance sits past the tip with
+        // a perpendicular push, so the two labels separate on both axes for a
+        // bearing from 0° to 315° (the two-label case the lessons draw).
+        bearingLabel: point(bearing / 2, exports.BEARING_LABEL_RADIUS),
         legLabel: (() => {
-            const at = point(bearing, reach + 16);
+            const at = point(bearing, reach + 22);
             const a = (bearing * Math.PI) / 180;
-            return [at[0] + 16 * Math.cos(a), at[1] + 16 * Math.sin(a)];
+            return [at[0] + 22 * Math.cos(a), at[1] + 22 * Math.sin(a)];
         })(),
     };
 }
@@ -37044,7 +37056,9 @@ exports.SCATTER_H = 250;
 const SCATTER_LEFT = 88;
 const SCATTER_RIGHT = 12;
 const SCATTER_TOP = 18;
-const SCATTER_BOTTOM = 52;
+// 66, NOT 52. The x-axis title sits under the tick labels, and at 250 units of
+// height a 52-unit gutter put the title's box on the ticks (proportion, 1280).
+const SCATTER_BOTTOM = 66;
 function axisTicks(min, max, target) {
     const span = max - min;
     const rough = span / Math.max(1, target);
@@ -42066,6 +42080,126 @@ const MATHS_GAPS_PLANS = {
             },
         ],
         usedFor: "Computing uses binary for everything a machine stores, and hex to write it compactly: colours, memory addresses and machine code. The same place-value reasoning explains scientific notation and standard form. Adding in another base uses the same carrying rule, with the base as the carry point.",
+        review: "unreviewed",
+        provenance: "authored",
+    },
+    ratio: {
+        conceptId: "ratio",
+        objective: "Compare two amounts with a ratio, share a total, and keep the parts straight.",
+        intuition: "A squash bottle says one part juice to four parts water. That is five parts in the bottle, not four. Two bottles use two parts juice and eight parts water. The ratio stays the same, so the drink tastes the same.",
+        idea: [
+            "A ratio compares one part with another part. In 3 : 2 there are three parts of one thing and two of another. The parts must be the same size, or the comparison is not fair.",
+            "Add the parts to find the whole. Three parts plus two parts make five parts. The whole is five parts, always the sum of the parts, never one part on its own.",
+            "A fraction of the whole uses that total. The first share is 3/5 of the mixture. The second share is 2/5. The two fractions add to one, and that is a free check on your work.",
+            "Equivalent ratios come from multiplying or dividing every part. Multiply 3 : 2 by four and you get 12 : 8. The mixture is bigger and the taste is unchanged.",
+            "Adding the same number to both parts does not work. From 3 : 2, adding one gives 4 : 3. That is a different mixture, so never add to scale a ratio.",
+            "To share an amount, divide by the number of parts. Share £84 in 5 : 2 by dividing by seven. One part is £12, so the shares are £60 and £24.",
+        ],
+        traps: [
+            {
+                move: "3 : 2 means the first share is 3/2 of the whole.",
+                why: "3/2 compares one part with the other part, not with the whole. The whole is five parts, so the shares are 3/5 and 2/5. A share of a whole can never be more than the whole.",
+            },
+            {
+                move: "1.5 m : 50 cm simplifies to 1.5 : 50.",
+                why: "The first number counts metres and the second counts centimetres. Convert first: 1.5 m is 150 cm. Then 150 : 50 simplifies to 3 : 1.",
+            },
+            {
+                move: "Divide £84 by 5, because five is in the ratio.",
+                why: "The whole splits into seven parts, not five. Five is one share, not the total. Divide by the sum of the parts, then multiply each part.",
+            },
+        ],
+        usedFor: "Recipes, paint mixing, maps and scale drawings all use ratios. Exchange rates and speed compare amounts the same way. Proportion, similar shapes and scale factors build on it.",
+        review: "unreviewed",
+        provenance: "authored",
+    },
+    proportion: {
+        conceptId: "proportion",
+        objective: "Say when two amounts rise together or trade off, and find the constant that links them.",
+        intuition: "A taxi charges £2 for every kilometre. Twice as far costs twice as much. Now think of a 12 km trip. At 60 km/h it takes 12 minutes. At 120 km/h it takes six. One amount goes up, so the other goes down.",
+        idea: [
+            "Direct proportion means both amounts grow together. Double the first and the second doubles. The rule is y = kx, where k stays the same.",
+            "The graph of direct proportion is a straight line through zero. Zero hours of work costs nothing. A line that starts above zero is not proportional, even when it is straight.",
+            "Inverse proportion means one amount falls as the other rises. The rule is y = k/x. Double the speed and the time halves. The product x × y stays the same.",
+            "A table gives the answer quickly. Divide y by x for each row. If every row gives the same number, the link is direct and that number is k.",
+            "For inverse proportion, multiply instead. If x × y is the same every row, the link is inverse and the product is k. One row that breaks the pattern means neither rule fits.",
+            "Name the constant with its units. Cost per kilogram, litres per minute, kilometres per hour. The units say what one step of the comparison means in the real world.",
+        ],
+        traps: [
+            {
+                move: "The graph is straight, so it is direct proportion.",
+                why: "Straight is not enough. The line must also pass through zero. A taxi with a £3 call-out charge gives a straight line that misses zero, so it is not proportional.",
+            },
+            {
+                move: "The inverse graph is a straight line going down.",
+                why: "A falling straight line is not inverse proportion. Inverse is a curve, because the product stays fixed. Check by multiplying a pair of values from the table.",
+            },
+            {
+                move: "One pair of numbers proves the relationship.",
+                why: "Two points always fit some rule, and one point fits every rule. Check several rows, or check the shape of the graph, before naming the relationship.",
+            },
+        ],
+        usedFor: "Rates, recipes, exchange rates and scale factors are direct. Speed against time and pressure against volume are inverse. Physics and chemistry use both shapes every week.",
+        review: "unreviewed",
+        provenance: "authored",
+    },
+    pythagoras: {
+        conceptId: "pythagoras",
+        objective: "Find a missing side of a right-angled triangle with a² + b² = c².",
+        intuition: "A ladder leans on a wall. The wall, the ground and the ladder make a right-angled triangle. If you know the wall height and the ground distance, you can find the ladder length without measuring it. One rule does that.",
+        idea: [
+            "The theorem is a² + b² = c². It holds for every right-angled triangle. The longest side, c, is the hypotenuse, and it is opposite the right angle.",
+            "The other two sides are the legs, a and b. The theorem says the square on the hypotenuse equals the two squares on the legs added. The two small areas add up to the large one.",
+            "To find the hypotenuse, square the legs, add, then take the square root. Legs 6 and 8 give 36 + 64 = 100. The square root of 100 is 10, so the hypotenuse is 10.",
+            "To find a leg, rearrange before you substitute. Subtract the known square from the square of the hypotenuse. A hypotenuse of 10 and a leg of 6 give 100 − 36 = 64, so the leg is 8.",
+            "Decide which side you are finding before you start. If the answer is the longest side, you add. If it is shorter than the hypotenuse, you subtract. Reversing these is the commonest error.",
+            "Keep units and rounding honest. The square root is often not a whole number. Write the answer to the accuracy the question asks for, and mark it as a length with its unit.",
+        ],
+        traps: [
+            {
+                move: "Add the squares and take the root, even when finding a leg.",
+                why: "Adding gives the square of the hypotenuse, not the leg. Subtract when the hypotenuse is the known side. The leg must come out shorter than the hypotenuse.",
+            },
+            {
+                move: "The hypotenuse is the side along the bottom.",
+                why: "The hypotenuse is opposite the right angle, wherever it sits on the page. Find the right angle first, then take the side across from it.",
+            },
+            {
+                move: "a + b = c, so 6 + 8 = 14.",
+                why: "The theorem squares the sides; it does not add the lengths. 14 is longer than the true hypotenuse of 10, and a hypotenuse cannot be longer than that sum of squares allows. Square first, then add.",
+            },
+        ],
+        usedFor: "Builders check square corners with a 3, 4, 5 triangle. Navigation and computer graphics use the same rule for distance. Trigonometry and the distance between two points start here.",
+        review: "unreviewed",
+        provenance: "authored",
+    },
+    "area-perimeter": {
+        conceptId: "area-perimeter",
+        objective: "Find the perimeter and the area of a shape, and say which one a question wants.",
+        intuition: "A gardener fences a flower bed and then fills it with soil. The fence goes around the edge, so its length is the perimeter. The soil covers the inside, so the amount is the area. One shape, two questions, two answers.",
+        idea: [
+            "Perimeter is the distance around the edge. Add the length of every side. A 5 cm by 3 cm rectangle has a perimeter of 5 + 3 + 5 + 3 = 16 cm.",
+            "Area is the amount of flat space inside. For a rectangle, multiply the two lengths. A 5 cm by 3 cm rectangle covers 5 × 3 = 15 square centimetres.",
+            "The units differ, and the difference matters. Perimeter is a length in centimetres. Area is a surface in square centimetres, written cm². An area in cm is wrong.",
+            "A triangle is half a rectangle. Multiply the base by the height, then halve. A triangle with base 6 cm and height 4 cm has an area of 12 cm².",
+            "Perimeter and area do not move together. Two shapes can share a perimeter and have different areas. A 6 × 1 and a 4 × 3 rectangle both have perimeter 14, and their areas are 6 and 12.",
+            "Read the question for its unit before you calculate. Metres of fencing means perimeter. Square metres of turf means area. Writing the unit makes the two hard to confuse.",
+        ],
+        traps: [
+            {
+                move: "Add the sides to find the area.",
+                why: "Adding the sides gives the distance around, which is the perimeter. Area multiplies two lengths. Ask whether the answer is a length or a surface before you start.",
+            },
+            {
+                move: "Write the area as 15 cm.",
+                why: "Area counts squares, so the unit is squared: 15 cm². A single centimetre measures a line, not a surface. The unit shows which quantity you found.",
+            },
+            {
+                move: "A bigger perimeter always means a bigger area.",
+                why: "Perimeter and area are separate measures. Two shapes with the same perimeter can have different areas. Compare the numbers you know instead of guessing.",
+            },
+        ],
+        usedFor: "Fencing, flooring, paint and turf are sold by these two measures. Volume adds a third dimension to the same idea. Compound shapes are split into rectangles and triangles, then added.",
         review: "unreviewed",
         provenance: "authored",
     },

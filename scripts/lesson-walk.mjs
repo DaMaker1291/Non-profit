@@ -92,6 +92,12 @@ const FIGURED = [
   ["multiplication", "rectangle"],
   ["decimals", "number-line"],
   ["fractions", "bar"],
+  // The four pages that became full lessons together. Each row names the kind
+  // its own lesson draws, and `verify` fails if that disagrees with the plan.
+  ["ratio", "bar"],
+  ["proportion", "scatter"],
+  ["pythagoras", "right-triangle"],
+  ["area-perimeter", "rectangle"],
   ["factors-primes", "rectangle"],
   ["fraction-ops", "number-line"],
   ["percentages", "number-line"],

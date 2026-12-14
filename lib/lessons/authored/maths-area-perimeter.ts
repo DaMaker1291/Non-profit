@@ -70,38 +70,38 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A gardener has a 7.5 m by 4 m lawn. The edging goes around the outside and the turf covers the inside. The edging is 23 m long; the turf covers 30 m². Both numbers came from the same rectangle, but they answer different questions: one is the length of the boundary, the other is the number of square metres of surface. Confusing them is like buying 30 metres of edging and discovering it cannot cover a single square metre of ground.",
+      "A gardener has a 7.5 m by 4 m lawn. The edging goes around the outside. The turf covers the inside. The edging is 23 m long and the turf covers 30 m². Both numbers came from one rectangle, and they answer different questions. One is the length of the boundary. The other is the amount of surface. Confusing them is like buying 30 metres of edging for a job that needs square metres.",
     why:
-      "Perimeter and area are the two measurements of a flat shape, and they scale differently. Perimeter is a length, so it is measured in metres or centimetres. Area is a region, so it is measured in square metres or square centimetres. The rectangle formula A = lw counts the unit squares inside; the perimeter formula P = 2(l + w) walks the edge. Triangles, parallelograms and trapezia are not separate facts to memorise: each is a rectangle cut, doubled or averaged, which is why the same base-and-height idea keeps returning. This lesson derives those formulas, applies them to compound shapes, and treats unit conversion as a change of scale rather than a label change.",
+      "Perimeter and area measure a flat shape in two ways, and they scale differently. Perimeter is a length in metres. Area is a surface in square metres. The rectangle formula counts unit squares inside. The perimeter formula walks the edge. Triangles, parallelograms and trapezia are rectangles cut, doubled or averaged. That is why base and height keep coming back. This lesson builds those rules and uses them on compound shapes.",
   },
 
   explanation: [
     {
       heading: "Perimeter is a length; area is a count of square units",
       paragraphs: [
-        "A perimeter is the distance all the way around a shape. A 6 cm by 4 cm rectangle has two sides of 6 cm and two of 4 cm, so its perimeter is 6 + 4 + 6 + 4 = 20 cm. The answer is a length, and it is written in centimetres. The area is the amount of surface inside the same rectangle. It can be covered by a grid of unit squares: six squares along the length and four rows of them, so 6 × 4 = 24 squares, each 1 cm². The area is 24 cm². The two numbers, 20 and 24, are not interchangeable, and neither is the unit.",
-        "For a rectangle, the area is the product of two perpendicular side lengths and the perimeter is twice their sum. A square is the special case where both lengths are equal: a 5 cm square has perimeter 4 × 5 = 20 cm and area 5 × 5 = 25 cm². The area formula is not a definition to recite; it is counting rows of unit squares. That is also why the units are squared: a row of six centimetre squares has length 6 cm, but the surface it covers is measured in cm². If a question asks for the distance around a field, adding lengths is right. If it asks how much paint covers the field, adding lengths is the wrong quantity altogether.",
+        "The perimeter is the distance all the way round. A 6 cm by 4 cm rectangle has two 6 cm sides and two 4 cm sides. Its perimeter is 6 + 4 + 6 + 4 = 20 cm. The answer is a length, so it is in centimetres. The area is the surface inside. A grid of unit squares covers it: six along and four rows, so 6 × 4 = 24 squares of 1 cm². The area is 24 cm². The numbers 20 and 24 are not interchangeable, and neither are the units.",
+        "For a rectangle, area is one side times the other and perimeter is twice their sum. A square is the case where both sides match. A 5 cm square has perimeter 20 cm and area 25 cm². The area formula is not a rule to recite. It counts rows of unit squares. That is also why the unit is squared. Ask what the question wants. Distance around a field adds lengths. Paint for the field needs an area, and adding lengths is the wrong quantity.",
       ],
     },
     {
       heading: "Triangles, parallelograms and trapezia are made from rectangles",
       paragraphs: [
-        "A triangle is half of a parallelogram with the same base and perpendicular height. Two identical triangles can be fitted together to make that parallelogram, so the triangle's area is half of base × height: A = ½bh. A parallelogram is a rectangle whose vertical height has been preserved while its top has been shifted: its area is base × perpendicular height, A = bh. The slant side is longer than the height, so using the slant side in the formula overcounts. A trapezium has two parallel sides of different lengths; its average width is (a + b) ÷ 2, and multiplying that average by the perpendicular height gives A = ½(a + b)h.",
-        "The word 'height' means the perpendicular distance between the parallel sides, not the length of a sloping side. In a triangle with base 12 cm and height 9 cm, the area is ½ × 12 × 9 = 54 cm². A parallelogram with the same base and height has twice that area, 108 cm², because it is the two triangles fitted together. A trapezium with parallel sides 6 cm and 10 cm and height 5 cm has average width 8 cm and area 8 × 5 = 40 cm². The formulas are connected: the trapezium becomes a rectangle when the parallel sides are equal, and the triangle becomes half a rectangle when one parallel side shrinks to zero.",
+        "A triangle is half a parallelogram with the same base and height. Two identical triangles fit together to make that parallelogram. So the triangle's area is half of base times height: ½bh. A parallelogram is a rectangle with its top shifted. Its area is base times perpendicular height. The slant side is longer than the height, so using it overcounts. A trapezium has two parallel sides. Average them, then multiply by the height.",
+        "Height means the perpendicular distance, not a sloping side. A triangle with base 12 cm and height 9 cm has area ½ × 12 × 9 = 54 cm². A parallelogram with the same base and height has twice that, 108 cm². A trapezium with parallel sides 6 cm and 10 cm and height 5 cm has average width 8 cm and area 40 cm². The rules connect: equal parallel sides make a rectangle, and a side shrinking to zero makes a triangle.",
       ],
     },
     {
       heading: "Compound shapes are split, completed or subtracted",
       paragraphs: [
-        "A compound shape is made from simpler shapes. To find its area, split it into rectangles and triangles, calculate each part, and add the parts. To find its perimeter, walk around the outside: every outer edge is counted once, including the edges created by the cut. A 10 m by 6 m rectangle with a 3 m by 2 m rectangle removed from one corner has area 60 − 6 = 54 m². Its perimeter is still 32 m, not 32 + 2(3 + 2): removing a corner replaces a 3 m edge and a 2 m edge with the same two lengths turning inward, so the distance around the boundary is unchanged.",
-        "The split-and-add method and the complete-and-subtract method must agree. For the same L-shape, split it into a 7 m by 6 m rectangle and a 3 m by 4 m rectangle: 42 + 12 = 54 m². Subtraction gives 60 − 6 = 54 m² as well. If the two methods disagree, a side has been mislabelled or a region counted twice. The bounding rectangle's area is not the L-shape's area, and the sum of the labelled sides is not always the perimeter: some sides are not labelled, and the learner has to reconstruct them from the others before adding.",
+        "A compound shape is built from simple shapes. Split it into rectangles and triangles, then add the parts. For the perimeter, walk the outside. Count each outer edge once, including the new edges from the cut. A 10 m by 6 m rectangle with a 3 m by 2 m corner removed has area 60 − 6 = 54 m². Its perimeter is still 32 m. The two cut edges replace two outer edges, so the distance round does not change.",
+        "Splitting and subtracting must agree. Split the same L-shape into a 7 m by 6 m and a 3 m by 4 m rectangle: 42 + 12 = 54 m². Subtraction gives 60 − 6 = 54 m². If the two answers differ, a side is mislabelled or a region is counted twice. The outer rectangle is not the L-shape. Some sides are missing, so rebuild them before adding.",
       ],
     },
     {
       heading: "A square unit is the length unit squared, and area scales by the square",
       paragraphs: [
-        "One metre is 100 centimetres, so a square metre is a square 100 cm by 100 cm. Its area is 100 × 100 = 10,000 cm², not 100 cm². The same square factor applies to every conversion: 1 cm = 10 mm, so 1 cm² = 100 mm²; 1 km = 1,000 m, so 1 km² = 1,000,000 m². A rectangle 2 m by 50 cm must be converted to one unit before multiplying. In metres it is 2 × 0.5 = 1 m². In centimetres it is 200 × 50 = 10,000 cm². Both answers describe the same surface, and the conversion factor between them is 10,000, not 100.",
-        "Area and perimeter do not scale in the same way. If every length is multiplied by k, the perimeter is multiplied by k, but the area is multiplied by k². Doubling a rectangle's sides doubles its perimeter and quadruples its area. That is why a scale drawing can look twice as wide and still represent four times the surface, and why a 1 m² tile cannot be replaced by a hundred 10 cm × 10 cm tiles without checking the arithmetic: 100 tiles of 100 cm² make 10,000 cm², which is 1 m². A final check should ask whether the answer is a length or a surface, whether the unit matches, and whether the size is plausible.",
+        "One metre is 100 centimetres, so a square metre is 100 cm by 100 cm. Its area is 10,000 cm², not 100 cm². The same square factor applies everywhere: 1 cm² = 100 mm² and 1 km² = 1,000,000 m². Convert to one unit first. A 2 m by 50 cm rectangle is 2 × 0.5 = 1 m², or 200 × 50 = 10,000 cm². Both describe the same surface.",
+        "Area and perimeter do not scale alike. Multiply every length by k and the perimeter grows by k, but the area grows by k². Doubling the sides doubles the perimeter and quadruples the area. That is why a scale drawing twice as wide covers four times the surface. Before finishing, check three things. Is the answer a length or a surface? Does the unit match? Is the size sensible?",
       ],
     },
   ],
@@ -116,6 +116,19 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
         "A = 7.5 × 4 = 30 m²   ·   P = 2(7.5 + 4) = 2 × 11.5 = 23 m",
       caption:
         "Thirty square metres of turf cover the inside; twenty-three metres of edging go around the outside. The numbers come from the same rectangle, but one is a surface and the other is a length.",
+      // THE PICTURE IS THE TWO ANSWERS. A learner who reads "7.5 m by 4 m" as
+      // one number has nothing to tell the fence from the turf; drawn, the edge
+      // and the inside are different objects and the unit difference is visible.
+      figure: {
+        spec: {
+          kind: "rectangle",
+          widthParts: [{ units: 5, label: "5" }],
+          heightParts: [{ units: 3, label: "3" }],
+          cellLabels: ["15 cm²"],
+        },
+        caption:
+          "A rectangle 5 cm wide and 3 cm high. The edge is 5 + 3 + 5 + 3 = 16 cm, which is the perimeter. The inside is 5 × 3 = 15 squares of 1 cm², which is the area.",
+      },
     },
     {
       id: "r2",

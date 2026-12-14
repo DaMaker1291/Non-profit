@@ -8,8 +8,8 @@
  * and that is what this caches — the shell, the stylesheet and the engine
  * bundle.
  */
-const CACHE = "openmind-static-ce19e2c89c17";
-const SHELL = ["./", "./index.html", "./openmind.engine.ac60823501fd.js", "./app.00a182226be8.js", "./app.e302938a572f.css"];
+const CACHE = "openmind-static-4679f87228ef";
+const SHELL = ["./", "./index.html", "./openmind.engine.b7e40339dbcf.js", "./app.00a182226be8.js", "./app.e302938a572f.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

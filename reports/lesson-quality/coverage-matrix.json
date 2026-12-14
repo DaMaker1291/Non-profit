@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-13T23:35:25.084Z",
+  "generatedAt": "2026-12-14T01:32:10.527Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-13T23:28:37.303Z",
+    "at": "2026-12-14T01:24:45.013Z",
     "command": "npm run verify:lesson",
-    "passed": 3326,
+    "passed": 3382,
     "failed": 0,
     "authoredLessons": 136,
     "authoredCatalogue": 136,
@@ -172,8 +172,8 @@
     "matchingItems": 2,
     "orderingItems": 1,
     "diagramItems": 3,
-    "figureLessons": 26,
-    "figureBlocks": 29,
+    "figureLessons": 27,
+    "figureBlocks": 30,
     "browserPageRendered": 136
   },
   "formats": [
@@ -574,7 +574,7 @@
       "id": "drawn-figure",
       "label": "Authored block figure",
       "implemented": "yes",
-      "integratedLessons": 26,
+      "integratedLessons": 27,
       "browserVerified": "lesson-walk measures the ratio bar, probability Venn/tree and scatter figures"
     },
     {
@@ -4510,7 +4510,7 @@
       "conceptId": "area-perimeter",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -4528,11 +4528,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": false,
@@ -4551,7 +4551,7 @@
         "S",
         "C"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 3,
       "itemCounts": {
         "shortKeyed": 2,
@@ -7337,7 +7337,7 @@
       "conceptId": "proportion",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -7478,7 +7478,7 @@
       "conceptId": "pythagoras",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -7689,7 +7689,7 @@
       "conceptId": "ratio",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -10283,8 +10283,8 @@
       "what-is-code"
     ],
     "diagramItems": 3,
-    "figureLessons": 26,
-    "figureBlocks": 29,
+    "figureLessons": 27,
+    "figureBlocks": 30,
     "interactiveFractionLessons": 0,
     "interactiveProbabilityLessons": 2,
     "allThreeRetrievalIntervals": 136,

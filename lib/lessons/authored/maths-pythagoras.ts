@@ -80,26 +80,26 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A 6.5 m ladder is placed with its foot 2.5 m from a wall. How high up the wall does it reach? The ladder, wall and ground form a right triangle. The ladder is the hypotenuse, the ground distance is one leg, and the height is the other. If you guess 6 m, you are right — but a guess is not a method. The relationship between the three sides lets you calculate the height, not estimate it: the square on the hypotenuse equals the sum of the squares on the two legs.",
+      "A 6.5 m ladder has its foot 2.5 m from a wall. How high up the wall does it reach? The ladder, the wall and the ground make a right triangle. The ladder is the hypotenuse. The ground is one leg and the height is the other. You could guess 6 m, and you would be right. A guess is not a method. One rule finds the height from the other two sides.",
     why:
-      "Pythagoras is the distance formula behind ladders, screen diagonals, roof slopes, navigation and coordinate geometry. It is also the first theorem where the converse matters: the equation can prove that an angle is right, not only use a right angle that is already given. The routine — identify the hypotenuse, substitute, rearrange, square-root, check against the longest side — is the same for every problem, and it is the foundation for trigonometric ratios and the cosine rule later.",
+      "Pythagoras is the distance rule behind ladders, screens, roofs and maps. It also works backwards: the equation can prove an angle is right. The routine never changes. Find the hypotenuse, substitute, rearrange, take the square root, then check the answer is longer than each leg. Trigonometry and the cosine rule build on it.",
   },
 
   explanation: [
     {
       heading: "The hypotenuse is fixed by the right angle",
       paragraphs: [
-        "A right triangle has one angle of 90°. The side opposite that angle is the hypotenuse. It is always the longest side, and it never touches the right angle. The other two sides are called legs; they meet at the right angle. If the triangle is rotated, the hypotenuse rotates with it. The labels do not depend on which side looks horizontal or vertical.",
-        "The theorem is a² + b² = c², where c is the hypotenuse and a and b are the legs. The equation only works with that labelling. If a learner puts a leg in the c position, the equation says the square of a shorter side equals the sum of two squares, which cannot be true. Circling the hypotenuse before writing anything is the cheapest way to avoid the most common error.",
-        "The theorem is about squares of lengths, not the lengths themselves. A 3-4-5 triangle has 3² + 4² = 9 + 16 = 25 = 5². The side lengths are 3, 4 and 5; the equation compares their squares. This is why the final step is a square root: after adding or subtracting squares, you have c² or a², not c or a.",
+        "A right triangle has one angle of 90°. The side across from that angle is the hypotenuse. It is always the longest side and it never touches the right angle. The other two sides are the legs, and they meet at the right angle. Turn the triangle and the hypotenuse turns with it. Nothing depends on which side looks flat.",
+        "The theorem is a² + b² = c², where c is the hypotenuse. The labels must match. Put a leg where c belongs and the equation says a short side squared equals two squares added, which cannot be. Circle the hypotenuse before you write anything. That is the cheapest way to avoid the commonest mistake.",
+        "The theorem compares squares of lengths, not the lengths. A 3-4-5 triangle gives 9 + 16 = 25, and 25 is 5². The sides are 3, 4 and 5; the equation compares their squares. That is why the last step is a square root. After adding or subtracting squares you have c² or a², not c or a.",
       ],
     },
     {
       heading: "Finding the hypotenuse means adding the squares",
       paragraphs: [
-        "When the two legs are known and the hypotenuse is wanted, substitute the legs for a and b, add their squares, and take the positive square root. For legs 6 cm and 8 cm: c² = 6² + 8² = 36 + 64 = 100, so c = √100 = 10 cm. The hypotenuse must be longer than either leg, and 10 is longer than both 6 and 8.",
-        "The units stay consistent. If the legs are in centimetres, the squares are in square centimetres and the final length is in centimetres. Mixing metres and centimetres before squaring changes the scale by a factor of 100, so convert first. The theorem does not care which leg is called a and which is b; the sum is the same.",
-        "A Pythagorean triple is a set of three whole numbers satisfying the equation. The 3-4-5 triangle is the smallest; 5-12-13, 8-15-17 and 7-24-25 are others. Any multiple of a triple is also a triple: 6-8-10 is 3-4-5 doubled, and 9-12-15 is tripled. Recognising a triple can save time, but it is a shortcut, not a substitute for the equation.",
+        "When the two legs are known, add their squares and take the positive square root. Legs 6 cm and 8 cm give c² = 36 + 64 = 100, so c = 10 cm. The hypotenuse must be longer than either leg. Ten is longer than 6 and longer than 8.",
+        "Keep the units the same. Legs in centimetres give squares in square centimetres and a length in centimetres. Convert metres to centimetres before squaring. Mixing them changes the scale by a hundred. It does not matter which leg is a and which is b, because the sum is the same.",
+        "A Pythagorean triple is three whole numbers that fit the rule. 3-4-5 is the smallest. 5-12-13 and 8-15-17 are others. Every multiple of a triple is a triple: 6-8-10 is 3-4-5 doubled. Spotting a triple saves time, but the equation still does the work.",
       ],
     },
     {

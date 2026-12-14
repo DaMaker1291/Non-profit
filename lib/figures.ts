@@ -424,7 +424,10 @@ export function figureCaption(spec: FigureSpec): FigureCaption | null {
 
 export const RECT_W = 340;
 const RECT_MAX_H = 200;
-const RECT_MARGIN = 34;
+// 48, NOT 34. The height label is drawn right-aligned into the left gutter, so
+// a 15-unit label such as "3 cm" needs the room or it crosses the frame edge
+// (area-perimeter, 320 px).
+const RECT_MARGIN = 48;
 
 export interface RectangleLayout {
   width: number;

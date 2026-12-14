@@ -1,6 +1,6 @@
 # Authored lesson coverage matrix
 
-Generated 2026-12-13T23:35:25.084Z.
+Generated 2026-12-14T01:32:10.527Z.
 
 All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.
 
@@ -12,8 +12,8 @@ All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exis
 - Lessons with no server-marked assessment: **0**.
 - Short-answer items with a deterministic key: **278**; without a key: **51** in **26** lessons.
 - Constructed responses: **234**; structured items: **15**; code labs: **19**; gap fill: **1**; matching: **2**; ordering: **1**; diagram items: **3**.
-- Authored block figures: **29** blocks across **26** lessons. Interactive fraction model: **1** lesson; probability models: **2** lessons.
-- All 136 lesson pages were painted by the last recorded browser walk (3326 passed, 0 failed at 2026-12-13T23:28:37.303Z).
+- Authored block figures: **30** blocks across **27** lessons. Interactive fraction model: **1** lesson; probability models: **2** lessons.
+- All 136 lesson pages were painted by the last recorded browser walk (3382 passed, 0 failed at 2026-12-14T01:24:45.013Z).
 - All three retrieval intervals exist in **136 / 136** lessons; **0** use only next-day and/or week-later.
 - Subject-teacher reviewed: **0**; learner-tested: **0**. No review or learner claim is inferred here.
 
@@ -60,7 +60,7 @@ Gap fill, matching, ordering and diagram labelling use the same pure marker and 
 | Retrieval at next-day, week-later and month-later | yes | 136 / 136 | the retrieval stamp is rendered; the interval content is a module check | n/a — teaching method, not a submission |
 | Lesson summary | yes | 136 / 136 | all authored pages render the summary | n/a — teaching method, not a submission |
 | Accessibility alternatives | yes | 136 / 136 | the alternatives are populated; no screen-reader session was run | n/a — teaching method, not a submission |
-| Authored block figure | yes | 26 / 136 | lesson-walk measures the ratio bar, probability Venn/tree and scatter figures | n/a — teaching method, not a submission |
+| Authored block figure | yes | 27 / 136 | lesson-walk measures the ratio bar, probability Venn/tree and scatter figures | n/a — teaching method, not a submission |
 | Interactive fraction model | yes | 0 / 136 | not browser-verified: the component has no interaction test in the walk | n/a — teaching method, not a submission |
 | Interactive probability model | yes | 2 / 136 | lesson-walk operates the Venn, tree and simulation controls | n/a — teaching method, not a submission |
 
@@ -129,7 +129,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | algebra-expressions | maths | pilot | 16/18 | SC | S | page |
 | algebraic-fractions | maths | supplemental | 15/18 | SC | S | page |
 | angles-lines | maths | supplemental | 15/18 | SC | S | page |
-| area-perimeter | maths | supplemental | 15/18 | SC | S | page |
+| area-perimeter | maths | authored | 16/18 | SC | S | page |
 | averages | maths | supplemental | 15/18 | SC | S | page |
 | bearings | maths | authored | 16/18 | SsC | S | page |
 | binomial | maths | supplemental | 15/18 | SC | S | page |
@@ -169,12 +169,12 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | polynomials | maths | supplemental | 15/18 | SC | S | page |
 | probability-basics | maths | supplemental | 17/18 | SCVTM | SVT | page S V T M |
 | proof | maths | supplemental | 15/18 | SC | S | page |
-| proportion | maths | supplemental | 16/18 | SC | S | page S |
+| proportion | maths | authored | 16/18 | SC | S | page S |
 | proportional-graphs | maths | authored | 16/18 | SC | S | page |
-| pythagoras | maths | supplemental | 16/18 | SC | S | page |
+| pythagoras | maths | authored | 16/18 | SC | S | page |
 | quadratic-graphs | maths | supplemental | 16/18 | SsC | S | page |
 | quadratics | maths | pilot | 15/18 | SC | S | page |
-| ratio | maths | supplemental | 16/18 | SC | S | page S |
+| ratio | maths | authored | 16/18 | SC | S | page S |
 | rounding | maths | supplemental | 16/18 | SC | S | page |
 | scatter-correlation | maths | supplemental | 16/18 | SCX | SX | page X |
 | sequences | maths | supplemental | 15/18 | SC | S | page S |
