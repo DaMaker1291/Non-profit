@@ -59,31 +59,31 @@ export const MATHS_ROUNDING: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A stadium announces an attendance of forty-seven thousand. The turnstiles counted 47,832. Nobody is lying and nobody has lost 832 people: the number was replaced by a nearby round one, because the exact figure is not what the announcement is for.",
+      "A stadium announces forty-seven thousand people. The turnstiles counted 47,832. Nobody is lying and nobody lost 832 people. The number was replaced by a nearby round one. The exact figure is not what the announcement is for.",
     why:
-      "Rounding replaces a number with the nearest number of a chosen size. The size you choose is the accuracy, and it is chosen for the question, not for the number. Once that is clear, the rule about which digit to look at is a consequence rather than something to memorise, and the halfway case can be seen for the convention it is.",
+      "Rounding replaces a number with a nearer number of a chosen size. That size is the accuracy. You choose it for the question, not for the number. Then the rule about which digit to read follows from the choice. It is not a fact to memorise. The halfway case is also visible as a convention.",
   },
 
   explanation: [
     {
-      heading: "The place you round to decides which digit looks at which",
+      heading: "The place you round to decides which digit reports the distance",
       paragraphs: [
-        "To round to the nearest ten, the answer has to be a multiple of ten, so the ones digit is the one that must go. Everything depends on how far the number is from the two multiples of ten either side of it: forty-seven sits between forty and fifty, and it is seven away from forty and three away from fifty, so fifty is nearer. The digit in the ones column is not a magic signal; it is a shorthand for that distance.",
-        "The same reasoning works at any accuracy. Rounding to the nearest hundred keeps the hundreds and above and clears everything smaller, so the tens digit measures the distance to the two neighbouring hundreds. Rounding to two decimal places keeps two columns after the point and clears the rest, so the third decimal place is the one that measures the distance. In every case, one digit reports the distance and every digit below it is discarded.",
+        "To round to the nearest ten, the answer must be a multiple of ten. So the ones digit goes. The size of the answer depends on the distance to the two tens either side. Forty-seven sits between forty and fifty. It is seven from forty and three from fifty, so fifty is nearer. The ones digit is a short way of stating that distance.",
+        "The same reasoning works at any accuracy. Rounding to the nearest hundred keeps the hundreds and clears the rest. The tens digit then measures the distance to the two neighbouring hundreds. Rounding to two decimal places keeps two columns and clears the rest. The third decimal place measures the distance. One digit reports the distance, and the digits below it are dropped.",
       ],
     },
     {
       heading: "Halfway is a choice, so it has to be agreed",
       paragraphs: [
-        "When a number sits exactly halfway between two candidates, neither is nearer and the distance test cannot choose. Something has to be decided by agreement, and the convention in school mathematics is to round up in that case: forty-five to the nearest ten becomes fifty, and 0.65 to one decimal place becomes 0.7. It is worth knowing that this is a convention rather than a fact, because other conventions exist and a calculator may not share the one you were taught.",
-        "Because the halfway case is a convention, an answer that sits exactly on it is not evidence of a mistake either way; the working has to say which rule was used. That is also why rounding a list of values and adding them can differ from adding and then rounding: each halfway decision adds a small push in one direction, and enough small pushes in the same direction become visible.",
+        "A number can sit exactly halfway between two candidates. Then neither one is nearer, and the distance test cannot choose. Something has to be agreed. School mathematics rounds up in that case. Forty-five to the nearest ten becomes fifty, and 0.65 to one decimal place becomes 0.7. This is a convention, not a fact. Other conventions exist, and a calculator may use another one.",
+        "The halfway case is a convention, so an answer on it is not wrong. The working must say which rule was used. This is also why rounding a list before adding can differ from adding first. Each halfway decision pushes a little in one direction. Enough pushes the same way become visible.",
       ],
     },
     {
       heading: "Rounding cascades, and estimates are not answers",
       paragraphs: [
-        "Rounding one digit can force the ones above it to change. Nine point nine six rounded to one decimal place needs the hundredths digit to push the tenths from nine to ten, and a ten in the tenths column carries into the ones, so the answer is ten point zero rather than nine point ten. The carry behaves exactly as it does in whole-number addition, which is why the result can gain a digit.",
-        "An estimate made from rounded numbers is a statement about size, not a substitute for the exact value. Two hundred times forty is eight thousand, so an answer of eighty-one thousand is the wrong size and something has gone wrong. But an answer of eight thousand one hundred and eighteen is also consistent with that estimate, and only the exact calculation can tell you whether it is right. The estimate can reject; it cannot confirm.",
+        "One rounded digit can force the digits above it to change. Take 9.96 rounded to one decimal place. The hundredths digit pushes the tenths from nine to ten. A ten in the tenths column carries into the ones. So the answer is 10.0, not nine point ten. The carry works as in whole-number addition. That is why the answer can gain a digit.",
+        "An estimate from rounded numbers states a size. It is not a substitute for the exact value. Two hundred times forty is eight thousand. So an answer of 81,180 is the wrong size, and something went wrong. But 8,118 also fits that estimate. Only the exact calculation can settle it. An estimate can reject an answer. It cannot confirm one.",
       ],
     },
   ],
@@ -92,10 +92,10 @@ export const MATHS_ROUNDING: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "The same number rounded at three different accuracies, each time to the place named.",
+      body: "One number rounded at three accuracies, each time to the place named.",
       notation: "47 → 50 (nearest 10) · 396 → 400 (nearest 100) · 0.649 → 0.65 (2 d.p.)",
       caption:
-        "The accuracy is chosen first, and it decides which digit measures the distance to the neighbouring values.",
+        "The accuracy is chosen first. It decides which digit measures the distance to the two nearest values. Round 47 to the nearest ten and the ones digit decides. Round 0.649 to two decimal places and the third place decides.",
     },
     {
       id: "r2",
@@ -103,7 +103,7 @@ export const MATHS_ROUNDING: AuthoredLesson = {
       body: "Forty-seven sitting between the two multiples of ten that could replace it.",
       notation: "40 — 45 — 47 — 50",
       caption:
-        "Forty-seven is three from fifty and seven from forty, so it rounds to fifty. The halfway point at forty-five is what the 5 rule refers to.",
+        "Forty-seven is three from fifty and seven from forty. The nearer ten is fifty, so it rounds up. The halfway tick at forty-five is the boundary the 5 rule names. A number left of that tick rounds down instead.",
       figure: {
         spec: {
           kind: "number-line",
@@ -124,10 +124,10 @@ export const MATHS_ROUNDING: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "Forty-seven counters arranged in rows of ten, with the incomplete row left loose. Rounding to the nearest ten asks whether the loose counters complete another row.",
+        "Forty-seven counters sit in rows of ten, and the last row is short. Rounding to the nearest ten asks whether the loose counters nearly fill a row.",
       notation: "4 tens + 7 loose → 5 tens",
       caption:
-        "Seven loose counters are closer to a full row of ten than to an empty row, which is the distance test drawn as a picture.",
+        "Seven loose counters sit closer to a full row of ten. They are further from an empty row. That is the distance test drawn as a picture. Loose counters of 5 or more complete the next row, and 4 or fewer stay behind.",
     },
   ],
 
@@ -137,19 +137,19 @@ export const MATHS_ROUNDING: AuthoredLesson = {
       prompt: "Round 4,782 to the nearest hundred.",
       steps: [
         {
-          move: "Identify the column being rounded to: the hundreds column, where the 7 sits.",
+          move: "Name the column being rounded to. That is the hundreds column, where the 7 sits.",
           why:
-            "The accuracy names the last column that survives. Everything to its right is discarded, so the columns have to be named before any decision is made.",
+            "The accuracy names the last column that survives. Every column to its right is dropped. So name the columns before you decide.",
         },
         {
-          move: "Look at the digit immediately to its right, the tens digit, which is 8.",
+          move: "Read the digit just to its right. That is the tens digit, which is 8.",
           why:
-            "That digit reports how far the number is from the two neighbouring hundreds. It is the only digit that can change the answer.",
+            "That digit reports the distance to the two neighbouring hundreds. It is the only digit that can change the answer.",
         },
         {
-          move: "Because 8 is five or more, round the hundreds up to 8 and clear the rest, giving 4,800.",
+          move: "The 8 is five or more, so the hundreds go up and the rest clear. The answer is 4,800.",
           why:
-            "Four thousand seven hundred and eighty-two is nearer to four thousand eight hundred than to four thousand seven hundred, which is what the 8 is telling you.",
+            "4,782 is eighteen from 4,800 and eighty-two from 4,700. The 8 is what tells you 4,800 is nearer.",
         },
       ],
       answer: "4,800",
@@ -159,19 +159,19 @@ export const MATHS_ROUNDING: AuthoredLesson = {
       prompt: "Round 0.649 to two decimal places, and say why the answer needs a third place.",
       steps: [
         {
-          move: "Keep two columns after the point, so the hundredths digit is the last one kept.",
+          move: "Keep two columns after the point. The hundredths digit is the last one kept.",
           why:
-            "Two decimal places means tenths and hundredths. Naming which column survives stops the rounding being applied to the wrong digit.",
+            "Two decimal places means tenths and hundredths. Naming the surviving column stops the rounding landing on the wrong digit.",
         },
         {
-          move: "Read the third decimal place, the 9, which is five or more, so the hundredths digit increases by one.",
+          move: "Read the third decimal place, which is 9. That is five or more, so the hundredths go up by one.",
           why:
-            "The 9 measures the distance to the neighbouring hundredths. At nine tenths of the way to the next one, the number is closer to 0.65 than to 0.64.",
+            "The 9 measures the distance to the neighbouring hundredths. The number is closer to 0.65 than to 0.64.",
         },
         {
-          move: "Write the answer as 0.65, with two decimal places and no extra digits.",
+          move: "Write 0.65, with two decimal places and no extra digits.",
           why:
-            "Keeping a third place would claim an accuracy the rounding has just removed. The answer states exactly the precision that was asked for.",
+            "A third place would claim an accuracy the rounding just removed. The answer gives only the precision asked for.",
         },
       ],
       answer: "0.65",
@@ -181,11 +181,11 @@ export const MATHS_ROUNDING: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "Always look at the last digit of the number to decide whether to round up.",
+      belief: "The last digit of the number decides whether to round up.",
       whyItFails:
-        "The last digit only measures the distance to the neighbouring values when you are rounding to the column immediately to its left. Rounding 4,782 to the nearest hundred by looking at the 2 gives 4,700, which is eighty-two away from the number, while 4,800 is only eighteen away. The digit that matters is the one just right of the accuracy, not the one at the end.",
+        "The last digit only measures distance for the column on its left. Round 4,782 to the nearest hundred by reading the 2 and you get 4,700. That is eighty-two away. The 4,800 is only eighteen away. The digit that matters sits just right of the accuracy. The end digit never is.",
       correction:
-        "Name the column you are rounding to first, then read the single digit to its right. Everything further right is discarded without being consulted, because it cannot change which neighbouring value is nearer.",
+        "Name the column you are rounding to first. Then read the one digit to its right. Every digit further right is dropped without a look. None of them can change which neighbour is nearer.",
       contrast: {
         wrong: "4,782 to the nearest hundred is 4,700, decided by the final 2",
         right: "4,782 to the nearest hundred is 4,800, decided by the 8 in the tens column",
@@ -193,11 +193,11 @@ export const MATHS_ROUNDING: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "An estimate that is close to your answer proves the answer is right.",
+      belief: "An estimate close to your answer proves the answer is right.",
       whyItFails:
-        "Rounding changes the numbers before the calculation, so an estimate is a statement about size, not a check of digits. Two hundred times forty is eight thousand, and both 8,118 and 7,940 are consistent with it, but at most one of them is the product. The estimate can reject a wrong-sized answer without confirming a right-sized one.",
+        "Rounding changes the numbers before the calculation. So an estimate states a size, not a digit check. Two hundred times forty is eight thousand. Both 8,118 and 7,940 fit that size, and at most one is the product. An estimate can reject a wrong size. It cannot confirm a right one.",
       correction:
-        "Use the estimate to reject answers of the wrong size, then do the exact calculation and check it another way — by a second method or by working backwards. Agreement in size is necessary and not sufficient.",
+        "Use the estimate to reject answers of the wrong size. Then do the exact calculation. Check it another way, by a second method or by working backwards. Agreement in size is needed, and it is not enough.",
       contrast: {
         wrong: "198 × 41 ≈ 8,000, so 8,118 must be correct",
         right: "198 × 41 ≈ 8,000, which rules out 81,180 but leaves the digits to the exact calculation",
@@ -209,31 +209,31 @@ export const MATHS_ROUNDING: AuthoredLesson = {
     {
       id: "p1",
       prompt: "Round 3,951 to the nearest hundred.",
-      hint: "Find the hundreds digit first, then look only at the digit to its right.",
+      hint: "Find the hundreds digit first. Then read only the digit to its right.",
       answer: "4,000, because the tens digit 5 rounds the hundreds up and the carry reaches the thousands",
       feedback: {
-        correct: "You followed the carry through, which is where this one usually goes wrong.",
-        incorrect: "The hundreds digit is 9; rounding it up makes ten hundreds, which carries into the thousands.",
+        correct: "You followed the carry through. That is where this kind of item usually goes wrong.",
+        incorrect: "The hundreds digit is 9. Rounding it up makes ten hundreds, and that carries into the thousands.",
       },
     },
     {
       id: "p2",
       prompt: "Round 6.487 to two decimal places.",
-      hint: "Name the column that survives, then read the digit immediately after it.",
+      hint: "Name the column that survives. Then read the digit straight after it.",
       answer: "6.49, because the third decimal place is 7",
       feedback: {
-        correct: "Two places kept, and the third decided it.",
-        incorrect: "The hundredths digit is 8 and the next digit is 7, so the hundredths round up to 9.",
+        correct: "Two places are kept, and the third one decided the answer.",
+        incorrect: "The hundredths digit is 8 and the next digit is 7. So the hundredths go up to 9.",
       },
     },
     {
       id: "p3",
       prompt: "Estimate 397 × 21. Say whether 8,337 is plausible.",
-      hint: "Round both numbers to the nearest hundred and ten before multiplying.",
+      hint: "Round 397 to 400 and 21 to 20. Multiply those instead.",
       answer: "About 8,000, so 8,337 is plausible but the estimate cannot confirm it",
       feedback: {
-        correct: "You used the estimate for what it can do and no more.",
-        incorrect: "Four hundred times twenty is eight thousand: an answer near eight thousand is plausible, not proven.",
+        correct: "You used the estimate for what it can do, and no more.",
+        incorrect: "Four hundred times twenty is eight thousand. An answer near eight thousand is plausible, and it is not proven.",
       },
     },
   ],

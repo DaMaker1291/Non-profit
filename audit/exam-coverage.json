@@ -1887,7 +1887,7 @@
         {
           "conceptId": "addition",
           "lessonFile": true,
-          "teachingSequence": false,
+          "teachingSequence": true,
           "modality": "plan-text",
           "interaction": null,
           "browserVerified": false,
@@ -1937,7 +1937,7 @@
         {
           "conceptId": "division",
           "lessonFile": true,
-          "teachingSequence": false,
+          "teachingSequence": true,
           "modality": "plan-text",
           "interaction": null,
           "browserVerified": false,
@@ -2077,7 +2077,7 @@
         {
           "conceptId": "rounding",
           "lessonFile": true,
-          "teachingSequence": false,
+          "teachingSequence": true,
           "modality": "plan-text",
           "interaction": null,
           "browserVerified": false,
@@ -2097,7 +2097,7 @@
         {
           "conceptId": "subtraction",
           "lessonFile": true,
-          "teachingSequence": false,
+          "teachingSequence": true,
           "modality": "plan-text",
           "interaction": null,
           "browserVerified": false,

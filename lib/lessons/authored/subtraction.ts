@@ -65,32 +65,34 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A jar holds 63 marbles: 40 are red and 23 are blue. How many are not blue? That is 63 minus 23, leaving 40. How many more red than blue? That is 40 minus 23, leaving 17. Both are subtraction, but they are not the same subtraction: the first takes blue away from the whole jar, while the second compares the red and blue groups. Naming which amounts are being compared is the first decision.",
+      "A jar holds 63 marbles: 40 red and 23 blue. How many are not blue? Take 23 from 63 and 40 are left. How many more red than blue? Compare 40 with 23 and the gap is 17. Both answers use subtraction. The pairs of amounts differ, so name them first.",
     why:
-      "Subtraction is the inverse of addition, which is why it can be checked by adding back. The written method mirrors the addition method with one new move: when a column does not hold enough to take away from, one of the next column's tens is exchanged for ten ones. Nothing is created or destroyed, and the amount is unchanged. The addition check is not an optional flourish: it assumes you can add 35 and 28, so the third opening question checks that prerequisite and gives a route to rebuild it if needed.",
+      "Subtraction reverses addition, so adding the answer back checks it. The written method is the addition method with one new move. When a column cannot lose its digit, one ten is swapped for ten ones. Nothing is created or lost, and the amount stays the same. The check needs addition, so the third opening question tests that skill.",
   },
 
   explanation: [
     {
       heading: "Two questions, one calculation",
       paragraphs: [
-        "Sixty-three take away twenty-three asks how much is left when the blue marbles are removed from the whole jar. The forty red marbles are found that way. The question 'how many more red than blue?' is not 63 minus 40. It compares the red group with the blue group: 40 minus 23, which is 17. The two questions use different pairs of amounts.",
-        "Both readings are subtraction because each finds a gap or a remainder, but the reading decides which amounts are the pair. 'How many left' starts from the whole and removes one part. 'How many more' starts from the larger part and removes the smaller part. That is why a 'how many more' question and a 'how many left' question can look alike and still require different subtractions; choosing the reading is the step that tells you which numbers to use.",
+        "Take 23 blue marbles from 63 and 40 are left. That is 63 − 23 = 40. Now ask how many more red than blue. Compare the two groups: 40 − 23 = 17. The two questions use different pairs of amounts.",
+        "Both readings are subtraction. One finds what is left and the other finds a gap. A how-many-left question starts from the whole and removes a part. A how-many-more question starts from the larger part. Read the question first, then choose the numbers.",
       ],
     },
     {
       heading: "Exchanging is the reverse of carrying",
       paragraphs: [
-        "In sixty-three minus twenty-eight, the ones column holds three and needs to lose eight. Rather than reversing the digits, one of the six tens is exchanged for ten ones: the tens column drops to five and the ones column becomes thirteen. Thirteen take away eight is five, and five tens take away two tens is three, so the answer is thirty-five.",
-        "The exchange is legal because a ten and ten ones are the same amount written differently, exactly as in addition. What changes is the form, not the total. The figure recorded above the column is a note of the exchange, so a reader can see where the extra ten came from rather than having to trust it.",
-        "When the column you need to exchange from is itself empty, the exchange has to be made one column further left first. Three hundred take away forty-seven has no tens to borrow, so a hundred becomes ten tens, and then one of those tens becomes ten ones. Doing the two exchanges in that order is what keeps the amount unchanged while making each column large enough to reduce.",
+        "In 63 − 28 the ones column holds 3 and must lose 8. Do not swap the digits over. Take one ten from the 6 and make ten ones. The tens column drops to 5 and the ones column becomes 13. Then 13 − 8 = 5 and 5 − 2 = 3, so the answer is 35.",
+        "The swap is fair, because a ten and ten ones are one amount. Only the form changes, never the total. The small figure above the column records the swap. A reader can then see where the extra ten came from.",
+        "Sometimes the column you want to borrow from is empty. Then swap from one column further left first. In 300 − 47 there are no tens at all. One hundred becomes ten tens, and one of those becomes ten ones. Do the two swaps in that order and the total stays 300.",
+        "Decimals borrow in the same way. A tenth becomes ten hundredths when a column runs short. Write 4.20 for 4.2 first, so both numbers hold two places. Then borrow and subtract as usual.",
       ],
     },
     {
       heading: "The answer is checkable, because the operation has an inverse",
       paragraphs: [
-        "Because subtraction undoes addition, adding the answer back must return the number you started with. Two hundred and fifty-three plus forty-seven is three hundred, so the subtraction is correct. A check that does not return the start is not a nitpick: it is evidence that something in the working is wrong.",
-        "Estimation checks the other direction. Three hundred minus fifty is two hundred and fifty, so an answer near two hundred and fifty is the right size, and an answer of three hundred and forty-seven is impossible because taking away cannot make a number larger. Direction and size together catch nearly every slip before it reaches a reader.",
+        "Subtraction undoes addition, so adding the answer back must return the start. 253 + 47 = 300, so the working is right. A check that misses the start proves that something went wrong.",
+        "Estimate the other way. 300 − 50 = 250, so an answer near 250 has the right size. An answer of 347 is impossible, because taking away cannot make a number larger. Size and direction catch most slips.",
+        "The estimate also sets the size. Taking away a larger amount than the start leaves a negative number. That is allowed, and it means the whole was too small for the removal. Read the question before you accept it.",
       ],
     },
   ],
@@ -99,19 +101,19 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "The written subtraction, with one ten exchanged for ten ones.",
+      body: "The written subtraction, with one ten swapped for ten ones.",
       notation: "63 − 28 = 35",
       caption:
-        "Thirteen ones take away eight leaves five; five tens take away two leaves three. The exchange is the only new move.",
+        "Thirteen ones take away eight leaves five. Five tens take away two leaves three. The answer is 35. The swap of one ten for ten ones is the only new move.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Base-ten blocks for sixty-three, with one rod broken into ten cubes so that eight cubes can be removed.",
+        "Base-ten blocks for 63, with one rod broken into ten cubes. Eight cubes can then be removed.",
       notation: "5 tens + 13 ones  −  2 tens + 8 ones  =  3 tens + 5 ones",
       caption:
-        "The picture shows the exchange: a rod becomes ten cubes, so the tens count falls by one and the ones count rises by ten.",
+        "The picture shows the swap. One rod becomes ten cubes. The tens count falls by one and the ones count rises by ten. The total stays 63, and eight cubes can now be taken away.",
     },
     {
       id: "r3",
@@ -119,7 +121,7 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
       body: "Two ways to find the same answer on the line.",
       notation: "28 → 35 → 63",
       caption:
-        "Counting on from twenty-eight to sixty-three is the same as taking twenty-eight from sixty-three: subtraction measures the gap.",
+        "Count on from 28 to 63 and the gap is 35. Take 28 from 63 and the answer is also 35. Subtraction measures the gap between the two numbers. Both readings agree, so the check is simple.",
     },
   ],
 
@@ -129,24 +131,24 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
       prompt: "Work out 300 minus 47.",
       steps: [
         {
-          move: "Write the numbers by column: three hundreds, zero tens, zero ones, take away four tens and seven ones.",
+          move: "Write the numbers in columns: 3 hundreds, 0 tens, 0 ones, minus 4 tens and 7 ones.",
           why:
-            "The columns have to be visible before you can see that this sum needs more than one exchange. Writing it out is how the shortage appears.",
+            "The columns must be visible first. Only then can you see that this sum needs two swaps.",
         },
         {
-          move: "The ones column cannot lose seven, and the tens column is empty, so exchange a hundred for ten tens first.",
+          move: "The ones column cannot lose 7 and the tens column is empty. Swap a hundred for ten tens first.",
           why:
-            "An exchange can only take from a column that has something in it. Dealing with the empty tens column before the ones column is what makes the second exchange possible.",
+            "A swap needs a column with something in it. Fixing the empty tens column first makes the next swap possible.",
         },
         {
-          move: "Exchange one of those tens for ten ones, then subtract: ten ones minus seven is three.",
+          move: "Swap one of those tens for ten ones. Then 10 − 7 = 3.",
           why:
-            "After the first exchange the tens column holds ten; taking one of them leaves nine tens and ten ones. Now the ones column can be reduced and the amount is still three hundred.",
+            "The tens column now holds 10. Taking one leaves 9 tens and 10 ones, and the amount is still 300.",
         },
         {
-          move: "Subtract the tens, nine minus four, and read the answer as 253.",
+          move: "Subtract the tens: 9 − 4 = 5. The answer is 253.",
           why:
-            "Nine tens take away four tens leaves five tens. The answer is smaller than three hundred, which is the direction the estimate demanded.",
+            "Nine tens take away four leaves five. The answer is below 300, which is the direction the estimate gave.",
         },
       ],
       answer: "253",
@@ -156,19 +158,19 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
       prompt: "Work out 63 minus 28, then check the answer.",
       steps: [
         {
-          move: "Exchange one ten for ten ones, so the ones column holds thirteen and the tens column holds five.",
+          move: "Swap one ten for ten ones. The ones column holds 13 and the tens column holds 5.",
           why:
-            "Three ones cannot lose eight. Exchanging keeps the total at sixty-three while making the ones column large enough to be reduced.",
+            "Three ones cannot lose eight. The swap keeps the total at 63 and gives the ones column enough.",
         },
         {
-          move: "Subtract the ones and the tens: thirteen minus eight is five, and five minus two is three.",
+          move: "Subtract: 13 − 8 = 5, and 5 − 2 = 3.",
           why:
-            "Each column is now large enough, so the subtraction is a direct one in both columns and no further exchange is needed.",
+            "Both columns can now be reduced directly, so no further swap is needed.",
         },
         {
-          move: "Check by adding 35 and 28 to get 63, the number you started with.",
+          move: "Check by adding: 35 + 28 = 63, the number you started with.",
           why:
-            "The check returns the number you started with, which is exactly what the inverse relationship promises. A wrong answer usually fails this step.",
+            "The check returns the start, as the inverse promises. A wrong answer usually fails this step.",
         },
       ],
       answer: "35",
@@ -178,11 +180,11 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "In each column, take the smaller digit from the larger one, whoever is on top.",
+      belief: "In each column, take the smaller digit from the larger one.",
       whyItFails:
-        "That rule makes the answer independent of which number is being subtracted, so 63 minus 28 and 28 minus 63 come out the same. Subtraction is not commutative: the order names which amount is being removed, and reversing it changes the answer's meaning and its sign.",
+        "That rule gives the same answer either way round. Then 63 − 28 and 28 − 63 would match. Subtraction is not commutative: the order names what is removed. Reversing it changes the answer and its meaning.",
       correction:
-        "When a column cannot be reduced, exchange one from the next column left rather than reversing the digits. Thirteen ones minus eight is five, and the exchange leaves five tens to subtract from.",
+        "When a column cannot be reduced, swap one from the column on the left. Do not swap the digits. 13 − 8 = 5, and five tens remain.",
       contrast: {
         wrong: "63 − 28 = 45, by taking 3 from 8 in the ones column",
         right: "63 − 28 = 35, by exchanging a ten for ten ones",
@@ -190,11 +192,11 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "Subtracting makes a number bigger when you count on, so an answer larger than the starting number is possible.",
+      belief: "Counting on can make the answer bigger than the start.",
       whyItFails:
-        "Counting on is a method for finding the gap, not a second subtraction that adds. The gap between two numbers can never exceed the larger of them, so an answer bigger than the number you started with is not a near miss: it is impossible.",
+        "Counting on finds the gap. It does not add a second amount. A gap cannot be larger than the bigger number. So an answer above the start is impossible, not a near miss.",
       correction:
-        "Estimate before calculating: 300 take away about 50 is about 250, so the answer must sit below 300. If the result is larger than the start, the columns were added rather than subtracted.",
+        "Estimate first. 300 take away about 50 is about 250. The answer must sit below 300. An answer above the start means the columns were added.",
       contrast: {
         wrong: "300 − 47 = 347, because 300 and 47 were combined",
         right: "300 − 47 = 253, which is below 300 as taking away must be",
@@ -206,21 +208,21 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
     {
       id: "p1",
       prompt: "Work out 52 minus 37.",
-      hint: "The ones column cannot lose seven. Decide what to exchange before subtracting anything.",
+      hint: "The ones column cannot lose 7. Decide what to swap before you subtract.",
       answer: "15, because one ten is exchanged to make twelve ones",
       feedback: {
-        correct: "The exchange came first, so both columns could be subtracted directly.",
-        incorrect: "Twelve ones minus seven is five, and four tens minus three is one: the answer is fifteen.",
+        correct: "You swapped first, so both columns could be subtracted.",
+        incorrect: "12 − 7 = 5 and 4 − 3 = 1. The answer is 15, so check where the swap went.",
       },
     },
     {
       id: "p2",
       prompt: "A shop has 250 boxes and sells 76. Roughly how many are left, and is 326 a possible answer?",
-      hint: "Round both numbers, then think about which direction the answer should move.",
+      hint: "Round both numbers first. Then say which way the answer must move.",
       answer: "About 170, so 326 is impossible: selling boxes cannot leave more than you had",
       feedback: {
-        correct: "The estimate ruled out an answer that no subtraction could produce.",
-        incorrect: "Two hundred and fifty take away about eighty is about one hundred and seventy, not three hundred and twenty-six.",
+        correct: "The estimate ruled out an answer that subtraction cannot produce.",
+        incorrect: "250 take away about 80 leaves about 170. It cannot be 326, because selling cannot leave more than you had.",
       },
     },
     {
@@ -229,8 +231,8 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
       hint: "Add the answer to the number being subtracted.",
       answer: "Yes: 35 plus 46 is 81, so the subtraction is correct",
       feedback: {
-        correct: "Adding back returned the starting number, which is what the check is for.",
-        incorrect: "Thirty-five plus forty-six is eighty-one, not eighty-five: recheck the tens column.",
+        correct: "Adding back returned the start, which is what the check is for.",
+        incorrect: "35 + 46 = 81, so the subtraction is right. Check your tens column again.",
       },
     },
   ],

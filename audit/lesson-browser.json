@@ -1,8 +1,8 @@
 {
   "generatedBy": "scripts/lesson-walk.mjs",
-  "at": "2026-12-14T08:34:09.548Z",
+  "at": "2026-12-14T09:27:49.782Z",
   "command": "npm run verify:lesson",
-  "passed": 3638,
+  "passed": 3694,
   "failed": 0,
   "authoredLessons": 136,
   "authoredCatalogue": 136,

@@ -47,6 +47,10 @@
     "probability-basics",
     "circle-geometry-adv",
     "loci-constructions",
+    "division",
+    "addition",
+    "subtraction",
+    "rounding",
     "surds",
     "completing-square",
     "fractions",
@@ -65,12 +69,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 50,
-    "items": 499,
+    "concepts": 51,
+    "items": 511,
     "promptDerived": 4,
-    "withMisconceptions": 42,
-    "foundationTier": 42,
-    "higherTier": 50
+    "withMisconceptions": 43,
+    "foundationTier": 43,
+    "higherTier": 51
   },
   "concepts": [
     {
@@ -1786,6 +1790,222 @@
           "answer": 2,
           "explanation": "In 663 the columns are worth 100, 10 and 1 from the left, so every digit is scaled by the column it sits in. The 6 hundreds are worth 600, the 6 tens are worth 60 and the 3 ones are worth 3, and those add back to 663. The ones digit on its own is 3, but its VALUE is 3 — writing the digit instead of the value is the usual slip, and 30 would be one column further left.",
           "difficulty": 0.35,
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "rounding",
+      "title": "Rounding & estimation",
+      "subject": "maths",
+      "stage": 0,
+      "lesson": "To round to the nearest ten, look at the ones digit: 5 or more rounds up. 47 → 50; 43 → 40. Estimation uses rounded values to sense-check exact work: 198 × 41 ≈ 200 × 40 = 8000, so an answer of 81,180 is instantly suspicious. Choose significant figures when the size matters more than the digits.",
+      "prereqs": [],
+      "tiers": [
+        "foundation",
+        "higher"
+      ],
+      "depth": 0.5,
+      "promptDerived": false,
+      "misconceptions": [
+        {
+          "id": "round-half",
+          "name": "Rounds halves down / rounds too early",
+          "pattern": "Rounds 0.5 boundaries the wrong way, or rounds mid-calculation and accumulates error."
+        }
+      ],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:rounding:foundation:0",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Round 65841 to 3 significant figures.",
+          "choices": [
+            "65800",
+            "65801",
+            "66000",
+            "65840"
+          ],
+          "answer": 0,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 65841 keeps its first 3 significant digits and the rest become place-holding zeros, giving 65800. Keeping one more figure (65840) is not rounding at all, and keeping one fewer (66000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:foundation:1",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Round 26884 to 3 significant figures.",
+          "choices": [
+            "26900",
+            "26880",
+            "26901",
+            "27000"
+          ],
+          "answer": 0,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 26884 keeps its first 3 significant digits and the rest become place-holding zeros, giving 26900. Keeping one more figure (26880) is not rounding at all, and keeping one fewer (27000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:foundation:2",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Round 82598 to 3 significant figures.",
+          "choices": [
+            "83000",
+            "82600",
+            "82601",
+            "82599"
+          ],
+          "answer": 1,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 82598 keeps its first 3 significant digits and the rest become place-holding zeros, giving 82600. Keeping one more figure (82600) is not rounding at all, and keeping one fewer (83000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:foundation:3",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Round 31699 to 2 significant figures.",
+          "choices": [
+            "31700",
+            "32000",
+            "32001",
+            "30000"
+          ],
+          "answer": 1,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 31699 keeps its first 2 significant digits and the rest become place-holding zeros, giving 32000. Keeping one more figure (31700) is not rounding at all, and keeping one fewer (30000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:foundation:4",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Round 89819 to 3 significant figures.",
+          "choices": [
+            "89800",
+            "89820",
+            "90000",
+            "89801"
+          ],
+          "answer": 0,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 89819 keeps its first 3 significant digits and the rest become place-holding zeros, giving 89800. Keeping one more figure (89820) is not rounding at all, and keeping one fewer (90000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:foundation:5",
+          "tier": "foundation",
+          "target": 0.45,
+          "prompt": "Round 50785 to 3 significant figures.",
+          "choices": [
+            "50800",
+            "50801",
+            "51000",
+            "50790"
+          ],
+          "answer": 0,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 50785 keeps its first 3 significant digits and the rest become place-holding zeros, giving 50800. Keeping one more figure (50790) is not rounding at all, and keeping one fewer (51000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Round 18022 to 3 significant figures.",
+          "choices": [
+            "17999",
+            "18000",
+            "18020",
+            "18001"
+          ],
+          "answer": 1,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 18022 keeps its first 3 significant digits and the rest become place-holding zeros, giving 18000. Keeping one more figure (18020) is not rounding at all, and keeping one fewer (18000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Round 90209 to 2 significant figures.",
+          "choices": [
+            "89999",
+            "90000",
+            "90200",
+            "90001"
+          ],
+          "answer": 1,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 90209 keeps its first 2 significant digits and the rest become place-holding zeros, giving 90000. Keeping one more figure (90200) is not rounding at all, and keeping one fewer (90000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Round 31989 to 2 significant figures.",
+          "choices": [
+            "32000",
+            "31999",
+            "30000",
+            "32001"
+          ],
+          "answer": 0,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 31989 keeps its first 2 significant digits and the rest become place-holding zeros, giving 32000. Keeping one more figure (32000) is not rounding at all, and keeping one fewer (30000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Round 74887 to 3 significant figures.",
+          "choices": [
+            "74890",
+            "74900",
+            "75000",
+            "74901"
+          ],
+          "answer": 1,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 74887 keeps its first 3 significant digits and the rest become place-holding zeros, giving 74900. Keeping one more figure (74890) is not rounding at all, and keeping one fewer (75000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Round 89395 to 3 significant figures.",
+          "choices": [
+            "89000",
+            "89400",
+            "89399",
+            "89401"
+          ],
+          "answer": 1,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 89395 keeps its first 3 significant digits and the rest become place-holding zeros, giving 89400. Keeping one more figure (89400) is not rounding at all, and keeping one fewer (89000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:rounding:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "Round 53342 to 2 significant figures.",
+          "choices": [
+            "50000",
+            "53300",
+            "53001",
+            "53000"
+          ],
+          "answer": 3,
+          "explanation": "Significant figures count from the first non-zero digit, not from the decimal point or the left-hand zeros. 53342 keeps its first 2 significant digits and the rest become place-holding zeros, giving 53000. Keeping one more figure (53300) is not rounding at all, and keeping one fewer (50000) throws away a digit the question asked for.",
+          "difficulty": 0.5,
           "numeric": true
         }
       ]

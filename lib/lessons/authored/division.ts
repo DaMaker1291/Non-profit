@@ -73,31 +73,32 @@ export const MATHS_DIVISION: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A coach has 156 players and four minibuses of the same size. Two questions sound different and are answered by the same calculation: how many players fit in each bus, and how many buses of four players each could be filled. The answer, 39, is the same; what it describes is not.",
+      "A coach has 156 players and four minibuses of the same size. Two questions sound different. Both use the same sum. How many players fit in each bus? How many buses of four players each can be filled? The answer is 39 either way. What the answer describes is not the same.",
     why:
-      "Division undoes multiplication, so every division can be checked by multiplying. The written method works left to right because place value does: the hundreds are shared first, and what is left over is carried into the tens as tens. A remainder is not a decimal and not a mistake; it is the amount that could not be shared into a whole group. The lesson assumes multiplication facts and simple subtraction for that check. The third and fourth opening questions probe them and name a route back if either is missing.",
+      "Division undoes multiplication. Multiply the answer by the divisor and you get back the start. The written method works from the left, because place value does. The hundreds are shared first. What is left becomes tens. A remainder is not a mistake and not a decimal. It is the amount that will not make one more whole group. This lesson assumes multiplication facts and simple subtraction for the check. The last two opening questions test them.",
   },
 
   explanation: [
     {
       heading: "Two readings, one calculation",
       paragraphs: [
-        "Sharing splits an amount into a known number of equal parts and asks how big each part is: 156 players into four buses gives 39 per bus. Grouping takes a known group size and asks how many groups fit: 156 players in groups of four fills 39 buses. Both are division, and the number sentence is identical, but the question being answered is different and the remainder means something different in each.",
-        "That difference matters as soon as the answer is not exact. Thirteen sweets shared between four children gives three each with one left over, and the leftover is a sweet that cannot be split without cutting it. Thirteen sweets put into bags of four fills three bags with one sweet left over. The arithmetic is the same; whether the remainder is a usable amount or an unopened bag depends on which reading the question asked for.",
+        "Sharing splits an amount into a known number of equal parts. It asks how big each part is. 156 players in four buses gives 39 per bus. Grouping takes a known group size. It asks how many groups fit. 156 players in groups of four fills 39 buses. Both are division. The number sentence is the same. The question is different, and so is the meaning of a remainder.",
+        "The difference matters when the answer is not exact. Thirteen sweets shared between four children gives three each. One sweet is left. That sweet cannot be split without cutting it. Thirteen sweets in bags of four fills three bags. One sweet is left. The arithmetic is the same. Whether the remainder is a usable amount or an unfilled bag depends on the reading.",
       ],
     },
     {
       heading: "The written method shares by column and carries what is left",
       paragraphs: [
-        "One hundred and fifty-six divided by four starts with the hundreds: one hundred cannot be shared into four whole hundreds, so it is exchanged for ten tens, giving fifteen tens. Fifteen tens shared into four gives three tens each with three tens left, and those three tens become thirty ones, which join the six to make thirty-six ones. Thirty-six shared into four is nine, so each share is thirty-nine.",
-        "Each step keeps the amount unchanged while changing its form, exactly as the exchanges in addition and subtraction did. The remainder carried from one column is not discarded: it is converted into ten of the next column down, because that is what the place value says it is worth. Dropping it is the single most common error in the method.",
+        "156 divided by 4 starts at the hundreds. One hundred will not make four whole hundreds. So it becomes ten tens, and that gives fifteen tens. Fifteen tens shared into four gives three tens each. Three tens are left. They become thirty ones, which join the six. Thirty-six ones shared into four is nine. Each share is thirty-nine.",
+        "Each step keeps the amount the same and changes its form. The exchanges in addition and subtraction did the same. The remainder from one column is not thrown away. It becomes ten of the next column down, as place value says. Dropping it is the most common error in this method.",
       ],
     },
     {
       heading: "Division does not always make smaller",
       paragraphs: [
-        "Dividing by a number greater than one gives a smaller quotient, because the amount is being cut into more than one part. Dividing by a number below one does the opposite: asking how many halves fit in forty-seven gives ninety-four, because every whole contains two halves. The quotient is larger than the number being divided, and that is not an error.",
-        "Because division and multiplication are inverses, every division has a check: multiply the answer by the divisor and add any remainder. If the result is not the number you started with, the working is wrong. That check works on decimals too, which is why it is worth using even when the arithmetic looks straightforward.",
+        "Dividing by a number above one gives a smaller answer. The amount is cut into more than one part. Dividing by a number below one does the opposite. How many halves fit in forty-seven? Ninety-four, because every whole holds two halves. The answer is larger than the start, and it is not an error.",
+        "Division and multiplication are inverses. So every division has a check. Multiply the answer by the divisor, then add any remainder. If the result is not the start, the working is wrong. The check works on decimals too, so use it even when the sums look easy.",
+        "Money shows the same carry into decimals. Three pounds shared between four people is not three pounds each. The pounds become hundredths, and the answer is seventy-five pence each. The written method does not stop at the decimal point.",
       ],
     },
   ],
@@ -106,27 +107,27 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Sharing by column, with the remainder carried from the hundreds into the tens.",
+      body: "Sharing by column. The remainder moves from the hundreds into the tens.",
       notation: "156 ÷ 4 = 39",
       caption:
-        "One hundred becomes ten tens, giving fifteen tens; three tens are left after the tens are shared and become thirty ones, which join the six.",
+        "One hundred becomes ten tens, which gives fifteen tens. Sharing fifteen tens leaves three tens. They become thirty ones and join the six, giving thirty-six ones to share into four.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A rectangle of 156 unit squares cut into four equal columns. Each column holds thirty-nine squares.",
+        "A rectangle of 156 squares, cut into four equal columns. Each column holds thirty-nine squares.",
       notation: "4 × 39 = 156",
       caption:
-        "The picture is the inverse relationship: four columns of thirty-nine is the 156 the division started from.",
+        "The picture shows the inverse link. Four columns of thirty-nine make the 156 the division started from. Division and multiplication describe the same rectangle from two directions.",
     },
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Four equal jumps of thirty-nine from zero to one hundred and fifty-six.",
+      body: "Four equal jumps of thirty-nine, from zero to one hundred and fifty-six.",
       notation: "0 → 39 → 78 → 117 → 156",
       caption:
-        "Each jump is one group of thirty-nine, and four equal jumps reach 156. The number of jumps is the quotient; the size of each jump is the divisor's partner in the check 4 × 39 = 156.",
+        "Each jump is one group of thirty-nine. Four equal jumps reach 156. The number of jumps is the quotient. The size of each jump pairs with the divisor, as in the check 4 × 39 = 156.",
     },
   ],
 
@@ -136,24 +137,24 @@ export const MATHS_DIVISION: AuthoredLesson = {
       prompt: "Work out 156 divided by 4.",
       steps: [
         {
-          move: "Start at the hundreds: 1 hundred cannot be shared into 4 whole hundreds, so exchange it for 10 tens.",
+          move: "Start at the hundreds. One hundred will not make four whole hundreds. Change it into ten tens.",
           why:
-            "Sharing happens one column at a time, from the left, and a column that cannot be shared has to be exchanged rather than skipped. Skipping it would silently lose a hundred.",
+            "Sharing goes one column at a time, from the left. A column that will not share is exchanged, not skipped. Skipping it would quietly lose one hundred.",
         },
         {
-          move: "Share 15 tens into 4: 3 tens each, with 3 tens left over.",
+          move: "Share fifteen tens into four. Each share gets three tens. Three tens are left.",
           why:
-            "Three tens times four is twelve tens, and three remain. That remainder is tens, so it must be converted before the ones column is shared.",
+            "Three tens times four is twelve tens. Three are left over. That remainder is tens, so convert it before the ones column.",
         },
         {
-          move: "Turn the 3 remaining tens into 30 ones, add the 6 ones, and share 36 into 4 to get 9.",
+          move: "Change the three tens into thirty ones. Add the six ones. Share thirty-six into four, which gives nine.",
           why:
-            "Thirty-six ones shared into four equal parts is nine in each part. Converting the remainder is what makes the final digit correct rather than three short.",
+            "Thirty-six ones in four equal parts gives nine in each part. Converting the remainder keeps the last digit right, not three short.",
         },
         {
-          move: "Read the answer as 39, then check by multiplying 39 by 4 to get 156.",
+          move: "The answer is 39. Check it by multiplying 39 by 4, which gives 156.",
           why:
-            "The check returns the starting number, which is what the inverse relationship guarantees when the working is right.",
+            "The check returns the start. That is what the inverse link promises when the working is right.",
         },
       ],
       answer: "39",
@@ -163,19 +164,19 @@ export const MATHS_DIVISION: AuthoredLesson = {
       prompt: "Work out 47 divided by 0.5, and explain why the answer is larger than 47.",
       steps: [
         {
-          move: "Read the division as a grouping question: how many halves fit inside 47?",
+          move: "Read the division as grouping. How many halves fit inside 47?",
           why:
-            "The grouping reading makes the size of the answer visible before any arithmetic. Dividing by a half is not cutting 47 in half.",
+            "The grouping reading shows the size of the answer before any sum. Dividing by a half is not cutting 47 in half.",
         },
         {
-          move: "Each whole contains two halves, so 47 wholes contain 47 lots of two halves.",
+          move: "Each whole holds two halves. So 47 wholes hold 47 lots of two halves.",
           why:
-            "The relationship between a whole and its halves is exact and needs no borrowing. Multiplying by two is the same operation written differently.",
+            "The link between a whole and its halves is exact. No borrowing is needed. Multiplying by two is the same sum written another way.",
         },
         {
-          move: "Conclude that the answer is 94, and check it by multiplying 94 by 0.5 to get 47.",
+          move: "The answer is 94. Check it by multiplying 94 by 0.5, which gives 47.",
           why:
-            "The check returns the starting number, and it also confirms the direction: a quotient larger than the dividend is correct when the divisor is below one.",
+            "The check returns the start. It also confirms the direction: a divisor below one gives a larger answer.",
         },
       ],
       answer: "94",
@@ -185,11 +186,11 @@ export const MATHS_DIVISION: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "Division always makes a number smaller, so a quotient larger than the number you started with must be wrong.",
+      belief: "Division always makes a number smaller. So an answer larger than the start must be wrong.",
       whyItFails:
-        "Division asks how many of the divisor fit into the amount. When the divisor is below one, more than one of them fits into every whole, so the quotient exceeds the amount. Dividing 47 by 0.5 gives 94 because each whole holds two halves, and rejecting that answer throws away a correct result.",
+        "Division asks how many of the divisor fit in the amount. When the divisor is below one, more than one fits in every whole. So the answer is larger than the amount. 47 divided by 0.5 is 94, because each whole holds two halves. Rejecting that answer throws away a correct result.",
       correction:
-        "Compare the divisor with one before predicting the size. Above one, the quotient is smaller; below one, it is larger; equal to one, it is unchanged. The prediction then checks the arithmetic rather than fighting it.",
+        "Compare the divisor with one before you predict. Above one, the answer is smaller. Below one, it is larger. Equal to one, it does not change. The prediction then checks the sum instead of fighting it.",
       contrast: {
         wrong: "47 ÷ 0.5 must be less than 47, so the answer is 23.5",
         right: "47 ÷ 0.5 = 94, because every whole contains two halves",
@@ -197,11 +198,11 @@ export const MATHS_DIVISION: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "A remainder can be dropped, or written as a decimal by putting it after a point, so 13 divided by 4 is 3.1.",
+      belief: "A remainder can be dropped. Or it can go after a point, so 13 divided by 4 is 3.1.",
       whyItFails:
-        "The remainder is a count of ones, not a count of tenths. One left over from sharing thirteen into four parts is one quarter of the next whole, so the exact quotient is 3.25, not 3.1. Dropping it instead loses a quarter of the amount entirely.",
+        "The remainder counts ones, not tenths. One left over from thirteen shared into four parts is a quarter. It is one quarter of the next whole. So the exact answer is 3.25, not 3.1. Dropping it loses a quarter of the amount.",
       correction:
-        "Convert the remainder into the next column down before continuing: one remainder becomes ten tenths, which shared into four gives two tenths and a remainder of two, and the process continues to 3.25.",
+        "Change the remainder into the next column down. One whole becomes ten tenths. Shared into four, that gives two tenths and two tenths left. Carry on, and the answer is 3.25.",
       contrast: {
         wrong: "13 ÷ 4 = 3.1, writing the remainder of 1 as a tenth",
         right: "13 ÷ 4 = 3 remainder 1 = 3.25, because the remainder is a whole one",
@@ -213,31 +214,31 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       id: "p1",
       prompt: "Work out 96 divided by 8.",
-      hint: "Start at the tens: can 9 tens be shared into 8 equal parts?",
+      hint: "Start at the tens. Can 9 tens be shared into 8 equal parts?",
       answer: "12, because 8 tens give 1 ten each with 1 ten left, which becomes 16 ones",
       feedback: {
-        correct: "The remainder from the tens column was converted rather than dropped.",
-        incorrect: "Nine tens shared into eight gives one ten each and one ten left, which is sixteen ones.",
+        correct: "The remainder from the tens column was changed, not dropped.",
+        incorrect: "Nine tens shared into eight gives one ten each. One ten is left, which is sixteen ones.",
       },
     },
     {
       id: "p2",
       prompt: "Thirteen sweets are shared between four children. How many each, and what happens to the leftover?",
-      hint: "Decide whether the question is sharing or grouping before you deal with the remainder.",
+      hint: "Decide whether the question is sharing or grouping. Then deal with the remainder.",
       answer: "Three each with one left over; the leftover cannot be shared without cutting it",
       feedback: {
-        correct: "The remainder was interpreted, not just computed.",
-        incorrect: "Four threes make twelve, so one sweet remains and the question is what it means here.",
+        correct: "The remainder was read, not just worked out.",
+        incorrect: "Four threes make twelve. One sweet is left, and the question is what it means here.",
       },
     },
     {
       id: "p3",
       prompt: "Without calculating, is 250 divided by 5 larger or smaller than 250?",
-      hint: "Compare the divisor with one before predicting.",
+      hint: "Compare the divisor with one before you predict.",
       answer: "Smaller, because the divisor is greater than one and the amount is cut into five parts",
       feedback: {
-        correct: "The prediction gives you a size to check the answer against.",
-        incorrect: "Dividing by five cuts 250 into five parts, so the quotient must be smaller.",
+        correct: "The prediction gives a size to check the answer against.",
+        incorrect: "Dividing by five cuts 250 into five parts. The answer must be smaller.",
       },
     },
   ],

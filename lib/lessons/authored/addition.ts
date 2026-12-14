@@ -66,31 +66,32 @@ export const MATHS_ADDITION: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A stadium turnstile counts 47 people through one gate and 25 through another. Nobody adds the digits 4, 7, 2 and 5 and gets 18: the two queues are counted as amounts, forty-seven and twenty-five, and the total is seventy-two.",
+      "A stadium turnstile counts 47 people through one gate and 25 through another. Nobody adds the digits 4, 7, 2 and 5 and gets 18. The queues are counted as amounts: forty-seven and twenty-five. The total is seventy-two.",
     why:
-      "Adding is combining two amounts of the same kind. The written method is not a set of rules to memorise but a way of keeping the kinds apart: ones are added to ones and tens to tens, and when a column holds ten or more, ten of them are exchanged for one of the next column. That exchange is the only new idea in the whole method. The lesson assumes two things from earlier work: you can count a group without losing your place, and you know the single-digit addition facts such as 7 plus 5. The third opening check probes those facts. If they are not secure, use counters or a ten-frame to build the fact before returning; the column method will still be here, and it is easier once the facts are automatic.",
+      "Adding combines two amounts of the same kind. The written method keeps the kinds apart. Ones are added to ones, and tens to tens. When a column holds ten or more, ten of them are exchanged for one of the next column. That exchange is the only new idea here. Two things come from earlier work. You can count a group without losing your place. You know the single-digit facts, such as 7 plus 5. The third opening check probes those facts. If they are not secure, use counters or a ten-frame first. Build the fact, then return to the column method. The column sum is easier once the facts are automatic.",
   },
 
   explanation: [
     {
       heading: "You can only add things of the same kind",
       paragraphs: [
-        "Adding forty-seven and twenty-five means putting two collections together: forty-seven objects and twenty-five more. The answer is a single collection, and to count it reliably the objects need to be gathered by kind, ones with ones and tens with tens. That is what the columns of a written sum do. They are not decoration; they are the instruction to add like with like.",
-        "This is why the numbers are written one above the other with the ones vertically aligned. If the 7 and the 5 were not in the same column, the additions would mix tens with ones, and the total would describe a quantity nobody has. Aligning by column is the whole reason the method gives a correct answer.",
+        "Adding forty-seven and twenty-five means putting two collections together. There are forty-seven objects, and twenty-five more. The answer is one collection. To count it reliably, gather the objects by kind. Ones go with ones, and tens with tens. That is what the columns of a written sum do. They are not decoration. They are the instruction to add like with like.",
+        "This is why the numbers are written one above the other. The ones line up vertically. If the 7 and the 5 sat in different columns, the work would mix tens with ones. The total would describe a quantity nobody has. Aligning by column is why the method gives a correct answer.",
       ],
     },
     {
       heading: "Carrying is an exchange, not a trick",
       paragraphs: [
-        "In 47 plus 25, the ones column holds 7 and 5, which is 12 ones. Twelve ones is one ten and two ones, so the ten is exchanged for a single ten in the next column and two ones stay where they are. The small 1 written above the tens column is a record of that exchange, not a lucky charm: it says one ten has moved in from the column on the right.",
-        "Because it is an exchange, the amount never changes, only its form. Twelve ones and one ten plus two ones are the same quantity, written differently. A learner who can say that sentence can carry in any column and can also explain why the method stops being needed when the column total is below ten: there is nothing to exchange.",
+        "In 47 plus 25, the ones column holds 7 and 5. That is 12 ones. Twelve ones is one ten and two ones. The ten is exchanged for a single ten in the next column. Two ones stay where they are. The small 1 above the tens column records that exchange. It is not a lucky charm. It says one ten has moved in from the right.",
+        "Because it is an exchange, the amount never changes. Only its form changes. Twelve ones and one ten plus two ones are the same quantity. A learner who can say that can carry in any column. They can also explain why a column below ten needs no carry. There is nothing to exchange.",
       ],
     },
     {
       heading: "Order does not change the total, and that is useful",
       paragraphs: [
-        "Putting the two collections together in the other order gives the same collection, so addition is commutative: forty-seven plus twenty-five and twenty-five plus forty-seven are both seventy-two. Grouping three numbers differently also leaves the total unchanged, which is why a long list can be added in whatever order is easiest without altering the answer.",
-        "That freedom is a calculation tool, not just a fact. Two hundred and three plus one hundred and ninety-eight is awkward column work, but it is two hundred plus two hundred and one, which is four hundred and one. Noticing a number that is close to a round one, and adjusting, is often faster and always easier to check than the written method.",
+        "Putting the collections together in the other order gives the same collection. So addition is commutative. Forty-seven plus twenty-five and twenty-five plus forty-seven are both seventy-two. Grouping three numbers differently also leaves the total unchanged. A long list can be added in whatever order is easiest.",
+        "That freedom is a calculation tool, not just a fact. Two hundred and three plus one hundred and ninety-eight is awkward in columns. But it is two hundred plus two hundred and one. That is four hundred and one. Notice a number close to a round one, then adjust. That is often faster, and always easier to check, than the written method.",
+        "Estimation uses the same freedom backwards. Round both numbers, add the rounded versions, then judge the written answer. A column total far from the estimate holds a slip. Do the columns again before you trust it.",
       ],
     },
   ],
@@ -102,16 +103,16 @@ export const MATHS_ADDITION: AuthoredLesson = {
       body: "The written sum, with the exchange recorded above the tens column.",
       notation: "47 + 25 = 72",
       caption:
-        "Seven ones and five ones make twelve ones: two stay in the ones column and one ten is carried into the tens column.",
+        "Seven ones and five ones make twelve ones. Two ones stay in the ones column. One ten is carried into the tens column. The columns keep the kinds apart, so tens never mix with ones.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Base-ten blocks for both numbers: four tens and seven ones beside two tens and five ones. The seven loose ones and five loose ones make a new rod, with two cubes left over.",
+        "Base-ten blocks for both numbers. Four tens and seven ones sit beside two tens and five ones. The seven loose ones and five loose ones make a new rod. Two cubes are left over.",
       notation: "4 tens + 7 ones  +  2 tens + 5 ones  =  7 tens + 2 ones",
       caption:
-        "The picture is the exchange: ten unit cubes become one rod, which is why the carried one belongs in the tens column.",
+        "Ten unit cubes become one rod, so the picture is an exchange. The carried one belongs in the tens column. It is a ten, not a single one, so it joins the other tens.",
     },
     {
       id: "r3",
@@ -119,7 +120,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
       body: "Adding twenty-five in two jumps, tens first and then ones.",
       notation: "47 → 67 → 72",
       caption:
-        "Forty-seven plus twenty is sixty-seven, and plus five more is seventy-two. Jumps on the line show addition as movement, which is the mental method written down.",
+        "Forty-seven plus twenty is sixty-seven. Then plus five more is seventy-two. Jumps on the line show addition as movement and as a mental method written down.",
     },
   ],
 
@@ -131,22 +132,22 @@ export const MATHS_ADDITION: AuthoredLesson = {
         {
           move: "Write the numbers one above the other, with the ones under the ones.",
           why:
-            "The method only adds like with like if the columns line up. Aligning by column is what turns two numbers into two collections of the same kinds.",
+            "The method only adds like with like if the columns line up. Aligning by column turns two numbers into two collections of the same kinds.",
         },
         {
           move: "Add the ones: 8 and 7 make 15, so write 5 and carry one ten.",
           why:
-            "Fifteen ones is one ten and five ones. Only five can stay in the ones column, and the ten has to be exchanged into the column where tens are counted.",
+            "Fifteen ones is one ten and five ones. Only five can stay in the ones column. The ten is exchanged into the column where tens are counted.",
         },
         {
           move: "Add the tens, including the carried ten: 6 and 2 and 1 make 9.",
           why:
-            "The carried ten is a ten, so it belongs with the other tens. Leaving it out is the most common slip and loses ten from the answer.",
+            "The carried ten is a ten, so it belongs with the other tens. Leaving it out is the most common slip. It loses ten from the answer.",
         },
         {
           move: "Read the total as 95, and check it against a rough estimate.",
           why:
-            "Seventy plus thirty is about a hundred, so ninety-five is the right size. An estimate cannot prove the answer, but it can reject one that is wildly wrong.",
+            "Seventy plus thirty is about a hundred, so ninety-five is the right size. An estimate cannot prove the answer. It can reject one that is wildly wrong.",
         },
       ],
       answer: "95",
@@ -158,17 +159,17 @@ export const MATHS_ADDITION: AuthoredLesson = {
         {
           move: "Notice that both numbers sit close to a round number.",
           why:
-            "A number two away from two hundred can be adjusted in the head far more easily than it can be added column by column. Choosing the method is part of doing the sum.",
+            "A number two away from two hundred is easy to adjust in the head. Column work would be slower. Choosing the method is part of doing the sum.",
         },
         {
           move: "Write 198 as 200 minus 2, and 203 as 200 plus 3.",
           why:
-            "Both forms describe the same amounts. Writing them this way puts the round parts together and leaves only a small adjustment.",
+            "Both forms describe the same amounts. This way puts the round parts together. Only a small adjustment is left.",
         },
         {
           move: "Add 200 and 200 to get 400, then take 2 and add 3, giving 401.",
           why:
-            "The adjustments are opposites, so they partly cancel. Doing them after the round parts keeps the arithmetic small enough to trust without writing anything down.",
+            "The adjustments are opposites, so they partly cancel. Do them after the round parts. The arithmetic stays small enough to trust.",
         },
       ],
       answer: "401",
@@ -178,11 +179,12 @@ export const MATHS_ADDITION: AuthoredLesson = {
   misconceptions: [
     {
       id: "m1",
-      belief: "Add each column and write the whole two-digit total in that column, so 47 plus 25 becomes 612.",
+      belief:
+        "Add each column and write the whole two-digit total in that column. So 47 plus 25 becomes 612.",
       whyItFails:
-        "Writing 12 in the ones column puts a ten where ones are counted, so the answer claims twelve ones and no tens. The total 612 is not merely untidy: it is a different quantity, because each column can hold only one digit and the rest has to be exchanged.",
+        "Writing 12 in the ones column puts a ten where ones are counted. The answer then claims twelve ones and no tens. The total 612 is a different quantity, not just untidy. Each column holds one digit. The rest has to be exchanged.",
       correction:
-        "When a column reaches ten or more, keep one digit there and exchange each ten for one in the next column left. Twelve ones becomes two ones and one ten, and the ten is added with the tens.",
+        "When a column reaches ten or more, keep one digit there. Exchange each ten for one in the next column left. Twelve ones becomes two ones and one ten. The ten is added with the tens.",
       contrast: {
         wrong: "47 + 25 = 612, with 12 written in the ones column",
         right: "47 + 25 = 72, with 12 ones exchanged for one ten and two ones",
@@ -190,11 +192,12 @@ export const MATHS_ADDITION: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "The carried ten is separate from the other tens and can be written beside the answer instead of added.",
+      belief:
+        "The carried ten is separate from the other tens. It can be written beside the answer instead of added.",
       whyItFails:
-        "The carry is a ten that has joined the tens column, so it is part of that column's total. Recording it separately loses it from the sum: 68 plus 27 would be recorded as 85 rather than 95, and the missing ten is exactly the exchanged group.",
+        "The carry is a ten that has joined the tens column. So it is part of that column's total. Recording it separately loses it from the sum. 68 plus 27 would read as 85 rather than 95. The missing ten is exactly the exchanged group.",
       correction:
-        "Add the carried ten in the same step as the other tens. Writing it small above the column is a reminder of what is coming, not a place to leave it.",
+        "Add the carried ten in the same step as the other tens. The small figure above the column is a reminder. It is not a place to leave the ten.",
       contrast: {
         wrong: "68 + 27 = 85, with the carried one noted but not added",
         right: "68 + 27 = 95, with 6 and 2 and the carried 1 making 9 tens",
@@ -209,8 +212,8 @@ export const MATHS_ADDITION: AuthoredLesson = {
       hint: "Start with the ones column, then decide whether anything needs exchanging.",
       answer: "84, because 6 and 8 make 14, giving 4 ones and one carried ten",
       feedback: {
-        correct: "The exchange was made before the tens were added, which is the order that works.",
-        incorrect: "Check the ones: 6 plus 8 is 14, so 4 stays and one ten carries into the tens column.",
+        correct: "The exchange was made before the tens were added. That is the order that works.",
+        incorrect: "Check the ones: 6 plus 8 is 14. So 4 stays and one ten carries into the tens column.",
       },
     },
     {
@@ -219,8 +222,8 @@ export const MATHS_ADDITION: AuthoredLesson = {
       hint: "Round both numbers to the nearest hundred before deciding.",
       answer: "About 600, so 6,020 is ten times too large",
       feedback: {
-        correct: "An estimate is enough to reject an answer that is the wrong size.",
-        incorrect: "Four hundred plus two hundred is six hundred, not six thousand.",
+        correct: "An estimate is enough to reject an answer of the wrong size.",
+        incorrect: "Four hundred plus two hundred is six hundred. It is not six thousand.",
       },
     },
     {
@@ -229,8 +232,8 @@ export const MATHS_ADDITION: AuthoredLesson = {
       hint: "One number is one below two hundred and the other is one above.",
       answer: "400, because the two adjustments cancel",
       feedback: {
-        correct: "The adjustments cancelled, which is why the round total stayed exact.",
-        incorrect: "Try 200 plus 200, then take one and add one: the total is unchanged.",
+        correct: "The adjustments cancelled, so the round total stayed exact.",
+        incorrect: "Try 200 plus 200, then take one and add one. The total is unchanged.",
       },
     },
   ],

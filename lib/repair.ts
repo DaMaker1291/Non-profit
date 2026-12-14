@@ -504,6 +504,30 @@ export const REPAIRS: Readonly<Record<string, RepairPlan>> = {
     review: "unreviewed",
   },
 
+  "round-half@rounding": {
+    misconceptionId: "round-half",
+    conceptId: "rounding",
+    reveals:
+      "A number ending in 5 was sent down, because both ends looked five away. The convention sends a half up. The choice is a rule, not a measurement, and 25 to the nearest ten is 30.",
+    contrasts: [
+      {
+        works: "25 rounded to the nearest ten is 30, because the rule sends a half up.",
+        worksNote:
+          "Correct. 20 and 30 are both five away, so the convention decides, and it picks the larger ten.",
+        fails: "25 rounded to the nearest ten is 20, because both ends are five away.",
+        failsNote:
+          "Both ends are five away, and the tie is already decided. Sending it down breaks the same rule every learner is marked against.",
+        difference:
+          "Which way the tie goes. A half rounds up, so 25 joins 30 and 35 joins 40.",
+        move:
+          "Find the digit after the place you keep. A 5 or more rounds up, so add one to the place you keep. A 4 or less stays the same.",
+      },
+    ],
+    check:
+      "Round 15, 25 and 35 to the nearest ten. Write the rule you used for the 5.",
+    review: "unreviewed",
+  },
+
   "inv-prop@proportion": {
     misconceptionId: "inv-prop",
     conceptId: "proportion",

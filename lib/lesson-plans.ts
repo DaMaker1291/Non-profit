@@ -3093,6 +3093,158 @@ const MATHS_GAPS_PLANS: Readonly<Record<string, LessonPlan>> = {
         "A fixed point with a radius r, and point P on the circle. Every point at distance r from the fixed point lies on this circle. The circle is the locus, not one position on it.",
     },
   },
+
+  division: {
+    conceptId: "division",
+    objective: "Divide a whole number by another, carry a remainder, and check the answer by multiplying.",
+    intuition:
+      "Twelve sweets are shared between three children. Each child gets four, and nothing is left over. Division shares a whole into equal groups, and it answers how much one group holds.",
+    idea: [
+      "Division splits a whole into equal groups. 12 ÷ 3 = 4 means three groups of four. It also answers how many groups of 3 fit into 12.",
+      "Multiplication undoes division. If 12 ÷ 3 = 4, then 4 × 3 = 12. Use that product as the check on every division answer you write down. It is quick, and it catches a slip in the share.",
+      "Division by 1 leaves the number alone. Division by the number itself gives 1, because 7 ÷ 7 = 1. Division by 0 has no answer at all.",
+      "A remainder appears when the groups do not fill the whole. 13 ÷ 3 = 4 remainder 1, because 4 × 3 = 12 and one is left over. The remainder is part of the answer, and it is never dropped.",
+      "Short division works from left to right. Divide each digit and carry the remainder to the next place. For 84 ÷ 4, 8 ÷ 4 = 2 and 4 ÷ 4 = 1, so 21.",
+      "A quotient can be a decimal. 7 ÷ 2 = 3.5, because two 3s make 6 and one half is left. For 13 ÷ 4 the answer is 3.25, because the remainder of 1 is a quarter of the next whole.",
+    ],
+    traps: [
+      {
+        move: "13 ÷ 3 = 4, because 4 × 3 = 12 is close.",
+        why: "13 − 12 leaves 1, so the answer is 4 remainder 1, or 4⅓. Dropping the remainder changes the value of the answer.",
+      },
+      {
+        move: "Division always makes the answer smaller than the number you started with.",
+        why: "Dividing by a number between 0 and 1 makes it larger. 6 ÷ ½ = 12, because twelve halves fit in six. The claim holds only for a divisor above 1.",
+      },
+      {
+        move: "You can divide by 0, and the answer is 0.",
+        why: "No number times 0 gives a non-zero amount. 5 ÷ 0 has no answer, so the operation is undefined rather than zero.",
+      },
+    ],
+    usedFor:
+      "Division splits a bill, a dose or a length into equal parts. Rates and averages need it. Long division carries on into decimals for money and measurement.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: { kind: "pie", sectorDegrees: 120, slices: 3, label: "12 ÷ 3 = 4", showDegrees: false },
+      caption:
+        "The whole circle is 12, cut into three equal slices. One slice is 4, so 12 ÷ 3 = 4. Division asks how much sits in one group when a whole is split equally.",
+    },
+  },
+
+  addition: {
+    conceptId: "addition",
+    objective: "Add whole numbers and decimals with a column method, and carry correctly.",
+    intuition:
+      "Two bags hold 27 and 45 marbles. Tip them together and count. The written method does the same job, and a carried ten keeps the total right.",
+    idea: [
+      "Addition joins two amounts. 27 + 45 = 72. The order does not matter, because 45 + 27 gives the same total, so the columns may sit either way.",
+      "Write the numbers in columns by place value. Ones under ones and tens under tens. A column method keeps each place separate.",
+      "Add the ones first. 7 + 5 = 12, which is one ten and 2 ones. Write 2 and carry the ten to the tens column. The carry is small, and it sits above the next column.",
+      "Add the tens next, with the carried ten. 2 + 4 + 1 = 7. The answer is 72. The carried ten joins the other tens, so it is never dropped from the sum.",
+      "Line up the decimal points for decimals. 3.4 + 1.25 needs 3.40 so both numbers hold two places. Then the columns match. A missing place is filled with a zero, and the value stays the same.",
+      "Check by adding in the other order or by estimating. 27 + 45 is about 30 + 45 = 75, and 72 is close. A far answer means a column slip.",
+    ],
+    traps: [
+      {
+        move: "27 + 45 = 62, because 7 + 5 = 12 and you write 12 in the ones column.",
+        why: "Writing 12 in the ones column breaks the place values. 12 ones are one ten and 2 ones, so write 2 and carry 1.",
+      },
+      {
+        move: "The carried ten is added after the tens column is finished.",
+        why: "The carry belongs to the tens column and must be added with them. 2 + 4 + 1 = 7; skipping the carry gives 62, which is 10 too small.",
+      },
+      {
+        move: "3.4 + 1.25 = 1.59, because 34 + 125 = 159.",
+        why: "The places were mismatched. 3.4 must be written as 3.40 so tenths sit under tenths. Then 3.40 + 1.25 = 4.65, a total above 3.4.",
+      },
+    ],
+    usedFor:
+      "Addition totals bills, distances and times. Spreadsheets add whole columns of figures. The carrying habit returns in decimals, money and algebra.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: { kind: "number-line", min: 0, max: 15, from: 7, to: 12 },
+      caption:
+        "Start at 7 and add 5. The arrow moves five places to the right and lands on 12. Addition is a move along the line, and the sign of the number sets the direction.",
+    },
+  },
+
+  subtraction: {
+    conceptId: "subtraction",
+    objective: "Subtract whole numbers with borrowing, and check the answer by adding it back.",
+    intuition:
+      "You have 52 stickers and give away 27. Count what is left. The written method borrows a ten when a column runs short, and gives it back in the next place.",
+    idea: [
+      "Subtraction takes one amount from another. 52 − 27 = 25. The answer is the difference between the two amounts, and it is the gap between them on a number line.",
+      "Order matters here. 52 − 27 is not 27 − 52. The larger number must sit on top in the written method, and the smaller number goes underneath it.",
+      "Start at the ones column. 2 − 7 cannot be done, so borrow one ten from the 5. The 2 becomes 12 and the 5 becomes 4. Nothing is lost, because one ten became ten ones.",
+      "Finish the columns. 12 − 7 = 5 and 4 − 2 = 2, so the answer is 25. Both digits are now larger than the amounts taken from them, and no digit was swapped.",
+      "Check by adding the answer to the number taken away. 25 + 27 = 52, so the subtraction is correct. The check uses addition, so the two operations keep each other honest.",
+      "Borrowing works the same with decimals. Line up the points and borrow a tenth where a column is short. 4.2 − 1.7 = 2.5. Here 4.2 is written as 4.20 before the borrowing starts.",
+    ],
+    traps: [
+      {
+        move: "In 52 − 27, take the smaller digit from the larger one in each column.",
+        why: "That reads 2 − 7 as 7 − 2 = 5, giving 35. A column cannot swap its order, so borrow instead and the answer is 25.",
+      },
+      {
+        move: "Borrow a ten and leave the next column as it was.",
+        why: "The borrowed ten comes from the next column, which drops by 1. Leaving the 5 as 5 would add ten to the answer.",
+      },
+      {
+        move: "52 − 27 = 35, because 7 − 2 = 5 and 5 − 2 = 3.",
+        why: "The ones column cannot take 7 from 2. Borrowing makes it 12 − 7 = 5, and the tens become 4 − 2 = 2, so the answer is 25.",
+      },
+    ],
+    usedFor:
+      "Subtraction finds change, differences and time gaps. Budgets and measurements use it. Borrowing returns with decimals and negative results.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: { kind: "number-line", min: 0, max: 15, from: 12, to: 7 },
+      caption:
+        "Start at 12 and subtract 5. The arrow moves five places to the left and lands on 7. Subtracting a positive number is a leftward move, and subtracting a negative number turns it around.",
+    },
+  },
+
+  rounding: {
+    conceptId: "rounding",
+    objective: "Round a number to the nearest ten, hundred or whole number, and say when a half rounds up.",
+    intuition:
+      "A bus holds about 50 people. You do not need the exact count to plan. Rounding keeps the size and drops the detail, and the nearest value is the one to keep.",
+    idea: [
+      "Rounding replaces a number with a nearby simpler one. 27 to the nearest ten is 30. The value stays close and the digits get simpler.",
+      "Look at the digit after the place you keep. For the nearest ten, look at the ones digit. 27 has 7 in the ones place.",
+      "A digit of 5 or more rounds up. A digit of 4 or less rounds down. So 27 rounds to 30, and 23 rounds to 20.",
+      "A half rounds up by convention. 25 to the nearest ten is 30, not 20. Both ends are five away, so the rule picks the larger one.",
+      "Rounding to a hundred follows the same rule. 462 to the nearest hundred is 500, because the tens digit is 6, so 438 rounds to 400.",
+      "Say what you rounded to. 500 could come from 462 or from 538. The place matters, so a rounded answer needs its place named.",
+    ],
+    traps: [
+      {
+        move: "25 rounds to 20 to the nearest ten, because 2 is even.",
+        why: "The convention rounds a half up, so 25 goes to 30. Both 20 and 30 are five away, and the rule picks the larger ten.",
+      },
+      {
+        move: "462 to the nearest hundred is 400, because the 4 in the hundreds stays.",
+        why: "The tens digit is 6, so the number rounds up. The hundreds digit becomes 5, the rest become zeros, and 462 rounds to 500.",
+      },
+      {
+        move: "A rounded number is exact.",
+        why: "Rounding loses detail on purpose. 27 and 32 both round to 30, so the original cannot be read back. Name the place you rounded to.",
+      },
+    ],
+    usedFor:
+      "Rounding estimates a bill before paying and a journey before starting. Science rounds a measurement to its precision. Checking an answer depends on it.",
+    review: "unreviewed",
+    provenance: "authored",
+    figure: {
+      spec: { kind: "number-line", min: 20, max: 30, from: 27, to: 30 },
+      caption:
+        "27 sits three places from 30 and seven places from 20, so it rounds to 30. The nearest ten is the closer end of the interval, not simply the next number along.",
+    },
+  },
 };
 
 const BASE_LESSON_PLANS: Record<string, LessonPlan> = {

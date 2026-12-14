@@ -1,6 +1,6 @@
 # Authored lesson coverage matrix
 
-Generated 2026-12-14T08:38:00.268Z.
+Generated 2026-12-14T08:56:05.026Z.
 
 All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.
 
@@ -124,7 +124,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | variables | computing | supplemental | 15/18 | SsK | S | page K |
 | web-stack | computing | supplemental | 15/18 | SsK | S | page K |
 | what-is-code | computing | supplemental | 15/18 | sKHO | HO | page K H O |
-| addition | maths | supplemental | 15/18 | SC | S | page |
+| addition | maths | authored | 15/18 | SC | S | page |
 | algebra-expand | maths | pilot | 16/18 | SC | S | page |
 | algebra-expressions | maths | pilot | 16/18 | SC | S | page |
 | algebraic-fractions | maths | supplemental | 15/18 | SC | S | page |
@@ -143,7 +143,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | coordinates | maths | pilot | 15/18 | SC | S | page |
 | data-charts | maths | authored | 15/18 | SCX | SX | page |
 | decimals | maths | pilot | 16/18 | SCX | SX | page |
-| division | maths | supplemental | 15/18 | SC | S | page |
+| division | maths | authored | 15/18 | SC | S | page |
 | factors-primes | maths | pilot | 15/18 | SCX | SX | page |
 | financial-maths | maths | supplemental | 16/18 | SC | S | page |
 | fraction-ops | maths | pilot | 16/18 | SCX | SX | page |
@@ -175,7 +175,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | quadratic-graphs | maths | supplemental | 16/18 | SsC | S | page |
 | quadratics | maths | pilot | 15/18 | SC | S | page |
 | ratio | maths | authored | 16/18 | SC | S | page S |
-| rounding | maths | supplemental | 16/18 | SC | S | page |
+| rounding | maths | authored | 16/18 | SC | S | page |
 | scatter-correlation | maths | authored | 16/18 | SCX | SX | page X |
 | sequences | maths | authored | 15/18 | SC | S | page S |
 | sets-venn | maths | supplemental | 16/18 | SC | S | page |
@@ -183,7 +183,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | simultaneous | maths | authored | 15/18 | SC | S | page |
 | standard-form | maths | authored | 15/18 | SC | S | page |
 | straight-lines | maths | pilot | 15/18 | SC | S | page |
-| subtraction | maths | supplemental | 15/18 | SC | S | page |
+| subtraction | maths | authored | 15/18 | SC | S | page |
 | surds | maths | pilot | 15/18 | SC | S | page |
 | transformations | maths | authored | 15/18 | SC | S | page |
 | tree-diagrams | maths | authored | 17/18 | SCT | ST | page T |
