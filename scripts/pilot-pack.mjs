@@ -135,6 +135,8 @@ const ANCHORS = [
   "polynomials",
   "binomial",
   "trig-rule",
+  "kinematics",
+  "proof",
   "surds",
   "completing-square",
   "fractions",

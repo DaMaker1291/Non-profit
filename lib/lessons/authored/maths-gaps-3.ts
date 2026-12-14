@@ -381,30 +381,32 @@ export const MATHS_KINEMATICS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A train accelerates uniformly from 10 m/s to 26 m/s in 4 seconds. How far did it travel? The average velocity is 18 m/s, so in 4 seconds it covers 72 m. The formula s = ut + ½at² gives the same answer. A velocity-time graph shows why: the area under the line is a trapezium, and its area is the distance.",
+      "A train speeds up from 10 m/s to 26 m/s in 4 seconds. How far does it go? The average speed is 18 m/s, so in 4 seconds it covers 72 m. The formula s = ut + ½at² agrees. A velocity-time graph shows why. The area under the line is a trapezium, and that area is the distance.",
     why:
-              "The constant-acceleration equations are often memorised as five letters with no link to a graph. The graph explains both the formulas and their limits: the gradient is acceleration, the area is displacement, and the equations only apply while acceleration is constant. This lesson selects the equation from the information, then checks the result against the graph and the physical direction. That check is not optional decoration; it is how a plausible arithmetic slip is caught before it becomes a reported distance.",
+      "The five equations are often memorised as letters with no link to a graph. The graph explains the formulas and their limits. The gradient is acceleration. The area is displacement. The equations hold only while the acceleration stays constant. This lesson picks the equation from the information given. It then checks the answer against the graph and the direction. That check catches an arithmetic slip before it becomes a reported distance.",
   },
   explanation: [
     {
-      heading: "The five quantities and the equations that link them",
+      heading: "Five quantities, four equations",
       paragraphs: [
-        "The quantities are displacement s, initial velocity u, final velocity v, acceleration a and time t. Each constant-acceleration equation omits one of them. v = u + at links v, u, a and t; s = ut + ½at² links s, u, a and t; v² = u² + 2as links v, u, a and s; s = ½(u + v)t links s, u, v and t. Choosing the equation is a matter of listing what is known and what is wanted.",
-        "The equations assume constant acceleration and motion in a straight line. If the acceleration changes, the formulas do not describe the whole journey; split the journey into intervals or use a graph. The sign convention must also be fixed before substituting: choose a positive direction and give u, v, a and s signs consistent with it.",
+        "The quantities are displacement s, initial velocity u and final velocity v. Acceleration is a, and time is t. Each equation leaves one of them out. The first links v, u, a and t, and reads v = u + at. The second links s, u, a and t, and reads s = ut + ½at². The third links v, u, a and s, and reads v² = u² + 2as. The fourth links s, u, v and t, and reads s = ½(u + v)t.",
+        "Choosing the equation means listing the knowns and the wanted value. The equation that leaves out the missing quantity is the one that fits. Choosing by habit often asks for a value the question never gave.",
+        "The equations assume constant acceleration and motion in a straight line. If the acceleration changes, the formulas do not describe the whole journey. Split the journey into intervals, or use a graph. Fix a positive direction before you substitute. Then give u, v, a and s signs that match it.",
       ],
     },
     {
       heading: "The velocity-time graph is the model",
       paragraphs: [
-        "On a velocity-time graph, the gradient is the change in velocity per unit of time, which is acceleration. A horizontal line means constant velocity and zero acceleration. A straight line with a negative gradient means constant deceleration. The area between the line and the time axis is displacement; area below the axis counts as negative displacement.",
-        "For constant acceleration, the area is a trapezium with parallel sides u and v and height t, giving s = ½(u + v)t. The other equations follow from combining this area with v = u + at. The graph is not a separate method; it is a picture of the same assumptions and a check on the algebra.",
+        "On a velocity-time graph the gradient is the change in velocity per second. That change is the acceleration. A horizontal line means constant velocity and zero acceleration. A straight line with a negative gradient means constant deceleration. The area between the line and the time axis is displacement. Area below the axis counts as negative displacement.",
+        "For constant acceleration the area is a trapezium. Its parallel sides are u and v, and its height is t. So s = ½(u + v)t. Combining that area with v = u + at gives the other equations. The graph is not a second method. It is a picture of the same assumptions, and a check on the algebra.",
       ],
     },
     {
       heading: "Signs and stopping distances",
       paragraphs: [
-        "Deceleration is not a separate quantity with its own formula; it is acceleration whose direction is opposite to the chosen positive velocity. If the car is moving forward and the brakes are applied, the velocity and acceleration have opposite signs. Substituting that signed value into v² = u² + 2as makes the squared speed fall, which is the algebraic signature of slowing down. A result that makes the car speed up while braking is a sign error, not a surprising physical effect.",
-        "Stopping distance is the distance travelled before v = 0. Using v² = u² + 2as with v = 0 gives s = −u²/(2a). The negative acceleration makes the denominator negative, so the distance is positive. The result should be compared with the speed: a car at 20 m/s braking at 5 m/s² takes 4 seconds and travels 40 m, which is plausible for dry road conditions.",
+        "Deceleration is not a separate quantity with its own formula. It is acceleration that points against the chosen positive velocity. The car moves forward and the brakes go on. Then the velocity and the acceleration have opposite signs. Put a signed value into v² = u² + 2as and the squared speed falls. That fall is the signature of slowing down. A braking car that speeds up in the algebra is a sign error.",
+        "Stopping distance is the distance travelled before v = 0. Put v = 0 in v² = u² + 2as and s = −u²/(2a). The negative acceleration makes the denominator negative, so the distance comes out positive. Compare the answer with the speed. A car at 20 m/s braking at 5 m/s² stops in 4 seconds. It travels 40 m, which is plausible on a dry road.",
+        "Units are part of the check. Velocity is m/s, acceleration is m/s² and time is s. So ut is in metres, and so is ½at². An answer in m/s where metres were asked for means the wrong equation. It is not a small slip.",
       ],
     },
   ],
@@ -413,19 +415,19 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The constant-acceleration equations each omit one quantity. Listing the knowns and the required value selects the equation without trial.",
+        "Each equation leaves one quantity out. Listing the knowns and the wanted value selects the equation with no trial and error.",
       notation: "v = u + at; s = ut + ½at²; v² = u² + 2as; s = ½(u + v)t",
       caption:
-        "For u = 10, a = 4 and t = 4, v = 10 + 16 = 26 m/s and s = 40 + 32 = 72 m. Both answers use the same acceleration.",
+        "For u = 10, a = 4 and t = 4, v = 10 + 16 = 26 m/s. The distance is 40 + 32 = 72 m. Both answers use the same acceleration. Each is in the units the question asked for.",
     },
     {
       id: "r2",
       kind: "maths.graph",
       body:
-        "The gradient of a velocity-time graph is acceleration, and the area under it is displacement. A straight line represents constant acceleration.",
+        "The gradient of a velocity-time graph is acceleration. The area under it is displacement. A straight line means the acceleration is constant.",
       notation: "u = 10 m/s, v = 26 m/s, t = 4 s; area = ½(10 + 26) × 4 = 72 m",
       caption:
-        "The trapezium's parallel sides are the initial and final velocities. Its area is the distance travelled, not the average velocity alone.",
+        "The parallel sides of the trapezium are the initial and final velocities. The area is the distance travelled. It is not the average velocity on its own.",
       figure: {
         spec: {
           kind: "scatter",
@@ -451,10 +453,10 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "A braking distance comes from setting the final velocity to zero. The negative acceleration makes the distance positive.",
+        "A braking distance comes from setting the final velocity to zero. The negative acceleration then makes the distance positive.",
       notation: "0 = 20² + 2(−5)s ⇒ s = 400/10 = 40 m",
       caption:
-        "The car travels 40 m before stopping. The time to stop is 4 s, which is consistent with a uniform deceleration from 20 m/s.",
+        "The car travels 40 m before it stops. Stopping takes 4 s, which fits a uniform deceleration from 20 m/s. A negative distance would mean the sign convention was broken.",
     },
   ],
   workedExamples: [
@@ -464,19 +466,19 @@ export const MATHS_KINEMATICS = defineGapLesson({
         "A cyclist starts at 10 m/s and accelerates at 4 m/s² for 4 s. Find the final velocity and the distance travelled.",
       steps: [
         {
-          move: "List the knowns with signs: u = 10 m/s, a = 4 m/s², t = 4 s; v and s are unknown.",
+          move: "List the knowns with signs: u = 10 m/s, a = 4 m/s² and t = 4 s. The unknowns are v and s.",
           why:
-            "A sign convention and a list of quantities prevent choosing an equation that contains two unknowns.",
+            "A sign convention and a list of quantities help. They stop you choosing an equation with two unknowns.",
         },
         {
           move: "Use v = u + at = 10 + 4 × 4 = 26 m/s.",
           why:
-            "This equation links the four quantities that do not include distance. The velocity increases because acceleration is in the same direction.",
+            "This equation links the four quantities and leaves distance out. The velocity rises because the acceleration points the same way.",
         },
         {
           move: "Use s = ut + ½at² = 10 × 4 + ½ × 4 × 16 = 40 + 32 = 72 m. The final velocity is 26 m/s and the distance is 72 m.",
           why:
-            "The distance has two parts: the distance at the initial speed and the extra distance from acceleration. The units are metres.",
+            "The distance splits into two parts. One part comes from the initial speed, and the other from the acceleration. The units are metres.",
         },
       ],
       answer: "v = 26 m/s and s = 72 m.",
@@ -487,14 +489,14 @@ export const MATHS_KINEMATICS = defineGapLesson({
         "A car travelling at 20 m/s brakes uniformly at 5 m/s². Find its stopping distance.",
       steps: [
         {
-          move: "Take forward as positive: u = 20 m/s, v = 0, a = −5 m/s².",
+          move: "Take forward as positive: u = 20 m/s, v = 0 and a = −5 m/s².",
           why:
-            "The acceleration opposes the motion, so it must be negative under this convention. Setting v = 0 is the stopping condition.",
+            "The acceleration opposes the motion, so it takes a minus sign. Setting v = 0 is the stopping condition.",
         },
         {
-          move: "Use v² = u² + 2as: 0 = 400 + 2(−5)s.",
+          move: "Use v² = u² + 2as, which gives 0 = 400 + 2(−5)s.",
           why:
-            "This equation links the velocities, acceleration and distance and does not need the time. The negative term reduces the square of the velocity.",
+            "This equation links the two velocities, the acceleration and the distance. It needs no time. The negative term lowers the square of the speed.",
         },
         {
           move: "Solve: 0 = 400 − 10s, so s = 40 m.",
@@ -510,9 +512,9 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "m1",
       belief: "A negative acceleration always means the object is slowing down.",
       whyItFails:
-        "The sign of acceleration is relative to the chosen positive direction. An object moving in the negative direction with a negative acceleration is speeding up in that direction. “Deceleration” means the acceleration opposes the velocity, not that the number is negative.",
+        "The sign of the acceleration is measured against the positive direction you chose. An object moving in the negative direction with a negative acceleration is speeding up. Deceleration means the acceleration opposes the velocity. It does not mean the number is negative.",
       correction:
-        "Compare the signs of velocity and acceleration. If they are the same, speed increases; if they are opposite, speed decreases. State the positive direction before interpreting either sign.",
+        "Compare the signs of velocity and acceleration. The same sign means the speed grows, and opposite signs mean it falls. State the positive direction before you read either sign.",
       contrast: {
         wrong: "a = −3 m/s², so the object must be slowing.",
         right: "a = −3 m/s² slows a positive velocity but speeds up a negative one.",
@@ -522,9 +524,9 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "m2",
       belief: "The area under a velocity-time graph is the acceleration.",
       whyItFails:
-        "The gradient of a velocity-time graph is acceleration; the area is displacement. The units confirm it: velocity (m/s) multiplied by time (s) gives metres, not m/s². Reading the area as acceleration confuses the two graphical operations.",
+        "The gradient of a velocity-time graph is acceleration, and the area is displacement. Units settle it. Velocity in m/s times time in s gives metres, and metres are not m/s². Reading the area as acceleration swaps the two operations.",
       correction:
-        "Use gradient for rate of change and area for accumulation. On a velocity-time graph that means gradient = acceleration, area = displacement.",
+        "Use the gradient for a rate of change and the area for an accumulated total. On a velocity-time graph that means gradient for acceleration and area for displacement.",
       contrast: {
         wrong: "The area under the graph is the acceleration.",
         right: "The gradient is acceleration; the area is displacement.",
@@ -535,12 +537,12 @@ export const MATHS_KINEMATICS = defineGapLesson({
     {
       id: "p1",
       prompt: "A car accelerates from 8 m/s at 3 m/s² for 5 s. Find its final velocity.",
-      hint: "Use the equation linking final velocity, initial velocity, acceleration and time.",
+      hint: "Use the equation that links final velocity, initial velocity, acceleration and time.",
       answer: "v = 8 + 3 × 5 = 23 m/s.",
       feedback: {
-        correct: "You used the equation that links the four known quantities.",
+        correct: "You picked the equation that links the four quantities you were given.",
         incorrect:
-          "The final velocity is the initial velocity plus the change: 8 + 15 = 23 m/s.",
+          "The final velocity is the start plus the change, so 8 + 15 = 23 m/s. The change is 3 × 5.",
       },
     },
     {
@@ -551,7 +553,7 @@ export const MATHS_KINEMATICS = defineGapLesson({
       feedback: {
         correct: "You set the final velocity to zero and kept the negative acceleration.",
         incorrect:
-          "With v = 0, 0 = 900 + 2(−2)s, so 4s = 900 and s = 225 m. Dropping the negative sign would give a negative distance.",
+          "With v = 0, 0 = 900 + 2(−2)s, so 4s = 900 and s = 225 m. Dropping the minus sign gives a negative distance.",
       },
     },
     {
@@ -560,9 +562,9 @@ export const MATHS_KINEMATICS = defineGapLesson({
       hint: "Check the units of each operation.",
       answer: "Area is displacement; gradient is acceleration.",
       feedback: {
-        correct: "You matched the graphical operation to the physical quantity and its units.",
+        correct: "You matched each graphical operation to its quantity and its units.",
         incorrect:
-          "Velocity times time gives displacement; change in velocity divided by time gives acceleration. The two operations are not interchangeable.",
+          "Velocity times time gives displacement. Change in velocity divided by time gives acceleration. The two operations are not interchangeable.",
       },
     },
   ],
@@ -699,30 +701,31 @@ export const MATHS_PROOF = defineGapLesson({
   },
   introduction: {
     hook:
-      "Someone says every odd number squared is one more than a multiple of eight. Checking 3, 5 and 7 works, but that is not a proof; the next odd number might fail. A proof must cover every case, not a sample. The same distinction decides how to react to a claim: one counterexample disproves a universal statement, while any number of examples cannot prove one.",
+      "Someone says every odd square is one more than a multiple of eight. Checking 3, 5 and 7 works, and that is not a proof. The next odd number might fail. A proof must cover every case, and a sample cannot. One counterexample disproves a universal claim, and any number of examples cannot prove one.",
     why:
-      "Proof is where mathematics stops being a set of calculations and becomes an argument. The lesson separates three methods that are often blurred: direct algebra for “all integers”, exhaustion for a finite set of cases, and a counterexample for a false claim. It also treats notation as part of the reasoning: an odd number is 2n + 1, not “an odd-looking number”, and the algebra must end in the form the claim requires.",
+      "Proof is where mathematics stops being a set of calculations and becomes an argument. This lesson separates three methods that are often blurred. Direct algebra covers all integers. Exhaustion covers a finite list. A counterexample ends a false claim. Notation is part of the reasoning too. An odd number is 2n + 1, and not an odd-looking number. The algebra has to end in the form the claim needs.",
   },
   explanation: [
     {
       heading: "Algebra turns a pattern into a general statement",
       paragraphs: [
-        "An even integer is 2n and an odd integer is 2n + 1 for some integer n. These forms are not examples; they cover every integer of that parity. Consecutive integers can be written n and n + 1, and consecutive odd integers as 2n + 1 and 2n + 3. The representation carries the property the proof needs, so the algebra can manipulate it without losing generality.",
-        "A direct proof starts from the definitions, performs valid algebraic steps and ends in the form the claim requires. To prove a sum is even, the final expression must be 2 times an integer. To prove a product is a multiple of 3, it must be 3 times an integer. Ending with “it looks even” is not enough; the structure has to be visible.",
+        "An even integer is 2n and an odd integer is 2n + 1, for some integer n. These forms are not examples. They cover every integer of that parity. Consecutive integers are n and n + 1, and consecutive odd integers are 2n + 1 and 2n + 3. The form carries the property the proof needs. The algebra can then work without losing generality.",
+        "A direct proof starts from the definitions and takes valid steps. It ends in the form the claim needs. A sum is even when the last line is 2 times an integer. A product is a multiple of 3 when it ends as 3 times an integer. Ending with “it looks even” is not enough, because the structure has to be visible.",
       ],
     },
     {
       heading: "One counterexample defeats a universal claim",
       paragraphs: [
-        "A statement of the form “for all n” is false as soon as one valid n fails. The counterexample must satisfy the statement's conditions; testing n = 0 against a claim about positive integers is not a counterexample. Once a valid exception is found, the universal claim is disproved and no further cases are needed.",
-        "A counterexample does not prove the statement false for every value; it proves the universal claim is false. Other values may still satisfy it. The correct conclusion is precise: “the statement is not true for all n, because n = 2 fails”. Saying “the statement is always false” overstates what one exception establishes.",
+        "A statement that claims every n is false once one valid n fails. The counterexample must meet the conditions of the statement. Testing n = 0 against a claim about positive integers proves nothing. Once a valid exception is found, the claim is disproved. No further cases are needed.",
+        "A counterexample does not show the statement is false for every value. It shows the universal claim is false, and other values may still satisfy it. The precise conclusion is that the statement fails for all n because n = 2 fails. Saying the statement is always false overstates what one exception proves.",
       ],
     },
     {
       heading: "Exhaustion is for a finite set of cases",
       paragraphs: [
-        "Proof by exhaustion checks every possible case. It is appropriate when the cases are finite and small, such as the last digit of a square or the possible remainders modulo 4. It is not appropriate for all integers, because there are infinitely many and no finite checklist can cover them.",
-        "The method needs a reason that the list is complete. “I checked 1, 2 and 3” is not exhaustion unless the statement is only about those three values. Stating the case split and why it covers every possibility is part of the proof, not administrative detail. Without that justification, the work is a sample, and a sample cannot establish a universal claim. That is the standard every exhaustion proof must meet.",
+        "Proof by exhaustion checks every possible case. It fits a finite, small set of cases. Examples are the last digit of a square, or the remainders modulo 4. It does not fit all integers. There are infinitely many, and no checklist can cover them.",
+        "The method needs a reason that the list is complete. Checking 1, 2 and 3 is not exhaustion unless the statement is only about those three values. Stating the case split, and why it covers every possibility, is part of the proof. Without that reason the work is a sample. A sample cannot establish a universal claim.",
+        "A classic case is the last digit of a square. Every square ends in 0, 1, 4, 5, 6 or 9. Checking each digit class covers every integer, because no other digit is possible. The list is finite, and the note that it is complete is the proof.",
       ],
     },
   ],
@@ -731,28 +734,28 @@ export const MATHS_PROOF = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The algebraic forms encode parity for every integer. The proof manipulates these forms and ends with the structure the claim requires.",
+        "The forms encode parity for every integer. The proof works with these forms and ends with the structure the claim needs.",
       notation: "odd: 2n + 1; even: 2n; consecutive: n and n + 1",
       caption:
-        "The sum (2m + 1) + (2n + 1) = 2(m + n + 1), which is even because m + n + 1 is an integer.",
+        "The sum (2m + 1) + (2n + 1) simplifies to 2(m + n + 1). The bracket is a whole number, so the sum is even. The letters stand for any two odd integers. That is why one line covers every pair.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A direct proof of the sum of two consecutive squares being odd ends with an odd form, not merely an example.",
+        "A direct proof about two consecutive squares ends with an odd form. An example would not end it.",
       notation: "n² + (n + 1)² = 2n² + 2n + 1 = 2(n² + n) + 1",
       caption:
-        "The final expression is one more than twice an integer, so it is odd for every integer n.",
+        "The expansion ends at 2(n² + n) + 1. That is one more than twice a whole number. So the sum is odd for every integer n. The last line is the proof, because it matches the definition of odd.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A counterexample is a valid value that makes the universal claim false. It must meet the statement's hypotheses.",
+        "A counterexample is a valid value that makes a universal claim false. It has to meet the conditions of the statement.",
       notation: "Claim: n² is odd for every integer n. Counterexample: n = 2, n² = 4, which is even.",
       caption:
-        "One valid exception disproves the universal claim. It does not show that n² is always even; other values may be odd.",
+        "The claim says every square is odd. The value n = 2 gives 4, which is even, so the claim is false. The exception does not show that squares are always even.",
     },
   ],
   workedExamples: [
@@ -761,19 +764,19 @@ export const MATHS_PROOF = defineGapLesson({
       prompt: "Prove that the sum of two odd integers is even.",
       steps: [
         {
-          move: "Let the odd integers be 2m + 1 and 2n + 1 for integers m and n.",
+          move: "Let the odd integers be 2m + 1 and 2n + 1, for integers m and n.",
           why:
-            "The form 2m + 1 represents every odd integer, not a particular example. Two different letters allow the two numbers to be different.",
+            "The form 2m + 1 covers every odd integer. Two letters allow the two numbers to differ.",
         },
         {
-          move: "Add: (2m + 1) + (2n + 1) = 2m + 2n + 2.",
+          move: "Add them: (2m + 1) + (2n + 1) = 2m + 2n + 2.",
           why:
-            "The constants 1 + 1 combine to 2, and the terms with m and n remain. No assumption has been made about the values.",
+            "The two 1s combine to 2, and the m and n terms stay. Nothing has been assumed about the values.",
         },
         {
-          move: "Factor out 2: 2(m + n + 1). Since m + n + 1 is an integer, the sum is even.",
+          move: "Factor out 2: 2(m + n + 1). The bracket is an integer, so the sum is even.",
           why:
-            "The definition of even is exactly “2 times an integer”. The factor 2 is the proof, not a coincidence of the example.",
+            "Even means exactly 2 times an integer. The factor 2 is the proof, and not a lucky property of one example.",
         },
       ],
       answer: "The sum is 2(m + n + 1), which is even for all integers m and n.",
@@ -786,17 +789,17 @@ export const MATHS_PROOF = defineGapLesson({
         {
           move: "Let the consecutive integers be n and n + 1.",
           why:
-            "Consecutive integers differ by one, so one letter and a shift covers every pair.",
+            "Consecutive integers differ by one, so one letter and a shift cover every pair.",
         },
         {
           move: "Expand: n² + (n + 1)² = n² + n² + 2n + 1 = 2n² + 2n + 1.",
           why:
-            "The middle term 2n comes from expanding the bracket. Collecting like terms is valid for every n.",
+            "The middle term 2n comes from the bracket. Collecting like terms is valid for every n.",
         },
         {
           move: "Factor: 2(n² + n) + 1, which is one more than an even number and therefore odd.",
           why:
-            "The form 2k + 1 is the definition of odd. The proof ends with the required structure, not with a checked example.",
+            "The form 2k + 1 is the definition of odd. The proof ends with that structure, and not with a checked example.",
         },
       ],
       answer: "The sum is 2(n² + n) + 1, which is odd for every integer n.",
@@ -807,9 +810,9 @@ export const MATHS_PROOF = defineGapLesson({
       id: "m1",
       belief: "Checking several examples proves a statement for all integers.",
       whyItFails:
-        "Examples can only show that the statement holds for those values. They cannot rule out a later exception. A universal claim needs an argument that covers every integer, such as the algebraic form 2n + 1 or a complete case split.",
+        "Examples show only that the statement holds for those values. They cannot rule out a later exception. A universal claim needs an argument that covers every integer. It could be the form 2n + 1, or a complete case split.",
       correction:
-        "Use algebra for an infinite set and exhaustion only for a genuinely finite set. State why the representation covers every case, not just the ones tested.",
+        "Use algebra for an infinite set, and exhaustion only for a finite set. Say why the form covers every case, and not only the cases you tried.",
       contrast: {
         wrong: "It works for 1, 2 and 3, so it works for all n.",
         right: "Write the general forms and prove the result for arbitrary n.",
@@ -819,9 +822,9 @@ export const MATHS_PROOF = defineGapLesson({
       id: "m2",
       belief: "One counterexample proves the statement is false for every value.",
       whyItFails:
-        "A counterexample disproves the universal claim, but it says nothing about other values. The statement “all n satisfy P” is false, yet P may still hold for many n. The conclusion must match what the counterexample establishes.",
+        "A counterexample disproves the universal claim, and it says nothing about other values. The claim is false. P may still hold for many values of n. The conclusion has to match what the example establishes.",
       correction:
-        "Say “the statement is not true for all n, because n = 2 fails”. Do not claim the property never holds without a separate proof.",
+        "Say the statement is not true for all n, because n = 2 fails. Do not claim the property never holds without a proof of that.",
       contrast: {
         wrong: "n = 2 fails, so n² is never odd.",
         right: "n = 2 fails, so the claim that n² is always odd is false.",
@@ -835,9 +838,9 @@ export const MATHS_PROOF = defineGapLesson({
       hint: "An odd integer is one more than a multiple of two.",
       answer: "2n + 1 for an integer n; every odd integer is one more than an even integer.",
       feedback: {
-        correct: "You used the definition of odd rather than an example.",
+        correct: "You used the definition of odd, and not an example.",
         incorrect:
-          "The form 2n + 1 covers every odd integer because every odd number is one more than a multiple of 2.",
+          "The form 2n + 1 covers every odd integer. Every odd number is one more than a multiple of 2.",
       },
     },
     {
@@ -848,19 +851,19 @@ export const MATHS_PROOF = defineGapLesson({
       feedback: {
         correct: "You gave a valid counterexample and drew the precise conclusion.",
         incorrect:
-          "n = 2 is a valid integer and 2² = 4 is even. One valid exception is enough to disprove the universal claim.",
+          "n = 2 is a valid integer, and 2² = 4 is even. One valid exception is enough to disprove the universal claim.",
       },
     },
     {
       id: "p3",
       prompt: "Prove that the product of two odd integers is odd.",
-      hint: "Write both as 2m + 1 and 2n + 1, expand, then factor out 2 with a remainder of 1.",
+      hint: "Write both as 2m + 1 and 2n + 1, expand, then take out a factor of 2 and leave 1.",
       answer:
         "(2m + 1)(2n + 1) = 4mn + 2m + 2n + 1 = 2(2mn + m + n) + 1, which is odd.",
       feedback: {
         correct: "You expanded and ended with the 2k + 1 structure.",
         incorrect:
-          "The product expands to 4mn + 2m + 2n + 1. Factoring 2 from the first three terms leaves 2(2mn + m + n) + 1, which is odd.",
+          "The product is 4mn + 2m + 2n + 1. Taking 2 from the first three terms leaves 2(2mn + m + n) + 1, which is odd.",
       },
     },
   ],

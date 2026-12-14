@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T12:04:06.060Z",
+  "generatedAt": "2026-12-14T12:58:35.300Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-14T11:30:40.629Z",
+    "at": "2026-12-14T12:36:41.948Z",
     "command": "npm run verify:lesson",
-    "passed": 3806,
+    "passed": 3862,
     "failed": 0,
     "authoredLessons": 136,
     "authoredCatalogue": 136,
@@ -6204,7 +6204,7 @@
       "conceptId": "kinematics",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -7267,7 +7267,7 @@
       "conceptId": "proof",
       "subject": "maths",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,

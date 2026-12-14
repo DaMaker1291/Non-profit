@@ -43628,6 +43628,74 @@ const MATHS_GAPS_PLANS = {
             caption: "The triangle carries three sides with no right angle, so the sine and cosine rules take over from Pythagoras. Each side is labelled with the angle opposite it, and that pairing is what makes either rule work.",
         },
     },
+    "kinematics": {
+        conceptId: "kinematics",
+        objective: "Pick the constant-acceleration equation that fits, read a velocity-time graph, and check the answer.",
+        intuition: "A car pulls away from a light and speeds up steadily. Its speed climbs by the same amount each second. Four equations describe that steady change, and the given values pick one.",
+        idea: [
+            "Constant acceleration means the velocity changes by the same amount every second. The five quantities are u, v, a, t and s, and each equation leaves one of them out.",
+            "v = u + at links the two speeds with the time. With u = 10 m/s, a = 4 m/s² and t = 4 s, v = 10 + 16 = 26 m/s.",
+            "s = ut + ½at² gives the distance travelled. The same values give 10 × 4 + ½ × 4 × 16 = 40 + 32 = 72 m, and the two parts are the constant-speed part and the extra part.",
+            "v² = u² + 2as works without the time. A car braking from 20 m/s at −5 m/s² stops where 0 = 400 − 10s, so s = 40 m.",
+            "On a velocity-time graph the gradient is the acceleration, and the area under the line is the displacement. A straight line means constant acceleration.",
+            "Signs carry the direction. Take forward as positive, and then a braking acceleration is negative, while a velocity backwards is negative too.",
+        ],
+        traps: [
+            {
+                move: "A negative acceleration always means the object is slowing down.",
+                why: "Negative means opposite to the chosen positive direction. A car reversing and speeding up has a negative acceleration and a rising speed.",
+            },
+            {
+                move: "The area under a velocity-time graph is the acceleration.",
+                why: "The area multiplies velocity by time, so it gives displacement. The gradient of the line is the acceleration.",
+            },
+            {
+                move: "Any equation works once the numbers are known.",
+                why: "Each equation leaves one quantity out and needs the other four. One chosen at random asks for a value the question never gave.",
+            },
+        ],
+        usedFor: "Stopping distances and lift design use these equations. Physics problems begin here. A velocity-time graph reads a whole journey at a glance.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "axes", "xMin": 0, "xMax": 6, "yMin": 0, "yMax": 12, "xLabel": "time (s)", "yLabel": "velocity (m/s)", "lines": [{ "from": [0, 0], "to": [5, 10] }] },
+            caption: "The straight line climbs from 0 to 10 m/s in 5 seconds, so the gradient is 2 m/s² and that is the acceleration. The area under the line is half of 5 × 10, which is 25 m, and that is the distance travelled.",
+        },
+    },
+    "proof": {
+        conceptId: "proof",
+        objective: "Write a general statement in algebra, prove it, and disprove a false one with a counterexample.",
+        intuition: "Checking ten cases says nothing about the eleventh. A proof uses a letter so that one argument covers every case, and one counterexample ends a false claim.",
+        idea: [
+            "A proof starts from definitions and moves in steps that hold for any value. Examples suggest a pattern, and the algebra then covers every case.",
+            "Represent odd and even numbers in general form. An even number is 2n and an odd number is 2n + 1, where n is a whole number, so one letter stands for every case.",
+            "To prove a sum is even, add the two odd forms and factor out 2. (2m + 1) + (2n + 1) = 2(m + n + 1), and the bracket is a whole number for any m and n.",
+            "To prove a sum is odd, show one more than an even number. n² + (n + 1)² = 2(n² + n) + 1, so the result is odd.",
+            "A single counterexample disproves a claim about all values. One case is enough, and the statement then fails for the whole set.",
+            "Name the method you used. Direct proof, exhaustion and contradiction are different tools, and a good answer says which one it used.",
+        ],
+        traps: [
+            {
+                move: "Checking several examples proves a statement for all integers.",
+                why: "Examples test the cases you chose. A proof needs a letter, because a case nobody tried can still break the claim.",
+            },
+            {
+                move: "One counterexample proves the statement is false for every value.",
+                why: "It proves the universal claim is false. Other values may still work, and the claim may hold for each of them.",
+            },
+            {
+                move: "A proof can start from the result it is trying to prove.",
+                why: "That assumes what must be shown. Work forwards from the definitions, or argue by contradiction, and never use the claim as a step.",
+            },
+        ],
+        usedFor: "Proof underpins every theorem later in maths. A clear argument earns marks in an exam. Science and law both test a claim against a counterexample.",
+        review: "unreviewed",
+        provenance: "authored",
+        figure: {
+            spec: { "kind": "flow", "nodes": [{ "id": "claim", "label": "take consecutive integers", "detail": "n and n + 1", "kind": "start" }, { "id": "sum", "label": "add them", "detail": "2n + 1" }, { "id": "form", "label": "this is odd", "detail": "2n is even, so 2n + 1 is odd" }, { "id": "done", "label": "the claim holds", "kind": "end" }], "edges": [{ "from": "claim", "to": "sum" }, { "from": "sum", "to": "form" }, { "from": "form", "to": "done" }] },
+            caption: "The argument starts with letters, so the two consecutive integers stand for any pair. Their sum is 2n + 1, which is one more than an even number and therefore odd. The picture is the order of a proof, not a single example.",
+        },
+    },
 };
 const BASE_LESSON_PLANS = {
     ...lesson_plans_supplemental_1.SUPPLEMENTAL_LESSON_PLANS,

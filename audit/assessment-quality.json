@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T12:01:38.823Z",
+  "generatedAt": "2026-12-14T12:55:29.593Z",
   "seedsPerConcept": 40,
-  "pilotConcepts": 62,
+  "pilotConcepts": 64,
   "conceptsWithNoTaggedDraw": [
     "data-charts",
     "ratio",
@@ -12,7 +12,9 @@
     "functions",
     "logic-maths",
     "iteration",
+    "kinematics",
     "polynomials",
+    "proof",
     "trig-identity"
   ],
   "failures": [],
@@ -919,8 +921,38 @@
       "repaired": false
     },
     {
+      "conceptId": "kinematics",
+      "title": "Kinematics",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 0,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": false
+    },
+    {
       "conceptId": "polynomials",
       "title": "Polynomials & factor theorem",
+      "subject": "maths",
+      "draws": 40,
+      "tagged": 0,
+      "numeric": 20,
+      "multipleChoice": 20,
+      "choiceTagged": 0,
+      "perOptionTags": 0,
+      "onKey": 0,
+      "withoutRepair": 0,
+      "missingAnswerInExplanation": 0,
+      "repaired": false
+    },
+    {
+      "conceptId": "proof",
+      "title": "Proof & reasoning",
       "subject": "maths",
       "draws": 40,
       "tagged": 0,

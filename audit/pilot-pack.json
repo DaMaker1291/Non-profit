@@ -63,6 +63,8 @@
     "polynomials",
     "binomial",
     "trig-rule",
+    "kinematics",
+    "proof",
     "surds",
     "completing-square",
     "fractions",
@@ -81,12 +83,12 @@
     "note": "No concept is marked reviewed by this pack. Records go in audit/item-reviews.json with a reviewer, a date and a scope, and `npm run verify:q` refuses an entry without them."
   },
   "totals": {
-    "concepts": 62,
-    "items": 601,
+    "concepts": 64,
+    "items": 612,
     "promptDerived": 5,
     "withMisconceptions": 51,
     "foundationTier": 49,
-    "higherTier": 62
+    "higherTier": 64
   },
   "concepts": [
     {
@@ -11027,6 +11029,122 @@
       ]
     },
     {
+      "id": "kinematics",
+      "title": "Kinematics",
+      "subject": "maths",
+      "stage": 4,
+      "lesson": "The SUVAT equations link s (displacement), u (initial velocity), v (final velocity), a (acceleration) and t (time) for constant acceleration: v = u + at, s = ut + ½at², v² = u² + 2as. Velocity–time graphs: gradient is acceleration, area is displacement. These are calculus ideas in discrete formula form.",
+      "prereqs": [
+        "straight-lines",
+        "area-perimeter"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9028456805972382,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:kinematics:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A cyclist accelerates uniformly from 4 m/s to 20 m/s in 4 seconds.\n\nHow far does she travel while accelerating?",
+          "choices": [
+            "96 m",
+            "48 m",
+            "80 m",
+            "16 m"
+          ],
+          "answer": 1,
+          "explanation": "The distance is not asked for directly, so one stage comes first. Acceleration: a = (v − u) ÷ t = (20 − 4) ÷ 4 = 4 m/s². Distance: s = ut + ½at² = 4 × 4 + ½ × 4 × 4² = 16 + 32 = 48 m. The average-speed route agrees — (4 + 20) ÷ 2 × 4 = 12 × 4 = 48 m — which is why 80 m (assuming she travelled the whole time at her FINAL speed) overshoots, and 16 m (all of it at the starting speed) undershoots.",
+          "difficulty": 0.663336947071366,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:kinematics:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A body starts at 9 m/s and accelerates at 4 m/s² for 6 s. What is its final velocity, in m/s?",
+          "choices": [
+            "33",
+            "24",
+            "13",
+            "54"
+          ],
+          "answer": 0,
+          "explanation": "Final velocity is the velocity it started with plus however much the acceleration has added, and an acceleration of 4 m/s² adds that many m/s in every second. So v = 9 + 4 × 6 = 33 m/s. Multiplying the starting speed by the time (54) gives the distance covered at a steady speed, and 24 is only the change in velocity — it leaves out the speed it started from.",
+          "difficulty": 0.45,
+          "numeric": true
+        },
+        {
+          "seed": "pilot:kinematics:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A cyclist accelerates uniformly from 10 m/s to 42 m/s in 8 seconds.\n\nHow far does she travel while accelerating?",
+          "choices": [
+            "80 m",
+            "416 m",
+            "208 m",
+            "336 m"
+          ],
+          "answer": 2,
+          "explanation": "The distance is not asked for directly, so one stage comes first. Acceleration: a = (v − u) ÷ t = (42 − 10) ÷ 8 = 4 m/s². Distance: s = ut + ½at² = 10 × 8 + ½ × 4 × 8² = 80 + 128 = 208 m. The average-speed route agrees — (10 + 42) ÷ 2 × 8 = 26 × 8 = 208 m — which is why 336 m (assuming she travelled the whole time at her FINAL speed) overshoots, and 80 m (all of it at the starting speed) undershoots.",
+          "difficulty": 0.7590961147728377,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:kinematics:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A cyclist accelerates uniformly from 10 m/s to 22 m/s in 4 seconds.\n\nHow far does she travel while accelerating?",
+          "choices": [
+            "40 m",
+            "128 m",
+            "88 m",
+            "64 m"
+          ],
+          "answer": 3,
+          "explanation": "The distance is not asked for directly, so one stage comes first. Acceleration: a = (v − u) ÷ t = (22 − 10) ÷ 4 = 3 m/s². Distance: s = ut + ½at² = 10 × 4 + ½ × 3 × 4² = 40 + 24 = 64 m. The average-speed route agrees — (10 + 22) ÷ 2 × 4 = 16 × 4 = 64 m — which is why 88 m (assuming she travelled the whole time at her FINAL speed) overshoots, and 40 m (all of it at the starting speed) undershoots.",
+          "difficulty": 0.6732769200694747,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:kinematics:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A cyclist accelerates uniformly from 0 m/s to 24 m/s in 8 seconds.\n\nHow far does she travel while accelerating?",
+          "choices": [
+            "3 m",
+            "96 m",
+            "0 m",
+            "192 m"
+          ],
+          "answer": 1,
+          "explanation": "The distance is not asked for directly, so one stage comes first. Acceleration: a = (v − u) ÷ t = (24 − 0) ÷ 8 = 3 m/s². Distance: s = ut + ½at² = 0 × 8 + ½ × 3 × 8² = 0 + 96 = 96 m. The average-speed route agrees — (0 + 24) ÷ 2 × 8 = 12 × 8 = 96 m — which is why 192 m (assuming she travelled the whole time at her FINAL speed) overshoots, and 0 m (all of it at the starting speed) undershoots.",
+          "difficulty": 0.7013674118020572,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:kinematics:higher:5",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A cyclist accelerates uniformly from 5 m/s to 17 m/s in 4 seconds.\n\nHow far does she travel while accelerating?",
+          "choices": [
+            "68 m",
+            "88 m",
+            "44 m",
+            "20 m"
+          ],
+          "answer": 2,
+          "explanation": "The distance is not asked for directly, so one stage comes first. Acceleration: a = (v − u) ÷ t = (17 − 5) ÷ 4 = 3 m/s². Distance: s = ut + ½at² = 5 × 4 + ½ × 3 × 4² = 20 + 24 = 44 m. The average-speed route agrees — (5 + 17) ÷ 2 × 4 = 11 × 4 = 44 m — which is why 68 m (assuming she travelled the whole time at her FINAL speed) overshoots, and 20 m (all of it at the starting speed) undershoots.",
+          "difficulty": 0.6629082984244451,
+          "numeric": false
+        }
+      ]
+    },
+    {
       "id": "polynomials",
       "title": "Polynomials & factor theorem",
       "subject": "maths",
@@ -11139,6 +11257,106 @@
           "explanation": "p(4) means putting 4 in place of every x, and each term is then worked out with its own power and its own sign. 4³ = 64; 4x² becomes 4 × 4² = 64; the −1x term is 1 × 4 = 4, which is subtracted; and the constant is 4. Adding those gives 128. Dropping the constant (124) and turning the subtracted term into an added one (136) are the two slips the options hold.",
           "difficulty": 0.65,
           "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "Proof & reasoning",
+      "subject": "maths",
+      "stage": 4,
+      "lesson": "Proof is certainty by logic: disproof by counterexample needs one exception; proof by exhaustion checks every case; algebraic proof shows a property holds for all values (prove the sum of two consecutive squares is odd). Identical notation (≡), deduction chains, and 'shown for all n' statements are the standard. This is mathematics as a rigorous language, not just calculation.",
+      "prereqs": [
+        "algebra-expressions",
+        "inequalities"
+      ],
+      "tiers": [
+        "higher"
+      ],
+      "depth": 0.9249832499027252,
+      "promptDerived": false,
+      "misconceptions": [],
+      "misconceptionsNaming": [],
+      "items": [
+        {
+          "seed": "pilot:proof:higher:0",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "\"Every perfect square ends in 0, 1, 4, 5, 6 or 9.\" Which proof strategy is the right instrument, and why?",
+          "choices": [
+            "Algebra: expand (10a + b)² and read the last digit off the expansion",
+            "Contradiction: assume a square ends in 2, then derive 0 = 1 from it",
+            "Exhaustion over the last digit of n (0–9), squaring each case — a finite list checked completely",
+            "Counterexample: find a square that ends in 2 — one case would settle it"
+          ],
+          "answer": 2,
+          "explanation": "Exhaustion over the last digit of n (0–9), squaring each case — a finite list checked completely. Match the tool to the claim's shape: finite case-space → exhaustion; a negative existence claim (irrationality) → contradiction; a statement indexed by n → induction. Choosing the instrument IS the proof-writing skill the question is testing.",
+          "difficulty": 0.75,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proof:higher:1",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A student proves x = 1 = 2 by dividing both sides of (x − 1)(x − 2) = 0 by (x − 1). The flaw is…",
+          "choices": [
+            "The expansion of (x − 1)(x − 2) was wrong — the product should read x² − 3x + 3",
+            "Dividing by (x − 1) is dividing by zero when x = 1 — the case being proved",
+            "Two numbers cannot be equal and unequal at the same time, so x = 1 = 2 is nonsense",
+            "Quadratics have two roots, so x must be able to equal two different numbers at once"
+          ],
+          "answer": 1,
+          "explanation": "Dividing by (x − 1) is dividing by zero when x = 1 — the case being proved. The three classic proof crimes: dividing by a quantity that can be zero, generalising from finitely many examples, and substituting measurement for argument. Spotting the flaw is worth more than constructing a new proof — it shows you know what a proof IS.",
+          "difficulty": 0.62,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proof:higher:2",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "A student proves the angles of a triangle sum to 180° by measuring five triangles and averaging. The flaw is…",
+          "choices": [
+            "The average of five angles cannot represent all triangles, because five is not a large enough sample",
+            "Triangles must be measured in radians for the sum to be exactly 180 degrees",
+            "Nothing — five is the smallest sample that proves a universal claim",
+            "Measurement error plus finitely many cases — averaging observations is evidence, not proof"
+          ],
+          "answer": 3,
+          "explanation": "Measurement error plus finitely many cases — averaging observations is evidence, not proof. The three classic proof crimes: dividing by a quantity that can be zero, generalising from finitely many examples, and substituting measurement for argument. Spotting the flaw is worth more than constructing a new proof — it shows you know what a proof IS.",
+          "difficulty": 0.62,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proof:higher:3",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "\"The sum of the first n odd numbers is n².\" Which proof strategy is the right instrument, and why?",
+          "choices": [
+            "Contradiction — assume one value of n breaks the rule, then derive 0 = 1 from it",
+            "Counterexample — hunt for one n where the sum misses n², since a single case decides it",
+            "Induction — verify n = 1, then show that adding the next odd number 2k + 1 grows k² into (k + 1)²",
+            "Exhaustion — add the first hundred sums and read the pattern off the table, which is proof enough for a rule that never fails"
+          ],
+          "answer": 2,
+          "explanation": "Induction — verify n = 1, then show that adding the next odd number 2k + 1 grows k² into (k + 1)². Match the tool to the claim's shape: finite case-space → exhaustion; a negative existence claim (irrationality) → contradiction; a statement indexed by n → induction. Choosing the instrument IS the proof-writing skill the question is testing.",
+          "difficulty": 0.75,
+          "numeric": false
+        },
+        {
+          "seed": "pilot:proof:higher:4",
+          "tier": "higher",
+          "target": 0.65,
+          "prompt": "\"√2 is irrational.\" Which proof strategy is the right instrument, and why?",
+          "choices": [
+            "Counterexample — exhibit the exact fraction √2 equals, since a number is irrational only when no such fraction exists",
+            "Contradiction — assume a/b in lowest terms, show both a and b must be even, contradicting lowest terms",
+            "Induction on the denominator — show the claim for small a/b, then inherit it for larger ones as the fraction grows",
+            "Exhaustion — check the decimal expansion of √2 block by block, and conclude from the repeat you are bound to find"
+          ],
+          "answer": 1,
+          "explanation": "Contradiction — assume a/b in lowest terms, show both a and b must be even, contradicting lowest terms. Match the tool to the claim's shape: finite case-space → exhaustion; a negative existence claim (irrationality) → contradiction; a statement indexed by n → induction. Choosing the instrument IS the proof-writing skill the question is testing.",
+          "difficulty": 0.75,
+          "numeric": false
         }
       ]
     },

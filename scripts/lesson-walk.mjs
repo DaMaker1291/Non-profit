@@ -133,6 +133,8 @@ const FIGURED = [
   ["growth-decay", "axes"],
   ["binomial", "rectangle"],
   ["trig-rule", "axes"],
+  ["kinematics", "scatter"],
+  ["proof", "flow"],
   ["polynomials", "axes"],
   ["factors-primes", "rectangle"],
   ["fraction-ops", "number-line"],
