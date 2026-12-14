@@ -73,29 +73,30 @@ export const BIOLOGY_ENZYMES: AuthoredLesson = {
     {
       heading: "A catalyst lowers the hill without changing the destination",
       paragraphs: [
-        "Many reactions that a cell needs would happen eventually without help, but far too slowly to keep the cell alive. An enzyme speeds such a reaction by providing a route with a lower activation energy, the energy barrier that molecules must overcome before they can react. It does not change the products, and it does not make an impossible reaction happen; it makes a possible one happen quickly.",
-        "The enzyme itself is unchanged at the end, which is why a small amount can process a large amount of substrate. During the reaction the enzyme is temporarily bound to the substrate, but once the products leave, the active site is free again. This is why the word catalyst is not a synonym for fuel: a fuel is consumed, while a catalyst is reused.",
+        "Cells need some reactions to happen fast. Without help, many of them would run far too slowly. An enzyme gives the reaction a lower activation energy. Activation energy is the energy barrier that molecules must pass before they react. The enzyme does not change the products. It does not make an impossible reaction happen. It makes a possible reaction happen quickly.",
+        "The enzyme is unchanged at the end of the reaction. One molecule can therefore process a large amount of substrate. The enzyme binds the substrate for a short time. When the products leave, the active site is free again. This is why a catalyst is not a fuel. A fuel is used up, while a catalyst is reused.",
       ],
     },
     {
       heading: "The active site is a shape, not a slot",
       paragraphs: [
-        "The active site is a region on the enzyme's surface with a shape and a pattern of charges that match one substrate, or a small group of very similar substrates. The substrate binds there to form an enzyme-substrate complex, and the reaction takes place while it is held. A molecule with a different shape cannot make the same contacts, so it does not bind and is not converted. That is what enzyme specificity means in practice.",
-        "The fit is often described as lock and key, but the lock is flexible: when the substrate binds, the active site adjusts slightly around it, which is called induced fit. The important consequence is the same either way. The shape is held by bonds between parts of the protein chain, so anything that breaks those bonds changes the active site and the enzyme stops working on its usual substrate.",
+        "The active site is a small pocket on the enzyme's surface. Its shape and its charges match one substrate, or a few very similar ones. The substrate binds there and forms an enzyme-substrate complex. The reaction happens while the substrate is held. A molecule with a different shape cannot make the same contacts. It does not bind, so it is not converted. That is what enzyme specificity means.",
+        "The fit is often called lock and key, but the lock is flexible. When the substrate binds, the active site adjusts a little around it. This is called induced fit. The result is the same either way. The shape is held by bonds between parts of the protein chain. Anything that breaks those bonds changes the active site. The enzyme then stops working on its usual substrate.",
       ],
     },
     {
       heading: "Temperature raises collisions, then destroys the shape",
       paragraphs: [
-        "At low temperatures, substrate and enzyme molecules move slowly, so they collide rarely and the rate is low. Warming the mixture gives the molecules more kinetic energy, so collisions become more frequent and more energetic, and the rate rises. For a human enzyme this continues up to about 37 °C, the optimum temperature, where the rate is highest.",
-        "Above the optimum, the extra energy begins to break the weak bonds that hold the protein's folded shape. The active site warps, the substrate no longer fits, and the rate falls sharply. This is denaturation. It is not the enzyme being digested or used up; it is a change of shape, and for most enzymes it is irreversible. Cooling a denatured enzyme does not restore its activity, which is why a cooked egg cannot be uncooked.",
+        "At low temperatures, enzyme and substrate molecules move slowly. They collide rarely, so the rate is low. Warming the mixture gives the molecules more kinetic energy. Collisions become more frequent and more energetic. The rate rises. For a human enzyme this continues up to about 37 °C. That is the optimum temperature, where the rate is highest.",
+        "Above the optimum, the extra energy breaks the weak bonds. Those bonds hold the protein's folded shape. The active site warps, so the substrate no longer fits. The rate falls sharply. This is denaturation. The enzyme is not digested or used up. It has changed shape. For most enzymes that change is permanent. Cooling a denatured enzyme does not restore its activity. That is why a cooked egg cannot be uncooked.",
+        "A rate-temperature graph has three parts. The first part rises, because molecules collide more often. The peak is the optimum, near 37 °C for a human enzyme. The last part falls steeply, because the active site has lost its shape. The two sides of the peak have different causes. One side is more collisions. The other side is no working enzyme.",
       ],
     },
     {
       heading: "pH and concentration set two different limits",
       paragraphs: [
-        "pH measures the concentration of hydrogen ions, and those ions affect the charges on the amino acids in and around the active site. Each enzyme has an optimum pH at which its shape and charge pattern work best: pepsin in the stomach works best near pH 2, while amylase in the mouth works best closer to neutral. Moving far from the optimum changes the interactions holding the shape, so the active site distorts and the rate falls; an extreme pH can denature the enzyme permanently.",
-        "Increasing substrate concentration gives more substrate molecules to collide with active sites, so the rate rises at first. Eventually every active site is occupied for as much time as it can be, and adding more substrate cannot help. The rate plateaus because the enzyme concentration has become the limiting factor. Adding more enzyme at that point raises the plateau, which is the evidence that saturation, not substrate shortage, was the limit.",
+        "pH measures the concentration of hydrogen ions. Those ions change the charges on the amino acids near the active site. Each enzyme has an optimum pH. At that pH its shape and charge pattern work best. Pepsin in the stomach works best near pH 2. Amylase in the mouth works best close to neutral. Away from the optimum, the shape distorts and the rate falls. An extreme pH can denature the enzyme for good.",
+        "Adding more substrate gives more molecules to collide with active sites. The rate rises at first. Eventually every active site is busy for as much time as it can be. More substrate cannot help then. The rate levels off. The enzyme concentration is now the limit. Adding more enzyme at that point raises the plateau. That is the evidence that saturation was the limit, not a lack of substrate.",
       ],
     },
   ],

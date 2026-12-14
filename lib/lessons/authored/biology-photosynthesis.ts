@@ -71,29 +71,27 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
     {
       heading: "The reaction, and where it happens",
       paragraphs: [
-        "Photosynthesis takes in carbon dioxide and water. It uses light energy. It builds glucose and releases oxygen. In symbols: six carbon dioxide plus six water give one glucose plus six oxygen. The reaction happens in chloroplasts. Chloroplasts hold chlorophyll, the green pigment that absorbs light. A root cell has no chloroplasts. So roots cannot make sugar. They depend on the leaves.",
-        "The glucose is not only fuel. Some of it is used in respiration. Some is turned into starch and stored. Some becomes cellulose for cell walls. Some is combined with nitrogen to make amino acids. The oxygen comes from splitting water. It does not come from carbon dioxide. That difference carries marks. The oxygen leaves the leaf by diffusion.",
+        "Photosynthesis takes in carbon dioxide and water. It uses energy from light. It builds glucose and releases oxygen. The word equation says all of this in one line. Carbon dioxide plus water gives glucose plus oxygen. The balanced symbol equation uses six of each. Six carbon dioxide plus six water give one glucose and six oxygen. The reaction happens inside chloroplasts. A chloroplast holds chlorophyll. Chlorophyll is the green pigment that absorbs light. A root cell has no chloroplasts. So a root cannot make its own sugar. Roots depend on the leaves above them.",
+        "Glucose is not only fuel. Some glucose is used at once in respiration. Some is turned into starch and stored. Starch is how a plant saves sugar for the night. Some becomes cellulose for cell walls. Some is joined with nitrogen to make amino acids. Oxygen leaves the plant as a gas. The oxygen comes from splitting water. It does not come from carbon dioxide. That detail carries marks in an exam. Oxygen leaves the leaf by diffusion. The concentration inside the leaf is higher than outside. Diffusion carries oxygen down that gradient.",
       ],
     },
     {
       heading: "The slowest factor sets the rate",
       paragraphs: [
-        "More light raises the rate. But only until something else runs out. On a rate and light graph, the rising part means light is limiting. More light gives more photosynthesis. The flat part means light is no longer limiting. Carbon dioxide or temperature has become the bottleneck. More light changes nothing now.",
-        "This is the same saturation idea as enzymes. It is why a greenhouse adds carbon dioxide as well as light. Temperature works in a different way. It speeds up the enzyme reactions. Past an optimum, the enzymes denature and the rate falls sharply.",
+        "More light usually raises the rate of photosynthesis. The rise does not continue forever. On a graph of rate against light intensity, the line climbs. The climbing part means light is limiting. Light is in shortest supply, so more light adds more photosynthesis. Then the line flattens out. On the flat part, light is no longer limiting. Carbon dioxide concentration or temperature has taken over. The factor in shortest supply is the limiting one. Only that factor can raise the rate now. Enzymes show the same pattern of saturation.",
+        "Carbon dioxide works in much the same way as light. Raise the carbon dioxide concentration and the rate rises. Then the line levels off again. A greenhouse adds carbon dioxide for exactly this reason. Temperature behaves differently. Warmth speeds up the enzyme reactions inside the chloroplast. For a while the rate climbs with temperature. Past an optimum the enzymes denature. Their shape is destroyed and they stop working. The rate then falls sharply, and light cannot rescue it. A plant that is too hot has a bigger problem than dim light.",
       ],
     },
     {
       heading: "Plants respire too, all the time",
       paragraphs: [
-        "Respiration releases energy from glucose. It happens in every living cell, in the dark and in the light. Photosynthesis needs chlorophyll and light. So in the day a leaf runs both processes. At night it only respires.",
-        "That is why gas exchange changes direction. In the dark, oxygen goes in and carbon dioxide goes out. In bright light, photosynthesis usually beats respiration. Carbon dioxide goes in and oxygen goes out. At the compensation point the two rates are equal. There is no net exchange. That is a fact about a ratio, not a switch.",
+        "Respiration releases energy from glucose. It happens in every living cell. It happens in the dark and in the light. Photosynthesis needs chlorophyll and light. So a leaf in daylight runs both processes at once. At night the leaf only respires. Both processes use the same two gases, in opposite directions. The direction of gas exchange follows from those two rates. In the dark, oxygen goes in and carbon dioxide goes out. In bright light, photosynthesis is usually faster. Then carbon dioxide goes in and oxygen goes out. At the compensation point the two rates are equal. There is no net exchange of gas at all.",
       ],
     },
     {
       heading: "Test the claim, do not just state it",
       paragraphs: [
-        "Pondweed in water gives off oxygen bubbles. Move the lamp further away. Fewer bubbles come. Plot rate against distance and you get a falling curve. But bubbles are only a proxy. They count one product of photosynthesis. The count means something only if everything else stays the same. Temperature, carbon dioxide and the health of the plant must all be held constant.",
-        "A claim about a limiting factor is a claim about a fair test. Change one factor. Hold the rest. Find the point where the rate stops responding. Without that control, a change in rate could have the wrong cause. This is the most common weakness in answers to this kind of question.",
+        "Pondweed in water gives off oxygen bubbles. Move the lamp further away and fewer bubbles come. Plot rate against distance and the curve falls. Bubbles are only a proxy for the rate. They count one product of photosynthesis. That count means something only if nothing else changes. Temperature, carbon dioxide and plant health must stay constant. Repeat each count, and let the plant rest between readings. A claim about a limiting factor is a claim about a fair test. Change one factor, hold the rest, and find where the rate stops responding. Without that control, a change in rate could have the wrong cause. This is the most common weakness in exam answers.",
       ],
     },
   ],

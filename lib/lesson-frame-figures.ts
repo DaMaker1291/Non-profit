@@ -31,7 +31,27 @@ export interface BarPartsSpec {
   readonly total: string;
 }
 
-export type FrameFigureSpec = PriceCardsSpec | BarPartsSpec;
+/** Two or three quantities compared as bars. The category label sits to the
+ *  LEFT of its bar and the value inside it, so nothing is printed under a shape
+ *  — a label below a bar reads as a caption for the next one. */
+export interface BarsSpec {
+  readonly kind: "bars";
+  readonly bars: readonly {
+    readonly label: string;
+    readonly value: string;
+    /** Relative length, 0–1. The picture says "this much", not a scale. */
+    readonly weight: number;
+  }[];
+}
+
+/** Two traces of the same width: the same medium, a different number of cycles.
+ *  Frequency is a count in a fixed space, and that is what the shape shows. */
+export interface FrameWaveSpec {
+  readonly kind: "frame-wave";
+  readonly traces: readonly { readonly label: string; readonly cycles: number }[];
+}
+
+export type FrameFigureSpec = PriceCardsSpec | BarPartsSpec | BarsSpec | FrameWaveSpec;
 
 export interface FrameFigure {
   readonly spec: FrameFigureSpec;
@@ -60,6 +80,97 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     spec: { kind: "bar-parts", parts: ["3x", "4"], weights: [3, 1], total: "3x + 4" },
     description:
       "One bar cut into two parts, 3x and 4. The whole bar is 3x + 4, so the 4 is part of the length and cannot be dropped.",
+  },
+
+  "sound-acoustics": {
+    spec: {
+      kind: "frame-wave",
+      traces: [
+        { label: "low pitch", cycles: 2 },
+        { label: "high pitch", cycles: 6 },
+      ],
+    },
+    description:
+      "Two traces of the same width. The top one fits two waves, the bottom one fits six. More waves in the same space is a higher frequency, and a higher pitch.",
+  },
+  "gravity-fields": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1 radius", value: "9.8 N", weight: 1 },
+        { label: "2 radii", value: "2.5 N", weight: 0.25 },
+      ],
+    },
+    description:
+      "The weight of one kilogram at two distances from the Earth's centre. At one radius it is 9.8 newtons. At twice the distance it is about 2.5 newtons, a quarter as much.",
+  },
+  astrophysics: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1 pc", value: "100×", weight: 1 },
+        { label: "10 pc", value: "1×", weight: 0.01 },
+      ],
+    },
+    description:
+      "A star seen from ten times as far away looks one hundred times fainter, because brightness falls with the square of the distance.",
+  },
+  momentum: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "before", value: "6 kg m/s", weight: 1 },
+        { label: "after", value: "6 kg m/s", weight: 1 },
+      ],
+    },
+    description:
+      "Momentum before a collision and after it. Both bars are the same length: in a closed system the total momentum does not change.",
+  },
+  photosynthesis: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "dim light", value: "slow", weight: 0.3 },
+        { label: "brighter", value: "faster", weight: 0.7 },
+        { label: "very bright", value: "no change", weight: 0.7 },
+      ],
+    },
+    description:
+      "The rate of photosynthesis as light gets brighter. It rises at first, then stops rising: something else, such as carbon dioxide or temperature, is now the limiting factor.",
+  },
+  enzymes: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "10 °C", value: "slow", weight: 0.25 },
+        { label: "37 °C", value: "fastest", weight: 1 },
+        { label: "80 °C", value: "none", weight: 0.02 },
+      ],
+    },
+    description:
+      "The rate of an enzyme reaction at three temperatures. It is slow when cold, fastest near body temperature, and stops when the active site is denatured by heat.",
+  },
+  diffusion: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "short path", value: "fast", weight: 1 },
+        { label: "long path", value: "slow", weight: 0.2 },
+      ],
+    },
+    description:
+      "The same substance diffusing over a short distance and a long one. The shorter the distance, the faster the net movement.",
+  },
+  respiration: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "with oxygen", value: "30 ATP", weight: 1 },
+        { label: "no oxygen", value: "2 ATP", weight: 0.07 },
+      ],
+    },
+    description:
+      "Energy captured from one glucose molecule. Aerobic respiration yields about thirty ATP. With no oxygen it yields two, because the breakdown stops early.",
   },
 };
 

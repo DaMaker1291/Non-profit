@@ -368,30 +368,30 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
   },
   introduction: {
     hook:
-      "A loaded lorry at 5 m/s is much harder to stop than a cyclist at 5 m/s, even though their speeds are equal. Momentum captures that difference: it is mass times velocity. In a collision, the total momentum before equals the total after, provided no external force acts. An airbag does not change the momentum change; it stretches the time over which it happens, reducing the force.",
+      "A loaded lorry at 5 m/s is much harder to stop than a cyclist at 5 m/s. The lorry has more mass at the same speed. Momentum captures that difference: it is mass times velocity. In a collision, the total momentum before equals the total after. That holds when no outside force acts. An airbag does not change the momentum change. It stretches the time, so the force is smaller.",
     why:
-      "Momentum is a conserved quantity, which makes it a powerful shortcut for collisions that are too complicated to analyse force by force. The conservation law applies to the system, not to each object: one object can gain momentum while another loses it. Impulse is the bridge between momentum and force, and it explains safety features that otherwise look like magic. This lesson keeps the before/after bookkeeping and the direction signs visible.",
+      "Momentum is conserved, so it is a shortcut for collisions. You compare before and after, instead of analysing every force. One object can gain momentum while another loses it. Impulse links momentum to force. That link explains airbags and crumple zones. This lesson keeps the before-and-after bookkeeping and the signs visible.",
   },
   explanation: [
     {
       heading: "Momentum is mass times velocity",
       paragraphs: [
-        "Momentum is p = mv, measured in kilogram metres per second. It is a vector: an object moving left has negative momentum if right is positive. A heavy slow object can have more momentum than a light fast one. A 2 kg trolley at 3 m/s has 6 kg m/s; a 0.5 kg ball at 8 m/s has 4 kg m/s. The comparison is not about speed alone.",
-        "The direction sign matters in a collision. If two objects move towards each other, their momenta have opposite signs before impact, and the total is the difference. Adding the sizes as if both were positive is the most common error. Choose a positive direction, write every velocity with its sign, and keep that convention through the calculation.",
+        "Momentum is mass times velocity, written p = mv. The unit is kilogram metres per second. A 2 kg trolley moving at 3 m/s has 6 kg m/s of momentum. A 0.5 kg ball moving at 8 m/s has 4 kg m/s. The trolley carries more momentum, even though the ball is faster. Momentum is not the same thing as speed.",
+        "Momentum is a vector, so its direction matters. Choose one direction and call it positive. An object moving the other way then has negative momentum. Two objects moving towards each other have momenta of opposite sign. Add them and the signs give you a difference, not a sum. This sign mistake is the most common error in collision questions. Write every velocity with its sign, and keep that choice to the end.",
       ],
     },
     {
       heading: "Total momentum is conserved in a closed system",
       paragraphs: [
-        "If no external resultant force acts on a system, the total momentum before an interaction equals the total after. In a collision where two trolleys join, the combined mass moves with a single velocity: m₁u₁ + m₂u₂ = (m₁ + m₂)v. If the second trolley is stationary, its initial momentum is zero, so 2 × 3 = 3v and v = 2 m/s.",
-        "Conservation does not mean each object keeps its momentum. The first trolley slows while the second speeds up; the total stays the same. The law is about the system. External forces such as friction eventually remove momentum from the system, which is why the conservation statement is restricted to the short interaction before friction has had a significant effect.",
+        "In a closed system, total momentum does not change during a collision. A closed system means no outside force acts on it. So the total momentum before the interaction equals the total after. When two trolleys join, they move off with one shared velocity. The equation is m₁u₁ + m₂u₂ = (m₁ + m₂)v. A 2 kg trolley at 3 m/s hits a stationary 1 kg trolley. The two join together. The momentum before is 6 kg m/s, and the combined mass is 3 kg. So 6 = 3v, and the shared velocity is 2 m/s.",
+        "Conservation does not mean each object keeps its momentum. During the collision the first trolley slows down. The second trolley speeds up from rest. One loses momentum while the other gains it. The total stays the same, because the law is about the whole system. Friction with the floor is an outside force. It slowly removes momentum from both trolleys. That is why the law applies to the short interaction, before friction matters.",
       ],
     },
     {
       heading: "Impulse connects force and time",
       paragraphs: [
-        "Impulse is force multiplied by the time over which it acts, and it equals the change in momentum: FΔt = Δp. For a 0.5 kg ball travelling at 8 m/s and stopped in 0.02 s, the momentum change is 4 kg m/s, so the average force is 4/0.02 = 200 N. Stopping the same ball in 0.2 s would require only 20 N.",
-        "This is why airbags, crumple zones and catching a ball with relaxed hands work. The momentum change is fixed by the collision, but a longer stopping time lowers the average force. The model assumes the force is constant over the interval and neglects other forces during the short collision. It also treats the objects as rigid enough that the interaction time is well defined, which is an idealisation.",
+        "Impulse is force multiplied by the time the force acts. Impulse equals the change in momentum, so FΔt = Δp. A 0.5 kg ball at 8 m/s has 4 kg m/s of momentum. Stopping it changes the momentum by 4 kg m/s. The 4 kg m/s is spread over 0.02 s. That gives 4 ÷ 0.02 = 200 N average force. If the stop takes 0.2 s, the average force is only 20 N. The momentum change is the same in both cases.",
+        "This is why airbags and crumple zones protect people. A crash still has to bring the passenger to rest. That fixes the momentum change, so Δp cannot be reduced. The airbag stretches the stopping time. A longer time in F = Δp/Δt gives a smaller average force. A smaller force does less damage to the body. The model assumes a constant force and treats the objects as rigid.",
       ],
     },
   ],

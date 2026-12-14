@@ -688,30 +688,33 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
   },
   introduction: {
     hook:
-      "The Moon does not fall into the Earth, and the International Space Station does not float beyond gravity. Both are falling continuously, but their sideways motion carries them around the Earth instead of into it. Gravity is the centripetal force that keeps them in orbit, and its strength falls with the square of the distance.",
+      "The Moon does not fall into the Earth. The Space Station does not float free of gravity. Both are falling all the time. They move sideways fast enough to keep missing the ground. Gravity is the force that holds them in orbit. Its strength falls with the square of the distance.",
     why:
-      "Gravity is the first force a learner meets that acts at a distance with no visible contact. The inverse-square law explains why weight changes with altitude and why planets farther from the Sun move more slowly. The orbit explanation corrects the common belief that astronauts are weightless because there is no gravity. This lesson connects the force law to the field strength and then to circular motion.",
+      "Gravity is the first force a learner meets that acts at a distance. Nothing touches. The inverse-square law explains why weight changes with height. It also explains why distant planets move more slowly. The orbit part corrects a common belief. Astronauts are not weightless because gravity has gone. This lesson connects the force law to field strength, then to circular motion.",
   },
   explanation: [
     {
       heading: "Every mass attracts every other mass",
       paragraphs: [
-        "Newton's law of gravitation states that the force between two point masses is proportional to the product of the masses and inversely proportional to the square of the distance between their centres. The constant G is the gravitational constant. The force is always attractive and acts along the line joining the centres.",
-        "For a uniform sphere, the field outside it behaves as if all the mass were concentrated at its centre. That is why the Earth can be treated as a point mass for satellite calculations. The model assumes point masses or uniform spheres and ignores the effects of rotation, which makes the effective weight slightly less at the equator than at the poles.",
+        "Every mass pulls on every other mass. Newton's law of gravitation gives the size of that pull. The force is proportional to both masses. It is inversely proportional to the square of the distance. The constant G is the gravitational constant. The pull always attracts, and it acts along the line between the centres.",
+        "Weight and mass are not the same thing. Mass is the amount of matter, in kilograms. Weight is the pull of gravity on that mass, in newtons. Your mass would not change on the Moon. Your weight would be about one sixth as large. Each kilogram there is pulled by a weaker field.",
+        "A uniform sphere behaves as if all its mass sat at the centre. That is why we can treat the Earth as a point mass. Satellite sums use the distance from the centre, not the surface. The model assumes point masses or uniform spheres. It ignores the Earth's spin. The spin makes weight slightly less at the equator than at the poles.",
       ],
     },
     {
       heading: "Field strength is force per unit mass",
       paragraphs: [
-        "The gravitational field strength g is the force per kilogram at a point. Near Earth's surface it is about 9.8 N/kg, so a 1 kg mass weighs 9.8 N. Far from Earth, g is smaller. The field strength of a spherical mass is g = GM/r², which is the force law divided by the test mass.",
-        "The inverse-square law means that doubling the distance from the centre quarters the field strength. At twice Earth's radius, g would be about 2.45 N/kg, so a 100 kg astronaut would weigh about 245 N instead of 980 N. The astronaut's mass is still 100 kg; only the weight changes. The model assumes the mass distribution is spherically symmetric and the distance is measured from the centre.",
+        "Gravitational field strength g is the force on each kilogram. Near the Earth's surface it is about 9.8 N/kg. A 1 kg mass therefore weighs 9.8 N. The field is weaker far from Earth. For a spherical mass, g = GM/r². That is the force law divided by the test mass.",
+        "The inverse-square law is a ratio you can use. Double the distance from the centre and the field falls to one quarter. At twice the Earth's radius, g is about 2.45 N/kg. A 100 kg astronaut weighs 245 N there, not 980 N. The mass is still 100 kg. Only the weight changes. Distance is always measured from the centre.",
+        "A field diagram shows the pull with arrows. The arrows point towards the mass that makes the field. They sit closer together where the field is stronger. Near the surface the arrows are almost parallel. That is why g is nearly constant across a classroom. Across a whole planet the arrows spread out.",
       ],
     },
     {
       heading: "Orbits are continuous free fall",
       paragraphs: [
-        "A satellite in a circular orbit moves sideways fast enough that the Earth's surface curves away beneath it at the same rate it falls. Gravity provides the centripetal force, changing the direction of the velocity without changing its magnitude. The satellite is in free fall, which is why objects inside it appear weightless relative to the spacecraft.",
-        "A geostationary satellite has a period of 24 hours and orbits above the equator in the same direction as Earth's rotation, so it stays above one point. A lower orbit has a shorter period because the gravitational field is stronger there, giving a larger centripetal acceleration and therefore a higher orbital speed; the satellite covers a smaller circumference at that higher speed, so the period falls. The model assumes a circular orbit and a spherical Earth; real orbits are slightly elliptical and are perturbed by the Moon, the Sun and Earth's uneven mass distribution.",
+        "A satellite moves sideways very fast. The Earth's surface curves away beneath it. Gravity pulls it down by about the same amount each second. So the satellite keeps missing the ground. Gravity supplies the centripetal force. It changes the direction of the velocity, not its size. This is free fall, and it is why objects seem to float.",
+        "A geostationary satellite takes 24 hours for one orbit. It sits above the equator and moves with the Earth's spin. So it stays above one point on the ground. A lower orbit sits in a stronger field. It needs a higher speed, and its period is shorter. The model assumes a circular orbit and a spherical Earth. Real orbits are slightly elliptical.",
+        "An orbit can also be elliptical. Then the distance from the centre keeps changing. The satellite moves fastest when it is closest. It moves slowest when it is farthest away. Energy is conserved along the path. A launch needs a high enough sideways speed, or the payload falls back.",
       ],
     },
   ],
@@ -990,30 +993,33 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
   },
   introduction: {
     hook:
-      "The light from distant galaxies is shifted towards the red end of the spectrum. The farther away a galaxy is, the larger the shift. That pattern is Hubble's law, and it is the main evidence that the universe is expanding. The same gravity that keeps a satellite in orbit also assembles stars and determines whether they end as white dwarfs, neutron stars or black holes.",
+      "Light from far galaxies is shifted towards the red end. The farther the galaxy, the bigger the shift. That pattern is Hubble's law. It is the main evidence that the universe is expanding. The same gravity that holds a satellite in orbit also builds stars. It decides whether a star ends as a white dwarf, a neutron star or a black hole.",
     why:
-      "Astrophysics applies familiar physics on an enormous scale. Orbits use gravity and circular motion; stars use gravity, pressure and nuclear fusion; redshift uses wave properties and the Doppler effect. The topics are often taught as separate facts, but they share one question: how do we know? The evidence for expansion is a relationship between distance and recession speed, not a picture of the Big Bang. This lesson keeps the evidence and the model distinct.",
+      "Astrophysics uses familiar physics on a huge scale. Orbits use gravity and circular motion. Stars use gravity, pressure and nuclear fusion. Redshift uses wave properties. These topics look separate, but they share one question: how do we know? The evidence for expansion is a link between distance and speed. It is not a picture of the Big Bang. This lesson keeps the evidence and the model apart.",
   },
   explanation: [
     {
       heading: "Orbits are governed by gravity",
       paragraphs: [
-        "A planet orbits a star because gravity provides the centripetal force needed to keep it moving in a curve. The force is directed towards the star and changes the planet's direction, not its speed, in a circular orbit. A smaller orbital radius requires a larger speed for the same central mass, which is why Mercury orbits faster than Neptune.",
-        "The orbital period is the time for one complete orbit. For a circular orbit, speed is the circumference divided by the period. The model assumes a circular orbit and a central mass much larger than the orbiting body; an elliptical orbit has a varying speed, and a binary system requires both masses to be considered.",
+        "A planet orbits a star because gravity pulls it inward. That pull is the centripetal force. It changes the planet's direction, not its speed. A smaller orbit needs a faster speed for the same star. That is why Mercury orbits faster than Neptune.",
+        "The orbital period is the time for one complete orbit. In a circular orbit, speed is the circumference divided by the period. The model assumes a circular orbit. It also assumes the star is much heavier than the planet. An elliptical orbit has a speed that changes along the path.",
+        "The same rule explains a satellite around the Earth. Gravity supplies the inward force. A higher orbit is farther from the mass. The pull there is weaker, so the orbit is slower. That is why the Space Station circles the Earth in about 90 minutes. The Moon takes about 27 days.",
       ],
     },
     {
       heading: "Stars form, fuse and die",
       paragraphs: [
-        "Stars form from clouds of gas and dust that collapse under gravity. As the core compresses, it heats until hydrogen nuclei fuse into helium, releasing energy that balances the inward pull of gravity. The star spends most of its life on the main sequence, fusing hydrogen in its core.",
-        "When the hydrogen runs out, the core contracts and the outer layers expand. A Sun-like star becomes a red giant, sheds its outer layers and leaves a white dwarf. A much more massive star can fuse heavier elements, then explode as a supernova, leaving a neutron star or, if the remnant is massive enough, a black hole. The model assumes the star is isolated and that mass loss during the late stages is not extreme; a close companion can change the outcome.",
+        "Stars form from clouds of gas and dust. Gravity pulls the cloud inward. The core heats up as it compresses. Hydrogen nuclei then fuse into helium. The energy released pushes outward and balances gravity. A star spends most of its life fusing hydrogen in its core. That long stage is the main sequence.",
+        "When the core runs out of hydrogen, it contracts. The outer layers expand, and a Sun-like star becomes a red giant. It later sheds those layers and leaves a white dwarf. A much heavier star can fuse heavier elements. It may explode as a supernova. What is left can be a neutron star or a black hole. Mass decides the ending.",
+        "The colour of a star tells us its surface temperature. Blue-white stars are hotter than orange stars. A star's mass sets its temperature and its brightness. Heavier stars burn their fuel much faster. They live for a few million years. A star like the Sun lasts about ten billion years.",
       ],
     },
     {
       heading: "Redshift and the expanding universe",
       paragraphs: [
-        "When a source moves away, the observed wavelength of its light increases, shifting the spectrum towards the red end. The fractional shift gives the recession speed for speeds much less than the speed of light. Hubble found that recession speed is proportional to distance: v = H₀d. For H₀ = 70 km/s per megaparsec and a galaxy 100 Mpc away, v = 7,000 km/s.",
-        "The relationship is evidence that the universe is expanding: the farther a galaxy is, the faster it recedes. It is not evidence that Earth is at the centre; the expansion looks the same from every galaxy. The model assumes the Hubble constant is the same everywhere and that peculiar velocities are small. At very large distances, the simple linear law needs correction for the history of the expansion.",
+        "Light from a source moving away has a longer wavelength. The spectrum shifts towards the red end. We call this redshift. For speeds well below light speed, the size of the shift gives the recession speed. Hubble found a simple pattern. Recession speed is proportional to distance, so v = H₀d. At 100 Mpc with H₀ = 70 km/s/Mpc, v is 7,000 km/s.",
+        "This relation is evidence that the universe is expanding. The farther a galaxy is, the faster it moves away. It does not mean Earth is at the centre. The same pattern would be seen from any galaxy. The model assumes H₀ is the same everywhere. It also assumes each galaxy's own motion is small. At very large distances, the straight-line law needs correction.",
+        "The shift is measured with dark lines in the spectrum. Each line sits at a known wavelength in the laboratory. In a galaxy's light, the same lines sit at longer wavelengths. The ratio of the change to the rest wavelength gives the redshift. That is how recession speed is found without visiting the galaxy.",
       ],
     },
   ],

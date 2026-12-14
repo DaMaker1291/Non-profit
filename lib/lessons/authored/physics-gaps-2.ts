@@ -329,7 +329,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
   objectives: [
     {
       statement:
-        "Explain that sound is a longitudinal wave that needs a medium and cannot travel through a vacuum.",
+        "Explain that sound is a longitudinal wave and needs a medium.",
       evidence:
         "The learner explains that particles vibrate parallel to the direction of travel and that no particles means no sound.",
     },
@@ -341,7 +341,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
     },
     {
       statement:
-        "Use v = fλ to relate the speed, frequency and wavelength of a sound wave.",
+        "Use v = fλ to link the speed, frequency and wavelength of a sound.",
       evidence:
         "For a 170 Hz sound travelling at 340 m/s, the learner finds a wavelength of 2 m.",
     },
@@ -353,7 +353,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
         id: "d1",
         question: "What is the difference between a transverse and a longitudinal wave?",
         answer:
-          "In a transverse wave the oscillation is perpendicular to the direction of travel; in a longitudinal wave it is parallel.",
+          "In a transverse wave the oscillation is at right angles to the travel. In a longitudinal wave it is along the travel.",
         targets: ["waves-basics"],
       },
       {
@@ -366,30 +366,30 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A bell ringing inside a glass jar fades as the air is pumped out. The bell is still moving, but there is nothing to carry the vibration to your ear. Sound is a pressure wave in a medium, not a substance that travels on its own. In air it moves at about 340 m/s, fast enough that an echo from a wall 100 m away returns in roughly half a second.",
+      "A bell ringing inside a glass jar fades as the air is pumped out. The bell is still moving, but there is nothing to carry the vibration to your ear. Sound is a pressure wave in a medium, not a substance that travels on its own. In air it moves at about 340 m/s. An echo from a wall 100 m away returns in about half a second.",
     why:
-      "Sound is the wave topic where the medium matters most. Frequency sets pitch, amplitude sets loudness and the medium sets speed. Echoes turn the speed into a distance measurement, provided the round trip is halved. Standing waves in pipes and strings explain musical notes. This lesson connects the particle picture to the measurements so the formulas are not detached facts.",
+      "Sound is the wave topic where the medium matters most. Frequency sets pitch, amplitude sets loudness and the medium sets speed. An echo turns that speed into a measurement of distance. Standing waves in pipes and strings explain musical notes. This lesson links the particle picture to the measurements. The formulas then have a reason behind them.",
   },
   explanation: [
     {
       heading: "Sound is a longitudinal pressure wave",
       paragraphs: [
-        "A vibrating source pushes and pulls on the surrounding particles. The particles oscillate parallel to the direction the wave travels, creating regions of compression and rarefaction. The particles themselves do not travel from the source to the ear; they pass the disturbance along. That is why a sound can travel across a room without the air arriving at your ear.",
-        "A medium is required because the disturbance is carried by particle interactions. In a vacuum there are no particles to compress, so sound cannot travel. Light can, which is why a spacecraft explosion would be silent to an observer in space. The model assumes a continuous medium and small pressure variations; a very low pressure or a very high intensity would need a more careful treatment.",
+        "A vibrating source pushes and pulls on the air around it. The air particles move back and forth along the same line the sound travels. Scientists call this a longitudinal wave. The moving particles crowd together in some places and spread out in others. The crowded parts are called compressions. The spread-out parts are called rarefactions. The particles do not travel from the bell to your ear. They pass the push along to their neighbours instead. That is why sound crosses a room without the air arriving at your ear.",
+        "A sound needs a material to travel through. That material is called a medium. In a vacuum there are no particles to squeeze. So a bell in an empty jar makes no sound at all. The bell still vibrates, but nothing carries the vibration away. Light can cross a vacuum, which is why films show silent explosions in space. The simple model assumes the air is continuous and the pressure changes are small. A very thin gas or a very loud sound would need a more careful model.",
       ],
     },
     {
       heading: "Frequency is pitch, amplitude is loudness",
       paragraphs: [
-        "The frequency of a sound is the number of oscillations per second, measured in hertz. A higher frequency is heard as a higher pitch. Human hearing spans roughly 20 Hz to 20 kHz, although the upper limit falls with age. Infrasound is below the audible range and ultrasound is above it; both are still sound waves, just outside human perception.",
-        "Amplitude is the maximum displacement or pressure variation and determines loudness. Loudness is often measured on a decibel scale, which is logarithmic, so a small increase in decibels can mean a large increase in intensity. Doubling the amplitude does not double the decibel reading. The medium and temperature affect the speed; in air at room temperature, sound travels at about 340 m/s.",
+        "Frequency is the number of times the air vibrates each second. We measure it in hertz, which means times per second. A high frequency is heard as a high pitch. A low frequency is heard as a low pitch. Most people hear from about 20 Hz to 20 kHz. The top of that range falls as people get older. Infrasound sits below the range we can hear. Ultrasound sits above it. Both are still sound waves, and both can be measured.",
+        "Amplitude is the size of the pressure change. A bigger amplitude is heard as a louder sound. Loudness is measured in decibels, on a scale that grows quickly. A small rise in decibels can mean a large rise in energy. Doubling the amplitude does not double the decibel reading. The medium and its temperature set the speed of sound. In air at room temperature, sound travels at about 340 m/s. Sound travels faster in water and faster still in steel.",
       ],
     },
     {
       heading: "Echoes and standing waves",
       paragraphs: [
-        "An echo is a reflection of sound. If a pulse returns after a time t, it has travelled to the reflector and back, so the distance is d = vt/2. For a 0.6 s round trip at 340 m/s, the total distance is 204 m and the wall is 102 m away. Forgetting the factor of two is the standard error and doubles the answer.",
-        "In a pipe or string, waves reflect at the ends and can form a standing wave. The fundamental frequency has a node at a closed end and an antinode at an open end. For a pipe open at both ends, the fundamental wavelength is twice the pipe length, so f = v/(2L). The model assumes a uniform pipe, a known speed and negligible end corrections; real instruments have complicated shapes and the end correction shifts the note.",
+        "An echo is a reflection of sound from a hard surface. The sound travels to the wall and back again. If the round trip takes t seconds, the total path is vt metres. The wall is half of that away, so d = vt/2. A clap that returns after 0.6 s has travelled 204 m. The wall is 102 m away. Forgetting the factor of two is the usual mistake. It doubles the answer and puts the wall too far away.",
+        "Sound reflects at the ends of a pipe or a string. The reflected waves can add together to make a standing wave. A standing wave has points that stay still, called nodes. It also has points that move most, called antinodes. A pipe open at both ends fits half a wavelength at its lowest note. So the wavelength is twice the pipe length, and f = v/(2L). A pipe closed at one end fits a quarter wavelength instead. Real instruments are not simple pipes. Their shape and the open end shift the note a little.",
       ],
     },
   ],
@@ -595,7 +595,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
       whyItTransfers:
         "The lesson uses echo timing and the wave equation. The pipe introduces a standing wave with a boundary condition, so the learner must connect wavelength to pipe length before using v = fλ.",
       answer:
-        "For a pipe open at both ends, the fundamental standing wave has an antinode at each open end and one node in the middle, so the pipe length is half a wavelength. Thus λ = 2L = 1.0 m. Then f = v/λ = 340/1.0 = 340 Hz. The air column resonates because reflections at the open ends reinforce certain frequencies. The calculation assumes the speed is 340 m/s throughout, the pipe is uniform, and end corrections are negligible.",
+        "For a pipe open at both ends, the lowest note has an antinode at each end. It has one node in the middle. So the pipe length is half a wavelength. Thus λ = 2L = 1.0 m. Then f = v/λ = 340/1.0 = 340 Hz. The air column resonates because reflections at the open ends reinforce certain frequencies. The calculation assumes the speed is 340 m/s throughout, the pipe is uniform, and end corrections are negligible.",
       marking: [
         "Relates the fundamental wavelength to twice the pipe length.",
         "Uses v = fλ to get 340 Hz.",

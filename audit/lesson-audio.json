@@ -3818,49 +3818,49 @@
       "words": 17
     },
     "physics/momentum/why": {
-      "hash": "c31dbe5f83da6bc3",
-      "bytes": 35472,
-      "seconds": 8.7,
+      "hash": "8ac1dfa183cdb9b0",
+      "bytes": 38744,
+      "seconds": 9.1,
       "audio": "/audio/physics/momentum/why.m4a",
+      "subject": "physics",
+      "conceptId": "momentum",
+      "words": 20
+    },
+    "physics/momentum/start": {
+      "hash": "c134afa4d726cad7",
+      "bytes": 24741,
+      "seconds": 6.1,
+      "audio": "/audio/physics/momentum/start.m4a",
+      "subject": "physics",
+      "conceptId": "momentum",
+      "words": 24
+    },
+    "physics/momentum/idea-1": {
+      "hash": "7c7e31c396fcfb8e",
+      "bytes": 32105,
+      "seconds": 7.2,
+      "audio": "/audio/physics/momentum/idea-1.m4a",
+      "subject": "physics",
+      "conceptId": "momentum",
+      "words": 16
+    },
+    "physics/momentum/idea-2": {
+      "hash": "6e82ebc2fbb13e25",
+      "bytes": 37903,
+      "seconds": 8.5,
+      "audio": "/audio/physics/momentum/idea-2.m4a",
       "subject": "physics",
       "conceptId": "momentum",
       "words": 22
     },
-    "physics/momentum/start": {
-      "hash": "c72739e1cd531162",
-      "bytes": 41232,
-      "seconds": 10,
-      "audio": "/audio/physics/momentum/start.m4a",
-      "subject": "physics",
-      "conceptId": "momentum",
-      "words": 30
-    },
-    "physics/momentum/idea-1": {
-      "hash": "8efe9c19d8f079c0",
-      "bytes": 36442,
-      "seconds": 8.8,
-      "audio": "/audio/physics/momentum/idea-1.m4a",
-      "subject": "physics",
-      "conceptId": "momentum",
-      "words": 26
-    },
-    "physics/momentum/idea-2": {
-      "hash": "5e19dd6054599701",
-      "bytes": 30003,
-      "seconds": 7.4,
-      "audio": "/audio/physics/momentum/idea-2.m4a",
-      "subject": "physics",
-      "conceptId": "momentum",
-      "words": 19
-    },
     "physics/momentum/idea-3": {
-      "hash": "283724d543e267cd",
-      "bytes": 33763,
-      "seconds": 8.3,
+      "hash": "f7d230b56608fc9a",
+      "bytes": 37015,
+      "seconds": 8.8,
       "audio": "/audio/physics/momentum/idea-3.m4a",
       "subject": "physics",
       "conceptId": "momentum",
-      "words": 24
+      "words": 23
     },
     "physics/momentum/see-1": {
       "hash": "1538e65c445e084e",
@@ -4790,31 +4790,31 @@
       "words": 21
     },
     "physics/sound-acoustics/idea-1": {
-      "hash": "8b64a8abea327330",
-      "bytes": 49524,
-      "seconds": 11.8,
+      "hash": "4d94c6acf725ec82",
+      "bytes": 36591,
+      "seconds": 8.9,
       "audio": "/audio/physics/sound-acoustics/idea-1.m4a",
       "subject": "physics",
       "conceptId": "sound-acoustics",
-      "words": 26
+      "words": 25
     },
     "physics/sound-acoustics/idea-2": {
-      "hash": "b72984d123a57906",
-      "bytes": 36024,
-      "seconds": 8.6,
+      "hash": "959c36461b5ae536",
+      "bytes": 30791,
+      "seconds": 7.5,
       "audio": "/audio/physics/sound-acoustics/idea-2.m4a",
       "subject": "physics",
       "conceptId": "sound-acoustics",
-      "words": 24
+      "words": 21
     },
     "physics/sound-acoustics/idea-3": {
-      "hash": "09bde34bc1763007",
-      "bytes": 35913,
-      "seconds": 8.4,
+      "hash": "b0e7de9fd81ff828",
+      "bytes": 29093,
+      "seconds": 6.6,
       "audio": "/audio/physics/sound-acoustics/idea-3.m4a",
       "subject": "physics",
       "conceptId": "sound-acoustics",
-      "words": 29
+      "words": 20
     },
     "physics/sound-acoustics/see-1": {
       "hash": "84050320f9e1a4c2",
@@ -6104,49 +6104,49 @@
       "words": 11
     },
     "physics/astrophysics/start": {
-      "hash": "0a5afd4c40d5ef84",
-      "bytes": 33844,
-      "seconds": 8.2,
+      "hash": "73b6f911e165ceb7",
+      "bytes": 29368,
+      "seconds": 6.4,
       "audio": "/audio/physics/astrophysics/start.m4a",
       "subject": "physics",
       "conceptId": "astrophysics",
-      "words": 24
+      "words": 18
     },
     "physics/astrophysics/why": {
-      "hash": "d7ad9f5bd6ce86ef",
-      "bytes": 55041,
-      "seconds": 13.2,
+      "hash": "7b5bf0773a1db4a8",
+      "bytes": 26695,
+      "seconds": 6.3,
       "audio": "/audio/physics/astrophysics/why.m4a",
       "subject": "physics",
       "conceptId": "astrophysics",
-      "words": 29
+      "words": 14
     },
     "physics/astrophysics/idea-2": {
-      "hash": "18ae826acd9848ab",
-      "bytes": 18586,
-      "seconds": 4.6,
+      "hash": "c126645a47ca0b93",
+      "bytes": 23185,
+      "seconds": 5.5,
       "audio": "/audio/physics/astrophysics/idea-2.m4a",
       "subject": "physics",
       "conceptId": "astrophysics",
-      "words": 12
+      "words": 13
     },
     "physics/astrophysics/idea-1": {
-      "hash": "ca85d1f88a997cc5",
-      "bytes": 27643,
-      "seconds": 6.7,
+      "hash": "fe6d8a2f1bfef2ea",
+      "bytes": 26140,
+      "seconds": 5.8,
       "audio": "/audio/physics/astrophysics/idea-1.m4a",
       "subject": "physics",
       "conceptId": "astrophysics",
-      "words": 19
+      "words": 16
     },
     "physics/astrophysics/idea-3": {
-      "hash": "f1fd6cd1f39ba025",
-      "bytes": 28241,
-      "seconds": 6.9,
+      "hash": "f8d8a48f24f89f9c",
+      "bytes": 24694,
+      "seconds": 5.9,
       "audio": "/audio/physics/astrophysics/idea-3.m4a",
       "subject": "physics",
       "conceptId": "astrophysics",
-      "words": 19
+      "words": 17
     },
     "physics/astrophysics/see-1": {
       "hash": "13241e7acf0b46b3",
@@ -6482,49 +6482,49 @@
       "words": 13
     },
     "physics/gravity-fields/start": {
-      "hash": "4a7fb3d72bd4042f",
-      "bytes": 25094,
-      "seconds": 6.1,
+      "hash": "442578e00e307380",
+      "bytes": 23033,
+      "seconds": 5.6,
       "audio": "/audio/physics/gravity-fields/start.m4a",
-      "subject": "physics",
-      "conceptId": "gravity-fields",
-      "words": 18
-    },
-    "physics/gravity-fields/why": {
-      "hash": "cb87d7a3c90881f7",
-      "bytes": 21338,
-      "seconds": 5.2,
-      "audio": "/audio/physics/gravity-fields/why.m4a",
       "subject": "physics",
       "conceptId": "gravity-fields",
       "words": 17
     },
+    "physics/gravity-fields/why": {
+      "hash": "e9696dfcfaa6ce7f",
+      "bytes": 24361,
+      "seconds": 5.4,
+      "audio": "/audio/physics/gravity-fields/why.m4a",
+      "subject": "physics",
+      "conceptId": "gravity-fields",
+      "words": 15
+    },
     "physics/gravity-fields/idea-1": {
-      "hash": "f1c8e75b4bdd8412",
-      "bytes": 46790,
-      "seconds": 11.4,
+      "hash": "dd4f45b2c953a676",
+      "bytes": 26026,
+      "seconds": 6.3,
       "audio": "/audio/physics/gravity-fields/idea-1.m4a",
       "subject": "physics",
       "conceptId": "gravity-fields",
-      "words": 32
+      "words": 17
     },
     "physics/gravity-fields/idea-2": {
-      "hash": "f0aa74e5aa147c0b",
-      "bytes": 42689,
-      "seconds": 10.4,
+      "hash": "4e8640ba90abe30e",
+      "bytes": 31054,
+      "seconds": 7.6,
       "audio": "/audio/physics/gravity-fields/idea-2.m4a",
       "subject": "physics",
       "conceptId": "gravity-fields",
-      "words": 28
+      "words": 18
     },
     "physics/gravity-fields/idea-3": {
-      "hash": "8156eaf82eecf795",
-      "bytes": 31948,
-      "seconds": 7.8,
+      "hash": "e48384e78d6aa266",
+      "bytes": 24912,
+      "seconds": 6.1,
       "audio": "/audio/physics/gravity-fields/idea-3.m4a",
       "subject": "physics",
       "conceptId": "gravity-fields",
-      "words": 24
+      "words": 13
     },
     "physics/gravity-fields/see-1": {
       "hash": "023f541c790047fd",
@@ -7085,40 +7085,40 @@
       "words": 26
     },
     "biology/enzymes/idea-1": {
-      "hash": "563bc2e3670772b5",
-      "bytes": 26266,
-      "seconds": 6.5,
+      "hash": "db662685842709fd",
+      "bytes": 25952,
+      "seconds": 6.4,
       "audio": "/audio/biology/enzymes/idea-1.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
-      "words": 20
+      "words": 17
     },
     "biology/enzymes/idea-3": {
-      "hash": "44b92952587cbb05",
-      "bytes": 29193,
-      "seconds": 7.2,
+      "hash": "52e12ebd5e083d85",
+      "bytes": 31534,
+      "seconds": 7.4,
       "audio": "/audio/biology/enzymes/idea-3.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
-      "words": 18
+      "words": 17
     },
     "biology/enzymes/idea-2": {
-      "hash": "c09bc03905027ed6",
-      "bytes": 41401,
-      "seconds": 10.1,
+      "hash": "d3dd50f74f22a670",
+      "bytes": 36784,
+      "seconds": 8.5,
       "audio": "/audio/biology/enzymes/idea-2.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
-      "words": 30
+      "words": 25
     },
     "biology/enzymes/idea-4": {
-      "hash": "8d34271d243e36a4",
-      "bytes": 34731,
-      "seconds": 8.5,
+      "hash": "cc016eac9a23c553",
+      "bytes": 31535,
+      "seconds": 7.7,
       "audio": "/audio/biology/enzymes/idea-4.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
-      "words": 23
+      "words": 20
     },
     "biology/enzymes/see-1": {
       "hash": "ed835c97b0a07684",
@@ -7886,13 +7886,13 @@
       "words": 19
     },
     "biology/diffusion/idea-1": {
-      "hash": "c2ad26068cbd8a26",
-      "bytes": 26265,
-      "seconds": 6.4,
+      "hash": "8a6211deb659c4a7",
+      "bytes": 27479,
+      "seconds": 6.7,
       "audio": "/audio/biology/diffusion/idea-1.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
-      "words": 14
+      "words": 21
     },
     "biology/diffusion/why": {
       "hash": "d367b7e8faeecb31",
@@ -7904,31 +7904,31 @@
       "words": 23
     },
     "biology/diffusion/idea-2": {
-      "hash": "184687a01e2089c2",
-      "bytes": 29272,
-      "seconds": 7.2,
+      "hash": "d6e3fd251382cbee",
+      "bytes": 29331,
+      "seconds": 6.6,
       "audio": "/audio/biology/diffusion/idea-2.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
-      "words": 20
+      "words": 17
     },
     "biology/diffusion/idea-3": {
-      "hash": "5b96741e49ad56b4",
-      "bytes": 23017,
-      "seconds": 5.6,
+      "hash": "524130e445fa4dbb",
+      "bytes": 24521,
+      "seconds": 5.9,
       "audio": "/audio/biology/diffusion/idea-3.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
-      "words": 13
+      "words": 12
     },
     "biology/diffusion/idea-4": {
-      "hash": "e2ebfeea36232191",
-      "bytes": 43449,
-      "seconds": 10.4,
+      "hash": "48fc280a5dfcedf1",
+      "bytes": 34933,
+      "seconds": 7.7,
       "audio": "/audio/biology/diffusion/idea-4.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
-      "words": 26
+      "words": 20
     },
     "biology/diffusion/see-1": {
       "hash": "e999ca1e0ec51498",
@@ -8093,40 +8093,40 @@
       "words": 16
     },
     "biology/photosynthesis/idea-1": {
-      "hash": "795cd4961debbb36",
-      "bytes": 23460,
-      "seconds": 5.7,
+      "hash": "214acfc5e008a366",
+      "bytes": 25407,
+      "seconds": 6.1,
       "audio": "/audio/biology/photosynthesis/idea-1.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 12
+    },
+    "biology/photosynthesis/idea-2": {
+      "hash": "2eebcbb79c439c89",
+      "bytes": 25316,
+      "seconds": 6,
+      "audio": "/audio/biology/photosynthesis/idea-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 14
+    },
+    "biology/photosynthesis/idea-3": {
+      "hash": "f78c58b96ba18ed5",
+      "bytes": 23294,
+      "seconds": 5.3,
+      "audio": "/audio/biology/photosynthesis/idea-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
       "words": 11
     },
-    "biology/photosynthesis/idea-2": {
-      "hash": "be41467f79627968",
-      "bytes": 17800,
-      "seconds": 4.4,
-      "audio": "/audio/biology/photosynthesis/idea-2.m4a",
-      "subject": "biology",
-      "conceptId": "photosynthesis",
-      "words": 12
-    },
-    "biology/photosynthesis/idea-3": {
-      "hash": "9254db06a6fd4a51",
-      "bytes": 30103,
-      "seconds": 7.2,
-      "audio": "/audio/biology/photosynthesis/idea-3.m4a",
-      "subject": "biology",
-      "conceptId": "photosynthesis",
-      "words": 18
-    },
     "biology/photosynthesis/idea-4": {
-      "hash": "a656c09440a59280",
-      "bytes": 22167,
-      "seconds": 5.2,
+      "hash": "c926d622e47578d6",
+      "bytes": 24186,
+      "seconds": 5.9,
       "audio": "/audio/biology/photosynthesis/idea-4.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 12
+      "words": 16
     },
     "biology/photosynthesis/see-2": {
       "hash": "e41129a012e5b60f",
@@ -8273,58 +8273,58 @@
       "words": 12
     },
     "biology/respiration/start": {
-      "hash": "48fa9b27c6092d83",
-      "bytes": 43320,
-      "seconds": 10.4,
+      "hash": "ddf92d4e53fa415b",
+      "bytes": 34239,
+      "seconds": 8.1,
       "audio": "/audio/biology/respiration/start.m4a",
       "subject": "biology",
       "conceptId": "respiration",
-      "words": 29
+      "words": 23
     },
     "biology/respiration/why": {
-      "hash": "e684ba7c09f92b8b",
-      "bytes": 56849,
-      "seconds": 13.3,
+      "hash": "5eaf26219df8da46",
+      "bytes": 44835,
+      "seconds": 10.6,
       "audio": "/audio/biology/respiration/why.m4a",
       "subject": "biology",
       "conceptId": "respiration",
-      "words": 31
+      "words": 25
     },
     "biology/respiration/idea-2": {
-      "hash": "210602d07ab5d665",
-      "bytes": 25480,
-      "seconds": 6.3,
+      "hash": "0e39e88fecacc807",
+      "bytes": 27364,
+      "seconds": 6.7,
       "audio": "/audio/biology/respiration/idea-2.m4a",
       "subject": "biology",
       "conceptId": "respiration",
       "words": 15
     },
     "biology/respiration/idea-1": {
-      "hash": "f5b242bed3b2d329",
-      "bytes": 42172,
-      "seconds": 10,
+      "hash": "039298a494b9f3b7",
+      "bytes": 32416,
+      "seconds": 7.5,
       "audio": "/audio/biology/respiration/idea-1.m4a",
       "subject": "biology",
       "conceptId": "respiration",
-      "words": 26
+      "words": 20
     },
     "biology/respiration/idea-3": {
-      "hash": "79e6764595f23b37",
-      "bytes": 25257,
-      "seconds": 6.2,
+      "hash": "eb7f7c2b7924b3d2",
+      "bytes": 31169,
+      "seconds": 6.8,
       "audio": "/audio/biology/respiration/idea-3.m4a",
       "subject": "biology",
       "conceptId": "respiration",
       "words": 16
     },
     "biology/respiration/idea-4": {
-      "hash": "c8d36d1b7ccc42aa",
-      "bytes": 26497,
-      "seconds": 6.5,
+      "hash": "384350db2ed6b282",
+      "bytes": 26687,
+      "seconds": 5.9,
       "audio": "/audio/biology/respiration/idea-4.m4a",
       "subject": "biology",
       "conceptId": "respiration",
-      "words": 19
+      "words": 17
     },
     "biology/respiration/see-2": {
       "hash": "8ab3e152b0f8482f",
@@ -26782,12 +26782,12 @@
     }
   },
   "lessons": {
-    "physics/radioactivity": {
-      "subject": "physics",
-      "conceptId": "radioactivity",
+    "biology/respiration": {
+      "subject": "biology",
+      "conceptId": "respiration",
       "frames": 22,
-      "bytes": 754954,
-      "seconds": 178.29999999999998
+      "bytes": 825648,
+      "seconds": 195.60000000000002
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26832,6 +26832,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-14T21:37:58.524Z",
+  "renderedAt": "2026-12-14T22:35:06.104Z",
   "engine": "piper"
 }

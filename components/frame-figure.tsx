@@ -129,6 +129,97 @@ function BarParts({ spec }: { spec: Extract<FrameFigureSpec, { kind: "bar-parts"
   );
 }
 
+/** Bars, with the category to the LEFT and the value inside the bar. Nothing is
+ *  printed under a shape: a label below a bar reads as a caption for the next
+ *  one, which is how a comparison becomes a list. */
+function Bars({ spec }: { spec: Extract<FrameFigureSpec, { kind: "bars" }> }) {
+  const rowH = 44;
+  const H = spec.bars.length * rowH + 10;
+  const labelW = 108;
+  const barX = PAD + labelW;
+  const barMax = W - barX - PAD;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="presentation" aria-hidden="true">
+      {spec.bars.map((bar, i) => {
+        const y = 4 + i * rowH;
+        const w = Math.max(8, barMax * Math.min(1, Math.max(0, bar.weight)));
+        // THE VALUE SITS INSIDE ITS OWN BAR when the bar is long enough to hold
+        // it, and just after it when the bar is tiny. Printed past the end of a
+        // full-width bar it ran off the right edge of the 300-unit viewBox and
+        // was clipped — measured in the screenshot ("9.8 N" read as "9").
+        const inside = w >= 78;
+        return (
+          <g key={i}>
+            <text x={PAD} y={y + 26} fontSize={18} fontWeight={650} fill="var(--text)">
+              {bar.label}
+            </text>
+            <rect
+              x={barX}
+              y={y + 8}
+              width={w}
+              height={26}
+              rx={5}
+              fill={i === 0 ? "var(--accent-soft)" : "var(--surface-sunken)"}
+              stroke={i === 0 ? "var(--accent)" : "var(--line)"}
+              strokeWidth={1.3}
+            />
+            {/* A TINY BAR PUTS ITS VALUE AT THE RIGHT EDGE OF THE CHART. Placed
+                just after the bar it landed on the tail of its own label —
+                "without oxygen" printed "r2 ATP" across it, seen in the
+                respiration screenshot. The right edge is clear of every bar. */}
+            <text
+              x={inside ? barX + w - 8 : W - PAD}
+              y={y + 26}
+              textAnchor={inside ? "end" : "end"}
+              fontSize={18}
+              fontWeight={700}
+              fill="var(--text)"
+            >
+              {bar.value}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** Two traces of one width. The count of waves is the frequency, so the shape
+ *  says it without a number. The first label starts INSIDE the frame: at the
+ *  top edge it was drawn above the viewBox and clipped away (seen in the
+ *  sound-acoustics screenshot, where only one of the two labels showed). */
+function FrameWave({ spec }: { spec: Extract<FrameFigureSpec, { kind: "frame-wave" }> }) {
+  const rowH = 68;
+  const H = spec.traces.length * rowH + 6;
+  const amp = 16;
+  const left = PAD + 4;
+  const right = W - PAD - 4;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="presentation" aria-hidden="true">
+      {spec.traces.map((trace, i) => {
+        const labelY = i * rowH + 22;
+        const mid = i * rowH + 54;
+        const span = right - left;
+        const steps = Math.max(2, trace.cycles * 24);
+        let d = `M ${left} ${mid}`;
+        for (let s = 1; s <= steps; s += 1) {
+          const x = left + (span * s) / steps;
+          const y = mid - amp * Math.sin((2 * Math.PI * trace.cycles * s) / steps);
+          d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+        }
+        return (
+          <g key={i}>
+            <text x={left} y={labelY} fontSize={18} fontWeight={650} fill="var(--text)">
+              {trace.label}
+            </text>
+            <path d={d} fill="none" stroke="var(--accent)" strokeWidth={2.2} strokeLinejoin="round" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function FrameFigureView({ figure }: { figure: FrameFigure }) {
   return (
     <div
@@ -140,8 +231,12 @@ export function FrameFigureView({ figure }: { figure: FrameFigure }) {
     >
       {figure.spec.kind === "price-cards" ? (
         <PriceCards spec={figure.spec} />
-      ) : (
+      ) : figure.spec.kind === "bar-parts" ? (
         <BarParts spec={figure.spec} />
+      ) : figure.spec.kind === "bars" ? (
+        <Bars spec={figure.spec} />
+      ) : (
+        <FrameWave spec={figure.spec} />
       )}
     </div>
   );
