@@ -4223,31 +4223,31 @@
       "words": 26
     },
     "physics/work-power/idea-1": {
-      "hash": "811daf7a54a03f53",
-      "bytes": 36937,
-      "seconds": 8.3,
+      "hash": "cd191b211c2acf6b",
+      "bytes": 25980,
+      "seconds": 6.3,
       "audio": "/audio/physics/work-power/idea-1.m4a",
       "subject": "physics",
       "conceptId": "work-power",
-      "words": 28
+      "words": 18
     },
     "physics/work-power/idea-2": {
-      "hash": "13068791577b4497",
-      "bytes": 20625,
-      "seconds": 5.1,
+      "hash": "8a7b2c431ec29884",
+      "bytes": 21895,
+      "seconds": 5.4,
       "audio": "/audio/physics/work-power/idea-2.m4a",
       "subject": "physics",
       "conceptId": "work-power",
-      "words": 14
+      "words": 17
     },
     "physics/work-power/idea-3": {
-      "hash": "107ea0c1d5e4a961",
-      "bytes": 29530,
-      "seconds": 7.2,
+      "hash": "f15b165889460bc4",
+      "bytes": 29133,
+      "seconds": 6.9,
       "audio": "/audio/physics/work-power/idea-3.m4a",
       "subject": "physics",
       "conceptId": "work-power",
-      "words": 15
+      "words": 17
     },
     "physics/work-power/see-1": {
       "hash": "ab6732f35d77486f",
@@ -4583,49 +4583,49 @@
       "words": 25
     },
     "physics/light-optics/start": {
-      "hash": "81cde12ef6087789",
-      "bytes": 30723,
-      "seconds": 7.3,
+      "hash": "e6a759ed07a94253",
+      "bytes": 30696,
+      "seconds": 7.4,
       "audio": "/audio/physics/light-optics/start.m4a",
       "subject": "physics",
       "conceptId": "light-optics",
       "words": 23
     },
     "physics/light-optics/why": {
-      "hash": "fffda10bde417b64",
-      "bytes": 36790,
-      "seconds": 8.8,
+      "hash": "f8facd9e10c94ef3",
+      "bytes": 34918,
+      "seconds": 8.2,
       "audio": "/audio/physics/light-optics/why.m4a",
       "subject": "physics",
       "conceptId": "light-optics",
-      "words": 22
+      "words": 20
     },
     "physics/light-optics/idea-1": {
-      "hash": "3d4024131ab956b7",
-      "bytes": 25632,
-      "seconds": 6.3,
+      "hash": "541d6e93edc24ce5",
+      "bytes": 32235,
+      "seconds": 7.7,
       "audio": "/audio/physics/light-optics/idea-1.m4a",
       "subject": "physics",
       "conceptId": "light-optics",
-      "words": 18
+      "words": 20
     },
     "physics/light-optics/idea-2": {
-      "hash": "4a670fb7b0a6f635",
-      "bytes": 40997,
-      "seconds": 9.8,
+      "hash": "a521da5f23cebcac",
+      "bytes": 39920,
+      "seconds": 9.2,
       "audio": "/audio/physics/light-optics/idea-2.m4a",
       "subject": "physics",
       "conceptId": "light-optics",
-      "words": 30
+      "words": 28
     },
     "physics/light-optics/idea-3": {
-      "hash": "7af83e3ac8ced468",
-      "bytes": 42183,
-      "seconds": 10.1,
+      "hash": "eb75ab7d46f43bfe",
+      "bytes": 35471,
+      "seconds": 8.5,
       "audio": "/audio/physics/light-optics/idea-3.m4a",
       "subject": "physics",
       "conceptId": "light-optics",
-      "words": 28
+      "words": 26
     },
     "physics/light-optics/see-1": {
       "hash": "c2240369a289cf42",
@@ -5528,9 +5528,9 @@
       "words": 10
     },
     "physics/thermal-physics/start": {
-      "hash": "aa0336ac67c14144",
-      "bytes": 19000,
-      "seconds": 4.7,
+      "hash": "79017131f82ffed3",
+      "bytes": 21251,
+      "seconds": 5.2,
       "audio": "/audio/physics/thermal-physics/start.m4a",
       "subject": "physics",
       "conceptId": "thermal-physics",
@@ -5546,40 +5546,40 @@
       "words": 12
     },
     "physics/thermal-physics/why": {
-      "hash": "58024519c44ee991",
-      "bytes": 56076,
-      "seconds": 13,
+      "hash": "be137f54ac199618",
+      "bytes": 21965,
+      "seconds": 5.1,
       "audio": "/audio/physics/thermal-physics/why.m4a",
       "subject": "physics",
       "conceptId": "thermal-physics",
-      "words": 31
+      "words": 12
     },
     "physics/thermal-physics/idea-2": {
-      "hash": "3d7eae018fd8d3c7",
-      "bytes": 34788,
-      "seconds": 8.5,
+      "hash": "96c9b43a706bbdbf",
+      "bytes": 43969,
+      "seconds": 10.7,
       "audio": "/audio/physics/thermal-physics/idea-2.m4a",
       "subject": "physics",
       "conceptId": "thermal-physics",
-      "words": 27
+      "words": 23
     },
     "physics/thermal-physics/idea-1": {
-      "hash": "1b04b49547944810",
-      "bytes": 42539,
-      "seconds": 10.2,
+      "hash": "da2e78979e8918d6",
+      "bytes": 34332,
+      "seconds": 8.2,
       "audio": "/audio/physics/thermal-physics/idea-1.m4a",
       "subject": "physics",
       "conceptId": "thermal-physics",
-      "words": 32
+      "words": 24
     },
     "physics/thermal-physics/idea-3": {
-      "hash": "8d8ab061f7496399",
-      "bytes": 57405,
-      "seconds": 13.8,
+      "hash": "ac637210cca6cf19",
+      "bytes": 32401,
+      "seconds": 7.5,
       "audio": "/audio/physics/thermal-physics/idea-3.m4a",
       "subject": "physics",
       "conceptId": "thermal-physics",
-      "words": 32
+      "words": 18
     },
     "physics/thermal-physics/see-1": {
       "hash": "ae61d8e4fd53ef07",
@@ -5726,49 +5726,49 @@
       "words": 11
     },
     "physics/pressure-fluids/start": {
-      "hash": "c3ee4f3b617564b4",
-      "bytes": 30242,
-      "seconds": 7.4,
+      "hash": "d4f42846aa260bff",
+      "bytes": 24267,
+      "seconds": 5.9,
       "audio": "/audio/physics/pressure-fluids/start.m4a",
       "subject": "physics",
       "conceptId": "pressure-fluids",
-      "words": 26
+      "words": 19
     },
     "physics/pressure-fluids/why": {
-      "hash": "c16657570dcb12ce",
-      "bytes": 41537,
-      "seconds": 10.1,
+      "hash": "6f45af78a531e8af",
+      "bytes": 19936,
+      "seconds": 4.8,
       "audio": "/audio/physics/pressure-fluids/why.m4a",
       "subject": "physics",
       "conceptId": "pressure-fluids",
-      "words": 28
+      "words": 13
     },
     "physics/pressure-fluids/idea-1": {
-      "hash": "cf3373ed0ac7b0e7",
-      "bytes": 25148,
-      "seconds": 6.2,
+      "hash": "bf8a08e1a930b2fc",
+      "bytes": 27195,
+      "seconds": 6.7,
       "audio": "/audio/physics/pressure-fluids/idea-1.m4a",
       "subject": "physics",
       "conceptId": "pressure-fluids",
-      "words": 15
+      "words": 19
     },
     "physics/pressure-fluids/idea-2": {
-      "hash": "e51798d6754ac6ef",
-      "bytes": 38857,
-      "seconds": 9.5,
+      "hash": "2e5eb5f274fe8507",
+      "bytes": 32683,
+      "seconds": 7.6,
       "audio": "/audio/physics/pressure-fluids/idea-2.m4a",
       "subject": "physics",
       "conceptId": "pressure-fluids",
-      "words": 25
+      "words": 24
     },
     "physics/pressure-fluids/idea-3": {
-      "hash": "071f032cf02f64da",
-      "bytes": 22654,
-      "seconds": 5.5,
+      "hash": "dab91a4a5d6cd91a",
+      "bytes": 26411,
+      "seconds": 6.3,
       "audio": "/audio/physics/pressure-fluids/idea-3.m4a",
       "subject": "physics",
       "conceptId": "pressure-fluids",
-      "words": 16
+      "words": 19
     },
     "physics/pressure-fluids/see-1": {
       "hash": "aada09a3efc08fd6",
@@ -26800,12 +26800,12 @@
     }
   },
   "lessons": {
-    "physics/magnetism": {
+    "physics/light-optics": {
       "subject": "physics",
-      "conceptId": "magnetism",
+      "conceptId": "light-optics",
       "frames": 21,
-      "bytes": 657261,
-      "seconds": 158.9
+      "bytes": 855133,
+      "seconds": 203.6
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26850,6 +26850,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-15T00:04:11.348Z",
+  "renderedAt": "2026-12-15T01:08:29.561Z",
   "engine": "piper"
 }

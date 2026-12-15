@@ -267,6 +267,51 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "The force on a wire in a magnetic field doubles when the current doubles. Twice the current gives twice the force, because the force is proportional to the current.",
   },
+
+  "thermal-physics": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "aluminium", value: "900", weight: 0.22 },
+        { label: "water", value: "4200", weight: 1 },
+      ],
+    },
+    description:
+      "Specific heat capacity in joules per kilogram per degree. Aluminium takes 900 joules to warm one kilogram by one degree. Water takes 4200, so water warms slowly.",
+  },
+  "pressure-fluids": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1 m deep", value: "10 kPa", weight: 0.33 },
+        { label: "3 m deep", value: "30 kPa", weight: 1 },
+      ],
+    },
+    description:
+      "Pressure in water rises with depth. At one metre the water adds about 10 kilopascals. At three metres it adds about 30, because there is three times as much water above.",
+  },
+  "work-power": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "20 N", value: "60 J", weight: 0.5 },
+        { label: "40 N", value: "120 J", weight: 1 },
+      ],
+    },
+    description:
+      "The same push over three metres. A force of 20 newtons does 60 joules of work. Twice the force over the same distance does twice the work, 120 joules.",
+  },
+  "light-optics": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "in water", value: "22°", weight: 0.73 },
+        { label: "in air", value: "30°", weight: 1 },
+      ],
+    },
+    description:
+      "A ray in air meets water at 30 degrees to the normal. It bends towards the normal, to about 22 degrees, because water is denser than air.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {

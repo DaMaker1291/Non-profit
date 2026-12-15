@@ -354,30 +354,32 @@ export const PHYSICS_THERMAL_PHYSICS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A metal spoon in hot soup heats quickly, while a wooden handle stays cool. Both are at the same temperature at the surface, but the metal conducts energy through its lattice much faster. A radiator heats a room by convection, and the Sun heats the Earth by radiation across empty space. Three different mechanisms move the same quantity: thermal energy.",
+      "A metal spoon in hot soup gets hot fast. A wooden handle stays cool. The metal moves energy through its lattice quickly. A radiator warms a room by convection. The Sun warms the Earth by radiation through empty space. Three mechanisms move the same thing: thermal energy.",
     why:
-      "Thermal physics is full of distinctions that are easy to blur: temperature versus heat, specific heat versus latent heat, conduction versus convection. The equations are simple, but they answer different questions. E = mcΔT is for a temperature change with no state change; E = mL is for a state change at constant temperature. This lesson keeps the store and the transfer separate so the right equation is chosen.",
+      "Thermal physics blurs words that must stay apart. Temperature is not heat. Specific heat is not latent heat. Conduction is not convection. The equations look simple, but each answers a different question. E = mcΔT is for a temperature change. E = mL is for a state change. This lesson keeps the store and the transfer separate.",
   },
   explanation: [
     {
       heading: "Temperature, heat and the three transfer mechanisms",
       paragraphs: [
-        "Temperature is a measure of the average kinetic energy of the particles in a substance. Heat is energy transferred from a hotter body to a cooler one because of the temperature difference. A small spark can be hotter than a bath, but the bath contains far more thermal energy because it has more particles. Temperature and total thermal energy are not the same quantity.",
-        "Conduction transfers energy through collisions between particles, and metals conduct well because free electrons carry energy quickly. Convection transfers energy by the bulk movement of a fluid: warmer, less dense fluid rises and cooler fluid sinks. Radiation transfers energy by infrared electromagnetic waves and needs no medium, which is how the Sun's energy reaches Earth. The model assumes ordinary temperatures and no phase change; at extreme temperatures other processes matter.",
+        "Temperature measures the average kinetic energy of the particles in a substance. Heat is energy transferred from a hotter body to a cooler one. The transfer happens because of the temperature difference. A spark can be hotter than a bath. The bath holds far more thermal energy, because it has more particles. Temperature and total thermal energy are different quantities. A thermometer reads temperature, not stored energy.",
+        "Conduction passes energy along by particle collisions. Metals conduct well, because free electrons carry energy quickly. Convection moves energy by the flow of a fluid. Warm fluid is less dense, so it rises. Cooler fluid sinks and takes its place. Radiation carries energy as infrared waves. It needs no medium, so sunlight crosses empty space. Every object above absolute zero radiates. A hot object radiates more than a cool one.",
+        "The three mechanisms often work together in one object. A radiator warms the air near it by conduction and radiation. That warm air then rises and carries energy across the room. A vacuum flask slows all three at once. Its silvered walls reflect radiation. Its vacuum stops conduction and convection. The stopper closes the last path.",
       ],
     },
     {
       heading: "Specific heat capacity: energy for a temperature change",
       paragraphs: [
-        "The energy needed to raise the temperature of a mass m by ΔT is E = mcΔT, where c is the specific heat capacity. For water, c is about 4,200 J/kg°C, so 2 kg heated by 10 °C needs 2 × 4,200 × 10 = 84,000 J. Water's high specific heat capacity is why it takes a long time to boil and why coastal climates are milder.",
-        "The equation assumes no state change and no heat loss to the surroundings. It also assumes c is constant over the temperature range; in reality c varies slightly. A well-insulated container and a small temperature change make the idealisation closer to reality. The unit of c, joules per kilogram per degree Celsius, shows that the energy depends on mass and temperature change.",
+        "Specific heat capacity is the energy to raise one kilogram by one degree Celsius. Water has a high value, about 4,200 J/kg°C. The energy for a temperature change is E = mcΔT. Take 2 kg of water heated by 10 °C. Then E = 2 × 4,200 × 10 = 84,000 J. Water's high value explains slow kettles and mild coastal climates. Sand has a low value, so it heats and cools quickly. A sea breeze follows from that difference.",
+        "The equation assumes no state change during the heating. It also assumes no energy is lost to the surroundings. A third assumption is that c stays constant over the range. In reality c changes slightly with temperature. A well-insulated container and a small rise keep the model close. The unit of c shows what the energy depends on. Joules per kilogram per degree means energy scales with mass. It also scales with the temperature change.",
       ],
     },
     {
       heading: "Latent heat: energy for a state change",
       paragraphs: [
-        "During melting or boiling, the temperature stays constant even though energy is being supplied. The energy breaks the bonds or overcomes the attractions between particles rather than increasing their average kinetic energy. The energy per kilogram is the specific latent heat L, and E = mL. For 0.5 kg of ice with L = 334,000 J/kg, melting needs 167,000 J.",
-        "Latent heat of fusion is for solid–liquid changes; latent heat of vaporisation is for liquid–gas changes and is usually much larger because the particles must be completely separated. The model assumes the substance is pure and the pressure is constant. Impurities lower the melting point and change the measured value, so a pure sample is part of the idealisation.",
+        "Melting and boiling happen at a fixed temperature. Energy still goes in, but the reading does not rise. The energy breaks the attractions between particles. It does not raise their average kinetic energy. The energy per kilogram is the specific latent heat L. The equation is E = mL. For 0.5 kg of ice with L = 334,000 J/kg, melting needs 167,000 J. The temperature stays at 0 °C throughout.",
+        "Latent heat of fusion covers solid to liquid changes. Latent heat of vaporisation covers liquid to gas. The second is much larger, because the particles must separate completely. The model assumes a pure sample at constant pressure. Impurities lower the melting point and change the measured value. A pure sample is part of the idealisation. Boiling point also depends on pressure, so water boils lower on a mountain.",
+        "Heating a cold solid to hot gas takes three stages. The temperature rises within the solid. Then it holds steady through melting. It rises again in the liquid, then holds through boiling. Then it rises in the gas. Each steady stage costs latent heat. Each rising stage costs specific heat. A graph of temperature against energy shows the flat steps. That shape tells you which equation applies.",
       ],
     },
   ],
@@ -670,30 +672,31 @@ export const PHYSICS_PRESSURE_FLUIDS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A stiletto heel and a flat shoe can exert the same force on a floor, but the heel dents wood while the flat shoe does not. The difference is the area over which the force is spread. In a fluid, pressure grows with depth: a dam must be thicker at the bottom because the water pressure there is greater. Hydraulic brakes use the same principle to multiply a small force into a large one.",
+      "A stiletto heel and a flat shoe push on a floor with the same force. The heel dents wood. The flat shoe does not. The heel presses on a smaller area. In water, pressure grows with depth. A dam is thicker at the bottom for that reason. Hydraulic brakes turn a small force into a large one.",
     why:
-      "Pressure links force to area, and in fluids it links depth to density. The two formulas look different but share the same idea: force spread over an area. P = F/A is direct; P = ρgh comes from the weight of the fluid column above a point. Hydraulics uses equal pressure at the same height to trade force for area. This lesson keeps the area and depth dependencies separate and checks the units at each step. Two definitions are built here rather than assumed: pressure is force per unit area, and density is mass per unit volume. If either is new, the first explanation section builds it from force, area and mass before the formulas are used.",
+      "Pressure links force to area. In a fluid it links depth to density. The two formulas share one idea: a force spread over an area. P = F/A is the direct form. P = ρgh comes from the weight of the fluid above. Hydraulics uses equal pressure to trade force for area. This lesson keeps the area and depth effects apart and checks units at each step.",
   },
   explanation: [
     {
       heading: "Pressure is force spread over area",
       paragraphs: [
-        "Pressure is P = F/A, measured in pascals. One pascal is one newton per square metre. A 600 N person standing on a 0.02 m² heel exerts 30,000 Pa; the same person on a 0.2 m² flat sole exerts 3,000 Pa. The force is the same, but the smaller area concentrates it. This is why sharp knives cut and wide tyres float on soft ground.",
-        "The force in P = F/A is the component perpendicular to the surface. A force parallel to the surface produces shear, not pressure in this sense. The area is the contact area, not the total surface area of the object. The model assumes the force is evenly distributed; a real contact may have high-pressure points, which is why a rough surface can scratch even when the average pressure is low.",
+        "Pressure is force divided by area, so P = F/A. The unit is the pascal, one newton per square metre. A 600 N person on a heel of 0.02 m² presses with 30,000 Pa. The same person on a flat sole of 0.2 m² presses with 3,000 Pa. The force is unchanged, but the small area concentrates it. Sharp knives cut for the same reason. Wide tyres spread the load on soft ground. A drawing pin works the same way in reverse. The sharp point presses hard, and the wide head stays kind to a thumb.",
+        "Only the force perpendicular to the surface counts as pressure. A force along the surface produces shear instead. The area is the contact area, not the whole surface of the object. The model assumes the force is spread evenly over that area. Real contact can have small points of high pressure. A rough surface may scratch even when the average pressure is low. So the average is a guide, not a guarantee.",
       ],
     },
     {
       heading: "Pressure in a fluid increases with depth",
       paragraphs: [
-        "In a static fluid, the pressure at depth h is P = ρgh, where ρ is the density and g is the gravitational field strength. The pressure comes from the weight of the fluid column above the point. For water with ρ = 1,000 kg/m³ at 5 m, P = 1,000 × 9.8 × 5 = 49,000 Pa. This is the pressure due to the water alone; the total pressure also includes atmospheric pressure at the surface.",
-        "The pressure acts equally in all directions at a given depth, which is why a diver feels it on the ears and why a hole in a container sprays water sideways as well as downwards. The model assumes the fluid is incompressible and its density is constant. Water is nearly incompressible at ordinary pressures; a gas is not, so P = ρgh is a poor approximation for a tall column of gas.",
+        "In a still fluid, the pressure at depth h is P = ρgh. The pressure comes from the weight of the fluid column above. Density is mass per unit volume, measured in kg/m³. Take water of 1,000 kg/m³ at 5 m depth, with g = 9.8 N/kg. Then P = 1,000 × 9.8 × 5 = 49,000 Pa. That is the pressure from the water alone. The total also includes atmospheric pressure at the surface.",
+        "At one depth, the pressure pushes equally in all directions. A diver feels it on the ears. A hole in a tank sprays sideways as well as down. The formula assumes a fluid of constant density. It also assumes the fluid is not moving. Water is nearly incompressible, so it fits well. A tall column of gas does not, because gas density falls with height. For a gas, P = ρgh is only a rough guide.",
       ],
     },
     {
       heading: "Hydraulics uses equal pressure to multiply force",
       paragraphs: [
-        "In a sealed hydraulic system, the pressure applied at one piston is transmitted to the other. If the second piston has a larger area, the force on it is larger: F₂ = F₁ × A₂/A₁. A 20 N force on a 0.01 m² piston produces 2,000 Pa; applied to a 0.05 m² piston, that pressure gives 100 N. The force is multiplied, but the smaller piston must move farther, so the work done is the same in an ideal system.",
-        "The model assumes the fluid is incompressible, the system is sealed and friction is negligible. Real hydraulic fluid leaks, hoses expand and friction loses energy, so the output force is somewhat less than the ideal prediction. The multiplication of force is not free energy; it is a trade of distance for force.",
+        "A sealed hydraulic system carries pressure from one piston to another. The pressure is the same at both ends. If the second piston has a larger area, it feels a larger force. The rule is F₂ = F₁ × A₂/A₁. Push 20 N on 0.01 m² and the pressure is 2,000 Pa. On 0.05 m², that pressure gives 100 N. The force grows by the ratio of the two areas.",
+        "The multiplication is not free energy. The small piston must move farther than the large one. Work in equals work out in an ideal system. The model assumes an incompressible fluid and a sealed system. It also assumes friction is negligible. Real fluid leaks, hoses stretch and friction loses energy. So the real output force is lower than the ideal value. A car lift trades a long slow push for a short strong one.",
+        "Pressure also explains floating and sinking. A fluid pushes up on any object placed in it. That upward push is upthrust. It equals the weight of the fluid pushed aside. A block floats when its weight is less than that displaced weight. A steel ship floats because its hull displaces a large volume of water. The same steel block sinks, because it displaces less. This idea assumes the fluid is still. Moving water and currents change the force. The weight of the displaced fluid is the key quantity here.",
       ],
     },
   ],

@@ -691,22 +691,22 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
     {
       heading: "Work is force times displacement in the force's direction",
       paragraphs: [
-        "Work done by a force is W = Fs, where s is the displacement in the direction of the force. The unit is the joule: one newton metre. Lifting a 2 kg mass by 1.5 m requires a force equal to its weight, 19.6 N, so the work is 19.6 × 1.5 = 29.4 J. The work is energy transferred to the gravitational store.",
-        "If the force and displacement are perpendicular, the force does no work. Carrying a box horizontally at constant height does no work against gravity, because the displacement is not in the direction of the weight. The carrier may still do work on the box to overcome air resistance or to accelerate it, but that is a different force. The formula is about the component of force along the displacement.",
+        "A force does work when it moves something along its own line. The equation is W = Fs. F is the force in newtons, and s is the displacement in metres. The displacement must be measured along the force. The unit is the joule, which is one newton metre. Lift a 2 kg mass by 1.5 m. The weight is 2 × 9.8 = 19.6 N. Then the work is 19.6 × 1.5 = 29.4 J. That work is energy moved into the gravitational store. Lower the mass by the same distance and the store gives the energy back.",
+        "Force and displacement must point the same way for the full distance to count. A box carried level across a room gains no height. Its weight pulls straight down, and the motion is sideways. The two are perpendicular, so the weight does no work. The formula assumes the force stays constant. It also assumes the force points along the motion. When it does not, use only the part of the force along that line. A trolley pushed along a floor is the simple case. The push acts along the motion, so the full push counts. Friction acts the other way, so friction does negative work. The carrier of the box still gets tired. Muscle fibres do internal work, and that is a different force.",
       ],
     },
     {
       heading: "Power is the rate of doing work",
       paragraphs: [
-        "Power is P = W/t, measured in watts. One watt is one joule per second. Doing 29.4 J of work in 0.5 s requires 58.8 W; doing the same work in 2 s requires only 14.7 W. The energy transferred is the same, but the rate is different. A more powerful machine does not necessarily do more work; it does the same work faster.",
-        "The relationship also applies to electrical power, where P = VI, and to mechanical power, where P = Fv for a constant force. The unifying idea is energy per unit time. The calculation assumes the force is constant and the displacement is measured along its direction; a varying force would require an average or an area under a force–distance graph.",
+        "Power is P = W/t, and it is measured in watts. One watt is one joule per second. Do 29.4 J of work in 0.5 s and you need 58.8 W. Do the same work in 2 s and you need only 14.7 W. The energy transferred is the same. Only the rate changed. A 60 W lamp transfers 60 J every second. A 1,200 W kettle transfers 60 J in a twentieth of a second. A more powerful machine does not always do more work. It does the same work faster. Total work is power times time, so W = Pt.",
+        "The idea works for any store or transfer. Electrical power is P = VI. Mechanical power for a steady force is P = Fv. The common idea is energy per second. This calculation assumes the rate stays constant. A lift climbing at a steady speed has a steady power. A lift starting from rest does not. When the rate changes, use the average power instead. You can also work out the energy for each part and add them.",
       ],
     },
     {
       heading: "Efficiency compares useful output with total input",
       paragraphs: [
-        "Efficiency is useful energy output divided by total energy input, often expressed as a percentage. A motor that draws 200 J and delivers 150 J of useful work has an efficiency of 0.75, or 75%. The remaining 50 J is not destroyed; it is transferred to the surroundings, usually by heating and sound. Efficiency can never exceed 1 in an ordinary machine.",
-        "The model assumes the input and output are measured over the same time and that all the losses are accounted for. In practice, some energy may be stored in the machine itself, so a snapshot measurement can appear to have an efficiency above one. The conservation law is not violated; the missing energy is in a store that was not included in the measurement.",
+        "Efficiency compares the useful output with the total input. Divide the useful energy by the energy supplied. A motor draws 200 J and delivers 150 J of useful work. Its efficiency is 150/200 = 0.75. Multiply by 100 to write 75%. The other 50 J is not lost. It is transferred to the surroundings, mostly by heating and sound. A real machine cannot do better than 1.",
+        "The model assumes the input and output cover the same time. It also assumes we counted every store. Charge a phone and the charger warms up. So the useful share of the input is under 1. Energy can also sit inside a machine for a while. Then a short measurement can look better than 1, which seems impossible. It is not a broken law. The missing energy is in a store we left out. Measure over a long enough time, and the sum balances again.",
       ],
     },
   ],
