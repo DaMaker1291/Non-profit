@@ -92,22 +92,22 @@ export const MATHS_RATIO: AuthoredLesson = {
     {
       heading: "A ratio compares parts with parts",
       paragraphs: [
-        "In the ratio 3 : 2, three parts of one ingredient sit against two of another. The total is five parts. The ratio does not say how big a part is. It says how many parts of each kind there are. So 3 : 2, 6 : 4 and 30 : 20 describe the same mix. Each has five parts: three of every five in the first group, and two in the second.",
-        "The whole matters as soon as you write a fraction. A 3 : 2 mix has five parts. The first ingredient is 3/5 of the mix and the second is 2/5. Writing 3/2 compares the first part with the second part. That is not a share of the whole. Add the parts first, then put each part over that total. The two fractions must add to one, because together they are the whole mix.",
+        "A ratio places two amounts side by side, such as 3 : 2. It tells you there are three parts of one kind. There are two parts of the other kind. The colon simply says the amounts are being compared. It does not mean divide, and it does not mean a fraction. A ratio counts how many parts of each kind there are. It never states how large one part is. So 3 : 2, 6 : 4 and 30 : 20 all name one mix. Each version has that same pattern of three to two. A bottle of squash may say one part juice to four parts water. That is a ratio, and it is not a quarter of juice. The juice shares the drink with four water parts.",
+        "Once you want a share of the whole, add the parts first. A 3 : 2 mix has five parts altogether. The first amount is 3/5 of the mix. The second is 2/5 of it. Writing 3/2 compares one part with the other part. That is not a share of the whole. Put each part over the total number of parts instead. The two fractions must add to one, because together they make the whole. Check: 3/5 + 2/5 = 5/5 = 1. Add the parts of every ratio before you write a fraction. This step is where most ratio slips begin. Learners often put one part over the other part. Using the wrong whole changes every share that follows.",
       ],
     },
     {
       heading: "Equivalent ratios are made by scaling every part",
       paragraphs: [
-        "Multiply or divide every part by the same number and the ratio stays the same. Start at 3 : 2 and multiply both parts by four. You get 12 : 8. The batch is bigger and the mix is the same. To simplify, divide both parts by their highest common factor. For 18 : 24, divide both by 6 to get 3 : 4.",
-        "Adding the same amount to both parts is not scaling. From 3 : 2, adding one gives 4 : 3. That is a different mix: three against two is not four against three. A recipe doubled by adding one cup to each ingredient would not be the same recipe. Only multiplying or dividing by the same number keeps the comparison.",
+        "Multiply every part by the same number and the comparison holds. Starting from 3 : 2, multiplying both parts by four gives 12 : 8. The batch is bigger, but the mix is identical. To simplify a ratio, divide every part by a common factor. Take 18 : 24. Both parts divide by 6, so the simplest form is 3 : 4. Similarly, 6 : 9 reduces to 2 : 3 after dividing by 3. A ratio in its simplest form has no whole number that divides every part. This rule assumes every part is scaled by the same factor. Scaling both parts leaves the comparison unchanged.",
+        "Adding the same amount to each part is not scaling. From 3 : 2, adding one to both parts gives 4 : 3. That is a different mix. Three parts against two is not four against three. A recipe doubled by adding one cup to each ingredient would taste wrong. Only multiplying or dividing every part by one number keeps the comparison. Subtracting the same amount fails too, for the same reason. Take 6 : 4. Subtract 2 from each part. That gives 4 : 2, which is 2 : 1. The share has changed, so the ratio has changed.",
       ],
     },
     {
       heading: "Sharing a quantity means giving each part its value",
       paragraphs: [
-        "To share an amount, first add the parts. For 5 : 2 the total is seven parts. Divide the amount by seven to find one part. Then multiply one part by each share. Share £84 in 5 : 2. One part is £12. The shares are five times £12 = £60 and two times £12 = £24. Always check: £60 + £24 = £84.",
-        "A bar model shows the same sum. Draw seven equal boxes. Label five for the first share and two for the second. Write the value of one box inside it. The model catches a wrong whole. Dividing by five instead of seven leaves two boxes unaccounted for. The number of boxes is the sum of the parts, never one of them. The method works with mixed units, but convert first.",
+        "To share an amount, first add the parts of the ratio. For 3 : 5, the total is eight parts. Divide the amount by eight to find one part. Then multiply by each part's count. Now share £80 in 3 : 5. One part is £80 ÷ 8 = £10. The first share is 3 × £10 = £30. The second is 5 × £10 = £50. Check: £30 + £50 = £80. The check matters, because it catches a part count that was wrong. If the shares do not rebuild the amount, look again at the total parts.",
+        "A bar model shows the same reasoning with boxes. Draw eight equal boxes, three for the first share and five for the second. Mark one box with its value. If you divided by three or five instead of eight, boxes would be left over. The number of boxes is always the sum of the parts. Convert units before you share or compare. One and a half metres is 150 centimetres. So 1.5 m : 50 cm becomes 150 : 50. That simplifies to 3 : 1. Leaving metres against centimetres would compare unlike things. This method assumes every part has the same value.",
       ],
     },
   ],

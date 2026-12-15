@@ -397,23 +397,23 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
     {
       heading: "Factorise before cancelling",
       paragraphs: [
-        "A fraction simplifies only when the top and the bottom share a factor. The top of (x² − 9)/(x + 3) is a difference of squares. It factors to (x − 3)(x + 3). The bracket x + 3 is common, so it cancels and leaves x − 3. Cancelling before factorising is the same error as turning (2 + 4)/2 into 1 + 4.",
-        "The cancelled factor can be zero. The original fraction is undefined when x + 3 = 0, so x = −3 is excluded. At x = −3 the simplified form has a value. The original has none there, so the two are not equal at that point. Stating the restriction is part of the answer. That holds for every cancelled factor, even one that looks harmless.",
+        "A fraction can shrink only when its top and its bottom share a factor. Take (x² − 9)/(x + 3). The top is a difference of squares. It factorises to (x − 3)(x + 3). Now the bracket x + 3 appears above and below the line. Cancel that shared bracket and x − 3 remains. Many learners try to cancel single letters straight away. That fails. In (x + 2)/3, the x does not divide the 3. You may remove a factor, and never an addend. Test a number to check. Put x = 5 into the original: 16/8 = 2. Put x = 5 into x − 3: the answer is 2 again. The algebra agrees.",
+        "The cancelled factor can itself be zero. In the example, x + 3 = 0 when x = −3. The original fraction is then undefined, because its bottom is zero. The simplified form x − 3 gives −6 at x = −3. So the two expressions disagree at that one point. Write x ≠ −3 beside the answer. Cancelling assumes the bracket you remove is not zero. Every cancelled factor needs this check. The check is short and easy to forget. Leaving it out loses a mark in an exam.",
       ],
     },
     {
       heading: "A common denominator is built from factors",
       paragraphs: [
-        "To add 1/x and 1/(x + 1), give each fraction the factor it lacks. Multiply the first by (x + 1)/(x + 1) and the second by x/x. The common denominator is x(x + 1), and not x + (x + 1). The numerators become (x + 1) + x = 2x + 1, so the sum is (2x + 1)/(x(x + 1)).",
-        "When the bottoms already share a factor, the smallest common denominator is below the product. For 1/(x + 1) and 1/(x + 1)², it is (x + 1)², and not (x + 1)³. Factoring first shows the shared part and keeps the algebra short. A larger denominator is still correct. It brings extra cancelling, though, and with it more chances for a slip.",
+        "Adding fractions needs equal bottoms. For 1/x and 1/(x + 1), the bottoms x and x + 1 differ. Multiply the top and bottom of the first by (x + 1). Multiply the second by x. Now both share the common denominator x(x + 1). Do not add the bottoms to get 2x + 1. That slip is a common exam error. The numerators become (x + 1) and x. Add them and you get 2x + 1. So the sum is (2x + 1)/(x(x + 1)). The answer is one fraction, not two. Keep the bottom factorised, since it may cancel later.",
+        "Sometimes the two bottoms already share a factor. Look at 1/(x + 1) and 1/(x + 1)². The smallest common denominator here is (x + 1)². Using (x + 1)³ also works, but it forces extra cancelling later. Factorise each bottom first to see what they share. Then build the smallest denominator that fits. Subtraction follows the same plan. Change the plus to a minus and subtract the numerators. The denominator stays the same throughout.",
       ],
     },
     {
       heading: "Multiplying through can create false solutions",
       paragraphs: [
-        "To solve 3/(x − 1) = 2, multiply both sides by x − 1. Then 3 = 2(x − 1), so x = 2.5. The step holds only when x ≠ 1, because the original fraction has no value there. A candidate that makes a bottom zero is extraneous, and it must be rejected.",
-        "Check by substituting into the original equation, and not the cleared one. The left side may have no value at the candidate. Then the candidate is not a solution. This is the same domain issue as cancelling, seen through an equation. A short list of forbidden values before solving saves a guessing game later.",
-        "Two jobs look alike and are not the same. Simplifying keeps an expression, and solving finds a value. Simplifying cancels a factor, and solving multiplies through. Both need the excluded values, so list them first for either job. Then the answer carries the condition the algebra created.",
+        "To solve 3/(x − 1) = 2, first note that x cannot equal 1. Then multiply both sides by x − 1. The left side becomes 3. The right side becomes 2(x − 1). So 3 = 2x − 2, which gives x = 2.5. Check the candidate in the original: 3/(2.5 − 1) = 3/1.5 = 2. The answer works. Multiplying through assumes x ≠ 1, and this candidate satisfies that condition.",
+        "Some equations give a candidate that fails. Consider x/(x − 2) = 2/(x − 2). Cross multiplying gives x = 2. But x = 2 makes both bottoms zero. The original equation has no value there. Such a candidate is extraneous, and it must be rejected. So this equation has no solution at all. Checking every candidate in the original catches this. Checking only the cleared equation would not, because that step removed the hole.",
+        "Dividing by a fraction means multiplying by its reciprocal. Take x/(x − 2) divided by 3/(x − 2). Flip the second fraction and multiply. Then x/(x − 2) × (x − 2)/3 = x/3 for x ≠ 2. Two jobs look alike but differ. Simplifying keeps an expression; solving finds a value. Simplifying cancels factors; solving multiplies through. Both need the forbidden values listed first. Then the final answer carries the condition the algebra created.",
       ],
     },
   ],

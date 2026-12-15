@@ -15563,31 +15563,31 @@
       "words": 14
     },
     "maths/ratio/idea-1": {
-      "hash": "d3cbc6a416923809",
-      "bytes": 30031,
-      "seconds": 7.3,
+      "hash": "009234c61bcacd1b",
+      "bytes": 32173,
+      "seconds": 7.2,
       "audio": "/audio/maths/ratio/idea-1.m4a",
       "subject": "maths",
       "conceptId": "ratio",
-      "words": 20
+      "words": 22
     },
     "maths/ratio/idea-2": {
-      "hash": "c56244e13209013c",
-      "bytes": 39791,
-      "seconds": 9.6,
+      "hash": "b1038b039ca1b9d4",
+      "bytes": 41846,
+      "seconds": 10.1,
       "audio": "/audio/maths/ratio/idea-2.m4a",
       "subject": "maths",
       "conceptId": "ratio",
-      "words": 25
+      "words": 23
     },
     "maths/ratio/idea-3": {
-      "hash": "6f4e071d0a0af7c1",
-      "bytes": 23717,
-      "seconds": 5.7,
+      "hash": "2b2cfcab20237d8f",
+      "bytes": 28543,
+      "seconds": 6.8,
       "audio": "/audio/maths/ratio/idea-3.m4a",
       "subject": "maths",
       "conceptId": "ratio",
-      "words": 16
+      "words": 19
     },
     "maths/ratio/see-1": {
       "hash": "4527d66397f9e795",
@@ -24302,31 +24302,31 @@
       "words": 15
     },
     "maths/matrices-intro/idea-1": {
-      "hash": "9abb50c4b63749f2",
-      "bytes": 41951,
-      "seconds": 9.9,
+      "hash": "4d6ef590bd30708e",
+      "bytes": 26481,
+      "seconds": 6.3,
       "audio": "/audio/maths/matrices-intro/idea-1.m4a",
       "subject": "maths",
       "conceptId": "matrices-intro",
-      "words": 29
+      "words": 19
     },
     "maths/matrices-intro/idea-2": {
-      "hash": "c42808069fd06236",
-      "bytes": 46421,
-      "seconds": 11.2,
+      "hash": "4ef8985dbb6155e4",
+      "bytes": 34762,
+      "seconds": 8,
       "audio": "/audio/maths/matrices-intro/idea-2.m4a",
       "subject": "maths",
       "conceptId": "matrices-intro",
-      "words": 31
+      "words": 25
     },
     "maths/matrices-intro/idea-3": {
-      "hash": "7cf7aa3f30aec528",
-      "bytes": 35731,
-      "seconds": 8.7,
+      "hash": "c53057a70b0ec0aa",
+      "bytes": 29307,
+      "seconds": 7.2,
       "audio": "/audio/maths/matrices-intro/idea-3.m4a",
       "subject": "maths",
       "conceptId": "matrices-intro",
-      "words": 24
+      "words": 21
     },
     "maths/matrices-intro/see-1": {
       "hash": "2332201e363692b6",
@@ -24869,31 +24869,31 @@
       "words": 18
     },
     "maths/bounds/idea-2": {
-      "hash": "55a4423bcfddefd2",
-      "bytes": 25581,
-      "seconds": 6.2,
+      "hash": "81acabfd42be18bd",
+      "bytes": 28260,
+      "seconds": 6.9,
       "audio": "/audio/maths/bounds/idea-2.m4a",
       "subject": "maths",
       "conceptId": "bounds",
-      "words": 15
+      "words": 17
     },
     "maths/bounds/idea-1": {
-      "hash": "8e31b903d846cb73",
-      "bytes": 41733,
-      "seconds": 9.7,
+      "hash": "6927a171a4219a6b",
+      "bytes": 45520,
+      "seconds": 11,
       "audio": "/audio/maths/bounds/idea-1.m4a",
       "subject": "maths",
       "conceptId": "bounds",
-      "words": 28
+      "words": 30
     },
     "maths/bounds/idea-3": {
-      "hash": "75319c6e53e61124",
-      "bytes": 30199,
-      "seconds": 7,
+      "hash": "f6495d0ae43e83bb",
+      "bytes": 26600,
+      "seconds": 6.5,
       "audio": "/audio/maths/bounds/idea-3.m4a",
       "subject": "maths",
       "conceptId": "bounds",
-      "words": 19
+      "words": 20
     },
     "maths/bounds/see-1": {
       "hash": "c5db1af61a7578a2",
@@ -25814,31 +25814,31 @@
       "words": 13
     },
     "maths/algebraic-fractions/idea-1": {
-      "hash": "48d78a2e75e1cde2",
-      "bytes": 37476,
-      "seconds": 9.1,
+      "hash": "c56a8fe2d83592cf",
+      "bytes": 32026,
+      "seconds": 7.5,
       "audio": "/audio/maths/algebraic-fractions/idea-1.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 27
+      "words": 21
     },
     "maths/algebraic-fractions/idea-2": {
-      "hash": "d66ae44e28c9d5e9",
-      "bytes": 48191,
-      "seconds": 11.7,
+      "hash": "0fd6d2c2324833fc",
+      "bytes": 37433,
+      "seconds": 8.8,
       "audio": "/audio/maths/algebraic-fractions/idea-2.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 27
+      "words": 19
     },
     "maths/algebraic-fractions/idea-3": {
-      "hash": "29ecec361bda8a5b",
-      "bytes": 48095,
-      "seconds": 11.4,
+      "hash": "ce30f99130b0b52c",
+      "bytes": 41457,
+      "seconds": 10.1,
       "audio": "/audio/maths/algebraic-fractions/idea-3.m4a",
       "subject": "maths",
       "conceptId": "algebraic-fractions",
-      "words": 24
+      "words": 22
     },
     "maths/algebraic-fractions/see-1": {
       "hash": "9565d3493a5f75cb",
@@ -26809,12 +26809,12 @@
     }
   },
   "lessons": {
-    "maths/proportion": {
+    "maths/matrices-intro": {
       "subject": "maths",
-      "conceptId": "proportion",
+      "conceptId": "matrices-intro",
       "frames": 21,
-      "bytes": 829817,
-      "seconds": 198.99999999999997
+      "bytes": 736986,
+      "seconds": 176.90000000000003
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26859,6 +26859,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-15T05:59:50.751Z",
+  "renderedAt": "2026-12-15T06:35:48.301Z",
   "engine": "piper"
 }

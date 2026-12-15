@@ -733,24 +733,22 @@ export const MATHS_BOUNDS = defineGapLesson({
     {
       heading: "A rounded value represents an interval",
       paragraphs: [
-        "Rounding to the nearest whole number puts the true value within 0.5 of the report. So 12 stands for 11.5 ≤ x < 12.5. The lower bound is included and the upper bound is not. A value of exactly 12.5 would round up to 13. The half-width comes from the rounding place, not from the digits in the report.",
-        "One decimal place gives a half-step of 0.05, so 3.6 stands for 3.55 ≤ x < 3.65. Two decimal places give 0.005. The pattern is half of the place value of the last digit you wrote. Writing the interval first turns the next step into a question about ranges.",
-        "The inequality signs matter. The lower end is included. A value just above it rounds up to the report. The upper end is excluded, because that value rounds to the next report. Writing ≤ at both ends gives 12.5 to two different reports.",
+        "Rounding to the nearest whole number puts the true value within 0.5 of the report. So 12 stands for the interval 11.5 ≤ x < 12.5. The lower end is included and the upper end is not. A value of exactly 12.5 would round up to 13, not down to 12. The half-step comes from the rounding place, not from the digits written down. One decimal place uses a half-step of 0.05. So 7.4 stands for 7.35 ≤ x < 7.45. Two decimal places use 0.005. That rule assumes the rounding was done in the usual way, to the nearest value. Write the interval first, and the rest of the lesson becomes a question about ranges.",
+        "Some questions round to significant figures instead of decimal places. A value reported as 47 to two significant figures has its own interval. It stands for 46.5 ≤ x < 47.5. The step between neighbouring reports is one, so the half-step is 0.5. The inequality signs matter as much as the numbers do. The lower bound is included. The upper bound is left out. Writing ≤ at the top would make 47.5 round to two different reports at once. That cannot happen, so the strict sign is the correct one. Test the interval by picking a value just inside each end and rounding it.",
       ],
     },
     {
       heading: "Combine bounds according to the operation",
       paragraphs: [
-        "For a sum, the maximum uses both upper bounds. The minimum uses both lower bounds. For a difference, take the upper first and the lower second for the maximum. The minimum reverses that pair. Subtraction is where the wrong pair is easy, because its direction matters.",
-        "For a product of positive amounts, the maximum uses upper × upper. The minimum uses lower × lower. For a quotient, the maximum divides the upper numerator by the lower denominator. The minimum divides the lower numerator by the upper denominator. Each rule picks the values that make the result as large or small as possible.",
-        "Test one case by hand. A 5 cm by 4 cm rectangle has sides rounded to the nearest centimetre. Its minimum area is 4.5 × 3.5 = 15.75. The maximum is 5.5 × 4.5 = 24.75. The reported 20 cm² sits between them, and neither end is 20.",
+        "For a sum, the largest possible total uses both upper bounds. The smallest uses both lower bounds. For a difference, the largest answer takes the upper first value and the lower second. The smallest reverses that pair. Subtraction is where the wrong pair is easiest to choose, because its direction matters. Try 9 and 4, each rounded to the nearest whole number. The sum lies between 8.5 + 3.5 = 12 and 9.5 + 4.5 = 14. The difference lies between 8.5 − 4.5 = 4 and 9.5 − 3.5 = 6. Notice that the second pairing gives a smaller answer than the first.",
+        "For a product of positive amounts, the maximum uses both upper bounds. The minimum uses both lower bounds. For a quotient, the maximum divides the upper numerator by the lower denominator. The minimum divides the lower numerator by the upper denominator. Each rule picks the values that push the result to the end you want. Test it on a rectangle. A table top measures 5 cm by 4 cm to the nearest centimetre. The smallest area is 4.5 × 3.5 = 15.75 square centimetres. The largest is 5.5 × 4.5 = 24.75 square centimetres. The reported 20 square centimetres sits between them, and neither end equals 20. The rule assumes both lengths are positive, which they are here.",
       ],
     },
     {
       heading: "Report the interval, not a false precision",
       paragraphs: [
-        "A result cannot be sharper than the measurements behind it. The sides are known only to the nearest centimetre. An area to five decimal places claims accuracy the data lacks. The honest report gives the central value with its bounds. A rounded value with the interval stated separately also works.",
-        "Bounds show when a claim is unsafe. A component's minimum length may sit below the threshold. Then the measurement does not prove a fit. That holds even when the central value sits above the threshold. Use the bound that matters, not the rounded number that looks neat. That is why tolerance appears on a drawing.",
+        "A result cannot be sharper than the measurements behind it. The two sides are known only to the nearest centimetre. An area quoted to five decimal places claims accuracy the data does not have. The honest report gives the central value together with its bounds. It can also state the interval beside a rounded number. That habit stops a learner treating a rounded figure as exact. The same idea appears on every measuring instrument with a marked scale.",
+        "Bounds show when a claim is unsafe. A part may need a length of at least 50 mm. Measure it as 50 mm to the nearest millimetre. That reading has a lower bound of 49.5 mm. That lower bound sits below the threshold, so the measurement does not prove a fit. The central value looked fine. The bound tells the truth. That is why tolerances appear on an engineering drawing. Choose the bound that matters for the decision, not the number that looks neat.",
       ],
     },
   ],

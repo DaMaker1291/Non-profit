@@ -642,6 +642,51 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "Direct proportion with constant of proportionality 2.5. When x is 2, y is 5. When x is 4, y is 10. Doubling x doubles y, so the bars are drawn to scale.",
   },
+
+  bounds: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "min area", value: "15.75", weight: 0.636 },
+        { label: "max area", value: "24.75", weight: 1 },
+      ],
+    },
+    description:
+      "The smallest and largest possible area of a rectangle measured as 5 cm by 4 cm, rounded to the nearest centimetre. The lower bounds give 4.5 times 3.5, which is 15.75 square centimetres. The upper bounds give 5.5 times 4.5, which is 24.75.",
+  },
+  "algebraic-fractions": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x = 6", value: "2", weight: 0.667 },
+        { label: "x = 9", value: "3", weight: 1 },
+      ],
+    },
+    description:
+      "The algebraic fraction x over x minus 2, divided by 3 over x minus 2, simplifies to x over 3. Put x = 6 and the value is 2. Put x = 9 and the value is 3. The value x = 2 is excluded, because it would make a denominator zero.",
+  },
+  ratio: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "3 parts", value: "£30", weight: 0.6 },
+        { label: "5 parts", value: "£50", weight: 1 },
+      ],
+    },
+    description:
+      "Eighty pounds shared in the ratio three to five. There are eight parts in total, so each part is ten pounds. Three parts make thirty pounds and five parts make fifty pounds.",
+  },
+  "matrices-intro": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "matrix A", value: "6", weight: 0.75 },
+        { label: "matrix B", value: "8", weight: 1 },
+      ],
+    },
+    description:
+      "The determinants of two two by two matrices. Matrix A is rows 2, 1 and 0, 3, so its determinant is 2 times 3 minus 1 times 0, which is 6. Matrix B keeps the top row 2, 1 and has bottom row 0, 4, so its determinant is 2 times 4 minus 0, which is 8. The bars compare the two values to scale.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
