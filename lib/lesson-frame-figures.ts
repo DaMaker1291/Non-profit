@@ -1228,6 +1228,196 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "A chlorine atom has 17 electrons. Its shells hold 2, 8 and 7. Three occupied shells put chlorine in period 3. Seven outer electrons put it in group 7. The bar splits the 17 electrons by shell.",
   },
+
+  "analysis-tests": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "Cu²⁺", value: "2 OH⁻", weight: 2 / 3 },
+        { label: "Fe³⁺", value: "3 OH⁻", weight: 3 / 3 },
+      ],
+    },
+    description:
+      "Adding hydroxide ions to copper(II) solution gives a blue precipitate. The equation is Cu²⁺ + 2OH⁻ → Cu(OH)₂(s), so each Cu²⁺ ion takes two OH⁻ ions. For iron(III) the precipitate is brown and the equation is Fe³⁺ + 3OH⁻ → Fe(OH)₃(s). The bars show how many hydroxide ions each positive ion needs.",
+  },
+  "compounds-mixtures": {
+    spec: { kind: "bar-parts", parts: ["2 H", "1 O"], weights: [2, 1], total: "water" },
+    description:
+      "Water is made of two elements joined in a fixed ratio. Two hydrogen atoms bond to one oxygen atom, so its formula is H₂O. The bar splits water into 2 H and 1 O. Sodium chloride, NaCl, is an ionic compound with Na⁺ and Cl⁻ in a 1 to 1 ratio.",
+  },
+  electrolysis: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "Na⁺", value: "1 e⁻", weight: 1 / 2 },
+        { label: "Pb²⁺", value: "2 e⁻", weight: 2 / 2 },
+      ],
+    },
+    description:
+      "A sodium ion gains one electron at the cathode: Na⁺ + e⁻ → Na. A lead(II) ion gains two electrons: Pb²⁺ + 2e⁻ → Pb. The bars show the electrons each ion gains. At the anode, two chloride ions each lose one electron to make one chlorine molecule: 2Cl⁻ → Cl₂ + 2e⁻.",
+  },
+  equilibria: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "N₂ + 3H₂", value: "4", weight: 4 / 4 },
+        { label: "2NH₃", value: "2", weight: 2 / 4 },
+      ],
+    },
+    description:
+      "For the Haber equilibrium N₂ + 3H₂ ⇌ 2NH₃, count the gas molecules. Four molecules sit on the left and two sit on the right. A higher pressure pushes the balance towards the smaller number of gas molecules, which means towards ammonia. The bars show the two molecule counts to scale.",
+  },
+  "ionic-bonding": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "Na⁺", value: "10 e⁻", weight: 10 / 18 },
+        { label: "Cl⁻", value: "18 e⁻", weight: 18 / 18 },
+      ],
+    },
+    description:
+      "A sodium atom is 2, 8, 1. It loses its one outer electron to form Na⁺, which has 10 electrons in the configuration 2, 8. A chlorine atom is 2, 8, 7. It gains one electron to form Cl⁻, which has 18 electrons in the configuration 2, 8, 8. The bars show the electron counts of the two ions.",
+  },
+  "metallic-bonding": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "Mg²⁺", value: "2 e⁻", weight: 2 / 3 },
+        { label: "Al³⁺", value: "3 e⁻", weight: 3 / 3 },
+      ],
+    },
+    description:
+      "In a metal lattice, each atom contributes its outer electrons to a shared pool. A magnesium atom gives 2 outer electrons and an aluminium atom gives 3. Sodium gives 1. The electrons are delocalised, so they are not transferred to an anion. The bars show the outer electrons for magnesium and aluminium.",
+  },
+  decimals: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "first", value: "0.45", weight: 0.45 / 0.5 },
+        { label: "second", value: "0.50", weight: 0.5 / 0.5 },
+      ],
+    },
+    description:
+      "Compare 0.45 with 0.5. Write 0.5 as 0.50 so both values have two decimal places. 0.45 is 4 tenths and 5 hundredths. 0.50 is 5 tenths and 0 hundredths. Since 50 exceeds 45 in the hundredths place, 0.5 is the larger number. The bars show the two values to scale.",
+  },
+  "fraction-ops": {
+    spec: { kind: "bar-parts", parts: ["1/6", "1/6", "1/6", "1/6"], weights: [1, 1, 1, 1], total: "2/3" },
+    description:
+      "Two thirds divided by one sixth asks how many sixths fit into two thirds. The bar splits two thirds into four equal parts of one sixth. Four sixths make two thirds, because 4 times 1/6 is 4/6, which simplifies to 2/3. So the answer is 4.",
+  },
+  "factors-primes": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "24", value: "8", weight: 8 / 9 },
+        { label: "36", value: "9", weight: 9 / 9 },
+      ],
+    },
+    description:
+      "The bars count the factors of 24 and 36. There are 8 factors of 24 and 9 factors of 36. Their prime factorisations differ: 24 is 2³ × 3 and 36 is 2² × 3². The highest common factor is 2² × 3, which is 12, and the lowest common multiple is 2³ × 3², which is 72.",
+  },
+  negatives: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "start", value: "5", weight: 5 / 8 },
+        { label: "result", value: "8", weight: 8 / 8 },
+      ],
+    },
+    description:
+      "The calculation 5 − (−3) asks for the move from 5 three places to the right. That lands on 8. Taking away a negative is the same as adding its size: 5 + 3 = 8. The bars show the start value and the result to scale.",
+  },
+  "order-ops": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "as written", value: "14", weight: 14 / 20 },
+        { label: "bracketed", value: "20", weight: 20 / 20 },
+      ],
+    },
+    description:
+      "In 2 + 3 × 4, multiplication runs before addition. So 3 × 4 is 12, and 2 + 12 is 14. Brackets change the order: (2 + 3) × 4 is 5 × 4, which is 20. The bars show the two results to scale.",
+  },
+  averages: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "median", value: "140", weight: 140 / 300 },
+        { label: "mean", value: "300", weight: 300 / 300 },
+      ],
+    },
+    description:
+      "Daily sales are £120, £140, £140, £160 and £940. The total is £1,500, so the mean is £1,500 divided by 5, which is £300. The median is the middle value in order, which is £140. The £940 is an outlier, so the median describes a typical day better. The bars show the two averages to scale.",
+  },
+  "probability-basics": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "even", value: "3", weight: 3 / 3 },
+        { label: "1 or 2", value: "2", weight: 2 / 3 },
+      ],
+    },
+    description:
+      "A fair die has six outcomes: 1, 2, 3, 4, 5 and 6. The even outcomes are 2, 4 and 6, which is three of the six, so the probability is 3/6, or 1/2. The outcomes 1 and 2 are two of the six, so the probability is 2/6, or 1/3. The bars show the two counts to scale.",
+  },
+  "tree-diagrams": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "same", value: "5/9", weight: (5 / 9) / (5 / 9) },
+        { label: "different", value: "4/9", weight: (4 / 9) / (5 / 9) },
+      ],
+    },
+    description:
+      "A spinner lands on red with probability 1/3 and on blue with probability 2/3. Two spins give four paths. Red then red is 1/9 and blue then blue is 4/9, so the same colour twice is 5/9. Red then blue is 2/9 and blue then red is 2/9, so different colours is 4/9. The bars show the two totals to scale.",
+  },
+  "scatter-correlation": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x = 2", value: "58", weight: 58 / 78 },
+        { label: "x = 4.5", value: "70.5", weight: 70.5 / 78 },
+        { label: "x = 6", value: "78", weight: 78 / 78 },
+      ],
+    },
+    description:
+      "A trend line passes through (2, 58) and (6, 78). Its gradient is 78 minus 58, which is 20, divided by 6 minus 2, which is 4. That gives 5. Using y = 5x + c at (2, 58) gives c = 48. At x = 4.5 the line predicts y = 5 times 4.5 plus 48, which is 70.5. The bars show the three values to scale.",
+  },
+  "data-charts": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "last year", value: "32", weight: 32 / 36 },
+        { label: "this year", value: "36", weight: 36 / 36 },
+      ],
+    },
+    description:
+      "Cycling rose from 32 journeys last year to 36 this year. The true rise is 4, which is 12.5 per cent of 32. The bars start from zero and show 32 and 36 to scale, so the rise looks small. A chart whose axis starts at 30 draws bars of 2 and 6, making the rise look three times as tall.",
+  },
+  sequences: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "row 1", value: "20", weight: 20 / 29 },
+        { label: "row 2", value: "23", weight: 23 / 29 },
+        { label: "row 3", value: "26", weight: 26 / 29 },
+        { label: "row 4", value: "29", weight: 29 / 29 },
+      ],
+    },
+    description:
+      "A theatre has 20 seats in row 1, and each row has 3 more seats than the row before. Row 2 has 23, row 3 has 26 and row 4 has 29. The rule is seats = 3n + 17. For row 30, 3 times 30 plus 17 gives 107 seats. The bars show the first four rows to scale.",
+  },
+  inequalities: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x = 5", value: "5", weight: 5 / 6 },
+        { label: "x = 6", value: "6", weight: 6 / 6 },
+      ],
+    },
+    description:
+      "Solve 4x − 3 ≤ 17. Add 3 to both sides: 4x ≤ 20. Divide by 4: x ≤ 5. At x = 5, 4 times 5 minus 3 is 17, which satisfies the inequality. At x = 6, 4 times 6 minus 3 is 21, which does not. The bars show the two test values to scale.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
