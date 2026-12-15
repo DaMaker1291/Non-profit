@@ -434,6 +434,49 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "One packet of data sent across a network. The header carries the source address, the destination address and the sequence number. The data is the part of the message being carried.",
   },
+
+  loops: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1 to 4", value: "4 turns", weight: 0.5 },
+        { label: "1 to 8", value: "8 turns", weight: 1 },
+      ],
+    },
+    description:
+      "A for loop running from one to four makes four iterations. Running from one to eight makes eight. Each turn is one pass through the body of the loop.",
+  },
+  "web-stack": {
+    spec: {
+      kind: "bar-parts",
+      parts: ["HTML", "CSS", "JS"],
+      weights: [0.5, 0.25, 0.25],
+      total: "page",
+    },
+    description:
+      "A web page built from three parts. HTML gives the structure. CSS gives the look. JavaScript gives the behaviour, so the page can respond to the user.",
+  },
+  "functions-code": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "square 3", value: "9", weight: 0.36 },
+        { label: "square 5", value: "25", weight: 1 },
+      ],
+    },
+    description:
+      "The same square function called twice. One call takes 3 and returns 9. Another takes 5 and returns 25. The function writes the steps once and works for each argument.",
+  },
+  variables: {
+    spec: {
+      kind: "bar-parts",
+      parts: ["3", "2"],
+      weights: [0.6, 0.4],
+      total: "5",
+    },
+    description:
+      "A variable named score starts at 3. The statement score = score + 2 adds 2, so the variable now holds 5. The bar joins the old value and the amount added.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {

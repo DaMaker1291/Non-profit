@@ -75,6 +75,7 @@ export const COMPUTING_FUNCTIONS: AuthoredLesson = {
       paragraphs: [
         "The def keyword defines a function. The indented body does not run when Python reads that line. It runs when a later line calls the function by name. area(3, 4) is a call. Python binds 3 to width and 4 to height. It runs the body and returns a value. A definition with no call does no calculation.",
         "A function should have one clear job. The name total_area says what the caller gets back. The name do_stuff forces a reader to inspect the body. Python does not check the name. Every person who later edits the program does. Small functions also make tests specific. area can be tested on its own, apart from the trip calculation.",
+        "Calling code does not need the body's detail. It needs the function name, its parameters and the value returned. That promise is the contract. A reusable subroutine hides its working steps from the rest of the program. Every caller gets the same job done the same way. When those steps change, only the definition changes.",
       ],
     },
     {
@@ -89,6 +90,7 @@ export const COMPUTING_FUNCTIONS: AuthoredLesson = {
       paragraphs: [
         "A variable assigned inside a function is local to that call. A local called subtotal is made when the call starts. It is gone when the call returns. The caller cannot read subtotal afterwards. Doing so raises NameError. That is useful. The function can use a short internal name. That name cannot collide with the caller's names.",
         "Parameters are local too. Rebinding a parameter inside the function does not change the caller's variable. The parameter holds a copy of the value passed in. A list behaves differently, and that is a later topic. For now keep one rule. Return the value the caller needs. Do not expect an internal name to survive.",
+        "The trace assumes one call finishes before the next line runs. Under that model, a return ends the call at once. Any remaining lines in that function are skipped. A branch with no return hands back None. Name the contract clearly, and the caller can trust the result.",
       ],
     },
     {
@@ -96,6 +98,7 @@ export const COMPUTING_FUNCTIONS: AuthoredLesson = {
       paragraphs: [
         "Decomposition means splitting a problem into named jobs. A trip cost can become ticket_cost, coach_cost and amount_due. Each function has a small contract. Its parameters say what it needs. Its return value says what it gives back. A larger function joins them. When the total is wrong, each piece can be called and checked alone.",
         "Trace a call from the outside in. Write the arguments and bind them to the parameters. Work out the body, then replace the call with its return value. For total_area(3, 4, 5), area(3, 4) returns 12, and 12 × 5 gives 60. The function may print instead of returning. The trace then shows the printed line, and the call still holds None.",
+        "A test calls one function and checks the value that comes back. Choose an ordinary input first. Then try an edge value, such as zero or an empty list. An edge case often exposes a missing return. Each check on a small piece builds trust in the whole program.",
       ],
     },
   ],

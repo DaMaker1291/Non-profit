@@ -68,29 +68,28 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
     {
       heading: "A loop repeats a block, with a variable that changes",
       paragraphs: [
-        "A for loop takes a sequence and runs its body once for each item. In for n in range(1, 6), n takes 1, 2, 3, 4 and 5 in turn. The body runs five times. The loop variable is set again at the start of each pass. The stop value is excluded. That rule causes more bugs than any other part of the syntax.",
-        "A while loop repeats while its condition is true. It has no built-in sequence. The body must change something that makes the condition false. If it does not, the loop runs forever. That is the defining risk of while. A counter or a sentinel usually appears in the body.",
+        "A loop runs the same block of code again and again. In Python, a for loop visits the items of a sequence in order. The statement for n in range(1, 6) sets five values of n. They are 1, 2, 3, 4 and 5. The body sits indented under the for line. The loop variable receives a new value at the start of each pass. The stop value, here 6, is left out. Many loop errors come from that single rule.",
+        "A while loop has no sequence built in. It tests a condition before each pass. While the condition stays true, the body runs again. So the body must change something the condition reads. If nothing changes, the test stays true and the loop never finishes. Programmers call that an infinite loop. A counter or a sentinel value in the body usually supplies the change. A break statement leaves the loop from inside. A continue statement jumps straight to the next test.",
       ],
     },
     {
       heading: "Choose the loop from the task, not from habit",
       paragraphs: [
-        "Use a for loop when the number of repetitions is known before the loop starts. Use it too when every item in a sequence must be processed. Summing a list and printing a times table are for-loop tasks. The sequence already fixes the boundary, so nobody has to keep a counter by hand.",
-        "Use a while loop when the end depends on a condition rather than a count. Keep asking until the user enters zero. Or keep rolling until the total passes a target. A for loop can imitate this with break. A while loop states the condition directly, which lets a reader check it.",
+        "Pick a for loop when the repetition count is known before the loop starts. Pick it as well when the program must handle every item of a sequence. Adding a list of prices suits a for loop. So does printing a times table. The sequence itself fixes the boundary. Nobody has to update a hand-made counter and risk a slip. Choose a while loop when the finish depends on a test. That test may change in ways nobody can predict. A program may keep asking until the user types zero. The condition sits at the top, where a reader can check it.",
       ],
     },
     {
       heading: "The accumulator pattern: a variable updated every pass",
       paragraphs: [
-        "Many loops build a result rather than print one. The pattern is always the same. Create the starting value before the loop. Update it inside the loop, then use it after the loop. A total starts at 0 and adds each item. A count adds 1 when a condition holds. A maximum starts with the first item and is replaced by a larger one.",
-        "The starting value is not decoration. A total starts at 0, because 0 is the identity for addition. A product starts at 1, because 1 is the identity for multiplication. Adding the first item twice is a common double count. The trace shows it: a wrong start appears on the first row.",
+        "Many loops build an answer instead of printing each step. A variable called an accumulator holds the work so far. Create it before the loop with a starting value. Assign a new value to it inside the body. Read it once the loop has ended. The starting value matters. A sum begins at 0, since adding 0 changes nothing. A product begins at 1, since multiplying by 1 changes nothing. A count of matches starts at 0. It rises by 1 whenever a test passes. A maximum starts from the first item. A larger value replaces it.",
+        "The trace table is how you check an accumulator. Draw one column for the loop variable and one for the accumulator. Write a row after each pass. The bottom row shows the value the program prints. A wrong starting value appears in the first row. A missing update leaves the accumulator flat. The method assumes the body reads no outside input. When it does, add a column for that input too.",
+        "Loops also make searching practical. Take a list of names and a target. A for loop visits each name in turn. A test inside the body checks the name against the target. If they match, save the position and break out. A flag or a position of -1 records that nothing matched. Leaving the loop early saves time on a long list. The code assumes the list has no duplicates. With duplicates, keep the first match or collect them all.",
       ],
     },
     {
       heading: "Boundaries are where loops fail",
       paragraphs: [
-        "An off-by-one error runs the loop one time too many or one time too few. In Python, range(1, 5) gives 1, 2, 3 and 4, not 5. If the task includes 5, the stop must be 6. List indices work the same way. The last valid index is one less than the length.",
-        "A trace and a boundary test catch this. Trace a small case by hand and compare it with the output. Then test the edges. Run an empty sequence, one item, and the exact limit. A loop that works for five items may still fail for zero.",
+        "A boundary mistake runs the body one pass too many or too few. Python's range(1, 5) yields 1, 2, 3 and 4. To reach 5 as well, write range(1, 6). Positions in a list follow the same pattern. A list of five items has valid indices 0 to 4. Its length is one more than its final index. Test the edges, not only the middle. Run the loop on no items, on one item and on exactly the limit. Code that works for five passes can still break at zero.",
       ],
     },
   ],

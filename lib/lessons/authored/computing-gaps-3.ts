@@ -738,26 +738,28 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
     {
       heading: "Structure, presentation and behaviour are separate jobs",
       paragraphs: [
-        "HTML describes meaning. Headings, paragraphs, lists, links and forms are its work. CSS describes presentation: colour, spacing, layout and the rules for a smaller screen. JavaScript describes behaviour: react to a click, change the page, fetch data. Keep them apart and the page is easier to change. A new colour should not mean rewriting the content.",
-        "Two small rules keep the three apart. The markup says what a thing is, and the stylesheet says how it looks. The script attaches to that markup and changes it only when something happens.",
-        "The DOM is the browser's live tree of the page. The browser parses the HTML into that tree. CSS is applied to the tree, and JavaScript can read or change it. A change to the DOM changes the running page, not the file. That is why view source may not match the screen. It is also why a script error can leave a page half drawn.",
+        "Every web page does three jobs at once. HTML gives the page its structure and meaning. Headings, lists, links and forms are all HTML. CSS decides how those pieces look. Colour, spacing and layout belong to the stylesheet. JavaScript adds behaviour. It reacts when someone clicks, types or scrolls. When the three stay apart, each can change without disturbing the others.",
+        "A simple rule keeps that boundary clear. The markup states what a thing is. The stylesheet states how it should appear. The script attaches to the markup and acts only when something happens. A new colour then means one edit in one file. The written content stays untouched. Screen readers and search engines also read the structure. Good markup helps people and machines alike.",
+        "The DOM is the browser's working copy of the page. While it reads the HTML, the browser builds a tree of elements. The CSS rules are applied to that tree. JavaScript can inspect or rewrite any node in it. The picture assumes one thing. The file stored on the server is not the page on screen. Scripts edit the live tree, not the saved file. That explains why view source can differ from the display. It also explains a half-drawn page after a script error.",
       ],
     },
     {
       heading: "A request is a message with a method and a path",
       paragraphs: [
-        "A browser sends an HTTP request. The request has a method such as GET or POST. It also has a path, some headers and sometimes a body. GET asks for a resource and should not change anything. POST submits data and may create or update a record. The server answers with a status code. Success is 200. Not found is 404. Not signed in is 401. Refused is 403. A server fault is 500. The code carries meaning, and it is not decoration.",
-        "The client-server boundary is a trust boundary. The browser runs on a device the user controls. Any check written in JavaScript can be skipped, edited or replayed. The server must check the same input again and enforce permissions. A client check is a usability feature. It gives fast feedback and saves wasted requests. It is not a security control.",
+        "The browser asks the server for things using HTTP. Every request carries a method. GET asks for a resource and should never change anything. POST sends data and may create or update a record. A request also carries a path, some headers and sometimes a body. This model assumes a working network link between the two machines. The reply brings back a status code. Code 200 means success. Code 404 means not found. Code 401 means not signed in. Code 403 means refused. Code 500 means a server fault. The code is part of the answer, not decoration.",
+        "Some methods can safely be repeated. Sending the same GET twice wastes time but changes nothing. A POST repeated by accident can create two records. That is why a payment page warns before a refresh. Designers pick a method that matches the job. The method tells the server what kind of action to expect.",
+        "The line between client and server is a line of trust. The browser runs on a machine the learner controls. JavaScript checks can be turned off, edited or sent again by hand. A request can even arrive with no browser at all. So the server repeats every check and enforces who may do what. A client check is a convenience. It gives quick feedback and avoids wasted round trips. It is never a security control.",
       ],
     },
     {
       heading: "The back end owns data and authority",
       paragraphs: [
-        "A back-end service receives a request. It identifies the caller and applies the business rules. Then it reads or writes the database and returns a response. The browser never needs the database password or the SQL. It receives only the data the server chooses to send. That limit is what stops a hostile client. The client can send any request, and the server decides whether to allow it.",
-        "Caching and rendering decide how fresh and how fast the page feels. A static file can be cached for a long time. Its URL changes when the content changes. An API answer may need a short life or a check before reuse. Rendering can happen on the server, in the browser or in both. The choice changes the first paint, the searchability and the script the device runs. That is an engineering decision, not a framework habit.",
+        "A back end receives a request and works out who is calling. It applies the rules of the service. Then it reads or writes its database and sends a reply. The browser never needs the database password. It needs no SQL and no access to the tables. It only receives the fields the server decides to reveal. That limit is what makes a hostile client harmless. A request can ask for anything, and the server chooses what to grant.",
+        "Caching and rendering decide how fresh and how quick a page feels. A fixed file can be cached for a long time. Its URL changes when its content changes. A data answer may need a short life or a fresh check each time. Rendering happens on the server, in the browser or in both. That choice changes the first paint and the scripts the device must run. Caching assumes the stored copy is still accurate. The assumption is safe only while the URL or the check keeps stale content acceptable.",
       ],
     },
   ],
+
   representations: [
     {
       id: "r1",

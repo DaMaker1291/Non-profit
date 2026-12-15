@@ -71,33 +71,31 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
     {
       heading: "A variable is a name for a stored value",
       paragraphs: [
-        "An assignment statement stores a value under a name. In score = 0, the name score is created or replaced. The value 0 is stored there. Reading the name later gives the stored value back. The name is not the value itself. It is a label the program uses to find it. Two names can hold equal values without sharing storage.",
-        "Reassignment uses the same form. score = score + 10 reads the current value. It adds 10 and stores the result back. The right-hand side is evaluated first, using the old value. Only then does the name take the new value. That order is why the statement increases the score. It is also why reading an undefined name raises an error.",
+        "A variable is a named place where a program keeps one value. The name is called an identifier. A line like score = 0 stores zero under that name. Later lines can read the name and get the value back. The name is a label for the value, not the value itself. Two names can hold the same number at once. Changing one of them leaves the other as it was.",
+        "Reassignment uses the same shape as assignment. A line like score = score + 10 reads the stored value first. It adds ten, then writes the result under the same name. The right-hand side is worked out before the left-hand name is changed. That order is why the score grows by ten. Reading a name before it has a value raises an error. A declaration marks the name's type before any value is stored. A name's scope is the part of the program where it can be read. Some languages ask for a declaration first, and some do not.",
       ],
     },
     {
       heading: "Types decide what an operation means",
       paragraphs: [
-        "A value has a type, and the type decides which operations are valid. Integers are whole numbers. Floats have a decimal part. Strings are characters inside quotes, and booleans are true or false. The symbols can look the same to a reader. Yet 3 + 4 uses arithmetic, while \"3\" + \"4\" joins two strings into \"34\".",
-        "Some conversions are explicit. int(\"42\") turns the string \"42\" into the number 42. str(42) turns the number back into text. Python will not silently add a string to an integer. It raises a TypeError instead. That error is useful. It says the program has mixed two kinds of value. Input is usually the reason.",
+        "Every value has a data type. The type limits the operations that are allowed. An integer holds a whole number, such as 7 or -3. A float holds a number with a decimal part, such as 3.14. A string holds text inside quotes, such as \"Ada\". A Boolean holds only true or false. The same symbol can act differently on two different types. Adding two integers gives their sum. Adding two strings joins them into one longer string. With \"3\" and \"4\", the plus sign gives \"34\".",
+        "Some conversions have to be written out by the programmer. The call int(\"42\") turns the text \"42\" into a number. The call str(42) turns a number back into text. Python will not quietly add a string to an integer. It stops with a TypeError and names the line. That message is useful evidence, not an obstacle. It shows that two kinds of value met by mistake. Input is the usual cause, because input returns a string. Convert at the input line, and the arithmetic works.",
       ],
     },
     {
       heading: "Assignment happens right to left",
       paragraphs: [
-        "The equals sign in an assignment is not the equals sign of algebra. x = 5 means store 5 under the name x. It does not ask whether x already equals 5. A comparison uses two equals signs. x == 5 asks a question and produces True or False. Mixing them up is common, because both are read as equals in English.",
-        "The direction matters in a trace. After a = 5 and then b = a, both names hold 5. They hold it independently. Changing a afterwards does not change b, because the value was copied. For the numbers and strings in this lesson, the old value stays as it was. Lists behave differently, and that is a later topic.",
+        "The equals sign in an assignment is not the equality of algebra. It means store the right-hand value under the left-hand name. A comparison uses two equals signs, as in x == 5. That line asks a question and gives true or false. Mixing the two is common, because English uses equals for both. Order also matters when names are copied. After a = 5 and b = a, both names hold 5. The copy is independent, since the value was written into b. Changing a afterwards has no effect on b. This trace assumes each line runs once, in order.",
       ],
     },
     {
       heading: "Trace the state, not the text",
       paragraphs: [
-        "A trace is a table with one row per line and one column per variable. For each line, record the values after that line has run. The table turns a program into a sequence of states. It makes an unexpected output easy to locate. The first row that differs from your prediction is the line to examine.",
-        "Testing is the second check. A test states an input and the output that should result. A wrong program then fails visibly. It does not quietly produce a plausible number. Good tests include a normal case and a boundary case such as zero. They also include text where a number was expected. A good name helps, but it cannot rescue wrong types.",
+        "A trace is a table with one row for each line that runs. Give each variable its own column. After a line runs, write down each name's current value. The table turns a program into a series of states. When the output surprises you, find the first row that differs. That row points straight at the line to check. Tracing is faster than guessing from a name. A name like total tells you little about the type or the value.",
+        "A test states an input and the output it should produce. A wrong program then fails in a visible way. Choose a normal input first, then a boundary such as zero. Also try text where a number was expected. Good names follow a naming convention, such as lower case words joined by underscores. A good name helps a reader follow the trace. Names cannot rescue a value that has the wrong type. A constant is a named value that the program never changes. Writing it once as a named constant stops small slips spreading.",
       ],
     },
   ],
-
   representations: [
     {
       id: "r1",
