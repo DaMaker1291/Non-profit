@@ -23366,31 +23366,31 @@
       "words": 15
     },
     "maths/logs/idea-1": {
-      "hash": "c166efb3a92a5956",
-      "bytes": 34159,
-      "seconds": 8.1,
+      "hash": "1b8c2525bfb87af6",
+      "bytes": 31296,
+      "seconds": 7.3,
       "audio": "/audio/maths/logs/idea-1.m4a",
       "subject": "maths",
       "conceptId": "logs",
-      "words": 18
+      "words": 20
     },
     "maths/logs/idea-2": {
-      "hash": "be86b10f440b0e1e",
-      "bytes": 34574,
-      "seconds": 8.4,
+      "hash": "41a261fe853cfbf1",
+      "bytes": 32004,
+      "seconds": 7.5,
       "audio": "/audio/maths/logs/idea-2.m4a",
       "subject": "maths",
       "conceptId": "logs",
-      "words": 18
+      "words": 21
     },
     "maths/logs/idea-3": {
-      "hash": "5c79bbf315d50c1e",
-      "bytes": 31745,
-      "seconds": 7.6,
+      "hash": "939a4ff8a9feea4c",
+      "bytes": 31248,
+      "seconds": 7.2,
       "audio": "/audio/maths/logs/idea-3.m4a",
       "subject": "maths",
       "conceptId": "logs",
-      "words": 15
+      "words": 11
     },
     "maths/logs/see-1": {
       "hash": "26f8f18383b9a004",
@@ -23546,31 +23546,31 @@
       "words": 16
     },
     "maths/calculus-diff/idea-1": {
-      "hash": "632807b981971476",
-      "bytes": 30115,
-      "seconds": 7.2,
+      "hash": "0693cb804ed3edce",
+      "bytes": 36477,
+      "seconds": 8.6,
       "audio": "/audio/maths/calculus-diff/idea-1.m4a",
       "subject": "maths",
       "conceptId": "calculus-diff",
-      "words": 18
+      "words": 22
     },
     "maths/calculus-diff/idea-2": {
-      "hash": "15161523f3e425dc",
-      "bytes": 38421,
-      "seconds": 9.3,
+      "hash": "24eebe1450908898",
+      "bytes": 28127,
+      "seconds": 6.5,
       "audio": "/audio/maths/calculus-diff/idea-2.m4a",
       "subject": "maths",
       "conceptId": "calculus-diff",
-      "words": 26
+      "words": 17
     },
     "maths/calculus-diff/idea-3": {
-      "hash": "c7acf0592bf4e198",
-      "bytes": 44107,
-      "seconds": 9.9,
+      "hash": "508522458dde09bc",
+      "bytes": 33243,
+      "seconds": 7.8,
       "audio": "/audio/maths/calculus-diff/idea-3.m4a",
       "subject": "maths",
       "conceptId": "calculus-diff",
-      "words": 25
+      "words": 16
     },
     "maths/calculus-diff/see-1": {
       "hash": "be0aa34744fc2607",
@@ -23717,49 +23717,49 @@
       "words": 17
     },
     "maths/calculus-int/start": {
-      "hash": "cc1eff88f7d610a0",
-      "bytes": 44467,
-      "seconds": 10.5,
+      "hash": "e2157d44c2be1ed5",
+      "bytes": 27811,
+      "seconds": 6.1,
       "audio": "/audio/maths/calculus-int/start.m4a",
       "subject": "maths",
       "conceptId": "calculus-int",
-      "words": 29
+      "words": 16
     },
     "maths/calculus-int/why": {
-      "hash": "6d2a494e646defa0",
-      "bytes": 26390,
-      "seconds": 6.4,
+      "hash": "22f95dae642a44e0",
+      "bytes": 32793,
+      "seconds": 7.5,
       "audio": "/audio/maths/calculus-int/why.m4a",
+      "subject": "maths",
+      "conceptId": "calculus-int",
+      "words": 22
+    },
+    "maths/calculus-int/idea-1": {
+      "hash": "9510a3a81fdc8a9f",
+      "bytes": 39928,
+      "seconds": 9,
+      "audio": "/audio/maths/calculus-int/idea-1.m4a",
       "subject": "maths",
       "conceptId": "calculus-int",
       "words": 19
     },
-    "maths/calculus-int/idea-1": {
-      "hash": "c6e82ba380255b64",
-      "bytes": 19509,
-      "seconds": 4.8,
-      "audio": "/audio/maths/calculus-int/idea-1.m4a",
-      "subject": "maths",
-      "conceptId": "calculus-int",
-      "words": 12
-    },
     "maths/calculus-int/idea-2": {
-      "hash": "c6a5442f3d9ad8fe",
-      "bytes": 50711,
-      "seconds": 12,
+      "hash": "0e15ab8a94631f1b",
+      "bytes": 33848,
+      "seconds": 8.3,
       "audio": "/audio/maths/calculus-int/idea-2.m4a",
       "subject": "maths",
       "conceptId": "calculus-int",
-      "words": 29
+      "words": 23
     },
     "maths/calculus-int/idea-3": {
-      "hash": "47202bff5e259290",
-      "bytes": 51999,
-      "seconds": 12.3,
+      "hash": "75a22d2c03687e98",
+      "bytes": 39138,
+      "seconds": 9.2,
       "audio": "/audio/maths/calculus-int/idea-3.m4a",
       "subject": "maths",
       "conceptId": "calculus-int",
-      "words": 31
+      "words": 20
     },
     "maths/calculus-int/see-1": {
       "hash": "fb263f234a0d906b",
@@ -24680,18 +24680,18 @@
       "words": 16
     },
     "maths/financial-maths/idea-1": {
-      "hash": "a099fbbeffdc0387",
-      "bytes": 35526,
-      "seconds": 8,
+      "hash": "c0e2ad3939986ea5",
+      "bytes": 31138,
+      "seconds": 7.1,
       "audio": "/audio/maths/financial-maths/idea-1.m4a",
       "subject": "maths",
       "conceptId": "financial-maths",
-      "words": 20
+      "words": 21
     },
     "maths/financial-maths/idea-2": {
-      "hash": "814ab8bb9a4370d3",
-      "bytes": 29479,
-      "seconds": 7.2,
+      "hash": "614de341abc21e49",
+      "bytes": 31143,
+      "seconds": 7.5,
       "audio": "/audio/maths/financial-maths/idea-2.m4a",
       "subject": "maths",
       "conceptId": "financial-maths",
@@ -24707,8 +24707,8 @@
       "words": 36
     },
     "maths/financial-maths/idea-3": {
-      "hash": "370f322744a878d7",
-      "bytes": 39075,
+      "hash": "c30134127d81d700",
+      "bytes": 39269,
       "seconds": 9.1,
       "audio": "/audio/maths/financial-maths/idea-3.m4a",
       "subject": "maths",
@@ -26809,12 +26809,12 @@
     }
   },
   "lessons": {
-    "maths/matrices-intro": {
+    "maths/financial-maths": {
       "subject": "maths",
-      "conceptId": "matrices-intro",
+      "conceptId": "financial-maths",
       "frames": 21,
-      "bytes": 736986,
-      "seconds": 176.90000000000003
+      "bytes": 833653,
+      "seconds": 198.9
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26859,6 +26859,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-15T06:35:48.301Z",
+  "renderedAt": "2026-12-15T07:12:12.386Z",
   "engine": "piper"
 }

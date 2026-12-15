@@ -388,25 +388,25 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
     {
       heading: "Simple interest uses the original amount every time",
       paragraphs: [
-        "Simple interest pays a fixed percentage of the principal each period. Take £500 at 4% for three years. Each year pays £20, so the interest is £60 and the balance is £560. The calculation is linear: principal × rate × years. The interest never earns interest, because it is not added to the base.",
-        "Simple interest suits a short loan and a quick comparison. Most savings and loans compound, though. The gap is small at first and grows with time. A three-year gap looks tiny and a thirty-year gap does not. The interest becomes part of the base, so growth follows the growing balance.",
-        "Read the wording for the base. Interest on the amount invested names the original sum. Interest on the balance names the current amount. The two sentences give different totals, and only one of them compounds.",
+        "Simple interest pays a set percentage of the starting sum at every period. The starting sum has a name: the principal. Put £500 in an account at 4% simple interest. Each year pays 4% of £500, which is £20. After three years the interest totals £60. The balance is then £560. The rule multiplies principal, rate and number of years. Interest is never added to the base, so the base never grows.",
+        "That rule assumes the rate stays fixed for the whole term. It also assumes no money is paid in or taken out. Under those conditions the growth is linear. Ten years at the same rate adds £200, and the balance is £700. Most bank accounts do not work this way. They add interest to the balance, and then pay interest on that larger figure.",
+        "Read the wording of a question with care. Interest on the original sum means simple interest. Interest on the current balance means compound interest. The two phrases look alike but give different totals. A short loan of one year hides the gap. Both methods agree after one period. The difference appears in the second year and widens after that.",
       ],
     },
     {
       heading: "Compound interest applies the rate to the current balance",
       paragraphs: [
-        "Compound interest adds the interest to the balance before the next period. So the next percentage comes from a larger amount. The multiplier is 1 + r, and after n periods the balance is P(1 + r)ⁿ. Take £500 at 4% for three years. Then 500 × 1.04³ = £562.43. The extra £2.43 over simple interest is interest on interest.",
-        "The period must match the rate. A yearly rate of 4% compounded monthly uses 4%/12 each month, over 12n periods for n years. That is not the same as one yearly application. The difference is the effective annual rate. That is the number to compare across accounts.",
-        "Round only at the end. Rounding each year's interest and carrying that figure forward drifts from the exact value. Keep the full figure while you work, then round the final amount.",
+        "Compound interest adds each payment to the balance before the next period. So the next percentage works on a bigger amount. Add 4% to £500 and you get £520 after one year. The second year pays 4% of £520, which is £20.80. The third year pays 4% of £540.80, which is £21.63. The balance rounds to £562.43.",
+        "The formula collects those steps into one line. Write the multiplier as 1 + r, where r is the decimal rate. After n periods the balance is P(1 + r)ⁿ. Here P is the principal and n counts the periods. Put P = £500, r = 0.04 and n = 3. You get 500 × 1.04³, which is £562.43. The extra £2.43 over simple interest is interest paid on interest.",
+        "The period must match the rate. A yearly rate of 4% paid monthly uses 4%/12 each month. Three years then gives 36 periods, not three. That choice changes the result. The effective annual rate puts both accounts on one footing. It is the single yearly percentage that gives the same year-end total.",
+        "The formula assumes the rate never changes. It also assumes interest is added on a fixed schedule. Round only at the end. If you round each year's interest to the penny, the error builds. Carry the full figure through the working. Then round the final amount to the nearest penny.",
       ],
     },
     {
       heading: "Depreciation and loans are the same structure",
       paragraphs: [
-        "Depreciation is repeated percentage decrease, so the multiplier is below one. A car losing 15% a year keeps 85%. After three years its value is 12000 × 0.85³ ≈ £7,369.50. Taking 15% of the original each year would overstate the value. The later losses come from a smaller base.",
-        "A loan payment splits between interest and principal. Early payments are mostly interest, because the balance is large. Later payments cut the principal faster. A monthly payment alone can hide a longer term or a large final payment. The honest comparison is the total repaid, fees included, over the same period. That total is what leaves the borrower's account.",
-        "Compare like with like. Use the same number of years on both offers. Add every fee. Then state the assumption about when the money is repaid. A total without those three facts is not a comparison.",
+        "Depreciation is the same method with a multiplier below one. A car worth £12,000 loses 15% of its value each year. Each year it keeps 85%, so the multiplier is 0.85. Three years of loss give 12000 × 0.85³. That is about £7,369.50. Do not take 15% of the original every year. That would give £6,600, which is too low. Later losses come from a smaller base. A discount or tax uses the same kind of multiplier. Profit and loss use the same percentage change on a cost price.",
+        "A loan uses the same growth in reverse. Each payment covers the interest first, then cuts the principal. Early payments are mostly interest, because the balance is large. Later payments reduce the principal faster. Two offers compare fairly only on total cost. Add every fee, use the same term, and state when repayment happens. That total, worked over the same period, is the honest comparison.",
       ],
     },
   ],

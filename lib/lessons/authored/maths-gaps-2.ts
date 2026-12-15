@@ -678,22 +678,22 @@ export const MATHS_LOGS = defineGapLesson({
     {
       heading: "A logarithm is an exponent",
       paragraphs: [
-        "log₂ 32 asks which power of 2 gives 32. Since 2⁵ = 32, the answer is 5. The base is written small, and the argument is the result. Also log₁₀ 1000 = 3, because 10³ = 1000. A logarithm is not a new kind of number. It is the exponent in a known base. So the answer is the power, and not the argument.",
-        "The definition gives two identities at once. logₐ 1 = 0, because a⁰ = 1. And logₐ a = 1, because a¹ = a. It also keeps the argument positive. A positive base raised to any real power stays positive. So the log of zero is outside the real domain, and not a hard sum. A calculator error reports that domain, and not a fault in the machine.",
+        "A logarithm answers a question about a power. It asks which exponent turns a chosen base into a given number. Read log₂ 32 as: two to what power makes 32? Since 2⁵ = 32, the value is 5. In the same way, log₁₀ 1000 = 3, because 10³ = 1000. The small number below the log is the base. The large number beside it is the argument. The answer is the exponent, not the argument itself. The base can be any positive number except one. Try log₃ 81: three to the fourth power is 81, so the answer is 4. Some answers come out negative. For log₂ (1/8), 2⁻³ = 1/8, so the value is −3. A negative log is no mistake. It simply records an exponent below zero.",
+        "Two quick identities follow from the definition. Any valid base raised to zero gives one, so logₐ 1 = 0. Raising a base to one leaves it unchanged, so logₐ a = 1. The definition also fixes the domain. A positive base raised to any power stays positive. So zero and negative arguments have no real log. Your calculator reports an error there. That error states a fact about the domain, not a machine fault. Take care with the notation. A log written with no base means base ten in most texts. The symbol ln means base e, the natural log. Both obey the same laws. Only the base changes.",
       ],
     },
     {
       heading: "The laws come from adding exponents",
       paragraphs: [
-        "Multiplying powers of one base adds the exponents. Multiply two powers of one base, and the exponents add. So a to the m times a to the n adds m and n. The exponents add, and the base stays the same. Taking logs reverses that, so log(ab) = log a + log b. Division subtracts, so log(a/b) = log a − log b. A power moves to the front, so log(aⁿ) = n log a. These are the index laws, read backwards. That is why they hold for every valid base.",
-        "The laws need the same base and positive arguments. log 4 + log 9 = log 36. But log 4 + log₃ 9 needs a change of base first. Mixing bases is a common error, because the notation looks the same. The answer also looks plausible when the bases were never checked. So read the base of every term before combining them.",
+        "The laws of logs come from the index laws. When you multiply two powers of the same base, the exponents add. Logs read that rule backwards. So log a + log b = log(ab), because the product holds the sum of the exponents. Division subtracts exponents, so log(a/b) = log a − log b. A power lifts to the front, so log(aⁿ) = n log a. None of these rules is new. Each one is an index law read the other way. Work an example with numbers: log 4 + log 9 = log 36. Also log 100 − log 4 = log 25. And 2 log 3 = log 9. Each line restates an index law.",
+        "Each law needs matching bases and positive arguments. For example, log 4 + log 9 = log 36 with base ten. But log 4 + log₃ 9 cannot be combined directly. The bases differ, so a change of base must come first. Learners often miss this because the notation looks alike. State the base of every term before combining anything. A common slip is to write log a + log b = log(a + b). Test a = 10 and b = 90. The left side is log 10 + log 90, about 2.954. The right side is log 100, which is 2. The two sides differ.",
       ],
     },
     {
       heading: "Taking logs turns an exponent into a factor",
       paragraphs: [
-        "To solve 3ˣ = 20, take logs of both sides. So log(3ˣ) = log 20. The power law then gives x log 3 = log 20. The unknown is now a factor, and not an exponent. Divide, and x = log 20 / log 3 ≈ 2.727. The base must be the same on both sides. Write the base beside each log before you divide.",
-        "The change-of-base formula is that same division. logₐ b = log b / log a lets any calculator handle any base. Check by substitution. 3 to the power 2.727 is about 20. And 2.727 lies between 2, where 3² = 9, and 3, where 3³ = 27. So a log answers a question about growth as well as one about exponents. The same steps solve for a time or a half-life. That substitution check is also how a wrong base shows itself.",
+        "Logs also undo exponentiation, which solves equations. Take 3ˣ = 20. Apply log to both sides, giving log(3ˣ) = log 20. The power law moves the exponent down: x log 3 = log 20. The unknown is now a multiplier, not an exponent. Divide and x = log 20 / log 3 ≈ 2.727. The base of the log must match on both sides. Check by substitution: 3 to the power 2.727 is about 20. The value lies between 2 and 3, because 3² = 9 and 3³ = 27. A trace helps here. For 5ˣ = 40, x = log 40 / log 5 ≈ 2.292. Check: 5² = 25 and 5³ = 125, so 2.292 is plausible.",
+        "The change-of-base formula is the same division. logₐ b = log b / log a lets a calculator handle any base. Read it as a ratio of two logs sharing one base. That formula also solves half-life and growth questions. The same steps work whenever the unknown sits in an exponent. Before you answer, test the result against the nearest powers. That check shows a wrong base at once. A quick estimate checks the division before you compute. log 20 is about 1.301, log 3 about 0.477, and the ratio is 2.727.",
       ],
     },
   ],
@@ -979,23 +979,23 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
     {
       heading: "The derivative is the gradient at a point",
       paragraphs: [
-        "A straight line has one gradient everywhere. A curve changes gradient, so “the gradient” needs a chosen point. The derivative is the limit of the gradient between two nearby points. The gap shrinks toward zero. The result is the gradient of the tangent. That tangent is the rate of change at the instant chosen.",
-        "The power rule comes from that limit. For f(x) = xⁿ the difference quotient is ((x + h)ⁿ − xⁿ)/h. Expanding gives xⁿ + n xⁿ⁻¹ h, plus terms in h² and higher. Subtract xⁿ and divide by h. The terms in h² still hold a factor h. Let h approach zero, and n xⁿ⁻¹ is left. For n = 2 the quotient is 2x + h, which tends to 2x. That is the derivation, and not a pattern copied from examples.",
-        "A constant term differentiates to zero, because a flat line has no gradient. A constant multiplier stays in front. These two rules let a polynomial go term by term. That covers every curve in this lesson, and every curve in the exercises that follow.",
+        "A straight line keeps one gradient along its whole length. A curve changes slope, so its gradient belongs to a chosen point. Imagine two points on the curve and the chord between them. Slide one point toward the other. The chord steepens or flattens toward the tangent. The gradient of that tangent is the derivative. It measures the rate of change at that exact instant. The same idea applies to any smooth curve. At a sharp corner there is no single tangent, so no derivative exists.",
+        "The power rule comes from that same limiting idea. For f(x) = xⁿ, compare f(x + h) with f(x). Expand (x + h)ⁿ using the binomial pattern. Replacing gives xⁿ plus n xⁿ⁻¹ h and smaller terms. Subtract xⁿ and divide by h. Every remaining term still carries a factor h. Let h shrink to zero and those terms vanish. Only n xⁿ⁻¹ survives. Test n = 2: the quotient is 2x + h. As h tends to zero this gives 2x. That derivation shows why the rule works.",
+        "Two more rules finish the job for polynomials. A constant number has zero gradient, because its graph is flat. So a constant term differentiates to zero. A constant multiplier stays in front of the derivative. Together these rules let you differentiate any polynomial term by term. Every curve in this lesson is a polynomial. For example, y = 4x³ − 7x + 2 becomes dy/dx = 12x² − 7. Check each term again before you trust a gradient.",
       ],
     },
     {
       heading: "Stationary points are where the gradient is zero",
       paragraphs: [
-        "At a maximum or a minimum the tangent is horizontal, so the derivative is zero. Solving dy/dx = 0 gives the x values of the stationary points. Substitute back into the original equation for each y value. A stationary point can also be a point of inflection. The curve flattens there and does not turn, so a zero gradient alone proves little.",
-        "The second derivative measures how the gradient itself changes. A positive value means the gradient is rising. The curve is then concave up, so the point is a minimum. A negative value means concave down, which makes a maximum. A zero value leaves the test open, so a sign table is needed.",
+        "At a maximum or a minimum, the tangent runs flat. That means the derivative equals zero there. Solve dy/dx = 0 to find the x values of stationary points. Put each x back into the original equation to get y. A flat spot is not always a turn. A point of inflection is stationary too, yet the curve continues in the same direction. A zero gradient alone therefore settles nothing. Work it on y = 3x² − 12x + 5. The derivative is 6x − 12, which is zero at x = 2. The y value there is −7.",
+        "The second derivative describes how the gradient itself changes. Differentiate once more to find it. If the second derivative is positive, the gradient is growing. The curve bends upward, so the point is a minimum. If it is negative, the gradient is shrinking. The curve bends downward, so the point is a maximum. When it is zero, the test gives no answer. Then check the sign of dy/dx just either side. For that example the second derivative is 6, which is positive. So the point (2, −7) is a minimum.",
       ],
     },
     {
       heading: "Optimisation turns a constraint into one variable",
       paragraphs: [
-        "An optimisation task has a quantity to maximise, plus a constraint that links two variables. Use the constraint to write the quantity in one variable. State the valid domain, differentiate, and solve. For a rectangle with perimeter 20 the sides are x and 10 − x. The area is then x(10 − x). The derivative is 10 − 2x, which is zero at x = 5. The second derivative is negative, so that point is a maximum.",
-        "The domain matters. A length must be positive, so x lies between 0 and 10. A stationary point outside that range is not an answer. The endpoints can also be candidates, so compare the stationary value with the boundary values. Do not assume the derivative found the best case.",
+        "An optimisation problem asks for a largest or smallest value. A constraint ties two variables together. Use the constraint to rewrite the target in one variable. For a rectangle with perimeter 20, the sides are x and 10 − x. The area is A = x(10 − x) = 10x − x². Differentiate to get 10 − 2x. Set this to zero and x = 5. The second derivative is negative, so the area is a maximum there. Sides of 5 and 5 give area 25. The best rectangle for a fixed perimeter is always a square.",
+        "The allowed domain belongs in every answer. A side length must be positive, so x lies between 0 and 10. A stationary point outside that range means nothing here. The two ends of the range are candidates as well. Compare them with the stationary value before you conclude. Differentiation finds the turning points. It does not tell you whether a boundary wins. Check both.",
       ],
     },
   ],

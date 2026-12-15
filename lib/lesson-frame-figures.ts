@@ -687,6 +687,51 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "The determinants of two two by two matrices. Matrix A is rows 2, 1 and 0, 3, so its determinant is 2 times 3 minus 1 times 0, which is 6. Matrix B keeps the top row 2, 1 and has bottom row 0, 4, so its determinant is 2 times 4 minus 0, which is 8. The bars compare the two values to scale.",
   },
+
+  "calculus-diff": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x = 2", value: "4", weight: 0.5 },
+        { label: "x = 4", value: "8", weight: 1 },
+      ],
+    },
+    description:
+      "The gradient of y = x squared at two points. The derivative is 2x. At x = 2 the gradient is 4. At x = 4 the gradient is 8. The bars show the two gradients to scale.",
+  },
+  logs: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "log₂ 8", value: "3", weight: 0.75 },
+        { label: "log₂ 16", value: "4", weight: 1 },
+      ],
+    },
+    description:
+      "A logarithm asks what power of the base gives the number. Base two: two cubed is 8, so log base two of 8 is 3. Two to the fourth is 16, so log base two of 16 is 4.",
+  },
+  "financial-maths": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "simple", value: "£900", weight: 0.8215 },
+        { label: "compound", value: "£1095.56", weight: 1 },
+      ],
+    },
+    description:
+      "Five hundred pounds at four per cent for twenty years. Simple interest adds twenty pounds each year, giving 900 pounds in total. Compound interest multiplies by 1.04 each year, giving 1095.56 pounds after twenty years.",
+  },
+  "calculus-int": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "exact", value: "2.67", weight: 0.89 },
+        { label: "trapezium", value: "3", weight: 1 },
+      ],
+    },
+    description:
+      "The area under y = x squared from 0 to 2. The exact integral is 8 divided by 3, about 2.67. The trapezium rule with two strips of width 1 gives 0.5 for the first strip and 2.5 for the second, a total of 3, which overestimates the curve.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
