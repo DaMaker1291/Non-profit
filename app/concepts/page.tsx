@@ -12,6 +12,7 @@ import ResumeLearning from "@/components/resume-learning";
 import { SUBJECT_IDS, subjectLabel } from "@/lib/subjects";
 import { lessonMatches, lessonSearchFields, lessonSearchHref } from "@/lib/lesson-search";
 import { translator } from "@/lib/i18n";
+import { lessonUi } from "@/lib/lesson-ui-i18n";
 
 /**
  * THE PUBLIC LESSON INDEX — every authored lesson, as a path.
@@ -113,6 +114,10 @@ export default async function ConceptsHubPage({ searchParams }: { searchParams: 
       <p className="lede" style={{ maxWidth: 760 }}>
         {lessons.length} free lessons, in teaching order. Search a topic, or choose the subject
         you are studying.
+      </p>
+      <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
+        <span lang="sw">{lessonUi("en").draftNoticeSw}</span>{" "}
+        <span lang="en">{lessonUi("en").draftNoticeEn}</span>
       </p>
       <p className="small muted" style={{ margin: "var(--s1) 0 0", maxWidth: 760 }}>
         The subjects cover different ranges. Mathematics has {mathsTopics} lessons from primary

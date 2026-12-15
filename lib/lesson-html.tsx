@@ -24,6 +24,7 @@ import MathText from "@/components/math-text";
 import { FrameFigureView } from "@/components/frame-figure";
 import { LessonFigure } from "@/components/lesson-figure";
 import { studioChrome } from "@/lib/lesson-studio-i18n";
+import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { isGradable } from "@/lib/lesson-assessment";
@@ -110,10 +111,10 @@ function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnTyp
   );
 }
 
-export function buildLessonData(lesson: AuthoredLesson) {
+export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const conceptId = lesson.conceptId;
-  const studio = lessonStudioFor(lesson, "en", frameFigureFor(conceptId));
-  const chrome = studioChrome("en");
+  const studio = lessonStudioFor(lesson, language, frameFigureFor(conceptId));
+  const chrome = studioChrome(language);
 
   const framesHtml = studio.frames.map((frame) => frameMarkup(frame, studio.language, chrome));
   const framesMeta = studio.frames.map((frame) => {
@@ -251,7 +252,13 @@ function escapeJson(value: unknown): string {
 
 /** Strip the Next client runtime from a server-rendered lesson page and inject
  *  the inert data and the single small deferred script. */
-export function buildLessonHtml(raw: string, lesson: AuthoredLesson): string {
+export function buildLessonHtml(
+  raw: string,
+  lesson: AuthoredLesson,
+  options: { language?: string; hasSwahili?: boolean } = {},
+): string {
+  const language = options.language ?? "en";
+  const ui = lessonUi(language);
   let html = raw;
 
   // Keep only the theme/access bootstrap and JSON-LD. Every other script is a
@@ -287,15 +294,15 @@ export function buildLessonHtml(raw: string, lesson: AuthoredLesson): string {
   // fill them with the same read-aloud control and the exact lesson text.
   const teachingSpeaks: { label: string; text: string }[] = [
     {
-      label: "Listen to the introduction",
+      label: ui.listenIntro,
       text: [lesson.introduction.hook, lesson.introduction.why].join(" "),
     },
     ...lesson.explanation.map((section) => ({
-      label: "Listen to this section",
+      label: ui.listenSection,
       text: [section.heading, ...section.paragraphs].join(" "),
     })),
     ...lesson.workedExamples.map((example) => ({
-      label: "Listen to this example",
+      label: ui.listenExample,
       text: [example.prompt, ...example.steps.flatMap((step) => [step.move, step.why]), example.answer].join(" "),
     })),
   ];
@@ -304,11 +311,11 @@ export function buildLessonHtml(raw: string, lesson: AuthoredLesson): string {
     const entry = teachingSpeaks[speakIndex];
     speakIndex += 1;
     if (!entry) return empty;
-    const button = renderToStaticMarkup(<SpeakMarkup label={entry.label} text={entry.text} lang="en" />);
+    const button = renderToStaticMarkup(<SpeakMarkup label={entry.label} text={entry.text} lang={language} />);
     return `<div style="margin-top:8px">${button}</div>`;
   });
 
-  const data = buildLessonData(lesson);
+  const data = { ...buildLessonData(lesson, language), hasSwahili: Boolean(options.hasSwahili) };
   const trailing = `<script type="application/json" id="lesson-data">${escapeJson(data)}</script><script src="/lesson-client.js" defer></script>`;
   if (html.includes("</body>")) html = html.replace("</body>", `${trailing}</body>`);
   else html = `${html}${trailing}`;

@@ -42,6 +42,7 @@ import type { DiagnosticCoverageLimitation } from "../diagnostic";
 import type { BuiltPaper, PaperResult } from "../papers";
 import type { CourseField } from "../specifications";
 import type { EvidenceEvent, LearnerProjection } from "../evidence";
+import type { AuthoredLesson } from "../lesson-contract";
 import type { FlarePayload, MicroDiagStatus } from "../microdiag";
 import type { StarterReveal, StarterView } from "../starter";
 import type { ReviewCriterionId, ReviewDecision, ReviewSubmission } from "../content-platform/types";
@@ -537,6 +538,17 @@ export interface LessonCheckResult {
   awarded?: number;
   marks?: number;
   parts?: LessonCheckPart[];
+}
+
+/** The Swahili draft lesson, fetched only when the learner chose Swahili.
+ *  This goes through the same transport as every other read; a page must not
+ *  call `fetch` directly. A 404 means this concept has no Swahili draft. */
+export async function swahiliLesson(conceptId: string): Promise<AuthoredLesson | null> {
+  const json = await send<{ lesson?: AuthoredLesson }>(
+    `/api/swahili-lesson/${encodeURIComponent(conceptId)}`,
+    { method: "GET", tolerate: [404] },
+  );
+  return json.lesson ?? null;
 }
 
 export function lessonCheck(input: {

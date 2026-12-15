@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { buildLessonHtml } from "@/lib/lesson-html";
 import { getConcept } from "@/lib/genome";
 import { authoredLessonFor } from "@/lib/lessons/authored";
+import { swahiliLessonFor } from "@/lib/lessons/authored/sw";
 import { hasPublicLesson } from "@/lib/public-lessons";
 import { fetchRawLessonPage } from "@/lib/server/lesson-raw";
 
@@ -18,19 +19,25 @@ function notFound(): Response {
 export async function GET(req: NextRequest, { params }: { params: Promise<{ concept: string }> }) {
   const { concept } = await params;
   const found = getConcept(concept);
-  const lesson = found ? authoredLessonFor(found.id) : null;
+  const english = found ? authoredLessonFor(found.id) : null;
+  const requestedSwahili = req.nextUrl.searchParams.get("lang") === "sw";
+  const swahili = found && requestedSwahili ? swahiliLessonFor(found.id) : null;
+  const lesson = swahili ?? english;
   if (!found || !lesson || !hasPublicLesson(found.id)) return notFound();
 
   let raw: string;
   try {
-    const res = await fetchRawLessonPage(req.nextUrl.origin, found.id);
+    const res = await fetchRawLessonPage(req.nextUrl.origin, found.id, swahili ? "sw" : undefined);
     if (!res.ok) return notFound();
     raw = await res.text();
   } catch {
     return notFound();
   }
 
-  const html = buildLessonHtml(raw, lesson);
+  const html = buildLessonHtml(raw, lesson, {
+    language: swahili ? "sw" : "en",
+    hasSwahili: Boolean(found && swahiliLessonFor(found.id)),
+  });
   return new Response(html, {
     status: 200,
     headers: {

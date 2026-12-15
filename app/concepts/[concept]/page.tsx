@@ -20,6 +20,8 @@ import { lessonResourceSet } from "@/lib/resource-set";
 import { PUBLIC_REVIEW_THRESHOLD } from "@/lib/public-progress";
 import { CONCEPTS, getConcept } from "@/lib/genome";
 import { authoredLessonFor } from "@/lib/lessons/authored";
+import { swahiliLessonFor, swahiliTitleFor } from "@/lib/lessons/authored/sw";
+import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { subjectLabel } from "@/lib/subjects";
 import {
   PUBLIC_LESSON_IDS,
@@ -109,11 +111,21 @@ function RelatedList({ title, concepts }: { title: string; concepts: Concept[] }
 }
 
 export default async function PublicLessonPage(
-  { params }: { params: Promise<{ concept: string }> },
+  { params, searchParams }: {
+    params: Promise<{ concept: string }>;
+    searchParams?: Promise<{ lang?: string | string[] }>;
+  },
 ) {
   const { concept } = await params;
+  const query = searchParams ? await searchParams : {};
+  const requestedLang = typeof query.lang === "string" ? query.lang : "";
   const c = getConcept(concept);
-  const lesson = c ? authoredLessonFor(c.id) : null;
+  const englishLesson = c ? authoredLessonFor(c.id) : null;
+  const swLesson = c && requestedLang === "sw" ? swahiliLessonFor(c.id) : null;
+  const lesson = swLesson ?? englishLesson;
+  const lessonLang = swLesson ? "sw" : "en";
+  const ui = lessonUi(lessonLang);
+  const pageTitle = swLesson && c ? swahiliTitleFor(c.id) ?? c.title : c?.title ?? "";
   const path = c ? publicLessonPath(c.id) : null;
   const plan = c ? planFor(c.id) : null;
 
@@ -157,7 +169,7 @@ export default async function PublicLessonPage(
   ].filter(Boolean).join(" ");
 
   return (
-    <main className="page-shell" style={{ maxWidth: 900 }} lang="en" dir="ltr">
+    <main className="page-shell" style={{ maxWidth: 900 }} lang={lessonLang} dir="ltr">
       <JsonLd data={breadcrumbSchema([
         { name: "Home", path: "/" },
         { name: "Lessons", path: "/concepts" },
@@ -166,22 +178,26 @@ export default async function PublicLessonPage(
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "LearningResource",
-        name: c.title,
+        name: pageTitle,
         description: c.blurb,
         url: `${base}/concepts/${c.id}`,
         learningResourceType: "Lesson",
-        teaches: c.title,
+        teaches: pageTitle,
         about: { "@type": "Thing", name: subjectName },
         isAccessibleForFree: true,
-        inLanguage: "en",
+        inLanguage: lessonLang,
         provider: { "@type": "EducationalOrganization", name: "OpenMind", url: `${base}/` },
       }} />
 
       <p className="eyebrow">
         <Link href="/concepts">Lessons</Link> · {subjectName}
       </p>
-      <h1>{c.title}</h1>
+      <h1 lang={lessonLang}>{pageTitle}</h1>
       <p className="lede" style={{ maxWidth: 760 }}>{c.blurb}</p>
+      <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
+        <span lang="sw">{ui.draftNoticeSw}</span>{" "}
+        <span lang="en">{ui.draftNoticeEn}</span>
+      </p>
 
       <p className="small muted" style={{ margin: "0 0 10px" }}>
         {path.route
@@ -201,18 +217,29 @@ export default async function PublicLessonPage(
           screen, so the paragraph cannot come back. */}
       <section className="card soft public-lesson-note" aria-label="How to use this lesson">
         <p className="reading" style={{ margin: 0 }}>
-          <strong>Free. No account needed.</strong> This lesson is a draft. No subject
-          teacher has checked it yet. Start with the guided walkthrough below, one small step
-          at a time. The marked check at the end opens the next lesson: answer every marked
-          question and get {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% of the marks right.</p>
+          {lessonLang === "sw" ? (
+            <>
+              <strong>Bila malipo. Hakuna akaunti inayohitajika.</strong> Somo hili ni rasimu.
+              Hakuna mwalimu wa somo aliyelikagua bado. Anza na mwongozo wa hatua kwa hatua chini,
+              hatua moja ndogo kwa wakati. Ukaguzi wa alama mwishoni unafungua somo linalofuata:
+              jibu kila swali la alama na upate {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% ya alama.
+            </>
+          ) : (
+            <>
+              <strong>Free. No account needed.</strong> This lesson is a draft. No subject
+              teacher has checked it yet. Start with the guided walkthrough below, one small step
+              at a time. The marked check at the end opens the next lesson: answer every marked
+              question and get {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% of the marks right.
+            </>
+          )}</p>
         <div className="actions" style={{ marginTop: 10 }}>
-          <a className="btn" href="#lesson-studio">Start the walkthrough →</a>
-          <Link className="btn secondary" href={`/try/${c.id}`}>Try another marked question →</Link>
+          <a className="btn" href="#lesson-studio">{lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
+          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
           {spoken && (
             <SpeakButton
               text={spoken}
-              lang="en"
-              label="Listen to the key idea in English"
+              lang={lessonLang}
+              label={lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
               fallback
             />
           )}
@@ -237,8 +264,9 @@ export default async function PublicLessonPage(
               so no one can claim it improves learning.
             </p>
             <p style={{ margin: 0 }}>
-              The teaching text is in English, and the read-aloud voice speaks English.
-              The interface is available in 15 languages. These full lesson texts are not translated.{" "}
+              {lessonLang === "sw"
+                ? "Maandishi ya somo hili ni rasimu ya Kiswahili. Sauti ya kusoma inategemea sauti za kifaa chako; hakuna rekodi ya sauti ya Kiswahili iliyothibitishwa."
+                : "The teaching text is in English, and the read-aloud voice speaks English. These full lesson texts are not translated into the other interface languages; a draft Swahili version is available from the language menu."}{" "}
               {hasTeachingSources && (
                 <a href={`#teaching-sources-${c.id}`}>See the second explanation.</a>
               )}
@@ -249,13 +277,17 @@ export default async function PublicLessonPage(
 
       {/* THE SPOKEN LESSON IN WORDS, FIRST AND ALWAYS VISIBLE. Reading is the
           primary path: no speaker, no earphone and no Next press are needed. */}
-      <AudioTranscript frames={audioFrames} heading="Read the spoken lesson" />
+      <AudioTranscript
+        frames={audioFrames}
+        lang={lessonLang}
+        heading={lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
+      />
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a
           flashcard deck and a quick check built from this lesson, before the
           full read. Nothing is marked here, and nothing is sent away to an
           unverified third-party resource. */}
-      <LessonStudio studio={lessonStudioFor(lesson, "en", frameFigureFor(c.id))} />
+      <LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id))} />
 
       {/* THE PLAN'S OWN PICTURE, WHERE THE AUTHORED LESSON HAS NO DRAWING OF
           THAT KIND. Thirty-one
@@ -266,13 +298,13 @@ export default async function PublicLessonPage(
           An authored figure wins only when it draws the SAME kind, because two
           drawings of one relationship are duplication; a different kind is a
           second thing to see, not a replacement. */}
-      {plan?.figure && !lesson.representations.some((block) =>
+      {lessonLang === "en" && plan?.figure && !lesson.representations.some((block) =>
         block.figure?.spec.kind === plan.figure?.spec.kind
       ) && (
         <LessonPlanFigure spec={plan.figure.spec} caption={plan.figure.caption} />
       )}
 
-      <AuthoredLessonReading lesson={lesson} learnerId={null} anonymous complete />
+      <AuthoredLessonReading lesson={lesson} learnerId={null} anonymous complete language={lessonLang} />
 
       <LessonResourceSet conceptId={c.id} />
 

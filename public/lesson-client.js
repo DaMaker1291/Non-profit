@@ -24,6 +24,47 @@
   if (!data || !data.conceptId) return;
   var conceptId = data.conceptId;
   var C = data.chrome || {};
+  var lessonLang = data.language || "en";
+  var hasSwahili = Boolean(data.hasSwahili);
+  var switchingLesson = false;
+
+  // ── Swahili draft, after first paint ─────────────────────────────────────
+  // The English document never contains the Swahili lesson. When the learner
+  // chooses Swahili (or already chose it), fetch the Swahili document only
+  // after the current page has painted, then replace the document. The fetch
+  // is a whole plain lesson, not a framework payload.
+  function loadLessonLanguage(code) {
+    if (switchingLesson) return;
+    var want = code === "sw" ? "sw" : "en";
+    if (want === lessonLang) return;
+    switchingLesson = true;
+    var url = "/concepts/" + encodeURIComponent(conceptId) + (want === "sw" ? "?lang=sw" : "?lang=en");
+    fetch(url, { headers: { "x-openmind-lesson-switch": "1" } })
+      .then(function (res) { return res.ok ? res.text() : null; })
+      .then(function (html) {
+        if (!html) { switchingLesson = false; return; }
+        // Keep the URL honest about which lesson is on screen. The new document
+        // reads ?lang= on load; without this it would see the old language and
+        // switch straight back.
+        try { history.replaceState(null, "", url); } catch (e) { /* history blocked */ }
+        document.open();
+        document.write(html);
+        document.close();
+      })
+      .catch(function () { switchingLesson = false; });
+  }
+  function scheduleLessonLanguage(code) {
+    if (!hasSwahili) return;
+    var want = code === "sw" ? "sw" : "en";
+    if (want === lessonLang) return;
+    // Two frames: the current document has painted before the Swahili request
+    // starts. A learner on a slow connection keeps reading English meanwhile.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        setTimeout(function () { loadLessonLanguage(want); }, 0);
+      });
+    });
+  }
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
@@ -565,7 +606,7 @@
     if (!id) throw new Error("no_profile");
     for (var tries = 0; tries < 2; tries += 1) {
       var secret = ensureSecret();
-      var body = Object.assign({}, payload, { id: id, secret: secret });
+      var body = Object.assign({}, payload, { id: id, secret: secret, language: lessonLang });
       var res;
       try {
         res = await fetch("/api/progress", {
@@ -1455,6 +1496,7 @@
     code = String(code || "en");
     if (code === "en" || !/^[a-z]{2}$/.test(code)) {
       applyLanguage("en", "ltr", null);
+      scheduleLessonLanguage("en");
       return;
     }
     var dir = RTL[code] ? "rtl" : "ltr";
@@ -1485,6 +1527,7 @@
     }
     if (dict) applyLanguage(code, dir, dict);
     else applyLanguage("en", "ltr", null);
+    scheduleLessonLanguage(code);
   }
   function initLanguage() {
     var select = $("select.lang-compact");
@@ -1496,7 +1539,13 @@
     });
     var stored = null;
     try { stored = localStorage.getItem("openmind:lang"); } catch (e) { /* blocked */ }
-    if (stored && stored !== "en") setLanguage(stored);
+    var urlLang = null;
+    try { urlLang = new URLSearchParams(window.location.search).get("lang"); } catch (e) { /* no URL */ }
+    // An explicit ?lang= wins over the stored preference; otherwise the stored
+    // preference wins. A Swahili document must also declare lang="sw" even when
+    // the learner has never opened the language menu.
+    var initial = urlLang === "sw" || urlLang === "en" ? urlLang : (stored || "en");
+    if (initial !== "en") setLanguage(initial);
     else applyLanguage("en", "ltr", null);
   }
 

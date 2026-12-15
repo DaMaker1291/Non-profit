@@ -71,6 +71,7 @@ import { INSTRUCTIONAL_STAGE_LABEL_KEYS } from "@/lib/types";
 // showing an English authored lesson to a learner reading in French would be
 // the silent mixture the translation rule forbids.
 import { authoredLessonFor } from "@/lib/lessons/authored";
+import type { AuthoredLesson } from "@/lib/lesson-contract";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
 import { LessonStep, LessonSteps } from "@/components/lesson-steps";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
@@ -80,6 +81,7 @@ import { ProbabilityVennActivity } from "@/components/probability-venn-activity"
 import { ProbabilityTreeActivity } from "@/components/probability-tree-activity";
 import { TREE_DIAGRAM_ACTIVITY } from "@/lib/probability-activities";
 import { lessonStatus } from "@/lib/pilot";
+import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { exampleFor } from "@/lib/culture";
 import type { FlarePayload } from "@/lib/microdiag";
 import { subjectFromParam } from "@/lib/subjects";
@@ -134,6 +136,7 @@ export default function ConceptPage() {
   // have changed nothing.
   const { state, set: setState } = useProfile();
   const teachLang = state?.profile.teachingLang ?? lang;
+  const ui = lessonUi(teachLang);
   /** THE LESSON FOR THE LEARNER'S DECLARED INSTRUCTIONAL STAGE, where an
    *  educator actually wrote one. `lessonVariantFor` never relabels the base
    *  lesson as the requested stage: today no stage-specific variant exists, so
@@ -165,7 +168,25 @@ export default function ConceptPage() {
   // A translation is a WHOLE lesson or nothing: authoredLessonFor answers null
   // for a language with no complete translation, so a pupil never reads English
   // teaching under a translated heading.
-  const authoredLesson = authoredLessonFor(conceptId, teachLang);
+  // THE SWAHILI DRAFT IS FETCHED AFTER FIRST PAINT. The English bundle does not
+  // import the 24 Swahili lessons; this page asks for one only when the learner
+  // chose Swahili as the teaching language. Until it arrives the page keeps its
+  // normal English/plan state, then re-renders with the draft and its notice.
+  const [swahiliLesson, setSwahiliLesson] = useState<AuthoredLesson | null>(null);
+  useEffect(() => {
+    if (teachLang !== "sw") {
+      setSwahiliLesson(null);
+      return;
+    }
+    let alive = true;
+    api.swahiliLesson(conceptId)
+      .then((lesson) => {
+        if (alive && lesson) setSwahiliLesson(lesson);
+      })
+      .catch(() => { /* offline: the English/plan lesson stays readable */ });
+    return () => { alive = false; };
+  }, [conceptId, teachLang]);
+  const authoredLesson = authoredLessonFor(conceptId, teachLang) ?? (teachLang === "sw" ? swahiliLesson : null);
   // Derived once per lesson/language, not on every one-second session tick.
   const studio = useMemo(
     () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang, frameFigureFor(conceptId)) : null),
@@ -186,7 +207,8 @@ export default function ConceptPage() {
    *  plans themselves, not from "a language was chosen": the note below used to
    *  say the teaching is English even where it is not (and still says nothing
    *  where it is). One sentence per state, and each states a fact. */
-  const taughtHere = teachLang !== "en" && teachingLanguages(conceptId).includes(teachLang);
+  const taughtHere = teachLang !== "en" &&
+    (teachingLanguages(conceptId).includes(teachLang) || (teachLang === "sw" && Boolean(authoredLesson)));
   // The SERVED view, not the bank's Question: the answer is not on the wire,
   // and the type is what stops a surface from reaching for it.
   const [q, setQ] = useState<QuestionView | null>(null);
@@ -857,6 +879,10 @@ export default function ConceptPage() {
       <p className="eyebrow">{t(`subj.${c.subject}`)} · {ctitle(lang, c.id)}</p>
       <h1>{ctitle(lang, c.id)}</h1>
       <p className="lead">{cblurb(lang, c.id)}</p>
+      <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
+        <span lang="sw">{ui.draftNoticeSw}</span>{" "}
+        <span lang="en">{ui.draftNoticeEn}</span>
+      </p>
         </>
       ) : (
         <>
@@ -1206,6 +1232,7 @@ export default function ConceptPage() {
           learnerId={state?.profile?.id ?? null}
           showObjectives={false}
           only={["lesson-prior"]}
+          language={teachLang}
         />
       )}
       </LessonStep>
@@ -1333,6 +1360,7 @@ export default function ConceptPage() {
           learnerId={state?.profile?.id ?? null}
           showObjectives={false}
           only={["lesson-representations"]}
+          language={teachLang}
         />
       )}
       </LessonStep>
@@ -1629,6 +1657,7 @@ export default function ConceptPage() {
           learnerId={state?.profile?.id ?? null}
           showObjectives={false}
           only={["lesson-guided"]}
+          language={teachLang}
         />
       )}
       {plan && !authoredLesson && <LessonWorkedExample conceptId={conceptId} mode="guided" />}
@@ -1682,6 +1711,7 @@ export default function ConceptPage() {
           learnerId={state?.profile?.id ?? null}
           showObjectives={false}
           only={["lesson-misconceptions"]}
+          language={teachLang}
         />
       )}
       </LessonStep>
@@ -1723,6 +1753,7 @@ export default function ConceptPage() {
           learnerId={state?.profile?.id ?? null}
           showObjectives={false}
           only={["lesson-transfer", "lesson-retrieval", "lesson-summary", "lesson-about"]}
+          language={teachLang}
         />
       )}
       {authoredLesson?.conceptId === "probability-basics" && (
@@ -1752,6 +1783,7 @@ export default function ConceptPage() {
           learnerId={state?.profile?.id ?? null}
           showObjectives={false}
           only={["lesson-assessment"]}
+          language={teachLang}
         />
       )}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: plan ? 8 : 20 }}>

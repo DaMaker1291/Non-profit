@@ -343,6 +343,45 @@ const ES: StudioChrome = {
   noCheck: "Esta lección todavía no tiene comprobación rápida; su práctica guiada está debajo.",
 };
 
+const SW_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "Usemi",
+  "maths.number-line": "Mstari wa namba",
+  "maths.area-model": "Mfano wa eneo",
+  "maths.graph": "Grafu",
+  "maths.proof": "Uthibitisho",
+  "physics.equation": "Mlinganyo",
+  "physics.units": "Vipimo",
+  "physics.model": "Mfano",
+  "physics.graph": "Grafu",
+  "physics.experiment": "Jaribio",
+  "chemistry.equation": "Mlinganyo",
+  "chemistry.formula": "Fomula",
+  "chemistry.particle-model": "Mfano wa chembe",
+  "chemistry.calculation": "Hesabu",
+  "biology.structure-function": "Muundo na kazi",
+  "biology.process": "Mchakato",
+  "biology.diagram": "Mchoro",
+  "biology.experiment": "Jaribio",
+  "computing.code": "Msimbo",
+  "computing.trace": "Ufuatiliaji",
+  "computing.test": "Jaribio",
+  "computing.debug": "Utatuzi",
+};
+
+const SW_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "Mchoro wa Venn",
+  tree: "Mchoro wa mti",
+  bar: "Upau wa sehemu",
+  scatter: "Grafu ya mtawanyiko",
+  "number-line": "Mstari wa namba",
+  rectangle: "Mfano wa eneo",
+  "vertical-line": "Jaribio la mstari wima",
+  "right-triangle": "Pembetatu ya kulia yenye lebo",
+  pie: "Sekta ya duara",
+  ray: "Mwelekeo kutoka kaskazini",
+  grid: "Gridi ya thamani ya nafasi",
+};
+
 const FR: StudioChrome = {
   title: "Apprends à ta façon",
   lead: "Un parcours guidé, des cartes et une vérification rapide, tous construits à partir de cette leçon. Rien ici n'est noté.",
@@ -413,12 +452,83 @@ const FR: StudioChrome = {
   noCheck: "Cette leçon n'a pas encore de vérification rapide ; son exercice guidé est plus bas.",
 };
 
-/** The studio's words for a lesson language: Spanish, French, or English. A
- *  regional code (`es-MX`) follows its language, because the authored lesson
- *  does too. */
+const SW: StudioChrome = {
+  title: "Jifunze kwa njia yako",
+  lead: "Mwongozo wa hatua kwa hatua, kadi na ukaguzi mmoja wa haraka — vyote kutoka somo hili. Hakuna kinachohitimu hapa.",
+  listenRecap: "Sikiliza muhtasari wa somo",
+  modesLabel: "Njia za somo",
+  tabWalk: "1. Mwongozo",
+  tabCards: "2. Kadi",
+  tabCheck: "3. Ukaguzi wa haraka",
+  walkRegion: "Mwongozo wa hatua kwa hatua",
+  readFrame: "Soma hatua hii",
+  back: "← Rudi",
+  play: "Anza",
+  pause: "Simamisha",
+  playAgain: "Anza tena",
+  next: "Endelea →",
+  walkNote:
+    "Mwongozo ni njia ya kuingia, si somo lote. Maelezo kamili, vielelezo, mifano iliyofanyiwa kazi na mazoezi ziko chini.",
+  startEyebrow: "Anza hapa",
+  fallbackHookTitle: "Wazo katika hali moja",
+  fallbackIdeaTitle: "Wazo",
+  fallbackExampleTitle: "Mfano uliofanyiwa kazi",
+  ideaEyebrow: "Wazo",
+  ideaNumbered: (n) => `Wazo · ${n}`,
+  seeEyebrow: "Liona",
+  watchOne: "Tazama moja",
+  watchAnother: "Tazama lingine",
+  watchAnotherNumbered: (n) => `Tazama lingine · ${n}`,
+  trapEyebrow: "Angalia — hatua isiyo sahihi",
+  keepEyebrow: "Kumbuka haya",
+  recapTitle: (count) => {
+    if (count === 0) return "Kumbuka hili";
+    if (count === 1) return "Jambo moja la kukumbuka";
+    return `Mambo ${count} ya kukumbuka`;
+  },
+  kindLabel: (kind) => SW_KINDS[kind],
+  figureLabel: (kind) => SW_FIGURES[kind],
+  cardsRegion: "Kadi",
+  answered: (known, again) =>
+    `${known + again} zimejibiwa · ${known} zimekumbukwa · ${again} za kurudia. Hakuna kinachorekodiwa.`,
+  showAnswer: (front) => `Onyesha jibu: ${front}`,
+  hideAnswer: (front) => `Ficha jibu: ${front}`,
+  recall: "Kumbuka",
+  guidedQuestion: "Swali la mwongozo",
+  misconception: "Dhana potofu",
+  answer: "Jibu",
+  answerPrefix: "Jibu:",
+  tapReveal: "Gusa kuona jibu",
+  hintTitle: "Kidokezo, si jibu",
+  previous: "← Nyuma",
+  nextCard: "Kadi inayofuata →",
+  again: "Tena",
+  gotIt: "Nimeelewa",
+  cardsNote:
+    "Haya ni maswali ya somo lenyewe. Mazoezi yanayohitimu ni hatua inayofuata; kadi hizi zinakusaidia kujifunza tu.",
+  trueOrFalse: "Kweli au uongo:",
+  checkRegion: "Ukaguzi wa haraka",
+  checkLead:
+    "Moja ya maswali ya mwongozo ya somo hili. Andika jibu kuona jibu lililoandikwa na maelezo.",
+  checkLabel: "Kagua jibu langu",
+  incorrectLabel: "Kama lako ni tofauti, angalia hili",
+  answerLabel: "Jibu",
+  yourAnswerLabel: "Jibu lako",
+  compareLabel: "Linganisha kazi yako na hii. Hakuna kinachohitimu au kurekodiwa hapa.",
+  anotherQuestion: "Swali lingine la mwongozo",
+  tryAgain: "Jaribu ukaguzi huu tena",
+  checkNote:
+    "Unataka swali linalohitimu? Mazoezi chini yanatolewa na injini ya maswali na hurekodiwa kwenye wasifu wako.",
+  noCheck: "Somo hili bado halina ukaguzi wa haraka; mazoezi yake ya mwongozo yako chini.",
+};
+
+/** The studio's words for a lesson language: Spanish, French, Swahili, or
+ *  English. A regional code (`es-MX`) follows its language, because the
+ *  authored lesson does too. */
 export function studioChrome(language: string | undefined): StudioChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
   if (code === "es") return ES;
   if (code === "fr") return FR;
+  if (code === "sw") return SW;
   return EN;
 }

@@ -44,11 +44,15 @@ export function AssessmentBlock({
   lesson,
   learnerId,
   anonymous = false,
+  language = "en",
 }: {
   lesson: AuthoredLesson;
   learnerId: string | null;
   /** Create/use this device's anonymous profile on first submission. */
   anonymous?: boolean;
+  /** The lesson language. The assessment prompts come from the lesson; this
+   *  keeps the section name in the same language. */
+  language?: string;
 }) {
   // THE PUBLIC PAGE IS ALSO A SIGNED-IN PAGE. It is served with
   // `learnerId={null}` because it is statically generated, but a learner may
@@ -98,9 +102,9 @@ export function AssessmentBlock({
   const atEnd = step >= total - 1;
   const hasGradable = lesson.assessment.some((item) => isGradable(item));
   return (
-    <section className="card" style={{ marginBottom: 18 }} aria-label="Independent assessment">
+    <section className="card" style={{ marginBottom: 18 }} aria-label={language === "sw" ? "Tathmini ya kujitegemea" : "Independent assessment"}>
       <p className="eyebrow" style={{ margin: 0 }}>
-        On your own
+        {language === "sw" ? "Peke yako" : "On your own"}
       </p>
       <p className="reading small muted" style={{ marginTop: 8 }}>
         {activeLearnerId ? (

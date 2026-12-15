@@ -1,5 +1,6 @@
-import type { AccessibilityNeed, AuthoredLesson } from "@/lib/lesson-contract";
+import type { AuthoredLesson } from "@/lib/lesson-contract";
 import SpeakButton from "./speak-button";
+import { accessibilityNeedLabel, lessonUi } from "@/lib/lesson-ui-i18n";
 
 // THE FIRST HALF OF AN AUTHORED LESSON.
 //
@@ -22,37 +23,28 @@ import SpeakButton from "./speak-button";
 // is no complete translation record, and mixing a translated heading with an
 // English explanation is the failure this avoids.
 
-const NEED_LABEL: Record<AccessibilityNeed, string> = {
-  "low-vision": "Low vision",
-  "screen-reader": "Screen reader",
-  dyslexia: "Dyslexia",
-  cognitive: "Cognitive access",
-  motor: "Motor access",
-  "no-audio": "No audio",
-  "colour-vision": "Colour vision",
-};
-
-export function AuthoredLessonTeaching({ lesson }: { lesson: AuthoredLesson }) {
+export function AuthoredLessonTeaching({ lesson, language = "en" }: { lesson: AuthoredLesson; language?: string }) {
+  const ui = lessonUi(language);
   const { introduction, explanation, workedExamples, accessibility, curriculum } = lesson;
 
   return (
     <>
-      <section id="lesson-start" className="card" style={{ marginBottom: 18 }} aria-label="Start here">
-        <p className="eyebrow" style={{ margin: 0 }}>Start here</p>
+      <section id="lesson-start" className="card" style={{ marginBottom: 18 }} aria-label={ui.start}>
+        <p className="eyebrow" style={{ margin: 0 }}>{ui.start}</p>
         <p className="reading lesson-lead" style={{ marginTop: 10 }}>{introduction.hook}</p>
         <p className="reading lesson-text">{introduction.why}</p>
         <div style={{ marginTop: 8 }}>
           <SpeakButton
             text={[introduction.hook, introduction.why].join(" ")}
-            lang="en"
-            label="Listen to the introduction"
+            lang={language}
+            label={ui.listenIntro}
           />
         </div>
       </section>
 
       {explanation.length > 0 && (
-        <section id="lesson-explanation" className="card" style={{ marginBottom: 18 }} aria-label="The explanation">
-          <p className="eyebrow" style={{ margin: 0 }}>The idea, step by step</p>
+        <section id="lesson-explanation" className="card" style={{ marginBottom: 18 }} aria-label={ui.explanation}>
+          <p className="eyebrow" style={{ margin: 0 }}>{ui.explanation}</p>
           {explanation.map((section, index) => (
             <section key={section.heading} style={{ marginTop: index === 0 ? 10 : 16 }}>
               <h2 className="lesson-section-title" style={{ fontSize: "1.02rem", margin: "0 0 6px" }}>
@@ -64,8 +56,8 @@ export function AuthoredLessonTeaching({ lesson }: { lesson: AuthoredLesson }) {
               <div style={{ marginTop: 8 }}>
                 <SpeakButton
                   text={[section.heading, ...section.paragraphs].join(" ")}
-                  lang="en"
-                  label="Listen to this section"
+                  lang={language}
+                  label={ui.listenSection}
                 />
               </div>
             </section>
@@ -74,8 +66,8 @@ export function AuthoredLessonTeaching({ lesson }: { lesson: AuthoredLesson }) {
       )}
 
       {workedExamples.length > 0 && (
-        <section id="lesson-examples" className="card" style={{ marginBottom: 18 }} aria-label="Worked examples">
-          <p className="eyebrow" style={{ margin: 0 }}>Worked examples</p>
+        <section id="lesson-examples" className="card" style={{ marginBottom: 18 }} aria-label={ui.worked}>
+          <p className="eyebrow" style={{ margin: 0 }}>{ui.worked}</p>
           {workedExamples.map((example, index) => (
             <div key={example.id} style={{ marginTop: 14 }}>
               <p style={{ margin: 0, fontWeight: 650 }}>{index + 1}. {example.prompt}</p>
@@ -84,19 +76,19 @@ export function AuthoredLessonTeaching({ lesson }: { lesson: AuthoredLesson }) {
                   <li key={stepIndex} className="lesson-flow-step">
                     <span className="lesson-flow-number" aria-hidden>{stepIndex + 1}</span>
                     <div>
-                      <span className="visually-hidden">Step {stepIndex + 1}: </span>
+                      <span className="visually-hidden">{ui.step(stepIndex + 1)} </span>
                       <p className="lesson-flow-move">{step.move}</p>
-                      <p className="small muted">Why: {step.why}</p>
+                      <p className="small muted">{ui.why}: {step.why}</p>
                     </div>
                   </li>
                 ))}
               </ol>
-              <p className="lesson-flow-answer"><span>Answer</span>{example.answer}</p>
+              <p className="lesson-flow-answer"><span>{ui.answer}</span>{example.answer}</p>
               <div style={{ marginTop: 8 }}>
                 <SpeakButton
                   text={[example.prompt, ...example.steps.flatMap((step) => [step.move, step.why]), example.answer].join(" ")}
-                  lang="en"
-                  label="Listen to this example"
+                  lang={language}
+                  label={ui.listenExample}
                 />
               </div>
             </div>
@@ -105,12 +97,12 @@ export function AuthoredLessonTeaching({ lesson }: { lesson: AuthoredLesson }) {
       )}
 
       {accessibility.length > 0 && (
-        <section className="card soft" style={{ marginBottom: 18 }} aria-label="Accessibility alternatives">
-          <p className="eyebrow" style={{ margin: 0 }}>Ways this lesson adapts</p>
+        <section className="card soft" style={{ marginBottom: 18 }} aria-label={ui.accessibility}>
+          <p className="eyebrow" style={{ margin: 0 }}>{ui.accessibility}</p>
           <ul className="reading small" style={{ margin: "10px 0 0", paddingLeft: 20 }}>
             {accessibility.map((alternative) => (
               <li key={alternative.need} style={{ marginBottom: 6 }}>
-                <strong>{NEED_LABEL[alternative.need]}:</strong> {alternative.alternative}
+                <strong>{accessibilityNeedLabel(alternative.need, language)}:</strong> {alternative.alternative}
               </li>
             ))}
           </ul>
@@ -119,7 +111,7 @@ export function AuthoredLessonTeaching({ lesson }: { lesson: AuthoredLesson }) {
 
       {curriculum?.reference && (
         <p className="small muted" style={{ margin: "0 0 18px" }}>
-          Scope: {curriculum.reference}{curriculum.level ? ` (${curriculum.level})` : ""}.
+          {ui.scope}: {curriculum.reference}{curriculum.level ? ` (${curriculum.level})` : ""}.
         </p>
       )}
     </>

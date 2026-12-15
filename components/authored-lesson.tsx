@@ -7,6 +7,7 @@ import { LessonFigure } from "./lesson-figure";
 import { lessonScope, lessonSections } from "@/lib/lesson-timing";
 import { clientAssessmentView } from "@/lib/lesson-assessment";
 import AttemptFirst from "./attempt-first";
+import { lessonStatusLabel, lessonUi } from "@/lib/lesson-ui-i18n";
 
 // THE AUTHORED LESSON, RENDERED.
 //
@@ -37,6 +38,7 @@ export function AuthoredLessonReading({
   showObjectives = true,
   compact = false,
   only,
+  language = "en",
 }: {
   lesson: AuthoredLesson;
   /** Present when someone is signed in on this device. Without it an assessment
@@ -72,19 +74,23 @@ export function AuthoredLessonReading({
    *  blocks, another the wrong moves, another the check. With `only` set the
    *  overview and the print/teacher bar are not repeated on every step. */
   only?: string[];
+  /** The language of the lesson text and its chrome. Defaults to English so
+   *  every existing caller is unchanged. */
+  language?: string;
 }) {
+  const ui = lessonUi(language);
   const scope = lessonScope(lesson);
   const sections = lessonSections(lesson, complete, showObjectives);
   const show = (id: string) => !only || only.includes(id);
   return (
-    <div className="authored-lesson" data-contract={lesson.contract} lang="en" dir="ltr">
+    <div className="authored-lesson" data-contract={lesson.contract} lang={language} dir="ltr">
       {/* ONE OVERVIEW, BEFORE THE WORK. Time is measured from the lesson's own
           text and rounded to five minutes, so it is a planning aid rather than
           invented precision. Review status is one compact line here; the full
           provenance stays in About this lesson at the end. */}
       {!only && (
-      <section className="card soft" aria-label="Lesson overview" style={{ marginBottom: 18 }}>
-        <p className="eyebrow" style={{ margin: 0 }}>Lesson overview</p>
+      <section className="card soft" aria-label={ui.overview} style={{ marginBottom: 18 }}>
+        <p className="eyebrow" style={{ margin: 0 }}>{ui.overview}</p>
         <p className="small" style={{ margin: "8px 0 4px" }}>
           {/* THE READING AND THE ANSWERING ARE DIFFERENT COSTS, AND THE SECOND
               ONE IS THE REASON THE FIRST MATTERS. "About 30 minutes" was printed
@@ -93,22 +99,22 @@ export function AuthoredLessonReading({
               wrong so much as unreadable, because a learner could not tell what
               the number included. The word count is the measured part, so it is
               printed; the minutes stay approximate and say what they add up. */}
-          <strong>About {scope.minutes} minutes</strong>{" "}
+          <strong>{ui.aboutMinutes(scope.minutes)}</strong>{" "}
           <span className="muted">
-            ({scope.words.toLocaleString("en-GB")} words to read, plus the worked examples and the check
-            · {sections.length} sections)
+            {ui.wordsToRead(scope.words.toLocaleString("en-GB"))}
+            · {ui.sections(sections.length)})
           </span>
         </p>
         <p className="small muted" style={{ margin: 0 }}>
-          {statusLabel(lesson.declaredStatus)} ·{" "}
+          {lessonStatusLabel(lesson.declaredStatus, language)} ·{" "}
           {lesson.reviews.length === 0
-            ? "no subject-teacher review yet"
-            : `${lesson.reviews.length} subject-teacher review${lesson.reviews.length === 1 ? "" : "s"}`}
+            ? ui.noReview
+            : ui.reviewCount(lesson.reviews.length)}
         </p>
         {sections.length > 3 && (
           <details style={{ marginTop: 8 }}>
-            <summary className="small disclosure-row">Contents</summary>
-            <nav aria-label="Lesson sections">
+            <summary className="small disclosure-row">{ui.contents}</summary>
+            <nav aria-label={ui.lessonSections}>
               <ol className="small" style={{ margin: "6px 0 0", paddingInlineStart: 18 }}>
                 {sections.map((section) => (
                   <li key={section.id} style={{ marginTop: 4 }}>
@@ -125,14 +131,14 @@ export function AuthoredLessonReading({
           use. Print is answer-free; the teacher-led route is the one that
           carries answer notes, so it asks for a teaching account. */}
       {!only && (
-      <nav className="card soft" aria-label="Other ways to use this lesson" style={{ marginBottom: 18, display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <Link className="btn secondary" href={`/print/${lesson.subject}/${lesson.conceptId}`}>Printable worksheet</Link>
-        <Link className="btn ghost" href={`/teach/${lesson.subject}/${lesson.conceptId}`}>Teacher-led / group mode</Link>
+      <nav className="card soft" aria-label={ui.printable} style={{ marginBottom: 18, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <Link className="btn secondary" href={`/print/${lesson.subject}/${lesson.conceptId}`}>{ui.printable}</Link>
+        <Link className="btn ghost" href={`/teach/${lesson.subject}/${lesson.conceptId}`}>{ui.teacher}</Link>
       </nav>
       )}
       {showObjectives && lesson.objectives.length > 0 && (
-        <section id="lesson-objectives" className="card" style={{ marginBottom: 18 }} aria-label="Lesson objectives">
-          <p className="eyebrow" style={{ margin: 0 }}>By the end you can</p>
+        <section id="lesson-objectives" className="card" style={{ marginBottom: 18 }} aria-label={ui.objectives}>
+          <p className="eyebrow" style={{ margin: 0 }}>{ui.objectives}</p>
           <ul className="reading" style={{ marginTop: 10, marginBottom: 0 }}>
             {lesson.objectives.map((objective) => (
               <li key={objective.statement}>{objective.statement}</li>
@@ -142,11 +148,10 @@ export function AuthoredLessonReading({
       )}
 
       {show("lesson-prior") && lesson.priorKnowledge.check.length > 0 && (
-        <section id="lesson-prior" className="card" style={{ marginBottom: 18 }} aria-label="Before you start">
-          <p className="eyebrow" style={{ margin: 0 }}>Before you start</p>
+        <section id="lesson-prior" className="card" style={{ marginBottom: 18 }} aria-label={ui.before}>
+          <p className="eyebrow" style={{ margin: 0 }}>{ui.before}</p>
           <p className="reading lesson-text" style={{ marginTop: 10 }}>
-            These are the ideas this lesson builds on. If an answer feels uncertain, that is the
-            idea to look at first — it is not this lesson failing you.
+            {ui.priorIntro}
           </p>
           {lesson.priorKnowledge.check.map((check) => (
             <div key={check.id} style={{ marginTop: 10 }}>
@@ -159,7 +164,7 @@ export function AuthoredLessonReading({
         </section>
       )}
 
-      {complete && <AuthoredLessonTeaching lesson={lesson} />}
+      {complete && <AuthoredLessonTeaching lesson={lesson} language={language} />}
 
       {/* NOT `lesson-figure`. That class is the PLAN's drawing and the browser
           walk measures it (`figure.lesson-figure`): reusing it here made a
@@ -171,8 +176,8 @@ export function AuthoredLessonReading({
           id="lesson-representations"
           className="card"
           compact={compact}
-          label="Representations"
-          heading={`What the idea looks like · ${lesson.representations.length}`}
+          label={ui.representations(lesson.representations.length)}
+          heading={ui.representations(lesson.representations.length)}
         >
           {lesson.representations.map((block) => (
             <figure key={block.id} className="authored-block" data-block={block.kind}>
@@ -192,15 +197,15 @@ export function AuthoredLessonReading({
       )}
 
       {show("lesson-misconceptions") && lesson.misconceptions.length > 0 && (
-        <section id="lesson-misconceptions" className="card soft" style={{ marginBottom: 18 }} aria-label="Common misconceptions">
-          <p className="eyebrow" style={{ margin: 0 }}><span className="no">!</span> The wrong move, and why it fails</p>
+        <section id="lesson-misconceptions" className="card soft" style={{ marginBottom: 18 }} aria-label={ui.wrongMove}>
+          <p className="eyebrow" style={{ margin: 0 }}><span className="no">!</span> {ui.wrongMove}</p>
           {lesson.misconceptions.map((misconception) => (
             <div key={misconception.id} style={{ marginTop: 14 }}>
               <p className="reading" style={{ margin: 0 }}><strong>&ldquo;{misconception.belief}&rdquo;</strong></p>
               <p className="reading lesson-text small muted" style={{ marginTop: 6 }}>{misconception.whyItFails}</p>
               <p className="reading lesson-text" style={{ marginTop: 6 }}>{misconception.correction}</p>
               <p className="small muted reading" style={{ marginTop: 6 }}>
-                Wrong: {misconception.contrast.wrong} · Right: {misconception.contrast.right}
+                {ui.wrong}: {misconception.contrast.wrong} · {ui.right}: {misconception.contrast.right}
               </p>
             </div>
           ))}
@@ -208,8 +213,8 @@ export function AuthoredLessonReading({
       )}
 
       {show("lesson-guided") && lesson.guidedPractice.length > 0 && (
-        <section id="lesson-guided" className="card" style={{ marginBottom: 18 }} aria-label="Guided practice">
-          <p className="eyebrow" style={{ margin: 0 }}>Let&rsquo;s do these together</p>
+        <section id="lesson-guided" className="card" style={{ marginBottom: 18 }} aria-label={ui.guided}>
+          <p className="eyebrow" style={{ margin: 0 }}>{ui.guided}</p>
           {lesson.guidedPractice.map((item, index) => (
             <div key={item.id} style={{ marginTop: 14 }}>
               {/* GUIDED PRACTICE IS DONE, NOT DISCLOSED. The hint stays opt-in
@@ -221,8 +226,8 @@ export function AuthoredLessonReading({
                 answer={item.answer}
                 correct={item.feedback.correct}
                 incorrect={item.feedback.incorrect}
-                checkLabel="Check my answer"
-                answerLabel="The answer"
+                checkLabel={ui.checkMyAnswer}
+                answerLabel={ui.theAnswer}
               />
             </div>
           ))}
@@ -237,7 +242,7 @@ export function AuthoredLessonReading({
         {/* THE SERVER PRODUCES THE BROWSER'S VIEW. Passing the authored lesson
             itself put every deterministic key and model answer in the RSC
             payload, where a disclosure cannot hide it. */}
-        <AssessmentBlock lesson={clientAssessmentView(lesson)} learnerId={learnerId} anonymous={anonymous} />
+        <AssessmentBlock lesson={clientAssessmentView(lesson)} learnerId={learnerId} anonymous={anonymous} language={language} />
       </div>
       )}
 
@@ -246,15 +251,15 @@ export function AuthoredLessonReading({
           id="lesson-transfer"
           className="card"
           compact={compact}
-          label="Transfer challenge"
-          heading={`Somewhere else · ${lesson.transfer.length} challenge${lesson.transfer.length === 1 ? "" : "s"}`}
+          label={ui.transfer(lesson.transfer.length)}
+          heading={ui.transfer(lesson.transfer.length)}
         >
           {lesson.transfer.map((item) => (
             <div key={item.id} style={{ marginTop: 10 }}>
               <p className="reading" style={{ margin: 0 }}>{item.prompt}</p>
-              <p className="reading small muted" style={{ marginTop: 6 }}>Why this is a different problem: {item.whyItTransfers}</p>
+              <p className="reading small muted" style={{ marginTop: 6 }}>{ui.why}: {item.whyItTransfers}</p>
               <details className="authored-answer" style={{ marginTop: 6 }}>
-                <summary className="reading small disclosure-row">Model answer and marking</summary>
+                <summary className="reading small disclosure-row">{ui.modelAnswer}</summary>
                 <p className="reading lesson-text small" style={{ marginTop: 6 }}>{item.answer}</p>
                 <ul className="reading small muted" style={{ marginTop: 6 }}>
                   {item.marking.map((criterion) => <li key={criterion}>{criterion}</li>)}
@@ -270,11 +275,11 @@ export function AuthoredLessonReading({
           id="lesson-retrieval"
           className="card"
           compact={compact}
-          label="Retrieval and revision"
-          heading={`Come back to these · ${lesson.retrieval.length}`}
+          label={ui.retrieval(lesson.retrieval.length)}
+          heading={ui.retrieval(lesson.retrieval.length)}
         >
           <p className="reading small muted" style={{ marginTop: 8 }}>
-            Retrieval works because it is spaced. These are worth answering again later, not now.
+            {ui.retrievalNote}
           </p>
           <ul className="reading" style={{ marginTop: 8 }}>
             {lesson.retrieval.map((item) => (
@@ -290,8 +295,8 @@ export function AuthoredLessonReading({
         <Section
           id="lesson-summary"
           compact={compact}
-          label="Lesson summary"
-          heading={`Three things to keep · ${lesson.summary.length}`}
+          label={ui.summary(lesson.summary.length)}
+          heading={ui.summary(lesson.summary.length)}
         >
           <ul className="reading" style={{ marginTop: 10, marginBottom: 0 }}>
             {lesson.summary.map((line) => <li key={line}>{line}</li>)}
@@ -305,27 +310,27 @@ export function AuthoredLessonReading({
         id="lesson-about"
         className="card"
         compact={compact}
-        label="About this lesson"
-        heading="About this lesson"
+        label={ui.about}
+        heading={ui.about}
       >
         <p className="reading small muted" style={{ marginTop: 8 }}>
-          Version {lesson.version} · status: {statusLabel(lesson.declaredStatus)} ·{" "}
+          {ui.version} {lesson.version} · {lessonStatusLabel(lesson.declaredStatus, language)} ·{" "}
           {lesson.reviews.length === 0
-            ? "no subject teacher has reviewed this version yet"
-            : `${lesson.reviews.length} review record${lesson.reviews.length === 1 ? "" : "s"}`}
+            ? ui.noReviewVersion
+            : ui.reviewCount(lesson.reviews.length)}
           {" "}·{" "}
           {lesson.learnerTesting.length === 0
-            ? "not yet tested with learners"
-            : `${lesson.learnerTesting.length} learner-testing record${lesson.learnerTesting.length === 1 ? "" : "s"}`}
+            ? ui.notTested
+            : ui.learnerTesting(lesson.learnerTesting.length)}
         </p>
         <details style={{ marginTop: 6 }}>
-          <summary className="reading small disclosure-row">Provenance and authorship</summary>
+          <summary className="reading small disclosure-row">{ui.provenance}</summary>
           <p className="reading small muted" style={{ marginTop: 6 }}>
-            Written by {lesson.authors.map((a) => `${a.author} (${a.method.replace(/-/g, " ")})`).join(", ")}.
+            {ui.writtenBy} {lesson.authors.map((a) => `${a.author} (${a.method.replace(/-/g, " ")})`).join(", ")}.
             {" "}
             {lesson.provenance
               .filter((entry) => entry.basis !== "openmind-authored")
-              .map((entry) => `${entry.attribution} No text reproduced.`)
+              .map((entry) => `${entry.attribution} ${ui.noText}`)
               .join(" ")}
           </p>
         </details>
@@ -369,23 +374,3 @@ function Section({
   );
 }
 
-function statusLabel(status: AuthoredLesson["declaredStatus"]): string {
-  switch (status) {
-    case "metadata_only":
-      return "metadata only";
-    case "outline":
-      return "outline";
-    case "draft":
-      return "draft";
-    case "machine_checked":
-      return "automatically checked, not yet reviewed by a teacher";
-    case "educator_reviewed":
-      return "reviewed by a subject teacher";
-    case "learner_tested":
-      return "tested with learners";
-    case "published":
-      return "published";
-    case "needs_revision":
-      return "needs revision";
-  }
-}

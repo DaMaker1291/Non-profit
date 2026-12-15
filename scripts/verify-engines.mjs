@@ -19350,6 +19350,59 @@ console.log("▸ A lesson's assessment can be marked, and a translation is whole
   );
 }
 
+console.log("▸ Swahili draft lessons");
+{
+  const sw = require("../.verify/lessons/authored/sw/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(sw.SWAHILI_LESSONS.length === 24, `the Swahili draft has 24 lessons (${sw.SWAHILI_LESSONS.length})`);
+  ok(
+    JSON.stringify(sw.SWAHILI_LESSON_IDS) === JSON.stringify(expected),
+    "the Swahili lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(sw.SWAHILI_TITLES[id])),
+    "every Swahili lesson has a Swahili title",
+  );
+  let swProblems = [];
+  let swShare = 0;
+  for (const lesson of sw.SWAHILI_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { swProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    swProblems.push(...translate.translationProblems(english, lesson, "sw"));
+    swShare = Math.max(swShare, translate.untranslatedShare(english, lesson));
+    const record = lesson.translations.find((t) => t.language === "sw");
+    if (!record) swProblems.push(`${lesson.conceptId}: no sw translation record`);
+    else if (record.status !== "machine") swProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) swProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") swProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    swProblems.length === 0,
+    `every Swahili draft carries the whole lesson and says it is a machine draft${swProblems.length ? `: ${swProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(
+    swShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Swahili draft is English behind Swahili headings (max ${Math.round(swShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    sw.SWAHILI_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Swahili draft claims a human review",
+  );
+  ok(
+    sw.SWAHILI_LESSONS.every((lesson) => sw.swahiliLessonFor(lesson.conceptId) === lesson),
+    "the Swahili lookup returns the same lesson object",
+  );
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

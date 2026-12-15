@@ -42,6 +42,7 @@ import { ANSWERS_PER_LEARNER } from "@/lib/server/rate-limit";
 // marked against criteria by a person, not scored by vocabulary.
 import { authoredLessonFor } from "@/lib/lessons/authored";
 import { gradeAuthoredAssessment, gradeStructuredAssessment } from "@/lib/lesson-assessment";
+import { swahiliLessonFor } from "@/lib/lessons/authored/sw";
 // The Number checkpoint's own item bank. It is deliberately NOT an authored
 // lesson: these items appear on no lesson page, so sitting the checkpoint is
 // new evidence rather than a re-read of a model answer the learner could reveal.
@@ -114,6 +115,9 @@ interface LessonCheckBody {
    *  second tab submitting the same attempt is ONE record rather than two. */
   submissionId?: string;
   secret?: string;
+  /** The lesson language. A Swahili draft may accept a Swahili word answer that
+   *  the English key does not; the item ids and marks are the same. */
+  language?: string;
 }
 interface CheckpointCheckBody {
   action: "checkpointCheck"; id: string; checkpointId: string; itemId: string;
@@ -937,7 +941,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       ) {
         return NextResponse.json({ error: "bad request" }, { status: 400 });
       }
-      const lesson = authoredLessonFor(conceptId);
+      const lesson = (body.language === "sw" ? swahiliLessonFor(conceptId) : null) ?? authoredLessonFor(conceptId);
       const item = lesson?.assessment.find((a) => a.id === itemId);
       if (!lesson || !item) return NextResponse.json({ error: "no such assessment" }, { status: 404 });
 

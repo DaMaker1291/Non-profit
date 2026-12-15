@@ -875,7 +875,7 @@ function next(state, ledger = { events: [] }) {
   ok(conceptPage.includes("<LessonStudio studio={studio} />") && conceptPage.includes("lessonStudioFor(authoredLesson, teachLang, frameFigureFor(conceptId))"),
     "the interactive lesson renders the walkthrough, cards and quick check from memoised data");
   const publicLesson = fs.readFileSync("app/concepts/[concept]/page.tsx", "utf8");
-  ok(publicLesson.includes('<LessonStudio studio={lessonStudioFor(lesson, "en", frameFigureFor(c.id))} />'),
+  ok(publicLesson.includes('<LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id))} />'),
     "the public lesson renders the same studio, so every visitor has more than a wall of text");
   const studioSource = fs.readFileSync("components/lesson-studio.tsx", "utf8");
   ok(studioSource.includes('key={`${currentQuick.id}-${language}-${checkAttempt}`}'),
