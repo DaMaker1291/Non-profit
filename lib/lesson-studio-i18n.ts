@@ -242,6 +242,115 @@ const PT_FIGURES: Record<LessonFigureKind, string> = {
   grid: "Grade de valor posicional",
 };
 
+const AR_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "مقدار",
+  "maths.number-line": "مستقيم الأعداد",
+  "maths.area-model": "نموذج المساحة",
+  "maths.graph": "رسم بياني",
+  "maths.proof": "برهان",
+  "physics.equation": "معادلة",
+  "physics.units": "وحدات",
+  "physics.model": "نموذج",
+  "physics.graph": "رسم بياني",
+  "physics.experiment": "تجربة",
+  "chemistry.equation": "معادلة",
+  "chemistry.formula": "صيغة",
+  "chemistry.particle-model": "نموذج جسيمي",
+  "chemistry.calculation": "حساب",
+  "biology.structure-function": "البنية والوظيفة",
+  "biology.process": "عملية",
+  "biology.diagram": "رسم توضيحي",
+  "biology.experiment": "تجربة",
+  "computing.code": "شيفرة",
+  "computing.trace": "تتبع",
+  "computing.test": "اختبار",
+  "computing.debug": "تنقيح",
+};
+
+const AR_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "مخطط فِن",
+  tree: "مخطط شجري",
+  bar: "شريط الأجزاء والكل",
+  scatter: "مخطط التشتت",
+  "number-line": "مستقيم الأعداد",
+  rectangle: "نموذج المساحة",
+  "vertical-line": "اختبار المستقيم الرأسي",
+  "right-triangle": "مثلث قائم الزاوية مُسمّى",
+  pie: "قطاع من دائرة",
+  ray: "اتجاه من الشمال",
+  grid: "شبكة القيمة المكانية",
+};
+
+const AR: StudioChrome = {
+  title: "تعلّمه بطريقتك",
+  lead: "جولة موجّهة وبطاقات واختبار سريع واحد — كلها مبنية من هذا الدرس. لا شيء هنا يُصحَّح أو يُسجَّل.",
+  listenRecap: "استمع إلى ملخص الدرس",
+  modesLabel: "أنماط الدرس",
+  tabWalk: "1. الجولة",
+  tabCards: "2. البطاقات",
+  tabCheck: "3. اختبار سريع",
+  walkRegion: "جولة موجّهة",
+  readFrame: "اقرأ هذه الخطوة",
+  back: "→ السابق",
+  play: "تشغيل",
+  pause: "إيقاف مؤقت",
+  playAgain: "إعادة التشغيل",
+  next: "التالي ←",
+  walkNote:
+    "الجولة مدخل إلى الدرس وليست الدرس كله. الشرح الكامل والتمثيلات والأمثلة المحلولة والتدريب في الأسفل.",
+  startEyebrow: "ابدأ من هنا",
+  fallbackHookTitle: "الفكرة في موقف واحد",
+  fallbackIdeaTitle: "الفكرة",
+  fallbackExampleTitle: "مثال محلول",
+  ideaEyebrow: "الفكرة",
+  ideaNumbered: (n) => `الفكرة · ${n}`,
+  seeEyebrow: "شاهدها",
+  watchOne: "شاهد مثالًا",
+  watchAnother: "شاهد مثالًا آخر",
+  watchAnotherNumbered: (n) => `شاهد مثالًا آخر · ${n}`,
+  trapEyebrow: "انتبه — خطوة خاطئة",
+  keepEyebrow: "احتفظ بهذه",
+  recapTitle: (count) => {
+    if (count === 0) return "احتفظ بهذا";
+    if (count === 1) return "فكرة واحدة لتأخذها";
+    return `${count} أفكار لتأخذها`;
+  },
+  kindLabel: (kind) => AR_KINDS[kind],
+  figureLabel: (kind) => AR_FIGURES[kind],
+  cardsRegion: "البطاقات",
+  answered: (known, again) =>
+    `${known + again} أُجيب عنها · ${known} حُفظت · ${again} للمراجعة. لا شيء يُسجَّل.`,
+  showAnswer: (front) => `أظهر الإجابة: ${front}`,
+  hideAnswer: (front) => `أخفِ الإجابة: ${front}`,
+  recall: "استرجاع",
+  guidedQuestion: "سؤال موجّه",
+  misconception: "تصوّر خاطئ شائع",
+  answer: "الإجابة",
+  answerPrefix: "الإجابة:",
+  tapReveal: "اضغط لإظهار الإجابة",
+  hintTitle: "تلميح، ليس الإجابة",
+  previous: "→ السابق",
+  nextCard: "البطاقة التالية ←",
+  again: "مرة أخرى",
+  gotIt: "عرفتها",
+  cardsNote:
+    "هذه أسئلة الدرس نفسه. التدريب المُصحَّح هو الخطوة التالية؛ أما هذه البطاقات فتساعدك على التدريب فقط.",
+  trueOrFalse: "صواب أم خطأ:",
+  checkRegion: "اختبار سريع",
+  checkLead:
+    "أحد الأسئلة الموجّهة في هذا الدرس. اكتب إجابة لترى إجابة المؤلف والتغذية الراجعة.",
+  checkLabel: "تحقق من إجابتي",
+  incorrectLabel: "إذا اختلفت إجابتك فتحقق من هذا",
+  answerLabel: "الإجابة",
+  yourAnswerLabel: "إجابتك",
+  compareLabel: "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل.",
+  anotherQuestion: "سؤال موجّه آخر",
+  tryAgain: "أعد هذا الاختبار",
+  checkNote:
+    "تريد سؤالًا مُصحَّحًا؟ التدريب في الأسفل يُقدَّم من محرك الأسئلة ويُسجَّل في ملفك.",
+  noCheck: "ليس لهذا الدرس اختبار سريع بعد؛ تدريبه الموجّه في الأسفل.",
+};
+
 const EN: StudioChrome = {
   title: "Learn it your way",
   lead: "A guided walkthrough, flashcards and one quick check — all built from this lesson. Nothing here is marked.",
@@ -640,5 +749,6 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "fr") return FR;
   if (code === "sw") return SW;
   if (code === "pt") return PT;
+  if (code === "ar") return AR;
   return EN;
 }

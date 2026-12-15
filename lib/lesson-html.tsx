@@ -255,7 +255,7 @@ function escapeJson(value: unknown): string {
 export function buildLessonHtml(
   raw: string,
   lesson: AuthoredLesson,
-  options: { language?: string; hasSwahili?: boolean; hasFrench?: boolean; hasPortuguese?: boolean; hasSpanish?: boolean } = {},
+  options: { language?: string; hasSwahili?: boolean; hasFrench?: boolean; hasPortuguese?: boolean; hasSpanish?: boolean; hasArabic?: boolean } = {},
 ): string {
   const language = options.language ?? "en";
   const ui = lessonUi(language);
@@ -276,6 +276,14 @@ export function buildLessonHtml(
     }
     return "";
   });
+
+  // Arabic is a right-to-left document. Set the root attributes here so the
+  // plain lesson view opens right to left even when the raw page was rendered
+  // with English site chrome; the lesson's own formulas are isolated LTR in
+  // the lesson data.
+  if (language === "ar") {
+    html = html.replace(/<html\b[^>]*>/i, '<html lang="ar" dir="rtl">');
+  }
 
   // Framework preloads/modulepreloads would still make the browser fetch JS.
   html = html.replace(/<link\b[^>]*\brel\s*=\s*["'](?:preload|modulepreload|prefetch)["'][^>]*>/gi, "");
@@ -321,6 +329,7 @@ export function buildLessonHtml(
     hasFrench: Boolean(options.hasFrench),
     hasPortuguese: Boolean(options.hasPortuguese),
     hasSpanish: Boolean(options.hasSpanish),
+    hasArabic: Boolean(options.hasArabic),
   };
   const trailing = `<script type="application/json" id="lesson-data">${escapeJson(data)}</script><script src="/lesson-client.js" defer></script>`;
   if (html.includes("</body>")) html = html.replace("</body>", `${trailing}</body>`);

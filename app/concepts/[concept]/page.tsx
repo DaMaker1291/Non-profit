@@ -24,6 +24,7 @@ import { swahiliLessonFor, swahiliTitleFor } from "@/lib/lessons/authored/sw";
 import { frenchLessonFor, frenchTitleFor } from "@/lib/lessons/authored/fr";
 import { portugueseLessonFor, portugueseTitleFor } from "@/lib/lessons/authored/pt";
 import { spanishLessonFor, spanishTitleFor } from "@/lib/lessons/authored/es";
+import { arabicLessonFor, arabicTitleFor } from "@/lib/lessons/authored/ar";
 import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { subjectLabel } from "@/lib/subjects";
 import {
@@ -128,10 +129,13 @@ export default async function PublicLessonPage(
   const frLesson = c && requestedLang === "fr" ? frenchLessonFor(c.id) : null;
   const ptLesson = c && requestedLang === "pt" ? portugueseLessonFor(c.id) : null;
   const esLesson = c && requestedLang === "es" ? spanishLessonFor(c.id) : null;
-  const lesson = esLesson ?? ptLesson ?? frLesson ?? swLesson ?? englishLesson;
-  const lessonLang = esLesson ? "es" : ptLesson ? "pt" : frLesson ? "fr" : swLesson ? "sw" : "en";
+  const arLesson = c && requestedLang === "ar" ? arabicLessonFor(c.id) : null;
+  const lesson = arLesson ?? esLesson ?? ptLesson ?? frLesson ?? swLesson ?? englishLesson;
+  const lessonLang = arLesson ? "ar" : esLesson ? "es" : ptLesson ? "pt" : frLesson ? "fr" : swLesson ? "sw" : "en";
   const ui = lessonUi(lessonLang);
-  const pageTitle = esLesson && c
+  const pageTitle = arLesson && c
+    ? arabicTitleFor(c.id) ?? c.title
+    : esLesson && c
     ? spanishTitleFor(c.id) ?? c.title
     : ptLesson && c
       ? portugueseTitleFor(c.id) ?? c.title
@@ -183,7 +187,7 @@ export default async function PublicLessonPage(
   ].filter(Boolean).join(" ");
 
   return (
-    <main className="page-shell" style={{ maxWidth: 900 }} lang={lessonLang} dir="ltr">
+    <main className="page-shell" style={{ maxWidth: 900 }} lang={lessonLang} dir={lessonLang === "ar" ? "rtl" : "ltr"}>
       <JsonLd data={breadcrumbSchema([
         { name: "Home", path: "/" },
         { name: "Lessons", path: "/concepts" },
@@ -209,7 +213,12 @@ export default async function PublicLessonPage(
       <h1 lang={lessonLang}>{pageTitle}</h1>
       <p className="lede" style={{ maxWidth: 760 }}>{c.blurb}</p>
       <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        {lessonLang === "es" ? (
+        {lessonLang === "ar" ? (
+          <>
+            <span lang="ar">{ui.draftNoticeAr}</span>{" "}
+            <span lang="en">{ui.draftNoticeArEn}</span>
+          </>
+        ) : lessonLang === "es" ? (
           <>
             <span lang="es">{ui.draftNoticeEs}</span>{" "}
             <span lang="en">{ui.draftNoticeEsEn}</span>
@@ -237,6 +246,9 @@ export default async function PublicLessonPage(
             <br />
             <span lang="es">{ui.draftNoticeEs}</span>{" "}
             <span lang="en">{ui.draftNoticeEsEn}</span>
+            <br />
+            <span lang="ar">{ui.draftNoticeAr}</span>{" "}
+            <span lang="en">{ui.draftNoticeArEn}</span>
           </>
         )}
       </p>
@@ -259,7 +271,14 @@ export default async function PublicLessonPage(
           screen, so the paragraph cannot come back. */}
       <section className="card soft public-lesson-note" aria-label="How to use this lesson">
         <p className="reading" style={{ margin: 0 }}>
-          {lessonLang === "es" ? (
+          {lessonLang === "ar" ? (
+            <>
+              <strong>مجاني. لا حاجة إلى حساب.</strong> هذا الدرس مسودة. لم يتحقق منه أي معلم مادة
+              بعد. ابدأ بالجولة الموجّهة أدناه، خطوة صغيرة في كل مرة. الاختبار المُصحَّح في
+              النهاية يفتح الدرس التالي: أجب عن كل سؤال مُصحَّح واحصل على{" "}
+              {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% من العلامات.
+            </>
+          ) : lessonLang === "es" ? (
             <>
               <strong>Gratis. No hace falta cuenta.</strong> Esta lección es un borrador. Ningún
               profesor de la materia la ha revisado todavía. Empieza por el recorrido guiado de
@@ -298,22 +317,45 @@ export default async function PublicLessonPage(
             </>
           )}</p>
         <div className="actions" style={{ marginTop: 10 }}>
-          <a className="btn" href="#lesson-studio">{lessonLang === "es" ? "Empezar el recorrido →" : lessonLang === "pt" ? "Começar o percurso →" : lessonLang === "fr" ? "Commencer le parcours →" : lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
-          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "es" ? "Probar otra pregunta calificada →" : lessonLang === "pt" ? "Tentar outra pergunta avaliada →" : lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
+          <a className="btn" href="#lesson-studio">{lessonLang === "ar" ? "ابدأ الجولة →" : lessonLang === "es" ? "Empezar el recorrido →" : lessonLang === "pt" ? "Começar o percurso →" : lessonLang === "fr" ? "Commencer le parcours →" : lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
+          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "ar" ? "جرّب سؤالًا مُصحَّحًا آخر →" : lessonLang === "es" ? "Probar otra pregunta calificada →" : lessonLang === "pt" ? "Tentar outra pergunta avaliada →" : lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
           {spoken && (
             <SpeakButton
               text={spoken}
               lang={lessonLang}
-              label={lessonLang === "es" ? "Escuchar la idea principal en español" : lessonLang === "pt" ? "Ouvir a ideia principal em português" : lessonLang === "fr" ? "Écouter l'idée clé en français" : lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
+              label={lessonLang === "ar" ? "استمع إلى الفكرة الرئيسة بالعربية" : lessonLang === "es" ? "Escuchar la idea principal en español" : lessonLang === "pt" ? "Ouvir a ideia principal em português" : lessonLang === "fr" ? "Écouter l'idée clé en français" : lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
               fallback
             />
           )}
           <PublicLessonAccountCta />
         </div>
         <details style={{ marginTop: 10 }}>
-          <summary className="small disclosure-row">{lessonLang === "es" ? "Cómo funciona esta página" : lessonLang === "pt" ? "Como esta página funciona" : lessonLang === "fr" ? "Comment fonctionne cette page" : "How this page works"}</summary>
+          <summary className="small disclosure-row">{lessonLang === "ar" ? "كيف تعمل هذه الصفحة" : lessonLang === "es" ? "Cómo funciona esta página" : lessonLang === "pt" ? "Como esta página funciona" : lessonLang === "fr" ? "Comment fonctionne cette page" : "How this page works"}</summary>
           <div className="small muted" style={{ marginTop: 4 }}>
-            {lessonLang === "es" ? (
+            {lessonLang === "ar" ? (
+              <>
+                <p style={{ margin: "0 0 6px" }}>
+                  يعطي كل درس الفكرة ومثالًا محلولًا والأخطاء الشائعة واختبارًا قصيرًا. تأتي الجولة
+                  الموجّهة والبطاقات والاختبار السريع أولًا، ثم يأتي نص الدرس الكامل بعدها.
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  لكل سؤال مُصحَّح إجابة صحيحة واحدة. يصحّحه الخادم على هذا الجهاز، أو على حسابك
+                  عند تسجيل الدخول، ويعرض الاستدلال. وتُقارن الإجابة المكتوبة بمعاييرها. ولا تُختلق
+                  أي درجة.
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  نص الدرس من تأليف OpenMind. وروابط الناشرين شرح ثانٍ لا المصدر. ولم يتعلم أحد بعد
+                  هذا الدرس مع متعلمين، فلا يستطيع أحد أن يزعم أنه يحسّن التعلم.
+                </p>
+                <p style={{ margin: 0 }}>
+                  النص ترجمة عربية أولية. أما صوت القراءة فيعتمد على أصوات جهازك؛ ولا يوجد تسجيل
+                  صوتي عربي مُتحقَّق منه.{" "}
+                  {hasTeachingSources && (
+                    <a href={`#teaching-sources-${c.id}`}>انظر إلى الشرح الثاني.</a>
+                  )}
+                </p>
+              </>
+            ) : lessonLang === "es" ? (
               <>
                 <p style={{ margin: "0 0 6px" }}>
                   Cada lección da la idea, un ejemplo resuelto, los errores frecuentes y una
@@ -427,7 +469,7 @@ export default async function PublicLessonPage(
       <AudioTranscript
         frames={audioFrames}
         lang={lessonLang}
-        heading={lessonLang === "es" ? "Leer la lección hablada" : lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
+        heading={lessonLang === "ar" ? "اقرأ الدرس المنطوق" : lessonLang === "es" ? "Leer la lección hablada" : lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
       />
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a
@@ -470,20 +512,20 @@ export default async function PublicLessonPage(
         nextTitle={path.next?.title}
       />
 
-      <section className="card" style={{ marginTop: 22 }} aria-label="Keep learning">
-        <p className="eyebrow" style={{ margin: 0 }}>Keep learning</p>
+      <section className="card" style={{ marginTop: 22 }} aria-label={lessonLang === "ar" ? "واصل التعلم" : "Keep learning"}>
+        <p className="eyebrow" style={{ margin: 0 }}>{lessonLang === "ar" ? "واصل التعلم" : "Keep learning"}</p>
         <p className="reading" style={{ marginTop: 8 }}>
-          A marked question is checked by the server and can be answered without an account.
-          The interactive lesson adds adaptive practice and a record; it needs a free profile.
-          Creating one can bring this device&apos;s anonymous marked answers with you.
+          {lessonLang === "ar"
+            ? "يتحقق الخادم من السؤال المُصحَّح ويمكن الإجابة عنه بلا حساب. ويضيف الدرس التفاعلي تدريبًا متكيفًا وسجلًا، ويحتاج إلى ملف مجاني. وإنشاء الملف ينقل معك الإجابات المجهولة المُصحَّحة على هذا الجهاز."
+            : "A marked question is checked by the server and can be answered without an account. The interactive lesson adds adaptive practice and a record; it needs a free profile. Creating one can bring this device's anonymous marked answers with you."}
         </p>
         <div className="actions" style={{ marginTop: 10 }}>
-          <Link className="btn" href={`/try/${c.id}`}>Practise this idea →</Link>
+          <Link className="btn" href={`/try/${c.id}`}>{lessonLang === "ar" ? "تدرّب على هذه الفكرة →" : "Practise this idea →"}</Link>
           <Link className="btn secondary" href={`/learn/${c.subject}/${c.id}`}>
-            Adaptive lesson and record
+            {lessonLang === "ar" ? "الدرس التفاعلي والسجل" : "Adaptive lesson and record"}
           </Link>
           <Link className="btn ghost" href={`/print/${c.subject}/${c.id}`}>
-            Printable worksheet
+            {lessonLang === "ar" ? "ورقة عمل للطباعة" : "Printable worksheet"}
           </Link>
         </div>
       </section>
@@ -491,7 +533,7 @@ export default async function PublicLessonPage(
       {/* THE PATH, NOT A DEAD END. The previous/next links are the whole
           difference between a library of pages and a course a person can
           follow without already knowing what to search for. */}
-      <nav className="actions" aria-label="Lesson path" style={{ marginTop: 20, flexWrap: "wrap" }}>
+      <nav className="actions" aria-label={lessonLang === "ar" ? "مسار الدرس" : "Lesson path"} style={{ marginTop: 20, flexWrap: "wrap" }}>
         {path.previous && (
           <Link className="btn ghost" href={`/concepts/${path.previous.id}`}>
             ← {path.previous.title}
@@ -500,17 +542,17 @@ export default async function PublicLessonPage(
         {/* NO SECOND NEXT LINK. The progress card above owns the gate; a
             competing link here was how a learner could skip the check without
             noticing there was one. */}
-        <Link className="btn ghost" href="/concepts">All lessons</Link>
-        <a className="btn ghost" href="#lesson-assessment">Back to the marked check ↑</a>
+        <Link className="btn ghost" href="/concepts">{lessonLang === "ar" ? "كل الدروس" : "All lessons"}</Link>
+        <a className="btn ghost" href="#lesson-assessment">{lessonLang === "ar" ? "عُد إلى الاختبار المُصحَّح ↑" : "Back to the marked check ↑"}</a>
       </nav>
 
-      <RelatedList title="Before this" concepts={prerequisites} />
-      <RelatedList title="What this unlocks" concepts={unlocks} />
-      <RelatedList title={`More in ${subjectName}`} concepts={moreInSubject} />
+      <RelatedList title={lessonLang === "ar" ? "قبل هذا" : "Before this"} concepts={prerequisites} />
+      <RelatedList title={lessonLang === "ar" ? "ما يفتحه هذا" : "What this unlocks"} concepts={unlocks} />
+      <RelatedList title={lessonLang === "ar" ? `المزيد في ${subjectName}` : `More in ${subjectName}`} concepts={moreInSubject} />
 
       <p className="small muted" style={{ marginTop: 28 }}>
-        <Link href="/concepts">All lessons</Link> · <Link href={`/try/${c.id}`}>Practise this concept</Link> ·{" "}
-        <Link href="/print">Worksheets</Link>
+        <Link href="/concepts">{lessonLang === "ar" ? "كل الدروس" : "All lessons"}</Link> · <Link href={`/try/${c.id}`}>{lessonLang === "ar" ? "تدرّب على هذا المفهوم" : "Practise this concept"}</Link> ·{" "}
+        <Link href="/print">{lessonLang === "ar" ? "أوراق العمل" : "Worksheets"}</Link>
       </p>
     </main>
   );

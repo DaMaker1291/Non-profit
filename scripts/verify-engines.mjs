@@ -19562,6 +19562,103 @@ console.log("▸ Spanish draft lessons");
   );
 }
 
+console.log("▸ Arabic draft lessons");
+{
+  const ar = require("../.verify/lessons/authored/ar/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const answer = require("../.verify/answer.js");
+  const assessment = require("../.verify/lesson-assessment.js");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(ar.ARABIC_LESSONS.length === 24, `the Arabic draft has 24 lessons (${ar.ARABIC_LESSONS.length})`);
+  ok(
+    JSON.stringify(ar.ARABIC_LESSON_IDS) === JSON.stringify(expected),
+    "the Arabic lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(ar.ARABIC_TITLES[id])),
+    "every Arabic lesson has an Arabic title",
+  );
+  const collectAccepted = (value, out = []) => {
+    if (Array.isArray(value)) {
+      for (const entry of value) collectAccepted(entry, out);
+    } else if (value && typeof value === "object") {
+      for (const [key, entry] of Object.entries(value)) {
+        if (key === "accepted" || key === "accept") out.push(JSON.stringify(entry));
+        else collectAccepted(entry, out);
+      }
+    }
+    return out;
+  };
+  let arProblems = [];
+  let arShare = 0;
+  let arKeysSame = true;
+  for (const lesson of ar.ARABIC_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { arProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    arProblems.push(...translate.translationProblems(english, lesson, "ar").map((problem) => problem.problem));
+    arShare = Math.max(arShare, translate.untranslatedShare(english, lesson));
+    if (JSON.stringify(collectAccepted(english)) !== JSON.stringify(collectAccepted(lesson))) {
+      arKeysSame = false;
+      arProblems.push(`${lesson.conceptId}: accepted-answer arrays differ from English`);
+    }
+    if (lesson.assessment.map((a) => a.id).join("|") !== english.assessment.map((a) => a.id).join("|")) {
+      arProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
+    }
+    const record = lesson.translations.find((t) => t.language === "ar");
+    if (!record) arProblems.push(`${lesson.conceptId}: no ar translation record`);
+    else if (record.status !== "machine") arProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) arProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") arProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    arProblems.length === 0,
+    `every Arabic draft carries the whole lesson, unchanged keys and says it is a machine draft${arProblems.length ? `: ${arProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(arKeysSame, "every Arabic draft keeps the English accepted-answer arrays byte-for-byte");
+  ok(
+    arShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Arabic draft is English behind Arabic headings (max ${Math.round(arShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    ar.ARABIC_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Arabic draft claims a human review",
+  );
+  ok(
+    ar.ARABIC_LESSONS.every((lesson) => ar.arabicLessonFor(lesson.conceptId) === lesson),
+    "the Arabic lookup returns the same lesson object",
+  );
+  ok(
+    !/[\u0660-\u0669\u06F0-\u06F9]/.test(JSON.stringify(ar.ARABIC_LESSONS)),
+    "the Arabic lesson text uses Western digits 0-9, as the Jordan books do",
+  );
+  ok(
+    answer.parseNumericInput("\u0661\u0662\u0663") === 123 &&
+      answer.parseNumericInput("\u0660\u066B\u0667\u0665") === 0.75 &&
+      answer.parseNumericInput("\u06F1\u06F2") === 12,
+    "Arabic-Indic digits and the Arabic decimal mark parse as numbers",
+  );
+  const numericItem = authored.AUTHORED_LESSONS
+    .flatMap((lesson) => lesson.assessment)
+    .find((item) => item.check?.accepted.some((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim())));
+  if (numericItem) {
+    const value = numericItem.check.accepted.find((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim()));
+    const arabicDigits = value.replace(/[0-9]/g, (d) => String.fromCharCode(0x0660 + Number(d))).replace(".", "\u066B");
+    ok(
+      assessment.normaliseAnswer(arabicDigits) === assessment.normaliseAnswer(value) &&
+        assessment.gradeAuthoredAssessment(numericItem, arabicDigits) === true,
+      "a marked numeric check accepts the answer in Arabic-Indic digits too",
+    );
+  }
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

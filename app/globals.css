@@ -4855,3 +4855,36 @@ h1 { overflow-wrap: break-word; }
   table { display: block; max-width: 100%; overflow-x: auto; }
   pre { max-width: 100%; overflow-x: auto; }
 }
+
+/* ── ARABIC: RIGHT-TO-LEFT LESSON SURFACES ────────────────────────────────
+   Only elements inside an RTL lesson or document are touched, so English,
+   Swahili, French, Portuguese and Spanish pages keep their existing layout.
+   Arabic prose runs right to left; numbers, formulae and drawn maths stay
+   left to right. Lesson text also carries LRI/PDI isolates around its
+   non-Arabic runs, and these rules protect the pure-notation blocks and the
+   drawn fraction/radical/matrix spans. */
+[dir="rtl"] .public-lesson-note { border-left: 0; border-right: 4px solid var(--ui-strong); }
+[dir="rtl"] .lesson-frame-note {
+  padding-left: 0; padding-right: 10px;
+  border-left: 0; border-right: 2px solid var(--accent-line);
+}
+[dir="rtl"] .math { unicode-bidi: isolate; }
+[dir="rtl"] .math .mfrac,
+[dir="rtl"] .math .mrad,
+[dir="rtl"] .math .mmatrix { direction: ltr; }
+[dir="rtl"] .math .mmatrix-cell { text-align: left; }
+[dir="rtl"] .math-notation,
+[dir="rtl"] .lesson-frame-notation,
+[dir="rtl"] .code-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+/* SVG coordinates and text anchors are authored left to right. Keep figure
+   geometry in that coordinate system inside an RTL lesson so a label at x=8
+   cannot be anchored from the right and clipped off the left edge. Arabic
+   labels inside the drawing still shape right to left by Unicode bidi. */
+[dir="rtl"] .lesson-frame-figure svg,
+[dir="rtl"] .authored-figure svg,
+[dir="rtl"] .authored-block svg,
+[dir="rtl"] .qfigure svg { direction: ltr; }

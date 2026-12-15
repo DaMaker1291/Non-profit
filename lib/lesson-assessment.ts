@@ -1,4 +1,5 @@
 import type { AssessmentItem, AuthoredLesson } from "./lesson-contract";
+import { foldDigits } from "./answer";
 import { gradeStructuredParts, type StructuredGrade, type StructuredPart } from "./structured-items";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -24,7 +25,7 @@ import { gradeStructuredParts, type StructuredGrade, type StructuredPart } from 
 
 /** One answer, in the form the comparison uses. */
 export function normaliseAnswer(raw: string): string {
-  return raw
+  return foldDigits(raw)
     .normalize("NFKC")
     .replace(/\u2212/g, "-") // Unicode minus
     .replace(/[×✕✖]/g, "*")

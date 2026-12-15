@@ -530,7 +530,7 @@ console.log("\n▸ Language and read-aloud do not overclaim");
 {
   const lesson = text("app/concepts/[concept]/page.tsx");
   const speak = text("components/speak-button.tsx");
-  ok(lesson.includes('lang="en"') && lesson.includes('dir="ltr"'), "the English lesson declares its own language and direction");
+  ok(lesson.includes("lang={lessonLang}") && lesson.includes('dir={lessonLang === "ar" ? "rtl" : "ltr"}'), "the English lesson declares its own language and direction, and Arabic switches it to right to left");
   ok((lesson.match(/SpeakButton/g) ?? []).length >= 1 && lesson.includes('lang="en"'), "read-aloud is given the lesson's language, not the interface language");
   ok(lesson.includes("speaks English") && lesson.includes("not translated"), "the page says the teaching and the voice are English");
   ok(speak.includes("data-speech-fallback") && speak.includes("not available for this text") && speak.includes("hasVoiceFor"),

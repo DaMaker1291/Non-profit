@@ -57,6 +57,8 @@ export interface LessonUi {
   readonly draftNoticePtEn: string;
   readonly draftNoticeEs: string;
   readonly draftNoticeEsEn: string;
+  readonly draftNoticeAr: string;
+  readonly draftNoticeArEn: string;
 }
 
 const EN: LessonUi = {
@@ -114,6 +116,8 @@ const EN: LessonUi = {
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
   draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
   draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
+  draftNoticeAr: "العربية نسخة أولية تنتظر مراجعة معلم عربي ناطق بالعربية.",
+  draftNoticeArEn: "The Arabic is a draft awaiting a native Arabic teacher check.",
 };
 
 const SW: LessonUi = {
@@ -171,6 +175,8 @@ const SW: LessonUi = {
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
   draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
   draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
+  draftNoticeAr: "العربية نسخة أولية تنتظر مراجعة معلم عربي ناطق بالعربية.",
+  draftNoticeArEn: "The Arabic is a draft awaiting a native Arabic teacher check.",
 };
 
 const FR: LessonUi = {
@@ -228,6 +234,8 @@ const FR: LessonUi = {
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
   draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
   draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
+  draftNoticeAr: "العربية نسخة أولية تنتظر مراجعة معلم عربي ناطق بالعربية.",
+  draftNoticeArEn: "The Arabic is a draft awaiting a native Arabic teacher check.",
 };
 
 const PT: LessonUi = {
@@ -285,6 +293,8 @@ const PT: LessonUi = {
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
   draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
   draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
+  draftNoticeAr: "العربية نسخة أولية تنتظر مراجعة معلم عربي ناطق بالعربية.",
+  draftNoticeArEn: "The Arabic is a draft awaiting a native Arabic teacher check.",
 };
 
 const ES: LessonUi = {
@@ -342,6 +352,8 @@ const ES: LessonUi = {
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
   draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
   draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
+  draftNoticeAr: "العربية نسخة أولية تنتظر مراجعة معلم عربي ناطق بالعربية.",
+  draftNoticeArEn: "The Arabic is a draft awaiting a native Arabic teacher check.",
 };
 
 export function lessonUi(language: string | undefined): LessonUi {
@@ -350,8 +362,68 @@ export function lessonUi(language: string | undefined): LessonUi {
   if (code === "fr") return FR;
   if (code === "pt") return PT;
   if (code === "es") return ES;
+  if (code === "ar") return AR;
   return EN;
 }
+
+const AR: LessonUi = {
+  overview: "نظرة عامة على الدرس",
+  aboutMinutes: (n) => `نحو ${n} دقيقة`,
+  wordsToRead: (n) => `(${n} كلمة للقراءة، إضافة إلى الأمثلة المحلولة والاختبار`,
+  sections: (n) => `${n} أقسام`,
+  noReview: "لم يراجعه معلم المادة بعد",
+  reviewCount: (n) => `${n} مراجعة من معلم المادة`,
+  contents: "المحتويات",
+  lessonSections: "أقسام الدرس",
+  printable: "ورقة عمل للطباعة",
+  teacher: "وضع المعلم / المجموعة",
+  objectives: "في النهاية ستستطيع",
+  before: "قبل أن تبدأ",
+  priorIntro:
+    "هذه هي الأفكار التي يبني عليها هذا الدرس. إذا بدا جوابك غير مؤكد فابدأ بالنظر في تلك الفكرة — هذا ليس فشلًا منك في هذا الدرس.",
+  representations: (n) => `كيف تبدو الفكرة · ${n}`,
+  wrongMove: "الخطوة الخاطئة ولماذا تفشل",
+  guided: "لنقم بهذه معًا",
+  transfer: (n) => `في موضع آخر · ${n} تحدٍ`,
+  modelAnswer: "الإجابة النموذجية ومعايير التصحيح",
+  retrieval: (n) => `عُد إلى هذه لاحقًا · ${n}`,
+  retrievalNote:
+    "يعمل الاسترجاع لأنه موزع على فترات. يستحق أن تجيب عن هذه الأسئلة لاحقًا، لا الآن.",
+  summary: (n) => `ثلاثة أشياء تحتفظ بها · ${n}`,
+  about: "عن هذا الدرس",
+  version: "الإصدار",
+  noReviewVersion: "لم يراجع أي معلم مادة هذا الإصدار بعد",
+  notTested: "لم يُختبر مع المتعلمين بعد",
+  learnerTesting: (n) => `${n} سجل اختبار مع المتعلمين`,
+  provenance: "المصدر والتأليف",
+  writtenBy: "كتبه",
+  noText: "لم يُنقل أي نص.",
+  start: "ابدأ هنا",
+  explanation: "الفكرة خطوة بخطوة",
+  worked: "أمثلة محلولة",
+  accessibility: "طرق تكيّف هذا الدرس",
+  scope: "النطاق",
+  why: "لماذا",
+  answer: "الإجابة",
+  step: (n) => `الخطوة ${n}:`,
+  listenIntro: "استمع إلى المقدمة",
+  listenSection: "استمع إلى هذا القسم",
+  listenExample: "استمع إلى هذا المثال",
+  checkMyAnswer: "تحقق من إجابتي",
+  theAnswer: "الإجابة",
+  wrong: "خطأ",
+  right: "صحيح",
+  draftNoticeSw: "Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.",
+  draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
+  draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
+  draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
+  draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
+  draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
+  draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
+  draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
+  draftNoticeAr: "العربية نسخة أولية تنتظر مراجعة معلم عربي ناطق بالعربية.",
+  draftNoticeArEn: "The Arabic is a draft awaiting a native Arabic teacher check.",
+};
 
 export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], language: string | undefined): string {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
@@ -359,23 +431,24 @@ export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], lang
   const fr = code === "fr";
   const pt = code === "pt";
   const es = code === "es";
+  const ar = code === "ar";
   switch (status) {
     case "metadata_only":
-      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : es ? "solo metadatos" : "metadata only";
+      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : es ? "solo metadatos" : ar ? "بيانات وصفية فقط" : "metadata only";
     case "outline":
-      return sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : es ? "esquema" : "outline";
+      return sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : es ? "esquema" : ar ? "مخطط" : "outline";
     case "draft":
-      return sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : es ? "borrador" : "draft";
+      return sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : es ? "borrador" : ar ? "مسودة" : "draft";
     case "machine_checked":
-      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : es ? "comprobada automáticamente, aún sin revisión de un profesor" : "automatically checked, not yet reviewed by a teacher";
+      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : es ? "comprobada automáticamente, aún sin revisión de un profesor" : ar ? "مفحوص آليًا، ولم يراجعه معلم بعد" : "automatically checked, not yet reviewed by a teacher";
     case "educator_reviewed":
-      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : es ? "revisada por un profesor de la materia" : "reviewed by a subject teacher";
+      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : es ? "revisada por un profesor de la materia" : ar ? "راجعه معلم المادة" : "reviewed by a subject teacher";
     case "learner_tested":
-      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : es ? "probada con estudiantes" : "tested with learners";
+      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : es ? "probada con estudiantes" : ar ? "جُرّب مع المتعلمين" : "tested with learners";
     case "published":
-      return sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : es ? "publicada" : "published";
+      return sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : es ? "publicada" : ar ? "منشور" : "published";
     case "needs_revision":
-      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : es ? "necesita revisión" : "needs revision";
+      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : es ? "necesita revisión" : ar ? "يحتاج إلى مراجعة" : "needs revision";
   }
 }
 
@@ -412,6 +485,17 @@ export function accessibilityNeedLabel(need: AccessibilityNeed, language: string
       motor: "Acceso motor",
       "no-audio": "Sin audio",
       "colour-vision": "Visión del color",
+    }[need];
+  }
+  if (code === "ar") {
+    return {
+      "low-vision": "ضعف البصر",
+      "screen-reader": "قارئ الشاشة",
+      dyslexia: "عسر القراءة",
+      cognitive: "وصول معرفي",
+      motor: "وصول حركي",
+      "no-audio": "بلا صوت",
+      "colour-vision": "رؤية الألوان",
     }[need];
   }
   if (code !== "sw") {

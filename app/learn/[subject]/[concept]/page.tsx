@@ -241,7 +241,26 @@ export default function ConceptPage() {
       .catch(() => { /* offline: the legacy/English plan lesson stays readable */ });
     return () => { alive = false; };
   }, [conceptId, teachLang]);
-  const authoredLesson = (teachLang === "es" ? spanishLesson : null) ??
+  // THE ARABIC DRAFT IS FETCHED AFTER FIRST PAINT, like the Spanish one. The
+  // English bundle does not import the 24 Arabic lessons; this page asks for one
+  // only when Arabic is the teaching language. Until it arrives the English/plan
+  // state stays readable, then the page re-renders with the Arabic draft.
+  const [arabicLesson, setArabicLesson] = useState<AuthoredLesson | null>(null);
+  useEffect(() => {
+    if (teachLang !== "ar") {
+      setArabicLesson(null);
+      return;
+    }
+    let alive = true;
+    api.arabicLesson(conceptId)
+      .then((lesson) => {
+        if (alive && lesson) setArabicLesson(lesson);
+      })
+      .catch(() => { /* offline: the English/plan lesson stays readable */ });
+    return () => { alive = false; };
+  }, [conceptId, teachLang]);
+  const authoredLesson = (teachLang === "ar" ? arabicLesson : null) ??
+    (teachLang === "es" ? spanishLesson : null) ??
     authoredLessonFor(conceptId, teachLang) ??
     (teachLang === "sw" ? swahiliLesson : teachLang === "fr" ? frenchLesson : teachLang === "pt" ? portugueseLesson : null);
   // Derived once per lesson/language, not on every one-second session tick.
@@ -266,7 +285,7 @@ export default function ConceptPage() {
    *  where it is). One sentence per state, and each states a fact. */
   const taughtHere = teachLang !== "en" &&
     (teachingLanguages(conceptId).includes(teachLang) ||
-      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es") && Boolean(authoredLesson)));
+      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar") && Boolean(authoredLesson)));
   // The SERVED view, not the bank's Question: the answer is not on the wire,
   // and the type is what stops a surface from reaching for it.
   const [q, setQ] = useState<QuestionView | null>(null);
@@ -914,7 +933,7 @@ export default function ConceptPage() {
   const practiceStepKey = practiceStep === 4 ? "path.transfer" : practiceStep === 3 ? "path.prove" : "path.practise";
 
   return (
-    <div className="container session-page" style={{ paddingTop: 40 }}>
+    <div className="container session-page" style={{ paddingTop: 40 }} dir={taughtHere && teachLang === "ar" ? "rtl" : undefined}>
       {/* ONE COUNT PER TAB PER LESSON. It sends no cookie and stores no learner
           fact; a failure is silent, so the lesson never depends on stats. */}
       <UsagePing subject={subject} conceptId={conceptId} lang={lang} />
@@ -938,7 +957,12 @@ export default function ConceptPage() {
       <h1>{ctitle(lang, c.id)}</h1>
       <p className="lead">{cblurb(lang, c.id)}</p>
       <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        {teachLang === "es" ? (
+        {teachLang === "ar" ? (
+          <>
+            <span lang="ar">{ui.draftNoticeAr}</span>{" "}
+            <span lang="en">{ui.draftNoticeArEn}</span>
+          </>
+        ) : teachLang === "es" ? (
           <>
             <span lang="es">{ui.draftNoticeEs}</span>{" "}
             <span lang="en">{ui.draftNoticeEsEn}</span>
@@ -966,6 +990,9 @@ export default function ConceptPage() {
             <br />
             <span lang="es">{ui.draftNoticeEs}</span>{" "}
             <span lang="en">{ui.draftNoticeEsEn}</span>
+            <br />
+            <span lang="ar">{ui.draftNoticeAr}</span>{" "}
+            <span lang="en">{ui.draftNoticeArEn}</span>
           </>
         )}
       </p>

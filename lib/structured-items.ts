@@ -25,7 +25,7 @@
 // does not mean writing a new marking engine.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { gradeNumeric, parseNumericInput } from "./answer";
+import { foldDigits, gradeNumeric, parseNumericInput } from "./answer";
 import { algebraEquivalent, formatPolynomial, parsePolynomial } from "./algebra";
 import { coefficients, definingLine, lineThrough, valueAt, type PlotLine, type PlotPoint } from "./plot-geometry";
 import type { NumericTolerance } from "./types";
@@ -1402,7 +1402,7 @@ for (const item of STRUCTURED_ITEMS) {
  *  lower case, with the typographic minus and the non-breaking spaces a phone
  *  keyboard produces folded to their ASCII equivalents. */
 export function normaliseTyped(raw: string): string {
-  return String(raw ?? "")
+  return foldDigits(String(raw ?? ""))
     .replace(/[\u2212\u2013\u2014]/g, "-")
     .replace(/[\u00a0\u2009\u202f]/g, " ")
     .replace(/\s+/g, " ")

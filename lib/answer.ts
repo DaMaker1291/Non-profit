@@ -39,6 +39,19 @@ export function isNumericQuestion(q: Pick<Question, "responseKind">): boolean {
   return q.responseKind === "numeric";
 }
 
+/** Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩), Extended Arabic-Indic digits (۰۱۲۳۴۵۶۷۸۹)
+ *  and the Arabic decimal/thousands marks, folded to ASCII digits and marks.
+ *  A learner typing ٢ or 2 has given the same number; the lesson's accepted
+ *  answers stay in Western digits. */
+export function foldDigits(raw: string): string {
+  return String(raw ?? "")
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/\u066B/g, ".")
+    .replace(/\u066C/g, ",")
+    .replace(/\u066A/g, "%");
+}
+
 /** Unicode minus, en dash and a few lookalikes a keyboard or a paste can
  *  produce, folded to ASCII so parsing never depends on the glyph. */
 function foldSigns(s: string): string {
@@ -56,7 +69,7 @@ function foldSigns(s: string): string {
  */
 export function parseNumericInput(raw: string, unit?: string): number | null {
   if (typeof raw !== "string") return null;
-  let s = foldSigns(raw).trim();
+  let s = foldSigns(foldDigits(raw)).trim();
   if (!s) return null;
 
   // A trailing unit the item already declares ("12 cm" → 12, "12m" → 12). Only
@@ -131,7 +144,7 @@ export function gradeNumeric(given: number, answer: number, tolerance?: NumericT
  *  keeps "x + 3" out of the number box.
  */
 export function parseFractionText(text: string): { numerator: number; denominator: number } | null {
-  const m = foldSigns(String(text ?? "")).trim().match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
+  const m = foldSigns(foldDigits(String(text ?? ""))).trim().match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
   if (!m) return null;
   const numerator = Number(m[1]);
   const denominator = Number(m[2]);

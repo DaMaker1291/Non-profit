@@ -81,6 +81,32 @@ export function AuthoredLessonReading({
   const ui = lessonUi(language);
   const scope = lessonScope(lesson);
   const sections = lessonSections(lesson, complete, showObjectives);
+  // Arabic contents links read in Arabic while the section ids stay unchanged;
+  // other lesson languages keep the existing English link labels.
+  const AR_SECTION_LABELS: Record<string, string> = {
+    "lesson-objectives": "ما يعلّمه هذا الدرس",
+    "lesson-start": "ابدأ هنا",
+    "lesson-explanation": "الفكرة خطوة بخطوة",
+    "lesson-examples": "أمثلة محلولة",
+    "lesson-prior": "قبل أن تبدأ",
+    "lesson-representations": "كيف تبدو الفكرة",
+    "lesson-misconceptions": "الخطوة الخاطئة ولماذا تفشل",
+    "lesson-guided": "لنقم بهذه معًا",
+    "lesson-assessment": "بنفسك",
+    "lesson-transfer": "في موضع آخر",
+    "lesson-retrieval": "عُد إلى هذه لاحقًا",
+    "lesson-summary": "ثلاثة أشياء تحتفظ بها",
+    "lesson-about": "عن هذا الدرس",
+  };
+  const AR_WHEN: Record<string, string> = {
+    "next-day": "اليوم التالي",
+    "week-later": "بعد أسبوع",
+    "month-later": "بعد شهر",
+  };
+  const sectionLabel = (section: { id: string; label: string }) =>
+    language === "ar" ? AR_SECTION_LABELS[section.id] ?? section.label : section.label;
+  const retrievalWhen = (when: string) =>
+    language === "ar" ? AR_WHEN[when] ?? when : when.replace("-", " ");
   const show = (id: string) => !only || only.includes(id);
   const attemptLabels = language === "es" ? {
     hintLabel: "Una pista, no la respuesta",
@@ -100,9 +126,16 @@ export function AuthoredLessonReading({
     compareLabel: "Compare avec ceci. Rien n'est noté ni enregistré.",
     ifRightLabel: "Si ta réponse correspond",
     ifNotLabel: "Si elle ne correspond pas",
+  } : language === "ar" ? {
+    hintLabel: "تلميح، ليس الإجابة",
+    yourAnswerLabel: "إجابتك",
+    compareLabel: "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل.",
+    ifRightLabel: "إذا طابقت إجابتك",
+    ifNotLabel: "إذا لم تطابق",
   } : {};
+  const attemptDir = language === "ar" ? "auto" : undefined;
   return (
-    <div className="authored-lesson" data-contract={lesson.contract} lang={language} dir="ltr">
+    <div className="authored-lesson" data-contract={lesson.contract} lang={language} dir={language === "ar" ? "rtl" : "ltr"}>
       {/* ONE OVERVIEW, BEFORE THE WORK. Time is measured from the lesson's own
           text and rounded to five minutes, so it is a planning aid rather than
           invented precision. Review status is one compact line here; the full
@@ -137,7 +170,7 @@ export function AuthoredLessonReading({
               <ol className="small" style={{ margin: "6px 0 0", paddingInlineStart: 18 }}>
                 {sections.map((section) => (
                   <li key={section.id} style={{ marginTop: 4 }}>
-                    <a href={`#${section.id}`}>{section.label}</a>
+                    <a href={`#${section.id}`}>{sectionLabel(section)}</a>
                   </li>
                 ))}
               </ol>
@@ -182,6 +215,7 @@ export function AuthoredLessonReading({
                 prompt={check.question}
                 answer={check.answer}
                 {...attemptLabels}
+                dir={attemptDir}
                 checkLabel={ui.checkMyAnswer}
                 answerLabel={ui.theAnswer}
               />
@@ -255,6 +289,7 @@ export function AuthoredLessonReading({
                 checkLabel={ui.checkMyAnswer}
                 answerLabel={ui.theAnswer}
                 {...attemptLabels}
+                dir={attemptDir}
               />
             </div>
           ))}
@@ -311,7 +346,7 @@ export function AuthoredLessonReading({
           <ul className="reading" style={{ marginTop: 8 }}>
             {lesson.retrieval.map((item) => (
               <li key={item.id} style={{ marginTop: 6 }}>
-                {item.prompt} <span className="tag">{item.when.replace("-", " ")}</span>
+                {item.prompt} <span className="tag">{retrievalWhen(item.when)}</span>
               </li>
             ))}
           </ul>

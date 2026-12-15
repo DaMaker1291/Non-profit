@@ -20,12 +20,16 @@ export default function AudioTranscript({
   heading?: string;
 }) {
   if (frames.length === 0) return null;
-  const sw = lang.toLowerCase().split(/[-_]/)[0] === "sw";
+  const code = lang.toLowerCase().split(/[-_]/)[0];
+  const sw = code === "sw";
+  const ar = code === "ar";
   return (
-    <section className="audio-transcript" aria-label={sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
+    <section className="audio-transcript" aria-label={ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
       <h2 className="audio-transcript-title">{heading}</h2>
       <p className="small muted" style={{ margin: "2px 0 8px" }}>
-        {sw
+        {ar
+          ? "كل خطوة مكتوبة هنا بالترتيب الذي ينطق به الصوت. يمكنك قراءة الدرس كاملًا دون تشغيل أي صوت ودون الضغط على التالي."
+          : sw
           ? "Kila hatua imeandikwa hapa kwa mpangilio. Unaweza kusoma somo lote bila kucheza sauti na bila kubonyeza Endelea."
           : "Every frame is written out here in the order the voice speaks it. You can read the whole lesson without playing any sound and without pressing Next."}
       </p>

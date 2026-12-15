@@ -573,6 +573,17 @@ export async function portugueseLesson(conceptId: string): Promise<AuthoredLesso
   return json.lesson ?? null;
 }
 
+/** The Arabic draft lesson, fetched only when the learner chose Arabic.
+ *  This goes through the same transport as every other read; a page must not
+ *  call `fetch` directly. A 404 means this concept has no Arabic draft. */
+export async function arabicLesson(conceptId: string): Promise<AuthoredLesson | null> {
+  const json = await send<{ lesson?: AuthoredLesson }>(
+    `/api/arabic-lesson/${encodeURIComponent(conceptId)}`,
+    { method: "GET", tolerate: [404] },
+  );
+  return json.lesson ?? null;
+}
+
 /** The Spanish draft lesson, fetched only when the learner chose Spanish.
  *  This goes through the same transport as every other read; a page must not
  *  call `fetch` directly. A 404 means this concept has no Spanish draft. */
@@ -591,6 +602,9 @@ export function lessonCheck(input: {
   answer?: string;
   answers?: readonly string[];
   working?: readonly string[];
+  /** The lesson language, so the server marks against the same draft lesson the
+   *  learner is reading and returns its model answer and marking. */
+  language?: string;
   /** Retained for callers that queue a submission, but a lesson item is one
    *  recorded attempt: the server derives the ledger id from the learner,
    *  concept and item, so a reload or a new browser token cannot count twice. */
@@ -605,6 +619,7 @@ export function lessonCheck(input: {
       conceptId: input.conceptId,
       itemId: input.itemId,
       submissionId: input.submissionId,
+      language: input.language,
       answer: input.answer,
       answers: input.answers,
       working: input.working,

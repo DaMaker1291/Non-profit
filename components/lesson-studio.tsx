@@ -99,7 +99,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
   };
 
   return (
-    <section id="lesson-studio" className="card lesson-studio" aria-label={chrome.title} lang={language}>
+    <section id="lesson-studio" className="card lesson-studio" aria-label={chrome.title} lang={language} dir={language === "ar" ? "rtl" : undefined}>
       <div className="lesson-studio-head">
         <div>
           <p className="eyebrow" style={{ margin: 0 }}>{chrome.title}</p>
@@ -308,6 +308,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
                 yourAnswerLabel={chrome.yourAnswerLabel}
                 compareLabel={chrome.compareLabel}
                 hintLabel={chrome.hintTitle}
+                dir={language === "ar" ? "auto" : undefined}
               />
               <button
                 type="button"

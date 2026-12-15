@@ -29,7 +29,10 @@
   var hasFrench = Boolean(data.hasFrench);
   var hasPortuguese = Boolean(data.hasPortuguese);
   var hasSpanish = Boolean(data.hasSpanish);
+  var hasArabic = Boolean(data.hasArabic);
   var switchingLesson = false;
+  var lessonAr = lessonLang === "ar";
+  function tr(en, ar) { return lessonAr ? ar : en; }
 
   // ── Draft lessons, after first paint ─────────────────────────────────────
   // The English document never contains the Swahili or French lesson. When the
@@ -38,7 +41,7 @@
   // whole plain lesson, not a framework payload.
   function loadLessonLanguage(code) {
     if (switchingLesson) return;
-    var want = code === "sw" || code === "fr" || code === "pt" || code === "es" ? code : "en";
+    var want = code === "sw" || code === "fr" || code === "pt" || code === "es" || code === "ar" ? code : "en";
     if (want === lessonLang) return;
     switchingLesson = true;
     var url = "/concepts/" + encodeURIComponent(conceptId) + "?lang=" + want;
@@ -57,12 +60,13 @@
       .catch(function () { switchingLesson = false; });
   }
   function scheduleLessonLanguage(code) {
-    var want = code === "sw" || code === "fr" || code === "pt" || code === "es" ? code : "en";
+    var want = code === "sw" || code === "fr" || code === "pt" || code === "es" || code === "ar" ? code : "en";
     if (want === lessonLang) return;
     if (want === "sw" && !hasSwahili) return;
     if (want === "fr" && !hasFrench) return;
     if (want === "pt" && !hasPortuguese) return;
     if (want === "es" && !hasSpanish) return;
+    if (want === "ar" && !hasArabic) return;
     // Two frames: the current document has painted before the draft request
     // starts. A learner on a slow connection keeps reading English meanwhile.
     requestAnimationFrame(function () {
@@ -96,7 +100,7 @@
     try {
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(String(text));
-      u.lang = lang === "en" || !lang ? "en-GB" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "pt" ? "pt-BR" : lang === "sw" ? "sw-KE" : lang;
+      u.lang = lang === "en" || !lang ? "en-GB" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "pt" ? "pt-BR" : lang === "sw" ? "sw-KE" : lang === "ar" ? "ar-SA" : lang;
       var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
       if (voices && voices.length) {
         var want = u.lang.toLowerCase();
@@ -120,8 +124,16 @@
     sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30,
     forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
   };
-  function normalized(value) {
+  function foldDigits(value) {
     return String(value || "")
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\u066B/g, ".")
+      .replace(/\u066C/g, ",")
+      .replace(/\u066A/g, "%");
+  }
+  function normalized(value) {
+    return foldDigits(value)
       .toLowerCase()
       .replace(/[−–—]/g, "-")
       .replace(/[\u00a0\u202f]/g, " ")
@@ -130,6 +142,7 @@
       .trim();
   }
   function numeric(value) {
+    value = foldDigits(value);
     var cleaned = String(value || "").trim().replace(/[,\u00a0\u202f]/g, "").replace(/[−–—]/g, "-");
     return /^-?\d+(?:\.\d+)?$/.test(cleaned) ? Number(cleaned) : null;
   }
@@ -334,8 +347,8 @@
         compareLabel: C.compareLabel,
         hintLabel: C.hintTitle,
         checkLabel: C.checkLabel,
-        ifRightLabel: "If your answer matches",
-        ifNotLabel: "If it doesn't",
+        ifRightLabel: tr("If your answer matches", "إذا طابقت إجابتك"),
+        ifNotLabel: tr("If it doesn't", "إذا لم تطابق"),
       };
     }
     function attemptFirstQuickHtml(q, id) {
@@ -484,18 +497,19 @@
     var es = lessonLang === "es";
     var fr = lessonLang === "fr";
     var pt = lessonLang === "pt";
+    var ar = lessonLang === "ar";
     return {
       answer: found.answer || "",
       correct: found.correct,
       incorrect: found.incorrect,
       incorrectLabel: found.incorrectLabel,
-      answerLabel: es ? "La respuesta" : pt ? "A resposta" : fr ? "La réponse" : "The answer",
-      yourAnswerLabel: es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : "Your answer",
-      checkLabel: es ? "Comprobar mi respuesta" : pt ? "Conferir minha resposta" : fr ? "Vérifier ma réponse" : "Check my answer",
-      compareLabel: es ? "Compara tu razonamiento con esto. Aquí no se califica ni se registra nada." : pt ? "Compare seu trabalho com isto. Nada aqui é avaliado nem registrado." : fr ? "Compare ton travail avec ceci. Rien n'est noté ni enregistré." : "Compare your working with this. Nothing here is marked or recorded.",
-      ifRightLabel: es ? "Si tu respuesta coincide" : pt ? "Se sua resposta corresponder" : fr ? "Si ta réponse correspond" : "If your answer matches",
-      ifNotLabel: es ? "Si no coincide" : pt ? "Se ela não corresponder" : fr ? "Si elle ne correspond pas" : "If it doesn't",
-      hintLabel: es ? "Una pista, no la respuesta" : pt ? "Uma dica, não a resposta" : fr ? "Un indice, pas la réponse" : "A hint, not the answer",
+      answerLabel: es ? "La respuesta" : pt ? "A resposta" : fr ? "La réponse" : ar ? "الإجابة" : "The answer",
+      yourAnswerLabel: es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : ar ? "إجابتك" : "Your answer",
+      checkLabel: es ? "Comprobar mi respuesta" : pt ? "Conferir minha resposta" : fr ? "Vérifier ma réponse" : ar ? "تحقق من إجابتي" : "Check my answer",
+      compareLabel: es ? "Compara tu razonamiento con esto. Aquí no se califica ni se registra nada." : pt ? "Compare seu trabalho com isto. Nada aqui é avaliado nem registrado." : fr ? "Compare ton travail avec ceci. Rien n'est noté ni enregistré." : ar ? "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل." : "Compare your working with this. Nothing here is marked or recorded.",
+      ifRightLabel: es ? "Si tu respuesta coincide" : pt ? "Se sua resposta corresponder" : fr ? "Si ta réponse correspond" : ar ? "إذا طابقت إجابتك" : "If your answer matches",
+      ifNotLabel: es ? "Si no coincide" : pt ? "Se ela não corresponder" : fr ? "Si elle ne correspond pas" : ar ? "إذا لم تطابق" : "If it doesn't",
+      hintLabel: es ? "Una pista, no la respuesta" : pt ? "Uma dica, não a resposta" : fr ? "Un indice, pas la réponse" : ar ? "تلميح، ليس الإجابة" : "A hint, not the answer",
     };
   }
   function updateAttemptButton(el) {
@@ -531,7 +545,7 @@
     } else if (comparison === "mismatch" && meta.incorrect) {
       html += '<p class="reading small muted" style="margin:4px 0 0">' + (meta.incorrectLabel ? "<strong>" + esc(meta.incorrectLabel) + ": </strong>" : "") + esc(meta.incorrect) + "</p>";
     }
-    html += '<p class="reading small muted" style="margin:8px 0 0">' + esc(meta.compareLabel || "Compare your working with this. Nothing here is marked or recorded.") + "</p>";
+    html += '<p class="reading small muted" style="margin:8px 0 0">' + esc(meta.compareLabel || tr("Compare your working with this. Nothing here is marked or recorded.", "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل.")) + "</p>";
     var note = document.createElement("div");
     note.className = "note";
     note.style.marginTop = "10px";
@@ -712,8 +726,8 @@
     var navNote = nav ? $("p", nav) : null;
     function setStep(index) {
       steps.forEach(function (stepEl, i) { stepEl.hidden = i !== index; });
-      if (progressEl) progressEl.textContent = "Question " + (index + 1) + " of " + steps.length;
-      if (navNote) navNote.textContent = index === steps.length - 1 ? "That is the last question." : "Question " + (index + 1) + " of " + steps.length;
+      if (progressEl) progressEl.textContent = tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length);
+      if (navNote) navNote.textContent = index === steps.length - 1 ? tr("That is the last question.", "هذا هو السؤال الأخير.") : tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length);
       if (navBack) navBack.disabled = index === 0;
       if (navNext) navNext.disabled = index === steps.length - 1;
     }
@@ -764,7 +778,7 @@
       input.disabled = false;
       input.removeAttribute("disabled");
       button.disabled = true;
-      button.textContent = "Check";
+      button.textContent = tr("Check", "تحقق");
 
       function removeVerdict() {
         if (verdictEl && verdictEl.parentNode) verdictEl.parentNode.removeChild(verdictEl);
@@ -775,7 +789,7 @@
       function refresh() {
         if (settled) return;
         button.disabled = busy || input.value.trim() === "";
-        button.textContent = busy ? "Checking…" : "Check";
+        button.textContent = busy ? tr("Checking…", "جارٍ التحقق…") : tr("Check", "تحقق");
       }
       function retry() {
         clearStoredAttempt(usedLearnerId || learnerAtLoad, meta.id);
@@ -785,7 +799,7 @@
         removeVerdict();
         input.disabled = false;
         input.removeAttribute("disabled");
-        button.textContent = "Check";
+        button.textContent = tr("Check", "تحقق");
         refresh();
       }
       function showVerdict(verdict) {
@@ -796,18 +810,18 @@
         verdictEl.setAttribute("aria-live", "polite");
         verdictEl.style.marginTop = "10px";
         var note = verdict.duplicate
-          ? "this retry updated your local check; the first recorded attempt remains the evidence entry"
+          ? tr("this retry updated your local check; the first recorded attempt remains the evidence entry", "حدّثت هذه المحاولة فحصك المحلي؛ وتبقى المحاولة الأولى المسجلة هي الدليل")
           : verdict.correct
-            ? "recorded on this concept as an independent answer"
-            : "recorded as a wrong first attempt; evidence, not a failure";
+            ? tr("recorded on this concept as an independent answer", "سُجّل على هذه الفكرة كإجابة مستقلة")
+            : tr("recorded as a wrong first attempt; evidence, not a failure", "سُجّل كمحاولة أولى خاطئة؛ دليل لا فشل");
         verdictEl.innerHTML =
           '<p class="reading" style="margin:0"><strong class="' + (verdict.correct ? "yes" : "no") + '">' +
-            (verdict.correct ? "Correct" : "Not yet") + "</strong> — " +
+            (verdict.correct ? tr("Correct", "صحيح") : tr("Not yet", "ليس بعد")) + "</strong> — " +
             '<span class="small muted">' + esc(note) + "</span></p>" +
           '<div class="actions" style="margin-top:6px">' +
-            (!verdict.correct ? '<button type="button" class="btn ghost small" data-retry-short="1">Try this item again</button>' : "") +
-            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">Try another marked question →</a>' +
-            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">Review the wrong move ↑</a>' : "") +
+            (!verdict.correct ? '<button type="button" class="btn ghost small" data-retry-short="1">' + esc(tr("Try this item again", "أعد هذه الفقرة")) + "</button>" : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←")) + "</a>" +
+            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑")) + "</a>" : "") +
           "</div>" +
           '<p class="reading lesson-text small" style="margin-top:6px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
           '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
@@ -821,7 +835,7 @@
         usedLearnerId = learnerId;
         input.disabled = true;
         button.disabled = true;
-        button.textContent = "Answered";
+        button.textContent = tr("Answered", "تمت الإجابة");
         if (opts && opts.write) {
           writeStoredAttempt(learnerId, meta.id, { answer: opts.answer, verdict: verdict });
           recordPublicAssessment(meta.id, verdict.correct ? 1 : 0, 1);
@@ -850,8 +864,8 @@
           input.disabled = false;
           refresh();
           var msg = e && e.message === "no_profile"
-            ? "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected."
-            : "This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.";
+            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.")
+            : tr("This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الإجابة الآن. كتابتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.");
           var err = errorLine(msg);
           host.appendChild(err);
           button.disabled = false;
@@ -920,7 +934,7 @@
           return;
         }
         submitBtn.disabled = !started();
-        submitBtn.textContent = "Check all parts";
+        submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء");
       }
       function updateOrderButtons() {
         if (kind !== "ordering") return;
@@ -957,17 +971,17 @@
         var marks = verdict.marks != null ? verdict.marks : Math.max(1, answers.length);
         var awarded = verdict.awarded != null ? verdict.awarded : (verdict.correct ? marks : 0);
         var note = verdict.duplicate
-          ? "already recorded — this attempt was not counted twice"
+          ? tr("already recorded — this attempt was not counted twice", "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين")
           : verdict.correct
-            ? "full marks — recorded on this concept as an independent answer"
-            : "partial credit recorded — every point keeps the mark it earned";
+            ? tr("full marks — recorded on this concept as an independent answer", "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة")
+            : tr("partial credit recorded — every point keeps the mark it earned", "سُجّل جزء من العلامة — كل نقطة تحتفظ بالعلامة التي نالتها");
         verdictEl.innerHTML =
           '<p class="reading" style="margin:0"><strong class="' + (verdict.correct ? "yes" : "no") + '" data-interaction-score="' + (verdict.correct ? "full" : "partial") + '">' + awarded + " / " + marks + "</strong> " +
             '<span class="small muted">' + esc(note) + "</span></p>" +
           '<div class="actions" style="margin-top:6px">' +
-            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-interaction="1">Try this item again</button>' : "") +
-            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">Try another marked question →</a>' +
-            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">Review the wrong move ↑</a>' : "") +
+            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-interaction="1">' + esc(tr("Try this item again", "أعد هذه الفقرة")) + "</button>" : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←")) + "</a>" +
+            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑")) + "</a>" : "") +
           "</div>" +
           (verdict.parts ? verdict.parts.map(function (part) {
             var rows = (part.criteria || []).map(function (crit) {
@@ -987,7 +1001,7 @@
         usedLearnerId = learnerId;
         $$("input, select", container).forEach(function (control) { control.disabled = true; });
         submitBtn.disabled = true;
-        submitBtn.textContent = "Recorded";
+        submitBtn.textContent = tr("Recorded", "تم التسجيل");
         if (opts && opts.write) {
           writeStoredAttempt(learnerId, meta.id, { answers: answers, verdict: verdict });
           var marks = verdict.marks != null ? verdict.marks : Math.max(1, answers.length);
@@ -1000,7 +1014,7 @@
         if (settled || busy || !started()) return;
         busy = true;
         submitBtn.disabled = true;
-        submitBtn.textContent = "Checking…";
+        submitBtn.textContent = tr("Checking…", "جارٍ التحقق…");
         var answers = readAnswers();
         var sid = submissionId || (submissionId = newSubmissionId());
         var err = $('[data-assessment-error="1"]', host);
@@ -1017,8 +1031,8 @@
         } catch (e) {
           busy = false;
           var msg = e && e.message === "no_profile"
-            ? "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected."
-            : "This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.";
+            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.")
+            : tr("This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الإجابة الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.");
           host.appendChild(errorLine(msg));
           refreshControls();
         }
@@ -1034,7 +1048,7 @@
       });
       container.addEventListener("change", refreshControls);
       if (kind === "gaps") {
-        $$('div[aria-label="Word bank"] button', container).forEach(function (wordBtn) {
+        $$('div[aria-label="Word bank"] button, div[aria-label="بنك الكلمات"] button', container).forEach(function (wordBtn) {
           wordBtn.disabled = false;
           wordBtn.removeAttribute("disabled");
           wordBtn.addEventListener("click", function () {
@@ -1059,9 +1073,10 @@
           var li = btn.closest("li[data-order-id]");
           var ol = li.parentElement;
           var text = (btn.textContent || "").trim();
-          if (/^Up$/i.test(text) || /earlier/i.test(btn.getAttribute("aria-label") || "")) {
+          var label = btn.getAttribute("aria-label") || "";
+          if (/^Up$/i.test(text) || /earlier/i.test(label) || /^تقديم$/.test(text) || /قدّم/.test(label)) {
             if (li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
-          } else if (/^Down$/i.test(text) || /later/i.test(btn.getAttribute("aria-label") || "")) {
+          } else if (/^Down$/i.test(text) || /later/i.test(label) || /^تأخير$/.test(text) || /أخّر/.test(label)) {
             if (li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
           }
           updateOrderButtons();
@@ -1069,7 +1084,7 @@
         });
         updateOrderButtons();
       }
-      submitBtn.textContent = "Check all parts";
+      submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء");
       submitBtn.addEventListener("click", submit);
       refreshControls();
 
@@ -1148,7 +1163,7 @@
           return;
         }
         submitBtn.disabled = !started();
-        submitBtn.textContent = "Check all parts";
+        submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء");
       }
       function removeVerdict() {
         if (verdictEl && verdictEl.parentNode) verdictEl.parentNode.removeChild(verdictEl);
@@ -1176,23 +1191,23 @@
         var marks = verdict.marks != null ? verdict.marks : parts.reduce(function (n, p) { return n + (p.marks || 0); }, 0);
         var awarded = verdict.awarded != null ? verdict.awarded : 0;
         var note = verdict.duplicate
-          ? "already recorded — this attempt was not counted twice"
+          ? tr("already recorded — this attempt was not counted twice", "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين")
           : awarded === marks
-            ? "full marks — recorded on this concept as an independent answer"
-            : "partial credit recorded — every part keeps the marks it earned";
+            ? tr("full marks — recorded on this concept as an independent answer", "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة")
+            : tr("partial credit recorded — every part keeps the marks it earned", "سُجّل جزء من العلامة — كل جزء يحتفظ بالعلامات التي نالها");
         verdictEl.innerHTML =
           '<p class="reading" style="margin:0"><strong class="' + (awarded === marks ? "yes" : "no") + '" data-structured-score="' + (awarded === marks ? "full" : "partial") + '">' + awarded + " / " + marks + "</strong> " +
             '<span class="small muted">' + esc(note) + "</span></p>" +
           '<div class="actions" style="margin-top:6px">' +
-            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-structured="1">Try this item again</button>' : "") +
-            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">Try another marked question →</a>' +
-            (awarded !== marks ? '<a class="small" href="#lesson-misconceptions">Review the wrong move ↑</a>' : "") +
+            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-structured="1">' + esc(tr("Try this item again", "أعد هذه الفقرة")) + "</button>" : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←")) + "</a>" +
+            (awarded !== marks ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑")) + "</a>" : "") +
           "</div>" +
           parts.map(function (part) {
             var criteria = (part.criteria || []).map(function (c) {
               return "<li>" + (c.met ? "✓" : "✗") + " " + esc(c.label) + " — " + c.awarded + " / " + c.marks + ". " + esc(c.why) + "</li>";
             }).join("");
-            return '<div data-structured-result="' + esc(part.partId) + '" style="margin-top:8px"><p class="reading small" style="margin:0"><strong>(' + esc(part.partId) + ") " + part.awarded + " / " + part.marks + '</strong> <span class="muted">' + (part.correct ? "correct" : "not yet") + '</span></p><ul class="reading small muted" style="margin-top:4px">' + criteria + "</ul></div>";
+            return '<div data-structured-result="' + esc(part.partId) + '" style="margin-top:8px"><p class="reading small" style="margin:0"><strong>(' + esc(part.partId) + ") " + part.awarded + " / " + part.marks + '</strong> <span class="muted">' + (part.correct ? esc(tr("correct", "صحيح")) : esc(tr("not yet", "ليس بعد"))) + '</span></p><ul class="reading small muted" style="margin-top:4px">' + criteria + "</ul></div>";
           }).join("") +
           '<p class="reading lesson-text small" style="margin-top:8px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
           '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
@@ -1206,7 +1221,7 @@
         usedLearnerId = learnerId;
         $$("input, select, textarea", container).forEach(function (control) { control.disabled = true; });
         submitBtn.disabled = true;
-        submitBtn.textContent = "Recorded";
+        submitBtn.textContent = tr("Recorded", "تم التسجيل");
         if (opts && opts.write) {
           writeStoredAttempt(learnerId, meta.id, { answers: answers, working: workings, verdict: verdict });
           var parts = verdict.parts || [];
@@ -1220,7 +1235,7 @@
         if (settled || busy || !started()) return;
         busy = true;
         submitBtn.disabled = true;
-        submitBtn.textContent = "Checking…";
+        submitBtn.textContent = tr("Checking…", "جارٍ التحقق…");
         var answers = readAnswers();
         var workings = readWorkings();
         var sid = submissionId || (submissionId = newSubmissionId());
@@ -1239,15 +1254,15 @@
         } catch (e) {
           busy = false;
           var msg = e && e.message === "no_profile"
-            ? "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected."
-            : "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.";
+            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.")
+            : tr("These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الأجزاء الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.");
           host.appendChild(errorLine(msg));
           refresh();
         }
       }
       container.addEventListener("input", refresh);
       container.addEventListener("change", refresh);
-      submitBtn.textContent = "Check all parts";
+      submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء");
       submitBtn.addEventListener("click", submit);
       refresh();
       var saved = readStoredAttempt(learnerAtLoad, meta.id);
@@ -1553,7 +1568,7 @@
     // An explicit ?lang= wins over the stored preference; otherwise the stored
     // preference wins. A draft document must also declare its own lang even when
     // the learner has never opened the language menu.
-    var initial = urlLang === "sw" || urlLang === "fr" || urlLang === "pt" || urlLang === "es" || urlLang === "en" ? urlLang : (stored || "en");
+    var initial = urlLang === "sw" || urlLang === "fr" || urlLang === "pt" || urlLang === "es" || urlLang === "ar" || urlLang === "en" ? urlLang : (stored || "en");
     if (initial !== "en") setLanguage(initial);
     else applyLanguage("en", "ltr", null);
   }

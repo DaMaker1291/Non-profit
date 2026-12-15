@@ -46,6 +46,7 @@ export default function AttemptFirst({
   ifNotLabel = "If it doesn't",
   yourAnswerLabel = "Your answer",
   compareLabel = "Compare your working with this. Nothing here is marked or recorded.",
+  dir,
 }: {
   /** Stable per item, so a label points at the right input. */
   id: string;
@@ -71,6 +72,8 @@ export default function AttemptFirst({
   yourAnswerLabel?: string;
   /** The closing honesty line, in the lesson's language. */
   compareLabel?: string;
+  /** Text direction for the answer input; omitted for English so its DOM is unchanged. */
+  dir?: "auto" | "rtl" | "ltr";
 }) {
   const [draft, setDraft] = useState("");
   const [checked, setChecked] = useState(false);
@@ -100,6 +103,7 @@ export default function AttemptFirst({
         <input
           id={inputId}
           className="input"
+          dir={dir}
           value={draft}
           disabled={checked}
           onChange={(event) => setDraft(event.target.value)}
