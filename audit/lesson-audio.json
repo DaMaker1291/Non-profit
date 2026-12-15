@@ -1631,40 +1631,40 @@
       "words": 12
     },
     "chemistry/equations-stoich/idea-1": {
-      "hash": "90c5f0d3b441e6ef",
-      "bytes": 27709,
-      "seconds": 6.7,
+      "hash": "f9f7749da2c5194c",
+      "bytes": 36121,
+      "seconds": 7.8,
       "audio": "/audio/chemistry/equations-stoich/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 18
+      "words": 19
     },
     "chemistry/equations-stoich/idea-2": {
-      "hash": "91b6a55c14d95436",
-      "bytes": 23578,
-      "seconds": 5.3,
+      "hash": "6a973877bcd7369e",
+      "bytes": 23857,
+      "seconds": 5.7,
       "audio": "/audio/chemistry/equations-stoich/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 15
+      "words": 16
     },
     "chemistry/equations-stoich/idea-3": {
-      "hash": "f363fbb7de8c7a44",
-      "bytes": 25173,
-      "seconds": 5.8,
+      "hash": "ee1fa0898c523092",
+      "bytes": 29063,
+      "seconds": 6.9,
       "audio": "/audio/chemistry/equations-stoich/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 15
+      "words": 21
     },
     "chemistry/equations-stoich/idea-4": {
-      "hash": "9b01db3d5095633b",
-      "bytes": 25459,
-      "seconds": 6.1,
+      "hash": "53f6a855d987cef5",
+      "bytes": 24812,
+      "seconds": 6,
       "audio": "/audio/chemistry/equations-stoich/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 15
+      "words": 14
     },
     "chemistry/equations-stoich/see-1": {
       "hash": "67c078a307aa6d8f",
@@ -5159,49 +5159,49 @@
       "words": 15
     },
     "physics/magnetism/start": {
-      "hash": "7a9643b19c26de40",
-      "bytes": 37434,
-      "seconds": 8.8,
+      "hash": "29410929d92de871",
+      "bytes": 29725,
+      "seconds": 7.2,
       "audio": "/audio/physics/magnetism/start.m4a",
       "subject": "physics",
       "conceptId": "magnetism",
-      "words": 28
+      "words": 21
     },
     "physics/magnetism/why": {
-      "hash": "60d34c0843e89ea8",
-      "bytes": 49584,
-      "seconds": 11.8,
+      "hash": "0d65f888e49efdc6",
+      "bytes": 26631,
+      "seconds": 6.5,
       "audio": "/audio/physics/magnetism/why.m4a",
       "subject": "physics",
       "conceptId": "magnetism",
-      "words": 32
+      "words": 16
     },
     "physics/magnetism/idea-1": {
-      "hash": "d28861d1b615fb4d",
-      "bytes": 26367,
-      "seconds": 6.3,
+      "hash": "5f9c90b91d873e68",
+      "bytes": 27000,
+      "seconds": 6.5,
       "audio": "/audio/physics/magnetism/idea-1.m4a",
       "subject": "physics",
       "conceptId": "magnetism",
       "words": 17
     },
     "physics/magnetism/idea-2": {
-      "hash": "44a58cd065c94744",
-      "bytes": 34774,
-      "seconds": 8.5,
+      "hash": "6eef9dfe1cc2bd42",
+      "bytes": 19640,
+      "seconds": 4.8,
       "audio": "/audio/physics/magnetism/idea-2.m4a",
       "subject": "physics",
       "conceptId": "magnetism",
-      "words": 22
+      "words": 11
     },
     "physics/magnetism/idea-3": {
-      "hash": "6430f4a18bf16f87",
-      "bytes": 44391,
-      "seconds": 10.6,
+      "hash": "e0ba3b9916b95a93",
+      "bytes": 22572,
+      "seconds": 5.6,
       "audio": "/audio/physics/magnetism/idea-3.m4a",
       "subject": "physics",
       "conceptId": "magnetism",
-      "words": 30
+      "words": 18
     },
     "physics/magnetism/see-1": {
       "hash": "b754fa5b1f8f1d80",
@@ -5339,8 +5339,8 @@
       "words": 11
     },
     "physics/magnetism/recap-4": {
-      "hash": "628d4f646ed2415b",
-      "bytes": 24677,
+      "hash": "6dfbbc9094ce1ee6",
+      "bytes": 25527,
       "seconds": 6.1,
       "audio": "/audio/physics/magnetism/recap-4.m4a",
       "subject": "physics",
@@ -11459,31 +11459,31 @@
       "words": 22
     },
     "computing/algorithms-sort/why": {
-      "hash": "9c1065cc61c8ed93",
-      "bytes": 37923,
-      "seconds": 9.1,
+      "hash": "4002cf2268fd7e6c",
+      "bytes": 31261,
+      "seconds": 7.6,
       "audio": "/audio/computing/algorithms-sort/why.m4a",
       "subject": "computing",
       "conceptId": "algorithms-sort",
-      "words": 27
+      "words": 21
     },
     "computing/algorithms-sort/idea-1": {
-      "hash": "98c7c6dd1527ad7c",
-      "bytes": 26664,
-      "seconds": 6.3,
+      "hash": "f76dad0d29f45ef0",
+      "bytes": 30318,
+      "seconds": 7.3,
       "audio": "/audio/computing/algorithms-sort/idea-1.m4a",
       "subject": "computing",
       "conceptId": "algorithms-sort",
       "words": 19
     },
     "computing/algorithms-sort/idea-2": {
-      "hash": "f04933cc8dda3a32",
-      "bytes": 34943,
-      "seconds": 8.4,
+      "hash": "e3634e209985dc83",
+      "bytes": 30151,
+      "seconds": 7.4,
       "audio": "/audio/computing/algorithms-sort/idea-2.m4a",
       "subject": "computing",
       "conceptId": "algorithms-sort",
-      "words": 23
+      "words": 21
     },
     "computing/algorithms-sort/idea-3": {
       "hash": "1bcd7fe722b4fb53",
@@ -13160,13 +13160,13 @@
       "words": 22
     },
     "computing/statistics-data/idea-1": {
-      "hash": "0378206d41b1916a",
-      "bytes": 31354,
-      "seconds": 7.4,
+      "hash": "2faee049e23d24ef",
+      "bytes": 24953,
+      "seconds": 5.5,
       "audio": "/audio/computing/statistics-data/idea-1.m4a",
       "subject": "computing",
       "conceptId": "statistics-data",
-      "words": 22
+      "words": 15
     },
     "computing/statistics-data/idea-2": {
       "hash": "d884b5f91d3b58dc",
@@ -26800,12 +26800,12 @@
     }
   },
   "lessons": {
-    "maths/circle-area-arc": {
-      "subject": "maths",
-      "conceptId": "circle-area-arc",
+    "physics/magnetism": {
+      "subject": "physics",
+      "conceptId": "magnetism",
       "frames": 21,
-      "bytes": 760630,
-      "seconds": 179.1
+      "bytes": 657261,
+      "seconds": 158.9
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26850,6 +26850,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-14T23:22:11.327Z",
+  "renderedAt": "2026-12-15T00:04:11.348Z",
   "engine": "piper"
 }

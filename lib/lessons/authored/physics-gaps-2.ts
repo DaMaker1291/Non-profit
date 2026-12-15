@@ -680,30 +680,30 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
   },
   introduction: {
     hook:
-      "A compass needle turns to line up with the Earth's field. A wire carrying a current deflects the needle, showing that the current has made its own field. Put the wire between two magnets and the field pushes it sideways. That push is the motor effect, and it is the same interaction that lets a loudspeaker move and a relay switch.",
+      "A compass needle turns to line up with the Earth's field. Switch on a wire near it, and the needle jumps. The current has made its own field. Put that wire between two magnets, and the field pushes it sideways. That push is the motor effect. A loudspeaker and a relay switch use it.",
     why:
-      "Magnetism is often taught as a list of facts about poles. The unifying idea is that moving charge creates a magnetic field, and a magnetic field exerts a force on moving charge. Field lines are a map of the force a north pole would feel. The motor effect is the cross-over between electricity and motion, and F = BIL quantifies it when the wire is perpendicular to the field.",
+      "Magnetism is not just a list of facts about poles. Moving charge makes a magnetic field. A magnetic field pushes moving charge. Field lines map the force a north pole would feel at each point. The motor effect joins electricity to motion. F = BIL gives the size of that force. It holds when the wire is perpendicular to the field.",
   },
   explanation: [
     {
       heading: "Poles and field lines",
       paragraphs: [
-        "A magnet has a north pole and a south pole. Like poles repel and unlike poles attract. The force acts at a distance through a magnetic field, which can be represented by field lines. Lines leave a north pole and enter a south pole; the closer the lines, the stronger the field. A compass needle is a small magnet that aligns with the local field.",
-        "The Earth's magnetic field is not exactly aligned with the geographic axis, which is why magnetic north and true north differ. A field line is a model, not a physical object; it shows the direction a north pole would be pushed at that point. The model assumes a static field and a small test pole that does not disturb it.",
+        "A magnet has a north pole and a south pole. Like poles repel, and unlike poles attract. The force acts at a distance, through the magnetic field. We draw that field as lines. Outside the magnet, the lines leave the north pole and enter the south pole. Where the lines are close together, the field is strong. Where they spread out, the field is weak. A compass needle is a small magnet. Its north pole turns to point along the local field line. That is why a compass points north.",
+        "A field line is a model, not a thing you can touch. It shows the direction a small north pole would be pushed. The lines never cross, because the field has one direction at each point. If two lines crossed, a compass there would need two directions at once. The Earth has a magnetic field too. Its magnetic poles are not exactly at the geographic poles. So magnetic north and true north differ, by a small angle in Britain. Stroke a steel pin with a magnet, and it becomes an induced magnet. Its tiny domains line up.",
       ],
     },
     {
       heading: "Current creates a magnetic field",
       paragraphs: [
-        "A straight wire carrying a current produces a magnetic field in concentric circles around it. Reversing the current reverses the field direction. Coiling the wire concentrates the field inside the coil, making an electromagnet. An iron core strengthens it because the core becomes magnetised and adds its own field.",
-        "The strength of an electromagnet increases with the current, the number of turns and the permeability of the core. It can be switched off, which is why electromagnets are used in relays, cranes and door locks. The model assumes the coil is tightly wound and the core is not saturated; beyond a certain current, adding more turns or current gives diminishing returns.",
+        "A current is moving charge. Moving charge makes a magnetic field. Around a straight wire, the field forms circles. Reverse the current, and the field reverses too. Wind the wire into a solenoid. A solenoid is a coil, and inside it the fields add up. The field there is much stronger than around one wire. Put a soft iron core inside the coil. The core becomes an induced magnet and adds its own field. The result is an electromagnet. Stop the current and the field goes.",
+        "Three things make an electromagnet stronger. More current gives a stronger field. More turns of wire do the same. A core that magnetises easily, such as soft iron, helps most. There is a limit. Past a point, extra turns or extra current add little. The core cannot hold more. Electromagnets are useful because they switch off. A crane lifts scrap steel, then drops it. A relay lets a small current switch a large one. A door lock holds while current flows.",
       ],
     },
     {
       heading: "The motor effect and F = BIL",
       paragraphs: [
-        "A current-carrying wire in a magnetic field experiences a force when the wire is not parallel to the field. The force is perpendicular to both the current and the field. Its magnitude is F = BIL when the wire is perpendicular to the field, where B is the flux density in tesla, I is the current in amperes and L is the length in metres.",
-        "For B = 0.5 T, I = 2 A and L = 0.3 m, F = 0.5 × 2 × 0.3 = 0.3 N. If the wire is at an angle, only the perpendicular component of the field contributes, so the full formula overstates the force. A motor uses a coil: the current flows in opposite directions on the two sides, so the forces are opposite and produce a turning effect. A commutator reverses the current every half turn to keep the coil rotating.",
+        "A wire carrying a current can feel a force in a magnetic field. This is the motor effect. The wire must not be parallel to the field. The force is perpendicular to the current and to the field. Its size comes from F = BIL. B is the flux density, in tesla. I is the current, in amperes. L is the length, in metres. Take B = 0.5 T, I = 2 A and L = 0.3 m. Then F = 0.5 × 2 × 0.3 = 0.3 N. At an angle, only part of the field counts, so the force is smaller. The formula assumes a uniform field. It also assumes the wire cuts the field at right angles.",
+        "A motor uses a coil of wire in a magnetic field. The current goes one way on one side. On the other side it goes the other way. So the two forces point in opposite directions. Two opposite forces on the coil make it turn. A commutator reverses the current every half turn. Then the coil keeps turning the same way. Fleming's left-hand rule gives the force direction. Point the first finger along the field, from north to south. Point the second finger along the current. The thumb then shows the force.",
       ],
     },
   ],
@@ -963,6 +963,6 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
     "Magnetic field lines leave north and enter south, and crowd where the field is strong.",
     "A current creates a magnetic field; a coil and core make an electromagnet.",
     "A current-carrying wire perpendicular to a field experiences F = BIL.",
-    "A motor uses opposite forces on the sides of a coil, with a commutator to maintain rotation.",
+    "A motor turns a coil with opposite forces on its two sides. A commutator keeps it turning.",
   ],
 });

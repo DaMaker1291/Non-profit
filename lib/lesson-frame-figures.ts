@@ -221,6 +221,52 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "A circle with a quarter of it marked. A 90 degree slice is one quarter of 360, so its arc is one quarter of the circumference and its area is one quarter of the circle's area.",
   },
+
+  "equations-stoich": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "H₂", value: "2 mol", weight: 0.66 },
+        { label: "O₂", value: "1 mol", weight: 0.33 },
+        { label: "H₂O", value: "2 mol", weight: 0.66 },
+      ],
+    },
+    description:
+      "The ratio in 2H₂ + O₂ gives 2H₂O. Two moles of hydrogen need one mole of oxygen, and they make two moles of water. The coefficients are the ratio of amounts.",
+  },
+  "algorithms-sort": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "8 items", value: "28 compares", weight: 0.23 },
+        { label: "16 items", value: "120 compares", weight: 1 },
+      ],
+    },
+    description:
+      "Comparisons a bubble sort makes as the list grows. Eight items take 28 comparisons. Sixteen items take 120. Doubling the list roughly quadruples the work.",
+  },
+  "statistics-data": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "median", value: "12", weight: 0.57 },
+        { label: "mean", value: "21", weight: 1 },
+      ],
+    },
+    description:
+      "One set of readings with a single high outlier. The median stays at 12, in the middle of the group. The mean rises to 21, pulled up by the outlier.",
+  },
+  magnetism: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "2 A", value: "F", weight: 0.5 },
+        { label: "4 A", value: "2F", weight: 1 },
+      ],
+    },
+    description:
+      "The force on a wire in a magnetic field doubles when the current doubles. Twice the current gives twice the force, because the force is proportional to the current.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {

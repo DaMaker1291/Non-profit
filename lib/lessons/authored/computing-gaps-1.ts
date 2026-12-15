@@ -406,30 +406,30 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
   },
   introduction: {
     hook:
-      "A teacher has 30 exam papers to put in order. Bubble sort compares neighbours and swaps them until the pile is ordered. Merge sort splits the pile into single papers, then merges the sorted piles. Both finish, and on 30 papers the difference is small. On three million records one returns and the other does not.",
+      "A teacher has 30 exam papers to put in order. Bubble sort compares neighbours and swaps them until the pile is ordered. Merge sort splits the pile into single papers, then joins the sorted piles. On 30 papers both finish quickly. On three million records one of them returns and the other does not.",
     why:
-      "Sorting is the clearest place to learn that an algorithm has a cost curve. A program can work on a test list and fail on real data. Bubble sort shows its invariant. Merge sort shows divide and conquer, which returns in searching and databases. Compare operation counts, not seconds on one machine.",
+      "Sorting shows that an algorithm has a cost curve. A program can pass a small test and fail on real data. Bubble sort shows an invariant: a sorted tail that only grows. Merge sort shows divide and conquer, which returns in searching and databases. Compare operation counts, not seconds on one machine.",
   },
   explanation: [
     {
       heading: "Bubble sort moves the largest remaining item to the end",
       paragraphs: [
-        "One pass compares each neighbouring pair from left to right. It swaps them when the left item is larger. The largest item then sits at the end, because each swap pushes it right. The next pass can stop one place earlier, because the end is fixed. The invariant is a sorted tail holding the largest items. That tail only ever grows. It never moves back into the unsorted region, so the loop has a clear stopping point.",
-        "The simple version always makes n − 1 passes. A better version stops when a pass makes no swaps. No swaps means every neighbour is already in order. That does not change the worst case, which is a reversed list. It does change the best case to a single pass. Equal items are never swapped, so this sort is stable. A clean pass also proves the list is sorted.",
+        "One pass compares each neighbouring pair, from left to right. When the left item is larger, the pair swaps. The largest item then sits at the end, because every swap pushes it right. The next pass can stop one place earlier, because the end is now fixed. The sorted tail holds the largest items. That tail only ever grows. It never moves back into the unsorted region. The loop therefore has a clear stopping point. Trace the list [4, 2, 3, 1] once. The 4 swaps right at every pair it meets. At the end of the pass the list reads [2, 3, 1, 4]. The 4 is finished, and the next pass works on three items.",
+        "The simple version always makes n − 1 passes. A better version stops after a pass that makes no swaps. No swaps means every neighbour is already in order. That does not change the worst case, which is a reversed list. It does change the best case to a single pass. Equal items are never swapped, so this sort is stable. A clean pass also proves that the whole list is sorted. A reversed list of n items needs every pass and every pair. That is n − 1 passes. The pairs in each pass fall from n − 1 down to one. Add those counts and the total is n(n − 1) ÷ 2 comparisons.",
       ],
     },
     {
       heading: "Merge sort splits until the pieces are trivial, then merges",
       paragraphs: [
-        "Merge sort splits the list in half, sorts each half, then merges them. One item is already sorted, so the splitting stops there. The merge builds the order. The smallest remaining item is always one of the two fronts. Comparing the two fronts is enough to choose it.",
-        "The splitting has log₂ n levels, because each level halves the problem. Each level merges all n items once. The total is about n log n comparisons. The merge needs a second array for the result. That extra memory is the trade-off, and memory can decide a choice when time is equal.",
+        "Merge sort splits the list in half and sorts each half. One item is already sorted, so the splitting stops there. The merge does the ordering work. The smallest remaining item is always one of the two fronts. So comparing the two fronts is enough to choose it. Merging [1, 3, 5] with [2, 4, 6] starts by comparing the two fronts. The first choice is 1 against 2. Next comes 3 against 2. Then 3 against 4, and then 5 against 4. Finally 5 against 6, and the merge is done. Each comparison adds one item to the result. When one list runs out, the rest of the other list is already in order. Those items are copied across without another comparison.",
+        "The splitting has log₂ n levels, because each level halves the problem. Each level merges all n items once. The total is about n log n comparisons. The merge needs a second array for its result. That extra memory is the trade-off. Memory can decide a choice when time is equal. A list of four items shows the shape. The two halves are sorted with about two comparisons, and the merge takes about three. The count is near five, against six for bubble sort on its worst case. The difference is small at this size, and it grows with the input.",
       ],
     },
     {
       heading: "Big-O describes growth, not a stopwatch",
       paragraphs: [
-        "Doubling a bubble-sorted input roughly quadruples the comparisons. The nested passes scale as n × n. Doubling a merge-sorted input does not quadruple the work. n log n grows by about 2(1 + 1/log₂ n), which approaches 2 for large n. Big-O keeps the fastest-growing term and drops the constants.",
-        "A small input can favour the simpler algorithm. Bubble sort has low overhead, so it may beat merge sort on ten items. That is not a contradiction. Complexity describes the shape of growth. Constants and memory decide the crossover. Ask for both numbers when a claim says efficient. The engineering question has two parts. What is the largest input, and which cost binds: time, memory or stability?",
+        "Doubling a bubble-sorted input roughly quadruples the comparisons. The nested passes scale as n × n. Doubling a merge-sorted input does not quadruple the work. The n log n count grows by about twice, plus a little. Big-O keeps the fastest-growing term and drops the constants. So bubble sort is O(n²) and merge sort is O(n log n). The class is a shape, not a count. Two programs in the same class can differ by a large constant. That constant comes from memory access, the language and the implementation. It is measured on the target machine, with the real input.",
+        "A small input can favour the simpler algorithm. Bubble sort has low overhead and needs no extra memory. It may beat merge sort on ten items in a tight loop. That is not a contradiction, because complexity describes growth. Constants and memory decide where the crossover sits. So ask two questions when a claim calls a program efficient. What is the largest input this system must survive? And which cost binds: time, memory or stability? A million records rule out the quadratic sort. A short list in a chip with no spare memory can still use it.",
       ],
     },
   ],

@@ -69,29 +69,27 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
     {
       heading: "An equation records conservation. It is not a description.",
       paragraphs: [
-        "A balanced symbol equation shows the same atoms before and after a reaction. The numbers are the same. Only the arrangement changes. Methane burning is written CH₄ plus two O₂ giving CO₂ plus two H₂O. One carbon, four hydrogen and four oxygen appear on each side.",
-        "So you can check an equation without knowing how the reaction happens. Count each element on both sides. A different count describes a process that creates or destroys matter. No such process exists.",
+        "A balanced symbol equation shows the same atoms before the reaction and after it. The count does not change. Only the arrangement of the atoms changes. Methane burning is written CH₄ + 2O₂ → CO₂ + 2H₂O. Count the carbon: one atom on each side. Count the hydrogen: four atoms on each side. Count the oxygen: four atoms on each side. So the equation records a rule about matter. Matter is never created in a reaction. It is never destroyed either. So you can check an equation without knowing how the reaction happens. Count each element on both sides, one element at a time. If one count differs, the equation has invented or lost matter. No real reaction does that. This check is also how an examiner marks a balancing answer. Propane, C₃H₈, needs five O₂ to give three CO₂ and four H₂O. Carbon is three and three. Hydrogen is eight and eight. Oxygen is ten and ten.",
+        "The numbers in an equation are also a plan for a real process. A gas hob burns methane in plenty of air and gives a blue flame. A faulty boiler burns the same methane in too little air. That yellow flame makes carbon monoxide, which can kill people in their sleep. The fuel did not change. The amount of oxygen that reached the flame changed. A balanced equation is the record. It tells you which product a given supply of air can make.",
       ],
     },
     {
       heading: "A number in front changes the amount. A number inside changes the substance.",
       paragraphs: [
-        "The number in front of a formula is a coefficient. It multiplies the whole species. Two O₂ means four oxygen atoms. The small number inside a formula is a subscript. It is part of the substance's identity. H₂O is water. H₂O₂ is hydrogen peroxide, a bleach. Changing a subscript does not balance the reaction. It answers a question about a different chemical.",
-        "So the only allowed move is to place or change coefficients. Keep going until every element's count matches. This is algebra with atoms. You are looking for whole-number multipliers. The smallest whole-number set is the usual answer.",
+        "The number in front of a formula is called a coefficient. It multiplies the whole species. Two O₂ means four oxygen atoms, not two. The small number inside a formula is a subscript. That number belongs to the substance itself. H₂O is water. H₂O₂ is hydrogen peroxide, which is a bleach. Both are real chemicals, so a subscript is never yours to change. Change H₂O into H₂O₂ and you have balanced a different reaction. The atom count matches and the chemistry is false. That leaves one allowed move, and only one. Put a coefficient in front of a whole formula, or change one. Keep going until every element matches on both sides. Think of it as algebra with atoms. You are looking for whole-number multipliers. The smallest set of whole numbers is the answer an examiner expects. A coefficient that refuses to stay whole usually means the equation needs doubling. Change O₂ to O₃ and you have ozone instead of oxygen. The count can match. The substances are wrong.",
       ],
     },
     {
       heading: "A balanced equation is a ratio of amounts",
       paragraphs: [
-        "The coefficients do more than balance atoms. They give the ratio in which particles react. Two H₂ plus one O₂ giving two H₂O means two molecules meet one. They make two molecules of water. Count in moles instead, and the ratio is the same. A mole is a fixed, very large number of particles.",
-        "The ratio is about amounts, not masses. One mole of oxygen molecules has a mass of thirty-two grams. One mole of hydrogen molecules has a mass of two grams. So the mass ratio is nothing like the mole ratio. Mixing them up is the commonest error in this topic.",
+        "The coefficients give the ratio in which particles react. Two H₂ plus one O₂ gives two H₂O. Two molecules meet one molecule, and two molecules of water are made. Count in moles, and the ratio is identical. A mole is a fixed and very large number of particles. The ratio is a ratio of amounts. It is never a ratio of masses. One mole of oxygen molecules has a mass of 32 g. One mole of hydrogen molecules has a mass of 2 g. So the mole ratio and the mass ratio are different numbers entirely. Mixing them up is the commonest error in this topic.",
+        "The ratio also assumes that both reactants are present in the right amounts. The reactant that runs out first is the limiting reactant. It decides how much product can form. The other reactant is in excess, and some of it is left over. Read a question for that phrase before you calculate. A question may give the amounts of two reactants. Work out the moles of each one. Then compare each with the ratio in the equation.",
       ],
     },
     {
       heading: "Mass and moles are joined by one division",
       paragraphs: [
-        "A mole is Avogadro's number of particles. Avogadro's number is a very large fixed count. The mass of one mole in grams is the relative formula mass. So water has a relative formula mass of 18. One mole of water has a mass of 18 grams. The bridge from a mass to an amount is one division. Moles equal mass divided by relative formula mass.",
-        "From there the equation's ratio takes you to another amount. Multiply by that substance's relative formula mass, and you are back in grams. Every calculation in this topic is that same three-step journey. Only the numbers change. Write the three steps down before you substitute. Then the units stay honest. A wrong answer becomes visible. If you never divided by a relative formula mass, you still hold grams. The ratio needs moles.",
+        "A mole holds Avogadro's number of particles. That number is fixed and very large. The mass of one mole, in grams, is the relative formula mass. Water has a relative formula mass of 18. So one mole of water weighs 18 g. One division takes you from a mass to an amount. Moles equal mass divided by relative formula mass. The equation's ratio then takes you to the other substance. One multiplication takes you back to grams. Take 4.4 g of propane. Divide by 44 and you hold 0.1 mol. The equation gives four moles of water for each mole of propane. So you hold 0.4 mol of water. Multiply by 18 and the answer is 7.2 g. Doubling 4.4 g would be wrong, because the ratio counts particles. Write the three steps down before you substitute a number. Then the units stay honest. If you never divided, you still hold grams. The ratio needs moles."
       ],
     },
   ],

@@ -394,22 +394,22 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
     {
       heading: "Mean, median and range answer different questions",
       paragraphs: [
-        "The mean adds every value and divides by the count. It uses all the data, so one extreme value can pull it. The median puts the values in order and takes the middle. With an even count it averages the two middle values. That is why the median ignores a distant outlier. The range is the largest value minus the smallest. It describes the whole spread, and one extreme value can make it large.",
-        "A good summary names the question first. With one very high earner, the median describes a typical worker. The mean describes the payroll. For a quality check, the range matters. A value past the limit is a fault. Reporting all three and explaining the choice is stronger. One number called the average hides the argument.",
+        "The mean adds every value, then divides by the count. It uses all the data. One extreme value can pull it far. The median puts the values in order. Then it takes the middle one. With an even count, the median is the mean of the two middle values. So a distant outlier moves the mean and leaves the median alone. The mode is the value that appears most often. The range is the largest value minus the smallest. It describes the whole spread, and one extreme value makes it large.",
+        "Start with the question, then choose the summary. With one very high earner, the median describes a typical worker. The mean describes the whole payroll. For a quality check, the range matters most. A value past the limit is a fault, not a surprise. Report all three values and say why you chose one. A single number called \"the average\" hides that argument. A frequency table counts how often each value appears. Take the mean from the table by multiplying each value by its frequency. A mode answers a categorical question, such as the most common colour. It is useless when every value appears once.",
       ],
     },
     {
       heading: "The shape of the data changes the conclusion",
       paragraphs: [
-        "The interquartile range covers the middle half of the values. It ignores both tails, so one extreme value does not move it. The range is easier to work out and tells you less. A histogram groups values into bins and shows where they cluster. A box plot marks the median and the quartiles, so skew is visible. A line chart claims an order over time. On unordered categories it invents a trend. A cut vertical axis exaggerates a small gap.",
-        "An outlier is a value far from the rest, and far needs a reason. It may be a typing error, a different population or a real rare event. Removing it without a word edits the evidence. Name it, find its source, and report the summary with and without it. Do that whenever the choice changes the conclusion.",
+        "The interquartile range covers the middle half of the values. It ignores both tails, so one extreme value does not move it. The range is quicker to work out and tells you less. A histogram groups values into bins. It shows where the values cluster. A box plot marks the median and the quartiles. Skew is then visible at a glance. A line chart claims an order over time. On unordered categories it invents a trend that is not there. A vertical axis that starts above zero exaggerates a small gap.",
+        "An outlier is a value far from the rest. \"Far\" needs a reason, not a feeling. It may be a typing error. It may come from a different population. It may be a real, rare event. Removing it without a word edits the evidence. Name the value and find its source. Then report the summary with it and without it. Do that whenever the choice changes the conclusion. Say which version you would defend. Keep the record of that decision beside the figure. A reader can then see the evidence you used.",
       ],
     },
     {
       heading: "Sampling decides what the number can support",
       paragraphs: [
-        "A sample that is not representative cannot be repaired by size. A survey of the chess club may collect ten thousand replies. It still says nothing about the school's favourite sport. Random selection lets a sample speak for a wider group. So does a named population and a check for non-response.",
-        "Correlation is not causation. Two quantities can rise together because a third factor drives both. Ice-cream sales and drowning rise together in summer, and heat is the common cause. Before a causal claim, ask what comparison produced the data. Also ask whether the order is known and what else was measured.",
+        "A sample that is not representative cannot be repaired by size. A survey of the chess club may collect ten thousand replies. That still says nothing about the favourite sport of the school. Random selection lets a sample speak for a wider group. A named population helps too, and so does a check for non-response. Write down who was asked and who answered. A low response rate can bias a careful random sample. A school survey needs a list of year groups before names are drawn. Otherwise whole groups can be left out by accident.",
+        "Correlation is not causation. Two quantities can rise together because a third factor drives both. Ice-cream sales and drowning both rise in summer, and heat is the common cause. Before you claim a cause, ask what comparison produced the data. Ask whether the order of events is known. Ask what else was measured at the same time. A pattern in the data is a question to test, not an answer. A chart that shows both is a start, not a proof. Test the cause with a comparison that holds the third factor fixed.",
       ],
     },
   ],
