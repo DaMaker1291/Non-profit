@@ -3629,49 +3629,49 @@
       "words": 28
     },
     "physics/newton-laws/start": {
-      "hash": "cf90561a293ceaa6",
-      "bytes": 39063,
-      "seconds": 9,
+      "hash": "d0c15d5f946ce47d",
+      "bytes": 24694,
+      "seconds": 5.7,
       "audio": "/audio/physics/newton-laws/start.m4a",
       "subject": "physics",
       "conceptId": "newton-laws",
-      "words": 24
+      "words": 17
     },
     "physics/newton-laws/why": {
-      "hash": "16e9cd8a4a21de64",
-      "bytes": 42506,
-      "seconds": 10,
+      "hash": "d9d838235095f633",
+      "bytes": 23826,
+      "seconds": 5.8,
       "audio": "/audio/physics/newton-laws/why.m4a",
       "subject": "physics",
       "conceptId": "newton-laws",
-      "words": 27
+      "words": 15
     },
     "physics/newton-laws/idea-1": {
-      "hash": "ad4168143947856d",
-      "bytes": 24330,
-      "seconds": 6,
+      "hash": "7cf87d5c7f9036a0",
+      "bytes": 42456,
+      "seconds": 10,
       "audio": "/audio/physics/newton-laws/idea-1.m4a",
       "subject": "physics",
       "conceptId": "newton-laws",
-      "words": 18
+      "words": 25
     },
     "physics/newton-laws/idea-2": {
-      "hash": "ff0b2dadbe73ef01",
-      "bytes": 37939,
-      "seconds": 8.7,
+      "hash": "fd3e4f21df522c1a",
+      "bytes": 37287,
+      "seconds": 9.1,
       "audio": "/audio/physics/newton-laws/idea-2.m4a",
       "subject": "physics",
       "conceptId": "newton-laws",
-      "words": 21
+      "words": 22
     },
     "physics/newton-laws/idea-3": {
-      "hash": "885d9dfbfd3299e4",
-      "bytes": 23931,
-      "seconds": 5.9,
+      "hash": "332790772457f153",
+      "bytes": 33035,
+      "seconds": 8,
       "audio": "/audio/physics/newton-laws/idea-3.m4a",
       "subject": "physics",
       "conceptId": "newton-laws",
-      "words": 16
+      "words": 27
     },
     "physics/newton-laws/see-1": {
       "hash": "8f38642cfa572e1d",
@@ -3827,31 +3827,31 @@
       "words": 20
     },
     "physics/momentum/start": {
-      "hash": "c134afa4d726cad7",
-      "bytes": 24741,
-      "seconds": 6.1,
+      "hash": "f1e064a7c565500b",
+      "bytes": 25212,
+      "seconds": 6.2,
       "audio": "/audio/physics/momentum/start.m4a",
       "subject": "physics",
       "conceptId": "momentum",
-      "words": 24
+      "words": 21
     },
     "physics/momentum/idea-1": {
-      "hash": "7c7e31c396fcfb8e",
-      "bytes": 32105,
-      "seconds": 7.2,
+      "hash": "208600a6eb1e72e7",
+      "bytes": 36152,
+      "seconds": 7.8,
       "audio": "/audio/physics/momentum/idea-1.m4a",
       "subject": "physics",
       "conceptId": "momentum",
-      "words": 16
+      "words": 17
     },
     "physics/momentum/idea-2": {
-      "hash": "6e82ebc2fbb13e25",
-      "bytes": 37903,
-      "seconds": 8.5,
+      "hash": "b9ea08595a95c121",
+      "bytes": 39384,
+      "seconds": 9.2,
       "audio": "/audio/physics/momentum/idea-2.m4a",
       "subject": "physics",
       "conceptId": "momentum",
-      "words": 22
+      "words": 24
     },
     "physics/momentum/idea-3": {
       "hash": "f7d230b56608fc9a",
@@ -4034,22 +4034,22 @@
       "words": 17
     },
     "physics/energy-conservation/idea-2": {
-      "hash": "0b6f9d70a8edc85b",
-      "bytes": 33074,
-      "seconds": 8,
+      "hash": "acdbcb2da524f435",
+      "bytes": 26218,
+      "seconds": 6.1,
       "audio": "/audio/physics/energy-conservation/idea-2.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
-      "words": 20
+      "words": 14
     },
     "physics/energy-conservation/idea-3": {
-      "hash": "23db5d90df5f65c9",
-      "bytes": 21889,
-      "seconds": 5,
+      "hash": "6584ce6109dbc417",
+      "bytes": 26837,
+      "seconds": 6,
       "audio": "/audio/physics/energy-conservation/idea-3.m4a",
       "subject": "physics",
       "conceptId": "energy-conservation",
-      "words": 13
+      "words": 18
     },
     "physics/energy-conservation/idea-4": {
       "hash": "10c203f31662f2d4",
@@ -26800,12 +26800,12 @@
     }
   },
   "lessons": {
-    "physics/light-optics": {
+    "physics/momentum": {
       "subject": "physics",
-      "conceptId": "light-optics",
+      "conceptId": "momentum",
       "frames": 21,
-      "bytes": 855133,
-      "seconds": 203.6
+      "bytes": 744311,
+      "seconds": 178.8
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26850,6 +26850,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-15T01:08:29.561Z",
+  "renderedAt": "2026-12-15T01:47:20.426Z",
   "engine": "piper"
 }

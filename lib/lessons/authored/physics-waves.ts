@@ -75,29 +75,29 @@ export const PHYSICS_WAVES: AuthoredLesson = {
     {
       heading: "The oscillation and the travel are two different motions",
       paragraphs: [
-        "The particles oscillate around a resting position. The disturbance moves through the material. The particles do not travel with the wave. They pass the disturbance to their neighbours. A rope's particles move up and down, and the wave moves along the rope. Sound's particles move back and forth, and the compression moves through the air.",
-        "A wave carries energy through a material without carrying the material away. The energy arrives at the far end. The same particles are still there. A leaf on a pond bobs up and down as a wave passes. It is not carried to the far bank. That is the everyday version of this split.",
+        "The particles oscillate around a resting position. The disturbance moves through the material. The particles do not travel with the wave. They pass the disturbance to their neighbours. A rope's particles move up and down, and the wave moves along the rope. Sound's particles move back and forth, and the compression moves through the air. Watch a single mark on the rope. It rises and falls in one place. The wave leaves it behind.",
+        "A wave carries energy through a material without carrying the material away. The energy arrives at the far end. The same particles are still there. A leaf on a pond bobs up and down as a wave passes. It is not carried to the far bank. That is the everyday version of this split. The crowd wave shows the same thing. Each person stands and sits in one spot. The ripple of standing people runs round the stands. Energy travels round the ground. People do not.",
       ],
     },
     {
       heading: "Transverse and longitudinal describe the direction of oscillation",
       paragraphs: [
-        "A transverse wave oscillates across the direction of travel. Light is transverse. So is a rope wave. The rope moves up and down while the wave moves along it. A longitudinal wave oscillates along the direction of travel. Sound is longitudinal. Its air particles move back and forth along the line the wave takes. That motion makes compressions and rarefactions.",
-        "The two labels describe the geometry, not the material. Water surface waves are mostly transverse. Sound in air is longitudinal. An earthquake makes both kinds at once. A learner may label a wave by what it travels through. That learner will misclassify the wave after it changes medium.",
+        "A transverse wave oscillates across the direction of travel. Light is transverse. So is a rope wave. The rope moves up and down while the wave moves along it. A longitudinal wave oscillates along the direction of travel. Sound is longitudinal. Its air particles move back and forth along the line the wave takes. That motion makes compressions and rarefactions. A compression is a patch of squeezed air. A rarefaction is a patch of spread-out air. The two patches travel forward together.",
+        "The two labels describe the geometry, not the material. Water surface waves are mostly transverse. Sound in air is longitudinal. An earthquake makes both kinds at once. A learner may label a wave by what it travels through. That learner will misclassify the wave after it changes medium. The label belongs to the motion. Ask which way the oscillation points. Then compare that with the way the wave travels.",
       ],
     },
     {
       heading: "Amplitude, wavelength and frequency measure different features",
       paragraphs: [
-        "Amplitude is the largest displacement from the resting position. It is a distance in metres, and it carries the energy. A larger amplitude means more energy, so a louder sound has a larger amplitude. Wavelength is the distance between two neighbouring crests, also in metres. Frequency counts the complete oscillations each second, and it is measured in hertz.",
-        "Frequency and period are reciprocals. A wave at 4 Hz has a period of a quarter of a second. The source sets the frequency. A speaker driven at 170 Hz makes 170 compressions each second in the air. The medium sets the speed. Those two facts then fix the wavelength.",
+        "Amplitude is the largest displacement from the resting position. It is a distance in metres, and it carries the energy. A larger amplitude means more energy, so a louder sound has a larger amplitude. Wavelength is the distance between two neighbouring crests, also in metres. Frequency counts the complete oscillations each second, and it is measured in hertz. One hertz is one oscillation each second.",
+        "Frequency and period are reciprocals. A wave at 4 Hz has a period of a quarter of a second. The source sets the frequency. A speaker driven at 170 Hz makes 170 compressions each second in the air. The medium sets the speed. Those two facts then fix the wavelength. The same speaker on the same air gives the same frequency. Move it to a different gas and the speed changes. Then the wavelength changes too.",
       ],
     },
     {
       heading: "The wave equation is a consistency check, not a fourth definition",
       paragraphs: [
-        "Wave speed is frequency times wavelength. The units show why. Hertz counts oscillations per second. Wavelength counts metres per oscillation. Their product is metres per second. The equation does not say a higher frequency always gives a higher speed. In one medium the speed is fixed, so a higher frequency means a shorter wavelength.",
-        "The model assumes a uniform medium and a steady speed. The speed can change near a boundary. It can also change where the material changes, and then the wave bends. Those are extensions of the same relationship. A good answer names the assumption it uses.",
+        "Wave speed is frequency times wavelength. The units show why. Hertz counts oscillations per second. Wavelength counts metres per oscillation. Their product is metres per second. The equation does not say a higher frequency always gives a higher speed. In one medium the speed is fixed, so a higher frequency means a shorter wavelength. Doubling the frequency halves the wavelength.",
+        "The formula assumes a uniform medium and a steady speed. That assumption matters at a boundary. The speed can change where the material changes. Then the wave bends, which we call refraction. The frequency stays the same across the boundary, because the source drives it. Only the speed and wavelength change. A wave in a new medium keeps its frequency. Those are extensions of the same relationship. A good answer names the assumption it uses.",
       ],
     },
   ],

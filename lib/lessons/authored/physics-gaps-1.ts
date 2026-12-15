@@ -51,30 +51,33 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A shopping trolley accelerates when pushed, but a loaded trolley accelerates less for the same push. A swimmer pushes water backwards and moves forwards. A book resting on a table pushes down on the table while the table pushes up on the book. These three observations are the three laws: force changes motion, mass resists the change, and forces come in pairs acting on different objects.",
+      "Push a shopping trolley and it speeds up. Push a loaded one and it speeds up less. A swimmer pushes water backwards and moves forwards. A book on a table pushes down while the table pushes up. These are Newton's three laws at work. Force changes motion. Mass resists the change. Forces come in pairs on different bodies.",
     why:
-      "Newton's laws are often reduced to three sentences, but the sentences are easy to misapply. The second law is about the resultant force, not any single force. Weight is a force, while mass is a property of the object. Third-law pairs act on different bodies, so they never cancel on the same body. This lesson keeps those distinctions explicit and checks each calculation against the physical situation.",
+      "Newton's laws are often cut to three sentences. The sentences are easy to use wrongly. The second law needs the resultant force, not one force alone. Weight is a force, while mass is a property of the object. Third-law pairs act on different bodies, so they never cancel on one body. This lesson keeps those distinctions clear. Each calculation is checked against the physical situation.",
   },
   explanation: [
     {
       heading: "The first law: no resultant force means no change in velocity",
       paragraphs: [
-        "An object remains at rest or moves at a constant velocity unless a resultant force acts on it. Constant velocity includes moving in a straight line at a steady speed, so a car cruising on a straight motorway has no resultant force even though the engine is working. The engine's forward force balances friction and air resistance; the forces are present, but their sum is zero.",
-        "The first law is not a statement that motion requires a force. It is a statement that a change in motion requires a resultant force. A spacecraft far from any star can drift at constant velocity with no engine on. The law also explains why passengers lurch forward when a bus brakes: their bodies continue at the original velocity while the bus slows.",
+        "An object stays at rest, or keeps a constant velocity, unless a resultant force acts. Constant velocity means a steady speed in a straight line. So a car cruising on a straight motorway has no resultant force. The engine still pushes forward, but friction and air resistance balance it. The forces exist, yet they add up to zero.",
+        "The first law does not say that motion needs a force. It says that a change in motion needs a resultant force. A spacecraft far from any star drifts at constant velocity with its engine off. The law also explains what happens when a bus brakes. Passengers lurch forward because their bodies keep the old velocity. The bus slows down, but the passengers do not.",
+        "Motion and force are easy to mix up in words. A moving object can have zero resultant force. A still object can have a resultant force for a moment. Think of a ball at the top of its throw. It is still, yet gravity gives it a resultant force downwards. That force changes its velocity at every instant. The first law is about change, not about motion itself.",
       ],
     },
     {
       heading: "The second law: F = ma connects force, mass and acceleration",
       paragraphs: [
-        "The resultant force on an object equals its mass times its acceleration. The force and acceleration point in the same direction. A larger mass needs a larger force for the same acceleration, which is why a loaded trolley is harder to get moving. If the resultant force is zero, the acceleration is zero, and the first law follows as a special case.",
-        "The equation uses the resultant force, not the applied force alone. If a 1,200 kg car has a driving force of 4,000 N and 400 N of resistance, the resultant is 3,600 N, so the acceleration is 3 m/s². Using 4,000 N would overstate the acceleration. The model assumes the mass is constant and the resultant force is steady; a real car's mass changes as fuel burns and its resistance changes with speed.",
+        "The resultant force on an object equals its mass times its acceleration. The acceleration points the same way as the resultant force. A bigger mass needs a bigger force for the same acceleration. That is why a loaded trolley is harder to get moving. If the resultant force is zero, the acceleration is zero. The first law then follows as a special case.",
+        "The equation needs the resultant force, not one applied force on its own. Take a 1,200 kg car. It has a 4,000 N driving force and 400 N of resistance. The resultant is 3,600 N, which gives 3 m/s². Using 4,000 N would overstate the acceleration. The model assumes the mass stays constant and the resultant force stays steady. A real car burns fuel, so its mass falls. Its resistance also changes with speed.",
+        "Draw the forces before you use the equation. Mark the driving force and the resistance with arrows. Subtract the smaller from the larger to find the resultant. Then divide the resultant by the mass to get the acceleration. Check the unit at the end. Newtons divided by kilograms give metres per second squared. A negative answer means the acceleration points against your chosen direction.",
       ],
     },
     {
       heading: "The third law: equal and opposite forces on different bodies",
       paragraphs: [
-        "When A exerts a force on B, B exerts an equal and opposite force on A. The two forces are the same kind, act along the same line and act on different objects. A swimmer pushes water backwards; the water pushes the swimmer forwards. The pair does not cancel because each force acts on a different body, and only forces on the same body can be added to find a resultant.",
-        "Mass and weight are often confused because both are measured in everyday language with the same scales. Mass is the amount of matter, measured in kilograms, and does not change with location. Weight is the gravitational force on that mass, measured in newtons, and depends on the gravitational field strength g. On Earth g is about 9.8 N/kg, so a 5 kg mass weighs 49 N; on the Moon g is about 1.6 N/kg, so the same mass weighs 8 N.",
+        "When A pushes B, B pushes A back with an equal and opposite force. The two forces are the same kind and act along the same line. They act on two different bodies. A swimmer pushes water backwards, and the water pushes the swimmer forwards. The pair does not cancel, because each force acts on a different body. Only forces on the same body can be added to give a resultant.",
+        "Mass and weight are often confused, because everyday scales report both. Mass is the amount of matter, measured in kilograms. It does not change when you move to another place. Weight is the gravitational force on that mass, measured in newtons. It depends on the gravitational field strength g. On Earth g is about 9.8 N/kg, so a 5 kg mass weighs 49 N. On the Moon g is about 1.6 N/kg. The same mass weighs about 8 N there.",
+        "Third-law pairs are always the same type of force. A gravity pull is paired with another gravity pull. A hand pushes an object, and the object pushes the hand back. Never pair a weight with a normal contact force. Those two act on the same body, so they are not a third-law pair.",
       ],
     },
   ],
@@ -368,7 +371,7 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
   },
   introduction: {
     hook:
-      "A loaded lorry at 5 m/s is much harder to stop than a cyclist at 5 m/s. The lorry has more mass at the same speed. Momentum captures that difference: it is mass times velocity. In a collision, the total momentum before equals the total after. That holds when no outside force acts. An airbag does not change the momentum change. It stretches the time, so the force is smaller.",
+      "A loaded lorry at 5 m/s is harder to stop than a cyclist. The lorry has more mass at the same speed. Momentum captures that difference: it is mass times velocity. In a collision, total momentum before equals total momentum after. That holds when no outside force acts. An airbag does not change the momentum change. It stretches the time, so the force is smaller.",
     why:
       "Momentum is conserved, so it is a shortcut for collisions. You compare before and after, instead of analysing every force. One object can gain momentum while another loses it. Impulse links momentum to force. That link explains airbags and crumple zones. This lesson keeps the before-and-after bookkeeping and the signs visible.",
   },
@@ -376,22 +379,23 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
     {
       heading: "Momentum is mass times velocity",
       paragraphs: [
-        "Momentum is mass times velocity, written p = mv. The unit is kilogram metres per second. A 2 kg trolley moving at 3 m/s has 6 kg m/s of momentum. A 0.5 kg ball moving at 8 m/s has 4 kg m/s. The trolley carries more momentum, even though the ball is faster. Momentum is not the same thing as speed.",
-        "Momentum is a vector, so its direction matters. Choose one direction and call it positive. An object moving the other way then has negative momentum. Two objects moving towards each other have momenta of opposite sign. Add them and the signs give you a difference, not a sum. This sign mistake is the most common error in collision questions. Write every velocity with its sign, and keep that choice to the end.",
+        "Momentum is mass times velocity, written p = mv. Its unit is the kilogram metre per second. A 2 kg trolley moving at 3 m/s carries 6 kg m/s. A 0.5 kg ball moving at 8 m/s carries 4 kg m/s. The trolley has more momentum, even though the ball is faster. Momentum is not the same thing as speed.",
+        "Momentum is a vector, so its direction matters. Choose one direction and call it positive. An object moving the other way then has negative momentum. Two objects moving towards each other have momenta of opposite sign. Add them and the signs give a difference, not a sum. This sign slip is the most common error in collision questions. Write each velocity with its sign, and keep that choice to the end. A trolley moving left is negative if right is positive.",
       ],
     },
     {
       heading: "Total momentum is conserved in a closed system",
       paragraphs: [
-        "In a closed system, total momentum does not change during a collision. A closed system means no outside force acts on it. So the total momentum before the interaction equals the total after. When two trolleys join, they move off with one shared velocity. The equation is m₁u₁ + m₂u₂ = (m₁ + m₂)v. A 2 kg trolley at 3 m/s hits a stationary 1 kg trolley. The two join together. The momentum before is 6 kg m/s, and the combined mass is 3 kg. So 6 = 3v, and the shared velocity is 2 m/s.",
-        "Conservation does not mean each object keeps its momentum. During the collision the first trolley slows down. The second trolley speeds up from rest. One loses momentum while the other gains it. The total stays the same, because the law is about the whole system. Friction with the floor is an outside force. It slowly removes momentum from both trolleys. That is why the law applies to the short interaction, before friction matters.",
+        "In a closed system, the total momentum stays the same during a collision. A closed system means no outside force acts on the objects. So the total momentum before the event equals the total after. When two trolleys join, they move off at one shared velocity. The equation is m₁u₁ + m₂u₂ = (m₁ + m₂)v. The same total also holds for explosions, when objects push apart. Take a 2 kg trolley moving at 3 m/s. It hits a 1 kg trolley at rest, and they join. The momentum before is 6 kg m/s. The combined mass is 3 kg, so 6 = 3v. The shared velocity is 2 m/s.",
+        "Conservation does not mean each object keeps its own momentum. During the collision the first trolley slows down. The second trolley speeds up from rest. One loses momentum while the other gains it. The total stays the same, because the law is about the whole system. Friction with the floor is an outside force. It slowly removes momentum from both trolleys. The law holds for the short interaction, before friction matters. The model assumes a closed system, with no net outside force.",
       ],
     },
     {
       heading: "Impulse connects force and time",
       paragraphs: [
-        "Impulse is force multiplied by the time the force acts. Impulse equals the change in momentum, so FΔt = Δp. A 0.5 kg ball at 8 m/s has 4 kg m/s of momentum. Stopping it changes the momentum by 4 kg m/s. The 4 kg m/s is spread over 0.02 s. That gives 4 ÷ 0.02 = 200 N average force. If the stop takes 0.2 s, the average force is only 20 N. The momentum change is the same in both cases.",
-        "This is why airbags and crumple zones protect people. A crash still has to bring the passenger to rest. That fixes the momentum change, so Δp cannot be reduced. The airbag stretches the stopping time. A longer time in F = Δp/Δt gives a smaller average force. A smaller force does less damage to the body. The model assumes a constant force and treats the objects as rigid.",
+        "Impulse is force multiplied by the time the force acts. Impulse equals the change in momentum, so FΔt = Δp. A 0.5 kg ball at 8 m/s has 4 kg m/s of momentum. Stopping it changes the momentum by 4 kg m/s. Suppose the stop takes 0.02 s. The average force is then 4 ÷ 0.02 = 200 N. Suppose instead the stop takes 0.2 s. The average force falls to just 20 N. The momentum change is the same in both cases.",
+        "This is why airbags and crumple zones protect people. A crash still has to bring the passenger to rest. That fixes the momentum change, so Δp cannot be reduced. The airbag stretches the stopping time. A longer time in F = Δp/Δt gives a smaller average force. A smaller force does less damage to the body. The model assumes the force stays constant, and it treats the objects as rigid. Real seat belts and bones stretch a little. The formula gives an average force, not the peak force in the crash.",
+        "Impulse also works the other way round. A force acting for a long time gives a large change in momentum. Think of a rocket engine pushing gas out for minutes. The same equation, FΔt = Δp, gives the gain in momentum. A small force acting for a long time can equal a large force acting briefly. That is why a gentle push for a long time moves a heavy trolley.",
       ],
     },
   ],

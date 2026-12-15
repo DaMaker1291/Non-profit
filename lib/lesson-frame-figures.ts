@@ -312,6 +312,40 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "A ray in air meets water at 30 degrees to the normal. It bends towards the normal, to about 22 degrees, because water is denser than air.",
   },
+
+  "newton-laws": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "2 kg", value: "4 N", weight: 0.5 },
+        { label: "4 kg", value: "8 N", weight: 1 },
+      ],
+    },
+    description:
+      "The same acceleration, two metres per second squared, for two masses. Two kilograms need four newtons. Four kilograms need eight newtons, because force is proportional to mass.",
+  },
+  "energy-conservation": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "at the top", value: "490 J", weight: 1 },
+        { label: "at ground", value: "490 J", weight: 1 },
+      ],
+    },
+    description:
+      "A ten kilogram box held five metres up has about 490 joules of gravitational potential energy. With no air resistance, that becomes 490 joules of kinetic energy just before it lands.",
+  },
+  "waves-basics": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1 Hz", value: "6 m", weight: 1 },
+        { label: "2 Hz", value: "3 m", weight: 0.5 },
+      ],
+    },
+    description:
+      "Waves in the same medium keep the same speed. At six metres per second, a one hertz wave has a wavelength of six metres. A two hertz wave has a wavelength of three metres.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {

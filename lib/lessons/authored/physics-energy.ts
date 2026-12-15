@@ -75,29 +75,28 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
     {
       heading: "Energy is stored, not used up",
       paragraphs: [
-        "A system has energy when it can cause a change. A moving ball can dent a wall. A raised mass can turn a turbine as it falls. A stretched spring can launch a toy. Physicists call these possibilities stores. Kinetic is motion. Gravitational is height. Elastic is a stretched shape. Thermal is particle motion. Chemical is fuel or food. Nuclear is inside a nucleus.",
-        "A transfer moves energy from one store to another. Lifting a box moves energy from your muscles to the box and the Earth. Dropping it reverses that transfer. The gravitational store empties as the kinetic store fills. When the box lands, the kinetic store empties and the thermal store fills. The energy has spread out, not vanished. Physicists call that spreading dissipation.",
+        "A system has energy when it can cause a change. A moving ball can dent a wall. A raised mass can spin a turbine as it falls. A stretched spring can launch a toy. Physicists call these possibilities stores. A moving object has energy in its kinetic store. A raised object has energy in its gravitational store. A stretched or squashed spring has energy in its elastic store. Fuel and food hold chemical energy. A hot object holds thermal energy. Each store is a way of counting.",
+        "A transfer moves energy from one store to another. Lifting a box moves energy from your muscles to the box and the Earth. Dropping it reverses that transfer. The gravitational store empties as the kinetic store fills. When the box lands, the kinetic store empties and the thermal store fills. The energy has spread out, not vanished. Physicists call that spreading dissipation. Wasted energy is not destroyed. It is simply spread so thinly that we cannot use it again.",
       ],
     },
     {
       heading: "Gravitational potential energy depends on mass, height and gravity",
       paragraphs: [
-        "Lifting an object works against its weight. Weight is mass times field strength, and the distance is the height change. So the energy transferred is mass times field strength times height. Near the ground the field strength is about 9.8 newtons per kilogram. Over hundreds of kilometres it changes, and the simple formula stops being exact.",
-        "The formula counts a change, not an absolute amount. A book on a table has no store, because the table was chosen as zero. Lifting it one metre adds the same energy wherever the zero sits. The reference level cancels when the object comes back to its start.",
+        "Lifting an object works against its weight. Weight is mass times gravitational field strength. The energy transferred is weight times the height lifted. So the energy gained is mass times field strength times height. This equation assumes the field strength stays constant over the lift. Near the Earth's surface it is about 9.8 newtons per kilogram. The equation also assumes no energy goes into other stores. Over hundreds of kilometres the field weakens. There the simple formula stops being exact. A closed system then needs the full picture.",
+        "The formula counts a change, not an absolute amount. We must choose a reference level and call it zero. A book resting on a table has zero gravitational energy in that choice. Lifting it one metre adds the same energy wherever the zero sits. The reference level cancels when the object comes back to its start. Choosing a different zero changes every number equally. It never changes an energy difference.",
       ],
     },
     {
       heading: "Kinetic energy depends on mass and the square of speed",
       paragraphs: [
-        "Kinetic energy is the energy of motion. Doubling the mass doubles the store. Doubling the speed multiplies it by four, because speed is squared. That is why braking distance grows so fast. At twice the speed the brakes remove four times the energy. The distance is much more than double.",
-        "The square also means a light object can carry more energy than a heavy one. A 0.10 kg ball at 20 m/s has 20 J. A 2.0 kg ball at 2 m/s has 4 J. Mass matters, and speed matters more sharply. Comparing masses alone predicts the wrong object every time.",
+        "Kinetic energy is the energy an object has because it is moving. Doubling the mass doubles the store. Doubling the speed multiplies it by four, because speed is squared. That is why braking distance grows so fast. At twice the speed the brakes must remove four times the energy. A car at 30 m/s moves twice as fast as at 15 m/s. Its kinetic energy is four times larger. The formula assumes the speed is much lower than the speed of light. For everyday vehicles that assumption is safe. It also assumes the mass stays the same.",
+        "The square also means a light object can carry more energy than a heavy one. A 0.10 kg ball at 20 m/s has 20 J. A 2.0 kg ball at 2 m/s has 4 J. Mass matters, and speed matters more sharply. Comparing masses alone predicts the wrong object every time. The formula counts the motion of the whole object. The formula assumes the object is not spinning. A spinning ball has extra rotational kinetic energy.",
       ],
     },
     {
       heading: "Conservation lets you follow the whole transfer",
       paragraphs: [
-        "In a closed system the total energy stays constant. Energy moves between stores, and it can leave the system as heat or sound. It is never created or destroyed. A falling ball is closed only with the Earth and the air included. With the ball alone, the missing energy sits outside the system.",
-        "This rule turns a description into a calculation. With no friction, the gravitational loss equals the kinetic gain. With heating, the same accounting works and the kinetic gain is smaller. The difference went to the thermal store of the surroundings. Nothing was lost.",
+        "In a closed system the total energy stays constant. Energy moves between stores, and it can leave the system as heat or sound. It is never created or destroyed. A falling ball is closed only with the Earth and the air included. With the ball alone, the missing energy sits outside the system. This rule turns a description into a calculation. With no friction, the gravitational loss equals the kinetic gain. The calculation assumes friction and air resistance are negligible. With heating, the same accounting works and the kinetic gain is smaller. The difference went to the thermal store of the surroundings. Nothing was lost.",
       ],
     },
   ],
@@ -110,7 +109,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
         "Gravitational potential energy is stored by raising a mass. The formula counts a change in height. The reference level cancels when the object comes back.",
       notation: "GPE = m × g × h",
       caption:
-        "GPE is in joules. Mass is in kilograms and height in metres. Field strength is in newtons per kilogram. A 2 kg book lifted 1.5 m gains 29.4 J, and the unit comes out as joules.",
+        "GPE is in joules. Mass is in kilograms and height in metres. Field strength is in newtons per kilogram. A 2 kg book lifted 1.5 m gains 29.4 J. The unit comes out as joules.",
     },
     {
       id: "r2",
