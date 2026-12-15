@@ -161,6 +161,31 @@ const FR_KINDS: Record<StudioBlockKind, string> = {
   "computing.debug": "Débogage",
 };
 
+const PT_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "Expressão",
+  "maths.number-line": "Reta numérica",
+  "maths.area-model": "Modelo de área",
+  "maths.graph": "Gráfico",
+  "maths.proof": "Demonstração",
+  "physics.equation": "Equação",
+  "physics.units": "Unidades",
+  "physics.model": "Modelo",
+  "physics.graph": "Gráfico",
+  "physics.experiment": "Experimento",
+  "chemistry.equation": "Equação",
+  "chemistry.formula": "Fórmula",
+  "chemistry.particle-model": "Modelo de partículas",
+  "chemistry.calculation": "Cálculo",
+  "biology.structure-function": "Estrutura e função",
+  "biology.process": "Processo",
+  "biology.diagram": "Diagrama",
+  "biology.experiment": "Experimento",
+  "computing.code": "Código",
+  "computing.trace": "Rastreamento",
+  "computing.test": "Teste",
+  "computing.debug": "Depuração",
+};
+
 const EN_FIGURES: Record<LessonFigureKind, string> = {
   venn: "Venn diagram",
   tree: "Tree diagram",
@@ -201,6 +226,20 @@ const FR_FIGURES: Record<LessonFigureKind, string> = {
   pie: "Secteur d’un cercle",
   ray: "Relèvement depuis le nord",
   grid: "Grille de valeur de position",
+};
+
+const PT_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "Diagrama de Venn",
+  tree: "Diagrama de árvore",
+  bar: "Barra de partes",
+  scatter: "Gráfico de dispersão",
+  "number-line": "Reta numérica",
+  rectangle: "Modelo de área",
+  "vertical-line": "Teste da reta vertical",
+  "right-triangle": "Triângulo retângulo rotulado",
+  pie: "Setor de círculo",
+  ray: "Rumo a partir do norte",
+  grid: "Grade de valor posicional",
 };
 
 const EN: StudioChrome = {
@@ -452,6 +491,76 @@ const FR: StudioChrome = {
   noCheck: "Cette leçon n'a pas encore de vérification rapide ; son exercice guidé est plus bas.",
 };
 
+const PT: StudioChrome = {
+  title: "Aprenda do seu jeito",
+  lead: "Um percurso guiado, cartões e uma verificação rápida, todos feitos a partir desta lição. Nada aqui é avaliado.",
+  listenRecap: "Ouvir o resumo da lição",
+  modesLabel: "Modos da lição",
+  tabWalk: "1. Percurso",
+  tabCards: "2. Cartões",
+  tabCheck: "3. Verificação rápida",
+  walkRegion: "Percurso guiado",
+  readFrame: "Ler esta etapa",
+  back: "← Voltar",
+  play: "Ouvir",
+  pause: "Pausar",
+  playAgain: "Ouvir de novo",
+  next: "Próximo →",
+  walkNote:
+    "O percurso é uma entrada, não a lição inteira. A explicação completa, as representações, os exemplos resolvidos e a prática estão abaixo.",
+  startEyebrow: "Comece aqui",
+  fallbackHookTitle: "A ideia em uma situação",
+  fallbackIdeaTitle: "A ideia",
+  fallbackExampleTitle: "Um exemplo resolvido",
+  ideaEyebrow: "A ideia",
+  ideaNumbered: (n) => `A ideia · ${n}`,
+  seeEyebrow: "Veja",
+  watchOne: "Veja um exemplo",
+  watchAnother: "Veja outro",
+  watchAnotherNumbered: (n) => `Veja outro · ${n}`,
+  trapEyebrow: "Atenção: um passo errado",
+  keepEyebrow: "Guarde isto",
+  recapTitle: (count) => {
+    if (count === 0) return "Guarde isto";
+    if (count === 1) return "Uma coisa para guardar";
+    return `${count} coisas para guardar`;
+  },
+  kindLabel: (kind) => PT_KINDS[kind],
+  figureLabel: (kind) => PT_FIGURES[kind],
+  cardsRegion: "Cartões",
+  answered: (known, again) =>
+    `${known + again} respondidos · ${known} lembrados · ${again} para revisar. Nada é registrado.`,
+  showAnswer: (front) => `Mostrar resposta: ${front}`,
+  hideAnswer: (front) => `Esconder resposta: ${front}`,
+  recall: "Recordar",
+  guidedQuestion: "Pergunta guiada",
+  misconception: "Erro comum",
+  answer: "Resposta",
+  answerPrefix: "Resposta:",
+  tapReveal: "Toque para revelar a resposta",
+  hintTitle: "Uma dica, não a resposta",
+  previous: "← Anterior",
+  nextCard: "Próximo cartão →",
+  again: "De novo",
+  gotIt: "Entendi",
+  cardsNote:
+    "Estas são as perguntas da própria lição. A prática avaliada é o próximo passo; este baralho só ajuda a treinar.",
+  trueOrFalse: "Verdadeiro ou falso:",
+  checkRegion: "Verificação rápida",
+  checkLead:
+    "Uma das perguntas guiadas desta lição. Digite uma resposta para ver a resposta do autor e o retorno.",
+  checkLabel: "Conferir minha resposta",
+  incorrectLabel: "Se a sua for diferente, verifique isto",
+  answerLabel: "A resposta",
+  yourAnswerLabel: "Sua resposta",
+  compareLabel: "Compare seu trabalho com isto. Nada aqui é avaliado nem registrado.",
+  anotherQuestion: "Outra pergunta guiada",
+  tryAgain: "Refazer esta verificação",
+  checkNote:
+    "Quer uma pergunta avaliada? A prática abaixo é gerada pelo mecanismo de perguntas e registrada no seu perfil.",
+  noCheck: "Esta lição ainda não tem verificação rápida; a prática guiada está abaixo.",
+};
+
 const SW: StudioChrome = {
   title: "Jifunze kwa njia yako",
   lead: "Mwongozo wa hatua kwa hatua, kadi na ukaguzi mmoja wa haraka — vyote kutoka somo hili. Hakuna kinachohitimu hapa.",
@@ -530,5 +639,6 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "es") return ES;
   if (code === "fr") return FR;
   if (code === "sw") return SW;
+  if (code === "pt") return PT;
   return EN;
 }

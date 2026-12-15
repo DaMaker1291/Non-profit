@@ -19456,6 +19456,59 @@ console.log("▸ French draft lessons");
   );
 }
 
+console.log("▸ Portuguese draft lessons");
+{
+  const pt = require("../.verify/lessons/authored/pt/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(pt.PORTUGUESE_LESSONS.length === 24, `the Portuguese draft has 24 lessons (${pt.PORTUGUESE_LESSONS.length})`);
+  ok(
+    JSON.stringify(pt.PORTUGUESE_LESSON_IDS) === JSON.stringify(expected),
+    "the Portuguese lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(pt.PORTUGUESE_TITLES[id])),
+    "every Portuguese lesson has a Portuguese title",
+  );
+  let ptProblems = [];
+  let ptShare = 0;
+  for (const lesson of pt.PORTUGUESE_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { ptProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    ptProblems.push(...translate.translationProblems(english, lesson, "pt"));
+    ptShare = Math.max(ptShare, translate.untranslatedShare(english, lesson));
+    const record = lesson.translations.find((t) => t.language === "pt");
+    if (!record) ptProblems.push(`${lesson.conceptId}: no pt translation record`);
+    else if (record.status !== "machine") ptProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) ptProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") ptProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    ptProblems.length === 0,
+    `every Portuguese draft carries the whole lesson and says it is a machine draft${ptProblems.length ? `: ${ptProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(
+    ptShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Portuguese draft is English behind Portuguese headings (max ${Math.round(ptShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    pt.PORTUGUESE_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Portuguese draft claims a human review",
+  );
+  ok(
+    pt.PORTUGUESE_LESSONS.every((lesson) => pt.portugueseLessonFor(lesson.conceptId) === lesson),
+    "the Portuguese lookup returns the same lesson object",
+  );
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

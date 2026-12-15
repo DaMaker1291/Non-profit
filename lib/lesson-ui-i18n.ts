@@ -53,6 +53,8 @@ export interface LessonUi {
   readonly draftNoticeEn: string;
   readonly draftNoticeFr: string;
   readonly draftNoticeFrEn: string;
+  readonly draftNoticePt: string;
+  readonly draftNoticePtEn: string;
 }
 
 const EN: LessonUi = {
@@ -106,6 +108,8 @@ const EN: LessonUi = {
   draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
   draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
   draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
+  draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
+  draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
 };
 
 const SW: LessonUi = {
@@ -159,6 +163,8 @@ const SW: LessonUi = {
   draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
   draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
   draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
+  draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
+  draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
 };
 
 const FR: LessonUi = {
@@ -212,12 +218,70 @@ const FR: LessonUi = {
   draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
   draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
   draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
+  draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
+  draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
+};
+
+const PT: LessonUi = {
+  overview: "Visão geral da lição",
+  aboutMinutes: (n) => `Cerca de ${n} minutos`,
+  wordsToRead: (n) => `(${n} palavras para ler, mais os exemplos resolvidos e a verificação`,
+  sections: (n) => `${n} seções`,
+  noReview: "ainda sem revisão de um professor da matéria",
+  reviewCount: (n) => `${n} revisão${n === 1 ? "" : "ões"} de um professor da matéria`,
+  contents: "Sumário",
+  lessonSections: "Seções da lição",
+  printable: "Folha para imprimir",
+  teacher: "Modo professor / grupo",
+  objectives: "Ao final, você saberá",
+  before: "Antes de começar",
+  priorIntro:
+    "Estas são as ideias em que esta lição se apoia. Se uma resposta parecer incerta, olhe primeiro para essa ideia — isso não é um fracasso nesta lição.",
+  representations: (n) => `Como a ideia aparece · ${n}`,
+  wrongMove: "O erro comum e por que ele falha",
+  guided: "Vamos fazer juntos",
+  transfer: (n) => `Em outro lugar · ${n} desafio${n === 1 ? "" : "s"}`,
+  modelAnswer: "Resposta modelo e critérios",
+  retrieval: (n) => `Volte a estes pontos · ${n}`,
+  retrievalNote:
+    "A recordação funciona porque é espaçada. Vale responder a estas perguntas mais tarde, não agora.",
+  summary: (n) => `Três pontos para guardar · ${n}`,
+  about: "Sobre esta lição",
+  version: "Versão",
+  noReviewVersion: "nenhum professor da matéria revisou esta versão ainda",
+  notTested: "ainda não testada com estudantes",
+  learnerTesting: (n) => `${n} registro${n === 1 ? "" : "s"} de teste com estudantes`,
+  provenance: "Origem e autoria",
+  writtenBy: "Escrita por",
+  noText: "Nenhum texto reproduzido.",
+  start: "Comece aqui",
+  explanation: "A ideia, passo a passo",
+  worked: "Exemplos resolvidos",
+  accessibility: "Adaptações desta lição",
+  scope: "Currículo",
+  why: "Por quê",
+  answer: "Resposta",
+  step: (n) => `Passo ${n}:`,
+  listenIntro: "Ouvir a introdução",
+  listenSection: "Ouvir esta seção",
+  listenExample: "Ouvir este exemplo",
+  checkMyAnswer: "Conferir minha resposta",
+  theAnswer: "A resposta",
+  wrong: "Errado",
+  right: "Certo",
+  draftNoticeSw: "Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.",
+  draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
+  draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
+  draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
+  draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
+  draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
 };
 
 export function lessonUi(language: string | undefined): LessonUi {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
   if (code === "sw") return SW;
   if (code === "fr") return FR;
+  if (code === "pt") return PT;
   return EN;
 }
 
@@ -225,23 +289,24 @@ export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], lang
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
   const sw = code === "sw";
   const fr = code === "fr";
+  const pt = code === "pt";
   switch (status) {
     case "metadata_only":
-      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : "metadata only";
+      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : "metadata only";
     case "outline":
-      return sw ? "muhtasari" : fr ? "plan" : "outline";
+      return sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : "outline";
     case "draft":
-      return sw ? "rasimu" : fr ? "brouillon" : "draft";
+      return sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : "draft";
     case "machine_checked":
-      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : "automatically checked, not yet reviewed by a teacher";
+      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : "automatically checked, not yet reviewed by a teacher";
     case "educator_reviewed":
-      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : "reviewed by a subject teacher";
+      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : "reviewed by a subject teacher";
     case "learner_tested":
-      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : "tested with learners";
+      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : "tested with learners";
     case "published":
-      return sw ? "imechapishwa" : fr ? "publiée" : "published";
+      return sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : "published";
     case "needs_revision":
-      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : "needs revision";
+      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : "needs revision";
   }
 }
 
@@ -256,6 +321,17 @@ export function accessibilityNeedLabel(need: AccessibilityNeed, language: string
       motor: "Accès moteur",
       "no-audio": "Sans audio",
       "colour-vision": "Vision des couleurs",
+    }[need];
+  }
+  if (code === "pt") {
+    return {
+      "low-vision": "Baixa visão",
+      "screen-reader": "Leitor de tela",
+      dyslexia: "Dislexia",
+      cognitive: "Acesso cognitivo",
+      motor: "Acesso motor",
+      "no-audio": "Sem áudio",
+      "colour-vision": "Visão de cores",
     }[need];
   }
   if (code !== "sw") {

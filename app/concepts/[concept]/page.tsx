@@ -22,6 +22,7 @@ import { CONCEPTS, getConcept } from "@/lib/genome";
 import { authoredLessonFor } from "@/lib/lessons/authored";
 import { swahiliLessonFor, swahiliTitleFor } from "@/lib/lessons/authored/sw";
 import { frenchLessonFor, frenchTitleFor } from "@/lib/lessons/authored/fr";
+import { portugueseLessonFor, portugueseTitleFor } from "@/lib/lessons/authored/pt";
 import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { subjectLabel } from "@/lib/subjects";
 import {
@@ -124,14 +125,17 @@ export default async function PublicLessonPage(
   const englishLesson = c ? authoredLessonFor(c.id) : null;
   const swLesson = c && requestedLang === "sw" ? swahiliLessonFor(c.id) : null;
   const frLesson = c && requestedLang === "fr" ? frenchLessonFor(c.id) : null;
-  const lesson = frLesson ?? swLesson ?? englishLesson;
-  const lessonLang = frLesson ? "fr" : swLesson ? "sw" : "en";
+  const ptLesson = c && requestedLang === "pt" ? portugueseLessonFor(c.id) : null;
+  const lesson = ptLesson ?? frLesson ?? swLesson ?? englishLesson;
+  const lessonLang = ptLesson ? "pt" : frLesson ? "fr" : swLesson ? "sw" : "en";
   const ui = lessonUi(lessonLang);
-  const pageTitle = frLesson && c
-    ? frenchTitleFor(c.id) ?? c.title
-    : swLesson && c
-      ? swahiliTitleFor(c.id) ?? c.title
-      : c?.title ?? "";
+  const pageTitle = ptLesson && c
+    ? portugueseTitleFor(c.id) ?? c.title
+    : frLesson && c
+      ? frenchTitleFor(c.id) ?? c.title
+      : swLesson && c
+        ? swahiliTitleFor(c.id) ?? c.title
+        : c?.title ?? "";
   const path = c ? publicLessonPath(c.id) : null;
   const plan = c ? planFor(c.id) : null;
 
@@ -201,15 +205,28 @@ export default async function PublicLessonPage(
       <h1 lang={lessonLang}>{pageTitle}</h1>
       <p className="lede" style={{ maxWidth: 760 }}>{c.blurb}</p>
       <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        {lessonLang !== "fr" && (
+        {lessonLang === "pt" ? (
+          <>
+            <span lang="pt">{ui.draftNoticePt}</span>{" "}
+            <span lang="en">{ui.draftNoticePtEn}</span>
+          </>
+        ) : lessonLang === "fr" ? (
+          <>
+            <span lang="fr">{ui.draftNoticeFr}</span>{" "}
+            <span lang="en">{ui.draftNoticeFrEn}</span>
+          </>
+        ) : (
           <>
             <span lang="sw">{ui.draftNoticeSw}</span>{" "}
             <span lang="en">{ui.draftNoticeEn}</span>
             <br />
+            <span lang="fr">{ui.draftNoticeFr}</span>{" "}
+            <span lang="en">{ui.draftNoticeFrEn}</span>
+            <br />
+            <span lang="pt">{ui.draftNoticePt}</span>{" "}
+            <span lang="en">{ui.draftNoticePtEn}</span>
           </>
         )}
-        <span lang="fr">{ui.draftNoticeFr}</span>{" "}
-        <span lang="en">{ui.draftNoticeFrEn}</span>
       </p>
 
       <p className="small muted" style={{ margin: "0 0 10px" }}>
@@ -230,7 +247,14 @@ export default async function PublicLessonPage(
           screen, so the paragraph cannot come back. */}
       <section className="card soft public-lesson-note" aria-label="How to use this lesson">
         <p className="reading" style={{ margin: 0 }}>
-          {lessonLang === "fr" ? (
+          {lessonLang === "pt" ? (
+            <>
+              <strong>Grátis. Não precisa de conta.</strong> Esta lição é um rascunho. Nenhum
+              professor da matéria a revisou ainda. Comece pelo percurso guiado abaixo, um passo
+              pequeno por vez. A verificação avaliada no final abre a próxima lição: responda a todas
+              as perguntas avaliadas e acerte {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% dos pontos.
+            </>
+          ) : lessonLang === "fr" ? (
             <>
               <strong>Gratuit. Aucun compte nécessaire.</strong> Cette leçon est un brouillon.
               Aucun enseignant de la matière ne l&apos;a encore relue. Commence par le parcours guidé
@@ -254,22 +278,47 @@ export default async function PublicLessonPage(
             </>
           )}</p>
         <div className="actions" style={{ marginTop: 10 }}>
-          <a className="btn" href="#lesson-studio">{lessonLang === "fr" ? "Commencer le parcours →" : lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
-          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
+          <a className="btn" href="#lesson-studio">{lessonLang === "pt" ? "Começar o percurso →" : lessonLang === "fr" ? "Commencer le parcours →" : lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
+          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "pt" ? "Tentar outra pergunta avaliada →" : lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
           {spoken && (
             <SpeakButton
               text={spoken}
               lang={lessonLang}
-              label={lessonLang === "fr" ? "Écouter l'idée clé en français" : lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
+              label={lessonLang === "pt" ? "Ouvir a ideia principal em português" : lessonLang === "fr" ? "Écouter l'idée clé en français" : lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
               fallback
             />
           )}
           <PublicLessonAccountCta />
         </div>
         <details style={{ marginTop: 10 }}>
-          <summary className="small disclosure-row">{lessonLang === "fr" ? "Comment fonctionne cette page" : "How this page works"}</summary>
+          <summary className="small disclosure-row">{lessonLang === "pt" ? "Como esta página funciona" : lessonLang === "fr" ? "Comment fonctionne cette page" : "How this page works"}</summary>
           <div className="small muted" style={{ marginTop: 4 }}>
-            {lessonLang === "fr" ? (
+            {lessonLang === "pt" ? (
+              <>
+                <p style={{ margin: "0 0 6px" }}>
+                  Cada lição traz a ideia, um exemplo resolvido, os erros comuns e uma verificação
+                  curta. O percurso guiado, os cartões e a verificação rápida vêm primeiro; o texto
+                  completo da lição vem abaixo.
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  Cada pergunta avaliada tem uma única resposta certa. O servidor a corrige neste
+                  aparelho, ou na sua conta quando você entra, e mostra o raciocínio. Uma resposta
+                  escrita é comparada com seus critérios. Nenhuma nota é inventada.
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  O texto da lição é escrito pela OpenMind. Os links para editoras são uma segunda
+                  explicação, não a fonte. Ninguém testou esta lição com estudantes ainda; por isso,
+                  ninguém pode afirmar que ela melhora a aprendizagem.
+                </p>
+                <p style={{ margin: 0 }}>
+                  O texto é uma tradução provisória para português. A voz de leitura depende das
+                  vozes do seu aparelho; não existe gravação de áudio em português verificada.{" "}
+                  {hasTeachingSources && (
+                    <a href={`#teaching-sources-${c.id}`}>Ver a segunda explicação.</a>
+                  )}
+                </p>
+              </>
+            ) : lessonLang === "fr" ? (
               <>
                 <p style={{ margin: "0 0 6px" }}>
                   Chaque leçon donne l&apos;idée, un exemple résolu, les erreurs fréquentes et une
@@ -331,7 +380,7 @@ export default async function PublicLessonPage(
       <AudioTranscript
         frames={audioFrames}
         lang={lessonLang}
-        heading={lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
+        heading={lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
       />
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a

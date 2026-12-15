@@ -550,6 +550,7 @@ export const ENGINE_SOURCES = [
   "lib/probability-activities.ts",
   "lib/lessons/authored/sw/index.ts",
   "lib/lessons/authored/fr/index.ts",
+  "lib/lessons/authored/pt/index.ts",
   "lib/lessons/authored/maths-fractions.ts",
   "lib/lessons/authored/physics-circuits.ts",
   "lib/lessons/authored/chemistry-equations.ts",

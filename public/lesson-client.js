@@ -27,6 +27,7 @@
   var lessonLang = data.language || "en";
   var hasSwahili = Boolean(data.hasSwahili);
   var hasFrench = Boolean(data.hasFrench);
+  var hasPortuguese = Boolean(data.hasPortuguese);
   var switchingLesson = false;
 
   // ── Draft lessons, after first paint ─────────────────────────────────────
@@ -36,7 +37,7 @@
   // whole plain lesson, not a framework payload.
   function loadLessonLanguage(code) {
     if (switchingLesson) return;
-    var want = code === "sw" || code === "fr" ? code : "en";
+    var want = code === "sw" || code === "fr" || code === "pt" ? code : "en";
     if (want === lessonLang) return;
     switchingLesson = true;
     var url = "/concepts/" + encodeURIComponent(conceptId) + "?lang=" + want;
@@ -55,10 +56,11 @@
       .catch(function () { switchingLesson = false; });
   }
   function scheduleLessonLanguage(code) {
-    var want = code === "sw" || code === "fr" ? code : "en";
+    var want = code === "sw" || code === "fr" || code === "pt" ? code : "en";
     if (want === lessonLang) return;
     if (want === "sw" && !hasSwahili) return;
     if (want === "fr" && !hasFrench) return;
+    if (want === "pt" && !hasPortuguese) return;
     // Two frames: the current document has painted before the draft request
     // starts. A learner on a slow connection keeps reading English meanwhile.
     requestAnimationFrame(function () {
@@ -92,7 +94,7 @@
     try {
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(String(text));
-      u.lang = lang === "en" || !lang ? "en-GB" : lang === "fr" ? "fr-FR" : lang === "sw" ? "sw-KE" : lang;
+      u.lang = lang === "en" || !lang ? "en-GB" : lang === "fr" ? "fr-FR" : lang === "pt" ? "pt-BR" : lang === "sw" ? "sw-KE" : lang;
       var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
       if (voices && voices.length) {
         var want = u.lang.toLowerCase();
@@ -478,18 +480,19 @@
     var id = el.getAttribute("data-attempt-first") || "";
     var found = (data.attempts && data.attempts[id]) || { answer: "" };
     var fr = lessonLang === "fr";
+    var pt = lessonLang === "pt";
     return {
       answer: found.answer || "",
       correct: found.correct,
       incorrect: found.incorrect,
       incorrectLabel: found.incorrectLabel,
-      answerLabel: fr ? "La réponse" : "The answer",
-      yourAnswerLabel: fr ? "Ta réponse" : "Your answer",
-      checkLabel: fr ? "Vérifier ma réponse" : "Check my answer",
-      compareLabel: fr ? "Compare ton travail avec ceci. Rien n'est noté ni enregistré." : "Compare your working with this. Nothing here is marked or recorded.",
-      ifRightLabel: fr ? "Si ta réponse correspond" : "If your answer matches",
-      ifNotLabel: fr ? "Si elle ne correspond pas" : "If it doesn't",
-      hintLabel: fr ? "Un indice, pas la réponse" : "A hint, not the answer",
+      answerLabel: pt ? "A resposta" : fr ? "La réponse" : "The answer",
+      yourAnswerLabel: pt ? "Sua resposta" : fr ? "Ta réponse" : "Your answer",
+      checkLabel: pt ? "Conferir minha resposta" : fr ? "Vérifier ma réponse" : "Check my answer",
+      compareLabel: pt ? "Compare seu trabalho com isto. Nada aqui é avaliado nem registrado." : fr ? "Compare ton travail avec ceci. Rien n'est noté ni enregistré." : "Compare your working with this. Nothing here is marked or recorded.",
+      ifRightLabel: pt ? "Se sua resposta corresponder" : fr ? "Si ta réponse correspond" : "If your answer matches",
+      ifNotLabel: pt ? "Se ela não corresponder" : fr ? "Si elle ne correspond pas" : "If it doesn't",
+      hintLabel: pt ? "Uma dica, não a resposta" : fr ? "Un indice, pas la réponse" : "A hint, not the answer",
     };
   }
   function updateAttemptButton(el) {
@@ -1547,7 +1550,7 @@
     // An explicit ?lang= wins over the stored preference; otherwise the stored
     // preference wins. A draft document must also declare its own lang even when
     // the learner has never opened the language menu.
-    var initial = urlLang === "sw" || urlLang === "fr" || urlLang === "en" ? urlLang : (stored || "en");
+    var initial = urlLang === "sw" || urlLang === "fr" || urlLang === "pt" || urlLang === "en" ? urlLang : (stored || "en");
     if (initial !== "en") setLanguage(initial);
     else applyLanguage("en", "ltr", null);
   }

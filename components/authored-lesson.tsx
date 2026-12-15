@@ -82,6 +82,19 @@ export function AuthoredLessonReading({
   const scope = lessonScope(lesson);
   const sections = lessonSections(lesson, complete, showObjectives);
   const show = (id: string) => !only || only.includes(id);
+  const attemptLabels = language === "pt" ? {
+    hintLabel: "Uma dica, não a resposta",
+    yourAnswerLabel: "Sua resposta",
+    compareLabel: "Compare com isto. Nada aqui é avaliado nem registrado.",
+    ifRightLabel: "Se sua resposta corresponder",
+    ifNotLabel: "Se ela não corresponder",
+  } : language === "fr" ? {
+    hintLabel: "Un indice, pas la réponse",
+    yourAnswerLabel: "Ta réponse",
+    compareLabel: "Compare avec ceci. Rien n'est noté ni enregistré.",
+    ifRightLabel: "Si ta réponse correspond",
+    ifNotLabel: "Si elle ne correspond pas",
+  } : {};
   return (
     <div className="authored-lesson" data-contract={lesson.contract} lang={language} dir="ltr">
       {/* ONE OVERVIEW, BEFORE THE WORK. Time is measured from the lesson's own
@@ -162,13 +175,9 @@ export function AuthoredLessonReading({
                 id={check.id}
                 prompt={check.question}
                 answer={check.answer}
-                hintLabel={language === "fr" ? "Un indice, pas la réponse" : undefined}
+                {...attemptLabels}
                 checkLabel={ui.checkMyAnswer}
                 answerLabel={ui.theAnswer}
-                yourAnswerLabel={language === "fr" ? "Ta réponse" : undefined}
-                compareLabel={language === "fr" ? "Compare avec ceci. Rien n'est noté ni enregistré." : undefined}
-                ifRightLabel={language === "fr" ? "Si ta réponse correspond" : undefined}
-                ifNotLabel={language === "fr" ? "Si elle ne correspond pas" : undefined}
               />
             </div>
           ))}
@@ -239,11 +248,7 @@ export function AuthoredLessonReading({
                 incorrect={item.feedback.incorrect}
                 checkLabel={ui.checkMyAnswer}
                 answerLabel={ui.theAnswer}
-                hintLabel={language === "fr" ? "Un indice, pas la réponse" : undefined}
-                yourAnswerLabel={language === "fr" ? "Ta réponse" : undefined}
-                compareLabel={language === "fr" ? "Compare ton travail avec ceci. Rien n'est noté ni enregistré." : undefined}
-                ifRightLabel={language === "fr" ? "Si ta réponse correspond" : undefined}
-                ifNotLabel={language === "fr" ? "Si elle ne correspond pas" : undefined}
+                {...attemptLabels}
               />
             </div>
           ))}
