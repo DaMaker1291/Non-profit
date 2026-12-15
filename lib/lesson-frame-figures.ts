@@ -789,6 +789,198 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "A Venn diagram with twenty pupils. Twelve like tea, nine like coffee and five like both. Tea only is 12 minus 5, which is 7. Coffee only is 9 minus 5, which is 4. The union is 16 and four pupils like neither. The bars show the three regions to scale.",
   },
+
+  cells: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1 cm cube", value: "6 to 1", weight: 6 / 6 },
+        { label: "2 cm cube", value: "3 to 1", weight: 3 / 6 },
+      ],
+    },
+    description:
+      "Two cubes and their surface area to volume ratio. A cube of side 1 cm has surface area 6 cm² and volume 1 cm³, a ratio of 6 to 1. A cube of side 2 cm has surface area 24 cm² and volume 8 cm³, a ratio of 3 to 1. The larger cube has less surface for each unit of volume.",
+  },
+  "energy-changes": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "broken", value: "679", weight: 679 / 864 },
+        { label: "formed", value: "864", weight: 864 / 864 },
+      ],
+    },
+    description:
+      "Bond energies for H₂ + Cl₂ → 2HCl, in kJ per mole. Bonds broken: 436 + 243 = 679. Bonds formed: 2 × 432 = 864. More energy is released than taken in, so ΔH = 679 − 864 = −185 kJ per mole.",
+  },
+  coordinates: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x = 3", value: "3", weight: 3 / 4 },
+        { label: "y = 4", value: "4", weight: 4 / 4 },
+      ],
+    },
+    description:
+      "The point (3, 4). The x-coordinate is 3, so move 3 places right. The y-coordinate is 4, so move 4 places up. Swapping the numbers gives (4, 3): 4 right and 3 up. That is a different point.",
+  },
+  "linear-equations": {
+    spec: { kind: "bar-parts", parts: ["3x", "5"], weights: [15, 5], total: "20" },
+    description:
+      "One bar for the equation 3x + 5 = 20. The whole bar is 20. One part is the 5, so the rest, 3x, is 20 minus 5, which is 15. Divide 15 by 3 to get x = 5.",
+  },
+  quadratics: {
+    spec: { kind: "bar-parts", parts: ["2x", "3x"], weights: [2, 3], total: "5x" },
+    description:
+      "The middle term of (x + 2)(x + 3) is 5x. It comes from x times 3, which is 3x, and 2 times x, which is 2x. The bar splits 5x into 2x and 3x, and 2 + 3 is 5. The constant 6 is 2 times 3.",
+  },
+  "straight-lines": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "change y", value: "8", weight: 8 / 8 },
+        { label: "change x", value: "4", weight: 4 / 8 },
+      ],
+    },
+    description:
+      "A line passes through (2, 5) and (6, 13). The rise is 13 minus 5, which is 8. The run is 6 minus 2, which is 4. Gradient is rise over run: 8 divided by 4, which is 2.",
+  },
+  surds: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "√36", value: "6", weight: Math.sqrt(36) / Math.sqrt(72) },
+        { label: "√72", value: "6√2", weight: Math.sqrt(72) / Math.sqrt(72) },
+      ],
+    },
+    description:
+      "Two surds. The square root of 36 is 6. The square root of 72 is 6 times the square root of 2, because 72 is 36 times 2. √72 is about 8.49, so its bar is longer. Six divided by 8.49 is about 0.707, which is one over √2.",
+  },
+  "electricity-circuits": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "12 V", value: "3 A", weight: (12 / 4) / (12 / 4) },
+        { label: "6 V", value: "1.5 A", weight: (6 / 4) / (12 / 4) },
+      ],
+    },
+    description:
+      "A 4 ohm resistor. With a 12 volt supply, current is 12 divided by 4, which is 3 amps. With a 6 volt supply, current is 6 divided by 4, which is 1.5 amps. Halving the voltage halves the current.",
+  },
+  "angles-lines": {
+    spec: { kind: "bar-parts", parts: ["52°", "63°", "65°"], weights: [52, 63, 65], total: "180°" },
+    description:
+      "A triangle has three angles. The bar is the 180 degrees in a triangle, split into 52 degrees, 63 degrees and 65 degrees. 52 plus 63 plus 65 is 180, so the third angle is 180 minus 52 minus 63, which is 65 degrees.",
+  },
+  "circle-theorems": {
+    spec: { kind: "frame-circle", sectorDegrees: 130, angleLabel: "130°", noteLabel: "angle at centre" },
+    description:
+      "An angle at the centre of a circle is 130 degrees. The angle at the circumference on the same arc is half of it. Half of 130 degrees is 65 degrees.",
+  },
+  transformations: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "before", value: "3 cm", weight: 3 / 6 },
+        { label: "after", value: "6 cm", weight: 6 / 6 },
+      ],
+    },
+    description:
+      "Enlargement with a scale factor of 2. A side of 3 cm becomes 6 cm, so its bar doubles. The area is multiplied by 4, because 2 times 2 is 4.",
+  },
+  vectors: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "vector a", value: "3.61", weight: Math.sqrt(13) / Math.sqrt(17) },
+        { label: "vector b", value: "4.12", weight: Math.sqrt(17) / Math.sqrt(17) },
+      ],
+    },
+    description:
+      "Two vectors. Vector a is (3, −2), so its length is the square root of 9 plus 4, which is √13, about 3.61. Vector b is (−1, 4), so its length is the square root of 1 plus 16, which is √17, about 4.12. The bars show the lengths to scale.",
+  },
+  volume: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "cuboid", value: "60 cm³", weight: 60 / 125 },
+        { label: "cube", value: "125 cm³", weight: 125 / 125 },
+      ],
+    },
+    description:
+      "Two volumes in cubic centimetres. The cuboid measures 3 cm by 4 cm by 5 cm. Its volume is 3 times 4 times 5, which is 60 cm³. The cube has 5 cm edges. Its volume is 5 times 5 times 5, which is 125 cm³.",
+  },
+  pythagoras: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "short leg", value: "3 cm", weight: 3 / 5 },
+        { label: "long leg", value: "4 cm", weight: 4 / 5 },
+        { label: "hypotenuse", value: "5 cm", weight: 5 / 5 },
+      ],
+    },
+    description:
+      "A right triangle with a short leg of 3 cm, a long leg of 4 cm and a hypotenuse of 5 cm. Three squared is 9, and four squared is 16. 9 plus 16 is 25, and the square root of 25 is 5. The bars show the three sides to scale.",
+  },
+  "trig-ratios": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "opposite", value: "6.88 cm", weight: Math.sin((35 * Math.PI) / 180) },
+        { label: "hypotenuse", value: "12 cm", weight: 12 / 12 },
+      ],
+    },
+    description:
+      "A right triangle with a 35 degree angle and a hypotenuse of 12 cm. The sine of 35 degrees is the opposite side over the hypotenuse. The opposite side is 12 times the sine of 35 degrees. The sine of 35 degrees is about 0.574, so the opposite side is about 6.88 cm.",
+  },
+  "area-perimeter": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "rectangle", value: "24 cm²", weight: 24 / 25 },
+        { label: "square", value: "25 cm²", weight: 25 / 25 },
+      ],
+    },
+    description:
+      "Two shapes with the same perimeter of 20 cm. A rectangle 6 cm by 4 cm has area 6 times 4, which is 24 cm². A square of side 5 cm has area 5 times 5, which is 25 cm². Their perimeters match, and their areas are almost the same.",
+  },
+  "completing-square": {
+    spec: { kind: "bar-parts", parts: ["3x", "3x"], weights: [3, 3], total: "6x" },
+    description:
+      "The middle term of (x + 3) squared is 6x. It splits into 3x and 3x, one from each bracket. 3x plus 3x is 6x. The constant is 3 times 3, which is 9, so (x + 3) squared is x² + 6x + 9.",
+  },
+  "algebra-expand": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "8x − 20", value: "20", weight: 20 / 35 },
+        { label: "8x − 5", value: "35", weight: 35 / 35 },
+      ],
+    },
+    description:
+      "Check the expansion of 4(2x − 5) at x = 5. The correct expansion is 8x − 20, which gives 40 − 20 = 20. The wrong expansion, 8x − 5, gives 40 − 5 = 35. Only 8x − 20 matches four times five, which is 20.",
+  },
+  simultaneous: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x", value: "3", weight: 3 / 3 },
+        { label: "y", value: "2", weight: 2 / 3 },
+      ],
+    },
+    description:
+      "Add the simultaneous equations 2x + 3y = 12 and 4x − 3y = 6. The plus 3y and the minus 3y cancel, leaving 6x = 18, so x = 3. Put x = 3 into the first equation. 6 + 3y = 12, so 3y = 6 and y = 2. The bars show x = 3 and y = 2 to scale.",
+  },
+  "indices-intro": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "2⁹", value: "512", weight: 512 / 1024 },
+        { label: "2¹⁰", value: "1024", weight: 1024 / 1024 },
+      ],
+    },
+    description:
+      "Two powers of two. Two to the ninth is 512. Two to the tenth is 1024. Each step up in the index doubles the value, because 2 times 512 is 1024. The index counts copies of the base, so 2 to the tenth means ten twos multiplied.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
