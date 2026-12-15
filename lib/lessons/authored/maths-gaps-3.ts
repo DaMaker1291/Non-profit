@@ -709,23 +709,22 @@ export const MATHS_PROOF = defineGapLesson({
     {
       heading: "Algebra turns a pattern into a general statement",
       paragraphs: [
-        "An even integer is 2n and an odd integer is 2n + 1, for some integer n. These forms are not examples. They cover every integer of that parity. Consecutive integers are n and n + 1, and consecutive odd integers are 2n + 1 and 2n + 3. The form carries the property the proof needs. The algebra can then work without losing generality.",
-        "A direct proof starts from the definitions and takes valid steps. It ends in the form the claim needs. A sum is even when the last line is 2 times an integer. A product is a multiple of 3 when it ends as 3 times an integer. Ending with “it looks even” is not enough, because the structure has to be visible.",
+        "An even integer has the form 2n. An odd integer has the form 2n + 1. Here n stands for any integer you like. That form covers every odd number, not a chosen few. Two odd numbers can be written 2m + 1 and 2n + 1. Two consecutive integers are n and n + 1. Consecutive odd integers are 2n + 1 and 2n + 3. The algebra assumes each letter is a whole number. Once the letters are in place, the working covers all cases at once. A conjecture is a claim you suspect is true. A proof is the argument that settles it.",
+        "A direct proof begins from definitions such as these. A proof of this kind is also called an algebraic proof. Each step follows by valid algebra. The last line must show the structure the claim names. A sum is even when it is written as 2 times an integer. A product is divisible by 3 when it ends as 3 times an integer. Ending with a phrase like it looks even is not enough. The required form has to be visible on the page. That final line is the conclusion of the argument. A short chain of clear steps is better than a long leap. Each step should be one you could explain to a friend. If a step needs a reason, write that reason down.",
       ],
     },
     {
       heading: "One counterexample defeats a universal claim",
       paragraphs: [
-        "A statement that claims every n is false once one valid n fails. The counterexample must meet the conditions of the statement. Testing n = 0 against a claim about positive integers proves nothing. Once a valid exception is found, the claim is disproved. No further cases are needed.",
-        "A counterexample does not show the statement is false for every value. It shows the universal claim is false, and other values may still satisfy it. The precise conclusion is that the statement fails for all n because n = 2 fails. Saying the statement is always false overstates what one exception proves.",
+        "A universal statement says that something holds for every case. One valid exception is enough to disprove it. That exception is called a counterexample. The counterexample must satisfy the conditions of the statement. Testing n = 0 against a claim about positive integers proves nothing. Testing an integer squarely where it belongs does prove something. Every odd square is one more than a multiple of eight. That claim survives many tests. Testing 1, 3 and 5 is still not a proof. The next odd number might be the one that fails.",
+        "A counterexample also has a limit. It proves the general claim is false. It does not show the property fails for every value. The square of 2 is 4, which is even. That one case ends the claim that all squares are odd. Other squares such as 9 and 25 are still odd. So the careful conclusion is narrow. The claim is not true for all integers. Saying odd squares never occur would be a different claim. The converse of a statement may also be false. A proof of one direction says nothing about the other.",
       ],
     },
     {
       heading: "Exhaustion is for a finite set of cases",
       paragraphs: [
-        "Proof by exhaustion checks every possible case. It fits a finite, small set of cases. Examples are the last digit of a square, or the remainders modulo 4. It does not fit all integers. There are infinitely many, and no checklist can cover them.",
-        "The method needs a reason that the list is complete. Checking 1, 2 and 3 is not exhaustion unless the statement is only about those three values. Stating the case split, and why it covers every possibility, is part of the proof. Without that reason the work is a sample. A sample cannot establish a universal claim.",
-        "A classic case is the last digit of a square. Every square ends in 0, 1, 4, 5, 6 or 9. Checking each digit class covers every integer, because no other digit is possible. The list is finite, and the note that it is complete is the proof.",
+        "Proof by exhaustion checks every case that could occur. It only works when the list of cases is finite. Modulo 4 gives four cases, namely remainders 0, 1, 2 and 3. A square modulo 4 is never 3. Check each remainder and the claim is settled. The same idea works for the last digit of a square. A square can only end in 0, 1, 4, 5, 6 or 9. Those six endings cover every possible integer. Four cases is small enough to list one by one. The list is short, and the case split is complete.",
+        "Exhaustion fails when the set is infinite. Integers go on with no end, so no checklist reaches them. Checking 1, 2 and 3 only proves those three cases. That is a sample, not a proof. State why the case split covers every possibility. Without that reason the work is only evidence. A finite list needs a reason for its completeness. The last digit works because there are ten digits and no more. A remainder list works because division by k has exactly k remainders. Write that reason beside the cases, and the argument is complete.",
       ],
     },
   ],

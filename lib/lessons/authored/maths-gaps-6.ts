@@ -725,23 +725,22 @@ export const MATHS_ITERATION = defineGapLesson({
     {
       heading: "A rearrangement turns a root into a fixed point",
       paragraphs: [
-        "A root of the equation satisfies x = g(x) for some rearrangement. Start with x₀, then compute x₁ = g(x₀) and x₂ = g(x₁). A fixed point of g returns itself, and that value is the root you want. The iteration is a search for it.",
-        "Two rearrangements of one equation can behave in two ways. Take x² − x − 2 = 0. The form x = (x + 2)/x is one, and x = x² − 2 is the other. The first may close in from a good start, and the second runs away. Both are correct at the root. Choosing a stable form is part of the method.",
+        "Some equations cannot be neatly solved by factorising. Iteration offers a way to approximate their roots. First, rewrite the equation in the form x = g(x). For x³ + x = 20, one rewrite is x = ∛(20 − x). The right-hand side is the rule g. A root of the original makes both sides equal. At that point the input matches the output. Such a value is called a fixed point of g. Then feed each answer back in as the next input. The rule g is any rearrangement with x alone on the left.",
+        "The notation xₙ₊₁ = g(xₙ) marks the step number. A small number beside x is a step label. It is not a power. Start with x₀, a chosen starting value. Then x₁ = g(x₀) and x₂ = g(x₁). Pick the rearrangement with care. One valid form is x = (x + 2)/x. Another valid form is x = x² − 2. Both rearrange x² − x − 2 = 0. Yet one can close in while the other moves away. Near the root 2, the second has a gradient of 4. A gap there is multiplied by about four each step. So a start near 2 is pushed away. A stable form is part of the method, not an optional extra.",
       ],
     },
     {
       heading: "Convergence is a shrinking gap",
       paragraphs: [
-        "A sequence converges when each value sits closer to a limit. On a calculator the digits settle: 3, 4, 4.5, 4.75 and on toward 5. The gaps 1, 0.5, 0.25 and 0.125 shrink by a fixed factor. That factor is tied to the slope of g near the fixed point. A slope below one in size usually shrinks the gap.",
-        "Divergence is the opposite. The values move apart or grow without limit. An oscillation can also hold two values and never settle. Checking several steps is part of the method, and not an extra. One steady-looking output can be the first step of a slow drift.",
+        "Start with x₀ = 1 and use xₙ₊₁ = (xₙ + 5)/2. The values go 1, 3, 4, 4.5, 4.75 and so on. The gaps are 2, 1, 0.5 and 0.25. Each gap is half the gap before it. The sequence settles toward the fixed point 5. A sequence like this is said to converge. The rule has gradient 1/2, and its size is below one. That is why every step shrinks the gap. This rule assumes the gradient stays below one in size near the root.",
+        "Other sequences behave badly. A poor rearrangement makes the gaps grow. The values then run away from the root. That behaviour is called divergence. Some rules swing between two values forever. That is oscillation, and it never settles. Test a few steps before you trust a rule. Watch the gaps rather than one value alone. A single quiet step can still be the start of a drift. Write down every value so you can see the pattern.",
       ],
     },
     {
       heading: "Accuracy and checking",
       paragraphs: [
-        "Iteration gives an approximation, so report it to the accuracy asked. Stopping when two values round the same is a practical rule. The final value should still go into the original equation. A value may fit the rearrangement and not the original. That is a different root or a slip.",
-        "The starting value matters. A rearrangement can have several fixed points, and two starts can reach two of them. A sketch or a sign change helps you start near the root you want. The method refines a guess, and it does not replace understanding. A poor start can reach the wrong root even with a stable rule.",
-        "A table of steps makes the check easy. Write the step number, the value and the gap beside it. When the gap falls below the tolerance, the row before it is the answer. The table also shows a divergence early, before a long run wastes time. Two columns are enough for most exam questions.",
+        "An iteration gives an approximation, so report it to the accuracy asked. Stop when two successive values round to the same answer. Then state your answer to that many decimal places. Always check the final value in the original equation. Substitute it into x³ + x = 20 and find the residual. A value may satisfy the rearrangement and fail the original. A rounding slip or a different fixed point can do that. Replace the value and run another step if the residual looks large. Round only at the end, and keep extra digits while you work.",
+        "Your starting value decides which root you find. A rule can have more than one fixed point. A sketch or a sign change shows where the root lies. Pick a start on the correct side of it. For x³ + x = 20, x₀ = 2 gives x₁ ≈ 2.621. Then x₂ ≈ 2.590 and x₃ ≈ 2.592. The values have settled near 2.59. Check it: 2.59³ + 2.59 ≈ 19.96. That is close to 20, and 2.59 is the root to two decimal places. Keep a short table of step number and value. The table shows convergence or divergence early. Iteration refines a guess, and it does not replace understanding.",
       ],
     },
   ],

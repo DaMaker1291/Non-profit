@@ -62,22 +62,22 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
     {
       heading: "A locus is a set defined by a condition",
       paragraphs: [
-        "A locus is every point that satisfies one stated rule. It is not a single point, and not the region inside a boundary. “Exactly 4 cm from A” is a circle of radius 4 cm. “No more than 4 cm from A” is the filled disc, boundary included. The word “exactly” gives a curve. The words “at most” give a region. Read the inequality before you draw anything.",
-        "Distance from a line is measured at right angles to it. Points a fixed distance from a line form two parallel lines, one on each side. A segment is not an infinite line. Past each end, the nearest point is the endpoint, not the segment. That part of the locus is a semicircle. The shape changes at the ends, so a complete locus covers them.",
+        "A locus is the collection of every point that obeys one rule. It is never a single point, unless the rule leaves only one. The wording of the rule decides the shape you draw. Take a fixed point A. All points exactly 4 cm from A form a circle with radius 4 cm. Now change the wording to no more than 4 cm. The locus becomes the whole filled disc, edge included. Draw the boundary first, then decide whether the inside belongs. Read carefully for words such as exactly, at least and at most.",
+        "Distance from a straight line is always measured at right angles. Points a set distance from a line form two parallel lines, one on either side. A line segment has two ends, and past each end the nearest point changes. Beyond an endpoint, the closest part of the segment is that endpoint. So around each end the locus is a semicircle. The full locus is therefore two parallel lines joined by two semicircles. This model assumes the distance is measured perpendicular to the line. It also assumes the segment is straight and has a constant length.",
       ],
     },
     {
       heading: "Equal distances produce bisectors",
       paragraphs: [
-        "The perpendicular bisector of AB holds every point equally far from A and from B. Each point on it makes an isosceles triangle with A and B. The two distances then match. The construction uses arcs of equal radius from A and from B. Their two crossing points fix the line. A point off the line is closer to one endpoint, so the boundary is exact.",
-        "The angle bisector holds every point equally far from the two arms of an angle. A point on the bisector has the same perpendicular distance to each arm. An arc from the corner marks equal distances along the arms, at D and E. Equal arcs from D and E cross at F. The line from the corner through F splits the angle equally.",
+        "Two points A and B can be equally far from a third point P. Every point with PA equal to PB lies on one special line. That line is called the perpendicular bisector of AB. It crosses AB at the midpoint, and it meets AB at 90°. To construct it, set a compass wider than half of AB. Draw arcs of the same radius from A, above and below the segment. Do the same from B with the radius unchanged. The two crossing points are now marked. Join them with a straight edge. Each crossing point is equally far from A and from B. So the line holds every such point.",
+        "An angle can also be cut into two equal halves. The line that does this is called the angle bisector. Any point on that line has the same perpendicular distance to each arm. Start with an arc centred on the corner, cutting both arms. Call those two points D and E. From D, draw an arc inside the angle. With the same radius, draw an arc from E. The two arcs meet at a point we call F. A straight line from the corner through F divides the angle equally. If you own a protractor, use it to check both halves. The construction assumes the arcs keep one fixed radius. It also assumes the arms meet at a single corner point.",
       ],
     },
     {
       heading: "Combine loci by intersecting their boundaries",
       paragraphs: [
-        "When a point must satisfy two conditions, each condition gives a locus of its own. The solution is where the two loci meet. Take “5 m from the wall and 3 m from the tap”. The circle meets the parallel lines at particular points. With inequalities, the solution is the overlap of two regions. Its boundary is made of pieces of each locus.",
-        "A region problem needs a clear final description. Say which arcs and segments enclose it. Say which side of each boundary is included. Shading the wrong side is a common error, even when the construction is right. Test one point inside the region against both conditions. That check shows whether the shading matches the rule.",
+        "Some questions give a point two conditions at the same time. Draw the locus for each condition separately. The answer is found where the two drawings meet. A tree five metres from a wall lies on two parallel lines. A tree three metres from a tap lies on a circle. Places that fit both rules sit where the circle cuts the lines. Count those crossing points before you write the answer. A circle might cut a line twice, once, or not at all. That count is part of what the question asks for.",
+        "Sometimes the rule uses inequalities rather than one exact distance. Then each condition describes a region instead of a curve. The solution is the overlap, which is the area satisfying both conditions. Its border is built from parts of the two loci. Say which arcs and line pieces make the boundary. Say also which side of each boundary counts. A useful check is to pick one test point inside your region. Test it against both conditions. If both hold, the shading matches the rule.",
       ],
     },
   ],
@@ -428,22 +428,22 @@ export const MATHS_BEARINGS = defineGapLesson({
     {
       heading: "North is the reference line",
       paragraphs: [
-        "A bearing is measured clockwise from north. East is 090°. South is 180°. West is 270°. Always start from north. A wide page makes the flat edge look important. The flat edge is not the reference. Draw a north line through the point. Three digits are part of the answer. 45° and 045° are the same angle. The leading zero says the number is a bearing. A bearing lies between 000° and 360°.",
-        "To measure a bearing, draw a north line at the point. Start at 000° on that line. Turn clockwise and read the angle. If a question gives an anticlockwise angle, convert it. Subtract it from 360°. An anticlockwise turn is a different direction. It is not a smaller bearing. The direction of the turn is part of the meaning.",
+        "A bearing tells you which way to face. It is an angle, counted clockwise, starting at north. Draw a short line pointing up and call it north. Zero sits on that line. Turn to the right and the numbers grow. East is 090°, south is 180°, and west is 270°. The flat edge of the paper never matters. Only the north line is the starting point. A whole turn reaches 360°, which points north again.",
+        "Bearings are written with three digits, so they always look the same. The angle 45° becomes 045°. The angle 5° becomes 005°. This habit stops a reader confusing a bearing with a slope. It also marks the value as a bearing at a glance. Keep the answer between 000° and 360°. A full turn counts as 000°, not 360°. Any larger number has gone round the full circle. Some questions give a turn anticlockwise. To convert it, subtract that angle from 360°. A bearing of that size is still read clockwise from north.",
       ],
     },
     {
       heading: "The back bearing is a half turn",
       paragraphs: [
-        "A journey from A to B has one bearing. The journey from B back to A has another. The two directions are opposite. So the back bearing differs by 180°. The bearing is θ. The back bearing is θ + 180°. If the answer passes 360°, subtract 360°. 060° goes to 240°. 310° goes to 130°. Both journeys use one line. They face opposite ways along it.",
-        "A long journey has several legs. Each leg has its own bearing. The back bearing belongs to one leg only. It is not the sum of the headings. Draw a north line at each point. That stops a bearing being carried across a turn. Two north lines beat one remembered rule.",
+        "Suppose a boat leaves A on a bearing and reaches B. The direction from B back to A is the back bearing. It looks back along the same straight line. The two directions differ by exactly half a turn. So add 180° to the outward bearing. If the total reaches 360° or more, subtract 360°. Try 060°: adding 180° gives 240°. Try 310°: adding 180° gives 490°, then subtracting 360° gives 130°. The pair of bearings always points in opposite directions.",
+        "Every separate leg of a journey has its own bearing. Turning a corner starts a new bearing from the new point. Never add a back bearing to the next leg. Instead, draw a fresh north line at every station. Sketch the points roughly to scale before you calculate anything. A sketch with those parallel north lines keeps each angle honest. The drawing assumes every north line points in the same direction across the page. That is a good model for a small area of the Earth. On a globe, meridians do converge.",
       ],
     },
     {
       heading: "Bearings turn into triangle problems",
       paragraphs: [
-        "Two routes from one point make a triangle. Two bearings from that point give the angle between them. Subtract the smaller bearing from the larger. That difference is the angle inside the triangle. Then choose a rule. Two sides and the angle between them need the cosine rule. A matching side and angle pair allows the sine rule. The bearings build the triangle. The triangle does not hand the bearings back.",
-        "The triangle gives an angle, not a heading. Convert it back to a bearing. A 40° angle could mean 040°, 140° or 220°. The side of north decides which. Sketch the north line and the direction first. Then write three digits. The sketch is the check. It shows the triangle and the compass describe one journey.",
+        "Two routes leaving one point form the arms of an angle. Subtract the smaller bearing from the larger one. That difference is the angle inside the triangle. It is the included angle between the two sides. Now pick the right rule. If you know two sides and the angle between them, use the cosine rule. If you know a matching side and angle pair, the sine rule fits. The bearings help you build the triangle. Work through the triangle to find lengths or missing angles. Label each side with its length before you calculate. Keep the units in the final answer. The cosine rule assumes a flat triangle with straight sides. It also assumes the two side lengths stay constant along the legs.",
+        "An angle found by a rule is not yet a heading. Turn it back into a bearing and think about direction. The same sized angle could point towards many headings. A sketch shows which side of north your answer lies on. Draw north, then the direction, then mark the angle. Write the answer with three digits, just as the question expects. If a total passes 360°, subtract 360° to bring it back. For example, an angle of 40° east of north is 040°. An angle of 40° west of north is 320°. The sketch and the number should tell one story. A quick drawing catches an answer that points the wrong way.",
       ],
     },
   ],

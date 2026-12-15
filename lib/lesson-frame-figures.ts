@@ -557,6 +557,46 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "The graph of y = x squared minus 4x plus 3 crosses the x-axis at two roots. One root is at x = 1. The other is at x = 3. The curve is symmetric about the line x = 2, where its lowest point is (2, minus 1).",
   },
+
+  bearings: {
+    spec: { kind: "frame-circle", sectorDegrees: 60, angleLabel: "060°", noteLabel: "clockwise from north" },
+    description:
+      "A bearing measured from the north line. Turn clockwise from north through sixty degrees and you face along the bearing 060. A bearing is always written with three figures and is always below 360.",
+  },
+  "loci-constructions": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "from A", value: "5 cm", weight: 1 },
+        { label: "from B", value: "5 cm", weight: 1 },
+      ],
+    },
+    description:
+      "A point on the perpendicular bisector of two points A and B. It is the same distance from each, five centimetres here. Every point on the bisector is equidistant from A and B.",
+  },
+  iteration: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x1", value: "3", weight: 0.6 },
+        { label: "x2", value: "4", weight: 0.8 },
+        { label: "x3", value: "4.5", weight: 0.9 },
+      ],
+    },
+    description:
+      "Successive values from an iteration, drawn to scale against a limit of five. Start at x0 = 1 with x next = (x + 5) / 2. The first three values are 3, 4 and 4.5. They creep closer to 5 each time.",
+  },
+  proof: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "4 + 5", value: "9", weight: 0.6 },
+        { label: "7 + 8", value: "15", weight: 1 },
+      ],
+    },
+    description:
+      "Two examples of one claim: the sum of two consecutive whole numbers is always odd. Four plus five is nine. Seven plus eight is fifteen. The algebra shows it for every case: n + (n + 1) = 2n + 1, which is odd.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {

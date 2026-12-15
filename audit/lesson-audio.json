@@ -24113,31 +24113,31 @@
       "words": 23
     },
     "maths/proof/idea-1": {
-      "hash": "78fd1520ac85d71f",
-      "bytes": 35638,
-      "seconds": 8.8,
+      "hash": "0cfc87953f8ff6f2",
+      "bytes": 22327,
+      "seconds": 5.3,
       "audio": "/audio/maths/proof/idea-1.m4a",
       "subject": "maths",
       "conceptId": "proof",
-      "words": 22
+      "words": 16
     },
     "maths/proof/idea-2": {
-      "hash": "2e5974b6425e12bd",
-      "bytes": 33885,
-      "seconds": 8.2,
+      "hash": "2100f74f537e4d56",
+      "bytes": 30222,
+      "seconds": 7,
       "audio": "/audio/maths/proof/idea-2.m4a",
       "subject": "maths",
       "conceptId": "proof",
-      "words": 22
+      "words": 18
     },
     "maths/proof/idea-3": {
-      "hash": "2a17c6e65d97e582",
-      "bytes": 28258,
-      "seconds": 6.6,
+      "hash": "8edda36cc10a127f",
+      "bytes": 28604,
+      "seconds": 6.7,
       "audio": "/audio/maths/proof/idea-3.m4a",
       "subject": "maths",
       "conceptId": "proof",
-      "words": 15
+      "words": 19
     },
     "maths/proof/see-1": {
       "hash": "10324597d3674c78",
@@ -25058,31 +25058,31 @@
       "words": 22
     },
     "maths/loci-constructions/idea-2": {
-      "hash": "516ad62175788f1e",
-      "bytes": 36174,
-      "seconds": 8.7,
+      "hash": "b80131a8b1a01832",
+      "bytes": 32460,
+      "seconds": 7.4,
       "audio": "/audio/maths/loci-constructions/idea-2.m4a",
       "subject": "maths",
       "conceptId": "loci-constructions",
-      "words": 27
+      "words": 26
     },
     "maths/loci-constructions/idea-1": {
-      "hash": "4604626c5d5c1ef7",
-      "bytes": 36266,
-      "seconds": 8.6,
+      "hash": "eee67f8efe1880ee",
+      "bytes": 34341,
+      "seconds": 7.8,
       "audio": "/audio/maths/loci-constructions/idea-1.m4a",
       "subject": "maths",
       "conceptId": "loci-constructions",
-      "words": 23
+      "words": 24
     },
     "maths/loci-constructions/idea-3": {
-      "hash": "8b461696f709a5a9",
-      "bytes": 34841,
-      "seconds": 8.5,
+      "hash": "9bf57d67478a08a8",
+      "bytes": 29875,
+      "seconds": 6.8,
       "audio": "/audio/maths/loci-constructions/idea-3.m4a",
       "subject": "maths",
       "conceptId": "loci-constructions",
-      "words": 23
+      "words": 18
     },
     "maths/loci-constructions/see-1": {
       "hash": "0563547a47f203ab",
@@ -25247,31 +25247,31 @@
       "words": 18
     },
     "maths/bearings/idea-1": {
-      "hash": "9a45fa83d31a3f12",
-      "bytes": 20545,
-      "seconds": 4.7,
+      "hash": "3d5a4fe05980e316",
+      "bytes": 29156,
+      "seconds": 6.7,
       "audio": "/audio/maths/bearings/idea-1.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 11
+      "words": 17
     },
     "maths/bearings/idea-2": {
-      "hash": "b93b689a69862617",
-      "bytes": 22239,
-      "seconds": 5.2,
+      "hash": "1d3595cd500b021d",
+      "bytes": 26065,
+      "seconds": 6.1,
       "audio": "/audio/maths/bearings/idea-2.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 18
+      "words": 22
     },
     "maths/bearings/idea-3": {
-      "hash": "707531174ca0d193",
-      "bytes": 25088,
-      "seconds": 5.6,
+      "hash": "faea247147d416d6",
+      "bytes": 26275,
+      "seconds": 6.3,
       "audio": "/audio/maths/bearings/idea-3.m4a",
       "subject": "maths",
       "conceptId": "bearings",
-      "words": 18
+      "words": 19
     },
     "maths/bearings/see-2": {
       "hash": "97094d9bd15d29da",
@@ -26003,27 +26003,27 @@
       "words": 21
     },
     "maths/iteration/idea-1": {
-      "hash": "8cbd55cfcf8d04d7",
-      "bytes": 47366,
-      "seconds": 10.9,
+      "hash": "f72fd52523a4e16a",
+      "bytes": 30345,
+      "seconds": 7.1,
       "audio": "/audio/maths/iteration/idea-1.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 24
+      "words": 16
     },
     "maths/iteration/idea-2": {
-      "hash": "8d88844db4d86fad",
-      "bytes": 47528,
-      "seconds": 11.3,
+      "hash": "5ebcfd7585b22531",
+      "bytes": 55216,
+      "seconds": 13.2,
       "audio": "/audio/maths/iteration/idea-2.m4a",
       "subject": "maths",
       "conceptId": "iteration",
-      "words": 25
+      "words": 23
     },
     "maths/iteration/idea-3": {
-      "hash": "c7b945724c42f3be",
-      "bytes": 33255,
-      "seconds": 8.1,
+      "hash": "ee0fd2a2c25a6389",
+      "bytes": 35353,
+      "seconds": 8.3,
       "audio": "/audio/maths/iteration/idea-3.m4a",
       "subject": "maths",
       "conceptId": "iteration",
@@ -26809,12 +26809,12 @@
     }
   },
   "lessons": {
-    "maths/quadratic-graphs": {
+    "maths/proof": {
       "subject": "maths",
-      "conceptId": "quadratic-graphs",
+      "conceptId": "proof",
       "frames": 21,
-      "bytes": 708175,
-      "seconds": 168.98000000000002
+      "bytes": 732966,
+      "seconds": 173.4
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26859,6 +26859,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-15T04:48:38.787Z",
+  "renderedAt": "2026-12-15T05:24:09.485Z",
   "engine": "piper"
 }

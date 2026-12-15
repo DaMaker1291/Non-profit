@@ -78728,7 +78728,7 @@
     "concepts": [
       "proof"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -79246,7 +79246,7 @@
     "concepts": [
       "proof"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -79502,7 +79502,7 @@
     "concepts": [
       "proof"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -79630,7 +79630,7 @@
     "concepts": [
       "proof"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -85369,7 +85369,7 @@
     "concepts": [
       "loci-constructions"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -85887,7 +85887,7 @@
     "concepts": [
       "loci-constructions"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -86143,7 +86143,7 @@
     "concepts": [
       "loci-constructions"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -86271,7 +86271,7 @@
     "concepts": [
       "loci-constructions"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -86672,7 +86672,7 @@
     "concepts": [
       "bearings"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -87190,7 +87190,7 @@
     "concepts": [
       "bearings"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -87446,7 +87446,7 @@
     "concepts": [
       "bearings"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -87574,7 +87574,7 @@
     "concepts": [
       "bearings"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
