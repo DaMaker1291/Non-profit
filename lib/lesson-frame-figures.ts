@@ -523,6 +523,40 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "The same start with two different amounts taken away. Take 19 from 52 and the difference is 33. Take 29 from 52 and the difference is 23. Taking ten more away leaves ten less.",
   },
+
+  division: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "12 ÷ 4", value: "3", weight: 0.75 },
+        { label: "12 ÷ 3", value: "4", weight: 1 },
+      ],
+    },
+    description:
+      "The same twelve shared two ways. Sharing twelve into four equal groups gives three in each. Sharing twelve into three equal groups gives four in each. A larger divisor makes a smaller share.",
+  },
+  addition: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "20 + 30", value: "50", weight: 0.83 },
+        { label: "20 + 40", value: "60", weight: 1 },
+      ],
+    },
+    description:
+      "Holding one addend fixed while the other grows. Twenty plus thirty is fifty. Twenty plus forty is sixty. Adding ten more to one addend adds ten to the sum.",
+  },
+  "quadratic-graphs": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "first root", value: "1", weight: 0.33 },
+        { label: "second root", value: "3", weight: 1 },
+      ],
+    },
+    description:
+      "The graph of y = x squared minus 4x plus 3 crosses the x-axis at two roots. One root is at x = 1. The other is at x = 3. The curve is symmetric about the line x = 2, where its lowest point is (2, minus 1).",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {

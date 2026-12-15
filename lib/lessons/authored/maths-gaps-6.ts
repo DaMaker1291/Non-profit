@@ -60,25 +60,26 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
     {
       heading: "The coefficient of x² decides the shape",
       paragraphs: [
-        "The graph of y = ax² + bx + c is a parabola. A positive a opens the arms upward and gives a minimum. A negative a opens them downward and gives a maximum. The size of a sets the width, so a large value makes a narrow curve. The constant c is the y-intercept, because x = 0 leaves c.",
-        "The roots are where y = 0, so they are the x-intercepts. A quadratic can have two roots, one repeated root, or none. The discriminant b² − 4ac decides before you solve. It is positive for two roots, zero for one, and negative for none. The crossings on the graph must agree with that sign.",
+        "Every quadratic graph is a curve called a parabola. Its equation has the form y = ax² + bx + c. The sign of a tells you which way the arms point. When a is positive, both arms rise and the curve has a lowest point. When a is negative, both arms fall and the curve has a highest point. A bigger value of a squeezes the curve narrower. A small fraction of a below one widens it. The number c is the height where the curve meets the y-axis. Put x equal to zero and only c remains. That point is the y-intercept.",
+        "Where the curve crosses the x-axis, the value of y is zero. Those crossing points are the roots of the equation. A quadratic can cross twice, touch once or miss the axis. The discriminant, written b² − 4ac, settles which case occurs. A positive result means two separate crossings. A result of zero means the curve just touches the axis. A negative result means the curve never reaches y = 0. The graph and the algebra must tell the same story. If the sign of the discriminant says two crossings, your sketch should show two. That check assumes the equation is written as ax² + bx + c = 0. It also assumes a is not zero.",
       ],
     },
     {
       heading: "Completing the square locates the vertex",
       paragraphs: [
-        "The form y = (x − h)² + k puts the vertex at (h, k). The square is zero at x = h, and it is never negative. When the bracket is added, k is the minimum. When it is subtracted, k is the maximum. For y = x² − 4x + 3, the completed square is (x − 2)² − 1. The vertex is (2, −1), and the axis is x = 2.",
-        "The axis of symmetry sits halfway between the roots when both exist. For roots 1 and 3 that midpoint is 2, which matches the vertex. This is a check on both sums. If the vertex is not halfway between the roots, one of them is wrong.",
+        "Rewriting a quadratic by completing the square shows the turning point at a glance. The pattern looks like y = (x − h)² + k. A square can never be negative, so its smallest value is zero. That happens when x equals h. At that moment y equals k. So the point (h, k) is the vertex. When the arms point upward, the vertex is a minimum. A reflected pattern gives a maximum instead. One example is y = −(x − h)² + k. Take y = x² − 4x + 3. Completing the square turns it into (x − 2)² − 1. The vertex is therefore (2, −1).",
+        "The vertical line through a vertex cuts the curve into two mirror halves. That line is the axis of symmetry. Its equation is simply x = h. When two roots exist, the axis lies exactly halfway between them. Add the roots and halve the total to find the midpoint. For roots 1 and 3, the midpoint is 2. That agrees with the vertex at x = 2. This gives a quick check on your working. Compare the midpoint with the completed square. If they disagree, one of the two steps is wrong. The matching midpoint assumes both roots are real. It also assumes the curve is symmetric about the line.",
       ],
     },
     {
-      heading: "Sketch the structure, not a table of points",
+      heading: "Sketch the shape from the algebra",
       paragraphs: [
-        "A useful sketch marks four things. The roots, the y-intercept, the vertex and the direction of opening. Those four fix the shape well enough to answer questions. They show where the graph is positive, negative or increasing. A table of values can add detail, but it should not be the source. Every marked point should trace back to a calculation.",
-        "The sketch also solves inequalities. Take a curve that opens upward and crosses at 1 and 3. It sits below the axis between the roots, and above the axis outside them. Reading that from the sketch is faster than testing values. It works when the roots and the opening direction are right. Then the sketch turns algebra into a question. Which side of the axis does the curve lie on?",
+        "A reliable sketch shows four features, not a scatter of plotted points. Mark the roots on the x-axis where the curve crosses. Mark the y-intercept where x is zero. Mark the vertex, with a clear minimum or maximum. Then make the arms follow the sign of a. Those four pieces fix the shape well enough to answer questions. They also show where the graph is positive or negative. A short table of values can add detail, but it should not decide the shape. Each marked point must trace back to a calculation.",
+        "The same sketch solves quadratic inequalities. Picture a curve that opens upward and crosses at 1 and 3. Between those roots the curve dips below the x-axis. Outside them both arms rise above it. So x² − 4x + 3 is negative for values strictly between 1 and 3. It is positive when x is less than 1 or greater than 3. Reading this from a sketch works only when your roots and direction are right. The picture assumes the curve has two real crossings. With a correct drawing, a question about signs becomes quick to answer.",
       ],
     },
   ],
+
   representations: [
     {
       id: "r1",

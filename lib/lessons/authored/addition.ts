@@ -68,30 +68,32 @@ export const MATHS_ADDITION: AuthoredLesson = {
     hook:
       "A stadium turnstile counts 47 people through one gate and 25 through another. Nobody adds the digits 4, 7, 2 and 5 and gets 18. The queues are counted as amounts: forty-seven and twenty-five. The total is seventy-two.",
     why:
-      "Adding combines two amounts of the same kind. The written method keeps the kinds apart. Ones are added to ones, and tens to tens. When a column holds ten or more, ten of them are exchanged for one of the next column. That exchange is the only new idea here. Two things come from earlier work. You can count a group without losing your place. You know the single-digit facts, such as 7 plus 5. The third opening check probes those facts. If they are not secure, use counters or a ten-frame first. Build the fact, then return to the column method. The column sum is easier once the facts are automatic.",
+      "Adding combines two amounts of the same kind. The written method keeps the kinds apart. Ones are added to ones, and tens to tens. When a column reaches ten or more, exchange ten of them. They become one of the next column. That exchange is the only new idea here. Two things come from earlier work. You can count a group without losing your place. You know the single-digit facts, such as 7 plus 5. The third opening check probes those facts. If they are not secure, use counters or a ten-frame first. Build the fact, then return to the column method. The column sum is easier once the facts are automatic.",
   },
 
   explanation: [
     {
       heading: "You can only add things of the same kind",
       paragraphs: [
-        "Adding forty-seven and twenty-five means putting two collections together. There are forty-seven objects, and twenty-five more. The answer is one collection. To count it reliably, gather the objects by kind. Ones go with ones, and tens with tens. That is what the columns of a written sum do. They are not decoration. They are the instruction to add like with like.",
-        "This is why the numbers are written one above the other. The ones line up vertically. If the 7 and the 5 sat in different columns, the work would mix tens with ones. The total would describe a quantity nobody has. Aligning by column is why the method gives a correct answer.",
+        "Imagine pooling two piles of coins on a table. One pile holds forty-seven coins, and the other holds twenty-five. The job is to count the whole collection once. Group the coins before you count them. Tens go with tens, and loose ones with loose ones. Written addition does exactly this work. Each column collects like quantities, so the answer describes one real amount.",
+        "This is why you stack the numbers vertically before you add. The ones digits must sit directly above each other. Suppose a 7 and a 5 landed in separate columns. The sum would join unlike things. The result would describe an amount that does not exist. Lining up the columns is not tidiness for its own sake. It is the part that makes the method correct.",
+        "Reading across the columns left to right assumes every digit keeps its place value throughout. The column heading does not change when a digit moves. Only its position does. So a column of ones never becomes a column of tens by itself. Any change of size has to come from an exchange you carry out on purpose.",
       ],
     },
     {
       heading: "Carrying is an exchange, not a trick",
       paragraphs: [
-        "In 47 plus 25, the ones column holds 7 and 5. That is 12 ones. Twelve ones is one ten and two ones. The ten is exchanged for a single ten in the next column. Two ones stay where they are. The small 1 above the tens column records that exchange. It is not a lucky charm. It says one ten has moved in from the right.",
-        "Because it is an exchange, the amount never changes. Only its form changes. Twelve ones and one ten plus two ones are the same quantity. A learner who can say that can carry in any column. They can also explain why a column below ten needs no carry. There is nothing to exchange.",
+        "Now work through 47 plus 25. In the ones column, 7 and 5 give 12. Twelve loose ones will not stay in a single column. Ten of them are traded for one ten in the next column. That leaves 2 ones behind in their own place. A small 1 written above the tens column records the trade. It marks a ten that arrived from the right.",
+        "Because it is a trade, the amount stays the same. Only the written form changes. Ten ones plus the two left over equals one ten and two ones. A learner who sees that can carry in any column with confidence. They can also say why a column total below ten needs no carry. There is simply nothing to trade yet. The idea works in the hundreds and thousands columns too.",
+        "The carry is easy to forget once the tens are added. A learner who writes the small 1 but ignores it loses exactly ten. The method still looks finished, which is why the error hides. Always add the carried ten into the tens column. Then check the answer against a rough estimate. An estimate cannot prove a total, but it can catch a missing ten at once.",
       ],
     },
     {
       heading: "Order does not change the total, and that is useful",
       paragraphs: [
-        "Putting the collections together in the other order gives the same collection. So addition is commutative. Forty-seven plus twenty-five and twenty-five plus forty-seven are both seventy-two. Grouping three numbers differently also leaves the total unchanged. A long list can be added in whatever order is easiest.",
-        "That freedom is a calculation tool, not just a fact. Two hundred and three plus one hundred and ninety-eight is awkward in columns. But it is two hundred plus two hundred and one. That is four hundred and one. Notice a number close to a round one, then adjust. That is often faster, and always easier to check, than the written method.",
-        "Estimation uses the same freedom backwards. Round both numbers, add the rounded versions, then judge the written answer. A column total far from the estimate holds a slip. Do the columns again before you trust it.",
+        "Putting the two piles together in the opposite order gives the same collection. So addition is commutative. Forty-seven plus twenty-five and twenty-five plus forty-seven both make seventy-two. Grouping three numbers in a different way also leaves the total alone. That property is called associative. A long list can therefore be added in whatever order feels easiest.",
+        "That freedom is a tool, not merely a rule to quote. Two hundred and three plus one hundred and ninety-eight is clumsy in columns. Seen another way, it is two hundred plus two hundred and one. That comes to four hundred and one in one step. Spotting a number close to a round one pays off. Adjust it, then add the round parts.",
+        "Estimation works the same freedom in reverse. Round each number, add the rounded pair, then judge your written answer against it. A column total far from the estimate holds a slip. This shortcut assumes the rounded numbers stay close to the originals. When they do, a wrong answer is hard to miss. It is a rough test, not a proof. Work the columns again before you trust the figure.",
       ],
     },
   ],

@@ -82,23 +82,22 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       heading: "Two readings, one calculation",
       paragraphs: [
-        "Sharing splits an amount into a known number of equal parts. It asks how big each part is. 156 players in four buses gives 39 per bus. Grouping takes a known group size. It asks how many groups fit. 156 players in groups of four fills 39 buses. Both are division. The number sentence is the same. The question is different, and so is the meaning of a remainder.",
-        "The difference matters when the answer is not exact. Thirteen sweets shared between four children gives three each. One sweet is left. That sweet cannot be split without cutting it. Thirteen sweets in bags of four fills three bags. One sweet is left. The arithmetic is the same. Whether the remainder is a usable amount or an unfilled bag depends on the reading.",
+        "Sharing means splitting an amount into a set number of equal parts. You know how many parts there are and you want the size of each. Grouping works the other way round. You know the size of each group and you want the number of groups. Both are division and both use the same calculation. Both readings are taught side by side for this reason. With 156 players and 4 minibuses, sharing answers 39 players per minibus. Grouping asks a different question: how many groups of 4 players would those players make? The sum is 156 ÷ 4 either way. What the answer describes is not the same.",
+        "A remainder makes the difference clearer. Suppose 13 sweets go to 4 children. Each child gets 3 sweets and 1 sweet is left. Sharing leaves a sweet that cannot be split fairly without cutting it. Now pack the same sweets into bags of 4. You fill 3 bags and 1 sweet remains. Here the leftover is a bag that is not full yet. Only the reading tells you what the leftover means. The arithmetic never changes between these two cases. The question decides whether the leftover is a usable amount or an unfinished group.",
       ],
     },
     {
       heading: "The written method shares by column and carries what is left",
       paragraphs: [
-        "156 divided by 4 starts at the hundreds. One hundred will not make four whole hundreds. So it becomes ten tens, and that gives fifteen tens. Fifteen tens shared into four gives three tens each. Three tens are left. They become thirty ones, which join the six. Thirty-six ones shared into four is nine. Each share is thirty-nine.",
-        "Each step keeps the amount the same and changes its form. The exchanges in addition and subtraction did the same. The remainder from one column is not thrown away. It becomes ten of the next column down, as place value says. Dropping it is the most common error in this method.",
+        "Work through 156 ÷ 4 with a written method. Begin at the hundreds column. One hundred cannot make four whole hundreds, so change it into ten tens. Now you have fifteen tens to share. Fifteen tens shared between four gives three tens each. Three tens remain, so carry them into the ones column as thirty ones. A dropped ten would make the answer far too small. Add the six ones already there, and you have thirty-six ones. Thirty-six ones shared between four gives nine ones each. Every share is thirty-nine.",
+        "Each step keeps the value the same while changing its form. Addition and subtraction use the very same exchange. A remainder from one column is never thrown away. It becomes ten of the next column down, as place value says. Dropping that digit is the commonest slip in this method. The written method assumes each digit stays in its own place-value column. It also assumes the remainder is counted again in the column below. Check the answer by multiplying it by the divisor. If the product returns your starting number, the working is right.",
       ],
     },
     {
       heading: "Division does not always make smaller",
       paragraphs: [
-        "Dividing by a number above one gives a smaller answer. The amount is cut into more than one part. Dividing by a number below one does the opposite. How many halves fit in forty-seven? Ninety-four, because every whole holds two halves. The answer is larger than the start, and it is not an error.",
-        "Division and multiplication are inverses. So every division has a check. Multiply the answer by the divisor, then add any remainder. If the result is not the start, the working is wrong. The check works on decimals too, so use it even when the sums look easy.",
-        "Money shows the same carry into decimals. Three pounds shared between four people is not three pounds each. The pounds become hundredths, and the answer is seventy-five pence each. The written method does not stop at the decimal point.",
+        "Dividing by a number greater than one shrinks the amount. Dividing by a number below one makes it larger. Ask how many halves fit into 47. Every whole holds two halves, so 47 wholes hold 94 halves. The quotient 94 is bigger than the 47 you began with, and that is correct. Subtraction, by contrast, always reduces a positive number. Division depends on the size of the divisor. Compare the divisor with one before you decide what size to expect. That habit turns a guess into a prediction you can test.",
+        "Money shows how the carry continues into decimals. Share three pounds between four people. Each person gets seventy-five pence, not three pounds. The pounds become hundredths, and the written method carries on past the decimal point. Remember that dividing by 0.5 is not the same as halving. Halving 47 gives 23.5, while 47 ÷ 0.5 gives 94. A quotient with a remainder is not a decimal yet. To check any division, multiply the quotient by the divisor. Add a remainder if there is one. The result should restore the number you started with.",
       ],
     },
   ],

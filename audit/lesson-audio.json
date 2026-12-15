@@ -13619,31 +13619,31 @@
       "words": 15
     },
     "maths/addition/idea-1": {
-      "hash": "4ef8bbb6b046894e",
-      "bytes": 32068,
-      "seconds": 7.7,
+      "hash": "c9edf57cd2760864",
+      "bytes": 33342,
+      "seconds": 8.2,
       "audio": "/audio/maths/addition/idea-1.m4a",
       "subject": "maths",
       "conceptId": "addition",
-      "words": 16
+      "words": 19
     },
     "maths/addition/idea-2": {
-      "hash": "751f433e4303097a",
-      "bytes": 30876,
-      "seconds": 7.1,
+      "hash": "292b1bc9108c03b7",
+      "bytes": 28867,
+      "seconds": 6.8,
       "audio": "/audio/maths/addition/idea-2.m4a",
       "subject": "maths",
       "conceptId": "addition",
       "words": 15
     },
     "maths/addition/idea-3": {
-      "hash": "dfc037dbb7e73a46",
-      "bytes": 24403,
-      "seconds": 5.9,
+      "hash": "f5e8a4fc1fe35362",
+      "bytes": 28768,
+      "seconds": 6.5,
       "audio": "/audio/maths/addition/idea-3.m4a",
       "subject": "maths",
       "conceptId": "addition",
-      "words": 16
+      "words": 17
     },
     "maths/addition/see-1": {
       "hash": "fa46cbe76eb737cf",
@@ -14186,27 +14186,27 @@
       "words": 15
     },
     "maths/division/idea-1": {
-      "hash": "dc1d18b013d7acc5",
-      "bytes": 28770,
-      "seconds": 6,
+      "hash": "2870d1e08d0731b9",
+      "bytes": 28011,
+      "seconds": 6.9,
       "audio": "/audio/maths/division/idea-1.m4a",
       "subject": "maths",
       "conceptId": "division",
-      "words": 18
+      "words": 26
     },
     "maths/division/idea-2": {
-      "hash": "b85d6c275622c039",
-      "bytes": 30092,
-      "seconds": 7.1,
+      "hash": "e4c9e4fbaef28e62",
+      "bytes": 28393,
+      "seconds": 6.3,
       "audio": "/audio/maths/division/idea-2.m4a",
       "subject": "maths",
       "conceptId": "division",
-      "words": 16
+      "words": 15
     },
     "maths/division/idea-3": {
-      "hash": "17e83fcbe8de41b8",
-      "bytes": 25646,
-      "seconds": 5.8,
+      "hash": "b3d4e7234e589321",
+      "bytes": 31623,
+      "seconds": 7.5,
       "audio": "/audio/maths/division/idea-3.m4a",
       "subject": "maths",
       "conceptId": "division",
@@ -15356,13 +15356,13 @@
       "words": 20
     },
     "maths/percentages/idea-1": {
-      "hash": "82f727ec07401903",
-      "bytes": 16543,
-      "seconds": 3.9,
+      "hash": "ff26a95f102a2dd0",
+      "bytes": 28877,
+      "seconds": 6.8,
       "audio": "/audio/maths/percentages/idea-1.m4a",
       "subject": "maths",
       "conceptId": "percentages",
-      "words": 10
+      "words": 21
     },
     "maths/decimals/recap-4": {
       "hash": "b6dee8ba41b875a4",
@@ -15383,18 +15383,18 @@
       "words": 15
     },
     "maths/percentages/idea-2": {
-      "hash": "eeb334cee5b6b31d",
-      "bytes": 27978,
-      "seconds": 6.8,
+      "hash": "f2ed4ccd06099021",
+      "bytes": 44819,
+      "seconds": 10.4,
       "audio": "/audio/maths/percentages/idea-2.m4a",
       "subject": "maths",
       "conceptId": "percentages",
-      "words": 15
+      "words": 27
     },
     "maths/percentages/idea-3": {
-      "hash": "ab5cd6a80f367e36",
-      "bytes": 27147,
-      "seconds": 6.6,
+      "hash": "99a179317938d330",
+      "bytes": 30549,
+      "seconds": 7.3,
       "audio": "/audio/maths/percentages/idea-3.m4a",
       "subject": "maths",
       "conceptId": "percentages",
@@ -25625,31 +25625,31 @@
       "words": 15
     },
     "maths/quadratic-graphs/idea-1": {
-      "hash": "4fa2cbc49e7495bb",
-      "bytes": 33568,
-      "seconds": 7.9,
+      "hash": "fc63421ee26e5593",
+      "bytes": 33529,
+      "seconds": 7.5,
       "audio": "/audio/maths/quadratic-graphs/idea-1.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 25
+      "words": 22
     },
     "maths/quadratic-graphs/idea-2": {
-      "hash": "bbad5b99401e6dba",
-      "bytes": 41790,
-      "seconds": 9.9,
+      "hash": "b88a649668e5521e",
+      "bytes": 34473,
+      "seconds": 8.3,
       "audio": "/audio/maths/quadratic-graphs/idea-2.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 29
+      "words": 26
     },
     "maths/quadratic-graphs/idea-3": {
-      "hash": "7e58bbec18933a12",
-      "bytes": 31668,
-      "seconds": 7.7,
+      "hash": "37c7d9c04b9664c1",
+      "bytes": 34041,
+      "seconds": 8.2,
       "audio": "/audio/maths/quadratic-graphs/idea-3.m4a",
       "subject": "maths",
       "conceptId": "quadratic-graphs",
-      "words": 17
+      "words": 22
     },
     "maths/quadratic-graphs/see-1": {
       "hash": "c54d6108b0c95ab6",
@@ -26809,12 +26809,12 @@
     }
   },
   "lessons": {
-    "maths/subtraction": {
+    "maths/quadratic-graphs": {
       "subject": "maths",
-      "conceptId": "subtraction",
+      "conceptId": "quadratic-graphs",
       "frames": 21,
-      "bytes": 684990,
-      "seconds": 160.59999999999997
+      "bytes": 708175,
+      "seconds": 168.98000000000002
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26859,6 +26859,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-15T04:13:26.588Z",
+  "renderedAt": "2026-12-15T04:48:38.787Z",
   "engine": "piper"
 }
