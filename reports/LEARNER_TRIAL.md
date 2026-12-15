@@ -1,7 +1,7 @@
 # Learner Trial — Batch 40
 
-Generated: 2026-12-15T16:29:05.286Z
-Base URL: http://127.0.0.1:4173
+Generated: 2026-12-15T16:40:59.823Z
+Base URL: https://non-profit-bay.vercel.app
 
 ## Summary
 
