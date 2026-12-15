@@ -51,6 +51,8 @@ export interface LessonUi {
   readonly right: string;
   readonly draftNoticeSw: string;
   readonly draftNoticeEn: string;
+  readonly draftNoticeFr: string;
+  readonly draftNoticeFrEn: string;
 }
 
 const EN: LessonUi = {
@@ -102,6 +104,8 @@ const EN: LessonUi = {
   right: "Right",
   draftNoticeSw: "Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.",
   draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
+  draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
+  draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
 };
 
 const SW: LessonUi = {
@@ -153,38 +157,108 @@ const SW: LessonUi = {
   right: "Sahihi",
   draftNoticeSw: "Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.",
   draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
+  draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
+  draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
+};
+
+const FR: LessonUi = {
+  overview: "Aperçu de la leçon",
+  aboutMinutes: (n) => `Environ ${n} minutes`,
+  wordsToRead: (n) => `(${n} mots à lire, plus les exemples résolus et la vérification`,
+  sections: (n) => `${n} sections`,
+  noReview: "aucune relecture par un enseignant de la matière pour l'instant",
+  reviewCount: (n) => `${n} relecture${n === 1 ? "" : "s"} par un enseignant de la matière`,
+  contents: "Sommaire",
+  lessonSections: "Sections de la leçon",
+  printable: "Fiche à imprimer",
+  teacher: "Mode enseignant / groupe",
+  objectives: "À la fin, tu sauras",
+  before: "Avant de commencer",
+  priorIntro:
+    "Ces idées sont les bases de cette leçon. Si une réponse te semble incertaine, commence par cette idée : ce n'est pas un échec dans cette leçon.",
+  representations: (n) => `À quoi ressemble l'idée · ${n}`,
+  wrongMove: "Le geste faux, et pourquoi il échoue",
+  guided: "Faisons-les ensemble",
+  transfer: (n) => `Ailleurs · ${n} défi${n === 1 ? "" : "s"}`,
+  modelAnswer: "Réponse modèle et barème",
+  retrieval: (n) => `Reviens sur ces points · ${n}`,
+  retrievalNote:
+    "La récupération fonctionne parce qu'elle est espacée. Ces questions méritent d'être reprises plus tard, pas maintenant.",
+  summary: (n) => `Trois points à retenir · ${n}`,
+  about: "À propos de cette leçon",
+  version: "Version",
+  noReviewVersion: "aucun enseignant de la matière n'a encore relu cette version",
+  notTested: "pas encore testée avec des élèves",
+  learnerTesting: (n) => `${n} compte rendu${n === 1 ? "" : "s"} de test avec des élèves`,
+  provenance: "Provenance et rédaction",
+  writtenBy: "Écrite par",
+  noText: "Aucun texte reproduit.",
+  start: "Commence ici",
+  explanation: "L'idée, étape par étape",
+  worked: "Exemples résolus",
+  accessibility: "Adaptations de cette leçon",
+  scope: "Programme",
+  why: "Pourquoi",
+  answer: "Réponse",
+  step: (n) => `Étape ${n} :`,
+  listenIntro: "Écouter l'introduction",
+  listenSection: "Écouter cette section",
+  listenExample: "Écouter cet exemple",
+  checkMyAnswer: "Vérifier ma réponse",
+  theAnswer: "La réponse",
+  wrong: "Faux",
+  right: "Juste",
+  draftNoticeSw: "Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.",
+  draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
+  draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
+  draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
 };
 
 export function lessonUi(language: string | undefined): LessonUi {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "sw" ? SW : EN;
+  if (code === "sw") return SW;
+  if (code === "fr") return FR;
+  return EN;
 }
 
 export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], language: string | undefined): string {
-  const sw = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0] === "sw";
+  const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
+  const sw = code === "sw";
+  const fr = code === "fr";
   switch (status) {
     case "metadata_only":
-      return sw ? "maelezo pekee" : "metadata only";
+      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : "metadata only";
     case "outline":
-      return sw ? "muhtasari" : "outline";
+      return sw ? "muhtasari" : fr ? "plan" : "outline";
     case "draft":
-      return sw ? "rasimu" : "draft";
+      return sw ? "rasimu" : fr ? "brouillon" : "draft";
     case "machine_checked":
-      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : "automatically checked, not yet reviewed by a teacher";
+      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : "automatically checked, not yet reviewed by a teacher";
     case "educator_reviewed":
-      return sw ? "imekaguliwa na mwalimu wa somo" : "reviewed by a subject teacher";
+      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : "reviewed by a subject teacher";
     case "learner_tested":
-      return sw ? "imejaribiwa na wanafunzi" : "tested with learners";
+      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : "tested with learners";
     case "published":
-      return sw ? "imechapishwa" : "published";
+      return sw ? "imechapishwa" : fr ? "publiée" : "published";
     case "needs_revision":
-      return sw ? "inahitaji marekebisho" : "needs revision";
+      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : "needs revision";
   }
 }
 
 export function accessibilityNeedLabel(need: AccessibilityNeed, language: string | undefined): string {
-  const sw = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0] === "sw";
-  if (!sw) {
+  const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
+  if (code === "fr") {
+    return {
+      "low-vision": "Basse vision",
+      "screen-reader": "Lecteur d'écran",
+      dyslexia: "Dyslexie",
+      cognitive: "Accès cognitif",
+      motor: "Accès moteur",
+      "no-audio": "Sans audio",
+      "colour-vision": "Vision des couleurs",
+    }[need];
+  }
+  if (code !== "sw") {
     return {
       "low-vision": "Low vision",
       "screen-reader": "Screen reader",

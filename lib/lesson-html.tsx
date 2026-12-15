@@ -255,7 +255,7 @@ function escapeJson(value: unknown): string {
 export function buildLessonHtml(
   raw: string,
   lesson: AuthoredLesson,
-  options: { language?: string; hasSwahili?: boolean } = {},
+  options: { language?: string; hasSwahili?: boolean; hasFrench?: boolean } = {},
 ): string {
   const language = options.language ?? "en";
   const ui = lessonUi(language);
@@ -315,7 +315,11 @@ export function buildLessonHtml(
     return `<div style="margin-top:8px">${button}</div>`;
   });
 
-  const data = { ...buildLessonData(lesson, language), hasSwahili: Boolean(options.hasSwahili) };
+  const data = {
+    ...buildLessonData(lesson, language),
+    hasSwahili: Boolean(options.hasSwahili),
+    hasFrench: Boolean(options.hasFrench),
+  };
   const trailing = `<script type="application/json" id="lesson-data">${escapeJson(data)}</script><script src="/lesson-client.js" defer></script>`;
   if (html.includes("</body>")) html = html.replace("</body>", `${trailing}</body>`);
   else html = `${html}${trailing}`;

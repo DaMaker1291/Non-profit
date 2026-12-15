@@ -158,7 +158,18 @@ export function AuthoredLessonReading({
               {/* AN ATTEMPT BEFORE THE ANSWER. This was a disclosure, so the
                   check could be read instead of tried. See
                   components/attempt-first.tsx for why it records nothing. */}
-              <AttemptFirst id={check.id} prompt={check.question} answer={check.answer} />
+              <AttemptFirst
+                id={check.id}
+                prompt={check.question}
+                answer={check.answer}
+                hintLabel={language === "fr" ? "Un indice, pas la réponse" : undefined}
+                checkLabel={ui.checkMyAnswer}
+                answerLabel={ui.theAnswer}
+                yourAnswerLabel={language === "fr" ? "Ta réponse" : undefined}
+                compareLabel={language === "fr" ? "Compare avec ceci. Rien n'est noté ni enregistré." : undefined}
+                ifRightLabel={language === "fr" ? "Si ta réponse correspond" : undefined}
+                ifNotLabel={language === "fr" ? "Si elle ne correspond pas" : undefined}
+              />
             </div>
           ))}
         </section>
@@ -228,6 +239,11 @@ export function AuthoredLessonReading({
                 incorrect={item.feedback.incorrect}
                 checkLabel={ui.checkMyAnswer}
                 answerLabel={ui.theAnswer}
+                hintLabel={language === "fr" ? "Un indice, pas la réponse" : undefined}
+                yourAnswerLabel={language === "fr" ? "Ta réponse" : undefined}
+                compareLabel={language === "fr" ? "Compare ton travail avec ceci. Rien n'est noté ni enregistré." : undefined}
+                ifRightLabel={language === "fr" ? "Si ta réponse correspond" : undefined}
+                ifNotLabel={language === "fr" ? "Si elle ne correspond pas" : undefined}
               />
             </div>
           ))}

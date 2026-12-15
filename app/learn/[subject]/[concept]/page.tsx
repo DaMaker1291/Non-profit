@@ -186,7 +186,26 @@ export default function ConceptPage() {
       .catch(() => { /* offline: the English/plan lesson stays readable */ });
     return () => { alive = false; };
   }, [conceptId, teachLang]);
-  const authoredLesson = authoredLessonFor(conceptId, teachLang) ?? (teachLang === "sw" ? swahiliLesson : null);
+  // THE FRENCH DRAFT IS FETCHED THE SAME WAY, AFTER FIRST PAINT. The English
+  // bundle does not import the 24 French lessons; this page asks for one only
+  // when French is the teaching language. Until it arrives the page keeps its
+  // normal English/plan state, then re-renders with the draft and its notice.
+  const [frenchLesson, setFrenchLesson] = useState<AuthoredLesson | null>(null);
+  useEffect(() => {
+    if (teachLang !== "fr") {
+      setFrenchLesson(null);
+      return;
+    }
+    let alive = true;
+    api.frenchLesson(conceptId)
+      .then((lesson) => {
+        if (alive && lesson) setFrenchLesson(lesson);
+      })
+      .catch(() => { /* offline: the English/plan lesson stays readable */ });
+    return () => { alive = false; };
+  }, [conceptId, teachLang]);
+  const authoredLesson = authoredLessonFor(conceptId, teachLang) ??
+    (teachLang === "sw" ? swahiliLesson : teachLang === "fr" ? frenchLesson : null);
   // Derived once per lesson/language, not on every one-second session tick.
   const studio = useMemo(
     () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang, frameFigureFor(conceptId)) : null),
@@ -208,7 +227,8 @@ export default function ConceptPage() {
    *  say the teaching is English even where it is not (and still says nothing
    *  where it is). One sentence per state, and each states a fact. */
   const taughtHere = teachLang !== "en" &&
-    (teachingLanguages(conceptId).includes(teachLang) || (teachLang === "sw" && Boolean(authoredLesson)));
+    (teachingLanguages(conceptId).includes(teachLang) ||
+      ((teachLang === "sw" || teachLang === "fr") && Boolean(authoredLesson)));
   // The SERVED view, not the bank's Question: the answer is not on the wire,
   // and the type is what stops a surface from reaching for it.
   const [q, setQ] = useState<QuestionView | null>(null);
@@ -880,8 +900,15 @@ export default function ConceptPage() {
       <h1>{ctitle(lang, c.id)}</h1>
       <p className="lead">{cblurb(lang, c.id)}</p>
       <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        <span lang="sw">{ui.draftNoticeSw}</span>{" "}
-        <span lang="en">{ui.draftNoticeEn}</span>
+        {teachLang !== "fr" && (
+          <>
+            <span lang="sw">{ui.draftNoticeSw}</span>{" "}
+            <span lang="en">{ui.draftNoticeEn}</span>
+            <br />
+          </>
+        )}
+        <span lang="fr">{ui.draftNoticeFr}</span>{" "}
+        <span lang="en">{ui.draftNoticeFrEn}</span>
       </p>
         </>
       ) : (

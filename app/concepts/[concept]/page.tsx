@@ -21,6 +21,7 @@ import { PUBLIC_REVIEW_THRESHOLD } from "@/lib/public-progress";
 import { CONCEPTS, getConcept } from "@/lib/genome";
 import { authoredLessonFor } from "@/lib/lessons/authored";
 import { swahiliLessonFor, swahiliTitleFor } from "@/lib/lessons/authored/sw";
+import { frenchLessonFor, frenchTitleFor } from "@/lib/lessons/authored/fr";
 import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { subjectLabel } from "@/lib/subjects";
 import {
@@ -118,14 +119,19 @@ export default async function PublicLessonPage(
 ) {
   const { concept } = await params;
   const query = searchParams ? await searchParams : {};
-  const requestedLang = typeof query.lang === "string" ? query.lang : "";
+  const requestedLang = (typeof query.lang === "string" ? query.lang : "").trim().toLowerCase();
   const c = getConcept(concept);
   const englishLesson = c ? authoredLessonFor(c.id) : null;
   const swLesson = c && requestedLang === "sw" ? swahiliLessonFor(c.id) : null;
-  const lesson = swLesson ?? englishLesson;
-  const lessonLang = swLesson ? "sw" : "en";
+  const frLesson = c && requestedLang === "fr" ? frenchLessonFor(c.id) : null;
+  const lesson = frLesson ?? swLesson ?? englishLesson;
+  const lessonLang = frLesson ? "fr" : swLesson ? "sw" : "en";
   const ui = lessonUi(lessonLang);
-  const pageTitle = swLesson && c ? swahiliTitleFor(c.id) ?? c.title : c?.title ?? "";
+  const pageTitle = frLesson && c
+    ? frenchTitleFor(c.id) ?? c.title
+    : swLesson && c
+      ? swahiliTitleFor(c.id) ?? c.title
+      : c?.title ?? "";
   const path = c ? publicLessonPath(c.id) : null;
   const plan = c ? planFor(c.id) : null;
 
@@ -195,8 +201,15 @@ export default async function PublicLessonPage(
       <h1 lang={lessonLang}>{pageTitle}</h1>
       <p className="lede" style={{ maxWidth: 760 }}>{c.blurb}</p>
       <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        <span lang="sw">{ui.draftNoticeSw}</span>{" "}
-        <span lang="en">{ui.draftNoticeEn}</span>
+        {lessonLang !== "fr" && (
+          <>
+            <span lang="sw">{ui.draftNoticeSw}</span>{" "}
+            <span lang="en">{ui.draftNoticeEn}</span>
+            <br />
+          </>
+        )}
+        <span lang="fr">{ui.draftNoticeFr}</span>{" "}
+        <span lang="en">{ui.draftNoticeFrEn}</span>
       </p>
 
       <p className="small muted" style={{ margin: "0 0 10px" }}>
@@ -217,7 +230,15 @@ export default async function PublicLessonPage(
           screen, so the paragraph cannot come back. */}
       <section className="card soft public-lesson-note" aria-label="How to use this lesson">
         <p className="reading" style={{ margin: 0 }}>
-          {lessonLang === "sw" ? (
+          {lessonLang === "fr" ? (
+            <>
+              <strong>Gratuit. Aucun compte nécessaire.</strong> Cette leçon est un brouillon.
+              Aucun enseignant de la matière ne l&apos;a encore relue. Commence par le parcours guidé
+              ci-dessous, une petite étape à la fois. La vérification notée à la fin ouvre la leçon
+              suivante : réponds à toutes les questions notées et obtiens{" "}
+              {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)} % des points.
+            </>
+          ) : lessonLang === "sw" ? (
             <>
               <strong>Bila malipo. Hakuna akaunti inayohitajika.</strong> Somo hili ni rasimu.
               Hakuna mwalimu wa somo aliyelikagua bado. Anza na mwongozo wa hatua kwa hatua chini,
@@ -233,44 +254,74 @@ export default async function PublicLessonPage(
             </>
           )}</p>
         <div className="actions" style={{ marginTop: 10 }}>
-          <a className="btn" href="#lesson-studio">{lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
-          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
+          <a className="btn" href="#lesson-studio">{lessonLang === "fr" ? "Commencer le parcours →" : lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
+          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
           {spoken && (
             <SpeakButton
               text={spoken}
               lang={lessonLang}
-              label={lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
+              label={lessonLang === "fr" ? "Écouter l'idée clé en français" : lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
               fallback
             />
           )}
           <PublicLessonAccountCta />
         </div>
         <details style={{ marginTop: 10 }}>
-          <summary className="small disclosure-row">How this page works</summary>
+          <summary className="small disclosure-row">{lessonLang === "fr" ? "Comment fonctionne cette page" : "How this page works"}</summary>
           <div className="small muted" style={{ marginTop: 4 }}>
-            <p style={{ margin: "0 0 6px" }}>
-              Each lesson gives the idea, a worked example, the common wrong moves and a
-              short check. The walkthrough, the flashcards and the quick check come first,
-              and the full teaching text follows below them.
-            </p>
-            <p style={{ margin: "0 0 6px" }}>
-              The marked questions have one right answer each. The server marks them on this
-              device, or on your account when you are signed in, and shows the reasoning. A
-              written answer is compared with its criteria. Nothing is given a made-up score.
-            </p>
-            <p style={{ margin: "0 0 6px" }}>
-              The lesson text is written by OpenMind. The publisher links are a second
-              explanation, not the source. Nobody has tested this lesson with learners yet,
-              so no one can claim it improves learning.
-            </p>
-            <p style={{ margin: 0 }}>
-              {lessonLang === "sw"
-                ? "Maandishi ya somo hili ni rasimu ya Kiswahili. Sauti ya kusoma inategemea sauti za kifaa chako; hakuna rekodi ya sauti ya Kiswahili iliyothibitishwa."
-                : "The teaching text is in English, and the read-aloud voice speaks English. These full lesson texts are not translated into the other interface languages; a draft Swahili version is available from the language menu."}{" "}
-              {hasTeachingSources && (
-                <a href={`#teaching-sources-${c.id}`}>See the second explanation.</a>
-              )}
-            </p>
+            {lessonLang === "fr" ? (
+              <>
+                <p style={{ margin: "0 0 6px" }}>
+                  Chaque leçon donne l&apos;idée, un exemple résolu, les erreurs fréquentes et une
+                  courte vérification. Le parcours guidé, les cartes mémoire et la vérification
+                  rapide viennent d&apos;abord ; le texte complet de la leçon suit en dessous.
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  Chaque question notée a une seule bonne réponse. Le serveur la corrige sur cet
+                  appareil, ou sur ton compte si tu es connecté, et montre le raisonnement. Une
+                  réponse écrite est comparée à ses critères. Aucun score n&apos;est inventé.
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  Le texte de la leçon est écrit par OpenMind. Les liens vers les éditeurs sont
+                  une seconde explication, pas la source. Personne n&apos;a encore testé cette
+                  leçon avec des élèves ; personne ne peut donc affirmer qu&apos;elle améliore
+                  l&apos;apprentissage.
+                </p>
+                <p style={{ margin: 0 }}>
+                  Le texte est une traduction française provisoire. La voix de lecture dépend des
+                  voix de ton appareil ; aucun enregistrement audio français vérifié n&apos;existe.{" "}
+                  {hasTeachingSources && (
+                    <a href={`#teaching-sources-${c.id}`}>Voir la seconde explication.</a>
+                  )}
+                </p>
+              </>
+            ) : (
+              <>
+                <p style={{ margin: "0 0 6px" }}>
+                  Each lesson gives the idea, a worked example, the common wrong moves and a
+                  short check. The walkthrough, the flashcards and the quick check come first,
+                  and the full teaching text follows below them.
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  The marked questions have one right answer each. The server marks them on this
+                  device, or on your account when you are signed in, and shows the reasoning. A
+                  written answer is compared with its criteria. Nothing is given a made-up score.
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  The lesson text is written by OpenMind. The publisher links are a second
+                  explanation, not the source. Nobody has tested this lesson with learners yet,
+                  so no one can claim it improves learning.
+                </p>
+                <p style={{ margin: 0 }}>
+                  {lessonLang === "sw"
+                    ? "Maandishi ya somo hili ni rasimu ya Kiswahili. Sauti ya kusoma inategemea sauti za kifaa chako; hakuna rekodi ya sauti ya Kiswahili iliyothibitishwa."
+                    : "The teaching text is in English, and the read-aloud voice speaks English. These full lesson texts are not translated into the other interface languages; a draft Swahili version is available from the language menu."}{" "}
+                  {hasTeachingSources && (
+                    <a href={`#teaching-sources-${c.id}`}>See the second explanation.</a>
+                  )}
+                </p>
+              </>
+            )}
           </div>
         </details>
       </section>
@@ -280,7 +331,7 @@ export default async function PublicLessonPage(
       <AudioTranscript
         frames={audioFrames}
         lang={lessonLang}
-        heading={lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
+        heading={lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
       />
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a

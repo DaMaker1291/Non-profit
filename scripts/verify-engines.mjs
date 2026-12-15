@@ -19403,6 +19403,59 @@ console.log("▸ Swahili draft lessons");
   );
 }
 
+console.log("▸ French draft lessons");
+{
+  const fr = require("../.verify/lessons/authored/fr/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(fr.FRENCH_LESSONS.length === 24, `the French draft has 24 lessons (${fr.FRENCH_LESSONS.length})`);
+  ok(
+    JSON.stringify(fr.FRENCH_LESSON_IDS) === JSON.stringify(expected),
+    "the French lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(fr.FRENCH_TITLES[id])),
+    "every French lesson has a French title",
+  );
+  let frProblems = [];
+  let frShare = 0;
+  for (const lesson of fr.FRENCH_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { frProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    frProblems.push(...translate.translationProblems(english, lesson, "fr"));
+    frShare = Math.max(frShare, translate.untranslatedShare(english, lesson));
+    const record = lesson.translations.find((t) => t.language === "fr");
+    if (!record) frProblems.push(`${lesson.conceptId}: no fr translation record`);
+    else if (record.status !== "machine") frProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) frProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") frProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    frProblems.length === 0,
+    `every French draft carries the whole lesson and says it is a machine draft${frProblems.length ? `: ${frProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(
+    frShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no French draft is English behind French headings (max ${Math.round(frShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    fr.FRENCH_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no French draft claims a human review",
+  );
+  ok(
+    fr.FRENCH_LESSONS.every((lesson) => fr.frenchLessonFor(lesson.conceptId) === lesson),
+    "the French lookup returns the same lesson object",
+  );
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");
