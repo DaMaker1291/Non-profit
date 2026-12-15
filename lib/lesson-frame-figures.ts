@@ -390,6 +390,50 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "A program takes two inputs, two and three, adds them, and returns five. The bar shows the two inputs joined, and the number above it is the output.",
   },
+
+  recursion: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "n = 3", value: "3 calls", weight: 0.6 },
+        { label: "n = 5", value: "5 calls", weight: 1 },
+      ],
+    },
+    description:
+      "A recursive factorial calls itself once for each step down to the base case. For n = 3 it makes three calls. For n = 5 it makes five. Each call waits on the call stack until the base case returns.",
+  },
+  "databases-sql": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "all rows", value: "100", weight: 1 },
+        { label: "matched", value: "12", weight: 0.12 },
+      ],
+    },
+    description:
+      "A SELECT query over a table of one hundred records. The WHERE clause keeps only the twelve rows that match its test. The query returns those twelve rows, not the whole table.",
+  },
+  "ai-basics": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "training", value: "80", weight: 0.8 },
+        { label: "test", value: "20", weight: 0.2 },
+      ],
+    },
+    description:
+      "A common split of one hundred labelled examples. Eighty go to training the model. Twenty are held back to test it on examples it has never seen.",
+  },
+  networks: {
+    spec: {
+      kind: "bar-parts",
+      parts: ["header", "data"],
+      weights: [0.4, 0.6],
+      total: "packet",
+    },
+    description:
+      "One packet of data sent across a network. The header carries the source address, the destination address and the sequence number. The data is the part of the message being carried.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {

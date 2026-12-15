@@ -64,28 +64,28 @@ export const COMPUTING_RECURSION = defineGapLesson({
     {
       heading: "A recursive call is a smaller copy of the same problem",
       paragraphs: [
-        "factorial(4) is 4 × factorial(3). The function asks for the smaller result and multiplies when it returns. The same definition applies at every level. That is why the code stays short. The function must also know when the problem is small enough to answer.",
-        "The base case is the smallest instance with a known answer. For factorial, factorial(0) = 1. For a list sum, the empty list sums to zero. Every path must reach the base case. A function that only reduces even numbers will miss the odd case. Write the base case first, so it is part of the design.",
-        "The input must get smaller on every call. factorial(n − 1) does that. A call that passes n itself never changes the problem. A call that adds one moves away from zero. Either mistake recurses until the stack runs out.",
+        "A recursive function calls itself to do part of its own job. To work out factorial(4), the code needs 4 × factorial(3). So it asks the same function for a smaller answer. It waits for that value, then does its own multiplication. The definition repeats at each level, and that keeps the code short. The function must also know when to stop. Its base case names that point.",
+        "The base case is the smallest version of the problem. Its answer can be stated at once. factorial(0) is 1, because an empty product leaves any number unchanged. A sum over an empty list is 0. Design the base case first, before the recursive line. Then check that every possible input can reach it. A rule that only handles even numbers runs away on an odd one. Each route through the function must land on the base case.",
+        "For the calls to end, the input must get closer to the base case. In factorial(n − 1) the argument drops by one, so it will arrive at zero. Passing n straight back changes nothing at all. Calling n + 1 travels away from the base case. Both mistakes keep adding stack frames until the computer refuses. That failure is a stack overflow, not a wrong answer. Checking the direction of the change prevents it.",
       ],
     },
     {
       heading: "The stack remembers where each call must return",
       paragraphs: [
-        "factorial(3) calls factorial(2) and waits. Its pending multiplication by 3 sits on the call stack. The calls nest until factorial(0) returns 1. Then the stack unwinds. factorial(1) returns 1. factorial(2) returns 2. factorial(3) returns 6.",
-        "The stack is finite. A recursion a million levels deep can overflow, even when each frame is small. Every pending call uses memory. Some languages optimise a call that is the last operation. A learner should not assume that. Depth is part of the cost, just like time.",
-        "A trace shows the descent and the unwind. The left side records the pending work. The right side records the value each frame returns. Read the trace from the bottom up to follow the answers.",
+        "When factorial(3) calls factorial(2), it pauses and waits. The pending multiplication by 3 is kept on the call stack. The machine holds one frame for each call that is still open. When factorial(0) hands back 1, the unwinding starts. factorial(1) returns 1. factorial(2) returns 2. factorial(3) returns 6. The model assumes each call needs its own frame. That frame stores the argument and the place to return to.",
+        "Stack space is limited. A recursion a million levels deep may overflow, even when each frame is small. Every open call costs memory while it waits. Some languages reuse the frame for a call in tail position. An assumption that this always happens is wrong. A learner should count depth as part of the cost. Time is not the only measure, because memory matters too.",
+        "A trace shows the two phases plainly. The left column lists calls as they go down. The right column lists the value handed back on the way up. Read the returned values from the bottom upward. That is the order in which the multiplications really happen. A trace also shows where a base case failed to appear. The repeated call line gives the fault away at once.",
       ],
     },
     {
       heading: "Recursion and iteration are two shapes for repetition",
       paragraphs: [
-        "Any recursion can be rewritten as a loop with an explicit stack. Many simple recursions become a loop with an accumulator. Iteration usually uses constant extra memory. It also avoids the cost of a function call. Recursion can express a divide-and-conquer structure directly.",
-        "A tree walk visits a node, then visits its children. That mirrors the data. The choice is not about which shape is more advanced. A factorial is often clearer as a loop. A nested tree or a parser is often clearer as recursion. Ask whether the natural shape is worth the depth.",
-        "If the depth grows with user input, use an explicit stack. That puts the depth in memory you can measure. If the depth is small and fixed, recursion can be the better explanation.",
+        "Anything written with recursion can also be written with a loop and an explicit stack. Many simple cases shrink to a loop with an accumulator variable. A loop normally needs a constant amount of extra memory. It also skips the work of calling a function. Recursion shines when a task splits into copies of itself, as divide and conquer does. Sorting two halves and merging them is the classic example. The stack then mirrors the shape of the problem.",
+        "A tree walk fits recursion naturally. Visit a node, then visit each child the same way. The code follows the shape of the data. That does not make recursion the better choice everywhere. A factorial is easy to read as a plain loop. A parser for nested brackets is far clearer as recursive calls. Ask whether the natural shape earns its depth. If the depth grows with input from a user, an explicit stack may be safer.",
       ],
     },
   ],
+
   representations: [
     {
       id: "r1",

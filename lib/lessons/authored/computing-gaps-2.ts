@@ -404,35 +404,34 @@ export const COMPUTING_DATABASES = defineGapLesson({
   },
   introduction: {
     hook:
-      "A school secretary needs every Year 10 pupil with an art grade above 80. The names and grades sit in one table. The tutor groups sit in another. Reading a printout works for 200 pupils and fails for a national set. A query states the rows and columns once, and the database does the repetition.",
+      "A school secretary needs every Year 10 pupil with an art grade above 80. The names and grades sit in one table. The tutor groups sit in another. A printout works for 200 pupils and fails for a national set. A query states the rows and columns once, and the database repeats it.",
     why:
-      "A database is not a big spreadsheet. It separates entities into tables, links them by keys, and lets a query combine them. SQL is the language of that request. Learn the shape of a query before the syntax. Which rows, which columns, which table, and in what order? That order explains why a filter can use an index.",
+      "A database is not a large spreadsheet. It splits different things into separate tables. Keys then link those tables together, and a query can combine them. SQL is the language of that request. Learn the shape of a query before the syntax. Which rows, which columns, which table, and in what order? That order explains why a filter can use an index.",
   },
   explanation: [
     {
       heading: "Tables, rows and keys",
       paragraphs: [
-        "A relational table holds one kind of entity, such as students or enrolments. A row is one instance. A column is one attribute with a type. A primary key uniquely identifies a row and cannot be null. A foreign key points at a primary key in another table. The database then refuses an enrolment that names a missing student.",
-        "Splitting entities avoids duplication. Suppose every enrolment repeated a name, address and tutor group. A change of address would then mean finding every copy. In a normalised design the address lives once. The enrolment stores only the key. A join rebuilds the view when it is needed. The cost is that join at query time.",
-        "A table also has a rule for each column. A grade column holds numbers, not text. A tutor group holds a short code. The database refuses a row that breaks these rules. Bad data then stops at the door.",
+        "A relational database stores each kind of thing in its own table. A school database might hold a pupils table and a courses table. Each row of a table is called a record. Each column is called a field, and it has a data type. A grade field holds numbers, while a name field holds text. The database rejects any record that breaks those type rules. A primary key is one field, or a small set of fields. Its value is unique in every record. No primary key value may be empty.",
+        "Some facts belong in one table only. Suppose a pupil moves house. If the address appeared on every enrolment record, every copy would need editing. A normalised design stores the address once, in the pupils table. An enrolment record then holds a pair of primary keys. One of those keys is a foreign key, which references a record in another table. The foreign key copies the primary key value it points at. So the database can refuse an enrolment whose pupil does not exist. That rule is called referential integrity.",
       ],
     },
     {
       heading: "A query has a logical order",
       paragraphs: [
-        "SELECT chooses columns. FROM names tables. WHERE filters rows. GROUP BY combines rows. HAVING filters groups. ORDER BY sorts the result. The written query starts with SELECT. The database starts with FROM and WHERE, so rows are found and filtered first. That is why WHERE usually cannot use an alias from SELECT.",
-        "A join matches rows in two tables, usually a foreign key against a primary key. An inner join keeps matches only. A left join keeps every row on the left and fills the right with null. The choice changes the answer, not the layout. An inner join can drop pupils with no enrolments, and that is a data bug.",
+        "A SQL query lists its clauses in a fixed written order. SELECT names the fields to return. FROM names the table that supplies the records. WHERE keeps only records that meet a condition. GROUP BY collects records that share a value. HAVING then filters whole groups. ORDER BY sorts the rows that remain. The database does not evaluate the clauses in that written order. It begins with FROM and WHERE, so filters act on stored rows first. That is why a WHERE condition cannot use an alias made in SELECT. A query states what you want, not how to fetch it. The database plans that work itself.",
+        "A query can also combine two tables with a join. The join condition usually compares a foreign key with a primary key. An inner join returns only records that match on both sides. A left join keeps every record from the first table. Where no matching row exists, the other side shows null. So an inner join can silently drop a pupil who has no enrolments. The join type therefore changes which records appear in the answer. It does not just change how the answer looks. Joining two tables also avoids copying one table into the other.",
       ],
     },
     {
       heading: "Indexes trade write work for read speed",
       paragraphs: [
-        "An index orders one column, much like a book's index. A lookup can then jump ahead instead of reading every row. A query filtering on that column finds its rows without a full scan. The gain grows with size and selectivity. An index on a two-value column may still leave half the table to read.",
-        "Every insert, update or delete must also update the index. Indexes are not free. More indexes mean slower writes and more storage. The question is which queries matter enough to pay that cost. A primary key is normally indexed. A rarely used report column may not be.",
-        "An index is usually kept as a tree. A lookup walks a few levels instead of every row. A scan is fine when the table is small or when most rows match.",
+        "An index is a sorted structure built on one field. It can also span several fields in a fixed order. A book index works in the same way. You find the word, then jump to the page. A query that filters on an indexed field can jump straight to matching records. That avoids reading the whole table. The saving is largest when few records match the filter. Suppose a field has only two possible values. About half the table then matches, so a full scan may be cheaper. The database may ignore the index in that case.",
+        "Indexes speed up reads and slow down writes. Every INSERT, UPDATE or DELETE must also update each index on that table. That work takes time and uses storage. A primary key is indexed automatically, because the database looks it up constantly. A field that few queries filter probably needs no extra index. The useful question is which queries matter enough to pay the write cost. This account assumes records sit in one unpartitioned table, which keeps it simple. Real databases spread data over disks, so the costs grow. Good design reviews the queries before adding an index.",
       ],
     },
   ],
+
   representations: [
     {
       id: "r1",
@@ -762,33 +761,34 @@ export const COMPUTING_NETWORKS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A message leaves a phone as one file. It reaches the server as many small packets. Some packets take a different route. One arrives late, and one is lost. The receiver still rebuilds the original message in the right order. The internet is not one wire to the site. It is many networks that pass small addressed pieces along.",
+      "A message leaves a phone as one file. It reaches the server as many small packets. Some packets take a different route. One arrives late, and one is lost. The receiver still rebuilds the original message in the right order. The internet is not one wire to a site. It is many networks that pass addressed pieces along.",
     why:
-      "Most explanations stop at “data travels in packets”. That is true and nearly useless on its own. Packets only work because of the addressing, routing and rebuilding around them. This lesson keeps the jobs apart. IP moves a packet toward an address. TCP checks that the stream is complete and in order. DNS turns a name into an address. HTTP gives the request its meaning. Keeping the layers apart explains three symptoms. A name that will not resolve. A packet that is lost. A server that is slow. Each one looks different.",
+      "Most explanations stop at “data travels in packets”. That is true and nearly useless alone. Packets work only because of the addressing, routing and rebuilding around them. This lesson keeps those jobs apart. IP moves a packet toward an address. TCP checks the stream is complete and in order. DNS turns a name into an address. HTTP gives the request its meaning. Keeping layers apart explains three symptoms. A name that will not resolve. A packet that is lost. A server that is slow.",
   },
   explanation: [
     {
       heading: "Packets are addressed pieces, not tiny messages",
       paragraphs: [
-        "A packet carries a header and a payload. The header holds the source and destination IP addresses. It also holds a protocol number, so routers can forward the packet. The payload is one slice of the original data. An IP address is a fixed-width binary number. People write it in a shorter notation. Routers compare its network part and its host part. Splitting a file lets the pieces travel on their own. Many conversations can then share one link. A packet does not need the whole route. Each router picks the next hop toward the destination.",
-        "Packets can arrive out of order. They can be duplicated, and they can be lost. IP does not repair any of that. It is a best-effort service. TCP adds sequence numbers, acknowledgements and retransmission. The application then sees a stream that is complete and in order. UDP drops those guarantees. It suits a live call, where timeliness beats completeness. The choice of transport is a design decision. It is not a hidden detail.",
+        "A message leaves a device as small units called packets. Each packet carries a header and a slice of data. The header holds the source and destination IP addresses. An IP address is a fixed-width binary number, often written in a shorter form. A router reads the destination address and picks the next link toward it. On one local network, called a LAN, a switch forwards packets by MAC address. A MAC address names one network interface on that link. A wide area network, or WAN, links sites across cities. Each link counts as its own network, and routers join them together.",
+        "Each packet travels on its own. Routers may send two packets of one message down different paths. So packets can arrive out of order, late, or not at all. IP makes no promise to repair that. This model assumes every packet is numbered and its destination can be reached. A protocol is an agreed set of rules for a conversation. TCP and IP work as a pair of protocols. IP carries a packet toward a host. TCP numbers each piece, acknowledges what arrived, and asks again for what was lost. The receiver then rebuilds the message in the original order. A live call may use UDP instead. UDP skips those checks, because a late word is worse than a missing one.",
       ],
     },
     {
       heading: "DNS is a distributed name service",
       paragraphs: [
-        "People use names, and routers use addresses. DNS turns a domain name into an IP address. It works through a hierarchy of servers and caches. A resolver may answer from its cache. Otherwise it asks a root server, a top-level-domain server and the domain's own server. Each answer has a time-to-live, so caches refresh later. DNS is itself a distributed database. Its caching is why a change takes time to reach everyone.",
-        "A DNS failure looks different from a server failure. If the name does not resolve, the browser never reaches an address. If the name resolves but the server is down, the connection fails later. The order of the steps narrows the diagnosis. It also explains a stale cache. A user can be sent to an old address after the service has moved.",
+        "People remember names, while routers need addresses. DNS is the service that turns a domain name into an IP address. It is spread over many servers arranged in a hierarchy. A resolver answers from its cache when it can. Otherwise it asks a root server, a top-level-domain server, then the domain's own server. Each reply has a time-to-live, which tells caches when to ask again. That caching explains why a changed address takes time to spread. It also separates a failed lookup from a slow server. If DNS cannot answer, the browser never learns where to connect. The request stops before any connection opens.",
+        "Once the browser has an address, it opens a connection to that server. For a secure site it also completes a TLS handshake and checks the certificate. Then it sends an HTTP request, such as GET for a page. The server replies with a status code and the page content. A 404 response means the server answered but has no page at that path. A certificate error means the connection itself was refused. Reading these steps in order narrows a fault quickly. Each step depends on the one before it. A stale DNS cache can also send a user to an old address.",
       ],
     },
     {
       heading: "Latency and bandwidth are different limits",
       paragraphs: [
-        "Bandwidth is the data a link carries each second. Latency is the time a small message takes to go and return. A satellite link can have high bandwidth and high latency. A large file may still download quickly. A video call can still feel delayed, because every turn waits a long round trip. Jitter is a change in latency. It makes a call stutter even when the average delay looks fine.",
-        "A network engineer measures the limit that matters. More bandwidth will not fix a delay caused by distance. A closer server or a relay can cut latency without more capacity. In the same way, lower latency will not speed a huge backup. A full link stays the limit. The symptom should choose the metric. Not the other way round.",
+        "Two different limits can slow a network. Bandwidth is how much data a link carries each second. Latency is the time for one small message to travel there and back. Distance, queuing and each router add to latency. A satellite link can have high bandwidth and still feel far away. Bandwidth helps a large transfer. A video call cares about latency and jitter, where jitter is a change in delay. A big download can be slow because the link is full. A call can stutter on the same link while it sits nearly empty. So the symptom should pick the measurement. This view assumes the route stays steady during the test. Real routes change, so engineers measure more than once.",
+        "A damaged or crowded link also drops some packets. TCP notices the gap and asks for the missing piece again. That retry suits a file, because a short delay is harmless. A live conversation cannot wait for retries. Loss there gives choppy audio and frozen pictures. Network engineers treat each limit with its own fix. More bandwidth helps a full link. A closer server or relay cuts latency. Traffic priority can protect a call from a large download. No single upgrade cures every slow experience.",
       ],
     },
   ],
+
   representations: [
     {
       id: "r1",
