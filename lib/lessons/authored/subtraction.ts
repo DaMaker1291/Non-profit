@@ -74,25 +74,23 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
     {
       heading: "Two questions, one calculation",
       paragraphs: [
-        "Take 23 blue marbles from 63 and 40 are left. That is 63 − 23 = 40. Now ask how many more red than blue. Compare the two groups: 40 − 23 = 17. The two questions use different pairs of amounts.",
-        "Both readings are subtraction. One finds what is left and the other finds a gap. A how-many-left question starts from the whole and removes a part. A how-many-more question starts from the larger part. Read the question first, then choose the numbers.",
+        "Subtraction answers two kinds of question, and both use the same minus sign. The first asks what remains after a part is removed. From a bag of 63 counters, taking 23 out leaves 40. The second asks the gap between two amounts. Red scores 40 points and blue scores 23. The gap is 17 points. In the first question the starting number is 63, the whole. In the second the starting number is 40, the larger part. Decide which question is being asked before choosing the numbers. The words around the numbers usually say which one it is.",
+        "Two more examples show the same two readings. A bus carries 52 people and 19 get off at the stop. That is 52 − 19 = 33 people still on board. Sam has saved 52 pounds and Tom has saved 19 pounds. That is 52 − 19 = 33 pounds more. The numbers and the answer match, but the question differs. A how-many-left question removes a part from the whole. A how-many-more question measures distance along a line. Naming the two amounts first keeps the second reading from being missed.",
       ],
     },
     {
       heading: "Exchanging is the reverse of carrying",
       paragraphs: [
-        "In 63 − 28 the ones column holds 3 and must lose 8. Do not swap the digits over. Take one ten from the 6 and make ten ones. The tens column drops to 5 and the ones column becomes 13. Then 13 − 8 = 5 and 5 − 2 = 3, so the answer is 35.",
-        "The swap is fair, because a ten and ten ones are one amount. Only the form changes, never the total. The small figure above the column records the swap. A reader can then see where the extra ten came from.",
-        "Sometimes the column you want to borrow from is empty. Then swap from one column further left first. In 300 − 47 there are no tens at all. One hundred becomes ten tens, and one of those becomes ten ones. Do the two swaps in that order and the total stays 300.",
-        "Decimals borrow in the same way. A tenth becomes ten hundredths when a column runs short. Write 4.20 for 4.2 first, so both numbers hold two places. Then borrow and subtract as usual.",
+        "For larger numbers, line the digits up in columns by place value. Start with the ones column on the right. In 63 − 28, the ones digit is 3 and must lose 8. You cannot take 8 ones from 3 ones. Exchange one ten from the tens column for ten ones. The tens column falls from 6 to 5. The ones column rises from 3 to 13. Now take away: 13 − 8 = 5. Then 5 − 2 = 3 tens. So 63 − 28 = 35. Check by adding back: 35 + 28 = 63.",
+        "An exchange changes the form of a number, not its size. One ten and ten ones are worth the same amount. So 6 tens and 3 ones match 5 tens and 13 ones. A small 1 written beside the ones column marks the exchange. It shows the next reader where the extra ones came from. The column method assumes every digit stays in its own place-value column. It also assumes each column carries only after it passes nine. When the tens column is zero, look one place further left. In 300 − 47 there are no tens to swap. Turn one hundred into ten tens, then one ten into ten ones. The hundred column then holds 2 and the tens hold 9. Then 10 − 7 = 3 in the ones. The tens give 9 − 4 = 5. So 300 − 47 = 253.",
+        "Decimals use the same columns, with tenths and hundredths added on the right. Give both numbers the same number of places first. Write 4.2 as 4.20 before you subtract 1.65. The hundredths column holds 0 and must lose 5. Swap one tenth for ten hundredths. The tenths column drops from 2 to 1. The hundredths become 10. Next the tenths column holds 1 and must lose 6. Swap one unit for ten tenths. The ones drop from 4 to 3. The tenths become 11. So 10 − 5 = 5. Then 11 − 6 = 5. And 3 − 1 = 2. So 4.20 − 1.65 = 2.55. Line the decimal points up and the answer keeps its place.",
       ],
     },
     {
       heading: "The answer is checkable, because the operation has an inverse",
       paragraphs: [
-        "Subtraction undoes addition, so adding the answer back must return the start. 253 + 47 = 300, so the working is right. A check that misses the start proves that something went wrong.",
-        "Estimate the other way. 300 − 50 = 250, so an answer near 250 has the right size. An answer of 347 is impossible, because taking away cannot make a number larger. Size and direction catch most slips.",
-        "The estimate also sets the size. Taking away a larger amount than the start leaves a negative number. That is allowed, and it means the whole was too small for the removal. Read the question before you accept it.",
+        "A number line turns subtraction into a jump. For 40 − 23, start at 23 and jump up to 40. Jump 7 to reach 30, then 10 more to reach 40. The two jumps make 17, the gap. Counting up assumes both numbers sit on the same number line. It works for gaps and for change from a purchase. A shop takes 23 pounds from a 40 pound note. Count up from 23 to 40 and hand back 17 pounds.",
+        "Subtraction is the inverse of addition. Adding the answer back must land on the start. If 300 − 47 = 253, then 253 + 47 = 300. A check that misses the start shows a slip in one column. An estimate gives a second safety net. Round first: 300 − 50 = 250. An answer near 250 has the right size. An answer bigger than the start cannot be right. That is true when a positive amount is taken away. Taking more than you start with gives a negative answer. For example, 12 − 20 = −8. That is allowed, and it means the whole was too small. Read the question again before accepting it. Check the sign as carefully as the digits.",
       ],
     },
   ],

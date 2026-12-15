@@ -19,7 +19,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -666,7 +666,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -922,7 +922,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -1050,7 +1050,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -3314,7 +3314,7 @@
     "concepts": [
       "subtraction"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -3832,7 +3832,7 @@
     "concepts": [
       "subtraction"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -4088,7 +4088,7 @@
     "concepts": [
       "subtraction"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -4216,7 +4216,7 @@
     "concepts": [
       "subtraction"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -22474,7 +22474,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -22992,7 +22992,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -23248,7 +23248,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -23376,7 +23376,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 25,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,

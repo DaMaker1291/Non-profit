@@ -81,22 +81,28 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     {
       heading: "Multiplication joins equal groups",
       paragraphs: [
-        "Four groups of three make twelve. The groups are all the same size. Three, and again three, and again, and again. Four plus three would be seven. Multiplication is different. It only works when the groups are equal. A rectangle is its natural picture. It has equal rows, and every row is the same length. The answer to a multiplication is called the product.",
-        "This is why the times tables are worth knowing. You know that twenty-four is four sixes. That fact lets you factorise, simplify a fraction and estimate. You do not recalculate every time. You remember a relationship. Knowing the facts by heart gives your attention to the method that follows.",
+        "Multiplication is a fast way to combine equal groups. Four groups of three make twelve. Each group holds exactly the same count. Repeated addition gives the same total here. Three plus three plus three plus three is twelve. Seven would answer four plus three instead. That is a different question. An array is another picture of the same thing. Picture four rows with three counters in each row. The product is the total count of counters. Here the product is twelve.",
+        "The times tables store these facts. Knowing that six sevens are forty-two saves time later. You can factorise, estimate and spot patterns quickly. You do not rebuild every product from scratch. A remembered fact frees your attention for the written method. The factors are the numbers you multiply together. In four times three, the factors are four and three. Swapping their order leaves the answer unchanged. That is called the commutative law.",
       ],
     },
     {
       heading: "Split by place value",
       paragraphs: [
-        "Twenty-three times four looks hard. Twenty-three is not one fact you know. But twenty-three is twenty and three. Four groups of twenty-three is four groups of twenty, plus four groups of three. That is eighty and twelve. The answer is ninety-two. The split is legal, because the two parts are the whole number. Nothing is lost, and nothing is counted twice. Both parts get the same multiplier. The multiplier is the number you multiply by.",
-        "The written method does the same thing. It writes each step down. Sometimes the ones product is more than nine. Then its tens carry into the tens column. This is the same as adding. Ten ones become one ten. The carry is not a rule about small numbers. It is that exchange.",
+        "Twenty-three times four looks hard at first. Twenty-three is not a fact the tables hold. So partition it into twenty and three. To partition means splitting by place value. Four groups of twenty make eighty. Four groups of three make twelve. Eighty plus twelve makes ninety-two. The split is fair because the parts rejoin to twenty-three. Each part receives the same multiplier, four. The distributive law justifies this move.",
+        "The grid method draws the same split as a rectangle. Imagine a rectangle twenty-three long and four wide, cut in two. One block is twenty by four, which holds eighty. The other is three by four, which holds twelve. Adding the two blocks gives ninety-two. Short multiplication writes the same working in columns. When four threes make twelve, the twelve overflows the ones column. Ten ones become one ten, so a one is carried. Then that ten is added to the tens column. Carrying works because ten ones equal one ten. It is an exchange, not a magic rule. The grid method assumes each digit keeps its place value. That assumption treats twenty as two tens, not as a two.",
       ],
     },
     {
       heading: "The second partial product moves one column left",
       paragraphs: [
-        "Twenty-three times fourteen cuts the rectangle in two. There are ten rows of twenty-three, and four rows of twenty-three. Ten rows of twenty-three is two hundred and thirty. It is not twenty-three. The two pieces of the answer are called partial products. Two hundred and thirty is one of them. The 1 in fourteen is worth ten. Multiplying by ten moves every digit one column left. Writing 23 without that shift is the most common error here.",
-        "The same idea explains a smaller product. A number below one gives you part of the amount. Half of a half makes a quarter. The written method still works. The digits multiply as whole numbers. Then you place the point by counting decimal places. The size changes, so predict the size. That prediction catches a point in the wrong place.",
+        "Now multiply twenty-three by fourteen. Imagine fourteen rows of twenty-three chairs. Cut the fourteen rows into ten rows and four rows. Ten rows of twenty-three make two hundred and thirty. Four rows make ninety-two, as before. Add the parts: two hundred and thirty plus ninety-two is three hundred and twenty-two. These two pieces are the partial products. The 1 in fourteen is worth ten, not one. That is why the second partial product shifts one column left. Writing twenty-three without the shift is the classic slip. It treats a ten as a one.",
+        "A full grid for twenty-three by fourteen shows four blocks. They are ten by twenty, ten by three, four by twenty and four by three. Their values are two hundred, thirty, eighty and twelve. The total is three hundred and twenty-two again. The order of the factors does not change the product. Eight times five equals five times eight, both forty. The area model assumes the sides keep a constant length. It also assumes the blocks fit without gaps or overlaps.",
+      ],
+    },
+    {
+      heading: "Predict the size before you work",
+      paragraphs: [
+        "Multiplication does not always make a number bigger. Multiplying by a number below one takes a fraction of the amount. Half of a half is a quarter, so 0.5 times 0.5 is 0.25. That is four times smaller than 0.5 times 2. The written method still applies. Multiply the digits as whole numbers, then place the decimal point. Count the decimal places in both factors to place it. Five tenths times five tenths has two decimal places in its answer. A quick estimate catches a misplaced point. Forty times thirty is twelve hundred, so a four-figure answer fits. The same principle holds for decimal long multiplication.",
       ],
     },
   ],

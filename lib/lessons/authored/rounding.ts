@@ -68,22 +68,25 @@ export const MATHS_ROUNDING: AuthoredLesson = {
     {
       heading: "The place you round to decides which digit reports the distance",
       paragraphs: [
-        "To round to the nearest ten, the answer must be a multiple of ten. So the ones digit goes. The size of the answer depends on the distance to the two tens either side. Forty-seven sits between forty and fifty. It is seven from forty and three from fifty, so fifty is nearer. The ones digit is a short way of stating that distance.",
-        "The same reasoning works at any accuracy. Rounding to the nearest hundred keeps the hundreds and clears the rest. The tens digit then measures the distance to the two neighbouring hundreds. Rounding to two decimal places keeps two columns and clears the rest. The third decimal place measures the distance. One digit reports the distance, and the digits below it are dropped.",
+        "Rounding to the nearest ten means the answer must be a multiple of ten. The ones digit therefore goes. The number sits between the two tens either side of it. Forty-three is three from forty and seven from fifty. Forty is the nearer one, so 43 becomes 40. The ones digit, 3, is below the midpoint at 5.",
+        "The reasoning repeats at every accuracy. Rounding to the nearest hundred keeps the hundreds column and clears the rest. Now the tens digit says how far the number sits from each neighbouring hundred. Rounding to two decimal places keeps the hundredths and clears the columns after it. The third decimal place then measures the distance. Exactly one digit decides the answer. All the digits below it are discarded without reading.",
+        "The familiar rule 'five or more rounds up' rests on an assumption. It assumes the number is exactly halfway when the deciding digit is 5. Fifty-five lies equally close to fifty and sixty. The rule assumes we go up at a tie like this. Look also at what follows the deciding digit. With 4,749 the deciding digit is 4, so the answer is 4,700. With 4,751 the deciding digit is 5, so the answer is 4,800.",
+        "Choosing the accuracy comes before any digit is read. The question decides what accuracy is useful. A crowd in a stadium is fine to the nearest thousand. A bank statement needs the exact penny. Once the accuracy is chosen, one digit reports the distance. That is how the accuracy controls the answer.",
       ],
     },
     {
       heading: "Halfway is a choice, so it has to be agreed",
       paragraphs: [
-        "A number can sit exactly halfway between two candidates. Then neither one is nearer, and the distance test cannot choose. Something has to be agreed. School mathematics rounds up in that case. Forty-five to the nearest ten becomes fifty, and 0.65 to one decimal place becomes 0.7. This is a convention, not a fact. Other conventions exist, and a calculator may use another one.",
-        "The halfway case is a convention, so an answer on it is not wrong. The working must say which rule was used. This is also why rounding a list before adding can differ from adding first. Each halfway decision pushes a little in one direction. Enough pushes the same way become visible.",
+        "Some numbers lie exactly halfway between two candidates. Neither candidate is nearer, so a distance test cannot choose. People then agree a rule. In school mathematics a tie rounds up. Forty-five to the nearest ten becomes fifty. As another example, 0.65 to one decimal place becomes 0.7. This is a convention rather than a fact about numbers. Other conventions exist, and calculators may use one of them.",
+        "A tie was settled by agreement, so any answer must say which rule applied. That also explains why rounding a list before adding can give a different total. Each tie decision nudges the running total one way. Many nudges in the same direction become visible. A careful answer states the rule used, and then the reader can follow the result.",
       ],
     },
     {
       heading: "Rounding cascades, and estimates are not answers",
       paragraphs: [
-        "One rounded digit can force the digits above it to change. Take 9.96 rounded to one decimal place. The hundredths digit pushes the tenths from nine to ten. A ten in the tenths column carries into the ones. So the answer is 10.0, not nine point ten. The carry works as in whole-number addition. That is why the answer can gain a digit.",
-        "An estimate from rounded numbers states a size. It is not a substitute for the exact value. Two hundred times forty is eight thousand. So an answer of 81,180 is the wrong size, and something went wrong. But 8,118 also fits that estimate. Only the exact calculation can settle it. An estimate can reject an answer. It cannot confirm one.",
+        "One rounded digit can force every digit above it to change. Take 9.96 rounded to one decimal place. The hundredths digit, 6, pushes the tenths column from nine up to ten. A ten in the tenths column carries into the ones column. The answer is therefore 10.0, not 9.10. The carry behaves exactly like column addition. That is why an answer can gain one more digit.",
+        "An estimate made from rounded values gives only a size. It is never a substitute for the exact value. Two hundred times forty is eight thousand. A result like 81,180 is the wrong size, so an error occurred somewhere. Yet a result like 8,118 fits the same size too. Only the exact multiplication can decide between them. An estimate can reject an answer. It cannot confirm one.",
+        "The same check works for a difference or a quotient. Round both numbers to a friendly size, then do the easy arithmetic. A shop uses this to spot a wrong till total in a second. Remember that the estimate only reports magnitude. Write the exact result as the answer.",
       ],
     },
   ],

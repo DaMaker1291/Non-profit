@@ -477,6 +477,52 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "A variable named score starts at 3. The statement score = score + 2 adds 2, so the variable now holds 5. The bar joins the old value and the amount added.",
   },
+
+  "place-value": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "hundreds", value: "400", weight: 1 },
+        { label: "tens", value: "50", weight: 0.125 },
+        { label: "ones", value: "2", weight: 0.04 },
+      ],
+    },
+    description:
+      "The number 452 split by place value, drawn to scale. The hundreds column holds 400, the tens column holds 50 and the ones column holds 2. Each column is ten times the value of the column on its right, so the parts join to make 452.",
+  },
+  multiplication: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "3 × 4", value: "12", weight: 0.6 },
+        { label: "5 × 4", value: "20", weight: 1 },
+      ],
+    },
+    description:
+      "Two arrays that both use rows of four. Three rows of four make twelve. Five rows of four make twenty. Each extra row adds four to the product.",
+  },
+  rounding: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "43", value: "40", weight: 0.8 },
+        { label: "47", value: "50", weight: 1 },
+      ],
+    },
+    description:
+      "Rounding two numbers to the nearest ten. The number 43 is three away from 40, so it rounds down to 40. The number 47 is three away from 50, so it rounds up to 50.",
+  },
+  subtraction: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "52 − 19", value: "33", weight: 0.6 },
+        { label: "52 − 29", value: "23", weight: 0.42 },
+      ],
+    },
+    description:
+      "The same start with two different amounts taken away. Take 19 from 52 and the difference is 33. Take 29 from 52 and the difference is 23. Taking ten more away leaves ten less.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
