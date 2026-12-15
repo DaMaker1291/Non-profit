@@ -51,12 +51,17 @@ const WRITE = args.includes("--write");
 const ONLY = arg("only", "").split(",").filter(Boolean);
 const REPORT = "reports/LESSON_ACCESS_WEIGHT_AUDIT.md";
 const WEIGHT_FLAG = 150 * 1024;
-// BEFORE NUMBERS: the report this run replaces holds the pre-split weight for
-// each page. Keep them so every line carries before -> after.
-const BEFORE_KB = new Map();
+// BEFORE NUMBERS: the report this run replaces holds the previous measured
+// weight for each page (the batch 39 starting point). Keep that and the
+// original pre-batch-38 baseline so every line carries before -> after beside
+// the original number.
+const PRIOR_AFTER_KB = new Map();
+const BASELINE_KB = new Map();
 if (existsSync(REPORT)) {
-  for (const m of readFileSync(REPORT, "utf8").matchAll(/^- \/concepts\/([a-z0-9-]+) — (?:PASS|FAIL) — (?:before )?([\d.]+) KB/gm)) {
-    BEFORE_KB.set(m[1], parseFloat(m[2]));
+  for (const m of readFileSync(REPORT, "utf8").matchAll(/^- \/concepts\/([a-z0-9-]+) — (?:PASS|FAIL) — (?:before ([\d.]+) KB → )?after ([\d.]+) KB(?: \(baseline before batch 38: ([\d.]+) KB\))?/gm)) {
+    PRIOR_AFTER_KB.set(m[1], parseFloat(m[3]));
+    const baseline = m[4] ?? m[2];
+    if (baseline) BASELINE_KB.set(m[1], parseFloat(baseline));
   }
 }
 
@@ -484,12 +489,15 @@ if (WRITE) {
     lines.push(`- Heaviest page: \`${sorted[0].id}\`, ${(sorted[0].bytes / 1024).toFixed(1)} KB (${sorted[0].bytes} bytes)`);
     const sum = byteList.reduce((a, r) => a + r.bytes, 0);
     const under = byteList.filter((b) => b.bytes <= WEIGHT_FLAG).length;
-    const beforeVals = byteList.map((b) => BEFORE_KB.get(b.id)).filter((v) => typeof v === "number");
+    const beforeVals = byteList.map((b) => PRIOR_AFTER_KB.get(b.id)).filter((v) => typeof v === "number");
     const beforeAvg = beforeVals.length ? beforeVals.reduce((a, v) => a + v, 0) / beforeVals.length : null;
-    lines.push(`- First-view weight with English only: avg ${(sum / byteList.length / 1024).toFixed(1)} KB; before the split avg ${beforeAvg === null ? "n/a" : `${beforeAvg.toFixed(1)} KB`}`);
+    const baseVals = byteList.map((b) => BASELINE_KB.get(b.id)).filter((v) => typeof v === "number");
+    const baseAvg = baseVals.length ? baseVals.reduce((a, v) => a + v, 0) / baseVals.length : null;
+    lines.push(`- First-view weight with English only: avg ${(sum / byteList.length / 1024).toFixed(1)} KB; before batch 39 avg ${beforeAvg === null ? "n/a" : `${beforeAvg.toFixed(1)} KB`}; original baseline before batch 38 avg ${baseAvg === null ? "n/a" : `${baseAvg.toFixed(1)} KB`}`);
+    lines.push(`- Batch 39: plain server HTML lesson route with no client framework and one deferred vanilla script; target 150 KB ${under === byteList.length ? "MET" : "NOT MET"} on ${under} of ${byteList.length} pages`);
     lines.push(`- Pages at or under 150 KB: ${under} of ${byteList.length}; over 150 KB: ${byteList.length - under}; target 150 KB: ${under === byteList.length ? "MET" : "NOT MET"}`);
     lines.push(`- Pages over 150 KB (flagged, with the heavy requests named on each page line): ${byteList.length - under}`);
-    lines.push("- Weight is flagged at 150 KB as the brief asks; each page line records the before number (previous report) and the after number measured in this run. The PASS/FAIL result covers structure, text alternative, tap targets, contrast, keyboard and motion.");
+    lines.push("- Weight is flagged at 150 KB as the brief asks; each page line records the before number (previous report, batch 38 after) and the after number measured in this run, plus the original baseline before batch 38. The PASS/FAIL result covers structure, text alternative, tap targets, contrast, keyboard and motion.");
   }
   if (langResult.out.length) {
     lines.push(`- Language attribute sweep: ${langResult.out.length} checks (15 languages × 3 pages), failed ${langResult.fails.length}`);
@@ -499,9 +507,11 @@ if (WRITE) {
   lines.push("## One line per page");
   lines.push("");
   for (const r of results) {
-    const before = BEFORE_KB.get(r.id);
+    const before = PRIOR_AFTER_KB.get(r.id);
+    const baseline = BASELINE_KB.get(r.id);
     const after = r.notes.weightBytes ? `${(r.notes.weightBytes / 1024).toFixed(1)} KB` : "weight n/a";
-    const kb = before !== undefined ? `before ${before.toFixed(1)} KB → after ${after}` : `after ${after}`;
+    const baseNote = baseline !== undefined ? ` (baseline before batch 38: ${baseline.toFixed(1)} KB)` : "";
+    const kb = before !== undefined ? `before ${before.toFixed(1)} KB → after ${after}${baseNote}` : `after ${after}${baseNote}`;
     const wflag = r.notes.weightFlag ? ` [OVER 150 KB: ${r.notes.heavy.join("; ")}]` : "";
     if (r.ok) {
       lines.push(`- /concepts/${r.id} — PASS — ${kb}${wflag} — h1+h2 in order (${r.notes.headings}); lang ${r.notes.lang}; frame drawing exposed as one described image containing its numbers; ${r.notes.tapCount} controls all ≥44×44 with Back/Next ≥8 px apart; 0 contrast failures; keyboard walk works with visible focus and no trap; no motion/flash.`);

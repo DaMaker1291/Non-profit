@@ -1,0 +1,317 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// THE PLAIN-HTML LESSON PAGE.
+//
+// The public lesson route used to ship the whole client framework: the first
+// view of /concepts/fractions was 472 KB, of which 373 KB was JavaScript. A
+// learner on a cheap phone paying for data should not download a React runtime
+// to read a page whose text, headings and figures are already server-rendered.
+//
+// So the Next page stays the single source of truth for the markup (all the
+// authored lesson, figures, accessibility alternatives and checks) and this
+// module turns its server HTML into plain document HTML:
+//   · every framework script and RSC payload script is removed;
+//   · the theme preference bootstrap and the JSON-LD metadata stay;
+//   · the interactive data (studio frames/cards/quick check, attempt-first
+//     answers and assessment item metadata) is embedded as inert JSON;
+//   · one small deferred vanilla script (public/lesson-client.js) wires up the
+//     studio, audio buttons, marked checks and language chooser.
+//
+// Reading needs no JavaScript at all: the text, headings, drawings, guided
+// practice and constructed responses are ordinary HTML.
+// ─────────────────────────────────────────────────────────────────────────────
+import { renderToStaticMarkup } from "react-dom/server.edge";
+import MathText from "@/components/math-text";
+import { FrameFigureView } from "@/components/frame-figure";
+import { LessonFigure } from "@/components/lesson-figure";
+import { studioChrome } from "@/lib/lesson-studio-i18n";
+import { lessonStudioFor } from "@/lib/lesson-storyboard";
+import { frameFigureFor } from "@/lib/lesson-frame-figures";
+import { isGradable } from "@/lib/lesson-assessment";
+import type { AuthoredLesson } from "@/lib/lesson-contract";
+import type { StoryboardFrame } from "@/lib/lesson-storyboard";
+
+function SpeakMarkup({ label, text, lang = "en" }: { label: string; text: string; lang?: string }) {
+  return (
+    <button
+      type="button"
+      className="speak-btn with-label"
+      aria-label={label}
+      title={label}
+      data-speak={text}
+      data-speak-lang={lang}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.7}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M4.5 9.5h3.2L12.5 5.6v12.8L7.7 14.5H4.5z" />
+        <path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a7.8 7.8 0 0 1 0 11.2" />
+      </svg>
+      <span>{label}</span>
+    </button>
+  );
+}
+
+function isDrawnNotation(kind: string | undefined): boolean {
+  return Boolean(kind && /^(maths|physics|chemistry)\./.test(kind));
+}
+
+/** The inner markup of one walkthrough frame, rendered by the SAME components
+ *  as the React studio so maths, figures and accessible names cannot drift. */
+function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnType<typeof studioChrome>): string {
+  return renderToStaticMarkup(
+    <>
+      <div className="lesson-frame-top">
+        <span className="lesson-frame-step" data-frame-step="1" />
+        <span className="lesson-frame-kind">{frame.eyebrow}</span>
+      </div>
+      <h2 className="lesson-frame-title" lang={language}>
+        {frame.title}
+      </h2>
+      <p className="lesson-frame-body" lang={language}>
+        <MathText text={frame.body} />
+      </p>
+      {frame.notation &&
+        (isDrawnNotation(frame.notationKind) ? (
+          <div className="lesson-frame-notation math-notation" lang={language} style={{ whiteSpace: "pre-wrap" }}>
+            <MathText text={frame.notation} />
+          </div>
+        ) : (
+          <pre className="code-block small lesson-frame-notation" lang={language} style={{ whiteSpace: "pre-wrap" }}>
+            {frame.notation}
+          </pre>
+        ))}
+      {frame.caption && !frame.figure && (
+        <p className="lesson-frame-caption" lang={language}>
+          <MathText text={frame.caption} />
+        </p>
+      )}
+      {frame.note && (
+        <p className="lesson-frame-note" lang={language}>
+          <MathText text={frame.note} />
+        </p>
+      )}
+      {frame.frameFigure && <FrameFigureView figure={frame.frameFigure} />}
+      {frame.figure && (
+        <div lang={language}>
+          <LessonFigure spec={frame.figure.spec} caption={frame.figure.caption} />
+        </div>
+      )}
+      <div className="lesson-frame-audio">
+        <SpeakMarkup label={chrome.readFrame} text={frame.speech} lang={language} />
+      </div>
+    </>,
+  );
+}
+
+export function buildLessonData(lesson: AuthoredLesson) {
+  const conceptId = lesson.conceptId;
+  const studio = lessonStudioFor(lesson, "en", frameFigureFor(conceptId));
+  const chrome = studioChrome("en");
+
+  const framesHtml = studio.frames.map((frame) => frameMarkup(frame, studio.language, chrome));
+  const framesMeta = studio.frames.map((frame) => {
+    const words = frame.speech.trim().split(/\s+/).filter(Boolean).length;
+    return {
+      kind: frame.kind,
+      speech: frame.speech,
+      delay: Math.min(120000, Math.max(7000, words * 350)),
+    };
+  });
+
+  const cards = studio.cards.map((card) => ({
+    id: card.id,
+    kind: card.kind,
+    kindLabel:
+      card.kind === "recall" ? chrome.recall : card.kind === "practice" ? chrome.guidedQuestion : chrome.misconception,
+    frontHtml: renderToStaticMarkup(<MathText text={card.front} />),
+    backHtml: renderToStaticMarkup(<MathText text={card.back} />),
+    hint: card.hint ?? "",
+    showLabel: chrome.showAnswer(card.front),
+    hideLabel: chrome.hideAnswer(card.front),
+  }));
+
+  const quickItems = studio.quickItems.map((item) => ({
+    id: item.id,
+    prompt: item.prompt,
+    hint: item.hint ?? "",
+    answer: item.answer,
+    incorrect: item.feedback.incorrect,
+    correct: item.feedback.correct,
+  }));
+
+  const attempts: Record<string, { answer: string; correct?: string; incorrect?: string; incorrectLabel?: string }> =
+    {};
+  for (const check of lesson.priorKnowledge.check) {
+    attempts[check.id] = { answer: check.answer };
+  }
+  for (const item of lesson.guidedPractice) {
+    attempts[item.id] = {
+      answer: item.answer,
+      correct: item.feedback.correct,
+      incorrect: item.feedback.incorrect,
+    };
+  }
+
+  const assessment = lesson.assessment.map((item, index) => {
+    let interaction: { kind: string; order: string[] } | undefined;
+    if (item.gaps) interaction = { kind: "gaps", order: item.gaps.gaps.map((gap) => gap.id) };
+    else if (item.matching) interaction = { kind: "matching", order: item.matching.left.map((left) => left.id) };
+    else if (item.ordering) interaction = { kind: "ordering", order: item.ordering.items.map((entry) => entry.id) };
+    else if (item.diagram) interaction = { kind: "diagram", order: item.diagram.labels.map((label) => label.id) };
+    return {
+      id: item.id,
+      step: index + 1,
+      kind: item.kind,
+      gradable: isGradable(item),
+      interaction,
+      structured: item.structured ? item.structured.parts.map((part) => part.id) : undefined,
+      code: item.kind === "code",
+      codeLab: item.code
+        ? {
+            starterCode: item.code.starterCode,
+            timeoutMs: item.code.timeoutMs ?? 12000,
+            tests: item.code.tests.map((test) => ({ name: test.name, expectedStdout: test.expectedStdout })),
+          }
+        : undefined,
+    };
+  });
+
+  const headSpeech = [studio.frames[0]?.speech ?? "", studio.frames[studio.frames.length - 1]?.speech ?? ""]
+    .join(" ")
+    .trim();
+
+  const chromeData = {
+    title: chrome.title,
+    lead: chrome.lead,
+    listenRecap: chrome.listenRecap,
+    modesLabel: chrome.modesLabel,
+    tabWalk: chrome.tabWalk,
+    tabCards: chrome.tabCards,
+    tabCheck: chrome.tabCheck,
+    walkRegion: chrome.walkRegion,
+    readFrame: chrome.readFrame,
+    back: chrome.back,
+    play: chrome.play,
+    pause: chrome.pause,
+    playAgain: chrome.playAgain,
+    next: chrome.next,
+    walkNote: chrome.walkNote,
+    cardsRegion: chrome.cardsRegion,
+    answer: chrome.answer,
+    tapReveal: chrome.tapReveal,
+    hintTitle: chrome.hintTitle,
+    previous: chrome.previous,
+    nextCard: chrome.nextCard,
+    again: chrome.again,
+    gotIt: chrome.gotIt,
+    cardsNote: chrome.cardsNote,
+    checkRegion: chrome.checkRegion,
+    checkLead: chrome.checkLead,
+    checkLabel: chrome.checkLabel,
+    incorrectLabel: chrome.incorrectLabel,
+    answerLabel: chrome.answerLabel,
+    yourAnswerLabel: chrome.yourAnswerLabel,
+    compareLabel: chrome.compareLabel,
+    anotherQuestion: chrome.anotherQuestion,
+    tryAgain: chrome.tryAgain,
+    checkNote: chrome.checkNote,
+    noCheck: chrome.noCheck,
+    answerPrefix: chrome.answerPrefix,
+  };
+
+  return {
+    conceptId,
+    language: studio.language,
+    headHtml: renderToStaticMarkup(
+      <SpeakMarkup label={chrome.listenRecap} text={headSpeech} lang={studio.language} />,
+    ),
+    framesHtml,
+    framesMeta,
+    cards,
+    quickItems,
+    attempts,
+    assessment,
+    chrome: chromeData,
+  };
+}
+
+function escapeJson(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+/** Strip the Next client runtime from a server-rendered lesson page and inject
+ *  the inert data and the single small deferred script. */
+export function buildLessonHtml(raw: string, lesson: AuthoredLesson): string {
+  let html = raw;
+
+  // Keep only the theme/access bootstrap and JSON-LD. Every other script is a
+  // framework chunk, RSC payload or streaming bootstrap the plain page does
+  // not need. JSON-LD is type="application/ld+json" so it is data, not code.
+  html = html.replace(/<script\b([^>]*)>[\s\S]*?<\/script>/gi, (match, attrs: string) => {
+    if (/type\s*=\s*["']application\/ld\+json["']/i.test(attrs)) return match;
+    if (
+      match.length < 1500 &&
+      !/\bsrc\s*=/.test(attrs) &&
+      !/\btype\s*=/.test(attrs) &&
+      /^<script\b[^>]*>\s*try\{var t=localStorage\.getItem\(["']openmind:theme["']\)/.test(match)
+    ) {
+      return match;
+    }
+    return "";
+  });
+
+  // Framework preloads/modulepreloads would still make the browser fetch JS.
+  html = html.replace(/<link\b[^>]*\brel\s*=\s*["'](?:preload|modulepreload|prefetch)["'][^>]*>/gi, "");
+
+  // The React page shows a probe status while it resolves the account. The
+  // plain page resolves identity only on first submission, so the status would
+  // otherwise be a permanent lie.
+  html = html.replace(/<p class="small muted" role="status">Checking this device[^<]*before marking…<\/p>/g, "");
+
+  // The hidden Python sandbox iframe would start loading on first view even
+  // though no learner has pressed Run. The plain client creates it on first use.
+  html = html.replace(/<iframe\b[^>]*title="Sandboxed Python runner"[^>]*><\/iframe>/g, "");
+
+  // Read-aloud controls were rendered null on the server by the React
+  // component's mount gate. Their wrapper divs are still in the server HTML, so
+  // fill them with the same read-aloud control and the exact lesson text.
+  const teachingSpeaks: { label: string; text: string }[] = [
+    {
+      label: "Listen to the introduction",
+      text: [lesson.introduction.hook, lesson.introduction.why].join(" "),
+    },
+    ...lesson.explanation.map((section) => ({
+      label: "Listen to this section",
+      text: [section.heading, ...section.paragraphs].join(" "),
+    })),
+    ...lesson.workedExamples.map((example) => ({
+      label: "Listen to this example",
+      text: [example.prompt, ...example.steps.flatMap((step) => [step.move, step.why]), example.answer].join(" "),
+    })),
+  ];
+  let speakIndex = 0;
+  html = html.replace(/<div style="margin-top:8px"><\/div>/g, (empty) => {
+    const entry = teachingSpeaks[speakIndex];
+    speakIndex += 1;
+    if (!entry) return empty;
+    const button = renderToStaticMarkup(<SpeakMarkup label={entry.label} text={entry.text} lang="en" />);
+    return `<div style="margin-top:8px">${button}</div>`;
+  });
+
+  const data = buildLessonData(lesson);
+  const trailing = `<script type="application/json" id="lesson-data">${escapeJson(data)}</script><script src="/lesson-client.js" defer></script>`;
+  if (html.includes("</body>")) html = html.replace("</body>", `${trailing}</body>`);
+  else html = `${html}${trailing}`;
+  return html;
+}
+

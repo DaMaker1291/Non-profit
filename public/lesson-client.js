@@ -1,0 +1,1526 @@
+/* OpenMind plain-lesson client.
+ *
+ * One small deferred script for /concepts/<id>. It loads NO framework code:
+ * the lesson text, headings and drawings are already plain server HTML.
+ * This wires up only the interactive parts:
+ *   · the lesson studio (walkthrough, flashcards, quick check);
+ *   · read-aloud buttons (browser speech synthesis);
+ *   · attempt-first prompts and the marked assessment (on first use);
+ *   · the interface language chooser with its cached dictionary chunk;
+ *   · the theme toggle.
+ * Nothing is written to storage or sent to the server until a learner acts.
+ */
+(function () {
+  "use strict";
+
+  var dataEl = document.getElementById("lesson-data");
+  if (!dataEl) return;
+  var data;
+  try {
+    data = JSON.parse(dataEl.textContent || "");
+  } catch (e) {
+    return;
+  }
+  if (!data || !data.conceptId) return;
+  var conceptId = data.conceptId;
+  var C = data.chrome || {};
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fromHtml(html) {
+    var t = document.createElement("template");
+    t.innerHTML = String(html).trim();
+    return t.content.firstElementChild;
+  }
+  function $(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+  function $$(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  // ── Read aloud ────────────────────────────────────────────────────────────
+  function speakText(text, lang) {
+    if (!text) return;
+    if (typeof window.speechSynthesis === "undefined" || typeof window.SpeechSynthesisUtterance === "undefined") return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(String(text));
+      u.lang = lang === "en" || !lang ? "en-GB" : lang;
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (voices && voices.length) {
+        var want = u.lang.toLowerCase();
+        var v = voices.find(function (voice) {
+          return String(voice.lang || "").toLowerCase() === want;
+        }) || voices.find(function (voice) {
+          return String(voice.lang || "").toLowerCase().indexOf("en") === 0;
+        });
+        if (v) u.voice = v;
+      }
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      /* No speech engine: the lesson text stays fully readable. */
+    }
+  }
+
+  // ── Attempt comparison (same rules as lib/attempt-feedback.ts) ────────────
+  var WORD_NUMBERS = {
+    zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
+    nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
+    sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30,
+    forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+  };
+  function normalized(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/[−–—]/g, "-")
+      .replace(/[\u00a0\u202f]/g, " ")
+      .replace(/\s+/g, " ")
+      .replace(/[.!?。！？]+$/g, "")
+      .trim();
+  }
+  function numeric(value) {
+    var cleaned = String(value || "").trim().replace(/[,\u00a0\u202f]/g, "").replace(/[−–—]/g, "-");
+    return /^-?\d+(?:\.\d+)?$/.test(cleaned) ? Number(cleaned) : null;
+  }
+  function pureNumber(value) {
+    var direct = numeric(value);
+    if (direct !== null) return direct;
+    var words = String(value || "").toLowerCase().replace(/-/g, " ").trim().split(/\s+/);
+    if (words.length === 0 || words.some(function (w) { return !/^[a-z]+$/.test(w); })) return null;
+    if (words.length === 1) {
+      return Object.prototype.hasOwnProperty.call(WORD_NUMBERS, words[0]) ? WORD_NUMBERS[words[0]] : null;
+    }
+    if (words.length === 2) {
+      var tens = WORD_NUMBERS[words[0]];
+      var ones = WORD_NUMBERS[words[1]];
+      if (tens !== undefined && tens >= 20 && tens % 10 === 0 && ones !== undefined && ones < 10) return tens + ones;
+    }
+    return null;
+  }
+  function compareAttempt(draft, answer) {
+    var a = normalized(answer);
+    var d = normalized(draft);
+    if (!a || !d) return "unknowable";
+    if (a === d) return "match";
+    var answerNumber = numeric(answer);
+    if (answerNumber === null) return "unknowable";
+    var draftNumber = pureNumber(draft);
+    if (draftNumber === null) return "unknowable";
+    var tolerance = Math.max(1e-9, Math.abs(answerNumber) * 1e-9);
+    return Math.abs(answerNumber - draftNumber) <= tolerance ? "match" : "mismatch";
+  }
+
+  // ── Speech button click (delegated; works for rebuilt studio buttons) ─────
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-speak]") : null;
+    if (!btn) return;
+    if (btn.closest(".lesson-frame-audio")) {
+      var studio = document.getElementById("lesson-studio");
+      if (studio && studio._setPlaying) studio._setPlaying(false);
+    }
+    speakText(btn.getAttribute("data-speak") || "", btn.getAttribute("data-speak-lang") || "en");
+  });
+
+  // ── Studio ────────────────────────────────────────────────────────────────
+  function initStudio() {
+    var host = document.getElementById("lesson-studio");
+    if (!host) return;
+    var framesHtml = data.framesHtml || [];
+    var framesMeta = data.framesMeta || [];
+    var cards = data.cards || [];
+    var quickItems = data.quickItems || [];
+    var state = {
+      tab: "walk", frame: 0, playing: false, timer: null,
+      cardIndex: 0, flipped: false, known: 0, again: 0,
+      quickIndex: 0, checkAttempt: 0,
+    };
+    var last = Math.max(0, framesHtml.length - 1);
+
+    host.setAttribute("lang", data.language || "en");
+    host.innerHTML =
+      '<div class="lesson-studio-head"><div>' +
+        '<p class="eyebrow" style="margin:0">' + esc(C.title) + "</p>" +
+        '<p class="lesson-studio-lead">' + esc(C.lead) + "</p>" +
+      "</div>" + (data.headHtml || "") + "</div>" +
+      '<div class="lesson-studio-tabs" role="group" aria-label="' + esc(C.modesLabel) + '">' +
+        '<button type="button" aria-pressed="true" class="chip on" data-tab="walk">' + esc(C.tabWalk) + "</button>" +
+        '<button type="button" aria-pressed="false" class="chip" data-tab="cards">' + esc(C.tabCards) + "</button>" +
+        '<button type="button" aria-pressed="false" class="chip" data-tab="check">' + esc(C.tabCheck) + "</button>" +
+      "</div>";
+
+    function playLabel() {
+      if (state.playing) return C.pause;
+      return state.frame >= last ? C.playAgain : C.play;
+    }
+    function clearTimer() {
+      if (state.timer) {
+        clearTimeout(state.timer);
+        state.timer = null;
+      }
+    }
+    function applyWalkState() {
+      var walk = $(".lesson-walk", host);
+      if (!walk) return;
+      var frameEl = $(".lesson-frame", walk);
+      if (frameEl) {
+        var meta = framesMeta[state.frame] || {};
+        frameEl.className = "lesson-frame kind-" + (meta.kind || "hook");
+        frameEl.setAttribute("aria-live", state.playing ? "off" : "polite");
+        var step = $(".lesson-frame-step", frameEl);
+        if (step) step.textContent = (state.frame + 1) + " / " + framesHtml.length;
+      }
+      $$(".lesson-dot", walk).forEach(function (dot, index) {
+        dot.className = "lesson-dot" + (index === state.frame ? " on" : "");
+      });
+      var back = $('[data-walk="back"]', walk);
+      var play = $('[data-walk="play"]', walk);
+      var next = $('[data-walk="next"]', walk);
+      if (back) back.disabled = state.frame === 0;
+      if (next) next.disabled = state.frame >= last;
+      if (play) play.textContent = playLabel();
+    }
+    function setFrameContent() {
+      var walk = $(".lesson-walk", host);
+      if (!walk) return;
+      var frameEl = $(".lesson-frame", walk);
+      if (!frameEl) return;
+      var meta = framesMeta[state.frame] || {};
+      frameEl.className = "lesson-frame kind-" + (meta.kind || "hook");
+      frameEl.innerHTML = framesHtml[state.frame] || "";
+      applyWalkState();
+    }
+    function schedule() {
+      clearTimer();
+      if (!state.playing || state.tab !== "walk") return;
+      if (framesHtml.length < 2 || state.frame >= last) {
+        state.playing = false;
+        applyWalkState();
+        return;
+      }
+      var meta = framesMeta[state.frame] || {};
+      var delay = meta.delay || 7000;
+      state.timer = setTimeout(function () {
+        state.timer = null;
+        if (!state.playing || state.tab !== "walk") return;
+        if (state.frame >= last) {
+          state.playing = false;
+          applyWalkState();
+          return;
+        }
+        state.frame += 1;
+        setFrameContent();
+        schedule();
+      }, delay);
+    }
+    function setPlaying(next) {
+      state.playing = !!next;
+      if (state.playing && (state.tab !== "walk" || framesHtml.length < 2 || state.frame >= last)) {
+        state.playing = false;
+      }
+      clearTimer();
+      applyWalkState();
+      schedule();
+    }
+    host._setPlaying = setPlaying;
+
+    function walkHtml() {
+      var meta = framesMeta[state.frame] || {};
+      var dots = framesHtml.map(function (_, index) {
+        return '<span class="lesson-dot' + (index === state.frame ? " on" : "") + '"></span>';
+      }).join("");
+      return (
+        '<div class="lesson-walk" role="region" aria-label="' + esc(C.walkRegion) + '">' +
+          '<div class="lesson-frame kind-' + esc(meta.kind || "hook") + '" aria-live="' + (state.playing ? "off" : "polite") + '">' +
+            (framesHtml[state.frame] || "") +
+          "</div>" +
+          '<div class="lesson-frame-dots" aria-hidden="true">' + dots + "</div>" +
+          '<div class="lesson-frame-controls">' +
+            '<button type="button" class="btn ghost small" data-walk="back"' + (state.frame === 0 ? " disabled" : "") + ">" + esc(C.back) + "</button>" +
+            '<button type="button" class="btn small" data-walk="play">' + esc(playLabel()) + "</button>" +
+            '<button type="button" class="btn ghost small" data-walk="next"' + (state.frame >= last ? " disabled" : "") + ">" + esc(C.next) + "</button>" +
+          "</div>" +
+          '<p class="lesson-studio-note">' + esc(C.walkNote) + "</p>" +
+        "</div>"
+      );
+    }
+    function cardsHtml() {
+      if (!cards.length) return '<div class="lesson-cards" role="region" aria-label="' + esc(C.cardsRegion) + '"></div>';
+      var card = cards[Math.min(state.cardIndex, cards.length - 1)];
+      var note = (state.known + state.again) + " answered · " + state.known + " remembered · " + state.again + " to revisit. Nothing is recorded.";
+      return (
+        '<div class="lesson-cards" role="region" aria-label="' + esc(C.cardsRegion) + '">' +
+          '<p class="lesson-studio-note" style="margin-top:0">' + esc(note) + "</p>" +
+          '<button type="button" class="lesson-flashcard' + (state.flipped ? " flipped" : "") + '" aria-expanded="' + (state.flipped ? "true" : "false") + '" aria-label="' + esc(state.flipped ? card.hideLabel : card.showLabel) + '" data-card-toggle="1">' +
+            '<span class="lesson-flashcard-kind">' + esc(card.kindLabel) + "</span>" +
+            '<span class="lesson-flashcard-front" lang="en">' + card.frontHtml + "</span>" +
+            (state.flipped
+              ? '<span class="lesson-flashcard-back" lang="en"><span class="lesson-flashcard-label">' + esc(C.answer) + "</span>" + card.backHtml + "</span>"
+              : '<span class="lesson-flashcard-prompt">' + esc(C.tapReveal) + "</span>") +
+          "</button>" +
+          (card.hint ? '<details class="authored-hint" style="margin-top:8px"><summary class="reading small disclosure-row">' + esc(C.hintTitle) + '</summary><p class="reading small" style="margin:6px 0 0">' + esc(card.hint) + "</p></details>" : "") +
+          '<div class="lesson-card-controls">' +
+            '<button type="button" class="btn ghost small" data-card-move="-1">' + esc(C.previous) + "</button>" +
+            '<button type="button" class="btn ghost small" data-card-move="1">' + esc(C.nextCard) + "</button>" +
+          "</div>" +
+          (state.flipped
+            ? '<div class="lesson-card-controls">' +
+                '<button type="button" class="btn secondary small" data-card-mark="again">' + esc(C.again) + "</button>" +
+                '<button type="button" class="btn small" data-card-mark="known">' + esc(C.gotIt) + "</button>" +
+              "</div>"
+            : "") +
+          '<p class="lesson-studio-note">' + esc(C.cardsNote) + "</p>" +
+        "</div>"
+      );
+    }
+    function quickMeta(q, id) {
+      return {
+        answer: q.answer,
+        hint: q.hint || "",
+        incorrect: q.incorrect || "",
+        incorrectLabel: C.incorrectLabel,
+        answerLabel: C.answerLabel,
+        yourAnswerLabel: C.yourAnswerLabel,
+        compareLabel: C.compareLabel,
+        hintLabel: C.hintTitle,
+        checkLabel: C.checkLabel,
+        ifRightLabel: "If your answer matches",
+        ifNotLabel: "If it doesn't",
+      };
+    }
+    function attemptFirstQuickHtml(q, id) {
+      var meta = quickMeta(q, id);
+      return (
+        '<div class="attempt-first" data-attempt-first="' + esc(id) + '" data-attempt-meta="' + esc(encodeURIComponent(JSON.stringify(meta))) + '" data-attempted="false">' +
+          '<p class="reading" style="margin:0;white-space:pre-wrap">' + esc(q.prompt) + "</p>" +
+          (q.hint ? '<details class="authored-hint" style="margin-top:8px"><summary class="reading small disclosure-row">' + esc(C.hintTitle) + '</summary><p class="reading lesson-text small" style="margin-top:6px">' + esc(q.hint) + "</p></details>" : "") +
+          '<label class="reading small" for="' + esc(id) + '-input" style="display:block;margin-top:10px">' + esc(C.yourAnswerLabel) + "</label>" +
+          '<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">' +
+            '<input id="' + esc(id) + '-input" class="input" value="" style="max-width:320px"/>' +
+            '<button type="button" class="btn small" data-attempt-check="1" disabled>' + esc(C.checkLabel) + "</button>" +
+          "</div>" +
+        "</div>"
+      );
+    }
+    function quickHtml() {
+      var q = quickItems[Math.min(state.quickIndex, quickItems.length - 1)];
+      if (!q) {
+        return '<div class="lesson-quickcheck" role="region" aria-label="' + esc(C.checkRegion) + '"><p class="small muted">' + esc(C.noCheck) + "</p></div>";
+      }
+      var id = "studio-" + q.id + "-" + (data.language || "en") + "-" + state.checkAttempt;
+      return (
+        '<div class="lesson-quickcheck" role="region" aria-label="' + esc(C.checkRegion) + '">' +
+          '<p class="lesson-studio-note" style="margin-top:0">' + esc(C.checkLead) + "</p>" +
+          attemptFirstQuickHtml(q, id) +
+          '<button type="button" class="btn ghost small" style="margin-top:10px" data-quick-next="1">' + esc(quickItems.length > 1 ? C.anotherQuestion : C.tryAgain) + "</button>" +
+          '<p class="lesson-studio-note">' + esc(C.checkNote) + "</p>" +
+        "</div>"
+      );
+    }
+    function renderStage(focusSelector) {
+      var old = $(".lesson-walk, .lesson-cards, .lesson-quickcheck", host);
+      if (old) old.remove();
+      var html = state.tab === "walk" ? walkHtml() : state.tab === "cards" ? cardsHtml() : quickHtml();
+      var node = fromHtml(html);
+      if (!node) return;
+      host.appendChild(node);
+      if (state.tab === "walk") applyWalkState();
+      if (focusSelector) {
+        var target = $(focusSelector, host);
+        if (target && target.focus) target.focus();
+      }
+    }
+    function chooseTab(tab) {
+      state.tab = tab;
+      if (tab !== "walk") {
+        state.playing = false;
+        clearTimer();
+      }
+      $$("[data-tab]", host).forEach(function (chip) {
+        var on = chip.getAttribute("data-tab") === tab;
+        chip.className = "chip" + (on ? " on" : "");
+        chip.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderStage();
+    }
+    function moveCard(delta) {
+      state.flipped = false;
+      if (!cards.length) {
+        state.cardIndex = 0;
+      } else {
+        var next = state.cardIndex + delta;
+        if (next < 0) next = cards.length - 1;
+        if (next >= cards.length) next = 0;
+        state.cardIndex = next;
+      }
+    }
+
+    host.addEventListener("click", function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      var tabBtn = target.closest("[data-tab]");
+      if (tabBtn) {
+        chooseTab(tabBtn.getAttribute("data-tab"));
+        return;
+      }
+      var walkBtn = target.closest("[data-walk]");
+      if (walkBtn) {
+        var action = walkBtn.getAttribute("data-walk");
+        if (action === "back") {
+          if (state.frame > 0) {
+            state.playing = false;
+            clearTimer();
+            state.frame -= 1;
+            setFrameContent();
+            applyWalkState();
+          }
+        } else if (action === "next") {
+          if (state.frame < last) {
+            state.playing = false;
+            clearTimer();
+            state.frame += 1;
+            setFrameContent();
+            applyWalkState();
+          }
+        } else if (action === "play") {
+          if (state.frame >= last && !state.playing) {
+            state.frame = 0;
+            setFrameContent();
+          }
+          setPlaying(!state.playing);
+        }
+        return;
+      }
+      if (target.closest("[data-card-toggle]")) {
+        state.flipped = !state.flipped;
+        renderStage("[data-card-toggle]");
+        return;
+      }
+      var moveBtn = target.closest("[data-card-move]");
+      if (moveBtn) {
+        moveCard(Number(moveBtn.getAttribute("data-card-move")) || 0);
+        renderStage("[data-card-toggle]");
+        return;
+      }
+      var markBtn = target.closest("[data-card-mark]");
+      if (markBtn) {
+        if (markBtn.getAttribute("data-card-mark") === "known") state.known += 1;
+        else state.again += 1;
+        moveCard(1);
+        renderStage("[data-card-toggle]");
+        return;
+      }
+      if (target.closest("[data-quick-next]")) {
+        if (quickItems.length) state.quickIndex = (state.quickIndex + 1) % quickItems.length;
+        state.checkAttempt += 1;
+        renderStage("[data-quick-next]");
+        return;
+      }
+    });
+
+    renderStage();
+  }
+
+  // ── Attempt-first (prior knowledge, guided practice, studio quick check) ──
+  function attemptMeta(el) {
+    var encoded = el.getAttribute("data-attempt-meta");
+    if (encoded) {
+      try {
+        return JSON.parse(decodeURIComponent(encoded));
+      } catch (e) { /* fall through */ }
+    }
+    var id = el.getAttribute("data-attempt-first") || "";
+    var found = (data.attempts && data.attempts[id]) || { answer: "" };
+    return {
+      answer: found.answer || "",
+      correct: found.correct,
+      incorrect: found.incorrect,
+      incorrectLabel: found.incorrectLabel,
+      answerLabel: "The answer",
+      yourAnswerLabel: "Your answer",
+      checkLabel: "Check my answer",
+      compareLabel: "Compare your working with this. Nothing here is marked or recorded.",
+      ifRightLabel: "If your answer matches",
+      ifNotLabel: "If it doesn't",
+      hintLabel: "A hint, not the answer",
+    };
+  }
+  function updateAttemptButton(el) {
+    var input = $("input", el);
+    var btn = $("[data-attempt-check]", el);
+    if (!input || !btn) return;
+    btn.disabled = el.getAttribute("data-attempted") === "true" || input.value.trim() === "";
+  }
+  function checkAttemptFirst(el) {
+    if (el.getAttribute("data-attempted") === "true") return;
+    var input = $("input", el);
+    if (!input || input.value.trim() === "") return;
+    var meta = attemptMeta(el);
+    var comparison = compareAttempt(input.value, meta.answer);
+    el.setAttribute("data-attempted", "true");
+    input.disabled = true;
+    var btn = $("[data-attempt-check]", el);
+    if (btn) btn.disabled = true;
+    var hint = $(".authored-hint", el);
+    if (hint) hint.remove();
+    var html =
+      "<strong>" + esc(meta.answerLabel || "The answer") + "</strong> " +
+      '<span class="reading" data-attempt-answer="1" style="white-space:pre-wrap">' + esc(meta.answer) + "</span>";
+    if (comparison === "unknowable") {
+      if (meta.correct) {
+        html += '<p class="reading small muted" style="margin:6px 0 0"><strong>' + esc(meta.ifRightLabel || "If your answer matches") + ": </strong>" + esc(meta.correct) + "</p>";
+      }
+      if (meta.incorrect) {
+        html += '<p class="reading small muted" style="margin:4px 0 0"><strong>' + esc(meta.incorrectLabel || meta.ifNotLabel || "If it doesn't") + ": </strong>" + esc(meta.incorrect) + "</p>";
+      }
+    } else if (comparison === "match" && meta.correct) {
+      html += '<p class="reading small muted" style="margin:6px 0 0">' + esc(meta.correct) + "</p>";
+    } else if (comparison === "mismatch" && meta.incorrect) {
+      html += '<p class="reading small muted" style="margin:4px 0 0">' + (meta.incorrectLabel ? "<strong>" + esc(meta.incorrectLabel) + ": </strong>" : "") + esc(meta.incorrect) + "</p>";
+    }
+    html += '<p class="reading small muted" style="margin:8px 0 0">' + esc(meta.compareLabel || "Compare your working with this. Nothing here is marked or recorded.") + "</p>";
+    var note = document.createElement("div");
+    note.className = "note";
+    note.style.marginTop = "10px";
+    note.setAttribute("role", "status");
+    note.setAttribute("data-attempt-feedback", comparison);
+    note.innerHTML = html;
+    el.appendChild(note);
+  }
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var el = t.closest(".attempt-first");
+    if (el) updateAttemptButton(el);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var el = t.closest(".attempt-first");
+    if (!el) return;
+    e.preventDefault();
+    checkAttemptFirst(el);
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest("[data-attempt-check]");
+    if (!btn) return;
+    var el = btn.closest(".attempt-first");
+    if (el) checkAttemptFirst(el);
+  });
+
+  // ── Marked assessment ─────────────────────────────────────────────────────
+  function ensureSecret() {
+    try {
+      var existing = localStorage.getItem("openmind:profileSecret");
+      if (existing) return existing;
+      var minted = null;
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        minted = window.crypto.randomUUID().replace(/-/g, "");
+      }
+      if (!minted) {
+        minted = "";
+        for (var i = 0; i < 32; i += 1) minted += Math.floor(Math.random() * 16).toString(16);
+      }
+      localStorage.setItem("openmind:profileSecret", minted);
+      return minted;
+    } catch (e) {
+      return "00000000000000000000000000000000";
+    }
+  }
+  function newSubmissionId() {
+    var rnd = null;
+    if (window.crypto && typeof window.crypto.randomUUID === "function") rnd = window.crypto.randomUUID().replace(/-/g, "");
+    if (!rnd) rnd = Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    return "sub_" + rnd.replace(/[^A-Za-z0-9_-]/g, "");
+  }
+  async function createAnonProfile() {
+    try {
+      var secret = ensureSecret();
+      var res = await fetch("/api/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ handle: "anon", country: "XX", language: "en", secret: secret }),
+      });
+      if (!res.ok) return null;
+      var json = await res.json().catch(function () { return null; });
+      var id = json && json.profile && json.profile.id;
+      if (!id) return null;
+      localStorage.setItem("openmind:profileId", id);
+      if (json.secret) localStorage.setItem("openmind:profileSecret", json.secret);
+      return id;
+    } catch (e) {
+      return null;
+    }
+  }
+  async function sendLessonCheck(payload) {
+    var existing = null;
+    try { existing = localStorage.getItem("openmind:profileId"); } catch (e) { /* storage blocked */ }
+    var id = existing || (await createAnonProfile());
+    if (!id) throw new Error("no_profile");
+    for (var tries = 0; tries < 2; tries += 1) {
+      var secret = ensureSecret();
+      var body = Object.assign({}, payload, { id: id, secret: secret });
+      var res;
+      try {
+        res = await fetch("/api/progress", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+      } catch (e) {
+        throw new Error("unreachable");
+      }
+      if ((res.status === 401 || res.status === 404) && tries === 0) {
+        // The stored learner is gone on this deployment: mint a fresh anonymous
+        // profile once, as the React page's ensureAnonProfile does.
+        try {
+          localStorage.removeItem("openmind:profileId");
+          localStorage.removeItem("openmind:profileSecret");
+        } catch (e) { /* storage blocked */ }
+        id = await createAnonProfile();
+        if (!id) throw new Error("no_profile");
+        continue;
+      }
+      if (!res.ok) throw new Error("http_" + res.status);
+      var json = await res.json().catch(function () { return null; });
+      if (!json || typeof json.correct !== "boolean") throw new Error("bad_json");
+      return { verdict: json, learnerId: id };
+    }
+    throw new Error("retry_failed");
+  }
+  function attemptKey(learnerId, itemId) {
+    return "openmind:lesson-attempt:" + learnerId + ":" + conceptId + ":" + itemId;
+  }
+  function readStoredAttempt(learnerId, itemId) {
+    if (!learnerId) return null;
+    try {
+      var raw = localStorage.getItem(attemptKey(learnerId, itemId));
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.verdict || typeof parsed.verdict.correct !== "boolean") return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+  function clearStoredAttempt(learnerId, itemId) {
+    if (!learnerId) return;
+    try { localStorage.removeItem(attemptKey(learnerId, itemId)); } catch (e) { /* blocked */ }
+  }
+  function writeStoredAttempt(learnerId, itemId, value) {
+    try { localStorage.setItem(attemptKey(learnerId, itemId), JSON.stringify(value)); } catch (e) { /* quota */ }
+  }
+  function recordPublicAssessment(itemId, awarded, marks) {
+    try {
+      var key = "openmind:public-progress:v1";
+      var now = Date.now();
+      var rec = null;
+      try { rec = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { rec = null; }
+      if (!rec || rec.version !== 1 || !rec.lessons || typeof rec.lessons !== "object") {
+        rec = { version: 1, updatedAt: now, lessons: {}, lastConceptId: null };
+      }
+      var previous = rec.lessons[conceptId] || { visitedAt: now, completedAt: null };
+      var items = Object.assign({}, (previous.assessment && previous.assessment.items) || {});
+      items[itemId] = { awarded: Math.max(0, Math.min(marks, awarded)), marks: marks, at: now };
+      rec.lessons[conceptId] = {
+        visitedAt: previous.visitedAt == null ? now : previous.visitedAt,
+        completedAt: previous.completedAt == null ? null : previous.completedAt,
+        assessment: { items: items, updatedAt: now },
+      };
+      rec.lastConceptId = conceptId;
+      rec.updatedAt = now;
+      localStorage.setItem(key, JSON.stringify(rec));
+      window.dispatchEvent(new Event("openmind:public-progress"));
+    } catch (e) { /* storage blocked */ }
+  }
+  function markingList(verdict) {
+    return (verdict.marking || []).map(function (line) {
+      return "<li>" + esc(line) + "</li>";
+    }).join("");
+  }
+  function errorLine(text) {
+    var p = document.createElement("p");
+    p.className = "reading small";
+    p.style.marginTop = "6px";
+    p.setAttribute("data-assessment-error", "1");
+    p.textContent = text;
+    return p;
+  }
+  function initAssessment() {
+    var steps = $$("[data-assessment-step]");
+    if (!steps.length) return;
+    var progressEl = $(".assessment-progress");
+    var nav = $(".assessment-step-nav");
+    var navBack = nav ? $$("button", nav)[0] : null;
+    var navNext = nav ? $$("button", nav)[1] : null;
+    var navNote = nav ? $("p", nav) : null;
+    function setStep(index) {
+      steps.forEach(function (stepEl, i) { stepEl.hidden = i !== index; });
+      if (progressEl) progressEl.textContent = "Question " + (index + 1) + " of " + steps.length;
+      if (navNote) navNote.textContent = index === steps.length - 1 ? "That is the last question." : "Question " + (index + 1) + " of " + steps.length;
+      if (navBack) navBack.disabled = index === 0;
+      if (navNext) navNext.disabled = index === steps.length - 1;
+    }
+    if (navBack) navBack.addEventListener("click", function () {
+      var current = steps.findIndex(function (s) { return !s.hidden; });
+      setStep(Math.max(0, current - 1));
+    });
+    if (navNext) navNext.addEventListener("click", function () {
+      var current = steps.findIndex(function (s) { return !s.hidden; });
+      setStep(Math.min(steps.length - 1, current + 1));
+    });
+    setStep(0);
+
+    var learnerAtLoad = null;
+    try { learnerAtLoad = localStorage.getItem("openmind:profileId"); } catch (e) { /* blocked */ }
+
+    (data.assessment || []).forEach(function (meta) {
+      if (!meta) return;
+      var stepEl = steps[meta.step - 1];
+      if (!stepEl) return;
+      if (meta.codeLab) initCodeLab(meta, stepEl);
+      if (!meta.gradable) return;
+      if (meta.interaction) {
+        initInteraction(meta, stepEl, learnerAtLoad);
+        return;
+      }
+      if (meta.structured) {
+        initStructured(meta, stepEl, learnerAtLoad);
+        return;
+      }
+      initShortAnswer(meta, stepEl, learnerAtLoad);
+    });
+
+    function initShortAnswer(meta, stepEl, learnerAtLoad) {
+      var input = document.getElementById(conceptId + "-" + meta.id);
+      if (!input) input = $("input.input", stepEl);
+      if (!input) return;
+      var row = input.parentElement;
+      var button = row ? $("button", row) : null;
+      if (!button) return;
+      var host = row.parentElement || row;
+      var settled = false;
+      var busy = false;
+      var submissionId = null;
+      var usedLearnerId = null;
+      var verdictEl = null;
+
+      input.disabled = false;
+      input.removeAttribute("disabled");
+      button.disabled = true;
+      button.textContent = "Check";
+
+      function removeVerdict() {
+        if (verdictEl && verdictEl.parentNode) verdictEl.parentNode.removeChild(verdictEl);
+        verdictEl = null;
+        var err = $('[data-assessment-error="1"]', host);
+        if (err) err.remove();
+      }
+      function refresh() {
+        if (settled) return;
+        button.disabled = busy || input.value.trim() === "";
+        button.textContent = busy ? "Checking…" : "Check";
+      }
+      function retry() {
+        clearStoredAttempt(usedLearnerId || learnerAtLoad, meta.id);
+        submissionId = null;
+        settled = false;
+        busy = false;
+        removeVerdict();
+        input.disabled = false;
+        input.removeAttribute("disabled");
+        button.textContent = "Check";
+        refresh();
+      }
+      function showVerdict(verdict) {
+        removeVerdict();
+        verdictEl = document.createElement("div");
+        verdictEl.setAttribute("data-assessment-verdict", "1");
+        verdictEl.setAttribute("role", "status");
+        verdictEl.setAttribute("aria-live", "polite");
+        verdictEl.style.marginTop = "10px";
+        var note = verdict.duplicate
+          ? "this retry updated your local check; the first recorded attempt remains the evidence entry"
+          : verdict.correct
+            ? "recorded on this concept as an independent answer"
+            : "recorded as a wrong first attempt; evidence, not a failure";
+        verdictEl.innerHTML =
+          '<p class="reading" style="margin:0"><strong class="' + (verdict.correct ? "yes" : "no") + '">' +
+            (verdict.correct ? "Correct" : "Not yet") + "</strong> — " +
+            '<span class="small muted">' + esc(note) + "</span></p>" +
+          '<div class="actions" style="margin-top:6px">' +
+            (!verdict.correct ? '<button type="button" class="btn ghost small" data-retry-short="1">Try this item again</button>' : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">Try another marked question →</a>' +
+            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">Review the wrong move ↑</a>' : "") +
+          "</div>" +
+          '<p class="reading lesson-text small" style="margin-top:6px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
+          '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
+        host.appendChild(verdictEl);
+        var retryBtn = $("[data-retry-short]", verdictEl);
+        if (retryBtn) retryBtn.addEventListener("click", retry);
+      }
+      function settle(verdict, learnerId, opts) {
+        settled = true;
+        busy = false;
+        usedLearnerId = learnerId;
+        input.disabled = true;
+        button.disabled = true;
+        button.textContent = "Answered";
+        if (opts && opts.write) {
+          writeStoredAttempt(learnerId, meta.id, { answer: opts.answer, verdict: verdict });
+          recordPublicAssessment(meta.id, verdict.correct ? 1 : 0, 1);
+        }
+        showVerdict(verdict);
+      }
+      async function submit() {
+        if (settled || busy || input.value.trim() === "") return;
+        busy = true;
+        refresh();
+        var error = $('[data-assessment-error="1"]', host);
+        if (error) error.remove();
+        var answer = input.value;
+        var sid = submissionId || (submissionId = newSubmissionId());
+        try {
+          var result = await sendLessonCheck({
+            action: "lessonCheck",
+            conceptId: conceptId,
+            itemId: meta.id,
+            answer: answer,
+            submissionId: sid,
+          });
+          settle(result.verdict, result.learnerId, { write: true, answer: answer });
+        } catch (e) {
+          busy = false;
+          input.disabled = false;
+          refresh();
+          var msg = e && e.message === "no_profile"
+            ? "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected."
+            : "This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.";
+          var err = errorLine(msg);
+          host.appendChild(err);
+          button.disabled = false;
+          refresh();
+        }
+      }
+      input.addEventListener("input", refresh);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !button.disabled) {
+          e.preventDefault();
+          submit();
+        }
+      });
+      button.addEventListener("click", submit);
+
+      var saved = readStoredAttempt(learnerAtLoad, meta.id);
+      if (saved && typeof saved.answer === "string") {
+        input.value = saved.answer;
+        settle(saved.verdict, learnerAtLoad, { write: false });
+      } else {
+        refresh();
+      }
+    }
+
+    function initInteraction(meta, stepEl, learnerAtLoad) {
+      var container = $('[data-interaction-item="' + meta.id + '"]', stepEl);
+      if (!container) return;
+      var submitBtn = $("[data-interaction-submit]", container);
+      if (!submitBtn) return;
+      var kind = meta.interaction.kind;
+      var order = meta.interaction.order || [];
+      var host = container;
+      var settled = false;
+      var busy = false;
+      var submissionId = null;
+      var usedLearnerId = null;
+      var verdictEl = null;
+      var focusedGap = null;
+
+      $$("input, select", container).forEach(function (control) {
+        control.disabled = false;
+        control.removeAttribute("disabled");
+      });
+      var varControls = kind === "diagram"
+        ? order.map(function (id) { return $('[data-diagram-label="' + id + '"]', container); })
+        : kind === "matching"
+          ? order.map(function (id) { return $('[data-match="' + id + '"]', container); })
+          : kind === "gaps"
+            ? order.map(function (id) { return $('[data-gap="' + id + '"]', container); })
+            : [];
+      function readAnswers() {
+        if (kind === "ordering") {
+          return $$("li[data-order-id]", container).map(function (li) { return li.getAttribute("data-order-id"); });
+        }
+        return varControls.map(function (control) {
+          return control && control.value ? control.value : "";
+        });
+      }
+      function started() {
+        if (kind === "ordering") return true;
+        return readAnswers().some(function (answer) { return String(answer).trim() !== ""; });
+      }
+      function refreshControls() {
+        if (settled || busy) {
+          submitBtn.disabled = true;
+          return;
+        }
+        submitBtn.disabled = !started();
+        submitBtn.textContent = "Check all parts";
+      }
+      function updateOrderButtons() {
+        if (kind !== "ordering") return;
+        var items = $$("li[data-order-id]", container);
+        items.forEach(function (li, index) {
+          var buttons = $$("button", li);
+          if (buttons[0]) buttons[0].disabled = index === 0;
+          if (buttons[1]) buttons[1].disabled = index === items.length - 1;
+        });
+      }
+      function removeVerdict() {
+        if (verdictEl && verdictEl.parentNode) verdictEl.parentNode.removeChild(verdictEl);
+        verdictEl = null;
+        var err = $('[data-assessment-error="1"]', host);
+        if (err) err.remove();
+      }
+      function retry() {
+        clearStoredAttempt(usedLearnerId || learnerAtLoad, meta.id);
+        submissionId = null;
+        settled = false;
+        busy = false;
+        removeVerdict();
+        $$("input, select", container).forEach(function (control) { control.disabled = false; });
+        if (kind === "ordering") updateOrderButtons();
+        refreshControls();
+      }
+      function showVerdict(verdict, answers) {
+        removeVerdict();
+        verdictEl = document.createElement("div");
+        verdictEl.style.marginTop = "12px";
+        verdictEl.setAttribute("data-interaction-verdict", "1");
+        verdictEl.setAttribute("role", "status");
+        verdictEl.setAttribute("aria-live", "polite");
+        var marks = verdict.marks != null ? verdict.marks : Math.max(1, answers.length);
+        var awarded = verdict.awarded != null ? verdict.awarded : (verdict.correct ? marks : 0);
+        var note = verdict.duplicate
+          ? "already recorded — this attempt was not counted twice"
+          : verdict.correct
+            ? "full marks — recorded on this concept as an independent answer"
+            : "partial credit recorded — every point keeps the mark it earned";
+        verdictEl.innerHTML =
+          '<p class="reading" style="margin:0"><strong class="' + (verdict.correct ? "yes" : "no") + '" data-interaction-score="' + (verdict.correct ? "full" : "partial") + '">' + awarded + " / " + marks + "</strong> " +
+            '<span class="small muted">' + esc(note) + "</span></p>" +
+          '<div class="actions" style="margin-top:6px">' +
+            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-interaction="1">Try this item again</button>' : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">Try another marked question →</a>' +
+            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">Review the wrong move ↑</a>' : "") +
+          "</div>" +
+          (verdict.parts ? verdict.parts.map(function (part) {
+            var rows = (part.criteria || []).map(function (crit) {
+              return "<li>" + (crit.met ? "✓" : "✗") + " " + esc(crit.label) + " — " + crit.awarded + " / " + crit.marks + ". " + esc(crit.why) + "</li>";
+            }).join("");
+            return '<div data-interaction-result="' + esc(part.partId) + '" style="margin-top:8px"><ul class="reading small muted" style="margin-top:4px">' + rows + "</ul></div>";
+          }).join("") : "") +
+          '<p class="reading lesson-text small" style="margin-top:8px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
+          '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
+        host.appendChild(verdictEl);
+        var retryBtn = $("[data-retry-interaction]", verdictEl);
+        if (retryBtn) retryBtn.addEventListener("click", retry);
+      }
+      function settle(verdict, answers, learnerId, opts) {
+        settled = true;
+        busy = false;
+        usedLearnerId = learnerId;
+        $$("input, select", container).forEach(function (control) { control.disabled = true; });
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Recorded";
+        if (opts && opts.write) {
+          writeStoredAttempt(learnerId, meta.id, { answers: answers, verdict: verdict });
+          var marks = verdict.marks != null ? verdict.marks : Math.max(1, answers.length);
+          var awarded = verdict.awarded != null ? verdict.awarded : (verdict.correct ? marks : 0);
+          recordPublicAssessment(meta.id, awarded, marks);
+        }
+        showVerdict(verdict, answers);
+      }
+      async function submit() {
+        if (settled || busy || !started()) return;
+        busy = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Checking…";
+        var answers = readAnswers();
+        var sid = submissionId || (submissionId = newSubmissionId());
+        var err = $('[data-assessment-error="1"]', host);
+        if (err) err.remove();
+        try {
+          var result = await sendLessonCheck({
+            action: "lessonCheck",
+            conceptId: conceptId,
+            itemId: meta.id,
+            answers: answers,
+            submissionId: sid,
+          });
+          settle(result.verdict, answers, result.learnerId, { write: true });
+        } catch (e) {
+          busy = false;
+          var msg = e && e.message === "no_profile"
+            ? "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected."
+            : "This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.";
+          host.appendChild(errorLine(msg));
+          refreshControls();
+        }
+      }
+      container.addEventListener("input", function (e) {
+        if (kind === "gaps" && e.target && e.target.getAttribute) focusedGap = e.target.getAttribute("data-gap");
+        refreshControls();
+      });
+      container.addEventListener("focusin", function (e) {
+        if (kind === "gaps" && e.target && e.target.getAttribute && e.target.getAttribute("data-gap")) {
+          focusedGap = e.target.getAttribute("data-gap");
+        }
+      });
+      container.addEventListener("change", refreshControls);
+      if (kind === "gaps") {
+        $$('div[aria-label="Word bank"] button', container).forEach(function (wordBtn) {
+          wordBtn.disabled = false;
+          wordBtn.removeAttribute("disabled");
+          wordBtn.addEventListener("click", function () {
+            var targetId = focusedGap;
+            var inputs = $$("input[data-gap]", container);
+            var target = targetId ? $('input[data-gap="' + targetId + '"]', container) : null;
+            if (!target) target = inputs.find(function (input) { return input.value.trim() === ""; }) || inputs[0];
+            if (!target) return;
+            target.value = wordBtn.textContent.trim();
+            target.focus();
+            refreshControls();
+          });
+        });
+      }
+      if (kind === "ordering") {
+        container.addEventListener("click", function (e) {
+          var t = e.target;
+          if (!t || !t.closest) return;
+          var btn = t.closest("button");
+          if (!btn || !btn.closest("li[data-order-id]")) return;
+          if (btn === submitBtn) return;
+          var li = btn.closest("li[data-order-id]");
+          var ol = li.parentElement;
+          var text = (btn.textContent || "").trim();
+          if (/^Up$/i.test(text) || /earlier/i.test(btn.getAttribute("aria-label") || "")) {
+            if (li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
+          } else if (/^Down$/i.test(text) || /later/i.test(btn.getAttribute("aria-label") || "")) {
+            if (li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
+          }
+          updateOrderButtons();
+          refreshControls();
+        });
+        updateOrderButtons();
+      }
+      submitBtn.textContent = "Check all parts";
+      submitBtn.addEventListener("click", submit);
+      refreshControls();
+
+      var saved = readStoredAttempt(learnerAtLoad, meta.id);
+      if (saved && Array.isArray(saved.answers)) {
+        if (kind === "ordering") {
+          var ol = $("ol", container);
+          if (ol) {
+            saved.answers.forEach(function (id) {
+              var li = ol.querySelector('li[data-order-id="' + id + '"]');
+              if (li) ol.appendChild(li);
+            });
+            updateOrderButtons();
+          }
+        } else {
+          varControls.forEach(function (control, index) {
+            if (control) control.value = saved.answers[index] || "";
+          });
+        }
+        settle(saved.verdict, saved.answers, learnerAtLoad, { write: false });
+      }
+    }
+  }
+
+    function initStructured(meta, stepEl, learnerAtLoad) {
+      var container = $('[data-structured-item="' + meta.id + '"]', stepEl);
+      if (!container) return;
+      var submitBtn = $("[data-structured-submit]", container);
+      if (!submitBtn) return;
+      var partIds = meta.structured || [];
+      var host = container;
+      var settled = false;
+      var busy = false;
+      var submissionId = null;
+      var usedLearnerId = null;
+      var verdictEl = null;
+
+      $$("input, select, textarea", container).forEach(function (control) {
+        control.disabled = false;
+        control.removeAttribute("disabled");
+      });
+      function partInputs(partId) {
+        var part = $('[data-structured-part="' + partId + '"]', container);
+        return part;
+      }
+      function readPartAnswer(partId) {
+        var part = partInputs(partId);
+        if (!part) return "";
+        var table = $("table[data-answer-table]", part);
+        if (table) {
+          return JSON.stringify($$("input", table).map(function (input) { return input.value; }));
+        }
+        var input = $('[data-structured-answer="' + partId + '"]', part);
+        if (input) return input.value;
+        var controls = $$("input, select, textarea", part);
+        return controls.length ? controls[0].value : "";
+      }
+      function readWorking(partId) {
+        var input = $('[data-structured-working="' + partId + '"]', container);
+        return input ? input.value : "";
+      }
+      function readAnswers() {
+        return partIds.map(readPartAnswer);
+      }
+      function readWorkings() {
+        return partIds.map(readWorking);
+      }
+      function started() {
+        return partIds.some(function (id, index) {
+          return readAnswers()[index].trim() !== "" || readWorkings()[index].trim() !== "";
+        });
+      }
+      function refresh() {
+        if (settled || busy) {
+          submitBtn.disabled = true;
+          return;
+        }
+        submitBtn.disabled = !started();
+        submitBtn.textContent = "Check all parts";
+      }
+      function removeVerdict() {
+        if (verdictEl && verdictEl.parentNode) verdictEl.parentNode.removeChild(verdictEl);
+        verdictEl = null;
+        var err = $('[data-assessment-error="1"]', host);
+        if (err) err.remove();
+      }
+      function retry() {
+        clearStoredAttempt(usedLearnerId || learnerAtLoad, meta.id);
+        submissionId = null;
+        settled = false;
+        busy = false;
+        removeVerdict();
+        $$("input, select, textarea", container).forEach(function (control) { control.disabled = false; });
+        refresh();
+      }
+      function showVerdict(verdict) {
+        removeVerdict();
+        verdictEl = document.createElement("div");
+        verdictEl.style.marginTop = "12px";
+        verdictEl.setAttribute("data-structured-verdict", "1");
+        verdictEl.setAttribute("role", "status");
+        verdictEl.setAttribute("aria-live", "polite");
+        var parts = verdict.parts || [];
+        var marks = verdict.marks != null ? verdict.marks : parts.reduce(function (n, p) { return n + (p.marks || 0); }, 0);
+        var awarded = verdict.awarded != null ? verdict.awarded : 0;
+        var note = verdict.duplicate
+          ? "already recorded — this attempt was not counted twice"
+          : awarded === marks
+            ? "full marks — recorded on this concept as an independent answer"
+            : "partial credit recorded — every part keeps the marks it earned";
+        verdictEl.innerHTML =
+          '<p class="reading" style="margin:0"><strong class="' + (awarded === marks ? "yes" : "no") + '" data-structured-score="' + (awarded === marks ? "full" : "partial") + '">' + awarded + " / " + marks + "</strong> " +
+            '<span class="small muted">' + esc(note) + "</span></p>" +
+          '<div class="actions" style="margin-top:6px">' +
+            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-structured="1">Try this item again</button>' : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">Try another marked question →</a>' +
+            (awarded !== marks ? '<a class="small" href="#lesson-misconceptions">Review the wrong move ↑</a>' : "") +
+          "</div>" +
+          parts.map(function (part) {
+            var criteria = (part.criteria || []).map(function (c) {
+              return "<li>" + (c.met ? "✓" : "✗") + " " + esc(c.label) + " — " + c.awarded + " / " + c.marks + ". " + esc(c.why) + "</li>";
+            }).join("");
+            return '<div data-structured-result="' + esc(part.partId) + '" style="margin-top:8px"><p class="reading small" style="margin:0"><strong>(' + esc(part.partId) + ") " + part.awarded + " / " + part.marks + '</strong> <span class="muted">' + (part.correct ? "correct" : "not yet") + '</span></p><ul class="reading small muted" style="margin-top:4px">' + criteria + "</ul></div>";
+          }).join("") +
+          '<p class="reading lesson-text small" style="margin-top:8px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
+          '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
+        host.appendChild(verdictEl);
+        var retryBtn = $("[data-retry-structured]", verdictEl);
+        if (retryBtn) retryBtn.addEventListener("click", retry);
+      }
+      function settle(verdict, answers, workings, learnerId, opts) {
+        settled = true;
+        busy = false;
+        usedLearnerId = learnerId;
+        $$("input, select, textarea", container).forEach(function (control) { control.disabled = true; });
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Recorded";
+        if (opts && opts.write) {
+          writeStoredAttempt(learnerId, meta.id, { answers: answers, working: workings, verdict: verdict });
+          var parts = verdict.parts || [];
+          var marks = verdict.marks != null ? verdict.marks : parts.reduce(function (n, p) { return n + (p.marks || 0); }, 0);
+          var awarded = verdict.awarded != null ? verdict.awarded : 0;
+          recordPublicAssessment(meta.id, awarded, marks);
+        }
+        showVerdict(verdict);
+      }
+      async function submit() {
+        if (settled || busy || !started()) return;
+        busy = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Checking…";
+        var answers = readAnswers();
+        var workings = readWorkings();
+        var sid = submissionId || (submissionId = newSubmissionId());
+        var err = $('[data-assessment-error="1"]', host);
+        if (err) err.remove();
+        try {
+          var result = await sendLessonCheck({
+            action: "lessonCheck",
+            conceptId: conceptId,
+            itemId: meta.id,
+            answers: answers,
+            working: workings,
+            submissionId: sid,
+          });
+          settle(result.verdict, answers, workings, result.learnerId, { write: true });
+        } catch (e) {
+          busy = false;
+          var msg = e && e.message === "no_profile"
+            ? "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected."
+            : "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.";
+          host.appendChild(errorLine(msg));
+          refresh();
+        }
+      }
+      container.addEventListener("input", refresh);
+      container.addEventListener("change", refresh);
+      submitBtn.textContent = "Check all parts";
+      submitBtn.addEventListener("click", submit);
+      refresh();
+      var saved = readStoredAttempt(learnerAtLoad, meta.id);
+      if (saved && Array.isArray(saved.answers)) {
+        partIds.forEach(function (partId, index) {
+          var part = partInputs(partId);
+          if (!part) return;
+          var table = $("table[data-answer-table]", part);
+          if (table) {
+            var values = [];
+            try { values = JSON.parse(saved.answers[index] || "[]"); } catch (e) { values = []; }
+            $$("input", table).forEach(function (input, i) { input.value = values[i] || ""; });
+          } else {
+            var input = $('[data-structured-answer="' + partId + '"]', part);
+            if (input) input.value = saved.answers[index] || "";
+          }
+          if (Array.isArray(saved.working)) {
+            var workInput = $('[data-structured-working="' + partId + '"]', container);
+            if (workInput) workInput.value = saved.working[index] || "";
+          }
+        });
+        settle(saved.verdict, saved.answers, saved.working || [], learnerAtLoad, { write: false });
+      }
+    }
+
+    function initCodeLab(meta, stepEl) {
+      var lab = $('[data-code-lab="true"]', stepEl);
+      if (!lab || !meta.codeLab) return;
+      var info = meta.codeLab;
+      var editor = $("textarea", lab);
+      var runBtn = $("button.btn", lab);
+      var resetBtn = $("button.btn.ghost", lab);
+      var statusEl = $('[role="status"]', lab);
+      var actions = runBtn ? runBtn.parentElement : null;
+      var frame = null;
+      var ready = false;
+      var busy = false;
+      var timer = null;
+      var outHost = null;
+      var checksHost = null;
+      var generation = 0;
+      var pendingRun = false;
+
+      if (statusEl) statusEl.textContent = "Run to load the sandboxed Python runtime.";
+      function normalizeOutput(value) {
+        return String(value == null ? "" : value).replace(/\r\n/g, "\n").trimEnd();
+      }
+      function clearOutput() {
+        if (outHost && outHost.parentNode) outHost.parentNode.removeChild(outHost);
+        if (checksHost && checksHost.parentNode) checksHost.parentNode.removeChild(checksHost);
+        outHost = null;
+        checksHost = null;
+      }
+      function makeFrame() {
+        if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
+        ready = false;
+        generation += 1;
+        var iframe = document.createElement("iframe");
+        iframe.title = "Sandboxed Python runner";
+        iframe.src = "/code-runner.html";
+        iframe.setAttribute("sandbox", "allow-scripts");
+        iframe.setAttribute("referrerpolicy", "no-referrer");
+        iframe.style.display = "none";
+        iframe.addEventListener("load", function () {
+          try { iframe.contentWindow.postMessage({ type: "ping" }, "*"); } catch (e) { /* frame gone */ }
+        });
+        lab.appendChild(iframe);
+        frame = iframe;
+        return iframe;
+      }
+      window.addEventListener("message", function (event) {
+        if (!frame || event.source !== frame.contentWindow || event.origin !== "null") return;
+        var data = event.data;
+        if (!data || typeof data !== "object") return;
+        if (data.type === "ready") {
+          ready = true;
+          if (statusEl && !busy) statusEl.textContent = "Ready";
+          if (pendingRun) {
+            pendingRun = false;
+            if (runBtn) runBtn.disabled = false;
+            startRun();
+          }
+          return;
+        }
+        if (data.type === "error") {
+          ready = false;
+          busy = false;
+          pendingRun = false;
+          if (statusEl) statusEl.textContent = "The sandboxed runtime failed.";
+          showOutput("", "", String(data.error || "The sandboxed runtime failed.").slice(0, 2000), []);
+          if (runBtn) runBtn.disabled = false;
+          return;
+        }
+        if (data.type === "result") {
+          if (timer) { clearTimeout(timer); timer = null; }
+          busy = false;
+          if (runBtn) { runBtn.disabled = false; runBtn.textContent = "Run program"; }
+          var stdout = String(data.stdout || "").slice(0, 30000);
+          var stderr = String(data.stderr || "").slice(0, 30000);
+          var error = String(data.error || "").slice(0, 2000);
+          var actual = normalizeOutput(stdout);
+          var checks = info.tests.map(function (test) {
+            return { name: test.name, pass: !data.error && actual === normalizeOutput(test.expectedStdout) };
+          });
+          if (statusEl) statusEl.textContent = "Ready";
+          showOutput(stdout, stderr, error, checks);
+        }
+      });
+      function showOutput(stdout, stderr, error, checks) {
+        clearOutput();
+        if (stdout || stderr || error) {
+          outHost = document.createElement("div");
+          outHost.style.marginTop = "12px";
+          var label = document.createElement("p");
+          label.className = "small muted";
+          label.style.margin = "0 0 4px";
+          label.textContent = "Output";
+          var pre = document.createElement("pre");
+          pre.setAttribute("aria-live", "polite");
+          pre.style.margin = "0";
+          pre.style.padding = "12px";
+          pre.style.borderRadius = "8px";
+          pre.style.background = "var(--surface-sunken, #f4f6f4)";
+          pre.style.color = "var(--text, #1d2a2e)";
+          pre.style.whiteSpace = "pre-wrap";
+          pre.style.overflowX = "auto";
+          pre.style.fontFamily = "var(--mono, monospace)";
+          pre.style.fontSize = "13px";
+          pre.textContent = (stdout || "(no output)") + (stderr ? "\n" + stderr : "") + (error ? "\n" + error : "");
+          outHost.appendChild(label);
+          outHost.appendChild(pre);
+          actions.parentNode.insertBefore(outHost, actions.nextSibling);
+        }
+        if (checks && checks.length) {
+          checksHost = document.createElement("div");
+          checksHost.style.marginTop = "10px";
+          checksHost.setAttribute("role", "status");
+          var allPassed = checks.every(function (c) { return c.pass; });
+          var head = document.createElement("p");
+          head.style.margin = "0";
+          head.style.fontWeight = "700";
+          head.textContent = allPassed ? "All checks passed." : "Not there yet.";
+          checksHost.appendChild(head);
+          var ul = document.createElement("ul");
+          ul.className = "small";
+          ul.style.margin = "6px 0 0 18px";
+          checks.forEach(function (c) {
+            var li = document.createElement("li");
+            li.textContent = (c.pass ? "✓ " : "✗ ") + c.name;
+            ul.appendChild(li);
+          });
+          checksHost.appendChild(ul);
+          actions.parentNode.insertBefore(checksHost, (outHost || actions).nextSibling);
+        }
+      }
+      function startRun() {
+        if (busy || !frame || !ready) return;
+        busy = true;
+        if (runBtn) { runBtn.disabled = true; runBtn.textContent = "Running…"; }
+        clearOutput();
+        if (statusEl) statusEl.textContent = "Running in the sandbox…";
+        frame.contentWindow.postMessage({ type: "run", code: editor ? editor.value : "" }, "*");
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          timer = null;
+          busy = false;
+          ready = false;
+          if (runBtn) { runBtn.disabled = false; runBtn.textContent = "Run program"; }
+          if (statusEl) statusEl.textContent = "The sandboxed runtime failed.";
+          if (frame) { frame.remove(); frame = null; }
+          showOutput("", "", "The program ran for more than " + Math.round((info.timeoutMs || 12000) / 1000) + " seconds and was stopped.", []);
+        }, info.timeoutMs || 12000);
+      }
+      if (runBtn) {
+        runBtn.addEventListener("click", function () {
+          if (busy) return;
+          if (!frame || !ready) {
+            pendingRun = true;
+            if (!frame) makeFrame();
+            if (runBtn) runBtn.disabled = true;
+            if (statusEl) statusEl.textContent = "Loading the sandboxed Python runtime…";
+            return;
+          }
+          startRun();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          if (editor) editor.value = info.starterCode || "";
+          busy = false;
+          pendingRun = false;
+          clearOutput();
+          if (runBtn) { runBtn.disabled = false; runBtn.textContent = "Run program"; }
+          if (statusEl) statusEl.textContent = ready ? "Ready" : "Run to load the sandboxed Python runtime.";
+        });
+      }
+    }
+
+  // ── Language chooser with the cached per-language dictionary chunk ─────────
+  var RTL = { ar: true, ur: true, fa: true };
+  var NAV_KEYS = {
+    "/concepts": "pack.lessonsTitle",
+    "/curriculum": "nav.currTitle",
+    "/teacher": "nav.teach",
+    "/access": "nav.accessTitle",
+    "/help": "nav.help",
+    "/offline": "nav.offlineTitle",
+    "/about": "nav.about",
+    "/solve": "nav.solve",
+    "/dashboard": "nav.home",
+    "/learn": "nav.learn",
+    "/papers": "nav.papers",
+    "/progress": "prog.nav",
+    "/mind": "mm.yourKnowledge",
+    "/projects": "proj.eyebrow",
+  };
+  function translateUi(dict) {
+    if (!dict) return;
+    $$(".sidebar-nav a, .bottomnav a").forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      var key = NAV_KEYS[href];
+      if (!key || !dict[key]) return;
+      var svg = $("svg", a);
+      if (svg) {
+        var spans = $$("span", a).filter(function (span) { return !$("svg", span); });
+        var target = spans.length ? spans[spans.length - 1] : null;
+        if (target) target.textContent = dict[key];
+      } else {
+        a.textContent = dict[key];
+      }
+    });
+    var select = $("select.lang-compact");
+    if (select && dict["common.language"]) select.setAttribute("aria-label", dict["common.language"]);
+    var search = $(".topbar-search input");
+    if (search && dict["nav.search"]) {
+      search.setAttribute("placeholder", dict["nav.search"]);
+      search.setAttribute("aria-label", dict["nav.search"]);
+    }
+    var form = $(".topbar-search");
+    if (form && dict["nav.search"]) form.setAttribute("aria-label", dict["nav.search"]);
+    var theme = $(".theme-btn");
+    if (theme && dict["theme.toggle"]) {
+      theme.setAttribute("aria-label", dict["theme.toggle"]);
+      theme.setAttribute("title", dict["theme.toggle"]);
+    }
+  }
+  function applyLanguage(code, dir, dict) {
+    document.documentElement.lang = code;
+    document.documentElement.dir = dir;
+    var select = $("select.lang-compact");
+    if (select) select.value = code;
+    if (dict) translateUi(dict);
+  }
+  async function setLanguage(code) {
+    code = String(code || "en");
+    if (code === "en" || !/^[a-z]{2}$/.test(code)) {
+      applyLanguage("en", "ltr", null);
+      return;
+    }
+    var dir = RTL[code] ? "rtl" : "ltr";
+    var dict = null;
+    try {
+      var raw = localStorage.getItem("openmind:dict:" + code);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.at === "number" && parsed.dict && typeof parsed.dict === "object") {
+          var stale = navigator.onLine && Date.now() - parsed.at > 30 * 24 * 60 * 60 * 1000;
+          if (!stale) dict = parsed.dict;
+        }
+      }
+    } catch (e) { /* corrupt cache: refetch */ }
+    if (!dict) {
+      try {
+        var res = await fetch("/api/lesson-dict/" + encodeURIComponent(code));
+        if (res.ok) {
+          var json = await res.json();
+          if (json && json.dict && typeof json.dict === "object") {
+            dict = json.dict;
+            try {
+              localStorage.setItem("openmind:dict:" + code, JSON.stringify({ at: Date.now(), dict: dict }));
+            } catch (e) { /* quota: in-memory dictionary still applies */ }
+          }
+        }
+      } catch (e) { /* offline with no cache: fall back to English */ }
+    }
+    if (dict) applyLanguage(code, dir, dict);
+    else applyLanguage("en", "ltr", null);
+  }
+  function initLanguage() {
+    var select = $("select.lang-compact");
+    if (!select) return;
+    select.addEventListener("change", function () {
+      var code = select.value || "en";
+      try { localStorage.setItem("openmind:lang", code); } catch (e) { /* blocked */ }
+      setLanguage(code);
+    });
+    var stored = null;
+    try { stored = localStorage.getItem("openmind:lang"); } catch (e) { /* blocked */ }
+    if (stored && stored !== "en") setLanguage(stored);
+    else applyLanguage("en", "ltr", null);
+  }
+
+  // ── Theme toggle (same storage key as the rest of the app) ─────────────────
+  function initTheme() {
+    var btn = $(".theme-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      var next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("openmind:theme", next); } catch (e) { /* blocked */ }
+    });
+  }
+
+  // The server-rendered attempt-first controls do not carry the marker attribute
+  // the delegated handler listens for; add it before wiring input events.
+  $$(".attempt-first").forEach(function (el) {
+    var btn = $("button", el);
+    if (btn && !btn.hasAttribute("data-attempt-check")) btn.setAttribute("data-attempt-check", "1");
+  });
+
+  initStudio();
+  initAssessment();
+  initLanguage();
+  initTheme();
+})();

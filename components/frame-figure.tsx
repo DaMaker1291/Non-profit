@@ -1,5 +1,3 @@
-"use client";
-
 // ─────────────────────────────────────────────────────────────────────────────
 // THE FRAME'S OWN DRAWING. See `lib/lesson-frame-figures.ts` for why it is not a
 // page figure: this SVG is drawn for ~250 px, so its text is set at 24–34 units

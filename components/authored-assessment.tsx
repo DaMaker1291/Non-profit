@@ -7,7 +7,7 @@ import SpeakButton from "@/components/speak-button";
 import GraphPlot from "@/components/graph-plot";
 import TableAnswer, { type TableView } from "@/components/table-answer";
 import * as api from "@/lib/api/client";
-import { useAccount, useProfile } from "@/lib/client";
+import { loadLocalProfileId, useAccount, useProfile } from "@/lib/client";
 import { publicRecordAction, publicViewerKind, storedRecordNote, type PublicRecordAction } from "@/lib/app-state";
 import { ensureAnonProfile } from "@/lib/anon-practice";
 import { newSubmissionId } from "@/lib/sync-queue";
@@ -58,7 +58,17 @@ export function AssessmentBlock({
   // is still loading, submission is held rather than guessed: creating an
   // anonymous profile for someone who is signed in would split their record.
   const { state: viewer, loading: viewerLoading } = useProfile();
-  const activeLearnerId = learnerId ?? viewer?.profile?.id ?? null;
+  // The device's stored learner id is available synchronously once mounted.
+  // Using it while the profile context is still answering keeps the marked
+  // Check button present from the first interaction, instead of a brief gap
+  // where a signed-in learner saw an unmarkable question.
+  const [localLearnerId, setLocalLearnerId] = useState<string | null>(null);
+  useEffect(() => {
+    if (learnerId || anonymous || viewer?.profile?.id) return;
+    const id = loadLocalProfileId();
+    if (id) setLocalLearnerId(id);
+  }, [learnerId, anonymous, viewer?.profile?.id]);
+  const activeLearnerId = learnerId ?? viewer?.profile?.id ?? localLearnerId;
   // THE SESSION DECIDES WHETHER THERE IS AN ACCOUNT. A local profile can have a
   // name and a course and still be a guest; calling that an account sent the
   // learner to /progress (which redirects to course setup) and told them their
