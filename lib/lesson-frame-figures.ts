@@ -1418,6 +1418,96 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "Solve 4x − 3 ≤ 17. Add 3 to both sides: 4x ≤ 20. Divide by 4: x ≤ 5. At x = 5, 4 times 5 minus 3 is 17, which satisfies the inequality. At x = 6, 4 times 6 minus 3 is 21, which does not. The bars show the two test values to scale.",
   },
+
+  functions: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "f(2)", value: "7", weight: 7 / 11 },
+        { label: "f(4)", value: "11", weight: 11 / 11 },
+      ],
+    },
+    description:
+      "The function f(x) = 2x + 3 doubles the input and adds 3. For x = 2, 2 times 2 plus 3 is 7, so f(2) = 7. For x = 4, 2 times 4 plus 3 is 11, so f(4) = 11. The bars show the two outputs to scale.",
+  },
+  polynomials: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "P(5)", value: "56", weight: 56 / 120 },
+        { label: "P(6)", value: "120", weight: 120 / 120 },
+      ],
+    },
+    description:
+      "For P(x) = x³ − 2x² − 5x + 6, replace every x with the input. At x = 5, 125 − 50 − 25 + 6 is 56. At x = 6, 216 − 72 − 30 + 6 is 120. The bars show the two values to scale. P(1) is 0, so x − 1 is a factor.",
+  },
+  "sim-equations-quad": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "line", value: "5", weight: 5 / 5 },
+        { label: "curve", value: "5", weight: 5 / 5 },
+      ],
+    },
+    description:
+      "The line y = x + 3 and the curve y = x² + 1 meet where both give the same y. Setting them equal gives x + 3 = x² + 1, so x² − x − 2 = 0, which factorises as (x − 2)(x + 1). The roots are x = 2 and x = −1. At x = 2 both give y = 5, so (2, 5) lies on both. The bars show the two y-values at x = 2.",
+  },
+  "standard-form": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "product", value: "12 000", weight: 12000 / 20000 },
+        { label: "quotient", value: "20 000", weight: 20000 / 20000 },
+      ],
+    },
+    description:
+      "Multiplying 3 × 10⁵ by 4 × 10⁻² multiplies the coefficients, 3 times 4 is 12, and adds the indices, 5 plus −2 is 3. That gives 12 × 10³, which is 1.2 × 10⁴, or 12,000. Dividing 6 × 10⁷ by 3 × 10³ divides the coefficients, 6 by 3 is 2, and subtracts the indices, 7 minus 3 is 4. That gives 2 × 10⁴, or 20,000. The bars show the two results to scale.",
+  },
+  "trig-identity": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "sin θ", value: "3/5", weight: (3 / 5) / (4 / 5) },
+        { label: "cos θ", value: "4/5", weight: (4 / 5) / (4 / 5) },
+        { label: "tan θ", value: "3/4", weight: (3 / 4) / (4 / 5) },
+      ],
+    },
+    description:
+      "For an acute angle with sin θ = 3/5, use sin²θ + cos²θ = 1. Nine twenty-fifths plus cos²θ is 1, so cos²θ is 16/25 and cos θ is 4/5. Then tan θ is sin θ divided by cos θ, which is 3/5 divided by 4/5, giving 3/4. The bars show the three ratios to scale.",
+  },
+  "forces-basics": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "resultant", value: "4.0 N", weight: 4 / 6 },
+        { label: "forward", value: "6.0 N", weight: 6 / 6 },
+      ],
+    },
+    description:
+      "A 2.0 kilogram trolley has 6.0 newtons pushing it forward and 2.0 newtons of friction against it. The forces point in opposite directions, so subtract: 6.0 minus 2.0 gives a resultant of 4.0 newtons forwards. Acceleration is force divided by mass: 4.0 divided by 2.0 is 2.0 metres per second squared. The bars show the resultant and the forward force to scale.",
+  },
+  radioactivity: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "start", value: "80 g", weight: 80 / 80 },
+        { label: "5 days", value: "40 g", weight: 40 / 80 },
+      ],
+    },
+    description:
+      "A sample holds 80 grams of a radioactive isotope with a half-life of 5 days. After one half-life, 5 days, half has decayed and 40 grams remain. After 10 days, 20 grams remain. After 15 days, 10 grams remain, because 80 times one half cubed is 10. The bars show the start mass and the mass after 5 days to scale.",
+  },
+  "motion-graphs": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "2 s", value: "4 m/s", weight: 4 / 8 },
+        { label: "4 s", value: "8 m/s", weight: 8 / 8 },
+      ],
+    },
+    description:
+      "A cyclist starts from rest and speeds up steadily to 8 metres per second in 4 seconds. The gradient of the velocity-time graph is the acceleration: 8 divided by 4 is 2 metres per second squared. After 2 seconds the speed is 4 metres per second, and after 4 seconds it is 8. The area under the graph is a triangle, and half of 4 multiplied by 8 is 16 metres. The bars show the two speeds to scale.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
