@@ -851,8 +851,8 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
       correction:
         "Treat every request as untrusted. Check and authorise on the server. Use the browser check only to give honest users a faster answer.",
       contrast: {
-        wrong: "<div onclick=\"save()\">Save</div>",
-        right: "<button type=\"button\" onclick=\"save()\">Save</button>",
+        wrong: "A clickable div with an onclick handler looks like a button, but it is not focusable and is not announced as a button.",
+        right: "A real button element with a click handler is focusable and is announced as a button.",
       },
     },
     {

@@ -4700,6 +4700,14 @@ h1 { overflow-wrap: break-word; }
 .audio-hint { margin: 2px 0 0; }
 
 .audio-intro-note { margin: 10px 0 14px; }
+.audio-transcript {
+  margin: 14px 0 6px; padding-top: 12px;
+  border-top: 1px solid var(--line, #d8e1dc);
+}
+.audio-transcript-title { font-size: 1.05rem; line-height: 1.35; margin: 0; }
+.audio-transcript-list { margin: 8px 0 0; padding-left: 1.25em; display: grid; gap: 10px; }
+.audio-transcript-item .audio-caption { font-weight: 500; margin: 2px 0 4px; }
+.audio-transcript-item .audio-notation { margin-bottom: 2px; }
 
 .subject-start {
   margin-bottom: 18px; border-inline-start: 5px solid var(--accent, #126b68);

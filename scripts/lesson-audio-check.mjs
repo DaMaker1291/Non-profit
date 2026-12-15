@@ -66,6 +66,12 @@ const SPEECH_CASES = [
   ["Mg²⁺", "magnesium two plus"],
   ["NaCl", "sodium chlorine"],
   ["See lib/questions.ts for the answer.", "See for the answer"],
+  ["because −7 is further left", "because minus 7 is further left"],
+  ["d/dx(3x²) = 6x", "d/dx"],
+  ["opposite/hypotenuse", "opposite/hypotenuse"],
+  ["1011₂", "1011 2"],
+  ["H₀", "H zero"],
+  ["4x¹⁰", "4x 10"],
 ];
 for (const [input, expected] of SPEECH_CASES) {
   const spoken = N.spokenText(input);
@@ -73,6 +79,9 @@ for (const [input, expected] of SPEECH_CASES) {
 }
 ok(!/⁻|₂|→|₃/.test(N.spokenText("2e⁻ H₂O CO₂ →")), "speech: no symbol survives into the voice");
 ok(!/questions\.ts|\.ts\b/.test(N.spokenText("See lib/questions.ts and src/app.tsx")), "speech: a file name or path is never read");
+ok(!/electron/i.test(N.spokenText("because −7 is further left")), "speech: a word ending in e before a minus is not an electron");
+ok(N.spokenText("opposite/hypotenuse").includes("opposite/hypotenuse") && N.spokenText("d/dx").includes("d/dx"), "speech: mathematical slashes are kept, not stripped as paths");
+ok(N.spokenText("H₀").includes("H zero") && N.spokenText("4x¹⁰").includes("10"), "speech: subscript and superscript numbers are not dropped or split");
 ok(!/```|`/.test(N.spokenText("`const x = 1` and ```py\nprint(1)\n```")), "speech: code is never read");
 ok(N.sentenceCount("One. Two.") === 2 && N.sentenceCount("2.6. The answer") === 1, "speech: a decimal does not end a sentence");
 ok(F.shortCaption("One short sentence. Two short sentences. Three sentences are too many.", 30).split(".").length <= 3, "speech: a frame caption is trimmed to two sentences");
@@ -160,6 +169,8 @@ const startCard = readFileSync(join(ROOT, "components", "subject-start.tsx"), "u
 const conceptPage = readFileSync(join(ROOT, "app", "learn", "[subject]", "[concept]", "page.tsx"), "utf8");
 const subjectPage = readFileSync(join(ROOT, "app", "learn", "[subject]", "page.tsx"), "utf8");
 const sw = readFileSync(join(ROOT, "public", "sw.js"), "utf8");
+const transcript = readFileSync(join(ROOT, "components", "audio-transcript.tsx"), "utf8");
+const conceptPageSource = readFileSync(join(ROOT, "app", "concepts", "[concept]", "page.tsx"), "utf8");
 
 for (const label of ["Play all", "Pause", "Back", "Next", "audio-progress", "audio-caption", "onError"]) {
   ok(player.includes(label), `player: offers ${label}`);
@@ -168,6 +179,8 @@ ok(!/autoPlay/.test(player), "player: audio starts only when the learner taps pl
 ok(player.includes("SpeakButton"), "player: a missing file falls back to the text and device read-aloud");
 ok(player.includes("did not load"), "player: a missing file says so instead of showing a broken player");
 ok(subjectLesson.includes("audioFramesFor") && subjectLesson.includes("LessonAudioPlayer"), "the shared lesson component renders the shared player");
+ok(subjectLesson.includes("AudioTranscript") && transcript.includes("audio-transcript") && conceptPageSource.includes("AudioTranscript"), "reading: the spoken-frame transcript is rendered visibly on the lesson pages");
+ok(conceptPage.includes("flat={!authoredLesson || isAudioSubject(c.subject)}"), "reading: audio-subject /learn pages show the full authored reading without Next steps");
 ok(subjectLesson.includes("markedCheckAudio") && subjectLesson.includes("markedCheckInstructions"), "the lesson speaks the marked-check instructions for its own subject");
 ok(checkInstructions.includes("markedCheckAudio") && checkInstructions.includes("type AudioSubject"), "the practice view speaks the instructions for its subject");
 ok(startCard.includes("AudioSubject") && startCard.includes("courseIds") && startCard.includes("startId"), "the entry card takes the subject and the course's start");

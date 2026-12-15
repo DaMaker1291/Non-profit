@@ -1,0 +1,47 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// THE SPOKEN LESSON, IN WORDS, ON THE PAGE — WITHOUT PRESSING ANYTHING.
+//
+// Batch 41: reading is the primary path, not a fallback. Every audio frame's
+// caption (and the notation the voice reads) is written out in order, so a
+// learner with no speaker, a broken earphone or a quiet classroom gets the
+// whole spoken lesson on screen. This component is a server component: it
+// renders in the plain public HTML too, with no client script needed.
+// ─────────────────────────────────────────────────────────────────────────────
+import MathText from "@/components/math-text";
+import type { AudioLessonFrame } from "@/lib/lesson-audio-frames";
+
+export default function AudioTranscript({
+  frames,
+  lang = "en",
+  heading = "Read the spoken lesson",
+}: {
+  frames: readonly AudioLessonFrame[];
+  lang?: string;
+  heading?: string;
+}) {
+  if (frames.length === 0) return null;
+  return (
+    <section className="audio-transcript" aria-label="The spoken lesson in words" lang={lang}>
+      <h2 className="audio-transcript-title">{heading}</h2>
+      <p className="small muted" style={{ margin: "2px 0 8px" }}>
+        Every frame is written out here in the order the voice speaks it. You can read the whole lesson
+        without playing any sound and without pressing Next.
+      </p>
+      <ol className="audio-transcript-list">
+        {frames.map((frame) => (
+          <li key={frame.id} className="audio-transcript-item">
+            <p className="eyebrow" style={{ margin: 0 }}>{frame.eyebrow}</p>
+            <p className="audio-caption">
+              <MathText text={frame.caption} />
+            </p>
+            {frame.notation && frame.readNotation !== false ? (
+              <p className="audio-notation math-notation">
+                <MathText text={frame.notation} />
+              </p>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

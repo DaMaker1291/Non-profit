@@ -71,7 +71,9 @@ export function readFormula(token: string): string | null {
     }
     const count = digits ? Number(digits) : 1;
     if (symbol.length > 1) multiLetter += 1;
-    parts.push(ELEMENT_WORDS[symbol] + (count > 1 ? ` ${numberWord(count)}` : ""));
+    // A zero subscript is a value, not an absent count: H₀ is "H zero", not
+    // "H". Dropping it changed a number the learner can see on the page.
+    parts.push(ELEMENT_WORDS[symbol] + (count !== 1 ? ` ${numberWord(count)}` : ""));
     elements += 1;
   }
   if (elements === 0) return null;
@@ -99,15 +101,18 @@ function stripUnspoken(text: string): string {
     .replace(/https?:\/\/\S+/g, " ")
     // A PATH FIRST, because `lib/questions.ts` is one token: taking the
     // filename first left the directory behind and a voice said "lib".
-    .replace(/\b[A-Za-z][\w.-]*(?:\/[\w.-]+)+/g, " ")
+    // Only project/code paths are removed: `d/dx`, `opposite/hypotenuse`,
+    // `m/s` and `2/3` are mathematics and must be spoken, not silently dropped.
+    .replace(/\b(?:\.{0,2}\/)?(?:lib|app|src|scripts|components|docs|public|audit|tests?|db|data|reports?|styles?)\/[\w./-]+/g, " ")
     .replace(/\b[\w-]+\.(?:tsx?|jsx?|mjs|cjs|json|css|html|py|md|sh|ya?ml|txt|csv|svg|png|jpe?g)\b/gi, " ");
 }
 
 function readSuperscriptCharges(text: string): string {
   return text
-    // The required reading: 2e⁻ is "two electrons".
-    .replace(/(\d+)\s*e\s*[⁻−]/g, (_match, count: string) => `${numberWord(Number(count))} electrons`)
-    .replace(/e\s*[⁻−]/g, "an electron")
+    // The required reading: 2e⁻ is "two electrons". The boundary before
+    // `e` matters: without it "because −7" became "becausan electron7".
+    .replace(/(^|[^A-Za-z])(\d+)\s*e\s*[⁻−]/g, (_match, lead: string, count: string) => `${lead}${numberWord(Number(count))} electrons`)
+    .replace(/(^|[^A-Za-z])e\s*[⁻−]/g, "$1an electron")
     // Mg²⁺ is "magnesium two plus"; Cl⁻ is "chlorine minus".
     .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*([⁺⁻])/g, (_match, digits: string, sign: string) => {
       const value = Number([...digits].map((d) => SUPERSCRIPTS[d] ?? "").join(""));
@@ -125,9 +130,15 @@ export function spokenText(text: string): string {
   if (!text) return "";
   let out = stripUnspoken(text);
   out = readSuperscriptCharges(out);
-  // Subscripts become the digits a reader says: H₂O → H2O → H two O.
+  // Subscripts become the digits a reader says: H₂O → H2O → H two O. A
+  // subscript after a digit is a base, not a formula count: 1011₂ must keep
+  // its final 2 ("1011 two"), and H₀d must keep its zero ("H zero d").
+  out = out.replace(/(\d)([₀-₉])/g, (_match, before: string, d: string) => `${before} ${SUBSCRIPTS[d] ?? d}`);
+  out = out.replace(/([₀-₉])(?=[a-z])/g, (d) => ` ${SUBSCRIPTS[d] ?? d} `);
   out = out.replace(/[₀-₉]/g, (d) => SUBSCRIPTS[d] ?? d);
-  out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => ` ${SUPERSCRIPTS[d] ?? ""} `);
+  // A run of superscript digits is one number: x¹⁰ is "x ten", not "x one
+  // zero"; 6.02 × 10²³ is "ten twenty three" not "ten two three".
+  out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (run) => ` ${[...run].map((d) => SUPERSCRIPTS[d] ?? "").join("")} `);
   out = replaceFormulaTokens(out);
   // A LONE ELEMENT SYMBOL IS A NAME: `Mg²⁺` is "magnesium two plus", not
   // "M G two plus". Single-letter symbols stay letters, so H₂O is "H two O".

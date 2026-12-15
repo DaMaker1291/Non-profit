@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
+import AudioTranscript from "@/components/audio-transcript";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
+import { audioFramesFor, audioFigureFor } from "@/lib/lesson-audio-frames";
 import LessonStudio from "@/components/lesson-studio";
 import PublicLessonAccountCta from "@/components/public-lesson-account-cta";
 import PublicLessonProgress from "@/components/public-lesson-progress";
@@ -116,6 +118,8 @@ export default async function PublicLessonPage(
   const plan = c ? planFor(c.id) : null;
 
   if (!c || !lesson || !path) notFound();
+  const audioFigure = audioFigureFor(lesson, plan?.figure ?? null);
+  const audioFrames = audioFigure ? audioFramesFor(lesson, audioFigure) : [];
 
   const base = siteOrigin();
   const subjectName = subjectLabel(c.subject);
@@ -242,6 +246,10 @@ export default async function PublicLessonPage(
           </div>
         </details>
       </section>
+
+      {/* THE SPOKEN LESSON IN WORDS, FIRST AND ALWAYS VISIBLE. Reading is the
+          primary path: no speaker, no earphone and no Next press are needed. */}
+      <AudioTranscript frames={audioFrames} heading="Read the spoken lesson" />
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a
           flashcard deck and a quick check built from this lesson, before the

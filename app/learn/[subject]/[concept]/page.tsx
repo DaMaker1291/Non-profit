@@ -1027,12 +1027,13 @@ export default function ConceptPage() {
           the foot of this stage is gone — see the note beside the actions row. */}
       {showing === "read" && (
         <>
-      {/* THE READ, ONE STEP AT A TIME. The teaching used to lie open as one
-          20,000–28,000 px page; the steps are the lesson's own order, and only
-          the active one is laid out. `flat` keeps a concept with no authored
-          lesson on the single-page read it has always had. */}
+      {/* THE READ, ALL OF IT ON SCREEN. Batch 41 makes reading the primary
+          path: on the audio-subject lessons the full authored reading is
+          laid out without pressing Next, alongside the spoken-frame transcript
+          in the audio card. A concept with no authored lesson was already
+          flat; it stays flat. */}
       <LessonSteps
-        flat={!authoredLesson}
+        flat={!authoredLesson || isAudioSubject(c.subject)}
         lang={taughtHere ? teachLang : "en"}
         labels={[
           "Start here",
