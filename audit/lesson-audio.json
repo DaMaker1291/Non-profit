@@ -14573,40 +14573,40 @@
       "words": 15
     },
     "maths/fractions/idea-1": {
-      "hash": "6b5b6d4a4271afd7",
-      "bytes": 32868,
-      "seconds": 7.9,
+      "hash": "7406947b083f8037",
+      "bytes": 33615,
+      "seconds": 8,
       "audio": "/audio/maths/fractions/idea-1.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 22
+      "words": 23
     },
     "maths/fractions/idea-2": {
-      "hash": "357ea7b51441aa2e",
-      "bytes": 31615,
-      "seconds": 6.9,
+      "hash": "5c38232691fa7b97",
+      "bytes": 43540,
+      "seconds": 10.3,
       "audio": "/audio/maths/fractions/idea-2.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 21
+      "words": 23
     },
     "maths/fractions/idea-3": {
-      "hash": "08417c4f290779bf",
-      "bytes": 18774,
-      "seconds": 4.2,
+      "hash": "6e8c135bf18fba8e",
+      "bytes": 25279,
+      "seconds": 6.2,
       "audio": "/audio/maths/fractions/idea-3.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 14
+      "words": 17
     },
     "maths/fractions/idea-4": {
-      "hash": "89d08a1522a907b7",
-      "bytes": 28390,
-      "seconds": 6.5,
+      "hash": "e175fcd7c77829eb",
+      "bytes": 29799,
+      "seconds": 7.2,
       "audio": "/audio/maths/fractions/idea-4.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 14
+      "words": 18
     },
     "maths/fractions/see-2": {
       "hash": "e1e25a684f60135c",
@@ -23924,31 +23924,31 @@
       "words": 22
     },
     "maths/kinematics/idea-1": {
-      "hash": "28838d143302b9e1",
-      "bytes": 41890,
-      "seconds": 9.1,
+      "hash": "21533a79accd6dae",
+      "bytes": 46148,
+      "seconds": 11,
       "audio": "/audio/maths/kinematics/idea-1.m4a",
       "subject": "maths",
       "conceptId": "kinematics",
-      "words": 19
+      "words": 23
     },
     "maths/kinematics/idea-2": {
-      "hash": "7afa4986bfd6a379",
-      "bytes": 28417,
-      "seconds": 7,
+      "hash": "7ea8082d377fab82",
+      "bytes": 34843,
+      "seconds": 8.3,
       "audio": "/audio/maths/kinematics/idea-2.m4a",
       "subject": "maths",
       "conceptId": "kinematics",
-      "words": 18
+      "words": 20
     },
     "maths/kinematics/idea-3": {
-      "hash": "7e1ab835d8812ead",
-      "bytes": 34207,
-      "seconds": 8,
+      "hash": "e0fa9b26a3991c2d",
+      "bytes": 38941,
+      "seconds": 9.2,
       "audio": "/audio/maths/kinematics/idea-3.m4a",
       "subject": "maths",
       "conceptId": "kinematics",
-      "words": 20
+      "words": 24
     },
     "maths/kinematics/see-1": {
       "hash": "769ae204d2a84510",
@@ -24491,31 +24491,31 @@
       "words": 26
     },
     "maths/sets-venn/idea-1": {
-      "hash": "d9db3c82e7087771",
-      "bytes": 27336,
-      "seconds": 6.3,
-      "audio": "/audio/maths/sets-venn/idea-1.m4a",
-      "subject": "maths",
-      "conceptId": "sets-venn",
-      "words": 18
-    },
-    "maths/sets-venn/idea-2": {
-      "hash": "62340fe00905f67d",
-      "bytes": 29174,
+      "hash": "4f06c26b780d885d",
+      "bytes": 30520,
       "seconds": 7.1,
-      "audio": "/audio/maths/sets-venn/idea-2.m4a",
+      "audio": "/audio/maths/sets-venn/idea-1.m4a",
       "subject": "maths",
       "conceptId": "sets-venn",
       "words": 21
     },
+    "maths/sets-venn/idea-2": {
+      "hash": "f5ecceb6b8345cf7",
+      "bytes": 35611,
+      "seconds": 8.4,
+      "audio": "/audio/maths/sets-venn/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "sets-venn",
+      "words": 20
+    },
     "maths/sets-venn/idea-3": {
-      "hash": "f80d93bbc1185c39",
-      "bytes": 32459,
-      "seconds": 7.6,
+      "hash": "8e92948bbb116783",
+      "bytes": 30580,
+      "seconds": 6.2,
       "audio": "/audio/maths/sets-venn/idea-3.m4a",
       "subject": "maths",
       "conceptId": "sets-venn",
-      "words": 19
+      "words": 16
     },
     "maths/sets-venn/see-1": {
       "hash": "1a5d1894db41748b",
@@ -26381,31 +26381,31 @@
       "words": 21
     },
     "maths/number-bases/idea-1": {
-      "hash": "925360e8f8025251",
-      "bytes": 33692,
-      "seconds": 7.8,
+      "hash": "92239495c3516f43",
+      "bytes": 31278,
+      "seconds": 6.9,
       "audio": "/audio/maths/number-bases/idea-1.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 24
+      "words": 19
     },
     "maths/number-bases/idea-2": {
-      "hash": "34ace84d53eaa3a7",
-      "bytes": 26111,
-      "seconds": 6.3,
+      "hash": "140e91643cbe2744",
+      "bytes": 28176,
+      "seconds": 6.8,
       "audio": "/audio/maths/number-bases/idea-2.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 15
+      "words": 23
     },
     "maths/number-bases/idea-3": {
-      "hash": "7bad6958fc8d9283",
-      "bytes": 26847,
-      "seconds": 6.4,
+      "hash": "5fd8e6d979361ebb",
+      "bytes": 29788,
+      "seconds": 6.8,
       "audio": "/audio/maths/number-bases/idea-3.m4a",
       "subject": "maths",
       "conceptId": "number-bases",
-      "words": 13
+      "words": 18
     },
     "maths/number-bases/see-1": {
       "hash": "70d6833298baa752",
@@ -26570,31 +26570,31 @@
       "words": 20
     },
     "maths/logic-maths/idea-2": {
-      "hash": "a3365762eb51a96e",
-      "bytes": 27440,
-      "seconds": 6.5,
+      "hash": "b2039a9c1cb2141c",
+      "bytes": 24647,
+      "seconds": 5.5,
       "audio": "/audio/maths/logic-maths/idea-2.m4a",
       "subject": "maths",
       "conceptId": "logic-maths",
-      "words": 20
+      "words": 17
     },
     "maths/logic-maths/idea-1": {
-      "hash": "c0fadd8c6804fe87",
-      "bytes": 25010,
-      "seconds": 6,
+      "hash": "1e6e061b67dcf68f",
+      "bytes": 22935,
+      "seconds": 5.6,
       "audio": "/audio/maths/logic-maths/idea-1.m4a",
       "subject": "maths",
       "conceptId": "logic-maths",
-      "words": 19
+      "words": 18
     },
     "maths/logic-maths/idea-3": {
-      "hash": "5b4a907e50b2f225",
-      "bytes": 35914,
-      "seconds": 8.7,
+      "hash": "055f457eaece4495",
+      "bytes": 41146,
+      "seconds": 10,
       "audio": "/audio/maths/logic-maths/idea-3.m4a",
       "subject": "maths",
       "conceptId": "logic-maths",
-      "words": 22
+      "words": 24
     },
     "maths/logic-maths/see-1": {
       "hash": "63dff7b29f9f4db1",
@@ -26809,12 +26809,12 @@
     }
   },
   "lessons": {
-    "maths/financial-maths": {
+    "maths/logic-maths": {
       "subject": "maths",
-      "conceptId": "financial-maths",
+      "conceptId": "logic-maths",
       "frames": 21,
-      "bytes": 833653,
-      "seconds": 198.9
+      "bytes": 661269,
+      "seconds": 156.2
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26859,6 +26859,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-15T07:12:12.386Z",
+  "renderedAt": "2026-12-15T07:51:18.632Z",
   "engine": "piper"
 }

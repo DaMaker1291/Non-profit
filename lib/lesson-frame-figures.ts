@@ -732,6 +732,63 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "The area under y = x squared from 0 to 2. The exact integral is 8 divided by 3, about 2.67. The trapezium rule with two strips of width 1 gives 0.5 for the first strip and 2.5 for the second, a total of 3, which overestimates the curve.",
   },
+
+  "logic-maths": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "OR true", value: "3", weight: 3 / 4 },
+        { label: "NOT P true", value: "2", weight: 2 / 4 },
+      ],
+    },
+    description:
+      "A truth table for two inputs has four rows. P OR Q is true in three of them, every row where at least one input is true. NOT P is true in two of them, the rows where P is false. The bars show the two counts out of four to scale.",
+  },
+  fractions: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "3/4", value: "9/12", weight: 9 / 12 },
+        { label: "2/3", value: "8/12", weight: 8 / 12 },
+      ],
+    },
+    description:
+      "Comparing three quarters with two thirds in twelfths. Three quarters is nine twelfths. Two thirds is eight twelfths. Nine twelfths is larger than eight twelfths, so three quarters is the bigger fraction.",
+  },
+  kinematics: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "t = 3 s", value: "6 m/s", weight: 6 / 10 },
+        { label: "t = 5 s", value: "10 m/s", weight: 10 / 10 },
+      ],
+    },
+    description:
+      "A car starts from rest and accelerates at 2 metres per second squared. Speed follows v = u + at. After 3 seconds the speed is 6 metres per second. After 5 seconds it is 10 metres per second.",
+  },
+  "number-bases": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1011", value: "11", weight: 11 / 15 },
+        { label: "1111", value: "15", weight: 15 / 15 },
+      ],
+    },
+    description:
+      "Two binary numbers converted to denary. Each column is a power of two, doubling from right to left. 1011 is 8 plus 0 plus 2 plus 1, which is 11. 1111 is 8 plus 4 plus 2 plus 1, which is 15.",
+  },
+  "sets-venn": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "both", value: "5", weight: 5 / 7 },
+        { label: "tea only", value: "7", weight: 7 / 7 },
+        { label: "coffee only", value: "4", weight: 4 / 7 },
+      ],
+    },
+    description:
+      "A Venn diagram with twenty pupils. Twelve like tea, nine like coffee and five like both. Tea only is 12 minus 5, which is 7. Coffee only is 9 minus 5, which is 4. The union is 16 and four pupils like neither. The bars show the three regions to scale.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {

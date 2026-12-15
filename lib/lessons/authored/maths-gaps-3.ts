@@ -389,24 +389,24 @@ export const MATHS_KINEMATICS = defineGapLesson({
     {
       heading: "Five quantities, four equations",
       paragraphs: [
-        "The quantities are displacement s, initial velocity u and final velocity v. Acceleration is a, and time is t. Each equation leaves one of them out. The first links v, u, a and t, and reads v = u + at. The second links s, u, a and t, and reads s = ut + ½at². The third links v, u, a and s, and reads v² = u² + 2as. The fourth links s, u, v and t, and reads s = ½(u + v)t.",
-        "Choosing the equation means listing the knowns and the wanted value. The equation that leaves out the missing quantity is the one that fits. Choosing by habit often asks for a value the question never gave.",
-        "The equations assume constant acceleration and motion in a straight line. If the acceleration changes, the formulas do not describe the whole journey. Split the journey into intervals, or use a graph. Fix a positive direction before you substitute. Then give u, v, a and s signs that match it.",
+        "Five quantities describe motion with a steady acceleration. They are displacement s, starting velocity u, final velocity v, acceleration a and time t. Each equation in the list leaves one of the five out. The first equation is v = u + at, and it has no s. The second is s = ut + ½at², and it has no v. The third is v² = u² + 2as, and it has no t. The fourth is s = ½(u + v)t, and it has no a. Four equations, and each one omits a different letter.",
+        "Choosing an equation starts with a list. Write the three values the question gives. Mark the value it asks for. Then pick the equation that does not use the fourth detail. That single rule removes most wrong choices. Reading a formula from memory can add a quantity that never appeared. The letters you were given decide the equation, not the order you learned them in.",
+        "These equations assume a constant acceleration along a straight line. They also assume the motion starts at the moment you time from. When a car speeds up, cruises and then brakes, no single value of a fits. Cut the trip into stages and treat each stage alone. Or read the story off a velocity-time graph, which shows every change. A graph assumes the same straight-line motion between the points you plot. Set a positive direction before any numbers go in. A sign that disagrees with that choice returns an answer with the wrong meaning.",
       ],
     },
     {
       heading: "The velocity-time graph is the model",
       paragraphs: [
-        "On a velocity-time graph the gradient is the change in velocity per second. That change is the acceleration. A horizontal line means constant velocity and zero acceleration. A straight line with a negative gradient means constant deceleration. The area between the line and the time axis is displacement. Area below the axis counts as negative displacement.",
-        "For constant acceleration the area is a trapezium. Its parallel sides are u and v, and its height is t. So s = ½(u + v)t. Combining that area with v = u + at gives the other equations. The graph is not a second method. It is a picture of the same assumptions, and a check on the algebra.",
+        "On a velocity-time graph the gradient gives the acceleration. Gradient means rise over run, so metres per second over seconds. Run the eye along the line: a flat stretch means no acceleration. A rising line means a positive acceleration and a falling line a negative one. The space between the line and the time axis gives the displacement. Turn that idea around and the graph becomes a calculator. A trapezium under a straight line has parallel sides u and v and height t. Its area is ½(u + v)t, which is one of the four equations.",
+        "The other equations come from the same picture. Substitute v = u + at into the trapezium area. Out drops s = ut + ½at². Square the first equation and tidy the algebra. That gives v² = u² + 2as. So the graph is not a rival method. It is the source of the algebra and a check on it. When a formula gives a strange number, sketch the graph and compare. A negative area below the axis counts as negative displacement.",
       ],
     },
     {
       heading: "Signs and stopping distances",
       paragraphs: [
-        "Deceleration is not a separate quantity with its own formula. It is acceleration that points against the chosen positive velocity. The car moves forward and the brakes go on. Then the velocity and the acceleration have opposite signs. Put a signed value into v² = u² + 2as and the squared speed falls. That fall is the signature of slowing down. A braking car that speeds up in the algebra is a sign error.",
-        "Stopping distance is the distance travelled before v = 0. Put v = 0 in v² = u² + 2as and s = −u²/(2a). The negative acceleration makes the denominator negative, so the distance comes out positive. Compare the answer with the speed. A car at 20 m/s braking at 5 m/s² stops in 4 seconds. It travels 40 m, which is plausible on a dry road.",
-        "Units are part of the check. Velocity is m/s, acceleration is m/s² and time is s. So ut is in metres, and so is ½at². An answer in m/s where metres were asked for means the wrong equation. It is not a small slip.",
+        "Braking is ordinary motion with the acceleration pointing backwards. Choose the direction of travel as positive, then write the acceleration as a negative number. A car slows from 20 m/s at 5 m/s². Its stopping time is 4 s. Its stopping distance is 40 m. Take the same car at 30 m/s and the distance is 90 m. Doubling a speed can quadruple the distance, because v² is in the formula. That is why speed limits matter so much on a wet road.",
+        "Units catch other mistakes. Velocity is metres per second, acceleration metres per second squared, and time seconds. Then ut is a distance and so is ½at². Suppose an answer arrives in metres per second. The question wanted metres. Then the wrong equation was used. Check the size too. A bicycle braking gently needs a few metres, not a few hundred. A result that seems impossible usually means a sign or a unit slipped in.",
+        "One check ties everything together. List u, v, a, s and t with their signs. Pick the equation that skips the unused letter. Work it out. Then look at the velocity-time graph in your head. Does the area look like the distance? Does the gradient look like the acceleration? If the two agree, the answer is ready.",
       ],
     },
   ],

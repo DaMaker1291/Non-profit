@@ -81,32 +81,31 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
     {
       heading: "A fraction counts pieces of one size",
       paragraphs: [
-        "In three quarters, the four says the whole was cut into four equal pieces. That bottom number has a name: the denominator. The three says you have three of them. That top number has a name too: the numerator. Read it out loud as three pieces, each a quarter. Then the two numbers stop looking like a sum. The line between them is not a minus sign. It means of. So three quarters means three of the four equal pieces.",
-        "This explains a fact that surprises most people. One eighth is smaller than one quarter. Eight is bigger than four, but the eighth is the smaller piece. The bottom number is not how much you get. It is how many pieces the whole was cut into. Cut the same cake into more pieces. Each piece must be smaller, because the cake did not grow.",
+        "Write a fraction as two whole numbers stacked with a line between them. In five eighths, the lower number is called the denominator. It records how many equal pieces the whole was cut into. The upper number is called the numerator. It counts how many of those pieces you take. Each piece is a fifth here, so five of them make five eighths. The line means out of, not subtraction. Read the fraction as five pieces, each of one eighth.",
+        "A unit fraction has a numerator of one. A fifth is a unit fraction, and an eighth is another. A larger denominator means a smaller piece. Cut one cake into five equal parts and each part is a fifth. Cut the same cake into eight parts instead and each piece is smaller. Every part must shrink when the whole is shared more ways. The cake itself did not grow. So one eighth is less than one fifth, even though eight is more than five. The bottom number tells you the size of a piece. It never tells you how many pieces you have.",
       ],
     },
     {
       heading: "One amount, many names",
       paragraphs: [
-        "One half, two quarters and three sixths are the same amount. Multiply the top and the bottom by the same number. The count goes up. The piece size goes down. The two changes cancel out. You rename the pieces. You do not change the amount of cake. That is why we use an equals sign. The number has not moved.",
-        "This is how you compare two fractions. Three big pieces and two small pieces are not the same kind of thing. You cannot compare their top numbers yet. Give both fractions the same bottom number. Now each piece is the same size. The top numbers are counts, and you can compare counts.",
+        "Multiplying the numerator and the denominator by the same number makes an equivalent fraction. Take one half and multiply both numbers by three. You get three sixths. The pieces are now smaller and there are more of them. The total amount stays exactly the same. That is why an equals sign fits between the two fractions. You changed the name, not the value. Two thirds becomes four sixths, then six ninths, then eight twelfths. Each step keeps the value the same. The rule assumes you multiply both numbers by the same non-zero value.",
+        "To compare two fractions, give them the same denominator. Three quarters and two thirds cannot be compared by their top numbers alone. Rewrite three quarters as nine twelfths. Rewrite two thirds as eight twelfths. Now the pieces match in size, so the counts decide. Nine is more than eight, so three quarters is larger. The same idea simplifies a fraction. Look for a common factor of both numbers. Twelve over eighteen divides top and bottom by six, giving two thirds. Stop when no factor above one remains. Cancelling assumes the factor you remove is not zero.",
       ],
     },
     {
       heading: "A fraction is one number on a line",
       paragraphs: [
-        "Three quarters is not a sum you have not finished. It is one number. It sits between zero and one. It is closer to one than to zero. Once you can see it there, you add and compare numbers. You are not following rules about two numbers on a line.",
-        "The number line also gives you a free check. Compare each fraction with one half. The top is less than half the bottom. Then the fraction is below one half. Three eighths: three is less than four. So it is below one half. Two fifths: two is less than two and a half. So it is below one half too. To choose between them you still need a common bottom. But the check tells you when an answer is impossible.",
+        "Every fraction is a single point on the number line. Three quarters sits between zero and one. It is nearer to one than to zero. Once you see the fraction as a point, comparing and adding become easier. You are comparing positions, not juggling rules. An improper fraction such as seven quarters is also a point. Seven quarters is more than one. Write it as one whole and three quarters, which we call one and three quarters. Seven quarters divides by four to give one with three left over. A mixed number simply shows the wholes beside the leftover part.",
+        "The number line gives a quick test against one half. Double the numerator and compare it with the denominator. If the double is smaller, the fraction lies below one half. Three eighths gives six, which is less than eight. So three eighths is below one half. Two fifths gives four, which is less than five. So two fifths is below one half too. To choose between them, rewrite both with a common denominator. This test still assumes the denominator is positive.",
       ],
     },
     {
       heading: "Decimals and percentages name the same number",
       paragraphs: [
-        "Three quarters is also nought point seven five. It is also seventy-five per cent. The size does not change when the way we write it changes. A fraction, a decimal and a percentage. They are three names for one point. If you know where three quarters sits, the next two topics are easier. If you do not, percentages will feel mysterious. The reason will not be percentages.",
+        "Three quarters can be written as nought point seven five. The same quantity is also seventy-five per cent. Changing the form never changes the size of the number. A fraction, a decimal and a percentage are three ways to write one value. Seeing three quarters clearly makes both later topics simpler. Without that picture, percentages can feel like a set of tricks. The gap would really sit in the fraction idea. Carry the same mental picture across all three forms.",
       ],
     },
   ],
-
   representations: [
     {
       id: "r1",
