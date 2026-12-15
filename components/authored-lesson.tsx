@@ -82,7 +82,13 @@ export function AuthoredLessonReading({
   const scope = lessonScope(lesson);
   const sections = lessonSections(lesson, complete, showObjectives);
   const show = (id: string) => !only || only.includes(id);
-  const attemptLabels = language === "pt" ? {
+  const attemptLabels = language === "es" ? {
+    hintLabel: "Una pista, no la respuesta",
+    yourAnswerLabel: "Tu respuesta",
+    compareLabel: "Compara tu razonamiento con esto. Aquí no se califica ni se registra nada.",
+    ifRightLabel: "Si tu respuesta coincide",
+    ifNotLabel: "Si no coincide",
+  } : language === "pt" ? {
     hintLabel: "Uma dica, não a resposta",
     yourAnswerLabel: "Sua resposta",
     compareLabel: "Compare com isto. Nada aqui é avaliado nem registrado.",

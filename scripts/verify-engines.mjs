@@ -19509,6 +19509,59 @@ console.log("▸ Portuguese draft lessons");
   );
 }
 
+console.log("▸ Spanish draft lessons");
+{
+  const es = require("../.verify/lessons/authored/es/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(es.SPANISH_LESSONS.length === 24, `the Spanish draft has 24 lessons (${es.SPANISH_LESSONS.length})`);
+  ok(
+    JSON.stringify(es.SPANISH_LESSON_IDS) === JSON.stringify(expected),
+    "the Spanish lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(es.SPANISH_TITLES[id])),
+    "every Spanish lesson has a Spanish title",
+  );
+  let esProblems = [];
+  let esShare = 0;
+  for (const lesson of es.SPANISH_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { esProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    esProblems.push(...translate.translationProblems(english, lesson, "es"));
+    esShare = Math.max(esShare, translate.untranslatedShare(english, lesson));
+    const record = lesson.translations.find((t) => t.language === "es");
+    if (!record) esProblems.push(`${lesson.conceptId}: no es translation record`);
+    else if (record.status !== "machine") esProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) esProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") esProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    esProblems.length === 0,
+    `every Spanish draft carries the whole lesson and says it is a machine draft${esProblems.length ? `: ${esProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(
+    esShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Spanish draft is English behind Spanish headings (max ${Math.round(esShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    es.SPANISH_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Spanish draft claims a human review",
+  );
+  ok(
+    es.SPANISH_LESSONS.every((lesson) => es.spanishLessonFor(lesson.conceptId) === lesson),
+    "the Spanish lookup returns the same lesson object",
+  );
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

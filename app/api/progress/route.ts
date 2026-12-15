@@ -45,6 +45,7 @@ import { gradeAuthoredAssessment, gradeStructuredAssessment } from "@/lib/lesson
 import { swahiliLessonFor } from "@/lib/lessons/authored/sw";
 import { frenchLessonFor } from "@/lib/lessons/authored/fr";
 import { portugueseLessonFor } from "@/lib/lessons/authored/pt";
+import { spanishLessonFor } from "@/lib/lessons/authored/es";
 // The Number checkpoint's own item bank. It is deliberately NOT an authored
 // lesson: these items appear on no lesson page, so sitting the checkpoint is
 // new evidence rather than a re-read of a model answer the learner could reveal.
@@ -947,6 +948,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         (body.language === "sw" ? swahiliLessonFor(conceptId) : null) ??
         (body.language === "fr" ? frenchLessonFor(conceptId) : null) ??
         (body.language === "pt" ? portugueseLessonFor(conceptId) : null) ??
+        (body.language === "es" ? spanishLessonFor(conceptId) : null) ??
         authoredLessonFor(conceptId);
       const item = lesson?.assessment.find((a) => a.id === itemId);
       if (!lesson || !item) return NextResponse.json({ error: "no such assessment" }, { status: 404 });

@@ -5,6 +5,7 @@ import { authoredLessonFor } from "@/lib/lessons/authored";
 import { swahiliLessonFor } from "@/lib/lessons/authored/sw";
 import { frenchLessonFor } from "@/lib/lessons/authored/fr";
 import { portugueseLessonFor } from "@/lib/lessons/authored/pt";
+import { spanishLessonFor } from "@/lib/lessons/authored/es";
 import { hasPublicLesson } from "@/lib/public-lessons";
 import { fetchRawLessonPage } from "@/lib/server/lesson-raw";
 
@@ -26,9 +27,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ conc
   const swahili = found && requestedLang === "sw" ? swahiliLessonFor(found.id) : null;
   const french = found && requestedLang === "fr" ? frenchLessonFor(found.id) : null;
   const portuguese = found && requestedLang === "pt" ? portugueseLessonFor(found.id) : null;
-  const lesson = portuguese ?? french ?? swahili ?? english;
+  const spanish = found && requestedLang === "es" ? spanishLessonFor(found.id) : null;
+  const lesson = spanish ?? portuguese ?? french ?? swahili ?? english;
   if (!found || !lesson || !hasPublicLesson(found.id)) return notFound();
-  const language = portuguese ? "pt" : french ? "fr" : swahili ? "sw" : "en";
+  const language = spanish ? "es" : portuguese ? "pt" : french ? "fr" : swahili ? "sw" : "en";
 
   let raw: string;
   try {
@@ -44,6 +46,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ conc
     hasSwahili: Boolean(found && swahiliLessonFor(found.id)),
     hasFrench: Boolean(found && frenchLessonFor(found.id)),
     hasPortuguese: Boolean(found && portugueseLessonFor(found.id)),
+    hasSpanish: Boolean(found && spanishLessonFor(found.id)),
   });
   return new Response(html, {
     status: 200,

@@ -54,6 +54,7 @@ export function AssessmentBlock({
    *  keeps the section name in the same language. */
   language?: string;
 }) {
+  const es = language === "es";
   const fr = language === "fr";
   const pt = language === "pt";
   // THE PUBLIC PAGE IS ALSO A SIGNED-IN PAGE. It is served with
@@ -104,12 +105,39 @@ export function AssessmentBlock({
   const atEnd = step >= total - 1;
   const hasGradable = lesson.assessment.some((item) => isGradable(item));
   return (
-    <section className="card" style={{ marginBottom: 18 }} aria-label={language === "pt" ? "Avaliação independente" : language === "fr" ? "Évaluation autonome" : language === "sw" ? "Tathmini ya kujitegemea" : "Independent assessment"}>
+    <section className="card" style={{ marginBottom: 18 }} aria-label={language === "es" ? "Evaluación independiente" : language === "pt" ? "Avaliação independente" : language === "fr" ? "Évaluation autonome" : language === "sw" ? "Tathmini ya kujitegemea" : "Independent assessment"}>
       <p className="eyebrow" style={{ margin: 0 }}>
-        {language === "pt" ? "Sozinho" : language === "fr" ? "Tout seul" : language === "sw" ? "Peke yako" : "On your own"}
+        {language === "es" ? "Por tu cuenta" : language === "pt" ? "Sozinho" : language === "fr" ? "Tout seul" : language === "sw" ? "Peke yako" : "On your own"}
       </p>
       <p className="reading small muted" style={{ marginTop: 8 }}>
-        {language === "pt" ? (
+        {language === "es" ? (
+          activeLearnerId ? (
+            <>
+              Cada pregunta se trabaja antes de que se abra nada. Cuando se puede calificar, la
+              respuesta va a tu registro; cuando no, las notas de corrección indican lo que
+              buscaría un profesor, y comparar tu trabajo con esas notas es la evaluación.
+            </>
+          ) : anonymous ? (
+            <>
+              No hace falta cuenta.{" "}
+              {hasGradable
+                ? "Las preguntas calificadas las corrige el servidor en un perfil anónimo privado de este dispositivo, y tus respuestas calificadas pueden llevarse a una cuenta al registrarte. "
+                : ""}
+              Las respuestas escritas se comparan con los criterios de abajo; no se califican
+              automáticamente y no se inventa ninguna nota a partir de tus palabras. La respuesta
+              modelo de una pregunta calificada solo aparece cuando el servidor corrige tu intento.
+              Una respuesta escrita no se califica: escríbela primero y luego abre la respuesta
+              modelo y los criterios para juzgar tu razonamiento.
+            </>
+          ) : (
+            <>
+              Aquí no se califica ni se registra nada. Trabaja la pregunta y luego abre la
+              respuesta modelo y la corrección para comprobarla. Para una pregunta calificada,
+              usa la página gratuita{" "}
+              <Link href={`/try/${lesson.conceptId}`}>Probar una pregunta calificada</Link>.
+            </>
+          )
+        ) : language === "pt" ? (
           activeLearnerId ? (
             <>
               Cada pergunta é trabalhada antes de qualquer coisa abrir. Quando pode ser
@@ -186,11 +214,11 @@ export function AssessmentBlock({
         )}
       </p>
       {waitingForAccount && (
-        <p className="small muted" role="status">{pt ? "Verificando a conta deste aparelho antes da correção…" : fr ? "Vérification du compte de cet appareil avant la correction…" : "Checking this device's account before marking…"}</p>
+        <p className="small muted" role="status">{es ? "Comprobando la cuenta de este dispositivo antes de corregir…" : pt ? "Verificando a conta deste aparelho antes da correção…" : fr ? "Vérification du compte de cet appareil avant la correction…" : "Checking this device's account before marking…"}</p>
       )}
       {total > 1 && (
         <p className="small muted assessment-progress" role="status" aria-live="polite">
-          {pt ? `Pergunta ${step + 1} de ${total}` : fr ? `Question ${step + 1} sur ${total}` : `Question ${step + 1} of ${total}`}
+          {es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : fr ? `Question ${step + 1} sur ${total}` : `Question ${step + 1} of ${total}`}
         </p>
       )}
       {lesson.assessment.map((item, index) => (
@@ -212,8 +240,8 @@ export function AssessmentBlock({
         <div className="assessment-step-nav">
           <p className="small muted" style={{ margin: 0 }}>
             {atEnd
-              ? pt ? "Esta é a última pergunta." : fr ? "C'est la dernière question." : "That is the last question."
-              : pt ? `Pergunta ${step + 1} de ${total}` : fr ? `Question ${step + 1} sur ${total}` : `Question ${step + 1} of ${total}`}
+              ? es ? "Esta es la última pregunta." : pt ? "Esta é a última pergunta." : fr ? "C'est la dernière question." : "That is the last question."
+              : es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : fr ? `Question ${step + 1} sur ${total}` : `Question ${step + 1} of ${total}`}
           </p>
           <div className="actions" style={{ margin: 0 }}>
             <button
@@ -222,7 +250,7 @@ export function AssessmentBlock({
               disabled={step === 0}
               onClick={() => setStep((s) => Math.max(0, s - 1))}
             >
-              {pt ? "← Voltar" : fr ? "← Retour" : "← Back"}
+              {es ? "← Atrás" : pt ? "← Voltar" : fr ? "← Retour" : "← Back"}
             </button>
             <button
               type="button"
@@ -230,7 +258,7 @@ export function AssessmentBlock({
               disabled={atEnd}
               onClick={() => setStep((s) => Math.min(total - 1, s + 1))}
             >
-              {pt ? "Próxima pergunta →" : fr ? "Question suivante →" : "Next question →"}
+              {es ? "Siguiente pregunta →" : pt ? "Próxima pergunta →" : fr ? "Question suivante →" : "Next question →"}
             </button>
           </div>
         </div>
@@ -280,7 +308,7 @@ function RecordLink({
 function SelfCheck({ item, language = "en" }: { item: AssessmentItem; language?: string }) {
   return (
     <details className="authored-answer" style={{ marginTop: 8 }}>
-      <summary className="reading small">{language === "pt" ? "Comparar com a resposta modelo e os critérios" : language === "fr" ? "Comparer avec la réponse modèle et les critères" : "Compare with the model answer and criteria"}</summary>
+      <summary className="reading small">{language === "es" ? "Comparar con la respuesta modelo y los criterios" : language === "pt" ? "Comparar com a resposta modelo e os critérios" : language === "fr" ? "Comparer avec la réponse modèle et les critères" : "Compare with the model answer and criteria"}</summary>
       <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
         {item.modelAnswer}
       </p>
@@ -326,6 +354,7 @@ function AssessmentRow({
   waitingForAccount?: boolean;
   language?: string;
 }) {
+  const es = language === "es";
   const fr = language === "fr";
   const pt = language === "pt";
   const [answer, setAnswer] = useState("");
@@ -387,6 +416,7 @@ function AssessmentRow({
         storedNote={storedNote}
         anonymous={anonymous}
         waitingForAccount={waitingForAccount}
+        language={language}
         structured={item.structured}
       />
     );
@@ -461,7 +491,7 @@ function AssessmentRow({
       {gradable ? (
         <div style={{ marginTop: 8 }}>
           <label className="reading small" htmlFor={`${lesson.conceptId}-${item.id}`}>
-            {pt ? "Sua resposta" : fr ? "Ta réponse" : "Your answer"}
+            {es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : "Your answer"}
           </label>
           <div style={{ display: "flex", gap: 8, marginTop: 6, flexWrap: "wrap" }}>
             <input
@@ -486,7 +516,7 @@ function AssessmentRow({
                 onClick={() => void submit()}
                 disabled={busy || waitingForAccount || answer.trim() === "" || !!verdict}
               >
-                {busy ? (pt ? "Conferindo…" : fr ? "Vérification…" : "Checking…") : verdict ? (pt ? "Respondido" : fr ? "Répondu" : "Answered") : (pt ? "Conferir" : fr ? "Vérifier" : "Check")}
+                {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : fr ? "Vérification…" : "Checking…") : verdict ? (es ? "Respondido" : pt ? "Respondido" : fr ? "Répondu" : "Answered") : (es ? "Comprobar" : pt ? "Conferir" : fr ? "Vérifier" : "Check")}
               </button>
             )}
           </div>
@@ -500,23 +530,23 @@ function AssessmentRow({
             <div style={{ marginTop: 10 }} role="status" aria-live="polite" data-assessment-verdict="1">
               <p className="reading" style={{ margin: 0 }}>
                 <strong className={verdict.correct ? "yes" : "no"}>
-                  {verdict.correct ? (pt ? "Certo" : fr ? "Juste" : "Correct") : (pt ? "Ainda não" : fr ? "Pas encore" : "Not yet")}
+                  {verdict.correct ? (es ? "Correcto" : pt ? "Certo" : fr ? "Juste" : "Correct") : (es ? "Todavía no" : pt ? "Ainda não" : fr ? "Pas encore" : "Not yet")}
                 </strong>{" — "}
                 <span className="small muted">
                   {verdict.duplicate
-                    ? pt ? "esta nova tentativa atualizou sua verificação local; a primeira resposta registrada continua sendo a evidência" : fr ? "cette nouvelle tentative a mis à jour ta vérification locale ; la première réponse enregistrée reste la preuve" : "this retry updated your local check; the first recorded attempt remains the evidence entry"
+                    ? es ? "este nuevo intento actualizó tu comprobación local; la primera respuesta registrada sigue siendo la evidencia" : pt ? "esta nova tentativa atualizou sua verificação local; a primeira resposta registrada continua sendo a evidência" : fr ? "cette nouvelle tentative a mis à jour ta vérification locale ; la première réponse enregistrée reste la preuve" : "this retry updated your local check; the first recorded attempt remains the evidence entry"
                     : verdict.correct
-                      ? pt ? "registrada neste conceito como resposta autônoma" : fr ? "enregistrée sur ce concept comme réponse autonome" : "recorded on this concept as an independent answer"
-                      : pt ? "registrada como primeira tentativa errada; uma evidência, não um fracasso" : fr ? "enregistrée comme première tentative fausse ; une preuve, pas un échec" : "recorded as a wrong first attempt; evidence, not a failure"}
+                      ? es ? "registrada en este concepto como respuesta autónoma" : pt ? "registrada neste conceito como resposta autônoma" : fr ? "enregistrée sur ce concept comme réponse autonome" : "recorded on this concept as an independent answer"
+                      : es ? "registrada como primer intento incorrecto; una evidencia, no un fracaso" : pt ? "registrada como primeira tentativa errada; uma evidência, não um fracasso" : fr ? "enregistrée comme première tentative fausse ; une preuve, pas un échec" : "recorded as a wrong first attempt; evidence, not a failure"}
                 </span>
               </p>
               <div className="actions" style={{ marginTop: 6 }}>
                 <RecordLink recordAction={recordAction} storedNote={storedNote} />
                 {!verdict.correct && (
-                  <button type="button" className="btn ghost small" onClick={retry}>{pt ? "Tentar esta pergunta de novo" : fr ? "Réessayer cette question" : "Try this item again"}</button>
+                  <button type="button" className="btn ghost small" onClick={retry}>{es ? "Intentar esta pregunta otra vez" : pt ? "Tentar esta pergunta de novo" : fr ? "Réessayer cette question" : "Try this item again"}</button>
                 )}
-                <Link className="small" href={`/try/${lesson.conceptId}`}>{pt ? "Tentar outra pergunta avaliada →" : fr ? "Essayer une autre question notée →" : "Try another marked question →"}</Link>
-                {!verdict.correct && <a className="small" href="#lesson-misconceptions">{pt ? "Rever o erro comum ↑" : fr ? "Revoir l'erreur fréquente ↑" : "Review the wrong move ↑"}</a>}
+                <Link className="small" href={`/try/${lesson.conceptId}`}>{es ? "Probar otra pregunta calificada →" : pt ? "Tentar outra pergunta avaliada →" : fr ? "Essayer une autre question notée →" : "Try another marked question →"}</Link>
+                {!verdict.correct && <a className="small" href="#lesson-misconceptions">{es ? "Repasar el error frecuente ↑" : pt ? "Rever o erro comum ↑" : fr ? "Revoir l'erreur fréquente ↑" : "Review the wrong move ↑"}</a>}
               </div>
               <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
                 {verdict.modelAnswer}
@@ -533,7 +563,9 @@ function AssessmentRow({
         <>
           {item.scored === false && (
             <p className="reading small" data-unscored-reflection="1" style={{ marginTop: 8 }}>
-              {pt ? (
+              {es ? (
+                <><b>Reflexión no calificada.</b> No cuenta para el dominio. Escribe tu razonamiento y luego compáralo con los criterios de abajo; no se registra ninguna nota y no se inventa ninguna nota modelo a partir de tus palabras.</>
+              ) : pt ? (
                 <><b>Reflexão não avaliada.</b> Ela não conta para o domínio. Escreva seu raciocínio, depois compare com os critérios abaixo; nenhuma nota é registrada e nenhuma nota de modelo é inventada a partir das suas palavras.</>
               ) : fr ? (
                 <><b>Réflexion non notée.</b> Elle ne compte pas pour la maîtrise. Écris ton raisonnement, puis compare-le aux critères ci-dessous ; aucun point n'est enregistré et aucun score de modèle n'est inventé à partir de tes mots.</>
@@ -547,7 +579,7 @@ function AssessmentRow({
             htmlFor={`${lesson.conceptId}-${item.id}-notes`}
             style={{ display: "block", marginTop: 8 }}
           >
-            {pt ? "Sua resposta" : fr ? "Ta réponse" : "Your answer"} <span className="muted">{pt ? "(não avaliada)" : fr ? "(non notée)" : "(not marked)"}</span>
+            {es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : "Your answer"} <span className="muted">{es ? "(no calificada)" : pt ? "(não avaliada)" : fr ? "(non notée)" : "(not marked)"}</span>
           </label>
           <textarea
             id={`${lesson.conceptId}-${item.id}-notes`}
@@ -556,7 +588,7 @@ function AssessmentRow({
             style={{ marginTop: 6, width: "100%" }}
           />
           <details className="authored-answer" style={{ marginTop: 8 }}>
-            <summary className="reading small">{pt ? "Comparar com a resposta modelo e os critérios" : fr ? "Comparer avec la réponse modèle et les critères" : "Compare with the model answer and criteria"}</summary>
+            <summary className="reading small">{es ? "Comparar con la respuesta modelo y los criterios" : pt ? "Comparar com a resposta modelo e os critérios" : fr ? "Comparer avec la réponse modèle et les critères" : "Compare with the model answer and criteria"}</summary>
             {codeLab && (
             <p className="reading small muted" style={{ marginTop: 6 }}>
               The checks run in the sandboxed browser lab. Passing them is useful practice
@@ -609,6 +641,7 @@ function InteractionAssessment({
   waitingForAccount?: boolean;
   language?: string;
 }) {
+  const es = language === "es";
   const fr = language === "fr";
   const pt = language === "pt";
   const gapSpec = item.gaps;
@@ -705,12 +738,12 @@ function InteractionAssessment({
       <div style={{ display: "flex", gap: 6, alignItems: "flex-start", flexWrap: "wrap" }}>
         <p className="reading" style={{ margin: 0, flex: "1 1 220px", minWidth: 0 }}>
           <strong>{index + 1}.</strong>{" "}
-          <span style={{ whiteSpace: "pre-wrap" }}>{gapSpec ? (pt ? "Complete cada lacuna da frase." : fr ? "Complète chaque trou dans la phrase." : "Complete every gap in the sentence.") : item.prompt}</span>
+          <span style={{ whiteSpace: "pre-wrap" }}>{gapSpec ? (es ? "Completa cada hueco de la frase." : pt ? "Complete cada lacuna da frase." : fr ? "Complète chaque trou dans la phrase." : "Complete every gap in the sentence.") : item.prompt}</span>
         </p>
-        <SpeakButton text={gapSpec ? `Complete every gap. ${item.prompt}` : item.prompt} lang={pt ? "pt" : fr ? "fr" : "en"} label={pt ? "Ler pergunta" : fr ? "Lire la question" : "Read question"} />
+        <SpeakButton text={gapSpec ? `${es ? "Completa cada hueco. " : "Complete every gap. "}${item.prompt}` : item.prompt} lang={es ? "es" : pt ? "pt" : fr ? "fr" : "en"} label={es ? "Leer pregunta" : pt ? "Ler pergunta" : fr ? "Lire la question" : "Read question"} />
       </div>
       <p className="reading small muted" style={{ marginTop: 6 }}>
-        {pt ? "Cada ponto é corrigido separadamente: uma parte certa mantém seus pontos. Todos os controles funcionam pelo teclado; nada precisa ser arrastado." : fr ? "Chaque point est corrigé séparément : une partie juste garde ses points. Tous les contrôles fonctionnent au clavier ; rien ne doit être glissé." : "Each point is marked independently, so a correct part keeps its mark. Every control works with a keyboard; nothing has to be dragged."}
+        {es ? "Cada punto se corrige por separado: una parte correcta conserva sus puntos. Todos los controles funcionan con el teclado; no hay que arrastrar nada." : pt ? "Cada ponto é corrigido separadamente: uma parte certa mantém seus pontos. Todos os controles funcionam pelo teclado; nada precisa ser arrastado." : fr ? "Chaque point est corrigé séparément : une partie juste garde ses points. Tous les contrôles fonctionnent au clavier ; rien ne doit être glissé." : "Each point is marked independently, so a correct part keeps its mark. Every control works with a keyboard; nothing has to be dragged."}
       </p>
 
       {gapSpec && (
@@ -740,7 +773,7 @@ function InteractionAssessment({
             })}
           </p>
           {gapSpec.wordBank && gapSpec.wordBank.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }} aria-label={pt ? "Banco de palavras" : fr ? "Banque de mots" : "Word bank"}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }} aria-label={es ? "Banco de palabras" : pt ? "Banco de palavras" : fr ? "Banque de mots" : "Word bank"}>
               {gapSpec.wordBank.map((word) => (
                 <button
                   key={word}
@@ -852,7 +885,7 @@ function InteractionAssessment({
             onClick={() => void submit()}
             disabled={busy || waitingForAccount || !started || !!verdict}
           >
-            {busy ? (pt ? "Conferindo…" : "Checking…") : verdict ? (pt ? "Registrado" : "Recorded") : (pt ? "Conferir todas as partes" : "Check all parts")}
+            {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : "Checking…") : verdict ? (es ? "Registrado" : pt ? "Registrado" : "Recorded") : (es ? "Comprobar todas las partes" : pt ? "Conferir todas as partes" : "Check all parts")}
           </button>
         </div>
       )}
@@ -1011,6 +1044,7 @@ function StructuredAssessment({
   storedNote = null,
   anonymous = false,
   waitingForAccount = false,
+  language = "en",
   structured,
 }: {
   lesson: AuthoredLesson;
@@ -1023,8 +1057,11 @@ function StructuredAssessment({
   storedNote?: string | null;
   anonymous?: boolean;
   waitingForAccount?: boolean;
+  language?: string;
   structured: NonNullable<AssessmentItem["structured"]>;
 }) {
+  const es = language === "es";
+  const pt = language === "pt";
   const [given, setGiven] = useState<Record<string, string>>(() =>
     Object.fromEntries(structured.parts.map((part) => [part.id, ""])),
   );
@@ -1108,11 +1145,14 @@ function StructuredAssessment({
           <strong>{index + 1}.</strong>{" "}
           <span style={{ whiteSpace: "pre-wrap" }}>{item.prompt}</span>
         </p>
-        <SpeakButton text={item.prompt} lang="en" label="Read question" />
+        <SpeakButton text={item.prompt} lang={es ? "es" : pt ? "pt" : "en"} label={es ? "Leer pregunta" : pt ? "Ler pergunta" : "Read question"} />
       </div>
       <p className="reading small muted" style={{ marginTop: 6 }}>
-        Each part is marked independently. A correct method keeps its mark even when the final
-        answer is wrong, and a correct answer earns its own mark even without the working.
+        {es
+          ? "Cada parte se corrige por separado. Un método correcto conserva su punto aunque la respuesta final sea incorrecta, y una respuesta correcta gana su punto aunque no esté el desarrollo."
+          : pt
+            ? "Cada parte é corrigida separadamente. Um método certo mantém seu ponto mesmo que a resposta final esteja errada, e uma resposta certa ganha seu ponto mesmo sem o desenvolvimento."
+            : "Each part is marked independently. A correct method keeps its mark even when the final answer is wrong, and a correct answer earns its own mark even without the working."}
       </p>
 
       {structured.parts.map((part) => (
@@ -1125,7 +1165,7 @@ function StructuredAssessment({
             <strong>({part.id})</strong>{" "}
             <span style={{ whiteSpace: "pre-wrap" }}>{part.prompt}</span>{" "}
             <span className="small muted">
-              {part.marks} {part.marks === 1 ? "mark" : "marks"}
+              {part.marks} {es ? (part.marks === 1 ? "punto" : "puntos") : pt ? (part.marks === 1 ? "ponto" : "pontos") : (part.marks === 1 ? "mark" : "marks")}
             </span>
           </p>
           <label
@@ -1133,7 +1173,7 @@ function StructuredAssessment({
             htmlFor={`${lesson.conceptId}-${item.id}-${part.id}-answer`}
             style={{ display: "block", marginTop: 8 }}
           >
-            Your answer
+            {es ? "Tu respuesta" : pt ? "Sua resposta" : "Your answer"}
           </label>
           {part.response === "graph" && (
             <p className="reading small muted" style={{ marginTop: 6 }}>
@@ -1188,7 +1228,7 @@ function StructuredAssessment({
                 htmlFor={`${lesson.conceptId}-${item.id}-${part.id}-working`}
                 style={{ display: "block", marginTop: 8 }}
               >
-                Working for ({part.id})
+                {es ? "Desarrollo de" : pt ? "Desenvolvimento de" : "Working for"} ({part.id})
               </label>
               <input
                 id={`${lesson.conceptId}-${item.id}-${part.id}-working`}
@@ -1213,11 +1253,11 @@ function StructuredAssessment({
             onClick={() => void submit()}
             disabled={busy || waitingForAccount || !started || !!verdict}
           >
-            {busy ? "Checking…" : verdict ? "Recorded" : "Check all parts"}
+            {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : "Checking…") : verdict ? (es ? "Registrado" : pt ? "Registrado" : "Recorded") : (es ? "Comprobar todas las partes" : pt ? "Conferir todas as partes" : "Check all parts")}
           </button>
         </div>
       )}
-      {!canMark && <SelfCheck item={item} />}
+      {!canMark && <SelfCheck item={item} language={language} />}
       {error && (
         <p className="reading small" style={{ marginTop: 6 }}>
           {error}

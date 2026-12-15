@@ -1,0 +1,151 @@
+# Spanish term sources and glossary — Batch 45
+
+Date: 15 December 2026.
+
+This file records the sources used to choose the Spanish subject words in the
+24 draft Spanish lessons (`lib/lessons/authored/es/`). It is a draft for a
+native Spanish-speaking teacher to check. No claim is made that any term list
+is complete or officially approved.
+
+## Variant chosen
+
+The draft uses **Peninsular Spanish (Spain)** for the teaching text, because the
+app's Spanish voice and interface settings use `es-ES` (Spain). Mexico is the
+Latin American curriculum used for comparison. Where the difference is a known
+school term, the lesson uses the Spain term and puts the Mexican term in
+brackets once. The review file lists every such place.
+
+The main regional differences are:
+
+- **Organelles:** Spain **orgánulos**; Mexico **organelos** (some Mexican
+  materials also gloss **orgánulos**). The RAE dictionary lemmatises
+  **orgánulo**.
+- **Quadratic formula:** Spain commonly says **fórmula general** or
+  **fórmula cuadrática** beside **ecuación de segundo grado**; Mexico's SEP
+  secondary material uses **fórmula general** and **ecuación cuadrática**.
+- **Quadratic equation:** Spain **ecuación de segundo grado** / **ecuación
+  cuadrática**; Mexico **ecuación cuadrática**.
+- **Integers:** Spain **números enteros**; Mexico also uses **números con
+  signo** and **enteros**.
+- **Order of operations:** Spain **jerarquía de las operaciones** (regional
+  school wording; the national BOE lists the properties of operations); Mexico
+  **jerarquía de operaciones** and **símbolos de agrupación**.
+- **Powers and roots:** Spain **potencias**, **raíces**, **raíz cuadrada**;
+  Mexico **potencias**, **raíz cuadrada**, **notación científica**.
+- **Slope:** Spain **pendiente**; Mexico also uses **pendiente**, but frames
+  it as **razón de cambio** or an **incremento**.
+- **Subjects:** Spain **Biología y Geología** and **Física y Química**;
+  Mexico secondary uses **Biología**, **Física** and **Química** inside
+  **Saberes y Pensamiento Científico**, with **Ciencias Naturales** at primary.
+- **Moles and stoichiometry:** Spain introduces **mol**, **masa molar**,
+  **concentración molar**, **estequiometría** and **reactivo limitante** in ESO
+  and Bachillerato; Mexico's secondary Fase 6 treats reactions qualitatively,
+  and **mol**, **estequiometría**, **entalpía** and **reactivo limitante**
+  appear in Bachillerato (DGB `Química II`).
+- **Bond energy:** Spain **energía de enlace** / **energías de enlace**;
+  some Latin American material says **entalpía de enlace**.
+- **Cells:** Spain **célula procariota**, **célula eucariota**, **orgánulos**;
+  Mexico **célula**, **organelos**, **cloroplastos**.
+
+## What the research found — and what it could not find
+
+- Spain's **Real Decreto 217/2022** (ESO, LOMLOE) and **Real Decreto
+  243/2022** (Bachillerato) fix terms such as **lenguaje algebraico**,
+  **expresiones algebraicas**, **ecuaciones lineales y cuadráticas**,
+  **coordenadas cartesianas**, **pendiente**, **mol**, **masa molar**,
+  **concentración molar**, **estequiometría**, **reactivo limitante**,
+  **entalpía de reacción**, **orgánulos celulares** and **fotosíntesis**.
+- Mexico's **SEP Programa Sintético Fase 6** fixes **jerarquía de
+  operaciones**, **símbolos de agrupación**, **potencias**, **raíz cuadrada**,
+  **fórmula general**, **ecuación cuadrática**, **organelos** and
+  **fotosíntesis** in secondary material. Its chemistry is mostly qualitative
+  at Fase 6; mole and stoichiometry wording is checked at Bachillerato (DGB).
+- **No single Spain + Latin America glossary exists.** Where the traditions
+  differ, the lesson uses Spain Spanish and records the Mexican term once.
+- The exact BOE occurrence of **valor posicional** and **jerarquía de las
+  operaciones** was not confirmed in the national ESO text; both are standard
+  school terms in Spain and are flagged in the review.
+- **Productos notables** and **completar el cuadrado** were not found as
+  official curriculum headings in the retrieved BOE or SEP text; both are
+  standard textbook terms and are flagged in the review.
+- **Radicales** as a noun is school usage; the national BOE text more often
+  says **raíces** or **raíz cuadrada**. The draft uses **radical** where the
+  English lesson means the radical expression, and flags the choice.
+
+## Sources used
+
+### Spain — LOMLOE and Real Decreto 217/2022
+
+1. **Ley Orgánica 3/2020 (LOMLOE)**:
+   <https://www.boe.es/buscar/act.php?id=BOE-A-2020-17264>
+2. **Real Decreto 217/2022, ESO**:
+   <https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975>
+3. **Real Decreto 217/2022, consolidated ELI version**:
+   <https://www.boe.es/eli/es/rd/2022/03/29/217/con>
+4. **Real Decreto 243/2022, Bachillerato**:
+   <https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521>
+5. **Educagob, ESO Matemáticas**:
+   <https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/ed-secundaria-obligatoria/materias/matematicas/competencias-especificas.html>
+6. **Educagob, ESO Física y Química, 4.º curso**:
+   <https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/ed-secundaria-obligatoria/materias/fisica-quimica/criterios-eval-cuarto-curso.html>
+7. **Educagob, ESO Biología y Geología, 1.º y 3.º curso**:
+   <https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/ed-secundaria-obligatoria/materias/biologia-geologia/criterios-evaluacion-primer-tercer-curso.html>
+8. **Educagob, Bachillerato Química, 2.º curso**:
+   <https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/bachillerato/materias/quimica/criterios-eval-segundo-curso.html>
+
+### Mexico — SEP and Nueva Escuela Mexicana
+
+9. **DOF, Acuerdo 08/08/23, Programas Sintéticos Fases 2–6**:
+   <https://dof.gob.mx/nota_detalle.php?codigo=5698665&fecha=15%2F08%2F2023>
+10. **SEP, Programa Sintético Fase 6**:
+    <https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Programa_Sintetico_Fase_6.pdf>
+11. **SEP, Plan y programas de estudio 2025, Fase 6**:
+    <https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/WEB%20FASE%206-2025.pdf>
+12. **SEP Aprende en Casa, fórmula general**:
+    <https://aprendeencasa.sep.gob.mx/secundaria/aplicando-la-formula-general-i-2>
+13. **SEP Aprende en Casa, la célula y los organelos**:
+    <https://aprendeencasa.sep.gob.mx/secundaria/la-celula-unidad-estructural-y-funcional-de-los-seres-vivos>
+14. **Nueva Escuela Mexicana, pendiente y problemas reales**:
+    <https://nuevaescuelamexicana.sep.gob.mx/contenido/coleccion/pendiente-problemas-reales-2>
+15. **DGB, Química II, Bachillerato**:
+    <https://dgb.sep.gob.mx/storage/recursos/2024/09/TdnYTplrI2-Quimica-II.pdf>
+
+### Dictionary
+
+16. **RAE, Diccionario de la lengua española (DLE)**:
+    <https://dle.rae.es/>
+17. **DLE, orgánulo**: <https://dle.rae.es/org%C3%A1nulo>
+18. **DLE, fotosíntesis**: <https://dle.rae.es/fotos%C3%ADntesis>
+19. **DLE, mol**: <https://dle.rae.es/mol>
+20. **DLE, entalpía**: <https://dle.rae.es/entalp%C3%ADa>
+21. **DLE, ecuación**: <https://dle.rae.es/ecuaci%C3%B3n>
+22. **DLE, pendiente**: <https://dle.rae.es/pendiente>
+
+## Glossary used in the draft
+
+| Concept | Spanish (Spain) used | Mexican / Latin American term (recorded once) |
+|---|---|---|
+| place-value | valor posicional; bloques de base diez; recta numérica | valor de posición; bloques multibase |
+| multiplication | multiplicación; factores; producto | multiplicación; factores; producto |
+| negatives | números enteros; números negativos; recta numérica | números con signo; enteros |
+| fractions | fracción; numerador; denominador; fracción propia; fracción impropia; número mixto | fracción mixta |
+| fraction-ops | operaciones con fracciones; fracción equivalente; simplificar | operaciones con fracciones; simplificar |
+| factors-primes | factores; divisores; múltiplos; números primos; MCD; mcm | máximo común divisor; mínimo común múltiplo |
+| decimals | número decimal; decimal finito; decimal periódico | número decimal; decimal periódico |
+| percentages | porcentaje; por ciento | porcentaje |
+| order-ops | jerarquía de las operaciones; expresiones numéricas | jerarquía de operaciones; símbolos de agrupación |
+| indices-intro | potencia; base; exponente | potencia; base; exponente |
+| algebra-expressions | expresión algebraica; variable; incógnita | expresión algebraica; incógnita |
+| algebra-expand | desarrollar; propiedad distributiva; productos notables | desarrollar; productos notables |
+| linear-equations | ecuación de primer grado; incógnita; miembro | ecuación lineal |
+| coordinates | coordenadas cartesianas; plano cartesiano; par ordenado | coordenadas cartesianas; par ordenado |
+| straight-lines | pendiente; ordenada en el origen; ecuación de la recta | pendiente; ordenada al origen; razón de cambio |
+| quadratics | ecuación de segundo grado; discriminante; fórmula general | ecuación cuadrática; fórmula general |
+| surds | radical; raíz cuadrada; radicando; racionalizar | radical; raíz cuadrada; racionalizar |
+| completing-square | completar el cuadrado | completar el cuadrado |
+| electricity-circuits | circuito eléctrico; serie; paralelo; corriente; tensión; resistencia; ley de Ohm | circuito eléctrico; voltaje; resistencia; ley de Ohm |
+| moles-calcs | mol; masa molar; cantidad de sustancia; concentración molar | mol; masa molar; concentración molar |
+| equations-stoich | ecuación química; ajuste; coeficientes estequiométricos; reactivo limitante; estequiometría | ecuación química; balanceo; reactivo limitante; estequiometría |
+| energy-changes | cambio de entalpía; entalpía; energía de enlace; energía de activación; capacidad calorífica específica | entalpía; energía de enlace; calor específico |
+| cells | célula; membrana plasmática; citoplasma; orgánulos; cloroplasto; mitocondria | organelos; célula procariota; célula eucariota |
+| photosynthesis | fotosíntesis; clorofila; cloroplasto; factores limitantes; estomas; xilema; floema | fotosíntesis; clorofila; cloroplasto; factores limitantes |

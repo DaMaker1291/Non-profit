@@ -55,6 +55,8 @@ export interface LessonUi {
   readonly draftNoticeFrEn: string;
   readonly draftNoticePt: string;
   readonly draftNoticePtEn: string;
+  readonly draftNoticeEs: string;
+  readonly draftNoticeEsEn: string;
 }
 
 const EN: LessonUi = {
@@ -110,6 +112,8 @@ const EN: LessonUi = {
   draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
   draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
+  draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
+  draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
 };
 
 const SW: LessonUi = {
@@ -165,6 +169,8 @@ const SW: LessonUi = {
   draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
   draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
+  draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
+  draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
 };
 
 const FR: LessonUi = {
@@ -220,6 +226,8 @@ const FR: LessonUi = {
   draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
   draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
+  draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
+  draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
 };
 
 const PT: LessonUi = {
@@ -275,6 +283,65 @@ const PT: LessonUi = {
   draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
   draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
   draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
+  draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
+  draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
+};
+
+const ES: LessonUi = {
+  overview: "Resumen de la lección",
+  aboutMinutes: (n) => `Unos ${n} minutos`,
+  wordsToRead: (n) => `(${n} palabras para leer, más los ejemplos resueltos y la comprobación`,
+  sections: (n) => `${n} secciones`,
+  noReview: "aún sin revisión de un profesor de la materia",
+  reviewCount: (n) => `${n} revisión${n === 1 ? "" : "es"} de un profesor de la materia`,
+  contents: "Contenido",
+  lessonSections: "Secciones de la lección",
+  printable: "Ficha para imprimir",
+  teacher: "Modo profesor / grupo",
+  objectives: "Al terminar podrás",
+  before: "Antes de empezar",
+  priorIntro:
+    "Estas son las ideas sobre las que se construye esta lección. Si una respuesta parece insegura, mira primero esa idea: no es un fallo en esta lección.",
+  representations: (n) => `Cómo se ve la idea · ${n}`,
+  wrongMove: "El paso equivocado y por qué falla",
+  guided: "Vamos a hacerlos juntos",
+  transfer: (n) => `En otro lugar · ${n} reto${n === 1 ? "" : "s"}`,
+  modelAnswer: "Respuesta modelo y criterios",
+  retrieval: (n) => `Vuelve a estos puntos · ${n}`,
+  retrievalNote:
+    "Recordar funciona porque se repasa con espacio. Merece la pena responder estas preguntas más tarde, no ahora.",
+  summary: (n) => `Tres ideas para guardar · ${n}`,
+  about: "Sobre esta lección",
+  version: "Versión",
+  noReviewVersion: "ningún profesor de la materia ha revisado aún esta versión",
+  notTested: "aún no probada con estudiantes",
+  learnerTesting: (n) => `${n} registro${n === 1 ? "" : "s"} de prueba con estudiantes`,
+  provenance: "Origen y autoría",
+  writtenBy: "Escrita por",
+  noText: "No se reproduce ningún texto.",
+  start: "Empieza aquí",
+  explanation: "La idea, paso a paso",
+  worked: "Ejemplos resueltos",
+  accessibility: "Cómo se adapta esta lección",
+  scope: "Alcance",
+  why: "Por qué",
+  answer: "Respuesta",
+  step: (n) => `Paso ${n}:`,
+  listenIntro: "Escuchar la introducción",
+  listenSection: "Escuchar esta sección",
+  listenExample: "Escuchar este ejemplo",
+  checkMyAnswer: "Comprobar mi respuesta",
+  theAnswer: "La respuesta",
+  wrong: "Incorrecto",
+  right: "Correcto",
+  draftNoticeSw: "Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.",
+  draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
+  draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
+  draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
+  draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
+  draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
+  draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
+  draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
 };
 
 export function lessonUi(language: string | undefined): LessonUi {
@@ -282,6 +349,7 @@ export function lessonUi(language: string | undefined): LessonUi {
   if (code === "sw") return SW;
   if (code === "fr") return FR;
   if (code === "pt") return PT;
+  if (code === "es") return ES;
   return EN;
 }
 
@@ -290,23 +358,24 @@ export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], lang
   const sw = code === "sw";
   const fr = code === "fr";
   const pt = code === "pt";
+  const es = code === "es";
   switch (status) {
     case "metadata_only":
-      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : "metadata only";
+      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : es ? "solo metadatos" : "metadata only";
     case "outline":
-      return sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : "outline";
+      return sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : es ? "esquema" : "outline";
     case "draft":
-      return sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : "draft";
+      return sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : es ? "borrador" : "draft";
     case "machine_checked":
-      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : "automatically checked, not yet reviewed by a teacher";
+      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : es ? "comprobada automáticamente, aún sin revisión de un profesor" : "automatically checked, not yet reviewed by a teacher";
     case "educator_reviewed":
-      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : "reviewed by a subject teacher";
+      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : es ? "revisada por un profesor de la materia" : "reviewed by a subject teacher";
     case "learner_tested":
-      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : "tested with learners";
+      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : es ? "probada con estudiantes" : "tested with learners";
     case "published":
-      return sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : "published";
+      return sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : es ? "publicada" : "published";
     case "needs_revision":
-      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : "needs revision";
+      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : es ? "necesita revisión" : "needs revision";
   }
 }
 
@@ -332,6 +401,17 @@ export function accessibilityNeedLabel(need: AccessibilityNeed, language: string
       motor: "Acesso motor",
       "no-audio": "Sem áudio",
       "colour-vision": "Visão de cores",
+    }[need];
+  }
+  if (code === "es") {
+    return {
+      "low-vision": "Baja visión",
+      "screen-reader": "Lector de pantalla",
+      dyslexia: "Dislexia",
+      cognitive: "Acceso cognitivo",
+      motor: "Acceso motor",
+      "no-audio": "Sin audio",
+      "colour-vision": "Visión del color",
     }[need];
   }
   if (code !== "sw") {
