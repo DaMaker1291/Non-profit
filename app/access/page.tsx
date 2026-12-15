@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAccess } from "@/components/access-provider";
 import { useI18n, useLearnLangs, useProfile, loadLocalProfileId } from "@/lib/client";
 import * as api from "@/lib/api/client";
-import { LANGS } from "@/lib/i18n";
+import { LANGS } from "@/lib/i18n-core";
 import LangQuick from "@/components/lang-quick";
 import { queueLength } from "@/lib/sync-queue";
 import { isContinuityMode, setContinuityMode } from "@/lib/curriculum";

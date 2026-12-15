@@ -32,7 +32,7 @@
 // never bought by loosening the rule.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { fill, translator } from "./i18n";
+import { fill, translator } from "./i18n-core";
 import { generateQuestion, generateQuestionAt } from "./questions";
 import type { Question } from "./types";
 

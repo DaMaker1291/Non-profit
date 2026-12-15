@@ -19,7 +19,7 @@
 //     one answer away rather than being shown a zero.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useI18n } from "@/lib/client";
-import { fill, localeFor } from "@/lib/i18n";
+import { fill, localeFor } from "@/lib/i18n-core";
 import { momentumOf, weekdayOf } from "@/lib/momentum";
 import type { EvidenceEvent } from "@/lib/evidence";
 

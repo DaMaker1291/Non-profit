@@ -24,7 +24,7 @@
 import Link from "next/link";
 import { useI18n, useProfile } from "@/lib/client";
 import { bySubject } from "@/lib/genome";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { levelLabel } from "@/lib/content-i18n";
 import { courseGaps, coverageOf, resolveCourse, specForProfile } from "@/lib/specifications";
 import { SUBJECT_IDS, SUBJECT_LABELS } from "@/lib/subjects";

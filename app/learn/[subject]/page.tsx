@@ -47,7 +47,7 @@ import { SubjectTheoryMap } from "@/components/subject-theory-map";
 import NextStep from "@/components/next-step";
 import SubjectStart from "@/components/subject-start";
 import { isAudioSubject } from "@/lib/lesson-audio-config";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import type { SubjectId } from "@/lib/types";
 
 export default function SubjectPage({ params }: { params: Promise<{ subject: string }> }) {

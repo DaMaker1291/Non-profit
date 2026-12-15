@@ -11,7 +11,8 @@ import {
   deriveLifecycle, profileStatusOf, resolveRoute, safeReturnPath, withReturn,
   type AuthStatus, type Lifecycle, type ProfileStatus, type RouteDecision,
 } from "./app-state";
-import { LANGS, isRtl, langMeta, translator } from "./i18n";
+import { LANGS, isRtl, langMeta, translator } from "./i18n-core";
+import { loadLanguageDict } from "./i18n-client";
 import { clearKioskSession } from "./kiosk-session";
 import { clearOfflineLearner } from "./offline-pack";
 import { clearStoredLessons } from "./lesson-store";
@@ -738,14 +739,20 @@ export function I18nProvider({ children, initialLang }: { children: ReactNode; i
   const [lang, setLangState] = useState(initialLang ?? "en");
   useEffect(() => {
     const stored = window.localStorage.getItem("openmind:lang");
-    if (stored && LANGS.some((l) => l.code === stored)) setLangState(stored);
+    if (!stored || stored === "en" || !LANGS.some((l) => l.code === stored)) return;
+    let alive = true;
+    // A cached language is already on the device (no request); otherwise only
+    // this language's chunk is fetched. A failed load leaves the page English.
+    void loadLanguageDict(stored).then((dict) => {
+      if (!alive) return;
+      setLangState(dict ? stored : "en");
+    });
+    return () => { alive = false; };
   }, []);
   const setLang = useCallback((l: string) => {
-    setLangState(l);
     window.localStorage.setItem("openmind:lang", l);
-    const m = langMeta(l);
-    document.documentElement.lang = l;
-    document.documentElement.dir = m.dir;
+    if (l === "en") { setLangState("en"); return; }
+    void loadLanguageDict(l).then((dict) => { setLangState(dict ? l : "en"); });
   }, []);
   const t = useMemo(() => translator(lang), [lang]);
   const dir = isRtl(lang) ? "rtl" : "ltr";

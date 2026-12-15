@@ -20,7 +20,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import Link from "next/link";
 import { useI18n } from "@/lib/client";
-import { localeFor } from "@/lib/i18n";
+import { localeFor } from "@/lib/i18n-core";
 import { daysUntil } from "@/lib/deadline";
 
 export default function ExamCountdown({ exam, examDate }: { exam?: string; examDate?: string }) {

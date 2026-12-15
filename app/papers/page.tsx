@@ -6,7 +6,7 @@ import { ctitle, mcName } from "@/lib/content-i18n";
 import { boardName } from "@/lib/curriculum";
 import { loadLocalProfileId, loadLocalProfileSecret, useI18n } from "@/lib/client";
 import * as api from "@/lib/api/client";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { MISCONCEPTIONS_BY_ID } from "@/lib/misconceptions";
 import PaperAnalysisPanel, { type PaperAnalysisShape } from "@/components/paper-analysis";
 import PromptText from "@/components/prompt-text";

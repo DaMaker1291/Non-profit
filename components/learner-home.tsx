@@ -38,7 +38,7 @@ import { useEffect, useState } from "react";
 import { useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret, useRecordedRevision } from "@/lib/client";
 import { hasRecordedWork, loadLedger, type LedgerFetch } from "@/lib/evidence-view";
 import { pathFor, sessionState } from "@/lib/api/client";
-import { COUNTRIES, dueLabel, fill } from "@/lib/i18n";
+import { COUNTRIES, dueLabel, fill } from "@/lib/i18n-core";
 import { levelLabel } from "@/lib/content-i18n";
 import { boardName } from "@/lib/curriculum";
 import { coverageOf, specForProfile } from "@/lib/specifications";

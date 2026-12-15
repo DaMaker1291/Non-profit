@@ -25,7 +25,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { useMemo } from "react";
 import { useI18n } from "@/lib/client";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { exampleDecision, type ExampleFactId } from "@/lib/example-decision";
 
 const FACT_KEY: Record<ExampleFactId, string> = {

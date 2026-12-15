@@ -40,6 +40,7 @@
 // cookie) and asks the port for the rest. That is what makes "which backend holds
 // this school's identities" a question with one answer instead of two.
 // ─────────────────────────────────────────────────────────────────────────────
+import "../i18n"; // server: register every language dictionary
 import type { Account, AccountRole, ClassRoster, ProfileState, StudyPack, StudyRoom } from "../types";
 // The event schema and the profile shape live in their own modules, not in
 // lib/types.ts — the compiler caught this rather than a runtime `undefined`.

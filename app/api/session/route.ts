@@ -1,3 +1,4 @@
+import "@/lib/i18n"; // server: register every language dictionary
 import { NextResponse } from "next/server";
 // The learner transaction, through the port-facing door (lib/server/transaction.ts):
 // a session's write and the ledger read it is measured against are ONE unit.

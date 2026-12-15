@@ -9,7 +9,7 @@ import { MISCONCEPTIONS_BY_ID } from "@/lib/misconceptions";
 import { confidenceOf } from "@/lib/retention";
 import { SUBJECT_IDS, SUBJECT_LABELS } from "@/lib/subjects";
 import { ctitle, mcName, mcCoaching } from "@/lib/content-i18n";
-import { localeFor } from "@/lib/i18n";
+import { localeFor } from "@/lib/i18n-core";
 import { loadLedgerState, conceptKnowledge, type LedgerLoad } from "@/lib/evidence-view";
 // The one verdict rule and its four short names, shared with the sentence under
 // the mark, the session headline and the teacher's monitor.

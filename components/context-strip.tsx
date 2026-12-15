@@ -31,7 +31,7 @@
 import { usePathname } from "next/navigation";
 import { useI18n, useProfile } from "@/lib/client";
 import { boardName } from "@/lib/curriculum";
-import { COUNTRIES } from "@/lib/i18n";
+import { COUNTRIES } from "@/lib/i18n-core";
 import { incompleteSubjects, specForProfile, type ActiveSpec } from "@/lib/specifications";
 import { SUBJECT_LABELS } from "@/lib/subjects";
 import type { SubjectId } from "@/lib/types";

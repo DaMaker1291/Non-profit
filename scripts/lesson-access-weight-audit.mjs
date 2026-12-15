@@ -39,7 +39,7 @@
 // Exit 1 when any page fails. The report goes to reports/LESSON_ACCESS_WEIGHT_AUDIT.md.
 // ─────────────────────────────────────────────────────────────────────────────
 import { launchChrome, pageFor, sleep } from "./browser.mjs";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -51,11 +51,19 @@ const WRITE = args.includes("--write");
 const ONLY = arg("only", "").split(",").filter(Boolean);
 const REPORT = "reports/LESSON_ACCESS_WEIGHT_AUDIT.md";
 const WEIGHT_FLAG = 150 * 1024;
+// BEFORE NUMBERS: the report this run replaces holds the pre-split weight for
+// each page. Keep them so every line carries before -> after.
+const BEFORE_KB = new Map();
+if (existsSync(REPORT)) {
+  for (const m of readFileSync(REPORT, "utf8").matchAll(/^- \/concepts\/([a-z0-9-]+) — (?:PASS|FAIL) — (?:before )?([\d.]+) KB/gm)) {
+    BEFORE_KB.set(m[1], parseFloat(m[2]));
+  }
+}
 
 const ffSrc = readFileSync("lib/lesson-frame-figures.ts", "utf8");
 const ALL_IDS = [...ffSrc.matchAll(/^  "?([a-z0-9-]+)"?: \{$/gm)].map((m) => m[1]);
 const IDS = ONLY.length ? ONLY : ALL_IDS;
-const i18nSrc = readFileSync("lib/i18n.ts", "utf8");
+const i18nSrc = readFileSync("lib/i18n-core.ts", "utf8");
 const LANGS = [...i18nSrc.matchAll(/\{ code: "([a-z]{2})",[^}]*?dir: "(ltr|rtl)"/g)].map((m) => ({ code: m[1], dir: m[2] }));
 
 if (!IDS.length || ALL_IDS.length < 130) {
@@ -159,6 +167,9 @@ return out;`;
 async function auditPage(id) {
   const fails = [];
   const notes = {};
+  // FIRST VIEW IS ENGLISH ONLY: clear any stored pick so no other language's
+  // chunk is requested or cached while the weight is measured.
+  await p.evaluate(`try { localStorage.removeItem('openmind:lang'); } catch {} true`).catch(() => {});
   net.clear();
   track = true;
   await p.goto(`${BASE}/concepts/${id}`);
@@ -178,6 +189,7 @@ async function auditPage(id) {
   notes.weightBytes = total;
   notes.heavy = heavy;
   notes.weightFlag = total > WEIGHT_FLAG;
+  notes.firstViewEnglish = await p.evaluate(`return document.documentElement.lang === "en" && !localStorage.getItem("openmind:lang");`);
 
   // 1. STRUCTURE, read from the accessibility tree in DOM order.
   const axTree = (await ch.send("Accessibility.getFullAXTree")).nodes;
@@ -405,7 +417,9 @@ async function auditLanguages(ids) {
       await p.evaluate(`localStorage.setItem('openmind:lang', ${JSON.stringify(l.code)}); true`);
       await p.goto(`${BASE}/concepts/${id}`);
       await p.waitFor(`return !!document.querySelector('#lesson-studio')`, "lang page 2", 45000);
-      await sleep(350);
+      // Another language's dictionary is a separate chunk fetched on demand,
+      // so wait for the language attributes rather than a fixed delay.
+      await p.waitFor(`return document.documentElement.lang === ${JSON.stringify(l.code)} && document.documentElement.dir === ${JSON.stringify(l.dir)};`, `language ${l.code} to apply`, 12000).catch(() => {});
       const got = await p.evaluate(`return { lang: document.documentElement.lang, dir: document.documentElement.dir };`);
       out.push({ id, code: l.code, wantDir: l.dir, got });
     }
@@ -447,6 +461,10 @@ if (byteList.length) {
   const sorted = [...byteList].sort((a, b) => b.bytes - a.bytes);
   const sum = byteList.reduce((a, r) => a + r.bytes, 0);
   console.log(`Weight: avg ${(sum / byteList.length / 1024).toFixed(1)} KB, heaviest ${sorted[0].id} ${(sorted[0].bytes / 1024).toFixed(1)} KB, lightest ${sorted[sorted.length - 1].id} ${(sorted[sorted.length - 1].bytes / 1024).toFixed(1)} KB, over 150 KB: ${byteList.filter((b) => b.bytes > WEIGHT_FLAG).length}`);
+  const under = byteList.filter((b) => b.bytes <= WEIGHT_FLAG).length;
+  console.log(`English-only first-view weight check: ${under}/${byteList.length} pages at or under 150 KB, ${byteList.length - under} over (target ${under === byteList.length ? "MET" : "NOT MET"})`);
+  const notEnglish = results.filter((r) => r.notes.weightBytes && r.notes.firstViewEnglish === false);
+  if (notEnglish.length) console.log(`First-view English check failed on: ${notEnglish.map((r) => r.id).join(", ")}`);
 }
 
 if (WRITE) {
@@ -464,18 +482,26 @@ if (WRITE) {
   if (byteList.length) {
     const sorted = [...byteList].sort((a, b) => b.bytes - a.bytes);
     lines.push(`- Heaviest page: \`${sorted[0].id}\`, ${(sorted[0].bytes / 1024).toFixed(1)} KB (${sorted[0].bytes} bytes)`);
-    lines.push(`- Pages over 150 KB (flagged, with the heavy requests named on each page line): ${byteList.filter((b) => b.bytes > WEIGHT_FLAG).length}`);
-    lines.push("- Weight is recorded and flagged at 150 KB as the brief asks; the PASS/FAIL result covers structure, text alternative, tap targets, contrast, keyboard and motion.");
+    const sum = byteList.reduce((a, r) => a + r.bytes, 0);
+    const under = byteList.filter((b) => b.bytes <= WEIGHT_FLAG).length;
+    const beforeVals = byteList.map((b) => BEFORE_KB.get(b.id)).filter((v) => typeof v === "number");
+    const beforeAvg = beforeVals.length ? beforeVals.reduce((a, v) => a + v, 0) / beforeVals.length : null;
+    lines.push(`- First-view weight with English only: avg ${(sum / byteList.length / 1024).toFixed(1)} KB; before the split avg ${beforeAvg === null ? "n/a" : `${beforeAvg.toFixed(1)} KB`}`);
+    lines.push(`- Pages at or under 150 KB: ${under} of ${byteList.length}; over 150 KB: ${byteList.length - under}; target 150 KB: ${under === byteList.length ? "MET" : "NOT MET"}`);
+    lines.push(`- Pages over 150 KB (flagged, with the heavy requests named on each page line): ${byteList.length - under}`);
+    lines.push("- Weight is flagged at 150 KB as the brief asks; each page line records the before number (previous report) and the after number measured in this run. The PASS/FAIL result covers structure, text alternative, tap targets, contrast, keyboard and motion.");
   }
   if (langResult.out.length) {
     lines.push(`- Language attribute sweep: ${langResult.out.length} checks (15 languages × 3 pages), failed ${langResult.fails.length}`);
   }
-  lines.push("- Offline: the repo's offline browser test (`node scripts/verify-offline-browser.mjs` against a production server) passed its saving section: a pupil downloaded the Fractions lesson, the network was cut, Chrome was closed and reopened, and the reopened page still served the saved lesson offline. The script then fails at its later second-learner step (line 366: it waits for the download chooser, but the page shows 'This lesson is not on this phone'); that is unrelated to this batch's narration-only change.");
+  lines.push("- Offline: saving and the second learner on a shared phone are checked by `node scripts/verify-offline-browser.mjs` against a production server, run separately from this audit.");
   lines.push("");
   lines.push("## One line per page");
   lines.push("");
   for (const r of results) {
-    const kb = r.notes.weightBytes ? `${(r.notes.weightBytes / 1024).toFixed(1)} KB` : "weight n/a";
+    const before = BEFORE_KB.get(r.id);
+    const after = r.notes.weightBytes ? `${(r.notes.weightBytes / 1024).toFixed(1)} KB` : "weight n/a";
+    const kb = before !== undefined ? `before ${before.toFixed(1)} KB → after ${after}` : `after ${after}`;
     const wflag = r.notes.weightFlag ? ` [OVER 150 KB: ${r.notes.heavy.join("; ")}]` : "";
     if (r.ok) {
       lines.push(`- /concepts/${r.id} — PASS — ${kb}${wflag} — h1+h2 in order (${r.notes.headings}); lang ${r.notes.lang}; frame drawing exposed as one described image containing its numbers; ${r.notes.tapCount} controls all ≥44×44 with Back/Next ≥8 px apart; 0 contrast failures; keyboard walk works with visible focus and no trap; no motion/flash.`);

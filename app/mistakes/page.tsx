@@ -19,7 +19,7 @@ import { useMemo } from "react";
 import { useI18n, useProfile } from "@/lib/client";
 import { ctitle, mcCoaching, mcName } from "@/lib/content-i18n";
 import { getConcept } from "@/lib/genome";
-import { fill, localeFor } from "@/lib/i18n";
+import { fill, localeFor } from "@/lib/i18n-core";
 import { MISCONCEPTIONS_BY_ID } from "@/lib/misconceptions";
 import { mistakeRows, type MistakeRow } from "@/lib/mistakes";
 import { SUBJECT_LABELS } from "@/lib/subjects";

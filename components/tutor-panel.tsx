@@ -22,7 +22,7 @@
 import { useEffect, useRef, useState } from "react";
 import { loadLocalProfileId, useI18n } from "@/lib/client";
 import { tutorTurn } from "@/lib/api/client";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { ctitle } from "@/lib/content-i18n";
 import { disclosureKey } from "@/lib/tutor-context";
 import VoiceInput from "@/components/voice-input";

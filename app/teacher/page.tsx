@@ -7,7 +7,7 @@ import * as api from "@/lib/api/client";
 import { ApiError, classPackUrl } from "@/lib/api/client";
 import { getConcept } from "@/lib/genome";
 import { ctitle } from "@/lib/content-i18n";
-import { dueLabel, fill, localeFor } from "@/lib/i18n";
+import { dueLabel, fill, localeFor } from "@/lib/i18n-core";
 import { MISCONCEPTIONS_BY_ID } from "@/lib/misconceptions";
 import { buildWeeklyPlan, classSubject } from "@/lib/teacher-plan";
 import { describeClassroom } from "@/lib/classroom-context";

@@ -1,6 +1,6 @@
 "use client";
 
-import { LANGS } from "@/lib/i18n";
+import { LANGS } from "@/lib/i18n-core";
 import { useI18n, useLearnLangs } from "@/lib/client";
 
 /** Teaching / answer / school language — the three learning languages. The

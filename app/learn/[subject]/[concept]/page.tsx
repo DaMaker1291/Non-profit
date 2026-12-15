@@ -7,7 +7,7 @@ import { useI18n, useProfile, loadLocalProfileId, loadLocalProfileSecret, fetchP
 import * as api from "@/lib/api/client";
 import { ApiError, answerQuestion } from "@/lib/api/client";
 import { ctitle, cblurb, mcName, mcCoaching, namesNatively } from "@/lib/content-i18n";
-import { dueLabel, fill, localeFor } from "@/lib/i18n";
+import { dueLabel, fill, localeFor } from "@/lib/i18n-core";
 import { isNextKind, type NextAction, type NextKind } from "@/lib/next-engine";
 import { canonicalNext } from "@/lib/next-action";
 import { loadLedger, conceptKnowledge, type LedgerFetch } from "@/lib/evidence-view";

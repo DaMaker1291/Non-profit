@@ -2,7 +2,7 @@
 // Actions: EXPLAIN · PRACTISE · RETRIEVE · REMEDIATE · CHALLENGE · TRANSFER
 // · PROJECT · REST. Deterministic, explainable, no AI call required.
 import { bySubject, getConcept } from "./genome";
-import { fill } from "./i18n";
+import { fill } from "./i18n-core";
 import { dueReviews } from "./retention";
 import {
   buildSnapshot,

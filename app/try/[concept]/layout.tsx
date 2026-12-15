@@ -1,3 +1,4 @@
+import "@/lib/i18n"; // server: register every language dictionary
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { CONCEPTS } from "@/lib/genome";

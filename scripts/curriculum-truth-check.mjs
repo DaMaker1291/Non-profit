@@ -195,7 +195,7 @@ ok(!usInternational.includes("int-american"),
 // national course. It is a dictionary key, so "labelled" means labelled for a
 // learner who does not read English — a test that only checked the English
 // string would pass while fourteen languages said nothing.
-const i18nSource = fs.readFileSync(path.join(process.cwd(), "lib/i18n.ts"), "utf8");
+const i18nSource = fs.readdirSync(path.join(process.cwd(), "lib/i18n-dicts")).filter((f) => f.endsWith(".ts")).map((f) => fs.readFileSync(path.join(process.cwd(), "lib/i18n-dicts", f), "utf8")).join("\n");
 const labelCount = (i18nSource.match(/"curr\.unmapped"\s*:/g) ?? []).length;
 ok(labelCount === 15, `the no-national-mapping label is authored in all 15 dictionaries (${labelCount})`);
 

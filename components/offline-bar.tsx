@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useI18n, useProfile } from "@/lib/client";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { clearRefused, flushQueue, queueSummary, setSyncScope, summaryVisibleTo, type QueueSummary } from "@/lib/sync-queue";
 import { watchPower } from "@/lib/power";
 import { drainIntervalMs, drainsOnArrival, resolveDeployment } from "@/lib/deployment";

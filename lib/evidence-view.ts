@@ -14,7 +14,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { isDeviceReported, type AnswerSubmitted, type EvidenceEvent, type LearnerProjection } from "./evidence";
-import { localeFor } from "./i18n";
+import { localeFor } from "./i18n-core";
 import { retentionState, type RetentionState } from "./proof";
 import { ledger } from "./api/client";
 

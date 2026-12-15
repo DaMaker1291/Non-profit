@@ -5,7 +5,7 @@
 // the clickable route into every lesson.
 import { ctitle } from "@/lib/content-i18n";
 import { useI18n } from "@/lib/client";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { wrapLessonMapLabel } from "@/lib/lesson-map";
 import { theoryMapFor } from "@/lib/theory-map";
 import type { SubjectId } from "@/lib/types";

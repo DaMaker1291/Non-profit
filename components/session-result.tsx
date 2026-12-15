@@ -12,7 +12,7 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/client";
 import { ctitle, mcName } from "@/lib/content-i18n";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { continuesHere, kindTitleKey, reasonKey, type SessionResult, type SessionStepCore } from "@/lib/session";
 // The verdict vocabulary, shared with the sentence under the mark, My Evidence
 // and the teacher's monitor — so "Independent" is one word with one meaning

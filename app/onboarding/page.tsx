@@ -7,7 +7,7 @@ import {
   signIn, signOut, signUp, storeDurability, useAccount, useI18n, useProfile,
 } from "@/lib/client";
 import { courseIsReady, returningLearnerDestination, settlementTarget, type EnrolmentStep } from "@/lib/app-state";
-import { COUNTRIES, LANGS } from "@/lib/i18n";
+import { COUNTRIES, LANGS } from "@/lib/i18n-core";
 // WHERE WITHIN THE COUNTRY, for the countries where the division decides the
 // language. The same module the server validates against, so the picker cannot
 // offer a region the door would refuse.

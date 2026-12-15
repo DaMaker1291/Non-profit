@@ -1,3 +1,4 @@
+import "@/lib/i18n"; // server: register every language dictionary
 import Link from "next/link";
 import LessonView from "@/components/content-platform/lesson-view";
 import { allLessonDocuments } from "@/lib/content-platform/flagships";

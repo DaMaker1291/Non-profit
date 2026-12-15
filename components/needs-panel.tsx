@@ -6,7 +6,7 @@ import { ApiError, needAction, needs, type ClassNeedView, type InterventionView,
 import { getConcept } from "@/lib/genome";
 import { ctitle } from "@/lib/content-i18n";
 import { MISCONCEPTIONS_BY_ID } from "@/lib/misconceptions";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { ErrorState, Loading } from "@/components/states";
 
 // ── LEARNING NEEDS (§8) ─────────────────────────────────────────────────────

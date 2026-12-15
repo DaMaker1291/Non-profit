@@ -419,35 +419,20 @@ function OfflineStudy() {
     );
   }
 
-  // A LESSON THAT WAS NEVER SAVED IS A SENTENCE, NOT A BLANK PAGE. Opened from
-  // a bookmark with no connection, the page says which lesson is missing and
-  // what to do on the next connection.
-  if (!pack && routeConcept && !online) {
-    return (
-      <main className="container narrow page" style={{ paddingTop: 40 }}>
-        <p className="eyebrow">Offline learning</p>
-        <h1>This lesson is not on this phone</h1>
-        <p className="lead">
-          It was not saved before the connection went. Nothing is lost. Connect to the internet,
-          open the lesson and press <b>Save lesson for offline</b>.
-        </p>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <Link href="/" className="btn ghost">← Home</Link>
-          <Link href="/offline/study" className="btn ghost">Lessons on this phone</Link>
-        </div>
-      </main>
-    );
-  }
-
   if (!pack) {
+    // A LESSON THAT WAS NEVER SAVED IS A SENTENCE, NOT A DEAD END. Opened from
+    // a bookmark with no connection — including another learner's link on a
+    // shared phone — the page says this lesson is not on the phone, then falls
+    // through to the normal chooser with this learner's own downloaded lessons.
+    // It never shows the previous learner's pack or answers.
     return (
       <main className="container narrow page" style={{ paddingTop: 40 }}>
         <p className="eyebrow">Offline learning</p>
-        <h1>Download a lesson</h1>
+        <h1>{routeConcept && !online ? "This lesson is not on this phone" : "Download a lesson"}</h1>
         <p className="lead">
-          These are OpenMind-authored lessons. The pack includes the teaching, the lesson's keyed
-          assessment where it can be marked on a device, and three practice questions;
-          this device can mark them without a connection and send the evidence when it reconnects.
+          {routeConcept && !online
+            ? "It was not saved on this phone before the connection went. Nothing is lost. Connect to the internet and save it, or pick a lesson already on this device below."
+            : "These are OpenMind-authored lessons. The pack includes the teaching, the lesson's keyed assessment where it can be marked on a device, and three practice questions; this device can mark them without a connection and send the evidence when it reconnects."}
         </p>
         {!online && <p className="note">You are offline. Lessons already downloaded on this device are listed below.</p>}
         {error && <p className="small" role="alert" style={{ color: "var(--margin-red)" }}>{error}</p>}

@@ -15,7 +15,7 @@ import MathText from "@/components/math-text";
 import CourseFirst from "@/components/course-first";
 import { markDiagnosticFinished, markDiagnosticStarted } from "@/lib/diagnostic-progress";
 import type { CourseField } from "@/lib/specifications";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import type { DiagnosticResult, SubjectId } from "@/lib/types";
 import type { QuestionView } from "@/lib/questions";
 

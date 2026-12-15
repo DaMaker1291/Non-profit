@@ -33,7 +33,7 @@ import { loadLocalProfileId, useI18n, useProfile } from "@/lib/client";
 import * as api from "@/lib/api/client";
 import { ApiError } from "@/lib/api/client";
 import { ctitle } from "@/lib/content-i18n";
-import { LANGS } from "@/lib/i18n";
+import { LANGS } from "@/lib/i18n-core";
 import { bySubject } from "@/lib/genome";
 import { planFor } from "@/lib/lesson-plans";
 import { courseConceptIds, specById } from "@/lib/specifications";

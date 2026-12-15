@@ -5,7 +5,7 @@
 // generators. Language wraps at serve time; grading is unaffected because
 // answers are indices, never text.
 
-import { translator } from "./i18n";
+import { translator } from "./i18n-core";
 
 /** Extract the leading English command stem of a maths prompt, if it is one
  *  the dictionary covers. Returns null for narrative/science prompts. */

@@ -13,6 +13,7 @@
 // The roster's LIVE view resolves every member's record, so it must read the
 // CONFIGURED backend: on a Postgres deployment the file store holds no learners,
 // and a live roster built from it is an empty table for a class that exists.
+import "../i18n"; // server: register every language dictionary
 import { activeStorage } from "./storage-file";
 import { handleOf, isTeacherOf, teacherHandle } from "./class-membership";
 // Relative specifiers: this module is in the compile mirror, which is built

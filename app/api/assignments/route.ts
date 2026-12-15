@@ -1,3 +1,4 @@
+import "@/lib/i18n"; // server: register every language dictionary
 import { NextResponse } from "next/server";
 // The class a piece of work is set on lives on the CONFIGURED backend; only the id
 // mint is a pure helper. On Postgres the file store held no classes at all, so this

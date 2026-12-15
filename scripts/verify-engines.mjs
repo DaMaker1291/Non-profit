@@ -19,6 +19,17 @@ import { contiguousNumbers, allowsTransitionYearGap } from "./year-sequence.mjs"
 
 compileEngines();
 
+// THE DICTIONARIES LIVE ONE FILE PER LANGUAGE (lib/i18n-dicts/<code>.ts) so
+// the browser loads English in the main bundle and fetches another language
+// only when picked. Source assertions below read those files directly.
+const i18nDictFiles = () =>
+  fs.readdirSync("lib/i18n-dicts").filter((f) => f.endsWith(".ts")).map((f) => `lib/i18n-dicts/${f}`);
+const readAllI18nSource = () => i18nDictFiles().map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const readDictFile = (code) => {
+  const file = `lib/i18n-dicts/${code}.ts`;
+  return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+};
+
 const require = createRequire(import.meta.url);
 const genome = require("../.verify/genome.js");
 const misconceptions = require("../.verify/misconceptions.js");
@@ -1579,7 +1590,7 @@ console.log("▸ What an answer proved");
     d.isDirectory() ? walkAll(`${dir}/${d.name}`) : [`${dir}/${d.name}`]);
   const codeFiles = [...walkAll("app"), ...walkAll("components"), ...walkAll("lib")]
     .filter((f) => /\.(ts|tsx)$/.test(f))
-    .filter((f) => f !== "lib/proof.ts" && f !== "lib/i18n.ts");
+    .filter((f) => f !== "lib/proof.ts" && f !== "lib/i18n.ts" && !f.startsWith("lib/i18n-dicts/"));
   const spelling = codeFiles.filter((f) => /"(fb|prf)\.(independent|supported|transfer|retained)"/.test(fs.readFileSync(f, "utf8")));
   ok(spelling.length === 0,
     `no surface spells a verdict key by hand — the vocabulary comes from lib/proof.ts (${spelling.join(", ") || `${codeFiles.length} files clean`})`);
@@ -3664,7 +3675,7 @@ console.log("▸ The paper is sat like an exam");
 
   // Every string on the screen is read by the learner, so all fifteen
   // dictionaries must carry it.
-  const examI18n = fs.readFileSync("lib/i18n.ts", "utf8");
+  const examI18n = readAllI18nSource();
   for (const key of ["pp.questionOf", "pp.flag", "pp.flagged", "pp.prev", "pp.next", "pp.grid", "pp.correct", "pp.incorrect", "pp.blank", "pp.checkIdea"]) {
     const count = (examI18n.match(new RegExp(`"${key}":`, "g")) ?? []).length;
     ok(count === 15, `${key} is authored in all 15 dictionaries (${count})`);
@@ -3718,7 +3729,7 @@ console.log("▸ The shell names the learner's course");
   ok(ctxI18n.COUNTRIES.find((c) => c.code === "GB")?.name === "United Kingdom",
     "and the country comes from the one country list the picker already uses");
 
-  const stripI18n = fs.readFileSync("lib/i18n.ts", "utf8");
+  const stripI18n = readAllI18nSource();
   const stripKeyCount = (stripI18n.match(/"ctx\.aria":/g) ?? []).length;
   ok(stripKeyCount === 15, `the strip's accessible name is authored in all 15 dictionaries (${stripKeyCount})`);
 }
@@ -11194,7 +11205,7 @@ console.log("▸ AI explains, never records");
 
   // Plain language: the struggling-learner toggle is named for what it does,
   // in the learner's own language — not for the state machine behind it.
-  const i18n = fs.readFileSync("lib/i18n.ts", "utf8");
+  const i18n = readAllI18nSource();
   ok(i18n.includes('"dash.contMode": "Keep me going"') && !i18n.includes('"Continuity mode"'),
     "the continuity toggle is labelled in plain language, in English at least");
   ok(!i18n.includes("Continuity mode"),
@@ -11770,13 +11781,11 @@ console.log("▸ Learn shows the learner's own curriculum, with a status per top
   // Chinese dictionary and left Urdu on the English fallback - invisible, and
   // with nothing to catch it.
   {
-    const i18nSrc = fs.readFileSync("lib/i18n.ts", "utf8").split("\n");
     const misplaced = [];
     for (const l of i18n.LANGS) {
-      const start = i18nSrc.findIndex((x) => new RegExp(`^(export )?const ${l.code}: Dict = \\{$`).test(x));
-      if (start < 0) continue;
-      const next = i18nSrc.findIndex((x, i) => i > start && /^(export )?const [a-z]{2}: Dict = \{$/.test(x));
-      const body = i18nSrc.slice(start, next < 0 ? i18nSrc.length : next);
+      const src = readDictFile(l.code);
+      if (src === null) { misplaced.push(`${l.code}:missing-dictionary`); continue; }
+      const body = src.split("\n");
       const tr3 = i18n.translator(l.code);
       for (const k of learnKeys) {
         const want = `"${k}": "${tr3(k).replace(/\\/g, "\\\\").replace(/"/g, '\\"')}",`;
@@ -11986,13 +11995,8 @@ console.log("▸ A missing course is named by field, and can be finished where w
   // `translator()` misses `DICTS[obj]` and silently answers in English, which is
   // how a check can "pass" for fifteen languages while reading one.
   const { LANG_CODES } = require("../.verify/i18n.js");
-  const i18nSrc = fs.readFileSync("lib/i18n.ts", "utf8");
-  const dictBody = (code) => {
-    const head = new RegExp(`^(export )?const ${code}: Dict = \\{`, "m").exec(i18nSrc);
-    if (!head) return null;
-    const end = i18nSrc.indexOf("\n};", head.index);
-    return end < 0 ? null : i18nSrc.slice(head.index, end);
-  };
+  const i18nSrc = readAllI18nSource();
+  const dictBody = (code) => readDictFile(code);
   const missing = LANG_CODES.filter((code) => {
     const body = dictBody(code);
     if (body === null) return true;
@@ -12212,7 +12216,7 @@ console.log("▸ A reload mid-diagnostic resumes the sitting instead of replacin
   // The two phrases are read by the learner, so every dictionary must carry
   // them: a missing entry falls back to English, which is a silent language
   // loss rather than a visible one.
-  const i18nSrc = fs.readFileSync("lib/i18n.ts", "utf8");
+  const i18nSrc = readAllI18nSource();
   for (const key of ["diag.progress", "diag.leave"]) {
     const count = (i18nSrc.match(new RegExp(`"${key}":`, "g")) ?? []).length;
     ok(count === 15, `${key} is authored in all 15 dictionaries (${count})`);
@@ -12622,13 +12626,8 @@ console.log("▸ Enrolment hands over a learner the guard will actually admit");
   // Authored everywhere, like every other string a learner reads — checked at
   // the source, so a missing key cannot pass by falling back to English.
   const { LANG_CODES } = require("../.verify/i18n.js");
-  const i18nSrc = fs.readFileSync("lib/i18n.ts", "utf8");
-  const dictBody = (code) => {
-    const at = i18nSrc.indexOf(`const ${code}: Dict = {`);
-    if (at < 0) return null;
-    const end = i18nSrc.indexOf("\n};", at);
-    return end < 0 ? null : i18nSrc.slice(at, end);
-  };
+  const i18nSrc = readAllI18nSource();
+  const dictBody = (code) => readDictFile(code);
   const unauthored = LANG_CODES.filter((code) => {
     const body = dictBody(code);
     if (body === null) return true;
@@ -14579,7 +14578,7 @@ console.log("▸ A paper says whether its shape is the awarding body's");
   ok(papersPage.includes('t("pp.mirrors")') && papersPage.includes('t("pp.practiceSet")'),
     "and the picker tells the learner which of the two each paper is");
   // The sentence that was wrong for 65 countries, and the three that replaced it.
-  const paperI18n = fs.readFileSync("lib/i18n.ts", "utf8");
+  const paperI18n = readAllI18nSource();
   for (const key of ["pp.mirrors", "pp.practiceSet", "pp.shapeSource"]) {
     const count = (paperI18n.match(new RegExp(`"${key}":`, "g")) ?? []).length;
     ok(count === 15, `${key} is authored in all 15 dictionaries (${count})`);
@@ -20497,7 +20496,7 @@ console.log("▸ The Number checkpoint uses unseen items and never ships their k
     "an untiered course needs no tier and may provision");
 
   // The message itself: authored in every dictionary, and it carries the list.
-  const i18nSrc = fs.readFileSync("lib/i18n.ts", "utf8");
+  const i18nSrc = readAllI18nSource();
   const yearStrings = [...i18nSrc.matchAll(/"teach\.errYear": "((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
   ok(yearStrings.length === 15 && yearStrings.every((s) => s.includes("{years}")),
     `the year message is authored in all 15 dictionaries and carries the accepted years (${yearStrings.length})`);

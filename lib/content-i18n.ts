@@ -17,7 +17,7 @@
 // (`lq.teachNote` / `lq.teachNoteAll`), because a learner who chose Urdu and
 // then meets four paragraphs of English has been told something false by the
 // translated buttons.
-import { DICTS, translator } from "./i18n";
+import { DICTS, translator } from "./i18n-core";
 import { CONCEPTS, getConcept } from "./genome";
 import { MISCONCEPTIONS_BY_ID, beliefName } from "./misconceptions";
 import { figureCaption } from "./figures";

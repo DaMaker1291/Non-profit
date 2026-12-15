@@ -1,3 +1,4 @@
+import "@/lib/i18n"; // server: register every language dictionary
 import { NextResponse } from "next/server";
 import {
   buildPaper, defaultPaperFor, markPaper, needsPaper, needsPaperId, needsReading,

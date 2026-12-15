@@ -16,7 +16,7 @@ import Link from "next/link";
 import { useI18n } from "@/lib/client";
 import { ctitle, mcCoachingNative, mcName } from "@/lib/content-i18n";
 import { getConcept } from "@/lib/genome";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { MISCONCEPTIONS_BY_ID } from "@/lib/misconceptions";
 
 export interface ConceptTallyShape {

@@ -20,7 +20,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import Link from "next/link";
 import { useI18n } from "@/lib/client";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { SUBJECT_LABELS } from "@/lib/subjects";
 import type { CourseField } from "@/lib/specifications";
 import type { SubjectId } from "@/lib/types";

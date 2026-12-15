@@ -28,7 +28,7 @@ import { mappingCitation, mappingForSpec } from "@/lib/curricula/mappings";
 // which field is missing — and a learner who reads "Tier" on one and "Level" on
 // the other is being sent to fix two different things that are the same thing.
 import { FIELD_LABEL } from "@/components/course-first";
-import { COUNTRIES, fill } from "@/lib/i18n";
+import { COUNTRIES, fill } from "@/lib/i18n-core";
 import { SUBJECT_IDS, SUBJECT_LABELS, withMainSubject } from "@/lib/subjects";
 import { ctitle, levelLabel } from "@/lib/content-i18n";
 import type { ProfileState, SubjectId } from "@/lib/types";

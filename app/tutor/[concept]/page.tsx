@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { useI18n, loadLocalProfileId } from "@/lib/client";
 import { tutorTurn } from "@/lib/api/client";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { getConcept } from "@/lib/genome";
 import { disclosureKey } from "@/lib/tutor-context";
 import VoiceInput from "@/components/voice-input";

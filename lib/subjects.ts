@@ -1,5 +1,5 @@
 import type { SubjectId } from "./types";
-import { translator } from "./i18n";
+import { translator } from "./i18n-core";
 
 export const SUBJECT_IDS: SubjectId[] = ["maths", "physics", "chemistry", "biology", "computing"];
 

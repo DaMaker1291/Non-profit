@@ -9,7 +9,7 @@
 // is a navigation aid, not a replacement for the teaching.
 import { ctitle } from "@/lib/content-i18n";
 import { useI18n } from "@/lib/client";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import { listNames } from "@/lib/i18n-lessons";
 import { lessonMapFor, wrapLessonMapLabel } from "@/lib/lesson-map";
 

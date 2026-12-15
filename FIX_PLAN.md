@@ -372,3 +372,7 @@ constraints the evidence describes. The reading level and the language are not.
 13. Pitchford, "Development of early mathematical skills with a tablet intervention: a randomized control trial in Malawi", *Frontiers in Psychology* (2015) — https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2015.00485/full
 14. Masakhane, "Participatory Research for Low-resourced Machine Translation: A Case Study in African Languages", *Findings of EMNLP* (2020) — https://aclanthology.org/2020.findings-emnlp.195.pdf
 15. NLLB Team, "Scaling neural machine translation to 200 languages", *Nature* (2024) — https://www.nature.com/articles/s41586-024-07335-x
+
+---
+
+15 December 2026 — Batch 38: dictionaries split per language (English in the first view, another language loaded on pick and cached on device, English fallback if its chunk fails); offline second learner on a shared phone now gets the chooser with their own saved lessons. Audited 136/136 lesson pages: average first-view weight 1002.9 KB → 462.4 KB, heaviest `ecosystems` 1020.5 KB → 480.0 KB; the 150 KB target is not met on any page (0 of 136).

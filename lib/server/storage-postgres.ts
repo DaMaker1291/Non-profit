@@ -47,6 +47,7 @@
 //   evidence_events.payload     the event VERBATIM; the typed columns beside it
 //                               are the ones queries and indexes read.
 // ─────────────────────────────────────────────────────────────────────────────
+import "../i18n"; // server: register every language dictionary
 import { createHash } from "node:crypto";
 import type { Account, AccountRole, ClassRoster, ProfileState, StudyPack, StudyRoom } from "../types";
 import { orderEvents, PROJECTION_VERSION } from "../evidence";

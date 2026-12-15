@@ -26,6 +26,7 @@
 // the type and a method that answers `undefined` is the failure the port exists to
 // prevent.
 // ─────────────────────────────────────────────────────────────────────────────
+import "../i18n"; // server: register every language dictionary
 import {
   accountOwningProfile,
   createClass,

@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n, loadLocalProfileId, useProfile } from "@/lib/client";
-import { localeFor } from "@/lib/i18n";
+import { localeFor } from "@/lib/i18n-core";
 import DownloadPack from "@/components/download-pack";
 import OfflineStarterPack from "@/components/offline-starter-pack";
 

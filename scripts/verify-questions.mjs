@@ -98,12 +98,13 @@ for (const file of closureOf("questions.ts")) {
 }
 // ── THE REGRESSION TEST FOR THE FAILURE THAT PROMPTED THIS ────────────────
 //
-// The named module, because this is the exact file whose absence killed the
-// harness: `lib/i18n.ts` imports it, so a closure that misses it is a closure
-// that is not being walked. The generic check below does the same for every
-// relative import in the mirror, so the next one cannot repeat it.
-if (!fs.existsSync(path.join(TMP, "i18n-verify.mjs"))) {
-  console.error("✗ the mirror is missing i18n-verify.mjs — lib/i18n.ts imports it, so the closure walker is broken");
+// The named modules, because these are the exact files whose absence killed the
+// harness when the dictionaries moved to one file per language: `lib/i18n.ts`
+// imports `i18n-core` and `i18n-dicts/en`, so a closure that misses them is a
+// closure that is not being walked. The generic check below does the same for
+// every relative import in the mirror, so the next one cannot repeat it.
+if (!fs.existsSync(path.join(TMP, "i18n-core.mjs")) || !fs.existsSync(path.join(TMP, "i18n-dicts", "en.mjs"))) {
+  console.error("✗ the mirror is missing i18n-core.mjs or i18n-dicts/en.mjs — lib/i18n.ts imports them, so the closure walker is broken");
   process.exit(1);
 }
 for (const entry of fs.readdirSync(TMP, { recursive: true })) {

@@ -1,3 +1,4 @@
+import "../i18n"; // server: register every language dictionary
 import { promises as fs } from "fs";
 import path from "path";
 // Ids are RANDOM, not clock-derived — see `newId` for why the shape changed.

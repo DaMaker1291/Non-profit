@@ -1,3 +1,4 @@
+import "@/lib/i18n"; // server: register every language dictionary
 import { NextResponse } from "next/server";
 // A room is a record like a class: through the port, or a Postgres deployment keeps
 // rooms in a JSON file its own classes cannot see.

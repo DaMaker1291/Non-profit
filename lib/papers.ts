@@ -19,7 +19,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { bySubject, getConcept } from "./genome";
-import { fill, translator } from "./i18n";
+import { fill, translator } from "./i18n-core";
 import { subjectLabel } from "./subjects";
 import { coverageOf, specById, type ActiveSpec } from "./specifications";
 import { generateQuestion, generateQuestionNear, hasGenerator, hashSeed, serveView, type QuestionView } from "./questions";

@@ -25,7 +25,7 @@ import { useEffect, useMemo } from "react";
 import { LanguagePicker, useAppState, useI18n, useProfile } from "@/lib/client";
 import DeviceResumeLink from "@/components/device-resume-link";
 import { SUBJECT_LABELS } from "@/lib/subjects";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/i18n-core";
 import type { SubjectId } from "@/lib/types";
 
 /** How deep the practice goes, per subject, as measured by the server. */

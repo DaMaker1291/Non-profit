@@ -35,7 +35,7 @@
 //
 // scripts/verify-engines.mjs holds this to both ends: every dictionary must
 // carry the placeholder, and `claim()` must resolve it in every language.
-import { LANGS, fill, translator } from "./i18n";
+import { LANGS, fill, translator } from "./i18n-core";
 import { CONCEPTS } from "./genome";
 import { MISCONCEPTIONS } from "./misconceptions";
 import { SUBJECT_IDS } from "./subjects";

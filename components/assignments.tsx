@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useI18n, useProfile, loadLocalProfileId } from "@/lib/client";
 import { assignments as fetchAssignments, type AssignedWork } from "@/lib/api/client";
 import { ctitle } from "@/lib/content-i18n";
-import { dueLabel, fill } from "@/lib/i18n";
+import { dueLabel, fill } from "@/lib/i18n-core";
 import { getConcept } from "@/lib/genome";
 import { SUBJECT_LABELS } from "@/lib/subjects";
 import { proofLabelKey } from "@/lib/proof";

@@ -1,3 +1,4 @@
+import "@/lib/i18n"; // server: register every language dictionary
 import { NextResponse } from "next/server";
 // THE CLASS DOOR READS AND WRITES THE CLASS THROUGH THE STORAGE PORT.
 //
