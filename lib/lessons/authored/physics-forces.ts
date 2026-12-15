@@ -325,7 +325,7 @@ export const PHYSICS_FORCES: AuthoredLesson = {
         width: 340,
         height: 240,
         caption:
-          "A box with four force arrows: one upwards, one downwards, one to the right and one to the left. Numbered positions mark the tip of each arrow. Match the four force labels to those positions.",
+          "A box with four force arrows: one upwards, one downwards, one to the right and one to the left. Position 1 marks the tip of the upward arrow. Position 2 marks the tip of the downward arrow. Position 3 marks the tip of the arrow to the right. Position 4 marks the tip of the arrow to the left.",
         shapes: [
           { kind: "rect", x: 130, y: 100, width: 80, height: 50 },
           { kind: "line", x1: 170, y1: 100, x2: 170, y2: 30 },

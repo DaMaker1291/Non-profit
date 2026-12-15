@@ -4818,3 +4818,32 @@ h1 { overflow-wrap: break-word; }
   .lesson-lead { line-height: 1.45; }
   .lesson-text + .lesson-text { margin-top: 10px; }
 }
+
+/* ── 200% ZOOM ON A 320 PX SCREEN ─────────────────────────────────────────
+   At 200% zoom a 320 px viewport is 160 CSS px wide. The ordinary phone
+   layout (page padding, chips and the bottom bar) still needs 175–193 px
+   there, which pushes content out of view. On this narrowest viewport the
+   same components use the tightest steps of the spacing and type scales, so
+   text wraps and the whole lesson stays in one column with nothing cut off. */
+@media (max-width: 200px) {
+  .page-shell { padding-inline: calc(var(--s1) / 2); }
+  .card, .lesson-frame, .lesson-flashcard { padding: var(--s1); }
+  .btn, .btn.small { padding: var(--s1); max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+  .chip { padding: calc(var(--s1) / 2); min-height: 44px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+  .lesson-studio-tabs { gap: calc(var(--s1) / 2); }
+  .lesson-studio-tabs .chip { flex: 1 1 auto; }
+  .actions, .row, .lesson-frame-controls, .lesson-card-controls { gap: calc(var(--s1) / 2); }
+  .speak-btn.with-label { padding: 0 calc(var(--s1) / 2); max-width: 100%; white-space: normal; }
+  .bottomnav { overflow-x: hidden; }
+  .bottomnav a, .bottomnav summary { flex: 1 1 0; min-width: 0; padding: calc(var(--s1) / 2) 0; gap: 0; font-size: var(--t10); line-height: 1.05; overflow-wrap: anywhere; text-align: center; }
+  .bottomnav .glyph { width: 16px; height: 16px; }
+  .bottomnav .glyph svg { width: 16px; height: 16px; }
+  .bottomnav .nav-overflow { flex: 1 1 0; min-width: 0; }
+  .topbar { flex-wrap: wrap; gap: calc(var(--s1) / 2); }
+  main * { min-width: 0; }
+  h1, h2, h3, p, li, label, summary, span, a, button { overflow-wrap: anywhere; }
+  .lesson-frame-title { font-size: var(--t16); }
+  .lesson-frame-body, .reading { font-size: var(--t14); }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  pre { max-width: 100%; overflow-x: auto; }
+}

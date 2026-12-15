@@ -387,7 +387,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
         width: 380,
         height: 190,
         caption:
-          "A rectangular circuit. The battery is on the left wire. The resistor is on the top wire. The ammeter, marked A, is on the right wire. Numbered positions mark these parts and a connecting wire.",
+          "A rectangular circuit. The battery is on the left wire. The resistor is on the top wire. The ammeter, marked A, is on the right wire. Position 1 marks the battery on the left wire. Position 2 marks the resistor on the top wire. Position 3 marks the ammeter, marked A, on the right wire. Position 4 marks a connecting wire on the top wire.",
         shapes: [
           { kind: "line", x1: 40, y1: 40, x2: 340, y2: 40 },
           { kind: "line", x1: 340, y1: 40, x2: 340, y2: 140 },

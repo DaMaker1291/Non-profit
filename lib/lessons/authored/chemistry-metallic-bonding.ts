@@ -372,6 +372,8 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
           "different sized atoms",
           "carbon atoms disrupt the layers",
           "the different sizes disrupt the layers",
+          "Carbon atoms fit into the iron lattice and distort it, making it harder for iron layers to slide.",
+          "The carbon atoms fit into the iron lattice and distort it, making it harder for layers of iron atoms to slide.",
         ],
       },
     },

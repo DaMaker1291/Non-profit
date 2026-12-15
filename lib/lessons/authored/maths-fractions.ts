@@ -377,7 +377,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
         width: 360,
         height: 150,
         caption:
-          "A rectangle divided into four equal vertical sections. The left three sections are shaded and the right section is unshaded. Numbered positions mark one shaded section, the unshaded section, the whole bar and the bar's lower edge.",
+          "A rectangle divided into four equal vertical sections. The left three sections are shaded and the right section is unshaded. Position 1 marks a single shaded part (one quarter of the bar). Position 2 marks the unshaded part (the final quarter). Position 3 marks below the bar (the whole cut into four equal parts, the denominator). Position 4 marks above the bar (the shaded parts counted, three, the numerator).",
         shapes: [
           { kind: "rect", x: 20, y: 30, width: 80, height: 70, filled: true },
           { kind: "rect", x: 100, y: 30, width: 80, height: 70, filled: true },
