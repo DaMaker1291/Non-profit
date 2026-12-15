@@ -408,25 +408,28 @@ export const MATHS_BINOMIAL = defineGapLesson({
     {
       heading: "Each term chooses a power from each bracket",
       paragraphs: [
-        "(a + b)³ means three identical factors. A term comes from picking either a or b from each factor. Pick b from r of the three factors, and the rest bring a. So a carries the power 3 − r and b carries r. The count of ways to choose those r factors is C(3, r), which gives 1, 3, 3, 1. The pattern counts choices, and it is not a magic row.",
-        "The powers in a term add to the original power. In (x + 2)³ the terms run x³, x²·2, x·2² and 2³. The exponents of x fall from 3 to 0. The exponents of 2 rise from 0 to 3. A term whose powers do not sum to three cannot belong here. That sum is a quick test on any term you write.",
+        "(a + b)³ means three identical factors multiplied together. Each term comes from picking a or b from every factor. Suppose b is picked from r of the three factors. The other 3 − r factors each give an a. So a carries the power 3 − r and b carries r. The number of ways to choose those r factors is C(3, r). That gives 1, 3, 3, 1, the coefficients of the expansion. Each coefficient counts choices, and none of them is a magic row.",
+        "The powers in every term add up to the original power. In (x + 2)³ the terms run x³, x²·2, x·2² and 2³. The exponents of x fall from 3 down to 0. The exponents of 2 climb from 0 up to 3. A term whose two powers do not sum to three cannot belong. Use that sum as a quick test on each term you write. Expanding then gives x³ + 6x² + 12x + 8. The method assumes the brackets really are identical factors.",
+        "One formula describes every term for any positive whole power n. That term multiplies C(n, r) by a to the power n − r. It also multiplies by b to the power r. The expansion has n + 1 terms, from r = 0 up to r = n. No negative powers appear, because the expansion is a polynomial. So the first term is always aⁿ and the last is always bⁿ. The formula assumes n is a positive whole number, not a fraction.",
       ],
     },
     {
       heading: "Pascal's triangle is a bookkeeping device",
       paragraphs: [
-        "Row n of Pascal's triangle holds the coefficients for (a + b)ⁿ. The top 1 counts as row 0. Row 3 is 1, 3, 3, 1, and row 4 is 1, 4, 6, 4, 1. Each inside entry is the sum of the two entries above it. The triangle is quick for small powers. It grows clumsy for large ones, and then the combination formula takes over.",
-        "C(n, r) counts the ways to choose r items from n. The order of the choices does not matter. The term holding b to the power r carries C(n, r) as its coefficient. So one coefficient needs one calculation, and no whole row. The triangle and the formula must agree. If they disagree, one of them was misread.",
+        "Row n of Pascal's triangle lists the coefficients of (a + b)ⁿ. The top single 1 counts as row 0. Row 3 reads 1, 3, 3, 1. Row 4 reads 1, 4, 6, 4, 1. Each inside entry is the sum of the two numbers above it. Row 5 therefore starts 1, 5, 10, 10, and ends 5, 1. The triangle suits small powers and fits on rough paper. For a large power it grows wide and clumsy. Then the combination formula becomes the better tool.",
+        "C(n, r) counts ways to choose r items from n, ignoring order. The term holding b to the power r carries C(n, r) as its coefficient. One coefficient then costs one calculation, with no need for a whole row. For example, the x² coefficient in (x + 3)³ is C(3, 1) × 3 = 9. Check it against the full expansion: x³ + 9x² + 27x + 27. The triangle and the formula must agree, because both count the same choices. If they disagree, one of them has been misread.",
       ],
     },
     {
       heading: "Signs and approximations need their own checks",
       paragraphs: [
-        "In (a − b)ⁿ the signs alternate. The second term is negative and the third is positive. The coefficient stays positive, and the minus belongs to the power. So (x − 2)³ expands to x³ − 6x² + 12x − 8. The odd powers of −2 are negative, and that is the whole reason. A dropped sign is a common error in an expansion.",
-        "For (1 + x)ⁿ with a small x, the first two terms give a useful estimate. The later terms hold x² and x³, and they are much smaller. At x = 0.01 and n = 5 the x² term is about 0.001. The estimate is then close, and it is not exact. The real condition is that the omitted terms are negligible for the accuracy you need.",
+        "In (a − b)ⁿ the signs alternate along the expansion. The second term is negative and the third is positive. Each coefficient stays positive, and the minus sign lives in the power of −b. So (x − 2)³ gives x³ − 6x² + 12x − 8. The odd powers of −2 are the negative terms. That fact explains every sign in the row. A dropped minus sign is a common and costly error. The pattern assumes the second term is exactly what is being subtracted.",
+        "For (1 + x)ⁿ with a small x, the first two terms give an estimate. Later terms carry x² and x³, and those are much smaller. At x = 0.01 and n = 5, the x² term is C(5, 2) × 0.0001 = 0.001. So (1.01)⁵ is close to 1 + 5 × 0.01 = 1.05. The estimate is useful and it is not exact. The approximation assumes the omitted terms are negligible for the accuracy you need. It gets weaker as x grows towards 1.",
+        "Check an expansion by substituting a simple value for x. In x³ + 6x² + 12x + 8, put x = 1. The result is 1 + 6 + 12 + 8 = 27, which is also 3³. If the two sides differ, a term or a sign has gone wrong. This check cannot prove an expansion right for every x. It can still catch many slips in seconds.",
       ],
     },
   ],
+
   representations: [
     {
       id: "r1",
@@ -703,26 +706,28 @@ export const MATHS_TRIG_RULE = defineGapLesson({
     {
       heading: "Label sides by the angle they face",
       paragraphs: [
-        "Side a sits opposite angle A, side b opposite B and side c opposite C. The labels move with the triangle, and they hold no fixed place. Write the known and unknown values against the right pairs first. A side and an angle that are not opposite do not make a sine-rule pair. Marking both on the diagram does not change that.",
-        "The longest side faces the largest angle. That ordering is a free check on any answer. The side opposite the largest angle must be the longest. If it comes out shortest, the pairing or the arithmetic is wrong. The ordering also tells you whether a found angle should be acute or obtuse. The largest angle must face the longest side.",
+        "Side a sits opposite angle A, side b faces B and side c faces C. The labels belong to the triangle, not to the page. So a side and an angle form a pair only when they face each other. Write every known value beside its partner before you start. A side next to an angle is not a pair, however tidy the diagram looks. Marking the triangle with matching letters keeps the pairs obvious. A quick sketch with the letters on it costs seconds and saves errors.",
+        "The longest side always faces the largest angle. That ordering hands you a free check on any answer. If the side opposite the largest angle comes out shortest, something is wrong. Look at the arithmetic first, then look at the pairing. The same order tells you whether an angle should be acute or obtuse. An obtuse angle must sit opposite the longest side of the three. This idea assumes the measurements describe a real triangle. Three lengths that break the triangle inequality cannot form one at all.",
+        "Many pupils label the side next to angle A as a, because that looks natural. That naming breaks both rules at once. Rename the sides from the angles they face before choosing a rule. It takes one careful pass over the diagram. After that, every formula reads straight from the picture.",
       ],
     },
     {
       heading: "The sine rule needs a matching pair",
       paragraphs: [
-        "The sine rule reads a / sin A = b / sin B = c / sin C. To use it you need one complete pair and one other side or angle. For a side, rearrange to b = a sin B / sin A. For an angle, rearrange to sin B = b sin A / a. A pair that is not opposite makes the equation false before any number goes in.",
-        "Two sides and a non-included angle bring the ambiguous case. An angle and its supplement share the same sine. So an acute answer may have an obtuse partner. The diagram or the angle sum decides which triangle is meant. Reporting only the acute answer can lose a valid second triangle.",
+        "The sine rule says a ÷ sin A = b ÷ sin B = c ÷ sin C. One complete pair is the price of using it. You also need one further side or angle from the other pair. To find a side, rearrange to b = a sin B ÷ sin A. To find an angle, use sin B = b sin A ÷ a. Take a triangle with a = 5 facing 30°, and let angle B be 90°. Then b = 5 × sin 90° ÷ sin 30° = 10. That answer is the longest side, which fits the largest angle. Every equation holds only if the paired values truly face each other.",
+        "Two sides and an angle that is not between them can cause trouble. An angle and its supplement share the same sine. Both 60° and 120° give sin 60° ≈ 0.866, to three decimal places. So a calculated acute angle may hide an obtuse partner. The angle sum or the diagram usually settles which one is meant. If the largest angle is not yet known, both triangles may be valid. Reporting the acute answer alone can therefore lose a real second triangle. The rule itself assumes a genuine triangle, so check the angle sum too.",
       ],
     },
     {
       heading: "The cosine rule generalises Pythagoras",
       paragraphs: [
-        "The cosine rule reads c² = a² + b² − 2ab cos C. The angle C sits between sides a and b. At C = 90° the cosine is 0, and the rule becomes Pythagoras. For any other angle the cosine term corrects the total. Three sides give an angle when you rearrange the rule. Then cos C is (a² + b² − c²) / (2ab).",
-        "The area formula A = ½ab sin C uses that same included angle. Without the angle the two sides can hinge, and the area changes as they do. That is why the formula names C. C is the angle between the known sides, and not any other angle.",
-        "Check the answer against the picture before you trust it. The longest side must sit opposite the largest angle. A side shorter than one opposite a smaller angle is a slip in the labelling.",
+        "The cosine rule reads c² = a² + b² − 2ab cos C. The angle C is the one between sides a and b. Put C = 90°, and cos 90° = 0, so the rule becomes Pythagoras. At any other angle the last term bends the total up or down. Take sides 7 and 5 with an included angle of 60°. Then c² = 49 + 25 − 2 × 7 × 5 × 0.5 = 39. The third side is √39 ≈ 6.24, which sits between 5 and 7. The rule assumes the angle given is the included one.",
+        "Three sides let you find an angle by rearranging the same rule. Then cos C = (a² + b² − c²) ÷ (2ab). A value outside −1 to 1 cannot be the cosine of a real angle. Then the three lengths do not make a triangle, or a number is wrong. The area formula A = ½ab sin C uses the included angle as well. That assumption matters, because the two sides can hinge. As they swing, the area changes while the sides stay the same length. Sides 6 and 8 around 30° give an area of 12 square units. The same sides around 90° would give 24, so the angle is doing real work.",
+        "Check the picture against the numbers before you trust the result. The longest side must face the largest angle, and the other sides follow in order. An area must be positive, and a triangle's sine values are positive. A side longer than the other two added together is impossible. A cosine too large for the angle it claims also points to a slip. When one of these checks fails, look again at the labels.",
       ],
     },
   ],
+
   representations: [
     {
       id: "r1",

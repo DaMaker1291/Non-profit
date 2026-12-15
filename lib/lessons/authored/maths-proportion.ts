@@ -73,22 +73,22 @@ export const MATHS_PROPORTION: AuthoredLesson = {
     {
       heading: "Direct proportion has a constant quotient",
       paragraphs: [
-        "Two amounts are in direct proportion when one is a constant multiple of the other. If y is proportional to x, then y = kx for some fixed k. Divide both sides by x and you get y/x = k. That quotient is the test and the constant at once. A shop charging £2.50 a kilogram gives y/x = 2.50 for every weight. Double the weight and the cost doubles. The graph is a straight line through zero.",
-        "A straight line is not enough. The delivery shop's cost is 2x + 5. That is straight and not proportional. Five kilograms cost £15 and eight cost £21, so the quotients are 3 and 2.625. The £5 is paid once, so it does not grow with the weight. Direct proportion needs a fixed rate and no starting charge. The line must pass through the origin, and the quotient proves it.",
+        "Two amounts are in direct proportion when each is a fixed multiple of the other. Written as an equation, y = kx, where k is the constant of proportionality. Divide y by x for any matching pair and you get k. This quotient is the test and the answer in one step. A market stall charges £2.50 for each kilogram of apples. Every weight gives the same quotient, 2.50. Multiply the weight by two and the price doubles too. The stronger the rate, the steeper the line becomes. The points lie on a straight line that goes through (0, 0).",
+        "A straight line by itself does not prove direct proportion. A taxi charges £3 to start plus £2 for each kilometre. Its cost is 2d + 3, which is straight but not proportional. For d = 4 the quotient is 2.75. For d = 9 the quotient is 2.33. The starting fee is paid once, so it never grows with the distance. That is why the line must pass through the origin. The quotient check catches a hidden fixed charge at once.",
       ],
     },
     {
       heading: "Find the constant, then use it",
       paragraphs: [
-        "The constant is the amount for one unit. Five kilograms cost £12.50, so divide 12.50 by 5 to get £2.50 a kilogram. Write C = 2.50m, where C is cost and m is mass. The unit rate is k. The equation works for any mass, even one not in the table. A learner who only adds the same amount again is stuck as soon as the new quantity is not a whole multiple.",
-        "A table can show input, output and quotient. A constant quotient means direct proportion, and that value is k. A changing quotient means no direct proportion, even when the output rises. The table shows what stays fixed. The graph shows the shape. Only the quotient proves the proportion.",
+        "The constant is the value for one unit. Suppose 3 pens cost £1.20. Divide 1.20 by 3 to get £0.40 per pen. So k = 0.4 and the cost equation is C = 0.4n. Now any number of pens is quick to price. Seven pens cost 7 × 0.40 = £2.80. Twelve pens cost 12 × 0.40 = £4.80. A recipe works the same way. Four hundred grams of flour serves five people. Eighty grams per person then serves seven people with 560 grams. This method works when the new quantity is not a simple double. Doubling and halving fail on numbers like seven.",
+        "A table of values shows the same idea in columns. Work out the quotient for each row next to the numbers. When every quotient matches, the pairs are in direct proportion. That shared value is k. Keep the unit with the constant so the meaning stays clear. A total that keeps rising does not settle the question. The taxi fare rose, yet its quotients did not match. A rate such as miles per hour is a constant quotient too. It tells you the speed for each hour of a steady journey.",
       ],
     },
     {
       heading: "Inverse proportion has a constant product",
       paragraphs: [
-        "Two amounts are inversely proportional when their product is fixed: xy = k, so y = k/x. Six workers finish a job in eight days, which is 6 × 8 = 48 worker-days. Four workers need 48 ÷ 4 = 12 days if each works at the same rate. Double the workers and the time halves, because the total work is fixed.",
-        "A falling relationship is not automatically inverse. Water left in a tank is y = 100 − 2x. It falls as x rises, but the product changes: 450 at x = 5 and 800 at x = 10. The product test separates a fixed total shared out from an amount that simply drops. It also gives the equation: find k from a full pair, then divide by the new x.",
+        "Two amounts are inversely proportional when their product stays fixed. So xy = k, which rearranges to y = k/x. Four workers take 6 days to finish a job. The total work is 4 × 6 = 24 worker-days. With 3 workers, divide 24 by 3 to get 8 days. Double the workers and the time halves, because the total job is fixed. Here k = 24 and the equation is d = 24/w. A print run is inverse as well. Six machines need 10 minutes, so twelve machines need 5 minutes.",
+        "A graph that slopes down does not prove inverse proportion. A bath holds 100 litres and drains at 2 litres a minute. The water left is 100 − 2t litres. At t = 5 the product is 5 × 90 = 450. At t = 10 the product is 10 × 80 = 800. The products differ, so the pair is not inversely proportional. Draw the axes from zero when you plot the pair. The product test sorts a fixed total shared out from a falling amount. Any rule of this kind assumes the rate stays constant over the whole range. Check that assumption before you trust the formula.",
       ],
     },
   ],

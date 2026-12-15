@@ -367,24 +367,24 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
     {
       heading: "A percentage change is a multiplier",
       paragraphs: [
-        "Increasing by 5% leaves 105% of the old amount, so the multiplier is 1.05. Decreasing by 12% leaves 88%, so the multiplier is 0.88. For several periods, multiply again and again. After n periods the amount is the start times the multiplier to the power n. The power counts how many times the current amount is multiplied. It is not a way to add percentages.",
-        "The multiplier must match the period. A 5% yearly rate is not 5% each month. Either change the rate to the period, or change the time to years. A yearly multiplier with a monthly count is a common error. It appears in finance and in science problems. A quick way to avoid it: write the unit beside the multiplier. Then check that unit against the exponent.",
+        "Every repeated percentage step has a multiplier. An increase of 5% gives 105% of the old amount, so the multiplier is 1.05. A decrease of 12% leaves 88%, so its multiplier is 0.88. To repeat the same step across several periods, multiply by that number each time. A power is the short way to write the repeats. After n periods the amount is the start multiplied by the multiplier raised to n. The power counts how often the whole amount is multiplied. It never means adding percentages together.",
+        "The multiplier must match the length of the period. A rate of 5% each year is not 5% each month. Either change the rate to match the period. Or count the time in years. A common slip pairs a yearly multiplier with a monthly count. It appears in loan problems and in science data. One way to catch it is to write the unit beside the multiplier. Check that the unit agrees with the exponent. The rule assumes the rate stays constant for every period. If the rate changes, multiply by each period's own multiplier in turn. Keep a note of each multiplier, so a later check is quick.",
       ],
     },
     {
       heading: "Compound growth uses the new total each time",
       paragraphs: [
-        "After one year, £500 at 4% becomes £520. The second year's interest is 4% of £520, and not of £500. So 500 × 1.04² gives £540.80. And 500 × 1.04³ gives £562.43. The extra amount is interest earned on earlier interest.",
-        "The same rule describes a population, a spreading infection and a savings account. The model assumes a constant rate and no limit. Real populations meet limits, and real rates change. So the expression is a model with assumptions, and not a law. Name those assumptions, because a curve that fits three years can fail later. A prediction from the model is only as good as the rate it is given.",
+        "Start with £500 at 4% a year. After one year the amount is £520. The next year's interest is 4% of £520, and not 4% of £500. So 500 × 1.04² gives £540.80. A third year gives 500 × 1.04³, which is £562.43. The extra money is interest paid on interest from earlier years. That is what compound interest means. Each year the base is the total at the start of that year. The base grows, so the interest grows too.",
+        "The same rule fits a growing town, a spreading infection and savings. The model assumes the same rate for every period. It also assumes nothing caps the growth. Real populations meet food and space limits. Real rates rise and fall. So the formula is a model with assumptions, not a law of nature. A curve that fits three years can still miss the tenth. State your assumptions, and treat a long prediction with care. A prediction is only as sound as the rate you feed it. A town growing 5% a year for ten years ends about 1.63 times as big. It does not simply grow by 50%.",
       ],
     },
     {
       heading: "Decay is a multiplier below one",
       paragraphs: [
-        "A 12% yearly decrease is ×0.88 each year. After three years the amount is the start × 0.88³. Half-life is the case where the multiplier is 1/2 for each fixed interval. After h years the remaining fraction is (1/2) to the power t/h. After three half-lives, one eighth remains. It is not one half minus three halves.",
-        "Doubling time is the growth partner. If a quantity doubles every d years, the multiplier is 2 to the power t/d. Here t is the time you wait. 'Doubles every 10 years' has the same shape as 'halves every 10 years'. Only the base differs. One formula then covers both. A quick check against simple interest shows that compounding was not forgotten. A check against the graph shows that the period count is right. A learner who reads that structure can answer either case with one line of working.",
+        "A 12% yearly fall has the multiplier 0.88. Three years of it give the start × 0.88³. Half-life is a specific case: the multiplier is 1/2 for one set interval. Let the half-life be h years and the time t years. The fraction left is (1/2) raised to t/h. After three half-lives, one eighth of the start is left. Subtracting three halves is the wrong move. A 20-year half-life removes half the amount in 20 years. The next 20 years remove half of what is left. Each step takes half of the current total, not half of the first total.",
+        "Doubling time is the growth partner of half-life. If a quantity doubles every d years, the multiplier is 2 raised to t/d. Here t is the time you wait. Doubling every 10 years has the same shape as halving every 10 years. Only the base changes. One expression therefore covers both growth and decay. Multiply out a simple case to check that you did not forget to compound. Sketch the curve to check the period count. A learner who sees this structure can answer either kind in one line. The method assumes the same factor in every equal period. It also assumes the quantity never hits a ceiling.",
       ],
-    },
+    }
   ],
   representations: [
     {

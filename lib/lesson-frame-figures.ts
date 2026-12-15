@@ -597,6 +597,51 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "Two examples of one claim: the sum of two consecutive whole numbers is always odd. Four plus five is nine. Seven plus eight is fifteen. The algebra shows it for every case: n + (n + 1) = 2n + 1, which is odd.",
   },
+
+  "growth-decay": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "year 0", value: "2000", weight: 1 },
+        { label: "year 4", value: "1312", weight: 0.656 },
+      ],
+    },
+    description:
+      "A population of two thousand falls by ten per cent each year, drawn to scale. Multiply by 0.9 four times and you get about 1312. The bars show the size at the start and after four years of decay.",
+  },
+  "trig-rule": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "30°", value: "12 cm²", weight: 0.5 },
+        { label: "90°", value: "24 cm²", weight: 1 },
+      ],
+    },
+    description:
+      "The area of a triangle with sides six and eight around the given angle, using one half a b sine C. At thirty degrees the area is twelve square centimetres. At ninety degrees it is twenty-four, twice as much.",
+  },
+  binomial: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x² term", value: "6", weight: 0.5 },
+        { label: "x term", value: "12", weight: 1 },
+      ],
+    },
+    description:
+      "Expanding (x + 2) cubed gives x cubed plus 6 x squared plus 12 x plus 8. The bars compare two coefficients, 6 and 12, drawn to scale. They come from row three of Pascal's triangle, 1 3 3 1, times the powers of 2.",
+  },
+  proportion: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "x = 2", value: "5", weight: 0.5 },
+        { label: "x = 4", value: "10", weight: 1 },
+      ],
+    },
+    description:
+      "Direct proportion with constant of proportionality 2.5. When x is 2, y is 5. When x is 4, y is 10. Doubling x doubles y, so the bars are drawn to scale.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
