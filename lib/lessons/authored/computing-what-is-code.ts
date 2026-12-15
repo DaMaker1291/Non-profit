@@ -69,31 +69,31 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
 
   explanation: [
     {
-      heading: "A program is a sequence of instructions",
+      heading: "A program is a list of instructions",
       paragraphs: [
-        "Code is a list of statements. The computer runs them one after another, from the top. A statement that changes the order is the one exception. Each statement does one small thing. It stores a value, adds two numbers, compares two values, or prints. Nothing happens by implication. If the program does not say it, it does not happen.",
-        "That is why the same instructions in a new order give a new result. It is also why a running program can be wrong. The computer carries out a wrong instruction just as faithfully as a right one. The order is part of the meaning, not a detail around it.",
+        "A program is a list of instructions. A computer follows each instruction in turn, starting at the top. Each line does one small job. It might store a value, add two numbers, compare two values, or print something. Nothing happens unless an instruction asks for it. That is why the order matters. Move one line and the result can change. The computer has no idea what you meant. It carries out what you wrote.",
+        "People write programs in a high-level language such as Python. A high-level language uses words and symbols that people can read. A computer cannot run those words directly. It needs machine code, which is a pattern of binary digits. A compiler translates the whole program before it runs. An interpreter translates and runs it line by line. Both can spot a syntax error, which is a line that breaks the language rules. Neither can spot a logic error. A logic error is a program that runs and gives the wrong answer. A run-time error is different again. The program starts, then stops at a step it cannot do.",
       ],
     },
     {
-      heading: "Variables are named boxes",
+      heading: "Variables hold values",
       paragraphs: [
-        "A variable is a name for a stored value. total = 0 puts zero in a box marked total. Later, total = total + 5 reads the box and adds five. The new value goes back in the same box. The equals sign is not a claim that both sides are equal. It is an instruction to store.",
-        "That difference makes a trace possible. After total = total + 5 you can say what the box holds. That value is the state of the program at that moment. The trace records it.",
+        "A variable is a name for a value kept in memory. The line total = 0 puts zero into a variable called total. On a later line, total = total + 5 means two things. First, work out the old value plus five. Then store the result back under the same name. The single equals sign is an instruction to store. It does not claim that both sides are equal. Read it as becomes.",
+        "This rule lets you follow a program by hand. A trace writes down the value in each variable after every line. That row of values is the state of the program at that moment. When the trace reaches the end, it shows the output. A program can also take input from a user. It sends output to the screen. Read the input, trace the steps, and predict the result. Guessing skips this work and often gets it wrong.",
       ],
     },
     {
       heading: "Selection and iteration change which lines run",
       paragraphs: [
-        "An if statement runs a block only when a condition is true. A for loop runs a block once for each value in a sequence. Together they let a short program do a great deal of work. They are also where most wrong predictions begin.",
-        "A for loop is not vague repetition. It names a variable and gives it each value in turn. The body then runs once per value. Knowing the number of passes is the difference between predicting the output and guessing it.",
+        "An if statement runs a block only when a condition is true. A for loop repeats a block. The loop notes the values it will take, one at a time. The body runs once for each value. How many values there are decides how many passes happen. That count is part of the program, not a guess. A while loop repeats while its condition stays true. A condition that never turns false makes it run forever.",
+        "Together these ideas let a short program do a great deal of work. They are also where most wrong predictions begin. A reader who assumes the loop runs five times may never check the list. Writing the values down takes a few seconds. The list itself settles the question.",
       ],
     },
     {
-      heading: "A trace shows what a program actually did",
+      heading: "A trace turns a wrong answer into a named line",
       paragraphs: [
-        "A trace is a table. It has one row per pass and one column per variable that changes. Fill it in by hand, line by line, as the program runs. The last row holds the values the program finished with, so it gives the output.",
-        "Tracing is also the debugging method. The intended answer is fifteen and the trace ends at ten. The cause is not a mystery. The last pass did not run, or the total started in the wrong place. A trace points at a line, and a guess cannot do that.",
+        "A trace is a table. Give each changing variable a column and each pass a row. Fill in the row by reading the program line by line. Do not skip ahead and do not use the answer you hoped for. The bottom row gives the final values, so it gives the output. If your trace disagrees with the predicted output, one of the rows holds the fault.",
+        "Debugging starts with what the program actually did. Compare that with what it should do. A wrong total can mean the loop stopped early. It can also mean the total started with the wrong value. The trace shows which one it is. That is why a trace beats a guess. A guess points at the whole program. A trace points at a line.",
       ],
     },
   ],

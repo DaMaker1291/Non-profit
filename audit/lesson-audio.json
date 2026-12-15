@@ -5348,8 +5348,8 @@
       "words": 17
     },
     "physics/em-induction/why": {
-      "hash": "3e9bed8d6f995143",
-      "bytes": 24608,
+      "hash": "e6b4e2c089491956",
+      "bytes": 23775,
       "seconds": 5.5,
       "audio": "/audio/physics/em-induction/why.m4a",
       "subject": "physics",
@@ -5357,40 +5357,40 @@
       "words": 15
     },
     "physics/em-induction/start": {
-      "hash": "2e83f6267cc54ef3",
-      "bytes": 41386,
-      "seconds": 10.1,
+      "hash": "4f151908742e0042",
+      "bytes": 27464,
+      "seconds": 6.5,
       "audio": "/audio/physics/em-induction/start.m4a",
       "subject": "physics",
       "conceptId": "em-induction",
-      "words": 29
+      "words": 20
     },
     "physics/em-induction/idea-1": {
-      "hash": "05a8bdb9af4b4ddc",
-      "bytes": 33501,
-      "seconds": 8,
+      "hash": "6d768caf5d9902ef",
+      "bytes": 23200,
+      "seconds": 5.6,
       "audio": "/audio/physics/em-induction/idea-1.m4a",
       "subject": "physics",
       "conceptId": "em-induction",
-      "words": 23
+      "words": 17
     },
     "physics/em-induction/idea-2": {
-      "hash": "53d08602aff9e9f9",
-      "bytes": 29866,
-      "seconds": 7.2,
+      "hash": "008ad780ea2bf153",
+      "bytes": 38851,
+      "seconds": 8.8,
       "audio": "/audio/physics/em-induction/idea-2.m4a",
       "subject": "physics",
       "conceptId": "em-induction",
-      "words": 21
+      "words": 25
     },
     "physics/em-induction/idea-3": {
-      "hash": "b8dd0c9df92f51ed",
-      "bytes": 31815,
-      "seconds": 7.7,
+      "hash": "60ff19c3cbeb9654",
+      "bytes": 28778,
+      "seconds": 7,
       "audio": "/audio/physics/em-induction/idea-3.m4a",
       "subject": "physics",
       "conceptId": "em-induction",
-      "words": 22
+      "words": 17
     },
     "physics/em-induction/see-1": {
       "hash": "ced033f29a97a020",
@@ -6293,49 +6293,49 @@
       "words": 18
     },
     "physics/atoms-nucleus/start": {
-      "hash": "0038bcd8270cf566",
-      "bytes": 36805,
-      "seconds": 8.8,
+      "hash": "739f2b6644f664f2",
+      "bytes": 22591,
+      "seconds": 5.5,
       "audio": "/audio/physics/atoms-nucleus/start.m4a",
       "subject": "physics",
       "conceptId": "atoms-nucleus",
-      "words": 23
+      "words": 15
     },
     "physics/atoms-nucleus/why": {
-      "hash": "949ae5614edd016f",
-      "bytes": 20141,
-      "seconds": 5,
+      "hash": "558fc9faed684cdd",
+      "bytes": 31171,
+      "seconds": 7.3,
       "audio": "/audio/physics/atoms-nucleus/why.m4a",
       "subject": "physics",
       "conceptId": "atoms-nucleus",
-      "words": 13
+      "words": 17
     },
     "physics/atoms-nucleus/idea-1": {
-      "hash": "36a953b8b437fad6",
-      "bytes": 49156,
-      "seconds": 11.6,
+      "hash": "943ea43991db8fe3",
+      "bytes": 26835,
+      "seconds": 6.4,
       "audio": "/audio/physics/atoms-nucleus/idea-1.m4a",
       "subject": "physics",
       "conceptId": "atoms-nucleus",
-      "words": 29
+      "words": 16
     },
     "physics/atoms-nucleus/idea-2": {
-      "hash": "d79618a95713b49c",
-      "bytes": 41385,
-      "seconds": 9.9,
+      "hash": "5a6b2b8c5592c283",
+      "bytes": 29121,
+      "seconds": 6.7,
       "audio": "/audio/physics/atoms-nucleus/idea-2.m4a",
       "subject": "physics",
       "conceptId": "atoms-nucleus",
-      "words": 27
+      "words": 15
     },
     "physics/atoms-nucleus/idea-3": {
-      "hash": "3edaf2d258c4a0d1",
-      "bytes": 55704,
-      "seconds": 12.5,
+      "hash": "7a8a81ebb1db79b8",
+      "bytes": 33480,
+      "seconds": 8.1,
       "audio": "/audio/physics/atoms-nucleus/idea-3.m4a",
       "subject": "physics",
       "conceptId": "atoms-nucleus",
-      "words": 32
+      "words": 19
     },
     "physics/atoms-nucleus/see-1": {
       "hash": "54c2c9f943960d9d",
@@ -9884,40 +9884,40 @@
       "words": 16
     },
     "computing/what-is-code/idea-1": {
-      "hash": "0bfeda338bfccfa2",
-      "bytes": 24060,
-      "seconds": 5.6,
+      "hash": "815360f3bd45e9d8",
+      "bytes": 31156,
+      "seconds": 7.3,
       "audio": "/audio/computing/what-is-code/idea-1.m4a",
       "subject": "computing",
       "conceptId": "what-is-code",
-      "words": 16
+      "words": 18
     },
     "computing/what-is-code/idea-2": {
-      "hash": "d4c71e822f91976b",
-      "bytes": 47671,
-      "seconds": 11.1,
+      "hash": "9d71093a01663f92",
+      "bytes": 31833,
+      "seconds": 7.6,
       "audio": "/audio/computing/what-is-code/idea-2.m4a",
       "subject": "computing",
       "conceptId": "what-is-code",
-      "words": 31
+      "words": 23
     },
     "computing/what-is-code/idea-3": {
-      "hash": "4bb720e6bf9dc798",
-      "bytes": 29210,
-      "seconds": 7,
+      "hash": "b2b7564ab79a22cd",
+      "bytes": 22570,
+      "seconds": 5.4,
       "audio": "/audio/computing/what-is-code/idea-3.m4a",
       "subject": "computing",
       "conceptId": "what-is-code",
-      "words": 25
+      "words": 18
     },
     "computing/what-is-code/idea-4": {
-      "hash": "093d185a78e8c01d",
-      "bytes": 23763,
-      "seconds": 5.4,
+      "hash": "2895f03b02ef3f51",
+      "bytes": 21830,
+      "seconds": 5.1,
       "audio": "/audio/computing/what-is-code/idea-4.m4a",
       "subject": "computing",
       "conceptId": "what-is-code",
-      "words": 18
+      "words": 16
     },
     "computing/what-is-code/see-1": {
       "hash": "0c88c3147cfc978a",
@@ -12404,31 +12404,31 @@
       "words": 20
     },
     "computing/cybersecurity/idea-1": {
-      "hash": "e6080b6415e048dd",
-      "bytes": 24782,
-      "seconds": 5.8,
+      "hash": "3ea2ea5b344e1ad2",
+      "bytes": 21042,
+      "seconds": 4.9,
       "audio": "/audio/computing/cybersecurity/idea-1.m4a",
       "subject": "computing",
       "conceptId": "cybersecurity",
-      "words": 18
+      "words": 14
     },
     "computing/cybersecurity/idea-2": {
-      "hash": "71cb3bb112b90609",
-      "bytes": 29668,
-      "seconds": 7.3,
+      "hash": "fe74ec7bdefa2941",
+      "bytes": 34158,
+      "seconds": 8.1,
       "audio": "/audio/computing/cybersecurity/idea-2.m4a",
       "subject": "computing",
       "conceptId": "cybersecurity",
       "words": 22
     },
     "computing/cybersecurity/idea-3": {
-      "hash": "921d1ffffaf06c8f",
-      "bytes": 31190,
-      "seconds": 7.5,
+      "hash": "65fae3d2b540a376",
+      "bytes": 33995,
+      "seconds": 8,
       "audio": "/audio/computing/cybersecurity/idea-3.m4a",
       "subject": "computing",
       "conceptId": "cybersecurity",
-      "words": 23
+      "words": 22
     },
     "computing/cybersecurity/see-1": {
       "hash": "b2a37f3f60dfb1ac",
@@ -26800,12 +26800,12 @@
     }
   },
   "lessons": {
-    "physics/momentum": {
-      "subject": "physics",
-      "conceptId": "momentum",
-      "frames": 21,
-      "bytes": 744311,
-      "seconds": 178.8
+    "computing/what-is-code": {
+      "subject": "computing",
+      "conceptId": "what-is-code",
+      "frames": 22,
+      "bytes": 624837,
+      "seconds": 147.79
     },
     "chemistry/placement": {
       "subject": "chemistry",
@@ -26850,6 +26850,6 @@
       "seconds": 14.7
     }
   },
-  "renderedAt": "2026-12-15T01:47:20.426Z",
+  "renderedAt": "2026-12-15T02:23:29.230Z",
   "engine": "piper"
 }

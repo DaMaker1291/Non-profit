@@ -346,6 +346,50 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "Waves in the same medium keep the same speed. At six metres per second, a one hertz wave has a wavelength of six metres. A two hertz wave has a wavelength of three metres.",
   },
+
+  "atoms-nucleus": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "protons", value: "6", weight: 0.75 },
+        { label: "neutrons", value: "8", weight: 1 },
+      ],
+    },
+    description:
+      "A carbon-14 nucleus. Six protons give the element, carbon. Eight neutrons add mass, so the mass number is fourteen. The bar lengths show the proton and neutron counts in the same nucleus.",
+  },
+  "em-induction": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "primary", value: "12 V", weight: 0.5 },
+        { label: "secondary", value: "24 V", weight: 1 },
+      ],
+    },
+    description:
+      "An ideal transformer with twice as many turns on the secondary coil. Twelve volts across the primary gives twenty-four volts across the secondary. In an ideal transformer the voltage follows the turns ratio.",
+  },
+  cybersecurity: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "4 digits", value: "10 000", weight: 0.01 },
+        { label: "6 digits", value: "1 000 000", weight: 1 },
+      ],
+    },
+    description:
+      "The number of four digit and six digit PINs a brute force attack could try. Four digits give ten thousand combinations. Six digits give a million, a hundred times as many, so the bars differ hugely in length.",
+  },
+  "what-is-code": {
+    spec: {
+      kind: "bar-parts",
+      parts: ["2", "3"],
+      weights: [0.4, 0.6],
+      total: "5",
+    },
+    description:
+      "A program takes two inputs, two and three, adds them, and returns five. The bar shows the two inputs joined, and the number above it is the output.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
