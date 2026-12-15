@@ -358,3 +358,13 @@ Checked 136 pages at 320 px: 136 passed, 0 failed. Each passing page has every s
 - `audit/lesson-audio-files.json` and `audit/lesson-audio-files.csv` — every one of the 2,977 individual clips' numbers and rule flags.
 - `audit/lesson-audio-before.json` — the pre-fix baseline numbers.
 
+## Live cold re-run
+
+Measured against `https://non-profit-bay.vercel.app` at commit `20bca49ae5a0ec82569888cbdedaf4b7dae2374f` (deployment `https://non-profit-57e0epl8j-dat-guy.vercel.app`), with a unique `?cold=...` query and `cache: no-store` on every downloaded audio file and page. No sound was played out loud.
+
+- **136 / 136 lesson audio units pass every rule live.**
+- **2,966 / 2,966 lesson frame clips** and **11 / 11 supporting clips** pass per-clip loudness, true peak, clipping, gap and padding.
+- Drift: **2,966 / 2,966** frames match; 0 number mismatches; 0 missing words; 0 raw HTML in speech.
+- Live worst lesson by each number is the same as local: lowest WPM `physics/astrophysics` 133.85; highest WPM `maths/order-ops` 134.26; lowest LUFS `maths/decimals` -16.50; highest LUFS `maths/fractions` -16.00; highest true peak `chemistry/equations-stoich` -1.70 dBFS; longest internal gap `maths/fractions` 0.425 s; longest start pad `maths/loci-constructions` 0.101 s; longest end pad `computing/recursion` 0.15 s; 0 clipped samples.
+- Live reading check at 320 px with audio requests blocked: **136 / 136 pages passed**, 0 failed.
+- Live raw results: `audit/lesson-audio-audit-live.json`. **No human has heard this audio yet.**
