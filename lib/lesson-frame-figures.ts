@@ -981,6 +981,253 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
     description:
       "Two powers of two. Two to the ninth is 512. Two to the tenth is 1024. Each step up in the index doubles the value, because 2 times 512 is 1024. The index counts copies of the base, so 2 to the tenth means ten twos multiplied.",
   },
+
+  biodiversity: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "quadrat 1", value: "14", weight: 14 / 18 },
+        { label: "quadrat 2", value: "16", weight: 16 / 18 },
+        { label: "quadrat 3", value: "12", weight: 12 / 18 },
+        { label: "quadrat 4", value: "18", weight: 18 / 18 },
+      ],
+    },
+    description:
+      "A student counts daisies in four quadrats, each half a square metre. The four counts are 14, 16, 12 and 18. Their mean is 15 per quadrat. Fifteen divided by 0.5 is 30, so the estimate is 30 daisies per square metre.",
+  },
+  "breathing-gas": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "inhale", value: "21% O₂", weight: 21 / 21 },
+        { label: "exhale", value: "16% O₂", weight: 16 / 21 },
+      ],
+    },
+    description:
+      "Air breathed in is about 21 per cent oxygen. Air breathed out is about 16 per cent oxygen. The lungs take oxygen into the blood, so the share in the exhaled air falls.",
+  },
+  circulation: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "70 bpm", value: "4.9 L", weight: (70 * 70) / (70 * 140) },
+        { label: "140 bpm", value: "9.8 L", weight: (70 * 140) / (70 * 140) },
+      ],
+    },
+    description:
+      "Cardiac output is stroke volume times heart rate. With a 70 millilitre stroke volume and a heart rate of 70 beats per minute, the output is 4,900 millilitres a minute, which is 4.9 litres. If the stroke volume stays at 70 millilitres and the heart rate doubles to 140, the output doubles to 9.8 litres a minute.",
+  },
+  digestion: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "stomach", value: "pH 3.5", weight: 3.5 / 6.8 },
+        { label: "saliva", value: "pH 6.8", weight: 6.8 / 6.8 },
+      ],
+    },
+    description:
+      "The stomach is acidic, with a pH of about 1.5 to 3.5. The bar shows the top of that range, pH 3.5. Saliva is near neutral, with a pH of about 6.8. pH is a logarithmic scale, so each unit is a tenfold change in hydrogen ion concentration.",
+  },
+  ecosystems: {
+    spec: { kind: "frame-circle", sectorDegrees: 36, angleLabel: "10%", noteLabel: "energy to next level" },
+    description:
+      "Only about 10 per cent of the energy available at one trophic level is passed to the next. The marked sector is 10 per cent of the circle. For producers holding 25,000 kilojoules, primary consumers receive 2,500 kilojoules and secondary consumers receive 250 kilojoules.",
+  },
+  evolution: {
+    spec: { kind: "frame-circle", sectorDegrees: 144, angleLabel: "40%", noteLabel: "R allele frequency" },
+    description:
+      "In an insect population, 400 of 4,000 alleles are the resistance allele R before a disease. That is 0.10, or 10 per cent. Among the survivors, 1,200 of 3,000 alleles are R, which is 0.40. The marked sector is 40 per cent of the circle, the frequency of R after selection.",
+  },
+  genetics: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "body cell", value: "46", weight: 46 / 46 },
+        { label: "gamete", value: "23", weight: 23 / 46 },
+      ],
+    },
+    description:
+      "A human body cell has 46 chromosomes, arranged as 23 pairs. A gamete has 23 chromosomes, one from each pair. When two gametes join at fertilisation, the new cell has 46 chromosomes again.",
+  },
+  hormones: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "before", value: "5.0", weight: 5 / 7.8 },
+        { label: "after meal", value: "7.8", weight: 7.8 / 7.8 },
+      ],
+    },
+    description:
+      "Blood glucose is 5.0 millimoles per litre before a meal. After the meal it rises to 7.8 millimoles per litre. Insulin is released to bring it back down towards the set point.",
+  },
+  "immune-health": {
+    spec: { kind: "frame-circle", sectorDegrees: 270, angleLabel: "75%", noteLabel: "cases prevented" },
+    description:
+      "In a vaccine trial, 20 of every 1,000 unvaccinated people caught the disease. Among the 1,000 vaccinated people, 5 caught it. That is 15 cases prevented out of 20, which is 75 per cent. The marked sector is 75 per cent of the circle.",
+  },
+  microscopy: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "×1000", value: "20 mm", weight: 20 / 40 },
+        { label: "×2000", value: "40 mm", weight: 40 / 40 },
+      ],
+    },
+    description:
+      "A cell is 20 micrometres across. At a magnification of 1,000, the image is 20 micrometres times 1,000, which is 20,000 micrometres, or 20 millimetres. At a magnification of 2,000, the image is 40,000 micrometres, or 40 millimetres. Image size is magnification times actual size.",
+  },
+  "nervous-system": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "20 cm", value: "0.20 s", weight: 0.2 / 0.4 },
+        { label: "80 cm", value: "0.40 s", weight: 0.4 / 0.4 },
+      ],
+    },
+    description:
+      "In a ruler drop test, a falling ruler moves a distance d given by d = ½ g t², with g about 9.8 metres per second squared. A fall of 20 cm takes about 0.20 seconds. A fall of 80 cm takes about 0.40 seconds. Four times the distance takes twice the time.",
+  },
+  "binary-data": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1 bit", value: "2", weight: 2 / 4 },
+        { label: "2 bits", value: "4", weight: 4 / 4 },
+      ],
+    },
+    description:
+      "One bit holds two patterns, 0 and 1. Two bits hold four patterns: 00, 01, 10 and 11. Each extra bit doubles the number of patterns, so eight bits hold 256, because 2 to the power 8 is 256.",
+  },
+  conditionals: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "test 1", value: "20", weight: 20 / 35 },
+        { label: "test 2", value: "30", weight: 30 / 35 },
+        { label: "temp", value: "35", weight: 35 / 35 },
+      ],
+    },
+    description:
+      "A conditional chain checks temperature against 20 first and 30 second. The temperature is 35. It matches the first test, so it prints the warm label and never reaches hot. Put the most extreme test first to fix the chain. The bars show the two thresholds and the temperature to scale.",
+  },
+  dictionaries: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "Ada", value: "8", weight: 8 / 10 },
+        { label: "Lin", value: "10", weight: 10 / 10 },
+        { label: "Sam", value: "7", weight: 7 / 10 },
+      ],
+    },
+    description:
+      "A dictionary maps keys to values. In scores = {\"Ada\": 8, \"Lin\": 10, \"Sam\": 7}, the key Ada holds 8, Lin holds 10 and Sam holds 7. scores[\"Lin\"] returns 10. The statement scores[\"Ada\"] = 9 changes Ada's value to 9.",
+  },
+  complexity: {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "binary", value: "2", weight: 2 / 4 },
+        { label: "linear", value: "4", weight: 4 / 4 },
+      ],
+    },
+    description:
+      "With 4 items, a binary search needs at most 2 comparisons and a linear search needs up to 4. With 8 items the counts are 3 and 8. Doubling the list doubles the linear work, which is O(n), but adds only one comparison to the binary search, which is O(log n).",
+  },
+  "lists-arrays": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "scores[0]", value: "72", weight: 72 / 90 },
+        { label: "scores[1]", value: "85", weight: 85 / 90 },
+        { label: "scores[2]", value: "64", weight: 64 / 90 },
+        { label: "scores[3]", value: "90", weight: 90 / 90 },
+      ],
+    },
+    description:
+      "A Python list called scores starts with four values: 72, 85, 64 and 90. Counting from zero, 72 sits at position 0, 85 at 1, 64 at 2 and 90 at 3. So scores[1] reads the second value, 85. A list of four items ends at position 3.",
+  },
+  "algorithms-search": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "1024 items", value: "10", weight: 10 / 20 },
+        { label: "1 million", value: "20", weight: 20 / 20 },
+      ],
+    },
+    description:
+      "A binary search halves the part of the list still worth checking on each comparison. For 1,024 items it needs at most 10 comparisons, because 2 to the 10th is 1,024. For 1,000,000 items it needs at most 20, because 2 to the 20th is 1,048,576. The bars show the two worst-case counts.",
+  },
+  "electron-shells": {
+    spec: { kind: "bar-parts", parts: ["2", "8", "1"], weights: [2, 8, 1], total: "11 electrons" },
+    description:
+      "A sodium atom has 11 electrons arranged in three shells. The bar splits them as 2, 8 and 1. The first shell holds 2 electrons, the second holds 8 and the third holds 1 outer electron. Sodium is in group 1 because of that single outer electron.",
+  },
+  "moles-calcs": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "8.0 g", value: "0.20 mol", weight: 8 / 10 },
+        { label: "10.0 g", value: "0.25 mol", weight: 10 / 10 },
+      ],
+    },
+    description:
+      "The relative formula mass of sodium hydroxide, NaOH, is 40. One mole of NaOH has a mass of 40 g. So 8.0 g is 8.0 divided by 40, which is 0.20 moles. 10.0 g is 10.0 divided by 40, which is 0.25 moles. The bars show the two masses to scale.",
+  },
+  "rates-reaction": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "72 cm³", value: "0.40 cm³/s", weight: 72 / 180 / (72 / 180) },
+        { label: "48 cm³", value: "0.40 cm³/s", weight: 48 / 120 / (72 / 180) },
+      ],
+    },
+    description:
+      "Two experiments produce gas at the same mean rate. 72 cubic centimetres collected in 3.0 minutes is 72 divided by 180, which is 0.40 cubic centimetres per second. 48 cubic centimetres collected in 2.0 minutes is 48 divided by 120, which is also 0.40 cubic centimetres per second. The bars are equal because the rates are equal, even though the volumes differ.",
+  },
+  "acids-bases": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "before", value: "pH 3", weight: 3 / 4 },
+        { label: "after", value: "pH 4", weight: 4 / 4 },
+      ],
+    },
+    description:
+      "Diluting a strong acid tenfold raises its pH by one unit, from pH 3 to pH 4. The hydrogen ion concentration falls from 10 to the minus 3 to 10 to the minus 4 moles per cubic decimetre, a factor of ten. pH is a logarithmic scale, so one unit is a tenfold change.",
+  },
+  "organic-intro": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "methane", value: "4 H", weight: 4 / 8 },
+        { label: "ethane", value: "6 H", weight: 6 / 8 },
+        { label: "propane", value: "8 H", weight: 8 / 8 },
+      ],
+    },
+    description:
+      "Three alkanes in order. Methane is CH₄, with four hydrogen atoms. Ethane is C₂H₆, with six. Propane is C₃H₈, with eight. Each alkane adds one carbon and two hydrogens, so the bars grow by the same step.",
+  },
+  "atoms-elements": {
+    spec: {
+      kind: "bars",
+      bars: [
+        { label: "carbon", value: "6", weight: 6 / 7 },
+        { label: "nitrogen", value: "7", weight: 7 / 7 },
+      ],
+    },
+    description:
+      "The proton count defines the element. An atom with 6 protons is carbon. An atom with 7 protons is nitrogen. A neutral atom has the same number of electrons as protons, so carbon has 6 electrons and nitrogen has 7. The bars show the proton counts to scale.",
+  },
+  "covalent-bonding": {
+    spec: { kind: "bar-parts", parts: ["2", "6"], weights: [2, 6], total: "8 electrons" },
+    description:
+      "An oxygen atom has 8 electrons. The bar splits them as 2 and 6: two in the first shell and six in the second shell. Two more electrons complete the second shell, so one oxygen atom forms two covalent bonds.",
+  },
+  "periodic-table": {
+    spec: { kind: "bar-parts", parts: ["2", "8", "7"], weights: [2, 8, 7], total: "17 electrons" },
+    description:
+      "A chlorine atom has 17 electrons. Its shells hold 2, 8 and 7. Three occupied shells put chlorine in period 3. Seven outer electrons put it in group 7. The bar splits the 17 electrons by shell.",
+  },
 };
 
 export function frameFigureFor(conceptId: string): FrameFigure | undefined {
