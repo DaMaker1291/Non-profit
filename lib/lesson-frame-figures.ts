@@ -112,7 +112,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The weight of one kilogram at two distances from the Earth's centre. At one radius it is 9.8 newtons. At twice the distance it is about 2.5 newtons, a quarter as much.",
+      "The weight of one kilogram at two distances from the Earth's centre. At 1 radius it is 9.8 newtons. At 2 radii it is about 2.5 newtons, a quarter as much. The bars show the two weights to scale.",
   },
   astrophysics: {
     spec: {
@@ -123,7 +123,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A star seen from ten times as far away looks one hundred times fainter, because brightness falls with the square of the distance.",
+      "A star at 1 pc is 100 times brighter than the same star at 10 pc. The nearer distance gives 100× the brightness; at 10 pc the brightness is 1×, because brightness falls with the square of the distance.",
   },
   momentum: {
     spec: {
@@ -134,7 +134,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Momentum before a collision and after it. Both bars are the same length: in a closed system the total momentum does not change.",
+      "Momentum before a collision and after it. Both bars show 6 kg m/s, so they are the same length: in a closed system the total momentum does not change.",
   },
   photosynthesis: {
     spec: {
@@ -158,7 +158,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The rate of an enzyme reaction at three temperatures. It is slow when cold, fastest near body temperature, and stops when the active site is denatured by heat.",
+      "The rate of an enzyme reaction at 10 °C, 37 °C and 80 °C. It is slow when cold, fastest at 37 °C near body temperature, and none at 80 °C because the active site is denatured by heat.",
   },
   diffusion: {
     spec: {
@@ -180,7 +180,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Energy captured from one glucose molecule. Aerobic respiration yields about thirty ATP. With no oxygen it yields two, because the breakdown stops early.",
+      "Energy captured from one glucose molecule. Aerobic respiration yields about 30 ATP. With no oxygen it yields 2 ATP, because the breakdown stops early. The bars show both amounts to scale.",
   },
 
   "circle-geometry-adv": {
@@ -203,7 +203,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Twice as many pens cost twice as much. Four pens cost six pounds, and eight cost twelve. The rate stays the same, which is what direct proportion means.",
+      "Twice as many pens cost twice as much. 4 pens cost £6, and 8 pens cost £12. The rate stays the same, which is what direct proportion means.",
   },
   "mixture-problems": {
     spec: {
@@ -214,7 +214,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A mixture in two parts acid and three parts water. The whole is five parts, so acid is two fifths and water is three fifths.",
+      "A mixture of 2 parts acid and 3 parts water. The whole is 5 parts, so acid is two fifths and water is three fifths. The bars show the 2 parts and the 3 parts to scale.",
   },
   "circle-area-arc": {
     spec: { kind: "frame-circle", sectorDegrees: 90, angleLabel: "90°", noteLabel: "quarter of the circle" },
@@ -232,7 +232,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The ratio in 2H₂ + O₂ gives 2H₂O. Two moles of hydrogen need one mole of oxygen, and they make two moles of water. The coefficients are the ratio of amounts.",
+      "The ratio in 2H₂ + O₂ gives 2H₂O. 2 mol of hydrogen need 1 mol of oxygen, and they make 2 mol of water. The coefficients are the ratio of amounts.",
   },
   "algorithms-sort": {
     spec: {
@@ -243,7 +243,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Comparisons a bubble sort makes as the list grows. Eight items take 28 comparisons. Sixteen items take 120. Doubling the list roughly quadruples the work.",
+      "Comparisons a bubble sort makes as the list grows. 8 items take 28 comparisons. 16 items take 120. Doubling the list roughly quadruples the work.",
   },
   "statistics-data": {
     spec: {
@@ -265,7 +265,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The force on a wire in a magnetic field doubles when the current doubles. Twice the current gives twice the force, because the force is proportional to the current.",
+      "The force on a wire in a magnetic field doubles when the current doubles. 2 A gives force F, and 4 A gives 2F, because the force is proportional to the current.",
   },
 
   "thermal-physics": {
@@ -299,7 +299,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The same push over three metres. A force of 20 newtons does 60 joules of work. Twice the force over the same distance does twice the work, 120 joules.",
+      "The same push over 3 metres. A force of 20 N does 60 J of work. 40 N over the same distance does twice the work, 120 J. The bars show the two work values to scale.",
   },
   "light-optics": {
     spec: {
@@ -322,7 +322,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The same acceleration, two metres per second squared, for two masses. Two kilograms need four newtons. Four kilograms need eight newtons, because force is proportional to mass.",
+      "The same acceleration, 2 m/s², for two masses. 2 kg needs 4 N. 4 kg needs 8 N, because force is proportional to mass. The bars show the 2 kg and 4 kg forces to scale.",
   },
   "energy-conservation": {
     spec: {
@@ -344,7 +344,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Waves in the same medium keep the same speed. At six metres per second, a one hertz wave has a wavelength of six metres. A two hertz wave has a wavelength of three metres.",
+      "Waves in the same medium keep the same speed. At 6 m/s, a 1 Hz wave has a wavelength of 6 m. A 2 Hz wave has a wavelength of 3 m. Each frequency is shown against its wavelength.",
   },
 
   "atoms-nucleus": {
@@ -356,7 +356,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A carbon-14 nucleus. Six protons give the element, carbon. Eight neutrons add mass, so the mass number is fourteen. The bar lengths show the proton and neutron counts in the same nucleus.",
+      "A carbon-14 nucleus. 6 protons give the element, carbon. 8 neutrons add mass, so the mass number is 14. The bar lengths show the 6 protons and 8 neutrons in the same nucleus.",
   },
   "em-induction": {
     spec: {
@@ -367,7 +367,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "An ideal transformer with twice as many turns on the secondary coil. Twelve volts across the primary gives twenty-four volts across the secondary. In an ideal transformer the voltage follows the turns ratio.",
+      "An ideal transformer with twice as many turns on the secondary coil. 12 V across the primary gives 24 V across the secondary. In an ideal transformer the voltage follows the turns ratio. The bars show the two voltages to scale.",
   },
   cybersecurity: {
     spec: {
@@ -378,7 +378,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The number of four digit and six digit PINs a brute force attack could try. Four digits give ten thousand combinations. Six digits give a million, a hundred times as many, so the bars differ hugely in length.",
+      "The number of 4-digit and 6-digit PINs a brute force attack could try. 4 digits give 10,000 combinations. 6 digits give 1,000,000, which is a hundred times as many, so the bars differ hugely in length.",
   },
   "what-is-code": {
     spec: {
@@ -388,7 +388,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       total: "5",
     },
     description:
-      "A program takes two inputs, two and three, adds them, and returns five. The bar shows the two inputs joined, and the number above it is the output.",
+      "A program takes two inputs, 2 and 3, adds them, and returns 5. The bar shows the 2 and 3 joined, and the 5 above it is the output.",
   },
 
   recursion: {
@@ -411,7 +411,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A SELECT query over a table of one hundred records. The WHERE clause keeps only the twelve rows that match its test. The query returns those twelve rows, not the whole table.",
+      "A SELECT query over a table of 100 records. The WHERE clause keeps only the 12 rows that match its test. The query returns those 12 rows, not the whole table. The bars show 100 rows and 12 matched.",
   },
   "ai-basics": {
     spec: {
@@ -422,7 +422,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A common split of one hundred labelled examples. Eighty go to training the model. Twenty are held back to test it on examples it has never seen.",
+      "A common split of 100 labelled examples. 80 go to training the model. 20 are held back to test it on examples it has never seen. The bars show the 80 and the 20 to scale.",
   },
   networks: {
     spec: {
@@ -444,7 +444,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A for loop running from one to four makes four iterations. Running from one to eight makes eight. Each turn is one pass through the body of the loop.",
+      "A for loop running from 1 to 4 makes 4 iterations. Running from 1 to 8 makes 8 turns. Each turn is one pass through the body of the loop. The bars show the 4 and the 8 turns to scale.",
   },
   "web-stack": {
     spec: {
@@ -499,7 +499,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Two arrays that both use rows of four. Three rows of four make twelve. Five rows of four make twenty. Each extra row adds four to the product.",
+      "Two arrays that both use rows of 4. 3 rows of 4 make 12. 5 rows of 4 make 20. Each extra row adds 4 to the product.",
   },
   rounding: {
     spec: {
@@ -533,7 +533,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The same twelve shared two ways. Sharing twelve into four equal groups gives three in each. Sharing twelve into three equal groups gives four in each. A larger divisor makes a smaller share.",
+      "The same 12 shared two ways. Sharing 12 into 4 equal groups gives 3 in each. Sharing 12 into 3 equal groups gives 4 in each. A larger divisor makes a smaller share.",
   },
   addition: {
     spec: {
@@ -544,7 +544,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Holding one addend fixed while the other grows. Twenty plus thirty is fifty. Twenty plus forty is sixty. Adding ten more to one addend adds ten to the sum.",
+      "Holding one addend fixed while the other grows. 20 + 30 is 50. 20 + 40 is 60. Adding 10 more to one addend adds 10 to the sum.",
   },
   "quadratic-graphs": {
     spec: {
@@ -572,7 +572,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A point on the perpendicular bisector of two points A and B. It is the same distance from each, five centimetres here. Every point on the bisector is equidistant from A and B.",
+      "A point on the perpendicular bisector of two points A and B. It is the same distance from each, 5 cm here. Every point on the bisector is equidistant from A and B. The bars show the 5 cm to each point.",
   },
   iteration: {
     spec: {
@@ -595,7 +595,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Two examples of one claim: the sum of two consecutive whole numbers is always odd. Four plus five is nine. Seven plus eight is fifteen. The algebra shows it for every case: n + (n + 1) = 2n + 1, which is odd.",
+      "Two examples of one claim: the sum of two consecutive whole numbers is always odd. 4 + 5 is 9. 7 + 8 is 15. The algebra shows it for every case: n + (n + 1) = 2n + 1, which is odd.",
   },
 
   "growth-decay": {
@@ -607,7 +607,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A population of two thousand falls by ten per cent each year, drawn to scale. Multiply by 0.9 four times and you get about 1312. The bars show the size at the start and after four years of decay.",
+      "A population of 2000 falls by ten per cent each year, drawn to scale. Multiply by 0.9 four times and you get about 1312. The bars show year 0 at 2000 and year 4 at 1312.",
   },
   "trig-rule": {
     spec: {
@@ -618,7 +618,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "The area of a triangle with sides six and eight around the given angle, using one half a b sine C. At thirty degrees the area is twelve square centimetres. At ninety degrees it is twenty-four, twice as much.",
+      "The area of a triangle with sides 6 and 8 around the given angle, using one half a b sine C. At 30° the area is 12 cm². At 90° it is 24 cm², twice as much.",
   },
   binomial: {
     spec: {
@@ -674,7 +674,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Eighty pounds shared in the ratio three to five. There are eight parts in total, so each part is ten pounds. Three parts make thirty pounds and five parts make fifty pounds.",
+      "Eighty pounds shared in the ratio 3 to 5. There are 8 parts in total, so each part is £10. 3 parts make £30 and 5 parts make £50. The bars show the two shares to scale.",
   },
   "matrices-intro": {
     spec: {
@@ -742,7 +742,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A truth table for two inputs has four rows. P OR Q is true in three of them, every row where at least one input is true. NOT P is true in two of them, the rows where P is false. The bars show the two counts out of four to scale.",
+      "A truth table for two inputs has 4 rows. P OR Q is true in 3 of them, every row where at least one input is true. NOT P is true in 2 of them, the rows where P is false. The bars show 3 and 2 out of 4 to scale.",
   },
   fractions: {
     spec: {
@@ -753,7 +753,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Comparing three quarters with two thirds in twelfths. Three quarters is nine twelfths. Two thirds is eight twelfths. Nine twelfths is larger than eight twelfths, so three quarters is the bigger fraction.",
+      "Comparing 3/4 with 2/3 in twelfths. 3/4 is 9/12. 2/3 is 8/12. 9/12 is larger than 8/12, so 3/4 is the bigger fraction.",
   },
   kinematics: {
     spec: {
@@ -1096,7 +1096,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "One bit holds two patterns, 0 and 1. Two bits hold four patterns: 00, 01, 10 and 11. Each extra bit doubles the number of patterns, so eight bits hold 256, because 2 to the power 8 is 256.",
+      "One bit holds 2 patterns, 0 and 1. 2 bits hold 4 patterns: 00, 01, 10 and 11. Each extra bit doubles the pattern count, so 8 bits hold 256, because 2 to the power 8 is 256.",
   },
   conditionals: {
     spec: {
@@ -1108,7 +1108,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A conditional chain checks temperature against 20 first and 30 second. The temperature is 35. It matches the first test, so it prints the warm label and never reaches hot. Put the most extreme test first to fix the chain. The bars show the two thresholds and the temperature to scale.",
+      "A conditional chain checks temperature against 20 first and 30 second. The temperature is 35. It matches test 1, so it prints the warm label and never reaches hot. Put the most extreme test first to fix the chain. The bars show the two thresholds and 35 to scale.",
   },
   dictionaries: {
     spec: {
@@ -1205,7 +1205,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "Three alkanes in order. Methane is CH₄, with four hydrogen atoms. Ethane is C₂H₆, with six. Propane is C₃H₈, with eight. Each alkane adds one carbon and two hydrogens, so the bars grow by the same step.",
+      "Three alkanes in order. Methane is CH₄, with 4 hydrogen atoms. Ethane is C₂H₆, with 6. Propane is C₃H₈, with 8. Each alkane adds one carbon and two hydrogens, so the bars grow by the same step.",
   },
   "atoms-elements": {
     spec: {
@@ -1254,7 +1254,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "A sodium ion gains one electron at the cathode: Na⁺ + e⁻ → Na. A lead(II) ion gains two electrons: Pb²⁺ + 2e⁻ → Pb. The bars show the electrons each ion gains. At the anode, two chloride ions each lose one electron to make one chlorine molecule: 2Cl⁻ → Cl₂ + 2e⁻.",
+      "A sodium ion gains 1 electron at the cathode: Na⁺ + e⁻ → Na. A lead(II) ion gains 2 electrons: Pb²⁺ + 2e⁻ → Pb. The bars show the electrons each ion gains. At the anode, 2 chloride ions each lose 1 electron to make one chlorine molecule: 2Cl⁻ → Cl₂ + 2e⁻.",
   },
   equilibria: {
     spec: {
@@ -1265,7 +1265,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
       ],
     },
     description:
-      "For the Haber equilibrium N₂ + 3H₂ ⇌ 2NH₃, count the gas molecules. Four molecules sit on the left and two sit on the right. A higher pressure pushes the balance towards the smaller number of gas molecules, which means towards ammonia. The bars show the two molecule counts to scale.",
+      "For the Haber equilibrium N₂ + 3H₂ ⇌ 2NH₃, count the gas molecules. There are 4 on the left and 2 on the right. A higher pressure pushes the balance towards the smaller number of gas molecules, which means towards ammonia. The bars show 4 and 2 to scale.",
   },
   "ionic-bonding": {
     spec: {
