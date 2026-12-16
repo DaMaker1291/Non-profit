@@ -1,7 +1,7 @@
 {
   "version": 1,
   "standard": "docs/DESIGN_QUALITY.md",
-  "updated": "2026-12-12",
+  "updated": "2026-12-16",
   "lastFullAudit": null,
   "auditCadenceDays": 30,
   "firstAuditDueBy": "2027-01-06",
@@ -559,7 +559,7 @@
       "surface": "teacher",
       "grandfathered": false,
       "status": "reviewed",
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-16",
       "reviewedBy": "Buffy",
       "method": "browser",
       "viewports": [
@@ -590,6 +590,47 @@
         "screenshots/design/for-teachers-768.png",
         "screenshots/design/for-teachers-1024.png",
         "screenshots/design/for-teachers-1440.png"
+      ]
+    },
+    {
+      "route": "/catalogue",
+      "file": "app/catalogue/page.tsx",
+      "screen": "Honest catalogue",
+      "surface": "public",
+      "grandfathered": false,
+      "status": "reviewed",
+      "reviewedAt": "2026-12-16",
+      "reviewedBy": "Buffy",
+      "method": "browser",
+      "viewports": [
+        320,
+        375,
+        430,
+        768,
+        1024,
+        1440
+      ],
+      "states": [
+        "default",
+        "focus",
+        "hover",
+        "expanded"
+      ],
+      "accessibility": [
+        "keyboard",
+        "focus-visible",
+        "contrast",
+        "labels",
+        "reflow",
+        "touch-targets"
+      ],
+      "evidence": [
+        "screenshots/design/catalogue-320.png",
+        "screenshots/design/catalogue-375.png",
+        "screenshots/design/catalogue-430.png",
+        "screenshots/design/catalogue-768.png",
+        "screenshots/design/catalogue-1024.png",
+        "screenshots/design/catalogue-1440.png"
       ]
     }
   ]

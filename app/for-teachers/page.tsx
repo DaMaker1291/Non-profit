@@ -33,8 +33,13 @@ export default function ForTeachers() {
       </p>
       <p className="small" style={{ margin: "6px 0 0" }}>
         <strong>Not yet.</strong> No teacher review, no class trial, no evidence results improve.
-        Lessons and audio are English only; the interface is in 15 languages. The voice is
-        synthetic. Diagram labelling checks exact names and is not marked.
+        Full lessons are English only. 11 other languages have machine-draft lessons awaiting a
+        native-speaking teacher; the interface is in 15 languages. The voice is synthetic. Diagram
+        labelling checks exact names and is not marked.
+      </p>
+      <p className="small" style={{ margin: "6px 0 0" }}>
+        <strong>Check it.</strong> The <Link href="/catalogue">honest catalogue</Link> lists every
+        lesson page, all 92 exam mappings, every language draft and what is not proven.
       </p>
       <p className="small" style={{ margin: "6px 0 0" }}>
         <strong>Test it.</strong> Set up a free profile, then pick one subject and one lesson. Ask one

@@ -623,6 +623,9 @@ export const ENGINE_SOURCES = [
   "lib/lessons/authored/physics-gaps-3.ts",
   "lib/lessons/authored/physics-gaps-4.ts",
   "lib/lessons/authored/index.ts",
+  // THE HONEST CATALOGUE. Compiled so scripts/catalogue-check.mjs can assert
+  // every count the public /catalogue page prints against the real engines.
+  "lib/catalogue.ts",
 ];
 
 export const MIRROR_DIR = ".verify";

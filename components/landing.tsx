@@ -238,6 +238,11 @@ export function Landing({
         <p className="small muted" style={{ marginTop: 10 }}>
           {fill(t("home.validationNote"), { plans: measured.planKeys })}
         </p>
+        <p className="small" style={{ marginTop: 6 }}>
+          <Link href="/catalogue" style={{ fontWeight: 650 }}>
+            Honest catalogue: every lesson, exam source and language draft →
+          </Link>
+        </p>
       </section>
 
       {/* WHAT YOU GET, as five cards rather than five rows: a visitor should be

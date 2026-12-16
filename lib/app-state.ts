@@ -501,6 +501,10 @@ const ACCESS: Record<string, AccessRequirement> = {
   // A short guide for a teacher deciding whether to try one lesson. It reads no
   // learner record and must open before anyone has an account.
   "/for-teachers": "public",
+  // The honest catalogue describes LESSONS, exam mappings and language drafts,
+  // not a learner. It reads no learner record and must open before anyone has an
+  // account, like the teacher guide beside it.
+  "/catalogue": "public",
   // THE CLASSROOM DOOR. A handset that has been handed back is nobody's device:
   // it must open to a screen that ASKS for a class code and a PIN, so it has to
   // work with no learner at all. Gating it behind a learner would make the
