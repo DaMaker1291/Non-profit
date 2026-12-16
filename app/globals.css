@@ -4942,3 +4942,92 @@ h1 { overflow-wrap: break-word; }
   unicode-bidi: isolate;
   text-align: left;
 }
+
+/* ── BENGALI: LINE HEIGHT AND FORMULA ISOLATION ────────────────────────────
+   Bengali reads left to right. Vowel signs (matras) and conjuncts sit above
+   and below the headline and can be clipped on narrow screens if prose uses
+   the Latin line height. Give Bengali prose, captions, buttons and cards more
+   line height, and isolate maths/formulae/code left to right so Latin letters,
+   chemical formulae and notation stay unchanged inside Bengali text. */
+[lang="bn"],
+[lang="bn"] .reading,
+[lang="bn"] .lesson-text,
+[lang="bn"] .lesson-frame-body,
+[lang="bn"] .lesson-frame-caption,
+[lang="bn"] .lesson-frame-note,
+[lang="bn"] .lede,
+[lang="bn"] .lead,
+[lang="bn"] .audio-caption,
+[lang="bn"] .audio-transcript-list,
+[lang="bn"] .authored-lesson p,
+[lang="bn"] .authored-lesson li,
+[lang="bn"] .lesson-studio p,
+[lang="bn"] .lesson-studio li {
+  line-height: 1.9;
+}
+[lang="bn"] h1,
+[lang="bn"] h1.visually-small,
+[lang="bn"] .lesson-frame-title,
+[lang="bn"] .lesson-card-title {
+  line-height: 1.45;
+}
+[lang="bn"] h2,
+[lang="bn"] h3,
+[lang="bn"] h4 {
+  line-height: 1.5;
+}
+[lang="bn"] button,
+[lang="bn"] .btn,
+[lang="bn"] summary,
+[lang="bn"] label,
+[lang="bn"] .tag,
+[lang="bn"] .eyebrow,
+[lang="bn"] .lesson-flashcard-front,
+[lang="bn"] .lesson-flashcard-back {
+  line-height: 1.65;
+}
+[lang="bn"] .math {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[lang="bn"] .math .mfrac,
+[lang="bn"] .math .mrad,
+[lang="bn"] .math .mmatrix {
+  direction: ltr;
+}
+[lang="bn"] .math-notation,
+[lang="bn"] .lesson-frame-notation,
+[lang="bn"] .code-block,
+[lang="bn"] pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+[lang="bn"] .lesson-frame-figure svg,
+[lang="bn"] .authored-figure svg,
+[lang="bn"] .authored-block svg,
+[lang="bn"] .qfigure svg {
+  direction: ltr;
+}
+@media (max-width: 360px) {
+  [lang="bn"],
+  [lang="bn"] .reading,
+  [lang="bn"] .lesson-text,
+  [lang="bn"] .lesson-frame-body,
+  [lang="bn"] .lesson-frame-caption,
+  [lang="bn"] .lesson-frame-note,
+  [lang="bn"] .lede,
+  [lang="bn"] .lead,
+  [lang="bn"] .audio-caption,
+  [lang="bn"] .audio-transcript-list,
+  [lang="bn"] .authored-lesson p,
+  [lang="bn"] .authored-lesson li,
+  [lang="bn"] .lesson-studio p,
+  [lang="bn"] .lesson-studio li {
+    line-height: 2;
+  }
+  [lang="bn"] .authored-figure,
+  [lang="bn"] .authored-block figure {
+    overflow: visible;
+  }
+}

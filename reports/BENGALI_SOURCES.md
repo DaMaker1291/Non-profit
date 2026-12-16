@@ -1,0 +1,202 @@
+# Bengali (bn) lesson sources and terminology
+
+Batch 48, 16 December 2026. Status: **draft awaiting a native Bengali teacher check**.
+No reviewer has signed off these lessons. This file records the sources checked for
+the Bengali wording and the choices that a teacher should confirm.
+
+## Register and script
+
+- **Register:** plain school Bengali, at the level a Bengali-medium teacher uses at
+  the board: short sentences, everyday examples, and the technical Bengali term
+  followed by a short explanation. We avoid literary Bengali and avoid English
+  sentences with Bengali words substituted in.
+- **Two school traditions:** NCTB (Bangladesh) and WBBSE (West Bengal) both use
+  Bengali-medium mathematics and science books, but a few technical terms differ.
+  Where they differ, the lessons use one term consistently and this file records
+  the other. The draft does not claim to follow one board exclusively.
+- **Script:** Bengali prose uses Bengali script. Mathematical notation, formulae,
+  variable names, Latin chemical symbols and formula subscripts stay left-to-right
+  and unchanged from the English lesson, so `H₂O`, `2x + 3 = 11`, `(a + b)²` and
+  `√2` are not transliterated. Prose numerals use Western digits `0-9` for the draft
+  so printed formulae and figures stay identical to the English source; marked
+  numeric checks accept both Western digits and Bengali digits `০-৯` (U+09E6 to
+  U+09EF). A reviewer should say whether prose numerals should be changed to
+  Bengali digits.
+- **Figures:** every lesson has one drawn figure. Figure geometry and numbers are
+  the same kind as the English lesson, with Bengali captions and labels. Bengali
+  vowel signs and conjuncts need extra line height; the stylesheet adds Bengali
+  line-height rules at narrow widths.
+- **No learning-gain claim:** these are draft lessons. No learner testing or
+  teacher review has been completed, so this batch makes no claim of learning gain.
+
+## Sources checked
+
+The links below were checked on 16 December 2026. NCTB's official page for the
+class 6 curriculum and the secondary curriculum index returned HTTP 200. The WBBSE
+Ganit Prakash PDFs were read through the Byju's mirror listed below (the mirror
+returned HTTP 200). The Teachers Portal pages were visible in search results but
+returned HTTP 521 when opened directly on the check date; they are listed as
+supplementary, not as the sole source for a term.
+
+1. **NCTB, official curriculum and textbook index (Bangladesh).**
+   Class 6: https://nctb.gov.bd/pages/static-pages/6922dbdd933eb65569e0d181
+   Secondary: https://nctb.gov.bd/pages/static-pages/695b99afc4774958d7b70612
+   Used for the class 6 mathematics syllabus (place value, multiplication,
+   factors, fractions, decimals, percentages, simple equations) and the secondary
+   science and mathematics sequence.
+2. **WBBSE, *Ganit Prakash*, Class X (West Bengal), chapters 1-5 mirror.**
+   https://cdn1.byjus.com/wp-content/uploads/2019/10/West-Bengal-Class-10-Maths-Textbook-Ganit-Prakash-Chapters-1-5.pdf
+   Used for quadratic equations, surds, indices, coordinate geometry and
+   completing the square vocabulary.
+3. **WBBSE, *Ganit Prakash*, Class IX (West Bengal), chapters 1-14 mirror.**
+   https://cdn1.byjus.com/wp-content/uploads/2019/10/West-Bengal-Board-Class-9-Maths-Textbook-Ganit-Prakash-Chapters-1-14.pdf
+   Used for real numbers, laws of indices, linear equations, coordinate geometry,
+   straight lines, surds and quadratic surds.
+4. **Khan Academy Bangla, NCTB-aligned class 6 mathematics.**
+   https://bn.khanacademy.org/math/bn-sixth-grade-math-nctb-new
+   Used for plain classroom wording on integers, fractions, factors and multiples,
+   percentages, order of operations and algebraic expressions.
+5. **Banglapedia (Bangla), "সালোকসংশ্লেষণ".**
+   https://bn.banglapedia.org/index.php?title=সালোকসংশ্লেষণ
+   Used for photosynthesis terminology (সালোকসংশ্লেষণ, ক্লোরোফিল, পত্ররন্ধ্র).
+6. **Teachers Portal (Bangladesh), teacher-authored school notes (supplementary).**
+   Order of operations / BODMAS: https://www.teachers.gov.bd/blog/details/722842
+   Limiting reactant: https://www.teachers.gov.bd/content/details/1704845
+   Cell: https://teachers.gov.bd/content/details/917645
+   Photosynthesis: https://www.teachers.gov.bd/content/details/1736974
+   These pages came up in search for Bengali-medium classroom wording. They were
+   not reachable when opened directly on 16 December 2026 (HTTP 521), so they are
+   supplementary and the draft flags any term that depends on them.
+7. **Satt Academy Bangla study guides (supplementary, not textbooks).**
+   Enthalpy: https://sattacademy.com/guide/প্রমাণ-গঠন-এনথালপি
+   Exothermic and endothermic reactions:
+   https://sattacademy.com/guide/তাপোউৎপাদী-বিক্রিয়া-ও-তাপহারী-বিক্রিয়ার-সক্রিয়ণ-শক্তি
+   Used only to confirm Bengali classroom wording for enthalpy and reaction
+   energy; the draft marks the thermochemistry terms for teacher check.
+
+## Terms by lesson
+
+The table lists the Bengali wording used in the draft, the English label, the
+source(s) that show or support it, and any alternative or dispute. A dash in the
+"disputed" column means the term is standard in both school traditions, subject to
+the teacher's sign-off.
+
+| Lesson | Bengali term in the draft | English | Source | Disputed / note |
+|---|---|---|---|---|
+| place-value | স্থানীয় মান | place value | NCTB 6; Khan 6 | — |
+| place-value | ঘর | place / place column | NCTB 6 | — |
+| place-value | অঙ্ক | digit | NCTB 6 | — |
+| multiplication | গুণ, গুণ্য, গুণক, গুণফল | multiply, multiplicand, multiplier, product | NCTB 6; Khan 6 | — |
+| negatives | ঋণাত্মক সংখ্যা, ধনাত্মক সংখ্যা, পূর্ণসংখ্যা | negative number, positive number, integer | WBBSE IX; Khan 6 | — |
+| negatives | সংখ্যারেখা | number line | Khan 6 | — |
+| fractions | ভগ্নাংশ, লব, হর | fraction, numerator, denominator | WBBSE IX; Khan 6 | — |
+| fractions | সমতুল্য ভগ্নাংশ | equivalent fraction | WBBSE IX | West Bengal also uses তুল্য ভগ্নাংশ; draft uses সমতুল্য |
+| fractions | মিশ্র ভগ্নাংশ, প্রকৃত ভগ্নাংশ, অপ্রকৃত ভগ্নাংশ | mixed, proper, improper fraction | WBBSE IX; NCTB 6 | — |
+| fraction-ops | সাধারণ হর | common denominator | Khan 6 | — |
+| fraction-ops | অনোন্যক | reciprocal | Bengali mathematical usage; English-Bangla dictionary shows ব্যস্তানুপাত for reciprocal ratio | Teacher to confirm অনোন্যক / ব্যস্তক / "লব-হর উল্টে দেওয়া"; lessons explain the flip in plain words |
+| factors-primes | গুণনীয়ক, গুণিতক | factor, multiple | NCTB 6; Khan 6 | — |
+| factors-primes | মৌলিক সংখ্যা, যৌগিক সংখ্যা | prime number, composite number | NCTB 6 | — |
+| factors-primes | গ.সা.গু., ল.সা.গু. | HCF, LCM | NCTB 6 | Expanded once as গরিষ্ঠ সাধারণ গুণনীয়ক and লঘিষ্ঠ সাধারণ গুণিতক |
+| decimals | দশমিক সংখ্যা, দশমিক ভগ্নাংশ, দশমিক বিন্দু | decimal number, decimal fraction, decimal point | NCTB 6; Khan 6 | West Bengal often says দশমিক সংখ্যা where NCTB says দশমিক ভগ্নাংশ; both understood |
+| decimals | দশমাংশ, শতাংশ | tenths, hundredths | NCTB 6 | শতাংশ here means hundredths, not percentage |
+| decimals | সসীম দশমিক, আবৃত্ত দশমিক | terminating, recurring decimal | WBBSE IX | Teacher to confirm আবৃত্ত / আবর্তক spelling in school usage |
+| percentages | শতকরা, শতকরা হার | percent, percentage rate | NCTB 6; Khan 6 | শতাংশ also means percent in West Bengal; draft uses শতকরা |
+| order-ops | হিসাবের ক্রম, সরলের ক্রম | order of operations | Teachers Portal BODMAS; Khan 6 | Draft says হিসাবের ক্রম first and notes BODMAS; teacher to choose board-preferred phrase |
+| order-ops | বন্ধনী | bracket | NCTB 6 | — |
+| indices-intro | সূচক, ভিত্তি, ঘাত | exponent/index, base, power | WBBSE IX | সূচক is the common school term; ঘাত is the synonym used in the definition |
+| indices-intro | বর্গমূল, ঘনমূল | square root, cube root | WBBSE IX | — |
+| algebra-expressions | বীজগণিতীয় রাশি | algebraic expression | NCTB 6; Khan 6 | West Bengal uses বীজগাণিতিক রাশি; draft uses NCTB form and flags it |
+| algebra-expressions | চল, ধ্রুবক, পদ, সহগ | variable, constant, term, coefficient | NCTB 6; WBBSE IX | — |
+| algebra-expand | বিস্তৃতি, রাশির বিস্তৃতি | expansion | WBBSE IX | The dedicated school page was not located; term is standard in WBBSE algebra chapters; teacher to confirm |
+| algebra-expand | অভেদ, সূত্র | identity, formula | WBBSE IX | — |
+| algebra-expand | পূর্ণবর্গ, বর্গের অন্তর | perfect square, difference of squares | WBBSE IX | — |
+| linear-equations | সরল সমীকরণ | linear equation (one variable) | NCTB 6; WBBSE IX | West Bengal often says একঘাত সমীকরণ; draft uses সরল সমীকরণ |
+| linear-equations | বামপক্ষ, ডানপক্ষ | left-hand side, right-hand side | WBBSE IX; Khan 6 | — |
+| linear-equations | এক চলক | one variable | NCTB 6 | — |
+| coordinates | স্থানাঙ্ক, স্থানাঙ্ক জ্যামিতি | coordinate, coordinate geometry | WBBSE IX | — |
+| coordinates | কার্তেসীয় তল | Cartesian plane | WBBSE IX | — |
+| coordinates | ভুজ, কোটি, মূলবিন্দু, চতুর্ভাগ | abscissa, ordinate, origin, quadrant | WBBSE IX | ভুজ/কোটি are standard WBBSE terms |
+| straight-lines | সরলরেখা, ঢাল | straight line, slope/gradient | WBBSE IX | নতি is also used for gradient; draft uses ঢাল |
+| straight-lines | x-অন্তঃখণ্ড, y-অন্তঃখণ্ড | x-intercept, y-intercept | WBBSE IX | Teacher to confirm অন্তঃখণ্ড / ছেদবিন্দু; draft explains the intercept in words |
+| straight-lines | সমান্তরাল, লম্ব | parallel, perpendicular | WBBSE IX | — |
+| quadratics | দ্বিঘাত সমীকরণ | quadratic equation | WBBSE X | — |
+| quadratics | দ্বিঘাত সূত্র | quadratic formula | WBBSE X | — |
+| quadratics | নিরূপক | discriminant | WBBSE X | Some books say নির্ধারক; draft uses নিরূপক for quadratic discriminant |
+| quadratics | মূল, শীর্ষবিন্দু, সমমিতি অক্ষ | root, vertex, axis of symmetry | WBBSE X | — |
+| surds | করণী, দ্বিঘাত করণী | surd, quadratic surd | WBBSE IX | NCTB uses করণী; West Bengal often specifies দ্বিঘাত করণী |
+| surds | মূলদ, অমূলদ | rational, irrational | WBBSE IX | — |
+| surds | করণী নিরসন (হরের করণী দূর করা) | rationalising the denominator | WBBSE IX algebra chapters | Teacher to confirm করণী নিরসন / অমূলদ হরণ; explanatory phrase is used alongside |
+| surds | অনুবন্ধী করণী | conjugate surd | WBBSE IX | Teacher to confirm অনুবন্ধী / যুগ্ম করণী |
+| completing-square | পূর্ণবর্গ পদ্ধতি, পূর্ণবর্গ গঠন | completing the square | WBBSE X | West Bengal uses পূর্ণবর্গ পদ্ধতি; NCTB-style guides may say বর্গপূর্ণ করা |
+| completing-square | শীর্ষবিন্দু | vertex | WBBSE X | — |
+| electricity-circuits | বৈদ্যুতিক বর্তনী | electric circuit | NCTB Physics (class 9-10 index above) | West Bengal says তড়িৎ বর্তনী; both are in school use |
+| electricity-circuits | তড়িৎ প্রবাহ, বিভব পার্থক্য, রোধ | current, potential difference, resistance | NCTB Physics index; WBBSE physical science | — |
+| electricity-circuits | ওহমের সূত্র | Ohm's law | NCTB Physics index | — |
+| electricity-circuits | শ্রেণি সমবায়, সমান্তরাল সমবায় | series combination, parallel combination | NCTB Physics index | Some books say শ্রেণি সংযোগ / সমান্তরাল সংযোগ; draft uses সমবায় |
+| electricity-circuits | অ্যামিটার, ভোল্টমিটার | ammeter, voltmeter | NCTB Physics index | — |
+| moles-calcs | মোল, মোলার ভর | mole, molar mass | NCTB Chemistry (secondary index above) | — |
+| moles-calcs | অ্যাভোগাড্রো সংখ্যা | Avogadro number | NCTB Chemistry | — |
+| moles-calcs | মোলার আয়তন | molar volume | NCTB Chemistry | — |
+| moles-calcs | সীমিত বিকারক | limiting reagent | Teachers Portal 1704845 ("লিমিটিং বিক্রিয়ক"); English-Bangla dictionary ("সীমিত বিকারক") | Teacher to choose সীমিত বিকারক / লিমিটিং বিক্রিয়ক / সীমায়ক বিক্রিয়ক |
+| equations-stoich | রাসায়নিক সমীকরণ | chemical equation | NCTB Chemistry | — |
+| equations-stoich | বিক্রিয়ক, উৎপাদ | reactant, product | NCTB Chemistry | — |
+| equations-stoich | স্টয়কিয়োমিতি | stoichiometry | NCTB Chemistry | Spelling varies (স্টয়কিয়োমিতি / স্টোইকিওমেট্রি); draft uses স্টয়কিয়োমিতি |
+| equations-stoich | ভর সংরক্ষণ সূত্র | law of conservation of mass | NCTB Chemistry | — |
+| energy-changes | তাপোৎপাদী বিক্রিয়া | exothermic reaction | Satt Academy guide; NCTB Chemistry | West Bengal uses তাপোৎপাদী; Bangladesh often তাপ উৎপাদী; teacher to confirm spacing/hyphenation |
+| energy-changes | তাপহারী বিক্রিয়া, তাপশোষী বিক্রিয়া | endothermic reaction | Satt Academy guide; NCTB Chemistry | Draft uses তাপহারী and gives তাপশোষী as the alternative |
+| energy-changes | এনথালপি, বিক্রিয়ার এনথালপি, ΔH | enthalpy, enthalpy change | Satt Academy enthalpy guide; NCTB Chemistry | — |
+| energy-changes | সক্রিয়ণ শক্তি | activation energy | Satt Academy thermochemistry guide | — |
+| cells | কোষ, কোষঝিল্লি, কোষপ্রাচীর | cell, cell membrane, cell wall | Teachers Portal 917645; NCTB Science | কোষঝিল্লি vs প্লাজমা ঝিল্লি; draft uses কোষঝিল্লি |
+| cells | কোষদেহ / সাইটোপ্লাজম | cytoplasm | Teachers Portal 917645 | Draft uses সাইটোপ্লাজম first, কোষদেহ as the Bangla gloss |
+| cells | নিউক্লিয়াস, মাইটোকন্ড্রিয়া, প্লাস্টিড, ক্লোরোপ্লাস্ট | nucleus, mitochondrion, plastid, chloroplast | NCTB Science | — |
+| cells | রসধারা / ভ্যাকুয়োল | vacuole | NCTB Science | Teacher to confirm রসধারা / রসকোষ / ভ্যাকুয়োল |
+| cells | গলজি বস্তু, রাইবোজোম | Golgi body, ribosome | NCTB Science | গলজি বস্তু / গলজি যন্ত্র; teacher to confirm |
+| photosynthesis | সালোকসংশ্লেষণ | photosynthesis | Banglapedia; Teachers Portal 1736974 | সালোকসংশ্লেষ is also seen; draft uses সালোকসংশ্লেষণ |
+| photosynthesis | ক্লোরোফিল, ক্লোরোপ্লাস্ট | chlorophyll, chloroplast | Banglapedia; NCTB Science | — |
+| photosynthesis | পত্ররন্ধ্র | stoma / stomata | Banglapedia; NCTB Science | স্টোমাটা is the English loanword; draft uses পত্ররন্ধ্র |
+| photosynthesis | আলোক-নির্ভর দশা, আলোক-অনির্ভর দশা | light-dependent stage, light-independent stage | Banglapedia; NCTB Science | Some books say আলোক দশা / অন্ধকার দশা; draft gives both plain descriptions |
+| photosynthesis | সীমায়ক উপাদান | limiting factor | NCTB Science; Teachers Portal photosynthesis note | Teacher to confirm সীমায়ক উপাদান / নিয়ন্ত্রক উপাদান |
+| photosynthesis | শ্বসন, ক্ষতিপূরণ বিন্দু | respiration, compensation point | Banglapedia; NCTB Science | — |
+
+## Core glossary sent to the lesson drafters
+
+Use these spellings throughout, including headings, captions, stems and feedback:
+
+- Numbers and operations: স্থানীয় মান, ঘর, অঙ্ক, গুণ, গুণ্য, গুণক, গুণফল,
+  যোগ, বিয়োগ, ভাগ, ভাগফল, ভাগশেষ, ঋণাত্মক, ধনাত্মক, সংখ্যারেখা, ভগ্নাংশ, লব,
+  হর, সমতুল্য, মিশ্র ভগ্নাংশ, সাধারণ হর, অনোন্যক (explain "লব-হর উল্টে").
+- Factors and decimals: গুণনীয়ক, গুণিতক, মৌলিক সংখ্যা, যৌগিক সংখ্যা, মৌলিক
+  উৎপাদক, গ.সা.গু., ল.সা.গু., দশমিক সংখ্যা, দশমিক ভগ্নাংশ, দশমিক বিন্দু,
+  দশমাংশ, শতাংশ, সসীম দশমিক, আবৃত্ত দশমিক, শতকরা, শতকরা হার.
+- Algebra and number: হিসাবের ক্রম, সরলের ক্রম, বন্ধনী, BODMAS, সূচক, ভিত্তি,
+  ঘাত, বর্গমূল, ঘনমূল, বীজগণিতীয় রাশি, চল, ধ্রুবক, পদ, সহগ, বিস্তৃতি, অভেদ,
+  সরল সমীকরণ, এক চলক, বামপক্ষ, ডানপক্ষ, স্থানাঙ্ক, স্থানাঙ্ক জ্যামিতি,
+  কার্তেসীয় তল, x-অক্ষ, y-অক্ষ, মূলবিন্দু, ভুজ, কোটি, চতুর্ভাগ, সরলরেখা,
+  ঢাল, x-অন্তঃখণ্ড, y-অন্তঃখণ্ড, দ্বিঘাত সমীকরণ, দ্বিঘাত সূত্র, নিরূপক,
+  শীর্ষবিন্দু, সমমিতি অক্ষ, করণী, দ্বিঘাত করণী, মূলদ, অমূলদ, অনুবন্ধী করণী,
+  পূর্ণবর্গ পদ্ধতি, পূর্ণবর্গ গঠন.
+- Science: বৈদ্যুতিক বর্তনী, তড়িৎ প্রবাহ, বিভব পার্থক্য, রোধ, ওহমের সূত্র,
+  শ্রেণি সমবায়, সমান্তরাল সমবায়, অ্যামিটার, ভোল্টমিটার, মোল, মোলার ভর,
+  অ্যাভোগাড্রো সংখ্যা, মোলার আয়তন, সীমিত বিকারক, রাসায়নিক সমীকরণ,
+  বিক্রিয়ক, উৎপাদ, স্টয়কিয়োমিতি, ভর সংরক্ষণ সূত্র, তাপোৎপাদী বিক্রিয়া,
+  তাপহারী বিক্রিয়া, তাপশোষী বিক্রিয়া, এনথালপি, ΔH, সক্রিয়ণ শক্তি, কোষ,
+  কোষঝিল্লি, কোষপ্রাচীর, সাইটোপ্লাজম, কোষদেহ, নিউক্লিয়াস, মাইটোকন্ড্রিয়া,
+  প্লাস্টিড, ক্লোরোপ্লাস্ট, রসধারা, গলজি বস্তু, রাইবোজোম, সালোকসংশ্লেষণ,
+  ক্লোরোফিল, পত্ররন্ধ্র, আলোক-নির্ভর দশা, আলোক-অনির্ভর দশা, শ্বসন,
+  ক্ষতিপূরণ বিন্দু, সীমায়ক উপাদান.
+
+## Questions for the native Bengali teacher reviewer
+
+1. Which board wording should be preferred where NCTB and WBBSE differ:
+   বীজগণিতীয় vs বীজগাণিতিক, সরল vs একঘাত সমীকরণ, করণী vs দ্বিঘাত করণী,
+   হিসাবের ক্রম vs সরলের ক্রম, দশমিক ভগ্নাংশ vs দশমিক সংখ্যা?
+2. Should prose numerals be changed from Western digits `0-9` to Bengali
+   digits `০-৯`? (Marked numeric answers already accept both.)
+3. Please confirm or replace: অনোন্যক (reciprocal), আবৃত্ত দশমিক, নিরূপক
+   (discriminant), অন্তঃখণ্ড (intercept), অনুবন্ধী করণী (conjugate surd),
+   করণী নিরসন (rationalisation), সীমিত বিকারক (limiting reagent), রসধারা
+   (vacuole), তাপহারী/তাপশোষী, সালোকসংশ্লেষণ vs সালোকসংশ্লেষ.
+4. Do the Bengali captions and labels on the drawn figures read naturally in
+   class, especially on the narrow 320 px screen?
+5. Is the register plain enough for a Bengali-medium teacher at the board, and
+   are any sentences too close to English word order?

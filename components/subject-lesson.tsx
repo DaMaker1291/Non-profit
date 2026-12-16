@@ -33,8 +33,9 @@ export default function SubjectLesson({
   figure: AudioLessonFigure;
   lang?: string;
 }) {
-  const frames = audioFramesFor(lesson, figure);
-  const instructions = markedCheckInstructions(lesson.subject);
+  const bn = lang === "bn";
+  const frames = audioFramesFor(lesson, figure, lang);
+  const instructions = markedCheckInstructions(lesson.subject, lang);
   const [instructionsFailed, setInstructionsFailed] = useState(false);
   const [instructionsPlaying, setInstructionsPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -62,43 +63,46 @@ export default function SubjectLesson({
   };
 
   return (
-    <section className="card audio-card" aria-label="Read or listen to this lesson" lang={lang}>
-      <p className="eyebrow" style={{ margin: 0 }}>Read or listen</p>
-      <h2 className="audio-title">Read the lesson, or hear it one short step at a time</h2>
+    <section className="card audio-card" aria-label={bn ? "এই পাঠটি পড়ুন বা শুনুন" : "Read or listen to this lesson"} lang={lang}>
+      <p className="eyebrow" style={{ margin: 0 }}>{bn ? "পড়ুন বা শুনুন" : "Read or listen"}</p>
+      <h2 className="audio-title">{bn ? "পাঠটি পড়ুন, বা ছোট ছোট ধাপে শুনুন" : "Read the lesson, or hear it one short step at a time"}</h2>
 
       {/* THE PLAYER COMES BEFORE THE EXPLANATION. At 360 px the three-line
           explanation pushed Play to y=722 on a 740 px screen, so the one
           control the card exists for was half cut off. The player is the
           teaching; the sentence about how it works can follow it. */}
-      <LessonAudioPlayer frames={frames} lang={lang} label={`Listen to ${lesson.conceptId}`} />
+      <LessonAudioPlayer frames={frames} lang={lang} label={bn ? "পাঠটি শুনুন" : `Listen to ${lesson.conceptId}`} />
       <p className="small muted audio-intro-note">
-        Two sentences, one picture and its own voice for each frame. The same words are printed under
-        the picture and all of them are written out below. The voice is computer-generated and speaks
-        English only. Nothing plays until you tap Play.
+        {bn
+          ? "প্রতিটি ধাপে দুটি বাক্য, একটি ছবি আর তার নিজের কণ্ঠ। একই কথা ছবির নিচে ছাপা আছে এবং নিচে সব লেখা আছে। কণ্ঠটি যন্ত্রের, বাংলায় কথা বলে। চালান চাপা পর্যন্ত কিছু বাজে না।"
+          : "Two sentences, one picture and its own voice for each frame. The same words are printed under the picture and all of them are written out below. The voice is computer-generated and speaks English only. Nothing plays until you tap Play."}
       </p>
 
-      <AudioTranscript frames={frames} lang={lang} heading="Read every frame" />
+      <AudioTranscript frames={frames} lang={lang} heading={bn ? "প্রতিটি ধাপ পড়ুন" : "Read every frame"} />
 
       <div className="audio-marked">
 
-        <p className="audio-marked-title">The marked check is spoken too</p>
+        <p className="audio-marked-title">{bn ? "নম্বরসহ যাচাইও শোনানো হয়" : "The marked check is spoken too"}</p>
         <p className="small muted" style={{ margin: "2px 0 8px" }}>
-          Tap play before you start the check. You will hear what the check asks and how your answer is
-          marked. The question itself has a sound button beside it.
+          {bn
+            ? "যাচাই শুরুর আগে চালান চাপুন। যাচাই কী জিজ্ঞাসা করে এবং আপনার উত্তর কীভাবে নম্বর পায়, তা শুনবেন। প্রশ্নটির পাশে নিজের শব্দ বোতাম আছে।"
+            : "Tap play before you start the check. You will hear what the check asks and how your answer is marked. The question itself has a sound button beside it."}
         </p>
         <audio
           ref={audio}
-          src={markedCheckAudio(lesson.subject)}
+          src={markedCheckAudio(lesson.subject, lang)}
           preload="none"
           onEnded={() => setInstructionsPlaying(false)}
           onError={() => setInstructionsFailed(true)}
         />
         <button type="button" className="audio-btn" onClick={playInstructions}>
-          {instructionsPlaying ? "❚❚ Pause the instructions" : "▶ Play the check instructions"}
+          {instructionsPlaying
+            ? (bn ? "❚❚ নির্দেশনা থামান" : "❚❚ Pause the instructions")
+            : (bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : "▶ Play the check instructions")}
         </button>
         {instructionsFailed ? (
           <p className="audio-fallback" role="note">
-            The instructions audio did not load. The words are: {instructions}
+            {bn ? "নির্দেশনার শব্দটি আসেনি। কথা হলো: " : "The instructions audio did not load. The words are: "}{instructions}
           </p>
         ) : null}
       </div>

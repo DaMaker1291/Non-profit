@@ -123,18 +123,42 @@ export function AuthoredLessonReading({
     "week-later": "एक सप्ताह बाद",
     "month-later": "एक महीने बाद",
   };
+  const BN_SECTION_LABELS: Record<string, string> = {
+    "lesson-objectives": "এই পাঠে কী শেখানো হয়েছে",
+    "lesson-start": "এখান থেকে শুরু করুন",
+    "lesson-explanation": "ভাবটি, ধাপে ধাপে",
+    "lesson-examples": "সমাধান করা উদাহরণ",
+    "lesson-prior": "শুরুর আগে",
+    "lesson-representations": "ভাবটি কেমন দেখায়",
+    "lesson-misconceptions": "ভুল ধাপ, আর তা কেন ব্যর্থ হয়",
+    "lesson-guided": "চলুন এগুলো একসঙ্গে করি",
+    "lesson-assessment": "নিজে করুন",
+    "lesson-transfer": "অন্য জায়গায়",
+    "lesson-retrieval": "পরে এগুলিতে ফিরে আসুন",
+    "lesson-summary": "মনে রাখার কথা",
+    "lesson-about": "এই পাঠ সম্পর্কে",
+  };
+  const BN_WHEN: Record<string, string> = {
+    "next-day": "পরের দিন",
+    "week-later": "এক সপ্তাহ পরে",
+    "month-later": "এক মাস পরে",
+  };
   const sectionLabel = (section: { id: string; label: string }) =>
     language === "ar"
       ? AR_SECTION_LABELS[section.id] ?? section.label
       : language === "hi"
         ? HI_SECTION_LABELS[section.id] ?? section.label
-        : section.label;
+        : language === "bn"
+          ? BN_SECTION_LABELS[section.id] ?? section.label
+          : section.label;
   const retrievalWhen = (when: string) =>
     language === "ar"
       ? AR_WHEN[when] ?? when
       : language === "hi"
         ? HI_WHEN[when] ?? when
-        : when.replace("-", " ");
+        : language === "bn"
+          ? BN_WHEN[when] ?? when
+          : when.replace("-", " ");
   const show = (id: string) => !only || only.includes(id);
   const attemptLabels = language === "es" ? {
     hintLabel: "Una pista, no la respuesta",
@@ -166,6 +190,12 @@ export function AuthoredLessonReading({
     compareLabel: "अपना काम इससे मिलाइए। यहाँ कुछ भी अंकित या दर्ज नहीं होता।",
     ifRightLabel: "अगर आपका उत्तर मेल खाता है",
     ifNotLabel: "अगर मेल नहीं खाता",
+  } : language === "bn" ? {
+    hintLabel: "সংকেত, উত্তর নয়",
+    yourAnswerLabel: "আপনার উত্তর",
+    compareLabel: "নিজের কাজের সঙ্গে এটি মিলিয়ে দেখুন। এখানে কিছুই নম্বর দেওয়া বা নথিভুক্ত হয় না।",
+    ifRightLabel: "উত্তর মিলে গেলে",
+    ifNotLabel: "না মিললে",
   } : {};
   const attemptDir = language === "ar" ? "auto" : undefined;
   return (

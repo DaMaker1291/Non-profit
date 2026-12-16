@@ -48,6 +48,7 @@ import { portugueseLessonFor } from "@/lib/lessons/authored/pt";
 import { spanishLessonFor } from "@/lib/lessons/authored/es";
 import { arabicLessonFor } from "@/lib/lessons/authored/ar";
 import { hindiLessonFor } from "@/lib/lessons/authored/hi";
+import { bengaliLessonFor } from "@/lib/lessons/authored/bn";
 // The Number checkpoint's own item bank. It is deliberately NOT an authored
 // lesson: these items appear on no lesson page, so sitting the checkpoint is
 // new evidence rather than a re-read of a model answer the learner could reveal.
@@ -949,6 +950,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       const lesson =
         (body.language === "ar" ? arabicLessonFor(conceptId) : null) ??
         (body.language === "hi" ? hindiLessonFor(conceptId) : null) ??
+        (body.language === "bn" ? bengaliLessonFor(conceptId) : null) ??
         (body.language === "sw" ? swahiliLessonFor(conceptId) : null) ??
         (body.language === "fr" ? frenchLessonFor(conceptId) : null) ??
         (body.language === "pt" ? portugueseLessonFor(conceptId) : null) ??

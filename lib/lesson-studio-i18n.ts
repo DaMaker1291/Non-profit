@@ -460,6 +460,115 @@ const HI: StudioChrome = {
   noCheck: "इस पाठ की त्वरित जाँच अभी नहीं है; इसका निर्देशित अभ्यास नीचे है।",
 };
 
+const BN_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "রাশি",
+  "maths.number-line": "সংখ্যারেখা",
+  "maths.area-model": "ক্ষেত্রফল মডেল",
+  "maths.graph": "লেখচিত্র",
+  "maths.proof": "প্রমাণ",
+  "physics.equation": "সমীকরণ",
+  "physics.units": "একক",
+  "physics.model": "মডেল",
+  "physics.graph": "লেখচিত্র",
+  "physics.experiment": "পরীক্ষা",
+  "chemistry.equation": "সমীকরণ",
+  "chemistry.formula": "সূত্র",
+  "chemistry.particle-model": "কণা মডেল",
+  "chemistry.calculation": "হিসাব",
+  "biology.structure-function": "গঠন ও কাজ",
+  "biology.process": "প্রক্রিয়া",
+  "biology.diagram": "চিত্র",
+  "biology.experiment": "পরীক্ষা",
+  "computing.code": "কোড",
+  "computing.trace": "অনুসরণ",
+  "computing.test": "পরীক্ষা",
+  "computing.debug": "ত্রুটি খোঁজা",
+};
+
+const BN_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "ভেন চিত্র",
+  tree: "বৃক্ষচিত্র",
+  bar: "অংশ-পূর্ণ বার",
+  scatter: "বিচ্ছুরণ লেখচিত্র",
+  "number-line": "সংখ্যারেখা",
+  rectangle: "ক্ষেত্রফল মডেল",
+  "vertical-line": "উল্লম্ব-রেখা পরীক্ষা",
+  "right-triangle": "নামাঙ্কিত সমকোণী ত্রিভুজ",
+  pie: "বৃত্তের বৃত্তাংশ",
+  ray: "উত্তর থেকে দিক",
+  grid: "স্থানীয় মানের ঘর",
+};
+
+const BN: StudioChrome = {
+  title: "নিজের মতো শিখুন",
+  lead: "এই পাঠ থেকেই বানানো একটি পরিচালিত ভ্রমণ, ফ্ল্যাশকার্ড ও একটি দ্রুত যাচাই — এখানে কিছুই নম্বর দেওয়া হয় না।",
+  listenRecap: "পাঠের সারাংশ শুনুন",
+  modesLabel: "পাঠের ধরন",
+  tabWalk: "1. ভ্রমণ",
+  tabCards: "2. ফ্ল্যাশকার্ড",
+  tabCheck: "3. দ্রুত যাচাই",
+  walkRegion: "পরিচালিত ভ্রমণ",
+  readFrame: "এই ধাপটি পড়ুন",
+  back: "← পেছনে",
+  play: "চালান",
+  pause: "থামান",
+  playAgain: "আবার চালান",
+  next: "সামনে →",
+  walkNote:
+    "ভ্রমণটি শুরুর পথ, পুরো পাঠ নয়। সম্পূর্ণ ব্যাখ্যা, চিত্র, সমাধান করা উদাহরণ ও অনুশীলন নিচে আছে।",
+  startEyebrow: "এটি দিয়ে শুরু করুন",
+  fallbackHookTitle: "একটি পরিস্থিতিতে ভাবটি",
+  fallbackIdeaTitle: "ভাবটি",
+  fallbackExampleTitle: "একটি সমাধান করা উদাহরণ",
+  ideaEyebrow: "ভাবটি",
+  ideaNumbered: (n) => `ভাব · ${n}`,
+  seeEyebrow: "দেখুন",
+  watchOne: "একটি দেখুন",
+  watchAnother: "আরেকটি দেখুন",
+  watchAnotherNumbered: (n) => `আরেকটি দেখুন · ${n}`,
+  trapEyebrow: "সাবধান — একটি ভুল ধাপ",
+  keepEyebrow: "এগুলো মনে রাখুন",
+  recapTitle: (count) => {
+    if (count === 0) return "এটি মনে রাখুন";
+    if (count === 1) return "মনে রাখার একটি কথা";
+    return `মনে রাখার ${count}টি কথা`;
+  },
+  kindLabel: (kind) => BN_KINDS[kind],
+  figureLabel: (kind) => BN_FIGURES[kind],
+  cardsRegion: "ফ্ল্যাশকার্ড",
+  answered: (known, again) =>
+    `${known + again}টির উত্তর দেওয়া হয়েছে · ${known}টি মনে আছে · ${again}টি আরেকবার দেখা দরকার। কিছুই নথিভুক্ত হয় না।`,
+  showAnswer: (front) => `উত্তর দেখান: ${front}`,
+  hideAnswer: (front) => `উত্তর লুকান: ${front}`,
+  recall: "মনে করা",
+  guidedQuestion: "পরিচালিত প্রশ্ন",
+  misconception: "ভুল ধারণা",
+  answer: "উত্তর",
+  answerPrefix: "উত্তর:",
+  tapReveal: "উত্তর দেখতে চাপুন",
+  hintTitle: "সংকেত, উত্তর নয়",
+  previous: "← আগের",
+  nextCard: "পরের কার্ড →",
+  again: "আবার",
+  gotIt: "বুঝেছি",
+  cardsNote:
+    "এগুলো এই পাঠের নিজের প্রশ্ন। নম্বরসহ অনুশীলন পরের ধাপ; এই সেটটি শুধু অভ্যাসের জন্য।",
+  trueOrFalse: "ঠিক বা ভুল:",
+  checkRegion: "দ্রুত যাচাই",
+  checkLead:
+    "এই পাঠের একটি পরিচালিত প্রশ্ন। লেখকের উত্তর ও মতামত দেখতে উত্তর লিখুন।",
+  checkLabel: "আমার উত্তর যাচাই করুন",
+  incorrectLabel: "আপনার উত্তর আলাদা হলে এটি দেখুন",
+  answerLabel: "উত্তর",
+  yourAnswerLabel: "আপনার উত্তর",
+  compareLabel: "নিজের কাজের সঙ্গে এটি মিলিয়ে দেখুন। এখানে কিছুই নম্বর দেওয়া বা নথিভুক্ত হয় না।",
+  anotherQuestion: "আরেকটি পরিচালিত প্রশ্ন",
+  tryAgain: "এই যাচাই আবার করুন",
+  checkNote:
+    "নম্বরসহ প্রশ্ন চান? নিচের অনুশীলন প্রশ্ন-ইঞ্জিন থেকে আসে এবং আপনার প্রোফাইলে নথিভুক্ত হয়।",
+  noCheck: "এই পাঠের দ্রুত যাচাই এখনও নেই; নিচে এর পরিচালিত অনুশীলন আছে।",
+};
+
 const EN: StudioChrome = {
   title: "Learn it your way",
   lead: "A guided walkthrough, flashcards and one quick check — all built from this lesson. Nothing here is marked.",
@@ -860,5 +969,6 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "pt") return PT;
   if (code === "ar") return AR;
   if (code === "hi") return HI;
+  if (code === "bn") return BN;
   return EN;
 }

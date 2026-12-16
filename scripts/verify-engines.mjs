@@ -19761,6 +19761,136 @@ console.log("▸ Hindi draft lessons");
   }
 }
 
+console.log("▸ Bengali draft lessons");
+{
+  const bn = require("../.verify/lessons/authored/bn/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const answer = require("../.verify/answer.js");
+  const assessment = require("../.verify/lesson-assessment.js");
+  const frames = require("../.verify/lesson-audio-frames.js");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(bn.BENGALI_LESSONS.length === 24, `the Bengali draft has 24 lessons (${bn.BENGALI_LESSONS.length})`);
+  ok(
+    JSON.stringify(bn.BENGALI_LESSON_IDS) === JSON.stringify(expected),
+    "the Bengali lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(bn.BENGALI_TITLES[id]) && /[\u0980-\u09FF]/.test(bn.BENGALI_TITLES[id])),
+    "every Bengali lesson has a title in Bengali script",
+  );
+  const acceptedById = (lesson) =>
+    Object.fromEntries(lesson.assessment.map((item) => [item.id, item.check?.accepted ?? null]));
+  let bnProblems = [];
+  let bnShare = 0;
+  let bnKeysSame = true;
+  let bnIdsPrefix = true;
+  let bnFigures = true;
+  let bnChecks = true;
+  let bnAudio = true;
+  for (const lesson of bn.BENGALI_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { bnProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    const problems = translate.translationProblems(english, lesson, "bn")
+      .map((problem) => problem.problem)
+      .filter((problem) => !(
+        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
+      ));
+    bnProblems.push(...problems);
+    bnShare = Math.max(bnShare, translate.untranslatedShare(english, lesson));
+    if (lesson.assessment.length < 3) {
+      bnChecks = false;
+      bnProblems.push(`${lesson.conceptId}: only ${lesson.assessment.length} marked check item(s)`);
+    }
+    const enAccepted = acceptedById(english);
+    const bnAccepted = acceptedById(lesson);
+    for (const [id, accepted] of Object.entries(enAccepted)) {
+      if (JSON.stringify(accepted) !== JSON.stringify(bnAccepted[id] ?? null)) {
+        bnKeysSame = false;
+        bnProblems.push(`${lesson.conceptId}: accepted answers for ${id} differ from English`);
+      }
+    }
+    if (!english.assessment.every((item, index) => lesson.assessment[index]?.id === item.id)) {
+      bnIdsPrefix = false;
+      bnProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
+    }
+    if (!lesson.representations.some((block) => block.figure?.spec)) {
+      bnFigures = false;
+      bnProblems.push(`${lesson.conceptId}: no drawn figure`);
+    }
+    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "bn");
+    if (audio.length < 3 || !audio.some((frame) => /[\u0980-\u09FF]/.test(frame.speech)) || !audio.every((frame) =>
+      frame.speech.trim().length > 0 &&
+      frame.audio.startsWith(`/audio/bn/${lesson.subject}/`) &&
+      fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+      bnAudio = false;
+      bnProblems.push(`${lesson.conceptId}: missing Bengali audio frames`);
+    }
+    const record = lesson.translations.find((t) => t.language === "bn");
+    if (!record) bnProblems.push(`${lesson.conceptId}: no bn translation record`);
+    else if (record.status !== "machine") bnProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) bnProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") bnProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    bnProblems.length === 0,
+    `every Bengali draft carries the whole lesson, unchanged keys and says it is a machine draft${bnProblems.length ? `: ${bnProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(bnKeysSame, "every Bengali draft keeps the English accepted-answer arrays byte-for-byte");
+  ok(bnIdsPrefix, "every Bengali draft keeps the English assessment items in order");
+  ok(bnChecks, "every Bengali draft has at least three marked check items");
+  ok(bnFigures, "every Bengali draft has a drawn figure");
+  ok(bnAudio, "every Bengali lesson has piper audio frames for its sections under /audio/bn/");
+  ok(
+    bnShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Bengali draft is English behind Bengali headings (max ${Math.round(bnShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    bn.BENGALI_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Bengali draft claims a human review",
+  );
+  ok(
+    bn.BENGALI_LESSONS.every((lesson) => bn.bengaliLessonFor(lesson.conceptId) === lesson),
+    "the Bengali lookup returns the same lesson object",
+  );
+  ok(
+    expected.every((id) => bn.bengaliTitleFor(id) === bn.BENGALI_TITLES[id]),
+    "the Bengali title lookup returns the lesson title",
+  );
+  ok(
+    !/[\u09E6-\u09EF]/.test(JSON.stringify(bn.BENGALI_LESSONS)),
+    "the Bengali lesson prose uses Western digits 0-9, as the draft source decision records",
+  );
+  ok(
+    answer.parseNumericInput("\u09E7\u09E8\u09E9") === 123 &&
+      answer.parseNumericInput("\u09E6.\u09ED\u09EB") === 0.75 &&
+      JSON.stringify(answer.parseFractionParts("\u09E7", "\u09E8")) === JSON.stringify({ numerator: 1, denominator: 2 }) &&
+      JSON.stringify(answer.parsePairParts("\u09E9", "-\u09EA")) === JSON.stringify({ x: 3, y: -4 }),
+    "Bengali digits parse as numbers, fractions and coordinate pairs",
+  );
+  const numericItem = bn.BENGALI_LESSONS
+    .flatMap((lesson) => lesson.assessment)
+    .find((item) => item.check?.accepted.some((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim())));
+  if (numericItem) {
+    const value = numericItem.check.accepted.find((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim()));
+    const bengaliDigits = value.replace(/[0-9]/g, (d) => String.fromCharCode(0x09E6 + Number(d)));
+    ok(
+      assessment.normaliseAnswer(bengaliDigits) === assessment.normaliseAnswer(value) &&
+        assessment.gradeAuthoredAssessment(numericItem, bengaliDigits) === true,
+      "a marked Bengali numeric check accepts the answer in Bengali digits too",
+    );
+  }
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

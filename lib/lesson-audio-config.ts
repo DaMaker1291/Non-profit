@@ -98,8 +98,14 @@ export function audioRoot(subject: AudioSubject | string): string {
   return `/audio/${subject}`;
 }
 
-export function lessonAudioPath(subject: AudioSubject | string, conceptId: string, frameId: string): string {
-  return `${audioRoot(subject)}/${conceptId}/${frameId}.${LESSON_AUDIO_CONFIG.format}`;
+/** Bengali audio lives under its own root, so it can never collide with the
+ *  English take of the same lesson and a voice cannot mix languages. */
+function localizedAudioRoot(subject: AudioSubject | string, language = "en"): string {
+  return language === "bn" ? `/audio/bn/${subject}` : audioRoot(subject);
+}
+
+export function lessonAudioPath(subject: AudioSubject | string, conceptId: string, frameId: string, language = "en"): string {
+  return `${localizedAudioRoot(subject, language)}/${conceptId}/${frameId}.${LESSON_AUDIO_CONFIG.format}`;
 }
 
 /** The placement check is chemistry's entry point today. */
@@ -107,13 +113,21 @@ export function placementAudioPath(questionId: string): string {
   return `${audioRoot("chemistry")}/placement/${questionId}.${LESSON_AUDIO_CONFIG.format}`;
 }
 
-export function markedCheckAudio(subject: AudioSubject | string): string {
-  return `${audioRoot(subject)}/instructions/marked-check.${LESSON_AUDIO_CONFIG.format}`;
+export function markedCheckAudio(subject: AudioSubject | string, language = "en"): string {
+  return `${localizedAudioRoot(subject, language)}/instructions/marked-check.${LESSON_AUDIO_CONFIG.format}`;
 }
 
 /** Spoken before a marked check in THIS subject. It says what the check asks,
  *  how to hear it again, and that the page explains the answer. */
-export function markedCheckInstructions(subject: AudioSubject | string): string {
+export function markedCheckInstructions(subject: AudioSubject | string, language = "en"): string {
+  if (language === "bn") {
+    const names: Record<string, string> = {
+      maths: "গণিত", chemistry: "রসায়ন", physics: "পদার্থবিজ্ঞান", biology: "জীববিজ্ঞান", computing: "কম্পিউটিং",
+    };
+    return `এটি নম্বরসহ ${names[subject] ?? subject} যাচাই। প্রশ্নটি শুনুন, তারপর একটি উত্তর বেছে নিন। ` +
+      "পাশের শব্দ বোতাম দিয়ে প্রশ্ন ও উত্তরগুলো আবার শুনতে পারেন। আপনার উত্তর বেছে নেওয়া মাত্র যাচাই হয়। " +
+      "এরপর পাতা বলে দেয় আপনার উত্তরটির মানে কী।";
+  }
   return `This is the marked ${subject} check. Listen to the question, then choose one answer. ` +
     "You can hear the question and the answers again with the sound button beside it. " +
     "Your answer is marked as soon as you choose it. The page then tells you what your answer means.";

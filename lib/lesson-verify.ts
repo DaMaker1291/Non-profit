@@ -48,7 +48,10 @@ const PLACEHOLDER = /\bTODO\b|\bTBD\b|lorem ipsum|\?\?\?/i;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function wordsOf(text: string): string[] {
-  return text.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w));
+  // Count a word if it carries a letter or digit in any script, so Bengali,
+  // Devanagari and Arabic prose is measured by the same pedagogy floors as
+  // English instead of appearing empty.
+  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
 }
 
 export function wordCount(text: string): number {

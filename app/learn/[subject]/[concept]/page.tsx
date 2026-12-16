@@ -282,7 +282,26 @@ export default function ConceptPage() {
       .catch(() => { /* offline: the English/plan lesson stays readable */ });
     return () => { alive = false; };
   }, [conceptId, teachLang, profileLoading]);
-  const authoredLesson = (teachLang === "hi" ? hindiLesson : null) ??
+  // THE BENGALI DRAFT IS FETCHED AFTER FIRST PAINT, for the same reason as the
+  // Hindi draft: the English bundle does not carry the 24 Bengali lessons. It is
+  // requested only when the profile's teaching language is Bengali.
+  const [bengaliLesson, setBengaliLesson] = useState<AuthoredLesson | null>(null);
+  useEffect(() => {
+    if (profileLoading) return;
+    if (teachLang !== "bn") {
+      setBengaliLesson(null);
+      return;
+    }
+    let alive = true;
+    api.bengaliLesson(conceptId)
+      .then((lesson) => {
+        if (alive && lesson) setBengaliLesson(lesson);
+      })
+      .catch(() => { /* offline: the English/plan lesson stays readable */ });
+    return () => { alive = false; };
+  }, [conceptId, teachLang, profileLoading]);
+  const authoredLesson = (teachLang === "bn" ? bengaliLesson : null) ??
+    (teachLang === "hi" ? hindiLesson : null) ??
     (teachLang === "ar" ? arabicLesson : null) ??
     (teachLang === "es" ? spanishLesson : null) ??
     authoredLessonFor(conceptId, teachLang) ??
@@ -309,7 +328,7 @@ export default function ConceptPage() {
    *  where it is). One sentence per state, and each states a fact. */
   const taughtHere = teachLang !== "en" &&
     (teachingLanguages(conceptId).includes(teachLang) ||
-      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar" || teachLang === "hi") && Boolean(authoredLesson)));
+      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar" || teachLang === "hi" || teachLang === "bn") && Boolean(authoredLesson)));
   // The SERVED view, not the bank's Question: the answer is not on the wire,
   // and the type is what stops a surface from reaching for it.
   const [q, setQ] = useState<QuestionView | null>(null);
@@ -899,7 +918,7 @@ export default function ConceptPage() {
   // THE PICTURE A FRAME CARRIES. The plan's own figure when it has one; for the
   // seven maths plans that deliberately have none, the lesson's authored
   // representation figure. Nothing is drawn and no lesson word is changed.
-  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, plan?.figure ?? null) : null;
+  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, teachLang === "en" ? plan?.figure ?? null : null) : null;
   // WHAT WE KNOW about this concept, from the LEDGER's projection — the same
   // rows Mind and the evidence record read, so "Application: Developing" means
   // the identical thing on all three surfaces. Null while the ledger is in
@@ -981,7 +1000,12 @@ export default function ConceptPage() {
       <h1>{ctitle(lang, c.id)}</h1>
       <p className="lead">{cblurb(lang, c.id)}</p>
       <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        {teachLang === "hi" ? (
+        {teachLang === "bn" ? (
+          <>
+            <span lang="bn">{ui.draftNoticeBn}</span>{" "}
+            <span lang="en">{ui.draftNoticeBnEn}</span>
+          </>
+        ) : teachLang === "hi" ? (
           <>
             <span lang="hi">{ui.draftNoticeHi}</span>{" "}
             <span lang="en">{ui.draftNoticeHiEn}</span>
@@ -1025,6 +1049,9 @@ export default function ConceptPage() {
             <br />
             <span lang="hi">{ui.draftNoticeHi}</span>{" "}
             <span lang="en">{ui.draftNoticeHiEn}</span>
+            <br />
+            <span lang="bn">{ui.draftNoticeBn}</span>{" "}
+            <span lang="en">{ui.draftNoticeBnEn}</span>
           </>
         )}
       </p>

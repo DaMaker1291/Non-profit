@@ -40,14 +40,16 @@ export function isNumericQuestion(q: Pick<Question, "responseKind">): boolean {
 }
 
 /** Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩), Extended Arabic-Indic digits (۰۱۲۳۴۵۶۷۸۹),
- *  Devanagari digits (०१२३४५६७८९) and the Arabic decimal/thousands marks, folded
- *  to ASCII digits and marks. A learner typing २ or ٢ or 2 has given the same
- *  number; the lesson's accepted answers stay in Western digits. */
+ *  Devanagari digits (०१२३४५६७८९), Bengali digits (০১২৩৪৫৬৭৮৯) and the Arabic
+ *  decimal/thousands marks, folded to ASCII digits and marks. A learner typing
+ *  ২ or २ or ٢ or 2 has given the same number; the lesson's accepted answers
+ *  stay in Western digits. */
 export function foldDigits(raw: string): string {
   return String(raw ?? "")
     .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
     .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
     .replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966))
+    .replace(/[\u09E6-\u09EF]/g, (d) => String(d.charCodeAt(0) - 0x09E6))
     .replace(/\u066B/g, ".")
     .replace(/\u066C/g, ",")
     .replace(/\u066A/g, "%");

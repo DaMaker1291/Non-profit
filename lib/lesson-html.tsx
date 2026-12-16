@@ -255,7 +255,7 @@ function escapeJson(value: unknown): string {
 export function buildLessonHtml(
   raw: string,
   lesson: AuthoredLesson,
-  options: { language?: string; hasSwahili?: boolean; hasFrench?: boolean; hasPortuguese?: boolean; hasSpanish?: boolean; hasArabic?: boolean; hasHindi?: boolean } = {},
+  options: { language?: string; hasSwahili?: boolean; hasFrench?: boolean; hasPortuguese?: boolean; hasSpanish?: boolean; hasArabic?: boolean; hasHindi?: boolean; hasBengali?: boolean } = {},
 ): string {
   const language = options.language ?? "en";
   const ui = lessonUi(language);
@@ -287,6 +287,10 @@ export function buildLessonHtml(
     // Hindi is left to right; marking the document language keeps Devanagari
     // shaping and read-aloud voices correct without any RTL attributes.
     html = html.replace(/<html\b[^>]*>/i, '<html lang="hi" dir="ltr">');
+  } else if (language === "bn") {
+    // Bengali is left to right. The language attribute keeps Bengali shaping
+    // and read-aloud voices correct, while formula blocks stay isolated LTR.
+    html = html.replace(/<html\b[^>]*>/i, '<html lang="bn" dir="ltr">');
   }
 
   // Framework preloads/modulepreloads would still make the browser fetch JS.
@@ -335,6 +339,7 @@ export function buildLessonHtml(
     hasSpanish: Boolean(options.hasSpanish),
     hasArabic: Boolean(options.hasArabic),
     hasHindi: Boolean(options.hasHindi),
+    hasBengali: Boolean(options.hasBengali),
   };
   const trailing = `<script type="application/json" id="lesson-data">${escapeJson(data)}</script><script src="/lesson-client.js" defer></script>`;
   if (html.includes("</body>")) html = html.replace("</body>", `${trailing}</body>`);
