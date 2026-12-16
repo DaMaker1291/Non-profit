@@ -626,6 +626,9 @@ export const ENGINE_SOURCES = [
   // THE HONEST CATALOGUE. Compiled so scripts/catalogue-check.mjs can assert
   // every count the public /catalogue page prints against the real engines.
   "lib/catalogue.ts",
+  // THE CLASS TEST PACK. Compiled so scripts/class-test-check.mjs can assert
+  // the page, the PDF and the printable pack all come from one content source.
+  "lib/class-test.ts",
 ];
 
 export const MIRROR_DIR = ".verify";

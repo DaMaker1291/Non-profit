@@ -14,7 +14,9 @@
 //   4. at least three marked checks (its assessment items).
 // A page without authored text is a coverage page. A page with authored text
 // that misses one of the four tests is listed as not a full lesson, with the
-// exact count it does have. Nothing is padded and no lesson is edited to pass.
+// exact count it does have. Nothing is padded. Batch 54 added the missing third
+// marked check to equations-stoich by hand (answerable from the lesson text), so
+// all 136 pages now pass the four-part test; the count is still measured here.
 //
 // EXAM SOURCES. Only mappings in lib/curricula/mappings.ts have a recorded
 // source. Every other specification says "not sourced" — a syllabus outline

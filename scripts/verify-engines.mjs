@@ -19801,10 +19801,7 @@ console.log("▸ Bengali draft lessons");
     const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
     if (!english) { bnProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
     const problems = translate.translationProblems(english, lesson, "bn")
-      .map((problem) => problem.problem)
-      .filter((problem) => !(
-        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
-      ));
+      .map((problem) => problem.problem);
     bnProblems.push(...problems);
     bnShare = Math.max(bnShare, translate.untranslatedShare(english, lesson));
     if (lesson.assessment.length < 3) {
@@ -19931,10 +19928,7 @@ console.log("▸ Hausa draft lessons");
     const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
     if (!english) { haProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
     const problems = translate.translationProblems(english, lesson, "ha")
-      .map((problem) => problem.problem)
-      .filter((problem) => !(
-        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
-      ));
+      .map((problem) => problem.problem);
     haProblems.push(...problems);
     haShare = Math.max(haShare, translate.untranslatedShare(english, lesson));
     if (lesson.assessment.length < 3) {
@@ -20069,10 +20063,7 @@ console.log("▸ Amharic draft lessons");
     const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
     if (!english) { amProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
     const problems = translate.translationProblems(english, lesson, "am")
-      .map((problem) => problem.problem)
-      .filter((problem) => !(
-        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
-      ));
+      .map((problem) => problem.problem);
     amProblems.push(...problems);
     amShare = Math.max(amShare, translate.untranslatedShare(english, lesson));
     if (lesson.assessment.length < 3) {
@@ -20231,10 +20222,7 @@ console.log("▸ Indonesian draft lessons");
     const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
     if (!english) { idProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
     const problems = translate.translationProblems(english, lesson, "id")
-      .map((problem) => problem.problem)
-      .filter((problem) => !(
-        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
-      ));
+      .map((problem) => problem.problem);
     idProblems.push(...problems);
     idShare = Math.max(idShare, translate.untranslatedShare(english, lesson));
     if (lesson.assessment.length < 3) {
@@ -20403,10 +20391,7 @@ console.log("▸ Vietnamese draft lessons");
     const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
     if (!english) { viProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
     const problems = translate.translationProblems(english, lesson, "vi")
-      .map((problem) => problem.problem)
-      .filter((problem) => !(
-        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
-      ));
+      .map((problem) => problem.problem);
     viProblems.push(...problems);
     viShare = Math.max(viShare, translate.untranslatedShare(english, lesson));
     if (lesson.assessment.length < 3) {

@@ -462,6 +462,10 @@ const ACCESS: Record<string, AccessRequirement> = {
   "/rooms": "public",
   "/hub": "public",
   "/teacher": "public",
+  // The class test pack is public CONTENT: a printable test and teacher sheet
+  // carry no learner record and must open on a school computer before anyone
+  // has signed in. Nothing on the page writes learner data.
+  "/class-test": "public",
   // Printable lessons are public CONTENT: a worksheet carries no learner record
   // and must open on a school computer before anyone has signed in. The answer
   // key under the same prefix checks a teaching account itself.

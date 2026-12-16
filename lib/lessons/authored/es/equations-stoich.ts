@@ -291,6 +291,25 @@ export const SPANISH_LESSON: AuthoredLesson = {
         ],
       },
     },
+    {
+      id: "a3",
+      kind: "short-answer",
+      prompt:
+        "Se queman por completo 32 g de metano. ¿Qué masa de dióxido de carbono se produce? La masa molar relativa del metano es 16. La del dióxido de carbono es 44.",
+      modelAnswer:
+        "32 g de metano son 32 ÷ 16 = 2 mol. La ecuación CH₄ + 2O₂ → CO₂ + 2H₂O da un mol de dióxido de carbono por cada mol de metano, así que se producen 2 mol de dióxido de carbono. A 44 g por mol, eso es 2 × 44 = 88 g.",
+      marking: [
+        "Convierte la masa de metano en moles dividiendo entre 16 para obtener 2 mol.",
+        "Usa la razón de uno a uno entre el metano y el dióxido de carbono de la ecuación ajustada.",
+        "Convierte los moles otra vez en masa e indica 88 g.",
+      ],
+      check: {
+                accepted: [
+          "88 g", "88g", "88.0 g", "88.0g", "88",
+          "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+        ],
+      },
+    },
   ],
 
   transfer: [

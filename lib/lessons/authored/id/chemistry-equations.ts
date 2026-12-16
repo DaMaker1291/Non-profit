@@ -283,7 +283,8 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
           "88g",
           "88.0 g",
           "88.0g",
-          "88"
+          "88",
+          "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g."
         ]
       }
     }

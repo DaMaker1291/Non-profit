@@ -279,6 +279,25 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         ],
       },
     },
+    {
+      id: "a3",
+      kind: "short-answer",
+      prompt:
+        "Gramu 32 za methani zinachoma kabisa. Masi gani ya kaboni dioksidi hutengenezwa? Uzito wa formula kwa uwiano wa methani ni 16 na wa kaboni dioksidi ni 44.",
+      modelAnswer:
+        "Gramu 32 za methani ni 32 ÷ 16 = moli 2. Mlinganyo CH₄ + 2O₂ → CO₂ + 2H₂O unatoa moli moja ya kaboni dioksidi kwa kila moli ya methani, kwa hiyo moli 2 za kaboni dioksidi hutengenezwa. Kwa gramu 44 kwa moli hiyo ni 2 × 44 = gramu 88.",
+      marking: [
+        "Anagawanya masi ya methani kwa 16 kupata moli 2.",
+        "Anachukua uwiano wa 1 : 1 kati ya methani na kaboni dioksidi kutoka mlinganyo uliosawazishwa.",
+        "Anabadilisha moli kuwa masi na kutaja gramu 88.",
+      ],
+      check: {
+                accepted: [
+          "88 g", "88g", "88.0 g", "88.0g", "88",
+          "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+        ],
+      },
+    },
   ],
   transfer: [
     {

@@ -291,6 +291,25 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         ],
       },
     },
+    {
+      id: "a3",
+      kind: "short-answer",
+      prompt:
+        "32 g de metano queimam completamente. Que massa de dióxido de carbono é produzida? A massa molar do metano é 16 e a do dióxido de carbono é 44.",
+      modelAnswer:
+        "32 g de metano são 32 ÷ 16 = 2 mol. A equação CH₄ + 2O₂ → CO₂ + 2H₂O dá um mol de dióxido de carbono por mol de metano, então são produzidos 2 mol de dióxido de carbono. A 44 g por mol, isso é 2 × 44 = 88 g.",
+      marking: [
+        "Converte a massa de metano em mols dividindo por 16 para obter 2 mol.",
+        "Usa a razão de 1 para 1 entre o metano e o dióxido de carbono da equação balanceada.",
+        "Converte os mols em massa e indica 88 g.",
+      ],
+      check: {
+                accepted: [
+          "88 g", "88g", "88.0 g", "88.0g", "88",
+          "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+        ],
+      },
+    },
   ],
 
   transfer: [

@@ -297,6 +297,25 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
         ],
       },
     },
+    {
+      id: "a3",
+      kind: "short-answer",
+      prompt:
+        "32 g of methane burns completely. What mass of carbon dioxide is produced? The relative formula mass of methane is 16 and of carbon dioxide is 44.",
+      modelAnswer:
+        "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+      marking: [
+        "Divides the mass of methane by 16 to obtain 2 mol.",
+        "Takes the 1 : 1 ratio between methane and carbon dioxide from the balanced equation.",
+        "Converts moles to mass and states 88 g.",
+      ],
+      check: {
+                accepted: [
+          "88 g", "88g", "88.0 g", "88.0g", "88",
+          "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+        ],
+      },
+    },
   ],
 
   transfer: [

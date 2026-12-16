@@ -291,6 +291,25 @@ export const ARABIC_LESSON: AuthoredLesson = {
         ],
       },
     },
+    {
+      id: "a3",
+      kind: "short-answer",
+      prompt:
+        "يحترق 32 g من الميثان احتراقًا تامًا. ما كتلة ثاني أكسيد الكربون الناتجة؟ الكتلة الصيغية النسبية للميثان 16. ولثاني أكسيد الكربون 44.",
+      modelAnswer:
+        "32 g من الميثان تساوي 32 ÷ 16 = 2 mol. والمعادلة CH₄ + 2O₂ → CO₂ + 2H₂O تعطي مولًا واحدًا من ثاني أكسيد الكربون لكل مول من الميثان، لذلك ينتج 2 mol من ثاني أكسيد الكربون. وعند 44 g لكل مول يكون ذلك 2 × 44 = 88 g.",
+      marking: [
+        "يحوّل كتلة الميثان إلى مولات بقسمتها على 16 فيحصل على 2 mol.",
+        "يستخدم نسبة 1 : 1 بين الميثان وثاني أكسيد الكربون من المعادلة الموزونة.",
+        "يحوّل المولات إلى كتلة ويذكر 88 g.",
+      ],
+      check: {
+                accepted: [
+          "88 g", "88g", "88.0 g", "88.0g", "88",
+          "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+        ],
+      },
+    },
   ],
 
   transfer: [

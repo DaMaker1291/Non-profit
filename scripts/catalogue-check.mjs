@@ -7,7 +7,9 @@
 //   · every one of the 136 concepts appears once, grouped in the printed order,
 //     with its real subject count;
 //   · a full lesson has authored text, a drawn figure, piper audio and at least
-//     three marked checks; a shortfall is named, never padded;
+//     three marked checks; every page currently passes, and a shortfall would
+//     be named, never padded; equations-stoich's third check (a3, 32 g methane
+//     → 88 g) is asserted against the English lesson;
 //   · every piper audio frame the catalogue counts exists in public/ and is not
 //     empty;
 //   · all 92 exam mappings are listed, and only the two with a recorded source
@@ -76,30 +78,36 @@ console.log("\n▸ Lesson pages: 136 concepts, grouped honestly");
     "every concept appears exactly once in the catalogue");
   ok(ROWS.every((row) => row.href === `/concepts/${row.conceptId}`), "every row links to its public lesson page");
   ok(T.full + T.incomplete + T.coverage === T.pages, "full + not full + coverage pages add up to the total");
-  ok(T.full === 135 && T.incomplete === 1 && T.coverage === 0,
-    `counts are 135 full, 1 not full, 0 coverage pages (got ${T.full}/${T.incomplete}/${T.coverage})`);
-  ok(T.lessonsWithThreeOrMoreChecks === 135, "135 pages have at least three marked checks");
+  ok(T.full === 136 && T.incomplete === 0 && T.coverage === 0,
+    `counts are 136 full, 0 not full, 0 coverage pages (got ${T.full}/${T.incomplete}/${T.coverage})`);
+  ok(T.lessonsWithThreeOrMoreChecks === 136, "136 pages have at least three marked checks");
   ok(T.lessonsWithServerMarked === 136, "every page has at least one server-marked item");
 
   const incomplete = ROWS.filter((row) => row.kind === "incomplete");
-  ok(incomplete.length === 1 && incomplete[0].conceptId === "equations-stoich" && incomplete[0].checks === 2,
-    `the one shortfall is named honestly: ${incomplete.map((row) => `${row.title} (${row.checks} checks)`).join(", ")}`);
-  ok(incomplete.length === 1 && incomplete[0].hasAuthoredText && incomplete[0].hasDrawnFigure && incomplete[0].hasPiperAudio,
-    "the shortfall already has authored text, a drawn figure and piper audio");
+  ok(incomplete.length === 0, "no page falls short of the full-lesson test");
   ok(ROWS.filter((row) => row.kind === "full").every((row) =>
     row.hasAuthoredText && row.hasDrawnFigure && row.hasPiperAudio && row.checks >= 3),
   "every full lesson passes the four-part test (text, figure, piper audio, three checks)");
-  ok(incomplete.every((row) => catalogue.lessonStatement(row).startsWith("Not a full lesson:") &&
-    catalogue.lessonStatement(row).includes("2 marked checks, not 3")),
-  "the not-full row says so in words and gives the real count");
   ok(ROWS.filter((row) => row.kind === "full").every((row) =>
     catalogue.lessonStatement(row).startsWith("Full lesson: authored text, drawn figure, piper audio,")),
   "every full row states text, drawn figure, piper audio and its check count");
 
+  const equations = ROWS.find((row) => row.conceptId === "equations-stoich");
+  const equationsLesson = A.AUTHORED_BY_CONCEPT["equations-stoich"];
+  const a3 = equationsLesson?.assessment.find((item) => item.id === "a3");
+  ok(equations?.kind === "full" && equations.checks === 3 && equations.serverMarkedChecks === 2,
+    "Chemical equations is a full lesson with 3 marked checks, 2 marked by the server");
+  ok(Boolean(a3) && a3.kind === "short-answer" && AS.isGradable(a3) && a3.check?.accepted.includes("88 g") &&
+    a3.check?.accepted.includes(a3.modelAnswer),
+  "equations-stoich a3 is a server-marked short answer that accepts 88 g and its own model answer");
+  ok(Boolean(a3) && /32 g of methane/.test(a3.prompt) && /relative formula mass/.test(a3.prompt) &&
+    /88 g/.test(a3.modelAnswer) && /CH₄ \+ 2O₂ → CO₂ \+ 2H₂O/.test(a3.modelAnswer),
+  "equations-stoich a3 asks about 32 g of methane and uses the lesson's balanced equation");
+
   const checks = A.AUTHORED_LESSONS.reduce((sum, lesson) => sum + lesson.assessment.length, 0);
   const serverMarked = A.AUTHORED_LESSONS.reduce(
     (sum, lesson) => sum + lesson.assessment.filter((item) => AS.isGradable(item)).length, 0);
-  ok(checks === 604 && serverMarked === 300 && T.checks === checks && T.serverMarkedChecks === serverMarked,
+  ok(checks === 605 && serverMarked === 301 && T.checks === checks && T.serverMarkedChecks === serverMarked,
     `marked checks add up from the real lessons: ${checks} total, ${serverMarked} server-marked (got ${T.checks}/${T.serverMarkedChecks})`);
   ok(T.selfCheckedChecks === 304 && T.selfCheckedChecks + T.serverMarkedChecks === T.checks,
     "the other 304 marked checks are written answers checked against criteria");
@@ -242,7 +250,8 @@ console.log("\n▸ The public page and the links to it");
   ok(/className="btn"[\s\S]{0,80}href="\/concepts"/.test(page) || /href="\/concepts"[\s\S]{0,80}className="btn"/.test(page),
     "the free lessons link is on the page");
   ok(!/\bimg\b|<svg|<canvas/.test(page), "the page uses no images or drawn figures (so no image alt text is missing)");
-  ok(!/\bready\b/i.test(page) && !/verified by a native/i.test(page),
+  const languageSection = page.slice(page.indexOf('id="languages"'));
+  ok(languageSection.length > 0 && !/\bready\b/i.test(languageSection) && !/verified by a native/i.test(page),
     "no translation is called ready or verified by a native speaker");
   ok(page.includes("<details") && page.includes("Terms still marked for confirmation"), "term lists use native keyboard-accessible disclosures");
   ok(/Machine draft, awaiting review by a native \{language\.name\}-speaking teacher\./.test(page),
@@ -251,10 +260,17 @@ console.log("\n▸ The public page and the links to it");
   const landing = withoutComments(text("components/landing.tsx"));
   ok(landing.includes('href="/catalogue"') && landing.includes("Honest catalogue"),
     "the home page links to /catalogue");
+  const pageFlat = page.replace(/\s+/g, " ");
+  ok(pageFlat.includes('href="/class-test"') && pageFlat.includes("Class test pack") &&
+    pageFlat.includes("The test is ready and not yet run anywhere.") && pageFlat.includes("No learning gain is claimed."),
+  "the catalogue links to the class test pack and says it is ready and not yet run anywhere");
   const teachers = withoutComments(text("app/for-teachers/page.tsx"));
   ok(teachers.includes('href="/catalogue"'), "the teacher page links to /catalogue");
   ok(!teachers.includes("Lessons and audio are English only") && teachers.includes("machine-draft lessons awaiting a"),
     "the teacher page no longer says lessons and audio are English only");
+  ok(teachers.includes('href="/class-test"') && teachers.includes("Class test pack") &&
+    teachers.includes("ready and not yet run anywhere"),
+  "the teacher page links to the class test pack and says it is ready and not yet run anywhere");
 }
 
 console.log(`\n${passed} passed, ${failures.length} failed.`);

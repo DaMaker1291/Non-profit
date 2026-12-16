@@ -45,6 +45,12 @@ export default function ForTeachers() {
         <strong>Test it.</strong> Set up a free profile, then pick one subject and one lesson. Ask one
         question before; teach it; ask it again.
       </p>
+      <p className="small" style={{ margin: "6px 0 0" }}>
+        <strong>Class test pack.</strong> A printable pre-test and post-test of the same 10 questions on
+        fractions, decimals, percentages, negatives and ratio, with a mark scheme and a one-page
+        teacher sheet. The test is ready and not yet run anywhere.{" "}
+        <Link href="/class-test">Open the class test pack</Link>.
+      </p>
 
       <p style={{ marginTop: 12 }}>
         <Link className="btn" href="/concepts">Choose a lesson →</Link>

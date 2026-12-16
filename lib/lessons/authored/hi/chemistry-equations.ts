@@ -295,6 +295,25 @@ export const HINDI_LESSON: AuthoredLesson = {
         ],
       },
     },
+    {
+      id: "a3",
+      kind: "short-answer",
+      prompt:
+        "32 g मीथेन पूरी तरह जलता है। कितना कार्बन डाइऑक्साइड बनता है? मीथेन का आपेक्षिक सूत्र द्रव्यमान 16 है और कार्बन डाइऑक्साइड का 44 है।",
+      modelAnswer:
+        "मीथेन के 32 g, 32 ÷ 16 = 2 mol हैं। समीकरण CH₄ + 2O₂ → CO₂ + 2H₂O हर मोल मीथेन से एक मोल कार्बन डाइऑक्साइड देता है, इसलिए 2 mol कार्बन डाइऑक्साइड बनता है। 44 g प्रति मोल पर यह 2 × 44 = 88 g है।",
+      marking: [
+        "मीथेन के द्रव्यमान को 16 से भाग देकर 2 mol निकालता है।",
+        "संतुलित समीकरण से मीथेन और कार्बन डाइऑक्साइड का 1 : 1 अनुपात लेता है।",
+        "मोल को द्रव्यमान में बदलकर 88 g लिखता है।",
+      ],
+      check: {
+                accepted: [
+          "88 g", "88g", "88.0 g", "88.0g", "88",
+          "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+        ],
+      },
+    },
   ],
 
   transfer: [

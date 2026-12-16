@@ -632,6 +632,46 @@
         "screenshots/design/catalogue-1024.png",
         "screenshots/design/catalogue-1440.png"
       ]
+    },
+    {
+      "route": "/class-test",
+      "file": "app/class-test/page.tsx",
+      "screen": "Class test pack",
+      "surface": "public",
+      "grandfathered": false,
+      "status": "reviewed",
+      "reviewedAt": "2026-12-16",
+      "reviewedBy": "Buffy",
+      "method": "browser",
+      "viewports": [
+        320,
+        375,
+        430,
+        768,
+        1024,
+        1440
+      ],
+      "states": [
+        "default",
+        "focus",
+        "hover"
+      ],
+      "accessibility": [
+        "keyboard",
+        "focus-visible",
+        "contrast",
+        "labels",
+        "reflow",
+        "touch-targets"
+      ],
+      "evidence": [
+        "screenshots/design/class-test-320.png",
+        "screenshots/design/class-test-375.png",
+        "screenshots/design/class-test-430.png",
+        "screenshots/design/class-test-768.png",
+        "screenshots/design/class-test-1024.png",
+        "screenshots/design/class-test-1440.png"
+      ]
     }
   ]
 }

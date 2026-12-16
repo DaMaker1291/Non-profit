@@ -73,6 +73,7 @@ export default function CataloguePage() {
         <a href="#lessons">Lessons ({TOTAL_LESSONS})</a>
         <a href="#exam-mappings">Exam mappings ({CATALOGUE_MAPPINGS.total})</a>
         <a href="#languages">Languages ({CATALOGUE_LANGUAGES.length})</a>
+        <Link href="/class-test">Class test pack</Link>
       </nav>
 
       <section id="not-proven" className="alert catalogue-limits" aria-labelledby="not-proven-heading">
@@ -86,6 +87,25 @@ export default function CataloguePage() {
         <p className="small" style={{ margin: "8px 0 0" }}>
           None of the lesson pages has a named teacher review or a learner-testing record. None of the
           translated drafts has a named reviewer.
+        </p>
+      </section>
+
+      <section className="card flat catalogue-class-test" aria-labelledby="catalogue-class-test-heading">
+        <h2 className="h2" id="catalogue-class-test-heading">
+          Class test pack
+        </h2>
+        <p>
+          A printable pre-test and post-test of the same 10 questions, with a mark scheme and a
+          one-page teacher sheet. Topics: fractions, decimals, percentages, negatives and ratio.
+        </p>
+        <p className="small">
+          <strong>The test is ready and not yet run anywhere.</strong> No class has used it yet. No
+          learning gain is claimed.
+        </p>
+        <p>
+          <Link className="btn secondary" href="/class-test">
+            Open the class test pack →
+          </Link>
         </p>
       </section>
 

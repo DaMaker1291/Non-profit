@@ -294,6 +294,25 @@ export const FRENCH_LESSON: AuthoredLesson = {
         ],
       },
     },
+    {
+      id: "a3",
+      kind: "short-answer",
+      prompt:
+        "32 g de méthane brûlent complètement. Quelle masse de dioxyde de carbone est produite ? La masse molaire du méthane est 16 et celle du dioxyde de carbone est 44.",
+      modelAnswer:
+        "32 g de méthane font 32 ÷ 16 = 2 mol. L'équation CH₄ + 2O₂ → CO₂ + 2H₂O donne une mole de dioxyde de carbone par mole de méthane, donc il se produit 2 mol de dioxyde de carbone. À 44 g par mole, cela fait 2 × 44 = 88 g.",
+      marking: [
+        "Convertit la masse de méthane en moles en divisant par 16 pour obtenir 2 mol.",
+        "Utilise le rapport de 1 à 1 entre le méthane et le dioxyde de carbone donné par l'équation équilibrée.",
+        "Reconvertit les moles en masse et indique 88 g.",
+      ],
+      check: {
+                accepted: [
+          "88 g", "88g", "88.0 g", "88.0g", "88",
+          "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+        ],
+      },
+    },
   ],
 
   transfer: [
