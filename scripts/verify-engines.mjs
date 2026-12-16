@@ -20491,6 +20491,56 @@ console.log("▸ Vietnamese draft lessons");
     !/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u1369-\u137C]/.test(JSON.stringify(vi.VIETNAMESE_LESSONS)),
     "the Vietnamese lesson prose uses Western digits 0-9",
   );
+  const viLessonJson = JSON.stringify(vi.VIETNAMESE_LESSONS);
+  ok(
+    !/ZQX\d+QZ/.test(viLessonJson),
+    "no untranslated formula placeholder remains in the Vietnamese lessons",
+  );
+  const bannedViCalques = [
+    "vô nghĩa", "bóng mờ", "tô bóng", "nhà máy", "tiềm năng", "entanpy", "Bọ ve",
+    "món quà hàng đầu", "số tổng hợp", "hệ số chung", "hệ số nguyên tố", "3-by-3",
+    "4-wide", "học kỳ giữa", "điều khoản chéo", "tung hứng", "trượt dốc",
+  ];
+  ok(
+    bannedViCalques.every((term) => !viLessonJson.includes(term)),
+    `the Vietnamese lessons contain none of the repaired mistranslations (${bannedViCalques.filter((term) => viLessonJson.includes(term)).join(", ") || "none"})`,
+  );
+  const viLabelValues = [...viLessonJson.matchAll(/"label":"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+  const englishViLabels = viLabelValues.filter((value) =>
+    /\b(voltage|current|resistance|factor|multiple|greater|between|correct|division|repeating|with|the|of)\b/i.test(value));
+  ok(
+    [
+      "ước của 36 lớn hơn 10",
+      "bội của 7 nằm giữa 20 và 30",
+      "một phép chia đúng cho 2/3",
+      "0,41666... với chữ số 6 lặp lại",
+      "cường độ dòng điện × điện trở",
+      "hiệu điện thế ÷ điện trở",
+      "cường độ dòng điện × thời gian",
+      "hoàn thành hình vuông có cạnh x + 3",
+    ].every((text) => viLessonJson.includes(text)) &&
+      viLabelValues.length > 0 && englishViLabels.length === 0,
+    `Vietnamese structured table labels and repaired captions are in Vietnamese (${englishViLabels.slice(0, 3).join(", ") || "no English table labels"})`,
+  );
+  const viCore = fs.readFileSync(path.join(process.cwd(), "lib/i18n-core.ts"), "utf8");
+  const viQuick = fs.readFileSync(path.join(process.cwd(), "components/lang-quick.tsx"), "utf8");
+  const viClient = fs.readFileSync(path.join(process.cwd(), "lib/client.tsx"), "utf8");
+  ok(
+    viCore.includes("export const TEACHING_LANGS") &&
+      viQuick.includes("TEACHING_LANGS.map") &&
+      viQuick.includes('l.code === "vi"') &&
+      viClient.includes('key === "openmind:teaching" ? TEACHING_LANGS : LANGS'),
+    "Vietnamese can be chosen as a teaching language on /access without changing the 15 interface dictionaries",
+  );
+  const viConceptsPage = fs.readFileSync(path.join(process.cwd(), "app/concepts/[concept]/page.tsx"), "utf8");
+  const viHtmlSource = fs.readFileSync(path.join(process.cwd(), "lib/lesson-html.tsx"), "utf8");
+  ok(
+    viConceptsPage.includes('lessonLang === "vi" ? "Cách dùng bài học này"') &&
+      viConceptsPage.includes('lessonLang === "vi" ? undefined : frameFigureFor(c.id)') &&
+      viHtmlSource.includes('language === "vi" ? undefined : frameFigureFor(conceptId)') &&
+      viHtmlSource.includes("bài học tiếng Việt (bản nháp)"),
+    "Vietnamese pages do not show the English frame-figure description or English lesson title",
+  );
   ok(
     answer.parseNumericInput("123") === 123 &&
       answer.parseNumericInput("0.75") === 0.75,

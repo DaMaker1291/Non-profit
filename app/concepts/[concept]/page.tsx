@@ -79,13 +79,22 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(
-  { params }: { params: Promise<{ concept: string }> },
+  { params, searchParams }: { params: Promise<{ concept: string }>; searchParams?: Promise<{ lang?: string }> },
 ): Promise<Metadata> {
-  const { concept } = await params;
+  const [{ concept }, query] = await Promise.all([params, searchParams ?? Promise.resolve({} as { lang?: string })]);
   const found = getConcept(concept);
   const lesson = found ? authoredLessonFor(found.id) : null;
   if (!found || !lesson || !hasPublicLesson(found.id)) {
     return { title: "Lesson not found", robots: { index: false, follow: false } };
+  }
+  if (query.lang === "vi" && vietnameseLessonFor(found.id)) {
+    const viTitle = vietnameseTitleFor(found.id);
+    return pageMetadata({
+      title: `${viTitle} — bài học miễn phí, ví dụ mẫu và luyện tập`,
+      description: "Bài học tiếng Việt bản nháp: giải thích ý tưởng, ví dụ mẫu, luyện tập có phản hồi, bài kiểm tra có chấm điểm và bài vận dụng. Miễn phí, không cần tài khoản để đọc. Chưa có giáo viên người Việt bản ngữ kiểm tra.",
+      path: `/concepts/${found.id}?lang=vi`,
+      type: "article",
+    });
   }
 
   return pageMetadata({
@@ -341,7 +350,7 @@ export default async function PublicLessonPage(
           The rest is true and worth keeping, so it is one tap away under "How
           this page works" — and the suite refuses the method words on this
           screen, so the paragraph cannot come back. */}
-      <section className="card soft public-lesson-note" aria-label="How to use this lesson">
+      <section className="card soft public-lesson-note" aria-label={lessonLang === "vi" ? "Cách dùng bài học này" : "How to use this lesson"}>
         <p className="reading" style={{ margin: 0 }}>
           {lessonLang === "bn" ? (
             <>
@@ -737,14 +746,14 @@ export default async function PublicLessonPage(
       <AudioTranscript
         frames={audioFrames}
         lang={lessonLang}
-        heading={lessonLang === "bn" ? "বলা পাঠ পড়ুন" : lessonLang === "ha" ? "Karanta darasin magana" : lessonLang === "hi" ? "बोला गया पाठ पढ़िए" : lessonLang === "ar" ? "اقرأ الدرس المنطوق" : lessonLang === "es" ? "Leer la lección hablada" : lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
+        heading={lessonLang === "bn" ? "বলা পাঠ পড়ুন" : lessonLang === "ha" ? "Karanta darasin magana" : lessonLang === "hi" ? "बोला गया पाठ पढ़िए" : lessonLang === "vi" ? "Đọc bài học bằng lời" : lessonLang === "ar" ? "اقرأ الدرس المنطوق" : lessonLang === "es" ? "Leer la lección hablada" : lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
       />
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a
           flashcard deck and a quick check built from this lesson, before the
           full read. Nothing is marked here, and nothing is sent away to an
           unverified third-party resource. */}
-      <LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id))} />
+      <LessonStudio studio={lessonStudioFor(lesson, lessonLang, lessonLang === "vi" ? undefined : frameFigureFor(c.id))} />
 
       {/* THE PLAN'S OWN PICTURE, WHERE THE AUTHORED LESSON HAS NO DRAWING OF
           THAT KIND. Thirty-one

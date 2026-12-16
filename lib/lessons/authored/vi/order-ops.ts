@@ -67,7 +67,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Dấu ngoặc, lũy thừa, rồi nhân và chia",
       "paragraphs": [
         "Đây là thứ tự. Dấu ngoặc đến trước. Sau đó, lũy thừa, còn được gọi là số mũ. Sau đó nhân và chia. Sau đó cộng và trừ. Trước tiên hãy làm việc bên trong dấu ngoặc trong cùng. Dấu ngoặc tồn tại để nói rằng phần này là một lượng. Tiếp theo là lũy thừa, bởi vì lũy thừa là một cách viết ngắn gọn để viết các thừa số bằng nhau. Phép nhân và phép chia có cùng cấp bậc. Phép cộng và phép trừ chia sẻ thứ hạng bên dưới. Khi hai thao tác có cùng thứ hạng, hãy thực hiện từ trái sang phải.",
-        "Công suất là một cách ngắn gọn để viết phép nhân lặp lại. Hai lập phương có nghĩa là hai nhân hai nhân hai. Đó là tám. Công suất là một đại lượng, vì vậy hãy tính nó trước khi nhân nó. Trong ba cộng hai nhân hai, lũy thừa là tám. Thế thì tám lần hai là mười sáu. Sau đó cộng ba một lần và bạn có được mười chín. Sức mạnh chỉ áp dụng cho số ngay bên dưới nó. Số đó được gọi là cơ số. Số mũ chỉ áp dụng cho cơ số chứ không áp dụng cho toàn bộ biểu thức.",
+        "Lũy thừa là cách viết ngắn gọn của phép nhân lặp lại. 2³ có nghĩa là 2 × 2 × 2 = 8. Lũy thừa là một giá trị, nên hãy tính nó trước khi nhân. Trong 3 + 2³ × 2, lũy thừa cho 8. Sau đó 8 × 2 = 16. Cuối cùng cộng 3 để được 19. Lũy thừa chỉ áp dụng cho số ngay bên dưới nó. Số đó gọi là cơ số. Số mũ chỉ áp dụng cho cơ số, không áp dụng cho cả biểu thức.",
         "Việc chia sẻ thứ hạng quan trọng hơn vẻ ngoài của nó. Mười hai chia ba lần hai là tám. Nó không phải là hai. Phép chia thực hiện trước, sau đó là phép nhân. Hai cái không nằm dưới dấu chia. Phép trừ phép tính theo cách tương tự. Mười trừ ba trừ hai bằng năm. Phép trừ đầu tiên để lại bảy. Cái thứ hai mất hai từ đó. Đọc biểu thức dưới dạng một chuỗi các bước ở mỗi cấp. Đừng đọc nó như một danh sách các ký hiệu."
       ]
     },
@@ -164,7 +164,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "steps": [
         {
           "move": "Trước tiên hãy xử lý nguồn điện: 2³ = 2 × 2 × 2 = 8.",
-          "why": "Công suất là một phép nhân nhỏ gọn. Vì vậy, nó là một lượng và nó xếp hạng cao hơn các phép tính xung quanh nó."
+          "why": "Lũy thừa là một phép nhân nhỏ gọn. Vì vậy, nó là một lượng và nó xếp hạng cao hơn các phép tính xung quanh nó."
         },
         {
           "move": "Nhân 8 với 2: 8 × 2 = 16.",
@@ -265,7 +265,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "prompt": "Hãy tập 5 + 3 × 2².",
       "modelAnswer": "17",
       "marking": [
-        "Đánh giá công suất 2² là 4 trước khi nhân.",
+        "Đánh giá lũy thừa 2² là 4 trước khi nhân.",
         "Nhân 3 × 4 = 12, sau đó thêm 5 vào tích để nhận 17."
       ],
       "check": {

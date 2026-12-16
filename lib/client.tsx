@@ -11,7 +11,7 @@ import {
   deriveLifecycle, profileStatusOf, resolveRoute, safeReturnPath, withReturn,
   type AuthStatus, type Lifecycle, type ProfileStatus, type RouteDecision,
 } from "./app-state";
-import { LANGS, isRtl, langMeta, translator } from "./i18n-core";
+import { LANGS, TEACHING_LANGS, isRtl, langMeta, translator } from "./i18n-core";
 import { loadLanguageDict } from "./i18n-client";
 import { clearKioskSession } from "./kiosk-session";
 import { clearOfflineLearner } from "./offline-pack";
@@ -800,7 +800,8 @@ export interface LearnLangs { teaching: string; answer: string; school: string }
 function readStored(key: string, fallback: string): string {
   if (typeof window === "undefined") return fallback;
   const v = window.localStorage.getItem(key);
-  return v && LANGS.some((l) => l.code === v) ? v : fallback;
+  const allowed = key === "openmind:teaching" ? TEACHING_LANGS : LANGS;
+  return v && allowed.some((l) => l.code === v) ? v : fallback;
 }
 
 export function useLearnLangs(profileLang?: string): {

@@ -27,6 +27,7 @@ import { studioChrome } from "@/lib/lesson-studio-i18n";
 import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
+import { vietnameseTitleFor } from "@/lib/lessons/authored/vi";
 import { isGradable } from "@/lib/lesson-assessment";
 import type { AuthoredLesson } from "@/lib/lesson-contract";
 import type { StoryboardFrame } from "@/lib/lesson-storyboard";
@@ -113,7 +114,7 @@ function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnTyp
 
 export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const conceptId = lesson.conceptId;
-  const studio = lessonStudioFor(lesson, language, frameFigureFor(conceptId));
+  const studio = lessonStudioFor(lesson, language, language === "vi" ? undefined : frameFigureFor(conceptId));
   const chrome = studioChrome(language);
 
   const framesHtml = studio.frames.map((frame) => frameMarkup(frame, studio.language, chrome));
@@ -295,6 +296,10 @@ export function buildLessonHtml(
   } else if (language === "vi") {
     // Vietnamese uses Latin script with diacritics and reads left to right.
     html = html.replace(/<html\b[^>]*>/i, '<html lang="vi" dir="ltr">');
+    const viTitle = vietnameseTitleFor(lesson.conceptId);
+    if (viTitle) {
+      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${viTitle} — bài học tiếng Việt (bản nháp)</title>`);
+    }
   } else if (language === "am") {
     // Amharic uses Ethiopic script and reads left to right. The language
     // attribute keeps Ethiopic shaping and read-aloud voices correct, while

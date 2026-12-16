@@ -15,12 +15,12 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "declaredStatus": "draft",
   "objectives": [
     {
-      "statement": "Giải thích số mũ dưới dạng số lượng các yếu tố lặp lại. Tính lũy thừa mà không coi số mũ là một số nhân.",
+      "statement": "Giải thích số mũ dưới dạng số lượng các thừa số lặp lại. Tính lũy thừa mà không coi số mũ là một số nhân.",
       "evidence": "Người học nói 3⁴ là 3 × 3 × 3 × 3 = 81 chứ không phải 12, giải thích tại sao 2¹⁰ là 1024 chứ không phải 20 và đọc 2x³ là 2 × x³ chứ không phải (2x)³."
     },
     {
       "statement": "Sử dụng các luật nhân, chia và lũy thừa của các biểu thức có cùng cơ số. Nói tại sao mỗi luật đều đúng.",
-      "evidence": "Người học đơn giản hóa 3a² × 4a³ thành 12a⁵, 8x⁵ ÷ 2x² thành 4x³ và (2x³)² × x⁴ thành 4x¹⁰, lấy số học chỉ mục từ các bản sao viết và từ chối kết hợp 2³ × 3² thành một sức mạnh."
+      "evidence": "Người học đơn giản hóa 3a² × 4a³ thành 12a⁵, 8x⁵ ÷ 2x² thành 4x³ và (2x³)² × x⁴ thành 4x¹⁰, lấy số học số mũ từ các bản sao viết và từ chối kết hợp 2³ × 3² thành một lũy thừa."
     },
     {
       "statement": "Giải thích và tính các số mũ 0, âm và phân số. Rút ra chúng từ định luật chia và từ nghịch đảo của phép nhân.",
@@ -51,22 +51,22 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     ]
   },
   "introduction": {
-    "hook": "Tờ giấy có độ dày khoảng 0,1 mm. Gấp nó làm đôi mười lần. Ngăn xếp sẽ dày 0,1 × 2¹⁰ = 102,4 mm. Đó là về chiều rộng của bàn tay của bạn. Ngăn xếp có các lớp 1024. Nó không có các lớp 10 × 2 = 20. Số tăng nhỏ ở đây được gọi là số mũ. Chỉ mục đếm số lượng bản sao bạn nhân lên. Vì vậy, việc nhân đôi lặp đi lặp lại sẽ tăng nhanh hơn nhiều so với phép cộng lặp lại. Cách viết tắt tương tự cho thấy tại sao 2⁵ × 2³ = 2⁸. Nhưng 2⁵ + 2³ là 40. Luật nhân nối các bản sao. Ngoài ra thì không.",
-    "why": "Chỉ mục không phải là một hoạt động mới. Nó là tốc ký cho phép nhân lặp đi lặp lại. Đó là lý do tại sao luật pháp rất đơn giản. Lấy a² × a³. Viết nó ra sẽ có năm bản sao của a, do đó số lượng sẽ cộng lại. Chia a⁵ cho a² sẽ loại bỏ hai trong số chúng. (a²)³ là ba nhóm gồm hai bản sao. Định luật chỉ đúng khi cơ số giống nhau. Các bản sao của các số khác nhau không thể đếm cùng nhau. Số 0, số mũ âm và phân số không phải là ba trường hợp ngoại lệ riêng biệt. lũy thừa a⁰ đến từ việc chia một lũy thừa cho chính nó. lũy thừa a⁻² đến từ việc thực hiện phép trừ dưới 0. lũy thừa a¹⁄² xuất phát từ việc hỏi số lần chính nó cho ra. Làm việc cả hai bên."
+    "hook": "Tờ giấy có độ dày khoảng 0,1 mm. Gấp nó làm đôi mười lần. Ngăn xếp sẽ dày 0,1 × 2¹⁰ = 102,4 mm. Đó là về chiều rộng của bàn tay của bạn. Ngăn xếp có các lớp 1024. Nó không có các lớp 10 × 2 = 20. Số tăng nhỏ ở đây được gọi là số mũ. Số mũ đếm số lượng bản sao bạn nhân lên. Vì vậy, việc nhân đôi lặp đi lặp lại sẽ tăng nhanh hơn nhiều so với phép cộng lặp lại. Cách viết tắt tương tự cho thấy tại sao 2⁵ × 2³ = 2⁸. Nhưng 2⁵ + 2³ là 40. Luật nhân nối các bản sao. Ngoài ra thì không.",
+    "why": "Số mũ không phải là một hoạt động mới. Nó là tốc ký cho phép nhân lặp đi lặp lại. Đó là lý do tại sao luật pháp rất đơn giản. Lấy a² × a³. Viết nó ra sẽ có năm bản sao của a, do đó số lượng sẽ cộng lại. Chia a⁵ cho a² sẽ loại bỏ hai trong số chúng. (a²)³ là ba nhóm gồm hai bản sao. Định luật chỉ đúng khi cơ số giống nhau. Các bản sao của các số khác nhau không thể đếm cùng nhau. Số 0, số mũ âm và phân số không phải là ba trường hợp ngoại lệ riêng biệt. lũy thừa a⁰ đến từ việc chia một lũy thừa cho chính nó. lũy thừa a⁻² đến từ việc thực hiện phép trừ dưới 0. lũy thừa a¹⁄² xuất phát từ việc hỏi số lần chính nó cho ra. Làm việc cả hai bên."
   },
   "explanation": [
     {
-      "heading": "Chỉ mục đếm số bản sao. Nó không nhân lên.",
+      "heading": "Số mũ đếm số bản sao. Nó không nhân lên.",
       "paragraphs": [
-        "Ký hiệu aⁿ có nghĩa là n bản sao của a nhân với nhau. Vậy a⁵ = a × a × a × a × a. a là cơ số. Cơ số là số được nhân. 5 là chỉ mục. Một tên khác cho số mũ là số mũ. Chỉ mục đếm số bản sao. Nó không phải là một số nhân. 3⁴ = 3 × 3 × 3 × 3 = 81. Nó không phải là 3 × 4 = 12. Tương tự như vậy 2¹⁰ = 1024, không phải 20. Đánh giá một sức mạnh là tính ra giá trị của nó. Đây là lý do tại sao sức mạnh phát triển rất nhanh. Nhân đôi số mũ sẽ bình phương giá trị, vì a²ⁿ = (aⁿ)². Nhân đôi số nhân chỉ nhân đôi kết quả.",
-        "Ký hiệu đã có sẵn trong đơn vị diện tích và thể tích. Hình vuông có cạnh 5 cm có diện tích 5² = 25 cm². Đó là 5 × 5 bình phương của 1 cm². Khối lập phương có cạnh 5 cm có thể tích 5³ = 125 cm³. Trong đại số, cách viết tắt tương tự giữ cho các biểu thức ngắn gọn. Tích x · x · x là x³. Sức mạnh chỉ thuộc về con số được viết trên đó. Vậy 2x³ có nghĩa là 2 × x³. 2 là hệ số. Hệ số là số nhân phần chữ cái. Dấu ngoặc thay đổi đế. (2x)³ = 8x³, trong khi 2x³ = 2 × x³."
+        "Ký hiệu aⁿ có nghĩa là n bản sao của a nhân với nhau. Vậy a⁵ = a × a × a × a × a. a là cơ số. Cơ số là số được nhân. 5 là số mũ. Một tên khác cho số mũ là số mũ. Số mũ đếm số bản sao. Nó không phải là một số nhân. 3⁴ = 3 × 3 × 3 × 3 = 81. Nó không phải là 3 × 4 = 12. Tương tự như vậy 2¹⁰ = 1024, không phải 20. Đánh giá một lũy thừa là tính ra giá trị của nó. Đây là lý do tại sao lũy thừa phát triển rất nhanh. Nhân đôi số mũ sẽ bình phương giá trị, vì a²ⁿ = (aⁿ)². Nhân đôi số nhân chỉ nhân đôi kết quả.",
+        "Ký hiệu đã có sẵn trong đơn vị diện tích và thể tích. Hình vuông có cạnh 5 cm có diện tích 5² = 25 cm². Đó là 5 × 5 bình phương của 1 cm². Khối lập phương có cạnh 5 cm có thể tích 5³ = 125 cm³. Trong đại số, cách viết tắt tương tự giữ cho các biểu thức ngắn gọn. Tích x · x · x là x³. Lũy thừa chỉ thuộc về con số được viết trên đó. Vậy 2x³ có nghĩa là 2 × x³. 2 là hệ số. Hệ số là số nhân phần chữ cái. Dấu ngoặc thay đổi đế. (2x)³ = 8x³, trong khi 2x³ = 2 × x³."
       ]
     },
     {
       "heading": "Nhân thêm số đếm. Phép chia trừ chúng.",
       "paragraphs": [
         "Bắt đầu với a² × a³ = (a × a)(a × a × a) = a⁵. Hai nhóm bản sao được viết lần lượt. Vì vậy, số lượng của họ thêm vào. Nói chung aᵐ × aⁿ = aᵐ⁺ⁿ. Điều này chỉ đúng khi cơ số giống nhau. Điều kiện đó không phải là trang trí. 2³ × 2² = 2⁵. Nhưng 2³ × 3² không thể được viết dưới dạng một lũy thừa. Các bản sao có số lượng khác nhau. Giá trị của nó là 8 × 9 = 72, không phải 6⁵.",
-        "Phòng hủy bản sao. Bây giờ chia a⁵ cho a². Hai bản sao bị hủy và còn lại ba bản. Vậy aᵐ ÷ aⁿ = aᵐ⁻ⁿ, miễn là a không bằng 0. Các hệ số được xử lý ngoài lũy thừa. Hệ số không phải là lũy thừa của cơ số. 3a² × 4a³ = (3 × 4)(a² × a³) = 12a⁵. Ngoài ra 8x⁵ ÷ 2x² = 4x³. Công suất được nâng lên thành công suất nhân các số mũ. (a²)³ có nghĩa là ba bản sao của a². Đó là sáu bản sao của a. Vậy (aᵐ)ⁿ = aᵐⁿ. Đây là một luật khác với phép nhân. Trộn lẫn cả hai là lỗi chỉ mục phổ biến nhất."
+        "Phòng hủy bản sao. Bây giờ chia a⁵ cho a². Hai bản sao bị triệt tiêu và còn lại ba bản. Vậy aᵐ ÷ aⁿ = aᵐ⁻ⁿ, miễn là a không bằng 0. Các hệ số được xử lý ngoài lũy thừa. Hệ số không phải là lũy thừa của cơ số. 3a² × 4a³ = (3 × 4)(a² × a³) = 12a⁵. Ngoài ra 8x⁵ ÷ 2x² = 4x³. Lũy thừa được nâng lên thành lũy thừa nhân các số mũ. (a²)³ có nghĩa là ba bản sao của a². Đó là sáu bản sao của a. Vậy (aᵐ)ⁿ = aᵐⁿ. Đây là một luật khác với phép nhân. Trộn lẫn cả hai là lỗi số mũ phổ biến nhất."
       ]
     },
     {
@@ -80,7 +80,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Số mũ phân số là một căn. Vẫn còn hai cái bẫy.",
       "paragraphs": [
         "Số mũ phân số có nghĩa là căn. Căn số là số tự nhân với chính nó để có cơ số. Căn bậc hai của một bình phương là a. Căn bậc ba của một hình khối là a. Căn bậc 4 của a cho biết a khi nó được sử dụng bốn lần. Nếu a¹⁄² × a¹⁄² = a¹, thì a¹⁄² tự nhân với a. Vì vậy, a¹⁄² = √a, dành cho ≥ 0. Mẫu số của phân số là căn nguyên. Tử số là lũy thừa. Vậy aᵐ⁄ⁿ = (ⁿ√a)ᵐ. Sau đó là 16³⁄⁴ = (⁴√16)³ = 2³ = 8. Căn bậc 4 của 16 là 2. Khi đó 2 lập phương là 8. Ngoài ra 27²⁄³ = (³√27)² = 3² = 9. Số mũ phân số không có nghĩa là nhân với phân số. 16³⁄⁴ là 8, không phải 12.",
-        "Hai cái bẫy tồn tại ở mọi quy tắc trên. Đầu tiên là nơi lũy thừa thuộc về. ZQX0QZ có nghĩa là ZQX1QZ ZQX2QZ ZQX3QZ. Nhưng (ZQX4QZ có nghĩa là (ZQX5QZ) ZQX6QZ ZQX7QZ. Với ZQX8QZ ZQX9QZ ZQX10QZ, cái đầu tiên là ZQX11QZ và cái thứ hai là ZQX12QZ. Việc thiếu khung ZQX13QZ không phải là một sự khác biệt nhỏ. Cái bẫy thứ hai là sử dụng luật về thao tác sai. Phép nhân sẽ cho ZQX14QZ ZQX15QZ ZQX16QZ ZQX17QZ ZQX18QZ Nhưng ZQX19QZ ZQX20QZ ZQX21QZ không phải là ZQX22QZ. Với ZQX23QZ ZQX24QZ ZQX25QZ thì đó là ZQX26QZ ZQX27QZ ZQX28QZ ZQX29QZ ZQX30QZ, trong khi ZQX31QZ là ZQX32QZ. Khi nghi ngờ một luật, hãy thay thế một số nhỏ. Thay thế có nghĩa là đặt một số vào vị trí của chữ cái. Sau đó, tìm ra quy tắc ZQX34QZ ZQX35QZ ZQX36QZ không phải là quy tắc."
+        "Hai cái bẫy vẫn còn sau mọi quy tắc trên. Bẫy thứ nhất là lũy thừa thuộc về số nào. 2x³ nghĩa là 2 × x³. Nhưng (2x)³ nghĩa là (2x)(2x)(2x) = 8x³. Với x = 2, biểu thức đầu cho 16 và biểu thức sau cho 64. Thiếu dấu ngoặc không phải là khác biệt nhỏ. Bẫy thứ hai là dùng nhầm luật cho phép toán sai. Phép nhân cho a² × a³ = a⁵. Nhưng a² + a³ không phải là a⁵. Với a = 2, a² + a³ = 4 + 8 = 12, còn a⁵ = 32. Khi nghi ngờ một luật, hãy thay một số nhỏ. Thay số nghĩa là đặt một số vào chỗ của chữ cái. Sau đó tính cả hai vế. Một quy tắc sai tại a = 2 thì không phải là quy tắc."
       ]
     }
   ],
@@ -88,9 +88,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Mọi luật đều có thể nhìn thấy được khi bạn viết ra các bản sao. Luật nhân nối hai nhóm bản sao. Luật phân chia hủy bỏ các bản sao. Luật lũy thừa đếm các nhóm bản sao.",
+      "body": "Mọi luật đều có thể nhìn thấy được khi bạn viết ra các bản sao. Luật nhân nối hai nhóm bản sao. Luật phân chia triệt tiêu các bản sao. Luật lũy thừa đếm các nhóm bản sao.",
       "notation": "a² × a³ = (a·a)(a·a·a) = a⁵ · a⁵ ÷ a² = a³ · (a²)³ = a⁶ · 3a² × 4a³ = 12a⁵",
-      "caption": "Dòng đầu tiên có hai bản, sau đó là ba bản. Tổng cộng là năm, do đó các số mũ sẽ cộng lại. Dòng thứ hai hủy bỏ hai trong số năm bản sao. Ba còn lại, vì vậy các số mũ trừ đi. Dòng thứ ba là ba nhóm gồm hai bản sao. Tổng cộng là sáu, vì vậy các số mũ sẽ nhân lên. Hệ số 3 × 4 là riêng biệt. Nó tính toàn bộ các hạng tử, không phải bản sao của a.",
+      "caption": "Dòng đầu tiên có hai bản, sau đó là ba bản. Tổng cộng là năm, do đó các số mũ sẽ cộng lại. Dòng thứ hai triệt tiêu hai trong số năm bản sao. Ba còn lại, vì vậy các số mũ trừ đi. Dòng thứ ba là ba nhóm gồm hai bản sao. Tổng cộng là sáu, vì vậy các số mũ sẽ nhân lên. Hệ số 3 × 4 là riêng biệt. Nó tính toàn bộ các hạng tử, không phải bản sao của a.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -133,7 +133,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "kind": "maths.expression",
       "body": "Danh sách lũy thừa giảm dần của hiển thị các số mũ bằng 0 và âm. Họ thực hiện cùng một khuôn mẫu. Chúng không phải là những định nghĩa mới.",
       "notation": "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4 · mỗi số hạng bằng số hạng trước chia cho 2",
-      "caption": "Mỗi bước chia cho 2. Đi qua 2¹ buộc 2⁰ = 1. Sau đó là 2⁻¹ = 1/2 và 2⁻² = 1/4. Các giá trị vẫn tích cực. Chỉ có số mũ trở nên tiêu cực. Số mũ âm ghi lại phép chia chứ không phải số âm."
+      "caption": "Mỗi bước chia cho 2. Đi qua 2¹ buộc 2⁰ = 1. Sau đó là 2⁻¹ = 1/2 và 2⁻² = 1/4. Các giá trị vẫn dương. Chỉ có số mũ trở nên âm. Số mũ âm ghi lại phép chia chứ không phải số âm."
     },
     {
       "id": "r3",
@@ -158,7 +158,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         },
         {
           "move": "Tham gia hai phần: 3a² × 4a³ = 12a⁵.",
-          "why": "Biểu thức này gấp một số lần lũy thừa. Hệ số và công suất được nhân lên chứ không được cộng thêm. Viết 12a⁵ giữ hệ số nằm ngoài lũy thừa. Đó là ý nghĩa của biểu thức ban đầu."
+          "why": "Biểu thức này gấp một số lần lũy thừa. Hệ số và lũy thừa được nhân lên chứ không được cộng thêm. Viết 12a⁵ giữ hệ số nằm ngoài lũy thừa. Đó là ý nghĩa của biểu thức ban đầu."
         },
         {
           "move": "Kiểm tra với a = 2. Bản căn là 3 × 4 × 4 × 8 = 384. Và 12a⁵ là 12 × 32 = 384.",
@@ -177,11 +177,11 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         },
         {
           "move": "Nhân với x⁴: 4x⁶ × x⁴ = 4x⁶⁺⁴ = 4x¹⁰.",
-          "why": "Cả hai cơ số bây giờ đều là x. Vì vậy, luật nhân cộng các số đếm. Sáu bản và bốn bản thành mười. Hệ số 4 được giữ nguyên. Công suất x⁴ không có hệ số riêng nào ngoài 1."
+          "why": "Cả hai cơ số bây giờ đều là x. Vì vậy, luật nhân cộng các số đếm. Sáu bản và bốn bản thành mười. Hệ số 4 được giữ nguyên. Lũy thừa x⁴ không có hệ số riêng nào ngoài 1."
         },
         {
           "move": "Kiểm tra với x = 2. (2 × 8)² = 256, sau đó là 256 × 16 = 4096. Và 4 × 2¹⁰ = 4 × 1024 = 4096.",
-          "why": "Séc thực hiện các hoạt động ban đầu theo thứ tự ban đầu. Điều đó bao gồm khung. Vì vậy, nó bắt nguồn điện ở sai đế. Nó cũng bắt được một chỉ mục được thêm vào thay vì nhân lên."
+          "why": "Séc thực hiện các hoạt động ban đầu theo thứ tự ban đầu. Điều đó bao gồm khung. Vì vậy, nó bắt nguồn điện ở sai đế. Nó cũng bắt được một số mũ được thêm vào thay vì nhân lên."
         }
       ],
       "answer": "4x¹⁰"
@@ -204,7 +204,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         },
         {
           "move": "Nêu kết quả: 27²⁄³ = 9. Mẫu số 3 cho ra căn 3. Tử số 2 cho hình vuông 9.",
-          "why": "Việc nói phần nào của chỉ mục đưa ra số nào sẽ làm cho cách có thể sử dụng lại được. 9 không phải là sự trùng hợp ngẫu nhiên của 27. Đó là căn bậc ba bình phương."
+          "why": "Việc nói phần nào của số mũ đưa ra số nào sẽ làm cho cách có thể sử dụng lại được. 9 không phải là sự trùng hợp ngẫu nhiên của 27. Đó là căn bậc ba bình phương."
         }
       ],
       "answer": "9"
@@ -224,8 +224,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "a⁻² là số âm, vì số mũ âm.",
-      "whyItFails": "Dấu số mũ ghi phép chia. Nó không đặt dấu của giá trị. Tiếp tục duy trì sức mạnh giảm dần của 2. 2⁰ = 1, 2⁻¹ = 1/2 và 2⁻² = 1/4. Tất cả đều tích cực. Số mũ âm di chuyển lũy thừa xuống dưới thanh phân số. Vậy a⁻² = 1/a². Đối với một cơ số tích cực đó là tích cực.",
-      "correction": "Viết lại số mũ âm dưới dạng nghịch đảo trước khi bạn tính toán nó. Quy tắc là a⁻ⁿ = 1/aⁿ. Sau đó lấy dấu từ cơ số, không phải từ mục lục. cơ số âm đối với lũy thừa chẵn là dương. Đó là một quy tắc riêng về căn cứ.",
+      "whyItFails": "Dấu số mũ ghi phép chia. Nó không đặt dấu của giá trị. Tiếp tục duy trì lũy thừa giảm dần của 2. 2⁰ = 1, 2⁻¹ = 1/2 và 2⁻² = 1/4. Tất cả đều dương. Số mũ âm di chuyển lũy thừa xuống dưới thanh phân số. Vậy a⁻² = 1/a². Đối với một cơ số dương đó là dương.",
+      "correction": "Viết lại số mũ âm dưới dạng nghịch đảo trước khi bạn tính toán nó. Quy tắc là a⁻ⁿ = 1/aⁿ. Sau đó lấy dấu từ cơ số, không phải từ số mũ. cơ số âm đối với lũy thừa chẵn là dương. Đó là một quy tắc riêng về căn cứ.",
       "contrast": {
         "wrong": "2⁻² = −4, vì số mũ âm",
         "right": "2⁻² = 1/2² = 1/4, dương"
@@ -233,8 +233,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "id": "m3",
-      "belief": "2a³ = (2a)³, vì sức mạnh áp dụng cho toàn bộ nhiệm kỳ.",
-      "whyItFails": "Nguồn chỉ thuộc về số được ghi trên đó. Trong 2a³ cơ số là a. Hệ số 2 nằm ngoài công suất. Trong (2a)³, dấu ngoặc làm cho 2a trở thành cơ số. Vì vậy, 2 cũng được lập phương. Với a = 2, 2a³ là 2 × 8 = 16. Và (2a)³ là 4³ = 64.",
+      "belief": "2a³ = (2a)³, vì lũy thừa áp dụng cho toàn bộ số hạng.",
+      "whyItFails": "Nguồn chỉ thuộc về số được ghi trên đó. Trong 2a³ cơ số là a. Hệ số 2 nằm ngoài lũy thừa. Trong (2a)³, dấu ngoặc làm cho 2a trở thành cơ số. Vì vậy, 2 cũng được lập phương. Với a = 2, 2a³ là 2 × 8 = 16. Và (2a)³ là 4³ = 64.",
       "correction": "Viết dấu ngoặc bất cứ khi nào hệ số nằm trong lũy ​​thừa. Đọc 2a³ dưới dạng 2 × a³. Đọc (2a)³ as 2³ × a³ = 8a³. Đưa một giá trị vào sẽ hiển thị sự khác biệt cùng một lúc.",
       "contrast": {
         "wrong": "2a³ = (2a)³ = 8a³",
@@ -246,7 +246,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "p1",
       "prompt": "Viết 5⁴ × 5³ dưới dạng lũy ​​thừa đơn.",
-      "hint": "Cơ số là giống nhau ở cả hai yếu tố. Đếm các bản sao của 5: bốn ở lũy thừa thứ nhất và ba ở lũy thừa thứ hai.",
+      "hint": "Cơ số là giống nhau ở cả hai thừa số. Đếm các bản sao của 5: bốn ở lũy thừa thứ nhất và ba ở lũy thừa thứ hai.",
       "answer": "5⁷. Các bản sao là 5 × 5 × 5 × 5 và 5 × 5 × 5, tổng cộng là bảy bản, vì vậy các số mũ thêm vào: 4 + 3 = 7. Giá trị là 78.125, tức là 5⁷.",
       "feedback": {
         "correct": "Bạn đã cộng các số đếm vì các cơ số trùng khớp, đó chính xác là những gì luật nhân nói.",
@@ -257,7 +257,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "p2",
       "prompt": "Rút gọn 8x⁵ ÷ 2x².",
       "hint": "Chia các hệ số riêng biệt với lũy thừa của x, sau đó trừ đi các số mũ vì đây là phép chia.",
-      "answer": "4x³. Các hệ số cho 8 ÷ 2 = 4 và công suất cho x⁵⁻² = x³. Kiểm tra với x = 2: 8 × 32 = 256 và 2 × 4 = 8, vậy thương số là 32, tức là 4 × 8 = 4x³.",
+      "answer": "4x³. Các hệ số cho 8 ÷ 2 = 4 và lũy thừa cho x⁵⁻² = x³. Kiểm tra với x = 2: 8 × 32 = 256 và 2 × 4 = 8, vậy thương số là 32, tức là 4 × 8 = 4x³.",
       "feedback": {
         "correct": "Bạn tách hệ số khỏi lũy thừa và trừ các số mũ, sau đó kiểm tra kết quả bằng số.",
         "incorrect": "Chia các hệ số và trừ các số mũ: 8 ÷ 2 = 4 và 5 − 2 = 3, vậy đáp án là 4x³. Nhân các số mũ sẽ coi phép chia là lũy thừa của lũy thừa, nhưng thực tế không phải vậy."
@@ -270,7 +270,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "answer": "2⁻³ = 1/2³ = 1/8, tức là 0,125. 16¹⁄² = √16 = 4, bởi vì 4 × 4 = 16. Cả hai câu trả lời đều không âm: số mũ âm ghi lại phép chia và số mũ phân số ghi lại nghiệm.",
       "feedback": {
         "correct": "Bạn viết lại số mũ âm dưới dạng số mũ nghịch đảo và số mũ phân số dưới dạng căn trước khi thực hiện bất kỳ phép tính nào.",
-        "incorrect": "Viết lại trước: 2⁻³ = 1/2³ = 1/8, không phải −8, và 16¹⁄² = √16 = 4. Dấu hiệu của chỉ mục và kích thước của chỉ mục thực hiện các công việc khác nhau."
+        "incorrect": "Viết lại trước: 2⁻³ = 1/2³ = 1/8, không phải −8, và 16¹⁄² = √16 = 4. Dấu hiệu của số mũ và kích thước của số mũ thực hiện các công việc khác nhau."
       }
     }
   ],
@@ -339,13 +339,13 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "x1",
       "prompt": "Viết a⁵ ÷ a² dưới dạng lũy ​​thừa đơn và cho biết các số mũ trải qua thao tác nào.",
-      "answer": "a³, bởi vì năm bản sao của một chia cho hai bản sao hủy bỏ hai và để lại ba. Các số mũ bị trừ: 5 − 2 = 3.",
+      "answer": "a³, bởi vì năm bản sao của một chia cho hai bản sao triệt tiêu hai và để lại ba. Các số mũ bị trừ: 5 − 2 = 3.",
       "when": "next-day"
     },
     {
       "id": "x2",
       "prompt": "7⁰ là gì và tại sao không phải là 0?",
-      "answer": "7⁰ = 1. Chia 7ⁿ cho 7ⁿ sẽ được 7ⁿ⁻ⁿ = 7⁰ và một số khác 0 chia cho chính nó là 1. Giá trị không phải là 0 vì chỉ mục tính số bản sao; không có bản sao nào của một yếu tố để lại đồng nhất thức nhân, 1, chứ không phải là không có gì.",
+      "answer": "7⁰ = 1. Chia 7ⁿ cho 7ⁿ sẽ được 7ⁿ⁻ⁿ = 7⁰ và một số khác 0 chia cho chính nó là 1. Giá trị không phải là 0 vì số mũ tính số bản sao; không có bản sao nào của một thừa số để lại đồng nhất thức nhân, 1, chứ không phải là không có gì.",
       "when": "week-later"
     },
     {
@@ -356,11 +356,11 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     }
   ],
   "summary": [
-    "aⁿ có nghĩa là n bản sao của a nhân với nhau. Chỉ mục đếm số bản sao. Nó không phải là một số nhân, vì vậy 3⁴ = 81, không phải 12.",
-    "Nhân lũy thừa của cùng một cơ số sẽ cộng các số mũ. Phép chia trừ chúng. sức mạnh của một sức mạnh nhân chúng lên. Các căn cứ khác nhau không thể được tham gia.",
+    "aⁿ có nghĩa là n bản sao của a nhân với nhau. Số mũ đếm số bản sao. Nó không phải là một số nhân, vì vậy 3⁴ = 81, không phải 12.",
+    "Nhân lũy thừa của cùng một cơ số sẽ cộng các số mũ. Phép chia trừ chúng. lũy thừa của một lũy thừa nhân chúng lên. Các căn cứ khác nhau không thể được tham gia.",
     "a⁰ = 1 cho ≠ 0, bởi vì aⁿ ÷ aⁿ = 1. Và a⁻ⁿ = 1/aⁿ. Vì vậy, số mũ âm có nghĩa là nghịch đảo. Nó không có nghĩa là một giá trị âm.",
     "aᵐ⁄ⁿ = (ⁿ√a)ᵐ. Mẫu số là căn số. Tử số là lũy thừa. Vậy 27²⁄³ = 9.",
-    "Sức mạnh của chỉ thuộc về cơ số của nó. 2x³ = 2 × x³, trong khi (2x)³ = 8x³. Nếu nghi ngờ một luật, hãy nhập một số nhỏ. Sau đó tính toán cả hai bên."
+    "Lũy thừa của chỉ thuộc về cơ số của nó. 2x³ = 2 × x³, trong khi (2x)³ = 8x³. Nếu nghi ngờ một luật, hãy nhập một số nhỏ. Sau đó tính toán cả hai bên."
   ],
   "accessibility": [
     {

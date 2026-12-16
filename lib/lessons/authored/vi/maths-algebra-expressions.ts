@@ -118,7 +118,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
             }
           ]
         },
-        "caption": "Ba hàng có chiều cao 3 bao phủ một dải rộng x và dải 4-wide. Hai vùng ô là 3x và 12. Toàn bộ hình chữ nhật là 3x + 12. Dấu ngoặc mô tả lượng tương tự. Bạn có thể đọc tổng số từ hình ảnh."
+        "caption": "Ba hàng cao 3 bao phủ một dải rộng x và một dải rộng 4. Hai vùng ô có diện tích 3x và 12. Toàn bộ hình chữ nhật có diện tích 3x + 12. Dấu ngoặc mô tả cùng một lượng. Bạn có thể đọc tổng diện tích từ hình."
       }
     },
     {
@@ -238,7 +238,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "a1",
       "kind": "constructed-response",
       "prompt": "Giải thích tại sao 3x + 2y không thể trở thành 5xy. Nhiều người học mở rộng 3(x + 4) thành 3x + 4. Giải thích tại sao phần mở rộng phù hợp là 3x + 12. Sử dụng sự thay thế trong ít nhất một câu trả lời.",
-      "modelAnswer": "Các hạng tử 3x và 2y có các chữ cái khác nhau. Chúng mô tả các loại số lượng khác nhau nên số lượng của chúng không thể cộng vào được. Viết 5xy biến tổng của chúng thành tích. Tại x = 2 và y = 2 bản gốc là 10. Tích 5xy là 20. Vì vậy, việc đơn giản hóa được đề xuất đã thay đổi giá trị. Trong 3(x + 4), dấu ngoặc nhóm x + 4 thành một lượng. 3 nhân cả nhóm nên cả hai số hạng đều tăng gấp ba lần. Điều đó mang lại 3x + 12. Tại x = 2, dấu ngoặc mang lại 18. Biểu thức 3x + 12 cũng cho 18. Biểu thức 3x + 4 chỉ cho 10. Mô hình diện tích cho thấy điều tương tự. 12 là diện tích của ô thứ hai, không phải ô phụ.",
+      "modelAnswer": "Các hạng tử 3x và 2y có các chữ cái khác nhau. Chúng mô tả các loại số lượng khác nhau nên số lượng của chúng không thể cộng vào được. Viết 5xy biến tổng của chúng thành tích. Tại x = 2 và y = 2 biểu thức gốc là 10. Tích 5xy là 20. Vì vậy, việc đơn giản hóa được đề xuất đã thay đổi giá trị. Trong 3(x + 4), dấu ngoặc nhóm x + 4 thành một lượng. 3 nhân cả nhóm nên cả hai số hạng đều tăng gấp ba lần. Điều đó mang lại 3x + 12. Tại x = 2, dấu ngoặc mang lại 18. Biểu thức 3x + 12 cũng cho 18. Biểu thức 3x + 4 chỉ cho 10. Mô hình diện tích cho thấy điều tương tự. 12 là diện tích của ô thứ hai, không phải ô phụ.",
       "marking": [
         "Phát biểu rằng x và y không giống nhau nên không thể cộng các hệ số của chúng.",
         "Giải thích rằng 5xy là một tích số chứ không phải một tổng và hỗ trợ sự phân biệt bằng một sự thay thế.",
@@ -310,7 +310,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "x3",
       "prompt": "Tại sao 3x + 2x² không bằng 5x²?",
-      "answer": "Các phần chữ cái khác nhau: x và x² là các đại lượng có kích thước khác nhau nên không thể cộng hệ số của chúng. Tại x = 2, bản gốc là 6 + 8 = 14, trong khi 5x² là 20.",
+      "answer": "Các phần chữ cái khác nhau: x và x² là các đại lượng có kích thước khác nhau nên không thể cộng hệ số của chúng. Tại x = 2, biểu thức gốc là 6 + 8 = 14, trong khi 5x² là 20.",
       "when": "month-later"
     }
   ],

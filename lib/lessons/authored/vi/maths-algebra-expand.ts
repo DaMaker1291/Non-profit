@@ -28,7 +28,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "statement": "Nhận biết sự khác biệt của hai hình vuông. Sử dụng nó khi số hạng bình phương có hệ số.",
-      "evidence": "Người học phân tích x² − 25 thành (x + 5)(x − 5) và 9x² − 16 thành (3x + 4)(3x − 4), giải thích rằng các số hạng chéo bị hủy vì chúng bằng nhau và ngược nhau."
+      "evidence": "Người học phân tích x² − 25 thành (x + 5)(x − 5) và 9x² − 16 thành (3x + 4)(3x − 4), giải thích rằng các số hạng chéo bị triệt tiêu vì chúng bằng nhau và ngược nhau."
     }
   ],
   "priorKnowledge": {
@@ -55,7 +55,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       {
         "id": "d3",
         "question": "Nếu x = 4 thì x² là gì? Tại sao nó không phải là 2x?",
-        "answer": "x² có nghĩa là x nhân với x. Tại x = 4 thì đó là 16. 2x có nghĩa là hai bản sao của x, đó là 8. Chỉ số đếm các yếu tố lặp lại của x. Hệ số đếm các bản sao của hạng tử.",
+        "answer": "x² có nghĩa là x nhân với x. Tại x = 4 thì đó là 16. 2x có nghĩa là hai bản sao của x, đó là 8. Số mũ đếm các thừa số lặp lại của x. Hệ số đếm các bản sao của hạng tử.",
         "targets": [
           "algebra-expressions"
         ]
@@ -92,11 +92,11 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       ]
     },
     {
-      "heading": "Khi các mảnh chéo hủy bỏ, số hạng giữa sẽ biến mất",
+      "heading": "Khi các mảnh chéo triệt tiêu, số hạng giữa sẽ biến mất",
       "paragraphs": [
         "(x + 5)(x − 5) có các hạng tử chéo +5x và −5x. Chúng có cùng kích thước và trái dấu. Họ thêm vào số không. Những gì còn lại là x² − 25. Đây là sự khác biệt của hai hình vuông. Nó có nghĩa là một lượng bình phương trừ đi một lượng bình phương khác. Mô hình này không phải là một ngoại lệ để khai triển. Đó là điều việc khai triển luôn xảy ra khi các dấu ngoặc chỉ khác nhau ở một dấu.",
         "Mẫu vẫn hoạt động khi các số hạng bình phương mang hệ số. 9x² − 16 là (3x)² − 4². Vì vậy, nó phân tích thành thừa số (3x + 4)(3x − 4). Căn bậc hai của số hạng đầu tiên cho biết phần x của mỗi dấu ngoặc. Căn bậc hai của số thứ hai cho số. lỗi phổ biến ghi (3x + 4)(3x + 4). Điều đó bình phương dấu ngoặc và để lại một số hạng ở giữa.",
-        "Mẫu tiết kiệm thời gian. Việc kiểm tra khai triển vẫn được áp dụng. Nhân các thừa số ứng cử viên trở lại. Xác nhận rằng các hạng tử chéo hủy bỏ. Nếu số hạng ở giữa tồn tại thì một trong hai điều là đúng. Ban đầu không phải là sự khác biệt của hai hình vuông. Hoặc các yếu tố đã được chọn sai. Việc kiểm tra ngăn chặn một lối tắt trở thành một dự đoán."
+        "Mẫu tiết kiệm thời gian. Việc kiểm tra khai triển vẫn được áp dụng. Nhân các thừa số ứng cử viên trở lại. Xác nhận rằng các hạng tử chéo triệt tiêu. Nếu số hạng ở giữa tồn tại thì một trong hai điều là đúng. Ban đầu không phải là sự khác biệt của hai hình vuông. Hoặc các nhân tử đã được chọn sai. Việc kiểm tra ngăn chặn một lối tắt trở thành một dự đoán."
       ]
     }
   ],
@@ -151,9 +151,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r4",
       "kind": "maths.proof",
-      "body": "Hiệu của hai bình phương là trường hợp tích chéo bằng nhau. Họ cũng trái ngược nhau. Sự hủy bỏ của họ đến từ việc khai triển. Nó không phải là một quy tắc riêng biệt.",
+      "body": "Hiệu của hai bình phương là trường hợp tích chéo bằng nhau. Họ cũng trái ngược nhau. Sự triệt tiêu của họ đến từ việc khai triển. Nó không phải là một quy tắc riêng biệt.",
       "notation": "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
-      "caption": "+5x và −5x bị hủy. Chúng có cùng kích thước với các dấu hiệu trái ngược nhau. Những gì còn lại là bình phương của số hạng thứ nhất, trừ đi bình phương của số hạng thứ hai."
+      "caption": "+5x và −5x bị triệt tiêu. Chúng có cùng kích thước với các dấu hiệu trái ngược nhau. Những gì còn lại là bình phương của số hạng thứ nhất, trừ đi bình phương của số hạng thứ hai."
     }
   ],
   "workedExamples": [
@@ -185,7 +185,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "prompt": "Phân tích nhân tử x² + 9x + 20.",
       "steps": [
         {
-          "move": "Liệt kê các cặp nhân tố của 20: 1 và 20, 2 và 10, 4 và 5.",
+          "move": "Liệt kê các cặp nhân tử của 20: 1 và 20, 2 và 10, 4 và 5.",
           "why": "Hằng số là tích của hai số trong ngoặc. Vì vậy chỉ những cặp nhân với 20 mới có thể là ứng cử viên."
         },
         {
@@ -213,11 +213,11 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         },
         {
           "move": "Viết các thừa số có hai số hạng giống nhau. Một dấu ngoặc lấy dấu cộng, dấu ngoặc còn lại là dấu trừ: (4x + 5)(4x − 5).",
-          "why": "Các dấu ngược nhau tạo thành tích chéo +20x và −20x. Họ hủy bỏ nên không còn học kỳ giữa."
+          "why": "Các dấu ngược nhau tạo thành tích chéo +20x và −20x. Họ triệt tiêu nên không còn số hạng giữa."
         },
         {
           "move": "Khai triển (4x + 5)(4x − 5) để kiểm tra. 16x² − 20x + 20x − 25 = 16x² − 25.",
-          "why": "Các hạng tử chéo bị hủy bỏ là toàn bộ điểm của mẫu. Nhìn thấy họ hủy bỏ xác nhận các yếu tố. Chỉ phù hợp với hạng tử đầu tiên thì không."
+          "why": "Các hạng tử chéo bị triệt tiêu là toàn bộ điểm của mẫu. Nhìn thấy họ triệt tiêu xác nhận các nhân tử. Chỉ phù hợp với hạng tử đầu tiên thì không."
         }
       ],
       "answer": "(4x + 5)(4x − 5)"
@@ -313,7 +313,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "marking": [
         "Kiểm tra cả tích 16 và tổng 10.",
         "Khai triển ứng viên để khôi phục biểu thức ban đầu.",
-        "Kết luận rằng việc phân tích nhân tố là chính xác và giải thích tại sao chỉ kiểm tra tích là không đủ."
+        "Kết luận rằng việc phân tích nhân tử là chính xác và giải thích tại sao chỉ kiểm tra tích là không đủ."
       ]
     },
     {
@@ -323,7 +323,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "modelAnswer": "(5x + 7)(5x − 7)",
       "marking": [
         "Nhận biết cả hai hạng tử là hình vuông và sử dụng các dấu trái ngược nhau trong hai dấu ngoặc.",
-        "Kiểm tra xem các số hạng chéo có bị hủy không, không để lại số hạng x."
+        "Kiểm tra xem các số hạng chéo có bị triệt tiêu không, không để lại số hạng x."
       ],
       "check": {
         "accepted": [
@@ -390,7 +390,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "need": "motor",
-      "alternative": "Tất cả các phép phân tích nhân tử và khai triển đều được gõ vào; không có sự kết hợp kéo và thả của các yếu tố."
+      "alternative": "Tất cả các phép phân tích nhân tử và khai triển đều được gõ vào; không có sự kết hợp kéo và thả của các nhân tử."
     }
   ],
   "provenance": [

@@ -63,7 +63,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "heading": "Tế bào thực vật có thêm ba cấu trúc, mỗi cấu trúc có một lý do",
       "paragraphs": [
-        "Tế bào thực vật có thành tế bào bên ngoài màng. Bức tường được làm bằng cellulose. Cellulose là một vật liệu mạnh. Sức mạnh đó giúp cây đứng vững mà không cần xương. Lớp màng vẫn còn đó, bên trong bức tường. Nó vẫn kiểm soát những gì đi vào. Vì vậy, tế bào thực vật không chỉ đơn giản là một cái hộp. Khi tế bào thực vật hút nước, không bào sẽ phồng lên. Nó đẩy màng vào tường. Áp lực đó giữ cho thân cây mềm mại thay vì mềm mại.",
+        "Tế bào thực vật có thành tế bào bên ngoài màng. Thành tế bào được làm bằng cellulose. Cellulose là một vật liệu bền. Độ bền đó giúp cây đứng vững mà không cần xương. Lớp màng vẫn còn đó, bên trong thành tế bào. Nó vẫn kiểm soát những gì đi vào. Vì vậy, tế bào thực vật không chỉ đơn giản là một cái hộp. Khi tế bào thực vật hút nước, không bào sẽ phồng lên. Nó đẩy màng vào tường. Áp lực đó giữ cho thân cây mềm mại thay vì mềm mại.",
         "Lục lạp giữ chất diệp lục. Chất diệp lục là một sắc tố màu xanh lá cây. Nó cần ánh sáng. Sau đó, cây tạo ra glucose từ carbon dioxide và nước. Tế bào lông hút không có lục lạp. Không có ánh sáng nào chạm tới nó dưới lòng đất. Đó là lý do tại sao cây phụ thuộc vào lá của nó để lấy đường. Không bào vĩnh viễn lưu trữ nước và các chất hòa tan. Nó ở trong tế bào, không giống như một giọt nhỏ tạm thời. Mỗi cấu trúc này là bằng chứng về cách sống của thực vật."
       ]
     },
@@ -86,7 +86,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "biology.structure-function",
-      "body": "Tế bào động vật có màng kiểm soát những gì đi vào và rời đi. Tế bào chất là nơi xảy ra các phản ứng. Hạt nhân giữ các hướng dẫn di truyền. Ty thể giải phóng năng lượng từ glucose. Ribôxôm tập hợp protein. Mỗi phần có một công việc chứ không phải là một cái tên, do đó danh sách này có ý nghĩa gì đó.",
+      "body": "Tế bào động vật có màng kiểm soát những gì đi vào và rời đi. Tế bào chất là nơi xảy ra các phản ứng. Nhân giữ các hướng dẫn di truyền. Ty thể giải phóng năng lượng từ glucose. Ribôxôm tập hợp protein. Mỗi phần có một công việc chứ không phải là một cái tên, do đó danh sách này có ý nghĩa gì đó.",
       "notation": "màng sinh chất · tế bào chất · nhân · ti thể · ribôxôm",
       "caption": "Màng là ranh giới. Nó không phải là bức tường của một căn phòng, bởi vì nó chọn những gì xuyên qua. Ô bị mất quyền kiểm soát đó sẽ lấp đầy bất cứ thứ gì xung quanh nó. Nó cũng sẽ mất đi những chất cần thiết.",
       "figure": {
@@ -119,9 +119,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r4",
       "kind": "biology.structure-function",
-      "body": "Tế bào thực vật có thành cellulose bên ngoài màng. Bức tường mạnh mẽ trong sự căng thẳng. Sức mạnh đó cho phép tế bào giữ được hình dạng của nó. Nó cũng cho phép cây đứng thẳng mà không cần bộ xương. Không bào ép màng vào tường, do đó mô vẫn vững chắc.",
+      "body": "Tế bào thực vật có thành cellulose bên ngoài màng. Thành tế bào chịu được lực căng. Độ bền đó cho phép tế bào giữ được hình dạng của nó. Nó cũng cho phép cây đứng thẳng mà không cần bộ xương. Không bào ép màng vào tường, do đó mô vẫn vững chắc.",
       "notation": "thành tế bào: cellulose · không bào: dự trữ nước và trương lực",
-      "caption": "Cây bị héo do mất nước. Không bào của nó đã co lại. Màng không còn bị ép vào tường nữa. Bức tường vẫn còn đó. Đó là lý do tại sao nhà máy không sụp đổ hoàn toàn."
+      "caption": "Cây bị héo do mất nước. Không bào của nó đã co lại. Màng không còn bị ép vào thành tế bào nữa. Thành tế bào vẫn còn đó. Đó là lý do tại sao cây không sụp đổ hoàn toàn."
     }
   ],
   "workedExamples": [
@@ -149,8 +149,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "prompt": "Hồng cầu không có nhân. Sinh viên cho biết điều này có nghĩa nó không thể là một tế bào sống. Đánh giá yêu cầu của học sinh.",
       "steps": [
         {
-          "move": "Nói những gì hạt nhân thường làm. Nó chứa các hướng dẫn di truyền và kiểm soát tế bào.",
-          "why": "Tuyên bố này phụ thuộc vào mục đích sử dụng của hạt nhân. Ô không có ô nào đã mất đi thứ gì đó quan trọng. Vì vậy, yêu cầu bồi thường không phải là ngớ ngẩn."
+          "move": "Nói những gì nhân thường làm. Nó chứa các hướng dẫn di truyền và kiểm soát tế bào.",
+          "why": "Tuyên bố này phụ thuộc vào mục đích sử dụng của nhân. Ô không có ô nào đã mất đi thứ gì đó quan trọng. Vì vậy, yêu cầu bồi thường không phải là ngớ ngẩn."
         },
         {
           "move": "Giải thích những gì tế bào thu được. Nó có nhiều chỗ hơn cho huyết sắc tố, vì vậy mỗi tế bào mang nhiều oxygen hơn.",
@@ -168,18 +168,18 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m1",
       "belief": "Tế bào thực vật có thành tế bào thay vì màng.",
-      "whyItFails": "Bức tường nằm bên ngoài màng. Nó không thay thế nó. Màng vẫn còn đó và nó vẫn kiểm soát những gì đi vào và đi ra. Ô chỉ có tường sẽ là ô mở. Bức tường mang lại sức mạnh. Màng mang lại sự kiểm soát.",
-      "correction": "Vẽ bức tường như một lớp bên ngoài. Vẽ màng như một lớp bên trong riêng biệt. Sau đó hỏi xem mỗi người làm gì. Sức mạnh và sự lựa chọn là những công việc khác nhau, vì vậy tế bào thực vật cần cả hai.",
+      "whyItFails": "Thành tế bào nằm bên ngoài màng. Nó không thay thế màng. Màng vẫn còn đó và vẫn kiểm soát những gì đi vào và đi ra. Tế bào chỉ có thành sẽ là tế bào hở. Thành tế bào mang lại độ bền. Màng mang lại sự kiểm soát.",
+      "correction": "Vẽ thành tế bào như một lớp bên ngoài. Vẽ màng như một lớp bên trong riêng biệt. Sau đó hỏi xem mỗi lớp làm gì. Độ bền và sự kiểm soát là hai việc khác nhau, vì vậy tế bào thực vật cần cả hai.",
       "contrast": {
         "wrong": "tường là lớp bọc bên ngoài nên không cần màng",
-        "right": "bức tường nằm ngoài màng; màng vẫn kiểm soát những gì đi qua"
+        "right": "thành tế bào nằm ngoài màng; màng vẫn kiểm soát những gì đi qua"
       }
     },
     {
       "id": "m2",
       "belief": "Hồng cầu không có nhân vì chúng là tế bào đơn giản.",
-      "whyItFails": "Chúng bắt đầu bằng một hạt nhân và mất nó khi chúng trưởng thành. Sự mất đi này là một sự chuyên biệt hóa, bởi vì nó nhường chỗ cho huyết sắc tố. Đó không phải là dấu hiệu cho thấy tế bào là nguyên thủy. Tế bào không bao giờ có nhân thì không thể giữ được các hướng dẫn tạo ra huyết sắc tố.",
-      "correction": "Mô tả quá trình phát triển của tế bào. Tế bào lông hút phân chia và lấp đầy huyết sắc tố. Sau đó nó mất đi hạt nhân. Tế bào trưởng thành có tính chất chuyên biệt, không hề đơn giản.",
+      "whyItFails": "Chúng bắt đầu bằng một nhân và mất nó khi chúng trưởng thành. Sự mất đi này là một sự chuyên biệt hóa, bởi vì nó nhường chỗ cho huyết sắc tố. Đó không phải là dấu hiệu cho thấy tế bào là nguyên thủy. Tế bào không bao giờ có nhân thì không thể giữ được các hướng dẫn tạo ra huyết sắc tố.",
+      "correction": "Mô tả quá trình phát triển của tế bào. Tế bào gốc phân chia và chứa đầy huyết sắc tố. Sau đó nó mất đi nhân. Tế bào trưởng thành có tính chất chuyên biệt, không hề đơn giản.",
       "contrast": {
         "wrong": "không có nhân nghĩa là một tế bào đơn giản, sớm",
         "right": "nhân bị mất trong quá trình trưởng thành để tế bào có thể mang nhiều oxygen hơn"
@@ -258,7 +258,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "modelAnswer": "Ty thể.",
       "marking": [
         "Kể tên ty thể.",
-        "Phân biệt nó với hạt nhân, nơi lưu trữ các hướng dẫn thay vì giải phóng năng lượng."
+        "Phân biệt nó với nhân, nơi lưu trữ các hướng dẫn thay vì giải phóng năng lượng."
       ],
       "check": {
         "accepted": [
@@ -328,7 +328,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "need": "colour-vision",
-      "alternative": "Các cấu trúc trong mỗi sơ đồ đều được dán nhãn bằng tên cũng như được tô bóng, vì vậy không có phần nào chỉ phụ thuộc vào màu sắc."
+      "alternative": "Các cấu trúc trong mỗi sơ đồ đều được dán nhãn bằng tên cũng như được tô màu, vì vậy không có phần nào chỉ phụ thuộc vào màu sắc."
     },
     {
       "need": "dyslexia",

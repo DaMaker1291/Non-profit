@@ -76,7 +76,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "heading": "Phương tiện nhân của. Chia có nghĩa là có bao nhiêu phù hợp.",
       "paragraphs": [
-        "Hai phần ba của ba phần năm có nghĩa là một phần của một phần. Cả hai đều là phân số nhỏ hơn 1 nên đáp án phải nhỏ hơn một trong hai. Nhân số lượng và nhân kích thước. Sáu phần mười lăm rút gọn thành hai phần năm. Bức tranh là một hình chữ nhật được cắt thành năm cột và ba hàng. Hai cột và ba hàng được tô bóng. Sự chồng chéo đó là sáu phần mười lăm. Đọc nó như cho thấy tại sao câu trả lời có thể nhỏ. Một nửa là một phần tư chứ không phải một. Quy tắc có một điều kiện. Nếu một trong hai yếu tố trên một thì tích lớn hơn yếu tố kia. Ba nửa nhân tám phần ba là bốn. Bốn lớn hơn tám phần ba. Ba nửa có nghĩa là một bản rưỡi chứ không phải một phần.",
+        "Hai phần ba của ba phần năm có nghĩa là một phần của một phần. Cả hai đều là phân số nhỏ hơn 1 nên đáp án phải nhỏ hơn một trong hai. Nhân số lượng và nhân kích thước. Sáu phần mười lăm rút gọn thành hai phần năm. Bức tranh là một hình chữ nhật được cắt thành năm cột và ba hàng. Hai cột và ba hàng được tô màu. Sự chồng chéo đó là sáu phần mười lăm. Đọc nó như cho thấy tại sao câu trả lời có thể nhỏ. Một nửa là một phần tư chứ không phải một. Quy tắc có một điều kiện. Nếu một trong hai thừa số trên một thì tích lớn hơn thừa số kia. Ba nửa nhân tám phần ba là bốn. Bốn lớn hơn tám phần ba. Ba nửa có nghĩa là một bản rưỡi chứ không phải một phần.",
         "Division hỏi một câu hỏi khác. Có bao nhiêu số chia nằm trong số bị chia? Hai phần ba chia cho một phần sáu hỏi có bao nhiêu phần sáu bằng hai phần ba. Câu trả lời là bốn, vì hai phần ba là bốn phần sáu. Đó là lý do tại sao lật phân số thứ hai và nhân cho cùng một số đếm. Lật được gọi là nhân với nghịch đảo. Nhân với sáu trên một sẽ được tính trực tiếp là thứ sáu. Chia cho một phân số dưới một sẽ cho kết quả lớn hơn số bị chia. Kiểm tra điều đó trước khi bạn tin tưởng vào số học."
       ]
     },
@@ -100,7 +100,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Hình chữ nhật cắt thành năm cột và ba hàng. Ba trong số năm cột được tô bóng. Hai trong số ba hàng được tô bóng. Sự chồng chéo là sáu phần mười lăm của toàn bộ.",
+      "body": "Hình chữ nhật cắt thành năm cột và ba hàng. Ba trong số năm cột được tô màu. Hai trong số ba hàng được tô màu. Sự chồng chéo là sáu phần mười lăm của toàn bộ.",
       "notation": "2/3 × 3/5 = 6/15 = 2/5",
       "caption": "Sự chồng chéo là một phần của một phần. Lưới cho thấy lý do tại sao số lượng nhân lên. Nó là hai trong ba hàng, bên trong ba trong năm cột."
     },
@@ -172,7 +172,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         },
         {
           "move": "Viết lại cả hai trong phần mười hai. 1/3 = 4/12, sau khi nhân phần trên và phần dưới với 4. 1/4 = 3/12, sau khi nhân với 3.",
-          "why": "Yếu tố tương tự thay đổi kích thước và số lượng cùng nhau. Giá trị không thay đổi."
+          "why": "Thừa số tương tự thay đổi kích thước và số lượng cùng nhau. Giá trị không thay đổi."
         },
         {
           "move": "Thêm số lượng thứ mười hai. 4/12 + 3/12 = 7/12. Kiểm tra xem câu trả lời có nằm trong khoảng từ một phần ba đến một nửa không.",
@@ -224,12 +224,12 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "prompt": "So sánh hai tích: 2/3 × 3/5 và 3/2 × 8/3. Nói cái nào lớn hơn trước khi tính. Sau đó tính toán cả hai và giải thích sự khác biệt.",
       "steps": [
         {
-          "move": "Hãy nhìn vào các yếu tố đầu tiên. Trong 2/3 × 3/5 cả hai đều là phân số nhỏ hơn 1 dưới một. Trong 3/2 × 8/3 thừa số 3/2 lớn hơn một.",
-          "why": "Quy tắc kích thước phụ thuộc vào các yếu tố, không phụ thuộc vào phép nhân từ. Phân số nhỏ hơn 1 A chiếm một phần. Thừa số trên một chiếm nhiều hơn một bản sao."
+          "move": "Hãy nhìn vào các thừa số đầu tiên. Trong 2/3 × 3/5 cả hai đều là phân số nhỏ hơn 1 dưới một. Trong 3/2 × 8/3 thừa số 3/2 lớn hơn một.",
+          "why": "Quy tắc kích thước phụ thuộc vào các thừa số, không phụ thuộc vào phép nhân từ. Phân số nhỏ hơn 1 A chiếm một phần. Thừa số trên một chiếm nhiều hơn một bản sao."
         },
         {
           "move": "Đối với 2/3 × 3/5, nhân số lượng và kích thước. 2 × 3 trên 3 × 5 mang lại 6/15. Điều đó đơn giản hóa thành 2/5. Nó thấp hơn cả 2/3 và 3/5.",
-          "why": "Hai phần ba của ba phần năm là một phần của ba phần năm. Phần đó cũng ở dưới hai phần ba, vì ba phần năm là dưới một. Cả hai so sánh đều đúng khi cả hai yếu tố đều dưới một."
+          "why": "Hai phần ba của ba phần năm là một phần của ba phần năm. Phần đó cũng ở dưới hai phần ba, vì ba phần năm là dưới một. Cả hai so sánh đều đúng khi cả hai thừa số đều dưới một."
         },
         {
           "move": "Đối với 3/2 × 8/3, hãy nhân lên. 3 × 8 trên 2 × 3 mang lại 24/6, tức là 4. Cái này lớn hơn 8/3, không nhỏ hơn.",
@@ -240,7 +240,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "why": "Điều kiện là một phần của quy tắc. Nói rằng phép nhân luôn làm cho phân số nhỏ hơn sẽ mâu thuẫn với tích thứ hai. Khi đó người học không thể biết được câu trả lời nào đáng tin cậy."
         }
       ],
-      "answer": "2/3 × 3/5 = 2/5, thấp hơn cả hai yếu tố; 3/2 × 8/3 = 4, trên 8/3"
+      "answer": "2/3 × 3/5 = 2/5, thấp hơn cả hai thừa số; 3/2 × 8/3 = 4, trên 8/3"
     }
   ],
   "misconceptions": [
@@ -267,7 +267,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m3",
       "belief": "Nhân toàn bộ phần, sau đó nhân các phần phân số. Vậy 1 1/2 × 2 2/3 = 2 1/3.",
-      "whyItFails": "Hỗn số là một số. Nó không phải là một số nguyên cộng với một phân số riêng biệt để tự nhân lên. Một rưỡi là ba nửa. Hai và hai phần ba là tám phần ba. Tích của họ là hai mươi bốn phần sáu, bằng bốn. Nhân một với hai, và một nửa với hai phần ba, sẽ được hai và một phần ba. Con số này nhỏ hơn nhiều vì hầu hết mỗi yếu tố đều bị loại bỏ.",
+      "whyItFails": "Hỗn số là một số. Nó không phải là một số nguyên cộng với một phân số riêng biệt để tự nhân lên. Một rưỡi là ba nửa. Hai và hai phần ba là tám phần ba. Tích của họ là hai mươi bốn phần sáu, bằng bốn. Nhân một với hai, và một nửa với hai phần ba, sẽ được hai và một phần ba. Con số này nhỏ hơn nhiều vì hầu hết mỗi thừa số đều bị loại bỏ.",
       "correction": "Trước tiên hãy thay đổi mọi hỗn số thành một phân số lớn hơn 1. Sau đó nhân phần trên và phần dưới. Đơn giản hóa. Chỉ thay đổi ngược lại nếu câu hỏi yêu cầu hỗn số.",
       "contrast": {
         "wrong": "1 1/2 × 2 2/3 = 2 1/3, nhân số nguyên và phân số riêng biệt",
@@ -417,7 +417,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
                 "45 ÷ 8",
                 "3 3/4 ÷ 2/3"
               ],
-              "label": "a correct division by 2/3 (multiplying by 3/2 or dividing eighths into twelfths)"
+              "label": "một phép chia đúng cho 2/3 (nhân với 3/2 hoặc chia các phần tám thành các phần mười hai)"
             },
             "explanation": "15/4 ÷ 2/3 có nghĩa là có bao nhiêu hai phần ba vừa với mười lăm phần tư. Chia cho một phân số là nhân với nghịch đảo của nó: 15/4 × 3/2 = 45/8. Bốn mươi lăm phần tám là năm số nguyên và năm phần tám, vì vậy 5 5/8. Phương pháp mẫu số chung cho cùng số đếm: 45/12 ÷ 8/12 = 45 ÷ 8 = 5 5/8. Đối ứng là 3/2, không phải 2/3: câu hỏi không phải là yêu cầu 2/3 số bột."
           },
@@ -547,7 +547,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "summary": [
     "Mẫu số đặt tên cho kích thước của một phần. Tử số đếm những phần đó.",
     "Chỉ cộng hoặc trừ khi kích thước khớp nhau. Viết lại mẫu số chung trước.",
-    "Nhân hai phân số nhỏ hơn 1 sẽ tìm được một phần của một phần. Tích nhỏ hơn một trong hai yếu tố. Thừa số trên một có thể làm cho nó lớn hơn.",
+    "Nhân hai phân số nhỏ hơn 1 sẽ tìm được một phần của một phần. Tích nhỏ hơn một trong hai thừa số. Thừa số trên một có thể làm cho nó lớn hơn.",
     "Phép chia hỏi có bao nhiêu số chia phù hợp. Đó là lý do tại sao việc lật số chia và nhân sẽ cho cùng một số đếm.",
     "Hỗn số là số nguyên cộng với một phân số. Thay đổi nó thành một phân số lớn hơn 1 trước khi bạn cộng, trừ, nhân hoặc chia."
   ],

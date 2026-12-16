@@ -44,7 +44,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       {
         "id": "d2",
         "question": "Giải x² − 5x + 6 = 0 bằng cách phân tích nhân tử. Điều đó có nghĩa là viết nó dưới dạng hai dấu ngoặc. Cho biết ý nghĩa của hai câu trả lời trên biểu đồ.",
-        "answer": "Các yếu tố là (x − 2)(x − 3). Vì vậy x = 2 hoặc x = 3. Đó là hai nơi mà đường cong hình chữ U, parabol, đi qua trục hoành Ox.",
+        "answer": "Các nhân tử là (x − 2)(x − 3). Vì vậy x = 2 hoặc x = 3. Đó là hai điểm mà parabol cắt trục hoành Ox.",
         "targets": [
           "quadratics"
         ]
@@ -67,7 +67,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Thêm góc, sau đó lấy nó ra",
       "paragraphs": [
         "Đôi khi hằng số đã có sẵn ở đó. Trong x² + 6x + 5 hằng số là 5, không phải 9. Hằng số là một số không có x trong đó. Thêm 9 để tạo thành bình phương hoàn hảo. Sau đó trừ 9 cùng một lúc. Vậy chữ viết là (x² + 6x + 9) − 9 + 5. Hai thay đổi hủy bỏ. Giá trị của mọi x là như nhau. Dấu ngoặc bây giờ là một bình phương hoàn hảo. Các số còn lại có thể được kết hợp.",
-        "Câu trả lời là (ZQX0QZ ZQX1QZ ZQX2QZ ZQX3QZ ZQX4QZ. Dấu ngoặc là bình phương đã hoàn thành. ZQX5QZ là phần còn lại. ZQX6QZ được thêm vào sẽ xuất hiện và ZQX7QZ đi vào. Hệ số là số ở phía trước x. Quy tắc vừa với một dòng. Giảm một nửa hệ số x. Bình phương một nửa đó. Đặt một nửa vào ngoặc. Trừ bình phương khỏi dấu ngoặc. Hằng số Đối với ZQX8QZ ZQX9QZ ZQX10QZ ZQX11QZ ZQX12QZ một nửa là ZQX13QZ. Bình phương của nó là ZQX15QZ ZQX16QZ ZQX17QZ ZQX18QZ ZQX19QZ. ZQX22QZ ZQX23QZ ZQX24QZ.",
+        "Kết quả là (x + 3)² − 4. Dấu ngoặc là bình phương đã hoàn thành. −4 là phần còn lại. Số 9 được thêm vào khi lấy ra, còn số 5 được đưa vào. Hệ số là số đứng trước x. Quy tắc gói gọn trong một dòng. Lấy hệ số của x chia đôi. Bình phương kết quả đó. Đặt số vừa chia đôi vào trong ngoặc. Trừ bình phương đó khỏi hằng số. Với x² + 6x + 5, một nửa của 6 là 3. Bình phương của 3 là 9. Khi đó 5 − 9 = −4. Dạng hoàn chỉnh là (x + 3)² − 4.",
         "Dấu hiệu của nửa theo sau dấu của số hạng x. Đối với x² − 6x một nửa là −3. Vậy dấu ngoặc là (x − 3)². Bình phương bạn trừ vẫn là 9. Viết (x + 3)² cho x² − 6x không phải là một cú trượt nhỏ. Mở rộng nó và số hạng ở giữa là +6x. Dấu sai nên biểu thức đã thay đổi. Một dòng mở rộng phát hiện ra rằng Đó là lý do tại sao phương pháp này kết thúc bằng một câu kiểm tra chứ không phải một câu trả lời được ghi nhớ."
       ]
     },
@@ -81,7 +81,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "heading": "Động thái tương tự giải phương trình",
       "paragraphs": [
-        "Việc hoàn thành bình phương cũng giải được các phương trình không phân tích nhân tử. Bắt đầu với ZQX0QZ ZQX1QZ ZQX2QZ ZQX3QZ ZQX4QZ ZQX5QZ ZQX6QZ. Một phương trình có dấu bằng và yêu cầu các giá trị x. Viết vế trái là (ZQX7QZ ZQX8QZ ZQX9QZ ZQX10QZ ZQX11QZ. Di chuyển ZQX12QZ qua: (ZQX13QZ ZQX14QZ ZQX15QZ ZQX16QZ ZQX17QZ. ZQX18QZ bình phương bằng ZQX19QZ có hai căn bậc hai. ZQX20QZ bình phương gốc là số bình phương để cho giá trị ZQX21QZ và ZQX22QZ Vậy ZQX23QZ ZQX24QZ ZQX25QZ ZQX26QZ ZQX27QZ hoặc ZQX28QZ ZQX29QZ ZQX30QZ ZQX31QZ ZQX32QZ Điều đó mang lại ZQX33QZ. ZQX34QZ ZQX35QZ ZQX36QZ ZQX37QZ hoặc ZQX38QZ ZQX39QZ ZQX40QZ ZQX41QZ ZQX42QZ sẽ mất một câu trả lời.",
+        "Việc hoàn thành bình phương cũng giải được các phương trình không phân tích thành nhân tử. Bắt đầu với x² + 4x + 1 = 0. Một phương trình có dấu bằng và yêu cầu tìm các giá trị x. Viết vế trái thành (x + 2)² − 3. Chuyển −3 sang vế phải: (x + 2)² = 3. Một bình phương bằng 3 có hai căn bậc hai. Căn bậc hai là số mà khi bình phương thì cho giá trị ban đầu. Hai nghiệm là +√3 và −√3. Vậy x + 2 = √3 hoặc x + 2 = −√3. Điều đó cho x = −2 + √3 hoặc x = −2 − √3. Chỉ lấy căn dương sẽ làm mất một đáp án.",
         "Công thức bậc hai là quá trình này được thực hiện một lần với các chữ cái. bậc hai là một biểu thức có số hạng x². Chia cho a. Hoàn thành bình phương của các hệ số tổng quát. Công thức xuất hiện cùng với ± vì bình phương có hai gốc. Đó là lý do tại sao công thức không cần bằng chứng riêng biệt để tin tưởng. Đó là phương pháp này với các chữ cái thay vì số. Phần dưới gốc quyết định hai gốc. Chúng có thể có thật, lặp đi lặp lại hoặc vắng mặt. Biểu đồ cho thấy thực tế tương tự."
       ]
     }
@@ -120,7 +120,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
             "9"
           ]
         },
-        "caption": "Bình phương x² và hai dải 3x là hình chữ V. Chỉ thiếu góc 3-by-3. Nó được vẽ đầy. Việc thêm 9 của nó sẽ hoàn thành một bình phương có cạnh x + 3."
+        "caption": "Hình vuông x² và hai dải 3x tạo thành hình khuyết góc. Chỉ còn thiếu phần góc 3 × 3. Phần đó được vẽ kín. Thêm diện tích 9 của nó sẽ hoàn thành hình vuông có cạnh x + 3."
       }
     },
     {
@@ -312,7 +312,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "a3",
       "kind": "constructed-response",
       "prompt": "Thêm 9 rồi trừ 9 sẽ thêm 0. Giải thích tại sao x² + 6x + 5 không thay đổi. Nói lý do (x + 3)² không phải là x² + 9. Sử dụng một thay thế cho mỗi điểm.",
-      "modelAnswer": "Thêm ZQX0QZ và trừ ZQX1QZ là thêm 0. Vì vậy, giá trị là như nhau đối với mọi x: ZQX2QZ ZQX3QZ ZQX4QZ ZQX5QZ ZQX6QZ ZQX7QZ (ZQX8QZ ZQX9QZ ZQX10QZ ZQX11QZ ZQX12QZ) ZQX13QZ ZQX14QZ ZQX15QZ ZQX16QZ ZQX17QZ (ZQX18QZ ZQX19QZ ZQX20QZ ZQX21QZ ZQX22QZ. Tại ZQX23QZ ZQX24QZ ZQX25QZ, bản gốc mang lại ZQX26QZ. Biểu mẫu hoàn chỉnh mang lại ZQX27QZ ZQX28QZ ZQX29QZ. Đó cũng là ZQX30QZ. Nhưng (ZQX31QZ ZQX32QZ ZQX33QZ có nghĩa là (ZQX34QZ ZQX35QZ ZQX36QZ ZQX37QZ ZQX38QZ). Điều đó mở rộng thành ZQX39QZ ZQX40QZ ZQX41QZ ZQX42QZ ZQX43QZ ZQX44QZ ZQX45QZ. ZQX47QZ ZQX48QZ ZQX49QZ ZQX50QZ, không phải ZQX51QZ ZQX52QZ ZQX53QZ. Tại ZQX54QZ ZQX55QZ ZQX56QZ, dấu ngoặc cho ZQX57QZ ZQX59QZ ZQX60QZ. không phải là tùy chọn.",
+      "modelAnswer": "Cộng 9 rồi trừ 9 là cộng thêm 0. Vì vậy, giá trị không đổi với mọi x: x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4. Tại x = 0, biểu thức gốc cho 5. Dạng hoàn chỉnh cho 9 − 4 = 5. Nhưng (x + 3)² nghĩa là (x + 3)(x + 3). Khai triển ra x² + 3x + 3x + 9, tức là x² + 6x + 9, không phải x² + 9. Tại x = 1, dấu ngoặc cho 16, còn x² + 9 cho 10. Hai hạng tử chéo không thể bỏ qua.",
       "marking": [
         "Giải thích rằng cộng và trừ cùng một số là cộng 0, do đó giá trị không thay đổi.",
         "Hiển thị dạng bình phương hoàn chỉnh (x + 3)² − 4 và dạng thay thế phù hợp với dạng gốc.",
@@ -383,7 +383,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "need": "colour-vision",
-      "alternative": "Mô hình khu vực của sơ đồ gắn nhãn 9 được đánh dấu với giá trị của nó cũng như tô bóng cho nó, do đó, góc được thêm vào có thể được nhận dạng mà không cần dựa vào màu sắc."
+      "alternative": "Mô hình khu vực của sơ đồ gắn nhãn 9 được đánh dấu với giá trị của nó cũng như tô màu cho nó, do đó, góc được thêm vào có thể được nhận dạng mà không cần dựa vào màu sắc."
     },
     {
       "need": "motor",

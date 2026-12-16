@@ -82,7 +82,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.area-model",
-      "body": "Lưới trăm vuông. Mười lăm ô vuông được tô bóng. Lưới là toàn bộ. Mỗi ô vuông là một phần trăm. Phần tô đậm là phần chia sẻ.",
+      "body": "Lưới trăm vuông. Mười lăm ô vuông được tô màu. Lưới là toàn bộ. Mỗi ô vuông là một phần trăm. Phần tô đậm là phần chia sẻ.",
       "notation": "15% của 40 = 6",
       "caption": "Mười lăm ô vuông trong một trăm là mười lăm phần trăm. Áp dụng cho bốn mươi, mỗi ô vuông có giá trị 0,4. Mười lăm người trong số họ tạo ra 6.",
       "figure": {
@@ -119,7 +119,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
             }
           ]
         },
-        "caption": "Sáu là mười lăm phần trăm quãng đường từ 0 đến 40. Vậy 6 là 15% của 40. Bọ ve cắt toàn bộ thành bốn phần mười. Sáu nằm giữa 0 và 10, đã qua nửa chặng đường một chút. Lưới trăm ô vuông có cùng sắc thái."
+        "caption": "Sáu là mười lăm phần trăm quãng đường từ 0 đến 40. Vậy 6 là 15% của 40. Các vạch chia toàn bộ thành bốn đoạn, mỗi đoạn mười đơn vị. Sáu nằm giữa 0 và 10, nhích qua nửa đoạn một chút. Lưới trăm ô tô cùng tỉ lệ đó."
       }
     },
     {
@@ -132,7 +132,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "tăng và giảm bằng nhau là hai số nhân. Nhân chúng cho thấy lý do tại sao chúng không hủy bỏ.",
+      "body": "tăng và giảm bằng nhau là hai số nhân. Nhân chúng cho thấy vì sao chúng không triệt tiêu lẫn nhau.",
       "notation": "40 × 1,2 × 0,8 = 38,40",
       "caption": "Hệ số nhân thứ hai tác động lên mức giá tăng lên chứ không phải vào thời điểm bắt đầu. Họ cùng nhau mang lại cho 0,96 sự khởi đầu chứ không phải 1."
     }
@@ -342,7 +342,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   ],
   "summary": [
     "Phần trăm là một phần chia sẻ. Kích thước bộ phận của nó được cố định ở mức một phần trăm của tổng thể. Mẫu số luôn là 100.",
-    "Phần trăm của một lượng được nhân với phần chia đó. Các phần mười phần trăm đưa ra một tấm séc mà không cần máy tính.",
+    "Phần trăm của một lượng được nhân với phần chia đó. Chia thành các phần 10% giúp kiểm tra nhanh mà không cần máy tính.",
     "Phần trăm thay đổi của là một hệ số nhân. 1,2 để tăng 20%. 0,8 để giảm 20%.",
     "Để đảo ngược một thay đổi, hãy chia cho số nhân. Những thay đổi liên tiếp nhân lên. Họ không thêm."
   ],

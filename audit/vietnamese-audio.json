@@ -580,13 +580,13 @@
       "decoded": true
     },
     "vi/maths/negatives/idea-3": {
-      "hash": "05f54b4dfdf124f9",
-      "bytes": 29305,
+      "hash": "f5d390e9235a90c0",
+      "bytes": 26964,
       "audio": "/audio/vi/maths/negatives/idea-3.m4a",
       "subject": "maths",
       "conceptId": "negatives",
-      "words": 26,
-      "ttsWords": 26,
+      "words": 25,
+      "ttsWords": 25,
       "durationSec": 6,
       "measured": true,
       "decoded": true
@@ -664,14 +664,14 @@
       "decoded": true
     },
     "vi/maths/negatives/example-2-2": {
-      "hash": "fa9169a29b92846b",
-      "bytes": 10754,
+      "hash": "289d32962ee9b851",
+      "bytes": 11266,
       "audio": "/audio/vi/maths/negatives/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "negatives",
       "words": 12,
       "ttsWords": 12,
-      "durationSec": 2.645,
+      "durationSec": 2.726,
       "measured": true,
       "decoded": true
     },
@@ -688,14 +688,14 @@
       "decoded": true
     },
     "vi/maths/negatives/example-2-1": {
-      "hash": "9bbb713b9cf28970",
-      "bytes": 18785,
+      "hash": "079ab04bbe5fea23",
+      "bytes": 19381,
       "audio": "/audio/vi/maths/negatives/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "negatives",
       "words": 18,
       "ttsWords": 18,
-      "durationSec": 4.3,
+      "durationSec": 4.2,
       "measured": true,
       "decoded": true
     },
@@ -772,14 +772,14 @@
       "decoded": true
     },
     "vi/maths/negatives/recap-4": {
-      "hash": "a8269ef65421c102",
-      "bytes": 19779,
+      "hash": "88ffe3792ac4c109",
+      "bytes": 16892,
       "audio": "/audio/vi/maths/negatives/recap-4.m4a",
       "subject": "maths",
       "conceptId": "negatives",
-      "words": 19,
-      "ttsWords": 19,
-      "durationSec": 4.2,
+      "words": 16,
+      "ttsWords": 16,
+      "durationSec": 3.8,
       "measured": true,
       "decoded": true
     },
@@ -856,14 +856,14 @@
       "decoded": true
     },
     "vi/maths/fractions/idea-4": {
-      "hash": "3c5685c044e0f24a",
-      "bytes": 21931,
+      "hash": "ae6fcefb3f3e98f5",
+      "bytes": 21336,
       "audio": "/audio/vi/maths/fractions/idea-4.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 24,
-      "ttsWords": 24,
-      "durationSec": 5.4,
+      "words": 20,
+      "ttsWords": 23,
+      "durationSec": 5.2,
       "measured": true,
       "decoded": true
     },
@@ -880,14 +880,14 @@
       "decoded": true
     },
     "vi/maths/fractions/see-2": {
-      "hash": "52ddd10c90dc2580",
-      "bytes": 23971,
+      "hash": "c4f0a2e9c0927fde",
+      "bytes": 27434,
       "audio": "/audio/vi/maths/fractions/see-2.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 15,
-      "ttsWords": 19,
-      "durationSec": 5.3,
+      "words": 21,
+      "ttsWords": 25,
+      "durationSec": 6.6,
       "measured": true,
       "decoded": true
     },
@@ -904,14 +904,14 @@
       "decoded": true
     },
     "vi/maths/fractions/see-1": {
-      "hash": "1f7d03804d059c67",
-      "bytes": 37382,
+      "hash": "4cfc61de85c020a4",
+      "bytes": 40137,
       "audio": "/audio/vi/maths/fractions/see-1.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 28,
+      "words": 25,
       "ttsWords": 37,
-      "durationSec": 8.9,
+      "durationSec": 9.1,
       "measured": true,
       "decoded": true
     },
@@ -1300,14 +1300,14 @@
       "decoded": true
     },
     "vi/maths/fraction-ops/recap-3": {
-      "hash": "780ee7b550f3585d",
-      "bytes": 23119,
+      "hash": "fd63b08be484846b",
+      "bytes": 23460,
       "audio": "/audio/vi/maths/fraction-ops/recap-3.m4a",
       "subject": "maths",
       "conceptId": "fraction-ops",
       "words": 23,
       "ttsWords": 23,
-      "durationSec": 5.4,
+      "durationSec": 5.3,
       "measured": true,
       "decoded": true
     },
@@ -1324,14 +1324,14 @@
       "decoded": true
     },
     "vi/maths/factors-primes/start": {
-      "hash": "2cca320c8ebc54ba",
-      "bytes": 20155,
+      "hash": "b36b0bb69967347c",
+      "bytes": 20893,
       "audio": "/audio/vi/maths/factors-primes/start.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 18,
-      "ttsWords": 20,
-      "durationSec": 4.7,
+      "words": 21,
+      "ttsWords": 23,
+      "durationSec": 5.1,
       "measured": true,
       "decoded": true
     },
@@ -1348,26 +1348,26 @@
       "decoded": true
     },
     "vi/maths/factors-primes/idea-1": {
-      "hash": "eb978926b42061cc",
-      "bytes": 15570,
+      "hash": "9d82ad1566ce0bef",
+      "bytes": 14771,
       "audio": "/audio/vi/maths/factors-primes/idea-1.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 17,
-      "ttsWords": 17,
-      "durationSec": 3.7,
+      "words": 16,
+      "ttsWords": 16,
+      "durationSec": 3.5,
       "measured": true,
       "decoded": true
     },
     "vi/maths/factors-primes/idea-2": {
-      "hash": "7bf6e63c4db92d1f",
-      "bytes": 18726,
+      "hash": "49f6c1f7adf2c768",
+      "bytes": 17777,
       "audio": "/audio/vi/maths/factors-primes/idea-2.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 17,
-      "ttsWords": 17,
-      "durationSec": 4.2,
+      "words": 15,
+      "ttsWords": 15,
+      "durationSec": 3.9,
       "measured": true,
       "decoded": true
     },
@@ -1384,14 +1384,14 @@
       "decoded": true
     },
     "vi/maths/factors-primes/idea-4": {
-      "hash": "01225d593e64553f",
-      "bytes": 25374,
+      "hash": "4017b7c37bd3211f",
+      "bytes": 24817,
       "audio": "/audio/vi/maths/factors-primes/idea-4.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 27,
-      "ttsWords": 27,
-      "durationSec": 6,
+      "words": 26,
+      "ttsWords": 26,
+      "durationSec": 5.8,
       "measured": true,
       "decoded": true
     },
@@ -1408,32 +1408,32 @@
       "decoded": true
     },
     "vi/maths/factors-primes/example-1-1": {
-      "hash": "eec2374855226756",
-      "bytes": 24600,
+      "hash": "36c49fc213ea772b",
+      "bytes": 24401,
       "audio": "/audio/vi/maths/factors-primes/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 22,
-      "ttsWords": 24,
-      "durationSec": 5.8,
+      "words": 21,
+      "ttsWords": 23,
+      "durationSec": 5.5,
       "measured": true,
       "decoded": true
     },
     "vi/maths/factors-primes/see-1": {
-      "hash": "d613dcd77259a63e",
-      "bytes": 54826,
+      "hash": "748e9b57b7086537",
+      "bytes": 53479,
       "audio": "/audio/vi/maths/factors-primes/see-1.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 43,
-      "ttsWords": 57,
-      "durationSec": 12.8,
+      "words": 42,
+      "ttsWords": 56,
+      "durationSec": 12.4,
       "measured": true,
       "decoded": true
     },
     "vi/maths/factors-primes/see-3": {
-      "hash": "dddebc53e5a4d535",
-      "bytes": 53561,
+      "hash": "75f6c8d329e9278e",
+      "bytes": 54209,
       "audio": "/audio/vi/maths/factors-primes/see-3.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
@@ -1456,14 +1456,14 @@
       "decoded": true
     },
     "vi/maths/factors-primes/example-2-1": {
-      "hash": "40449fcfdb0ba71e",
-      "bytes": 17423,
+      "hash": "255aad7003013f86",
+      "bytes": 20402,
       "audio": "/audio/vi/maths/factors-primes/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 12,
-      "ttsWords": 16,
-      "durationSec": 3.9,
+      "words": 16,
+      "ttsWords": 20,
+      "durationSec": 4.6,
       "measured": true,
       "decoded": true
     },
@@ -1480,25 +1480,25 @@
       "decoded": true
     },
     "vi/maths/factors-primes/example-2-2": {
-      "hash": "c48a8fb0c044fbf5",
-      "bytes": 24472,
+      "hash": "c627c263ca0fb3aa",
+      "bytes": 41007,
       "audio": "/audio/vi/maths/factors-primes/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 23,
-      "ttsWords": 26,
-      "durationSec": 6,
+      "words": 37,
+      "ttsWords": 40,
+      "durationSec": 9.1,
       "measured": true,
       "decoded": true
     },
     "vi/maths/factors-primes/example-2-3": {
-      "hash": "c380de9115f4fb32",
-      "bytes": 34328,
+      "hash": "766e4c23b467b059",
+      "bytes": 32734,
       "audio": "/audio/vi/maths/factors-primes/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
       "words": 27,
-      "ttsWords": 36,
+      "ttsWords": 33,
       "durationSec": 7.7,
       "measured": true,
       "decoded": true
@@ -1528,26 +1528,26 @@
       "decoded": true
     },
     "vi/maths/factors-primes/trap-why": {
-      "hash": "f51fa26cbf0d88c8",
-      "bytes": 28122,
+      "hash": "68953e54bce41400",
+      "bytes": 27872,
       "audio": "/audio/vi/maths/factors-primes/trap-why.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 28,
-      "ttsWords": 28,
-      "durationSec": 6.5,
+      "words": 27,
+      "ttsWords": 27,
+      "durationSec": 6.2,
       "measured": true,
       "decoded": true
     },
     "vi/maths/factors-primes/recap-1": {
-      "hash": "5afa35b3058ee2cf",
-      "bytes": 18551,
+      "hash": "86b06dd70a9b9972",
+      "bytes": 17448,
       "audio": "/audio/vi/maths/factors-primes/recap-1.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 19,
-      "ttsWords": 19,
-      "durationSec": 4.5,
+      "words": 18,
+      "ttsWords": 18,
+      "durationSec": 4.3,
       "measured": true,
       "decoded": true
     },
@@ -1576,14 +1576,14 @@
       "decoded": true
     },
     "vi/maths/factors-primes/recap-4": {
-      "hash": "d262330f1c0f3a51",
-      "bytes": 31440,
+      "hash": "fe45a97c9c7973ac",
+      "bytes": 28674,
       "audio": "/audio/vi/maths/factors-primes/recap-4.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
       "words": 27,
-      "ttsWords": 30,
-      "durationSec": 6.9,
+      "ttsWords": 27,
+      "durationSec": 6.7,
       "measured": true,
       "decoded": true
     },
@@ -1756,8 +1756,8 @@
       "decoded": true
     },
     "vi/maths/decimals/example-2-3": {
-      "hash": "8d25db93584a8098",
-      "bytes": 20946,
+      "hash": "4093290d12653e0a",
+      "bytes": 20297,
       "audio": "/audio/vi/maths/decimals/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "decimals",
@@ -2080,14 +2080,14 @@
       "decoded": true
     },
     "vi/maths/percentages/recap-2": {
-      "hash": "dcdf8f3b40600461",
-      "bytes": 24099,
+      "hash": "bb30b020bc0b912e",
+      "bytes": 26956,
       "audio": "/audio/vi/maths/percentages/recap-2.m4a",
       "subject": "maths",
       "conceptId": "percentages",
-      "words": 26,
-      "ttsWords": 26,
-      "durationSec": 5.7,
+      "words": 25,
+      "ttsWords": 27,
+      "durationSec": 6,
       "measured": true,
       "decoded": true
     },
@@ -2380,8 +2380,8 @@
       "decoded": true
     },
     "vi/maths/indices-intro/why": {
-      "hash": "7f87bd2737864d6e",
-      "bytes": 28062,
+      "hash": "3b3cd111453c4dfb",
+      "bytes": 27995,
       "audio": "/audio/vi/maths/indices-intro/why.m4a",
       "subject": "maths",
       "conceptId": "indices-intro",
@@ -2584,26 +2584,26 @@
       "decoded": true
     },
     "vi/maths/indices-intro/recap-1": {
-      "hash": "33dbf40fe01d29ed",
-      "bytes": 19820,
+      "hash": "eadf2e62ec2ea59f",
+      "bytes": 18904,
       "audio": "/audio/vi/maths/indices-intro/recap-1.m4a",
       "subject": "maths",
       "conceptId": "indices-intro",
       "words": 18,
       "ttsWords": 20,
-      "durationSec": 4.5,
+      "durationSec": 4.6,
       "measured": true,
       "decoded": true
     },
     "vi/maths/indices-intro/recap-2": {
-      "hash": "5277d239615fdd7f",
-      "bytes": 29339,
+      "hash": "b90a83f629a7122a",
+      "bytes": 29165,
       "audio": "/audio/vi/maths/indices-intro/recap-2.m4a",
       "subject": "maths",
       "conceptId": "indices-intro",
       "words": 26,
       "ttsWords": 26,
-      "durationSec": 6.3,
+      "durationSec": 6.5,
       "measured": true,
       "decoded": true
     },
@@ -3040,14 +3040,14 @@
       "decoded": true
     },
     "vi/maths/algebra-expand/example-2-1": {
-      "hash": "f43d6f0b06d6c47b",
-      "bytes": 30309,
+      "hash": "7f8a530abdb1fe7e",
+      "bytes": 27921,
       "audio": "/audio/vi/maths/algebra-expand/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "algebra-expand",
       "words": 26,
       "ttsWords": 29,
-      "durationSec": 6.7,
+      "durationSec": 6.6,
       "measured": true,
       "decoded": true
     },
@@ -3748,14 +3748,14 @@
       "decoded": true
     },
     "vi/maths/straight-lines/idea-3": {
-      "hash": "0e6ed71cc5a7f385",
-      "bytes": 29415,
+      "hash": "2c28900c06e75eca",
+      "bytes": 30788,
       "audio": "/audio/vi/maths/straight-lines/idea-3.m4a",
       "subject": "maths",
       "conceptId": "straight-lines",
-      "words": 29,
-      "ttsWords": 29,
-      "durationSec": 6.9,
+      "words": 31,
+      "ttsWords": 31,
+      "durationSec": 7.2,
       "measured": true,
       "decoded": true
     },
@@ -3796,14 +3796,14 @@
       "decoded": true
     },
     "vi/maths/straight-lines/example-1-2": {
-      "hash": "e1952a1b10ba77b1",
-      "bytes": 11097,
+      "hash": "c99d7324c34dbe8e",
+      "bytes": 11945,
       "audio": "/audio/vi/maths/straight-lines/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "straight-lines",
-      "words": 11,
-      "ttsWords": 12,
-      "durationSec": 2.726,
+      "words": 13,
+      "ttsWords": 14,
+      "durationSec": 2.935,
       "measured": true,
       "decoded": true
     },
@@ -3940,14 +3940,14 @@
       "decoded": true
     },
     "vi/maths/straight-lines/recap-4": {
-      "hash": "d44ff12e016563d4",
-      "bytes": 14467,
+      "hash": "9838518200e6e9c4",
+      "bytes": 14887,
       "audio": "/audio/vi/maths/straight-lines/recap-4.m4a",
       "subject": "maths",
       "conceptId": "straight-lines",
-      "words": 11,
-      "ttsWords": 11,
-      "durationSec": 2.957,
+      "words": 13,
+      "ttsWords": 13,
+      "durationSec": 3.4,
       "measured": true,
       "decoded": true
     },
@@ -4012,14 +4012,14 @@
       "decoded": true
     },
     "vi/maths/quadratics/see-1": {
-      "hash": "19970ef1825324c8",
-      "bytes": 35522,
+      "hash": "c94bf6b0f82f301c",
+      "bytes": 37921,
       "audio": "/audio/vi/maths/quadratics/see-1.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
       "words": 33,
       "ttsWords": 37,
-      "durationSec": 8.7,
+      "durationSec": 8.9,
       "measured": true,
       "decoded": true
     },
@@ -4132,8 +4132,8 @@
       "decoded": true
     },
     "vi/maths/quadratics/trap-why": {
-      "hash": "f9cff778215998c4",
-      "bytes": 16994,
+      "hash": "6a415ec4a3d5ecb9",
+      "bytes": 15659,
       "audio": "/audio/vi/maths/quadratics/trap-why.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
@@ -4168,14 +4168,14 @@
       "decoded": true
     },
     "vi/maths/quadratics/recap-2": {
-      "hash": "91eb027421ae1eaa",
-      "bytes": 22685,
+      "hash": "589c7b0f6ce8639f",
+      "bytes": 23229,
       "audio": "/audio/vi/maths/quadratics/recap-2.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
-      "words": 23,
-      "ttsWords": 23,
-      "durationSec": 5.5,
+      "words": 24,
+      "ttsWords": 24,
+      "durationSec": 5.6,
       "measured": true,
       "decoded": true
     },
@@ -4204,14 +4204,14 @@
       "decoded": true
     },
     "vi/maths/quadratics/recap-4": {
-      "hash": "752ffcd7c0b711c1",
-      "bytes": 26229,
+      "hash": "cb0ffbea0d3901e3",
+      "bytes": 25951,
       "audio": "/audio/vi/maths/quadratics/recap-4.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
       "words": 27,
       "ttsWords": 27,
-      "durationSec": 5.9,
+      "durationSec": 6,
       "measured": true,
       "decoded": true
     },
@@ -4312,14 +4312,14 @@
       "decoded": true
     },
     "vi/maths/surds/see-3": {
-      "hash": "de3b64d1f988b39c",
-      "bytes": 58612,
+      "hash": "4425b1818258458e",
+      "bytes": 59180,
       "audio": "/audio/vi/maths/surds/see-3.m4a",
       "subject": "maths",
       "conceptId": "surds",
       "words": 38,
       "ttsWords": 66,
-      "durationSec": 13.6,
+      "durationSec": 14,
       "measured": true,
       "decoded": true
     },
@@ -4348,8 +4348,8 @@
       "decoded": true
     },
     "vi/maths/surds/example-2-2": {
-      "hash": "1483fafdf92289f9",
-      "bytes": 29981,
+      "hash": "8c2c17d3d2ef8fd2",
+      "bytes": 30059,
       "audio": "/audio/vi/maths/surds/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "surds",
@@ -4528,14 +4528,14 @@
       "decoded": true
     },
     "vi/maths/completing-square/idea-4": {
-      "hash": "1645ea246fbbe409",
-      "bytes": 42160,
+      "hash": "6aedab153b4fff6a",
+      "bytes": 29311,
       "audio": "/audio/vi/maths/completing-square/idea-4.m4a",
       "subject": "maths",
       "conceptId": "completing-square",
-      "words": 26,
-      "ttsWords": 40,
-      "durationSec": 9.6,
+      "words": 27,
+      "ttsWords": 30,
+      "durationSec": 6.7,
       "measured": true,
       "decoded": true
     },
@@ -4900,14 +4900,14 @@
       "decoded": true
     },
     "vi/physics/electricity-circuits/example-2-3": {
-      "hash": "96b9c0229bf6c4f7",
-      "bytes": 24916,
+      "hash": "b3de5a49b789bf58",
+      "bytes": 22127,
       "audio": "/audio/vi/physics/electricity-circuits/example-2-3.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 23,
-      "ttsWords": 23,
-      "durationSec": 5.7,
+      "words": 22,
+      "ttsWords": 22,
+      "durationSec": 5.4,
       "measured": true,
       "decoded": true
     },
@@ -4960,14 +4960,14 @@
       "decoded": true
     },
     "vi/physics/electricity-circuits/recap-2": {
-      "hash": "a21d890bc5db15f3",
-      "bytes": 19362,
+      "hash": "8f6abb92b8e14f46",
+      "bytes": 16323,
       "audio": "/audio/vi/physics/electricity-circuits/recap-2.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 18,
-      "ttsWords": 18,
-      "durationSec": 4.4,
+      "words": 16,
+      "ttsWords": 16,
+      "durationSec": 3.8,
       "measured": true,
       "decoded": true
     },
@@ -4984,14 +4984,14 @@
       "decoded": true
     },
     "vi/physics/electricity-circuits/recap-4": {
-      "hash": "2bd61c9b6f0b6480",
-      "bytes": 21441,
+      "hash": "46d2b4e36673b70d",
+      "bytes": 18701,
       "audio": "/audio/vi/physics/electricity-circuits/recap-4.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 21,
-      "ttsWords": 21,
-      "durationSec": 5.2,
+      "words": 19,
+      "ttsWords": 19,
+      "durationSec": 4.6,
       "measured": true,
       "decoded": true
     },
@@ -5656,14 +5656,14 @@
       "decoded": true
     },
     "vi/chemistry/energy-changes/example-1-2": {
-      "hash": "4eb70652fb9d91ab",
-      "bytes": 38350,
+      "hash": "c128c820a04a2b51",
+      "bytes": 38917,
       "audio": "/audio/vi/chemistry/energy-changes/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
       "words": 23,
       "ttsWords": 39,
-      "durationSec": 8.5,
+      "durationSec": 8.7,
       "measured": true,
       "decoded": true
     },
@@ -5764,14 +5764,14 @@
       "decoded": true
     },
     "vi/chemistry/energy-changes/recap-1": {
-      "hash": "296882d44335a203",
-      "bytes": 23767,
+      "hash": "b13cd20faf396725",
+      "bytes": 24117,
       "audio": "/audio/vi/chemistry/energy-changes/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
       "words": 24,
       "ttsWords": 26,
-      "durationSec": 5.7,
+      "durationSec": 5.8,
       "measured": true,
       "decoded": true
     },
@@ -5836,14 +5836,14 @@
       "decoded": true
     },
     "vi/biology/cells/idea-2": {
-      "hash": "5e23fa339211f022",
-      "bytes": 17595,
+      "hash": "d8af4c9d2ab19516",
+      "bytes": 20643,
       "audio": "/audio/vi/biology/cells/idea-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 17,
-      "ttsWords": 17,
-      "durationSec": 4.3,
+      "words": 18,
+      "ttsWords": 18,
+      "durationSec": 4.7,
       "measured": true,
       "decoded": true
     },
@@ -5944,13 +5944,13 @@
       "decoded": true
     },
     "vi/biology/cells/example-2-1": {
-      "hash": "bb384a892f1b25f1",
-      "bytes": 20268,
+      "hash": "7319d696f29d1416",
+      "bytes": 18467,
       "audio": "/audio/vi/biology/cells/example-2-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 19,
-      "ttsWords": 19,
+      "words": 18,
+      "ttsWords": 18,
       "durationSec": 4.5,
       "measured": true,
       "decoded": true
@@ -5992,26 +5992,26 @@
       "decoded": true
     },
     "vi/biology/cells/trap-why": {
-      "hash": "bec1ed510c5f77f3",
-      "bytes": 12583,
+      "hash": "b1301d88fafe71a2",
+      "bytes": 12827,
       "audio": "/audio/vi/biology/cells/trap-why.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 11,
-      "ttsWords": 11,
-      "durationSec": 2.945,
+      "words": 12,
+      "ttsWords": 12,
+      "durationSec": 3.2,
       "measured": true,
       "decoded": true
     },
     "vi/biology/cells/trap-fix": {
-      "hash": "f8295cf21e099214",
-      "bytes": 12130,
+      "hash": "519c2ff2028a735e",
+      "bytes": 13343,
       "audio": "/audio/vi/biology/cells/trap-fix.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 13,
-      "ttsWords": 13,
-      "durationSec": 2.97,
+      "words": 14,
+      "ttsWords": 14,
+      "durationSec": 3.3,
       "measured": true,
       "decoded": true
     },
@@ -6088,13 +6088,13 @@
       "decoded": true
     },
     "vi/biology/photosynthesis/why": {
-      "hash": "ed860031bce828ab",
-      "bytes": 26109,
+      "hash": "88dc0653a763a827",
+      "bytes": 26778,
       "audio": "/audio/vi/biology/photosynthesis/why.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 27,
-      "ttsWords": 27,
+      "words": 26,
+      "ttsWords": 26,
       "durationSec": 6.3,
       "measured": true,
       "decoded": true
@@ -6196,14 +6196,14 @@
       "decoded": true
     },
     "vi/biology/photosynthesis/example-1-2": {
-      "hash": "264b5981307429e2",
-      "bytes": 17061,
+      "hash": "413452892e64380f",
+      "bytes": 18083,
       "audio": "/audio/vi/biology/photosynthesis/example-1-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 17,
-      "ttsWords": 17,
-      "durationSec": 4.2,
+      "words": 18,
+      "ttsWords": 18,
+      "durationSec": 4.4,
       "measured": true,
       "decoded": true
     },
@@ -6292,14 +6292,14 @@
       "decoded": true
     },
     "vi/biology/photosynthesis/recap-2": {
-      "hash": "3eafbf9cbd2f7213",
-      "bytes": 18812,
+      "hash": "653e25750d5a760a",
+      "bytes": 20258,
       "audio": "/audio/vi/biology/photosynthesis/recap-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 20,
-      "ttsWords": 20,
-      "durationSec": 4.4,
+      "words": 21,
+      "ttsWords": 21,
+      "durationSec": 4.7,
       "measured": true,
       "decoded": true
     },
@@ -6407,43 +6407,43 @@
       "subject": "maths",
       "conceptId": "negatives",
       "frames": 22,
-      "bytes": 447039,
-      "seconds": 102.774
+      "bytes": 442919,
+      "seconds": 102.355
     },
     "maths/fractions": {
       "subject": "maths",
       "conceptId": "fractions",
       "frames": 22,
-      "bytes": 447224,
-      "seconds": 105.745
+      "bytes": 452847,
+      "seconds": 107.045
     },
     "maths/fraction-ops": {
       "subject": "maths",
       "conceptId": "fraction-ops",
       "frames": 22,
-      "bytes": 508328,
-      "seconds": 117.6
+      "bytes": 508669,
+      "seconds": 117.5
     },
     "maths/factors-primes": {
       "subject": "maths",
       "conceptId": "factors-primes",
       "frames": 22,
-      "bytes": 551235,
-      "seconds": 128.2
+      "bytes": 562571,
+      "seconds": 130.3
     },
     "maths/decimals": {
       "subject": "maths",
       "conceptId": "decimals",
       "frames": 23,
-      "bytes": 513989,
+      "bytes": 513340,
       "seconds": 120.392
     },
     "maths/percentages": {
       "subject": "maths",
       "conceptId": "percentages",
       "frames": 21,
-      "bytes": 522573,
-      "seconds": 123.1
+      "bytes": 525430,
+      "seconds": 123.4
     },
     "maths/order-ops": {
       "subject": "maths",
@@ -6456,8 +6456,8 @@
       "subject": "maths",
       "conceptId": "indices-intro",
       "frames": 22,
-      "bytes": 710780,
-      "seconds": 166
+      "bytes": 709623,
+      "seconds": 166.3
     },
     "maths/algebra-expressions": {
       "subject": "maths",
@@ -6470,8 +6470,8 @@
       "subject": "maths",
       "conceptId": "algebra-expand",
       "frames": 22,
-      "bytes": 600105,
-      "seconds": 138.1
+      "bytes": 597717,
+      "seconds": 138
     },
     "maths/linear-equations": {
       "subject": "maths",
@@ -6491,36 +6491,36 @@
       "subject": "maths",
       "conceptId": "straight-lines",
       "frames": 22,
-      "bytes": 516855,
-      "seconds": 120.063
+      "bytes": 519496,
+      "seconds": 121.015
     },
     "maths/quadratics": {
       "subject": "maths",
       "conceptId": "quadratics",
       "frames": 21,
-      "bytes": 571903,
-      "seconds": 132.6
+      "bytes": 573233,
+      "seconds": 133
     },
     "maths/surds": {
       "subject": "maths",
       "conceptId": "surds",
       "frames": 22,
-      "bytes": 692932,
-      "seconds": 162.7
+      "bytes": 693578,
+      "seconds": 163.1
     },
     "maths/completing-square": {
       "subject": "maths",
       "conceptId": "completing-square",
       "frames": 22,
-      "bytes": 577524,
-      "seconds": 134.383
+      "bytes": 564675,
+      "seconds": 131.483
     },
     "physics/electricity-circuits": {
       "subject": "physics",
       "conceptId": "electricity-circuits",
       "frames": 22,
-      "bytes": 490336,
-      "seconds": 112.919
+      "bytes": 481768,
+      "seconds": 111.419
     },
     "chemistry/moles-calcs": {
       "subject": "chemistry",
@@ -6540,22 +6540,22 @@
       "subject": "chemistry",
       "conceptId": "energy-changes",
       "frames": 22,
-      "bytes": 654494,
-      "seconds": 151.7
+      "bytes": 655411,
+      "seconds": 152
     },
     "biology/cells": {
       "subject": "biology",
       "conceptId": "cells",
       "frames": 22,
-      "bytes": 467111,
-      "seconds": 110.147
+      "bytes": 469815,
+      "seconds": 111.132
     },
     "biology/photosynthesis": {
       "subject": "biology",
       "conceptId": "photosynthesis",
       "frames": 22,
-      "bytes": 485905,
-      "seconds": 113.6
+      "bytes": 489042,
+      "seconds": 114.1
     },
     "maths/instructions": {
       "subject": "maths",
@@ -6593,7 +6593,7 @@
       "seconds": 13.8
     }
   },
-  "renderedAt": "2026-12-16T07:49:02.647Z",
+  "renderedAt": "2026-12-16T10:06:54.822Z",
   "totals": {
     "lessons": 24,
     "subjects": 5,
@@ -6602,7 +6602,7 @@
     "instructionClips": 5,
     "measured": 530,
     "decoded": 530,
-    "bytes": 13163092,
-    "seconds": 3058.777
+    "bytes": 13164893,
+    "seconds": 3061.295
   }
 }

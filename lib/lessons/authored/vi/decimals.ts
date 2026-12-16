@@ -95,7 +95,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Nhân các chữ số rồi đếm các cột",
       "paragraphs": [
         "Để nhân hai số thập phân, nhân các chữ số thành số nguyên. Sau đó quyết định điểm sẽ đi đến đâu. Ba phần mười nhân hai phần mười yêu cầu hai phần mười của ba phần mười. Ba lần hai là sáu. một phần mười của một phần mười là một phần trăm. Vậy đáp án là sáu phần trăm, 0,06. Câu trả lời có số thập phân bằng số thập phân của hai thừa số đó.",
-        "Câu trả lời nhỏ hơn cả hai yếu tố. Điều đó gây ngạc nhiên cho những người học mong đợi phép nhân sẽ tăng lên một số. Phép nhân chỉ tăng một số khi số nhân lớn hơn một. Hệ số nhân dưới đây chiếm một phần lượng. Một nửa một nửa là một phần tư. Hai phần mười của ba phần mười nhỏ hơn ba phần mười. Kiểm tra hướng đó để nắm bắt điểm đặt sai vị trí."
+        "Câu trả lời nhỏ hơn cả hai thừa số. Điều đó gây ngạc nhiên cho những người học mong đợi phép nhân sẽ tăng lên một số. Phép nhân chỉ tăng một số khi số nhân lớn hơn một. Thừa số nhân dưới đây chiếm một phần lượng. Một nửa một nửa là một phần tư. Hai phần mười của ba phần mười nhỏ hơn ba phần mười. Kiểm tra hướng đó để nắm bắt điểm đặt sai vị trí."
       ]
     },
     {
@@ -108,7 +108,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "heading": "Số thập phân định kỳ có thể trở thành phân số",
       "paragraphs": [
-        "Đuôi lặp lại làm cho việc chuyển đổi có thể thực hiện được. Lấy x = 0,272727... Nhân với 100. Điều đó di chuyển điểm qua toàn bộ một khối: 100x = 27,272727... Cả hai số đều có cùng các chữ số sau điểm. Vì vậy trừ x sẽ loại bỏ đuôi. 99x = 27 và x = 27/99 = 3/11. Hệ số nhân là 10 theo chiều dài của khối. Khối hai chữ số cần 100. Khối một chữ số cần 10.",
+        "Đuôi lặp lại làm cho việc chuyển đổi có thể thực hiện được. Lấy x = 0,272727... Nhân với 100. Điều đó di chuyển điểm qua toàn bộ một khối: 100x = 27,272727... Cả hai số đều có cùng các chữ số sau điểm. Vì vậy trừ x sẽ loại bỏ đuôi. 99x = 27 và x = 27/99 = 3/11. Thừa số nhân là 10 theo chiều dài của khối. Khối hai chữ số cần 100. Khối một chữ số cần 10.",
         "Đôi khi chỉ một phần thập phân lặp lại. Sau đó thay đổi theo độ dài của toàn bộ phần lặp lại trước. Lấy x = 0,41666.... Sau đó là 100x = 41,666... và 10x = 4,1666.... Phép trừ cho 90x = 37,5. Vậy x = 37,5/90 = 375/900 = 5/12. Lập luận tương tự giải quyết 0,999.... 10x = 9,999..., vậy 9x = 9 và x = 1. Số thập phân lặp lại vẫn là số hữu tỉ. Hợp lý có nghĩa là một số nguyên trên số khác. Tiếp tục mãi mãi không có nghĩa là không có phân số. Nó có nghĩa là cùng một khối xuất hiện lặp đi lặp lại."
       ]
     }
@@ -211,7 +211,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "why": "một phần mười nhân một phần mười sẽ được một phần trăm. Mỗi chữ số thập phân trong một thừa số sẽ thêm một chữ số vào câu trả lời. Tổng cộng có hai nơi ở đây."
         },
         {
-          "move": "Đặt điểm để tạo 0,12. Sau đó kiểm tra kích thước so với các yếu tố.",
+          "move": "Đặt điểm để tạo 0,12. Sau đó kiểm tra kích thước so với các thừa số.",
           "why": "Ba phần mười của bốn phần mười phải là một phần nhỏ của 0,4. 0,12 ít hơn một nửa số đó một chút. Điểm sai của cho ra 1,2, lớn hơn cả hai hệ số. Điều đó là không thể."
         }
       ],
@@ -270,7 +270,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "Phép nhân luôn làm cho một số lớn hơn. Vậy 0,3 nhân 0,2 phải lớn hơn 0,3.",
-      "whyItFails": "Phép nhân chỉ tăng một số khi số nhân lớn hơn một. Hệ số nhân dưới đây chiếm một phần lượng. Vì vậy, câu trả lời phải nhỏ hơn số bạn đã bắt đầu. Nếu bạn kỳ vọng vào sự tăng trưởng thì việc đặt sai điểm có vẻ hợp lý.",
+      "whyItFails": "Phép nhân chỉ tăng một số khi số nhân lớn hơn một. Thừa số nhân dưới đây chiếm một phần lượng. Vì vậy, câu trả lời phải nhỏ hơn số bạn đã bắt đầu. Nếu bạn kỳ vọng vào sự tăng trưởng thì việc đặt sai điểm có vẻ hợp lý.",
       "correction": "Đọc phép nhân dưới dạng phân số của một lượng: hai phần mười của ba phần mười. một phần mười của ba phần mười là ba phần trăm. Hai trong số đó là sáu phần trăm, nhỏ hơn ba phần mười. Ước tính đưa ra kích thước trước khi bạn đặt điểm.",
       "contrast": {
         "wrong": "0,3 × 0,2 = 0,6, vì ba lần hai là sáu",
@@ -441,7 +441,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
               {
                 "id": "a1",
                 "marks": 1,
-                "label": "0,41666... with the 6 repeating",
+                "label": "0,41666... với chữ số 6 lặp lại",
                 "accept": [
                   "0,41666...",
                   "0,4166...",

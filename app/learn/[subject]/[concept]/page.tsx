@@ -384,7 +384,7 @@ export default function ConceptPage() {
     (teachLang === "sw" ? swahiliLesson : teachLang === "fr" ? frenchLesson : teachLang === "pt" ? portugueseLesson : null);
   // Derived once per lesson/language, not on every one-second session tick.
   const studio = useMemo(
-    () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang, frameFigureFor(conceptId)) : null),
+    () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang, teachLang === "vi" ? undefined : frameFigureFor(conceptId)) : null),
     [authoredLesson, teachLang, conceptId],
   );
   /** THE CONTENT-PLATFORM DOCUMENT, WHERE ONE EXISTS. It is separate from the

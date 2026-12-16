@@ -88,7 +88,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Cặp là một cuộc hành trình từ cội nguồn. Số đầu tiên di chuyển theo chiều ngang. Thứ hai di chuyển theo chiều dọc. Các biển báo chỉ đường nào.",
+      "body": "Cặp là một cuộc hành trình từ cội nguồn. Số đầu tiên di chuyển theo chiều ngang. Thứ hai di chuyển theo chiều dọc. Các dấu cho biết hướng nào.",
       "notation": "(3, -2) = 3 sang phải, 2 xuống · (-3, 2) = 3 sang trái, 2 lên · (0, -4) = không dịch ngang, 4 xuống",
       "caption": "Hoán đổi những con số hoán đổi cuộc hành trình. (3, -2) ở dưới cùng bên phải và (-3, 2) ở trên cùng bên trái. 0 có nghĩa là không có chuyển động dọc theo trục đó. Đó là lý do tại sao (0, -4) nằm trên trục thẳng đứng, không nằm trong góc phần tư.",
       "figure": {

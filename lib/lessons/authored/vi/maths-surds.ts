@@ -16,7 +16,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "objectives": [
     {
       "statement": "Nói bất ngờ là gì. Nói tại sao một nghiệm chính xác có thể hữu ích hơn một xấp xỉ thập phân.",
-      "evidence": "Người học nói rằng √2 là vô tỷ, 1,414 chỉ là một giá trị gần đúng và 1,414 bình phương không trả về chính xác 2."
+      "evidence": "Người học nói rằng √2 là vô tỉ, 1,414 chỉ là một giá trị gần đúng và 1,414 bình phương không trả về chính xác 2."
     },
     {
       "statement": "Rút gọn căn bậc hai. Lấy hệ số bình phương lớn nhất, sử dụng quy tắc nhân cho nghiệm.",
@@ -28,7 +28,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "statement": "Trục căn thức một mẫu số có căn trong đó. Sử dụng biểu thức liên hợp khi phần dưới cùng có hai số hạng.",
-      "evidence": "Người học trục căn thức 6/√3 thành 2√3 và 1/(3 + √2) thành (3 − √2)/7, hiển thị số nhân làm cho mẫu số trở thành hợp lý."
+      "evidence": "Người học trục căn thức 6/√3 thành 2√3 và 1/(3 + √2) thành (3 − √2)/7, hiển thị số nhân làm cho mẫu số trở thành hữu tỉ."
     }
   ],
   "priorKnowledge": {
@@ -46,7 +46,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       },
       {
         "id": "d2",
-        "question": "36 × 2 là gì? Tại sao việc chia 72 thành hai yếu tố đó lại hữu ích?",
+        "question": "36 × 2 là gì? Tại sao việc chia 72 thành hai thừa số đó lại hữu ích?",
         "answer": "36 × 2 = 72. Hệ số 36 là một số chính phương. Căn bậc hai của nó là một số nguyên. Việc chia một số thành một thừa số bình phương và một phần còn lại làm cho căn thức trở nên đơn giản hơn.",
         "targets": [
           "indices-intro"
@@ -64,7 +64,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   },
   "introduction": {
     "hook": "Hình vuông có diện tích 2 mét vuông. Cạnh của nó là căn bậc hai của 2 mét. Không có phân số nào viết chính xác độ dài đó. Số thập phân 1,414 tồn tại mãi mãi và không bao giờ lặp lại. Giả sử người xây dựng làm tròn cạnh tới 1,4. Diện tích trở thành 1,96 mét vuông. Lỗi tăng lên khi một số độ dài như vậy được nhân lên. Giữ bên là √2 và liên kết vẫn chính xác. căn thức chính là con số, được viết sao cho chính xác.",
-    "why": "Căn thức xuất hiện bất cứ khi nào một phép tính hoàn tác một hình vuông. Điều đó xảy ra ở Pythagoras, công thức bậc hai, lượng giác và diện tích chính xác. Làm tròn sớm biến việc hủy chính xác thành một lỗi nhỏ. Nó cũng ẩn cấu trúc của câu trả lời. Đơn giản hóa làm cho căn thức có thể so sánh được. √50 và 5√2 là cùng một số. Việc này cho phép bạn thêm hoặc hủy các điều khoản một cách chính xác. Các quy tắc không phải là một đại số riêng biệt. Chúng đến từ việc bình phương và từ quy tắc nhân."
+    "why": "Căn thức xuất hiện bất cứ khi nào một phép tính hoàn tác một hình vuông. Điều đó xảy ra ở Pythagoras, công thức bậc hai, lượng giác và diện tích chính xác. Làm tròn sớm biến việc triệt tiêu chính xác thành một lỗi nhỏ. Nó cũng ẩn cấu trúc của câu trả lời. Đơn giản hóa làm cho căn thức có thể so sánh được. √50 và 5√2 là cùng một số. Việc này cho phép bạn thêm hoặc triệt tiêu các số hạng một cách chính xác. Các quy tắc không phải là một đại số riêng biệt. Chúng đến từ việc bình phương và từ quy tắc nhân."
   },
   "explanation": [
     {
@@ -95,8 +95,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Trục căn thức giữ giá trị",
       "paragraphs": [
         "Cho phép căn ở dưới cùng của một phân số. Số dưới cùng của một phân số được gọi là mẫu số. Những phân số như vậy rất khó để so sánh hoặc cộng lại. Để trục căn thức mẫu số là viết lại nó với một số nguyên ở dưới cùng. Nhân phần trên và phần dưới với cùng một thứ. Đó là phép nhân với 1 nên giá trị không đổi. Đối với 6/√3, nhân cả hai với √3. Phần trên trở thành 6√3 và phần dưới trở thành 3. Câu trả lời là 2√3.",
-        "Đáy giống như 3 + √2 cần một hệ số nhân khác. Riêng √2 sẽ không xóa được, vì đáy là tổng. Biểu thức liên hợp là hai hạng tử giống nhau với dấu ở giữa được hoán đổi. Đây là 3 − √2. Nhân cả hai: 9 − 2 = 7, một số nguyên. Các điều khoản chéo hủy bỏ. Đó là sự khác biệt của hai hình vuông. Mẫu này là (a + b)(a − b) = a² − b². Hai số hạng vuông ở lại và các số hạng chéo đi. Nhân phần trên với cùng một biểu thức liên hợp. Vậy 1/(3 + √2) = (3 − √2)/7.",
-        "Tìm biểu thức liên hợp bằng cách thay đổi dấu giữa các số hạng. Không đổi dấu toàn bộ phần đáy. Đối với 5 − √3 biểu thức liên hợp là 5 + √3. Tích của họ là 25 − 3 = 22. Dấu hiệu sai để lại dấu vết ở phía dưới. Nó cũng thường thay đổi giá trị. Kiểm tra bằng số thập phân trước và sau. Việc trục căn thức chính xác cho cùng một số thập phân, ở dạng mới."
+        "Mẫu số dạng 3 + √2 cần nhân với một biểu thức khác. Chỉ nhân với √2 sẽ không khử được căn, vì mẫu số là một tổng. Biểu thức liên hợp là hai hạng tử giống nhau với dấu ở giữa được hoán đổi. Đây là 3 − √2. Nhân cả hai: 9 − 2 = 7, một số nguyên. Các số hạng chéo triệt tiêu. Đó là sự khác biệt của hai hình vuông. Mẫu này là (a + b)(a − b) = a² − b². Hai số hạng vuông ở lại và các số hạng chéo đi. Nhân phần trên với cùng một biểu thức liên hợp. Vậy 1/(3 + √2) = (3 − √2)/7.",
+        "Tìm biểu thức liên hợp bằng cách thay đổi dấu giữa các số hạng. Không đổi dấu toàn bộ phần mẫu số. Đối với 5 − √3 biểu thức liên hợp là 5 + √3. Tích của họ là 25 − 3 = 22. Dấu hiệu sai để lại dấu vết ở phía dưới. Nó cũng thường thay đổi giá trị. Kiểm tra bằng số thập phân trước và sau. Việc trục căn thức chính xác cho cùng một số thập phân, ở dạng mới."
       ]
     }
   ],
@@ -156,7 +156,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "kind": "maths.proof",
       "body": "Trục căn thức nhân với một hình thức. Với hai số hạng ở phía dưới, biểu thức liên hợp sẽ loại bỏ các số hạng chéo.",
       "notation": "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
-      "caption": "Phần dưới trở thành 7, vì các số hạng phụ bị hủy bỏ. Những thay đổi hàng đầu quá. Giá trị của phân số thì không, vì nó được nhân với 1."
+      "caption": "Phần dưới trở thành 7, vì các số hạng phụ bị triệt tiêu. Các số hạng đầu cũng vậy. Giá trị của phân số thì không, vì nó được nhân với 1."
     },
     {
       "id": "r4",
@@ -199,7 +199,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "why": "Đơn giản hóa đầu tiên hiển thị căn thức được chia sẻ. Không có nó, hai hạng tử trông không giống nhau."
         },
         {
-          "move": "Cả hai điều khoản đều giữ √2. Gom các hệ số: 3 + 2 = 5, nên tổng là 5√2.",
+          "move": "Cả hai số hạng đều giữ √2. Gom các hệ số: 3 + 2 = 5, nên tổng là 5√2.",
           "why": "Hệ số đếm các bản sao của một căn thức. Điều này cũng giống như việc gom các hạng tử tương tự."
         },
         {
@@ -215,11 +215,11 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "steps": [
         {
           "move": "Nhân phần trên và phần dưới với biểu thức liên hợp 3 − √2.",
-          "why": "Sự lựa chọn đó làm cho các điều khoản bất ngờ bị hủy bỏ. Phần dưới cùng sẽ trở thành một số nguyên."
+          "why": "Sự lựa chọn đó làm cho các số hạng bất ngờ bị triệt tiêu. Phần dưới cùng sẽ trở thành một số nguyên."
         },
         {
           "move": "Mở rộng phần dưới cùng: (3 + √2)(3 − √2) = 9 − 2 = 7.",
-          "why": "Hai dấu ngoặc là sự khác biệt của hai hình vuông. Các điều khoản chéo hủy bỏ."
+          "why": "Hai dấu ngoặc là sự khác biệt của hai hình vuông. Các số hạng chéo triệt tiêu."
         },
         {
           "move": "Phần trên trở thành 3 − √2, do đó phân số là (3 − √2)/7.",
@@ -257,8 +257,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m3",
       "belief": "Việc trục căn thức mẫu số chỉ cần có phần phụ, ngay cả khi phần dưới cùng có hai số hạng.",
-      "whyItFails": "Lấy 3 + √2 và nhân với √2. Bạn nhận được 3√2 + 2, và một thứ gì đó vẫn còn đó. Phần dưới là tổng nên một thừa số không thể xóa được. Bạn cần biểu thức liên hợp, 3 − √2. Sau đó, các số hạng chéo bị hủy bỏ, thông qua hiệu của hai bình phương.",
-      "correction": "Sử dụng chính căn thức cho đáy một kỳ hạn, như √3. Sử dụng biểu thức liên hợp cho đáy hai số hạng, như 3 + √2. Nhân phần trên và phần dưới với cùng một thứ.",
+      "whyItFails": "Lấy 3 + √2 và nhân với √2. Bạn nhận được 3√2 + 2, và một thứ gì đó vẫn còn đó. Phần dưới là tổng nên một thừa số không thể xóa được. Bạn cần biểu thức liên hợp, 3 − √2. Sau đó, các số hạng chéo bị triệt tiêu, thông qua hiệu của hai bình phương.",
+      "correction": "Sử dụng chính căn thức cho mẫu số một số hạng, như √3. Sử dụng biểu thức liên hợp cho mẫu số hai số hạng, như 3 + √2. Nhân phần trên và phần dưới với cùng một thứ.",
       "contrast": {
         "wrong": "1/(3 + √2) được trục căn thức bằng cách nhân với √2",
         "right": "1/(3 + √2) được trục căn thức bằng cách nhân với (3 − √2)/(3 − √2)"
@@ -360,12 +360,12 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "t1",
       "prompt": "Hình chữ nhật có các cạnh dài √7 + 2 mét và √7 − 2 mét. Hãy tính diện tích của nó một cách chính xác. Chứng minh rằng kết quả là một số nguyên. Giải thích tại sao cả hai bên không thể có lý trí.",
-      "whyItTransfers": "Người học phải nhân một cặp căn thức biểu thức liên hợp, nhận biết sự khác biệt của hai hình vuông và diễn giải kết quả chính xác trong bối cảnh hình học. Độ dài các cạnh riêng lẻ là vô tỷ nhưng tích của chúng là hữu tỷ, đây là một tính chất của biểu thức liên hợp chứ không phải là sự trùng hợp ngẫu nhiên. Nhiệm vụ cũng yêu cầu một lý do, không chỉ là một con số.",
-      "answer": "Diện tích = (√7 + 2)(√7 − 2) = 7 − 4 = 3 mét vuông. Các số hạng chéo +2√7 và −2√7 bị hủy vì dấu ngoặc là biểu thức liên hợp, để lại hiệu của các bình phương. Vùng số nguyên không làm cho bên nào trở thành hợp lý: √7 là số vô tỷ và việc cộng hoặc trừ 2 không loại bỏ phần vô tỷ đó. Tích là hợp lý vì các phần vô tỷ bằng nhau và ngược chiều nhau.",
+      "whyItTransfers": "Người học phải nhân một cặp căn thức biểu thức liên hợp, nhận biết sự khác biệt của hai hình vuông và diễn giải kết quả chính xác trong bối cảnh hình học. Độ dài các cạnh riêng lẻ là vô tỉ nhưng tích của chúng là hữu tỷ, đây là một tính chất của biểu thức liên hợp chứ không phải là sự trùng hợp ngẫu nhiên. Nhiệm vụ cũng yêu cầu một lý do, không chỉ là một con số.",
+      "answer": "Diện tích = (√7 + 2)(√7 − 2) = 7 − 4 = 3 mét vuông. Các số hạng chéo +2√7 và −2√7 bị triệt tiêu vì dấu ngoặc là biểu thức liên hợp, để lại hiệu của các bình phương. Vùng số nguyên không làm cho bên nào trở thành hữu tỉ: √7 là số vô tỉ và việc cộng hoặc trừ 2 không loại bỏ phần vô tỉ đó. Tích là hữu tỉ vì các phần vô tỉ bằng nhau và ngược chiều nhau.",
       "marking": [
-        "Nhân hai nhị thức và hủy bỏ các số hạng chéo một cách chính xác.",
+        "Nhân hai nhị thức và triệt tiêu các số hạng chéo một cách chính xác.",
         "Có được diện tích chính xác 3 mét vuông.",
-        "Giải thích rằng mỗi bên chứa √7 và do đó không hợp lý, trong khi tích của chúng là hợp lý vì dấu ngoặc là biểu thức liên hợp.",
+        "Giải thích rằng mỗi bên chứa √7 và do đó không hữu tỉ, trong khi tích của chúng là hữu tỉ vì dấu ngoặc là biểu thức liên hợp.",
         "Nêu kết quả bằng đơn vị vuông."
       ]
     }
@@ -395,7 +395,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     "Đơn giản hóa căn thức bằng cách lấy ra hệ số bình phương lớn nhất. √72 = 6√2 và √50 = 5√2.",
     "Chỉ thêm căn thức đồng dạng. Trước tiên hãy đơn giản hóa và không bao giờ cộng các số dưới căn.",
     "Nhân theo quy tắc tích. Các hệ số ở phía trước và rễ ở bên trong.",
-    "Trục căn thức đáy một kỳ với căn thức. Trục căn thức đáy hai số hạng với biểu thức liên hợp của nó. Cả hai đều là phép nhân với 1."
+    "Trục căn thức mẫu số một kỳ với căn thức. Trục căn thức mẫu số hai số hạng với biểu thức liên hợp của nó. Cả hai đều là phép nhân với 1."
   ],
   "accessibility": [
     {
@@ -412,7 +412,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "need": "motor",
-      "alternative": "Tất cả các câu trả lời đều được đánh máy; không cần kéo các yếu tố ra khỏi căn hoặc đơn giản hóa tương tác."
+      "alternative": "Tất cả các câu trả lời đều được đánh máy; không cần kéo các thừa số ra khỏi căn hoặc đơn giản hóa tương tác."
     }
   ],
   "provenance": [

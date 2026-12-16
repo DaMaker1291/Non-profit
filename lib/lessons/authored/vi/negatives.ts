@@ -81,21 +81,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Dưới 0 vẫn là một vị trí",
       "paragraphs": [
         "Số âm là một vị trí trên trục số. Nó không phải là dấu trừ gắn liền với một lượng. Nhiệt độ dưới 0, tầng dưới mặt đất, độ sâu dưới nước và các khoản nợ đều đi theo một hướng. Đường đó nằm ở phía dưới, bên trái, hoặc bên dưới đường số 0. Hai là hai bước về bên phải của số 0. Trừ hai là sang trái hai bước. Cả hai đều cách con số 0 hai bước, ở hai phía đối diện nhau.",
-        "Khoảng cách từ số 0 và vị trí là hai thứ khác nhau. Đó là lý do tại sao việc đặt hàng những điều tiêu cực lại khiến mọi người ngạc nhiên. Bảy thì lớn hơn hai. Nhưng âm bảy còn xa hơn âm hai. Vậy trừ bảy là số nhỏ hơn. Các chữ số cho biết giá trị nằm cách 0 bao xa. Biển báo cho biết bên nào. Đọc từ trái sang phải sẽ cho kết quả từ nhỏ nhất đến lớn nhất. Vì vậy, âm bảy đứng trước âm hai."
+        "Khoảng cách từ số 0 và vị trí là hai thứ khác nhau. Đó là lý do tại sao việc đặt hàng những điều âm lại khiến mọi người ngạc nhiên. Bảy thì lớn hơn hai. Nhưng âm bảy còn xa hơn âm hai. Vậy trừ bảy là số nhỏ hơn. Các chữ số cho biết giá trị nằm cách 0 bao xa. Biển báo cho biết bên nào. Đọc từ trái sang phải sẽ cho kết quả từ nhỏ nhất đến lớn nhất. Vì vậy, âm bảy đứng trước âm hai."
       ]
     },
     {
       "heading": "Cộng nước đi bên phải, trừ nước đi bên trái",
       "paragraphs": [
         "Việc thêm sẽ di chuyển bạn dọc theo dòng. Phép trừ sẽ di chuyển bạn theo cách khác. Dấu của con số cho biết hướng di chuyển. Thêm bốn bước di chuyển đúng bốn bước. Cộng trừ bốn nước đi còn lại bốn bước. Trừ ba nước đi còn lại ba nước đi. Trừ trừ ba sẽ hoàn tác việc di chuyển sang trái. Vì vậy, nó sẽ gửi cho bạn đúng ba. Hoạt động đặt tên cho bước di chuyển. Biển báo chỉ hướng.",
-        "Vậy năm trừ trừ ba là tám chứ không phải hai. Khoản nợ của ba người được hủy bỏ. Bạn không còn nợ ba nữa, vì vậy bạn được lợi ba. Vị trí của bạn tăng từ năm lên tám. Đọc nó như một cuộc hành trình. Bắt đầu lúc năm giờ. Loại bỏ nước đi ba bước về bên trái. Bạn hạ cánh lúc tám giờ. Kiểm tra câu trả lời trên dòng. Điều đó nắm bắt được lỗi phổ biến của việc trừ kích thước. Các dấu hiệu quyết định câu trả lời, không phải kích thước."
+        "Vậy năm trừ trừ ba là tám chứ không phải hai. Khoản nợ của ba người được xóa bỏ. Bạn không còn nợ ba nữa, vì vậy bạn được lợi ba. Vị trí của bạn tăng từ năm lên tám. Đọc nó như một cuộc hành trình. Bắt đầu lúc năm giờ. Loại bỏ nước đi ba bước về bên trái. Bạn hạ cánh lúc tám giờ. Kiểm tra câu trả lời trên dòng. Điều đó nắm bắt được lỗi phổ biến của việc trừ kích thước. Các dấu hiệu quyết định câu trả lời, không phải kích thước."
       ]
     },
     {
-      "heading": "Hai tiêu cực cho một tích cực",
+      "heading": "Hai âm cho một dương",
       "paragraphs": [
-        "Nhân với số âm có chiều ngược lại. Hai tiêu cực đảo ngược nó hai lần. Điều đó đưa bạn trở lại nơi bạn bắt đầu. Sáu lần trừ một là trừ sáu. Áp dụng trừ một lần nữa và bạn nhận được sáu. Đó là lý do tại sao hai tiêu cực lại tạo ra một tích cực. Mỗi yếu tố tiêu cực lật dấu. Hai lần lật hủy bỏ. Phép chia cũng tuân theo quy tắc tương tự. Phép chia hỏi số chia cho kết quả là bao nhiêu lần.",
-        "Mẫu hiển thị quy tắc mà không nêu rõ quy tắc. Giữ hệ số thứ hai ở mức âm ba. Ba lần trừ ba là trừ chín. Hai lần trừ ba là trừ sáu. Một lần trừ ba là trừ ba. Không nhân trừ ba bằng không. Mỗi khi hệ số đầu tiên giảm đi một thì tích sẽ tăng lên ba. Tiếp tục mô hình. Trừ một nhân trừ ba bằng ba. Trừ hai lần trừ ba là sáu. Các bước tương tự áp dụng cho mọi yếu tố âm cố định. Vì vậy quy tắc dấu không phải là trường hợp đặc biệt."
+        "Nhân với số âm có chiều ngược lại. Hai âm đảo ngược nó hai lần. Điều đó đưa bạn trở lại nơi bạn bắt đầu. Sáu lần trừ một là trừ sáu. Áp dụng trừ một lần nữa và bạn nhận được sáu. Đó là lý do tại sao hai âm lại tạo ra một dương. Mỗi thừa số âm lật dấu. Hai lần lật xóa bỏ. Phép chia cũng tuân theo quy tắc tương tự. Phép chia hỏi số chia cho kết quả là bao nhiêu lần.",
+        "Mẫu hiển thị quy tắc mà không nêu rõ quy tắc. Giữ thừa số thứ hai ở mức âm ba. Ba lần trừ ba là trừ chín. Hai lần trừ ba là trừ sáu. Một lần trừ ba là trừ ba. Không nhân trừ ba bằng không. Mỗi khi thừa số đầu tiên giảm đi một thì tích sẽ tăng lên ba. Tiếp tục mô hình. Trừ một nhân trừ ba bằng ba. Trừ hai lần trừ ba là sáu. Các bước tương tự áp dụng cho mọi thừa số âm cố định. Vì vậy quy tắc dấu không phải là trường hợp đặc biệt."
       ]
     },
     {
@@ -169,7 +169,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Quyết định dấu của tích trước khi nhân. Mỗi yếu tố tiêu cực lật dấu một lần. Kích thước là tích của hai kích thước.",
+      "body": "Quyết định dấu của tích trước khi nhân. Mỗi thừa số âm lật dấu một lần. Kích thước là tích của hai kích thước.",
       "notation": "(−2) × (−3) = 6",
       "caption": "Hai lần lật mang lại dấu dương. Kích thước là sáu. Nó xuất phát từ việc nhân hai kích thước. Các dấu hiệu không thay đổi kích thước."
     },
@@ -213,16 +213,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "prompt": "Tính (−2) × (−3) bằng cách tiếp tục một mẫu và kiểm tra dấu hiệu.",
       "steps": [
         {
-          "move": "Giữ hệ số thứ hai ở mức âm ba. Hạ yếu tố đầu tiên xuống từng bước một. 3 × (−3) = −9. 2 × (−3) = −6. 1 × (−3) = −3. 0 × (−3) = 0.",
-          "why": "Mỗi dòng là một bản sao ít hơn của cùng một số âm. Số học buộc các mô hình. Việc giữ nguyên yếu tố thứ hai sẽ khiến dòng cuối cùng trở thành tích bạn cần."
+          "move": "Giữ thừa số thứ hai ở mức âm ba. Hạ thừa số đầu tiên xuống từng bước một. 3 × (−3) = −9. 2 × (−3) = −6. 1 × (−3) = −3. 0 × (−3) = 0.",
+          "why": "Mỗi dòng là một bản sao ít hơn của cùng một số âm. Số học buộc các mô hình. Việc giữ nguyên thừa số thứ hai sẽ khiến dòng cuối cùng trở thành tích bạn cần."
         },
         {
-          "move": "Tích số tăng 3 mỗi khi hệ số đầu tiên giảm 1.",
-          "why": "Kích thước bước là kích thước của yếu tố thứ hai. Ít hơn một bản sao sẽ loại bỏ lượng đó khỏi tổng số âm."
+          "move": "Tích số tăng 3 mỗi khi thừa số đầu tiên giảm 1.",
+          "why": "Kích thước bước là kích thước của thừa số thứ hai. Ít hơn một bản sao sẽ loại bỏ lượng đó khỏi tổng số âm."
         },
         {
           "move": "Tiếp tục hai dòng nữa. (−1) × (−3) = 3. Sau đó (−2) × (−3) = 6. Kiểm tra nó với 6 ÷ (−3) = −2.",
-          "why": "Tích hiện tuân theo quy tắc tương tự trên hai dòng liên tiếp. Bạn đã không chuyển sang yếu tố thứ hai khác. Phép chia trả về thừa số đầu tiên và xác nhận dấu. dương chia cho âm là âm."
+          "why": "Tích hiện tuân theo quy tắc tương tự trên hai dòng liên tiếp. Bạn đã không chuyển sang thừa số thứ hai khác. Phép chia trả về thừa số đầu tiên và xác nhận dấu. dương chia cho âm là âm."
         }
       ],
       "answer": "6"
@@ -241,7 +241,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         },
         {
           "move": "Kiểm tra trên đường dây. −2/3 là về −0,67. Thêm 0,25 và bạn chuyển ngay sang −0,42. Đó là −5/12.",
-          "why": "Câu trả lời phải nằm giữa −2/3 và 0. Bạn chỉ thêm một quý tích cực. Trừ năm phần mười hai là về −0,42, phù hợp."
+          "why": "Câu trả lời phải nằm giữa −2/3 và 0. Bạn chỉ thêm một phần tư dương. Trừ năm phần mười hai là về −0,42, phù hợp."
         }
       ],
       "answer": "−5/12"
@@ -252,7 +252,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "steps": [
         {
           "move": "Quyết định dấu hiệu đầu tiên. Có một giá trị âm nên thương số âm.",
-          "why": "Phép chia tuân theo quy tắc dấu giống như phép nhân. Một yếu tố tiêu cực lật dấu một lần."
+          "why": "Phép chia tuân theo quy tắc dấu giống như phép nhân. Một thừa số âm lật dấu một lần."
         },
         {
           "move": "Thay thế phép chia cho 2/5 bằng phép nhân với nghịch đảo của nó. Nghịch đảo là 5/2. Vì vậy hãy luyện tập 3/4 × 5/2.",
@@ -275,7 +275,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         },
         {
           "move": "So sánh các vị trí. −9/12 cách −8/12 một phần mười hai.",
-          "why": "Trên trục số, xa hơn về bên trái có nghĩa là nhỏ hơn. Những dấu hiệu tiêu cực không đảo ngược điều đó. Họ đặt cả hai giá trị còn lại bằng 0."
+          "why": "Trên trục số, xa hơn về bên trái có nghĩa là nhỏ hơn. Những dấu hiệu âm không đảo ngược điều đó. Họ đặt cả hai giá trị còn lại bằng 0."
         },
         {
           "move": "Vậy −3/4 nhỏ hơn. Kiểm tra bằng số thập phân: −0,75 nhỏ hơn −0,666... .",
@@ -299,7 +299,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "5 − (−3) = 2, vì phép trừ luôn làm cho một số nhỏ hơn.",
-      "whyItFails": "Phép trừ làm cho một số nhỏ hơn chỉ khi bạn trừ một số dương. Trừ một số âm sẽ loại bỏ một khoản nợ. Vì vậy, tổng số tăng theo quy mô của khoản nợ đó. Hủy bỏ ba khoản nợ và người đi vay được lợi hơn ba. Vị trí di chuyển lên 8, không xuống 2.",
+      "whyItFails": "Phép trừ làm cho một số nhỏ hơn chỉ khi bạn trừ một số dương. Trừ một số âm sẽ loại bỏ một khoản nợ. Vì vậy, tổng số tăng theo quy mô của khoản nợ đó. Xóa bỏ ba khoản nợ và người đi vay được lợi hơn ba. Vị trí di chuyển lên 8, không xuống 2.",
       "correction": "Viết lại mọi phép trừ của số âm dưới dạng phép cộng. 5 − (−3) trở thành 5 + 3. Sau đó, hướng đi là rõ ràng. Dòng số đồng ý với câu trả lời.",
       "contrast": {
         "wrong": "5 − (−3) = 2, vì phép trừ làm cho nó nhỏ hơn",
@@ -351,8 +351,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "p3",
       "prompt": "Hãy tính (−4) × 5 và quyết định dấu trước khi nhân.",
-      "hint": "Một yếu tố tiêu cực lật dấu một lần; kích thước là 4 nhân với 5.",
-      "answer": "−20, vì một yếu tố âm làm cho tích âm",
+      "hint": "Một thừa số âm lật dấu một lần; kích thước là 4 nhân với 5.",
+      "answer": "−20, vì một thừa số âm làm cho tích âm",
       "feedback": {
         "correct": "Dấu được quyết định từ số thừa số âm, không phải từ các chữ số.",
         "incorrect": "Bốn lần năm là hai mươi, và một thừa số âm làm cho tích đó âm, nên đáp án là trừ hai mươi."
@@ -365,7 +365,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "answer": "−7/8, −3/4, −1/2, vì ở phần tám chúng là −7/8, −6/8 và −4/8",
       "feedback": {
         "correct": "Mẫu số chung biến phép so sánh phân số thành so sánh vị trí.",
-        "incorrect": "Ở phần tám, các giá trị là −7/8, −6/8 và −4/8. Tiêu cực nhất là xa nhất bên trái, vì vậy nó đến trước."
+        "incorrect": "Ở phần tám, các giá trị là −7/8, −6/8 và −4/8. Âm nhất là xa nhất bên trái, vì vậy nó đến trước."
       }
     },
     {
@@ -382,10 +382,10 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "p6",
       "prompt": "Tập luyện (−2/3) × (−3/5).",
       "hint": "Quyết định dấu từ số thừa số âm trước khi nhân các kích thước.",
-      "answer": "2/5, vì hai yếu tố âm cho kết quả dương và 6/15 đơn giản hóa thành 2/5",
+      "answer": "2/5, vì hai thừa số âm cho kết quả dương và 6/15 đơn giản hóa thành 2/5",
       "feedback": {
         "correct": "Bạn quyết định ký hiệu đầu tiên và sau đó đơn giản hóa kích thước.",
-        "incorrect": "Hai yếu tố tiêu cực làm cho tích trở nên tích cực. Nhân các kích thước để được 6/15, sau đó chia trên và dưới cho 3 để được 2/5."
+        "incorrect": "Hai thừa số âm làm cho tích trở nên dương. Nhân các kích thước để được 6/15, sau đó chia trên và dưới cho 3 để được 2/5."
       }
     }
   ],
@@ -410,7 +410,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "a2",
       "kind": "constructed-response",
       "prompt": "Người học viết (−2) × (−3) = −6 và nói rằng hai số âm luôn tạo thành một số âm. Giải thích những gì sai và đưa ra tích chính xác.",
-      "modelAnswer": "Mỗi thừa số âm đảo ngược hướng nên hai thừa số âm đảo ngược nó hai lần và tích số là dương. Kích thước là hai nhân ba, tức là sáu, vì vậy tích là 6 và không trừ sáu. Việc kiểm tra bằng phép chia sẽ xác nhận điều đó: sáu chia cho trừ ba bằng trừ hai, kết quả này trả về hệ số đã được nhân. Học sinh đã áp dụng quy tắc tính một thừa số âm cho tích có hai thừa số âm.",
+      "modelAnswer": "Mỗi thừa số âm đảo ngược hướng nên hai thừa số âm đảo ngược nó hai lần và tích số là dương. Kích thước là hai nhân ba, tức là sáu, vì vậy tích là 6 và không trừ sáu. Việc kiểm tra bằng phép chia sẽ xác nhận điều đó: sáu chia cho trừ ba bằng trừ hai, kết quả này trả về thừa số đã được nhân. Học sinh đã áp dụng quy tắc tính một thừa số âm cho tích có hai thừa số âm.",
       "marking": [
         "Nói rằng mỗi thừa số âm sẽ đổi dấu nên hai lần lật sẽ triệt tiêu.",
         "Cung cấp cho tích là 6 với kích thước hai lần ba.",
@@ -571,7 +571,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "marking": [
         "Viết cả hai phân số trên 20 (hoặc mẫu số chung khác).",
         "Cộng các tử số có dấu để có −23/20 hoặc −1 3/20 km.",
-        "Giải thích rằng hai động thái đi xuống làm cho vị thế trở nên tiêu cực hơn."
+        "Giải thích rằng hai động thái đi xuống làm cho vị thế trở nên âm hơn."
       ]
     }
   ],
@@ -585,7 +585,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "x2",
       "prompt": "Hãy tính (−3) × (−4) và cho biết có bao nhiêu lần lật dấu.",
-      "answer": "12, vì hai yếu tố âm lật dấu hai lần.",
+      "answer": "12, vì hai thừa số âm lật dấu hai lần.",
       "when": "week-later"
     },
     {
@@ -603,7 +603,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "x5",
       "prompt": "Tập luyện (−2/3) × (−3/5).",
-      "answer": "2/5, vì hai yếu tố âm cho kết quả dương và 6/15 đơn giản hóa thành 2/5.",
+      "answer": "2/5, vì hai thừa số âm cho kết quả dương và 6/15 đơn giản hóa thành 2/5.",
       "when": "month-later"
     }
   ],
@@ -611,7 +611,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     "Số âm là vị trí bên trái số 0. Biển báo cho biết bên nào. Các chữ số cho biết bao xa.",
     "Từ trái sang phải trên dòng từ nhỏ nhất đến lớn nhất. Vậy trừ bảy nhỏ hơn trừ hai.",
     "Trừ một số âm sẽ hoàn tác việc di chuyển sang trái. Đó là lý do tại sao 5 − (−3) = 8.",
-    "Mỗi yếu tố tiêu cực lật dấu một lần. Vì vậy, hai tiêu cực cho một tích tích cực.",
+    "Mỗi thừa số âm lật dấu một lần. Vì vậy, hai âm cho một tích dương.",
     "Phân số âm tuân theo các quy tắc tương tự. Sắp xếp chúng theo vị trí sau một mẫu số chung. Quyết định dấu hiệu trước khi bạn nhân hoặc chia.",
     "Để chia cho một phân số, hãy nhân với nghịch đảo của nó. Dấu hiệu được quyết định riêng biệt với kích thước."
   ],

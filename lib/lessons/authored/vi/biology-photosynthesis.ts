@@ -15,12 +15,12 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "declaredStatus": "draft",
   "objectives": [
     {
-      "statement": "Kể tên những gì quá trình quang hợp diễn ra, quá trình tạo ra những gì và xảy ra ở đâu. Nói những gì nhà máy làm với mỗi sản phẩm.",
+      "statement": "Nêu các chất tham gia và sản phẩm của quang hợp, và nơi quá trình này diễn ra. Nói cây dùng mỗi sản phẩm để làm gì.",
       "evidence": "Người học gọi carbon dioxide và nước là chất phản ứng, glucose và oxygen là sản phẩm, đặt quá trình này vào lục lạp và cho biết glucose được sử dụng để tăng trưởng, lưu trữ dưới dạng tinh bột hoặc hô hấp, trong khi oxygen rời khỏi lá."
     },
     {
       "statement": "Đọc tỉ lệ so với biểu đồ ánh sáng. Cho biết yếu tố nào giới hạn tỉ lệ tại một điểm.",
-      "evidence": "Ở phần dốc của đường cong, người học gọi cường độ ánh sáng là giới hạn; tại cao nguyên, người học cho biết một yếu tố khác, chẳng hạn như nồng độ hoặc nhiệt độ carbon dioxide, đã chiếm ưu thế và đề xuất cách kiểm tra yếu tố đó."
+      "evidence": "Ở phần dốc của đường cong, người học gọi cường độ ánh sáng là giới hạn; tại đoạn nằm ngang, người học cho biết một yếu tố khác, chẳng hạn như nồng độ hoặc nhiệt độ carbon dioxide, đã chiếm ưu thế và đề xuất cách kiểm tra yếu tố đó."
     },
     {
       "statement": "Giải thích vì sao cây vừa làm thức ăn vừa hô hấp. Nói lý do tại sao quá trình trao đổi khí của lá lại diễn ra.",
@@ -52,7 +52,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   },
   "introduction": {
     "hook": "Khoai tây nằm trong tủ tối suốt một tháng. Nó phát triển một chồi mỏng, nhợt nhạt. Cùng một củ khoai tây trên bậu cửa sổ mọc ra một chồi ngắn màu xanh. Củ khoai tây có năng lượng dự trữ như nhau ở cả hai nơi. Trong tủ không có đèn.",
-    "why": "Quang hợp biến năng lượng ánh sáng thành năng lượng hóa học trong glucose. Mọi thứ mà một nhà máy xây dựng đều bắt đầu từ đó. Mọi chuỗi thức ăn cũng bắt đầu từ đó. Nhưng một cái cây không phải là một tấm pin mặt trời chỉ chạy dưới ánh sáng. Nó cũng hô hấp mọi lúc, trong mọi tế bào. Sự cân bằng giữa hai tỉ lệ đó giải thích sự trao đổi khí của lá. Nó tiêu thụ một loại khí vào ban ngày và loại kia vào ban đêm."
+    "why": "Quang hợp biến năng lượng ánh sáng thành năng lượng hóa học trong glucose. Mọi thứ mà cây xanh tạo ra đều bắt đầu từ đó. Mọi chuỗi thức ăn cũng bắt đầu từ đó. Nhưng một cái cây không phải là một tấm pin mặt trời chỉ chạy dưới ánh sáng. Nó cũng hô hấp mọi lúc, trong mọi tế bào. Sự cân bằng giữa hai tỉ lệ đó giải thích sự trao đổi khí của lá. Nó tiêu thụ một loại khí vào ban ngày và loại kia vào ban đêm."
   },
   "explanation": [
     {
@@ -65,8 +65,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "heading": "Yếu tố chậm nhất quyết định tốc độ",
       "paragraphs": [
-        "Nhiều ánh sáng hơn thường làm tăng tốc độ quang hợp. Sự gia tăng không tiếp tục mãi mãi. Trên biểu đồ tỉ lệ so với cường độ ánh sáng, đường này tăng lên. Phần leo núi có nghĩa là ánh sáng bị hạn chế. Ánh sáng là nguồn cung cấp ngắn nhất, vì vậy càng nhiều ánh sáng thì quang hợp càng tăng. Sau đó, dòng sẽ phẳng ra. Ở phần phẳng, ánh sáng không còn bị hạn chế nữa. Nồng độ hoặc nhiệt độ carbon dioxide đã tiếp quản. Yếu tố cung cấp ngắn nhất là yếu tố giới hạn. Chỉ có yếu tố đó mới có thể nâng tỷ giá lúc này. Enzym thể hiện kiểu bão hòa tương tự.",
-        "Carbon dioxide hoạt động theo cách tương tự như ánh sáng. Tăng nồng độ carbon dioxide và tốc độ tăng lên. Sau đó, đường dây lại tắt. Nhà kính bổ sung carbon dioxide vì lý do chính xác này. Nhiệt độ hành xử khác nhau. Hơi ấm làm tăng tốc độ phản ứng enzyme bên trong lục lạp. Trong một thời gian, tốc độ tăng theo nhiệt độ. Vượt qua mức tối ưu thì enzyme bị biến tính. Hình dạng của chúng bị phá hủy và chúng ngừng hoạt động. Tốc độ sau đó giảm mạnh và ánh sáng không thể cứu được nó. Cây quá nóng có vấn đề lớn hơn ánh sáng mờ."
+        "Nhiều ánh sáng hơn thường làm tăng tốc độ quang hợp. Sự gia tăng không tiếp tục mãi mãi. Trên biểu đồ tỉ lệ so với cường độ ánh sáng, đường này tăng lên. Phần đi lên có nghĩa là ánh sáng bị hạn chế. Ánh sáng là nguồn cung cấp ngắn nhất, vì vậy càng nhiều ánh sáng thì quang hợp càng tăng. Sau đó, đường cong sẽ nằm ngang. Ở phần phẳng, ánh sáng không còn bị hạn chế nữa. Nồng độ hoặc nhiệt độ carbon dioxide đã tiếp quản. Yếu tố cung cấp ít nhất là yếu tố giới hạn. Chỉ có yếu tố đó mới có thể tăng tốc độ lúc này. Enzymee thể hiện kiểu bão hòa tương tự.",
+        "Carbon dioxide hoạt động theo cách tương tự như ánh sáng. Tăng nồng độ carbon dioxide và tốc độ tăng lên. Sau đó, đường cong lại nằm ngang. Nhà kính bổ sung carbon dioxide vì lý do này. Nhiệt độ hoạt động khác. Nhiệt độ ấm hơn làm tăng tốc độ phản ứng enzyme bên trong lục lạp. Trong một thời gian, tốc độ tăng theo nhiệt độ. Vượt qua mức tối ưu thì enzyme bị biến tính. Hình dạng của chúng bị phá hủy và chúng ngừng hoạt động. Tốc độ sau đó giảm mạnh và ánh sáng không thể cứu được nó. Cây quá nóng có vấn đề lớn hơn ánh sáng mờ."
       ]
     },
     {
@@ -156,15 +156,15 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "why": "Yếu tố bị hạn chế khi thay đổi nó sẽ thay đổi tốc độ. Sự gia tăng là bằng chứng trực tiếp. Ánh sáng là nguồn cung cấp ngắn nhất tại những điểm đó."
         },
         {
-          "move": "Ở cao nguyên, ánh sáng không còn bị giới hạn. Một yếu tố khác đã tiếp quản. Carbon dioxide hoặc nhiệt độ có thể xảy ra.",
+          "move": "Ở đoạn nằm ngang, ánh sáng không còn bị giới hạn. Một yếu tố khác đã tiếp quản. Carbon dioxide hoặc nhiệt độ có thể xảy ra.",
           "why": "Tỷ giá đã ngừng phản hồi thay đổi bạn đã thực hiện. Điều đó chỉ xảy ra khi một yếu tố khác đã trở thành điểm nghẽn."
         },
         {
-          "move": "Kiểm tra nó. Chạy lại thí nghiệm với nhiều carbon dioxide hơn. Giữ ánh sáng, nhiệt độ và cây giống nhau. Xem nếu cao nguyên tăng lên.",
-          "why": "Tuyên bố là carbon dioxide hiện giới hạn tỉ lệ. Kiểm tra công bằng chỉ thay đổi yếu tố đó. Nếu cao nguyên tăng lên, yêu cầu bồi thường sẽ được giữ nguyên. Nếu không, nhiệt độ là câu trả lời tốt hơn."
+          "move": "Kiểm tra nó. Chạy lại thí nghiệm với nhiều carbon dioxide hơn. Giữ ánh sáng, nhiệt độ và cây giống nhau. Xem nếu đoạn nằm ngang tăng lên.",
+          "why": "Tuyên bố là carbon dioxide hiện giới hạn tỉ lệ. Kiểm tra công bằng chỉ thay đổi yếu tố đó. Nếu đoạn nằm ngang tăng lên, yêu cầu bồi thường sẽ được giữ nguyên. Nếu không, nhiệt độ là câu trả lời tốt hơn."
         }
       ],
-      "answer": "Ánh sáng hạn chế phần tăng lên. Carbon dioxide hoặc nhiệt độ giới hạn cao nguyên. Tăng lượng carbon dioxide và giữ mọi thứ khác. Nếu đó là yếu tố giới hạn thì cao nguyên sẽ tăng lên."
+      "answer": "Ánh sáng hạn chế phần tăng lên. Carbon dioxide hoặc nhiệt độ giới hạn đoạn nằm ngang. Tăng lượng carbon dioxide và giữ mọi thứ khác. Nếu đó là yếu tố giới hạn thì đoạn nằm ngang sẽ tăng lên."
     },
     {
       "id": "w2",
@@ -200,8 +200,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "Phần phẳng của biểu đồ cường độ ánh sáng có nghĩa là quá trình quang hợp đã dừng lại.",
-      "whyItFails": "cao nguyên là tỉ lệ ngừng tăng. Nó không phải là một tỉ lệ ở mức 0. Quá trình quang hợp vẫn diễn ra ở cao nguyên. Thường thì ở đó nhanh hơn bất cứ nơi nào trước đó. Điều dừng lại là phản ứng với ánh sáng.",
-      "correction": "Đọc cao nguyên như một sự thay đổi của yếu tố giới hạn. Một cái gì đó khác thiết lập tỉ lệ bây giờ. Nhiều ánh sáng hơn sẽ không giúp ích gì.",
+      "whyItFails": "đoạn nằm ngang là tỉ lệ ngừng tăng. Nó không phải là một tỉ lệ ở mức 0. Quá trình quang hợp vẫn diễn ra ở đoạn nằm ngang. Thường thì ở đó nhanh hơn bất cứ nơi nào trước đó. Điều dừng lại là phản ứng với ánh sáng.",
+      "correction": "Đọc đoạn nằm ngang như một sự thay đổi của yếu tố giới hạn. Một cái gì đó khác thiết lập tỉ lệ bây giờ. Nhiều ánh sáng hơn sẽ không giúp ích gì.",
       "contrast": {
         "wrong": "tốc độ bằng 0 nên quá trình quang hợp đã dừng lại",
         "right": "tỉ lệ không đổi và cao, vì vậy một yếu tố khác đã trở nên hạn chế"
@@ -425,9 +425,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "a5",
       "kind": "short-answer",
       "prompt": "Biểu đồ tốc độ so với cường độ ánh sáng tăng mạnh ở điều kiện ánh sáng yếu và sau đó trở nên phẳng ở 12 mm³ lượng oxygen mỗi phút trên đơn vị ánh sáng tùy ý 20. Nêu rõ yếu tố nào giới hạn tốc độ trên các đơn vị 20. Giải thích tại sao nhiều ánh sáng hơn không làm nó nổi lên.",
-      "modelAnswer": "Trên các đơn vị 20, ánh sáng không còn là yếu tố giới hạn; cao nguyên được thiết lập bởi một yếu tố khác như nồng độ hoặc nhiệt độ carbon dioxide. Các phản ứng thu ánh sáng đã cung cấp đủ lượng mà các phản ứng sử dụng sản phẩm của họ có thể xử lý, do đó, lượng ánh sáng bổ sung không thể tăng tốc độ tổng thể. Biểu đồ được đọc bằng cách nhìn vào phần phẳng: biến trên trục hoành đã không còn là nút cổ chai.",
+      "modelAnswer": "Trên các đơn vị 20, ánh sáng không còn là yếu tố giới hạn; đoạn nằm ngang được thiết lập bởi một yếu tố khác như nồng độ hoặc nhiệt độ carbon dioxide. Các phản ứng thu ánh sáng đã cung cấp đủ lượng mà các phản ứng sử dụng sản phẩm của họ có thể xử lý, do đó, lượng ánh sáng bổ sung không thể tăng tốc độ tổng thể. Biểu đồ được đọc bằng cách nhìn vào phần phẳng: biến trên trục hoành đã không còn là nút cổ chai.",
       "marking": [
-        "Đọc cao nguyên khi ánh sáng không còn giới hạn tốc độ.",
+        "Đọc đoạn nằm ngang khi ánh sáng không còn giới hạn tốc độ.",
         "Nêu tên một yếu tố giới hạn khác, chẳng hạn như nồng độ carbon dioxide hoặc nhiệt độ.",
         "Giải thích rằng yếu tố kia đã bão hòa hoặc thiếu hụt nên nhiều ánh sáng hơn không thể làm tăng tốc độ."
       ]
@@ -468,7 +468,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   ],
   "summary": [
     "Quang hợp sử dụng năng lượng ánh sáng. Nó tạo ra glucose từ carbon dioxide và nước trong lục lạp.",
-    "Yếu tố chậm nhất quyết định tỉ lệ. Cao nguyên có nghĩa là một yếu tố khác đang hạn chế.",
+    "Yếu tố chậm nhất quyết định tỉ lệ. Đoạn nằm ngang có nghĩa là một yếu tố khác đang hạn chế.",
     "Cây cối luôn hô hấp. Trao đổi khí là mạng lưới của hai tỉ lệ.",
     "Cấu trúc phục vụ chức năng. Lục lạp, khí khổng và không gian không khí làm cho quá trình này diễn ra hiệu quả."
   ],

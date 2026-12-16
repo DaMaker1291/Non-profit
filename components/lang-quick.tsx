@@ -1,6 +1,6 @@
 "use client";
 
-import { LANGS } from "@/lib/i18n-core";
+import { LANGS, TEACHING_LANGS } from "@/lib/i18n-core";
 import { useI18n, useLearnLangs } from "@/lib/client";
 
 /** Teaching / answer / school language — the three learning languages. The
@@ -16,7 +16,11 @@ export default function LangQuick({ profileLang }: { profileLang?: string }) {
       <label className="field" style={{ minWidth: 120 }}>
         <span className="small"> {t("lq.teaching")}</span>
         <select value={langs.teaching} onChange={(e) => set({ teaching: e.target.value })}>
-          {LANGS.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
+          {TEACHING_LANGS.map((l) => (
+            <option key={l.code} value={l.code}>
+              {l.native}{l.code === "vi" ? " (bản nháp)" : ""}
+            </option>
+          ))}
         </select>
       </label>
       <label className="field" style={{ minWidth: 120 }}>

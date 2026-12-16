@@ -36,7 +36,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       {
         "id": "d1",
         "question": "Thanh sô cô la được cắt thành bốn miếng bằng nhau và bạn ăn một miếng. Thanh giống thứ hai của được cắt thành tám miếng bằng nhau và bạn ăn một trong số đó. Mảnh nào lớn hơn và tại sao?",
-        "answer": "Quý. Cắt cùng một thanh thành nhiều mảnh hơn sẽ làm cho mỗi mảnh nhỏ hơn, do đó, một phần tám có kích thước bằng một nửa kích thước của một phần tư.",
+        "answer": "Miếng từ thanh thứ nhất (một phần tư) lớn hơn. Cắt cùng một thanh thành nhiều mảnh hơn làm mỗi mảnh nhỏ hơn, nên một phần tám chỉ bằng một nửa một phần tư.",
         "targets": [
           "division"
         ]
@@ -75,20 +75,20 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Một lượng, nhiều tên",
       "paragraphs": [
         "Nhân cả tử số và mẫu số với cùng một số sẽ được một phân số bằng nhau. Lấy một nửa và nhân cả hai số với ba. Bạn nhận được ba phần sáu. Các mảnh bây giờ nhỏ hơn và có nhiều hơn. Tổng lượng vẫn giữ nguyên. Đó là lý do tại sao dấu bằng nằm giữa hai phân số. Bạn đã thay đổi tên, không phải giá trị. Hai phần ba trở thành bốn phần sáu, rồi sáu phần chín, rồi tám phần mười hai. Mỗi bước giữ giá trị như nhau. Quy tắc giả định bạn nhân cả hai số với cùng một giá trị khác 0.",
-        "Để so sánh hai phân số, hãy cho chúng cùng mẫu số. Ba phần tư và hai phần ba không thể được so sánh chỉ bằng những con số đứng đầu của chúng. Viết lại ba phần tư thành chín phần mười hai. Viết lại hai phần ba thành tám phần mười hai. Bây giờ các mảnh có kích thước phù hợp, do đó số lượng sẽ quyết định. Chín lớn hơn tám nên ba phần tư lớn hơn. Ý tưởng tương tự đơn giản hóa một phân số. Tìm ước số chung của cả hai số. Mười hai trên mười tám chia trên và dưới cho sáu, được hai phần ba. Dừng lại khi không còn thừa số nào ở trên. Việc hủy giả định thừa số bạn loại bỏ không bằng 0."
+        "Để so sánh hai phân số, hãy cho chúng cùng mẫu số. Không thể so sánh ba phần tư và hai phần ba chỉ bằng cách nhìn vào tử số và mẫu số của chúng. Viết lại ba phần tư thành chín phần mười hai. Viết lại hai phần ba thành tám phần mười hai. Bây giờ các mảnh có kích thước phù hợp, do đó số lượng sẽ quyết định. Chín lớn hơn tám nên ba phần tư lớn hơn. Ý tưởng tương tự đơn giản hóa một phân số. Tìm ước số chung của cả hai số. Mười hai trên mười tám chia trên và dưới cho sáu, được hai phần ba. Dừng lại khi không còn thừa số nào ở trên. Việc hủy giả định thừa số bạn loại bỏ không bằng 0."
       ]
     },
     {
       "heading": "Phân số là một số trên một dòng",
       "paragraphs": [
-        "Mỗi phân số là một điểm duy nhất trên trục số. Ba phần tư nằm giữa số không và một. Nó gần với một hơn là bằng không. Khi bạn coi phân số là một điểm, việc so sánh và cộng trở nên dễ dàng hơn. Bạn đang so sánh các vị trí chứ không phải các quy tắc tung hứng. Một phân số lớn hơn 1 như bảy phần tư cũng là một điểm. Bảy phần tư là nhiều hơn một. Viết nó dưới dạng một phần tư và ba phần tư, mà chúng ta gọi là một và ba phần tư. Bảy phần tư chia cho bốn để được một phần còn lại ba. Hỗn số chỉ hiển thị số nguyên bên cạnh phần còn lại.",
+        "Mỗi phân số là một điểm duy nhất trên trục số. Ba phần tư nằm giữa số không và một. Nó gần với một hơn là bằng không. Khi bạn coi phân số là một điểm, việc so sánh và cộng trở nên dễ dàng hơn. Bạn đang so sánh các vị trí trên trục số, không phải học thuộc các mẹo. Một phân số lớn hơn 1 như bảy phần tư cũng là một điểm. Bảy phần tư là nhiều hơn một. Viết nó dưới dạng một phần tư và ba phần tư, mà chúng ta gọi là một và ba phần tư. Bảy phần tư chia cho bốn để được một phần còn lại ba. Hỗn số chỉ hiển thị số nguyên bên cạnh phần còn lại.",
         "Dòng số đưa ra một bài kiểm tra nhanh đối với một nửa. Nhân đôi tử số và so sánh nó với mẫu số. Nếu gấp đôi nhỏ hơn thì phân số nằm dưới một nửa. Ba phần tám bằng sáu, tức là ít hơn tám. Vậy ba phần tám là dưới một nửa. Hai phần năm cho bốn, tức là ít hơn năm. Vậy hai phần năm cũng là dưới một nửa. Để chọn giữa chúng, hãy viết lại cả hai với mẫu số chung. Thử nghiệm này vẫn giả định mẫu số là dương."
       ]
     },
     {
       "heading": "Số thập phân và phần trăm đặt tên giống nhau",
       "paragraphs": [
-        "Ba phần tư có thể được viết là vô nghĩa điểm bảy năm. Cùng số lượng đó cũng là bảy mươi lăm phần trăm. Việc thay đổi hình thức không bao giờ thay đổi kích thước của số. Phân số, số thập phân và phần trăm là ba cách để viết một giá trị. Nhìn rõ ba phần tư làm cho cả hai chủ đề sau này trở nên đơn giản hơn. Nếu không có bức tranh đó, tỉ lệ phần trăm có thể giống như một tập hợp các thủ thuật. Khoảng cách thực sự sẽ nằm trong ý tưởng phân số. Mang theo cùng một hình ảnh tinh thần trên cả ba hình thức."
+        "Ba phần tư có thể được viết là 0,75. Cùng số lượng đó cũng là bảy mươi lăm phần trăm. Việc thay đổi hình thức không bao giờ thay đổi kích thước của số. Phân số, số thập phân và phần trăm là ba cách để viết một giá trị. Nhìn rõ ba phần tư làm cho cả hai chủ đề sau này trở nên đơn giản hơn. Nếu không có bức tranh đó, tỉ lệ phần trăm có thể giống như một tập hợp các thủ thuật. Khoảng cách thực sự sẽ nằm trong ý tưởng phân số. Mang theo cùng một hình ảnh tinh thần trên cả ba hình thức."
       ]
     }
   ],
@@ -98,14 +98,14 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "kind": "maths.expression",
       "body": "Lượng tương tự, được viết theo ba cách. Mỗi dòng là một số. Không ai trong số họ là một tổng.",
       "notation": "3/4 = 0,75 = 75%",
-      "caption": "Ba phần tư, không có điểm bảy năm và bảy mươi lăm phần trăm. Cả ba ngồi tại một điểm trên đường dây. Các dấu bằng là đúng. Chỉ có tên thay đổi."
+      "caption": "Ba phần tư, 0,75 và bảy mươi lăm phần trăm. Cả ba nằm tại cùng một điểm trên trục số. Các dấu bằng đều đúng. Chỉ có cách viết thay đổi."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Hai thanh có cùng kích thước. Thanh trên cùng có bốn phần và ba phần được tô bóng. Thanh dưới cùng có tám phần và sáu phần được tô bóng. Cả hai thanh hiển thị số lượng bóng mờ như nhau. Đó là ý nghĩa của ba phần tư bằng sáu phần tám.",
+      "body": "Hai thanh có cùng kích thước. Thanh trên có bốn phần và ba phần được tô màu. Thanh dưới có tám phần và sáu phần được tô màu. Cả hai thanh hiển thị cùng một lượng được tô màu. Đó là ý nghĩa của ba phần tư bằng sáu phần tám.",
       "notation": "3/4 = 6/8",
-      "caption": "Cắt mỗi quý làm đôi. Bạn nhận được gấp đôi số mảnh. Mỗi miếng lớn bằng một nửa. Số lượng bóng mờ không di chuyển. Đó là lý do tại sao nhân cả hai phần vẫn giữ nguyên giá trị.",
+      "caption": "Chia đôi mỗi phần tư. Bạn nhận được gấp đôi số mảnh, mỗi mảnh nhỏ bằng một nửa. Số phần tô màu không đổi. Vì vậy, nhân cả tử số và mẫu số với 2 vẫn giữ nguyên giá trị.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -238,7 +238,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
             }
           ]
         },
-        "caption": "Ba phần tư và sáu phần tám có cùng một điểm, vì việc cắt mỗi phần tư làm đôi sẽ nhân đôi số lượng mà không thay đổi số lượng. Năm phần tám là ở bên trái của điểm đó và ở bên phải của một nửa."
+        "caption": "Ba phần tư và sáu phần tám nằm tại cùng một điểm, vì chia đôi mỗi phần tư làm tăng gấp đôi số phần được tô màu mà không đổi lượng được tô. Năm phần tám nằm bên trái điểm đó và bên phải một nửa."
       }
     }
   ],
@@ -321,7 +321,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "hint": "Số nhỏ nhất mà cả ba và năm chia thành là mười lăm. Chuyển đổi cả hai phân số thành phần mười lăm trước khi so sánh.",
       "answer": "hai phần ba lớn hơn: 2/3 = 10/15 và 3/5 = 9/15",
       "feedback": {
-        "correct": "Bạn đã chuyển đổi cả hai thành phần mười lăm và so sánh mười với chín. Mẫu số chung là yếu tố khiến cho sự so sánh có thể thực hiện được.",
+        "correct": "Bạn đã chuyển đổi cả hai thành phần mười lăm và so sánh mười với chín. Mẫu số chung là điều kiện giúp so sánh được hai phân số.",
         "incorrect": "Kiểm tra xem bạn đã chuyển đổi thành số nào. Nếu các phần trên được so sánh trực tiếp, các mảnh vẫn có kích thước khác nhau - trước tiên hãy chuyển đổi cả hai thành phần mười lăm."
       }
     },
@@ -372,12 +372,12 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "a3",
       "kind": "diagram",
-      "prompt": "Thanh được chia thành bốn phần bằng nhau và ba trong số đó được tô bóng. Nối mỗi mô tả với vị trí trên bản vẽ mà nó mô tả.",
-      "modelAnswer": "Mỗi phần trong số bốn phần bằng nhau là một phần tư. Ba trong số chúng được tô màu, vì vậy phần tô bóng là 3/4. Mẫu số là bốn vì toàn bộ được chia thành bốn phần bằng nhau, trong khi tử số là ba vì ba phần đó được tô bóng.",
+      "prompt": "Thanh được chia thành bốn phần bằng nhau và ba trong số đó được tô màu. Nối mỗi mô tả với vị trí trên bản vẽ mà nó mô tả.",
+      "modelAnswer": "Mỗi phần trong số bốn phần bằng nhau là một phần tư. Ba trong số chúng được tô màu, vì vậy phần tô màu là 3/4. Mẫu số là bốn vì toàn bộ được chia thành bốn phần bằng nhau, trong khi tử số là ba vì ba phần đó được tô màu.",
       "marking": [
         "Nhận biết một phần bằng nhau là một phần tư của tổng thể.",
-        "Nhận biết phần không tô bóng là phần tư còn lại.",
-        "Nối ba phần tư được tô bóng với phân số ba phần tư.",
+        "Nhận biết phần không tô màu là phần tư còn lại.",
+        "Nối ba phần tư được tô màu với phân số ba phần tư.",
         "Kết nối mẫu số bốn với số phần bằng nhau trong tổng thể."
       ],
       "diagram": {
@@ -535,7 +535,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "accessibility": [
     {
       "need": "screen-reader",
-      "alternative": "Mỗi phân số được công bố dưới dạng từ - ba phần tám - và mô hình thanh được mô tả là số phần được tô bóng trên số phần bằng nhau."
+      "alternative": "Mỗi phân số được công bố dưới dạng từ - ba phần tám - và mô hình thanh được mô tả là số phần được tô màu trên số phần bằng nhau."
     },
     {
       "need": "dyslexia",
@@ -547,7 +547,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "need": "colour-vision",
-      "alternative": "Các phần bóng mờ của mô hình thanh được phân biệt bằng mẫu và số lượng bằng văn bản, không chỉ bằng màu sắc."
+      "alternative": "Các phần tô màu của mô hình thanh được phân biệt bằng hoa văn và bằng chữ, không chỉ bằng màu sắc."
     }
   ],
   "provenance": [

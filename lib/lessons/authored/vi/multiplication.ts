@@ -74,7 +74,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Phép nhân nối các nhóm bằng nhau",
       "paragraphs": [
         "Phép nhân là một cách nhanh chóng để kết hợp các nhóm bằng nhau. Bốn nhóm ba người tạo thành mười hai. Mỗi nhóm có số lượng chính xác như nhau. Phép cộng lặp đi lặp lại cho tổng số như nhau ở đây. Ba cộng ba cộng ba cộng ba là mười hai. Thay vào đó, bảy sẽ trả lời bốn cộng ba. Đó là một câu hỏi khác. Một mảng là một hình ảnh khác của cùng một thứ. Hình ảnh bốn hàng với ba quầy trong mỗi hàng. Tích là tổng số quầy. Ở đây tích là mười hai.",
-        "Bảng cửu chương lưu trữ những dữ kiện này. Biết rằng sáu số bảy là bốn mươi hai sẽ tiết kiệm thời gian sau này. Bạn có thể phân tích nhân tố, ước tính và phát hiện các mẫu một cách nhanh chóng. Bạn không xây dựng lại mọi tích từ đầu. Sự kiện được ghi nhớ giúp bạn tập trung vào phương pháp viết. Các yếu tố là những con số bạn nhân với nhau. Trong bốn nhân ba, các thừa số là bốn và ba. Việc hoán đổi thứ tự của họ khiến câu trả lời không thay đổi. Đó gọi là luật giao hoán."
+        "Bảng cửu chương lưu trữ các phép tính này. Biết rằng sáu nhân bảy là bốn mươi hai sẽ tiết kiệm thời gian sau này. Bạn có thể phân tích thành thừa số, ước tính và phát hiện các mẫu một cách nhanh chóng. Bạn không xây dựng lại mọi tích từ đầu. Sự kiện được ghi nhớ giúp bạn tập trung vào phương pháp viết. Các thừa số là những con số bạn nhân với nhau. Trong bốn nhân ba, các thừa số là bốn và ba. Việc hoán đổi thứ tự của họ khiến câu trả lời không thay đổi. Đó gọi là luật giao hoán."
       ]
     },
     {
@@ -88,7 +88,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Tích một phần thứ hai di chuyển sang trái một cột",
       "paragraphs": [
         "Bây giờ nhân hai mươi ba với mười bốn. Hãy tưởng tượng mười bốn hàng hai mươi ba chiếc ghế. Cắt mười bốn hàng thành mười hàng và bốn hàng. Mười hàng hai mươi ba thành hai trăm ba mươi. Bốn hàng tạo thành chín mươi hai, như trước. Cộng các phần: hai trăm ba mươi cộng chín mươi hai bằng ba trăm hai mươi hai. Hai mảnh này là tích một phần. 1 ở tuổi mười bốn có giá trị là mười chứ không phải một. Đó là lý do tại sao tích từng phần thứ hai dịch chuyển sang trái một cột. Viết số hai mươi ba mà không đổi ca là một sai lầm kinh điển. Nó coi mười là một.",
-        "Lưới đầy đủ cho 23 x 14 hiển thị bốn khối. Họ là mười nhân hai mươi, mười nhân ba, bốn nhân hai mươi và bốn nhân ba. Giá trị của chúng là hai trăm, ba mươi, tám mươi và mười hai. Tổng cộng lại là ba trăm hai mươi hai. Thứ tự của các yếu tố không làm thay đổi tích. Tám lần năm bằng năm lần tám, cả hai đều là bốn mươi. Mô hình diện tích giả định các cạnh có độ dài không đổi. Nó cũng giả định các khối vừa khít mà không có khoảng trống hoặc chồng chéo."
+        "Lưới đầy đủ cho 23 x 14 hiển thị bốn khối. Họ là mười nhân hai mươi, mười nhân ba, bốn nhân hai mươi và bốn nhân ba. Giá trị của chúng là hai trăm, ba mươi, tám mươi và mười hai. Tổng cộng lại là ba trăm hai mươi hai. Thứ tự của các thừa số không làm thay đổi tích. Tám lần năm bằng năm lần tám, cả hai đều là bốn mươi. Mô hình diện tích giả định các cạnh có độ dài không đổi. Nó cũng giả định các khối vừa khít mà không có khoảng trống hoặc chồng chéo."
       ]
     },
     {
@@ -199,8 +199,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "id": "m2",
-      "belief": "Phép nhân luôn làm cho một số lớn hơn. Vì vậy một tích phải lớn hơn cả hai yếu tố.",
-      "whyItFails": "Phép nhân chỉ tăng một lượng khi số nhân lớn hơn một. Một nửa một nửa là một phần tư. Vậy 0,5 nhân 0,5 bằng 0,25. Đó là nhỏ hơn một trong hai yếu tố. Hệ số là một trong những số bạn nhân. Người học có suy nghĩ khác sẽ chấp nhận một quan điểm không đúng chỗ. 2,5 phù hợp với mong đợi. 0,25 thì không.",
+      "belief": "Phép nhân luôn làm cho một số lớn hơn. Vì vậy một tích phải lớn hơn cả hai thừa số.",
+      "whyItFails": "Phép nhân chỉ tăng một lượng khi số nhân lớn hơn một. Một nửa một nửa là một phần tư. Vậy 0,5 nhân 0,5 bằng 0,25. Đó là nhỏ hơn một trong hai thừa số. Thừa số là một trong những số bạn nhân. Người học có suy nghĩ khác sẽ chấp nhận một quan điểm không đúng chỗ. 2,5 phù hợp với mong đợi. 0,25 thì không.",
       "correction": "Dự đoán kích thước trước khi tính toán. Hai phần mười của ba phần mười phải nhỏ hơn ba phần mười. Nếu các chữ số đưa ra câu trả lời lớn hơn thì điểm đó ở sai vị trí. Sự tiên đoán bắt được nó.",
       "contrast": {
         "wrong": "0,5 × 0,5 = 2,5, vì phép nhân làm cho số lớn hơn",
@@ -232,7 +232,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "p3",
       "prompt": "Không cần tính toán, hãy quyết định xem 0,4 nhân với 0,6 lớn hơn hay nhỏ hơn 0,4.",
-      "hint": "Hệ số nhân nhỏ hơn một, vì vậy hãy hỏi bạn đang dùng bao nhiêu phần 0,4.",
+      "hint": "Thừa số nhân nhỏ hơn một, vì vậy hãy hỏi bạn đang dùng bao nhiêu phần 0,4.",
       "answer": "Ít hơn, vì sáu phần mười 0,4 là một phần của 0,4",
       "feedback": {
         "correct": "Dự đoán là séc bắt được điểm đặt sai chỗ.",
@@ -339,7 +339,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "accessibility": [
     {
       "need": "screen-reader",
-      "alternative": "Mỗi tích một phần được công bố cùng với hệ số nhân tạo ra nó, do đó sự dịch chuyển cột được mô tả thay vì được nhìn thấy."
+      "alternative": "Mỗi tích một phần được công bố cùng với thừa số nhân tạo ra nó, do đó sự dịch chuyển cột được mô tả thay vì được nhìn thấy."
     },
     {
       "need": "dyslexia",

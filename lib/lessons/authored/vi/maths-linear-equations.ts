@@ -211,7 +211,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "hint": "9 được thêm vào sau cùng, vì vậy hãy hoàn tác nó trước. Trừ 9 từ cả hai vế, sau đó chia cho 2.",
       "answer": "2x = 12, vậy x = 6. Kiểm tra: 2 × 6 + 9 = 21.",
       "feedback": {
-        "correct": "Bạn hủy bỏ phép cộng trước phép nhân và kiểm tra giá trị trong phương trình ban đầu.",
+        "correct": "Bạn đã hoàn tác phép cộng trước phép nhân và kiểm tra giá trị trong phương trình ban đầu.",
         "incorrect": "Trước tiên hãy trừ 9 từ cả hai vế. Việc chia trước khi loại bỏ 9 để lại một phần và không cô lập được x."
       }
     },
@@ -232,7 +232,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "answer": "Chia cho 2 sẽ được x + 3 = 7, do đó x = 4. Ngoài ra, việc mở rộng sẽ mang lại 2x + 6 = 14, sau đó là 2x = 8 và x = 4. Kiểm tra: 2(4 + 3) = 14.",
       "feedback": {
         "correct": "Bạn đã sử dụng tuyến đường hợp lệ và kiểm tra giá trị bên trong dấu ngoặc ban đầu.",
-        "incorrect": "Nếu bạn mở rộng, hãy nhân cả hai số hạng với 2: 2x + 6, không phải 2x + 3. Việc chia cả hai bên cho 2 trước tiên sẽ tránh được sự trượt dốc đó."
+        "incorrect": "Nếu bạn mở rộng, hãy nhân cả hai số hạng với 2: 2x + 6, không phải 2x + 3. Việc chia cả hai bên cho 2 trước tiên sẽ tránh được lỗi đó."
       }
     }
   ],

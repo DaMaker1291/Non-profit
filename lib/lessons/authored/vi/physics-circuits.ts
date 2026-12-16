@@ -19,7 +19,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "evidence": "Với nguồn điện 12 vôn điều khiển ba ampe, người học sẽ sắp xếp lại điện trở bằng hiệu điện thế chia cho dòng điện và trả lời là 4 ohm với thiết bị."
     },
     {
-      "statement": "Dự đoán những gì được chia sẻ trong một mạch nối tiếp và trong một mạch song song. Nói xem đó là sự khác biệt cường độ dòng điện hay tiềm năng. Chứng minh dự đoán từ bảo tồn.",
+      "statement": "Dự đoán những gì được chia sẻ trong một mạch nối tiếp và trong một mạch song song. Nói xem đó là sự khác biệt cường độ dòng điện hay hiệu điện thế. Chứng minh dự đoán từ bảo tồn.",
       "evidence": "Người học nói rằng dòng điện bằng nhau tại mọi điểm trong một vòng nối tiếp vì điện tích không thể chồng lên nhau và hiệu điện thế tăng thêm do năng lượng trên mỗi coulomb được truyền theo từng giai đoạn."
     },
     {
@@ -35,14 +35,14 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       {
         "id": "d1",
         "question": "Pin sẽ làm gì với dòng điện chạy qua nó?",
-        "answer": "Nó cung cấp năng lượng cho điện tích. Mỗi Coulomb rời đi với nhiều năng lượng hơn khi nó đến. Năng lượng trên mỗi coulomb là sự khác biệt tiềm năng.",
+        "answer": "Nó cung cấp năng lượng cho điện tích. Mỗi Coulomb rời đi với nhiều năng lượng hơn khi nó đến. Năng lượng trên mỗi coulomb là hiệu điện thế.",
         "targets": [
           "energy-conservation"
         ]
       },
       {
         "id": "d2",
-        "question": "Đèn pin sử dụng năng lượng 20 joules trong bốn giây. Sức mạnh của nó là gì và con số này có ý nghĩa gì?",
+        "question": "Đèn pin sử dụng năng lượng 20 joules trong bốn giây. Công suất của nó là gì và con số này có ý nghĩa gì?",
         "answer": "Năm watt. Điều đó có nghĩa là năm joules năng lượng được truyền đi mỗi giây.",
         "targets": [
           "energy-conservation"
@@ -63,16 +63,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       ]
     },
     {
-      "heading": "Sự khác biệt tiềm năng là năng lượng trên mỗi lần tích điện và đó là những gì được chia sẻ",
+      "heading": "Hiệu điện thế là năng lượng trên mỗi lần tích điện và đó là những gì được chia sẻ",
       "paragraphs": [
-        "Pin cung cấp cho mỗi coulomb một lượng năng lượng nhất định. Khi điện tích đi qua một bộ phận, một phần năng lượng sẽ thoát ra dưới dạng ánh sáng và nhiệt. Sự khác biệt tiềm năng giữa thành phần đó sẽ tính năng lượng. Đó là năng lượng được truyền cho mỗi coulomb đi qua. Đơn vị của nó là volt. Một volt là một joule trên coulomb. Vì vậy, số và đơn vị của nó đều là một phần của câu trả lời.",
-        "Trong một vòng lặp nối tiếp, điện tích lần lượt truyền qua từng thành phần. Năng lượng trên mỗi coulomb được phân bổ theo từng giai đoạn. Vì vậy, sự khác biệt tiềm năng thêm vào hiệu điện thế cung cấp. Trong mạch song song, mỗi nhánh nằm thẳng qua nguồn. Mỗi nhánh nhận được toàn bộ năng lượng trên mỗi coulomb. Vì vậy, mỗi nhánh có hiệu điện thế cung cấp đầy đủ. Dòng điện sau đó sẽ tách ra vì điện tích có nhiều tuyến đường. Vôn kế đo hiệu điện thế. Nó được kết nối xuyên suốt một thành phần, không phù hợp với nó."
+        "Pin cung cấp cho mỗi coulomb một lượng năng lượng nhất định. Khi điện tích đi qua một bộ phận, một phần năng lượng sẽ thoát ra dưới dạng ánh sáng và nhiệt. Hiệu điện thế giữa thành phần đó sẽ tính năng lượng. Đó là năng lượng được truyền cho mỗi coulomb đi qua. Đơn vị của nó là volt. Một volt là một joule trên coulomb. Vì vậy, số và đơn vị của nó đều là một phần của câu trả lời.",
+        "Trong một vòng lặp nối tiếp, điện tích lần lượt truyền qua từng thành phần. Năng lượng trên mỗi coulomb được phân bổ theo từng giai đoạn. Vì vậy, hiệu điện thế thêm vào hiệu điện thế cung cấp. Trong mạch song song, mỗi nhánh nằm thẳng qua nguồn. Mỗi nhánh nhận được toàn bộ năng lượng trên mỗi coulomb. Vì vậy, mỗi nhánh có hiệu điện thế cung cấp đầy đủ. Dòng điện sau đó sẽ tách ra vì điện tích có nhiều tuyến đường. Vôn kế đo hiệu điện thế. Nó được kết nối xuyên suốt một thành phần, không phù hợp với nó."
       ]
     },
     {
       "heading": "Sự phản điện trở là sự đối lập tạo ra dòng chảy",
       "paragraphs": [
-        "Điện trở đo lường mức độ một thành phần chống lại dòng điện. Đơn vị của nó là ohm. Đối với một bộ phận ở nhiệt độ ổn định, dòng điện tỉ lệ thuận với hiệu điện thế. Tỉ lệ có nghĩa là cái này tăng gấp đôi khi cái kia tăng gấp đôi. Hằng số trong liên kết đó là điện trở. Vì vậy, sự khác biệt tiềm năng bằng điện trở cường độ dòng điện. Sắp xếp lại là kỹ năng hàng ngày. Điện trở là hiệu điện thế chia cho dòng điện. Dòng điện là hiệu điện thế chia cho điện trở.",
+        "Điện trở đo lường mức độ một thành phần chống lại dòng điện. Đơn vị của nó là ohm. Đối với một bộ phận ở nhiệt độ ổn định, dòng điện tỉ lệ thuận với hiệu điện thế. Tỉ lệ có nghĩa là cái này tăng gấp đôi khi cái kia tăng gấp đôi. Hằng số trong liên kết đó là điện trở. Vì vậy, hiệu điện thế bằng điện trở cường độ dòng điện. Sắp xếp lại là kỹ năng hàng ngày. Điện trở là hiệu điện thế chia cho dòng điện. Dòng điện là hiệu điện thế chia cho điện trở.",
         "Quy tắc đó giả định nhiệt độ không đổi. Bóng đèn dây tóc nóng lên khi nó phát sáng. Điện trở của nó tăng lên khi nó nóng hơn. Vì vậy, đồ thị của dòng điện và đường cong hiệu điện thế. Đường này không thẳng. Đặt tên giả định là một phần của việc sử dụng phương trình một cách trung thực. Một số thành phần phá vỡ giả định có mục đích. Điện trở nhiệt thay đổi điện trở theo nhiệt độ. Diode chỉ cho dòng điện đi qua một chiều."
       ]
     },
@@ -88,7 +88,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "physics.equation",
-      "body": "Mối liên hệ giữa sự khác biệt tiềm năng, dòng điện và điện trở. Sắp xếp lại trước khi bạn thay thế. Sau đó, số lượng bạn muốn chỉ ở bên trái.",
+      "body": "Mối liên hệ giữa hiệu điện thế, dòng điện và điện trở. Sắp xếp lại trước khi bạn thay thế. Sau đó, số lượng bạn muốn chỉ ở bên trái.",
       "notation": "V = I R",
       "caption": "V là hiệu điện thế tính bằng vôn. I là dòng điện tính bằng ampe. R là điện trở tính bằng ohm. Phương trình đúng cho một thành phần ở nhiệt độ không đổi.",
       "figure": {
@@ -177,7 +177,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "why": "Hiệu điện thế cung cấp tác động lên toàn bộ tổ hợp nối tiếp. Vì vậy tổng điện trở là ước số phù hợp cho tổng dòng điện."
         },
         {
-          "move": "Tính toán: I = 1 A. Sau đó tìm từng điểm khác biệt tiềm năng: V = I R = 1 × 6.",
+          "move": "Tính toán: I = 1 A. Sau đó tìm từng điểm hiệu điện thế: V = I R = 1 × 6.",
           "why": "Dòng điện qua cả hai điện trở là như nhau. Vì vậy, mỗi người mất một amp. Mỗi hiệu điện thế là sáu volt. Cả hai thêm vào nguồn cung cấp mười hai volt. Sự bổ sung đó là việc kiểm tra sổ sách kế toán năng lượng."
         }
       ],
@@ -198,8 +198,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "Hiệu điện thế ở mọi nơi trong mạch nối tiếp đều như nhau.",
-      "whyItFails": "Sự khác biệt tiềm năng là năng lượng được truyền trên mỗi coulomb. Trong một vòng lặp nối tiếp, mỗi coulomb lần lượt đi qua từng thành phần. Giả sử mọi thành phần đều lấy hiệu điện thế cung cấp đầy đủ. Khi đó điện tích sẽ thu được năng lượng mà nó chưa bao giờ được cung cấp. Vì vậy, sự khác biệt tiềm năng phải thêm vào hiệu điện thế cung cấp.",
-      "correction": "Trong nối tiếp dòng điện ở mọi nơi đều như nhau. Sự khác biệt tiềm năng thêm vào. Song song đó, sự khác biệt tiềm năng là như nhau ở mọi nhánh. Các dòng điện thêm vào. Hai quy tắc là hình ảnh phản chiếu của nhau.",
+      "whyItFails": "Hiệu điện thế là năng lượng được truyền trên mỗi coulomb. Trong một vòng lặp nối tiếp, mỗi coulomb lần lượt đi qua từng thành phần. Giả sử mọi thành phần đều lấy hiệu điện thế cung cấp đầy đủ. Khi đó điện tích sẽ thu được năng lượng mà nó chưa bao giờ được cung cấp. Vì vậy, hiệu điện thế phải thêm vào hiệu điện thế cung cấp.",
+      "correction": "Trong nối tiếp dòng điện ở mọi nơi đều như nhau. Hiệu điện thế thêm vào. Song song đó, hiệu điện thế là như nhau ở mọi nhánh. Các dòng điện thêm vào. Hai quy tắc là hình ảnh phản chiếu của nhau.",
       "contrast": {
         "wrong": "loạt: 12 V trên mỗi hai bóng đèn",
         "right": "sê-ri: 6 V trên mỗi bóng đèn trong số hai bóng đèn bằng nhau, thêm vào 12 V"
@@ -219,7 +219,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "guidedPractice": [
     {
       "id": "p1",
-      "prompt": "Điện trở có điện trở 8 ohm mang dòng điện hai ampe. Sự khác biệt tiềm năng trên nó là gì?",
+      "prompt": "Điện trở có điện trở 8 ohm mang dòng điện hai ampe. Hiệu điện thế trên nó là gì?",
       "hint": "Bạn được yêu cầu V và phương trình đã chỉ có V ở bên trái.",
       "answer": "16 V",
       "feedback": {
@@ -253,10 +253,10 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "a1",
       "kind": "constructed-response",
       "prompt": "Giải thích tại sao bóng đèn thứ hai song song không làm mờ bóng đèn thứ nhất. Giải thích tại sao bóng đèn nối tiếp thứ hai lại làm được điều đó.",
-      "modelAnswer": "Song song, mỗi nhánh nằm thẳng qua nguồn cung. Vì vậy, mỗi bóng đèn có sự khác biệt tiềm năng cung cấp đầy đủ. Mỗi bóng đèn truyền cùng một năng lượng trên mỗi coulomb như trước. Nguồn cung cấp tổng dòng điện lớn hơn vì có hai tuyến. Trong nối tiếp có một tuyến đường. Điện tích đi qua cả hai bóng đèn. Sự khác biệt về tiềm năng cung cấp được chia sẻ giữa họ. Mỗi bóng đèn truyền ít năng lượng hơn trên mỗi coulomb. Vì vậy, cả hai đều mờ hơn.",
+      "modelAnswer": "Song song, mỗi nhánh nằm thẳng qua nguồn cung. Vì vậy, mỗi bóng đèn có hiệu điện thế cung cấp đầy đủ. Mỗi bóng đèn truyền cùng một năng lượng trên mỗi coulomb như trước. Nguồn cung cấp tổng dòng điện lớn hơn vì có hai tuyến. Trong nối tiếp có một tuyến đường. Điện tích đi qua cả hai bóng đèn. Hiệu điện thế cung cấp được chia sẻ giữa họ. Mỗi bóng đèn truyền ít năng lượng hơn trên mỗi coulomb. Vì vậy, cả hai đều mờ hơn.",
       "marking": [
-        "Nói rằng mỗi nhánh song song có đầy đủ sự khác biệt về tiềm năng cung cấp.",
-        "Nói rằng trong nối tiếp sự khác biệt tiềm năng được chia sẻ giữa các thành phần.",
+        "Nói rằng mỗi nhánh song song có đầy đủ hiệu điện thế cung cấp.",
+        "Nói rằng trong nối tiếp hiệu điện thế được chia sẻ giữa các thành phần.",
         "Liên kết sự chênh lệch điện thế giữa một bóng đèn với năng lượng được truyền trên mỗi coulomb và do đó với độ sáng.",
         "Giải thích sự thay đổi dòng điện tổng trong trường hợp song song như một tuyến bổ sung, không phải là sự thay đổi đối với từng nhánh."
       ]
@@ -308,7 +308,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
                 "12/4",
                 "12 ÷ 4 = 3"
               ],
-              "label": "voltage ÷ resistance"
+              "label": "hiệu điện thế ÷ điện trở"
             },
             "explanation": "Dòng điện là hiệu điện thế chia cho điện trở. Vậy 12 V ÷ 4 Ω = 3 A. Đơn vị ampe thuộc về câu trả lời. Cường độ dòng điện là đại lượng được tính toán, không phải hiệu điện thế."
           },
@@ -343,9 +343,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
                 "0.5 x 4",
                 "0.50 x 4"
               ],
-              "label": "current × resistance"
+              "label": "cường độ dòng điện × điện trở"
             },
-            "explanation": "Sự khác biệt tiềm năng là cường độ dòng điện nhân với điện trở. Vậy 0,50 A × 4 Ω = 2 V. Dòng điện nhỏ hơn mang lại hiệu điện thế nhỏ hơn trên cùng một điện trở. Đó là liên kết tỉ lệ mà phương trình mô tả."
+            "explanation": "Hiệu điện thế là cường độ dòng điện nhân với điện trở. Vậy 0,50 A × 4 Ω = 2 V. Dòng điện nhỏ hơn mang lại hiệu điện thế nhỏ hơn trên cùng một điện trở. Đó là liên kết tỉ lệ mà phương trình mô tả."
           },
           {
             "id": "c",
@@ -368,7 +368,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
                 "3 x 20",
                 "3 × 20 = 60"
               ],
-              "label": "current × time"
+              "label": "cường độ dòng điện × thời gian"
             },
             "explanation": "Điện tích cường độ dòng điện được nhân với thời gian. Vậy 3 A × 20 s = 60 C. Nhân với thời gian sẽ cộng điện tích trôi qua mỗi giây. Vì vậy, câu trả lời là tổng điện tích chứ không phải tỉ lệ."
           }
@@ -535,10 +535,10 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     }
   ],
   "summary": [
-    "Điện tích được bảo toàn và chảy. Năng lượng mỗi lần tích điện được truyền đi. Sự khác biệt cường độ dòng điện và tiềm năng là hai ý tưởng được đo lường.",
-    "Trong nối tiếp dòng điện ở mọi nơi đều như nhau. Sự khác biệt tiềm năng thêm vào. Song song đó, sự khác biệt tiềm năng là như nhau trên mỗi nhánh. Các dòng điện thêm vào.",
+    "Điện tích được bảo toàn và chảy. Năng lượng mỗi lần tích điện được truyền đi. Sự khác biệt cường độ dòng điện và hiệu điện thế là hai ý tưởng được đo lường.",
+    "Trong nối tiếp dòng điện ở mọi nơi đều như nhau. Hiệu điện thế thêm vào. Song song đó, hiệu điện thế là như nhau trên mỗi nhánh. Các dòng điện thêm vào.",
     "V = I R giữ cho một bộ phận ở nhiệt độ không đổi. Đơn vị này là một phần của câu trả lời.",
-    "Độ sáng tuân theo năng lượng được truyền trên mỗi coulomb. Đó là sự khác biệt tiềm năng trên bóng đèn."
+    "Độ sáng tuân theo năng lượng được truyền trên mỗi coulomb. Đó là hiệu điện thế trên bóng đèn."
   ],
   "accessibility": [
     {

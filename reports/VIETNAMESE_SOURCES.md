@@ -10,6 +10,25 @@ pass was applied. This file records the Vietnamese school terms used and the
 curriculum / textbook sources consulted. It is not a claim that a native
 teacher has checked the final sentences.
 
+## Repair pass (16 December 2026)
+
+An internal review found machine-translation faults in the first draft: a few
+formula placeholders (`ZQX…QZ`) had not been restored in two lessons, and some
+sentences used wrong school terms (for example *nhà máy* for a plant, *tiềm
+năng* for potential difference, *yếu tố* for a factor, *gốc* for a root, and
+the English table labels left in three structured questions). Those faults were
+repaired by hand: the placeholders were replaced with the full Vietnamese
+sentences from the English source, the school terms below were enforced in the
+24 lessons, mixed English captions were rewritten, and the table labels are now
+Vietnamese. No new machine translation was added in this pass. The audio for
+every changed spoken frame was rendered again from the corrected text.
+
+The register is still a **machine draft**. The English source sentences were
+translated mechanically and then patched; many natural-sounding teacher
+expressions are still missing, and a native Vietnamese-speaking teacher must
+rewrite awkward sentences and confirm every term. No reviewer is named and no
+learning gain is claimed.
+
 ## Register, script and conventions
 
 - **Register:** plain Vietnamese for a 15-year-old, close to a teacher
@@ -102,6 +121,19 @@ reviewer confirmation) instead of pretending the wording was verified.
   https://vndoc.com/khoa-hoc-tu-nhien-9-ket-noi-tri-thuc-bai-12-321257
 - **S16 — Wikipedia tiếng Việt** (chỉ dùng để đối chiếu cách viết phổ biến,
   không phải nguồn chương trình): https://vi.wikipedia.org
+- **S17 — Chương trình Giáo dục phổ thông 2018 môn Toán** (ban hành kèm theo
+  Thông tư số 32/2018/TT-BGDĐT ngày 26/12/2018 của Bộ trưởng Bộ Giáo dục và Đào
+  tạo). Bản PDF lưu trên cổng giáo dục Viettel:
+  https://edu.viettel.vn/upload/60402/20231006/3-CT-Toan-pdf_15050.pdf ; bản
+  sao khác trên trang Trường Đại học Quy Nhơn:
+  http://qnu.edu.vn/Resources/Docs/SubDomain/ksp/3.%20CT_Toan.pdf . Các dòng
+  trong bảng ghi “CT GDPT 2018 môn Toán” hoặc “CT GDPT 2018” là dẫn chiếu S17.
+- **S18 — Chương trình Giáo dục phổ thông 2018 môn Khoa học tự nhiên** (ban
+  hành kèm theo Thông tư số 32/2018/TT-BGDĐT), bản PDF lưu trên cổng giáo dục
+  Viettel:
+  https://edu.viettel.vn/upload/60402/20231006/11-CT-Khoa-hoc-tu-nhien-THCS_HOA-SINHpdf_5a3ee.pdf .
+  Các dòng ghi “CT GDPT 2018 môn KHTN” hoặc “CT GDPT 2018 môn Khoa học tự
+  nhiên” là dẫn chiếu S18.
 - **Translation model/service:** the Google Translate web endpoint
   (`translate.googleapis.com/translate_a/single`, `sl=en`, `tl=vi`), no account
   and no API key, called on 16 December 2026 with formula-placeholder
@@ -133,9 +165,10 @@ reviewer confirmation) instead of pretending the wording was verified.
   `audit/vietnamese-audio.json` under `droppedCharacters`. Page text is never
   changed. The final render produced **530** clips under `public/audio/vi/`
   (525 lesson frames plus 5 marked-check instruction clips; 24 lessons, 5
-  subjects), **13,163,092 bytes**, **3,058.777 seconds** in total (average 5.77
-  seconds per clip). All 530 files were measured with ffprobe and decoded with
-  ffmpeg (530/530). `droppedCharacters` in `audit/vietnamese-audio.json` is only
+  subjects), **13,164,893 bytes**, **3,061.295 seconds** in total (average 5.78
+  seconds per clip). After the repair pass, the 49 spoken frames whose text
+  changed were rendered again from the corrected text. All 530 files were
+  measured with ffprobe and decoded with ffmpeg (530/530). `droppedCharacters` in `audit/vietnamese-audio.json` is only
   `{ "(": 136, ")": 138 }` (parentheses); zero-width spaces and superscript
   letters `ⁿ`/`ᵐ` are normalised to spaces or words first. **No digit is
   dropped.**
@@ -145,7 +178,12 @@ reviewer confirmation) instead of pretending the wording was verified.
 Each row names the Vietnamese term the draft uses and the source consulted.
 Rows marked **cần người duyệt xác nhận** could not be matched to a verifiable
 official textbook page during this batch; the reviewer must confirm or replace
-them. Terms marked with a teacher reference are not official textbook wording.
+them. S13–S15 are teacher/revision pages, not official textbooks, and are used
+only as cross-checks; terms resting only on them are marked for reviewer
+confirmation. The lessons were checked to use the terms in this table (for
+example *ước*, *hợp số*, *nghiệm*, *biệt thức*, *hiệu điện thế*, *enthalpy*),
+but a reviewer must still confirm that the surrounding sentences sound like a
+Vietnamese teacher speaking to a 15-year-old.
 
 ### 1. `place-value` — Giá trị theo vị trí
 | English idea | Vietnamese used | Source / note |
@@ -409,7 +447,10 @@ them. Terms marked with a teacher reference are not official textbook wording.
    titles for `place-value`, `completing-square`, `straight-lines` y-intercept,
    `quadratics` discriminant/vertex words, and the photosynthesis limiting-factor
    wording.
-2. Machine-translation idiom and any English calques or mixed English words.
+2. Machine-translation idiom and any remaining English calques or mixed English
+   words. The repair pass removed the known wrong terms and placeholders, but it
+   did not rewrite every mechanical sentence; the reviewer should read all 24
+   lessons aloud and mark awkward sentences.
 3. Chemical and biological names, spelling conventions (`ribôxôm` vs
    `ribosome`, `tilacoit`, `xenlulôzơ`) and Southern/Northern word choices
    (`linh` vs `lẻ`, `dư` vs `thừa`).

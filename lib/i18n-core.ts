@@ -69,6 +69,20 @@ export function hasDict(code: string): boolean {
 
 export const LANG_CODES = LANGS.map((l) => l.code);
 
+/** Languages that can be chosen as a TEACHING language for lessons, even when
+ *  they do not yet have a full interface dictionary. Vietnamese has 24 draft
+ *  lessons and lesson UI, so it is offered in the teaching picker on /access.
+ *  It is deliberately not added to LANGS: the interface picker, exam language
+ *  and the 15 interface dictionaries must stay unchanged. */
+export const TEACHING_LANGS: LangMeta[] = [
+  ...LANGS,
+  { code: "vi", name: "Vietnamese", native: "Tiếng Việt", dir: "ltr", status: "draft", sample: "Vietnam" },
+];
+
+export function isTeachingLang(code: string): boolean {
+  return TEACHING_LANGS.some((l) => l.code === code);
+}
+
 export function langMeta(code: string): LangMeta {
   return LANGS.find((l) => l.code === code) ?? LANGS[0];
 }

@@ -19,8 +19,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "evidence": "Đối với máy sưởi tay, túi chườm lạnh và quá trình đốt cháy khí mê-tan, người học cho biết môi trường xung quanh ấm hay mát, đưa ra ký hiệu ΔH và giải thích rằng ký hiệu đó mô tả hệ thống chứ không phải nhiệt kế."
     },
     {
-      "statement": "Tính ΔH từ entanpy liên kết. Nói tại sao câu trả lời chỉ là ước tính.",
-      "evidence": "Đối với H₂ + Cl₂ → 2HCl, người học thêm các liên kết bị phá vỡ (436 + 243 = 679), thêm các liên kết được hình thành (2 × 432 = 864), báo cáo ΔH = −185 kJ/mol và nói rằng entanpy liên kết trung bình làm cho kết quả gần đúng."
+      "statement": "Tính ΔH từ enthalpy liên kết. Nói tại sao câu trả lời chỉ là ước tính.",
+      "evidence": "Đối với H₂ + Cl₂ → 2HCl, người học thêm các liên kết bị phá vỡ (436 + 243 = 679), thêm các liên kết được hình thành (2 × 432 = 864), báo cáo ΔH = −185 kJ/mol và nói rằng enthalpy liên kết trung bình làm cho kết quả gần đúng."
     },
     {
       "statement": "Sử dụng q = m c ΔT để tìm nhiệt lượng trao đổi. Chia nó cho số mol để có được ΔH trên mỗi mol.",
@@ -56,7 +56,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     ]
   },
   "introduction": {
-    "hook": "Mở máy sưởi tay ra và nó nóng lên. Bẻ một túi lạnh và nó sẽ lạnh. Cả hai đều là phản ứng hóa học. Cả hai đều không được cắm điện. Sự khác biệt là hướng của năng lượng. Trong máy sưởi tay, sản phẩm giữ ít entanpy hơn chất phản ứng. Năng lượng dự phòng rời đi dưới dạng nhiệt. Trong túi lạnh, sản phẩm giữ được nhiều hơn. Năng lượng bổ sung đó đến từ bàn tay của bạn.",
+    "hook": "Mở máy sưởi tay ra và nó nóng lên. Bẻ một túi lạnh và nó sẽ lạnh. Cả hai đều là phản ứng hóa học. Cả hai đều không được cắm điện. Sự khác biệt là hướng của năng lượng. Trong máy sưởi tay, sản phẩm giữ ít enthalpy hơn chất phản ứng. Năng lượng dự phòng rời đi dưới dạng nhiệt. Trong túi lạnh, sản phẩm giữ được nhiều hơn. Năng lượng bổ sung đó đến từ bàn tay của bạn.",
     "why": "Thay đổi năng lượng là cách hóa học tự chi trả. Nhiên liệu rất hữu ích vì đốt nó sẽ giải phóng năng lượng. Túi lạnh rất hữu ích vì hòa tan muối sẽ hấp thụ năng lượng. Kế toán tương tự giải thích một hồ sơ phản ứng. Nó giải thích tại sao mặt cắt có một ngọn đồi. Nó giải thích tại sao chất xúc tác lại tạo ra phản ứng nhanh hơn. Nó không làm cho phản ứng giải phóng nhiều năng lượng hơn. Nó cũng giải thích kết quả đo nhiệt lượng. Độ tăng nhiệt độ của phải được chia cho lượng phản ứng. Một định nghĩa về tỏa nhiệt không thể trả lời những câu hỏi đó."
   },
   "explanation": [
@@ -64,14 +64,14 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "heading": "Dấu hiệu ΔH cho biết năng lượng đã đi theo hướng nào",
       "paragraphs": [
         "Enthalpy là năng lượng mà một hệ giữ ở áp suất không đổi. Phản ứng có thể thay đổi sự nắm giữ đó. Các sản phẩm có thể ngồi thấp hơn các chất phản ứng. Họ có thể ngồi cao hơn. ΔH là sự khác biệt. Đó là sản phẩm trừ chất phản ứng. Khi sản phẩm giữ ít hơn, ΔH là âm. Phản ứng đó tỏa nhiệt. Năng lượng thoát ra khỏi hệ thống làm ấm môi trường xung quanh. Khi sản phẩm giữ được nhiều hơn, ΔH là dương. Phản ứng đó là phản ứng thu nhiệt. Nó lấy năng lượng từ môi trường xung quanh nên chúng nguội đi.",
-        "Nhiệt kế đọc môi trường xung quanh chứ không phải hệ thống. Đó là lý do tại sao biển báo có thể có cảm giác ngược lại. Phản ứng tỏa nhiệt có ΔH âm. Nó vẫn làm cho dung dịch ấm hơn. Phản ứng thu nhiệt có ΔH dương. Nó làm cho dung dịch lạnh hơn. Phản ứng không nóng cũng không lạnh vẫn có thể thay đổi năng lượng. Sự thay đổi có thể nhỏ. Phản ứng cũng có thể chậm. Nhiệt sau đó rời đi nhanh như khi nó đến."
+        "Nhiệt kế đọc môi trường xung quanh chứ không phải hệ thống. Đó là lý do tại sao dấu của ΔH có thể có vẻ ngược với cảm giác. Phản ứng tỏa nhiệt có ΔH âm. Nó vẫn làm cho dung dịch ấm hơn. Phản ứng thu nhiệt có ΔH dương. Nó làm cho dung dịch lạnh hơn. Phản ứng không nóng cũng không lạnh vẫn có thể thay đổi năng lượng. Sự thay đổi có thể nhỏ. Phản ứng cũng có thể chậm. Nhiệt sau đó rời đi nhanh như khi nó đến."
       ]
     },
     {
       "heading": "Phá vỡ liên kết tốn năng lượng; làm liên kết sẽ trả lại tiền",
       "paragraphs": [
         "Liên kết cộng hóa trị là sự sắp xếp ổn định của các electron dùng chung. Việc kéo các nguyên tử ra xa nhau sẽ tốn năng lượng. Vì vậy, mọi liên kết bị phá vỡ trong chất phản ứng đều là một chi phí. Sự hình thành liên kết mới sẽ giải phóng năng lượng. Vì vậy, mỗi liên kết được thực hiện trong các sản phẩm đều là một khoản thanh toán. Phản ứng tỏa nhiệt khi khoản thanh toán lớn hơn chi phí. Phá vỡ một liên kết không giải phóng năng lượng. Sổ cái tổng thể chỉ đơn giản là có nhiều khoản vào hơn là ra.",
-        "Entanpy liên kết là mức trung bình. Mỗi cái được đo cho một liên kết ở trạng thái khí. Vì vậy, tổng số là ước tính, không phải là giá trị chính xác. Cùng một liên kết O–H có entanpy hơi khác nhau trong nước và trong rượu. Bảng này đưa ra mức trung bình trên nhiều hợp chất. Phương pháp dự đoán dấu hiệu tốt. Nó cũng dự đoán kích thước thô. Nó không thể thay thế nhiệt lượng kế khi cần một giá trị chính xác. Việc tính toán cũng giả định mọi lần phá vỡ liên kết được liệt kê. Điều đó đúng với các nguyên tử. Cơ chế có thể phá vỡ các liên kết khác nhau."
+        "Enthalpy liên kết là mức trung bình. Mỗi cái được đo cho một liên kết ở trạng thái khí. Vì vậy, tổng số là ước tính, không phải là giá trị chính xác. Cùng một liên kết O–H có enthalpy hơi khác nhau trong nước và trong rượu. Bảng này đưa ra mức trung bình trên nhiều hợp chất. Phương pháp dự đoán dấu hiệu tốt. Nó cũng dự đoán kích thước thô. Nó không thể thay thế nhiệt lượng kế khi cần một giá trị chính xác. Việc tính toán cũng giả định mọi lần phá vỡ liên kết được liệt kê. Điều đó đúng với các nguyên tử. Cơ chế có thể phá vỡ các liên kết khác nhau."
       ]
     },
     {
@@ -136,7 +136,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "kind": "chemistry.calculation",
       "body": "Phương trình đo nhiệt lượng tính lượng nhiệt mà nước thu được. Khối lượng phải tính bằng gam. Nhiệt dung riêng phải tính bằng joules trên gam trên độ. Sự thay đổi nhiệt độ phải tính bằng độ C. Kết quả là joules.",
       "notation": "q = m × c × ΔT",
-      "caption": "Nước có khối lượng 100 g và ấm lên bởi 6,8 °C. Sau đó q = 100 × 4,18 × 6,8 = 2842,4 J. Đó là nhiệt lượng của lượng phản ứng. Nó chưa phải là một sự thay đổi entanpy trên mỗi mol."
+      "caption": "Nước có khối lượng 100 g và ấm lên bởi 6,8 °C. Sau đó q = 100 × 4,18 × 6,8 = 2842,4 J. Đó là nhiệt lượng của lượng phản ứng. Nó chưa phải là một sự thay đổi enthalpy trên mỗi mol."
     },
     {
       "id": "r3",
@@ -150,7 +150,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "kind": "chemistry.formula",
       "body": "Sổ cái liên kết là một phép trừ và thứ tự rất quan trọng. Thêm mọi liên kết bị phá vỡ trong các chất phản ứng. Thêm mọi liên kết được hình thành trong các sản phẩm. Sau đó trừ tổng số thứ hai từ số thứ nhất. Kết quả âm tính có nghĩa là các liên kết hình thành được giải phóng nhiều hơn các liên kết bị phá vỡ được hấp thụ.",
       "notation": "ΔH = Σ(năng lượng liên kết bị phá vỡ) − Σ(năng lượng liên kết được tạo thành)",
-      "caption": "Đối với H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. Câu trả lời là một ước tính. Entanpy liên kết là giá trị trung bình, không phải giá trị cho phản ứng này."
+      "caption": "Đối với H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. Câu trả lời là một ước tính. Enthalpy liên kết là giá trị trung bình, không phải giá trị cho phản ứng này."
     }
   ],
   "workedExamples": [
@@ -163,7 +163,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "why": "Phá vỡ liên kết là chi phí năng lượng. Đếm mọi liên kết chất phản ứng bị phá vỡ trước khi bạn xem xét bất kỳ liên kết sản phẩm nào."
         },
         {
-          "move": "Thêm entanpy liên kết: 436 + 243 = 679 kJ/mol được hấp thụ.",
+          "move": "Thêm enthalpy liên kết: 436 + 243 = 679 kJ/mol được hấp thụ.",
           "why": "Đây là mức trung bình cho các liên kết khí. Tổng ước tính năng lượng cần thiết để tách các chất phản ứng thành các nguyên tử."
         },
         {
@@ -195,7 +195,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         },
         {
           "move": "Chọn dấu hiệu. Nước ấm lên nên phản ứng tỏa nhiệt. Điều đó mang lại ΔH = −56,8 kJ/mol.",
-          "why": "Nhiệt kế đo môi trường xung quanh. tăng nhiệt độ có nghĩa là hệ thống mất entanpy đối với chúng."
+          "why": "Nhiệt kế đo môi trường xung quanh. tăng nhiệt độ có nghĩa là hệ thống mất enthalpy đối với chúng."
         }
       ],
       "answer": "ΔH = −56,8 kJ/mol, nên phản ứng tỏa nhiệt."
@@ -215,16 +215,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "Phản ứng tỏa nhiệt có ΔH dương vì nhiệt độ tăng.",
-      "whyItFails": "ΔH mô tả hệ thống. Nhiệt độ mô tả môi trường xung quanh. Trong phản ứng tỏa nhiệt, hệ mất entanpy với môi trường xung quanh. Vậy ΔH âm tính ngay cả khi nhiệt kế tăng. Phản ứng thu nhiệt có ΔH dương. Nó làm mát xung quanh.",
+      "whyItFails": "ΔH mô tả hệ thống. Nhiệt độ mô tả môi trường xung quanh. Trong phản ứng tỏa nhiệt, hệ mất enthalpy với môi trường xung quanh. Vậy ΔH âm tính ngay cả khi nhiệt kế tăng. Phản ứng thu nhiệt có ΔH dương. Nó làm mát xung quanh.",
       "correction": "Quyết định dấu từ hướng truyền năng lượng. Đừng đọc nó ra khỏi nhiệt kế. Tỏa nhiệt có nghĩa là năng lượng rời khỏi hệ thống, vì vậy ΔH âm.",
       "contrast": {
         "wrong": "hỗn hợp nóng lên nên ΔH phải dương",
-        "right": "hỗn hợp trở nên nóng hơn vì hệ thống giải phóng entanpy nên ΔH âm"
+        "right": "hỗn hợp trở nên nóng hơn vì hệ thống giải phóng enthalpy nên ΔH âm"
       }
     },
     {
       "id": "m3",
-      "belief": "q từ m c ΔT đã là sự thay đổi entanpy trên mỗi mol.",
+      "belief": "q từ m c ΔT đã là sự thay đổi enthalpy trên mỗi mol.",
       "whyItFails": "q là nhiệt lượng trao đổi cho lượng phản ứng trong thí nghiệm đó. Đơn vị của nó là joules. Enthalpy trên mỗi mol cần q chia cho số mol. Sau đó chuyển đổi sang kilôgam trên mỗi mol. Lấy dấu từ sự thay đổi nhiệt độ. Chỉ riêng việc báo cáo q đã cung cấp tổng năng lượng. Tổng số đó phụ thuộc vào mức độ bạn tình cờ sử dụng.",
       "correction": "Mang theo các đơn vị. q tính bằng joules. n tính bằng mol. q ÷ n được tính bằng jun trên mol. Chuyển đổi sang kilôgam trên mol chỉ sau khi chia.",
       "contrast": {
@@ -236,7 +236,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "guidedPractice": [
     {
       "id": "p1",
-      "prompt": "Sử dụng entanpy liên kết để tính ΔH cho N₂ + 3H₂ → 2NH₃. N≡N 945, H–H 436 và N–H 391 kJ/mol.",
+      "prompt": "Sử dụng enthalpy liên kết để tính ΔH cho N₂ + 3H₂ → 2NH₃. N≡N 945, H–H 436 và N–H 391 kJ/mol.",
       "hint": "Đếm ba liên kết H–H bị phá vỡ và sáu liên kết N–H được hình thành; các hệ số trong phương trình cân bằng quyết định cả hai số lượng.",
       "answer": "Liên kết bị phá vỡ = 945 + 3 × 436 = 2253 kJ/mol. Liên kết được hình thành = 6 × 391 = 2346 kJ/mol. ΔH = 2253 − 2346 = −93 kJ/mol, do đó phản ứng tỏa nhiệt.",
       "feedback": {
@@ -250,7 +250,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "hint": "25,0 cm³ của dung dịch là về 25,0 g. Chuyển âm lượng sang dm³ trước khi tìm mol: 25,0 cm³ = 0,0250 dm³.",
       "answer": "q = 25,0 × 4,18 × 6,5 = 679,25 J = 0,679 kJ. Số mol axit = 1,00 × 0,0250 = 0,0250 mol và mỗi mol axit tạo thành một mol nước. ΔH = −0,679 ÷ 0,0250 = −27,2 kJ/mol.",
       "feedback": {
-        "correct": "Chính xác. Dấu âm vì nhiệt độ tăng và phép chia cho 0,0250 mol là nguyên nhân biến nhiệt lượng đo được thành sự thay đổi entanpy mol.",
+        "correct": "Chính xác. Dấu âm vì nhiệt độ tăng và phép chia cho 0,0250 mol là nguyên nhân biến nhiệt lượng đo được thành sự thay đổi enthalpy mol.",
         "incorrect": "Hai kiểm tra: 25,0 cm³ là 0,0250 dm³, không phải 25 dm³; và q phải được chia cho số mol trước khi nó được gọi là ΔH trên mỗi mol."
       }
     },
@@ -307,7 +307,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "a3",
       "kind": "constructed-response",
-      "prompt": "Chất xúc tác giúp phản ứng diễn ra nhanh hơn. Sự thay đổi entanpy khi có và không có chất xúc tác là như nhau. Giải thích tại sao cả hai câu đều đúng.",
+      "prompt": "Chất xúc tác giúp phản ứng diễn ra nhanh hơn. Sự thay đổi enthalpy khi có và không có chất xúc tác là như nhau. Giải thích tại sao cả hai câu đều đúng.",
       "modelAnswer": "Chất xúc tác mở ra một con đường khác. Tuyến đường đó có năng lượng hoạt hóa thấp hơn. Vậy va chạm nhiều có đủ năng lượng để phản ứng. Tỉ lệ tăng lên. Chất xúc tác không làm thay đổi năng lượng của chất phản ứng hoặc sản phẩm. ΔH là sự khác biệt giữa hai cấp độ đó. Vậy ΔH không thay đổi. Chất xúc tác làm giảm rào cản giữa các cấp độ. Nó không di chuyển các cấp độ. Chất xúc tác cũng không được sử dụng hết. Vì vậy nó có thể lặp lại cùng một lộ trình nhiều lần.",
       "marking": [
         "Giải thích rằng chất xúc tác làm giảm năng lượng hoạt hóa bằng cách cung cấp một lộ trình thay thế.",
@@ -333,7 +333,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "t1",
       "prompt": "Gói lạnh chứa amoni nitrat rắn được tách ra khỏi nước bằng một con dấu. Khi miếng bịt bị rách, muối sẽ tan và gói trở nên lạnh. Giải thích lý do tại sao gói nguội đi, sử dụng ΔH và môi trường xung quanh. Dự đoán dấu hiệu của ΔH cho sự hòa tan.",
       "whyItTransfers": "Bài học sử dụng phản ứng giữa hai chất hoá học. Ở đây, quá trình đang được giải thể và người học phải chuyển cùng một cách tính toán hệ thống so với môi trường xung quanh sang một sự thay đổi vật lý chứ không phải là một phản ứng, sau đó chọn dấu theo hướng truyền năng lượng.",
-      "answer": "Hòa tan amoni nitrat là phản ứng thu nhiệt: quá trình tiêu tốn nhiều năng lượng hơn năng lượng giải phóng. Hệ (muối và nước) tăng entanpy, nên ΔH dương. Năng lượng đó đến từ môi trường xung quanh, bao gồm cả nước và gói hàng, do đó nhiệt năng của chúng giảm xuống và gói hàng có cảm giác lạnh. Năng lượng chưa bị phá hủy; nó đã di chuyển từ môi trường xung quanh vào hệ thống. Túi chườm rất hữu ích vì cảm giác lạnh kéo dài trong khi muối tiếp tục tan.",
+      "answer": "Hòa tan amoni nitrat là phản ứng thu nhiệt: quá trình tiêu tốn nhiều năng lượng hơn năng lượng giải phóng. Hệ (muối và nước) tăng enthalpy, nên ΔH dương. Năng lượng đó đến từ môi trường xung quanh, bao gồm cả nước và gói hàng, do đó nhiệt năng của chúng giảm xuống và gói hàng có cảm giác lạnh. Năng lượng chưa bị phá hủy; nó đã di chuyển từ môi trường xung quanh vào hệ thống. Túi chườm rất hữu ích vì cảm giác lạnh kéo dài trong khi muối tiếp tục tan.",
       "marking": [
         "Xác định quá trình là thu nhiệt và cho ΔH một dấu dương.",
         "Giải thích rằng năng lượng được lấy từ môi trường xung quanh, làm giảm nhiệt độ của chúng.",
@@ -362,8 +362,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     }
   ],
   "summary": [
-    "ΔH là entanpy của sản phẩm trừ đi chất phản ứng. Nó là âm đối với tỏa nhiệt và dương đối với thu nhiệt.",
-    "Phá vỡ liên kết tốn năng lượng. Làm liên kết giải phóng nó. Vì vậy, liên kết ΔH = bị phá vỡ liên kết − được hình thành. Entanpy liên kết trung bình làm cho kết quả đó trở thành ước tính.",
+    "ΔH là enthalpy của sản phẩm trừ đi chất phản ứng. Nó là âm đối với tỏa nhiệt và dương đối với thu nhiệt.",
+    "Phá vỡ liên kết tốn năng lượng. Làm liên kết giải phóng nó. Vì vậy, liên kết ΔH = bị phá vỡ liên kết − được hình thành. Enthalpy liên kết trung bình làm cho kết quả đó trở thành ước tính.",
     "Phép đo nhiệt lượng cho q = m c ΔT cho lượng đã phản ứng. Chia theo mol. Sau đó chuyển đổi sang kilôgam trên mỗi mol.",
     "Trên một cấu hình, Eₐ là độ cao từ chất phản ứng đến đỉnh. ΔH là sự khác biệt giữa hai cấp độ. Chất xúc tác chỉ thay đổi độ leo."
   ],

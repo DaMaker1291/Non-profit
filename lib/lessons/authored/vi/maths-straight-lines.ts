@@ -16,18 +16,18 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "objectives": [
     {
       "statement": "Tìm hệ số góc của một đường thẳng từ phương trình của nó hoặc từ hai điểm. Nói những gì hệ số góc đo.",
-      "evidence": "Người học tìm gradient thông qua (2, 5) và (6, 13) dưới dạng 2, cho thấy sự phân chia của sự thay đổi trong y cho sự thay đổi của x và nói rằng y tăng hai đơn vị cho mỗi một đơn vị."
+      "evidence": "Người học tìm hệ số góc thông qua (2, 5) và (6, 13) dưới dạng 2, cho thấy sự phân chia của sự thay đổi trong y cho sự thay đổi của x và nói rằng y tăng hai đơn vị cho mỗi một đơn vị."
     },
     {
-      "statement": "Đặt tên cho gradient và giao điểm y trong y = mx + c. Giữ phần tung độ gốc ngoài phần chặn x.",
-      "evidence": "Đối với y = 3x − 4, người học nói rằng gradient là 3 và đường thẳng cắt trục tung tại −4, và giải 3x − 4 = 0 để thấy rằng nó cắt trục hoành tại 4/3."
+      "statement": "Gọi tên hệ số góc và tung độ gốc trong y = mx + c. Phân biệt tung độ gốc với giao điểm với trục hoành.",
+      "evidence": "Đối với y = 3x − 4, người học nói rằng hệ số góc là 3 và đường thẳng cắt trục tung tại −4, và giải 3x − 4 = 0 để thấy rằng nó cắt trục hoành tại 4/3."
     },
     {
-      "statement": "Tìm phương trình đường thẳng đi qua hai điểm. Tìm nó từ một điểm và một gradient nhất định.",
+      "statement": "Tìm phương trình đường thẳng đi qua hai điểm. Tìm nó từ một điểm và một hệ số góc nhất định.",
       "evidence": "Người học tìm phương trình thông qua (1, 3) và (4, 9) dưới dạng y = 2x + 1 và kiểm tra xem cả hai điểm có thỏa mãn phương trình hay không."
     },
     {
-      "statement": "Tìm các gradient song song và vuông góc. Sử dụng chúng để giải một bài toán hình học hoặc mô hình hóa đơn giản.",
+      "statement": "Tìm các hệ số góc song song và vuông góc. Sử dụng chúng để giải một bài toán hình học hoặc mô hình hóa đơn giản.",
       "evidence": "Người học nói rằng một đường vuông góc với y = 2x + 1 có hệ số góc −1/2 và sử dụng hai phương trình chi phí để tìm ra nơi nào một mức thuế trở nên rẻ hơn."
     }
   ],
@@ -65,38 +65,38 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   },
   "introduction": {
     "hook": "Taxi tính phí £3 khi xuất phát và £2 cho mỗi km. Giá vé cho d km là 3 + 2d. Một km có giá £5. Hai giá £7. Ba giá £9. Những điểm đó nằm trên một đường thẳng. £3 là nơi dòng bắt đầu tại d = 0. £2 là tốc độ tăng thêm của mỗi km. Mọi phương trình đường thẳng đều chứa hai sự kiện này. Tình hình không nhất thiết phải là một chiếc taxi.",
-    "why": "Biểu đồ là một bản ghi ngắn về mối quan hệ. Phương trình là quy tắc đã tạo ra nó. Người học chỉ vẽ đồ thị điểm mới có thể mô tả đường thẳng. Người học đó không thể nói tại sao đường thẳng lại cắt ở đó. Người học đó không thể nói được nơi hai đường gặp nhau. Giữ gradient và phần chặn cách xa nhau. Dòng khi đó có hai mặt số. Một là thay đổi hệ số góc. Người kia nâng hoặc hạ dây mà không làm nghiêng nó. Sử dụng sự phân chia đó để so sánh tỉ lệ. Sử dụng nó để lập mô hình chi phí. Sử dụng nó để đọc một biểu đồ trong khoa học."
+    "why": "Biểu đồ là một bản ghi ngắn về mối quan hệ. Phương trình là quy tắc đã tạo ra nó. Người học chỉ vẽ đồ thị điểm mới có thể mô tả đường thẳng. Người học đó không thể nói tại sao đường thẳng lại cắt ở đó. Người học đó không thể nói được nơi hai đường gặp nhau. Giữ hệ số góc và tung độ gốc cách xa nhau. Dòng khi đó có hai mặt số. Một là thay đổi hệ số góc. Người kia nâng hoặc hạ dây mà không làm nghiêng nó. Sử dụng sự phân chia đó để so sánh tỉ lệ. Sử dụng nó để lập mô hình chi phí. Sử dụng nó để đọc một biểu đồ trong khoa học."
   },
   "explanation": [
     {
       "heading": "Hệ số góc là một tỉ lệ, không phải là độ nghiêng mà bạn đoán bằng mắt",
       "paragraphs": [
         "Hệ số góc đo tốc độ leo lên của đường. Đó là sự thay đổi trong y chia cho sự thay đổi trong x. Mọi người cũng gọi nó là tăng hơn chạy. Lấy điểm (2, 5) và (6, 13). Sự thay đổi của y là 13 − 5 = 8. Sự thay đổi của x là 6 − 2 = 4. Vậy hệ số góc là 8 ÷ 4 = 2. Đường thẳng tăng lên hai đơn vị cho mỗi một đơn vị phải.",
-        "Thứ tự của phép trừ có vấn đề. Hãy lấy điểm đầu tiên trước tiên trong cả hai sự khác biệt. Sau đó, câu trả lời sẽ khớp với câu trả lời ở điểm thứ hai trước tiên. Chỉ đảo ngược một điểm khác biệt và biển báo sẽ bị đảo ngược. Đường A từ trái sang phải có hệ số góc âm. Đường phẳng có hệ số góc bằng 0. Đường chạy của một đường thẳng đứng bằng không. Vì vậy gradient của nó không thể viết được. Đường thẳng đứng không phải là hàm của x. Bạn không thể viết nó dưới dạng y = mx + c.",
+        "Thứ tự của phép trừ có vấn đề. Hãy lấy điểm đầu tiên trước tiên trong cả hai sự khác biệt. Sau đó, câu trả lời sẽ khớp với câu trả lời ở điểm thứ hai trước tiên. Chỉ đảo ngược một điểm khác biệt và dấu sẽ bị đảo ngược. Đường A từ trái sang phải có hệ số góc âm. Đường phẳng có hệ số góc bằng 0. Độ chạy ngang của một đường thẳng đứng bằng 0. Vì vậy không thể viết hệ số góc của nó. Đường thẳng đứng không phải là hàm của x. Bạn không thể viết nó dưới dạng y = mx + c.",
         "Hệ số góc là một tỉ lệ, vì vậy đơn vị của nó đến từ các trục. Biểu đồ khoảng cách-thời gian có mét trên một trục và giây trên trục kia. Hệ số góc của nó được tính bằng mét trên giây. Biểu đồ chi phí-số lượng có hệ số góc tính bằng pound cho mỗi mặt hàng. Hệ số góc không có đơn vị của nó sẽ che giấu những gì đường này tuyên bố về tình hình thực tế."
       ]
     },
     {
-      "heading": "Điểm chặn cho biết nơi đường bắt đầu, không phải nơi nó đi qua trục khác",
+      "heading": "Tung độ gốc cho biết nơi đường cắt trục tung, không phải trục hoành",
       "paragraphs": [
         "Đặt x = 0 vào y = mx + c. Giá trị bạn nhận được là c. Vậy đường thẳng cắt trục thẳng đứng tại (0, c). Lấy y = 3x − 4. Đường thẳng cắt trục thẳng đứng tại −4. Việc vượt qua khác là một câu hỏi khác. Đó là nơi y = 0. Giải 3x − 4 = 0 và bạn nhận được x = 4/3. Hai giao điểm thường là các số khác nhau. Gọi cả hai là c là một nguồn lỗi đáng tin cậy.",
-        "Giá trị m là hệ số góc. Đó là số đứng trước x. Thêm 1 vào các thay đổi x và y bằng m. tích cực m làm cho dòng leo lên. âm m làm cho nó rơi xuống. Thay đổi c và toàn bộ dòng di chuyển lên hoặc xuống. Hệ số góc của nó không thay đổi. Thay đổi m và đường nghiêng về điểm giao nhau của nó. Hai đường thẳng có cùng m và một c khác nhau thì song song. Họ leo lên với tốc độ như nhau và không bao giờ gặp nhau. Nếu m và c đều giống nhau thì hai phương trình mô tả một đường thẳng. Sau đó mọi điểm đều được chia sẻ. Cặp đó trùng nhau chứ không song song.",
+        "Giá trị m là hệ số góc. Đó là số đứng trước x. Thêm 1 vào các thay đổi x và y bằng m. m dương làm cho đường đi lên. m âm làm cho đường đi xuống. Thay đổi c và cả đường thẳng dịch lên hoặc xuống. Hệ số góc của nó không thay đổi. Thay đổi m và đường nghiêng về điểm giao nhau của nó. Hai đường thẳng có cùng m và một c khác nhau thì song song. Họ leo lên với tốc độ như nhau và không bao giờ gặp nhau. Nếu m và c đều giống nhau thì hai phương trình mô tả một đường thẳng. Sau đó mọi điểm đều được chia sẻ. Cặp đó trùng nhau chứ không song song.",
         "Đường phẳng có phương trình y = c. Điều đó cũng giống như y = 0x + c. Hệ số góc của nó bằng 0 vì y không thay đổi. Một đường thẳng đứng có phương trình x = a. Nó không có hệ số góc theo nghĩa y = mx + c. Hệ số góc của nó không xác định, không vô hạn. Giữ hai trường hợp đặc biệt này ngoài. Sau đó, bạn sẽ không sử dụng một công thức mà nó không hoạt động."
       ]
     },
     {
-      "heading": "Hai điểm cố định đường thẳng và một điểm cộng với một gradient cũng vậy",
+      "heading": "Hai điểm xác định đường thẳng, và một điểm cộng với hệ số góc cũng vậy",
       "paragraphs": [
-        "Tìm gradient đầu tiên. Sau đó đặt nó vào y = mx + c với một trong hai điểm. Đưa một điểm vào có nghĩa là thay thế nó. Lấy (1, 3) và (4, 9). Hệ số góc là (9 − 3) ÷ (4 − 1) = 2. Đặt x = 1 và y = 3 vào y = 2x + c. Sau đó là 3 = 2 + c, vậy là c = 1. Phương trình là y = 2x + 1. Kiểm tra điểm còn lại: 2 × 4 + 1 = 9.",
-        "Đôi khi bạn biết một điểm và hệ số góc. Khi đó chỉ có phần đánh chặn là không xác định. Vẽ một đường có gradient −3 xuyên qua (2, 7). Nó thỏa mãn 7 = −3 × 2 + c. Vậy c = 13 và phương trình là y = −3x + 13. Một trong hai điểm hoạt động theo cùng một cách. Nếu hai điểm cho hai giá trị c thì gradient sai.",
-        "Các đường song song có chung một hệ số góc. Họ leo lên với tốc độ như nhau. Các đường vuông góc có hệ số góc nhân với −1. Vậy đường thẳng vuông góc với y = 2x + 1 có gradient −1/2. Điểm trừ biến việc leo lên thành một cú ngã. Đối ứng biến góc một góc vuông. Đường này không chỉ trở nên ít dốc hơn. Đây là một thực tế về hình học. Đó không phải là một quy tắc để tự mình ghi nhớ."
+        "Tìm hệ số góc đầu tiên. Sau đó đặt nó vào y = mx + c với một trong hai điểm. Đưa một điểm vào có nghĩa là thay thế nó. Lấy (1, 3) và (4, 9). Hệ số góc là (9 − 3) ÷ (4 − 1) = 2. Đặt x = 1 và y = 3 vào y = 2x + c. Sau đó là 3 = 2 + c, vậy là c = 1. Phương trình là y = 2x + 1. Kiểm tra điểm còn lại: 2 × 4 + 1 = 9.",
+        "Đôi khi bạn biết một điểm và hệ số góc. Khi đó chỉ có tung độ gốc là không xác định. Vẽ một đường có hệ số góc −3 xuyên qua (2, 7). Nó thỏa mãn 7 = −3 × 2 + c. Vậy c = 13 và phương trình là y = −3x + 13. Một trong hai điểm hoạt động theo cùng một cách. Nếu hai điểm cho hai giá trị c thì hệ số góc sai.",
+        "Các đường song song có chung một hệ số góc. Họ leo lên với tốc độ như nhau. Các đường vuông góc có hệ số góc nhân với −1. Vậy đường thẳng vuông góc với y = 2x + 1 có hệ số góc −1/2. Điểm trừ biến việc leo lên thành một cú ngã. Đối ứng biến góc một góc vuông. Đường này không chỉ trở nên ít dốc hơn. Đây là một thực tế về hình học. Đó không phải là một quy tắc để tự mình ghi nhớ."
       ]
     },
     {
       "heading": "Biểu đồ là một so sánh bạn có thể đọc",
       "paragraphs": [
         "Bạn có thể so sánh hai dòng bằng phương trình của chúng. Một mức thuế là 5 + 0,2d. Một cái khác là 2 + 0,5d. Chi phí đầu tiên nhiều hơn để bắt đầu và ít hơn trên mỗi km. Đặt chúng bằng nhau: 5 + 0,2d = 2 + 0,5d. Sau đó là 3 = 0,3d và d = 10. Tại km 10, hai mức thuế có giá như nhau. Dưới 10 km thứ hai rẻ hơn. Trên 10 km đầu tiên rẻ hơn. Điểm giao nhau trả lời một câu hỏi thực sự. Nó không chỉ là một tọa độ.",
-        "Bạn đọc đồ thị khoa học theo cách tương tự. Trên đồ thị khoảng cách-thời gian, gradient là tốc độ. Phần phẳng có nghĩa là vật đứng yên. Trên đồ thị vận tốc-thời gian, gradient là gia tốc. Khu vực bên dưới nó là sự dịch chuyển. Phương trình đường thẳng nối hình ảnh với số lượng. Vì vậy, hãy đọc hệ số góc và giao điểm với đơn vị và ý nghĩa của chúng.",
+        "Bạn đọc đồ thị khoa học theo cách tương tự. Trên đồ thị khoảng cách-thời gian, hệ số góc là tốc độ. Phần phẳng có nghĩa là vật đứng yên. Trên đồ thị vận tốc-thời gian, hệ số góc là gia tốc. Khu vực bên dưới nó là sự dịch chuyển. Phương trình đường thẳng nối hình ảnh với số lượng. Vì vậy, hãy đọc hệ số góc và giao điểm với đơn vị và ý nghĩa của chúng.",
         "Biểu đồ có thể đánh lừa bạn nếu bạn không đọc các trục. Đường dốc có thể có hệ số góc nhỏ. Điều đó xảy ra khi cân thẳng đứng bị đè bẹp. Đường nhìn phẳng có thể có hệ số góc lớn. Điều đó xảy ra khi quy mô phẳng bị kéo dài. Những con số trên các trục là một phần của bằng chứng. Phương trình không phụ thuộc vào bản vẽ. Vì vậy hãy tin tưởng vào phương trình khi cả hai không đồng ý."
       ]
     }
@@ -153,7 +153,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Hệ số góc vuông góc của là nghịch đảo âm. Nhân hai gradient và bạn nhận được −1. Tích đó là dấu hiệu của một góc vuông.",
+      "body": "Hệ số góc vuông góc của là nghịch đảo âm. Nhân hai hệ số góc và bạn nhận được −1. Tích đó là dấu hiệu của một góc vuông.",
       "notation": "y = 2x + 1 · hệ số góc vuông góc = −1/2 · 2 × (−1/2) = −1",
       "caption": "Đường vuông góc giảm đi nửa đơn vị cho mỗi đơn vị đi qua. Bạn cần dấu trừ và nghịch đảo. Chỉ thay đổi một và góc không phải là góc vuông."
     },
@@ -175,8 +175,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "why": "Hệ số góc là sự thay đổi trong y chia cho sự thay đổi trong x. Sử dụng các điểm theo cùng thứ tự trong cả hai điểm khác biệt."
         },
         {
-          "move": "Đặt gradient và một điểm vào y = 2x + c. Lấy (1, 3): 3 = 2 × 1 + c, vậy c = 1.",
-          "why": "Điểm nằm trên đường thẳng nên tọa độ của nó phải phù hợp với phương trình. Đặt chúng vào và chỉ có phần chặn là không xác định."
+          "move": "Đặt hệ số góc và một điểm vào y = 2x + c. Lấy (1, 3): 3 = 2 × 1 + c, vậy c = 1.",
+          "why": "Điểm nằm trên đường thẳng nên tọa độ của nó phải phù hợp với phương trình. Đặt chúng vào và chỉ có tung độ gốc là không xác định."
         },
         {
           "move": "Viết y = 2x + 1. Kiểm tra điểm còn lại: 2 × 4 + 1 = 9.",
@@ -202,7 +202,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "why": "Điểm giao nhau trên trục phẳng là nơi y bằng 0. Bạn phải giải quyết nó. Bạn không thể đọc nó từ hằng số."
         }
       ],
-      "answer": "hệ số góc −3; tung độ gốc (0, 12); chặn x (4, 0)"
+      "answer": "hệ số góc −3; tung độ gốc (0, 12); giao điểm với trục Ox (4, 0)"
     },
     {
       "id": "w3",
@@ -237,7 +237,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "id": "m2",
-      "belief": "Số c trong y = mx + c là số chặn x.",
+      "belief": "Số c trong y = mx + c là hoành độ giao điểm với trục Ox.",
       "whyItFails": "Hằng số c là giá trị của y khi x = 0. Vậy đó là giao điểm trên trục thẳng đứng. Lấy y = 2x + 4. Đường thẳng cắt trục thẳng đứng tại 4 chứ không phải trục phẳng. Giao điểm trục phẳng là nơi y = 0. Điều đó giải quyết thành x = −2. Hoán đổi cả hai và giao điểm nằm trên trục sai. Thế thì mọi bản phác thảo đều sai.",
       "correction": "Đặt x = 0 vào để tìm giao điểm y. Đặt y = 0 vào để tìm giao điểm x. Hai câu hỏi đưa ra các phương trình khác nhau và thường là các con số khác nhau.",
       "contrast": {
@@ -249,10 +249,10 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "m3",
       "belief": "Đường vuông góc có hệ số góc nghịch đảo và dấu không đổi.",
       "whyItFails": "đối ứng một mình giữ cho dòng leo lên. Nó sẽ rơi. Khi đó góc không phải là góc vuông. Hệ số góc của các đường vuông góc nhân với −1. Bạn cần sự đối ứng và thay đổi dấu hiệu. Đường A vuông góc với y = 3x có hệ số góc −1/3 chứ không phải 1/3.",
-      "correction": "Lật gradient và thay đổi dấu hiệu của nó. Sau đó kiểm tra tích: 3 × (−1/3) = −1. Nếu tích không phải là −1 thì các đường thẳng không vuông góc.",
+      "correction": "Lật hệ số góc và thay đổi dấu hiệu của nó. Sau đó kiểm tra tích: 3 × (−1/3) = −1. Nếu tích không phải là −1 thì các đường thẳng không vuông góc.",
       "contrast": {
         "wrong": "một đường thẳng vuông góc với y = 3x có hệ số góc 1/3",
-        "right": "một đường thẳng vuông góc với y = 3x có gradient −1/3, vì 3 × (−1/3) = −1"
+        "right": "một đường thẳng vuông góc với y = 3x có hệ số góc −1/3, vì 3 × (−1/3) = −1"
       }
     }
   ],
@@ -279,7 +279,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "id": "p3",
-      "prompt": "Tìm phương trình đường thẳng đi qua (2, 11) với gradient 3.",
+      "prompt": "Tìm phương trình đường thẳng đi qua (2, 11) với hệ số góc 3.",
       "hint": "Thay thế x = 2 và y = 11 thành y = 3x + c, sau đó giải ra c.",
       "answer": "y = 3x + 5",
       "feedback": {
@@ -308,7 +308,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "a2",
       "kind": "constructed-response",
-      "prompt": "Đường A có phương trình y = 4x − 8. Người học cho biết điểm chặn x của nó là −8. Giải thích tại sao điều này là sai. Tìm giao điểm x đúng. Nêu rõ tung độ gốc.",
+      "prompt": "Đường A có phương trình y = 4x − 8. Người học cho biết điểm giao điểm với trục Ox của nó là −8. Giải thích tại sao điều này là sai. Tìm giao điểm x đúng. Nêu rõ tung độ gốc.",
       "modelAnswer": "Hằng số −8 là giao điểm y. Đó là giá trị của y khi x = 0. Vậy đường thẳng cắt trục thẳng đứng tại (0, −8). Giao điểm x là nơi y = 0. Giải 4x − 8 = 0. Sau đó là 4x = 8 và x = 2. Đường thẳng cắt trục phẳng tại (2, 0). Người học đọc hằng số là đánh chặn sai. Hai lần chặn trả lời các câu hỏi khác nhau. Chúng thường là những điểm khác nhau.",
       "marking": [
         "Xác định −8 là giao điểm y và giải thích rằng đó là giá trị tại x = 0.",
@@ -322,7 +322,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "prompt": "Đường A song song với y = −2x + 5 và đi qua (1, 1). Tìm phương trình của nó.",
       "modelAnswer": "y = −2x + 3",
       "marking": [
-        "Sử dụng cùng một gradient −2 vì các đường song song có chung một gradient.",
+        "Sử dụng cùng một hệ số góc −2 vì các đường song song có chung hệ số góc.",
         "Thay thế (1, 1) để tìm 3 đánh chặn và kiểm tra điểm."
       ],
       "check": {
@@ -336,25 +336,25 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "a4",
       "kind": "constructed-response",
-      "prompt": "Biểu đồ hiển thị đường y = 2x − 1. Nêu rõ hệ số góc và giao điểm y của nó. Tìm điểm chặn x của nó. Cho biết hệ số góc có ý nghĩa gì đối với mỗi đơn vị 1 bổ sung của x.",
+      "prompt": "Biểu đồ hiển thị đường y = 2x − 1. Nêu rõ hệ số góc và giao điểm y của nó. Tìm điểm giao điểm với trục Ox của nó. Cho biết hệ số góc có ý nghĩa gì đối với mỗi đơn vị 1 bổ sung của x.",
       "modelAnswer": "Phương trình có dạng y = mx + c. Vì vậy, hệ số góc là 2 và giao điểm y là (0, −1). Giao điểm x là nơi y = 0. Sau đó 0 = 2x − 1 cho x = 0,5. Đường cắt tại (0,5, 0). Hệ số góc của 2 có nghĩa là y tăng lên 2 khi x tăng lên 1. Dòng leo lên nhanh gấp đôi khi nó di chuyển sang phải.",
       "marking": [
         "Đọc hệ số góc dưới dạng 2 và giao điểm y dưới dạng (0, −1).",
-        "Giải 2x − 1 = 0 để tìm điểm chặn x 0,5.",
-        "Giải thích gradient là sự thay đổi của +2 trong y đối với mỗi +1 trong x."
+        "Giải 2x − 1 = 0 để tìm điểm giao điểm với trục Ox 0,5.",
+        "Giải thích hệ số góc là sự thay đổi của +2 trong y đối với mỗi +1 trong x."
       ]
     }
   ],
   "transfer": [
     {
       "id": "t1",
-      "prompt": "Khoảng cách của người đi xe đạp từ nhà sau t giờ được mô hình hóa bởi d = 18t + 5. Người đi xe đạp thứ hai xuất phát 20 km từ nhà và đi về nhà với tốc độ 12 km một giờ, vì vậy khoảng cách của họ là d = 20 − 12t. Tìm thời gian và địa điểm họ gặp nhau. Giải thích ý nghĩa của gradient ở đây.",
-      "whyItTransfers": "Người học phải giải thích hai phương trình như những hành trình, nhận ra rằng một gradient là dương và một gradient âm, giải giao điểm, sau đó dịch tọa độ trở lại thời gian và khoảng cách. Đại số là sự so sánh giống nhau của hai đường thẳng, nhưng các dấu hiệu và ý nghĩa vật lý đòi hỏi một quyết định mà chỉ một bản phác thảo thôi thì không thể cung cấp được.",
+      "prompt": "Khoảng cách của người đi xe đạp từ nhà sau t giờ được mô hình hóa bởi d = 18t + 5. Người đi xe đạp thứ hai xuất phát 20 km từ nhà và đi về nhà với tốc độ 12 km một giờ, vì vậy khoảng cách của họ là d = 20 − 12t. Tìm thời gian và địa điểm họ gặp nhau. Giải thích ý nghĩa của hệ số góc ở đây.",
+      "whyItTransfers": "Người học phải giải thích hai phương trình như những hành trình, nhận ra rằng một hệ số góc là dương và một hệ số góc âm, giải giao điểm, sau đó dịch tọa độ trở lại thời gian và khoảng cách. Đại số là sự so sánh giống nhau của hai đường thẳng, nhưng các dấu hiệu và ý nghĩa vật lý đòi hỏi một quyết định mà chỉ một bản phác thảo thôi thì không thể cung cấp được.",
       "answer": "Đặt 18t + 5 = 20 − 12t. Sau đó là 30t = 15, do đó t = 0,5 giờ hoặc 30 phút. Thay thế để tìm d = 18 × 0,5 + 5 = 14 km từ nhà. Hệ số góc +18 của người đi xe đạp đầu tiên có nghĩa là khoảng cách từ nhà tăng lên 18 km mỗi giờ. Hệ số góc thứ hai −12 có nghĩa là khoảng cách từ nhà giảm 12 km mỗi giờ do người đi xe đạp đang đi về phía nhà. Hệ số góc có dấu ngược nhau vì khoảng cách thay đổi theo hướng ngược nhau.",
       "marking": [
         "Đặt hai biểu thức khoảng cách bằng nhau và giải tìm t.",
         "Thay thế thời gian trở lại vào một trong hai phương trình để có được khoảng cách gặp nhau.",
-        "Giải thích gradient dương khi di chuyển ra xa và gradient âm khi di chuyển về nhà, với đơn vị km/h.",
+        "Giải thích hệ số góc dương khi di chuyển ra xa và hệ số góc âm khi di chuyển về nhà, với đơn vị km/h.",
         "Cho biết thời gian họp là 0,5 giờ hoặc 30 phút và khoảng cách là 14 km."
       ]
     }
@@ -383,7 +383,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     "Đường thẳng là giá trị bắt đầu cộng với tốc độ không đổi. Đó là y = mx + c. Ở đây m là hệ số góc. c là tung độ gốc.",
     "Hệ số góc là sự thay đổi trong y chia cho sự thay đổi trong x. Nó là một tỉ lệ nên nó mang đơn vị của các trục.",
     "Giao điểm y là giá trị tại x = 0. Tìm giao điểm x bằng cách giải y = 0. Nó thường là một điểm khác.",
-    "Hai điểm cố định một đường thẳng. Tìm gradient đầu tiên. Sau đó đặt một điểm vào để tìm giao điểm.",
+    "Hai điểm cố định một đường thẳng. Tìm hệ số góc đầu tiên. Sau đó đặt một điểm vào để tìm giao điểm.",
     "Các đường song song có chung một hệ số góc. Hệ số góc vuông góc nhân với −1. Hai đường thẳng giao nhau tại đó phương trình của chúng có cùng y."
   ],
   "accessibility": [
@@ -401,7 +401,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     },
     {
       "need": "motor",
-      "alternative": "Người học gõ gradient và phương trình; không cần kéo điểm hoặc vẽ đường."
+      "alternative": "Người học gõ hệ số góc và phương trình; không cần kéo điểm hoặc vẽ đường."
     }
   ],
   "provenance": [
