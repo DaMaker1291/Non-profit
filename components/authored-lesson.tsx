@@ -103,10 +103,38 @@ export function AuthoredLessonReading({
     "week-later": "بعد أسبوع",
     "month-later": "بعد شهر",
   };
+  const HI_SECTION_LABELS: Record<string, string> = {
+    "lesson-objectives": "इस पाठ में क्या सिखाया गया है",
+    "lesson-start": "यहाँ से शुरू करें",
+    "lesson-explanation": "विचार, कदम दर कदम",
+    "lesson-examples": "हल किए उदाहरण",
+    "lesson-prior": "शुरू करने से पहले",
+    "lesson-representations": "विचार कैसा दिखता है",
+    "lesson-misconceptions": "गलत कदम, और वह क्यों विफल होता है",
+    "lesson-guided": "आइए इन्हें साथ में करें",
+    "lesson-assessment": "स्वयं करें",
+    "lesson-transfer": "कहीं और",
+    "lesson-retrieval": "इन पर बाद में लौटें",
+    "lesson-summary": "याद रखने की तीन बातें",
+    "lesson-about": "इस पाठ के बारे में",
+  };
+  const HI_WHEN: Record<string, string> = {
+    "next-day": "अगले दिन",
+    "week-later": "एक सप्ताह बाद",
+    "month-later": "एक महीने बाद",
+  };
   const sectionLabel = (section: { id: string; label: string }) =>
-    language === "ar" ? AR_SECTION_LABELS[section.id] ?? section.label : section.label;
+    language === "ar"
+      ? AR_SECTION_LABELS[section.id] ?? section.label
+      : language === "hi"
+        ? HI_SECTION_LABELS[section.id] ?? section.label
+        : section.label;
   const retrievalWhen = (when: string) =>
-    language === "ar" ? AR_WHEN[when] ?? when : when.replace("-", " ");
+    language === "ar"
+      ? AR_WHEN[when] ?? when
+      : language === "hi"
+        ? HI_WHEN[when] ?? when
+        : when.replace("-", " ");
   const show = (id: string) => !only || only.includes(id);
   const attemptLabels = language === "es" ? {
     hintLabel: "Una pista, no la respuesta",
@@ -132,6 +160,12 @@ export function AuthoredLessonReading({
     compareLabel: "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل.",
     ifRightLabel: "إذا طابقت إجابتك",
     ifNotLabel: "إذا لم تطابق",
+  } : language === "hi" ? {
+    hintLabel: "संकेत, उत्तर नहीं",
+    yourAnswerLabel: "आपका उत्तर",
+    compareLabel: "अपना काम इससे मिलाइए। यहाँ कुछ भी अंकित या दर्ज नहीं होता।",
+    ifRightLabel: "अगर आपका उत्तर मेल खाता है",
+    ifNotLabel: "अगर मेल नहीं खाता",
   } : {};
   const attemptDir = language === "ar" ? "auto" : undefined;
   return (

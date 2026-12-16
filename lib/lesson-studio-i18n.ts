@@ -351,6 +351,115 @@ const AR: StudioChrome = {
   noCheck: "ليس لهذا الدرس اختبار سريع بعد؛ تدريبه الموجّه في الأسفل.",
 };
 
+const HI_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "व्यंजक",
+  "maths.number-line": "संख्या रेखा",
+  "maths.area-model": "क्षेत्रफल मॉडल",
+  "maths.graph": "आलेख",
+  "maths.proof": "प्रमाण",
+  "physics.equation": "समीकरण",
+  "physics.units": "मात्रक",
+  "physics.model": "मॉडल",
+  "physics.graph": "आलेख",
+  "physics.experiment": "प्रयोग",
+  "chemistry.equation": "समीकरण",
+  "chemistry.formula": "सूत्र",
+  "chemistry.particle-model": "कण मॉडल",
+  "chemistry.calculation": "गणना",
+  "biology.structure-function": "संरचना और कार्य",
+  "biology.process": "प्रक्रम",
+  "biology.diagram": "आरेख",
+  "biology.experiment": "प्रयोग",
+  "computing.code": "कोड",
+  "computing.trace": "अनुगमन",
+  "computing.test": "परीक्षण",
+  "computing.debug": "त्रुटि सुधार",
+};
+
+const HI_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "वेन आरेख",
+  tree: "वृक्ष आरेख",
+  bar: "भाग-पूर्ण पट्टी",
+  scatter: "प्रकीर्णन आलेख",
+  "number-line": "संख्या रेखा",
+  rectangle: "क्षेत्रफल मॉडल",
+  "vertical-line": "ऊर्ध्वाधर रेखा परीक्षण",
+  "right-triangle": "नामांकित समकोण त्रिभुज",
+  pie: "वृत्त का त्रिज्यखंड",
+  ray: "उत्तर से दिशा",
+  grid: "स्थानीय मान ग्रिड",
+};
+
+const HI: StudioChrome = {
+  title: "अपने ढंग से सीखिए",
+  lead: "इसी पाठ से बनाया गया एक निर्देशित भ्रमण, फ़्लैशकार्ड और एक त्वरित जाँच — यहाँ कुछ भी अंकित नहीं होता।",
+  listenRecap: "पाठ का सार सुनिए",
+  modesLabel: "पाठ के मोड",
+  tabWalk: "1. भ्रमण",
+  tabCards: "2. फ़्लैशकार्ड",
+  tabCheck: "3. त्वरित जाँच",
+  walkRegion: "निर्देशित भ्रमण",
+  readFrame: "यह चरण पढ़िए",
+  back: "← पीछे",
+  play: "चलाइए",
+  pause: "रोकिए",
+  playAgain: "फिर चलाइए",
+  next: "आगे →",
+  walkNote:
+    "भ्रमण शुरुआत है, पूरा पाठ नहीं। पूरी व्याख्या, निरूपण, हल किए उदाहरण और अभ्यास नीचे हैं।",
+  startEyebrow: "इससे शुरू करें",
+  fallbackHookTitle: "एक स्थिति में विचार",
+  fallbackIdeaTitle: "विचार",
+  fallbackExampleTitle: "एक हल किया उदाहरण",
+  ideaEyebrow: "विचार",
+  ideaNumbered: (n) => `विचार · ${n}`,
+  seeEyebrow: "इसे देखिए",
+  watchOne: "एक देखिए",
+  watchAnother: "एक और देखिए",
+  watchAnotherNumbered: (n) => `एक और देखिए · ${n}`,
+  trapEyebrow: "सावधान — एक गलत कदम",
+  keepEyebrow: "इन्हें याद रखिए",
+  recapTitle: (count) => {
+    if (count === 0) return "इसे याद रखिए";
+    if (count === 1) return "याद रखने की एक बात";
+    return `${count} बातें याद रखने के लिए`;
+  },
+  kindLabel: (kind) => HI_KINDS[kind],
+  figureLabel: (kind) => HI_FIGURES[kind],
+  cardsRegion: "फ़्लैशकार्ड",
+  answered: (known, again) =>
+    `${known + again} का उत्तर दिया गया · ${known} याद · ${again} दोहराने के लिए। कुछ भी दर्ज नहीं होता।`,
+  showAnswer: (front) => `उत्तर दिखाइए: ${front}`,
+  hideAnswer: (front) => `उत्तर छिपाइए: ${front}`,
+  recall: "स्मरण",
+  guidedQuestion: "निर्देशित प्रश्न",
+  misconception: "भ्रांति",
+  answer: "उत्तर",
+  answerPrefix: "उत्तर:",
+  tapReveal: "उत्तर देखने के लिए दबाइए",
+  hintTitle: "संकेत, उत्तर नहीं",
+  previous: "← पिछला",
+  nextCard: "अगला कार्ड →",
+  again: "फिर से",
+  gotIt: "समझ गया",
+  cardsNote:
+    "ये पाठ के अपने प्रश्न हैं। अंकित अभ्यास अगला कदम है; यह डेक केवल अभ्यास के लिए है।",
+  trueOrFalse: "सही या गलत:",
+  checkRegion: "त्वरित जाँच",
+  checkLead:
+    "इस पाठ का एक निर्देशित प्रश्न। लेखक का उत्तर और प्रतिक्रिया देखने के लिए उत्तर लिखिए।",
+  checkLabel: "मेरा उत्तर जाँचिए",
+  incorrectLabel: "अगर आपका उत्तर अलग है, तो यह देखिए",
+  answerLabel: "उत्तर",
+  yourAnswerLabel: "आपका उत्तर",
+  compareLabel: "अपना काम इससे मिलाइए। यहाँ कुछ भी अंकित या दर्ज नहीं होता।",
+  anotherQuestion: "एक और निर्देशित प्रश्न",
+  tryAgain: "यह जाँच फिर कीजिए",
+  checkNote:
+    "अंकित प्रश्न चाहिए? नीचे का अभ्यास प्रश्न-इंजन से मिलता है और आपकी प्रोफ़ाइल में दर्ज होता है।",
+  noCheck: "इस पाठ की त्वरित जाँच अभी नहीं है; इसका निर्देशित अभ्यास नीचे है।",
+};
+
 const EN: StudioChrome = {
   title: "Learn it your way",
   lead: "A guided walkthrough, flashcards and one quick check — all built from this lesson. Nothing here is marked.",
@@ -750,5 +859,6 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "sw") return SW;
   if (code === "pt") return PT;
   if (code === "ar") return AR;
+  if (code === "hi") return HI;
   return EN;
 }

@@ -23,11 +23,14 @@ export default function AudioTranscript({
   const code = lang.toLowerCase().split(/[-_]/)[0];
   const sw = code === "sw";
   const ar = code === "ar";
+  const hi = code === "hi";
   return (
-    <section className="audio-transcript" aria-label={ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
+    <section className="audio-transcript" aria-label={hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
       <h2 className="audio-transcript-title">{heading}</h2>
       <p className="small muted" style={{ margin: "2px 0 8px" }}>
-        {ar
+        {hi
+          ? "हर चरण उसी क्रम में यहाँ लिखा है जिस क्रम में आवाज़ बोलती है। आप कोई ध्वनि चलाए बिना और अगला दबाए बिना पूरा पाठ पढ़ सकते हैं।"
+          : ar
           ? "كل خطوة مكتوبة هنا بالترتيب الذي ينطق به الصوت. يمكنك قراءة الدرس كاملًا دون تشغيل أي صوت ودون الضغط على التالي."
           : sw
           ? "Kila hatua imeandikwa hapa kwa mpangilio. Unaweza kusoma somo lote bila kucheza sauti na bila kubonyeza Endelea."

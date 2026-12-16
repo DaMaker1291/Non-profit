@@ -584,6 +584,16 @@ export async function arabicLesson(conceptId: string): Promise<AuthoredLesson | 
   return json.lesson ?? null;
 }
 
+/** The Hindi draft lesson, fetched only when the learner chose Hindi as the
+ *  teaching language. A 404 means this concept has no Hindi draft. */
+export async function hindiLesson(conceptId: string): Promise<AuthoredLesson | null> {
+  const json = await send<{ lesson?: AuthoredLesson }>(
+    `/api/hindi-lesson/${encodeURIComponent(conceptId)}`,
+    { method: "GET", tolerate: [404] },
+  );
+  return json.lesson ?? null;
+}
+
 /** The Spanish draft lesson, fetched only when the learner chose Spanish.
  *  This goes through the same transport as every other read; a page must not
  *  call `fetch` directly. A 404 means this concept has no Spanish draft. */

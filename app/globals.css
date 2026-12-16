@@ -4888,3 +4888,57 @@ h1 { overflow-wrap: break-word; }
 [dir="rtl"] .authored-figure svg,
 [dir="rtl"] .authored-block svg,
 [dir="rtl"] .qfigure svg { direction: ltr; }
+
+/* ── HINDI: DEVANAGARI LINE HEIGHT AND FORMULA ISOLATION ───────────────────
+   Hindi reads left to right, so none of the RTL rules above apply to it.
+   Devanagari matras sit above and below the headline; prose and buttons get
+   more line height than the Latin defaults, and equations/notation blocks stay
+   isolated LTR so Devanagari shaping or digits cannot disturb a formula. */
+[lang="hi"] .reading,
+[lang="hi"] .lesson-text,
+[lang="hi"] .lesson-frame-body,
+[lang="hi"] .lesson-frame-caption,
+[lang="hi"] .lesson-frame-note,
+[lang="hi"] .lede,
+[lang="hi"] .lead,
+[lang="hi"] .audio-caption,
+[lang="hi"] .audio-transcript-list,
+[lang="hi"] .authored-lesson p,
+[lang="hi"] .authored-lesson li,
+[lang="hi"] .lesson-studio p,
+[lang="hi"] .lesson-studio li {
+  line-height: 1.85;
+}
+[lang="hi"] h1,
+[lang="hi"] h1.visually-small,
+[lang="hi"] .lesson-frame-title,
+[lang="hi"] .lesson-card-title {
+  line-height: 1.4;
+}
+[lang="hi"] h2,
+[lang="hi"] h3,
+[lang="hi"] h4 {
+  line-height: 1.45;
+}
+[lang="hi"] button,
+[lang="hi"] .btn,
+[lang="hi"] summary,
+[lang="hi"] label,
+[lang="hi"] .tag,
+[lang="hi"] .eyebrow,
+[lang="hi"] .lesson-flashcard-front,
+[lang="hi"] .lesson-flashcard-back {
+  line-height: 1.55;
+}
+[lang="hi"] .math {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[lang="hi"] .math-notation,
+[lang="hi"] .lesson-frame-notation,
+[lang="hi"] .code-block,
+[lang="hi"] pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}

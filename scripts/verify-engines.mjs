@@ -19659,6 +19659,108 @@ console.log("▸ Arabic draft lessons");
   }
 }
 
+console.log("▸ Hindi draft lessons");
+{
+  const hi = require("../.verify/lessons/authored/hi/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const answer = require("../.verify/answer.js");
+  const assessment = require("../.verify/lesson-assessment.js");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(hi.HINDI_LESSONS.length === 24, `the Hindi draft has 24 lessons (${hi.HINDI_LESSONS.length})`);
+  ok(
+    JSON.stringify(hi.HINDI_LESSON_IDS) === JSON.stringify(expected),
+    "the Hindi lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(hi.HINDI_TITLES[id])),
+    "every Hindi lesson has a Hindi title",
+  );
+  const collectAccepted = (value, out = []) => {
+    if (Array.isArray(value)) {
+      for (const entry of value) collectAccepted(entry, out);
+    } else if (value && typeof value === "object") {
+      for (const [key, entry] of Object.entries(value)) {
+        if (key === "accepted" || key === "accept") out.push(JSON.stringify(entry));
+        else collectAccepted(entry, out);
+      }
+    }
+    return out;
+  };
+  let hiProblems = [];
+  let hiShare = 0;
+  let hiKeysSame = true;
+  for (const lesson of hi.HINDI_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { hiProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    hiProblems.push(...translate.translationProblems(english, lesson, "hi").map((problem) => problem.problem));
+    hiShare = Math.max(hiShare, translate.untranslatedShare(english, lesson));
+    if (JSON.stringify(collectAccepted(english)) !== JSON.stringify(collectAccepted(lesson))) {
+      hiKeysSame = false;
+      hiProblems.push(`${lesson.conceptId}: accepted-answer arrays differ from English`);
+    }
+    if (lesson.assessment.map((a) => a.id).join("|") !== english.assessment.map((a) => a.id).join("|")) {
+      hiProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
+    }
+    const record = lesson.translations.find((t) => t.language === "hi");
+    if (!record) hiProblems.push(`${lesson.conceptId}: no hi translation record`);
+    else if (record.status !== "machine") hiProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) hiProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") hiProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    hiProblems.length === 0,
+    `every Hindi draft carries the whole lesson, unchanged keys and says it is a machine draft${hiProblems.length ? `: ${hiProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(hiKeysSame, "every Hindi draft keeps the English accepted-answer arrays byte-for-byte");
+  ok(
+    hiShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Hindi draft is English behind Hindi headings (max ${Math.round(hiShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    hi.HINDI_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Hindi draft claims a human review",
+  );
+  ok(
+    hi.HINDI_LESSONS.every((lesson) => hi.hindiLessonFor(lesson.conceptId) === lesson),
+    "the Hindi lookup returns the same lesson object",
+  );
+  ok(
+    expected.every((id) => hi.hindiTitleFor(id) === hi.HINDI_TITLES[id]),
+    "the Hindi title lookup returns the lesson title",
+  );
+  ok(
+    !/[\u0966-\u096F]/.test(JSON.stringify(hi.HINDI_LESSONS)),
+    "the Hindi lesson text uses Western digits 0-9, as the NCERT Hindi-medium books do",
+  );
+  ok(
+    answer.parseNumericInput("\u0967\u0968\u0969") === 123 &&
+      answer.parseNumericInput("\u0966.\u096D\u096B") === 0.75 &&
+      JSON.stringify(answer.parseFractionParts("\u0967", "\u0968")) === JSON.stringify({ numerator: 1, denominator: 2 }) &&
+      JSON.stringify(answer.parsePairParts("\u0969", "-\u096A")) === JSON.stringify({ x: 3, y: -4 }),
+    "Devanagari digits parse as numbers, fractions and coordinate pairs",
+  );
+  const numericItem = authored.AUTHORED_LESSONS
+    .flatMap((lesson) => lesson.assessment)
+    .find((item) => item.check?.accepted.some((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim())));
+  if (numericItem) {
+    const value = numericItem.check.accepted.find((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim()));
+    const hindiDigits = value.replace(/[0-9]/g, (d) => String.fromCharCode(0x0966 + Number(d)));
+    ok(
+      assessment.normaliseAnswer(hindiDigits) === assessment.normaliseAnswer(value) &&
+        assessment.gradeAuthoredAssessment(numericItem, hindiDigits) === true,
+      "a marked numeric check accepts the answer in Devanagari digits too",
+    );
+  }
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

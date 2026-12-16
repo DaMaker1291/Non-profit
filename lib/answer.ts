@@ -39,14 +39,15 @@ export function isNumericQuestion(q: Pick<Question, "responseKind">): boolean {
   return q.responseKind === "numeric";
 }
 
-/** Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩), Extended Arabic-Indic digits (۰۱۲۳۴۵۶۷۸۹)
- *  and the Arabic decimal/thousands marks, folded to ASCII digits and marks.
- *  A learner typing ٢ or 2 has given the same number; the lesson's accepted
- *  answers stay in Western digits. */
+/** Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩), Extended Arabic-Indic digits (۰۱۲۳۴۵۶۷۸۹),
+ *  Devanagari digits (०१२३४५६७८९) and the Arabic decimal/thousands marks, folded
+ *  to ASCII digits and marks. A learner typing २ or ٢ or 2 has given the same
+ *  number; the lesson's accepted answers stay in Western digits. */
 export function foldDigits(raw: string): string {
   return String(raw ?? "")
     .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
     .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966))
     .replace(/\u066B/g, ".")
     .replace(/\u066C/g, ",")
     .replace(/\u066A/g, "%");
@@ -153,8 +154,8 @@ export function parseFractionText(text: string): { numerator: number; denominato
 }
 
 export function parseFractionParts(numerator: string, denominator: string): { numerator: number; denominator: number } | null {
-  const n = foldSigns(String(numerator ?? "")).trim();
-  const d = foldSigns(String(denominator ?? "")).trim();
+  const n = foldSigns(foldDigits(String(numerator ?? ""))).trim();
+  const d = foldSigns(foldDigits(String(denominator ?? ""))).trim();
   if (!/^-?\d+$/.test(n) || !/^-?\d+$/.test(d)) return null;
   const parts = { numerator: Number(n), denominator: Number(d) };
   if (!Number.isInteger(parts.numerator) || !Number.isInteger(parts.denominator) || parts.denominator === 0) return null;
@@ -175,7 +176,7 @@ export function gradeFraction(
  *  pair of roots is. Decimals are allowed (a point at (2.5, −1)) and compared to
  *  a hairline tolerance, because both sides are parsed from text. */
 export function parsePairText(text: string): { x: number; y: number } | null {
-  const m = foldSigns(String(text ?? "")).trim().match(/^\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)$/);
+  const m = foldSigns(foldDigits(String(text ?? ""))).trim().match(/^\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)$/);
   if (!m) return null;
   const x = Number(m[1]);
   const y = Number(m[2]);
@@ -183,8 +184,8 @@ export function parsePairText(text: string): { x: number; y: number } | null {
 }
 
 export function parsePairParts(xRaw: string, yRaw: string): { x: number; y: number } | null {
-  const xs = foldSigns(String(xRaw ?? "")).trim();
-  const ys = foldSigns(String(yRaw ?? "")).trim();
+  const xs = foldSigns(foldDigits(String(xRaw ?? ""))).trim();
+  const ys = foldSigns(foldDigits(String(yRaw ?? ""))).trim();
   if (!/^-?\d+(?:\.\d+)?$/.test(xs) || !/^-?\d+(?:\.\d+)?$/.test(ys)) return null;
   const x = Number(xs);
   const y = Number(ys);

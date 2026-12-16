@@ -134,7 +134,7 @@ export default function ConceptPage() {
   // taught in French must get the French plan. Before this, the page ignored the
   // field and used the menu language for both, so the choice on /access would
   // have changed nothing.
-  const { state, set: setState } = useProfile();
+  const { state, set: setState, loading: profileLoading } = useProfile();
   const teachLang = state?.profile.teachingLang ?? lang;
   const ui = lessonUi(teachLang);
   /** THE LESSON FOR THE LEARNER'S DECLARED INSTRUCTIONAL STAGE, where an
@@ -259,7 +259,31 @@ export default function ConceptPage() {
       .catch(() => { /* offline: the English/plan lesson stays readable */ });
     return () => { alive = false; };
   }, [conceptId, teachLang]);
-  const authoredLesson = (teachLang === "ar" ? arabicLesson : null) ??
+  // THE HINDI DRAFT IS FETCHED AFTER FIRST PAINT, like the Arabic one. The
+  // English bundle does not import the 24 Hindi lessons; this page asks for one
+  // only when Hindi is the teaching language. Until it arrives the English/plan
+  // state stays readable, then the page re-renders with the Hindi draft.
+  const [hindiLesson, setHindiLesson] = useState<AuthoredLesson | null>(null);
+  useEffect(() => {
+    // Wait for the profile: before it loads, `teachLang` falls back to the
+    // interface language, and a Hindi menu over an English-taught course must
+    // not trigger the Hindi fetch. When the profile arrives, its teaching
+    // language decides whether the request is made at all.
+    if (profileLoading) return;
+    if (teachLang !== "hi") {
+      setHindiLesson(null);
+      return;
+    }
+    let alive = true;
+    api.hindiLesson(conceptId)
+      .then((lesson) => {
+        if (alive && lesson) setHindiLesson(lesson);
+      })
+      .catch(() => { /* offline: the English/plan lesson stays readable */ });
+    return () => { alive = false; };
+  }, [conceptId, teachLang, profileLoading]);
+  const authoredLesson = (teachLang === "hi" ? hindiLesson : null) ??
+    (teachLang === "ar" ? arabicLesson : null) ??
     (teachLang === "es" ? spanishLesson : null) ??
     authoredLessonFor(conceptId, teachLang) ??
     (teachLang === "sw" ? swahiliLesson : teachLang === "fr" ? frenchLesson : teachLang === "pt" ? portugueseLesson : null);
@@ -285,7 +309,7 @@ export default function ConceptPage() {
    *  where it is). One sentence per state, and each states a fact. */
   const taughtHere = teachLang !== "en" &&
     (teachingLanguages(conceptId).includes(teachLang) ||
-      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar") && Boolean(authoredLesson)));
+      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar" || teachLang === "hi") && Boolean(authoredLesson)));
   // The SERVED view, not the bank's Question: the answer is not on the wire,
   // and the type is what stops a surface from reaching for it.
   const [q, setQ] = useState<QuestionView | null>(null);
@@ -957,7 +981,12 @@ export default function ConceptPage() {
       <h1>{ctitle(lang, c.id)}</h1>
       <p className="lead">{cblurb(lang, c.id)}</p>
       <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        {teachLang === "ar" ? (
+        {teachLang === "hi" ? (
+          <>
+            <span lang="hi">{ui.draftNoticeHi}</span>{" "}
+            <span lang="en">{ui.draftNoticeHiEn}</span>
+          </>
+        ) : teachLang === "ar" ? (
           <>
             <span lang="ar">{ui.draftNoticeAr}</span>{" "}
             <span lang="en">{ui.draftNoticeArEn}</span>
@@ -993,6 +1022,9 @@ export default function ConceptPage() {
             <br />
             <span lang="ar">{ui.draftNoticeAr}</span>{" "}
             <span lang="en">{ui.draftNoticeArEn}</span>
+            <br />
+            <span lang="hi">{ui.draftNoticeHi}</span>{" "}
+            <span lang="en">{ui.draftNoticeHiEn}</span>
           </>
         )}
       </p>
