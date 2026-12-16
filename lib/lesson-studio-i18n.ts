@@ -678,6 +678,115 @@ const HA: StudioChrome = {
   noCheck: "Wannan darasin ba shi da dubawa cikin sauri tukuna; aikin jagoranci yana ƙasa.",
 };
 
+const AM_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "አገላለጽ",
+  "maths.number-line": "የቁጥር መስመር",
+  "maths.area-model": "የስፋት ሞዴል",
+  "maths.graph": "ግራፍ",
+  "maths.proof": "ማስረጃ",
+  "physics.equation": "ቀመር",
+  "physics.units": "ክፍሎች",
+  "physics.model": "ሞዴል",
+  "physics.graph": "ግራፍ",
+  "physics.experiment": "ሙከራ",
+  "chemistry.equation": "ቀመር",
+  "chemistry.formula": "ቀመር",
+  "chemistry.particle-model": "የቅንጣት ሞዴል",
+  "chemistry.calculation": "ስሌት",
+  "biology.structure-function": "አወቃቀርና ተግባር",
+  "biology.process": "ሂደት",
+  "biology.diagram": "ሥዕላዊ መግለጫ",
+  "biology.experiment": "ሙከራ",
+  "computing.code": "ኮድ",
+  "computing.trace": "ክትትል",
+  "computing.test": "ሙከራ",
+  "computing.debug": "ስህተት መመርመር",
+};
+
+const AM_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "የቬን ስእል",
+  tree: "ዛፍ",
+  bar: "የክፍል-ከሙሉ አሞሌ",
+  scatter: "የተበታተኑ ነጥቦች ግራፍ",
+  "number-line": "የቁጥር መስመር",
+  rectangle: "የስፋት ሞዴል",
+  "vertical-line": "የቁመት መስመር ፈተና",
+  "right-triangle": "የተመሰጠረ ቐኝ ማዕዘን ትሪያንግል",
+  pie: "የክብ ክፍል",
+  ray: "ከሰሜን የሚወጣ ጨረር",
+  grid: "የቦታ እሴት ሰንጠረዥ",
+};
+
+const AM: StudioChrome = {
+  title: "በእርስዎ መንገድ ይማሩ",
+  lead: "መመሪያ ያለው የአካሄድ ጉዞ፣ የማስታወሻ ካርዶችና አንድ ፈጣን ማረጋገጫ — ሁሉም ከዚህ ትምህርት የተሠሩ ናቸው። እዚህ ምንም አይመዘገብም።",
+  listenRecap: "የትምህርቱን ማጠቃለያ ያዳምጡ",
+  modesLabel: "የትምህርት ዘዴዎች",
+  tabWalk: "1. የአካሄድ ጉዞ",
+  tabCards: "2. የማስታወሻ ካርዶች",
+  tabCheck: "3. ፈጣን ማረጋገጫ",
+  walkRegion: "መመሪያ ያለው የአካሄድ ጉዞ",
+  readFrame: "ይህን ደረጃ ያንብቡ",
+  back: "← በስተኋላ",
+  play: "ማጫወት",
+  pause: "ለአፍታ ማቆም",
+  playAgain: "እንደገና ማጫወት",
+  next: "ቀጣይ →",
+  walkNote:
+    "የአካሄድ ጉዞው የመግቢያ መንገድ ነው፣ ሙሉ ትምህርቱ አይደለም። ሙሉ ማብራሪያው፣ ሥዕሎቹ፣ የተሰሩ ምሳሌዎችና ልምምዶች ከዚህ በታች አሉ።",
+  startEyebrow: "በዚህ ይጀምሩ",
+  fallbackHookTitle: "ሐሳቡ በአንድ ሁኔታ",
+  fallbackIdeaTitle: "ሐሳቡ",
+  fallbackExampleTitle: "የተሰራ ምሳሌ",
+  ideaEyebrow: "ሐሳቡ",
+  ideaNumbered: (n) => `ሐሳብ · ${n}`,
+  seeEyebrow: "ይመልከቱ",
+  watchOne: "አንዱን ይመልከቱ",
+  watchAnother: "ሌላውን ይመልከቱ",
+  watchAnotherNumbered: (n) => `ሌላውን ይመልከቱ · ${n}`,
+  trapEyebrow: "ተጠንቀቁ — ትክክል ያልሆነው እርምጃ",
+  keepEyebrow: "ይህን ያስታውሱ",
+  recapTitle: (count) => {
+    if (count === 0) return "ይህን ያስታውሱ";
+    if (count === 1) return "አንድ የሚታወስ ነገር";
+    return `${count} የሚታወሱ ነገሮች`;
+  },
+  kindLabel: (kind) => AM_KINDS[kind],
+  figureLabel: (kind) => AM_FIGURES[kind],
+  cardsRegion: "የማስታወሻ ካርዶች",
+  answered: (known, again) =>
+    `${known + again} ተመልሷል · ${known} ታውቋል · ${again} እንደገና ይታያል። ምንም አይመዘገብም።`,
+  showAnswer: (front) => `መልስ አሳይ፦ ${front}`,
+  hideAnswer: (front) => `መልስ ደብቅ፦ ${front}`,
+  recall: "ማስታወስ",
+  guidedQuestion: "የመመሪያ ጥያቄ",
+  misconception: "የተሳሳተ ግንዛቤ",
+  answer: "መልስ",
+  answerPrefix: "መልስ፦",
+  tapReveal: "መልሱን ለማየት ይንኩ",
+  hintTitle: "ጥቆማ፣ መልስ አይደለም",
+  previous: "← በስተኋላ",
+  nextCard: "ቀጣይ ካርድ →",
+  again: "እንደገና",
+  gotIt: "ተረዳሁት",
+  cardsNote:
+    "እነዚህ የትምህርቱ የራሱ ጥያቄዎች ናቸው። በነጥብ የሚገመገሙ ልምምዶች ቀጣዩ ደረጃ ናቸው፤ እነዚህ ካርዶች ለማዘጋጀት ብቻ ይረዳሉ።",
+  trueOrFalse: "እውነት ወይም ሐሰት፦",
+  checkRegion: "ፈጣን ማረጋገጫ",
+  checkLead:
+    "ከዚህ ትምህርት የመመሪያ ጥያቄዎች አንዱ። መልስ ይጻፉና የደራሲውን መልስና ማብራሪያ ይመልከቱ።",
+  checkLabel: "መልሴን ያረጋግጡ",
+  incorrectLabel: "የእርስዎ የተለየ ከሆነ ይህን ይመልከቱ",
+  answerLabel: "መልሱ",
+  yourAnswerLabel: "የእርስዎ መልስ",
+  compareLabel: "ሥራዎን ከዚህ ጋር ያወዳድሩ። እዚህ ምንም አይገመገምም፣ ምንም አይመዘገብም።",
+  anotherQuestion: "ሌላ የመመሪያ ጥያቄ",
+  tryAgain: "ይህን ማረጋገጫ እንደገና ይሞክሩ",
+  checkNote:
+    "በነጥብ የሚገመገም ጥያቄ ይፈልጋሉ? ከዚህ በታች ያለው ልምምድ በጥያቄ ሞተሩ የሚሰጥ ሲሆን በመዝገብዎ ውስጥ ይመዘገባል።",
+  noCheck: "ይህ ትምህርት እስካሁን ፈጣን ማረጋገጫ የለውም፤ የመመሪያ ልምምዱ ከዚህ በታች አለ።",
+};
+
 const EN: StudioChrome = {
   title: "Learn it your way",
   lead: "A guided walkthrough, flashcards and one quick check — all built from this lesson. Nothing here is marked.",
@@ -1080,5 +1189,6 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "hi") return HI;
   if (code === "bn") return BN;
   if (code === "ha") return HA;
+  if (code === "am") return AM;
   return EN;
 }

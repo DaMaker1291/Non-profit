@@ -143,6 +143,26 @@ export function AuthoredLessonReading({
     "week-later": "এক সপ্তাহ পরে",
     "month-later": "এক মাস পরে",
   };
+  const AM_SECTION_LABELS: Record<string, string> = {
+    "lesson-objectives": "ይህ ትምህርት የሚያስተምረው",
+    "lesson-start": "ከዚህ ይጀምሩ",
+    "lesson-explanation": "ሐሳቡ ደረጃ በደረጃ",
+    "lesson-examples": "የተሰሩ ምሳሌዎች",
+    "lesson-prior": "ከመጀመርዎ በፊት",
+    "lesson-representations": "ሐሳቡ እንዴት እንደሚታይ",
+    "lesson-misconceptions": "ትክክል ያልሆነው እርምጃና ለምን እንደሚክስ",
+    "lesson-guided": "እነዚህን አብረን እናድርግ",
+    "lesson-assessment": "በራስዎ ያድርጉ",
+    "lesson-transfer": "በሌላ ቦታ",
+    "lesson-retrieval": "ከዘገየ በኋላ ወደ እነዚህ ይመለሱ",
+    "lesson-summary": "ሦስት ዋና ነጥቦች",
+    "lesson-about": "ስለዚህ ትምህርት",
+  };
+  const AM_WHEN: Record<string, string> = {
+    "next-day": "በሚቀጥለው ቀን",
+    "week-later": "ከአንድ ሳምንት በኋላ",
+    "month-later": "ከአንድ ወር በኋላ",
+  };
   const HA_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "Abin da wannan darasi ya koyar",
     "lesson-start": "Fara a nan",
@@ -172,7 +192,9 @@ export function AuthoredLessonReading({
           ? BN_SECTION_LABELS[section.id] ?? section.label
           : language === "ha"
             ? HA_SECTION_LABELS[section.id] ?? section.label
-            : section.label;
+            : language === "am"
+              ? AM_SECTION_LABELS[section.id] ?? section.label
+              : section.label;
   const retrievalWhen = (when: string) =>
     language === "ar"
       ? AR_WHEN[when] ?? when
@@ -182,7 +204,9 @@ export function AuthoredLessonReading({
           ? BN_WHEN[when] ?? when
           : language === "ha"
             ? HA_WHEN[when] ?? when
-            : when.replace("-", " ");
+            : language === "am"
+              ? AM_WHEN[when] ?? when
+              : when.replace("-", " ");
   const show = (id: string) => !only || only.includes(id);
   const attemptLabels = language === "es" ? {
     hintLabel: "Una pista, no la respuesta",
@@ -226,6 +250,12 @@ export function AuthoredLessonReading({
     compareLabel: "Kwatanta aikinka da wannan. Babu abin da ake yi wa alama ko rubutawa a nan.",
     ifRightLabel: "Idan amsarka ta dace",
     ifNotLabel: "Idan ba ta dace ba",
+  } : language === "am" ? {
+    hintLabel: "ጥቆማ፣ መልስ አይደለም",
+    yourAnswerLabel: "መልስዎ",
+    compareLabel: "ሥራዎን ከዚህ ጋር ያወዳድሩ። እዚህ ምንም አይመዘንም አይመዘገብም።",
+    ifRightLabel: "መልስዎ ከተመሳሰለ",
+    ifNotLabel: "ካልተመሳሰለ",
   } : {};
   const attemptDir = language === "ar" ? "auto" : undefined;
   return (

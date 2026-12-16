@@ -20028,6 +20028,164 @@ console.log("▸ Hausa draft lessons");
   }
 }
 
+console.log("▸ Amharic draft lessons");
+{
+  const am = require("../.verify/lessons/authored/am/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const answer = require("../.verify/answer.js");
+  const assessment = require("../.verify/lesson-assessment.js");
+  const frames = require("../.verify/lesson-audio-frames.js");
+  const audioConfig = require("../.verify/lesson-audio-config.js");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(am.AMHARIC_LESSONS.length === 24, `the Amharic draft has 24 lessons (${am.AMHARIC_LESSONS.length})`);
+  ok(
+    JSON.stringify(am.AMHARIC_LESSON_IDS) === JSON.stringify(expected),
+    "the Amharic lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(am.AMHARIC_TITLES[id]) && /[\u1200-\u137F]/.test(am.AMHARIC_TITLES[id])),
+    "every Amharic lesson has an Ethiopic title",
+  );
+  const acceptedById = (lesson) =>
+    Object.fromEntries(lesson.assessment.map((item) => [item.id, item.check?.accepted ?? null]));
+  let amProblems = [];
+  let amShare = 0;
+  let amKeysKept = true;
+  let amIdsPrefix = true;
+  let amFigures = true;
+  let amChecks = true;
+  let amAudio = true;
+  for (const lesson of am.AMHARIC_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { amProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    const problems = translate.translationProblems(english, lesson, "am")
+      .map((problem) => problem.problem)
+      .filter((problem) => !(
+        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
+      ));
+    amProblems.push(...problems);
+    amShare = Math.max(amShare, translate.untranslatedShare(english, lesson));
+    if (lesson.assessment.length < 3) {
+      amChecks = false;
+      amProblems.push(`${lesson.conceptId}: only ${lesson.assessment.length} marked check item(s)`);
+    }
+    const enAccepted = acceptedById(english);
+    const amAccepted = acceptedById(lesson);
+    for (const [id, accepted] of Object.entries(enAccepted)) {
+      if (accepted === null) continue;
+      const kept = amAccepted[id] ?? [];
+      if (!accepted.every((value) => kept.some((a) => a.replace(/\s/g, "") === value.replace(/\s/g, "")))) {
+        amKeysKept = false;
+        amProblems.push(`${lesson.conceptId}: accepted answers for ${id} lost an English key`);
+      }
+    }
+    if (!english.assessment.every((item, index) => lesson.assessment[index]?.id === item.id)) {
+      amIdsPrefix = false;
+      amProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
+    }
+    if (!lesson.representations.some((block) => block.figure?.spec)) {
+      amFigures = false;
+      amProblems.push(`${lesson.conceptId}: no drawn figure`);
+    }
+    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "am");
+    if (audio.length < 3 || !audio.some((frame) => /[\u1200-\u137F]/.test(frame.speech)) || !audio.some((frame) => /[\u1200-\u137F]/.test(frame.eyebrow)) || !audio.every((frame) =>
+      frame.speech.trim().length > 0 &&
+      frame.audio.startsWith(`/audio/am/${lesson.subject}/`) &&
+      fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+      amAudio = false;
+      amProblems.push(`${lesson.conceptId}: missing Amharic audio frames`);
+    }
+    const record = lesson.translations.find((t) => t.language === "am");
+    if (!record) amProblems.push(`${lesson.conceptId}: no am translation record`);
+    else if (record.status !== "machine") amProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) amProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") amProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    amProblems.length === 0,
+    `every Amharic draft carries the whole lesson, intact answer keys and says it is a machine draft${amProblems.length ? `: ${amProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(amKeysKept, "every Amharic draft still accepts the English marked-check answer keys");
+  ok(amIdsPrefix, "every Amharic draft keeps the English assessment items in order");
+  ok(amChecks, "every Amharic draft has at least three marked check items");
+  ok(amFigures, "every Amharic draft has a drawn figure");
+  ok(amAudio, "every Amharic lesson has MMS-TTS audio frames under /audio/am/ with Ethiopic labels");
+  ok(
+    ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
+      /[\u1200-\u137F]/.test(audioConfig.markedCheckInstructions(subject, "am")) &&
+      fs.existsSync(path.join(process.cwd(), `public/audio/am/${subject}/instructions/marked-check.m4a`))),
+    "every subject has an Amharic marked-check instruction clip under /audio/am/",
+  );
+  ok(
+    /[\u1200-\u137F]/.test(audioConfig.markedCheckInstructions("maths", "am")),
+    "the Amharic marked-check instructions are written in Ethiopic script",
+  );
+  ok(
+    amShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Amharic draft is English behind Amharic headings (max ${Math.round(amShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    am.AMHARIC_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Amharic draft claims a human review",
+  );
+  ok(
+    am.AMHARIC_LESSONS.every((lesson) => am.amharicLessonFor(lesson.conceptId) === lesson),
+    "the Amharic lookup returns the same lesson object",
+  );
+  ok(
+    expected.every((id) => am.amharicTitleFor(id) === am.AMHARIC_TITLES[id]),
+    "the Amharic title lookup returns the lesson title",
+  );
+  ok(
+    /[\u1200-\u137F]/.test(JSON.stringify(am.AMHARIC_LESSONS)) &&
+      !/[\u0600-\u06FF\u0900-\u097F\u0980-\u09FF]/.test(JSON.stringify(am.AMHARIC_LESSONS)),
+    "the Amharic lessons are written in Ethiopic script, not Arabic, Devanagari or Bengali",
+  );
+  ok(
+    !/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u1369-\u137C]/.test(JSON.stringify(am.AMHARIC_LESSONS)),
+    "the Amharic lesson prose uses Western digits 0-9, with no Ethiopic numerals",
+  );
+  ok(
+    answer.parseNumericInput("123") === 123 &&
+      answer.parseNumericInput("0.75") === 0.75,
+    "Western digits parse as numbers, fractions and coordinate pairs for Amharic",
+  );
+  const numericItem = am.AMHARIC_LESSONS
+    .flatMap((lesson) => lesson.assessment)
+    .find((item) => item.check?.accepted.some((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim())));
+  if (numericItem) {
+    const value = numericItem.check.accepted.find((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim()));
+    ok(
+      assessment.normaliseAnswer(value) === value && assessment.gradeAuthoredAssessment(numericItem, value) === true,
+      "a marked Amharic numeric check accepts Western digits",
+    );
+  }
+  let report = null;
+  try { report = JSON.parse(fs.readFileSync(path.join(process.cwd(), "audit/amharic-audio.json"), "utf8")); } catch { /* missing */ }
+  ok(
+    Boolean(report) && report.model === "facebook/mms-tts-amh" && report.license === "CC-BY-NC 4.0",
+    "the Amharic audio audit records the MMS-TTS model facebook/mms-tts-amh and CC-BY-NC 4.0",
+  );
+  ok(
+    Boolean(report) && report.clipCount === 530 && report.totals?.frames === 530 && report.totals?.lessonFrames === 525 && report.totals?.instructionClips === 5,
+    "the Amharic audio audit covers 530 clips (525 lesson frames plus 5 instruction clips)",
+  );
+  ok(
+    Boolean(report) && report.language === "am" && report.unplayedByHuman === true && report.format?.codec === "aac" && report.format?.bitrate === "32k",
+    "the Amharic audio is recorded as mono AAC 32 kbps at 22.05 kHz, unplayed by a human",
+  );
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

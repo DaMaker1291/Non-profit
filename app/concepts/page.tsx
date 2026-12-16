@@ -139,6 +139,9 @@ export default async function ConceptsHubPage({ searchParams }: { searchParams: 
         <br />
         <span lang="ha">{lessonUi("en").draftNoticeHa}</span>{" "}
         <span lang="en">{lessonUi("en").draftNoticeHaEn}</span>
+        <br />
+        <span lang="am">{lessonUi("en").draftNoticeAm}</span>{" "}
+        <span lang="en">{lessonUi("en").draftNoticeAmEn}</span>
       </p>
       <p className="small muted" style={{ margin: "var(--s1) 0 0", maxWidth: 760 }}>
         The subjects cover different ranges. Mathematics has {mathsTopics} lessons from primary

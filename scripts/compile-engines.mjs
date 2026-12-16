@@ -556,6 +556,7 @@ export const ENGINE_SOURCES = [
   "lib/lessons/authored/hi/index.ts",
   "lib/lessons/authored/bn/index.ts",
   "lib/lessons/authored/ha/index.ts",
+  "lib/lessons/authored/am/index.ts",
   "lib/lessons/authored/maths-fractions.ts",
   "lib/lessons/authored/physics-circuits.ts",
   "lib/lessons/authored/chemistry-equations.ts",

@@ -35,6 +35,7 @@ export default function SubjectLesson({
 }) {
   const bn = lang === "bn";
   const ha = lang === "ha";
+  const am = lang === "am";
   const frames = audioFramesFor(lesson, figure, lang);
   const instructions = markedCheckInstructions(lesson.subject, lang);
   const [instructionsFailed, setInstructionsFailed] = useState(false);
@@ -64,30 +65,34 @@ export default function SubjectLesson({
   };
 
   return (
-    <section className="card audio-card" aria-label={ha ? "Karanta ko saurare wannan darasin" : bn ? "এই পাঠটি পড়ুন বা শুনুন" : "Read or listen to this lesson"} lang={lang}>
-      <p className="eyebrow" style={{ margin: 0 }}>{ha ? "Karanta ko saurare" : bn ? "পড়ুন বা শুনুন" : "Read or listen"}</p>
-      <h2 className="audio-title">{ha ? "Karanta darasin, ko saurare shi a kananan matakai" : bn ? "পাঠটি পড়ুন, বা ছোট ছোট ধাপে শুনুন" : "Read the lesson, or hear it one short step at a time"}</h2>
+    <section className="card audio-card" aria-label={am ? "ይህን ትምህርት ያንብቡ ወይም ያዳምጡ" : ha ? "Karanta ko saurare wannan darasin" : bn ? "এই পাঠটি পড়ুন বা শুনুন" : "Read or listen to this lesson"} lang={lang}>
+      <p className="eyebrow" style={{ margin: 0 }}>{am ? "ያንብቡ ወይም ያዳምጡ" : ha ? "Karanta ko saurare" : bn ? "পড়ুন বা শুনুন" : "Read or listen"}</p>
+      <h2 className="audio-title">{am ? "ትምህርቱን ያንብቡ፣ ወይም በአጭር ደረጃዎች ያዳምጡ" : ha ? "Karanta darasin, ko saurare shi a kananan matakai" : bn ? "পাঠটি পড়ুন, বা ছোট ছোট ধাপে শুনুন" : "Read the lesson, or hear it one short step at a time"}</h2>
 
       {/* THE PLAYER COMES BEFORE THE EXPLANATION. At 360 px the three-line
           explanation pushed Play to y=722 on a 740 px screen, so the one
           control the card exists for was half cut off. The player is the
           teaching; the sentence about how it works can follow it. */}
-      <LessonAudioPlayer frames={frames} lang={lang} label={ha ? "Saurari darasin" : bn ? "পাঠটি শুনুন" : `Listen to ${lesson.conceptId}`} />
+      <LessonAudioPlayer frames={frames} lang={lang} label={am ? "ትምህርቱን ያዳምጡ" : ha ? "Saurari darasin" : bn ? "পাঠটি শুনুন" : `Listen to ${lesson.conceptId}`} />
       <p className="small muted audio-intro-note">
-        {ha
+        {am
+          ? "ለእያንዳንዱ ደረጃ ሁለት ዓረፍተ ነገሮች፣ አንድ ሥዕልና የራሱ ድምጽ። ተመሳሳዩ ቃላት ከሥዕሉ በታች ታትመዋል፣ ሁሉም ከዚህ በታችም ተጽፈዋል። ድምጹ በማሽን የተሠራና አማርኛ ብቻ የሚናገር ነው። አጫውት እስኪጫኑ ድረስ ምንም አይነዛም።"
+          : ha
           ? "Jumloli biyu, hoto ɗaya da muryarta don kowane mataki. Waɗannan kalmomin an buga su a ƙarƙashin hoton kuma an rubuta su duka a ƙasa. Muryar na'ura ce kuma tana magana da Hausa kawai. Babu abin da yake kunna har sai ka danna Kunna."
           : bn
           ? "প্রতিটি ধাপে দুটি বাক্য, একটি ছবি আর তার নিজের কণ্ঠ। একই কথা ছবির নিচে ছাপা আছে এবং নিচে সব লেখা আছে। কণ্ঠটি যন্ত্রের, বাংলায় কথা বলে। চালান চাপা পর্যন্ত কিছু বাজে না।"
           : "Two sentences, one picture and its own voice for each frame. The same words are printed under the picture and all of them are written out below. The voice is computer-generated and speaks English only. Nothing plays until you tap Play."}
       </p>
 
-      <AudioTranscript frames={frames} lang={lang} heading={ha ? "Karanta kowane mataki" : bn ? "প্রতিটি ধাপ পড়ুন" : "Read every frame"} />
+      <AudioTranscript frames={frames} lang={lang} heading={am ? "እያንዳንዱን ደረጃ ያንብቡ" : ha ? "Karanta kowane mataki" : bn ? "প্রতিটি ধাপ পড়ুন" : "Read every frame"} />
 
       <div className="audio-marked">
 
-        <p className="audio-marked-title">{ha ? "Ana kuma karanta gwajin da ake yi wa alama" : bn ? "নম্বরসহ যাচাইও শোনানো হয়" : "The marked check is spoken too"}</p>
+        <p className="audio-marked-title">{am ? "የነጥብ ማረጋገጫውም ይነበባል" : ha ? "Ana kuma karanta gwajin da ake yi wa alama" : bn ? "নম্বরসহ যাচাইও শোনানো হয়" : "The marked check is spoken too"}</p>
         <p className="small muted" style={{ margin: "2px 0 8px" }}>
-          {ha
+          {am
+            ? "ማረጋገጫውን ከመጀመርዎ በፊት አጫውትን ይጫኑ። ማረጋገጫው ምን እንደሚጠይቅና መልስዎ እንዴት እንደሚመዘን ይሰማሉ። ጥያቄው በጎኑ የራሱ የድምጽ ቁልፍ አለው።"
+            : ha
             ? "Danna kunna kafin ka fara gwajin. Za ka ji abin da gwajin yake tambaya da yadda ake yi wa amsarka alama. Tambayar tana da nata maɓallin sauti a gefenta."
             : bn
             ? "যাচাই শুরুর আগে চালান চাপুন। যাচাই কী জিজ্ঞাসা করে এবং আপনার উত্তর কীভাবে নম্বর পায়, তা শুনবেন। প্রশ্নটির পাশে নিজের শব্দ বোতাম আছে।"
@@ -102,12 +107,12 @@ export default function SubjectLesson({
         />
         <button type="button" className="audio-btn" onClick={playInstructions}>
           {instructionsPlaying
-            ? (ha ? "❚❚ Tsayar da umarnin" : bn ? "❚❚ নির্দেশনা থামান" : "❚❚ Pause the instructions")
-            : (ha ? "▶ Kunna umarnin gwajin" : bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : "▶ Play the check instructions")}
+            ? (am ? "❚❚ መመሪያውን ለአፍታ ማቆም" : ha ? "❚❚ Tsayar da umarnin" : bn ? "❚❚ নির্দেশনা থামান" : "❚❚ Pause the instructions")
+            : (am ? "▶ የማረጋገጫ መመሪያውን አጫውት" : ha ? "▶ Kunna umarnin gwajin" : bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : "▶ Play the check instructions")}
         </button>
         {instructionsFailed ? (
           <p className="audio-fallback" role="note">
-            {ha ? "Sautin umarnin bai shigo ba. Kalmomin su ne: " : bn ? "নির্দেশনার শব্দটি আসেনি। কথা হলো: " : "The instructions audio did not load. The words are: "}{instructions}
+            {am ? "የመመሪያው ድምጽ አልመጣም። ቃላቱ፦ " : ha ? "Sautin umarnin bai shigo ba. Kalmomin su ne: " : bn ? "নির্দেশনার শব্দটি আসেনি। কথা হলো: " : "The instructions audio did not load. The words are: "}{instructions}
           </p>
         ) : null}
       </div>

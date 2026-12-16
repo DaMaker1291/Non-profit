@@ -5124,3 +5124,96 @@ h1 { overflow-wrap: break-word; }
     overflow-wrap: anywhere;
   }
 }
+
+/* ── AMHARIC: ETHIOPIC LINE HEIGHT, LONG WORDS AND FORMULA ISOLATION ───────
+   Amharic uses Ethiopic script (fidel), which needs more line height than
+   Latin text and must wrap long words at 320 px rather than clip. Amharic is
+   left to right. Maths, formulae, Latin science terms, variables and code stay
+   isolated LTR so they remain readable inside Amharic prose. */
+[lang="am"],
+[lang="am"] .reading,
+[lang="am"] .lesson-text,
+[lang="am"] .lesson-frame-body,
+[lang="am"] .lesson-frame-caption,
+[lang="am"] .lesson-frame-note,
+[lang="am"] .lede,
+[lang="am"] .lead,
+[lang="am"] .audio-caption,
+[lang="am"] .audio-transcript-list,
+[lang="am"] .authored-lesson p,
+[lang="am"] .authored-lesson li,
+[lang="am"] .lesson-studio p,
+[lang="am"] .lesson-studio li {
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+[lang="am"] h1,
+[lang="am"] h1.visually-small,
+[lang="am"] h2,
+[lang="am"] h3,
+[lang="am"] h4,
+[lang="am"] .lesson-frame-title,
+[lang="am"] .lesson-card-title {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+[lang="am"] button,
+[lang="am"] .btn,
+[lang="am"] summary,
+[lang="am"] label,
+[lang="am"] .tag,
+[lang="am"] .eyebrow,
+[lang="am"] .lesson-flashcard-front,
+[lang="am"] .lesson-flashcard-back {
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+[lang="am"] .math {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[lang="am"] .math .mfrac,
+[lang="am"] .math .mrad,
+[lang="am"] .math .mmatrix {
+  direction: ltr;
+}
+[lang="am"] .math-notation,
+[lang="am"] .lesson-frame-notation,
+[lang="am"] .code-block,
+[lang="am"] pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+[lang="am"] .lesson-frame-figure svg,
+[lang="am"] .authored-figure svg,
+[lang="am"] .authored-block svg,
+[lang="am"] .qfigure svg {
+  direction: ltr;
+}
+@media (max-width: 360px) {
+  [lang="am"],
+  [lang="am"] .reading,
+  [lang="am"] .lesson-text,
+  [lang="am"] .lesson-frame-body,
+  [lang="am"] .lesson-frame-caption,
+  [lang="am"] .lesson-frame-note,
+  [lang="am"] .lede,
+  [lang="am"] .lead,
+  [lang="am"] .audio-caption,
+  [lang="am"] .audio-transcript-list,
+  [lang="am"] .authored-lesson p,
+  [lang="am"] .authored-lesson li,
+  [lang="am"] .lesson-studio p,
+  [lang="am"] .lesson-studio li {
+    line-height: 1.95;
+  }
+  [lang="am"] .authored-figure,
+  [lang="am"] .authored-block figure {
+    overflow: visible;
+  }
+  [lang="am"] .audio-title,
+  [lang="am"] .lesson-card-title {
+    overflow-wrap: anywhere;
+  }
+}

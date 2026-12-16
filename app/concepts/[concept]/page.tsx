@@ -28,6 +28,7 @@ import { arabicLessonFor, arabicTitleFor } from "@/lib/lessons/authored/ar";
 import { hindiLessonFor, hindiTitleFor } from "@/lib/lessons/authored/hi";
 import { bengaliLessonFor, bengaliTitleFor } from "@/lib/lessons/authored/bn";
 import { hausaLessonFor, hausaTitleFor } from "@/lib/lessons/authored/ha";
+import { amharicLessonFor, amharicTitleFor } from "@/lib/lessons/authored/am";
 import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { subjectLabel } from "@/lib/subjects";
 import {
@@ -136,11 +137,14 @@ export default async function PublicLessonPage(
   const hiLesson = c && requestedLang === "hi" ? hindiLessonFor(c.id) : null;
   const bnLesson = c && requestedLang === "bn" ? bengaliLessonFor(c.id) : null;
   const haLesson = c && requestedLang === "ha" ? hausaLessonFor(c.id) : null;
-  const lesson = bnLesson ?? haLesson ?? arLesson ?? hiLesson ?? esLesson ?? ptLesson ?? frLesson ?? swLesson ?? englishLesson;
-  const lessonLang = bnLesson ? "bn" : haLesson ? "ha" : arLesson ? "ar" : hiLesson ? "hi" : esLesson ? "es" : ptLesson ? "pt" : frLesson ? "fr" : swLesson ? "sw" : "en";
+  const amLesson = c && requestedLang === "am" ? amharicLessonFor(c.id) : null;
+  const lesson = bnLesson ?? amLesson ?? haLesson ?? arLesson ?? hiLesson ?? esLesson ?? ptLesson ?? frLesson ?? swLesson ?? englishLesson;
+  const lessonLang = bnLesson ? "bn" : amLesson ? "am" : haLesson ? "ha" : arLesson ? "ar" : hiLesson ? "hi" : esLesson ? "es" : ptLesson ? "pt" : frLesson ? "fr" : swLesson ? "sw" : "en";
   const ui = lessonUi(lessonLang);
   const pageTitle = bnLesson && c
     ? bengaliTitleFor(c.id) ?? c.title
+    : amLesson && c
+    ? amharicTitleFor(c.id) ?? c.title
     : haLesson && c
     ? hausaTitleFor(c.id) ?? c.title
     : arLesson && c
@@ -230,6 +234,11 @@ export default async function PublicLessonPage(
             <span lang="bn">{ui.draftNoticeBn}</span>{" "}
             <span lang="en">{ui.draftNoticeBnEn}</span>
           </>
+        ) : lessonLang === "am" ? (
+          <>
+            <span lang="am">{ui.draftNoticeAm}</span>{" "}
+            <span lang="en">{ui.draftNoticeAmEn}</span>
+          </>
         ) : lessonLang === "ha" ? (
           <>
             <span lang="ha">{ui.draftNoticeHa}</span>{" "}
@@ -285,6 +294,9 @@ export default async function PublicLessonPage(
             <br />
             <span lang="ha">{ui.draftNoticeHa}</span>{" "}
             <span lang="en">{ui.draftNoticeHaEn}</span>
+            <br />
+            <span lang="am">{ui.draftNoticeAm}</span>{" "}
+            <span lang="en">{ui.draftNoticeAmEn}</span>
           </>
         )}
       </p>
@@ -313,6 +325,13 @@ export default async function PublicLessonPage(
               বিষয়শিক্ষক এখনও এটি যাচাই করেননি। নিচের ধাপে ধাপে হেঁটে দেখাটি দিয়ে শুরু করুন,
               একবারে একটি ছোট ধাপ। শেষের নম্বরসহ যাচাই পরের পাঠ খোলে: প্রতিটি নম্বরসহ প্রশ্নের
               উত্তর দিন এবং {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% নম্বর পান।
+            </>
+          ) : lessonLang === "am" ? (
+            <>
+              <strong>ነጻ ነው። መለያ አያስፈልግም።</strong> ይህ ትምህርት ረቂቅ ነው። የባለሙያ መምህር
+              እስካሁን አልገመገመውም። ከዚህ በታች ባለው መመሪያ ያለው የአካሄድ ጉዞ ይጀምሩ፣ በአንድ ጊዜ
+              አንድ ትንሽ ደረጃ። በመጨረሻው የነጥብ ምርመራ ቀጣዩን ትምህርት ይከፍታል፦ ሁሉንም የነጥብ
+              ጥያቄዎች መልሰው {Math.round(PUBLIC_REVIEW_THRESHOLD * 100)}% ትክክል ያግኙ።
             </>
           ) : lessonLang === "ha" ? (
             <>
@@ -375,20 +394,20 @@ export default async function PublicLessonPage(
             </>
           )}</p>
         <div className="actions" style={{ marginTop: 10 }}>
-          <a className="btn" href="#lesson-studio">{lessonLang === "bn" ? "হেঁটে দেখা শুরু করুন →" : lessonLang === "ha" ? "Fara tafiyar mataki-mataki →" : lessonLang === "hi" ? "भ्रमण शुरू करें →" : lessonLang === "ar" ? "ابدأ الجولة →" : lessonLang === "es" ? "Empezar el recorrido →" : lessonLang === "pt" ? "Começar o percurso →" : lessonLang === "fr" ? "Commencer le parcours →" : lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
-          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "bn" ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : lessonLang === "ha" ? "Gwada wata tambaya mai alama →" : lessonLang === "hi" ? "एक और अंकित प्रश्न आज़माइए →" : lessonLang === "ar" ? "جرّب سؤالًا مُصحَّحًا آخر →" : lessonLang === "es" ? "Probar otra pregunta calificada →" : lessonLang === "pt" ? "Tentar outra pergunta avaliada →" : lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
+          <a className="btn" href="#lesson-studio">{lessonLang === "bn" ? "হেঁটে দেখা শুরু করুন →" : lessonLang === "am" ? "የአካሄድ ጉዞውን ይጀምሩ →" : lessonLang === "ha" ? "Fara tafiyar mataki-mataki →" : lessonLang === "hi" ? "भ्रमण शुरू करें →" : lessonLang === "ar" ? "ابدأ الجولة →" : lessonLang === "es" ? "Empezar el recorrido →" : lessonLang === "pt" ? "Começar o percurso →" : lessonLang === "fr" ? "Commencer le parcours →" : lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
+          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "bn" ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : lessonLang === "am" ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : lessonLang === "ha" ? "Gwada wata tambaya mai alama →" : lessonLang === "hi" ? "एक और अंकित प्रश्न आज़माइए →" : lessonLang === "ar" ? "جرّب سؤالًا مُصحَّحًا آخر →" : lessonLang === "es" ? "Probar otra pregunta calificada →" : lessonLang === "pt" ? "Tentar outra pergunta avaliada →" : lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
           {spoken && (
             <SpeakButton
               text={spoken}
               lang={lessonLang}
-              label={lessonLang === "bn" ? "মূল ভাবটি বাংলায় শুনুন" : lessonLang === "ha" ? "Saurari babban ra'ayi a Hausa" : lessonLang === "hi" ? "मुख्य विचार हिंदी में सुनिए" : lessonLang === "ar" ? "استمع إلى الفكرة الرئيسة بالعربية" : lessonLang === "es" ? "Escuchar la idea principal en español" : lessonLang === "pt" ? "Ouvir a ideia principal em português" : lessonLang === "fr" ? "Écouter l'idée clé en français" : lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
+              label={lessonLang === "bn" ? "মূল ভাবটি বাংলায় শুনুন" : lessonLang === "am" ? "ዋናውን ሐሳብ በአማርኛ ያዳምጡ" : lessonLang === "ha" ? "Saurari babban ra'ayi a Hausa" : lessonLang === "hi" ? "मुख्य विचार हिंदी में सुनिए" : lessonLang === "ar" ? "استمع إلى الفكرة الرئيسة بالعربية" : lessonLang === "es" ? "Escuchar la idea principal en español" : lessonLang === "pt" ? "Ouvir a ideia principal em português" : lessonLang === "fr" ? "Écouter l'idée clé en français" : lessonLang === "sw" ? "Sikiliza wazo kuu kwa Kiswahili" : "Listen to the key idea in English"}
               fallback
             />
           )}
           <PublicLessonAccountCta />
         </div>
         <details style={{ marginTop: 10 }}>
-          <summary className="small disclosure-row">{lessonLang === "bn" ? "এই পাতাটি কীভাবে কাজ করে" : lessonLang === "ha" ? "Yadda wannan shafi yake aiki" : lessonLang === "hi" ? "यह पृष्ठ कैसे काम करता है" : lessonLang === "ar" ? "كيف تعمل هذه الصفحة" : lessonLang === "es" ? "Cómo funciona esta página" : lessonLang === "pt" ? "Como esta página funciona" : lessonLang === "fr" ? "Comment fonctionne cette page" : "How this page works"}</summary>
+          <summary className="small disclosure-row">{lessonLang === "bn" ? "এই পাতাটি কীভাবে কাজ করে" : lessonLang === "am" ? "ይህ ገጽ እንዴት እንደሚሠራ" : lessonLang === "ha" ? "Yadda wannan shafi yake aiki" : lessonLang === "hi" ? "यह पृष्ठ कैसे काम करता है" : lessonLang === "ar" ? "كيف تعمل هذه الصفحة" : lessonLang === "es" ? "Cómo funciona esta página" : lessonLang === "pt" ? "Como esta página funciona" : lessonLang === "fr" ? "Comment fonctionne cette page" : "How this page works"}</summary>
           <div className="small muted" style={{ marginTop: 4 }}>
             {lessonLang === "bn" ? (
               <>
@@ -412,6 +431,31 @@ export default async function PublicLessonPage(
                   করে; বাংলার কোনো যাচাই করা অডিও রেকর্ডিং নেই।{" "}
                   {hasTeachingSources && (
                     <a href={`#teaching-sources-${c.id}`}>দ্বিতীয় ব্যাখ্যা দেখুন।</a>
+                  )}
+                </p>
+              </>
+            ) : lessonLang === "am" ? (
+              <>
+                <p style={{ margin: "0 0 6px" }}>
+                  እያንዳንዱ ትምህርት ሐሳቡን፣ አንድ የተሰራ ምሳሌ፣ የተለመደውን ስህተትና ትንሽ
+                  ልምምድ ይሰጣል። መጀመሪያ የአካሄድ ጉዞ፣ የማስታወሻ ካርዶችና ፈጣን ማረጋገጫ
+                  ይመጣሉ፤ ሙሉው የማስተማሪያ ጽሑፍ ከዚህ በታች ይከተላል።
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  እያንዳንዱ የነጥብ ጥያቄ አንድ ትክክል መልስ አለው። አገልጋዩ በዚህ መሣሪያ ላይ ወይም
+                  ከገቡ በመለያዎ ውስጥ ይመረምራቸዋል፣ ምክንያቱንም ያሳያል። የተጻፈው መልስ ከመስፈርቶቹ
+                  ጋር ይነጻጸራል። ምንም ነጥብ በግምት አይሰጥም።
+                </p>
+                <p style={{ margin: "0 0 6px" }}>
+                  የትምህርቱ ጽሑፍ የOpenMind ነው። የአታሚዎቹ አገናኞች ሁለተኛ ማብራሪያ ናቸው፣
+                  ምንጭ አይደሉም። እስካሁን ይህን ትምህርት ከተማሪዎች ጋር የፈተነ የለም፣ ስለዚህ
+                  መማርን ያሻሽላል ብሎ ማንም ሊናገር አይችልም።
+                </p>
+                <p style={{ margin: 0 }}>
+                  ይህ የአማርኛ ረቂቅ ትምህርት ነው። የመሣሪያዎ ድምጽ ይጠቀማል፤ የተረጋገጠ የአማርኛ
+                  የድምጽ ቀረጻ ከምንጩ አለ።{" "}
+                  {hasTeachingSources && (
+                    <a href={`#teaching-sources-${c.id}`}>ሁለተኛውን ማብራሪያ ይመልከቱ።</a>
                   )}
                 </p>
               </>
@@ -644,11 +688,13 @@ export default async function PublicLessonPage(
         nextTitle={path.next?.title}
       />
 
-      <section className="card" style={{ marginTop: 22 }} aria-label={lessonLang === "bn" ? "শেখা চালিয়ে যান" : lessonLang === "ha" ? "Ci gaba da koyo" : lessonLang === "hi" ? "सीखना जारी रखिए" : lessonLang === "ar" ? "واصل التعلم" : "Keep learning"}>
-        <p className="eyebrow" style={{ margin: 0 }}>{lessonLang === "bn" ? "শেখা চালিয়ে যান" : lessonLang === "ha" ? "Ci gaba da koyo" : lessonLang === "hi" ? "सीखना जारी रखिए" : lessonLang === "ar" ? "واصل التعلم" : "Keep learning"}</p>
+      <section className="card" style={{ marginTop: 22 }} aria-label={lessonLang === "bn" ? "শেখা চালিয়ে যান" : lessonLang === "am" ? "መማርን ይቀጥሉ" : lessonLang === "ha" ? "Ci gaba da koyo" : lessonLang === "hi" ? "सीखना जारी रखिए" : lessonLang === "ar" ? "واصل التعلم" : "Keep learning"}>
+        <p className="eyebrow" style={{ margin: 0 }}>{lessonLang === "bn" ? "শেখা চালিয়ে যান" : lessonLang === "am" ? "መማርን ይቀጥሉ" : lessonLang === "ha" ? "Ci gaba da koyo" : lessonLang === "hi" ? "सीखना जारी रखिए" : lessonLang === "ar" ? "واصل التعلم" : "Keep learning"}</p>
         <p className="reading" style={{ marginTop: 8 }}>
           {lessonLang === "bn"
             ? "একটি নম্বরসহ প্রশ্ন সার্ভার যাচাই করে এবং অ্যাকাউন্ট ছাড়াও উত্তর দেওয়া যায়। ইন্টারঅ্যাক্টিভ পাঠে অভিযোজিত অনুশীলন ও রেকর্ড যোগ হয়; তার জন্য বিনামূল্যের প্রোফাইল লাগে। প্রোফাইল বানালে এই ডিভাইসের বেনামি নম্বরসহ উত্তর আপনার সঙ্গে আসতে পারে।"
+            : lessonLang === "am"
+            ? "የነጥብ ጥያቄ በአገልጋዩ ይመረመራል፤ ያለ መለያም መመለስ ይቻላል። በይነተገናኝ ትምህርቱ ተስማሚ ልምምድና መዝገብ ይጨምራል፤ ነጻ መገለጫ ይፈልጋል። መገለጫ መፍጠር በዚህ መሣሪያ ላይ ያሉትን ስማቸው ያልተጠቀሰ የነጥብ መልሶች አብሮ ሊያመጣ ይችላል።"
             : lessonLang === "ha"
             ? "Ana duba tambaya mai alama a uwar garken kuma ana iya amsa ta ba tare da asusu ba. Darasi mai mu'amala yana ƙara atisaye masu dacewa da rikodi; yana buƙatar bayanin martaba kyauta. Ƙirƙirar ɗaya na iya ɗaukar amsoshin da ba a sani ba da aka yi wa alama a wannan na'ura tare da kai."
             : lessonLang === "hi"
@@ -658,12 +704,12 @@ export default async function PublicLessonPage(
             : "A marked question is checked by the server and can be answered without an account. The interactive lesson adds adaptive practice and a record; it needs a free profile. Creating one can bring this device's anonymous marked answers with you."}
         </p>
         <div className="actions" style={{ marginTop: 10 }}>
-          <Link className="btn" href={`/try/${c.id}`}>{lessonLang === "bn" ? "এই ভাবটি অনুশীলন করুন →" : lessonLang === "ha" ? "Yi aiki a kan wannan ra'ayi →" : lessonLang === "hi" ? "इस विचार का अभ्यास कीजिए →" : lessonLang === "ar" ? "تدرّب على هذه الفكرة →" : "Practise this idea →"}</Link>
+          <Link className="btn" href={`/try/${c.id}`}>{lessonLang === "bn" ? "এই ভাবটি অনুশীলন করুন →" : lessonLang === "am" ? "ይህን ሐሳብ ይለማመዱ →" : lessonLang === "ha" ? "Yi aiki a kan wannan ra'ayi →" : lessonLang === "hi" ? "इस विचार का अभ्यास कीजिए →" : lessonLang === "ar" ? "تدرّب على هذه الفكرة →" : "Practise this idea →"}</Link>
           <Link className="btn secondary" href={`/learn/${c.subject}/${c.id}`}>
-            {lessonLang === "bn" ? "ইন্টারঅ্যাক্টিভ পাঠ ও রেকর্ড" : lessonLang === "ha" ? "Darasi mai mu'amala da rikodi" : lessonLang === "hi" ? "इंटरैक्टिव पाठ और रिकॉर्ड" : lessonLang === "ar" ? "الدرس التفاعلي والسجل" : "Adaptive lesson and record"}
+            {lessonLang === "bn" ? "ইন্টারঅ্যাক্টিভ পাঠ ও রেকর্ড" : lessonLang === "am" ? "በይነተገናኝ ትምህርትና መዝገብ" : lessonLang === "ha" ? "Darasi mai mu'amala da rikodi" : lessonLang === "hi" ? "इंटरैक्टिव पाठ और रिकॉर्ड" : lessonLang === "ar" ? "الدرس التفاعلي والسجل" : "Adaptive lesson and record"}
           </Link>
           <Link className="btn ghost" href={`/print/${c.subject}/${c.id}`}>
-            {lessonLang === "bn" ? "ছাপার মতো কর্মপত্র" : lessonLang === "ha" ? "Takardar aiki da za a buga" : lessonLang === "hi" ? "प्रिंट करने योग्य कार्यपत्रक" : lessonLang === "ar" ? "ورقة عمل للطباعة" : "Printable worksheet"}
+            {lessonLang === "bn" ? "ছাপার মতো কর্মপত্র" : lessonLang === "am" ? "ሊታተም የሚችል የሥራ ወረቀት" : lessonLang === "ha" ? "Takardar aiki da za a buga" : lessonLang === "hi" ? "प्रिंट करने योग्य कार्यपत्रक" : lessonLang === "ar" ? "ورقة عمل للطباعة" : "Printable worksheet"}
           </Link>
         </div>
       </section>
@@ -671,7 +717,7 @@ export default async function PublicLessonPage(
       {/* THE PATH, NOT A DEAD END. The previous/next links are the whole
           difference between a library of pages and a course a person can
           follow without already knowing what to search for. */}
-      <nav className="actions" aria-label={lessonLang === "bn" ? "পাঠের পথ" : lessonLang === "ha" ? "Hanyar darasi" : lessonLang === "hi" ? "पाठ का मार्ग" : lessonLang === "ar" ? "مسار الدرس" : "Lesson path"} style={{ marginTop: 20, flexWrap: "wrap" }}>
+      <nav className="actions" aria-label={lessonLang === "bn" ? "পাঠের পথ" : lessonLang === "am" ? "የትምህርት መንገድ" : lessonLang === "ha" ? "Hanyar darasi" : lessonLang === "hi" ? "पाठ का मार्ग" : lessonLang === "ar" ? "مسار الدرس" : "Lesson path"} style={{ marginTop: 20, flexWrap: "wrap" }}>
         {path.previous && (
           <Link className="btn ghost" href={`/concepts/${path.previous.id}`}>
             ← {path.previous.title}
@@ -680,17 +726,17 @@ export default async function PublicLessonPage(
         {/* NO SECOND NEXT LINK. The progress card above owns the gate; a
             competing link here was how a learner could skip the check without
             noticing there was one. */}
-        <Link className="btn ghost" href="/concepts">{lessonLang === "bn" ? "সব পাঠ" : lessonLang === "ha" ? "Duk darusai" : lessonLang === "hi" ? "सभी पाठ" : lessonLang === "ar" ? "كل الدروس" : "All lessons"}</Link>
-        <a className="btn ghost" href="#lesson-assessment">{lessonLang === "bn" ? "নম্বরসহ যাচাইয়ে ফিরুন ↑" : lessonLang === "ha" ? "Koma zuwa gwajin da aka yi wa alama ↑" : lessonLang === "hi" ? "अंकित जाँच पर लौटें ↑" : lessonLang === "ar" ? "عُد إلى الاختبار المُصحَّح ↑" : "Back to the marked check ↑"}</a>
+        <Link className="btn ghost" href="/concepts">{lessonLang === "bn" ? "সব পাঠ" : lessonLang === "am" ? "ሁሉም ትምህርቶች" : lessonLang === "ha" ? "Duk darusai" : lessonLang === "hi" ? "सभी पाठ" : lessonLang === "ar" ? "كل الدروس" : "All lessons"}</Link>
+        <a className="btn ghost" href="#lesson-assessment">{lessonLang === "bn" ? "নম্বরসহ যাচাইয়ে ফিরুন ↑" : lessonLang === "am" ? "ወደ ነጥብ ማረጋገጫው ይመለሱ ↑" : lessonLang === "ha" ? "Koma zuwa gwajin da aka yi wa alama ↑" : lessonLang === "hi" ? "अंकित जाँच पर लौटें ↑" : lessonLang === "ar" ? "عُد إلى الاختبار المُصحَّح ↑" : "Back to the marked check ↑"}</a>
       </nav>
 
-      <RelatedList title={lessonLang === "bn" ? "এর আগে" : lessonLang === "ha" ? "Kafin wannan" : lessonLang === "hi" ? "इससे पहले" : lessonLang === "ar" ? "قبل هذا" : "Before this"} concepts={prerequisites} />
-      <RelatedList title={lessonLang === "bn" ? "এটি কী খোলে" : lessonLang === "ha" ? "Abin da wannan yake buɗewa" : lessonLang === "hi" ? "यह क्या खोलता है" : lessonLang === "ar" ? "ما يفتحه هذا" : "What this unlocks"} concepts={unlocks} />
-      <RelatedList title={lessonLang === "bn" ? `${subjectName}-এ আরও` : lessonLang === "ha" ? `Ƙari a cikin ${subjectName}` : lessonLang === "hi" ? `${subjectName} में और` : lessonLang === "ar" ? `المزيد في ${subjectName}` : `More in ${subjectName}`} concepts={moreInSubject} />
+      <RelatedList title={lessonLang === "bn" ? "এর আগে" : lessonLang === "am" ? "ከዚህ በፊት" : lessonLang === "ha" ? "Kafin wannan" : lessonLang === "hi" ? "इससे पहले" : lessonLang === "ar" ? "قبل هذا" : "Before this"} concepts={prerequisites} />
+      <RelatedList title={lessonLang === "bn" ? "এটি কী খোলে" : lessonLang === "am" ? "ይህ የሚከፍተው" : lessonLang === "ha" ? "Abin da wannan yake buɗewa" : lessonLang === "hi" ? "यह क्या खोलता है" : lessonLang === "ar" ? "ما يفتحه هذا" : "What this unlocks"} concepts={unlocks} />
+      <RelatedList title={lessonLang === "bn" ? `${subjectName}-এ আরও` : lessonLang === "am" ? `ተጨማሪ በ${subjectName}` : lessonLang === "ha" ? `Ƙari a cikin ${subjectName}` : lessonLang === "hi" ? `${subjectName} में और` : lessonLang === "ar" ? `المزيد في ${subjectName}` : `More in ${subjectName}`} concepts={moreInSubject} />
 
       <p className="small muted" style={{ marginTop: 28 }}>
-        <Link href="/concepts">{lessonLang === "bn" ? "সব পাঠ" : lessonLang === "ha" ? "Duk darusai" : lessonLang === "hi" ? "सभी पाठ" : lessonLang === "ar" ? "كل الدروس" : "All lessons"}</Link> · <Link href={`/try/${c.id}`}>{lessonLang === "bn" ? "এই ধারণাটি অনুশীলন করুন" : lessonLang === "ha" ? "Yi aiki a kan wannan ra'ayi" : lessonLang === "hi" ? "इस अवधारणा का अभ्यास कीजिए" : lessonLang === "ar" ? "تدرّب على هذا المفهوم" : "Practise this concept"}</Link> ·{" "}
-        <Link href="/print">{lessonLang === "bn" ? "কর্মপত্র" : lessonLang === "ha" ? "Takardun aiki" : lessonLang === "hi" ? "कार्यपत्रक" : lessonLang === "ar" ? "أوراق العمل" : "Worksheets"}</Link>
+        <Link href="/concepts">{lessonLang === "bn" ? "সব পাঠ" : lessonLang === "am" ? "ሁሉም ትምህርቶች" : lessonLang === "ha" ? "Duk darusai" : lessonLang === "hi" ? "सभी पाठ" : lessonLang === "ar" ? "كل الدروس" : "All lessons"}</Link> · <Link href={`/try/${c.id}`}>{lessonLang === "bn" ? "এই ধারণাটি অনুশীলন করুন" : lessonLang === "am" ? "ይህን ሐሳብ ይለማመዱ" : lessonLang === "ha" ? "Yi aiki a kan wannan ra'ayi" : lessonLang === "hi" ? "इस अवधारणा का अभ्यास कीजिए" : lessonLang === "ar" ? "تدرّب على هذا المفهوم" : "Practise this concept"}</Link> ·{" "}
+        <Link href="/print">{lessonLang === "bn" ? "কর্মপত্র" : lessonLang === "am" ? "የሥራ ወረቀቶች" : lessonLang === "ha" ? "Takardun aiki" : lessonLang === "hi" ? "कार्यपत्रक" : lessonLang === "ar" ? "أوراق العمل" : "Worksheets"}</Link>
       </p>
     </main>
   );

@@ -118,6 +118,7 @@ export function audioFigureFor(lesson: AuthoredLesson, figure: FigureInput): Aud
 export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, language = "en"): AudioLessonFrame[] {
   const bn = language === "bn";
   const ha = language === "ha";
+  const am = language === "am";
   const figure = audioFigureFor(lesson, planFigure);
   // A frame without a picture is not an audio-first frame. The caller reports
   // the lesson instead of rendering a pictureless sequence.
@@ -129,14 +130,14 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
     frames.push({ ...frame, caption });
   };
 
-  add({ id: "start", kind: "start", eyebrow: ha ? "Fara a nan" : bn ? "এখান থেকে শুরু" : "Start here", caption: shortCaption(lesson.introduction.hook) });
-  add({ id: "why", kind: "start", eyebrow: ha ? "Dalilin da ya sa yake da muhimmanci" : bn ? "কেন এটা দরকার" : "Why it matters", caption: shortCaption(lesson.introduction.why) });
+  add({ id: "start", kind: "start", eyebrow: am ? "ከዚህ ይጀምሩ" : ha ? "Fara a nan" : bn ? "এখান থেকে শুরু" : "Start here", caption: shortCaption(lesson.introduction.hook) });
+  add({ id: "why", kind: "start", eyebrow: am ? "ለምን ጠቃሚ ነው" : ha ? "Dalilin da ya sa yake da muhimmanci" : bn ? "কেন এটা দরকার" : "Why it matters", caption: shortCaption(lesson.introduction.why) });
 
   lesson.explanation.forEach((section, index) => {
     add({
       id: `idea-${index + 1}`,
       kind: "idea",
-      eyebrow: ha ? `Ra'ayin · ${index + 1}` : bn ? `ভাবটি · ${index + 1}` : `The idea · ${index + 1}`,
+      eyebrow: am ? `ሐሳብ · ${index + 1}` : ha ? `Ra'ayin · ${index + 1}` : bn ? `ভাবটি · ${index + 1}` : `The idea · ${index + 1}`,
       caption: shortCaption(section.paragraphs[0] ?? ""),
     });
   });
@@ -152,7 +153,7 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
     add({
       id: `see-${index + 1}`,
       kind: "see",
-      eyebrow: ha ? "Duba shi" : bn ? "চোখে দেখুন" : "See it",
+      eyebrow: am ? "ይመልከቱት" : ha ? "Duba shi" : bn ? "চোখে দেখুন" : "See it",
       caption: shortCaption(block.caption || block.body),
       notation: block.notation ? line(block.notation) : undefined,
       readNotation,
@@ -166,7 +167,9 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
       add({
         id: `example-${exampleIndex + 1}-${stepIndex + 1}`,
         kind: "example",
-        eyebrow: ha
+        eyebrow: am
+          ? (exampleIndex === 0 ? `አንዱን ይመልከቱ · ደረጃ ${stepIndex + 1}` : `ሌላውን ይመልከቱ · ደረጃ ${stepIndex + 1}`)
+          : ha
           ? (exampleIndex === 0 ? `Kalli ɗaya · mataki ${stepIndex + 1}` : `Kalli wani · mataki ${stepIndex + 1}`)
           : bn
           ? (exampleIndex === 0 ? `একটি দেখুন · ধাপ ${stepIndex + 1}` : `আরেকটি দেখুন · ধাপ ${stepIndex + 1}`)
@@ -180,16 +183,16 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
   // fails, and the correction. Joined together they ran to 48 words in one
   // frame — two long sentences is not what "short" means to a slow reader.
   lesson.misconceptions.slice(0, 1).forEach((trap) => {
-    add({ id: "trap-belief", kind: "trap", eyebrow: ha ? "A hankali" : bn ? "সাবধান" : "Watch out", caption: shortCaption(`“${trap.belief}”`) });
-    add({ id: "trap-why", kind: "trap", eyebrow: ha ? "Dalilin da ya sa wannan ba daidai ba ne" : bn ? "কেন এটা ভুল" : "Why that fails", caption: shortCaption(trap.whyItFails) });
-    add({ id: "trap-fix", kind: "trap", eyebrow: ha ? "Gyara" : bn ? "ঠিক করার উপায়" : "The fix", caption: shortCaption(trap.contrast.right) });
+    add({ id: "trap-belief", kind: "trap", eyebrow: am ? "ተጠንቀቁ" : ha ? "A hankali" : bn ? "সাবধান" : "Watch out", caption: shortCaption(`“${trap.belief}”`) });
+    add({ id: "trap-why", kind: "trap", eyebrow: am ? "ለምን አይሠራም" : ha ? "Dalilin da ya sa wannan ba daidai ba ne" : bn ? "কেন এটা ভুল" : "Why that fails", caption: shortCaption(trap.whyItFails) });
+    add({ id: "trap-fix", kind: "trap", eyebrow: am ? "ማስተካከያው" : ha ? "Gyara" : bn ? "ঠিক করার উপায়" : "The fix", caption: shortCaption(trap.contrast.right) });
   });
 
   lesson.summary.slice(0, 4).forEach((entry, index) => {
     add({
       id: `recap-${index + 1}`,
       kind: "recap",
-      eyebrow: ha ? (index === 0 ? "Riƙe wannan" : `Riƙe wannan · ${index + 1}`) : bn ? (index === 0 ? "এগুলো মনে রাখুন" : `মনে রাখুন · ${index + 1}`) : index === 0 ? "Keep this" : `Keep this · ${index + 1}`,
+      eyebrow: am ? (index === 0 ? "ይህን ያስታውሱ" : `ይህን ያስታውሱ · ${index + 1}`) : ha ? (index === 0 ? "Riƙe wannan" : `Riƙe wannan · ${index + 1}`) : bn ? (index === 0 ? "এগুলো মনে রাখুন" : `মনে রাখুন · ${index + 1}`) : index === 0 ? "Keep this" : `Keep this · ${index + 1}`,
       caption: shortCaption(entry),
     });
   });
