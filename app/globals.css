@@ -5619,7 +5619,12 @@ h1 { overflow-wrap: break-word; }
    forms below. Print keeps the real table (the screen rule does not apply). */
 @media screen and (max-width: 600px) {
   .class-test-marks-table { display: block; table-layout: auto; border-collapse: separate; font-size: var(--t14); }
-  .class-test-marks-table thead { display: none; }
+  /* Keep the column headers in the accessibility tree (visually hidden, not
+     display:none) so screen readers still name the answer and marks columns. */
+  .class-test-marks-table thead {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
   .class-test-marks-table tbody { display: grid; gap: 8px; }
   .class-test-marks-table tbody tr {
     display: block; position: relative; padding: 10px 12px 11px;

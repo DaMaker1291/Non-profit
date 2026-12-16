@@ -150,32 +150,32 @@ export default function ClassTestPage() {
             <li key={rule}>{rule}</li>
           ))}
         </ul>
-        <table className="class-test-marks-table">
-          <thead>
-            <tr>
-              <th scope="col">Question</th>
-              <th scope="col">Correct answer (accepted answers)</th>
-              <th scope="col">Marks</th>
+        <table className="class-test-marks-table" role="table" aria-label="Mark scheme">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Question</th>
+              <th scope="col" role="columnheader">Correct answer (accepted answers)</th>
+              <th scope="col" role="columnheader">Marks</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {CLASS_TEST_QUESTIONS.map((question) => (
-              <tr key={question.number}>
-                <th scope="row">
+              <tr key={question.number} role="row">
+                <th scope="row" role="rowheader">
                   {question.number}. <span className="class-test-topic">{question.topicLabel}</span>
                 </th>
-                <td>
+                <td role="cell">
                   <strong>{question.correctAnswer}</strong>
                   <span className="class-test-accept">Accept: {question.accept.join("; ")}</span>
                 </td>
-                <td>{question.marks} mark</td>
+                <td role="cell">{question.marks} mark</td>
               </tr>
             ))}
-            <tr className="class-test-total-row">
-              <th scope="row" colSpan={2}>
+            <tr className="class-test-total-row" role="row">
+              <th scope="row" colSpan={2} role="rowheader">
                 Total
               </th>
-              <td>{CLASS_TEST_TOTAL_MARKS} marks</td>
+              <td role="cell">{CLASS_TEST_TOTAL_MARKS} marks</td>
             </tr>
           </tbody>
         </table>

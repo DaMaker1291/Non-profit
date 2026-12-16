@@ -7,7 +7,8 @@
 //   · exactly 10 questions, 2 on each of fractions, decimals, percentages,
 //     negatives and ratio, every question worth 1 mark, out of 10;
 //   · every answer is correct and every question is answerable from the free
-//     lesson page it names (the lesson exists, is authored and has a plan);
+//     lesson page it names (the lesson exists, is authored, has a plan, and its
+//     learner-visible text teaches the method the question uses);
 //   · the pre-test and the post-test are rendered from the SAME question array,
 //     so order and wording cannot differ;
 //   · the teacher sheet fits the required plain-English facts: 20 minutes
@@ -32,7 +33,7 @@
 // Run: node scripts/class-test-check.mjs
 // ─────────────────────────────────────────────────────────────────────────────
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -46,6 +47,7 @@ const C = require("../.verify/class-test.js");
 const { CONCEPTS } = require("../.verify/genome.js");
 const A = require("../.verify/lessons/authored/index.js");
 const P = require("../.verify/lesson-plans.js");
+const V = require("../.verify/lesson-verify.js");
 
 let passed = 0;
 const failures = [];
@@ -103,6 +105,16 @@ console.log("\n▸ The test: 10 questions, 2 per topic, 1 mark each, 10 marks");
     }
   }
   ok(lessonsOk, "all 10 questions point at an authored free maths lesson with a plan");
+  let methodsOk = true;
+  for (const q of QUESTIONS) {
+    const lesson = A.authoredLessonFor(q.lesson.conceptId);
+    const visible = lesson ? V.learnerVisibleText(lesson).join(" ") : "";
+    if (!q.taughtBy || !visible.includes(q.taughtBy)) {
+      methodsOk = false;
+      failures.push(`question ${q.number}'s method phrase is not on its lesson page: ${q.taughtBy}`);
+    }
+  }
+  ok(methodsOk, "every question's method is taught on its lesson page (its taughtBy phrase is in the lesson's learner-visible text)");
   ok(QUESTIONS.every((q) => q.lesson.href === `/concepts/${q.lesson.conceptId}`),
     "every lesson link uses the public /concepts route");
   ok(new Set(QUESTIONS.map((q) => q.lesson.conceptId)).size === 5,
@@ -112,7 +124,7 @@ console.log("\n▸ The test: 10 questions, 2 per topic, 1 mark each, 10 marks");
 // ── 2. The answers are right ─────────────────────────────────────────────────
 console.log("\n▸ The mark scheme answers are correct (recomputed here)");
 {
-  const expected = ["1/3", "4/8", "0.2", "0.12", "12", "30%", "10", "12", "2 : 3", "£36 and £24"];
+  const expected = ["1/3", "4/8", "0.2", "0.12", "12", "1.2", "10", "12", "2 : 3", "£36 and £24"];
   const actual = QUESTIONS.map((q) => q.correctAnswer);
   ok(JSON.stringify(actual) === JSON.stringify(expected),
     `the 10 printed answers are as expected: ${actual.join(" | ")}`);
@@ -121,7 +133,7 @@ console.log("\n▸ The mark scheme answers are correct (recomputed here)");
   ok(0.2 > 0.07, "Q3: 0.2 is larger than 0.07 (0.20 against 0.07)");
   ok(Math.abs(0.6 * 0.2 - 0.12) < 1e-12, "Q4: 0.6 × 0.2 = 0.12 (two decimal places)");
   ok(Math.abs(0.15 * 80 - 12) < 1e-12, "Q5: 15% of 80 = 12");
-  ok(Math.abs(((65 - 50) / 50) * 100 - 30) < 1e-12, "Q6: £50 to £65 is a 30% increase (change ÷ original)");
+  ok(Math.abs((1 + 20 / 100) - 1.2) < 1e-12, "Q6: a 20% rise multiplies by 1.2 (100% + 20% = 120%)");
   ok(4 - -6 === 10, "Q7: 4 − (−6) = 10");
   ok(-4 * -3 === 12, "Q8: (−4) × (−3) = 12");
   const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
@@ -245,6 +257,10 @@ console.log("\n▸ The public page: one content source, print and PDF doors, no 
     "the status says plainly: no learning gain is claimed");
   ok(page.includes("CLASS_TEST_STATUS.notTestedLine"),
     "every printed sheet (pre-test, post-test, mark scheme, email) carries the not-yet-tested line");
+  const css = text("app/globals.css");
+  ok(!/\.class-test-marks-table thead\s*\{\s*display:\s*none/.test(css) &&
+    page.includes('role="columnheader"') && page.includes('aria-label="Mark scheme"'),
+  "the mark scheme keeps its column headers for screen readers on narrow screens");
   ok(!/\b(improves? learning|raises? (attainment|marks|results)|learning gain (is|was) (made|achieved|shown)|proven to (improve|raise|work)|reviewed by (a |an )?teacher|used successfully in (a |an )?class)/i.test(`${page} ${JSON.stringify(C.CLASS_TEST_STATUS)} ${JSON.stringify(TEACHER)}`),
     "the page, status and teacher sheet make no positive claim of learning gain, teacher review or classroom use");
 }
@@ -259,8 +275,8 @@ console.log("\n▸ The doors: catalogue, /for-teachers, access contract, design 
   "the catalogue links to /class-test and says the test is ready and not yet run anywhere");
   const teachers = withoutComments(text("app/for-teachers/page.tsx"));
   ok(teachers.includes('href="/class-test"') && teachers.includes("Class test pack") &&
-    teachers.includes("ready and not yet run anywhere"),
-  "the /for-teachers page links to /class-test and says it is ready and not yet run anywhere");
+    teachers.includes("ready and not yet run anywhere") && teachers.includes("Not yet tested with a class."),
+  "the /for-teachers page links to /class-test and says it is ready and not yet run anywhere and not yet tested with a class");
   const appState = withoutComments(text("lib/app-state.ts"));
   ok(appState.includes('"/class-test": "public"'), "/class-test is classified public in the access contract");
   const inventory = JSON.parse(text("audit/design-inventory.json"));

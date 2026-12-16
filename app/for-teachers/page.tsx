@@ -48,7 +48,7 @@ export default function ForTeachers() {
       <p className="small" style={{ margin: "6px 0 0" }}>
         <strong>Class test pack.</strong> A printable pre-test and post-test of the same 10 questions on
         fractions, decimals, percentages, negatives and ratio, with a mark scheme and a one-page
-        teacher sheet. The test is ready and not yet run anywhere.{" "}
+        teacher sheet. The test is ready and not yet run anywhere. Not yet tested with a class.{" "}
         <Link href="/class-test">Open the class test pack</Link>.
       </p>
 

@@ -35,6 +35,8 @@ export interface ClassTestQuestion {
   readonly topicLabel: string;
   /** The exact words printed on both test sheets. */
   readonly prompt: string;
+  /** A phrase from the lesson page that teaches the method this question uses. */
+  readonly taughtBy: string;
   /** The answer printed in the mark scheme. */
   readonly correctAnswer: string;
   /** Other forms a teacher should accept for the same mark. */
@@ -43,7 +45,6 @@ export interface ClassTestQuestion {
   /** The free lesson page that teaches this question. */
   readonly lesson: {
     readonly conceptId: string;
-    readonly title: string;
     readonly href: string;
   };
 }
@@ -56,114 +57,116 @@ export const CLASS_TEST_TOPIC_ORDER: readonly ClassTestTopic[] = [
   "ratio",
 ];
 
-export const CLASS_TEST_TOPICS: readonly { readonly id: ClassTestTopic; readonly label: string }[] = [
-  { id: "fractions", label: "Fractions" },
-  { id: "decimals", label: "Decimals" },
-  { id: "percentages", label: "Percentages" },
-  { id: "negatives", label: "Negatives" },
-  { id: "ratio", label: "Ratio" },
-];
-
 export const CLASS_TEST_QUESTIONS: readonly ClassTestQuestion[] = [
   {
     number: 1,
     topic: "fractions",
     topicLabel: "Fractions",
     prompt: "Which is larger, 1/3 or 1/8? Both are parts of the same whole.",
+    taughtBy: "A larger denominator means a smaller piece.",
     correctAnswer: "1/3",
     accept: ["1/3", "one third"],
     marks: 1,
-    lesson: { conceptId: "fractions", title: "Fractions", href: "/concepts/fractions" },
+    lesson: { conceptId: "fractions", href: "/concepts/fractions" },
   },
   {
     number: 2,
     topic: "fractions",
     topicLabel: "Fractions",
     prompt: "Write 1/2 as an equivalent fraction with 8 as the denominator.",
+    taughtBy: "Multiplying the numerator and the denominator by the same number makes an equivalent fraction.",
     correctAnswer: "4/8",
     accept: ["4/8", "four eighths"],
     marks: 1,
-    lesson: { conceptId: "fractions", title: "Fractions", href: "/concepts/fractions" },
+    lesson: { conceptId: "fractions", href: "/concepts/fractions" },
   },
   {
     number: 3,
     topic: "decimals",
     topicLabel: "Decimals",
     prompt: "Which is larger, 0.07 or 0.2?",
+    taughtBy: "comparing decimals means comparing columns",
     correctAnswer: "0.2",
     accept: ["0.2", "0.20", ".2", ".20"],
     marks: 1,
-    lesson: { conceptId: "decimals", title: "Decimals", href: "/concepts/decimals" },
+    lesson: { conceptId: "decimals", href: "/concepts/decimals" },
   },
   {
     number: 4,
     topic: "decimals",
     topicLabel: "Decimals",
     prompt: "Work out 0.6 × 0.2.",
+    taughtBy: "multiply the digits as whole numbers",
     correctAnswer: "0.12",
     accept: ["0.12", ".12", "0.120"],
     marks: 1,
-    lesson: { conceptId: "decimals", title: "Decimals", href: "/concepts/decimals" },
+    lesson: { conceptId: "decimals", href: "/concepts/decimals" },
   },
   {
     number: 5,
     topic: "percentages",
     topicLabel: "Percentages",
     prompt: "Work out 15% of 80.",
+    taughtBy: "To find a percentage of an amount, turn the percentage into a decimal and multiply.",
     correctAnswer: "12",
     accept: ["12"],
     marks: 1,
-    lesson: { conceptId: "percentages", title: "Percentages", href: "/concepts/percentages" },
+    lesson: { conceptId: "percentages", href: "/concepts/percentages" },
   },
   {
     number: 6,
     topic: "percentages",
     topicLabel: "Percentages",
-    prompt: "A price rises from £50 to £65. What is the percentage increase?",
-    correctAnswer: "30%",
-    accept: ["30%", "30 %", "30 percent", "30 per cent"],
+    prompt: "A price rises by 20%. What multiplier do you use to find the new price?",
+    taughtBy: "A rise of twenty per cent multiplies by 1.2.",
+    correctAnswer: "1.2",
+    accept: ["1.2", "1.20", "× 1.2", "×1.2", "x 1.2", "x1.2"],
     marks: 1,
-    lesson: { conceptId: "percentages", title: "Percentages", href: "/concepts/percentages" },
+    lesson: { conceptId: "percentages", href: "/concepts/percentages" },
   },
   {
     number: 7,
     topic: "negatives",
     topicLabel: "Negatives",
     prompt: "Work out 4 − (−6).",
+    taughtBy: "Subtracting a negative undoes a move to the left.",
     correctAnswer: "10",
     accept: ["10", "+10"],
     marks: 1,
-    lesson: { conceptId: "negatives", title: "Negative numbers", href: "/concepts/negatives" },
+    lesson: { conceptId: "negatives", href: "/concepts/negatives" },
   },
   {
     number: 8,
     topic: "negatives",
     topicLabel: "Negatives",
     prompt: "Work out (−4) × (−3).",
+    taughtBy: "Two flips bring back the positive sign.",
     correctAnswer: "12",
     accept: ["12", "+12"],
     marks: 1,
-    lesson: { conceptId: "negatives", title: "Negative numbers", href: "/concepts/negatives" },
+    lesson: { conceptId: "negatives", href: "/concepts/negatives" },
   },
   {
     number: 9,
     topic: "ratio",
     topicLabel: "Ratio",
     prompt: "Simplify the ratio 12 : 18.",
+    taughtBy: "To simplify a ratio, divide every part by a common factor.",
     correctAnswer: "2 : 3",
     accept: ["2 : 3", "2:3", "2 to 3"],
     marks: 1,
-    lesson: { conceptId: "ratio", title: "Ratio", href: "/concepts/ratio" },
+    lesson: { conceptId: "ratio", href: "/concepts/ratio" },
   },
   {
     number: 10,
     topic: "ratio",
     topicLabel: "Ratio",
     prompt: "Share £60 in the ratio 3 : 2.",
+    taughtBy: "To share an amount, first add the parts of the ratio.",
     correctAnswer: "£36 and £24",
     accept: ["£36 and £24", "£36, £24", "£24 and £36", "£24, £36", "36 and 24"],
     marks: 1,
-    lesson: { conceptId: "ratio", title: "Ratio", href: "/concepts/ratio" },
+    lesson: { conceptId: "ratio", href: "/concepts/ratio" },
   },
 ];
 
@@ -230,7 +233,6 @@ export const CLASS_TEST_TEACHER_SHEET = {
 
 /** The exact email wording. No dashes. No deadline. The teacher can say no. */
 export const CLASS_TEST_EMAIL = {
-  to: "A teacher",
   subject: "One class for a short maths test",
   body: [
     "Hello,",
